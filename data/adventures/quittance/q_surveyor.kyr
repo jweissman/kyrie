@@ -91,30 +91,26 @@ Module quittance "Quittance" {
     Says "'There is no loose brick,' says Mr Tinniswood. 'I have looked. I have looked on a good many Thursdays. If you were to find a letter in it I should be obliged if you would not tell me.'".
     On discuss { Assert knows(actor, sd_loves). }
   }
-  Action sd_lend_ladder(actor: group, site: place) "Ask Mr Tinniswood to lend the Guild's folding ladder (two coin deposit)" {
-    Speaker sd_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sd_clerk, site) and quantity(actor, gold) >= 2 and not holding(actor, sd_ladder_k) and not sd_ladder_lent(actor).
+  Action sd_lend_ladder(actor: group, site: place) "Ask Mr Tinniswood to lend the Guild's folding ladder (two coin deposit)" with sd_clerk {
+    Requires quantity(actor, gold) >= 2 and not holding(actor, sd_ladder_k) and not sd_ladder_lent(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 2. Assert sd_ladder_lent(actor). Give sd_ladder to actor. }
     Result "'It is to be returned,' says Mr Tinniswood, 'in the condition in which it is not used for love.' He reads the card tied to the top, and puts a finger on it. 'That is not my card.'".
   }
-  Action sd_clear_licence(actor: group, site: place) "Show Mr Tinniswood your adjuster's licence, and bring a fireman as your witness to the model" {
-    Speaker sd_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sd_clerk, site) and holding(actor, adjuster_licence) and not sd_cleared(actor).
+  Action sd_clear_licence(actor: group, site: place) "Show Mr Tinniswood your adjuster's licence, and bring a fireman as your witness to the model" with sd_clerk {
+    Requires holding(actor, adjuster_licence) and not sd_cleared(actor).
     Time 5 minutes.
     On success { Assert sd_cleared(actor). }
     Result "'A witness to a certification,' says Mr Tinniswood heavily, reading the card. 'Is permitted to view the plan of the premises certified. Not to touch the pins. I shall be watching the pins.' He settles on his stool to watch the pins.".
   }
-  Action sd_clear_coin(actor: group, site: place) "Press five coin into Mr Tinniswood's hand and ask him to find the model needs dusting" {
-    Speaker sd_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sd_clerk, site) and quantity(actor, gold) >= 5 and not sd_cleared(actor).
+  Action sd_clear_coin(actor: group, site: place) "Press five coin into Mr Tinniswood's hand and ask him to find the model needs dusting" with sd_clerk {
+    Requires quantity(actor, gold) >= 5 and not sd_cleared(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 5. Assert sd_cleared(actor). }
     Result "'The model,' says Mr Tinniswood, closing his hand over nothing at all, 'does want dusting. It will take a while. I shall be in the back.' He goes into the back.".
   }
-  Action sd_clear_talk(actor: group, site: place) "Put it to Mr Tinniswood that a Guild with no feelings should have no objection to a fireman" {
-    Speaker sd_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sd_clerk, site) and not sd_cleared(actor) and not sd_caught(actor).
+  Action sd_clear_talk(actor: group, site: place) "Put it to Mr Tinniswood that a Guild with no feelings should have no objection to a fireman" with sd_clerk {
+    Requires not sd_cleared(actor) and not sd_caught(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert sd_cleared(actor). }
@@ -122,9 +118,8 @@ Module quittance "Quittance" {
     Result "Mr Tinniswood opens his mouth and finds, to his visible distress, that you are right. 'Without feelings,' he says. 'Without. Yes.' He takes out a handkerchief and cleans the glass himself, with his back turned.".
     Otherwise "'The Guild,' says Mr Tinniswood, 'has no feelings. I have enough for both.'".
   }
-  Action sd_show_roll(actor: group, site: place) "Ask Mr Tinniswood, as a licensed adjuster, to show you the Roll's page on the Cinder Ward" {
-    Speaker sd_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sd_clerk, site) and holding(actor, adjuster_licence) and not knows(actor, d_decline_roll).
+  Action sd_show_roll(actor: group, site: place) "Ask Mr Tinniswood, as a licensed adjuster, to show you the Roll's page on the Cinder Ward" with sd_clerk {
+    Requires holding(actor, adjuster_licence) and not knows(actor, d_decline_roll).
     Time 10 minutes.
     On success { Assert knows(actor, d_decline_roll). }
     Result "Mr Tinniswood takes a ledger as long as a coffin from the shelf, opens it to a page, and does not look at it. 'Cinder Ward,' he says. 'Surveyed in the spring. Declined as of Reckoning, by order of the Guild's committee, which sits on the Hill and does not visit.' He closes it. 'You have not seen it. I should be obliged if you would not ask who asked for it.'".
@@ -154,9 +149,8 @@ Module quittance "Quittance" {
     Says "Ianthe reads it standing, twice, and puts the apple down. 'Passed, subject to repair,' she says. 'It was always there. I had the Rule by heart and I had not read the drawer.' She turns the form over. 'It is not kind. It is the opposite: it puts the flue in the verdict. If the flue is mended, I will sign it. If it is not, I will Decline, and it will be Declined on a day when I could have said otherwise.' She looks at you. 'Mend it. Then ask me.'".
     On discuss { Assert sd_rider_offered(actor). }
   }
-  Action sd_i_sign(actor: group, site: place) "Tell Ianthe the flue is rebuilt, and ask her to climb up and look at it" {
-    Speaker ianthe.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ianthe, site) and sd_rider_offered(actor) and state(sd_flue, mended) and arc(ianthe) == 0.
+  Action sd_i_sign(actor: group, site: place) "Tell Ianthe the flue is rebuilt, and ask her to climb up and look at it" with ianthe {
+    Requires sd_rider_offered(actor) and state(sd_flue, mended) and arc(ianthe) == 0.
     Time 20 minutes.
     On success { Set arc(ianthe) to 1. Assert state(sd_survey, rider). Assert sd_end_honest(actor). Increase regard(brigades) by 1. Assert tobiasWilling(actor). }
     Result "She goes up to look at it, and comes down with brick-dust in her hair, and signs the Rider on the plan-chest with her whole name. 'Passed,' she says, 'subject to repair, which has been done. I don't think I have ever been so frightened.' She sits on the desk with her boots on the plan. 'You may tell him,' she says, 'that I'll be on the lantern gallery at dusk, and that nothing is wrong.'".

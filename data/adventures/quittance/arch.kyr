@@ -27,16 +27,14 @@ Module quittance "Quittance" {
   Topic prest_other with prest "Ask whether there are other ways in" when true once {
     Says "'There are three,' says Mr Prest. 'The Water-Stair, which I do not know about. The Mortmain road, on which the dead are not required to declare. The gap in the Cinderwall, which is not an entrance, being a hole.' He dips his pen. 'I discourage all three. That is recorded, also.'".
   }
-  Action declare_true(actor: group, site: place) "Declare yourselves truthfully, and take out a Policy of Passage (3 coin)" {
-    Speaker prest.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prest, site) and not inCity(actor) and quantity(actor, gold) >= 3.
+  Action declare_true(actor: group, site: place) "Declare yourselves truthfully, and take out a Policy of Passage (3 coin)" with prest {
+    Requires not inCity(actor) and quantity(actor, gold) >= 3.
     Time 12 minutes.
     On success { Decrease quantity(actor, gold) by 3. Assert inCity(actor). Assert admitted(actor). Assert onTheRoll(actor). Assert entered_honest(actor). Give pass_slip to actor. Increase regard(phoenix) by 1. }
     Result "You declare your goods, which are few, your purpose, which you find is harder to put in a sentence than you expected, and your intentions, such as they are. The Honest Bell hangs in the vault above and says nothing at all. Mr Prest writes in the Roll of Entrances, blots it, and hands you a Policy of Passage. 'Welcome to Quittance,' he says. 'For nine days you are insured.'".
   }
-  Action declare_false(actor: group, site: place) "Declare yourselves wool-factors, come to buy fleeces" {
-    Speaker prest.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prest, site) and not inCity(actor) and not ringed(actor).
+  Action declare_false(actor: group, site: place) "Declare yourselves wool-factors, come to buy fleeces" with prest {
+    Requires not inCity(actor) and not ringed(actor).
     Time 12 minutes.
     Resolve check(actor, deception, dc_hard).
     On success { Assert inCity(actor). Assert admitted(actor). Assert aliased(actor). Assert entered_false(actor). }
@@ -44,34 +42,30 @@ Module quittance "Quittance" {
     Result "'Wool-factors,' says Mr Prest. 'From?' You say. 'To buy?' You say. The Honest Bell hangs over the hall and does not make a sound. He stamps your hands, one by one, without looking up. 'Welcome to Quittance,' he says, in the voice of someone who has never in his life believed a thing a wool-factor said, and is not obliged to.".
     Otherwise "The Bell rings. It is not a loud note, but the whole Arch has it in an instant, and every clerk in the hall puts down his pen. 'Five coin,' says Mr Prest, 'for the Bell. It is the Bell's fine, not mine. I am paid by the declaration.' He turns the page. 'You may of course declare again, truthfully, at the usual rate.'".
   }
-  Action declare_plain_lore(actor: group, site: place) "Declare your goods and your purpose, 'to look about', and decline to declare intentions, citing Rule Five" {
-    Speaker prest.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prest, site) and not inCity(actor) and knows(actor, d_bell_rule).
+  Action declare_plain_lore(actor: group, site: place) "Declare your goods and your purpose, 'to look about', and decline to declare intentions, citing Rule Five" with prest {
+    Requires not inCity(actor) and knows(actor, d_bell_rule).
     Time 15 minutes.
     Resolve check(actor, lore, dc_fair).
     On success { Assert inCity(actor). Assert admitted(actor). Assert entered_plain(actor). Increase regard(phoenix) by 0. }
     Result "'Sufficient,' says Mr Prest, slowly, as the Bell hangs in the vault above and declines to comment. 'Rule Five. Yes. Quite sufficient.' He writes in the Roll, in a very small hand, and for a moment looks almost pleased. 'You are the fourth this year,' he says. 'Do go in.'".
     Otherwise "Mr Prest reads Rule Five aloud, back to you, in a tone of gentle regret. 'Sufficient to the Bell,' he says, 'and to the Collector. I am afraid that I am not satisfied.'".
   }
-  Action declare_plain_talk(actor: group, site: place) "Declare your goods and your purpose, 'to look about', and put it to Mr Prest that nothing more is required" {
-    Speaker prest.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prest, site) and not inCity(actor) and knows(actor, d_bell_rule).
+  Action declare_plain_talk(actor: group, site: place) "Declare your goods and your purpose, 'to look about', and put it to Mr Prest that nothing more is required" with prest {
+    Requires not inCity(actor) and knows(actor, d_bell_rule).
     Time 15 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert inCity(actor). Assert admitted(actor). Assert entered_plain(actor). }
     Result "Mr Prest listens to you with his pen lifted. 'It is not,' he says at last, 'the way it is generally done.' The Bell, overhead, is as silent as a stone. 'Very well.' The pen comes down.".
     Otherwise "'No,' says Mr Prest, with some regret. 'I think not.'".
   }
-  Action pay_handling(actor: group, site: place) "Pay Tam Ridd four coin 'handling', and be a parcel" {
-    Speaker ridd.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ridd, site) and state(stair_rope, roped) and quantity(actor, gold) >= 4.
+  Action pay_handling(actor: group, site: place) "Pay Tam Ridd four coin 'handling', and be a parcel" with ridd {
+    Requires state(stair_rope, roped) and quantity(actor, gold) >= 4.
     Time 3 minutes.
     On success { Decrease quantity(actor, gold) by 4. Assert state(stair_rope, dropped). Assert inCity(actor). Assert entered_water(actor). Assert at(actor, lighter_stairs). }
     Result "Tam Ridd takes the coins without counting, knocks twice on the bollard with his hook, and lifts the rope. 'Parcels,' he says to the air. 'Three. Unremarkable.' You go up the Water-Stair in the character of freight, past a clerk who has been told to look at the river.".
   }
-  Action haul_for_stair(actor: group, site: place) "Take a turn on the lighter's winch until the load is off" {
-    Speaker ridd.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ridd, site) and state(stair_rope, roped) and capable(actor, brawn).
+  Action haul_for_stair(actor: group, site: place) "Take a turn on the lighter's winch until the load is off" with ridd {
+    Requires state(stair_rope, roped) and capable(actor, brawn).
     Time 4.
     On success { Assert state(stair_rope, dropped). Assert inCity(actor). Assert entered_water(actor). Increase regard(lamprey) by 1. Assert at(actor, lighter_stairs). }
     Result "A barge has come in with a load nobody wants to be the one to lift. You put your back to the winch with three lightermen and a boy, and the load, in the end, comes. Tam Ridd watches without comment and lifts the rope. 'Lamprey men,' he tells the Stairs, 'don't pay handling.' By the time you have your breath you are at the top, with a black fish chalked on your sleeve.".
@@ -84,9 +78,8 @@ Module quittance "Quittance" {
     Result "The tide turns, the barge swings, and for the space of four breaths the whole of the Stair's attention is on a rope. You are at the top by the time anyone looks round.".
     Otherwise "Tam Ridd's boathook comes down across the stair, light as a bar of soap, and stays there. 'Not,' he says, 'that way.' You do not try it again today.".
   }
-  Action ride_hearse(actor: group, site: place) "Ride up in the hearse (two coin; a different companion lies in the box on each trip)" {
-    Speaker grieve.
-    Requires able(actor) and company(actor) and at(actor, site) and at(grieve, site) and quantity(actor, gold) >= 2 and not inCity(actor).
+  Action ride_hearse(actor: group, site: place) "Ride up in the hearse (two coin; a different companion lies in the box on each trip)" with grieve {
+    Requires quantity(actor, gold) >= 2 and not inCity(actor).
     Time 20 minutes.
     On success { Decrease quantity(actor, gold) by 2. Assert inCity(actor). Assert entered_hearse(actor). Assert at(actor, mort_lodge). Increase regard(sovereign) by 1. }
     Result "You ride up between the yews with the blinds down, two of you in the hearse and one, with a good deal of dignity, in the box. At the lodge-gate the porter doffs his hat to the cortege and does not ask to see a certificate. 'You'll be needing the almshouse,' Grieve says, handing the box down, 'if you want somewhere to sit. Nobody asks questions of the very old.'".
@@ -105,16 +98,14 @@ Module quittance "Quittance" {
     On success { Assert inCity(actor). Assert entered_hearse(actor). Assert at(actor, mort_lodge). }
     Result "The wicket in the cemetery wall has a lock designed to keep out the dead, which are not good at locks. You are in among the yews before the clock has struck the quarter.".
   }
-  Action pay_gap(actor: group, site: place) "Pay the gap boys a copper a head, to be remembered" {
-    Speaker gap_boys.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gap_boys, site) and state(gap_rope, held) and quantity(actor, gold) >= 1.
+  Action pay_gap(actor: group, site: place) "Pay the gap boys a copper a head, to be remembered" with gap_boys {
+    Requires state(gap_rope, held) and quantity(actor, gold) >= 1.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 1. Assert state(gap_rope, lowered). Assert inCity(actor). Assert entered_gap(actor). Increase regard(wardsfolk) by 1. Assert at(actor, wards_gate). }
     Result "The eldest drops the rope, solemnly, and writes something with a nail on the wall. 'That's you remembered,' she says. 'Down Salt Lane for the pie, and don't give anyone your real name before the second night.'".
   }
-  Action charm_gap(actor: group, site: place) "Talk the gap boys round" {
-    Speaker gap_boys.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gap_boys, site) and state(gap_rope, held).
+  Action charm_gap(actor: group, site: place) "Talk the gap boys round" with gap_boys {
+    Requires state(gap_rope, held).
     Time 6 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert state(gap_rope, lowered). Assert inCity(actor). Assert entered_gap(actor). Increase regard(wardsfolk) by 1. Assert at(actor, wards_gate). }

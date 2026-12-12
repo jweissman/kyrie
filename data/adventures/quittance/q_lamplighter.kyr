@@ -281,31 +281,27 @@ Module quittance "Quittance" {
     teaches d_pilots_step
     { Retract ll_breathing(hob). Assert state(ll_lamp_t, lit). Assert state(ll_lamp_s, lit). Assert state(ll_lamp_g, lit). Assert state(ll_lamp_f, lit). }
   // ── How the old man is retired ──────────────────────────────────────────────────────────────────────────
-  Action ll_r_pension(actor: group, site: place) "Put the Gas Company's pension papers into Hob's hands" {
-    Speaker hob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hob, site) and ll_pensionOffer(hob) and not ll_ended(hob) and (ll_roundDone(hob) or ll_lastNight()).
+  Action ll_r_pension(actor: group, site: place) "Put the Gas Company's pension papers into Hob's hands" with hob {
+    Requires ll_pensionOffer(hob) and not ll_ended(hob) and (ll_roundDone(hob) or ll_lastNight()).
     Time 10 minutes.
     On success { Assert ll_ended(hob). Assert ll_howPension(hob). Retract following(hob, actor). Retract ll_walking(hob). Assert ll_bitter(hob). Increase regard(gasco) by 1. }
     Result "Hob feels the paper, with his thumbs, as a man reads a coin. 'The Benevolent,' he says. 'Six coin a quarter. For being turned off.' He folds it small. 'I'll keep it,' he says, 'as a thing that was offered,' and puts it in the tinder-box where the spare tapers go. The Company will pay him until he dies. He does not speak to you again except to ask the time.".
   }
-  Action ll_r_place(actor: group, site: place) "Ask the Warden to give Hob the chair by the Hall window and the title" {
-    Speaker quoyle.
-    Requires able(actor) and company(actor) and at(actor, site) and at(quoyle, site) and ll_placeOffer(hob) and not ll_ended(hob) and (ll_roundDone(hob) or ll_lastNight()).
+  Action ll_r_place(actor: group, site: place) "Ask the Warden to give Hob the chair by the Hall window and the title" with quoyle {
+    Requires ll_placeOffer(hob) and not ll_ended(hob) and (ll_roundDone(hob) or ll_lastNight()).
     Time 10 minutes.
     On success { Assert ll_ended(hob). Assert ll_howPlace(hob). Retract following(hob, actor). Retract ll_walking(hob). Assert ll_bitter(hob). }
     Result "Hob is shown to the chair by the window and sits in it, because he has been taught to, with the pole across his knees like a man on a bench at a station. Warden Quoyle reads out the title. 'Keeper of the Tinder-boxes,' says Hob, to the dark where the window is. 'That's a good title.' He does not say the rest of it, and neither does anyone.".
   }
-  Action ll_r_finish(actor: group, site: place) "Give Hob the taper, step back, and let him finish the Round himself" {
-    Speaker hob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hob, site) and ll_walking(hob) and not ll_roundDone(hob) and not ll_ended(hob) and ll_dusk() and ll_lit(hob) >= 1.
+  Action ll_r_finish(actor: group, site: place) "Give Hob the taper, step back, and let him finish the Round himself" with hob {
+    Requires ll_walking(hob) and not ll_roundDone(hob) and not ll_ended(hob) and ll_dusk() and ll_lit(hob) >= 1.
     Time 60 minutes.
     Grave "Hob will try the lamps that are left alone, by touch, in the dusk. He is not likely to find the Steps.".
     On success { Assert ll_ended(hob). Assert ll_howFinish(hob). Assert ll_hurt(hob). Assert ll_moved(hob). Retract ll_walking(hob). Retract following(hob, actor). Assert at(hob, lamplighters_hall). }
     Result "You stand back at the foot of the Steps and say nothing. Hob goes up them one at a time, his hand on the wall and the pole in the other, naming each step as he comes to it; he lights the lamp by smell, and lights it right. On the fortieth he puts his foot where the fiftieth should be. The sound he makes is not a cry. You carry him to the Hall between you, and he does not say thank you, and he does not ask you to put him down. 'That was the Round,' he says on the way. 'That was it, wasn't it? All of it.' He has broken his wrist, and finished.".
   }
-  Action ll_r_plain(actor: group, site: place) "Tell Hob plainly that it is his eyes that have retired him, and give him the choice of the Round" {
-    Speaker hob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hob, site) and not ll_ended(hob) and not ll_handed(hob) and knows(actor, ll_hob_met).
+  Action ll_r_plain(actor: group, site: place) "Tell Hob plainly that it is his eyes that have retired him, and give him the choice of the Round" with hob {
+    Requires not ll_ended(hob) and not ll_handed(hob) and knows(actor, ll_hob_met).
     Time 10 minutes.
     Grave "Told plainly, it cannot be untold; the Warden, who does not like the word, will hear that it was you.".
     On success { Assert ll_handed(hob). Assert ll_howPlain(hob). Assert ll_hallClosed(hob). Assert ll_told(hob). Assert ll_trusts(hob). Retract ll_walking(hob). Retract following(hob, actor). Assert ll_slighted_gasco(party). }

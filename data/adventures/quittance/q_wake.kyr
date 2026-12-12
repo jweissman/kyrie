@@ -159,16 +159,14 @@ Module quittance "Quittance" {
     Result "By the third verse the mourners have stopped eating. By the chorus Fusby has begun to bob. When you bow, he bows, and is, from that moment, a bird at the height of his powers, with nothing to hold him but the order of his own memory.".
     Otherwise "The ballad does not take. Fusby watches you to the end with an expression of professional distaste and then sulks so thoroughly that the cloth has to go back on.".
   }
-  Action wk_whistle(actor: group, site: place) "Pay Tabitha four coin to whistle Fusby back to the beginning" {
-    Speaker wk_keeper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_keeper, site) and state(wk_cage, open) and quantity(actor, gold) >= 4 and wk_pos(wk_fusby) > 0.
+  Action wk_whistle(actor: group, site: place) "Pay Tabitha four coin to whistle Fusby back to the beginning" with wk_keeper {
+    Requires state(wk_cage, open) and quantity(actor, gold) >= 4 and wk_pos(wk_fusby) > 0.
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by 4. Set wk_pos(wk_fusby) to 0. Set wk_cue(wk_fusby) to 0. Assert knows(actor, wk_order). }
     Result "Tabitha counts the coin into her apron and whistles three notes through her teeth, Mr Teague's whistle for the dog he did not have. Fusby shivers, and sits taller. 'He thinks it's morning,' she says. 'He goes in his own order. The Admiral, then the line, then the money, then the tea, then the other things, and last of all the thing he said at the end. He doesn't say any of it twice until he's slept on it.'".
   }
-  Action wk_tell_order(actor: group, site: place) "Press three coin on Tabitha and ask what order Fusby goes in" {
-    Speaker wk_keeper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_keeper, site) and quantity(actor, gold) >= 3 and not knows(actor, wk_order).
+  Action wk_tell_order(actor: group, site: place) "Press three coin on Tabitha and ask what order Fusby goes in" with wk_keeper {
+    Requires quantity(actor, gold) >= 3 and not knows(actor, wk_order).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 3. Assert knows(actor, wk_order). }
     Result "'In the order he heard it,' says Tabitha, counting. 'The Admiral first, because that's the oldest, then Ros and the line, then the money, then the tea, then some things about a fire down below that I don't like, and the end. The end last. He does the same every morning if he's slept, and nothing twice else. It is the only fair thing about him.'".
@@ -216,9 +214,8 @@ Module quittance "Quittance" {
   Rule wk_hears_PW when wk_just(wk_fusby) == 8 and watch(clock) < wk_attend_until(wk_fettiplace) and at(wk_fettiplace, teague_front) { Assert wk_heardPW(party). }
   Rule wk_hears_X when wk_just(wk_fusby) == 9 and watch(clock) < wk_attend_until(wk_fettiplace) and at(wk_fettiplace, teague_front) { Assert wk_heardX(party). }
   Rule wk_just_clear when wk_just(wk_fusby) > 0 { Set wk_just(wk_fusby) to 0. }
-  Action wk_attend(actor: group, site: place) "Ask Mr Fettiplace to take a chair beside the cage for a quarter of an hour" {
-    Speaker wk_fettiplace.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fettiplace, site) and not wk_closed(actor).
+  Action wk_attend(actor: group, site: place) "Ask Mr Fettiplace to take a chair beside the cage for a quarter of an hour" with wk_fettiplace {
+    Requires not wk_closed(actor).
     Time 5 minutes.
     On success { Set wk_attend_until(wk_fettiplace) to watch(clock) + 9. }
     Result "'A parrot,' says Mr Fettiplace, sitting, and taking a pencil from behind the left ear. 'I have been shown a good many worse witnesses.' He opens the notebook at the ribbon, and looks at the cage with the patient face of a man being offered a hymn.".
@@ -233,9 +230,8 @@ Module quittance "Quittance" {
     Otherwise "You watch for twenty minutes. Two women in black accept sympathy and sherry. You could not swear to a thing.".
   }
   Rule wk_put_together when knows(party, wk_tea) and knows(party, wk_trunk) and knows(party, wk_hands) and not knows(party, wk_meant) says "The tea nobody drank, the trunk nobody unpacked, and the hands: put together, they say the same thing, and it is not what the sherry says. He meant the lodger." teaches wk_meant { }
-  Action wk_argue_lodger(actor: group, site: place) "Put it to Mr Fettiplace that Mr Teague meant the lodger, and why" {
-    Speaker wk_fettiplace.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fettiplace, site) and knows(actor, wk_meant) and not wk_closed(actor) and not wk_argued(actor).
+  Action wk_argue_lodger(actor: group, site: place) "Put it to Mr Fettiplace that Mr Teague meant the lodger, and why" with wk_fettiplace {
+    Requires knows(actor, wk_meant) and not wk_closed(actor) and not wk_argued(actor).
     Time 15 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert wk_heardL(actor). Assert wk_argued(actor). }
@@ -243,9 +239,8 @@ Module quittance "Quittance" {
     Result "'The tea, the trunk and the hands,' says Mr Fettiplace slowly, writing each of them. 'It is a very good deal of nothing, set out beautifully.' He draws a line under it. 'But it all points the same way, and I distrust evidence that does not.'".
     Otherwise "'That is the sort of thing,' says Mr Fettiplace, 'that is said to me by the interested.' He closes the notebook on his finger. 'I shall be wanting to hear it from a witness who is not.'".
   }
-  Action wk_split(actor: group, site: place) "Propose to Mr Fettiplace that the four hundred be divided, and pay the Providence's fee for a compromise (12 coin)" {
-    Speaker wk_fettiplace.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fettiplace, site) and wk_wifeAgrees(actor) and wk_lodgerAgrees(actor) and quantity(actor, gold) >= 12 and not wk_closed(actor).
+  Action wk_split(actor: group, site: place) "Propose to Mr Fettiplace that the four hundred be divided, and pay the Providence's fee for a compromise (12 coin)" with wk_fettiplace {
+    Requires wk_wifeAgrees(actor) and wk_lodgerAgrees(actor) and quantity(actor, gold) >= 12 and not wk_closed(actor).
     Time 20 minutes.
     On success { Decrease quantity(actor, gold) by 12. Assert wk_closed(actor). Assert wk_settled(actor). Assert wk_paid_wife(actor). Assert wk_paid_lodger(actor). Assert wk_friend_wife(actor). Assert wk_friend_lodger(actor). Increase regard(providence) by 1. }
     Result "'Two hundred and two hundred,' says Mr Fettiplace, 'on a signed release from each, and a fee to the Office for the trouble of agreeing, which is twelve.' He takes the twelve, the releases, and the two widows' signatures, in which both Rosalinds have been rather exact about the R. 'It is the first time,' he says, 'that I have seen two women of one name sign beside each other without being asked to.'".
@@ -258,16 +253,14 @@ Module quittance "Quittance" {
     Says "'Half,' says Miss Harbottle. 'He did say a Rosalind.' She looks at her hands. 'I was never going to have more than half of anything. Put me down.'".
     On discuss { Assert wk_lodgerAgrees(actor). }
   }
-  Action wk_let_it_go(actor: group, site: place) "Tell Mr Fettiplace that the Providence had better keep it (and collect the Office's third, fifteen coin)" {
-    Speaker wk_fettiplace.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fettiplace, site) and not wk_closed(actor).
+  Action wk_let_it_go(actor: group, site: place) "Tell Mr Fettiplace that the Providence had better keep it (and collect the Office's third, fifteen coin)" with wk_fettiplace {
+    Requires not wk_closed(actor).
     Time 10 minutes.
     On success { Increase quantity(actor, gold) by 15. Assert wk_fee_taken(actor). Assert wk_closed(actor). Assert wk_slighted_providence(actor). }
     Result "'Oh,' says Mr Fettiplace. 'Oh, well.' He is delighted, and ashamed to be delighted. 'The Residuary will have four hundred and the Providence will save the third of it. I shall have to tell the widows you have been very helpful to the Office.' He counts fifteen into your hand. It is the cheerful Office, and cheerful money.".
   }
-  Action wk_close_book(actor: group, site: place) "Ask Mr Fettiplace to write his report now, on what he has heard" {
-    Speaker wk_fettiplace.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fettiplace, site) and not wk_closed(actor).
+  Action wk_close_book(actor: group, site: place) "Ask Mr Fettiplace to write his report now, on what he has heard" with wk_fettiplace {
+    Requires not wk_closed(actor).
     Time 5 minutes.
     On success { Assert wk_closed(actor). }
     Result "'Now?' says Mr Fettiplace. 'Very well.' He licks the pencil, and the room, which was talking, stops.".
@@ -290,9 +283,8 @@ Module quittance "Quittance" {
     Result "Fish, fish, fish-bone. A wheel, and three turns to the left. A Lamprey hatch, on a diving-bell that is for the Lamprey's use only, provided you bring a witness. It was never a lodging-house. A cellar-diver found a way down that the Lamprey's lock was set to keep, and cheated the Office by the length of a bell-rope for nine years. You write it down where Fusby cannot read it.".
     Otherwise "You turn the words over, and they stay a rhyme. A man's last breath, a phrase for a child's game. You will have to ask someone who heard them mean something.".
   }
-  Action wk_lodger_says(actor: group, site: place) "Ask Miss Harbottle, quietly, what Mr Teague's last words mean" {
-    Speaker wk_lodger.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_lodger, site) and knows(actor, wk_last) and not knows(actor, d_way_teague) and (wk_friend_lodger(actor) or wk_sat(actor)).
+  Action wk_lodger_says(actor: group, site: place) "Ask Miss Harbottle, quietly, what Mr Teague's last words mean" with wk_lodger {
+    Requires knows(actor, wk_last) and not knows(actor, d_way_teague) and (wk_friend_lodger(actor) or wk_sat(actor)).
     Time 10 minutes.
     On success { Assert knows(actor, d_way_teague). Assert teagueCombination(actor). }
     Result "'The hatch,' says Miss Harbottle, very low, with the mourners behind you. 'The Lamprey's. The wheel is on the inside of the lid. Fish for the fin, fish for the tail, fish-bone for the spine, and three turns left, and it lets you into the part of the cellars that the Office swears is flooded. He found it nine years ago. I worked the pump while he went in. I never asked what he was bringing out.' She turns her palms over in her lap. 'You may have it. It has done what it was going to do.'".
@@ -303,23 +295,20 @@ Module quittance "Quittance" {
     On success { Assert wk_sat(actor). }
     Result "You sit the long hours with the candle and the coffin. The mourners go, one by one. At two the Admiral opens a bottle that has been in the sideboard since the year of the Ordinance, and pours three glasses, and puts one by the coffin. At four the lodger is asleep with her head against the wall, and Mrs Teague has put her own shawl over her, without remark. Nobody asks you to go.".
   }
-  Action wk_hearth_lodger(actor: group, site: place) "Ask Miss Harbottle whether the lamp by the coffin might be kept lit on the Night, and the range lit under it" {
-    Speaker wk_lodger.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_lodger, site) and wk_sat(actor) and wk_friend_lodger(actor) and not keeper(hill).
+  Action wk_hearth_lodger(actor: group, site: place) "Ask Miss Harbottle whether the lamp by the coffin might be kept lit on the Night, and the range lit under it" with wk_lodger {
+    Requires wk_sat(actor) and wk_friend_lodger(actor) and not keeper(hill).
     Time 10 minutes.
     On success { Assert keeper(hill). }
     Result "'A wake keeps a light,' says Miss Harbottle. 'It is only we have not got a corpse for it now.' She looks at the candle. 'The Admiral will say a stove is a wicked extravagance, and then she will light it. We'll keep the range going for the Night. Tell whoever it is.'".
   }
-  Action wk_hearth_wife(actor: group, site: place) "Ask Mrs Teague whether the range might be kept alight in the house on the Night" {
-    Speaker wk_rosalind.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_rosalind, site) and wk_sat(actor) and wk_friend_wife(actor) and not keeper(hill).
+  Action wk_hearth_wife(actor: group, site: place) "Ask Mrs Teague whether the range might be kept alight in the house on the Night" with wk_rosalind {
+    Requires wk_sat(actor) and wk_friend_wife(actor) and not keeper(hill).
     Time 10 minutes.
     On success { Assert keeper(hill). }
     Result "'On the Hill?' says Mrs Teague. 'Against the Ordinance, with the neighbours?' She is silent a while. 'My sister Clemency had a hearth in the front kitchen till the day she died, and we all pretended it was the dog's. I shall light it. Say nothing to the Hill.'".
   }
-  Action wk_lend_fusby(actor: group, site: place) "Ask Tabitha whether Fusby might be carried to the Hall of the Five to give his evidence" {
-    Speaker wk_keeper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_keeper, site) and wk_settled(actor) and not witness(wk_fusby) and (wk_friend_wife(actor) or wk_friend_lodger(actor)).
+  Action wk_lend_fusby(actor: group, site: place) "Ask Tabitha whether Fusby might be carried to the Hall of the Five to give his evidence" with wk_keeper {
+    Requires wk_settled(actor) and not witness(wk_fusby) and (wk_friend_wife(actor) or wk_friend_lodger(actor)).
     Time 10 minutes.
     Grave "Fusby repeats everything he has heard, in the order he heard it, in front of whoever is there. The fish, the stair and the coin go in with the rest.".
     On success { Assert witness(wk_fusby). }

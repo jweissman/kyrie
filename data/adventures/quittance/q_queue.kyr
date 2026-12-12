@@ -22,9 +22,8 @@ Module quittance "Quittance" {
   Topic qu_gor_cold with qu_gorringe "Ask Mrs Gorringe whether she holds the Queue's offence against you" when qu_pushed(party) once {
     Says "'I do not hold it,' says Mrs Gorringe. 'I have been holding things for ninety-four years; I have the habit. It is merely that I shall not now be able to say that the Phoenix's people were civil.' She does not look at you again.".
   }
-  Action qu_tench_gently(actor: group, site: place) "Ask Tench, gently, what the book is that he keeps under his sleeve" {
-    Speaker tench.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tench, site) and not knows(actor, d_unpaid_ledger) and not qu_hidden(actor) and not qu_pushed(actor).
+  Action qu_tench_gently(actor: group, site: place) "Ask Tench, gently, what the book is that he keeps under his sleeve" with tench {
+    Requires not knows(actor, d_unpaid_ledger) and not qu_hidden(actor) and not qu_pushed(actor).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, d_unpaid_ledger). }

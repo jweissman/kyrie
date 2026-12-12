@@ -27,9 +27,8 @@ Module quittance "Quittance" {
     Says "Ottoline reads the margin. She reads it again. Her pencil goes back behind her ear and then, absently, into her hair. 'That's his hand,' she says. 'I'd know it on a tombstone.' She closes the book carefully, like a person closing a door on a sleeping child. 'I want to see it,' she says. 'Not a column. The place.'".
     On discuss { Increase ottolineTrust(ottoline) by 1. }
   }
-  Action ottoline_speaks(actor: group, site: place) "Ask Ottoline to speak to her father" {
-    Speaker ottoline.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ottoline, site) and ottolineSees(actor) and not kinUsed(actor) and arc(prewitt) < 3 and not prewittHardened(actor).
+  Action ottoline_speaks(actor: group, site: place) "Ask Ottoline to speak to her father" with ottoline {
+    Requires ottolineSees(actor) and not kinUsed(actor) and arc(prewitt) < 3 and not prewittHardened(actor).
     Time 1.
     On success { Assert kinUsed(actor). Increase arc(prewitt) by 1. }
     Result "'Not tonight,' says Ottoline, 'and not here.' She goes up the stair to the Chief Underwriter's room with a ledger under her arm, as she has gone every morning for four years. The door closes. You wait on the counting-floor among the hundred clerks, who go on writing. Some while later the door opens, and she comes out, and her face is quite blank and her eyes are quite wet, and she does not say what he said, only: 'He asked whether I'd eaten.' Then she sits down at her desk and begins, very quietly, to work.".
@@ -48,9 +47,8 @@ Module quittance "Quittance" {
   Topic prewitt_tables_paradox with prewitt "Put the paradox to him: the Wards, unmarked, burn least" when knows(actor, d_tables_paradox) once {
     Says "For the first time, Prewitt looks away: at the lamp, at the window, at the shawl on the chair. 'Yes,' he says. 'You have found the one curve in the Tables I have never been able to explain to a Board.' He is quiet. 'I should be very grateful if you would stop looking.'".
   }
-  Action ask_shawl(actor: group, site: place) "Ask whose shawl it is, on the other chair" {
-    Speaker prewitt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prewitt, site) and not shawlAsked(actor).
+  Action ask_shawl(actor: group, site: place) "Ask whose shawl it is, on the other chair" with prewitt {
+    Requires not shawlAsked(actor).
     Time 5 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert shawlAsked(actor). }
@@ -58,24 +56,21 @@ Module quittance "Quittance" {
     Result "'My wife's,' says Prewitt. 'Margery.' He does not move his eyes from the window. 'She kept a coal in the kitchen. A mere habit of her mother's; she lit the range from it every morning, and was rather ashamed of it, because the Ordinance had come in. She let it out the winter I became Chief Underwriter. I told her it was only prudent. In March the kitchen burned.' He stops. 'I tell you this because it is in the Phoenix's records, and you will read it. That is the whole of the matter.' He is quite steady. You think he might be, in some fashion, grateful to have been asked.".
     Otherwise "'It is a shawl,' says Prewitt. 'It belongs to someone who is not here.' He turns a page. He does not say anything more about it, and the room goes on being as cold as it was.".
   }
-  Action lamp_for_margery(actor: group, site: place) "Light the cold lamp on his desk with a Lent coal, for Margery" {
-    Speaker prewitt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prewitt, site) and quantity(actor, coal) >= 1 and shawlAsked(actor) and not lampUsed(actor) and arc(prewitt) < 3 and not prewittHardened(actor).
+  Action lamp_for_margery(actor: group, site: place) "Light the cold lamp on his desk with a Lent coal, for Margery" with prewitt {
+    Requires quantity(actor, coal) >= 1 and shawlAsked(actor) and not lampUsed(actor) and arc(prewitt) < 3 and not prewittHardened(actor).
     Time 5 minutes.
     Grave "A coal given here is a coal not laid in a ward. It will not come back.".
     On success { Decrease quantity(actor, coal) by 1. Assert lampUsed(actor). Increase arc(prewitt) by 1. }
     Result "You open the tin on his desk. The coal ticks; the room smells of ash and bread. Prewitt watches you take the glass chimney off the lamp and set the coal to the wick, and says nothing, and does not stop you, and does not help. The wick takes. A small yellow flame stands up in the cold lamp, gently, like someone getting to their feet, and he lets out a breath he must have been holding for six years. 'Thank you,' he says, in a voice quite unlike the one before. He does not put the lamp out.".
   }
-  Action put_the_sum(actor: group, site: place) "Put Miss Pettifer's General Average to him: the Offices shall share a loss, in daylight, and no one in it" {
-    Speaker prewitt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prewitt, site) and knows(actor, d_tables_paradox) and arc(pettifer) >= 1 and not sumUsed(actor) and arc(prewitt) < 3 and not prewittHardened(actor).
+  Action put_the_sum(actor: group, site: place) "Put Miss Pettifer's General Average to him: the Offices shall share a loss, in daylight, and no one in it" with prewitt {
+    Requires knows(actor, d_tables_paradox) and arc(pettifer) >= 1 and not sumUsed(actor) and arc(prewitt) < 3 and not prewittHardened(actor).
     Time 20 minutes.
     On success { Assert sumUsed(actor). Increase arc(prewitt) by 1. }
     Result "It is one sheet in Cornelia Pettifer's small hand, with a column of the Offices down the left side. Prewitt reads it standing up. When he comes to the foot of it he sits down, and reads it again, from the top, with his pencil. 'It is,' he says at last, 'a better sum.' He sounds faintly aggrieved. 'The Cinder Ward evacuated, burned in daylight, the loss shared by all five Offices pro rata. Nobody dies. The Fire is paid.' He taps the page. 'This is cheaper. I would have found it in three years if I had not been so certain.'".
   }
-  Action threaten_prewitt(actor: group, site: place) "Tell Prewitt you will put his list on the Slate" {
-    Speaker prewitt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(prewitt, site) and knows(actor, d_prewitt_appoints) and arc(prewitt) < 3 and not prewittHardened(actor).
+  Action threaten_prewitt(actor: group, site: place) "Tell Prewitt you will put his list on the Slate" with prewitt {
+    Requires knows(actor, d_prewitt_appoints) and arc(prewitt) < 3 and not prewittHardened(actor).
     Time 5 minutes.
     Grave "A man told he will be exposed does not become kinder.".
     On success { Assert prewittHardened(actor). Decrease regard(phoenix) by 2 or to nothing. }

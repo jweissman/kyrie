@@ -101,16 +101,14 @@ Module quittance "Quittance" {
     Says "Mr Gudgeon holds the loaf for some time. He does not eat it. He looks at it as a man looks at a letter he has been expecting from a place he does not go. Then he breaks the end off and eats it, standing, with his ledger under his arm and his ten-foot rule forgotten against his knee; and when it is gone he says, 'I have been over the flue in my mind. I find that the matter of the draw is a matter of the oven's age, and not of the flue's design, and the Ordinance is silent upon ages.' He writes. 'Pass,' he says, in the voice of a man who has been given leave. 'With a loaf a week, in kind, for the Office's convenience.'".
     On discuss { Assert bk_pass(bk_bakery). Assert bk_by_bread(party). Assert bk_helped(party). }
   }
-  Action bk_gud_bribe(actor: group, site: place) "Slip Mr Gudgeon twelve coin in the margin of his ledger" {
-    Speaker bk_gudgeon.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bk_gudgeon, site) and not bk_pass(bk_bakery) and not bk_lapsed(bk_bakery) and quantity(actor, gold) >= 12.
+  Action bk_gud_bribe(actor: group, site: place) "Slip Mr Gudgeon twelve coin in the margin of his ledger" with bk_gudgeon {
+    Requires not bk_pass(bk_bakery) and not bk_lapsed(bk_bakery) and quantity(actor, gold) >= 12.
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 12. Assert bk_pass(bk_bakery). Assert bk_bribed_gudgeon(party). }
     Result "Mr Gudgeon looks at the coin and then at you with an expression of hurt professional surprise. He writes the sum, and the date, and your names, neatly, in the margin of a different page. 'For the record,' he says. 'In case I should ever be asked.' It passes. It passes in the way a thing does that will be remembered.".
   }
-  Action bk_committee(actor: group, site: place) "Lodge Form 44-B for an ancient hearth, with the line and the morning's loaf as evidence" {
-    Speaker bk_brundle.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bk_brundle, site) and holding(actor, adjuster_licence) and knows(actor, d_oven_coal) and bk_bread(party) and not bk_pass(bk_bakery) and not bk_lapsed(bk_bakery).
+  Action bk_committee(actor: group, site: place) "Lodge Form 44-B for an ancient hearth, with the line and the morning's loaf as evidence" with bk_brundle {
+    Requires holding(actor, adjuster_licence) and knows(actor, d_oven_coal) and bk_bread(party) and not bk_pass(bk_bakery) and not bk_lapsed(bk_bakery).
     Time 20 minutes.
     On success { Assert bk_pass(bk_bakery). Assert bk_exempt(party). Assert bk_registered(party). Assert bk_helped(party). Increase regard(phoenix) by 1. }
     Result "Mr Brundle takes Form 44-B, reads each line, and, when he reaches EVIDENCE OF ANTIQUITY, takes the loaf, turns it over, smells it, and enters it as an exhibit. 'Sufficient,' he says, with a catch in his voice. 'Quite sufficient. The oven will be entered in the Register of Excepted Hearths, which is a book I have been keeping for eleven years and have not been allowed to open.' He rubber-stamps something. The stamp is the colour of a good wine. 'It is a pleasure,' says Mr Brundle, 'to be of use.'".

@@ -52,24 +52,21 @@ Module quittance "Quittance" {
   Topic garrowby_afraid with pm_garrowby "Ask Josiah what Prudence Ouseley was afraid of" when knows(actor, pm_vote) and not knows(actor, pm_garret_known) once {
     Says "'A man in a good coat who came twice to the oven-yard,' says Garrowby, 'and she went white both times and bought a new kettle. I've seen it before. A body gets a kettle, and then gets a fright.' He tilts his head toward Salt Lane. 'The oven-yard's by the gate. If it were me, I'd smell the pies.'".
   }
-  Action pm_pie_for_garrowby(actor: group, site: place) "Give Josiah Garrowby a ration to eat by the fire, and sit with him a while" {
-    Speaker pm_garrowby.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_garrowby, site) and quantity(actor, rations) >= 1 and not pm_garrowby_for(actor).
+  Action pm_pie_for_garrowby(actor: group, site: place) "Give Josiah Garrowby a ration to eat by the fire, and sit with him a while" with pm_garrowby {
+    Requires quantity(actor, rations) >= 1 and not pm_garrowby_for(actor).
     Time 20 minutes.
     On success { Decrease quantity(actor, rations) by 1. Assert pm_garrowby_for(actor). }
     Result "He eats it slowly, all of it, as if he were being timed, and tells you about the coffin he made for the Mutual's first chair, in which, it turned out, the man did not fit. 'Tell Keturah,' says Josiah Garrowby, 'that I said take it. She'll take it from me. She won't from you.'".
   }
   // ── Paying it yourself ──────────────────────────────────────────────────────────────────────────────────
-  Action pm_lend_easy(actor: group, site: place) "Offer the Mutual fourteen coin as a loan, to be repaid with a fire kept for the Night" {
-    Speaker pm_trendle.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_trendle, site) and at(actor, penny_hall) and quantity(actor, gold) >= 14 and not pm_fund_home(actor) and (entered_gap(actor) or pm_garrowby_for(actor) or regard(wardsfolk) >= 2).
+  Action pm_lend_easy(actor: group, site: place) "Offer the Mutual fourteen coin as a loan, to be repaid with a fire kept for the Night" with pm_trendle {
+    Requires at(actor, penny_hall) and quantity(actor, gold) >= 14 and not pm_fund_home(actor) and (entered_gap(actor) or pm_garrowby_for(actor) or regard(wardsfolk) >= 2).
     Time 20 minutes.
     On success { Decrease quantity(actor, gold) by 14. Assert pm_fund_home(actor). Assert pm_loan(actor). Assert pm_proud(actor). Assert pm_resolved(actor). Increase regard(wardsfolk) by 2. }
     Result "Keturah Trendle listens to the offer with her arms folded. 'Not a gift,' she says. 'A debt, written in the ledger, in my hand, and the Mutual will repay it with a fire kept lit on the Night, in Salt Lane, by the hearth in this room, for as long as there is a Night.' She takes the coin in both hands and counts it out on the table. 'It's the Cinderwall Mutual that said you could be trusted,' she says. 'It was right about the pie, so I assume it's right about this.'".
   }
-  Action pm_lend_talk(actor: group, site: place) "Argue to Mrs Trendle that fourteen coin lent to the Mutual is no insult to it" {
-    Speaker pm_trendle.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_trendle, site) and at(actor, penny_hall) and quantity(actor, gold) >= 14 and not pm_fund_home(actor) and not pm_refused_loan(actor) and not entered_gap(actor) and not pm_garrowby_for(actor) and regard(wardsfolk) < 2.
+  Action pm_lend_talk(actor: group, site: place) "Argue to Mrs Trendle that fourteen coin lent to the Mutual is no insult to it" with pm_trendle {
+    Requires at(actor, penny_hall) and quantity(actor, gold) >= 14 and not pm_fund_home(actor) and not pm_refused_loan(actor) and not entered_gap(actor) and not pm_garrowby_for(actor) and regard(wardsfolk) < 2.
     Time 20 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Decrease quantity(actor, gold) by 14. Assert pm_fund_home(actor). Assert pm_loan(actor). Assert pm_proud(actor). Assert pm_resolved(actor). Increase regard(wardsfolk) by 1. }
@@ -103,16 +100,14 @@ Module quittance "Quittance" {
   Topic larkworth_ouseley with pm_larkworth "Ask Mr Larkworth where Mrs Ouseley of the Mutual has gone" when knows(actor, pm_vote) once {
     Says "'Who?' says Larkworth. He has overdone it. 'Mutual. Burial club. No. She doesn't owe me anything, that I know of.' His hand goes to the ledger and stays there. It is not clear what he thinks the company will do about it.".
   }
-  Action pm_bribe_deputy(actor: group, site: place) "Press five coin on Mr Larkworth for the rent he forgot Mrs Ouseley owes, and wait" {
-    Speaker pm_larkworth.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_larkworth, site) and knows(actor, pm_claim) and quantity(actor, gold) >= 5 and not knows(actor, pm_garret_known).
+  Action pm_bribe_deputy(actor: group, site: place) "Press five coin on Mr Larkworth for the rent he forgot Mrs Ouseley owes, and wait" with pm_larkworth {
+    Requires knows(actor, pm_claim) and quantity(actor, gold) >= 5 and not knows(actor, pm_garret_known).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(pm_larkworth, gold) by 5. Assert knows(actor, pm_garret_known). }
     Result "He takes the coin the way a man takes a handrail on a stair. 'There is a Mrs Ames,' he says to the middle distance, 'over the oven-yard, up the stair, who pays rather more than a widow should, and I'd not be the sort to say where she came from.' He licks a thumb and turns a page. 'I never said that.'".
   }
-  Action pm_lean_deputy(actor: group, site: place) "Take Mr Larkworth aside by his collar and remind him where Mrs Ouseley is" {
-    Speaker pm_larkworth.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_larkworth, site) and knows(actor, pm_claim) and not knows(actor, pm_garret_known) and capable(actor, intimidation).
+  Action pm_lean_deputy(actor: group, site: place) "Take Mr Larkworth aside by his collar and remind him where Mrs Ouseley is" with pm_larkworth {
+    Requires knows(actor, pm_claim) and not knows(actor, pm_garret_known) and capable(actor, intimidation).
     Time 5 minutes.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert knows(actor, pm_garret_known). }
@@ -120,16 +115,14 @@ Module quittance "Quittance" {
     Result "Larkworth's ledger comes up between you like a shield and finds itself pinned to a wall. 'The oven-yard!' he says. 'Mrs Ames. Up the stair!' The lane watches this with great interest, and does not intervene, and somebody at a window applauds.".
     Otherwise "Larkworth wriggles out of it with the dignity of a man used to being held by his collar by tenants. 'Mr Skelter,' he says, at a distance, 'will be told.' He goes off down the lane with his hat in his hand and a number of people looking at him with satisfaction.".
   }
-  Action pm_licence_deputy(actor: group, site: place) "Show Mr Larkworth an adjuster's licence, and name Mrs Ouseley's rent as a claim" {
-    Speaker pm_larkworth.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_larkworth, site) and holding(actor, adjuster_licence) and knows(actor, pm_claim) and not knows(actor, pm_garret_known).
+  Action pm_licence_deputy(actor: group, site: place) "Show Mr Larkworth an adjuster's licence, and name Mrs Ouseley's rent as a claim" with pm_larkworth {
+    Requires holding(actor, adjuster_licence) and knows(actor, pm_claim) and not knows(actor, pm_garret_known).
     Time 8 minutes.
     On success { Assert knows(actor, pm_garret_known). }
     Result "Larkworth reads the card twice, once for the signature, and once for what he is afraid it means. 'An adjuster may read the rent-book,' you say, 'for any block named in a claim.' It is not entirely true. It is not entirely false, either. His eyes go to the ledger. 'The oven-yard,' he says. 'Mrs Ames. I'll thank you not to have got it from me.'".
   }
-  Action pm_clerk_hat(actor: group, site: place) "Put on the stolen clerk's hat and ask Mr Larkworth, as a clerk, for the Phoenix's copy of the notice" {
-    Speaker pm_larkworth.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_larkworth, site) and holding(actor, pm_hat) and not holding(actor, pm_paper) and not pm_stamp_seen(actor).
+  Action pm_clerk_hat(actor: group, site: place) "Put on the stolen clerk's hat and ask Mr Larkworth, as a clerk, for the Phoenix's copy of the notice" with pm_larkworth {
+    Requires holding(actor, pm_hat) and not holding(actor, pm_paper) and not pm_stamp_seen(actor).
     Time 8 minutes.
     Resolve check(actor, deception, dc_easy).
     On success { Give pm_form to actor. Assert knows(actor, pm_garret_known). }
@@ -142,9 +135,8 @@ Module quittance "Quittance" {
     On success { Assert pm_stamp_seen(actor). Assert knows(actor, d_appointed_notice). Assert knows(actor, d_candlewick_next). }
     Result "It is a notice to quit. The block is Candlewick Court, in the Bare Wards, seven houses round a pump, 'to be vacated by the tenants on the second night, the Receiver having no further interest.' It gives the date. The seal is the Phoenix's bird, or a good case of one, with the beak turned the wrong way. It is dated a week before the night it names. Nobody gives notice a week early in this city, except the Offices, to those they have not insured.".
   }
-  Action pm_buy_pie(actor: group, site: place) "Buy an eel-pie from Mother Gammidge, and stay to hear what her stall hears (1 coin)" {
-    Speaker pm_gammidge.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_gammidge, site) and quantity(actor, gold) >= 1 and not pm_pie(actor).
+  Action pm_buy_pie(actor: group, site: place) "Buy an eel-pie from Mother Gammidge, and stay to hear what her stall hears (1 coin)" with pm_gammidge {
+    Requires quantity(actor, gold) >= 1 and not pm_pie(actor).
     Time 15 minutes.
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(actor, rations) by 1. Assert pm_pie(actor). }
     Result "The pie is hot, brown and, in some respects, eel. Mother Gammidge watches you eat it with her arms folded and a face that says that a person who has finished a pie is a person who can be told things.".
@@ -176,18 +168,16 @@ Module quittance "Quittance" {
     Says "'Because I was paid five coin to say nothing,' says Prudence Ouseley, 'by Mr Larkworth, on behalf of someone who signs with a bird. I was shown a paper. It was a notice, for a block in this ward, for the second night. I know what a notice is. They come a week early, and the block burns.' She looks at the wall. 'The Mutual would have buried them. I thought: if I take the box, I'll be gone, and Keturah will say I stole, and nobody will ask me about the paper. I thought I could buy a passage for Seth and me.' She laughs, shortly. 'And I find that I can't be bought with five coin. It's only that I can't be believed for less.'".
     On discuss { Assert knows(actor, pm_bribed). }
   }
-  Action pm_ouseley_home(actor: group, site: place) "Tell Prudence Ouseley that the club has voted to forgive her, and ask her to come home" {
-    Speaker pm_ouseley.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_ouseley, site) and knows(actor, pm_vote) and not pm_found(actor) and not pm_purse(actor).
+  Action pm_ouseley_home(actor: group, site: place) "Tell Prudence Ouseley that the club has voted to forgive her, and ask her to come home" with pm_ouseley {
+    Requires knows(actor, pm_vote) and not pm_found(actor) and not pm_purse(actor).
     Time 20 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert pm_found(actor). Give pm_notice to actor. Retract at(pm_ouseley, pm_garret). Assert at(pm_ouseley, penny_hall). }
     Result "She does not believe you. You tell her again, and name the number, and tell her who voted the one, and why; and her face does what a face does that has not been forgiven in eleven years. 'Forty-one,' she says. 'And one.' She stands, and takes the grey paper from the back of the door, and puts it into your hand with the purse. 'I'll come,' says Prudence Ouseley. 'But I'll walk in front, and you'll not hold my arm.'".
     Otherwise "'A club can vote anything,' says Prudence Ouseley. 'It's a club.' She turns her face to the wall. 'Go away, please. You are being kind and it is making it worse.'".
   }
-  Action pm_ouseley_press(actor: group, site: place) "Stand over Prudence Ouseley until she hands over the purse and the paper" {
-    Speaker pm_ouseley.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_ouseley, site) and not pm_found(actor) and not pm_purse(actor) and capable(actor, intimidation).
+  Action pm_ouseley_press(actor: group, site: place) "Stand over Prudence Ouseley until she hands over the purse and the paper" with pm_ouseley {
+    Requires not pm_found(actor) and not pm_purse(actor) and capable(actor, intimidation).
     Time 10 minutes.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert pm_purse(actor). Assert pm_cowed(actor). Give pm_notice to actor. }
@@ -203,9 +193,8 @@ Module quittance "Quittance" {
     Result "She goes down the stair with the kettle. You have, by the length of a shuffle and a pour, the time it takes to say a prayer. The purse is in the bag, the paper is on the door, face in. You are on the oven-yard stair before the kettle is full.".
     Otherwise "A board speaks. 'Fine,' says Prudence Ouseley, from the stair, without turning round. 'Fine. Take it, then.' By the time you have the bag open, she has gone down the stair, and out through the yard, and into the lane, at a pace that suggests that she is leaving more than a garret. It is a very good bag. It is empty.".
   }
-  Action pm_lay_purse(actor: group, site: place) "Lay the recovered purse on the Mutual's table, and say a collector's man left it" {
-    Speaker pm_trendle.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_trendle, site) and at(actor, penny_hall) and pm_purse(actor) and not pm_fund_home(actor).
+  Action pm_lay_purse(actor: group, site: place) "Lay the recovered purse on the Mutual's table, and say a collector's man left it" with pm_trendle {
+    Requires at(actor, penny_hall) and pm_purse(actor) and not pm_fund_home(actor).
     Time 8 minutes.
     On success { Assert pm_fund_home(actor). Assert pm_proud(actor). Assert pm_resolved(actor). Increase regard(wardsfolk) by 1. }
     Result "Keturah Trendle weighs the purse in her hand, and lays it in the box, and counts it, which takes some time. 'Fourteen,' she says. 'Less nothing.' She locks the three locks, one after the other, with three keys from three chains, and looks at you. 'A collector's man,' she says. 'Well. I have never heard that a collector's man left anything anywhere. But I am not going to ask, because we are a club.' She does not meet Garrowby's eye. 'Will you take a pie?'".

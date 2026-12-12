@@ -61,10 +61,9 @@ Module quittance "Quittance" {
   // The Fire has been asked to hear 1,104 names read, an hour to a hundred, and a hearer with a ledger can do it. A cleric
   // has another thing: the form for a house where a fire has gone out, said over the hearth as it is said at a grave, which
   // does not need the names, because it is not for the names. It is for the room.
-  Action qv_cleric_office(actor: group, site: place, c: member) "Let {c} say the Office for a house where the fire has gone out, over the Fire's own hearth" {
+  Action qv_cleric_office(actor: group, site: place, c: member) "Let {c} say the Office for a house where the fire has gone out, over the Fire's own hearth" with ds_fire {
     Description "It is the one thing a cleric of the vitalist rite has that is meant for a hearth rather than a body. It takes the better part of an hour, and it is not a bargain.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and memberOf(c, actor) and hasCalling(c, calling_cleric) and not qv_office(actor).
     Time 50 minutes.
     On success { Assert qv_office(actor). Increase ds_accord(actor) by 3. Decrease ds_slight(actor) by 1 or to nothing. Assert fireFed(actor). }
@@ -72,10 +71,9 @@ Module quittance "Quittance" {
   }
   // ═══ A way that only a warrior can put to six men: the Tithe line ═══════════════════════════════════════
   // The Tithe men are the strongest of the burners. A warrior does not argue with them. A warrior counts them.
-  Action qv_warrior_line(actor: group, site: place, w: member) "Let {w} walk the line of the Tithe men and count them aloud, as a sergeant does" {
+  Action qv_warrior_line(actor: group, site: place, w: member) "Let {w} walk the line of the Tithe men and count them aloud, as a sergeant does" with tithe_burners {
     Description "Six cans, six men, a cart, and the knowledge that two of them have already looked at the door. A warrior knows a line that has stopped wanting to be one.".
-    Speaker tithe_burners.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tithe_burners, site) and tithePrepared(city) and not titheStopped(city) and not qv_lined(actor)
+    Requires tithePrepared(city) and not titheStopped(city) and not qv_lined(actor)
       and memberOf(w, actor) and hasCalling(w, calling_warrior).
     Time 10 minutes.
     Resolve check(actor, intimidation, dc_fair).

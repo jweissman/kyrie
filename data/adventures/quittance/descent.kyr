@@ -303,45 +303,39 @@ Module quittance "Quittance" {
     Says "'Instead,' says the Fire. It tastes the word. 'Instead is a thing that is offered. I will hear it.'".
     On discuss { Assert ds_termsAsked(actor). }
   }
-  Action ds_sit(actor: group, site: place) "Sit down in the ash with the Fire for an hour, and say nothing" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor).
+  Action ds_sit(actor: group, site: place) "Sit down in the ash with the Fire for an hour, and say nothing" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor).
     Time 60 minutes.
     On success { Increase ds_sat(actor) by 1. Decrease ds_slight(actor) by 1 or to nothing. }
     Result "You sit. The Fire does not speak. After a while the heat settles on you not as an attack, but as a hand on the back, and you understand that you are being counted, one by one, as present.".
   }
-  Action ds_say_return(actor: group, site: place) "Say the Return, over the ash: let it be home, as it was lent" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and not ds_returned(actor)
+  Action ds_say_return(actor: group, site: place) "Say the Return, over the ash: let it be home, as it was lent" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor) and not ds_returned(actor)
       and ((capable(actor, rites) and knows(actor, d_return) and knows(actor, d_return_3)) or returnSaid(actor)).
     Time 10 minutes.
     On success { Assert ds_returned(actor). Increase ds_accord(actor) by 3. Assert fireFed(actor). }
     Result "The words are older than the room. When they are said, the coal rises a hand's breadth out of the ash, and every glass thing in the hall rings once, and is still. 'Home,' says the Fire, very quietly, and that is the first thing it has said that was not a demand.".
   }
-  Action ds_lay_gran(actor: group, site: place) "Lay the Lent coal in the ash, and say whose it was: Pip's grandmother's" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and quantity(actor, coal) >= 1 and coalNamedGran(actor).
+  Action ds_lay_gran(actor: group, site: place) "Lay the Lent coal in the ash, and say whose it was: Pip's grandmother's" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor) and quantity(actor, coal) >= 1 and coalNamedGran(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, coal) by 1. Increase ds_accord(actor) by 3. Assert fireFed(actor). Assert ds_coal_fed(actor). }
     Result "The Fire takes the coal into itself the way the sea takes a river. 'Hester,' it says. 'I knew her mother. She never let it out, not once, in the worst winter.' It adds the coal to a column somewhere. 'Tell the child it was received.'".
   }
-  Action ds_lay_pip(actor: group, site: place) "Lay the Lent coal in the ash, and say whose child keeps it: Pip's" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and quantity(actor, coal) >= 1 and coalNamedPip(actor) and not coalNamedGran(actor).
+  Action ds_lay_pip(actor: group, site: place) "Lay the Lent coal in the ash, and say whose child keeps it: Pip's" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor) and quantity(actor, coal) >= 1 and coalNamedPip(actor) and not coalNamedGran(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, coal) by 1. Increase ds_accord(actor) by 2. Assert fireFed(actor). Assert ds_coal_fed(actor). }
     Result "'A child's name,' says the Fire. 'I have not had one of those in a hundred years.' The coal goes into the ash and does not go out. It is a loan returned with a name on it, and it counts.".
   }
-  Action ds_lay_plain(actor: group, site: place) "Lay the Lent coal in the ash, with nothing said over it" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and quantity(actor, coal) >= 1 and not coalNamedPip(actor) and not coalNamedGran(actor).
+  Action ds_lay_plain(actor: group, site: place) "Lay the Lent coal in the ash, with nothing said over it" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor) and quantity(actor, coal) >= 1 and not coalNamedPip(actor) and not coalNamedGran(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, coal) by 1. Increase ds_accord(actor) by 1. Assert fireFed(actor). Assert ds_coal_fed(actor). }
     Result "'Whose?' says the Fire. You do not know. 'A coal with no name is a coal,' it says, after a time. 'A coal with a name is a guest.' It takes it, all the same.".
   }
-  Action ds_read_names(actor: group, site: place) "Read the Fire the names of the burned from the Ledger, an hour of them" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+  Action ds_read_names(actor: group, site: place) "Read the Fire the names of the burned from the Ledger, an hour of them" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and holding(actor, tench_ledger) and ds_read(actor) < 11.
     Time 60 minutes.
     On success { Increase ds_read(actor) by 1. }
@@ -349,16 +343,14 @@ Module quittance "Quittance" {
   }
   Observe ds_slight_one near ds_fire when ds_slight(party) == 1 and not fireWrathful(party) "'Careful,' says the Fire.".
   Observe ds_slight_two near ds_fire when ds_slight(party) == 2 and not fireWrathful(party) "'I am counting,' says the Fire. The hall is hot enough to hurt.".
-  Action ds_apology_prewitt(actor: group, site: place) "Let Sedley Prewitt say what he has done in the Fire's name" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and following(prewitt, actor) and not ds_apologised(prewitt).
+  Action ds_apology_prewitt(actor: group, site: place) "Let Sedley Prewitt say what he has done in the Fire's name" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor) and following(prewitt, actor) and not ds_apologised(prewitt).
     Time 10 minutes.
     On success { Assert ds_apologised(prewitt). Increase ds_accord(actor) by 3. Assert fireFed(actor). }
     Result "Prewitt stands in the ash with his hat in his hands. 'Six years of blocks,' he says. 'I put them in a table. I called it mercy. They were your hosts.' He does not ask to be forgiven. 'It is an apology,' he says, 'from the one who owes it.' The Fire looks at him while the coal ticks over twice. 'Yes,' it says. 'That is the right man.'".
   }
-  Action ds_apology_tobias(actor: group, site: place) "Let Tobias Pargeter say what the brigade has done to the Fire" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+  Action ds_apology_tobias(actor: group, site: place) "Let Tobias Pargeter say what the brigade has done to the Fire" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and (following(tobias, actor) or travelsWith(tobias, actor)) and not ds_apologised(tobias).
     Time 5 minutes.
     On success { Assert ds_apologised(tobias). Increase ds_accord(actor) by 1. Assert fireFed(actor). }
@@ -372,80 +364,71 @@ Module quittance "Quittance" {
     On success { Assert ds_apologised(who). Increase ds_accord(actor) by 2. Assert fireFed(actor). }
     Result "{who} says what they owe, and it is not a long speech. The Fire counts it as it was meant.".
   }
-  Action ds_apology_company(actor: group, site: place) "Say, for the company, that you have worn the Offices' licence and taken their pay" {
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+  Action ds_apology_company(actor: group, site: place) "Say, for the company, that you have worn the Offices' licence and taken their pay" with ds_fire {
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and holding(actor, adjuster_licence) and not ds_apologised(actor).
     Time 5 minutes.
     On success { Assert ds_apologised(actor). Increase ds_accord(actor) by 1. }
     Result "'You owe me a little,' says the Fire. 'You wear their card. You did not make the Ordinance.' It considers. 'It is something. It is the cheapest apology I have been offered, and it is true.'".
   }
-  Action ds_bribe(actor: group, site: place) "Offer the Fire coin to let the matter drop" {
+  Action ds_bribe(actor: group, site: place) "Offer the Fire coin to let the matter drop" with ds_fire {
     Grave "The Fire is not a clerk. Offered a price for its patience, it will take the offer as the price of its patience.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor) and quantity(actor, gold) >= 1.
+    Requires fireHeard(actor) and not fireWrathful(actor) and quantity(actor, gold) >= 1.
     Time 2 minutes.
     On success { Increase ds_slight(actor) by 1. }
     Result "The coin goes into the ash, and does not melt. It lies there, bright and a little ridiculous. 'You have mistaken me,' says the Fire, 'for a trade.'".
   }
-  Action ds_threaten(actor: group, site: place) "Tell the Fire what the company will do to it if it does not stand down" {
+  Action ds_threaten(actor: group, site: place) "Tell the Fire what the company will do to it if it does not stand down" with ds_fire {
     Grave "A threat to the Fire is not forgotten as a clerk forgets one.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor).
+    Requires fireHeard(actor) and not fireWrathful(actor).
     Time 2 minutes.
     On success { Increase ds_slight(actor) by 1. }
     Result "The Fire hears you out. It has, you realise, heard this before, from better armed. 'You have a great deal to say,' it says, 'about an account that is not yours.'".
   }
   // Terms.
-  Action ds_term_night(actor: group, site: place) "Promise the Fire a Night: once every year, the city to come to it, and bring its coals" {
+  Action ds_term_night(actor: group, site: place) "Promise the Fire a Night: once every year, the city to come to it, and bring its coals" with ds_fire {
     Grave "A promise made to the Fire is a debt to it. It will be collected from whoever lives in the city.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and not fireTermNight(actor) and witnessCount(city) < 2.
     Time 10 minutes.
     On success { Assert fireTermNight(actor). Assert fireTerms(actor). }
     Result "'Every year,' says the Fire. 'The city to come to me, and bring its coals, and sit.' It looks at you. 'On your word. It is what I was given the last time, and I am a patient creditor.'".
   }
-  Action ds_term_night_witnessed(actor: group, site: place) "Promise the Fire a Night, and give it the names of those who have said they will keep it" {
+  Action ds_term_night_witnessed(actor: group, site: place) "Promise the Fire a Night, and give it the names of those who have said they will keep it" with ds_fire {
     Grave "A promise made to the Fire is a debt to it. It will be collected from whoever lives in the city.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and not fireTermNight(actor) and witnessCount(city) >= 2.
     Time 10 minutes.
     On success { Assert fireTermNight(actor). Assert fireTerms(actor). Assert ds_night_witnessed(actor). }
     Result "'Names,' says the Fire. It takes them in, one by one, and you can see it turn them over. 'These I will remember. It is a great deal better than a word.'".
   }
-  Action ds_term_average(actor: group, site: place) "Tell the Fire the Cinder Ward will be emptied, and burned by daylight, and the Offices will pay" {
+  Action ds_term_average(actor: group, site: place) "Tell the Fire the Cinder Ward will be emptied, and burned by daylight, and the Offices will pay" with ds_fire {
     Grave "What the Fire is promised here, it will take whether or not the Offices have agreed.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 7 and knows(actor, d_decline_roll) and not fireTermAverage(actor).
     Time 10 minutes.
     On success { Assert fireTermAverage(actor). Assert fireTerms(actor). }
     Result "'A general average,' says the Fire, who has been reading the Offices' books since before there were Offices. 'The loss shared among all who are saved by it. It is the one thing they invented that I admire.' It considers. 'Empty. In the light. And paid for, by those who were saved. Yes.'".
   }
-  Action ds_term_keeper_prewitt(actor: group, site: place) "Let Sedley Prewitt stay, as Hearthkeeper" {
+  Action ds_term_keeper_prewitt(actor: group, site: place) "Let Sedley Prewitt stay, as Hearthkeeper" with ds_fire {
     Grave "Whoever stays at the Hearth Below does not come up again.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and following(prewitt, actor) and ds_apologised(prewitt) and not fireTermKeeper(actor).
     Time 10 minutes.
     On success { Assert fireTermKeeper(actor). Assert fireTerms(actor). Assert ds_stays(prewitt). Retract following(prewitt, actor). Assert at(prewitt, hearth_below). }
     Result "'I would like to stay,' says Prewitt, as a man who has found, at the bottom of a long column, the one entry that balances. He does not look back at you. The Fire does not thank him. It makes room.".
   }
-  Action ds_term_keeper_tobias(actor: group, site: place) "Let Tobias Pargeter stay, as Hearthkeeper" {
+  Action ds_term_keeper_tobias(actor: group, site: place) "Let Tobias Pargeter stay, as Hearthkeeper" with ds_fire {
     Grave "Whoever stays at the Hearth Below does not come up again.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and tobiasWilling(actor) and (following(tobias, actor) or travelsWith(tobias, actor)) and not fireTermKeeper(actor).
     Time 10 minutes.
     On success { Assert fireTermKeeper(actor). Assert fireTerms(actor). Assert ds_stays(tobias). Retract following(tobias, actor). Retract travelsWith(tobias, actor). Assert at(tobias, hearth_below). }
     Result "'Somebody has to hold the poker,' says Tobias, and tries to grin. The Fire looks at him, and its heat drops away from him in a ring. 'Brave,' it says. 'Foolish. I will keep him warm.'".
   }
-  Action ds_term_keeper_auberon(actor: group, site: place) "Let old Auberon Hearn stay, as Hearthkeeper, as he has always meant to" {
+  Action ds_term_keeper_auberon(actor: group, site: place) "Let old Auberon Hearn stay, as Hearthkeeper, as he has always meant to" with ds_fire {
     Grave "Whoever stays at the Hearth Below does not come up again.".
-    Speaker ds_fire.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_fire, site) and fireHeard(actor) and not fireWrathful(actor)
+    Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and following(auberon, actor) and not fireTermKeeper(actor).
     Time 10 minutes.
     On success { Assert fireTermKeeper(actor). Assert fireTerms(actor). Assert ds_stays(auberon). Retract following(auberon, actor). Assert at(auberon, hearth_below). }

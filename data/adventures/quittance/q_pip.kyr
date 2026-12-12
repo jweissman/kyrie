@@ -32,18 +32,16 @@ Module quittance "Quittance" {
   Topic pip_part with pt_pip "Ask Pip whether the coal might be happier somewhere warmer" when knows(actor, d_lent_coal) and not pt_consent(actor) and not pt_carried(actor) and not state(pt_tin, away) once {
     Says "'It's happy here,' says Pip, in the voice of a person who has been told it is not. 'If it goes, it's not mine, and then it's nobody's, and Gran says a lent thing that's nobody's is the same as a stolen thing.' She holds the lid. 'Anyway, nobody here has one that's the same. It'd go off with strangers.'".
   }
-  Action pt_talk_round(actor: group, site: place) "Sit down on the boards and talk Pip round to letting the coal go somewhere warmer" {
-    Speaker pt_pip.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pt_pip, site) and at(actor, pip_stair) and knows(actor, d_lent_coal) and pt_options_known(actor) and not pt_consent(actor) and not pt_carried(actor) and not pt_wronged(actor) and (state(pt_tin, lit) or state(pt_tin, low)).
+  Action pt_talk_round(actor: group, site: place) "Sit down on the boards and talk Pip round to letting the coal go somewhere warmer" with pt_pip {
+    Requires at(actor, pip_stair) and knows(actor, d_lent_coal) and pt_options_known(actor) and not pt_consent(actor) and not pt_carried(actor) and not pt_wronged(actor) and (state(pt_tin, lit) or state(pt_tin, low)).
     Time 12 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert pt_consent(actor). }
     Result "You do not argue. You tell Pip what you saw in the tin, and what Gran said it would take, and you do not say that it will be all right, because it will not be, for her. Pip listens with her chin on her knees. 'I'd have to give it,' she says, at last. 'Not lose it.' She lifts the lid and looks, and shuts it. 'You can carry it. You hold it all the way, and you don't let it bump.'".
     Otherwise "Pip hears you out with the face of a magistrate. 'That's the worst I've heard this week,' she says, not unkindly, and sets the lid down, and sits on it.".
   }
-  Action pt_promise_round(actor: group, site: place) "Promise Pip she shall be brought to see the coal wherever it is kept, if she will let it go" {
-    Speaker pt_pip.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pt_pip, site) and at(actor, pip_stair) and knows(actor, d_lent_coal) and pt_options_known(actor) and not pt_consent(actor) and not pt_carried(actor) and not pt_wronged(actor) and (state(pt_tin, lit) or state(pt_tin, low)).
+  Action pt_promise_round(actor: group, site: place) "Promise Pip she shall be brought to see the coal wherever it is kept, if she will let it go" with pt_pip {
+    Requires at(actor, pip_stair) and knows(actor, d_lent_coal) and pt_options_known(actor) and not pt_consent(actor) and not pt_carried(actor) and not pt_wronged(actor) and (state(pt_tin, lit) or state(pt_tin, low)).
     Time 6 minutes.
     Grave "A promise to a child is a promise.".
     On success { Assert pt_consent(actor). Assert pt_promised(actor). }
@@ -123,16 +121,14 @@ Module quittance "Quittance" {
     Otherwise "A board speaks. 'I know what you are going to do,' says Hester Tamsett, from her chair, without opening her eyes. Pip, on the doorpost, has not taken her hand off the lid. Neither of them says anything more. They do not have to.".
   }
   // The places that will keep it: a coal laid on a grate that loves it. Each is a different thing to have done.
-  Action pt_lay_penny(actor: group, site: place) "Lay Pip's coal on the Penny Mutual's grate" {
-    Speaker pm_trendle.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pm_trendle, site) and at(actor, penny_hall) and pt_carried(actor) and (pm_proud(actor) or pm_loan(actor) or regard(wardsfolk) >= 2).
+  Action pt_lay_penny(actor: group, site: place) "Lay Pip's coal on the Penny Mutual's grate" with pm_trendle {
+    Requires at(actor, penny_hall) and pt_carried(actor) and (pm_proud(actor) or pm_loan(actor) or regard(wardsfolk) >= 2).
     Time 5 minutes.
     On success { Retract pt_carried(actor). Assert pt_saved(actor). Assert pt_kept_penny(actor). Assert coalSource(penny_hall). Increase regard(wardsfolk) by 1. }
     Result "Keturah Trendle takes the tin in her two red hands and stands for a moment with it as a woman stands with a baby that is not hers. 'In Salt Lane,' she says. 'On our own grate. Let it be said that the Mutual kept it.' She rakes the ash, lays the coal, and the hearth takes it all at once, and the room leans toward it. 'The child may come,' she says, 'whenever she likes. She'll find the door open. We do not lock the fire.'".
   }
-  Action pt_lay_hearn(actor: group, site: place) "Set Pip's tin in Auberon Hearn's hands, at the hearth-room" {
-    Speaker auberon.
-    Requires able(actor) and company(actor) and at(actor, site) and at(auberon, site) and at(actor, hearn_hearth) and pt_carried(actor).
+  Action pt_lay_hearn(actor: group, site: place) "Set Pip's tin in Auberon Hearn's hands, at the hearth-room" with auberon {
+    Requires at(actor, hearn_hearth) and pt_carried(actor).
     Time 5 minutes.
     On success { Retract pt_carried(actor). Assert pt_saved(actor). Assert pt_kept_hearn(actor). Assert coalSource(hearn_hearth). }
     Result "The old man takes the lid off the tin and looks in, and for the length of three breaths his face is entirely his own. 'Oh,' says Auberon Hearn, 'from the Wards. It has that smell. They never stopped, you know, the poor.' He lays it, with his shaking fingers, in the bed of the little hearth beside the coal that is already there, and the two of them lean together like old friends in a doorway. 'Tell the child,' he says, 'that it is not alone.' Then he looks round, vaguely, and says, 'Honora?'".
@@ -164,16 +160,14 @@ Module quittance "Quittance" {
     Says "Pip thinks about it with her whole face. 'If I give it,' she says, 'I haven't got one. Gran says a house with no coal is a house with a door that anyone can open. And it doesn't come back; it goes home, with the rest.' She looks at her grandmother, who looks at the ceiling. 'But it asked for a name, and you gave it one. So it's yours a bit, as well.' She pulls the lid off. 'You can have it. But I'll have a cold hearth till it's back, and you're to say thank you properly.'".
     On discuss { Assert pt_gift_asked(actor). }
   }
-  Action pt_accept_gift(actor: group, site: place) "Accept Pip's coal for the Night, and thank her properly" {
-    Speaker pt_pip.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pt_pip, site) and at(actor, pip_stair) and pt_gift_asked(actor) and not pt_gifted(actor) and not pt_witnessing(actor) and quantity(actor, coal) < 2 and day(clock) >= 7.
+  Action pt_accept_gift(actor: group, site: place) "Accept Pip's coal for the Night, and thank her properly" with pt_pip {
+    Requires at(actor, pip_stair) and pt_gift_asked(actor) and not pt_gifted(actor) and not pt_witnessing(actor) and quantity(actor, coal) < 2 and day(clock) >= 7.
     Time 10 minutes.
     On success { Increase quantity(actor, coal) by 1. Set coalExpires(actor) to watch(clock) + 144. Assert pt_gifted(actor). Assert state(pt_tin, out). Increase regard(wardsfolk) by 1. }
     Result "You thank her, as you were told to, standing, with your hat in your hand, and you take the coal out of the tin into one of your own. She watches it go. The tin, with only ash in it, goes cold in her lap, and she holds it anyway. 'Say it's from me,' says Pip, 'when they ask.'".
   }
-  Action pt_refuse_gift(actor: group, site: place) "Tell Pip to keep her coal; you will find another" {
-    Speaker pt_pip.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pt_pip, site) and at(actor, pip_stair) and pt_gift_asked(actor) and not pt_gifted(actor) and not pt_gift_refused(actor).
+  Action pt_refuse_gift(actor: group, site: place) "Tell Pip to keep her coal; you will find another" with pt_pip {
+    Requires at(actor, pip_stair) and pt_gift_asked(actor) and not pt_gifted(actor) and not pt_gift_refused(actor).
     Time 3 minutes.
     On success { Assert pt_gift_refused(actor). Increase regard(wardsfolk) by 1. }
     Result "'Keep it,' you say. 'A house shouldn't be without.' Pip looks at you for some time, and puts the lid back with a small, formal click. 'That's the first time anyone's said so,' she says. 'Everyone says take it.'".
@@ -181,9 +175,8 @@ Module quittance "Quittance" {
   Topic pip_witness_q with pt_pip "Ask Pip whether she would tell the Five who chalked the pump" when pt_trusted(party) and knows(actor, pt_pump_seen) and not pt_witnessing(actor) and not pt_gifted(actor) once {
     Says "Pip looks at her grandmother. Her grandmother, who has not opened her eyes, says, 'It is not mine to say.' 'In the big hall?' says Pip. 'With the five chairs?' She has gone a bad colour. 'I'd have to sit in one. And say it, out loud, with people. And not be at the stair.' She picks at the lid. 'Who'd mind the coal?'".
   }
-  Action pt_ask_witness(actor: group, site: place) "Ask Pip to say before the Five what she saw Mr Larkworth chalk" {
-    Speaker pt_pip.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pt_pip, site) and at(actor, pip_stair) and pt_trusted(actor) and knows(actor, pt_pump_seen) and not pt_witnessing(actor) and not pt_gifted(actor).
+  Action pt_ask_witness(actor: group, site: place) "Ask Pip to say before the Five what she saw Mr Larkworth chalk" with pt_pip {
+    Requires at(actor, pip_stair) and pt_trusted(actor) and knows(actor, pt_pump_seen) and not pt_witnessing(actor) and not pt_gifted(actor).
     Time 10 minutes.
     Grave "A child at the Five is a hard thing, and she will not be at her coal on the Night.".
     On success { Assert pt_witnessing(actor). Assert witness(pt_pip). }

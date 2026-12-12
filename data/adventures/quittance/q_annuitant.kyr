@@ -39,9 +39,8 @@ Module quittance "Quittance" {
   Topic an_cray_knows with cray "Ask Cray whether he believes in Mrs Oakes" when knows(actor, an_claim) and not an_shamed(party) once {
     Says "'I believe,' says Cray, 'that someone is drinking her tea. I find that the proof of life is a second cup.' He looks at the form in his hand as if it had said it. 'No. You will not move me with evidence. I know what is in that cottage. I have known since my first quarter. The Sovereign does not pay me to know.'".
   }
-  Action an_cray_ask(actor: group, site: place) "Ask Cray, quietly, with the form put down between you, where his mother is buried" {
-    Speaker cray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cray, site) and knows(actor, an_cray_mother) and arc(cray) == 0 and not an_asked_badly(actor) and not an_shamed(actor) and an_status(party) < 6.
+  Action an_cray_ask(actor: group, site: place) "Ask Cray, quietly, with the form put down between you, where his mother is buried" with cray {
+    Requires knows(actor, an_cray_mother) and arc(cray) == 0 and not an_asked_badly(actor) and not an_shamed(actor) and an_status(party) < 6.
     Time 5 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Set arc(cray) to 1. }
@@ -58,9 +57,8 @@ Module quittance "Quittance" {
     Result "There is no more than a day's bread between you, and you cut it into seven, which is not as easy as it sounds. Nobody thanks you. Seven people accept it at once and with great dignity, as though it had been owing, and Mr Tarbuck says 'WHAT?' and is told, and says 'GOOD', and eats his with his eyes shut.".
   }
   // A better bonus: Cray is paid by the denial, and will take a larger one for a smaller trouble.
-  Action an_bonus(actor: group, site: place) "Offer Cray ten coin, as a bonus in place of the denial, to leave the Oakes file shut for a quarter" {
-    Speaker cray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cray, site) and quantity(actor, gold) >= 10 and arc(cray) == 0 and an_status(party) < 4 and not an_shamed(actor).
+  Action an_bonus(actor: group, site: place) "Offer Cray ten coin, as a bonus in place of the denial, to leave the Oakes file shut for a quarter" with cray {
+    Requires quantity(actor, gold) >= 10 and arc(cray) == 0 and an_status(party) < 4 and not an_shamed(actor).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 10. Assert an_bought(actor). Set arc(cray) to 1. Set an_status(party) to 3. Assert an_slighted_sovereign(actor). Decrease regard(sovereign) by 1 or to nothing. }
     Result "Cray counts it with his thumb, the way a man counts who was taught by a nun. 'It is not a bribe,' he says. 'It is a bonus in a different currency. I am bound to take whichever is larger.' The ten coin goes into the black coat. 'A quarter,' he says. 'I shall be thinking of what to say to the Board at Michaelmas. You will think of something better. I find that restful.'".
@@ -93,9 +91,8 @@ Module quittance "Quittance" {
     On success { Give an_policy to actor. Assert an_policy_had(actor). }
     Result "The deeds are kept in a press with a lock the size of a snuff-box. You come at it as the company is able: by the licence that entitles you to see a policy you are certifying, or by a word from Cray, or by the thin wire. The Oakes policy is the fourth sheet, and is the only one in the press that has been unfolded in the last year.".
   }
-  Action an_policy_ask(actor: group, site: place) "Ask Mrs Oakes, as one who has promised to keep her secret, for the family's copy of the policy" {
-    Speaker an_oakes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(an_oakes, site) and an_trust(actor) and not an_policy_had(actor).
+  Action an_policy_ask(actor: group, site: place) "Ask Mrs Oakes, as one who has promised to keep her secret, for the family's copy of the policy" with an_oakes {
+    Requires an_trust(actor) and not an_policy_had(actor).
     Time 5 minutes.
     On success { Give an_policy to actor. Assert an_policy_had(actor). }
     Result "'It is in the Bible-box,' says Mrs Oakes, in a voice that has not been through an ear-trumpet in its life. 'The Sovereign has one in the press, but this is the one that was read aloud to each of us. You may keep it a day. It is not to go in the fire. Mother put it in the fire once, by mistake, and it came out of the kettle.'".
@@ -109,9 +106,8 @@ Module quittance "Quittance" {
     Result "You read it through, and it will not be a fraud however you look at it. It says what it means. It says it twice, once for the Sovereign and once for the woman, and the second time it says a little more than the first. 'So long as Jessamy Oakes shall be living in her name' means exactly what the family has taken it to mean, and could not have been written by anyone who did not intend it to. It is the most generous sentence you have read in this city, and it is in a clerk's hand.".
     Otherwise "You read it three times. It is a perfectly good annuity, in a perfectly good hand, and you can see that there is something in the sixth line and you cannot see what.".
   }
-  Action an_wording_show(actor: group, site: place) "Lay the Oakes policy before Cray, and put your finger on 'in her name'" {
-    Speaker cray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cray, site) and knows(actor, an_wording) and holding(actor, an_policy_k) and an_status(party) != 2 and an_status(party) != 5 and an_status(party) != 6 and not an_shamed(actor).
+  Action an_wording_show(actor: group, site: place) "Lay the Oakes policy before Cray, and put your finger on 'in her name'" with cray {
+    Requires knows(actor, an_wording) and holding(actor, an_policy_k) and an_status(party) != 2 and an_status(party) != 5 and an_status(party) != 6 and not an_shamed(actor).
     Time 15 minutes.
     On success { Assert an_win(actor). Increase regard(sovereign) by 1. }
     Result "Cray reads it standing. He reads it again, with his lips moving, which nobody has seen. 'In her name,' he says. 'It is a very handsome clause. I could not have drafted it better, and I am paid to dislike drafting.' He puts the form he was holding into the stove. 'On my reading the instrument is satisfied. On the Board's reading it will be satisfied by Friday, once I have explained what satisfied means.' He gives the policy back by its corners. 'I should like to know,' he says, 'who wrote it. It has the air of someone who was not afraid of being taken advantage of.'".
@@ -121,9 +117,8 @@ Module quittance "Quittance" {
     On discuss { Assert knows(actor, an_wording). Assert knows(actor, d_wording_style). }
   }
   // The proof, given to the man who does not need it.
-  Action an_expose(actor: group, site: place) "Give Cray the proof he has been waiting for: the present Mrs Oakes is nineteen" {
-    Speaker cray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cray, site) and knows(actor, an_truth) and an_status(party) < 6 and an_status(party) != 2 and an_status(party) != 5.
+  Action an_expose(actor: group, site: place) "Give Cray the proof he has been waiting for: the present Mrs Oakes is nineteen" with cray {
+    Requires knows(actor, an_truth) and an_status(party) < 6 and an_status(party) != 2 and an_status(party) != 5.
     Time 10 minutes.
     Grave "Told to Cray, it is told to the Sovereign; there is no taking it back, and the seven live on that annuity.".
     On success { Set an_status(party) to 6. Assert an_exposed(actor). Increase regard(sovereign) by 1. Retract an_trust(actor). Assert an_wragg_cross(actor). }

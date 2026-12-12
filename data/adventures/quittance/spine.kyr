@@ -23,16 +23,14 @@ Module quittance "Quittance" {
   Topic skelter_rent with skelter "Ask Mr Skelter what the rent is on the Court" when at(skelter, skelter_room) once {
     Says "'Seven and four,' says Mr Skelter. 'The house. Weekly.' A coin is counted, and counted again. 'Lowest in the city. Dearest to collect. Seven houses at seven and four, that is, that is,' and the pen finishes it for him.".
   }
-  Action bribe_skelter(actor: group, site: place) "Offer Mr Skelter thirty coin for the page that lists the next block" {
-    Speaker skelter.
-    Requires able(actor) and company(actor) and at(actor, site) and at(skelter, site) and quantity(actor, gold) >= 30 and not skelterBribed(actor) and not holding(actor, skelter_book).
+  Action bribe_skelter(actor: group, site: place) "Offer Mr Skelter thirty coin for the page that lists the next block" with skelter {
+    Requires quantity(actor, gold) >= 30 and not skelterBribed(actor) and not holding(actor, skelter_book).
     Time 15 minutes.
     On success { Decrease quantity(actor, gold) by 30. Assert skelterBribed(actor). Assert knows(actor, d_gasket_next). Assert knows(actor, d_list_exists). Assert skelterTold(actor). }
     Result "Mr Skelter looks at the coins, and at the grating, and at the door. 'Gasket Yard,' he says, 'the second night. It's in the margin, if you must know. I did not tell you. If you ask me again I'll say I've never seen you.' The coins are gone from the counter before you've seen him move.".
   }
-  Action frighten_skelter(actor: group, site: place) "Tell Mr Skelter what a Hearing does to a man who keeps two columns" {
-    Speaker skelter.
-    Requires able(actor) and company(actor) and at(actor, site) and at(skelter, site) and not skelterFrightened(actor) and not holding(actor, skelter_book).
+  Action frighten_skelter(actor: group, site: place) "Tell Mr Skelter what a Hearing does to a man who keeps two columns" with skelter {
+    Requires not skelterFrightened(actor) and not holding(actor, skelter_book).
     Time 15 minutes.
     Resolve check(actor, intimidation, dc_hard).
     On success { Assert skelterFrightened(actor). Give skelter_item to actor. Assert knows(actor, d_skelter_book). }
@@ -40,9 +38,8 @@ Module quittance "Quittance" {
     Result "Mr Skelter's pen stops. He says nothing for the length of a church clock's quarter. Then he reaches under the counter, and pushes the book through the hatch with the flat of his hand, as if it were something hot. 'It's not mine,' he says. 'It never was.'".
     Otherwise "Mr Skelter smiles, which is worse. 'Out,' he says. 'I have a man in the next room who does sums for the Chief Underwriter. I am sure he would be interested in yours.'".
   }
-  Action con_skelter(actor: group, site: place) "Show Mr Skelter the Phoenix's writ and ask for the book, for the audit" {
-    Speaker skelter.
-    Requires able(actor) and company(actor) and at(actor, site) and at(skelter, site) and holding(actor, phoenix_writ) and not skelterConned(actor) and not holding(actor, skelter_book).
+  Action con_skelter(actor: group, site: place) "Show Mr Skelter the Phoenix's writ and ask for the book, for the audit" with skelter {
+    Requires holding(actor, phoenix_writ) and not skelterConned(actor) and not holding(actor, skelter_book).
     Time 15 minutes.
     Resolve check(actor, deception, dc_fair).
     On success { Assert skelterConned(actor). Give skelter_item to actor. Assert knows(actor, d_skelter_book). }

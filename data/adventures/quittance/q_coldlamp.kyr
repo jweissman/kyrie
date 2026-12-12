@@ -94,9 +94,8 @@ Module quittance "Quittance" {
     Says "'A flame in a shed,' says Wynne. 'On what?' You tell her: on nothing; on a bench. She takes off her apron.".
     On discuss { Assert cl_walkingWynne(wynne). Assert following(wynne, actor). }
   }
-  Action cl_show_shed(actor: group, site: place) "Show Wynne the flame that stays in the glaziers' shed" {
-    Speaker wynne.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wynne, site) and at(ll_shed, site) and cl_walkingWynne(wynne) and cl_stage(wynne) == 1.
+  Action cl_show_shed(actor: group, site: place) "Show Wynne the flame that stays in the glaziers' shed" with wynne {
+    Requires at(ll_shed, site) and cl_walkingWynne(wynne) and cl_stage(wynne) == 1.
     Time 20 minutes.
     On success { Set cl_stage(wynne) to 2. Retract following(wynne, actor). Retract cl_walkingWynne(wynne). Assert at(wynne, wynne_lab). Assert knows(actor, cl_shed_shown). }
     Result "Wynne stands in the shed door with her apron half off one shoulder. The flame on the bench between the stacks of glass leans a very little toward her, as it leans toward anything that is not going to put a lid on it. 'It is not in anything,' she says. 'Nothing is holding it. It has a door, the whole of the passage is a door, and it stays.' Master Hune says it likes the cullet. 'It likes being fed,' says Wynne. 'It likes being asked.' She is gone before you notice, back up the Row at a trot, with the apron over her arm. When you reach the laboratory she is drawing a lamp with a hinged door in the side of it.".
@@ -110,9 +109,8 @@ Module quittance "Quittance" {
     On discuss { Assert cl_coalPending(wynne). }
   }
   Relation cl_coalPending(group).
-  Action cl_coal(actor: group, site: place) "Ask Wynne for the spark that stayed, lit" {
-    Speaker wynne.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wynne, site) and cl_coalPending(wynne) and not cl_coalGiven(wynne) and day(clock) >= 7 and quantity(actor, coal) < 2.
+  Action cl_coal(actor: group, site: place) "Ask Wynne for the spark that stayed, lit" with wynne {
+    Requires cl_coalPending(wynne) and not cl_coalGiven(wynne) and day(clock) >= 7 and quantity(actor, coal) < 2.
     Time 10 minutes.
     On success { Increase quantity(actor, coal) by 1. Set coalExpires(actor) to watch(clock) + 144. Assert cl_coalGiven(wynne). }
     Result "Wynne lifts the back jar down and unstoppers it. The spark comes out on to her palm, sits for a moment, and then climbs on to the ember she has banked in a tin, which takes it without remark. 'It is a coal,' she says. 'It is lit. It was lit when it came. Don't thank me, it did it on its own.' The tin is warm through your coat, and ticks.".
@@ -180,9 +178,8 @@ Module quittance "Quittance" {
   Topic cl_g_wynne with gaunt "Ask Lord Gaunt-Halloran what the Company thinks of the Lamp-house's demonstration" when not cl_demoDone(wynne) once {
     Says "'A toy,' says Lord Gaunt-Halloran. 'A very pretty toy. It makes no heat and no smoke and no revenue, which is, I need hardly say, three defects. We shall of course sit through it. We shall be very courteous.' He looks at the chandelier. 'The Inspectorate has been told to take an interest in the vapours.'".
   }
-  Action cl_flatter1(actor: group, site: place) "Admire the gasometer to Lord Gaunt-Halloran, at some length, from the window" {
-    Speaker gaunt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gaunt, site) and arc(gaunt) == 0 and not cl_flatterTried1(gaunt).
+  Action cl_flatter1(actor: group, site: place) "Admire the gasometer to Lord Gaunt-Halloran, at some length, from the window" with gaunt {
+    Requires arc(gaunt) == 0 and not cl_flatterTried1(gaunt).
     Time 15 minutes.
     Resolve check(actor, performance, dc_fair).
     On success { Set arc(gaunt) to 1. Assert cl_flatterTried1(gaunt). }
@@ -190,9 +187,8 @@ Module quittance "Quittance" {
     Result "You describe the gasometer as the lung of a city, and then as its conscience, and then, for variety, as its mother. Lord Gaunt-Halloran, who has been looking at it for thirty years, turns from the window with wet eyes. 'You see it,' he says. 'You are the first who has said it without a figure.'".
     Otherwise "'Quite,' says Lord Gaunt-Halloran, who has been admired by experts.".
   }
-  Action cl_flatter2(actor: group, site: place) "Notice aloud that the chandelier hisses in tune" {
-    Speaker gaunt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gaunt, site) and arc(gaunt) == 0 and not cl_flatterTried2(gaunt).
+  Action cl_flatter2(actor: group, site: place) "Notice aloud that the chandelier hisses in tune" with gaunt {
+    Requires arc(gaunt) == 0 and not cl_flatterTried2(gaunt).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Set arc(gaunt) to 1. Assert cl_flatterTried2(gaunt). }
@@ -200,9 +196,8 @@ Module quittance "Quittance" {
     Result "It does: a thin steady A, a little flat. Lord Gaunt-Halloran has had it tuned, he confesses, at some expense, by a man who tunes organs, and in nine years nobody has noticed. He puts a hand on your arm.".
     Otherwise "You say it hisses nicely. He says it ought to, for what it costs.".
   }
-  Action cl_profit(actor: group, site: place) "Put it to Lord Gaunt-Halloran that the Company could hold the licence for the cold-lamps, and meter them" {
-    Speaker gaunt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gaunt, site) and arc(gaunt) == 1 and not cl_profitTried(gaunt).
+  Action cl_profit(actor: group, site: place) "Put it to Lord Gaunt-Halloran that the Company could hold the licence for the cold-lamps, and meter them" with gaunt {
+    Requires arc(gaunt) == 1 and not cl_profitTried(gaunt).
     Time 20 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Set arc(gaunt) to 2. Assert cl_profitTried(gaunt). }
@@ -216,9 +211,8 @@ Module quittance "Quittance" {
     On success { Decrease quantity(actor, gold) by 5. Assert cl_keyBought(gaunt). }
     Result "A booth clerk in a paper cap will strike you a gilt key in an hour: THE FIRST LIGHT, with a ribbon. 'It is only brass, of course,' she says brightly. 'But it is insured for gold.'".
   }
-  Action cl_role(actor: group, site: place) "Offer Lord Gaunt-Halloran the honour of opening the demonstration with the first-lamp key" {
-    Speaker gaunt.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gaunt, site) and arc(gaunt) == 1 and cl_keyBought(gaunt).
+  Action cl_role(actor: group, site: place) "Offer Lord Gaunt-Halloran the honour of opening the demonstration with the first-lamp key" with gaunt {
+    Requires arc(gaunt) == 1 and cl_keyBought(gaunt).
     Time 10 minutes.
     On success { Set arc(gaunt) to 2. }
     Result "You lay the gilt key on the table. Lord Gaunt-Halloran does not touch it. He stands and looks at it as a man looks at his own name carved in a door. 'The Chairman of the Gas Company,' he says, 'turning the first light of the age.' He puts it in his waistcoat. 'It is a beginning. One begins. One has always said so.' The Inspectorate, he adds, will be asked to take an interest in the ceremony and no longer in the vapours.".
@@ -238,9 +232,8 @@ Module quittance "Quittance" {
     Says "'The hours,' says Threlfall. 'There is a meeting with the Chairman at two about the new rota, and it is the Chairman, so it will go on till four. I've told my men to say nothing to anyone and to stand where they're put.'".
   }
   // ── Exposing the flaw ───────────────────────────────────────────────────────────────────────────────────
-  Action cl_expose(actor: group, site: place) "Show Ottoline Prewitt a sickened lamp, and tell her what is in it, for the Phoenix to decide" {
-    Speaker ottoline.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ottoline, site) and knows(actor, d_cold_lamp_bound) and not cl_demoDone(wynne) and not cl_exposed(wynne).
+  Action cl_expose(actor: group, site: place) "Show Ottoline Prewitt a sickened lamp, and tell her what is in it, for the Phoenix to decide" with ottoline {
+    Requires knows(actor, d_cold_lamp_bound) and not cl_demoDone(wynne) and not cl_exposed(wynne).
     Time 20 minutes.
     Grave "The Phoenix will ask the Lamp-house for its books; and the Lamp-house is one inventor and a boy with a duster.".
     On success { Assert cl_exposed(wynne). Assert cl_regarded(wynne). Assert cl_slighted_wynne(party). Decrease regard(phoenix) by 1 or to nothing. Assert cl_slighted_phoenix(party). Increase regard(gasco) by 1. }
