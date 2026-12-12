@@ -58,7 +58,10 @@ describe('the page reads the engine\'s fields, not its words', () => {
     const yard = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
     for (const level of [1, 5]) {
       const t = await Tiny.start(yard, { horizon: ['care'], party: [{ name: 'Averil', raceId: 'elf', classId: 'mage', level,
-        backgroundId: 'sage' }] });
+        backgroundId: 'sage',
+        // Keep this presentation contract on a living caster with prepared spells, independent of changes to the
+        // calling's authored ability placement (the SRD arithmetic slice raises the mage's Constitution).
+        rolled: { strength: 8, dexterity: 12, constitution: 14, intelligence: 16, wisdom: 13, charisma: 10 } }] });
       const m = t.screen.party[0]!, swaps = CharacterSheet.character(t.screen).find(s => s.id === 'prepare')?.choices ?? [];
       const levels = m.sheet!.spellcasting!.levels;
       expect(swaps.length).toBe(levels.flatMap(l => l.slots).length);
