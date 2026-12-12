@@ -486,3 +486,13 @@ Feature: The title and Play
     Spec: test/features/interface/encyclopedia-four.pin.test.ts
     In: Interface › The encyclopedia, brought back subtly
     Test: asks which book first, the referee's guide once a life has gone past its first few scenes, in both clients
+
+  @OR-8654 @P1 @requirement
+  Scenario: The title with character: motion, depth and juice, tried
+    Wanted: "the title page needs a lot more character": motion design that is never garish; embers multiplied, or
+      several effects lashed together to suggest elemental chaos; three.js tried lightly for depth in the rows and the
+      rail, in things the rest of the game can take up; and little upgrades kept coming. Tried as small experiments,
+      each looked at in a contact sheet and kept or dropped, within the rule of no lights or glow behind the title
+      | the owner, 15 December (asks/2026-12-15-playtest-evening.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game
