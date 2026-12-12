@@ -1,4 +1,4 @@
-import { EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, ObservationText, type World, WorldReads } from 'kyr-lang';
 
 // A relation of a module, by its name.
 interface Named { name: string }
@@ -17,7 +17,17 @@ interface Named { name: string }
 // - the places its aims name (an objective held, by the ids its words name).
 // Where it has been is VisitedPlaces', and what stands where (the ways, the land) the world's own geography.
 export class KnownCountry {
-  private kept: { told?: string[]; sighted?: string[]; directions?: string[]; wayfinding?: boolean } = {};
+  // Each part read once for its world, with what it read, noted again in any reading under way wherever it is used
+  // again (as Nearby's): kept bare, a part read first outside a keeper (the screen asked the places told of before the
+  // chart) was read by that keeper as nothing, and the region drawn before a place was told of held after (OR-8596).
+  private readonly kept = new Map<string, ReturnType<typeof WorldReads.of<unknown>>>();
+  private keep<T>(part: string, read: () => T): T {
+    const had = this.kept.get(part);
+    if (had) { WorldReads.noted(had); return had.value as T; }
+    const now = WorldReads.of(read);
+    this.kept.set(part, now);
+    return now.value;
+  }
   private constructor(private readonly world: World, readonly actor: string) {}
   private static readonly known = new WeakMap<World, Map<string, KnownCountry>>();
   // One reading for a state of the world (which is immutable: World.apply forks it) and a company, whoever asks.
@@ -45,14 +55,14 @@ export class KnownCountry {
   }
   // Whether it knows the lie of the land as from a map: every road and path of the country.
   get wayfinding(): boolean {
-    return this.kept.wayfinding ??= this.world.test(ModuleWriter.call('capable', this.actor, 'wayfinding'));
+    return this.keep('wayfinding', () => this.world.test(ModuleWriter.call('capable', this.actor, 'wayfinding')));
   }
   // The places facts it knows lead to; and the towns their words name, which it has been told of so ("The reeve at
   // {town} pays thirty crowns", known at Gatesend, had left Porthalen off the map and its journeys: OR-972).
   get told(): readonly string[] {
     const w = this.world;
-    return this.kept.told ??= [...w.relates('leadsTo') ? w.related('leadsTo').filter(r => this.knows(r.args[0]!))
-      .map(r => r.args[1]!) : [], ...this.named()];
+    return this.keep('told', () => [...w.relates('leadsTo') ? w.related('leadsTo').filter(r => this.knows(r.args[0]!))
+      .map(r => r.args[1]!) : [], ...this.named()]);
   }
   private named(): string[] {
     const w = this.world, byId = EntityIndex.of(w.module.entities).byId, towns = new Set<string>();
@@ -68,17 +78,17 @@ export class KnownCountry {
   // The places it has seen with its own eyes from afar: a fact leading there that it witnessed.
   get sighted(): readonly string[] {
     const w = this.world;
-    return this.kept.sighted ??= w.relates('leadsTo') && w.relates('witnessed') ? w.related('leadsTo')
-      .filter(r => w.test(ModuleWriter.call('witnessed', this.actor, r.args[0]!))).map(r => r.args[1]!) : [];
+    return this.keep('sighted', () => w.relates('leadsTo') && w.relates('witnessed') ? w.related('leadsTo')
+      .filter(r => w.test(ModuleWriter.call('witnessed', this.actor, r.args[0]!))).map(r => r.args[1]!) : []);
   }
   // The ways whose course it was told: a track hidden until its way is known, once someone has told it; and the ways a
   // fact tells, landmark by landmark.
   get directions(): readonly string[] {
     const w = this.world;
-    return this.kept.directions ??= [
+    return this.keep('directions', () => [
       ...w.relates('revealedBy') ? w.related('revealedBy').filter(r => this.knows(r.args[1]!))
         .map(r => r.args[0]!) : [],
-      ...w.relates('leadsVia') ? w.related('leadsVia').filter(r => this.knows(r.args[0]!)).map(r => r.args[1]!) : []];
+      ...w.relates('leadsVia') ? w.related('leadsVia').filter(r => this.knows(r.args[0]!)).map(r => r.args[1]!) : []]);
   }
   // Whether it was told a passage's way (revealedBy a fact it knows).
   // The places below this company has made sure and been in (secured, data/rules/passages.kyr: a rope left in a shaft,

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'bun:test';
 // The parser first: Kyr's entry, loaded first, meets the language's inner cycle half-made (OR-542).
 import { ModuleParser, KeptReading, ModuleWriter, World, type Change } from 'kyr-lang';
 import { PresenterNode } from '../../src/presentation/presenter-graph';
+import { KnownCountry } from '../../src/presentation/known-country';
 
 // The presenter graph's node (OR-8596, the spike): a query of the frame keyed by what varies, held by the stamps of
 // what it read and the versions of the nodes it asked, with early cutoff (src/presentation/presenter-graph.ts).
@@ -74,5 +75,18 @@ describe('a node of the presenter graph', () => {
     expect(PresenterNode.equal({ a: [1, { b: new Set(['x']) }] }, { a: [1, { b: new Set(['x']) }] })).toBe(true);
     expect(PresenterNode.equal({ a: [1, 2] }, { a: [1, 3] })).toBe(false);
     expect(PresenterNode.equal({ a: 1 }, { a: 1, b: undefined })).toBe(false);
+  });
+  it('reads what a part of the world kept for it read, though another reading asked that part first', () => {
+    // The places told of are kept for each world (KnownCountry); read first outside the node (the screen asked them
+    // before the chart), they were read by the node as nothing, and a place told of after held off the map (OR-8596).
+    const k = ModuleParser.parse(`Module k "K" { Kind thing. Relation knows(thing, thing). Relation leadsTo(thing, thing).
+      Entity party: thing "the company". Entity rumour: thing "a rumour". Entity barrow: thing "the barrow".
+      Initially Assert leadsTo(rumour, barrow). }`);
+    const told = new PresenterNode<string, readonly string[]>('told', { key: who => who,
+      read: (world, who) => KnownCountry.of(world, who).told });
+    const w0 = new World(k).apply(k.initial);
+    expect(KnownCountry.of(w0, 'party').told).toEqual([]);
+    expect(told.of(w0, 'party')).toEqual([]);
+    expect(told.of(w0.apply([{ kind: 'assert', call: call('knows', 'party', 'rumour') }]), 'party')).toEqual(['barrow']);
   });
 });
