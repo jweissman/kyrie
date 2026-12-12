@@ -154,7 +154,10 @@ Feature: Each calling with something of its own
   @OR-8169 @P3 @direction
   Scenario: The Master, the Teacher's epic form, after every path's build feats and the monk's paragon quest
     Wanted: An epic monk's form (the owner, 10 December): open to a monk who has gathered all the monk's paths' build
-      feats and completed the monk's paragon quest; the Teacher's discipline at its height | the owner, 10 December (asks/2026-12-10-wizard-paths.md)
+      feats and completed the monk's paragon quest; the Teacher's discipline at its height; and its own casting, unique in the game, close to casting at will most
+      spells it knows (the owner, 15 December: "some 'new' form of spellcasting, maybe even unique in the game (possibly
+      close to at-willing most spells they know?)") | the owner, 10 and 15 December (asks/2026-12-10-wizard-paths.md,
+      asks/2026-12-15-mystic-monk.md)
     Status: open (10 Dec)
 
   @OR-8637 @P2 @requirement
@@ -163,4 +166,17 @@ Feature: Each calling with something of its own
       effectively)": a feat a thing of its own (what it is, what it grants, its prerequisites), read by the calling's
       page and by play alike, in place of a table's lines | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md); found unticketed by the lead's sweep of the encyclopedia asks
     Status: open (15 Dec)
+    When: M22-beta, Game
+
+  @OR-8646 @P3 @requirement
+  Scenario: The mystic's and the monk's decisions reconciled into one record
+    Wanted: The owner, 15 December: "Mystic was supposed to become a monk feat (Psion/Master, but also Arcane Monk... we
+      had a whole cycle of subtypes …)", and "once you got all the _other_ subtypes, you unlocked the evolution of
+      teacher, which is master (psion)". The record (10 December) holds the monk's five paths (OR-8168: Mystic, Guru,
+      Hermit, Teacher, Seeker) and the Master as the Teacher's epic form after every path's build feats and the paragon
+      quest (OR-8169), and also the Mystic as a feat open to every calling from the third level (OR-8166). Wanted: the
+      two tensions (is the Master the psion; is the Mystic the monk's or everyone's) put to the owner once, then one
+      design page as the record | the owner, 15 December (asks/2026-12-15-mystic-monk.md)
+    Status: closed (15 Dec, mystic-1215): reconciled by the owner the same hour, "the original mapping is fine": the
+      record of 10 December stands (OR-8166, OR-8168, OR-8169), the Master's own casting added to OR-8169
     When: M22-beta, Game
