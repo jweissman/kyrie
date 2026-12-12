@@ -46,7 +46,7 @@ Feature: Spellcasting
 
   Scenario: The executable effects of the five ordinary Cure spells agree with their SRD amounts and targets
     Spec: test/srd-fidelity.test.ts
-    In: the SRD fidelity census
+    In: the SRD fidelity census over executable spell effects
     Test: grades the executable effects of spells authored in Kyr text, including the whole ordinary Cure family
 
   Scenario: Polar Ray is the SRD's eighth-level ranged touch, scaling to twenty-five dice with no save
