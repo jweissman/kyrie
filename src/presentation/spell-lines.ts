@@ -96,7 +96,10 @@ export class SpellLines {
     const target = laid[0]!.target, again = named.has(target);
     named.add(target);
     const noun = again ? this.pronoun(target) : this.who(laid[0]!), it = this.pronoun(target);
-    const verbs = laid.map(e => this.verbs[e.status] ?? `lays ${MechanicsText.conditionName(e.status)} on {o}`);
+    // A status with no verb of its own leaves its target in it ("leaves you defending", "leaves one foe taunted"):
+    // "lays defending on you" had stood on the character's page for every warrior's ability (the owner's pass of 15
+    // December over the sheet).
+    const verbs = laid.map(e => this.verbs[e.status] ?? `leaves {o} ${MechanicsText.conditionName(e.status)}`);
     const simple = verbs.every(v => /^\S+ \{o\}$/.test(v));
     const said = simple ? `${this.list(verbs.map(v => v.replace(' {o}', '')))} ${noun}`
       : verbs.map((v, i) => v.replace('{o}', i ? it : noun).replace('{p}', this.possessive(i ? it : noun)))

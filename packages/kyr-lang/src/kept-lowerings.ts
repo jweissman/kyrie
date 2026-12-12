@@ -22,9 +22,9 @@ export class KeptLowerings {
   private static weight(this: void, key: string, value: SceneLowered): number {
     return Caches.parse(key.length + value.modules.reduce((n, m) => n + m.kyr.length, 0));
   }
-  static of(texts: readonly SceneText[], at: { phrases: MercyPhrases; links?: WikiIndex },
+  static of(texts: readonly SceneText[], at: { phrases: MercyPhrases; links?: WikiIndex; kyr?: readonly string[] },
     lower: () => SceneLowered): SceneLowered {
-    const key = this.key(texts, at.phrases, at.links);
+    const key = this.key(texts, at.phrases, at.links, at.kyr);
     let kept = this.kept.get(key) ?? ParseCache.store?.get(key) as SceneLowered | undefined;
     if (kept) { this.kept.set(key, kept); this.mapped(kept, texts); return this.copy(kept); }
     kept = lower();
@@ -32,14 +32,17 @@ export class KeptLowerings {
     ParseCache.store?.set(key, kept as unknown as Module);
     return this.copy(kept);
   }
-  private static key(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex): string {
+  private static key(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex,
+    kyr: readonly string[] = []): string {
     const written = TextHash.of(texts.map(t => `${t.file}\u0000${t.text}`).join('\u0001'));
     // And the edition of the language that lowered it (ParseStorage.edition): a change to the dialect's code lowers
     // every script afresh, never handed a module the old code made (the dialect's slices changed what a script
     // lowers to).
     // And how its head's values are written (ModuleSource.asText: as their Kyr, for the differential harness).
     return `\u0003scene:${ParseCache.store?.edition ?? ''}:${written}:${phrases.key}:${ModuleSource.asText ? 't' : ''}:`
-      + `${links ? TextHash.of(JSON.stringify([...links])) : ''}`;
+      + `${links ? TextHash.of(JSON.stringify([...links])) : ''}`
+      // And the module's Kyr whose people the scripts name (SceneNames.of).
+      + `${kyr.length ? `:${TextHash.of(kyr.join('\u0001'))}` : ''}`;
   }
   private static mapped(kept: SceneLowered, texts: readonly SceneText[]): void {
     kept.modules.forEach((m, i) => { SceneMap.keep(m.kyr, m.file, m.map, texts[i]?.text ?? ''); });

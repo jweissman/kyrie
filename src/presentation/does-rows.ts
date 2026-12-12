@@ -95,8 +95,8 @@ export class DoesRows {
     const dice = MechanicsText.amount(e.amount, values).replace(/ \([^()]*\)$/, '');
     // A harm of no kind ("untyped") is said by its dice alone.
     const kind = e.damageType === 'untyped' ? '' : e.damageType ?? '';
-    const said = e.kind === 'damage' ? `${dice} ${kind}`.trim() : e.kind === 'heal' ? `heals ${dice}`
-      : `drains ${dice}`;
+    const said = e.kind === 'damage' ? `${dice} ${kind}`.trim() : e.kind === 'heal' ? `Heals ${dice}`
+      : `Drains ${dice}`;
     const average = this.mean(e.amount, values);
     return { dice: said, ...average !== undefined && /\d/.test(dice) ? { average } : {} };
   }

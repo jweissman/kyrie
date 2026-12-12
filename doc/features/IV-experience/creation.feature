@@ -717,3 +717,9 @@ Feature: Character creation
     Status: open (13 Dec)
     When: M22-beta, Game
 
+  @OR-8633 @P2 @requirement
+  Scenario: Setting out shows the character sheet as it will be
+    Wanted: Creation's last page, setting out, has for its instrument a replica of the character's sheet as play will
+      show it (calling, qualities, kit, purse, sign), read before the life is begun | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game

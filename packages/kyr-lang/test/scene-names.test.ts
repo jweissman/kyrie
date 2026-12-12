@@ -17,4 +17,12 @@ describe('the names a scene script reads', () => {
     expect(names.person('clerk')).toBe('piers');
     expect(names.speaker('CLERK')?.id).toBe('piers');
   });
+  // The module's own Kyr beside its scripts (OR-8636): the scene raise had left Hal Brewin, declared in quell.kyr, no
+  // pronoun, and every line of his tagged "they say".
+  it('reads whom the module\'s own Kyr declares, with their pronouns', () => {
+    const kyr = SceneNames.of([], ['Module m "M" {\n  Person hal "Hal Brewin" at well_head {\n'
+      + '    Role "the keeper of the chain". Pronouns he.\n  }\n}']);
+    expect(kyr.person('Hal')).toBe('hal');
+    expect(kyr.pronouns.get('hal')).toBe('he');
+  });
 });

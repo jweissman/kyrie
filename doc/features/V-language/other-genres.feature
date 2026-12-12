@@ -19,3 +19,13 @@ Feature: A world of ships, engines, instruments and crews without Westernesse's 
       (asks/2026-12-15-standings-tethys-economy.md)
     Status: open (15 Dec)
     When: M22-beta, World
+
+  @OR-8621 @P1 @direction
+  Scenario: Tethys plays as Westernesse does, in the high mathematical age
+    Wanted: Its own standing ladder (drone; leave-behinder, an exile from old Earth; machine-minder, the Imperium's
+      lowest nobility; first mate, near the captaincy of a fleet vessel; planetary governor, near the line of
+      succession), each with its holdings as Westernesse's are; arms, a ship, jobs and crew found by play; the galaxy
+      flown; and the same story's shape (an overextended empire's succession, a dark enemy rising). Acceptance: a seeded
+      headless walk from the door earns, takes a job and leaves the first station within the first expedition | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: open (15 Dec)
+    When: M22-beta, World

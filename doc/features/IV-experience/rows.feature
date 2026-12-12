@@ -1174,3 +1174,48 @@ Feature: Rows, lenses and the frame
     Status: open (13 Dec)
     How: the oracle's report (Oracle) and the page's timings (Timings), each act kept with its id
     When: M22-beta, Game
+
+  @OR-8623 @P2 @requirement
+  Scenario: A lens says what it is, in words, by the rail
+    Wanted: The lens under the hand or the keys named in a word or two, set against the rail on its own side, small and
+      neutral, never over text; the rail's one place for a short message | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game
+
+  @OR-8625 @P2 @direction
+  Scenario: A caster's lens is Magic: every spell, ranked by what it would do here
+    Wanted: In place of a Yourself lens worn with magic's emblem, a Magic lens holding the caster's every spell, purple
+      ranked higher, and each spell's outcome on each possible target simulated in the scene and ranked by it | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game
+
+  @OR-8626 @P2 @direction
+  Scenario: No rail in act I
+    Wanted: Until level 4 or 5 the page draws no rail at all; it comes up with act II (and, as ruled on 27 November,
+      where a find earns it sooner) | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: deferred (15 Dec: held back by OR-8629, every lens out for testing)
+    When: M22-beta, Game
+
+  @OR-8629 @P1 @requirement
+  Scenario: Every lens out from the start, folded to a quiet diamond
+    Wanted: A lens audit (is there one for people?): every lens there is offered from the first page, none gated by
+      level or find; the rail folded to its diamond, mostly transparent, unfolding into the whole rail when wanted and
+      folding again when not, so the page stays quiet. Holds OR-8626 back for now: the owner needs the lenses in play
+      to test them and to think with | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game
+
+  @OR-8632 @P2 @direction
+  Scenario: A focus is no separate kind of path in the engine
+    Wanted: Looking closely at a thing stays an act the engine can draw, but nothing a player needs is reached only
+      through a focus: an act on a thing is offered where the thing is, as any act is, and a focus is one more view of
+      the same rows | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: open (15 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8634 @P2 @direction
+  Scenario: Menus as a tree where a list would be long
+    Wanted: A fight's acts grouped as a tree (Magic › Abjuration › …), each level at most four (menu-items.md rules 8
+      and 9), and the same principle wherever a list would otherwise be long | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game

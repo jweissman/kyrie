@@ -24,11 +24,14 @@ export class SceneModules {
     const linked = await this.linked(paths, texts, source);
     const scenes = paths.flatMap((p, i) => this.is(p) ? [{ file: p, text: linked[i]!, i }] : []);
     if (!scenes.length) { return linked; }
-    const key = `${ModuleSource.asText ? 't' : ''}\u0002${scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001')}`;
+    // Its Kyr beside them: the people, places and things it declares are named by the scripts too (SceneNames.of).
+    const own = paths.flatMap((p, i) => this.is(p) ? [] : [linked[i]!]);
+    const key = `${ModuleSource.asText ? 't' : ''}\u0002${scenes.map(s => `${s.file}\u0000${s.text}`).join('\u0001')}`
+      + `\u0002${own.join('\u0001')}`;
     let kyr = this.lowered.get(key);
     if (!kyr) {
       const links = scenes.some(s => Wikilinks.has(s.text)) ? await this.links(source) : undefined;
-      kyr = SceneLowering.texts(scenes, await this.phrases(source), links).map(m => m.kyr);
+      kyr = SceneLowering.texts(scenes, await this.phrases(source), links, own).map(m => m.kyr);
       this.lowered.set(key, kyr);
     }
     const out = [...linked];

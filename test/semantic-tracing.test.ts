@@ -27,7 +27,7 @@ describe('a high-level declaration explained as written', () => {
   it('a Route: its legs by the clock, and where it has brought its walker', async () => {
     const lines = await asked('wk_to', [...declared, ...waits(20)]);
     expect(lines[0]).toBe('route wk_to "going up to the wake for the widows\' statements, then going home to write it'
-      + ' up" (route:quittance/wk_to), written at data/adventures/quittance/q_wake.kyr:73');
+      + ' up" (route:quittance/wk_to), written at data/adventures/quittance/q_wake.kyr:67');
     expect(lines).toContain('  phase now: row: going home to write it up');
     expect(lines.filter(l => / -> /.test(l) && /by the clock/.test(l))).toHaveLength(2);
     expect(lines).toContain('  came of it: before -> wake -> row');

@@ -15,9 +15,13 @@ export class SceneNames {
   readonly beliefs: Named[] = [];
   // Each person's pronoun, where their Kyr gives one (`Pronouns she.`): how a line of theirs is tagged in view.
   readonly pronouns = new Map<string, string>();
-  static of(files: readonly SceneFile[]): SceneNames {
+  // And the module's own Kyr beside its scripts (kyr): whom and what it declares, and their pronouns, as a fence's are;
+  // read after the scripts, so a script's own word for someone stands (the scene raise had left Hal Brewin, declared
+  // in quell.kyr, no pronoun: "'No,' they say").
+  static of(files: readonly SceneFile[], kyr: readonly string[] = []): SceneNames {
     const names = new SceneNames();
     for (const f of files) { names.read(f); }
+    for (const k of kyr) { names.declared(k); }
     return names;
   }
   // A Kyr name made of words: hyphens and spaces to underscores (`street-debts`, `The Wayworn Cult`).
@@ -80,7 +84,7 @@ export class SceneNames {
     }
     for (const [, id, body] of kyr.matchAll(/\bPerson\s+(\w+)\s+"[^"]*"[^{}\n]*\{([^}]*)\}/g)) {
       const pronoun = /\bPronouns (\w+)\./.exec(body!)?.[1];
-      if (pronoun) { this.pronouns.set(id!, pronoun); }
+      if (pronoun && !this.pronouns.has(id!)) { this.pronouns.set(id!, pronoun); }
     }
   }
   private add(to: Named[], id: string, name: string, more: { also?: string[]; roles?: string[] } = {}): void {

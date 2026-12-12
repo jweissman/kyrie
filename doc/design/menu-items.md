@@ -1,0 +1,101 @@
+# Menu action items: a specification (OR-8098)
+
+The owner, 15 December: "it might be time for a simple specification for menu action items (this would be something
+like a crowning achievement of m22 if we can nail it down!) … there should always be a 'back' capability if it exists,
+but it should just be the fourth menu item (unless you're using a lens, in which case it likely falls off due to not
+being weighted highly in that perspective)" (asks/2026-12-15-tethys-company-rail.md).
+
+This page supersedes doc/design/four-controls.md (4 December: Something else… and Back as controls "never counted in
+the four") and the reading of 9 December that made paging and Back "the frame's two quiet controls". Both left rows a
+player presses that no census counted. Draft of 15 December, by the lead from an inventory of every row a page draws;
+not yet built.
+
+## What a menu action item is
+
+Anything pressable on a page that changes the world, changes what the engine is asking, or leaves it: an act, a way,
+Back, More…, Leave, Not now, Trade, the way the company came. Not menu action items, and never able to change the
+world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
+
+## The rules
+
+1. **One source.** Every menu action item on a page is a row of the engine's question for that page, drawn in its
+   order. A client draws exactly those rows in one menu, and nothing else: no controls beside them, no rows unfolded
+   under a row, no row in the told column. Every client the same: the painted page, the Spectrum, the terminal.
+2. **Four.** A page shows at most four menu action items, everything counted: Back, More…, Leave, owed speech, Trade.
+3. **Back is the fourth.** Where there is somewhere to go back to (a page turned, a focus or a kind opened, a talk or a
+   trade entered, aiming, a step of creation, the way into an enclosed site), the rows are at most three acts and Back,
+   fourth. Where there is none, there is no Back. Back is never on the rail.
+4. **The four are the top-weighted.** In the default view the rows are the engine's offer: the urgent first, then the
+   aim's next step, then the rest by weight. The default view has no More…: everything else is reached through a lens.
+5. **The four are four different things to do** (the owner, 15 December: "each … a different intention category, or a
+   different atlas color; certainly there shouldn't be three 'light a torch' items unless there's really nothing else
+   to do"). Rows of one intention are one row: lighting the dark by a candle, a torch or the Light spell is one row,
+   by the best means at hand, its others a lens away. No two of the four share an intention, and where it can, no two
+   share an Atlas colour. A slot goes to a second row of one intention only when nothing of another is there to offer,
+   and the engine tries to make sure something is: the dark stair under the stones had offered three ways to make
+   light and no way in.
+6. **A lens filters.** A lens re-weights the same candidates: no command, no time, no row of its own. Its page is still
+   at most four, Back a candidate it weighs (so it may fall off). Where a lens holds more than four, its fourth is a
+   counted More….
+7. **Every lens, from the start.** All the lenses there are, a people lens among them, folded behind a mostly
+   transparent diamond on the rail's left half; unfolded when wanted, folded again when not. The rail's right half
+   holds the diamond, Yourself and the map or compass for the scale, nothing else.
+8. **Flat outside a fight.** No row unfolds rows under it. A row that opens something asks its own page in place of
+   the four, and that page keeps rules 2 and 3.
+9. **Fights** are the only unfolding menus, and every level of one (the hand, a kind of move, whom) is at most four,
+   its Back and More… counted, and is the engine's question, not the page's state.
+10. **More than four, only where the engine hints a list** (the owner, 15 December: "In certain cases (as with the birth
+   sign select in creation) it may be appropriate to show more than the four. But this should be very sparing and
+   again only if the engine hints it. But shopkeepers are an obvious example"). A page may show a long list only when
+   its question says so (a list hint), never by a client's choice. Today two kinds of page earn one: a shopkeeper's
+   wares (buying and selling apart, OR-8628) and an instrument before play (the sky's twelve signs, a draw of cards).
+   The list is one item among the page's four, its entries chosen within it, Back beside it. Any new list hint is a
+   ruling's, not a builder's, and the census counts the pages that carry one, so that it stays sparing.
+11. **Every item has a label**, nonempty and intelligible; colour only on its indicator.
+
+## Calls made on the rulings' contradictions
+
+- **More… at rest:** none (rule 4). The four are the best four, and the lenses are the way to the rest. This depends on
+  every lens being out (OR-8629), and is why the two land together.
+- **Ways among the four:** ordinary candidates, no slot of their own; the places lens shows them all.
+- **Owed speech** takes a slot, at a place and in a talk alike (today it can make five).
+- **The client's own rows** (a lens's Leave it and More…, a fight's More…, Back and Not now, the inline look, the told
+  column's pull) become the engine's question's rows, or go.
+- **AGENTS.md's "there are no lenses"** (27 November) is amended by rule 7.
+
+## Every More… there is today, and where it goes
+
+| Where | Today | Under this specification |
+|---|---|---|
+| A place's pages (Something else…, Ways ›) | an uncounted control turning the place's pages | gone at rest: the best four, the rest a lens away (rule 4) |
+| A trade | three wares, More…, Back: five | the wares a list, one item (rule 10) |
+| A lens focused | three rows, More…, Leave it for now: five, the page's own | a counted More… as the fourth only where the lens holds more (rule 6) |
+| A fight's kind of move | up to four moves, More…, Back, the page's own | at most four at every level, More… and Back counted, the engine's (rule 9) |
+| Creation's steps | three cards and a counted More… | kept; the sky's signs and a card draw a list (rule 10) |
+| The map's More places… | paged within its room | kept, counted; the map is hidden for now |
+| A talk's Something else… or Ask again… | among the talk's rows | counted, at most four with the owed speech |
+
+## How it is held
+
+- **The ratchet:** test/one-menu-census renders the real page over the census walks (the warrior's golden walk, the
+  mage's cold walk, the gold-follower's eighty steps). It is extended to sample every frame and every lens, to count
+  everything pressable on a page, and to sum each walk's rows past four, phantoms (pressables that are none of the
+  question's rows) and repeated intentions among the four (rule 5), and to count the pages that carry a list hint
+  (rule 10). These are new ratchets that only fall, with zero as the target. A breakdown by kind shows each fix
+  lowering its line.
+- **A cheap twin** in test/small: every question on the Tiny yard has at most four rows, no controls, and Back only
+  fourth.
+- **Specs that held the old reading** are rewritten with the rules they now break: four-controls.pin,
+  way-back-on-the-compass, one-menu, place-one-page-after and page-controls.
+
+## The order of work
+
+1. The census, measured as things stand: the numbers before anything moves.
+2. Back as the fourth row, and the rail's Back gone (OR-8624).
+3. One row an intention among the four (rule 5), measured on the same walks.
+4. Every lens out with the diamond (OR-8629), then More… gone at rest.
+5. Owed speech in its slot; talk and trade to four.
+6. The fight's levels into the engine's question.
+7. The client's other rows moved or removed.
+
+Each step lowers the census, and each lands with its contact sheet.
