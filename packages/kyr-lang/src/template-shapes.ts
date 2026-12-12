@@ -7,7 +7,7 @@ import { ParseCache } from './parse-cache';
 
 // A template's Kyr read once and filled as values (AX-04's next step, OR-1900; doc/architecture/mission-22/
 // generated-ir.md): the lines a generator fills from a template (data/generation/**/*.kyrt: "{w}_hall", "{town}" in a
-// string), each placeholder made a hole, as DeclarationShapes marks a declaration's, and the declarations of those
+// string), each placeholder made a hole, and the declarations of those
 // lines parsed once for the holes (kept in the process and with the parses: ParseCache.store), not once for each
 // place the template is written for. Each use fills the holes of each declaration's field with its values, the field
 // its filled text would have parsed to: test/generated-ir holds the two to one module and one game.

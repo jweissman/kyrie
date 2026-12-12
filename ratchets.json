@@ -463,7 +463,7 @@
   "layers.src/ui/screen-model.ts -> src/world/seats": {"direction":"min","value":0},
   "marked-left.breaches": {"direction":"min","value":4},
   "memo-census.client": {"direction":"min","value":3},
-  "memo-census.lang": {"direction":"min","value":47},
+  "memo-census.lang": {"direction":"min","value":46},
   "memo-census.player": {"direction":"min","value":90},
   "memo-census.runtime": {"direction":"min","value":57},
   "memo-census.setting": {"direction":"min","value":30},

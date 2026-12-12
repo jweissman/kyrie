@@ -11,7 +11,6 @@
 // a drawn world give parses the same split as whole.
 import type { Declared } from './module-source';
 import { DeclaredValues } from './declared-values';
-import { DeclarationShapes } from './declaration-shapes';
 import { ModuleMade, type Field } from './module-made';
 import { VocabularyContext } from './vocabulary';
 import { ModulePhases, type ConformedModule } from './module-phases';
@@ -56,16 +55,17 @@ export class DeclarationParses {
     try {
       const keys = split.chunks.map(c => c.text);
       const missing = keys.flatMap((k, i) => this.kept.has(k) ? [] : [i]);
-      // Those not kept filled from their shapes, or matched together after the header (DeclarationShapes).
+      // Those not kept matched together after the header. (Filled from their shapes once, as a generator's text was
+      // much the same in every world: generators hand their declarations as values since OR-8067, and the shapes went.)
       let header: Parts | undefined;
-      const reading = context.reading(() => DeclarationShapes.read(context, missing.map(i => split.chunks[i]!.text),
-        texts => {
-          const read = parts(`${split.head}\n${texts.join('\n')}\n}`);
-          if (!read || read.sources.length !== texts.length || read.sources.some((t, j) => t !== texts[j])) {
-            return undefined;
-          }
-          header ??= read; return read.fields;
-        })), found = reading.value;
+      const texts = missing.map(i => split.chunks[i]!.text);
+      const reading = context.reading(() => {
+        const read = parts(`${split.head}\n${texts.join('\n')}\n}`);
+        if (!read || read.sources.length !== texts.length || read.sources.some((t, j) => t !== texts[j])) {
+          return undefined;
+        }
+        header = read; return read.fields;
+      }), found = reading.value;
       const read = header ?? parts(`${split.head}\n}`);
       if (!found || !read) { return undefined; }
       const made = new Map(missing.map((i, j) => [i, found[j]!]));

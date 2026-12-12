@@ -14,7 +14,7 @@ import { Caches } from './caches';
 // stage 2): the package reads and writes nothing itself. A process's composition root fills it, or leaves it empty and
 // keeps parses only in memory: a process with a file system with its directory of parses (the runtime's ParseStore,
 // given by NodeBundleSource), the browser with IndexedDB (web/engine/parse-keep.ts). Under a text's key, its parses
-// (each with what it read), and under keys of their own, what else the language keeps there (DeclarationShapes).
+// (each with what it read), and under keys of their own, what else the language keeps there (TemplateShapes).
 export interface ParseStorage {
   get(key: string): Module | undefined;
   set(key: string, module: Module): void;
