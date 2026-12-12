@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Calamy, C, Steps } from './support/calamy';
 import type { Journey } from '../src/session/journey';
-import { Narrator } from '../src/presentation/narrator';
+import { PlaceShelter } from '../src/campaign/place-shelter';
 
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 5 tests).
@@ -42,8 +42,8 @@ describe('A Parliament of Books: the ways in', () => {
     expect(Calamy.holds(j, 'correctedEntry', 'party')).toBe(false);
     for (const f of ['quarles_account', 'codex_colophon', 'kindling_is_rite', 'shelfmark_given']) { expect(Calamy.knows(j, f)).toBe(true); }
     // The Commonplace is out of the world: no sky over it, and its ways are told without the hour.
-    expect(Narrator.shelter(j.campaign, C('reading_room'))).toBe('elsewhere');
-    expect(Narrator.shelter(j.campaign, C('hb_kitchen'))).toBe('elsewhere');
+    expect(PlaceShelter.of(j.campaign, C('reading_room'))).toBe('elsewhere');
+    expect(PlaceShelter.of(j.campaign, C('hb_kitchen'))).toBe('elsewhere');
     expect(await Calamy.play(j, 'go:remainder_market')).not.toMatch(/into the dark|the light already going|rain/);
     await Calamy.play(j, 'go:reading_room');
     // Come home by the Founders' door, and the Chained Room is where you left it.

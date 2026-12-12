@@ -1,4 +1,4 @@
-import { Narrator } from '../presentation/narrator';
+import { PlaceShelter } from '../campaign/place-shelter';
 import type { World } from 'kyr-lang';
 
 // The sky over the company: its own country's, a placed country's storm with it (NAV-08: the running head said the
@@ -8,7 +8,7 @@ export class Skies {
   // (round 12, B, T30).
   static over(world: World, actor = 'party'): string | undefined {
     const at = world.one('at', actor);
-    if (at && Narrator.shelter({ module: world.module }, at) === 'underground') { return undefined; }
+    if (at && PlaceShelter.of({ module: world.module }, at) === 'underground') { return undefined; }
     const skies = world.related('state').filter(r => /(^|__)sky$/.test(r.args[0]!));
     const own = at?.split('__')[0];
     return (skies.find(r => r.args[0] === `${own}__sky`) ?? skies[0])?.args[1];

@@ -1,7 +1,7 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { ScaleCosts } from '../scripts/scale-costs';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Narrator } from '../src/presentation/narrator';
+import { PlaceShelter } from '../src/campaign/place-shelter';
 import { ObservationText } from 'kyr-lang';
 import { Operators } from '../src/campaign/operators';
 import { PlayerView } from '../src/presentation/player-view';
@@ -31,7 +31,7 @@ describe('a screen in a large world', () => {
       const here = c.world.one('at', 'party') ?? '';
       shelter.push(Math.min(...[0, 1, 2].map(() => {
         const t = performance.now();
-        for (let i = 0; i < 300; i++) { Narrator.shelter(c, here); }
+        for (let i = 0; i < 300; i++) { PlaceShelter.of(c, here); }
         return performance.now() - t;
       })));
     }

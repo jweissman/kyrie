@@ -5,7 +5,8 @@ import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { SecondPerson } from './second-person';
-import { type Entity, type Observation, type Operator, type Shelter, EntityIndex } from 'kyr-lang';
+import type { Observation, Operator, Shelter } from 'kyr-lang';
+import { PlaceShelter } from '../campaign/place-shelter';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback } from './action-feedback';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -171,7 +172,7 @@ export class Narrator {
   // What came of a command and what the place come to says, as the leaf's telling begins: read by the leaf, and by a
   // journey's leg passed, told by what came of it alone (see passed).
   private static came(campaign: Campaign, screen: Pick<Screen, 'place' | 'observed'>, told?: Told, opening?: Opening) {
-    const defs = this.defs(campaign), shelter = this.shelter(campaign, screen.place.id);
+    const defs = this.defs(campaign), shelter = PlaceShelter.of(campaign, screen.place.id);
     const seenBefore = this.seenBefore(campaign), turned = this.skyTurned(told?.event);
     const known = [...seenBefore].some(id => Narrator.def(defs, id)?.place === screen.place.id);
     // The sky is told when the company comes out under it (from indoors, or at the start), or when it turns; walking on
@@ -320,26 +321,10 @@ export class Narrator {
   private static cameOut(campaign: Campaign, event: CampaignEvent): boolean {
     const player = campaign.playerActor, left = event.changes.map(c => new RegExp(`^- at\\(${player}, (.+)\\)$`).exec(c)?.[1])
       .find(Boolean);
-    return !left || this.shelter(campaign, left) !== 'outdoors';
+    return !left || PlaceShelter.of(campaign, left) !== 'outdoors';
   }
   private static skyTurned(event?: CampaignEvent): boolean {
     return !!event?.changes.some(c => /state\([^,]*sky,/.test(c));
-  }
-  // Where the company stands, as the place says it, or as its kind and setting imply: a room of a building is under
-  // a roof; a green, a road and wild country are open to the sky.
-  static shelter(campaign: Pick<Campaign, 'module'>, place: string): Shelter | undefined {
-    // By the module's kept index: a map of every entity made afresh on each call had been most of a step's narration
-    // in a world of 10,000 rooms (performance-report.md §3).
-    const entities = EntityIndex.of(campaign.module.entities).byId;
-    let at: Entity | undefined = entities.get(place);
-    if (at?.space?.shelter) { return at.space.shelter; }
-    for (let n = 0; at?.space?.parent && n < 8; n++) {
-      at = entities.get(at.space.parent);
-      if (at?.space?.shelter) { return at.space.shelter; }
-      if (at?.space?.kind === 'building') { return 'indoors'; }
-      if (at?.space && ['settlement', 'wilderness', 'region'].includes(at.space.kind)) { return 'outdoors'; }
-    }
-    return undefined;
   }
   // Who and what is here: as they can be seen now, or simply who they are.
   // Whoever fell in the fight just told: told dead by it, not again as lying dead above its telling ("The rats lie

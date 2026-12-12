@@ -5,7 +5,7 @@ import { FictionalTime } from '../campaign/fictional-time';
 import { Calendar } from '../campaign/calendar';
 import { Voice } from './voice';
 import { Editor } from './editor';
-import { Narrator } from '../presentation/narrator';
+import { PlaceShelter } from '../campaign/place-shelter';
 import type { Voiced } from './telling';
 import { RegionGeography } from '../world/region-geography';
 
@@ -39,7 +39,7 @@ export class Journeys {
         used, values }, [['journey-depart', { shelter: 'underground', light: this.lit(campaign) ? 'carried' : 'none' }]]);
     }
     // Out of the world the hour and the sky are not seen either: the way is told plainly, and nothing of the light.
-    if ([from, to].every(p => Narrator.shelter(campaign, p) === 'elsewhere')) {
+    if ([from, to].every(p => PlaceShelter.of(campaign, p) === 'elsewhere')) {
       return this.going(campaign, event, from, start) ? [] : this.voiced({ moment: `${campaign.readout.seed}:${event.elapsed}`,
         used, values }, [['journey-depart', {}]]);
     }
@@ -87,7 +87,7 @@ export class Journeys {
   static below(campaign: Campaign, way: string, from: string, to: string): boolean {
     const kind = campaign.world.one('passageKind', way)?.replace(/^.*way_/, '') ?? '';
     return ['tunnel', 'culvert', 'crawl', 'shaft', 'drift'].includes(kind)
-      || [from, to].every(p => Narrator.shelter(campaign, p) === 'underground');
+      || [from, to].every(p => PlaceShelter.of(campaign, p) === 'underground');
   }
   // Whether the company carries a light: under the ground it was said to go on "by the light you carry" with nothing
   // lit (play 9).

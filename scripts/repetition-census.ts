@@ -6,7 +6,7 @@ import { RunnerFight } from '../src/cli/runner-fight';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import type { PlaySession } from '../src/session/play-session';
 import { Draw } from '../src/autoplay/draw';
-import { Narrator } from '../src/presentation/narrator';
+import { PlaceShelter } from '../src/campaign/place-shelter';
 import { LedUnchosen } from '../src/presentation/led-unchosen';
 import { Engagement } from '../src/presentation/engagement';
 import { AsMeant } from '../test/support/as-meant';
@@ -92,7 +92,7 @@ export class RepetitionCensus {
     return [...new Set([...bands, ...seen])];
   }
   static below(s: PlaySession, at: string): boolean {
-    return !!at && Narrator.shelter(s.campaign, at) === 'underground';
+    return !!at && PlaceShelter.of(s.campaign, at) === 'underground';
   }
   // Whether the company is engaged in an occasion, not a threat (a hand of cards, a riddle put), as the engine has it.
   static engaged(s: PlaySession): boolean { return !!Engagement.of(s.campaign).engaged; }

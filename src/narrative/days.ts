@@ -3,7 +3,7 @@ import type { CampaignEvent } from '../campaign/campaign-types';
 import { Voice } from './voice';
 import { Editor } from './editor';
 import { Journeys } from './journeys';
-import { Narrator } from '../presentation/narrator';
+import { PlaceShelter } from '../campaign/place-shelter';
 import type { Voiced } from './telling';
 
 // The day's turn as a wait comes to it (data/voice/day.json): first light, or dark, told by where the company waits
@@ -16,7 +16,7 @@ export class Days {
     const kind = this.kinds[campaign.operator(event.action)?.schema ?? ''];
     if (!kind || event.result !== 'success' || event.cut) { return []; }
     const at = campaign.world.one('at', campaign.playerActor ?? 'party');
-    const shelter = (at && Narrator.shelter(campaign, at)) ?? 'outdoors';
+    const shelter = (at && PlaceShelter.of(campaign, at)) ?? 'outdoors';
     const context = { shelter, ...shelter === 'outdoors' ? { sky: Journeys.sky(campaign, at ?? '', event.elapsed) } : {} };
     // The closest fit not said yet, else a looser one not said yet, else the closest said longest ago.
     const tiers = Voice.tiers(kind, context), pool = tiers.find(t => t.some(l => !used.has(l.id))) ?? tiers[0] ?? [];

@@ -5,7 +5,7 @@ import { PartyCapabilities } from '../rules/party-capabilities';
 import type { Campaign } from '../campaign/campaign';
 import { CompanySenses } from './company-senses';
 import type { Screen } from './screen-types';
-import { Narrator } from './narrator';
+import { PlaceShelter } from '../campaign/place-shelter';
 
 // An instrument of observation, as the company has it now (the owner, 14 November: earned, contextual, optional,
 // authoritative and honest): what it reads, in words no more precise than the company could know, the emblem it is
@@ -43,9 +43,9 @@ export class Instruments {
   // middle of the act that watches the sky, when no frame may be built (MT-24).
   static night(campaign: Campaign, at: { place: string; daylight: string }): Night | undefined {
     const start = campaign.readout.calendar;
-    // Under the sky as the narrator reckons it (Narrator.shelter): a town's green declares no shelter and is out of
+    // Under the sky as the narrator reckons it (PlaceShelter): a town's green declares no shelter and is out of
     // doors (the instrument had read only places that declare themselves open: Porthalen's green had no sky at night).
-    if (!start || Narrator.shelter(campaign, at.place) !== 'outdoors') { return undefined; }
+    if (!start || PlaceShelter.of(campaign, at.place) !== 'outdoors') { return undefined; }
     const date = Calendar.date(start, campaign.readout.elapsed);
     const dark = ['night', 'evening'].includes(at.daylight);
     const sign = this.reader(campaign) ? SettingPort.sky.signs.find(s => s.month === date.name) : undefined;

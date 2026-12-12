@@ -11,7 +11,7 @@ import type { Finding } from './kyr-lint';
 import { CommitmentLint } from './commitment-lint';
 import { LintSource } from './lint-source';
 import { ModuleShadow } from '../campaign/module-shadow';
-import { Narrator } from '../presentation/narrator';
+import { PlaceShelter } from '../campaign/place-shelter';
 
 // One campaign's findings, gathered by named checks over its loaded world.
 export class CampaignLint {
@@ -100,7 +100,7 @@ export class CampaignLint {
   skies() {
     const sky = /\b(sun|sunlight|sunshine|sunlit|daylight|blue sky|moonlight|starlight|the stars)\b/i;
     for (const o of this.module.observations ?? []) {
-      if (!o.place || Narrator.shelter(this.session.campaign, o.place) !== 'underground') { continue; }
+      if (!o.place || PlaceShelter.of(this.session.campaign, o.place) !== 'underground') { continue; }
       if (o.aspect === 'weather' || sky.test(o.text)) {
         this.add('advice', 'sky', `${o.id} tells the sky at ${o.place}, under the ground: "${o.text.slice(0, 60)}"`);
       }
@@ -116,7 +116,7 @@ export class CampaignLint {
       if (o.aspect === 'weather' || !told.test(o.text) || JSON.stringify(o.when).includes(`"${sky}"`)) { continue; }
       // Near a thing or someone, where they are.
       const room = o.place && (this.world.one('at', o.place) ?? o.place);
-      if (room && Narrator.shelter(this.session.campaign, room) !== 'outdoors') { continue; }
+      if (room && PlaceShelter.of(this.session.campaign, room) !== 'outdoors') { continue; }
       this.add('advice', 'weather', `${o.id} tells the weather without asking the sky: "${o.text.slice(0, 60)}"`);
     }
   }
