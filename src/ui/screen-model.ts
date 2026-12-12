@@ -27,7 +27,7 @@ import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../pr
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
-import { Seats } from '../world/seats'; import { TalkWeight } from '../presentation/talk-weight';
+import { TalkWeight } from '../presentation/talk-weight';
 import { Stakes } from '../presentation/stakes'; import { Quarters } from '../presentation/quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
 import { ScreenKnowledge } from './screen-knowledge';
@@ -449,7 +449,8 @@ export class ScreenModel {
       const catalog = campaign.catalog, d = catalog.get(i.definition), acts = grouped.items.get(i.id) ?? [];
       const kept = ItemUses.kept(catalog, i.definition, acts, carried);
       const plate = PresentationResources.itemPlates().kind(i.definition, catalog);
-      const points = Seats.line(campaign.world, i.definition), mends = ItemUses.mends(catalog.use(i.definition));
+      const points = PresentationResources.readings().points(campaign.world, i.definition);
+      const mends = ItemUses.mends(catalog.use(i.definition));
       return { id: i.id, name: ItemNames.shown(entities.get(i.id)?.name, d.name), kind: i.definition,
         description: d.description, ...plate ? { plate } : {},
         owner: c.id, ownerName: c.name, equipped: !!i.equipped, ...ItemStow.of(catalog, c, i, this.lights(d.use)),

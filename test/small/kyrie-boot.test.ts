@@ -22,9 +22,9 @@ const at = (path: string) => JSON.stringify(`${root}/${path}`);
 describe('Kyrie booted', () => {
   it('is booted here by the preload, each part once and in order, a second boot the same', () => {
     expect(Kyrie.booted).toBe(true);
-    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'realiser', 'carrier', 'store']);
+    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'realiser', 'readings', 'carrier', 'store']);
     expect(Kyrie.boot()).toBe(Kyrie);
-    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'realiser', 'carrier', 'store']);
+    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'realiser', 'readings', 'carrier', 'store']);
     expect(Kyrie.config).toBe(Config.current);
     expect(Kyrie.config.env).toBe('test');
   });

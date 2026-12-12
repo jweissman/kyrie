@@ -1,4 +1,4 @@
-import { AuthoredLand } from '../world/authored-land';
+import { PresentationResources } from '../ports/presentation-resources';
 import { Bearings } from '../rules/bearings';
 import { LandModel } from './land-model';
 import type { Entity, Module } from 'kyr-lang';
@@ -9,7 +9,7 @@ import type { ExitRow, PlaceRef } from './screen-types';
 // Beorquudu" until each said which way it lay.
 export class Headings {
   static of(module: Module, path: PlaceRef[], here: string | undefined, exits: ExitRow[]): ExitRow[] {
-    const region = path.findLast(p => p.kind === 'region')?.id, chart = region ? AuthoredLand.of(module, region) : undefined;
+    const region = path.findLast(p => p.kind === 'region')?.id, chart = region ? PresentationResources.readings().chart(module, region) : undefined;
     const from = here !== undefined ? chart?.places[here] : undefined;
     if (!chart || from === undefined || !exits.some(e => LandModel.tract.test(e.destination.id))) { return exits; }
     return exits.map(e => {
@@ -30,7 +30,7 @@ export class Headings {
   // nearer, or where the place is not on this country's land.
   static toward(module: Module, at: { path: PlaceRef[]; here: string; exits: ExitRow[] },
     place: { id: string; entities: Map<string, Entity> }): string | undefined {
-    const region = at.path.findLast(p => p.kind === 'region')?.id, chart = region ? AuthoredLand.of(module, region) : undefined;
+    const region = at.path.findLast(p => p.kind === 'region')?.id, chart = region ? PresentationResources.readings().chart(module, region) : undefined;
     const from = chart?.places[at.here], cell = chart && new LandModel(chart, place.entities).cell(place.id);
     // A road the aim names is anywhere along it (the bridge the father went out by, on the road to Brightbridge).
     const to = chart?.roads[place.id] ?? (cell !== undefined ? [cell] : []);

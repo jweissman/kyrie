@@ -3,6 +3,7 @@ import { Kyrie, type KyrieBoot } from '../Kyrie';
 import type { InstalledDomain } from '../ports/installed';
 import { ParseStore } from '../campaign/parse-store';
 import { Composition } from '../world/compose/composition';
+import { ScreenReadings } from '../world/screen-readings';
 
 // Kyrie booted where Node or Bun runs the engine (the terminal, the tools and scripts, the specs): an installation
 // carried along each asynchronous operation through its awaits, so two campaigns under two installations may be
@@ -11,7 +12,8 @@ import { Composition } from '../world/compose/composition';
 // setting's realiser given the runtime (Composition.realiser, OR-8593), as every root's boot gives it.
 export class NodeBoot {
   static boot(o: KyrieBoot = {}): typeof Kyrie {
-    return Kyrie.boot({ realiser: Composition.realiser, carrier: new AsyncLocalStorage<InstalledDomain>(),
+    return Kyrie.boot({ realiser: Composition.realiser, readings: ScreenReadings.given,
+      carrier: new AsyncLocalStorage<InstalledDomain>(),
       store: NodeBoot.store, ...o });
   }
   private static store(this: void): ParseStore | undefined { return ParseStore.open(); }

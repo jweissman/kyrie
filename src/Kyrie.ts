@@ -4,6 +4,7 @@ import { PresentationInstall } from './paintings/presentation-install';
 import { Config, type KyrieConfig } from './ports/config';
 import { Installed, type Carrier } from './ports/installed';
 import { Realiser, type RealiserDomain } from './ports/realiser';
+import { PresentationResources, type WorldReadings } from './ports/presentation-resources';
 
 // Kyrie, the composition root (OR-8326; doc/design/kyrie-front-door-2026-12-12.md §1–3): above everything, the
 // setting's modules included, and imported only by the roots (bin/kyrie, the browser's worker and pages, the
@@ -16,6 +17,8 @@ import { Realiser, type RealiserDomain } from './ports/realiser';
 //   the setting's realiser given the runtime, where the root gives one (Realiser, OR-8593: how a campaign's kits are
 //   composed, which only the world knows, and which this file cannot import without the world's folders and the
 //   runtime's root reaching each other: the roots' boots give it, src/boot/node-boot.ts, web's worker and pages);
+//   what the screen reads of the world's own making, where the root gives it (ScreenReadings, OR-8590), for the same
+//   reason;
 //   the installation carried through awaits, where the process has a carrier (Node's and Bun's AsyncLocalStorage);
 //   the parse store kept on disk, where the process has one.
 // A second boot returns the Kyrie booted. A root leaves out what it has none of: the browser has no carrier and keeps
@@ -28,10 +31,12 @@ export interface KyrieBoot {
   carrier?: Carrier;
   // How the setting composes a campaign's kits (Composition.realiser); none, a campaign that asks for kits says so.
   realiser?: RealiserDomain;
+  // What the screen reads of the world's own making (ScreenReadings.given); none, the screen's plain readings.
+  readings?: WorldReadings;
   // The parse store, opened once the configuration is read (it says whether one is kept); false, none.
   store?: false | (() => ParseStorage | undefined);
 }
-export type BootPart = 'config' | 'setting' | 'paintings' | 'realiser' | 'carrier' | 'store';
+export type BootPart = 'config' | 'setting' | 'paintings' | 'realiser' | 'readings' | 'carrier' | 'store';
 export class Kyrie {
   private static done = false;
   // What the boot did, in its order: once, however many times it is asked.
@@ -46,6 +51,7 @@ export class Kyrie {
     SettingInstall.install(); this.parts.push('setting');
     PresentationInstall.install(); this.parts.push('paintings');
     if (o.realiser) { Realiser.provide(o.realiser); this.parts.push('realiser'); }
+    if (o.readings) { PresentationResources.provide({ readings: o.readings }); this.parts.push('readings'); }
     if (o.carrier) { Installed.carriedBy(o.carrier); this.parts.push('carrier'); }
     if (o.store) { ParseCache.store ??= o.store(); this.parts.push('store'); }
     return this;

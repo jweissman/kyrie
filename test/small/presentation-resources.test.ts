@@ -13,6 +13,7 @@ import scenery from '../../data/paintings/scenery.json';
 import proseLint from '../../data/editorial/prose-lint.json';
 import quarters from '../../data/generation/town/quarters.json';
 import tracts from '../../data/generation/scenes/tracts.json';
+import { ScreenReadings } from '../../src/world/screen-readings';
 
 class OtherPresentation {
   static voice<T>(id: string): T | undefined {
@@ -38,6 +39,9 @@ describe('installed presentation resources', () => {
       expect(Fits.fits({ place: { name: 'a place' } }, 'absent')).toBe(true);
       expect([ProseLint.entries, ProseLint.source('a banned word'), Scenery.views, SceneKinds.kinds,
         PresentationResources.quarters()]).toEqual([[], [], {}, [], {}]);
+      const plain = PresentationResources.readings();
+      expect([plain.terrain('marsh'), plain.chart({} as never, 'absent'), plain.points({} as never, 'absent')])
+        .toEqual(['marsh', undefined, undefined]);
     });
   });
   it('gives Westernesse its installed table and portrait resources', () => {
@@ -52,6 +56,9 @@ describe('installed presentation resources', () => {
     expect(PresentationResources.quarters()).toBe(quarters.quarters);
     expect(Overland.ordinary).toBe(tracts.land.meadow.minutes);
     expect(SceneKinds.kinds.length).toBe(scenery.kinds.length);
+    // And what the screen reads of the world's own making, given by the root's boot (ScreenReadings).
+    expect(PresentationResources.readings()).toBe(ScreenReadings.given);
+    expect(PresentationResources.readings().terrain('marsh')).toBe('fen');
   });
   it('reads tables and derived signs from the installation in scope', () => {
     const presentation: PresentationDomain = { ...PresentationResources.defaults(),

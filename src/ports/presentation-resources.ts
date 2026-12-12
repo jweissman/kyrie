@@ -1,7 +1,7 @@
 import type { CardPicture } from './card-picture';
 import type { Campaign } from '../campaign/campaign';
 import type { ItemCatalog } from '../item-catalog';
-import type { World } from 'kyr-lang';
+import type { LandChart, Module, World } from 'kyr-lang';
 import { Installed } from './installed';
 
 export interface Face { id: string; src: string; medium: string; at?: [number, number] }
@@ -48,6 +48,14 @@ export interface SceneryTable {
 }
 // A banned expression or construction of the setting's editorial (data/editorial/prose-lint.json), with why.
 export interface ProseLintEntry { phrase?: string; pattern?: string; why: string; evidence: string }
+// What the screen reads of the world's own making, which only the setting's world knows (given by the roots' boots:
+// Kyrie.boot's readings, src/world/screen-readings.ts): a country's terrain in the words a journey says it in, a
+// region's land as its author set its places, and what a thing that points says from where the company stands.
+export interface WorldReadings {
+  terrain(terrain: string): string;
+  chart(module: Module, region: string): LandChart | undefined;
+  points(world: World, kind: string): string | undefined;
+}
 export interface PresentationDomain {
   // The setting's Atlas, as the Mercy text of its ontology (Emphasis reads it: data/rules/atlas.mercy); none, every
   // act neutral and said by nothing.
@@ -67,6 +75,7 @@ export interface PresentationDomain {
   quarters: Record<string, { roles: string[] }>;
   // What crossing a stretch of open ground takes, in minutes (the land's tracts: a meadow's).
   openGround: number;
+  readings: WorldReadings;
 }
 
 // Presentation resources belong to the installed setting. Readers keep plain behaviour when none has been installed:
@@ -84,6 +93,9 @@ export class PresentationResources {
   private static noSitting(): string | undefined { return undefined; }
   private static noItem(): Portrait | undefined { return undefined; }
   private static noKind(): Portrait | undefined { return undefined; }
+  private static sameTerrain(terrain: string): string { return terrain; }
+  private static noChart(): LandChart | undefined { return undefined; }
+  private static noPoints(): string | undefined { return undefined; }
   private static current(): PresentationDomain { return Installed.optional('presentation') ?? absent; }
   static provide(parts: Partial<PresentationDomain>): void {
     Installed.provide('presentation', { ...absent, ...this.current(), ...parts });
@@ -102,6 +114,7 @@ export class PresentationResources {
   static readonly proseLint = (): readonly ProseLintEntry[] => this.current().proseLint;
   static readonly quarters = (): Record<string, { roles: string[] }> => this.current().quarters;
   static readonly openGround = (): number => this.current().openGround;
+  static readonly readings = (): WorldReadings => this.current().readings;
   static defaults(): PresentationDomain {
     return {
       atlas: '',
@@ -119,6 +132,7 @@ export class PresentationResources {
       proseLint: [],
       quarters: {},
       openGround: 60,
+      readings: { terrain: this.sameTerrain, chart: this.noChart, points: this.noPoints },
     };
   }
 }

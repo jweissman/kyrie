@@ -1,4 +1,4 @@
-import { AuthoredLand } from '../world/authored-land';
+import { PresentationResources } from '../ports/presentation-resources';
 import { Spatial, EntityIndex, WorldMemo, ObservationText, type Entity, type LandChart, type World } from 'kyr-lang';
 import { WaysInto } from './ways-into';
 import { ActionTime } from '../campaign/action-time';
@@ -141,7 +141,8 @@ export class ChartModel {
   // Across the open country the company knows (see LandModel.explored): the ways between any two stretches of it it
   // has seen, walked or not, so that a place seen from high ground can be set out toward over the land between.
   private across(model: PassageModel, visited: Set<string>, at: { roam: boolean; home?: string }): WayInfo[] {
-    const { roam, home } = at, chart = home ? AuthoredLand.of(this.world.module, home) : undefined;
+    const { roam, home } = at;
+    const chart = home ? PresentationResources.readings().chart(this.world.module, home) : undefined;
     const prefix = chart && Object.keys(chart.places).find(id => LandModel.tract.test(id))?.replace(/\d+$/, '');
     if (!chart || !prefix) { return []; }
     const known = roam ? Object.values(chart.places)
@@ -158,7 +159,7 @@ export class ChartModel {
   // across it plans over as known, and the rest as it is reckoned (see Overland).
   land(visited: Set<string>): { chart: LandChart; known: Set<number> } | undefined {
     const home = this.regionOf(this.world.one('at', this.actor));
-    const chart = home ? AuthoredLand.of(this.world.module, home) : undefined;
+    const chart = home ? PresentationResources.readings().chart(this.world.module, home) : undefined;
     return chart && { chart, known: new LandModel(chart, this.entities)
       .known({ visited, sighted: this.sighted(), surveys: this.surveys() }) };
   }
@@ -252,7 +253,7 @@ export class ChartModel {
   }
   // A plan with where the company stands on it (see ChartHere).
   private marked(plan: { chart?: Chart; region?: RegionChart }, stands: Standing) {
-    const chart = stands.region ? AuthoredLand.of(this.world.module, stands.region) : undefined;
+    const chart = stands.region ? PresentationResources.readings().chart(this.world.module, stands.region) : undefined;
     return ChartHere.marked(plan, stands, chart && new LandModel(chart, this.entities));
   }
   // The chart as it is drawn from where the company stands, with nowhere on it marked as where it is (see marked).
@@ -388,7 +389,7 @@ export class ChartModel {
   private region(ways: WayInfo[], visited: Set<string>, stands: Standing): { region?: RegionChart } {
     const areas = new Map<string, RegionChart['areas'][number]>(), edges = new Map<string, RegionChart['edges'][number]>();
     const home = stands.region;
-    const chart = home ? AuthoredLand.of(this.world.module, home) : undefined;
+    const chart = home ? PresentationResources.readings().chart(this.world.module, home) : undefined;
     const land = chart ? new LandModel(chart, this.entities, this.joined()) : undefined;
     for (const v of [...visited].filter(v => this.regionOf(v) === home)) { this.mark(areas, v, visited); }
     // What the company has been told of (a site named to it, leadsTo) is on its map too, before it has been there.

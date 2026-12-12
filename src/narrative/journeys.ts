@@ -1,3 +1,4 @@
+import { PresentationResources } from '../ports/presentation-resources';
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { type LandChart, ModuleWriter } from 'kyr-lang';
@@ -7,7 +8,6 @@ import { Voice } from './voice';
 import { Editor } from './editor';
 import { PlaceShelter } from '../campaign/place-shelter';
 import type { Voiced } from './telling';
-import { RegionGeography } from '../world/region-geography';
 
 // A way across country, told as it goes (data/voice/journey.json): setting out, by the hour and the sky; the land the
 // road runs through, by what its cells are; the light going on the way; and coming in sight of where it ends. Only a
@@ -65,7 +65,8 @@ export class Journeys {
     if (!/^link[^_]*__march$/.test(way)) { return undefined; }
     const [behind, ahead] = [this.country(campaign, from), this.country(campaign, to)];
     return behind && ahead ? { land: { land: behind === ahead ? 'march-alike' : 'march' },
-      words: { behind: RegionGeography.terrain(behind), ahead: RegionGeography.terrain(ahead) } } : undefined;
+      words: { behind: PresentationResources.readings().terrain(behind),
+        ahead: PresentationResources.readings().terrain(ahead) } } : undefined;
   }
   // The sky over a place at an hour, as the voice tables know it: the weather's, else cold or fair.
   static sky(campaign: Campaign, place: string, elapsed: number): string {

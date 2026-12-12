@@ -1139,8 +1139,14 @@ Feature: Architecture and layers
       boot as presentation resources (src/ports/presentation-resources.ts: scenery, proseLint, quarters, openGround;
       SettingInstall and PresentationInstall give them, plain where none is installed): the scenery and the kinds of
       scene, the prose lint, a town's quarters and the overland's open ground read them, each made once for what is
-      given. Layers 9 -> 4. Left: the player's four readings of src/world (the journeys' terrain words, the chart and
-      headings' authored land, the screen's seat line); then the move to packages/kyrie-runtime (OR-8593)
+      given. Layers 9 -> 4. The player's four readings of src/world given by the roots' boots as presentation resources
+      (WorldReadings: a country's terrain in a journey's words, a region's authored land, what a thing that points says;
+      ScreenReadings in src/world, Kyrie.boot's readings, plain where none is given): the journeys, the chart, the
+      headings and the screen's things read them. Layers 4 -> 0: neither the runtime nor the player imports a file of
+      the setting, and the campaign's value closure is 207 files, all of the runtime (canon 0, data 0). What the row
+      asked is met (the runtime imports no src/canon; the canon out of the core's closure), held by test/small/layers
+      and the ports' specs (bestiary, materials-belief, vocabulary, generation, creatures, catalog,
+      presentation-resources); the lead to close it
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement
@@ -1177,7 +1183,23 @@ Feature: Architecture and layers
       the setting (Composition.of). The world <-> campaign cycle is gone (11 edges -> 0: no folder cycle left), the
       layer lint 34 -> 33, and the campaign's value closure 305 -> 294 files, none of the world (12 -> 0). Still
       wanted: the closure's 15 canon files and its data (OR-8590's catalog port), then the move to
-      packages/kyrie-runtime
+      packages/kyrie-runtime. 15 December (catalog2-1215): OR-8590 met, the layer lint at 0 and the campaign's value
+      closure 207 files, all of the runtime. The plan for packages/kyrie-runtime, enforce first and move later
+      (platform-separation.md): (1) hold what is met: a census of the runtime's value closure (the campaign's, and every
+      runtime file's) counting files of another layer, at 0, beside the layer lint; and the runtime's packages named and
+      held: kyr-lang, deem, ohm-js (src/rules/amounts) and languages (src/ports/names), nothing else. (2) What is Node's
+      out of the runtime: src/campaign/parse-store.ts (node:fs, node:path, node:crypto, node:v8) and
+      node-bundle-source.ts (node:fs/promises) to the Node boot (src/boot) behind a port the boot gives, as the carrier
+      and the store are; single-module.ts's read of process.env or Bun to the configuration (Config). (3) The runtime's
+      surface: 192 of its 245 files are imported from outside it (the setting, the player, the clients, the specs); an
+      exports map of that many is no boundary, so name the surface first (the ports, the campaign, the content, the item
+      catalog, the rules' kernel) and lint every import from outside through it, falling to that surface before anything
+      moves. (4) Its own order holds already (ports < rules < the root's files < campaign, no edge back, src/kept
+      beside), so the move goes in that order, each a commit: src/ports and src/kept, then src/rules, then the root's 44
+      runtime files (deciding of each fantasy-shaped one, content.ts, creature-variants.ts, kind-defenses.ts, whether it
+      is the runtime's or the fantasy rules' and so the setting's), then src/campaign, packages/kyrie-runtime a Bun
+      workspace as packages/kyr-lang is, every importer rewritten to the package's exports. (5) The browser's worker
+      imports the package without (2)'s Node files; the page's build proves it
     When: M23, Instruments
 
   @OR-8589 @P3 @direction
