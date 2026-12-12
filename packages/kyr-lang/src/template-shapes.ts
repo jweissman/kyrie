@@ -17,8 +17,7 @@ import { ParseCache } from './parse-cache';
 // string does (where its declaration is then filled whole); anything else is put in as its text, which the holed
 // lines then hold as the filled ones do. A declaration
 // whose field does not hold every hole in its lines is written as its text, as is every declaration that is read
-// with the module's other fields rather than declared alone (a module's own kinds, a capability, an ending, a
-// relation's signature, a situation's place in its file).
+// with the module's other fields rather than declared alone (an ending, a situation's place in its file).
 // together: read with the module's other fields, never filled from its holes, however its lines are read.
 export interface Held { from: number; to: number; field?: Field; together?: true }
 interface Mark { fill: string; number: boolean }
@@ -29,7 +28,7 @@ export class TemplateShapes {
   private static readonly mark = /qz(\d+)zq/g;
   private static readonly numbered = /90909(\d{4})/g;
   private static readonly base = 909090000;
-  private static readonly key = '\u0001template shapes 6\u0000';
+  private static readonly key = '\u0001template shapes 7\u0000';
   // Of each holed text, its declarations, by their lines; null where its lines are not each a declaration's own.
   static readonly known = new Map<string, Held[] | null>();
   static readonly most = 20000;
@@ -186,7 +185,7 @@ export class TemplateShapes {
     const fields = this.fields(split.head, split.chunks.map(c => c.text));
     held.forEach((h, i) => {
       const f = fields[i];
-      if (f && !this.together.has(f.field) && !this.capability(f) && !this.spanned(f)) {
+      if (f && !this.together.has(f.field) && !this.spanned(f)) {
         h.field = { field: f.field, value: f.value };
       } else if (f) { h.together = true; }
     });
@@ -216,10 +215,6 @@ export class TemplateShapes {
   // A declaration that keeps where it was written (a riddle's span, for its semantic record) is read where it is: its
   // holed reading would keep the line and column of the template's text.
   private static spanned(f: Field): boolean { return /"span":\{"line":/.test(JSON.stringify(f.value)); }
-  // A capability is read with the module's own kinds (CatalogParser.declare).
-  private static capability(f: Field): boolean {
-    return f.field === 'entity' && (f.value as { type?: string }).type === 'capability';
-  }
   // The declarations' fields, each by its own holed text with its holes numbered from the first (canon): kept in the
   // process and with the parses, so that a section unknown whole reads only the declarations no section had (a
   // section's holes are numbered by which of its values are alike, and its pieces put in as they are vary it: a fresh

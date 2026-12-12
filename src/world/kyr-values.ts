@@ -2,6 +2,6 @@
 // generated-ir.md), and the parser's types and calls they are made of, through one door: the country's writers import
 // them here rather than each reaching into the language (test/small/lang-entry), and not through Kyr's entry, which
 // the generators' folder may not import without closing a cycle (test/small/cycles).
-export { ModuleSource, type FileSource } from 'kyr-lang';
+export { ModuleSource, type FileSource, type PersonPart } from 'kyr-lang';
 export { ModuleWriter } from 'kyr-lang';
 export type { Change, Entity, Observation, ObservationView, Predicate } from 'kyr-lang';

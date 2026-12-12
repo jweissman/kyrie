@@ -110,8 +110,9 @@ describe('kyrie inspect --why', () => {
     expect(await WhyPlacement.report(await Why.loose('fells'), undefined, 'nowhere')).toEqual(['Nothing was placed as or at nowhere.']);
   });
   it('names the generator whose template wrote a line of generated Kyr, the most particular first', () => {
-    expect(WhyWriter.of('  Person s1_merchant "Mik" at s1_shop { Role "salter". Ancestry lizardfolk. Peaceable.'))
-      .toEqual([expect.stringMatching(/^src\/world\/settlement-writer\.ts:\d+$/)]);
+    // (A townsperson is a value since OR-8067, its generator in its provenance: a gate's land is still a template's.)
+    expect(WhyWriter.of('  Place gate_longman_land "the marches of Merrowdale" is wilderness within region at 3, 4.'))
+      .toEqual([expect.stringMatching(/^src\/world\/region-gates\.ts:\d+$/)]);
     expect(WhyWriter.of('Topic s1_u_rats_job_ask with s1_merchant "Ask {s1_merchant} about the rats in the corn-store"'
       + ' when (toldMatter(s1_merchant, actor) or knows(actor, s1_u_notice) or been(actor, s1_u_store)) and not s1_u_given(s1_u_rats_job)'
       + ' and not s1_u_done(s1_u_rats_job) once {'))

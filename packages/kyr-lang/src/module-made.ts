@@ -104,13 +104,17 @@ export class ModuleMade {
   // The fields the catalog is declared from: the text's, with the kinds made as values among them where their lines
   // were (text: each one's index among the text's fields, none for a value's); and the kinds' sites.
   private static own(fields: Field[], starts: number[]) {
-    const values = DeclaredValues.kinds();
-    if (!values.length) { return { fields, text: fields.map((_f, i) => i), spans: ModuleMade.kinds(fields, starts) }; }
+    const values = DeclaredValues.kinds(), able = DeclaredValues.capabilities() as Field[];
+    if (!values.length && !able.length) {
+      return { fields, text: fields.map((_f, i) => i), spans: ModuleMade.kinds(fields, starts) };
+    }
     const all = [...fields.map((f, i) => ({ f, at: starts[i]!, i })),
       ...values.map(v => ({ f: v.field as Field, at: v.at, i: undefined }))].sort((a, b) => a.at - b.at);
     const spans = all.flatMap(({ f, at, i }) => f.field === 'localkind' || f.field === 'localspecies'
       ? [{ name: (f.value as { id: string }).id, span: { field: f.field, at,
         ...i === undefined ? { generator: values.find(v => v.at === at && v.field === f)!.generator } : {} } }] : []);
-    return { fields: all.map(x => x.f), text: all.map(x => x.i), spans };
+    // (The capabilities its values name, read with them: CatalogParser.declare.)
+    return { fields: [...all.map(x => x.f), ...able], text: [...all.map(x => x.i), ...able.map(() => undefined)],
+      spans };
   }
 }

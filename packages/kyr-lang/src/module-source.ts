@@ -6,6 +6,9 @@ import { TemplatedPredicates } from './templated-predicates';
 import { TemplateShapes } from './template-shapes';
 import { DeclaredLines } from './declared-lines';
 import type { Field } from './module-made';
+import { PersonParser } from './person-parser';
+import { PersonParts, type PersonPart } from './person-parts';
+import { KyrText } from './kyr-text';
 
 // What a generator declares as typed values rather than Kyr text (AX-04; doc/architecture/mission-22/generated-ir.md,
 // the review of generated parsing's §1): lowered into the same Module elements the parser makes of the text, before
@@ -74,8 +77,8 @@ export class ModuleSource {
     return ModuleSource.asText ? kyr : ModuleSource.line({ passage, kyr, provenance });
   }
   // A line standing for a declaration made as the parser's field for its line.
-  static field(field: DeclaredField, kyr: string, provenance: Provenance): string {
-    return ModuleSource.asText ? kyr : ModuleSource.line({ field, kyr, provenance });
+  static field(field: DeclaredField, kyr: string, provenance: Provenance, pad = 0): string {
+    return ModuleSource.asText ? kyr : ModuleSource.line({ field, kyr, provenance, ...pad ? { pad } : {} });
   }
   // A line standing for an Initially made as a value: the Change its line makes.
   static initially(initial: Change, kyr: string, provenance: Provenance): string {
@@ -157,17 +160,58 @@ export class ModuleSource {
     return ModuleSource.field({ field: 'item', value }, `  Item ${i.id} ${JSON.stringify(i.name)} is ${i.kind} `
       + `${i.inside ? 'in' : 'at'} ${i.place}${i.hidden ? ` hidden until ${i.hidden}` : ''}.`, provenance);
   }
-  // `Discovery <id> "<text>"[ { Found by searching <place> "<text>". … }]`, made as the field its lines are; as its
-  // Kyr, each of its lines its own, as a writer's lines are (a country's files part where they did).
-  static discovery(provenance: Provenance, d: { id: string; text: string; found?: { place: string; text: string }[] }):
-    string[] {
+  // `Discovery <id> "<text>"[ { Source <id> "<text>" at <place> readable by <readers>. … Found by searching <place>
+  // "<text>". … }]`, made as the field its lines are; as its Kyr, each of its lines its own, as a writer's lines are
+  // (a country's files part where they did). A source: a notice nailed up where it is read (RegionBorders).
+  static discovery(provenance: Provenance, d: { id: string; text: string; found?: { place: string; text: string }[];
+    sources?: { id: string; text: string; place: string; readers: string[] }[] }): string[] {
     const q = JSON.stringify, found = d.found?.length ? d.found : undefined;
-    const kyr = found ? [`  Discovery ${d.id} ${q(d.text)} {`,
-      ...found.map(f => `    Found by searching ${f.place} ${q(f.text)}.`), '  }'].join('\n')
+    const sources = d.sources?.length ? d.sources : undefined;
+    const kyr = found || sources ? [`  Discovery ${d.id} ${q(d.text)} {`,
+      ...(sources ?? []).map(s => `    Source ${s.id} ${q(s.text)} at ${s.place} readable by ${s.readers.join(', ')}.`),
+      ...(found ?? []).map(f => `    Found by searching ${f.place} ${q(f.text)}.`), '  }'].join('\n')
       : `  Discovery ${d.id} ${q(d.text)}.`;
     if (ModuleSource.asText) { return kyr.split('\n'); }
-    return [ModuleSource.field({ field: 'information', value: { id: d.id, text: d.text, sources: [],
+    return [ModuleSource.field({ field: 'information', value: { id: d.id, text: d.text,
+      sources: (sources ?? []).map(s => ({ ...s, readers: [...s.readers] })),
       ...found ? { found: found.map(f => ({ ...f })) } : {} } }, kyr, provenance)];
+  }
+  // `Person <id> "<name>" at <place> { <parts> }`, made as the field its line is (PersonParser.made of each part's
+  // field, PersonParts): on one line, or in a block of three (its parts on the line between); as its Kyr, each of its
+  // lines its own (a townsperson, a denned beast: OR-8067).
+  static person(provenance: Provenance, p: { id: string; name: string; at: string; parts: readonly PersonPart[];
+    block?: true }): string[] {
+    const head = `  Person ${p.id} ${JSON.stringify(p.name)} at ${p.at} {`, said = PersonParts.said(p.parts);
+    const kyr = p.block ? [head, `    ${said}`, '  }'].join('\n') : `${head} ${said} }`;
+    if (ModuleSource.asText) { return kyr.split('\n'); }
+    const field = PersonParser.made(p.id, p.name, p.at, p.parts.map(w => PersonParts.field(w)));
+    return [ModuleSource.field(field as DeclaredField, kyr, provenance)];
+  }
+  // `Milestone <id> "<title>" worth <n> when <condition>.`, made as the field its line is (a site found: OR-8067).
+  static milestone(provenance: Provenance, m: { id: string; title: string; worth: number; when: Predicate }): string {
+    return ModuleSource.field({ field: 'milestone', value: { id: m.id, title: m.title, worth: m.worth, when: m.when } },
+      `  Milestone ${m.id} ${JSON.stringify(m.title)} worth ${m.worth} when ${ModuleSource.condition(m.when)}.`,
+      provenance);
+  }
+  // `Thing <id> "<name>" at <place>[ is <kind>] { State <id> "<text>". … }`, made as the field its lines are (the
+  // country's sky: OR-8067). Its words written as a template fills a string (a brace escaped, KyrTemplates.fill), and
+  // read as the parser reads them (an escaped brace one that names nothing: KyrText.brace).
+  static thing(provenance: Provenance, t: { id: string; name: string; at: string; kind?: string;
+    states: { id: string; text: string }[] }): string[] {
+    // (Its states were its writer's one line, and their newlines that line's: its pad.)
+    const said = ModuleSource.filledString, read = ModuleSource.filledRead;
+    const lines = [`  Thing ${t.id} ${said(t.name)} at ${t.at}${t.kind ? ` is ${t.kind}` : ''} {`,
+      t.states.map(x => `    State ${x.id} ${said(x.text)}.`).join('\n'), '  }'], kyr = lines.join('\n');
+    if (ModuleSource.asText) { return lines; }
+    return [ModuleSource.field({ field: 'thing', value: { id: t.id, name: read(t.name), type: t.kind ?? 'thing',
+      site: { anchor: 'at', id: t.at }, states: t.states.map(x => ({ id: x.id, flags: [], text: read(x.text) })),
+      changes: [] } }, kyr, provenance, Math.max(0, t.states.length - 1))];
+  }
+  // Words as a template fills them into a string (a quote, a backslash and a brace escaped: KyrTemplates.fill), and
+  // as the parser reads that string back (an escaped brace one that names nothing: KyrText.brace).
+  private static filledString(text: string): string { return `"${text.replace(/["\\{}]/g, '\\$&')}"`; }
+  private static filledRead(text: string): string {
+    return text.replace(/\{/g, KyrText.brace[0]).replace(/\}/g, KyrText.brace[1]);
   }
   // `Description "<words>".`, made as the field its line is.
   static description(provenance: Provenance, words: string): string {

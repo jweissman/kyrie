@@ -33,7 +33,7 @@ export class TownStanding {
     return Object.fromEntries(this.people.map(p => [p, TownNatures.of(`${key}:${s.id}_${p}:nature`, p)])) as Three;
   }
   static lines(region: Region, s: Settlement, f: Founding, cult: Cult): string[] {
-    const pronoun = / Pronouns (\w+)\./.exec(SettlementWriter.pronoun(s, 'priest', f))?.[1];
+    const pronoun = SettlementWriter.pronoun(s, 'priest', f)[0]?.[1] as string | undefined;
     return this.write({ t: s.id, town: s.name, called: `the ${cult.called} of ${cult.name}`,
       faith: `faith_${cult.domain}`, natures: this.natures(region, s), ...pronoun ? { pronoun } : {} });
   }

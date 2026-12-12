@@ -1,5 +1,5 @@
 import { SettlementWriter } from './settlement-writer';
-import { ModuleSource } from './kyr-values';
+import { ModuleSource, type PersonPart } from './kyr-values';
 import { SettlementScenes } from './settlement-scenes';
 import { RegionFaith } from './region-faith';
 import { RegionRecruits } from './region-recruits';
@@ -152,7 +152,7 @@ export class ReferenceSettlement {
       ModuleSource.door(this.placed, { id: `${t}_shrine_door`, name: 'the shrine\'s doorway', kind: 'doorway',
         sides: [`${t}_shrine`, `${t}_green`] }),
       ModuleSource.asserted(this.provenance, 'restful', `${t}_shrine`),
-      ...this.trader(s, f, region), ...this.dealer(s, f, region), this.keeper(s, f, region),
+      ...this.trader(s, f, region), ...this.dealer(s, f, region), ...this.keeper(s, f, region),
       ...TownMatters.plain(s, this.archetype(region).words.matters), ...this.uneasy(s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
@@ -193,17 +193,20 @@ export class ReferenceSettlement {
     const family = Communities.plan(region, s).residents[0]?.family;
     return family ? `The oldest house in ${s.name} is the ${family}s'.` : '';
   }
-  private static sells(wares: [string, number, number][]): string {
-    return wares.map(([what, fee, n]) => `Sells ${what} for ${Herbals.fee(what, fee)} coin from ${n}.`).join(' ');
+  private static sells(wares: [string, number, number][]): PersonPart[] {
+    return wares.map(([what, fee, n]) => ['Sells', what, Herbals.fee(what, fee), n]);
   }
+  // A townsperson of the reference town made as a value (OR-8067).
+  private static readonly made = { generator: 'reference-settlement', construct: 'Person' };
   // Trader 1: provisions, equipment, buying and selling. They buy back what they sell (at half its worth: sell_ware),
   // and whatever of value comes up out of the ground, as far as their purse goes.
   private static trader(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
-    const q = JSON.stringify, t = s.id;
-    return SettlementWriter.purse(`  Person ${t}_merchant ${q(s.merchant)} at ${t}_shop { Role "keeper of the store at ${s.name}, who`
-      + ` ${this.archetype(region).words.merchant}". ${SettlementWriter.of(s, 'merchant', region)}`
-      + ` Peaceable.${SettlementWriter.pronoun(s, 'merchant', f)} ${this.sells([...this.provisions, ...this.arms, ...this.dearer])}`
-      + ` Buys grave_rings for 8 coin. Buys chapel_plate for 12 coin. }`, { who: `${t}_merchant`, coin: 600, generator: 'reference-settlement',
+    const t = s.id;
+    return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${t}_merchant`, name: s.merchant, at: `${t}_shop`,
+      parts: [['Role', `keeper of the store at ${s.name}, who ${this.archetype(region).words.merchant}`],
+        SettlementWriter.of(s, 'merchant', region), ['Peaceable'], ...SettlementWriter.pronoun(s, 'merchant', f),
+        ...this.sells([...this.provisions, ...this.arms, ...this.dearer]), ['Buys', 'grave_rings', 8],
+        ['Buys', 'chapel_plate', 12]] }), { who: `${t}_merchant`, coin: 600, generator: 'reference-settlement',
       deals: [...RegionShops.dealing(`${t}_merchant`, 'general'), ...RegionShops.dealing(`${t}_merchant`, 'arms')] });
   }
   // Trader 2: what the country gives, and exchange; whatever is gathered or hunted in the woods is bought here, and
@@ -211,26 +214,29 @@ export class ReferenceSettlement {
   // wonders that come up out of the old places are bought here too, at half their worth, for the chest (OR-1621: a
   // ring of protection carried up out of the grave had sold nowhere in the town).
   private static dealer(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
-    const q = JSON.stringify, t = s.id, own = SettlementWriter.trade(s), words = this.archetype(region).words;
+    const t = s.id, own = SettlementWriter.trade(s), words = this.archetype(region).words;
     const have = new Set(this.remedies.map(([w]) => w));
     const local = own.stock.filter(([w]) => !have.has(w) && !this.provisions.some(([p]) => p === w));
     const buys = [...new Map([...own.buys, ...Herbals.buys()]).entries()]
-      .map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ');
-    return SettlementWriter.purse(`  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${words.role ?? own.role} at ${s.name}, who`
-      + ` ${words.dealer}". ${SettlementWriter.of(s, 'innkeeper', region)}`
-      + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }`, { who: `${t}_innkeeper`, coin: 200, generator: 'reference-settlement',
+      .map(([what, fee]) => ['Buys', what, fee] as PersonPart);
+    return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${t}_innkeeper`, name: s.innkeeper,
+      at: `${t}_taproom`, parts: [['Role', `${words.role ?? own.role} at ${s.name}, who ${words.dealer}`],
+        SettlementWriter.of(s, 'innkeeper', region), ['Profession', 'herbalist'], ['Peaceable'],
+        ...SettlementWriter.pronoun(s, 'innkeeper', f), ...this.sells([...local, ...this.remedies, ...this.chest]),
+        ...buys] }), { who: `${t}_innkeeper`, coin: 200, generator: 'reference-settlement',
       deals: [...RegionShops.dealing(`${t}_innkeeper`, 'remedies'), ...RegionShops.dealing(`${t}_innkeeper`, 'rare')] });
   }
   // The shrine: rest (a pallet by its fire for a coin, or a night on its floor for a ration), recovery (a dressing,
   // and the old learning of a restoration) and reflection, at its altar (RegionFaith).
-  private static keeper(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string {
-    const q = JSON.stringify, t = s.id;
+  private static keeper(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
+    const t = s.id;
     // A cleric, where their people may be one: one the company may come to ask along (TownStanding).
     const people = s.people?.priest ?? s.folk ?? region.ancestry;
-    const calling = RegionRecruits.allows(people, 'cleric') ? ' Calling cleric.' : '';
-    return `  Person ${t}_priest ${q(s.priest)} at ${t}_shrine { Role ${q(SettlementWriter.called(region, s))}. ${SettlementWriter.of(s, 'priest', region)} Profession priest.${calling} Peaceable.${SettlementWriter.pronoun(s, 'priest', f)}`
-      + ` Offers lodging "a pallet by the shrine's fire, and a bowl of what is in the pot" for 1 coin.`
-      + ` Offers healing "a dressing, and a prayer said over it" for 2 coin.`
-      + ` Offers restoring "a restoration" for 100 coin. }`;
+    const calling: PersonPart[] = RegionRecruits.allows(people, 'cleric') ? [['Calling', 'cleric']] : [];
+    return ModuleSource.person(this.made, { id: `${t}_priest`, name: s.priest, at: `${t}_shrine`,
+      parts: [['Role', SettlementWriter.called(region, s)], SettlementWriter.of(s, 'priest', region),
+        ['Profession', 'priest'], ...calling, ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
+        ['Offers', 'lodging', 'a pallet by the shrine\'s fire, and a bowl of what is in the pot', 1],
+        ['Offers', 'healing', 'a dressing, and a prayer said over it', 2], ['Offers', 'restoring', 'a restoration', 100]] });
   }
 }

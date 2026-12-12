@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Origins } from '../../src/world/origins';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { SettlementWriter } from '../../src/world/settlement-writer';
+import { ModuleSource } from 'kyr-lang';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 
@@ -16,7 +17,7 @@ describe('the brothers\' letter', () => {
       if (!Origins.write(order, { region, placements: [], protagonist: 'Nest', root: 'x', files })) { continue; }
       const s = region.settlements.find(t => t.size === 'town') ?? region.settlements[0]!;
       const i = region.settlements.indexOf(s), role = /Person \w+_priest "[^"]*" at \w+ \{ Role "([^"]+)"/
-        .exec(SettlementWriter.lines(s, i, region).join('\n'))![1]!;
+        .exec(ModuleSource.text(SettlementWriter.lines(s, i, region)).join('\n'))![1]!;
       expect(SettlementWriter.called(region, s)).toBe(role);
       const source = files['x/origin/origin.kyr']!;
       expect(source).toContain(`to the ${role} at `);

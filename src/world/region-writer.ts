@@ -4,7 +4,7 @@ import type { CountryCache } from '../campaign/country-cache';
 import { CountryWritings } from './country-writings';
 import { TextHash } from 'kyr-lang';
 import { RegionMarket } from './region-market';
-import { ModuleSource, type VocabularyContext } from 'kyr-lang';
+import { ModuleSource, ModuleWriter, type VocabularyContext } from 'kyr-lang';
 import { RegionNews } from './region-news';
 import { RegionIds } from '../region-ids';
 import type { Landmark } from './region-land';
@@ -306,8 +306,9 @@ export class RegionWriter {
       ...RegionFellows.lines(region), ...RegionTraffic.lines(region),
       // Finding a place is its own reward, once: a makers' work more than a cave (the owner, 1 November: hex
       // crawling encouraged, exploration rewarded).
-      ...region.sites.map(w => `  Milestone ${w.id}_reached ${JSON.stringify(`found ${w.name}`)} worth ${w.work ? 20 : 10}`
-        + ` when been(party, ${w.id}).`),
+      ...region.sites.map(w => ModuleSource.milestone({ generator: 'region-writer', construct: 'Milestone' },
+        { id: `${w.id}_reached`, title: `found ${w.name}`, worth: w.work ? 20 : 10,
+          when: ModuleWriter.call('been', 'party', w.id) })),
       ...region.calendar ? RegionWeather.lines(region, region.calendar) : [], ...RegionTracts.lines(region),
       // What is met with in the open country, a stretch here and there (the owner's OWN-27).
       ...RegionMeetings.lines(region), ...RegionAnimals.lines(region), ...RegionRovers.lines(region),

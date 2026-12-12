@@ -30,7 +30,7 @@ export class RegionMeetings {
     const meetings = this.meetings(region);
     if (!meetings.length) { return []; }
     const once = this.template.sections.filter(s => s.group === 'country').flatMap(s => s.lines);
-    return [...once, ...meetings.flatMap(m => this.write(region, m))];
+    return [...KyrTemplates.declared(once, {}, 'meetings country'), ...meetings.flatMap(m => this.write(region, m))];
   }
   // The meetings of a country, by its seed: which stretches, and what is met in each.
   static meetings(region: Region): Meeting[] {

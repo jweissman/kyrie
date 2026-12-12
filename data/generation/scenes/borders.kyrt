@@ -38,17 +38,8 @@
     On discuss { Retract intact({notice}). Retract at({notice}, {place}). }
 --- back
   }
-// `notice` its notice {notice}, nailed up where travellers are kept in each town that posts it (`source`, {sid} at
-// {place}), read by the company and not talked of in the room's own words; `noticed` its end, and the road's end
-// {room} on the map. `after` the notice still hanging once the country is seen through ({!when}, by which way:
-// {key}), talked of as old news until it comes down.
---- notice
-  Discovery {notice} {!text} {
---- source
-    Source {notice}_{sid} {!name} at {place} readable by party.
---- noticed
-  }
-  Initially Assert leadsTo({notice}, {room}).
+// A border's notice is made as a value (RegionBorders.notice, OR-8067); `after` the notice {notice} still hanging
+// once the country is seen through ({!when}, by which way: {key}), talked of as old news until it comes down.
 --- after
   Observe {notice}_{sid}_after{key} at {place} when stale({id}){!when} and intact({notice}_{sid}) {!talk}.
 // What the folk of every town have heard of the authored countries further off (src/world/region-borders.ts:

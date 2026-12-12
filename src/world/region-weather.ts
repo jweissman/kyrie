@@ -59,9 +59,9 @@ export class RegionWeather {
     const climate = this.climate(region), sky = this.tables.skyLine.groups;
     const kinds = this.tables.climateWeather.groups[climate] ?? ['fair'], all = this.kinds(region, start);
     // The sky's states are named weather_rainy and so on, as "cold" and the like are the shared rules' own.
-    const states = all.flatMap(k => KyrTemplates.fill(KyrTemplates.met(this.template, 'state', {}),
-      { k, said: sky[k]?.[1] ?? k })).join('\n');
-    return [...KyrTemplates.fill(KyrTemplates.met(this.template, 'sky', {}), { states }), ...this.river(region, all),
+    const states = all.map(k => ({ id: `weather_${k}`, text: sky[k]?.[1] ?? k }));
+    return [...ModuleSource.thing({ generator: 'weather', construct: 'Thing' }, { id: 'sky', name: 'the sky',
+      at: 'region', kind: 'scenery', states }), ...this.river(region, all),
       ...this.turns(kinds, climate), ...this.seen(region, all)];
   }
   // At first light the sky turns, unless it holds: the rest of the die's hundred shared among the climate's
