@@ -693,6 +693,9 @@ Feature: Architecture and layers
 
   @OR-8067 @P2 @requirement
   Scenario: One generated family handed to the bundle as values
+    Spec: test/generated-ir.test.ts
+    In: a drawn country's declarations made as values
+    Test: makes the module and the game the text makes, in every country of the corpus
     Wanted: one generated reference-country family, its writer the first, emitted as declaration values rather than
       Kyr text, through the same binder and conformer as authored source; its semantic output compared equal with the
       text path's across seeds; an invalid value refused at its generator's origin, a generated reference carrying that
@@ -700,8 +703,10 @@ Feature: Architecture and layers
       generated-text count (quality `text`) falls; the fresh-process start measured again | split from OR-7970 as the
       language track's gate 6 narrowed to one direct silver constructor (OR-7951; the critical-path review of 8
       December, Gate 6; asks/2026-12-07-maturity-path.md, Slice 6)
-    Status: open (8 Dec): nothing landed; a world's start on s0 hands the bundle 3 738 of 10 915 declarations as text
-      (OR-7970). By the review's order it waits on OR-7968, the binding identity made authoritative
+    Status: closed (15 Dec, lang-1215): a world's start on s0 hands the bundle 4 declarations as text, the deep's
+      Riddle and Stage with the two lines of their section, read where they were written by design (a riddle keeps its
+      span); 3 738 on 8 December, 297 on 14 December. The declaration shapes, the parse path a generator's text took,
+      are deleted. The fresh start measured again below
     Note: 13 Dec, no longer blocked (OR-7968 closed 8 Dec); its first slice, oracle and measure in doc/architecture/mission-22/beta/language-unblock-2026-12-13.md: the writers' values already made travel as marked JSON lines with eager twins, and the first family (the region's Initially facts) goes into FileSource.declared directly
     Note: first family, 10 Dec (init-1210): a fact a generator asserts (ModuleSource.asserted: region-growth, the
       stretches, the quarters, the rovers) is its own line, its value in so many words (DeclaredLines.fact: who wrote
@@ -759,6 +764,17 @@ Feature: Architecture and layers
       canonical game, on the nine seeds; across the other origins too, but for kin, whose saved definition keeps its
       origin's sites, which now name their generator, not a line and column. Left: the text writer and its parse and
       cache path deleted, and the fresh start measured again
+    Note: the close (15 Dec, lang-1215): the declaration shapes deleted (DeclarationShapes, its store key, fresh-start's
+      --shapes; test/small/declaration-shapes is test/small/country-split, a country split equal to its whole parse).
+      The start measured on three trees, interleaved, the machine's load 1.3 to 1.5: slice 3 (cd6b8d215), slice 5
+      (8a7e6bffa) and the deletion (21a9dde7f). start-stages --runs 3, two rounds, p50 to the first act: 3 760 and
+      3 804 ms; 3 886 and 3 768; 3 830 and 3 845 (start 3 220, 3 229 and 3 286; install 940, 882 and 930). warm-start,
+      the fourth life (s0 after kite, thorn and wren in one process): 3 013 and 3 061 ms at slice 3; 2 985 to 3 107 at
+      slice 5; 3 041 to 3 067 deleted, the country's files written some 720 ms whole in each. So the start is where it
+      was, within the machine's noise: what was text is values, and nothing of a generated family is parsed, but a
+      start's cost is its generation, install and settling, not the parse of these declarations (start-cost-spike.md).
+      The values' own transport (JSON lines, 64 592 parses) is left as it was; the text writer of the differential
+      harness (ModuleSource.asText) stays, the scene dialect's oracle as well as this one's
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction
