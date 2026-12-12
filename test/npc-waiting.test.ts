@@ -4,7 +4,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { Campaign } from '../src/campaign/campaign';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from 'kyr-lang';
+import { ModuleWriter, WorldReads } from 'kyr-lang';
+import { Agency } from '../src/campaign/agency';
 
 // Someone who found no way to a goal after a long look tries again an hour later: a rule of the world, kept with the
 // campaign's own state, so the game goes the same continued or kept and opened again, looked at by the page or not,
@@ -61,4 +62,14 @@ describe('someone who could find no way', () => {
     expect([viewed, unviewed, second, undone].map(c => Walker.home(c))).toEqual([true, true, true, true]);
     expect(new Set([viewed, unviewed, second, undone].map(c => c.world.key())).size).toBe(1);
   }, 120000);
+});
+describe('what someone is doing, asked again of a look that found no way', () => {
+  it('reads what the look read, so that a reading kept by it is undone when the gate opens', async () => {
+    // A fruitless look is remembered while what it read stands (Agency.plan); asked again inside a reading (the people
+    // present, kept by ReadoutReads), that reading had read none of it, and kept the walker idle past the gate opening.
+    const c = await Walker.start(), walker = c.actors.find(a => !a.player)!;
+    const gate = c.module.relations.find(r => r.name.endsWith('gate_open'))!.name;
+    Agency.explain(c.world, walker, c.operators);
+    expect(WorldReads.of(() => Agency.explain(c.world, walker, c.operators)).reads).toContain(gate);
+  }, 30000);
 });

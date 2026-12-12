@@ -1,6 +1,6 @@
 import { Planner } from './planner';
 import type { CampaignActor } from './definition';
-import { type Operator, World, Reads, ModuleWriter } from 'kyr-lang';
+import { type Operator, World, Reads, ModuleWriter, WorldReads } from 'kyr-lang';
 import type { Operators } from './operators';
 
 export interface GoalAssessment {
@@ -40,7 +40,9 @@ export class Agency {
     const fruitless = this.fruitless.get(world.module) ?? new Map<string, { reads: string[]; stamped: number[] }>();
     this.fruitless.set(world.module, fruitless);
     const kept = fruitless.get(key);
-    if (kept && world.agrees(kept.reads, kept.stamped)) { return null; }
+    // Fruitless while what the look read stands: read again by any reading under way, which would else keep what it
+    // made of no way found past the gate opening (PlayerView.present's activity, kept by ReadoutReads: OR-8596).
+    if (kept && world.agrees(kept.reads, kept.stamped)) { WorldReads.note(kept.reads); return null; }
     const tally = { expanded: 0 }, found = Planner.search(world, target, w => this.allowed(w, actor, operators),
       { maxNodes: this.maxNodes, timeRemaining: Infinity, maxSteps: actor.horizon, tally });
     if (found?.actions.length) {
