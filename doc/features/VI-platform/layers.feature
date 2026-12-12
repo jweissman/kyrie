@@ -1103,7 +1103,9 @@ Feature: Architecture and layers
       lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
     Status: open (14 Dec). 15 December (bestiary-1215): the bestiary a port on the installation (src/ports/bestiary.ts,
       test/small/bestiary-port): Canon.creature, catalogued, temperament, habitats, species and variations asked of
-      it, the fantasy rules' own row 17 -> 3 (canon-ports.md, section 4); materials and the economy next
+      it, the fantasy rules' own row 17 -> 3 (canon-ports.md, section 4). Materials and belief ports (catalog2-1215,
+      src/ports/materials.ts, src/ports/belief.ts, test/small/materials-belief-port): the row 3 -> 0, layers 32 -> 29.
+      Next: the runtime's remaining src/canon imports (content's vocabulary, local-catalog, loot-tables, family-names)
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

@@ -1,4 +1,4 @@
-import { Canon } from '../canon/canon';
+import { Belief } from '../ports/belief';
 import { Conditions } from '../ports/conditions';
 import { ItemCatalog } from '../item-catalog';
 import { Creation } from '../rules/creation';
@@ -128,7 +128,7 @@ export class Items {
   // blessing of its faith's domain, goes with the one it was asked for into their next ten turns of fighting.
   static bless(store: CreatureStore, options: { target: string; source: string; faith: string; seed: string;
     name?: string }): CombatEvent[] {
-    const id = options.faith.replace(/^.*__/, '').replace(/^faith_/, ''), domain = Canon.domains[id];
+    const id = options.faith.replace(/^.*__/, '').replace(/^faith_/, ''), domain = Belief.domain(id);
     if (!domain?.blessing) { throw new Error(`The faith of ${id} has no shrine blessing`); }
     const touch = domain.alignment === 'good' ? 'Heal (1d3) health to ally.'
       : `Deal (1d2) ${domain.alignment === 'evil' ? 'necrotic' : 'radiant'} damage to ally.`;

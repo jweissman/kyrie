@@ -13,6 +13,7 @@
     "test/adventures-entered.test.ts": 254492,
     "test/small/look-closely-says.test.ts": 710,
     "test/small/lantern-told-once.test.ts": 880,
+    "test/small/materials-belief-port.test.ts": 375,
     "test/small/pack-alight.test.ts": 1000,
     "test/small/rest-and-food-said.test.ts": 730,
     "test/small/herb-said.test.ts": 770,

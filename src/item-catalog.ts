@@ -1,6 +1,6 @@
 import { Bestiary } from './ports/bestiary';
 import { CanonRuntime, type RuntimeItem } from './canon/canon-runtime';
-import { Canon } from './canon/canon';
+import { Materials } from './ports/materials';
 import { Bodies } from './ports/bodies';
 import type { HookKey, Hooks, ItemKind, Species, Statistics } from './rules/catalog-schema';
 import type { Defense } from './rules/defenses';
@@ -290,7 +290,7 @@ export class CatalogContext {
     const w = this.get(id).weapon, material = worked ?? this.get(id).material;
     if (!w) { throw new Error(`${id} is not a weapon`); }
     // Made of a material that passes a guard (a longsword of silver), it carries what the material passes.
-    const passes = material ? Canon.materials[material]?.passes : undefined;
+    const passes = material ? Materials.of(material)?.passes : undefined;
     // A wonder's blade is magic (what the wonders' file holds: a bolt-blade, the sword of ages), and passes a guard
     // that only magic passes (the unicorn's 10/magic: the SRD adaptation briefing, §3); its own tags beside.
     const tags = [...w.tags ?? [], ...CatalogContext.wonder(id) && !w.tags?.includes('magic') ? ['magic'] : [],

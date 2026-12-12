@@ -388,14 +388,21 @@ export class Canon {
   static habitatTable(): Record<string, Habitat> { return this.habitats; }
   static speciesTable(): Record<string, Species> { return this.species; }
   static variationTable(): Record<string, Overlay> { return this.variations; }
+  // A material and a faith's domain by id, for their ports (src/ports/materials.ts, src/ports/belief.ts).
+  static materialOf(id: string): Material | undefined {
+    return Object.hasOwn(this.materials, id) ? this.materials[id] : undefined;
+  }
+  static domainOf(id: string): Domain | undefined {
+    return Object.hasOwn(this.domains, id) ? this.domains[id] : undefined;
+  }
   static soul(id: string, pronoun?: string): boolean {
     return this.isSpecies(id) && ['monster', 'spirit'].includes(this.creature(id).kind ?? '')
       && !!pronoun && pronoun !== 'pron_it';
   }
 }
 // The fantasy rules as the runtime asks of them (src/ports/installed.ts): their conditions, bodies and bestiary,
-// abilities, traits, callings and rule constants, one installation; named the composition root's where they load,
-// and a campaign's unless it brings its own.
+// materials and belief, abilities, traits, callings and rule constants, one installation; named the composition
+// root's where they load, and a campaign's unless it brings its own.
 export const FantasyRules: InstalledDomain = Object.freeze({
   id: 'fantasy-rules',
   conditions: { condition: Canon.conditionOf.bind(Canon), exact: Canon.conditionExact.bind(Canon),
@@ -404,6 +411,8 @@ export const FantasyRules: InstalledDomain = Object.freeze({
   bestiary: { creature: Canon.creature.bind(Canon), temperament: Canon.temperament.bind(Canon),
     catalogued: Canon.cataloguedKinds.bind(Canon), habitats: Canon.habitatTable.bind(Canon),
     species: Canon.speciesTable.bind(Canon), variations: Canon.variationTable.bind(Canon) },
+  materials: { material: Canon.materialOf.bind(Canon) },
+  belief: { domain: Canon.domainOf.bind(Canon) },
   abilities: { ability: Canon.abilityOf.bind(Canon), all: Canon.allAbilities.bind(Canon) },
   traits: { one: Canon.traitOf.bind(Canon), table: Canon.traitTable.bind(Canon) },
   callings: { one: Canon.callingOf.bind(Canon), table: Canon.callingTable.bind(Canon) },

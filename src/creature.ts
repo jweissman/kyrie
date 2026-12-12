@@ -2,7 +2,7 @@ import { SettingPort } from './ports/setting-port';
 import { Persona } from './ports/persona';
 import { Callings } from './ports/callings';
 import { ItemCatalog } from './item-catalog';
-import { Canon } from './canon/canon';
+import { Materials } from './ports/materials';
 import { Bodies } from './ports/bodies';
 import { DailyUses, type Daily } from './rules/daily-uses';
 import { ActorValues } from './rules/actor-values';
@@ -130,7 +130,7 @@ export class CreatureSchema {
     this.validateProgress(creature, catalog);
     const inventory = creature.state.inventory ?? [];
     if (!Array.isArray(inventory) || inventory.some(i => !i.id || !i.definition
-      || (i.equipped !== undefined && typeof i.equipped !== 'boolean') || (i.material && !Canon.materials[i.material]))
+      || (i.equipped !== undefined && typeof i.equipped !== 'boolean') || (i.material && !Materials.known(i.material)))
       || new Set(inventory.map(i => i.id)).size !== inventory.length) { throw new Error('Invalid item inventory'); }
     const slots = inventory.filter(i => i.equipped).map(i => catalog.get(i.definition).slot);
     inventory.forEach(i => catalog.get(i.definition));

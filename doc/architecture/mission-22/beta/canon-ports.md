@@ -211,6 +211,18 @@ It took 14 of the row's 17 reads (root 11, narrative 2, presentation 1), and the
 canon. The row's 3 left are materials and the economy's: `materials` (the creature's and the item catalog's) and
 `domains` (the campaign's items), the next group, with currency an installed capability.
 
+## 5. The fantasy rules' own: materials and belief (15 December)
+
+The row's last three reads are two small ports on the installation, beside the bestiary's: `MaterialsDomain`
+(src/ports/materials.ts: a material by its id, read where a creature's inventory is validated and where a weapon of a
+material passes a guard) and `BeliefDomain` (src/ports/belief.ts: a faith's domain by its id, read where a shrine
+blesses). `FantasyRules.materials` and `FantasyRules.belief` answer from the canon; an installation that brings
+neither is refused by name (test/small/materials-belief-port, where a made-up forge's moonsteel passes silver's guard
+within its own scope). The fantasy rules' own row is 3 -> 0, and the edges of the creature, the item catalog and the
+campaign's items to the canon are gone (layers 32 -> 29). The coins and the wonders, which the row's class still
+names, have no generic read left. The other reads of materials and domains are the setting's own (the registry's Kyr
+links, a region's faith), where the canon is theirs to read.
+
 ## The order, and what each deletes
 
 1. **The rule constants:** done here (OR-2240). It deleted 26 Canon reads, `Content.rules` and nine wrong-way edges.

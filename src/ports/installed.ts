@@ -1,9 +1,11 @@
 import type { AbilityDomain } from './abilities';
+import type { BeliefDomain } from './belief';
 import type { BestiaryDomain } from './bestiary';
 import type { BodiesDomain } from './bodies';
 import type { CallingsDomain } from './callings';
 import type { ConditionDomain } from './conditions';
 import type { EffectDomain } from './effects';
+import type { MaterialsDomain } from './materials';
 import type { PresentationDomain } from './presentation-resources';
 import type { RuleConstantsDomain } from './rule-constants';
 import type { TraitsDomain } from './traits';
@@ -17,6 +19,8 @@ export interface InstalledDomain {
   readonly conditions?: ConditionDomain;
   readonly bodies?: BodiesDomain;
   readonly bestiary?: BestiaryDomain;
+  readonly materials?: MaterialsDomain;
+  readonly belief?: BeliefDomain;
   readonly abilities?: AbilityDomain;
   readonly traits?: TraitsDomain;
   readonly callings?: CallingsDomain;
