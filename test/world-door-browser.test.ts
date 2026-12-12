@@ -38,4 +38,37 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => 
       await page.close();
     }, 120000);
   }
+  // Chosen again (OR-8618, the owner, 15 December: Tethys "just took me into westernesse"): its own kept game is taken
+  // up at once, and a game kept at its address of another world is never continued there, nor this game's title shown.
+  const halcyon = () => document.body.innerText.includes('Halcyon’s docking ring')
+    || document.body.innerText.includes("Halcyon's docking ring");
+  it('takes its own kept game up again, and never one of another world', async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const door = `file://${join(site, 'index.html')}`;
+    await page.goto(door);
+    await page.locator('.world[href*="tethys"]').click();
+    await page.waitForFunction(halcyon, undefined, { timeout: 60000 });
+    await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.tethys.summary'), undefined,
+      { timeout: 30000 });
+    const titled = async () => {
+      let seen = false;
+      const watching = setInterval(() => {
+        void page.getByText('A History of Emprise').count().then(n => { seen ||= n > 0; }, () => undefined);
+      }, 100);
+      await page.goto(door);
+      await page.locator('.world[href*="tethys"]').click();
+      await page.waitForFunction(halcyon, undefined, { timeout: 60000 });
+      clearInterval(watching);
+      return seen;
+    };
+    expect(await titled()).toBe(false);
+    // Kept as another world's would be: its summary's title not Tethys's.
+    await page.evaluate(() => {
+      const about = JSON.parse(localStorage.getItem('kyrie.mono.v1.tethys.summary')!) as { title: string };
+      localStorage.setItem('kyrie.mono.v1.tethys.summary', JSON.stringify({ ...about, title: 'Westernesse' }));
+    });
+    expect(await titled()).toBe(false);
+    await page.close();
+  }, 180000);
 });

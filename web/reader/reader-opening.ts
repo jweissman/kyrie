@@ -25,11 +25,23 @@ export class ReaderOpening {
       app.setState({ catalog });
       // A campaign named in the address is where a new company would begin, unless a game is already under way (one
       // ended is not: Play begins anew over it, so its country is drawn ahead as for none).
-      if (FirstChoice.continues(this.kept())) { return; }
+      // A world of its own named (the door's way in, OR-8618): its own kept game taken up at once, else it sets out;
+      // never this game's title, nor a game kept here of another world (the owner, 15 December: Tethys "just took me
+      // into westernesse").
+      const asked = query.get('campaign') ? this.campaign(query.get('campaign')!, catalog) : undefined;
+      const kept = this.kept();
+      if (asked && FirstChoice.continues(kept) && this.of(kept, asked, catalog)) { this.carryOn(); return; }
+      if (!asked && FirstChoice.continues(kept)) { return; }
       if (query.get('world')) { await this.pick('world', query.get('world')!); }
-      else if (query.get('campaign')) { await this.pick(this.campaign(query.get('campaign')!, catalog)); }
+      else if (asked) { await this.pick(asked); }
       else { this.foresee(); }
     } catch (error) { this.fail(error); }
+  }
+  // Whether a kept game is of the campaign named: its summary's title is the campaign's name to its colon (KeptGame).
+  private of(kept: SavedGame, campaign: string, catalog: Catalog): boolean {
+    const choice = catalog.campaigns.find(c => c.id === campaign);
+    const name = (choice?.standalone?.name ?? choice?.title ?? '').split(': ')[0];
+    return !!name && kept.title === name;
   }
   // ?campaign= names a campaign by its manifest path or by its id ("serewater-march").
   private campaign(asked: string, catalog: Catalog): string {

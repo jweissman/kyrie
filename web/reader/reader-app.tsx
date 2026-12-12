@@ -154,9 +154,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   booted: Promise<void> = Promise.resolve();
   override state: AppState = ReaderApp.initial(ReaderStore.read(), this.props.query);
   private static initial(saved?: SavedGame, query?: URLSearchParams): AppState {
-    return { phase: 'title', options: ReaderOptions.read(query), campaign: '', seed: '', party: [], editing: -1, view: 'here',
-      cursor: 0, open: [],
-      member: '', stage: '', error: '', help: false, ...saved ? { saved } : {} };
+    // A world of its own named in the address opens on its own way in, never first on this game's title (OR-8618).
+    const opening = !!query?.get('campaign');
+    return { phase: opening ? 'loading' : 'title', options: ReaderOptions.read(query), campaign: '', seed: '', party: [],
+      editing: -1, view: 'here', cursor: 0, open: [],
+      member: '', stage: opening ? 'Opening the campaign' : '', error: '', help: false, ...saved ? { saved } : {} };
   }
   override componentDidMount() {
     window.addEventListener('keydown', this.keys.press);
