@@ -34,6 +34,7 @@ Module halcyon "Tethys: The Ship That Answered" {
   Entity gloriana_hail: fact "The liner Gloriana, lost with all hands thirty years ago, has begun to answer hails.".
   Entity relay_found: fact "The Gloriana's hail is relayed through the dead outpost on Tethys IV, on a timer someone set.".
   Entity fault_found: fact "The outpost's core logged a seismic fault under the colony site before it went dark.".
+  Entity okafor_timers: fact "Chief Okafor believes the Gloriana's hail is on a timer, not a ghost.".
   Initially Assert state(shuttle, clamped).
   Initially Assert established(outpost_dark). Initially Assert knows(party, outpost_dark).
   Initially Assert established(gloriana_hail). Initially Assert established(relay_found). Initially Assert established(fault_found).
@@ -65,6 +66,7 @@ Module halcyon "Tethys: The Ship That Answered" {
   }
   Topic okafor_outpost with chief "Ask Okafor about her outpost" when true once {
     Says "'Nine days silent. The same nine days that liner started talking.' She finally looks at you. 'I don't believe in ghosts. I believe in timers.'".
+    On discuss { Assert knows(actor, okafor_timers). }
   }
 
   Person broker "Ilse Varga" at comet { Role "a data broker, at the corner table". Ancestry human. Peaceable. Pronouns she.
