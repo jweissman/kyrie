@@ -38,9 +38,8 @@ Module ombra "The Book of Faces" {
   }
   Kind rv_chit_kind "the Bursar's chit of assay" is gear worth 0 weighing 0 described "A slip of grey card with the Collegium's scale stamped in blue and a signature in a small, hard hand: BEARER MAY GO DOWN. It is not a key. It is a statement that somebody who has the right to refuse has chosen not to.".
   Item rv_chit "the Bursar's chit of assay" is rv_chit_kind at offstage.
-  Action rv_b_fee(actor: group, site: place) "Pay the Bursar the three-coin fee for a chit of assay" {
-    Speaker rv_bursar.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rv_bursar, site) and rv_met(actor) and not rv_chit_given(actor) and quantity(actor, gold) >= 3.
+  Action rv_b_fee(actor: group, site: place) "Pay the Bursar the three-coin fee for a chit of assay" with rv_bursar {
+    Requires rv_met(actor) and not rv_chit_given(actor) and quantity(actor, gold) >= 3.
     Time 5.
     On success { Decrease quantity(actor, gold) by 3. Give rv_chit to actor. Assert rv_chit_given(actor). }
     Result "She counts the coin on the table with the tip of her pen, then writes the chit with her other hand, never looking at either. 'Three, by the schedule,' she says. 'Not a favour, and not owed. A fee.' She blows on the ink. 'The Counterpoise has been given no instructions in my time except to keep the cellar level. It will read this as an instruction. I would be careful what you ask it to weigh.'".
@@ -67,9 +66,8 @@ Module ombra "The Book of Faces" {
     Says "He does not write a word for a time, and then writes, in a hand that is slightly less steady than usual: THE CELLAR. NOT ENTERED SINCE TOLLEMACHE. 'A Weight,' he says aloud, forgetting the volume, 'a Counterpoise. Set to keep the level. It listens, it is said, for the recitative, though I do not know that I remember the part that it listens for.' He looks at his own hands. 'It would be in the older measures. I should be glad to try.'".
     On discuss { Assert rv_stair_told(actor). Assert knows(actor, rv_stair_known). }
   }
-  Action rv_thole_calls(actor: group, site: place) "Ask Dr Thole to call down the stair in the old recitative" {
-    Speaker thole.
-    Requires able(actor) and company(actor) and at(actor, site) and at(thole, site) and at(actor, collegium_study) and rv_stair_told(actor) and not tolerates(rv_counterpoise, actor).
+  Action rv_thole_calls(actor: group, site: place) "Ask Dr Thole to call down the stair in the old recitative" with thole {
+    Requires at(actor, collegium_study) and rv_stair_told(actor) and not tolerates(rv_counterpoise, actor).
     Time 6.
     On success { Assert tolerates(rv_counterpoise, actor). }
     Result "Thole goes to the head of the stair on your arm and takes a breath that costs him something, and says it down into the dark, not in speech but in the old figures, on a note, each number held a beat longer than the last. Far below, something sets down a very small weight and picks it up again. He listens, as the deaf do, with the whole of his face. 'It has heard,' he says, in a voice quite unlike a lecturer's. 'It says: let them go down, and let them be weighed.' He sits back, a little grey, and he is smiling.".
@@ -143,9 +141,8 @@ Module ombra "The Book of Faces" {
   }
   Rule rv_bursar_cold at collegium_hall when at(party, collegium_hall) and rv_mould_broken(party) once says "The Bursar does not look up. 'The Counterpoise is level,' she says to the ledger. 'I heard something fall.' She turns a page. 'The Collegium has nothing to tell you, Bare.'" {
   }
-  Action rv_tell_bursar(actor: group, site: place) "Tell the Bursar where the leaf is, and that it is kept" {
-    Speaker rv_bursar.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rv_bursar, site) and rv_page_returned(actor) and rv_twelfth_asked(actor) and not rv_told_bursar(actor).
+  Action rv_tell_bursar(actor: group, site: place) "Tell the Bursar where the leaf is, and that it is kept" with rv_bursar {
+    Requires rv_page_returned(actor) and rv_twelfth_asked(actor) and not rv_told_bursar(actor).
     Time 4.
     On success { Assert rv_told_bursar(actor). Increase quantity(actor, gold) by 8. }
     Result "She does not ask how you know. She goes white, then red, then sits down on the bench by the door with the ledger in her lap. 'The first leaf,' she says. 'Hexham said it was there. I never could find where.' She is silent for a time. 'I shall enter that the Pound is kept,' she says. 'Not owed. I shall enter it in my own hand and sign it, and let them make what they like of it.' She presses eight coin into your hand from the Collegium's purse, which is not allowed, and does not look at it. 'It is not a fee.'".

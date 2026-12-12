@@ -60,18 +60,16 @@ Module ombra "The Book of Faces" {
     Says "'Take,' says Brother Amery. 'The Brothers do not take; we are found, like the weather. What is it you want of us? Everybody wants something of the Bare Brothers, it is the whole of our usefulness: a quiet corner, a burial, a bell.' He leans on the broom. 'Nine days. It will be nine days of being set exercises. It will not be pleasant, and at the end of it I will not be able to tell you that you passed. Convince me you are not here to be Bare in a better coat.' He does not look at the bell in the corner, which hangs fouled, and has hung so since the morning.".
     On discuss { Assert mo_asked(actor). }
   }
-  Action mo_plead(actor: group, site: place) "Tell Brother Amery you have come for the Quiets and will not be turned away" {
-    Speaker amery.
-    Requires able(actor) and company(actor) and at(actor, site) and at(amery, site) and mo_asked(actor) and not mo_vow(actor) and not masked(actor).
+  Action mo_plead(actor: group, site: place) "Tell Brother Amery you have come for the Quiets and will not be turned away" with amery {
+    Requires mo_asked(actor) and not mo_vow(actor) and not masked(actor).
     Time 6.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert mo_vow(actor). Assert mo_vow_pleaded(actor). Assert arcBegun(actor, hand_door). Give mo_cord to actor. Assert knows(actor, mo_quiets_known). }
     Result "You say it as you would say it to a magistrate, and then, because he is not one, you say it again as you would say it to a friend. He listens to the second one. 'You have a good voice,' says Brother Amery. 'It will be the first thing the Quiets take.' He goes to the well, and draws a cup, and gives it to you, which is, you gather, the rite. A length of rope with nine loose knots is in your hand, and he is sweeping again. 'Mouth, Name, Hand, Back, Step, Hoard, Tongue, Face, Crown,' he says, to the flagstone. 'In that order, one a day. Do not look for them. Do not say I told you.'".
     Otherwise "He listens with great attention, as a man listens to rain that has begun to find a way in. 'I have heard that before,' says Brother Amery. 'It is a good voice. I have heard it from the pulpit, and it has not yet once been answered by a silence.' He sweeps.".
   }
-  Action mo_read(actor: group, site: place) "Look at Brother Amery's hands, and not at his face, and ask what he is afraid of" {
-    Speaker amery.
-    Requires able(actor) and company(actor) and at(actor, site) and at(amery, site) and mo_asked(actor) and not mo_vow(actor) and not masked(actor).
+  Action mo_read(actor: group, site: place) "Look at Brother Amery's hands, and not at his face, and ask what he is afraid of" with amery {
+    Requires mo_asked(actor) and not mo_vow(actor) and not masked(actor).
     Time 6.
     Resolve check(actor, insight, dc_fair).
     On success { Assert mo_vow(actor). Assert mo_vow_read(actor). Assert mo_afraid(actor). Assert knows(actor, mo_amery_afraid). Assert arcBegun(actor, hand_door). Give mo_cord to actor. Assert knows(actor, mo_quiets_known). }
@@ -96,9 +94,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, mo_amery_door_known). }
   }
   Discovery mo_amery_door_known "Brother Amery has told the Bare Brothers they will not stand in the Chapel's door at the Drawing this year, and will not say why.".
-  Action mo_amery_lore(actor: group, site: place) "Quote Brother Amery the Rule of the Door, as one who has read it" {
-    Speaker amery.
-    Requires able(actor) and company(actor) and at(actor, site) and at(amery, site) and privateHours() and not masked(actor) and mo_vow(actor) and knows(actor, mo_amery_door_known) and not knows(actor, mo_alder).
+  Action mo_amery_lore(actor: group, site: place) "Quote Brother Amery the Rule of the Door, as one who has read it" with amery {
+    Requires privateHours() and not masked(actor) and mo_vow(actor) and knows(actor, mo_amery_door_known) and not knows(actor, mo_alder).
     Time 6.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, mo_alder). Assert mo_rule(actor). }
@@ -115,9 +112,8 @@ Module ombra "The Book of Faces" {
   Entity mo_refusal: claim "Stillness is refusal: the Brothers do nothing because the city should be left to what it has made".
   Initially Assert believes(amery, mo_refusal). Initially Set conviction(amery, mo_refusal) to 2.
   Measure moMercy(group). Measure moAnswered(group). Measure moPresence(group).
-  Action mo_confess(actor: group, site: place) "Tell Brother Amery what you did, and why, and that you were wrong to" {
-    Speaker amery.
-    Requires able(actor) and company(actor) and at(actor, site) and at(amery, site) and privateHours() and not masked(actor) and mo_vow(actor) and moMercy(actor) >= 1.
+  Action mo_confess(actor: group, site: place) "Tell Brother Amery what you did, and why, and that you were wrong to" with amery {
+    Requires privateHours() and not masked(actor) and mo_vow(actor) and moMercy(actor) >= 1.
     Time 6.
     On success { Decrease moMercy(actor) by 1. Increase moAnswered(actor) by 1. Increase moKept(actor) by 1. Set conviction(amery, mo_refusal) to 1. }
     Result "You tell it badly, since it is a thing to be done well or not at all: the Quiet, the hour, what you did instead, and who it was for. He listens with his head down. 'You are telling me,' he says, 'that you broke it for another, and know that you broke it, and have not come to be told you were right.' He turns the pencil over. 'Then it is not broken. It was answered. The Rule has no word for it; I have always thought that a defect in the Rule.' He lays his hand, briefly and quite lightly, on your sleeve. 'I should be very sorry to be that sure of myself again.'".
@@ -295,23 +291,20 @@ Module ombra "The Book of Faces" {
   // such thing. The alternatives: lie, which she will see through and accept; say it does not know and sit with her; or
   // say nothing and let her go on knotting.
   Observe mo_q7_scene near tibb when mo_open(mo_q7) "Mother Tibb sits with the string in her lap, and has not knotted anything for a quarter of an hour. She has taken off the grey half-mask, and looks, without it, as anyone does. 'You have been out in the city,' she says, to the string. 'You will have seen the Gate. Tell me about the eleven I sent out of it. You will have seen them. Tell me they were all right.'".
-  Action mo_q7_truth(actor: group, site: place) "Tell her that you do not know, and sit with her" {
-    Speaker tibb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tibb, site) and mo_open(mo_q7) and not mo_done(actor, mo_q7) and not masked(actor).
+  Action mo_q7_truth(actor: group, site: place) "Tell her that you do not know, and sit with her" with tibb {
+    Requires mo_open(mo_q7) and not mo_done(actor, mo_q7) and not masked(actor).
     Time 12.
     On success { Assert mo_done(actor, mo_q7). Assert moQuiet(actor, mo_q7). Increase moPresence(actor) by 1. }
     Result "'I do not know,' you say. 'I have never seen them. I will sit.' She breathes out through her nose, nearly a laugh, and moves the string over so that you may hold the other end. You sit. She ties a knot that she has been putting off; it is for nobody yet; it is for the space in the ledger, and she will not say whose. At the end she says: 'It is the first true thing anyone has said to me since the Novena began, and it was no use at all.' She does not let go of her end of the string.".
   }
-  Action mo_q7_lie(actor: group, site: place) "Tell her that they were all right" {
-    Speaker tibb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tibb, site) and mo_open(mo_q7) and not mo_done(actor, mo_q7) and not masked(actor).
+  Action mo_q7_lie(actor: group, site: place) "Tell her that they were all right" with tibb {
+    Requires mo_open(mo_q7) and not mo_done(actor, mo_q7) and not masked(actor).
     Time 3 minutes.
     On success { Assert mo_done(actor, mo_q7). Assert moBroke(actor, mo_q7). Increase moMercy(actor) by 1. }
     Result "'They were all right,' you say. 'I saw them. They were well.' It is easy. It is the kindest thing you have said in nine days. Mother Tibb looks at you with an expression you cannot read, and then she nods, slowly, and thanks you; and you see that she knows precisely what you have done, and that she is going to let you have done it. 'That is very good of you,' she says. 'You will not be offended if I do not believe a word.' She goes back to the string. It is, you realise, the exact kindness she gives Peck, with the tea, and it has been returned.".
   }
-  Action mo_q7_still(actor: group, site: place) "Say nothing, and let her go on with the string" {
-    Speaker tibb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tibb, site) and mo_open(mo_q7) and not mo_done(actor, mo_q7) and not masked(actor).
+  Action mo_q7_still(actor: group, site: place) "Say nothing, and let her go on with the string" with tibb {
+    Requires mo_open(mo_q7) and not mo_done(actor, mo_q7) and not masked(actor).
     Time 6.
     On success { Assert mo_done(actor, mo_q7). Assert moQuiet(actor, mo_q7). }
     Result "You say nothing. She goes on knotting, and does not need you to do otherwise. After a time you understand that you were not asked to answer; it was only that she wished it said into the room. When she has finished she says, 'Good night, Bare,' and means it a little more than she did this morning.".

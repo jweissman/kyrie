@@ -47,9 +47,8 @@ Module ombra "The Book of Faces" {
   Relation th_read_slee(group). Relation th_haggled(group). Relation th_bluffed(group). Relation th_waive_tried(group). Relation th_cut_waived(group).
   Relation th_slee_paid(group). Relation th_parcel_done(group). Relation th_slee_secret_given(group).
   // First check: a man who sells silence by weight tells you what he wants by what he leaves on the scale.
-  Action th_slee_read(actor: group, site: place) "Watch what Slee does with his hands when you say the word cellar, and say what you think he wants" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_read_slee(actor).
+  Action th_slee_read(actor: group, site: place) "Watch what Slee does with his hands when you say the word cellar, and say what you think he wants" with th_slee {
+    Requires privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_read_slee(actor).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert th_read_slee(actor). Assert knows(actor, th_slee_wants). }
@@ -58,9 +57,8 @@ Module ombra "The Book of Faces" {
     Otherwise "You say you think he wants coin, and a great deal of it, and he agrees with you gently, in the manner of a man agreeing that it is raining. His left hand did something when you said cellar. You did not see what.".
   }
   // Second: the price. One try. A failed haggle is a dearer bargain.
-  Action th_slee_haggle(actor: group, site: place) "Haggle with Slee over the fourteen coin" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_haggled(actor) and not th_slee_paid(actor).
+  Action th_slee_haggle(actor: group, site: place) "Haggle with Slee over the fourteen coin" with th_slee {
+    Requires privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_haggled(actor) and not th_slee_paid(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert th_haggled(actor). Decrease th_fee(actor) by 5 or to nothing. }
@@ -69,9 +67,8 @@ Module ombra "The Book of Faces" {
     Otherwise "He lets you talk. When you have finished he puts a very small brass weight on the pan, and the pan does not move. 'Sixteen,' says Slee, with immense regret. 'The silence has got heavier while you were speaking. That is how it is with silence.'".
   }
   // Third: the Hands' own name, borrowed. A lie told to a man whose trade is lies has to be a particular kind of lie.
-  Action th_slee_bluff(actor: group, site: place) "Let Slee think that a Magpie of the Hands gave you the way up the ladder" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_bluffed(actor) and not th_slee_paid(actor).
+  Action th_slee_bluff(actor: group, site: place) "Let Slee think that a Magpie of the Hands gave you the way up the ladder" with th_slee {
+    Requires privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_bluffed(actor) and not th_slee_paid(actor).
     Time 5 minutes.
     Resolve check(actor, deception, dc_fair).
     On success { Assert th_bluffed(actor). Decrease th_fee(actor) by 4 or to nothing. }
@@ -80,9 +77,8 @@ Module ombra "The Book of Faces" {
     Otherwise "'There is no Magpie with one boot,' says Slee, kindly, putting down a weight. 'There is a Magpie with two, and he has not told anyone the way up my ladder, because he does not know it.' He looks at you a while. 'Eighteen. For the lie. It was a good lie; it just was not true.'".
   }
   // Fourth: to be let off the cut. Slee will not, for argument; for something he wants more than he wants squeezes, perhaps.
-  Action th_slee_waive(actor: group, site: place) "Ask Slee to let the Hands forgo their squeeze" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_cut_waived(actor) and not th_waive_tried(actor) and not th_slee_paid(actor) and not th_read_slee(actor).
+  Action th_slee_waive(actor: group, site: place) "Ask Slee to let the Hands forgo their squeeze" with th_slee {
+    Requires privateHours() and not masked(actor) and knows(actor, th_slee_terms) and not th_cut_waived(actor) and not th_waive_tried(actor) and not th_slee_paid(actor) and not th_read_slee(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert th_waive_tried(actor). Assert th_cut_waived(actor). }
@@ -90,9 +86,8 @@ Module ombra "The Book of Faces" {
     Result "You say that a squeeze is a Hand in the Wall's pocket for as long as there are Walls, and that the thing you want is for the Wall to have no pockets. You say it as if it were a principle. It is, a little. Slee looks at you for a while with his head on one side. 'The Hands do not have principles,' he says, 'but we are famously fond of people who have.' He moves a weight off the scale. 'No cut. I shall tell them I was moved. They will say I am growing soft. I am.'".
     Otherwise "'A squeeze is a squeeze,' says Slee, and the voice is the voice of a man reading from a book of rules, which he is. 'It is not a thing I can waive. It is a thing I can be sorry about.' He is, a little.".
   }
-  Action th_slee_waive_read(actor: group, site: place) "Ask Slee to let the Hands forgo their squeeze, for the sake of what he wants" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and privateHours() and not masked(actor) and knows(actor, th_slee_wants) and not th_cut_waived(actor) and not th_waive_tried(actor) and not th_slee_paid(actor).
+  Action th_slee_waive_read(actor: group, site: place) "Ask Slee to let the Hands forgo their squeeze, for the sake of what he wants" with th_slee {
+    Requires privateHours() and not masked(actor) and knows(actor, th_slee_wants) and not th_cut_waived(actor) and not th_waive_tried(actor) and not th_slee_paid(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert th_waive_tried(actor). Assert th_cut_waived(actor). }
@@ -114,49 +109,43 @@ Module ombra "The Book of Faces" {
     Result "The boy with one boot is there, in the rain, at the end of the quay, as if he had been put there by the quay. He takes the parcel in both hands, does not say a word, and weighs it with his arms; then he is gone along the edge of the water faster than a boy with one boot should be. It stopped ticking when he took it. You will never know what it was.".
   }
   // Sixth: a secret for a secret. What the Hands were never able to prove about the Warden of Locks is worth more than coin.
-  Action th_slee_secret(actor: group, site: place) "Tell Slee, as a thing weighed, that the Warden of Locks has been skimming the Lock-tax" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and privateHours() and not masked(actor) and knows(actor, th_slee_terms) and knows(actor, lacke_taxed) and not th_slee_secret_given(actor) and not th_slee_paid(actor).
+  Action th_slee_secret(actor: group, site: place) "Tell Slee, as a thing weighed, that the Warden of Locks has been skimming the Lock-tax" with th_slee {
+    Requires privateHours() and not masked(actor) and knows(actor, th_slee_terms) and knows(actor, lacke_taxed) and not th_slee_secret_given(actor) and not th_slee_paid(actor).
     Time 5 minutes.
     On success { Assert th_slee_secret_given(actor). Assert th_cut_waived(actor). Set th_fee(actor) to 0. }
     Result "He does not write it down. A man who writes down what he is told ends in the Cuff. He puts a brass weight on the pan, a heavy one, and looks at it for a time without breathing. 'Skimming,' says Slee. 'For years. And I have been paying him the tax.' The look on his face is the look of a man whose scale has at last been used. 'This is worth more than fourteen coin. It is worth more than the cut. Go up the roof, and I shall see that the bell is muffled, and nothing is owed. You have given me a thing I can weigh. It is the only currency I trust.'".
   }
-  Action th_slee_deal(actor: group, site: place) "Strike the bargain with Slee: a roof, a muffled bell-line, a weighed silence" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and privateHours() and hour(clock) >= 20 and hour(clock) < 23 and not masked(actor) and knows(actor, th_slee_terms) and not th_slee_paid(actor) and not th_crew_dov(actor) and not th_crew_alone(actor) and quantity(actor, gold) >= th_fee(actor).
+  Action th_slee_deal(actor: group, site: place) "Strike the bargain with Slee: a roof, a muffled bell-line, a weighed silence" with th_slee {
+    Requires privateHours() and hour(clock) >= 20 and hour(clock) < 23 and not masked(actor) and knows(actor, th_slee_terms) and not th_slee_paid(actor) and not th_crew_dov(actor) and not th_crew_alone(actor) and quantity(actor, gold) >= th_fee(actor).
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by th_fee(actor). Increase quantity(th_slee, gold) by th_fee(actor). Assert th_slee_paid(actor). Assert th_crew_slee(actor). Assert th_bells_off(actor). Assert knows(actor, th_routine). Assert knows(actor, th_bells). Assert knows(actor, th_roof_way). }
     Result "You put the coin on the crate, and he does not count it; he weighs it, on the scale, against a word. 'Tonight, at eleven, the skylight bolt is off, and a child called Tick has been along the roof with a plank,' he says. 'The Fitter is at her stove until one, and abed after, with the cellar key on a chain at her neck, and a line of tin bells from her bed to the stair-head. Tick will be at the bell. You go in after one. You go down. You come out. You come back to me, with what you have, and I weigh it.' He puts a finger on the scale. 'Not before one. She is a light sleeper until one.'".
   }
   // The Hands' silence, afterward, by weight: a coin for each thing taken, and six beyond the lot.
   Measure th_loot(group).
-  Action th_slee_silence(actor: group, site: place) "Have Slee weigh the silence over what has come out of the cellar" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and th_crew_slee(actor) and th_took_any(actor) and not th_silenced(actor) and quantity(actor, gold) >= th_loot(actor) * 4 + 6.
+  Action th_slee_silence(actor: group, site: place) "Have Slee weigh the silence over what has come out of the cellar" with th_slee {
+    Requires th_crew_slee(actor) and th_took_any(actor) and not th_silenced(actor) and quantity(actor, gold) >= th_loot(actor) * 4 + 6.
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by th_loot(actor) * 4 + 6. Increase quantity(th_slee, gold) by th_loot(actor) * 4 + 6. Assert th_silenced(actor). }
     Result "He weighs what you took, on the scale, in his hands, with his eyes shut, as a priest weighs a sin; then the price of the silence, in coin, against a word you cannot read. 'Heavy,' he says. 'Plaster is. It is a pound of plaster for a pound of trouble.' He takes the coin, and the lane's gossip of tomorrow will not have your shape in it. Whoever speaks of the cellar will be wrong in a way that is useful.".
   }
   Relation th_silenced(group).
-  Action th_slee_squeezes(actor: group, site: place) "Buy back the Hands' squeezes of the casts you took, thirty coin" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and th_hands_squeezed(actor) and not th_squeezes_back(actor) and quantity(actor, gold) >= 30.
+  Action th_slee_squeezes(actor: group, site: place) "Buy back the Hands' squeezes of the casts you took, thirty coin" with th_slee {
+    Requires th_hands_squeezed(actor) and not th_squeezes_back(actor) and quantity(actor, gold) >= 30.
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by 30. Increase quantity(th_slee, gold) by 30. Assert th_squeezes_back(actor). }
     Result "'Thirty,' says Slee, with the sorrow of a man selling a favourite horse, and takes a flat parcel out of the lining of the crate, and a second, and a third; and the plaster faces on them are very fine, and very thin, and look like what they are, which is a coat the Hands had been going to wear. 'I should say they were burnt. But I do not lie to people who have paid.' He gives them to you. 'You will want to burn them. Not in my stove.'".
   }
   Relation th_squeezes_back(group). Relation th_hands_squeezed(group).
-  Action th_slee_hand_name(actor: group, site: place) "Show Slee what you carried out of the Fitter's house, and ask whether it is a name" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and th_took_any(actor) and not th_hands_name(actor) and not th_seen(actor) and (th_crew_slee(actor) or th_crew_alone(actor)).
+  Action th_slee_hand_name(actor: group, site: place) "Show Slee what you carried out of the Fitter's house, and ask whether it is a name" with th_slee {
+    Requires th_took_any(actor) and not th_hands_name(actor) and not th_seen(actor) and (th_crew_slee(actor) or th_crew_alone(actor)).
     Time 10 minutes.
     On success { Assert th_hands_name(actor). }
     Result "He looks at what you have, and at you, and for the first time he takes his hand off the scale. 'In by the roof, down by the wall, out by the same, and not a bell,' says Slee. 'In forty years I've had it done twice.' He gets up, which he does not do, and puts out a very clean hand. 'You are a Hand,' he says. 'The name is Pale Sparrow, and it is yours, and you may say it in any pocket in Ombra, and it will be known. You may not say it to the Watch.' It is the first time anyone in Ombra has given you a name that is not a mask.".
   }
   Relation th_hands_name(group).
-  Action th_slee_lesson(actor: group, who: member, site: place) "Have {who} shown the Hands' third trick by Slee" {
-    Speaker th_slee.
-    Requires able(actor) and company(actor) and at(actor, site) and at(th_slee, site) and memberOf(who, actor) and th_hands_name(actor) and not th_lesson_given(actor).
+  Action th_slee_lesson(actor: group, who: member, site: place) "Have {who} shown the Hands' third trick by Slee" with th_slee {
+    Requires memberOf(who, actor) and th_hands_name(actor) and not th_lesson_given(actor).
     Time 3.
     Resolve endow(who, dexterity, by_one).
     On success { Assert th_lesson_given(actor). }
@@ -198,9 +187,8 @@ Module ombra "The Book of Faces" {
     kept at the close when th_crew_dov(party) and not th_dov_failed(party) "Dov Ashe was kept out of it, as you said."
     broken when th_dov_failed(party) "The Fitter has put Dov Ashe out of her house for a key that was used, and you said he would not be blamed." { }.
   Relation th_dov_failed(group).
-  Action th_dov_recruit(actor: group, site: place) "Ask Dov, as you would ask a journeyman, to be your inside man" {
-    Speaker dov.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dov, site) and at(dov, maskers_roof) and not masked(actor) and mk_dov_trusts(actor) and th_dov_asked(actor) and not th_crew_dov(actor) and not th_crew_alone(actor) and not th_crew_slee(actor) and not th_dov_refused(actor).
+  Action th_dov_recruit(actor: group, site: place) "Ask Dov, as you would ask a journeyman, to be your inside man" with dov {
+    Requires at(dov, maskers_roof) and not masked(actor) and mk_dov_trusts(actor) and th_dov_asked(actor) and not th_crew_dov(actor) and not th_crew_alone(actor) and not th_crew_slee(actor) and not th_dov_refused(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert th_crew_dov(actor). Assert th_have_key(actor). Assert th_bells_off(actor). Assert promiseMade(th_dov_promise). }
@@ -254,9 +242,8 @@ Module ombra "The Book of Faces" {
     Otherwise "She finds you in the cupboard in a minute and a half, as one finds a coat in a closet, and does not say anything at all; she puts a finger on your brow, the way one puts a finger on a place in a book, and walks you to the door. The mask you wore is, you notice, being looked at very closely. 'A rented face,' she says. 'Hask's pegs. The Annex keeps a ledger.'".
   }
   // The guest: received, bare, at her stove; and the thing taken is the thing she has given.
-  Action th_guest_wait(actor: group, site: place) "Stay at the Fitter's stove past midnight, and keep her cup full" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and at(pavane, pavane_parlour) and privateHours() and hour(clock) >= 21 and hour(clock) < 23 and not masked(actor) and mk_pavane_trust(actor) and knows(actor, th_routine) and not th_via_guest(actor).
+  Action th_guest_wait(actor: group, site: place) "Stay at the Fitter's stove past midnight, and keep her cup full" with pavane {
+    Requires at(pavane, pavane_parlour) and privateHours() and hour(clock) >= 21 and hour(clock) < 23 and not masked(actor) and mk_pavane_trust(actor) and knows(actor, th_routine) and not th_via_guest(actor).
     Time 120 minutes.
     On success { Assert th_via_guest(actor). Assert th_was_guest(actor). Assert th_bells_off(actor). }
     Result "She talks, tonight, as she has not in a long while: about her master, who cut the first Treasurer's mask she ever saw; about the winter she nearly went home. You put more in her cup than she asks. By midnight her words have slowed, and her head goes down by degrees onto her hand, as a lamp goes down when the oil is low. She is asleep in her chair with the stove ticking and the kettle on the hob. It is a quarter past twelve. There is a chain about her neck, and something small and brass on it, and her breathing is the breathing of a woman who trusts the room.".
@@ -361,30 +348,26 @@ Module ombra "The Book of Faces" {
   }
   Relation th_found(group). Relation th_pavane_hurt(group). Relation th_dov_clear(group). Relation th_confessed(group).
   // The conscience: go back. It costs heat, and the casts (or not), and saves a boy.
-  Action th_confess(actor: group, site: place) "Tell Madame Pavane it was you, and not the boy" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and th_took_any(actor) and th_crew_dov(actor) and not th_dov_clear(actor) and not named(pavane).
+  Action th_confess(actor: group, site: place) "Tell Madame Pavane it was you, and not the boy" with pavane {
+    Requires th_took_any(actor) and th_crew_dov(actor) and not th_dov_clear(actor) and not named(pavane).
     Time 10 minutes.
     On success { Assert th_dov_clear(actor). Assert th_confessed(actor). Increase heat(actor) by 1. Retract mk_dov_dismissed(actor). }
     Result "She hears it out, with her hands flat on the table, and her face does not change at all; it is the face she keeps for fittings, and she is looking through it at something a long way off. 'It was always going to be somebody,' says Madame Pavane. 'I had hoped it would be someone I had not been kind to.' She does not say whether she will tell the Watch; she says that the boy may come back when he likes, and that there is a ledger, and your face is in it.".
   }
-  Action th_hand_back_proof(actor: group, site: place) "Hand the Menders' row and the Registrar's cast back to Madame Pavane, whole" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and carries(actor, th_proof) and not named(pavane).
+  Action th_hand_back_proof(actor: group, site: place) "Hand the Menders' row and the Registrar's cast back to Madame Pavane, whole" with pavane {
+    Requires carries(actor, th_proof) and not named(pavane).
     Time 15 minutes.
     On success { Spend th_proof from actor. Assert th_cast_back(actor). Assert th_confessed(actor). Assert th_dov_clear(actor). Retract th_took_any(actor). Retract mk_dov_dismissed(actor). }
     Result "She takes them one at a time, in her own hands, and puts each in a rag on the table without a word. When it is done she sits quite still. 'I shall put them back at night,' she says. 'And I shall not tell the Watch, because the Watch has never in its life asked me anything but my price. And I shall not tell the boy. And you will not tell anyone you were in my cellar, and I will not tell anyone what you saw.' She puts out a hand and, very briefly, touches your face, as she would a cast. 'It is the second time a stranger has been in my house and done something I did not understand. The first time I was the stranger.'".
   }
-  Action th_hand_back_keys(actor: group, site: place) "Hand the four Offices' casts back to Madame Pavane, whole" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and carries(actor, th_keys) and not named(pavane).
+  Action th_hand_back_keys(actor: group, site: place) "Hand the four Offices' casts back to Madame Pavane, whole" with pavane {
+    Requires carries(actor, th_keys) and not named(pavane).
     Time 15 minutes.
     On success { Spend th_keys from actor. Assert th_cast_back(actor). Assert th_confessed(actor). Assert th_dov_clear(actor). Retract th_took_any(actor). Retract mk_dov_dismissed(actor). }
     Result "She counts them, KEY and POUND and SERENE and WHITE, each by its brass tag, as a woman counts a family. 'You did not break one,' she says. 'Nobody has ever brought me back a thing whole.' She puts them in their straw. 'I shall not ask who you meant them for. I shall put them back tonight, and I shall hang a bell on the rack that I have never hung, and I shall be careful for the rest of my life. You have taught me that. I am very angry. I hope that you can bear it.'".
   }
-  Action th_hand_back_owed(actor: group, site: place) "Hand Peck's cast back to Madame Pavane, to be turned to the wall again" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and carries(actor, th_owed_cast) and not named(pavane).
+  Action th_hand_back_owed(actor: group, site: place) "Hand Peck's cast back to Madame Pavane, to be turned to the wall again" with pavane {
+    Requires carries(actor, th_owed_cast) and not named(pavane).
     Time 5 minutes.
     On success { Spend th_owed_cast from actor. Assert th_cast_back(actor). Retract th_took_owed(actor). }
     Result "She turns the boy of sixteen with the broad forehead to face the lamp, and back. 'It is the custom,' says Madame Pavane. 'The Named are turned to the wall, so that they will not have to see it.' She does not say whom it is for. 'I shall turn it again tomorrow. I shall not turn it all the way.'".
@@ -397,30 +380,26 @@ Module ombra "The Book of Faces" {
   Relation th_proof_lacke(group). Relation th_keys_lacke(group). Relation th_cast_lacke(group).
   Relation th_proof_broken(group). Relation th_keys_broken(group). Relation th_cast_broken(group).
   Relation th_peck_cast(group).
-  Action th_vane_proof(actor: group, site: place) "Give the Menders' row and the Registrar's cast to the Candid" {
-    Speaker vane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(vane, site) and carries(actor, th_proof).
+  Action th_vane_proof(actor: group, site: place) "Give the Menders' row and the Registrar's cast to the Candid" with vane {
+    Requires carries(actor, th_proof).
     Time 10 minutes.
     On success { Spend th_proof from actor. Assert th_proof_vane(actor). Assert th_cast_vane(actor). }
     Result "She takes the sack as one takes a sleeping child, and looks into it, and is quiet for a moment. 'The Menders,' says Orsolya Hart. 'Of course. The nineteen, and the year-chalks.' She runs a finger along a row without touching. 'I shall not ask how. I shall publish it the day before the Drawing, in the Reading-room, on a long table, every face with its chalk. And the Registrar. Poor girl.' She looks up. 'You understand what this does. It does not give the city its Offices. It tells the city it never had any. They will not forgive that for a generation.' She does not say she will not do it.".
   }
-  Action th_vane_keys(actor: group, site: place) "Give the four Offices' casts to the Candid" {
-    Speaker vane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(vane, site) and carries(actor, th_keys).
+  Action th_vane_keys(actor: group, site: place) "Give the four Offices' casts to the Candid" with vane {
+    Requires carries(actor, th_keys).
     Time 10 minutes.
     On success { Spend th_keys from actor. Assert th_keys_vane(actor). Assert th_cast_vane(actor). }
     Result "'The faces of the Offices,' says Hart, and her voice goes, for an instant, very small. 'Of the people who are the Offices. It is the thing I have wanted all my life. And I do not want it.' She lifts KEY out of its straw and looks at the face of the Warden of Locks, asleep, sixteen, and sets it back. 'I will put them on the table. Every face in Ombra will go past, and nobody will be allowed to say anyone's name, and everyone will know. That is publicity. I have never been sure that it is not simply the Concord, in a different coat.'".
   }
-  Action th_lacke_proof(actor: group, site: place) "Sell the Menders' row and the Registrar's cast to the Warden of Locks, thirty coin" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and carries(actor, th_proof).
+  Action th_lacke_proof(actor: group, site: place) "Sell the Menders' row and the Registrar's cast to the Warden of Locks, thirty coin" with lacke {
+    Requires carries(actor, th_proof).
     Time 10 minutes.
     On success { Spend th_proof from actor. Increase quantity(actor, gold) by 30. Assert th_proof_lacke(actor). Assert th_cast_lacke(actor). Decrease heat(actor) by 1 or to nothing. }
     Result "He does not open the sack. He weighs it on his palm, as a man does who has been sold things before. 'Ah,' says Ser Corvin Lacke. 'The Mender-shelf.' He gives the word a faint distaste. 'I have been wondering how many nights it would be before somebody came to me with this. I can use it; one can always use a shelf of faces that one need not explain.' He counts out thirty. 'The Watch will be rather less interested in you by Thursday. I am a very discreet buyer. It is the whole of my trade.' He counts the coin into your palm himself, one at a time, so that you will remember whose it was.".
   }
-  Action th_lacke_keys(actor: group, site: place) "Sell the four Offices' casts to the Warden of Locks, forty coin" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and carries(actor, th_keys).
+  Action th_lacke_keys(actor: group, site: place) "Sell the four Offices' casts to the Warden of Locks, forty coin" with lacke {
+    Requires carries(actor, th_keys).
     Time 10 minutes.
     On success { Spend th_keys from actor. Increase quantity(actor, gold) by 40. Assert th_keys_lacke(actor). Assert th_cast_lacke(actor). Decrease heat(actor) by 1 or to nothing. }
     Result "He lifts the first of them out of the straw, KEY, with his own face on it, sixteen and asleep, and looks at it for some time with a curious composure. 'I was a rather good-looking boy,' he says. 'One forgets.' He puts it back. 'Forty. And you will forgive me if I observe that this makes you the second most dangerous person in Ombra, and I the first.' He smiles. 'I should not be seen to have been of service, if I were you.'".

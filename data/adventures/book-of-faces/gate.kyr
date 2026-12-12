@@ -41,9 +41,8 @@ Module ombra "The Book of Faces" {
     Says "The pen stops. 'Summons.' She looks up at last, as far as your collar. 'The Watch does not send, the Watch summons; it is a different column and a better one, and it has not been written in this ledger for sixty-two years.' She writes it, slowly, and the pen is not quite steady. 'Then it is you,' she says. 'Well. Second.'".
     On discuss { Assert gt_reason(actor). Assert gt_summoned(actor). }
   }
-  Action gt_a1_grief(actor: group, site: place) "Tell Mother Tibb you have come in grief, and look it" {
-    Speaker tibb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tibb, site) and gt_asked(actor) and not gt_reason(actor) and not masked(actor) and watch(clock) >= gt_tibb_retry(actor).
+  Action gt_a1_grief(actor: group, site: place) "Tell Mother Tibb you have come in grief, and look it" with tibb {
+    Requires gt_asked(actor) and not gt_reason(actor) and not masked(actor) and watch(clock) >= gt_tibb_retry(actor).
     Time 1 minute.
     Resolve check(actor, deception, dc_fair).
     On success { Assert gt_reason(actor). }
@@ -51,9 +50,8 @@ Module ombra "The Book of Faces" {
     Result "'Grief.' She writes it in column five without a flicker, and blots it. 'Everyone is, a little, who comes by the delta road. Second.' You are not at all sure she has been taken in. You are quite sure she has been paid the compliment of being lied to well.".
     Otherwise "'Grief,' says Mother Tibb, and does not write it. 'For whom?' You find that you have not decided. 'Think about weather,' she says, kindly, and turns a page. She does not look up again for an hour.".
   }
-  Action gt_a1_discretion(actor: group, site: place) "Ask Mother Tibb to use the Mother's discretion, and write none" {
-    Speaker tibb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tibb, site) and gt_asked(actor) and not gt_reason(actor) and not masked(actor) and watch(clock) >= gt_tibb_retry(actor).
+  Action gt_a1_discretion(actor: group, site: place) "Ask Mother Tibb to use the Mother's discretion, and write none" with tibb {
+    Requires gt_asked(actor) and not gt_reason(actor) and not masked(actor) and watch(clock) >= gt_tibb_retry(actor).
     Time 1 minute.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert gt_reason(actor). }
@@ -163,9 +161,8 @@ Module ombra "The Book of Faces" {
   // Four checks, four different things: reading a man (insight), knowing a sluice (lore), leaning on him (intimidation: it
   // works, and costs), and asking him straight (persuasion). None of them gets her name. That is given only to the
   // kindnesses below, because it is the one thing he has chosen not to say.
-  Action gt_peck_read(actor: group, site: place) "Watch the old man's hands while he talks" {
-    Speaker peck.
-    Requires able(actor) and company(actor) and at(actor, site) and at(peck, site) and gt_peck_ready(actor) and not gt_peck_seen(actor) and watch(clock) >= gt_peck_retry(actor).
+  Action gt_peck_read(actor: group, site: place) "Watch the old man's hands while he talks" with peck {
+    Requires gt_peck_ready(actor) and not gt_peck_seen(actor) and watch(clock) >= gt_peck_retry(actor).
     Time 3 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert gt_peck_seen(actor). Assert knows(actor, gt_peck_sober). }
@@ -173,9 +170,8 @@ Module ombra "The Book of Faces" {
     Result "You stop listening to what he says and watch what he does. The bottle goes to his mouth and he wets his lip; he does not drink. His hands are the steadiest in the room. He catches you at it, and after a moment inclines his head, as a fencer does. 'Tea,' he says, quite softly. 'Eleven years. The Mother thinks it is gin. A drunk is not asked questions; a drunk is handed things. It is a good trade, and you are the first to look at the hands.'".
     Otherwise "He is exactly as drunk as he appears, you decide, and then you are not sure, and then he has begun upon the pigeons again and the thought is gone. He settles his chin on his chest, and appears, for some hours, to be asleep.".
   }
-  Action gt_peck_sluice(actor: group, site: place) "Ask the old man how the Cullet Sluice worked, as a thing that works" {
-    Speaker peck.
-    Requires able(actor) and company(actor) and at(actor, site) and at(peck, site) and gt_peck_ready(actor) and not knows(actor, sluice_known) and watch(clock) >= gt_peck_retry(actor).
+  Action gt_peck_sluice(actor: group, site: place) "Ask the old man how the Cullet Sluice worked, as a thing that works" with peck {
+    Requires gt_peck_ready(actor) and not knows(actor, sluice_known) and watch(clock) >= gt_peck_retry(actor).
     Time 6.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, sluice_known). }
@@ -183,9 +179,8 @@ Module ombra "The Book of Faces" {
     Result "'On the Cullet there is a rack and a pawl,' you say, 'and the pawl is dogged by a seal, and a sluice-keeper is paid by the dogging.' Peck sets the bottle down. 'Nobody has asked me about the pawl in thirty-one years,' he says. 'They ask who. They have never once asked how.' And he tells it as a wright would: the keepers unpaid because the wages went by the Treasurer's seal and the Treasurer did not know they were hers to give; the keepers walking; the pawl left undogged in the Rains; the Cuff coming up the low islands in a night. Six hundred. 'I stood in the gallery,' he says. 'I said nothing. It was the whole of my Office. They cried my name by sunset.' He will not say whose seal. You do not ask.".
     Otherwise "You say pawl and rack and get the order wrong, and he looks at you with real kindness, which is the worst of it. 'No,' he says. 'No. It is not like that. Nobody knows what it is like.' He settles his chin on his chest, and appears, for some hours, to be asleep.".
   }
-  Action gt_peck_press(actor: group, site: place) "Tell the old man the Watch will have it out of him, if you do not" {
-    Speaker peck.
-    Requires able(actor) and company(actor) and at(actor, site) and at(peck, site) and gt_peck_ready(actor) and not knows(actor, gt_peck_treasurer) and watch(clock) >= gt_peck_retry(actor).
+  Action gt_peck_press(actor: group, site: place) "Tell the old man the Watch will have it out of him, if you do not" with peck {
+    Requires gt_peck_ready(actor) and not knows(actor, gt_peck_treasurer) and watch(clock) >= gt_peck_retry(actor).
     Time 3 minutes.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert knows(actor, gt_peck_treasurer). Assert knows(actor, sluice_known). Assert gt_peck_wounded(peck). }
@@ -193,9 +188,8 @@ Module ombra "The Book of Faces" {
     Result "You say it as if you had the right. The old man's face does not change; it merely goes elsewhere, and what is left behind it answers, in a clear sober voice, like a clerk's. A girl of nineteen. A lamp-trimmer's daughter, drawn by the Urn, honest as rain. The keepers' wages went by her seal and nobody told her. Six hundred. 'There,' he says. 'There is your Sluice. You will want to wash your hands.' He turns his face to the stove. He does not speak to you again that day, and he will not look.".
     Otherwise "'I have been Named by forty thousand,' says the old man, mildly, 'and you are not as frightening as that.' He lifts the bottle. 'Try again when you have been cried in a square. It is a great teacher.' He settles his chin on his chest, and appears, for some hours, to be asleep.".
   }
-  Action gt_peck_ask_plain(actor: group, site: place) "Ask the old man, plainly and without a threat, who the Treasurer was" {
-    Speaker peck.
-    Requires able(actor) and company(actor) and at(actor, site) and at(peck, site) and gt_peck_ready(actor) and not knows(actor, gt_peck_treasurer) and watch(clock) >= gt_peck_retry(actor).
+  Action gt_peck_ask_plain(actor: group, site: place) "Ask the old man, plainly and without a threat, who the Treasurer was" with peck {
+    Requires gt_peck_ready(actor) and not knows(actor, gt_peck_treasurer) and watch(clock) >= gt_peck_retry(actor).
     Time 6.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert knows(actor, gt_peck_treasurer). }
@@ -203,9 +197,8 @@ Module ombra "The Book of Faces" {
     Result "He is silent so long that the stove ticks twice. 'Of the year,' he says at last. 'Not of the name. A girl of nineteen, a lamp-trimmer's daughter, drawn by the Urn as honest as rain, who was bad at the Treasury, as a girl of nineteen would be, and nobody had told her the keepers' wages went by her seal.' He shuts his mouth on the rest of it like a purse. 'That is all of that I can say, and I have said more than I said to the Chaplain.'".
     Otherwise "'Not today,' says the old man, pleasantly, 'and not in the hall, and not in that voice.' You have been, you realise, very nearly asked to leave by a drunk in a chair. He settles his chin on his chest, and appears, for some hours, to be asleep.".
   }
-  Action gt_peck_apologise(actor: group, site: place) "Sit by the old man and say you are sorry" {
-    Speaker peck.
-    Requires able(actor) and company(actor) and at(actor, site) and at(peck, site) and not masked(actor) and gt_peck_wounded(peck) and not gt_peck_gone(peck).
+  Action gt_peck_apologise(actor: group, site: place) "Sit by the old man and say you are sorry" with peck {
+    Requires not masked(actor) and gt_peck_wounded(peck) and not gt_peck_gone(peck).
     Time 6.
     On success { Retract gt_peck_wounded(peck). }
     Result "He does not look at you for most of an hour. The Hospice goes on being loud around the two of you. Then, without turning, he passes you the bottle, and you drink the tea. 'You were frightened,' he says. 'Of an old man in a blanket.' He takes the bottle back. 'Go on, then, I forgive you. It is no trouble. I have had the practice.'".
@@ -215,16 +208,14 @@ Module ombra "The Book of Faces" {
   // his face costs Madame Pavane's price; the Chapel costs a walk; a confession costs a cleric and the seal. Each ends with
   // him at ease and the Round done, and each opens the telling in its own way. None can be done as a face: a mask is not
   // addressed by a Bare, and does not address one.
-  Action gt_peck_namekind(actor: group, site: place) "Say the old man's name to him, softly, as you would to a friend" {
-    Speaker peck.
-    Requires able(actor) and company(actor) and at(actor, site) and at(peck, site) and gt_peck_ready(actor) and knows(actor, gt_peck_name) and knows(actor, gt_peck_wish) and privateHours().
+  Action gt_peck_namekind(actor: group, site: place) "Say the old man's name to him, softly, as you would to a friend" with peck {
+    Requires gt_peck_ready(actor) and knows(actor, gt_peck_name) and knows(actor, gt_peck_wish) and privateHours().
     Time 6.
     On success { Assert gt_peck_easy(peck). Assert gt_via_name(peck). }
     Result "You wait until the lamp is turned down and the dormitory has settled into its several keys. Then you say it: not Peck, not the Serene, not the thing it was cried as across every square by people who wanted somebody. You say it as one says it across a table, to a man one is glad has come. 'Absalom Peck.' For a time nothing happens at all. The old man looks at the ceiling. His mouth works once, as if the name were a coin he had been looking for the pocket of. 'Again,' he says. 'No. Don't. Once is what I asked for.' He lays the back of his wrist across his eyes, and neither of you looks at where the bottle goes.".
   }
-  Action gt_peck_vigil(actor: group, site: place) "Sit up with the old man through the evening, and say nothing" {
-    Speaker peck.
-    Requires able(actor) and company(actor) and at(actor, site) and at(peck, site) and gt_peck_ready(actor) and privateHours() and (hour(clock) >= 20 or hour(clock) < 3).
+  Action gt_peck_vigil(actor: group, site: place) "Sit up with the old man through the evening, and say nothing" with peck {
+    Requires gt_peck_ready(actor) and privateHours() and (hour(clock) >= 20 or hour(clock) < 3).
     Time 18.
     On success { Assert gt_peck_easy(peck). Assert gt_via_vigil(peck). }
     Result "You do not speak. He does not speak. The stove ticks, and the dormitory breathes, and about the second hour he stops arranging his face. At the third he puts out his hand and lays it, quite lightly, on your sleeve, as one touches a thing to be sure it is there; and leaves it. Nobody in thirty-one years has stayed in a room with him for no reason.".
@@ -250,16 +241,14 @@ Module ombra "The Book of Faces" {
   // The Cast: a life-cast of his face for the Wall, which has had no Peck on it for thirty-one years (the Named are taken
   // down); Madame Pavane's price in coin, or asked for as a favour, for its own sake.
   Relation gt_cast_asked(group).
-  Action gt_peck_cast_paid(actor: group, site: place) "Pay Madame Pavane six coin to take a cast of the old man's face, and no mask to go with it" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and at(peck, site) and following(peck, actor) and gt_peck_open(actor) and masked(actor) and quantity(actor, gold) >= 6.
+  Action gt_peck_cast_paid(actor: group, site: place) "Pay Madame Pavane six coin to take a cast of the old man's face, and no mask to go with it" with pavane {
+    Requires at(peck, site) and following(peck, actor) and gt_peck_open(actor) and masked(actor) and quantity(actor, gold) >= 6.
     Time 12.
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(pavane, gold) by 6. Assert gt_peck_easy(peck). Assert gt_via_cast(peck). }
     Result "He sits for the plaster with the gravity of a bishop at his own consecration, with a straw in each nostril and a smear of grease on his brows, and for the three-quarters of an hour that it takes to set he does not move a hair. When it is lifted off he asks, in a small voice, whether it came out; and Madame Pavane turns it over, and he looks at his own face in reverse, thirty years younger in the hollow than in the glass, and says nothing at all.".
   }
-  Action gt_peck_cast_asked(actor: group, site: place) "Ask Madame Pavane to cast the old man's face for its own sake, with no mask to go with it" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and at(peck, site) and following(peck, actor) and gt_peck_open(actor) and masked(actor).
+  Action gt_peck_cast_asked(actor: group, site: place) "Ask Madame Pavane to cast the old man's face for its own sake, with no mask to go with it" with pavane {
+    Requires at(peck, site) and following(peck, actor) and gt_peck_open(actor) and masked(actor).
     Time 12.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert gt_peck_easy(peck). Assert gt_via_cast(peck). }
@@ -326,9 +315,8 @@ Module ombra "The Book of Faces" {
   Kind gt_lens_kind "a Lens of the Honest Eye" is gear worth 1 weighing 0 described "A disc of window-glass in a tin ring, on a loop of string. Through it everything is slightly larger and the rain is slightly closer. A label on the ring says, in an educated hand, GUARANTEED. Nothing in it says what.".
   Item gt_lens "a Lens of the Honest Eye" is gt_lens_kind at offstage.
   Relation gt_lens_bought(group).
-  Action gt_buy_lens(actor: group, site: place) "Buy a Lens of the Honest Eye from Mr Lorimer, two coin" {
-    Speaker gt_quill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gt_quill, site) and not masked(actor) and not gt_lens_bought(actor) and quantity(actor, gold) >= 2.
+  Action gt_buy_lens(actor: group, site: place) "Buy a Lens of the Honest Eye from Mr Lorimer, two coin" with gt_quill {
+    Requires not masked(actor) and not gt_lens_bought(actor) and quantity(actor, gold) >= 2.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 2. Increase quantity(gt_quill, gold) by 2. Assert gt_lens_bought(actor). Give gt_lens to actor. }
     Result "He puts it in your palm with a flourish and closes your fingers over it. You hold it up to the nearest Watch domino through the window, and a large, grey, blurred mask looks back at you. 'It works best,' says Mr Lorimer, 'on an honest face.' You perceive that you have, for two coin, bought the one thing in the Hospice that nobody else was fooled by: a lesson.".
@@ -397,9 +385,8 @@ Module ombra "The Book of Faces" {
     Says "'A letter.' Vail takes it by the edges, and opens it, and reads it, standing quite still. Then she folds it along the old folds and puts it in a drawer, and you see the drawer is already full of folded things. 'Of no interest to the Watch,' she says. 'The Watch will keep it. The Watch keeps everything; it is the whole of its art.' She looks at you from the domino. 'You did right, by the book. Your count shall be the lighter by one.' It is a very clean sensation. You cross the square rather fast.".
     On discuss { Spend gt_letter from actor. Assert gt_letter_done(actor). Assert gt_letter_watch(actor). Decrease heat(actor) by 1 or to nothing. }
   }
-  Action gt_moll_lend(actor: group, mask: face, site: place) "Ask Moll to lend you {mask} for the day, for nothing" {
-    Speaker moll.
-    Requires able(actor) and company(actor) and at(actor, site) and at(moll, site) and rentable(mask) and not holdsFace(actor, mask) and gt_moll_trust(actor) and not gt_moll_lent(actor).
+  Action gt_moll_lend(actor: group, mask: face, site: place) "Ask Moll to lend you {mask} for the day, for nothing" with moll {
+    Requires rentable(mask) and not holdsFace(actor, mask) and gt_moll_trust(actor) and not gt_moll_lent(actor).
     Time 2 minutes.
     On success { Assert holdsFace(actor, mask). Assert rented(actor, mask). Set rentEnds(actor) to watch(clock) + 72. Assert gt_moll_lent(actor). }
     Result "He does not write it in the book. He takes the face down and holds it out across the counter, not looking at it, nor at you. 'It was in the lining,' says Moll. 'I have not forgotten. I have never in my life been so grateful for a thing I was not told.' He lets it go. 'The book has no column for this. I shall say it was cleaned.'".

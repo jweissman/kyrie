@@ -59,9 +59,8 @@ Module ombra "The Book of Faces" {
     Says "'You are not the old one. Good.' He says it as a man tests ice. 'He would have known my breathing.' A long silence; the candle leans. 'If a man ran from a person, and the person died after. Which is the sin, Hearer? The running, or the dying?' He does not wait. 'I only ask in general.'".
     On discuss { Assert cl_open(cl_cooper). }
   }
-  Action cl_hobb_read1(actor: group, site: place) "Listen to how he asks, and to what his hands do" {
-    Speaker cl_cooper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_cooper, site) and cl_open(cl_cooper) and cl_stage(cl_cooper) == 0 and hearer(actor).
+  Action cl_hobb_read1(actor: group, site: place) "Listen to how he asks, and to what his hands do" with cl_cooper {
+    Requires cl_open(cl_cooper) and cl_stage(cl_cooper) == 0 and hearer(actor).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, cl_hobb_1). Increase cl_trust(cl_cooper) by 1. Increase cl_stage(cl_cooper) by 1. Set cl_lastnight(cl_cooper) to day(clock). Retract cl_open(cl_cooper). }
@@ -75,9 +74,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert cl_open(cl_cooper). Assert knows(actor, cl_hobb_2). }
   }
   Discovery cl_hobb_2 "The Serene went to the lamp-room to refuse his Mask, saw the Registrar with her mask slid and her face bare, did not go in, and ran. He thinks he might have carried her to the Row. He told you so under the seal.".
-  Action cl_hobb_ask2(actor: group, site: place) "Ask him gently what he saw in her face" {
-    Speaker cl_cooper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_cooper, site) and cl_open(cl_cooper) and cl_stage(cl_cooper) == 1 and hearer(actor).
+  Action cl_hobb_ask2(actor: group, site: place) "Ask him gently what he saw in her face" with cl_cooper {
+    Requires cl_open(cl_cooper) and cl_stage(cl_cooper) == 1 and hearer(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
     On success { Increase cl_trust(cl_cooper) by 1. Increase cl_stage(cl_cooper) by 1. Set cl_lastnight(cl_cooper) to day(clock). Retract cl_open(cl_cooper). }
@@ -94,23 +92,20 @@ Module ombra "The Book of Faces" {
     On discuss { Assert cl_open(cl_cooper). }
   }
   Discovery cl_hobb_urn "The Registrar told the Serene, two days before she died, that the Urn has nothing in it and that she chose him by hand, for his dullness; he told you so under the seal. It is not to be used or repeated.".
-  Action cl_hobb_absolve(actor: group, site: place) "Absolve him, as the form asks" {
-    Speaker cl_cooper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_cooper, site) and cl_open(cl_cooper) and cl_stage(cl_cooper) == 2 and hearer(actor).
+  Action cl_hobb_absolve(actor: group, site: place) "Absolve him, as the form asks" with cl_cooper {
+    Requires cl_open(cl_cooper) and cl_stage(cl_cooper) == 2 and hearer(actor).
     Time 1 minute.
     On success { Assert cl_absolved(cl_cooper). Increase cl_stage(cl_cooper) by 1. Set cl_lastnight(cl_cooper) to day(clock). Retract cl_open(cl_cooper). Increase cl_closed(actor) by 1. }
     Result "You say the form, in the Chapel's own words, which are brief, and ask nothing of him. He lowers his head against the lead. 'Thank you,' he says; 'that is very light,' and it is not clear to either of you whether this is praise.".
   }
-  Action cl_hobb_tell_room(actor: group, site: place) "Tell him what the room says: that she was dead before he came" {
-    Speaker cl_cooper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_cooper, site) and cl_open(cl_cooper) and cl_stage(cl_cooper) == 2 and hearer(actor) and knows(actor, ch_evening) and not cl_hobb_eased(actor).
+  Action cl_hobb_tell_room(actor: group, site: place) "Tell him what the room says: that she was dead before he came" with cl_cooper {
+    Requires cl_open(cl_cooper) and cl_stage(cl_cooper) == 2 and hearer(actor) and knows(actor, ch_evening) and not cl_hobb_eased(actor).
     Time 1 minute.
     On success { Assert cl_hobb_eased(actor). Increase cl_trust(cl_cooper) by 1. }
     Result "You tell him nothing that he told you. You tell him what the lamp-room told you: that her own candle burned down untrimmed from the hour the Warden went, that nobody's hand touched it since, though a hand that was alive would have trimmed it by the quarter-hour out of habit. 'She was dead,' you say, 'and had been an hour, and was dead before you came to the door. There was nothing to carry.' He does not move for a very long moment. 'You know that?' he says. 'You do not only say it?' 'I know it.' 'Then I was only afraid,' he says, wonderingly. 'It was only that I was afraid.'".
   }
-  Action cl_hobb_penance(actor: group, site: place) "Set him a penance: take the mask off, and look into it" {
-    Speaker cl_cooper.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_cooper, site) and cl_open(cl_cooper) and cl_stage(cl_cooper) == 2 and cl_trust(cl_cooper) >= 2 and hearer(actor).
+  Action cl_hobb_penance(actor: group, site: place) "Set him a penance: take the mask off, and look into it" with cl_cooper {
+    Requires cl_open(cl_cooper) and cl_stage(cl_cooper) == 2 and cl_trust(cl_cooper) >= 2 and hearer(actor).
     Grave "A penance asks something of him that he may not do, and a man who is asked and cannot has been refused the easy way out; it cannot be unasked.".
     Time 4.
     Resolve check(actor, rites, dc_fair).
@@ -127,9 +122,8 @@ Module ombra "The Book of Faces" {
     Says "'Hearer! Forgive me, for I have sinned, and what a luck to find an ear that does not know me.' A voice like warm oil. 'I shall be brief. I have loved my horse above my wife. I have lied to the Master of Measures about the horse's age. I have, in my heart, called a perfectly good soup an insult. On two Thursdays I have been unkind to a clerk.' A little pause, for the laugh. 'There. Is it not a relief? How very much lighter one feels, having been so frank.'".
     On discuss { Assert cl_open(cl_warden). }
   }
-  Action cl_warden_read1(actor: group, site: place) "Listen for what he has pitched each sin to find out" {
-    Speaker cl_warden.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_warden, site) and cl_open(cl_warden) and cl_stage(cl_warden) == 0 and hearer(actor).
+  Action cl_warden_read1(actor: group, site: place) "Listen for what he has pitched each sin to find out" with cl_warden {
+    Requires cl_open(cl_warden) and cl_stage(cl_warden) == 0 and hearer(actor).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, cl_lacke_1). Increase cl_trust(cl_warden) by 1. Increase cl_stage(cl_warden) by 1. Set cl_lastnight(cl_warden) to day(clock). Retract cl_open(cl_warden). }
@@ -142,9 +136,8 @@ Module ombra "The Book of Faces" {
     Says "He is in a Heron's cowl that is not his; it is rather too small. 'I swapped with a young person from the Weights who believes they have the Warden of Locks' own mask, and has gone home to be happy in it. It is very restful, being nobody.' He settles. 'A hypothetical. A man of position says a name aloud, in a closed room, in a house where it must not be said. The person whose name it is cannot be hurt by it. Or can, I mean. I only wish to know whether a name said in a shut room is a name said, or whether a Chapel, being shut, is more of a kind of cupboard.'".
     On discuss { Assert cl_open(cl_warden). }
   }
-  Action cl_warden_lore2(actor: group, site: place) "Give him the Chapel's law on the seal, article and clause" {
-    Speaker cl_warden.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_warden, site) and cl_open(cl_warden) and cl_stage(cl_warden) == 1 and hearer(actor).
+  Action cl_warden_lore2(actor: group, site: place) "Give him the Chapel's law on the seal, article and clause" with cl_warden {
+    Requires cl_open(cl_warden) and cl_stage(cl_warden) == 1 and hearer(actor).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, cl_lacke_2). Increase cl_trust(cl_warden) by 1. Increase cl_stage(cl_warden) by 1. Set cl_lastnight(cl_warden) to day(clock). Retract cl_open(cl_warden). }
@@ -162,16 +155,14 @@ Module ombra "The Book of Faces" {
     On discuss { Assert cl_open(cl_warden). }
   }
   Discovery cl_lacke_said "The Warden of Locks told you, under the seal, that he said the Registrar's name aloud in her lamp-room three times and threatened to cry it in the Row unless she called off the Rounds that were closing on his Lock-tax; and that she answered, Say it, and put her head down and did not move. It is not to be repeated or used.".
-  Action cl_warden_absolve(actor: group, site: place) "Absolve him, as the form asks" {
-    Speaker cl_warden.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_warden, site) and cl_open(cl_warden) and cl_stage(cl_warden) == 2 and hearer(actor).
+  Action cl_warden_absolve(actor: group, site: place) "Absolve him, as the form asks" with cl_warden {
+    Requires cl_open(cl_warden) and cl_stage(cl_warden) == 2 and hearer(actor).
     Time 1 minute.
     On success { Assert cl_absolved(cl_warden). Increase cl_stage(cl_warden) by 1. Set cl_lastnight(cl_warden) to day(clock). Retract cl_open(cl_warden). Increase cl_closed(actor) by 1. }
     Result "You say the form. It is short, and asks nothing, and he takes it like a man taking a coat from a servant. 'Thank you,' says the voice, and the oil is coming back into it already. 'That is so very much lighter.'".
   }
-  Action cl_warden_spent(actor: group, site: place) "Set him a penance: lay the Key down at the grille, in the Chapel's form, before the Drawing" {
-    Speaker cl_warden.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_warden, site) and cl_open(cl_warden) and cl_stage(cl_warden) == 2 and cl_trust(cl_warden) >= 2 and knows(actor, cl_lacke_said) and hearer(actor).
+  Action cl_warden_spent(actor: group, site: place) "Set him a penance: lay the Key down at the grille, in the Chapel's form, before the Drawing" with cl_warden {
+    Requires cl_open(cl_warden) and cl_stage(cl_warden) == 2 and cl_trust(cl_warden) >= 2 and knows(actor, cl_lacke_said) and hearer(actor).
     Grave "A penance of this kind is a promise on his part and a trust on yours: it is the Chapel's own gentle road for an Office that has to go. Once he has laid the Key down in the form, he cannot be Named for it, and the seal is on you for ever.".
     Time 4.
     Resolve check(actor, rites, dc_fair).
@@ -180,9 +171,8 @@ Module ombra "The Book of Faces" {
     Result "You tell him there is an old form for it, which almost no one remembers because almost no one has had cause: an Office laid down at the grille by its own wearer, before the Drawing, goes Spent in the Chapel's book and not in the Row's; it is a going, and not a Naming; the Concord has made room for it since before the Sluice because it expected that someone would one day need it. 'A way out that is not a way down,' says Lacke. You hear the Key, which is a heavy mask, laid on the ledge. 'I should not have thought the Chapel would be so kind to the man who killed her.' 'The Chapel,' you say, 'is not kind. It is exact.' He weeps a little, as people do who are very good at everything else.".
     Otherwise "You have the form by the wrong end, and he hears it, and his chin comes up. 'A form,' he says. 'You offer me a form.' And the old music is back, wearily: 'You are very good, Hearer. I shall think about it.' He will not, and both of you know.".
   }
-  Action cl_warden_report(actor: group, site: place) "Set him a penance: go to the Sergeant yourself, and say it in your own voice" {
-    Speaker cl_warden.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_warden, site) and cl_open(cl_warden) and cl_stage(cl_warden) == 2 and cl_trust(cl_warden) >= 2 and knows(actor, cl_lacke_said) and hearer(actor).
+  Action cl_warden_report(actor: group, site: place) "Set him a penance: go to the Sergeant yourself, and say it in your own voice" with cl_warden {
+    Requires cl_open(cl_warden) and cl_stage(cl_warden) == 2 and cl_trust(cl_warden) >= 2 and knows(actor, cl_lacke_said) and hearer(actor).
     Grave "A penance of this kind may cost him his Office and his name. He may say yes and not do it; he may do it and be Named for it. You will not know which.".
     Time 4.
     Resolve check(actor, persuasion, dc_hard).
@@ -218,9 +208,8 @@ Module ombra "The Book of Faces" {
     Says "'I, a person who may not be named, being of sound mind and in the exercise of a trust, say that on a day I need not specify I took into my keeping an article which was not mine, for a reason which I believed good at the time.' It comes in a single breath, in the form. 'I have it still. I wish to be advised, Hearer, whether a theft is a sin in a case where the owner is not in a position to be wronged.'".
     On discuss { Assert cl_open(cl_clerk). Assert cl_pell_penitent(actor). }
   }
-  Action cl_clerk_read1(actor: group, site: place) "Recognise the form he has said it in" {
-    Speaker cl_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_clerk, site) and cl_open(cl_clerk) and cl_stage(cl_clerk) == 0 and hearer(actor).
+  Action cl_clerk_read1(actor: group, site: place) "Recognise the form he has said it in" with cl_clerk {
+    Requires cl_open(cl_clerk) and cl_stage(cl_clerk) == 0 and hearer(actor).
     Time 3.
     Resolve check(actor, lore, dc_fair).
     On success { Assert knows(actor, cl_clerk_1). Increase cl_trust(cl_clerk) by 1. Increase cl_stage(cl_clerk) by 1. Set cl_lastnight(cl_clerk) to day(clock). Retract cl_open(cl_clerk). }
@@ -234,9 +223,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert cl_open(cl_clerk). Assert knows(actor, cl_clerk_2). }
   }
   Discovery cl_clerk_2 "The clerk found the Registrar dead, retied her mask so that nobody should see her face, and took what she had told him to keep until a name was chosen; the name was never chosen. He told you so under the seal.".
-  Action cl_clerk_ask2(actor: group, site: place) "Ask him, as a Hearer asks, what he is afraid will happen when he lets it go" {
-    Speaker cl_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_clerk, site) and cl_open(cl_clerk) and cl_stage(cl_clerk) == 1 and hearer(actor).
+  Action cl_clerk_ask2(actor: group, site: place) "Ask him, as a Hearer asks, what he is afraid will happen when he lets it go" with cl_clerk {
+    Requires cl_open(cl_clerk) and cl_stage(cl_clerk) == 1 and hearer(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
     On success { Increase cl_trust(cl_clerk) by 1. Increase cl_stage(cl_clerk) by 1. Set cl_lastnight(cl_clerk) to day(clock). Retract cl_open(cl_clerk). }
@@ -255,16 +243,14 @@ Module ombra "The Book of Faces" {
   Discovery cl_pell_said "The clerk told you, under the seal, that what he took is in the sorting-hall of the Dead Letter Office on the third rack, in a bundle addressed to Nobody, and that it burns at noon on the ninth day; he has the chit, and has walked past the Office eleven times without being able to go in. It is not to be used against him.".
   Kind cl_chit_kind "Pell's Registry chit" is gear worth 0 weighing 0 described "A slip of buff paper with the Registry's bare-oval stamp, tied round with a black clerk's tape: RETURN TO NOBODY, THIRD RACK, ONE PARCEL, TIED. The clerk's initials are in the corner, in a hand that has pressed hard.".
   Item cl_chit "Pell's Registry chit" is cl_chit_kind at offstage.
-  Action cl_clerk_absolve(actor: group, site: place) "Absolve him, as the form asks" {
-    Speaker cl_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_clerk, site) and cl_open(cl_clerk) and cl_stage(cl_clerk) == 2 and hearer(actor).
+  Action cl_clerk_absolve(actor: group, site: place) "Absolve him, as the form asks" with cl_clerk {
+    Requires cl_open(cl_clerk) and cl_stage(cl_clerk) == 2 and hearer(actor).
     Time 1 minute.
     On success { Assert cl_absolved(cl_clerk). Increase cl_stage(cl_clerk) by 1. Set cl_lastnight(cl_clerk) to day(clock). Retract cl_open(cl_clerk). Increase cl_closed(actor) by 1. }
     Result "You say the form. 'Thank you,' says the clerk, and stays kneeling a moment too long, as a man does who has been handed a receipt for a debt he has not paid. Then he goes, and you hear him on the nave stones, wiping his thumb.".
   }
-  Action cl_clerk_release(actor: group, site: place) "Set him a penance: put the thing down, where it is wanted, and let it go" {
-    Speaker cl_clerk.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_clerk, site) and cl_open(cl_clerk) and cl_stage(cl_clerk) == 2 and cl_trust(cl_clerk) >= 2 and knows(actor, cl_pell_said) and hearer(actor).
+  Action cl_clerk_release(actor: group, site: place) "Set him a penance: put the thing down, where it is wanted, and let it go" with cl_clerk {
+    Requires cl_open(cl_clerk) and cl_stage(cl_clerk) == 2 and cl_trust(cl_clerk) >= 2 and knows(actor, cl_pell_said) and hearer(actor).
     Grave "A penance is a promise on his side and a trust on yours. Once you have the chit, the thing is yours to carry, and you will have to carry it without being able to say where you learned it.".
     Time 4.
     Resolve check(actor, insight, dc_fair).
@@ -285,9 +271,8 @@ Module ombra "The Book of Faces" {
   Kind cl_stole_kind "the Hearer's grey stole" is gear worth 0 weighing 1 granting insight described "A narrow band of grey wool, worn shiny at the neck by forty years of one man's collar and two nights of yours. It smells faintly of bay and candle-smoke. Wearing it at a grille you find you listen for the thing under the thing.".
   Item cl_stole "the Hearer's grey stole" is cl_stole_kind at offstage.
   Relation cl_heard_self(group).
-  Action cl_be_heard(actor: group, reader: member, site: place) "Kneel at the grille and let Father Ansel hear {reader}" {
-    Speaker chaplain.
-    Requires able(actor) and company(actor) and at(actor, site) and at(chaplain, site) and at(actor, vestry) and memberOf(reader, actor) and knows(actor, cl_hearing_kept) and privateHours() and not cl_heard_self(actor).
+  Action cl_be_heard(actor: group, reader: member, site: place) "Kneel at the grille and let Father Ansel hear {reader}" with chaplain {
+    Requires at(actor, vestry) and memberOf(reader, actor) and knows(actor, cl_hearing_kept) and privateHours() and not cl_heard_self(actor).
     Time 6.
     Resolve endow(reader, wisdom, by_one).
     On success { Assert cl_heard_self(actor). }

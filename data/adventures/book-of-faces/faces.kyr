@@ -13,9 +13,8 @@ Module ombra "The Book of Faces" {
   Initially Assert rentable(face_gull). Initially Assert rentable(face_owl). Initially Assert rentable(face_cockle).
   Initially Assert rentable(face_heron). Initially Assert rentable(face_magpie). Initially Assert rentable(face_moth).
   Initially Assert rentable(face_crow).
-  Action rent_face(actor: group, mask: face, site: place) "Rent {mask} from the Annex, three coin" {
-    Speaker moll.
-    Requires able(actor) and company(actor) and at(actor, site) and at(moll, site) and rentable(mask) and not holdsFace(actor, mask)
+  Action rent_face(actor: group, mask: face, site: place) "Rent {mask} from the Annex, three coin" with moll {
+    Requires rentable(mask) and not holdsFace(actor, mask)
       and quantity(actor, gold) >= 3.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(moll, gold) by 3. Assert holdsFace(actor, mask). Assert rented(actor, mask).

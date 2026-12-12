@@ -93,9 +93,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, ch_jonas_pan). }
   }
   Relation ch_jonas_helped(group).
-  Action ch_help_jonas(actor: group, site: place) "Help Jonas Heddle trim the Novena lamps, an hour" {
-    Speaker ch_verger.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ch_verger, site) and at(actor, nave) and masked(actor) and publicHours() and knows(actor, ch_jonas_pan) and not ch_jonas_helped(actor).
+  Action ch_help_jonas(actor: group, site: place) "Help Jonas Heddle trim the Novena lamps, an hour" with ch_verger {
+    Requires at(actor, nave) and masked(actor) and publicHours() and knows(actor, ch_jonas_pan) and not ch_jonas_helped(actor).
     Time 6.
     On success { Assert ch_jonas_helped(actor). Assert knows(actor, ch_cooper). Assert knows(actor, ch_boy_known). Give ch_curls to actor. }
     Result "You hold the ladder and pass up the wicks, and by the fourth lamp he has stopped explaining what he is doing and started explaining why. At the end of the hour he takes a pan out of the lamp-cupboard, with a tin lid on it, and puts it in your hands without a word. Oak curls, pale and sweet, and with them a smell that is not the Chapel's at all: brine, and a fire made of shavings. 'And the Treen boy, that trims for the Owls,' he says, to the ladder. 'He's not been in since the night. His mother says he's gone down with the lamp-boys. I should not like to be the one to say it was for something he saw.'".
@@ -180,9 +179,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, ch_threat). }
   }
   Discovery ch_threat "Father Ansel heard a Warden of Locks, through the lamp-room door, say a woman's name aloud three times and threaten to cry it in the Row at noon unless the Registrar's Rounds were called off; she answered, Say it.".
-  Action ch_press_ansel(actor: group, site: place) "Ask Father Ansel, with your whole attention, what he has not been able to say" {
-    Speaker chaplain.
-    Requires able(actor) and company(actor) and at(actor, site) and at(chaplain, site) and at(actor, vestry) and privateHours() and not masked(actor) and not knows(actor, ch_threat) and not ch_pressed(actor).
+  Action ch_press_ansel(actor: group, site: place) "Ask Father Ansel, with your whole attention, what he has not been able to say" with chaplain {
+    Requires at(actor, vestry) and privateHours() and not masked(actor) and not knows(actor, ch_threat) and not ch_pressed(actor).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, ch_threat). Assert ch_ansel_trusts(actor). Assert ch_pressed(actor). }

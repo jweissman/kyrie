@@ -81,23 +81,20 @@ Module ombra "The Book of Faces" {
     Says "'Faces off,' says Madame Pavane, without looking up, in the voice of a woman who has found that the shortest way with a burglar is to treat him as a guest. 'This house is received bare after the Ninth Bell. I make no exception for the Gull.' She has not moved her hand from the drawer where the knives are.".
   }
   // The chair: six coin, forty minutes, bare. Her price for a look at her Wall is a face of one's own on it.
-  Action mk_p_sit(actor: group, site: place) "Sit in the Fitter's chair to be cast, six coin" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and publicHours() and not masked(actor) and not castTaken(actor) and quantity(actor, gold) >= 6.
+  Action mk_p_sit(actor: group, site: place) "Sit in the Fitter's chair to be cast, six coin" with pavane {
+    Requires publicHours() and not masked(actor) and not castTaken(actor) and quantity(actor, gold) >= 6.
     Time 40 minutes.
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(pavane, gold) by 6. Assert castTaken(actor). Assert knows(actor, mk_wall_known). }
     Result "Straws in the nostrils, oiled cloth at the hairline, and then the plaster, which is warm, and heavier than a face has any right to be. You breathe through the straws and count, and the Fitter works in total silence with her hands on your cheekbones, and once, near the end, you feel her stop and simply look. It sets. It comes away with a small wet sound, and she holds it up to the grey light and says, to no one, 'There you are.' It will go on the Wall, she says; and the sitter may look at the shelf that is theirs.".
   }
-  Action mk_p_commission(actor: group, site: place) "Commission a Fitter's study of your face, ten coin" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and publicHours() and masked(actor) and not mk_commissioned(actor) and not castTaken(actor) and quantity(actor, gold) >= 10.
+  Action mk_p_commission(actor: group, site: place) "Commission a Fitter's study of your face, ten coin" with pavane {
+    Requires publicHours() and masked(actor) and not mk_commissioned(actor) and not castTaken(actor) and quantity(actor, gold) >= 10.
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 10. Increase quantity(pavane, gold) by 10. Assert mk_commissioned(actor). Assert knows(actor, mk_wall_known). }
     Result "'A study,' says Madame Pavane, and the word changes her, as a word will change a priest: she straightens, and the half-mask seems for an instant the least of her. 'A study begins from the Wall. The customer is taken down to see the faces his own has come from, and chooses.' She names a figure. It is not a figure for a mask; it is a figure for a look. Whatever the study is, she is not going to make it, and both of you know it, and the coin is a fair price for being let down.".
   }
-  Action mk_p_guide(actor: group, site: place) "Ask Madame Pavane to take you down to the Wall" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and not named(pavane) and (mk_commissioned(actor) or castTaken(actor) or mk_pavane_trust(actor) or mk_warranted(actor)) and not mk_guiding(pavane).
+  Action mk_p_guide(actor: group, site: place) "Ask Madame Pavane to take you down to the Wall" with pavane {
+    Requires not named(pavane) and (mk_commissioned(actor) or castTaken(actor) or mk_pavane_trust(actor) or mk_warranted(actor)) and not mk_guiding(pavane).
     Time 5 minutes.
     On success { Assert at(actor, cast_cellar). Assert at(pavane, cast_cellar). Assert mk_guiding(pavane). Retract state(mk_cellar_lock, locked). Assert state(mk_cellar_lock, open). Assert knows(actor, mk_wall_known). }
     Result "She takes the key from the chain at her neck and goes before you down the stair, and at the foot of it she takes off her mask and hangs it on a hook, among a great many hooks, with the air of a woman leaving a hat at a church. 'Nobody wears one down here,' she says. 'They find it rude.'".
@@ -117,9 +114,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, mk_blank_known). }
   }
   Measure mk_blank_tries(group). Measure mk_cut_try(group).
-  Action mk_p_see_blank(actor: group, site: place) "Tell her what you see in the mask that is for nobody" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and privateHours() and not masked(actor) and knows(actor, mk_blank_known) and not mk_pavane_seen(actor) and mk_blank_tries(actor) < 2.
+  Action mk_p_see_blank(actor: group, site: place) "Tell her what you see in the mask that is for nobody" with pavane {
+    Requires privateHours() and not masked(actor) and knows(actor, mk_blank_known) and not mk_pavane_seen(actor) and mk_blank_tries(actor) < 2.
     Time 20 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert mk_pavane_seen(actor). }
@@ -127,9 +123,8 @@ Module ombra "The Book of Faces" {
     Result "You do not say that it is well made. You say that it is the only thing in the room that is looking at something, and that you think the empty place between the brow and the mouth is the whole point of it, and that nobody making a face for a person would have left it so. The kettle ticks. Madame Pavane sets down her cup very precisely, as though it were the thing most likely to fall. 'No one has said that,' she says. 'In thirty-nine years, no one has said anything. They say it is very fine.'".
     Otherwise "You say something about the line of the brow, which is true, and about the craftsmanship, which is true, and she thanks you for your interest in her work in exactly the voice she uses to the Watch. The kettle ticks. It has been a good evening and nothing has happened in it.".
   }
-  Action mk_p_ask_cut(actor: group, site: place) "Ask her to finish the mask for nobody, and sit by while she does" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and privateHours() and not masked(actor) and mk_pavane_seen(actor) and not mk_pavane_moved(actor) and mk_cut_try(actor) < day(clock).
+  Action mk_p_ask_cut(actor: group, site: place) "Ask her to finish the mask for nobody, and sit by while she does" with pavane {
+    Requires privateHours() and not masked(actor) and mk_pavane_seen(actor) and not mk_pavane_moved(actor) and mk_cut_try(actor) < day(clock).
     Time 2.
     Resolve check(actor, performance, dc_fair).
     On success { Assert mk_pavane_moved(actor). Assert mk_pavane_trust(actor). Set mk_cut_try(actor) to day(clock). }
@@ -137,9 +132,8 @@ Module ombra "The Book of Faces" {
     Result "You sit where she puts you, and you do not pose; you hold still and let your face be the thing it is when nobody has asked it to be anything, which is a good deal harder, and takes the whole of your attention. She works for two hours with the knife and the little saw and does not speak. Toward the end she stops, and holds the mask at arm's length, and for the first time in thirty-nine winters it is a face: not yours, not anyone's, the face of someone who has just stopped waiting. She puts it down on the table between you. 'Finished,' she says, in an odd voice, and then, 'Well.'".
     Otherwise "You sit, and you hold a face, and you can feel yourself doing it: the little managing muscles at the corners of the mouth, that want to be liked. She sees it, as she sees everything of that kind. She works ten minutes and puts the knife down, and says that it is late, and that she is a woman of sixty-one, and that she will think about it.".
   }
-  Action mk_p_press(actor: group, site: place) "Tell her the Warrant covers what masks may not see, and the Wall is one" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and warrantLive() and not mk_warranted(actor) and not mk_pavane_trust(actor) and not mk_guiding(pavane) and not named(pavane).
+  Action mk_p_press(actor: group, site: place) "Tell her the Warrant covers what masks may not see, and the Wall is one" with pavane {
+    Requires warrantLive() and not mk_warranted(actor) and not mk_pavane_trust(actor) and not mk_guiding(pavane) and not named(pavane).
     Time 5 minutes.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert mk_warranted(actor). Assert mk_pavane_cold(actor). Increase heat(actor) by 1. Assert knows(actor, mk_wall_known). }
@@ -169,9 +163,8 @@ Module ombra "The Book of Faces" {
     Says "'Noticed.' She laughs, shortly. 'I cut the Treasurer's mask each spring to a face from the Menders' shelf. And the Warden's, and the Assessor's, and the Serene's: thirty-one years of them. I am a Fitter, Bare; I know every face in this city better than its mother does. I have never once cut an Office to a gambler or a thief or a fool.' She looks at the stove. 'I thought it was the best thing the city did. I still think so. Do not tell me otherwise tonight. I have been polite for a very long time.'".
     On discuss { Assert knows(actor, mk_pavane_knows_lie). }
   }
-  Action mk_p_cast_her(actor: group, site: place) "Offer to take the Fitter's own cast, for the empty niche on her Wall" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and not masked(actor) and knows(actor, mk_pavane_was_bare) and not mk_cast_pavane(actor) and not named(pavane).
+  Action mk_p_cast_her(actor: group, site: place) "Offer to take the Fitter's own cast, for the empty niche on her Wall" with pavane {
+    Requires not masked(actor) and knows(actor, mk_pavane_was_bare) and not mk_cast_pavane(actor) and not named(pavane).
     Time 2.
     Resolve check(actor, mending, dc_fair).
     On success { Assert mk_cast_pavane(actor). Assert mk_pavane_trust(actor). Assert mk_free_fit(actor). Give mk_fitters_picks to actor. }
@@ -209,16 +202,14 @@ Module ombra "The Book of Faces" {
     Result "You lift it. She does not stop you; she watches you do it, with an expression you will remember: not anger, but the look of a woman who has been right about a person. Under the wool is a girl's face, and the plate, and T, and R. Then she takes you by the elbow, perfectly politely, up the stair and out of her parlour, and the cellar door shuts behind you with a very small sound, and a note will go to the Watch in the morning.".
   }
   // The Fit. A sitter whose Office mask is in hand may have it cut to their face; the Fitter's are good fits with no tell.
-  Action mk_p_fit(actor: group, mask: face, site: place) "Ask the Fitter to Fit {mask} to your face, twenty-five coin" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and castTaken(actor) and holdsFace(actor, mask) and not rentable(mask) and distinct(mask, face_white) and not fitted(actor, mask) and quantity(actor, gold) >= 25 and not named(pavane).
+  Action mk_p_fit(actor: group, mask: face, site: place) "Ask the Fitter to Fit {mask} to your face, twenty-five coin" with pavane {
+    Requires castTaken(actor) and holdsFace(actor, mask) and not rentable(mask) and distinct(mask, face_white) and not fitted(actor, mask) and quantity(actor, gold) >= 25 and not named(pavane).
     Time 90 minutes.
     On success { Decrease quantity(actor, gold) by 25. Increase quantity(pavane, gold) by 25. Assert fitted(actor, mask). }
     Result "She works with the mask on her knee and your cast on the table beside it, and shaves a hair from here and a hair from there, and bends the eyeholes a thought toward the face that is going to have to look out of them, and does not say what she is doing, or whose face it was cut for, or what she thinks of someone who would come to her with this. When it goes on, it sits like a hand. 'There,' she says. 'It has no tell. That is the other thing I am for.'".
   }
-  Action mk_p_fit_free(actor: group, mask: face, site: place) "Ask the Fitter, whose face you cast, to Fit {mask} to you for nothing" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and castTaken(actor) and mk_free_fit(actor) and holdsFace(actor, mask) and not rentable(mask) and distinct(mask, face_white) and not fitted(actor, mask) and not named(pavane).
+  Action mk_p_fit_free(actor: group, mask: face, site: place) "Ask the Fitter, whose face you cast, to Fit {mask} to you for nothing" with pavane {
+    Requires castTaken(actor) and mk_free_fit(actor) and holdsFace(actor, mask) and not rentable(mask) and distinct(mask, face_white) and not fitted(actor, mask) and not named(pavane).
     Time 90 minutes.
     On success { Retract mk_free_fit(actor). Assert fitted(actor, mask). }
     Result "She does not take a coin. She works with her lip between her teeth and the mask on her knee, and when it goes on and sits like a hand she says, without looking up, 'There. Do not tell anyone I did it for nothing. They will think I have gone soft, and the Guild will want to charge more.'".
@@ -266,9 +257,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, mk_dov_name). Assert knows(actor, mk_dov_hiding). }
   }
   // The first check: a thing seen rather than a thing said; its failure sends him down the ladder for the night.
-  Action mk_dov_read(actor: group, site: place) "Tell Dov you do not think what he is holding is shameful; you think he loves it" {
-    Speaker dov.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dov, site) and at(dov, maskers_roof) and not masked(actor) and knows(actor, mk_dov_hiding) and not mk_dov_showed(actor).
+  Action mk_dov_read(actor: group, site: place) "Tell Dov you do not think what he is holding is shameful; you think he loves it" with dov {
+    Requires at(dov, maskers_roof) and not masked(actor) and knows(actor, mk_dov_hiding) and not mk_dov_showed(actor).
     Time 10 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert mk_dov_showed(actor). Assert knows(actor, mk_dov_story). }
@@ -277,9 +267,8 @@ Module ombra "The Book of Faces" {
     Otherwise "'Loves it,' says Dov. 'It's a bad pour.' The wet cape goes tight round the thing in his arms. 'You don't know what I've got. Nobody's got anything on a roof.' He is gone down the ladder before you can say another word, and the slates are empty, and the lamp-light of the Drip is very far off across the Cuff.".
   }
   // The same door, by the long way: nothing asked, nothing weighed, an hour on a wet ridge.
-  Action mk_dov_sit(actor: group, site: place) "Sit by Dov on the ridge in the rain, and ask him nothing" {
-    Speaker dov.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dov, site) and at(dov, maskers_roof) and not masked(actor) and knows(actor, mk_dov_hiding) and not mk_dov_showed(actor) and not mk_dov_spooked(dov).
+  Action mk_dov_sit(actor: group, site: place) "Sit by Dov on the ridge in the rain, and ask him nothing" with dov {
+    Requires at(dov, maskers_roof) and not masked(actor) and knows(actor, mk_dov_hiding) and not mk_dov_showed(actor) and not mk_dov_spooked(dov).
     Time 60 minutes.
     On success { Assert mk_dov_showed(actor). Assert knows(actor, mk_dov_story). }
     Result "You sit. The rain is the only thing speaking. After a long time, the first for which neither of you has looked at the other, the boy says: 'It's the dark that makes it all right. By day I can't.' Then he opens the oilcloth. It is a man's face in pale plaster-board, forty, lined, shut-eyed, with a nose that was set badly once and a patience about the mouth you did not think could be made. 'My piece. Judged the ninth afternoon, by the Guild. I cut it from the last cast on the Drowned shelf, the one with no name. Mistress said, take a face nobody would miss.' He does not look at you. 'It doesn't fit anyone.'".
@@ -287,17 +276,15 @@ Module ombra "The Book of Faces" {
   Topic mk_dov_why with dov "Ask Dov why he has not put it in the ground" when mk_dov_showed(actor) and at(dov, maskers_roof) and mk_dov_holds(dov) once {
     Says "'It's the best I've made.' He says it like a confession. 'And the Guild buries nobody faceless, that's the law, so they give the poor drowned a face for the box, and I made him one, and it was never going in a box, because he wasn't a body any more, only a cast.' He looks at the mask. 'It falls off. Mine, Mistress's, the Gull's I borrowed. She said a mask that will not fit is a bad pour, and if I can't make one fit by the Guild's meeting I can't be journeyman, and I'm out on the Lane with my mother's rent. And I've tried to burn it four times. I get as far as the stove.'".
   }
-  Action mk_dov_tryon(actor: group, site: place) "Ask Dov if you may try the mask on" {
-    Speaker dov.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dov, site) and mk_dov_showed(actor) and mk_dov_holds(dov) and not knows(actor, mk_mask_fits_bare).
+  Action mk_dov_tryon(actor: group, site: place) "Ask Dov if you may try the mask on" with dov {
+    Requires mk_dov_showed(actor) and mk_dov_holds(dov) and not knows(actor, mk_mask_fits_bare).
     Time 2.
     On success { Assert knows(actor, mk_mask_fits_bare). Assert mk_dov_trusts(actor). }
     Result "'It won't,' says Dov. 'Nobody's.' But he gives it you. It goes on as a hand goes into a glove that has been left out for it; it has no ribbon and needs none; it sits on your cheekbones, and for a moment you are very old, and extremely patient, and cold. Then you take it off and are yourself. Dov is staring at you. 'It stayed,' he says. 'It stayed on.' He sits down on the wet slates quite suddenly, and puts the heel of his hand to his eye. 'I thought it was me,' he says. 'I thought it was my hands.'".
   }
   // The second check: the lore, which is that a Fit is only a promise to someone, and this one's promise had no one to be made to.
-  Action mk_dov_lore(actor: group, site: place) "Tell Dov it is not a bad pour: a mask cut for somebody who had no one will fit only someone with no one" {
-    Speaker dov.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dov, site) and knows(actor, mk_mask_fits_bare) and not mk_dov_proud(actor) and at(dov, maskers_roof).
+  Action mk_dov_lore(actor: group, site: place) "Tell Dov it is not a bad pour: a mask cut for somebody who had no one will fit only someone with no one" with dov {
+    Requires knows(actor, mk_mask_fits_bare) and not mk_dov_proud(actor) and at(dov, maskers_roof).
     Time 10 minutes.
     Resolve check(actor, lore, dc_fair).
     On success { Assert mk_dov_proud(actor). }
@@ -305,9 +292,8 @@ Module ombra "The Book of Faces" {
     Otherwise "You say something kind, and complicated, and not quite true; and Dov hears the kindness, and not the rest. 'You're being good to me,' he says, with a flat despair. 'It's all right. It's very good of you.' He looks at the mask in his lap as if it had been a dog he was going to have to put down.".
   }
   // The third: that he should carry it to her himself. If he does, he has made the thing she will judge; if not, someone else will.
-  Action mk_dov_push(actor: group, site: place) "Ask Dov to take it to Madame Pavane himself in the morning, and tell her what it is" {
-    Speaker dov.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dov, site) and at(dov, maskers_roof) and mk_dov_proud(actor) and mk_dov_holds(dov) and not mk_dov_will_show(actor) and not mk_dov_wont(actor).
+  Action mk_dov_push(actor: group, site: place) "Ask Dov to take it to Madame Pavane himself in the morning, and tell her what it is" with dov {
+    Requires at(dov, maskers_roof) and mk_dov_proud(actor) and mk_dov_holds(dov) and not mk_dov_will_show(actor) and not mk_dov_wont(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert mk_dov_will_show(actor). }
@@ -342,9 +328,8 @@ Module ombra "The Book of Faces" {
   Relation mk_dov_hask_sent(group).
   Query mk_clinging(a: group) means mk_hold(a) >= 3 and not mk_freed(a) and holdsFace(a, mk_face_drowned).
   // ── Giving the mask a place ───────────────────────────────────────────────────────────────────────────────────────
-  Action mk_give_pavane(actor: group, site: place) "Put the mask that fits nobody in Madame Pavane's hands" {
-    Speaker pavane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and carries(actor, mk_drowned_mask) and not mk_clinging(actor) and not named(pavane).
+  Action mk_give_pavane(actor: group, site: place) "Put the mask that fits nobody in Madame Pavane's hands" with pavane {
+    Requires carries(actor, mk_drowned_mask) and not mk_clinging(actor) and not named(pavane).
     Time 5 minutes.
     On success { Spend mk_drowned_mask from actor. Retract holdsFace(actor, mk_face_drowned). Retract wears(actor, mk_face_drowned). Assert mk_drowned_pavane(actor). Assert mk_pavane_trust(actor). Assert mk_dov_journeyman(actor). Assert mk_dov_free(actor). }
     Result "She takes it in both hands, without a word, as one takes a bowl that is too full. She tries it on, and it falls off her, and she catches it, and turns it to the lamp; and the long, bitter vanity of a woman who has wanted for forty years to be told what she was good at stirs and finds it has been told by a boy of sixteen. 'It is not a bad pour,' she says, after a time. 'It is the best mask in the Guild. It fits nobody, because the man it was cut for belonged to nobody, and Dov, God help him, knew that and could not say it.' She sets it on the stand beside her unfinished one, where there is a second face in the room. 'Tell him he is journeyman. No. I shall tell him. Tell him to come and be told.'".
@@ -407,9 +392,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, mk_maule_squeeze_known). }
   }
   Discovery mk_maule_squeeze_known "Maule of the Cockle and Heron has bought a squeeze of the company's face from the Fitter's ledger, and will cut a rough Fit of an Office mask from it for twelve coin; a Fitter would see its tell.".
-  Action mk_maule_fit(actor: group, mask: face, site: place) "Have Maule cut a rough Fit of {mask} from the squeeze of your face, twelve coin" {
-    Speaker mk_maule.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mk_maule, site) and mk_maule_has(actor) and holdsFace(actor, mask) and not rentable(mask) and distinct(mask, face_white) and not fitted(actor, mask) and quantity(actor, gold) >= 12.
+  Action mk_maule_fit(actor: group, mask: face, site: place) "Have Maule cut a rough Fit of {mask} from the squeeze of your face, twelve coin" with mk_maule {
+    Requires mk_maule_has(actor) and holdsFace(actor, mask) and not rentable(mask) and distinct(mask, face_white) and not fitted(actor, mask) and quantity(actor, gold) >= 12.
     Time 60 minutes.
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(mk_maule, gold) by 12. Assert fitted(actor, mask). Assert mk_crude_fit(actor, mask). }
     Result "He cuts it on the bench with a gouge, in a quarter of the time it would take the Fitter, humming, and sands the eyeholes with his thumb. It goes on and it holds, and it sits like a hand in a mitten: near enough to be a hand, and not near enough to be yours. 'It will not fool a Fitter,' says Maule, with perfect good humour. 'It will fool everyone else. Which is, as a rule, all of them.'".

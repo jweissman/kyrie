@@ -64,19 +64,17 @@ Module ombra "The Book of Faces" {
     Says "She waits. She has the look of a woman who has been waiting for someone to say this to her for eleven days, and is dreading it. 'You're nobody,' she says. 'It's why I'm asking. Nobody can be blamed. If I let it go, I want it to have been somebody else's word.' The mud sucks at her boots. 'Tell me, then. Hold it, or let it go. I'll do it.'".
     On discuss { Assert hr_engaged(actor). }
   }
-  Action hr_let_go(actor: group, site: place) "Tell her the Writ may go, and the reeds with it, for the six hundred" {
-    Speaker withy.
+  Action hr_let_go(actor: group, site: place) "Tell her the Writ may go, and the reeds with it, for the six hundred" with withy {
     Description "The Drip's six hundred will have dry ground and a roof, from the Exchange's own money, by the spring. The herons will have the north reeds and what the drain leaves them; the old bird will have a pond.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(withy, site) and not (publicHours() and masked(actor)) and knows(actor, hr_six_hundred) and knows(actor, hr_survey_known) and not hr_decided(actor) and not hr_consent(actor).
+    Requires not (publicHours() and masked(actor)) and knows(actor, hr_six_hundred) and knows(actor, hr_survey_known) and not hr_decided(actor) and not hr_consent(actor).
     Grave "A Writ let go cannot be taken up again.".
     Time 1 minute.
     On success { Assert hr_consent(actor). Assert hr_engaged(actor). }
     Result "'Let it go,' she repeats, in a flat voice; then she nods, once, very slowly, like a woman accepting a verdict. 'I'll sign for the Heronry when he asks. I'll not sink his weight for him.' She is crying, quite quietly, without making any noise about it. 'Thirty years,' says Mistress Withy. 'It's only a pool, isn't it. It's only mud.'".
   }
-  Action hr_hold_fast(actor: group, site: place) "Tell her to hold it, whatever it costs" {
-    Speaker withy.
+  Action hr_hold_fast(actor: group, site: place) "Tell her to hold it, whatever it costs" with withy {
     Description "The Writ stands, if a heron does. It does not feed six hundred.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(withy, site) and not (publicHours() and masked(actor)) and knows(actor, hr_six_hundred) and knows(actor, hr_survey_known) and not hr_decided(actor) and not hr_consent(actor).
+    Requires not (publicHours() and masked(actor)) and knows(actor, hr_six_hundred) and knows(actor, hr_survey_known) and not hr_decided(actor) and not hr_consent(actor).
     Time 1 minute.
     On success { Assert hr_engaged(actor). Assert hr_hold_told(actor). }
     Result "'Hold it.' She breathes out. It is not relief; it is the sound of a woman who has been told the thing she was afraid she would be, and finds that the weight is the same either way. 'Then I'll want him standing,' says Withy. 'And I'll want you to tell the Exchange man, not me. I can't.'".
@@ -102,10 +100,9 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, hr_survey_known). Assert hr_engaged(actor). }
   }
   // The lore way: the stone says *a* heron. As a Heron, the claim is a colleague's, and costs less to make.
-  Action hr_press_wording(actor: group, site: place) "Put the stone's wording to Mr Halloran: a heron, not the heron" {
-    Speaker halloran.
+  Action hr_press_wording(actor: group, site: place) "Put the stone's wording to Mr Halloran: a heron, not the heron" with halloran {
     Description "He may reply that a Writ means what it has always been said to mean. He may also be a man who reads the line again when he is shown it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(halloran, site) and knows(actor, hr_writ_wording) and not hr_wording_pressed(actor) and not hr_decided(actor) and not (publicHours() and not masked(actor)) and not wears(actor, face_heron).
+    Requires knows(actor, hr_writ_wording) and not hr_wording_pressed(actor) and not hr_decided(actor) and not (publicHours() and not masked(actor)) and not wears(actor, face_heron).
     Resolve check(actor, lore, dc_hard).
     Time 5 minutes.
     On success { Assert hr_wording_pressed(actor). Assert hr_engaged(actor). }
@@ -113,10 +110,9 @@ Module ombra "The Book of Faces" {
     Result "You do not argue it; you read it, from the end, aloud, as it is cut. Halloran says nothing for some time. He goes and puts his own copy beside the stone, and his finger on the line, and reads it again, with his lips, and then once more. 'A heron,' he says. It does not sound like a surrender. It sounds like a man doing a sum that he has just found he has got wrong in the first line. 'Then it is a question of whether *a* heron stands in the pool at the Ninth Bell. Any heron.' He looks at the reeds. 'Mistress Withy's young ones come to the water at dusk, I've seen them. I should have to wait and see.'".
     Otherwise "'A Writ means what it has been said to mean for seven hundred years,' says Halloran, politely. 'I have heard this argument. A copyist who couldn't read made it in the fourth century.' It is the voice of a man who has been shown a hole in the fence and has already reported it.".
   }
-  Action hr_press_wording_heron(actor: group, site: place) "Put the stone's wording to Mr Halloran, as one of the Heron: a heron, not the heron" {
-    Speaker halloran.
+  Action hr_press_wording_heron(actor: group, site: place) "Put the stone's wording to Mr Halloran, as one of the Heron: a heron, not the heron" with halloran {
     Description "A colleague's reading is a colleague's: it is the one thing the Weights do not argue about, since they are the ones who wrote them down.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(halloran, site) and knows(actor, hr_writ_wording) and not hr_wording_pressed(actor) and not hr_decided(actor) and wears(actor, face_heron).
+    Requires knows(actor, hr_writ_wording) and not hr_wording_pressed(actor) and not hr_decided(actor) and wears(actor, face_heron).
     Resolve check(actor, lore, dc_easy).
     Time 5 minutes.
     On success { Assert hr_wording_pressed(actor). Assert hr_engaged(actor). Increase goodwill(face_heron) by 1. }
@@ -128,10 +124,9 @@ Module ombra "The Book of Faces" {
     Says "'Dry,' says Halloran, after some time; and then, as he has not been told how, he sits on his theodolite. 'The Weighhouse Yard on the Row. It has been a sunk yard since before the Hall, and the Exchange has coveted it for sixty years, because it lies under the Hall's own windows, and the Hall would not drain it. You have drained it.' He is quite pale. 'It's the *better* site. I said it was the nearest. I never said it was the best, because I could not say it was the dry.' He takes out his book. 'I shall have to put that to the Board, in writing, and the Board will have to take it, because it is a measured fact. I am sorry about the reeds. I am not at all sorry about this.'".
     On discuss { Assert hr_bargain_struck(actor). Assert hr_engaged(actor). }
   }
-  Action hr_press_deal(actor: group, site: place) "Ask Mr Halloran, for the Drip's six hundred, a third of the drained ground, and a pond for the herons" {
-    Speaker halloran.
+  Action hr_press_deal(actor: group, site: place) "Ask Mr Halloran, for the Drip's six hundred, a third of the drained ground, and a pond for the herons" with halloran {
     Description "He may agree to put it to the Board. He is a man who does not like being the one who is asked.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(halloran, site) and hr_consent(actor) and not hr_deal_struck(actor) and not hr_decided(actor) and not (publicHours() and not masked(actor)).
+    Requires hr_consent(actor) and not hr_deal_struck(actor) and not hr_decided(actor) and not (publicHours() and not masked(actor)).
     Resolve check(actor, persuasion, dc_hard).
     Time 5 minutes.
     On success { Assert hr_deal_struck(actor). }

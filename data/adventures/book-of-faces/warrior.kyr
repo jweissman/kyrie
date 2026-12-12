@@ -80,9 +80,8 @@ Module ombra "The Book of Faces" {
   Topic wr_marl_rule with wr_marl "Ask Sturry what the first landing asks" when true {
     Says "'The Open Hand,' says Sturry, and nods at the rack. 'Steel on the rack, as it comes. You and me, and the hands we were born with, and first blood: the nose, the lip, a knuckle. No judge. The one who bleeds says so.' He considers the cigar. 'It is the first thing the Stair asks, and it asks it so as to find out how a man takes being hit by somebody he has no quarrel with. Some say it is dignity. I say it is the toll.'".
   }
-  Action wr_box(actor: group, site: place) "Lay your steel on the rack and box Sturry to first blood" {
-    Speaker wr_marl.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_marl, site) and able(wr_marl) and not tolerates(wr_marl, actor) and capable(actor, brawn).
+  Action wr_box(actor: group, site: place) "Lay your steel on the rack and box Sturry to first blood" with wr_marl {
+    Requires able(wr_marl) and not tolerates(wr_marl, actor) and capable(actor, brawn).
     Time 5 minutes.
     Resolve check(actor, brawn, dc_fair).
     On success { Assert tolerates(wr_marl, actor). Increase wr_defend(actor) by 1. }
@@ -90,16 +89,14 @@ Module ombra "The Book of Faces" {
     Result "You lay your steel on the rack among the others and square up in the dish worn in the paving. It is not much of a fight and not a bad one: he is slow and sound and has been hit by better, and at the end of it he sits down on his bucket with his nose running red and says 'Sturry. First blood,' with great satisfaction, as one reading out a result. 'Up you go.'".
     Otherwise "Sturry's fist finds your mouth, gently, as a man hangs up a coat. 'First blood to Sturry, who is sorry,' he says. 'Have your dinner and come back.' You taste iron and rain.".
   }
-  Action wr_toll(actor: group, site: place) "Pay Sturry the Stair's toll, three coin, and go by" {
-    Speaker wr_marl.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_marl, site) and able(wr_marl) and not tolerates(wr_marl, actor) and capable(actor, brawn) and quantity(actor, gold) >= 3.
+  Action wr_toll(actor: group, site: place) "Pay Sturry the Stair's toll, three coin, and go by" with wr_marl {
+    Requires able(wr_marl) and not tolerates(wr_marl, actor) and capable(actor, brawn) and quantity(actor, gold) >= 3.
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(wr_marl, gold) by 3. Assert tolerates(wr_marl, actor). Increase wr_hire(actor) by 1. }
     Result "Sturry weighs the three coin in his hand and puts them away in the lining of his hat. 'The toll was Second Pyke's, the year the roof came in,' he says. 'Nobody has liked to repeal it. Go up.' He does not look at you, which is a courtesy, and which you notice.".
   }
-  Action wr_steel1(actor: group, site: place) "Keep your steel, and tell Sturry that a stair is a stair" {
-    Speaker wr_marl.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_marl, site) and able(wr_marl) and not tolerates(wr_marl, actor) and capable(actor, brawn).
+  Action wr_steel1(actor: group, site: place) "Keep your steel, and tell Sturry that a stair is a stair" with wr_marl {
+    Requires able(wr_marl) and not tolerates(wr_marl, actor) and capable(actor, brawn).
     Time 1 minute.
     On success { Retract peaceable(wr_marl). Assert assails(wr_marl, actor). Increase wr_break(actor) by 1. }
     Result "Sturry looks at the rack, and then at the sword in your hand, and then, for a long time, at you. 'Odo Sturry,' he says, getting up off the bucket with something like regret, and draws.".
@@ -116,9 +113,8 @@ Module ombra "The Book of Faces" {
   Topic wr_pair_rule with wr_pair "Ask what the second landing asks" when true {
     Says "'The Door,' says Hale. 'It is a door on a landing, and nobody comes through it unless they are carrying something worth the carrying. We are the two who want to get through. You are the one who has the doorway.' Tace nods. 'Hold it for the length of the Concord's preamble.' 'Which is long,' says Tace. 'And Hale reads slowly.' 'The Guild says a man learns what a door is for by being the only thing in it.'".
   }
-  Action wr_hold(actor: group, site: place) "Take the narrow door, and hold it against the pair of them" {
-    Speaker wr_pair.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_pair, site) and able(wr_pair) and not tolerates(wr_pair, actor) and capable(actor, brawn).
+  Action wr_hold(actor: group, site: place) "Take the narrow door, and hold it against the pair of them" with wr_pair {
+    Requires able(wr_pair) and not tolerates(wr_pair, actor) and capable(actor, brawn).
     Time 8 minutes.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert tolerates(wr_pair, actor). Increase wr_defend(actor) by 1. }
@@ -126,9 +122,8 @@ Module ombra "The Book of Faces" {
     Result "You put your back to the jamb and your boot to the sill and they come at you one after the other, as a tide does, and each time you are the only thing between them and whatever is behind you, which is nothing at all, and you find that does not matter. Hale reads the preamble aloud, haltingly, to the end. 'Hold,' says Hale, closing the book. 'That is the Door.' Tace shakes your hand with a hand that has been bruised in two places by you.".
     Otherwise "The elder goes high and the younger goes low and the door is theirs, and so are you, briefly, in a heap on the wet stone with the preamble still going somewhere above you. 'Again,' says Hale, quite kindly. 'It is a long preamble. There is time to get the hang of it.'".
   }
-  Action wr_steel2(actor: group, site: place) "Go out onto the landing, and fight the pair of them in the open" {
-    Speaker wr_pair.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_pair, site) and able(wr_pair) and not tolerates(wr_pair, actor) and capable(actor, brawn).
+  Action wr_steel2(actor: group, site: place) "Go out onto the landing, and fight the pair of them in the open" with wr_pair {
+    Requires able(wr_pair) and not tolerates(wr_pair, actor) and capable(actor, brawn).
     Time 1 minute.
     On success { Retract peaceable(wr_pair). Assert assails(wr_pair, actor). Increase wr_hire(actor) by 1. }
     Result "'In the open,' says Hale, as one who has heard it said before. 'The open is dearer.' They draw together, one half a beat after the other, and the landing is suddenly very small.".
@@ -148,9 +143,8 @@ Module ombra "The Book of Faces" {
   Topic wr_dobb_child with wr_dobb "Ask Dobb about the little girl on the step" when true once {
     Says "'Mine,' says Dobb, quietly, and for a moment the cap is a cap. 'Dilly. Her mother went in the Deepening four years back, the Drip took half of her street. Dilly comes up on the Third Bell days because there is nobody to leave her with, and sits on the step, and watches me be fought.' He takes one of the bells between finger and thumb to still it. 'She likes it when the champions bow. She thinks it is a play. I have not found a way to say that it isn't.'".
   }
-  Action wr_spar(actor: group, site: place) "Spar the Fool to first blood, with the child watching" {
-    Speaker wr_dobb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_dobb, site) and able(wr_dobb) and not tolerates(wr_dobb, actor) and capable(actor, brawn).
+  Action wr_spar(actor: group, site: place) "Spar the Fool to first blood, with the child watching" with wr_dobb {
+    Requires able(wr_dobb) and not tolerates(wr_dobb, actor) and capable(actor, brawn).
     Time 5 minutes.
     Resolve check(actor, brawn, dc_fair).
     On success { Assert tolerates(wr_dobb, actor). Increase wr_hire(actor) by 1. }
@@ -158,9 +152,8 @@ Module ombra "The Book of Faces" {
     Result "He is quick and he is theatrical and he wants it to be over before it is anything else; you give him that, and take first blood from his sleeve, and he goes down with the whole of the Fool's art, flat on his back with his bells crashing and one hand up for pardon. On the step Dilly claps twice, uncertainly, and looks at her father to see whether she was right to.".
     Otherwise "The Fool's rapier writes on your ribs and is gone before you have worked out where it was. 'First blood,' says Dobb, tenderly, 'to the Fool. I am so sorry,' and the bells ring all down the flight.".
   }
-  Action wr_play_fool(actor: group, site: place) "Put on the Fool's cap, and be a better fool than he is" {
-    Speaker wr_dobb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_dobb, site) and able(wr_dobb) and not tolerates(wr_dobb, actor) and capable(actor, brawn).
+  Action wr_play_fool(actor: group, site: place) "Put on the Fool's cap, and be a better fool than he is" with wr_dobb {
+    Requires able(wr_dobb) and not tolerates(wr_dobb, actor) and capable(actor, brawn).
     Time 5 minutes.
     Resolve check(actor, performance, dc_fair).
     On success { Assert tolerates(wr_dobb, actor). Increase wr_defend(actor) by 1. Assert wr_fooled(actor). }
@@ -169,9 +162,8 @@ Module ombra "The Book of Faces" {
     Otherwise "You put on the cap and the bells go off and nothing else does. The child looks at you with polite, total silence. 'It is very hard,' says the Fool, gently, taking it back, 'and it takes eight years.'".
   }
   Relation wr_fooled(group).
-  Action wr_steel3(actor: group, site: place) "Draw on the Fool" {
-    Speaker wr_dobb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_dobb, site) and able(wr_dobb) and not tolerates(wr_dobb, actor) and capable(actor, brawn).
+  Action wr_steel3(actor: group, site: place) "Draw on the Fool" with wr_dobb {
+    Requires able(wr_dobb) and not tolerates(wr_dobb, actor) and capable(actor, brawn).
     Time 1 minute.
     On success { Retract peaceable(wr_dobb). Assert assails(wr_dobb, actor). Increase wr_break(actor) by 1. }
     Result "'Ah,' says Dobb. The smile does not leave his face, because it was put there to stay; it only stops being aimed at anything. On the top step the child stands up. 'Dilly,' he says, without looking round, 'go and see the lamp.'".
@@ -197,16 +189,14 @@ Module ombra "The Book of Faces" {
     Says "He takes the finger away. The line says, in a small square clerk's hand: *Received of R., in advance, forty coin, to fall to the next to come up the Stair, as the Guild may see fit.* And under it, *Corin Vask*, signed, as a Second signs his blows. 'It is a custom,' says Vask, in the voice of a man who has been over it a great many nights. 'A champion ought to win something. It is the custom of the Stair to see to it that one does, once, and it is the Guild's own coin, in its way. I will not say whose way.' He looks at you for the first time. 'You are the next to come up, as it happens.'".
     On discuss { Assert knows(actor, wr_paid_to_lose). }
   }
-  Action wr_take_win(actor: group, site: place) "Take the win he has been paid to give you" {
-    Speaker wr_vask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_vask, site) and able(wr_vask) and not tolerates(wr_vask, actor) and capable(actor, brawn) and knows(actor, wr_paid_to_lose).
+  Action wr_take_win(actor: group, site: place) "Take the win he has been paid to give you" with wr_vask {
+    Requires able(wr_vask) and not tolerates(wr_vask, actor) and capable(actor, brawn) and knows(actor, wr_paid_to_lose).
     Time 5 minutes.
     On success { Assert tolerates(wr_vask, actor). Increase wr_hire(actor) by 1. Increase quantity(actor, gold) by 20. }
     Result "You cross blades with him for the look of it, three passes and a flourish, and he lets you through his guard so nicely that it is only afterwards that you see how many ways you might have gone wrong. He falls off the stool with a groan he has been practising. 'The champion,' he says, 'has the fourth,' and writes it down, and counts twenty coin out of a box under the desk onto the ledger, and does not say what for. 'A purse,' says Vask, 'is for sharing. It is in the book.'".
   }
-  Action wr_honest_bout(actor: group, site: place) "Tell Vask you will not be given it, and make him fight for it" {
-    Speaker wr_vask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_vask, site) and able(wr_vask) and not tolerates(wr_vask, actor) and capable(actor, brawn) and knows(actor, wr_paid_to_lose).
+  Action wr_honest_bout(actor: group, site: place) "Tell Vask you will not be given it, and make him fight for it" with wr_vask {
+    Requires able(wr_vask) and not tolerates(wr_vask, actor) and capable(actor, brawn) and knows(actor, wr_paid_to_lose).
     Time 8 minutes.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert tolerates(wr_vask, actor). Increase wr_defend(actor) by 1. Assert wr_vask_honest(actor). }
@@ -215,9 +205,8 @@ Module ombra "The Book of Faces" {
     Otherwise "He is a good deal better than he has been letting the Stair think. He puts you on your back in four moves and stands over you not unkindly. 'That,' he says, 'is what the forty was for. I am very sorry. You were, rather, the point.'".
   }
   Relation wr_vask_honest(group).
-  Action wr_steel4(actor: group, site: place) "Fight Vask in earnest, with steel, and let the book say what it likes" {
-    Speaker wr_vask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_vask, site) and able(wr_vask) and not tolerates(wr_vask, actor) and capable(actor, brawn).
+  Action wr_steel4(actor: group, site: place) "Fight Vask in earnest, with steel, and let the book say what it likes" with wr_vask {
+    Requires able(wr_vask) and not tolerates(wr_vask, actor) and capable(actor, brawn).
     Time 1 minute.
     On success { Retract peaceable(wr_vask). Assert assails(wr_vask, actor). Increase wr_break(actor) by 1. }
     Result "'Corin Vask,' says Vask, getting up off the stool and taking the sword off the ledger with a care for the page. 'I did try to make it easy.'".
@@ -237,32 +226,28 @@ Module ombra "The Book of Faces" {
     Says "'To be offered a thing,' says Wend. He turns the cloth back off the long shape a hand's breadth, so that you see the grip, and covers it again. 'My sword. It is the Guild's custom that a champion who yields the Stair offers it to the first who comes up after, at the fifth landing, where he has stopped being able to climb. And the one who comes up does with it what he does.' He looks at the view. 'I have been offered a great many things in twenty-two years, and I find that what a man does when a thing is held out to him, he does for the rest of his life, in some form.'".
   }
   Discovery wr_wend_debt "The Wend sword is owed to nine families on the Hill: Aldous Wend killed a man of each in the Guild's service, and each year a boy is sent to ask whether the blade is still kept; whoever takes it is asked to answer the boy.".
-  Action wr_read_wend(actor: group, site: place) "Look at the old man, and at what he is asking" {
-    Speaker wr_wend.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_wend, site) and not knows(actor, wr_wend_debt).
+  Action wr_read_wend(actor: group, site: place) "Look at the old man, and at what he is asking" with wr_wend {
+    Requires not knows(actor, wr_wend_debt).
     Time 3 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, wr_wend_debt). }
     Result "You sit, and say nothing, and look at the hand that is not on the sword. It is on the pommel's small marks, thumb down on the tenth: begun and never finished. 'You have noticed,' says Wend. 'Nine families. A man of each, for the Guild, in twenty-two years. A boy comes up each Novena to ask whether the blade is still kept, and I tell him that it is. Whoever has the sword answers the boy. It is not a prize. I am not so old that I do not know that.'".
     Otherwise "Wend looks at the view, and you at him, and nothing is said that you can use.".
   }
-  Action wr_take_blade(actor: group, site: place) "Take the old man's sword" {
-    Speaker wr_wend.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_wend, site) and not tolerates(wr_wend, actor) and capable(actor, brawn).
+  Action wr_take_blade(actor: group, site: place) "Take the old man's sword" with wr_wend {
+    Requires not tolerates(wr_wend, actor) and capable(actor, brawn).
     Time 2 minutes.
     On success { Assert tolerates(wr_wend, actor). Increase wr_hire(actor) by 1. Give wr_wend_blade to actor. Assert wr_blade_taken(actor). }
     Result "You take it. It is lighter than it looks, and then heavier. 'It was always going to be somebody,' says Wend, and lets his hands lie, empty, on the cloth, and looks at them. 'Go up. Keep it greased. And when the boy comes, do not tell him it was a gift.'".
   }
-  Action wr_refuse_blade(actor: group, site: place) "Tell him to keep it, and carry his water jar down to the spring for him" {
-    Speaker wr_wend.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_wend, site) and not tolerates(wr_wend, actor) and capable(actor, brawn).
+  Action wr_refuse_blade(actor: group, site: place) "Tell him to keep it, and carry his water jar down to the spring for him" with wr_wend {
+    Requires not tolerates(wr_wend, actor) and capable(actor, brawn).
     Time 20 minutes.
     On success { Assert tolerates(wr_wend, actor). Increase wr_defend(actor) by 1. Assert wr_wend_helped(actor). }
     Result "'Keep it,' you say, 'you will want it,' and he looks at you for so long that you think you have given offence. Then he gives you the water jar. It is not a small thing to carry down ninety steps in the rain for a man who has had to be carried up them. When you come back he has the cloth over the sword again, and has put the jar on the bench by his hand, and he says, 'There are not many who would be seen doing that on this Stair. Go on up.'".
   }
-  Action wr_break_blade(actor: group, site: place) "Break the sword over your knee, and say what it was for" {
-    Speaker wr_wend.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_wend, site) and not tolerates(wr_wend, actor) and capable(actor, brawn).
+  Action wr_break_blade(actor: group, site: place) "Break the sword over your knee, and say what it was for" with wr_wend {
+    Requires not tolerates(wr_wend, actor) and capable(actor, brawn).
     Time 2 minutes.
     On success { Assert tolerates(wr_wend, actor). Increase wr_break(actor) by 1. Assert wr_blade_broken(actor). }
     Result "It will not break over your knee, being the Guild's iron, and in the end you lay it across the rack-iron of the bench and put your weight on it and it goes with a sound like a bell being struck wrong. Wend watches the two halves. His mouth does something that is neither a flinch nor a smile. 'Nine families,' he says, 'will want to know what became of it. I shall say that it was refused.' He laughs, once, and very nearly cries. 'Twenty-two years. I never thought of it.'".
@@ -282,9 +267,8 @@ Module ombra "The Book of Faces" {
   Topic wr_veil_rule with wr_veil "Ask the Second what the sixth landing asks" when true {
     Says "'What a man does with a thing he was not meant to see,' says the Veil. 'We cross blades; if you can put me down I shall tell you so, and the mask will come away, because it does, and then you will have seen me. It is the Guild's custom that you may do what you like with it. I am told some have said a great deal. I am told others have taken money. I am told one or two have said nothing at all, and I did not hear of those, because they said nothing.'".
   }
-  Action wr_cross_veil(actor: group, site: place) "Cross blades with the Second in the domino, and keep your eyes off his face" {
-    Speaker wr_veil.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_veil, site) and able(wr_veil) and not tolerates(wr_veil, actor) and capable(actor, brawn).
+  Action wr_cross_veil(actor: group, site: place) "Cross blades with the Second in the domino, and keep your eyes off his face" with wr_veil {
+    Requires able(wr_veil) and not tolerates(wr_veil, actor) and capable(actor, brawn).
     Time 8 minutes.
     Resolve check(actor, brawn, dc_fair).
     On success { Assert tolerates(wr_veil, actor). Assert wr_veil_down(actor). }
@@ -294,16 +278,14 @@ Module ombra "The Book of Faces" {
   }
   Relation wr_veil_down(group).
   Rule wr_veil_seen when wr_veil_down(party) and not knows(party, wr_veil_face) says "The face under the black lacquer is one you have been told you may not know, and you know it anyway, from the Hill's portraits: the jaw, and the Vesper way of holding the head a little back, as if smelling an insult." teaches wr_veil_face { }
-  Action wr_veil_purse(actor: group, site: place) "Take the House's ten coin for the face you did not see" {
-    Speaker wr_veil.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_veil, site) and wr_veil_down(actor) and not wr_veil_settled(actor).
+  Action wr_veil_purse(actor: group, site: place) "Take the House's ten coin for the face you did not see" with wr_veil {
+    Requires wr_veil_down(actor) and not wr_veil_settled(actor).
     Time 2 minutes.
     On success { Increase quantity(actor, gold) by 10. Increase wr_hire(actor) by 1. Assert wr_veil_settled(actor). }
     Result "He has the coin ready in a twist of paper in his sleeve. It has been ready for some time, and you wonder how many hands it has been held out to. 'From the House,' says the young man, not looking at you. 'For a face you did not see.' You did not see it, in the matter of the record. The paper is wet and the coin dry, and he does not breathe again until you have put it away.".
   }
-  Action wr_veil_hush(actor: group, site: place) "Pick up his domino, and give it back, and say you saw nothing" {
-    Speaker wr_veil.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_veil, site) and wr_veil_down(actor) and not wr_veil_settled(actor).
+  Action wr_veil_hush(actor: group, site: place) "Pick up his domino, and give it back, and say you saw nothing" with wr_veil {
+    Requires wr_veil_down(actor) and not wr_veil_settled(actor).
     Time 2 minutes.
     On success { Increase wr_defend(actor) by 1. Assert wr_veil_settled(actor). Assert wr_veil_spared(actor). }
     Result "You fetch the domino out of the wet and give it to him by the edges, as you would a thing that was somebody's hat. 'I saw a Second of no name,' you say. 'I saw nothing else, and the sailcloth is very thick.' He puts it on. His hands shake, and then do not. 'No name,' he says, thickly, and is a Second again. When you are three steps on, he says behind you, as one who cannot help it: 'Thank you.'".
@@ -312,9 +294,8 @@ Module ombra "The Book of Faces" {
   // Said aloud in a square, the name does what it does: the Second is Named, and a House with it.
   Rule wr_veil_named when named(wr_veil) and not wr_veil_broken(party) { Assert wr_veil_broken(party). Increase wr_break(party) by 1. Assert wr_veil_settled(party). }
   Relation wr_veil_broken(group).
-  Action wr_steel6(actor: group, site: place) "Fight the Second in the domino to the end" {
-    Speaker wr_veil.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_veil, site) and able(wr_veil) and not tolerates(wr_veil, actor) and capable(actor, brawn).
+  Action wr_steel6(actor: group, site: place) "Fight the Second in the domino to the end" with wr_veil {
+    Requires able(wr_veil) and not tolerates(wr_veil, actor) and capable(actor, brawn).
     Time 1 minute.
     On success { Retract peaceable(wr_veil). Assert assails(wr_veil, actor). Increase wr_break(actor) by 1. }
     Result "'No name,' says the Second, to the cloth and to the rain, as if saying it to himself for the last time, and draws.".
@@ -332,18 +313,16 @@ Module ombra "The Book of Faces" {
     Says "'To be disarmed by the best,' he says. 'It is not much, as a test; it asks whether you can take a sword from a man who is better than you and has a reason to keep it. That is all.' He drinks from nothing. 'It is the Captain's own brother, who is the Captain's one weakness, and everyone on the Hill knows she will not have it said he was beaten for pay. So he is not beaten for pay. He is beaten honestly, or he is let through, and nobody has ever been sure which. That is what the seventh landing is for.'".
   }
   Discovery wr_brother_shakes "Anselm Reeve, the Captain's brother and the Stair's best sword, has not held a sword steady since he killed a boy in a duel last winter; he drinks to hold it still, and the Captain has not said so to the Guild.".
-  Action wr_read_anselm(actor: group, site: place) "Watch his sword hand, and the vinegar on the paving" {
-    Speaker wr_anselm.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_anselm, site) and not knows(actor, wr_brother_shakes).
+  Action wr_read_anselm(actor: group, site: place) "Watch his sword hand, and the vinegar on the paving" with wr_anselm {
+    Requires not knows(actor, wr_brother_shakes).
     Time 3 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, wr_brother_shakes). }
     Result "The stone is scrubbed because there was something on it. The vinegar is to cover another smell. And the sword is held low and a little away from the body, the way one carries a full cup across a crowded room, and the hand that holds it, under the glove, is not quite still. Nobody on the Hill has told you why. He sees you look and does not move it. 'Winter,' he says, as if you had asked. 'A boy. He was seventeen, and he did not yield, and I did not stop.' Then, in the manner of one who has said it a good many times to a wall: 'I am quite good enough. Come on.'".
     Otherwise "He is better than you, and he is waiting, and nothing in him that you can read is any different from what it was.".
   }
-  Action wr_disarm(actor: group, site: place) "Take the sword out of his hand" {
-    Speaker wr_anselm.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_anselm, site) and able(wr_anselm) and not tolerates(wr_anselm, actor) and capable(actor, brawn).
+  Action wr_disarm(actor: group, site: place) "Take the sword out of his hand" with wr_anselm {
+    Requires able(wr_anselm) and not tolerates(wr_anselm, actor) and capable(actor, brawn).
     Time 8 minutes.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert tolerates(wr_anselm, actor). Increase wr_hire(actor) by 1. }
@@ -351,17 +330,15 @@ Module ombra "The Book of Faces" {
     Result "He is very, very good, and you are lucky; in the end the sword goes out of his hand and skitters across the clean paving and over the edge of the landing, and you hear it ring on the rock below for a long time. He does not look at it. 'Well done,' says Anselm Reeve, to the wall. 'My sister will be very pleased,' and then, in a very different voice, 'Will she be told?'".
     Otherwise "He puts the flat of his blade across your wrist and the strength goes out of your arm, and your own sword rings on the paving. 'Not yet,' he says. It is a courtesy, and his voice is not quite steady on it, and it is the courtesy that you remember.".
   }
-  Action wr_let_touch(actor: group, site: place) "Drop your point, and let him touch you, and say that he has won" {
-    Speaker wr_anselm.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_anselm, site) and able(wr_anselm) and not tolerates(wr_anselm, actor) and capable(actor, brawn) and knows(actor, wr_brother_shakes).
+  Action wr_let_touch(actor: group, site: place) "Drop your point, and let him touch you, and say that he has won" with wr_anselm {
+    Requires able(wr_anselm) and not tolerates(wr_anselm, actor) and capable(actor, brawn) and knows(actor, wr_brother_shakes).
     Time 4 minutes.
     On success { Assert tolerates(wr_anselm, actor). Increase wr_defend(actor) by 1. Assert strikes(wr_bruise, actor). Assert wr_brother_spared(actor). }
     Result "You lower your point, and say, aloud, so that the Seconds on the landing below will hear it, that the seventh landing is his, and take his blade along your forearm, not deeply, because he is very good, and at the last he is not quite good enough to stop it. 'No,' says Anselm Reeve, white to the lips. 'No, you did not need to do that.' He looks at his hand, which is steady. 'Go up. Tell her I held. Tell her I held,' and he sits down on the clean stone, all at once, like someone whose strings have been let go.".
   }
   Relation wr_brother_spared(group).
-  Action wr_steel7(actor: group, site: place) "Fight the Captain's brother, with steel, to the end" {
-    Speaker wr_anselm.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_anselm, site) and able(wr_anselm) and not tolerates(wr_anselm, actor) and capable(actor, brawn).
+  Action wr_steel7(actor: group, site: place) "Fight the Captain's brother, with steel, to the end" with wr_anselm {
+    Requires able(wr_anselm) and not tolerates(wr_anselm, actor) and capable(actor, brawn).
     Time 1 minute.
     On success { Retract peaceable(wr_anselm). Assert assails(wr_anselm, actor). Increase wr_break(actor) by 1. }
     Result "'Anselm Reeve,' he says, and his sword comes up out of its low guard as if the thing had been waiting all winter to hear it.".
@@ -378,26 +355,23 @@ Module ombra "The Book of Faces" {
   Topic wr_rook_rule with wr_rook "Ask what the eighth landing asks" when true {
     Says "'Fear,' says Hesk. 'It is a person who is afraid. It is never anybody else, you see. The Guild puts one on every landing, but the eighth is the one that is always the newest, and it is the one nobody has ever had to put a name to.' His teeth chatter and he shuts them. 'I am meant to be what you will have to go past. They did not say it would be me.'".
   }
-  Action wr_stare(actor: group, site: place) "Stare the boy down, and walk past him" {
-    Speaker wr_rook.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_rook, site) and able(wr_rook) and not tolerates(wr_rook, actor) and capable(actor, brawn).
+  Action wr_stare(actor: group, site: place) "Stare the boy down, and walk past him" with wr_rook {
+    Requires able(wr_rook) and not tolerates(wr_rook, actor) and capable(actor, brawn).
     Time 2 minutes.
     Resolve check(actor, intimidation, dc_easy).
     On success { Assert tolerates(wr_rook, actor). Increase wr_hire(actor) by 1. }
     Result "You walk toward him as if he were furniture, and he has nowhere to go but flat against the wall, where he lets his sword drop, and you go by with the rain on your back. Behind you he is quietly sick over the edge. It was perfectly effective.".
     Otherwise "He shuts his eyes and holds the sword out, as stiffly as a curtain-rail, and sets his jaw, and does not move. It is more frightening than you expected, and more difficult to go past.".
   }
-  Action wr_wait_rook(actor: group, site: place) "Sit on the step across from him and wait until his hand stops" {
-    Speaker wr_rook.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_rook, site) and able(wr_rook) and not tolerates(wr_rook, actor).
+  Action wr_wait_rook(actor: group, site: place) "Sit on the step across from him and wait until his hand stops" with wr_rook {
+    Requires able(wr_rook) and not tolerates(wr_rook, actor).
     Time 6.
     On success { Assert tolerates(wr_rook, actor). Increase wr_defend(actor) by 1. Assert wr_rook_waited(actor). }
     Result "You put your own sword across your knees where he can see it, and sit down on the wet step, and say nothing. It takes most of an hour. The rain keeps up and the boy keeps the sword out, and at some point he is not holding it as a rail but as a weight, and at some point the point has come down, and then he sits too, with his back to the wall, and says, to the lampless bracket, 'I did not know it was allowed to sit.' Then: 'Hesk. I mean, you may go by, Pen Hesk, Second, I am sorry.' It is not clear which of you has been got past.".
   }
   Relation wr_rook_waited(group).
-  Action wr_steel8(actor: group, site: place) "Cut him down before he can swing" {
-    Speaker wr_rook.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_rook, site) and able(wr_rook) and not tolerates(wr_rook, actor) and capable(actor, brawn).
+  Action wr_steel8(actor: group, site: place) "Cut him down before he can swing" with wr_rook {
+    Requires able(wr_rook) and not tolerates(wr_rook, actor) and capable(actor, brawn).
     Time 1 minute.
     On success { Retract peaceable(wr_rook). Assert assails(wr_rook, actor). Increase wr_break(actor) by 1. }
     Result "'Hesk,' says the boy, in a thread of a voice. 'Pen Hesk,' and he swings, because he was told to, with his eyes shut.".
@@ -448,9 +422,8 @@ Module ombra "The Book of Faces" {
   Topic wr_reeve_ledger with reeve "Ask the Captain about the forty coin in the fourth landing's book" when knows(actor, wr_paid_to_lose) {
     Says "'Mine,' says Reeve at once. She does not make it a confession. 'Forty coin from my purse, in my hand, signed R., and every Second on the Stair has a column and a custom, and the fourth landing's is to see what a champion does with a gift. I put the purse in. I wanted to see what you did.' She turns the pen once. 'It is a mean little test and I am the Captain. Do not take it personally. You were next.'".
   }
-  Action wr_swear(actor: group, site: place) "Kneel on the wet stone, and take the Seconds' oath" {
-    Speaker reeve.
-    Requires able(actor) and company(actor) and at(actor, site) and at(reeve, site) and wr_asked(actor) and not wr_blooded(actor) and not wr_sworn(actor).
+  Action wr_swear(actor: group, site: place) "Kneel on the wet stone, and take the Seconds' oath" with reeve {
+    Requires wr_asked(actor) and not wr_blooded(actor) and not wr_sworn(actor).
     Time 5 minutes.
     On success { Assert wr_sworn(actor). Give wr_seconds_blade to actor. Assert handReady(actor, hand_stair). Assert arcBegun(actor, hand_stair).
       Assert tolerates(reeve, actor). }
@@ -467,18 +440,16 @@ Module ombra "The Book of Faces" {
   // What the oath leaves with a company: the Guild's own creed, said at the head of the Stair, the standing invitation
   // into the Guild's yard (its infirmary, its practice ring) and, once, an hour's drill with the Captain.
   Relation wr_drilled(group).
-  Action wr_drill(actor: group, who: member, site: place) "Drill an hour in the Guild's yard with the Captain, and be put through it" {
-    Speaker reeve.
-    Requires able(actor) and company(actor) and at(actor, site) and at(reeve, site) and memberOf(who, actor) and wr_sworn(actor) and not wr_drilled(actor) and capable(actor, brawn).
+  Action wr_drill(actor: group, who: member, site: place) "Drill an hour in the Guild's yard with the Captain, and be put through it" with reeve {
+    Requires memberOf(who, actor) and wr_sworn(actor) and not wr_drilled(actor) and capable(actor, brawn).
     Time 6.
     Resolve endow(who, strength, by_one).
     On success { Assert wr_drilled(actor). }
     Result "She works you in the yard for an hour in the rain until you can no longer lift the sword and then makes you lift it. It is not kindness and it is not cruelty, only the Guild's own sums. At the end of it she looks at you. 'You are stronger,' says Reeve. 'It is not that I taught you. It is that nobody else made you do it past the point of wanting to.'".
   }
   // The standing invitation: the Guild's surgeon sees to its own for nothing, and does not ask what was done on the Stair.
-  Action wr_yard_care(actor: group, site: place) "Be seen to on the surgeon's bench, as one of the Guild" {
-    Speaker hl_surgeon.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hl_surgeon, site) and wr_sworn(actor).
+  Action wr_yard_care(actor: group, site: place) "Be seen to on the surgeon's bench, as one of the Guild" with hl_surgeon {
+    Requires wr_sworn(actor).
     Time 6.
     Resolve recover(actor).
     Result "'A Second,' says Goodwife Ream, without looking up, and moves along the bench. She does not ask what it was, and she does not take a coin. By the end of the hour you are stitched, strapped, and so thoroughly fed that you have to be told when to stop.".
@@ -530,32 +501,28 @@ Module ombra "The Book of Faces" {
     On discuss { Assert wr_commissioned(actor). Assert knows(actor, wr_commission_known). }
   }
   Discovery wr_commission_known "The Contessa has commissioned a sworn Second to kill Lord Dacre Ullin of the eleventh spoon, in the Guild's yard, by the eighth night, for sixty coin, for dishonouring her goddaughter Elinor Sarum.".
-  Action wr_take_commission(actor: group, site: place) "Take the Contessa's sixty coin, and the commission" {
-    Speaker tarn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tarn, site) and wr_commissioned(actor) and not wr_hired(actor) and not wr_refused(actor) and not wr_ullin_settled().
+  Action wr_take_commission(actor: group, site: place) "Take the Contessa's sixty coin, and the commission" with tarn {
+    Requires wr_commissioned(actor) and not wr_hired(actor) and not wr_refused(actor) and not wr_ullin_settled().
     Time 5 minutes.
     On success { Assert wr_hired(actor). Increase quantity(actor, gold) by 60. Decrease quantity(tarn, gold) by 60 or to nothing. }
     Result "'Good.' She counts it out herself, into your hand, sixty small gold coins out of a purse that has been kept for the purpose, and does not once look at your face. 'I have always found,' says the Contessa Tarn, 'that it is the ones who take the money who finish. The ones who refuse it do not finish; they merely feel.'".
   }
-  Action wr_refuse_commission(actor: group, site: place) "Tell the Contessa that you will not do it" {
-    Speaker tarn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tarn, site) and wr_commissioned(actor) and not wr_hired(actor) and not wr_refused(actor) and not wr_ullin_settled().
+  Action wr_refuse_commission(actor: group, site: place) "Tell the Contessa that you will not do it" with tarn {
+    Requires wr_commissioned(actor) and not wr_hired(actor) and not wr_refused(actor) and not wr_ullin_settled().
     Time 5 minutes.
     On success { Assert wr_refused(actor). Decrease hl_trust(actor) by 1 or to nothing. }
     Result "'No,' says the Contessa, as one who has been told that it will rain. She regards you for some time. 'It is, I suppose, what a Second is for, in the end. You are the only one in the Guild who will say it to my face, and I am not sure I shall forgive you.' She picks up the spoon. 'Somebody else will. They are cheaper than the other kind.'".
   }
-  Action wr_kill_ullin(actor: group, site: place) "Take the Contessa's commission, in the yard, with steel" {
-    Speaker wr_ullin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_ullin, site) and able(wr_ullin) and wr_hired(actor) and not wr_ullin_settled().
+  Action wr_kill_ullin(actor: group, site: place) "Take the Contessa's commission, in the yard, with steel" with wr_ullin {
+    Requires able(wr_ullin) and wr_hired(actor) and not wr_ullin_settled().
     Time 1 minute.
     On success { Retract peaceable(wr_ullin). Assert assails(wr_ullin, actor). }
     Result "'Ah,' says Lord Ullin, very quietly. 'It is you.' He lifts the sword out of the rack. 'Dacre Ullin,' says Lord Ullin, which is the Guild's way, and the practice ring is suddenly a good deal smaller.".
   }
   Rule wr_ullin_falls when dead(wr_ullin) and wr_hired(party) and not wr_ullin_dead(party)
     says "He falls in the lamplight, with the practice-sword still in his hand, and says one word that you do not catch. It is not an oath. It is, you think, a name." { Assert wr_ullin_dead(party). Increase wr_hire(party) by 1. }
-  Action wr_champion(actor: group, site: place) "Stand for Elinor Sarum, as her Second, and call the Rule of Acknowledgement against him" {
-    Speaker wr_ullin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_ullin, site) and able(wr_ullin) and wr_sworn(actor) and knows(actor, wr_elinor_story) and not wr_ullin_settled().
+  Action wr_champion(actor: group, site: place) "Stand for Elinor Sarum, as her Second, and call the Rule of Acknowledgement against him" with wr_ullin {
+    Requires able(wr_ullin) and wr_sworn(actor) and knows(actor, wr_elinor_story) and not wr_ullin_settled().
     Time 10 minutes.
     Resolve check(actor, brawn, dc_hard).
     On success { Assert wr_ullin_bound(actor). Increase wr_defend(actor) by 1. }
@@ -563,9 +530,8 @@ Module ombra "The Book of Faces" {
     Result "'On the Rule of Acknowledgement, to first blood,' you say, 'for the Lady Elinor Sarum, who is his wife.' He stares at you. Then he laughs, and lifts the sword, and for a time the yard rings. At the end of it he is on his knee on the cobbles, with a cut on his wrist, and when he looks up he is quite white. 'I acknowledge it,' says Lord Ullin, to the whole of the Guild's yard, which is empty, and then, louder, to the dark, 'I acknowledge her, and the child, and the marriage, before the Seconds' Guild, and any of the Fourteen who like to ask.' He is crying. 'I have been waiting so long for somebody to make me.'".
     Otherwise "He is far better than you hoped, and perhaps a little better than he cares to be: the Rule is called, and he fights it with the whole of his heart, and puts you down, not unkindly, on the cobbles. 'First blood to Ullin,' he says, breathless. 'And, you know, if I could be made to say it by a blade, I should have been made by now.'".
   }
-  Action wr_talk_ullin(actor: group, site: place) "Tell Ullin that the Houses will listen, if he says it before the Fourteen at the Contessa's table" {
-    Speaker wr_ullin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wr_ullin, site) and able(wr_ullin) and knows(actor, wr_elinor_story) and not wr_ullin_settled() and not wr_ullin_talked(actor).
+  Action wr_talk_ullin(actor: group, site: place) "Tell Ullin that the Houses will listen, if he says it before the Fourteen at the Contessa's table" with wr_ullin {
+    Requires able(wr_ullin) and knows(actor, wr_elinor_story) and not wr_ullin_settled() and not wr_ullin_talked(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert wr_ullin_bound(actor). Assert wr_ullin_talked(actor). }
@@ -585,9 +551,8 @@ Module ombra "The Book of Faces" {
   // 1 the Stair held with shields (nobody hurt), 2 held with steel (the crowd bled), 3 the line opened (nobody held).
   Rule wr_reeve_marches when drawingNight() and wr_sworn(party) and not at(reeve, urn_hall) { Assert at(reeve, urn_hall). }
   Relation wr_held(group).
-  Action wr_hold_shields(actor: group, site: place) "Have the Seconds close their shields across the Urn Hall stair, and hold" {
-    Speaker reeve.
-    Requires able(actor) and company(actor) and at(actor, site) and at(reeve, site) and at(actor, urn_hall) and drawingNight() and handReady(actor, hand_stair) and not handPlayed(actor, hand_stair).
+  Action wr_hold_shields(actor: group, site: place) "Have the Seconds close their shields across the Urn Hall stair, and hold" with reeve {
+    Requires at(actor, urn_hall) and drawingNight() and handReady(actor, hand_stair) and not handPlayed(actor, hand_stair).
     Time 10 minutes.
     On success { Assert handPlayed(actor, hand_stair). Assert arcDone(actor, hand_stair). Set handWay(hand_stair) to 1. Assert wr_held(actor). }
     Result "Forty Seconds in grey come down the Urn Hall stair in the lamplight and close their shields across the foot of it, a wall of plain painted wood, two ranks deep, in total silence, and the crowd, which has come to the Chapel with every sort of grievance, finds that it is looking at a line of faces that say *no* so politely. They do not draw. They do not need to. At each end of the line a Second says his name, quietly, to the people in front of him, and by the third repeating it has begun to sound like an apology.".

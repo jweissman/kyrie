@@ -50,56 +50,49 @@ Module ombra "The Book of Faces" {
     Says "{rill} looks at the oar of her hand, and at yours. 'A second oar on a sinking boat is a second bailer,' she says, 'and she does a bucket an hour, and I have never yet turned down a bailer.' The cup goes in. 'You will not take the Patience's till until you know the Cuff. That is not a rule of mine. Nobody does. Three channels, the Tally Reach and the Long Wet and the Mercy Cut, and the fog comes down in the Reach by noon. Learn them with me, and then we shall see what you are.'".
     On discuss { Assert cm_ferry_asked(party). }
   }
-  Action cm_learn_cuff(actor: group, site: place) "Learn the Cuff's three channels from {rill}, rowing them in the rain" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and wears(actor, face_gull) and publicHours() and cm_ferry_asked(party) and not cm_began(party, cm_t_ferry).
+  Action cm_learn_cuff(actor: group, site: place) "Learn the Cuff's three channels from {rill}, rowing them in the rain" with rill {
+    Requires wears(actor, face_gull) and publicHours() and cm_ferry_asked(party) and not cm_began(party, cm_t_ferry).
     Resolve check(actor, wayfinding, dc_fair).
     Time 18.
     On success { Assert cm_began(party, cm_t_ferry). }
     Otherwise "The fog comes down in the Reach at noon, as she said, and you row the Mercy Cut twice without knowing it. {rill} lets you. She says nothing at all until you have run the boat gently on to the Row quay's weed, and then she says, 'Every fool does that. The Cuff does not mind. It is only that it is a very long time before it does not mind you.' You may try again.".
     Result "Three channels: the Tally Reach, wide and brown and quick, where the Weights clerks cross at the Eighth Bell; the Long Wet, which looks like the Cuff and is not, and goes nowhere; and the Mercy Cut, a gut between two Row warehouses where a Gull can pass a boat and a half and no more. {rill} names them aloud, and each time you cross one she says its name again, and by the sixth hour you can feel the current under the boat as you feel a floor under a foot. The Cuff, she says, has no landmarks. It has only people who have not got lost in it.".
   }
-  Action cm_row_deepening(actor: group, site: place) "Take the Patience's oars across the Cuff with a load of fares in the Deepening's weather" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and wears(actor, face_gull) and publicHours() and cm_began(party, cm_t_ferry) and not cm_tested(party, cm_t_ferry).
+  Action cm_row_deepening(actor: group, site: place) "Take the Patience's oars across the Cuff with a load of fares in the Deepening's weather" with rill {
+    Requires wears(actor, face_gull) and publicHours() and cm_began(party, cm_t_ferry) and not cm_tested(party, cm_t_ferry).
     Resolve check(actor, brawn, dc_fair).
     Time 12.
     On success { Assert cm_tested(party, cm_t_ferry). }
     Otherwise "Two strokes in the Reach and the current has the Patience by the nose. {rill} says 'Lean,' and you lean, and she says 'Not that way,' and takes the oars from you with a hand as hard as rope. You are a stone in the boat for the rest of the crossing. A woman with a basket pats your knee. It is not an insult. It is much worse than an insult. You may try again.".
     Result "A boat's length of fog, and you are a pair of hands: eleven fares, two baskets, a goat, and the Patience taking her bucket an hour while {rill} bails and says nothing. At the Row quay the goat is the first off. The Cockle with the basket says to the rain, 'Good Gull,' and tips you a farthing; and {rill} says, in a voice she has not used before, 'She is not a good boat. You are not a good oar. You will do.'".
   }
-  Action cm_fare_by_book(actor: group, site: place) "Take the old copyist's fare, as the Guild's table says: two coin, and no coin no crossing" {
-    Speaker cm_dill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_dill, site) and wears(actor, face_gull) and cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry).
+  Action cm_fare_by_book(actor: group, site: place) "Take the old copyist's fare, as the Guild's table says: two coin, and no coin no crossing" with cm_dill {
+    Requires wears(actor, face_gull) and cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry).
     Time 6.
     On success { Assert cm_decided(party, cm_t_ferry). Assert cm_fare_book(party). }
     Result "He turns out his pockets, with an air of ceremony, and finds a shilling and a button and a pawn-ticket. He has a quarter's wages owed him on the Row, and no fare to reach them. 'No, no, quite right,' says Master Dill, who is perfectly polite. 'The Guild's table.' He leaves the button on the stage, in case, and sits on the steps again with his bag on his knees. {rill} sees it, and says nothing. She puts her cup down. She does not say that it was the rule. It is, you realise, the first time she has not said so.".
   }
-  Action cm_fare_free(actor: group, site: place) "Carry the old copyist across for nothing, and say it was on the house" {
-    Speaker cm_dill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_dill, site) and wears(actor, face_gull) and cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry).
+  Action cm_fare_free(actor: group, site: place) "Carry the old copyist across for nothing, and say it was on the house" with cm_dill {
+    Requires wears(actor, face_gull) and cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry).
     Time 6.
     On success { Assert cm_decided(party, cm_t_ferry). Assert cm_fare_free(party). }
     Result "You take his bag and hand him down into the Patience, and he sits very straight, with his hat on his knees, like a man in church. He does not thank you. He does not look at you. At the Row quay he steps out and says to the stones, with great precision, 'I shall send it,' and goes up the steps. {rill} has seen. She says, to the water, 'Nobody rides free in my boat. It is a kindness to nobody. Now he will spend a quarter of his wages not being able to look at a Gull.'".
   }
-  Action cm_fare_penny(actor: group, site: place) "Pay the old copyist's fare for him, and take his penny for it, as a fare" {
-    Speaker cm_dill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_dill, site) and wears(actor, face_gull) and cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry) and quantity(actor, gold) >= 2.
+  Action cm_fare_penny(actor: group, site: place) "Pay the old copyist's fare for him, and take his penny for it, as a fare" with cm_dill {
+    Requires wears(actor, face_gull) and cm_tested(party, cm_t_ferry) and not cm_decided(party, cm_t_ferry) and quantity(actor, gold) >= 2.
     Time 6.
     On success { Assert cm_decided(party, cm_t_ferry). Assert cm_fare_penny(party). Decrease quantity(actor, gold) by 2. }
     Result "You say, to the air, that it is a Gull's custom that a fare is a fare, and that the Guild's table is two coin, and that a copyist may sell his button for a penny. He looks at the button, and at you, and slowly takes the penny out of his pocket and puts it in your hand, and you put two coin of your own in the stage's box beside the Patience's rail, for the Guild. It is a fare. Everybody on the stage sees that it is. At the Row quay he steps out and says, 'Good Gull,' and means it, and {rill} says, to the rain, 'That is how it is done.'".
   }
-  Action cm_take_gull(actor: group, site: place) "Take the Ferrymen's Guild's offer: the Gull, a mask of your own, and the Guild's name for it" {
-    Speaker dr_brine.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_brine, site) and wears(actor, face_gull) and cm_decided(party, cm_t_ferry) and not cm_in(party, cm_t_ferry) and not cm_kept_bare(party, cm_t_ferry) and publicHours().
+  Action cm_take_gull(actor: group, site: place) "Take the Ferrymen's Guild's offer: the Gull, a mask of your own, and the Guild's name for it" with dr_brine {
+    Requires wears(actor, face_gull) and cm_decided(party, cm_t_ferry) and not cm_in(party, cm_t_ferry) and not cm_kept_bare(party, cm_t_ferry) and publicHours().
     Time 6.
     Grave "A face of your own is a face of your own: the Gull is yours for good, and with it a Gull's name in the Guild's ledger, and the city will say you are somebody.".
     On success { Assert cm_in(party, cm_t_ferry). Assert holdsFace(actor, face_gull). Assert fitted(actor, face_gull). Retract rented(actor, face_gull). Give cm_hook to actor. Increase quantity(actor, gold) by 8. Increase goodwill(face_gull) by 2. }
     Result "The steward opens her ledger to the page and turns it round, and there is a space, and she writes in it, in the Guild's hand, a line that is not a name. She hands you the boat-hook, with the gull's eye cut in the butt, and eight coin for the quarter's oar, and says: 'It is the Guild's. It is not yours to sell, and it will not fit anyone else.' She looks at the domino on your face. 'It never did, quite. It does now.' It is yours; it is not rented; it does not go back at the Ninth Bell.".
   }
-  Action cm_keep_oar(actor: group, site: place) "Take the oar's wage and the boat-hook, and stay Bare: a stranger who works" {
-    Speaker dr_brine.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_brine, site) and cm_decided(party, cm_t_ferry) and not cm_in(party, cm_t_ferry) and not cm_kept_bare(party, cm_t_ferry) and publicHours().
+  Action cm_keep_oar(actor: group, site: place) "Take the oar's wage and the boat-hook, and stay Bare: a stranger who works" with dr_brine {
+    Requires cm_decided(party, cm_t_ferry) and not cm_in(party, cm_t_ferry) and not cm_kept_bare(party, cm_t_ferry) and publicHours().
     Time 6.
     On success { Assert cm_kept_bare(party, cm_t_ferry). Give cm_hook to actor. Increase quantity(actor, gold) by 8. }
     Result "'Bare,' says the steward, as one who has been asked for a thing by many. She counts eight coin on the ledger and puts the boat-hook on top of them. 'The Guild pays an oar, whoever has hold of it. It does not put a name in the book for a face that has not got one.' She is not unkind. 'The offer does not go off. It is made once a year, and it is made again the next.'".
@@ -111,9 +104,8 @@ Module ombra "The Book of Faces" {
     Says "{steward} looks at the domino, and then, not quickly, at the hands. 'Hands first,' he says. 'Then the face. We have ninety-one lamps, and every one lit at the Eighth Bell in the order the round is written: the Landing, the Market, the Rain-Wives' door, the Kitchen, the Yard, and out along the lanes to the Steps. In order, and none skipped, and the ladder not left where a child will walk into it. Do it at dusk with my poles and I shall know what you are.' A small, grim nod, as if at a thing he had put by. 'And do it wet. It is always wet.'".
     On discuss { Assert cm_lamp_asked(party). }
   }
-  Action cm_light_round(actor: group, site: place) "Light the Drip's round with the Owls' poles at dusk, in order, up the ladders" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and wears(actor, face_owl) and cm_lamp_asked(party) and hour(clock) >= 17 and hour(clock) < 20
+  Action cm_light_round(actor: group, site: place) "Light the Drip's round with the Owls' poles at dusk, in order, up the ladders" with steward {
+    Requires wears(actor, face_owl) and cm_lamp_asked(party) and hour(clock) >= 17 and hour(clock) < 20
       and not dr_strike_on(party) and not dr_strike_broken(party) and not cm_began(party, cm_t_lamp).
     Resolve check(actor, climbing, dc_fair).
     Time 12.
@@ -121,48 +113,42 @@ Module ombra "The Book of Faces" {
     Otherwise "The third ladder slides on the wet cobble and you hang for a long moment from a lamp-bracket by one hand with a pole across your back. Nobody laughs. {steward} comes and puts the ladder back, without a word, and holds it. The lamp is lit, in the end; but you will want another dusk.".
     Result "Landing, Market, the Rain-Wives' door, the Kitchen, the Yard, and out along the lanes: ninety-one lamps, each a brass cage, a wick, and a hand-width of oil, each lit with the hook of the pole at the pace of the Owl before you. The rain puts out three. You light them again, and nobody remarks on it. At the last lamp, at the cistern steps, {steward} is standing at the foot of the ladder, a heavy shape in the lamp-light. 'In order,' he says, 'and none skipped.' It is, for a steward, a speech.".
   }
-  Action cm_mend_pump(actor: group, site: place) "Mend the lamp-yard's oil-pump, which has not drawn since the Deepening" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and wears(actor, face_owl) and cm_began(party, cm_t_lamp) and not cm_tested(party, cm_t_lamp) and publicHours().
+  Action cm_mend_pump(actor: group, site: place) "Mend the lamp-yard's oil-pump, which has not drawn since the Deepening" with steward {
+    Requires wears(actor, face_owl) and cm_began(party, cm_t_lamp) and not cm_tested(party, cm_t_lamp) and publicHours().
     Resolve check(actor, mending, dc_fair).
     Time 6.
     On success { Assert cm_tested(party, cm_t_lamp). }
     Otherwise "You find the leak, and then you find another, behind it, and then the whole of the pump, as a person finds the bottom of a bad drawer. The brass sweats. {steward} comes and looks at it, and at you. 'It is a pump,' he says. 'It is not meant to be understood in an afternoon.' You may try again.".
     Result "It is a Collegium pump, a brass lung with a leather bellows, and the leather has cracked at the third fold. You re-sew it with a lamp-trimmer's waxed thread, tight, tight, and the long handle goes down with a gasp and the oil comes up into the glass, amber, in the yard's grey light. The Owls on their buckets look round. There is a good deal of looking round. At the end of it somebody says, 'It draws,' in the voice of a congregation.".
   }
-  Action cm_oil_refuse(actor: group, site: place) "Fill the lamps full, as {steward} asks nothing less, and say the gill is not yours to keep back" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and wears(actor, face_owl) and cm_tested(party, cm_t_lamp) and not cm_decided(party, cm_t_lamp) and publicHours().
+  Action cm_oil_refuse(actor: group, site: place) "Fill the lamps full, as {steward} asks nothing less, and say the gill is not yours to keep back" with steward {
+    Requires wears(actor, face_owl) and cm_tested(party, cm_t_lamp) and not cm_decided(party, cm_t_lamp) and publicHours().
     Time 6.
     On success { Assert cm_decided(party, cm_t_lamp). Assert cm_oil_refused(party). Increase goodwill(face_owl) by 1. }
     Result "The oil-factor's measure is a gill short in every pint. {steward} says it as a thing he has said before to men who have not liked it: that the Owls have always kept the short gill back for the lamp-boys' own lamps at home, which the Drip's children read by, and that nobody has ever asked. You fill the lamps full. You say, quite quietly, that a lamp is a lamp. He does not argue. 'It is what an Owl would do,' he says, 'and it is why we have been so poor.' He puts the pole away. 'The boys will have no oil tonight.'".
   }
-  Action cm_oil_comply(actor: group, site: place) "Fill the lamps to three-quarters, and keep the gill back for the lamp-boys' own lamps, as the Owls always have" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and wears(actor, face_owl) and cm_tested(party, cm_t_lamp) and not cm_decided(party, cm_t_lamp) and publicHours().
+  Action cm_oil_comply(actor: group, site: place) "Fill the lamps to three-quarters, and keep the gill back for the lamp-boys' own lamps, as the Owls always have" with steward {
+    Requires wears(actor, face_owl) and cm_tested(party, cm_t_lamp) and not cm_decided(party, cm_t_lamp) and publicHours().
     Time 6.
     On success { Assert cm_decided(party, cm_t_lamp). Assert cm_oil_complied(party). Assert cm_lamps_dim(party). Decrease goodwill(face_owl) by 1 or to nothing. }
     Result "You fill them to three-quarters, and keep the gill. It is what the Owls have always done, with the oil-factor's measure and a long view, and in the lamp-house at night, in a dozen small windows over the Drip, a child is reading by a stub. The street is a little dimmer than it should be. Nobody notices. That is the trouble with a gill. {steward} says nothing, and pours a measure into the lamp-house jar, and does not look at you.".
   }
-  Action cm_oil_pay(actor: group, site: place) "Fill the lamps full, and buy the lamp-boys' gill yourself, from the oil-factor, at his own measure" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and wears(actor, face_owl) and cm_tested(party, cm_t_lamp) and not cm_decided(party, cm_t_lamp) and quantity(actor, gold) >= 6 and publicHours().
+  Action cm_oil_pay(actor: group, site: place) "Fill the lamps full, and buy the lamp-boys' gill yourself, from the oil-factor, at his own measure" with steward {
+    Requires wears(actor, face_owl) and cm_tested(party, cm_t_lamp) and not cm_decided(party, cm_t_lamp) and quantity(actor, gold) >= 6 and publicHours().
     Time 6.
     On success { Assert cm_decided(party, cm_t_lamp). Assert cm_oil_paid(party). Decrease quantity(actor, gold) by 6. Increase goodwill(face_owl) by 2. }
     Result "You fill every lamp, and then you take six coin from your purse to the oil-factor's boy at the Row quay, and he measures out a jar of oil to the lamp-boys' families, at his own gill, and charges for the gill that was short. It is not a gift. It is a purchase, made on behalf of the Owls, by an Owl. {steward} sees the jar come in. He says, 'We did not ask,' and, after a time, 'We did not expect.' It is as near as the Owls come to an oath.".
   }
-  Action cm_take_owl(actor: group, site: place) "Take the Owls' offer: the round-eyed domino, the snuffer-pole and the yard's name for it" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and wears(actor, face_owl) and cm_decided(party, cm_t_lamp) and not cm_in(party, cm_t_lamp) and not cm_kept_bare(party, cm_t_lamp)
+  Action cm_take_owl(actor: group, site: place) "Take the Owls' offer: the round-eyed domino, the snuffer-pole and the yard's name for it" with steward {
+    Requires wears(actor, face_owl) and cm_decided(party, cm_t_lamp) and not cm_in(party, cm_t_lamp) and not cm_kept_bare(party, cm_t_lamp)
       and not dr_strike_on(party) and not dr_strike_broken(party) and publicHours().
     Time 6.
     Grave "A face of your own is a face of your own: the Owl is yours for good, and with it the Owls' quarrels, which are not light.".
     On success { Assert cm_in(party, cm_t_lamp). Assert holdsFace(actor, face_owl). Assert fitted(actor, face_owl). Retract rented(actor, face_owl). Give cm_snuffer to actor. Increase quantity(actor, gold) by 8. Increase goodwill(face_owl) by 2. }
     Result "The steward takes a brass key from his ring and hangs it round your neck on a lamp-wick, which is how the Owls do it. 'The yard's gate,' he says. 'You may come and go.' The domino, he says, was cut for nobody; the Owls cut a few every spring, and put them by, against someone. They gave it you in the rain, and it fits.".
   }
-  Action cm_keep_pole(actor: group, site: place) "Take the Owls' wage and the snuffer-pole, and stay Bare: a stranger who lights lamps" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and cm_decided(party, cm_t_lamp) and not cm_in(party, cm_t_lamp) and not cm_kept_bare(party, cm_t_lamp) and not dr_strike_broken(party).
+  Action cm_keep_pole(actor: group, site: place) "Take the Owls' wage and the snuffer-pole, and stay Bare: a stranger who lights lamps" with steward {
+    Requires cm_decided(party, cm_t_lamp) and not cm_in(party, cm_t_lamp) and not cm_kept_bare(party, cm_t_lamp) and not dr_strike_broken(party).
     Time 6.
     On success { Assert cm_kept_bare(party, cm_t_lamp). Give cm_snuffer to actor. Increase quantity(actor, gold) by 8. }
     Result "'Bare,' says {steward}. He weighs the word, as he would weigh a measure of oil. 'The Owls pay a pole, whoever has it. It is not a lamp-trimmer's to put a name in the yard for a face he has not seen.' He puts eight coin in your hand and the pole on top. 'It is a good pole. The offer does not go off.'".
@@ -170,18 +156,16 @@ Module ombra "The Book of Faces" {
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
   // THE CHANDLER. Dorcas Crumb weighs with her thumb. A customer is a thief, and a short weight is the market's custom.
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-  Action cm_tally_stock(actor: group, site: place) "Tally the stall's tallow and timber and thread against Mistress Crumb's book" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and masked(actor) and publicHours() and cm_crumb_asked(party) and not cm_began(party, cm_t_chandler).
+  Action cm_tally_stock(actor: group, site: place) "Tally the stall's tallow and timber and thread against Mistress Crumb's book" with cm_crumb {
+    Requires masked(actor) and publicHours() and cm_crumb_asked(party) and not cm_began(party, cm_t_chandler).
     Resolve check(actor, lore, dc_fair).
     Time 6.
     On success { Assert cm_began(party, cm_t_chandler). }
     Otherwise "You come out with eleven pounds of tallow more than there is. Mistress Crumb recounts without a word, a candle at a time, and finds that it is you that has the shelf wrong. 'Tallow is not a thing you can do on your fingers,' she says. 'Do it on the shelf.' You may try again.".
     Result "You do it as she does it, on the shelf, a candle at a time, with a pencil behind each ear: forty-one pounds of tallow against forty-three in the book, and a thread ledger that has been out by a skein since the spring. Mistress Crumb watches your pencil. At the end she says, 'Two pounds is a mouse. A skein is a daughter-in-law.' She makes a mark in the book with the air of one adding a name.".
   }
-  Action cm_spot_thief(actor: group, site: place) "Watch the customer at the wicks, and his friend by the timber" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and at(cm_teale, site) and cm_began(party, cm_t_chandler) and not cm_tested(party, cm_t_chandler) and not cm_thief_seen(party) and masked(actor).
+  Action cm_spot_thief(actor: group, site: place) "Watch the customer at the wicks, and his friend by the timber" with cm_crumb {
+    Requires at(cm_teale, site) and cm_began(party, cm_t_chandler) and not cm_tested(party, cm_t_chandler) and not cm_thief_seen(party) and masked(actor).
     Resolve check(actor, insight, dc_fair).
     Time 3.
     On success { Assert cm_thief_seen(party). }
@@ -189,9 +173,8 @@ Module ombra "The Book of Faces" {
     On failure { Assert cm_stall_robbed(party). Assert cm_tested(party, cm_t_chandler). }
     Result "He asks the price of wicks four times and the price of tallow twice, and each time he asks he moves a little further along the trestle, so that she must turn to answer him. His friend, a small figure in a Cockle's white, does not move at all. The hand, when it comes, comes under the sheet, and takes a reel of thread, and is gone. It is a very clean piece of work. It is a customer, and a pair of hands, and a market's whole patience at the thing in the middle.".
   }
-  Action cm_catch_thief(actor: group, site: place) "Take the friend by the wrist, in front of the stall, with the thread in his hand" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and cm_thief_seen(party) and not cm_tested(party, cm_t_chandler).
+  Action cm_catch_thief(actor: group, site: place) "Take the friend by the wrist, in front of the stall, with the thread in his hand" with cm_crumb {
+    Requires cm_thief_seen(party) and not cm_tested(party, cm_t_chandler).
     Resolve check(actor, brawn, dc_fair).
     Time 3.
     On success { Assert cm_thief_caught(party). Assert cm_tested(party, cm_t_chandler). }
@@ -199,59 +182,51 @@ Module ombra "The Book of Faces" {
     On failure { Assert cm_stall_robbed(party). Assert cm_tested(party, cm_t_chandler). }
     Result "He is a boy of fourteen in a Cockle's white that is too big, with a reel of Mistress Crumb's best thread in his sleeve. The mild man has gone from the trestle as if he had never been at it. Mistress Crumb counts the boy's fingers with her eyes, all ten. She takes the thread, and the reel's worth, and the boy's ear. 'The Watch would have him by the neck in an hour,' she says, to you. 'Ask me what I shall do with him.' She does not say. You see her put a loaf in his hand as she sends him off.".
   }
-  Action cm_warn_thief(actor: group, site: place) "Tell the mild man quietly that you have seen, and let him and his friend go" {
-    Speaker cm_teale.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_teale, site) and cm_thief_seen(party) and not cm_tested(party, cm_t_chandler).
+  Action cm_warn_thief(actor: group, site: place) "Tell the mild man quietly that you have seen, and let him and his friend go" with cm_teale {
+    Requires cm_thief_seen(party) and not cm_tested(party, cm_t_chandler).
     Time 3.
     On success { Assert cm_thief_let(party). Assert cm_tested(party, cm_t_chandler). }
     Result "You tell him, a card of wicks away, in a pleasant voice, that you have seen. He does not stop turning the card. He says, in the same voice, that he is sure he does not know what you mean, and that he will not trouble the lady for wicks after all; and a moment later the small figure by the timber has put a reel of thread back under the sheet, and the two of them are going away toward the landing in the rain at a pace that has nothing to do with it. It has cost the stall nothing but a customer.".
   }
-  Action cm_tell_crumb(actor: group, site: place) "Tell Mistress Crumb quietly what you have seen, and leave it to her" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and cm_thief_seen(party) and not cm_tested(party, cm_t_chandler).
+  Action cm_tell_crumb(actor: group, site: place) "Tell Mistress Crumb quietly what you have seen, and leave it to her" with cm_crumb {
+    Requires cm_thief_seen(party) and not cm_tested(party, cm_t_chandler).
     Time 3.
     On success { Assert cm_thief_told(party). Assert cm_tested(party, cm_t_chandler). }
     Result "She does not turn her head. 'Third wick from the left,' she says, so that you must think she is talking to herself, 'and the small one by the timber.' She weighs a candle in her palm, and sets it down, and by the time she has set it down the mild man is looking at the stall as if he had never seen it, and the small one is at the end of the lane, going. 'It is a poor thing,' she says, 'that a stall must be watched. I thank you.' It is not an unprofitable thing to be thanked by Mistress Crumb. It is the only coin she gives.".
   }
-  Action cm_weight_refuse(actor: group, site: place) "Weigh every pound of tallow honest, and tell Mistress Crumb it is not the stall's to keep back an ounce" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and masked(actor) and cm_tested(party, cm_t_chandler) and not cm_decided(party, cm_t_chandler) and publicHours().
+  Action cm_weight_refuse(actor: group, site: place) "Weigh every pound of tallow honest, and tell Mistress Crumb it is not the stall's to keep back an ounce" with cm_crumb {
+    Requires masked(actor) and cm_tested(party, cm_t_chandler) and not cm_decided(party, cm_t_chandler) and publicHours().
     Time 6.
     On success { Assert cm_decided(party, cm_t_chandler). Assert cm_weight_refused(party). }
     Result "She has told you what the margin is: a stall must make an ounce on a pound or it is not a stall, since the Row's tallow-brokers have put the pound up a farthing and the Drip will not pay it. 'A pound is fifteen ounces,' says Mistress Crumb, 'and always has been, to the market's scales.' You weigh them honest. The customers do not notice. You notice, at the end of the afternoon, that the till is light by the sum of every ounce. She does not say anything. She puts the pencil behind her ear. 'You will be a very honest poor Cockle,' she says. 'It is rare.'".
   }
-  Action cm_weight_comply(actor: group, site: place) "Weigh the pound at fifteen ounces, as the market's scales weigh it, and say nothing" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and masked(actor) and cm_tested(party, cm_t_chandler) and not cm_decided(party, cm_t_chandler) and publicHours().
+  Action cm_weight_comply(actor: group, site: place) "Weigh the pound at fifteen ounces, as the market's scales weigh it, and say nothing" with cm_crumb {
+    Requires masked(actor) and cm_tested(party, cm_t_chandler) and not cm_decided(party, cm_t_chandler) and publicHours().
     Time 6.
     On success { Assert cm_decided(party, cm_t_chandler). Assert cm_weight_complied(party). Decrease goodwill(face_cockle) by 1 or to nothing. }
     Result "'A pound is fifteen ounces to the market's scales,' says Mistress Crumb, and weighs it. You weigh as she weighs: thumb on the pan, margin in the till. Nobody in the Drip has ever seen it. A woman with a basket takes her pound of tallow and goes away light, and does not know it, and does not ever; and at the end of the afternoon Mistress Crumb counts the till and says, 'There. A stall.' She does not look at you. It is the sound of a person being forgiven a thing in advance.".
   }
-  Action cm_weight_pay(actor: group, site: place) "Weigh every pound honest, and make up the ounce from your own purse at the day's end" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and masked(actor) and cm_tested(party, cm_t_chandler) and not cm_decided(party, cm_t_chandler) and quantity(actor, gold) >= 5 and publicHours().
+  Action cm_weight_pay(actor: group, site: place) "Weigh every pound honest, and make up the ounce from your own purse at the day's end" with cm_crumb {
+    Requires masked(actor) and cm_tested(party, cm_t_chandler) and not cm_decided(party, cm_t_chandler) and quantity(actor, gold) >= 5 and publicHours().
     Time 6.
     On success { Assert cm_decided(party, cm_t_chandler). Assert cm_weight_paid(party). Decrease quantity(actor, gold) by 5. Increase goodwill(face_cockle) by 2. }
     Result "You weigh them honest, and when the stall shuts you put five coin on the trestle, the sum of the ounces. It is the margin; it is not a gift; you have bought the Row's farthing for her, a day at a time, and she may do what she likes with it. Mistress Crumb counts it twice. 'I shall not say I did not need it,' she says. 'I shall say I did not ask.' She puts it in the till. For the first time that day she looks at the hands that have been weighing, and not at the scale.".
   }
-  Action cm_take_cockle(actor: group, site: place) "Take Mistress Crumb's offer: the Cockle, the stall's brass scale and a name at the bread-market" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and wears(actor, face_cockle) and cm_decided(party, cm_t_chandler) and not cm_in(party, cm_t_chandler) and not cm_kept_bare(party, cm_t_chandler) and publicHours().
+  Action cm_take_cockle(actor: group, site: place) "Take Mistress Crumb's offer: the Cockle, the stall's brass scale and a name at the bread-market" with cm_crumb {
+    Requires wears(actor, face_cockle) and cm_decided(party, cm_t_chandler) and not cm_in(party, cm_t_chandler) and not cm_kept_bare(party, cm_t_chandler) and publicHours().
     Time 6.
     Grave "A face of your own is a face of your own: the Cockle is yours for good, and the bread-market's good opinion with it, which is not cheap to keep.".
     On success { Assert cm_in(party, cm_t_chandler). Assert holdsFace(actor, face_cockle). Assert fitted(actor, face_cockle). Retract rented(actor, face_cockle). Give cm_scale to actor. Increase quantity(actor, gold) by 10. Increase goodwill(face_cockle) by 2. }
     Result "'It is not mine to give,' says Mistress Crumb, and takes the Cockle's white from a peg at the back of the stall, where it has hung since her husband's day, and puts it on you with her own hands. She hands you the brass scale. 'Do not tell me what it weighs. I shall guess.' Ten coin for the month. 'The bread-market has a face for those that weigh honest, or honestly enough. You have the thumb for it.'".
   }
-  Action cm_keep_stall(actor: group, site: place) "Take the stall's wage and the brass scale, and stay Bare: a stranger who weighs" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and cm_decided(party, cm_t_chandler) and not cm_in(party, cm_t_chandler) and not cm_kept_bare(party, cm_t_chandler) and publicHours().
+  Action cm_keep_stall(actor: group, site: place) "Take the stall's wage and the brass scale, and stay Bare: a stranger who weighs" with cm_crumb {
+    Requires cm_decided(party, cm_t_chandler) and not cm_in(party, cm_t_chandler) and not cm_kept_bare(party, cm_t_chandler) and publicHours().
     Time 6.
     On success { Assert cm_kept_bare(party, cm_t_chandler). Give cm_scale to actor. Increase quantity(actor, gold) by 10. }
     Result "'Bare,' says Mistress Crumb, to the pan of the scale, and weighs the word and finds it about an ounce. 'I do not ask a person to put on a thing they have not come for.' Ten coin and the brass scale. 'The offer stands. It is a stall: it will be here.'".
   }
-  Action cm_buy_sack(actor: group, site: place) "Buy a sack of barley at the stall's cost price, for the Saint's pot" {
-    Speaker cm_crumb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(cm_crumb, site) and cm_began(party, cm_t_chandler) and not cm_sack_bought(party) and quantity(actor, gold) >= 6 and not dr_pot_secured(party) and not dr_kitchen_shut(party) and publicHours().
+  Action cm_buy_sack(actor: group, site: place) "Buy a sack of barley at the stall's cost price, for the Saint's pot" with cm_crumb {
+    Requires cm_began(party, cm_t_chandler) and not cm_sack_bought(party) and quantity(actor, gold) >= 6 and not dr_pot_secured(party) and not dr_kitchen_shut(party) and publicHours().
     Time 3.
     On success { Assert cm_sack_bought(party). Decrease quantity(actor, gold) by 6. Increase dr_supply(party) by 3. }
     Result "'At cost,' says Mistress Crumb, 'which is not what I charge, and is what the Saint would pay if she paid.' She does not look at the sack. She has put it on your shoulder, and the six coin in the till, and written it in the book as *barley, spoilt*, in case anybody asks.".

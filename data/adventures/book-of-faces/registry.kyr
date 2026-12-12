@@ -12,16 +12,14 @@ Module ombra "The Book of Faces" {
   Kind registry_key_kind "the Contessa's old key" is gear worth 0 weighing 0 described "A black iron key as long as a hand, with a bare oval for a bow. The Contessa Tarn's family has kept it for three hundred years against the day it was wanted, and it is cold, as old keys are.".
   Item registry_key "the Contessa's old key" is registry_key_kind at offstage.
   // The Face: an Office is shown to the Doorward, who judges the Fit.
-  Action show_fitted_face(actor: group, mask: face, site: place) "Show Brother Alder {mask}, which was cut for you" {
-    Speaker doorward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(doorward, site) and officeFace(mask) and wears(actor, mask) and fitted(actor, mask) and publicHours() and not registryByFace(actor) and state(registry_lock, barred).
+  Action show_fitted_face(actor: group, mask: face, site: place) "Show Brother Alder {mask}, which was cut for you" with doorward {
+    Requires officeFace(mask) and wears(actor, mask) and fitted(actor, mask) and publicHours() and not registryByFace(actor) and state(registry_lock, barred).
     Time 5.
     On success { Assert registryByFace(actor). Assert state(registry_lock, open). }
     Result "The old man looks at the mask for a long time, as at a coat he has brushed for sixty years. 'It sits,' he says at last. 'It is a very good Fit.' He gets up, which takes some time, and takes a key from the ring, and says to the door, 'The Office goes in. The Office will be quick.' Two lay-brothers by the font find the roof extremely interesting.".
   }
-  Action show_unfitted_face(actor: group, mask: face, site: place) "Show Brother Alder {mask}, and hope the Fit will be forgiven" {
-    Speaker doorward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(doorward, site) and officeFace(mask) and wears(actor, mask) and not fitted(actor, mask) and publicHours() and not registryByFace(actor) and state(registry_lock, barred).
+  Action show_unfitted_face(actor: group, mask: face, site: place) "Show Brother Alder {mask}, and hope the Fit will be forgiven" with doorward {
+    Requires officeFace(mask) and wears(actor, mask) and not fitted(actor, mask) and publicHours() and not registryByFace(actor) and state(registry_lock, barred).
     Time 5.
     Resolve check(actor, deception, dc_hard).
     On success { Assert registryByFace(actor). Assert state(registry_lock, open). }
@@ -30,9 +28,8 @@ Module ombra "The Book of Faces" {
     Otherwise "'That is not a Fit,' says Brother Alder, with no unkindness. 'That is a mask on a person.' He sits down. A little later a hound-domino passes the end of the nave, and does not look, and you understand you have been entered in a book.".
   }
   // The Stair's way: the Contessa lends the key when her private stair is yours (hill.kyr's price).
-  Action tarn_gives_key(actor: group, site: place) "Ask the Contessa for the old key to the Registry" {
-    Speaker tarn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(tarn, site) and privateStairOpen(actor) and not registryKeyed(actor).
+  Action tarn_gives_key(actor: group, site: place) "Ask the Contessa for the old key to the Registry" with tarn {
+    Requires privateStairOpen(actor) and not registryKeyed(actor).
     Time 5.
     On success { Assert registryKeyed(actor). Give registry_key to actor. }
     Result "'It has not been used since my great-grandmother's time,' says the Contessa, and takes it off a hook in the wall behind a very old shawl. 'She said it would be wanted by someone who could not be trusted with it.' She hands it over by the bow, not the shaft. 'I find I am not at all sure which of us she meant.'".

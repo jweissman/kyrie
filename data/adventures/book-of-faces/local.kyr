@@ -235,16 +235,14 @@ Module ombra "The Book of Faces" {
   }
   // ── Buying an umbrella ────────────────────────────────────────────────────────────────────────────────────────────
   // The Row's umbrellas, a real thing to carry, are sold masked; what a shop sells says how the war ended.
-  Action lc_buy_ost(actor: group, site: place) "Buy an umbrella from Ostler's, four coin" {
-    Speaker ostler.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ostler, site) and masked(actor) and at(lc_umb_o, offstage) and quantity(actor, gold) >= 4 and not lcFuneral(party) and not lcPatentP(party) and not lcMerged(party).
+  Action lc_buy_ost(actor: group, site: place) "Buy an umbrella from Ostler's, four coin" with ostler {
+    Requires masked(actor) and at(lc_umb_o, offstage) and quantity(actor, gold) >= 4 and not lcFuneral(party) and not lcPatentP(party) and not lcMerged(party).
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(ostler, gold) by 4. Give lc_umb_o to actor. }
     Result "She takes down the one she has been saving, as every umbrella-maker has one, and opens it over your head in the shop to show you the ribs, and says nothing about Penhallow's at all, with a great force of will.".
   }
-  Action lc_buy_pen(actor: group, site: place) "Buy an umbrella from Penhallow's, four coin" {
-    Speaker penhallow.
-    Requires able(actor) and company(actor) and at(actor, site) and at(penhallow, site) and masked(actor) and at(lc_umb_p, offstage) and quantity(actor, gold) >= 4 and not lcFuneral(party) and not lcPatentO(party) and not lcMerged(party).
+  Action lc_buy_pen(actor: group, site: place) "Buy an umbrella from Penhallow's, four coin" with penhallow {
+    Requires masked(actor) and at(lc_umb_p, offstage) and quantity(actor, gold) >= 4 and not lcFuneral(party) and not lcPatentO(party) and not lcMerged(party).
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(penhallow, gold) by 4. Give lc_umb_p to actor. }
     Result "He measures your reach, and your shoulders, and your height from the heel, and writes the figures down, and then fetches the umbrella that was always going to be yours and enters it in the register as a sale.".
@@ -323,18 +321,16 @@ Module ombra "The Book of Faces" {
   }
   Rule lc_riot_starts when lcRiot(party) and not lcDuelling(party) and not lcDuelled(party) and not lcFuneral(party) says "The Row's patience, which has been forty years in the making, takes about four seconds to be spent. Somebody throws an umbrella, and somebody else, with a cousin's sense of occasion, throws it back; and then the two men in the oilskin hoods are in the chalk, and the ferrules are not capped." { Assert lcDuelling(party). }
   // Asked, not told: each is given the right to be first to put an umbrella down.
-  Action lc_ask_ostler_first(actor: group, site: place) "Ask Maud Orrell to be the first to send her cousin home" {
-    Speaker ostler.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ostler, site) and masked(actor) and knows(actor, lc_war_known) and not lcOstlerYields(party) and not lcWarOver() and not lcDuelled(party).
+  Action lc_ask_ostler_first(actor: group, site: place) "Ask Maud Orrell to be the first to send her cousin home" with ostler {
+    Requires masked(actor) and knows(actor, lc_war_known) and not lcOstlerYields(party) and not lcWarOver() and not lcDuelled(party).
     Resolve check(actor, persuasion, dc_hard).
     Time 3.
     On success { Assert lcOstlerYields(actor). }
     Result "'First.' She turns the word over like a coin she has been handed in the wrong currency. 'It is the other way round that I have always had it: that I should be last, and watch him go first.' She wipes her hands on her apron, slowly, finger by finger. 'Send word to Ned. Tell him the cap stays on, and he may go home to his wife.' She does not look at you. 'And tell nobody. If it comes out that {ostler} asked, I will have to have been right about something else.'".
     Otherwise "{ostler} hears you out, and she is, you can see, a woman who would very much like to be talked out of it; and cannot, in front of the board, be seen to be. 'No,' she says. 'Not first. Ask him.'".
   }
-  Action lc_ask_pen_first(actor: group, site: place) "Ask Silas Haskew to be the first to send his cousin home" {
-    Speaker penhallow.
-    Requires able(actor) and company(actor) and at(actor, site) and at(penhallow, site) and masked(actor) and knows(actor, lc_war_known) and not lcPenYields(party) and not lcWarOver() and not lcDuelled(party).
+  Action lc_ask_pen_first(actor: group, site: place) "Ask Silas Haskew to be the first to send his cousin home" with penhallow {
+    Requires masked(actor) and knows(actor, lc_war_known) and not lcPenYields(party) and not lcWarOver() and not lcDuelled(party).
     Resolve check(actor, persuasion, dc_hard).
     Time 3.
     On success { Assert lcPenYields(actor). }
@@ -344,9 +340,8 @@ Module ombra "The Book of Faces" {
   Rule lc_quiet_settles when lcOstlerYields(party) and lcPenYields(party) and not lcQuiet(party) and not lcChildrenMet(party) says "Neither cousin has done anything. At ten to five, in front of two shut doors, the big one lifts his hood and looks at the lean one, and the lean one shrugs. It is the first thing the two of them have ever agreed on. They go to the same public-house, and no one remarks on it, because no one has been told." { Assert lcQuiet(party). Assert lcDuelOff(party). }
   Rule lc_one_yields when (lcOstlerYields(party) or lcPenYields(party)) and not (lcOstlerYields(party) and lcPenYields(party)) and day(clock) == 3 and hour(clock) >= 17 and not lcDuelled(party) and not lcWarOver() and not lcDuelOff(party) { Assert lcDuelled(party). }
   // The children: nobody has said whose child the other is. The company is Bare, and a Bare may say it.
-  Action lc_unmask_children(actor: group, site: place) "Ask the two Cockles to take their masks off, together, at the Ninth Bell" {
-    Speaker lc_wyn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_wyn, site) and at(lc_tam, site) and knows(actor, lc_children_known) and not lcChildrenMet(party) and hour(clock) >= 19 and hour(clock) < 20.
+  Action lc_unmask_children(actor: group, site: place) "Ask the two Cockles to take their masks off, together, at the Ninth Bell" with lc_wyn {
+    Requires at(lc_tam, site) and knows(actor, lc_children_known) and not lcChildrenMet(party) and hour(clock) >= 19 and hour(clock) < 20.
     Resolve check(actor, persuasion, dc_fair).
     Time 2.
     On success { Assert lcChildrenMet(actor). }
@@ -355,18 +350,16 @@ Module ombra "The Book of Faces" {
   }
   Rule lc_children_plan when lcChildrenMet(party) and day(clock) <= 3 once says "{lc_wyn} and {lc_tam} go off down the lane together, a decent yard apart, in the dark, bareheaded, talking low and fast. At the corner the girl takes the boy's cane away from him, as if it were evidence." { }
   // A parent's blessing is a thing asked. When both are asked, and both say yes, the war is a wedding.
-  Action lc_bless_ostler(actor: group, site: place) "Ask Maud Orrell what she would give for her daughter to be in the Row's care when she is old" {
-    Speaker ostler.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ostler, site) and lcChildrenMet(party) and not lcOstlerYields(party) and not lcFuneral(party) and not lcWarOver() and masked(actor).
+  Action lc_bless_ostler(actor: group, site: place) "Ask Maud Orrell what she would give for her daughter to be in the Row's care when she is old" with ostler {
+    Requires lcChildrenMet(party) and not lcOstlerYields(party) and not lcFuneral(party) and not lcWarOver() and masked(actor).
     Resolve check(actor, insight, dc_fair).
     Time 3.
     On success { Assert lcOstlerYields(actor). }
     Result "You do not say the boy's name. You ask her what the Ostlers will be, in thirty years, if there is no Ostler to leave it to; and she says nothing, and puts the oil down; and then you ask whether it was the Penhallows she was afraid of, or the quiet; and she says, after a very long time, 'I should like her to have somebody who will argue.'".
     Otherwise "She hears you out, and gives you, quite calmly, the umbrella she has been oiling, to hold, for no reason. 'You are asking me something that I have not decided how to be asked,' she says. 'I will come to you.'".
   }
-  Action lc_bless_penhallow(actor: group, site: place) "Ask Silas Haskew what his register will say of the boy, in thirty years, if it is not a Penhallow's" {
-    Speaker penhallow.
-    Requires able(actor) and company(actor) and at(actor, site) and at(penhallow, site) and lcChildrenMet(party) and not lcPenYields(party) and not lcFuneral(party) and not lcWarOver() and masked(actor).
+  Action lc_bless_penhallow(actor: group, site: place) "Ask Silas Haskew what his register will say of the boy, in thirty years, if it is not a Penhallow's" with penhallow {
+    Requires lcChildrenMet(party) and not lcPenYields(party) and not lcFuneral(party) and not lcWarOver() and masked(actor).
     Resolve check(actor, insight, dc_fair).
     Time 3.
     On success { Assert lcPenYields(actor). }
@@ -477,18 +470,16 @@ Module ombra "The Book of Faces" {
   // Before the race: the stake. Four ways to stop it (the Bare's Objection; a word to Sweet; a rigged lane; a rigged eel).
   Query lcRacePending() means (day(clock) == 3 and hour(clock) < 19 and not lcSweetLost(party) and not lcSweetBack(party) and not lcRaceRun(party)) or (lcRematch(party) and day(clock) == 4 and hour(clock) < 19 and not lcRematchRun(party)).
   Relation lcRematchRun(group). Relation lcGudgeAngry(group). Relation lcGudgeBeaten(group). Relation lcSweetSaved(group).
-  Action lc_object_stake(actor: group, site: place) "Object to the stake, as a Bare, under the Pond's Ninth Usage" {
-    Speaker lc_gudge.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_gudge, site) and at(sweet, site) and not masked(actor) and knows(actor, lc_pond_usage) and lcRacePending() and not lcRematch(party).
+  Action lc_object_stake(actor: group, site: place) "Object to the stake, as a Bare, under the Pond's Ninth Usage" with lc_gudge {
+    Requires at(sweet, site) and not masked(actor) and knows(actor, lc_pond_usage) and lcRacePending() and not lcRematch(party).
     Resolve check(actor, lore, dc_easy).
     Time 2.
     On success { Assert lcSweetBack(actor). Assert lcSweetSaved(actor). Assert lcRaceRun(actor). }
     Result "'The Ninth Usage,' you say, to the shed, to the net, to the whole attentive pond, 'any Bare present may object to a stake that would make a citizen Bare.' The old man's net comes down on the rail. Under the Cockle his face does something complicated. 'It was put in,' he says, at last, 'by a man who knew what it was to be one. I did not think it would be a Bare that read it.' The race goes forward with the stake struck out, and Gudge's champion wins as it always does, and nobody is a Bare who was not before. Sweet does not understand what has happened to him, and is very much obliged.".
     Otherwise "'That is the Row's Usage,' says {lc_gudge}, kindly, 'and nobody's Ninth. Read the shed.' You have the wrong board, or the right board read in the wrong order, and the whole pond has heard you do it.".
   }
-  Action lc_warn_sweet(actor: group, site: place) "Ask Barnaby Sweet to take his face off the table" {
-    Speaker sweet.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sweet, site) and masked(actor) and knows(actor, lc_sweet_wager) and lcRacePending() and not lcRematch(party).
+  Action lc_warn_sweet(actor: group, site: place) "Ask Barnaby Sweet to take his face off the table" with sweet {
+    Requires masked(actor) and knows(actor, lc_sweet_wager) and lcRacePending() and not lcRematch(party).
     Resolve check(actor, persuasion, dc_fair).
     Time 3.
     On success { Assert lcSweetBack(actor). Assert lcSweetSaved(actor). Assert lcRaceRun(actor). }
@@ -526,9 +517,8 @@ Module ombra "The Book of Faces" {
   // weight of its eel in coin); an evening with Gudge; a new face (the Annex needs three signatures); the Warrant; or
   // work done bare, on a slate, at which nobody can say a bare man has not been answered.
   Measure lcRematchDay(group).
-  Action lc_ask_rematch(actor: group, site: place) "Stake twelve coin on Sweet's silver, for his face, at tomorrow's race" {
-    Speaker lc_gudge.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_gudge, site) and lcSweetLost(party) and not lcSweetBack(party) and not lcRematch(party) and not lcGudgeAngry(party) and quantity(actor, gold) >= 12 and day(clock) < 9.
+  Action lc_ask_rematch(actor: group, site: place) "Stake twelve coin on Sweet's silver, for his face, at tomorrow's race" with lc_gudge {
+    Requires lcSweetLost(party) and not lcSweetBack(party) and not lcRematch(party) and not lcGudgeAngry(party) and quantity(actor, gold) >= 12 and day(clock) < 9.
     Time 2.
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(lc_gudge, gold) by 12. Assert lcRematch(actor). Set lcRematchDay(actor) to day(clock) + 1. }
     Result "The old man looks at the twelve coin on the rail, and then at you, bare, with a long look from under the Cockle. 'A stake is a stake. Against the face, the weight of an eel in coin, matched, at the ninth hour tomorrow.' He sweeps it into the net, where it does not belong. 'The pond is exact, and it is generous, once a day.' Behind him, under the eaves, a bare man on a lobster-pot lifts his head.".
@@ -536,32 +526,28 @@ Module ombra "The Book of Faces" {
   Rule lc_rematch_sweet_told at eel_pond when lcRematch(party) and day(clock) == lcRematchDay(party) and hour(clock) >= 19 and not lcRematchRun(party) and lcRaceFixed(party) once says "The silver goes off like a thrown thread. The champion, that has been first in this pond since before the Rains, is beaten by a head; and {lc_gudge}, on his tub, who has paid out to a hundred men over the years, counts out twenty-four coin into your hand and looks for the first time in your life like somebody who has been outdone by someone he approves of. 'Thirty-one,' he says. 'And one. And one.' He holds the Magpie out to Sweet on the flat of the net." { }
   Rule lc_rematch_gudge_told at eel_pond when lcRematch(party) and day(clock) == lcRematchDay(party) and hour(clock) >= 19 and not lcRematchRun(party) and not lcRaceFixed(party) once says "The silver does well, and honourably, and is half a body behind at the grating, as it was the night before. {lc_gudge} sweeps your twelve coin off the rail with the edge of his net. 'The pond is exact,' he says, not unkindly. 'It is not, I am sorry to say, a respecter of effort.' Under the eaves a bare man on a lobster-pot puts his head back down on his knees." { }
   Rule lc_rematch_sweet when lcRematch(party) and day(clock) == lcRematchDay(party) and hour(clock) >= 19 and not lcRematchRun(party) { Assert lcRematchRun(party). If lcRaceFixed(party) { Assert lcSweetBack(party). Assert lcGudgeBeaten(party). Increase quantity(party, gold) by 24. Retract at(lc_magpie_old, eel_pond). Assert at(lc_magpie_old, offstage). } }
-  Action lc_redeem_by_weight(actor: group, site: place) "Pay Old Gudge the weight of his champion in coin to redeem Sweet's face" {
-    Speaker lc_gudge.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_gudge, site) and lcSweetLost(party) and not lcSweetBack(party) and not lcGudgeAngry(party) and at(lc_magpie_old, site) and quantity(actor, gold) >= 16.
+  Action lc_redeem_by_weight(actor: group, site: place) "Pay Old Gudge the weight of his champion in coin to redeem Sweet's face" with lc_gudge {
+    Requires lcSweetLost(party) and not lcSweetBack(party) and not lcGudgeAngry(party) and at(lc_magpie_old, site) and quantity(actor, gold) >= 16.
     Time 3.
     On success { Decrease quantity(actor, gold) by 16. Increase quantity(lc_gudge, gold) by 16. Assert lends(lc_gudge, lc_magpie_old, actor). Give lc_magpie_old to actor. }
     Result "'Sixteen,' says {lc_gudge}, and weighs the coin in his hand against something that is evidently not a scale. 'That is what it comes to: the champion's weight, in coin, as the pond has always said. Nobody has ever asked what the pond says.' He takes the Magpie down from the shed wall. It is very small in his hand. 'You may tell him,' he says, 'that I had it up there four hours, and could not find the tag.'".
   }
-  Action lc_gudge_returns(actor: group, site: place) "Ask Old Gudge whether the thirty-second might be the first face that went home" {
-    Speaker lc_gudge.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_gudge, site) and lcSweetLost(party) and not lcSweetBack(party) and lcGudgeHeard(party) and at(lc_magpie_old, site).
+  Action lc_gudge_returns(actor: group, site: place) "Ask Old Gudge whether the thirty-second might be the first face that went home" with lc_gudge {
+    Requires lcSweetLost(party) and not lcSweetBack(party) and lcGudgeHeard(party) and at(lc_magpie_old, site).
     Time 2.
     On success { Assert lends(lc_gudge, lc_magpie_old, actor). Give lc_magpie_old to actor. }
     Result "He is a long time. Then he gets up off the tub, very slowly, and goes in, and comes out with it in the crook of his arm: the black and white lacquer, with its tag on a string, and the weight of an eel in a spidery hand. 'The wall,' says {lc_gudge}, 'has had a space on it all night. I did not care for the look of it.' He puts the Magpie into your hands. 'The pond is exact. It is also, I find, a thing that can be asked.'".
   }
-  Action lc_gudge_returns_hard(actor: group, site: place) "Argue Old Gudge into giving Sweet's face back, as a favour to the pond" {
-    Speaker lc_gudge.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_gudge, site) and lcSweetLost(party) and not lcSweetBack(party) and not lcGudgeHeard(party) and not lcGudgeAngry(party) and at(lc_magpie_old, site).
+  Action lc_gudge_returns_hard(actor: group, site: place) "Argue Old Gudge into giving Sweet's face back, as a favour to the pond" with lc_gudge {
+    Requires lcSweetLost(party) and not lcSweetBack(party) and not lcGudgeHeard(party) and not lcGudgeAngry(party) and at(lc_magpie_old, site).
     Resolve check(actor, persuasion, dc_hard).
     Time 3.
     On success { Assert lends(lc_gudge, lc_magpie_old, actor). Give lc_magpie_old to actor. }
     Result "Gudge listens, with the net across his knees, to the argument that a pond which gives back a face has a better name than a pond that does not; and to the other one, that it is a hard thing to be the man whom the Drip walks round. He says nothing. The clock over the door gets through a whole minute of it. Then he takes it down from the wall as a man does who has found that he has been waiting to be argued out of it for years, and puts it in your hands, with the string still on.".
     Otherwise "'The pond is exact,' says {lc_gudge}. 'I am not the pond's lawyer. It was staked, and lost, and I will not be talked out of what is mine by someone who has never had a thing to lose.' He is looking, you notice, at the wall; and at a space on it that is not yet empty.".
   }
-  Action lc_give_mask_back(actor: group, site: place) "Give Barnaby Sweet his Magpie" {
-    Speaker sweet.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sweet, site) and carries(actor, lc_magpie_old) and lcSweetLost(party).
+  Action lc_give_mask_back(actor: group, site: place) "Give Barnaby Sweet his Magpie" with sweet {
+    Requires carries(actor, lc_magpie_old) and lcSweetLost(party).
     Time 2.
     On success { Spend lc_magpie_old from actor. Assert lcSweetBack(actor). Assert lcRematchRun(actor). }
     Result "He takes it in both hands, and looks at it, the way a man looks at the first thing of his that has come back to him; and does not put it on. He turns it over. He finds the thing inside the brow, the little scratch of tallies, with his thumb, and holds the thumb there. 'You know,' says {sweet}, 'I was a man for twelve years, and I believe I was a Magpie for eleven of them.' Then he puts it on, and straightens his back, and is at once, to the whole pond, somebody; and goes on looking at you through the eyeholes as if it were not at all the same thing.".
@@ -570,34 +556,30 @@ Module ombra "The Book of Faces" {
   // A new face: the Annex needs three signatures on a Bare's form, and nobody wants to be the first. The Pond's keeper
   // must say that the old one is not coming back; a Crow must say whose hand it is that tallies; and then the clerk.
   Relation lcSigGudge(group). Relation lcSigLamb(group).
-  Action lc_sig_gudge(actor: group, site: place) "Ask Old Gudge to put his name, as the pond's keeper, to the face being lost" {
-    Speaker lc_gudge.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_gudge, site) and lcSweetLost(party) and not lcSweetBack(party) and not lcSigGudge(party) and not lcGudgeAngry(party).
+  Action lc_sig_gudge(actor: group, site: place) "Ask Old Gudge to put his name, as the pond's keeper, to the face being lost" with lc_gudge {
+    Requires lcSweetLost(party) and not lcSweetBack(party) and not lcSigGudge(party) and not lcGudgeAngry(party).
     Resolve check(actor, persuasion, dc_fair).
     Time 2.
     On success { Assert lcSigGudge(actor). }
     Result "He signs it with a thumb. It is a very exact thumb. 'This pond,' he reads aloud, as he writes, 'declares that the face of {sweet}, tallyman, was lost at the Deepening, fairly, and is not at this time redeemable.' He looks at the word. 'It is not a lie. Do not look at me like that, I never said I would not give it back; I said it was not at this time.'".
     Otherwise "He will not sign a thing that says the pond has finished with a face. He says that it has not finished with any of them.".
   }
-  Action lc_sig_lamb(actor: group, site: place) "Ask Hester Lyle to sign for the tallyman's hand, as a Crow" {
-    Speaker lamb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lamb, site) and lcSweetLost(party) and not lcSweetBack(party) and not lcSigLamb(party) and (masked(actor) or not publicHours()).
+  Action lc_sig_lamb(actor: group, site: place) "Ask Hester Lyle to sign for the tallyman's hand, as a Crow" with lamb {
+    Requires lcSweetLost(party) and not lcSweetBack(party) and not lcSigLamb(party) and (masked(actor) or not publicHours()).
     Resolve check(actor, persuasion, dc_fair).
     Time 2.
     On success { Assert lcSigLamb(actor). }
     Result "'I cannot say whose face it is,' says {lamb}, looking at the form, and then at the line on the slate you have brought, of Sweet's sums. 'A Crow does not know a face. A Crow knows a hand.' She runs her thumb under a seven. 'This is {sweet}'s. I should know it in the dark, with a blindfold, in another city.' She signs it in the margin. 'I should like it entered that I am not signing for his character.'".
     Otherwise "'I do not sign for people,' says {lamb}, courteously. 'I write what is said, and no more. I have, you will understand, been asked to be somebody's character before.'".
   }
-  Action lc_buy_new_magpie(actor: group, site: place) "Ask Ferris Moll to cut a Magpie for Barnaby Sweet, three signatures, eight coin" {
-    Speaker moll.
-    Requires able(actor) and company(actor) and at(actor, site) and at(moll, site) and lcSigGudge(party) and lcSigLamb(party) and lcSweetLost(party) and not lcSweetBack(party) and not lcSweetNew(party) and at(lc_magpie_new, offstage) and quantity(actor, gold) >= 8.
+  Action lc_buy_new_magpie(actor: group, site: place) "Ask Ferris Moll to cut a Magpie for Barnaby Sweet, three signatures, eight coin" with moll {
+    Requires lcSigGudge(party) and lcSigLamb(party) and lcSweetLost(party) and not lcSweetBack(party) and not lcSweetNew(party) and at(lc_magpie_new, offstage) and quantity(actor, gold) >= 8.
     Time 3.
     On success { Decrease quantity(actor, gold) by 8. Increase quantity(moll, gold) by 8. Give lc_magpie_new to actor. }
     Result "{moll} reads the form with the whole attention of a man who is reading the first thing he has ever been asked to approve. He signs it last, at the bottom, and then he goes to the back and comes out with a domino from the stock that is not for rent, and wraps it in brown paper, and writes on the paper, in the smaller hand, a description of how {sweet} will hold his head. 'It does not fit,' he says. 'They never do. You have to wear them in.'".
   }
-  Action lc_give_new_mask(actor: group, site: place) "Give Barnaby Sweet the new Magpie" {
-    Speaker sweet.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sweet, site) and carries(actor, lc_magpie_new) and lcSweetLost(party).
+  Action lc_give_new_mask(actor: group, site: place) "Give Barnaby Sweet the new Magpie" with sweet {
+    Requires carries(actor, lc_magpie_new) and lcSweetLost(party).
     Time 2.
     On success { Spend lc_magpie_new from actor. Assert lcSweetNew(actor). }
     Result "He puts it on, and it is wrong: it sits an inch high on the cheekbone, like a stranger's hat. He stands there in it, a tallyman in a Magpie that nobody has ever seen, in front of an eel-pond that no longer knows him by his face. 'Well,' says {sweet}, and the voice, behind the lacquer, is almost his own. 'Now I shall have to be very good, until it fits.'".
@@ -617,9 +599,8 @@ Module ombra "The Book of Faces" {
     Says "He looks up so fast that the lobster-pot falls over. 'Tally?' He says it as another man would say bread. 'For you? Bare?' And then, with the terrible honesty of a man who has had no practice at lying in four hours: 'It would be done wrong. I am out of the way of it. I have been a Magpie.' A pause. 'The Bare have money. I have seen them in the Hospice queue, counting it on their knees. Nobody will do it for them. Nobody can.' He picks the pot up. 'Nobody can, but a man who is not answered himself.' He does not say anything for a minute, and then he says: 'Give me a bit of slate.'".
     On discuss { Assert lcSweetNeeded(actor). }
   }
-  Action lc_chalk_slate(actor: group, site: place) "Chalk the first slate with him, and hang it where the Coffee-house can see" {
-    Speaker sweet.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sweet, site) and lcSweetNeeded(party) and not lcSweetSlate(party).
+  Action lc_chalk_slate(actor: group, site: place) "Chalk the first slate with him, and hang it where the Coffee-house can see" with sweet {
+    Requires lcSweetNeeded(party) and not lcSweetSlate(party).
     Resolve check(actor, lore, dc_easy).
     Time 6.
     On success { Assert lcSweetSlate(actor). }
@@ -693,9 +674,8 @@ Module ombra "The Book of Faces" {
     On success { Assert lcLambOpen(actor). }
     Result "She writes. You sit. It is not, in the end, a very long hour: a woman's pen on paper, the stove, the rain on the awning; sixty fair copies of other people's lives going from a heap on the left to a heap on the right. At the end she blots a page and says, 'I am not used to being waited with. It is a quality I had forgotten a person could have.' She puts the stone on the heap. 'You will be wanting to ask me something, and I should like it to be a thing I can answer.'".
   }
-  Action lc_lamb_read(actor: group, site: place) "Watch her hands, and work out what the two baskets are for" {
-    Speaker lamb.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lamb, site) and not lcLambKnown(party) and knows(actor, lc_baskets).
+  Action lc_lamb_read(actor: group, site: place) "Watch her hands, and work out what the two baskets are for" with lamb {
+    Requires not lcLambKnown(party) and knows(actor, lc_baskets).
     Resolve check(actor, insight, dc_fair).
     Time 3.
     On success { Assert lcLambKnown(actor). Assert knows(actor, lc_lamb_between). Assert knows(actor, lc_heron_writes). Assert knows(actor, lc_lamp_writes). }
@@ -749,9 +729,8 @@ Module ombra "The Book of Faces" {
     Result "{lamb} turns her back on you and goes to the stove and stands there, which is all the permission that a Crow can give. You copy from her own columns: the rule of NAME, DAY, WHAT WAS SAID, WHAT WAS PAID, and the Crow's shorthand for a sum, and her trick of leaving the last line of every page half-filled. What you put in it is nothing: a landlady's rent, a man's seed-prices, a girl's letter to a cousin about a hat. A hundred dull people, and the book is as heavy as hers, and when you shut it the sand comes out of the spine in the same place.".
     Otherwise "It is not the hand that gives you away, but the sand. You have put it in the wrong place. {lamb}, at the stove, with her back to you, says without turning: 'The spine.' It is a thing a Crow would say about a book. You start again.".
   }
-  Action lc_pass_decoy(actor: group, site: place) "Hand the keyman the second book, as Lyle's" {
-    Speaker lc_keyman.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_keyman, site) and masked(actor) and lcDecoyMade(party) and lcDemandOpen().
+  Action lc_pass_decoy(actor: group, site: place) "Hand the keyman the second book, as Lyle's" with lc_keyman {
+    Requires masked(actor) and lcDecoyMade(party) and lcDemandOpen().
     Resolve check(actor, deception, dc_hard).
     Time 3.
     On success { Assert lcDecoyPassed(actor). }
@@ -956,16 +935,14 @@ Module ombra "The Book of Faces" {
     Says "'Send you off.' She looks at you properly for the first time, with a long look from under the rim of her hat. 'Nobody says that. They say stay, or they say go, or they say what a night. They don't say I may.' She puts the pencil down. 'I'll tell you if I want you off.' It is, you gather, the most generous thing she has said all week.".
     On discuss { Assert lcRillMayRefuse(actor). Increase lcThaw(actor) by 1. }
   }
-  Action lc_rill_sit(actor: group, site: place) "Sit in the stern while she writes by the lantern, and say nothing, for an hour" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and not masked(actor) and privateHours() and not lcRillOpen(party) and lcRillMayRefuse(party).
+  Action lc_rill_sit(actor: group, site: place) "Sit in the stern while she writes by the lantern, and say nothing, for an hour" with rill {
+    Requires not masked(actor) and privateHours() and not lcRillOpen(party) and lcRillMayRefuse(party).
     Time 6.
     On success { Assert lcRillOpen(actor). Increase lcThaw(actor) by 1. }
     Result "She writes, and swears, and rubs out. A lantern, a pencil, a ferry-boat nodding on the black Cuff, a woman with her tongue between her teeth: it is a long hour and a good one. At the end of it she looks at the scrap, and folds it in four, and puts it in her shirt. 'You didn't offer me anything,' says {rill}. 'You didn't ask if I wanted it done better.' She takes the hat off, for the first time, and her hair is grey at the temples and quite wet. 'It's more than most.'".
   }
-  Action lc_rill_read(actor: group, site: place) "Watch how she holds the pencil" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and not masked(actor) and privateHours() and not lcRillOpen(party) and lcRillMayRefuse(party).
+  Action lc_rill_read(actor: group, site: place) "Watch how she holds the pencil" with rill {
+    Requires not masked(actor) and privateHours() and not lcRillOpen(party) and lcRillMayRefuse(party).
     Resolve check(actor, insight, dc_fair).
     Time 3.
     On success { Assert lcRillOpen(actor). Assert knows(actor, lc_lamp_writes). }
@@ -984,18 +961,16 @@ Module ombra "The Book of Faces" {
     Says "'The words aren't mine.' She gets it out quite flat. '{lamb} sets them down. When I say a thing it comes out like a wet rope; when it comes back in his letters it's,' she searches, 'it's like what I meant. I think she has made me up. And he's in love with the one she made.' She scrapes the pencil on the thwart. 'I don't mind her. I mind that when he meets me he'll be meeting the rope.'".
     On discuss { Assert knows(actor, lc_rill_fear). }
   }
-  Action lc_rill_author(actor: group, site: place) "Tell her the sentences were hers, and Lyle only set them down" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and knows(actor, lc_rill_fear) and not masked(actor) and privateHours() and not lcRillFear(party).
+  Action lc_rill_author(actor: group, site: place) "Tell her the sentences were hers, and Lyle only set them down" with rill {
+    Requires knows(actor, lc_rill_fear) and not masked(actor) and privateHours() and not lcRillFear(party).
     Resolve check(actor, persuasion, dc_hard).
     Time 3.
     On success { Assert lcRillFear(actor). Increase lcThaw(actor) by 2. }
     Result "You say it as you would a weight: that the sentence about the lamp was hers; that a Crow sets down what is said, and no more; that it is the first rule of her trade, and {lamb} has kept it for thirty years. She says nothing. Then she says, 'Say that again.' You do. She laughs: a short dreadful sound, the sound of a sheet going from top to bottom: and wipes her face with the back of her wrist. 'That's not evidence,' says {rill}. 'That's a thing somebody ought to have said years ago.'".
     Otherwise "'A Crow's a Crow,' says {rill}. 'She's a clever woman, {lamb}. I'm not.' She picks up the pencil. 'It's a kind thing, to say. I'll thank you not to say it twice.'".
   }
-  Action lc_rill_custom(actor: group, site: place) "Remind her what a Pair is, and what the ferryman's Pair is" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and knows(actor, lc_pair_rule) and lcRillOpen(party) and not masked(actor) and privateHours() and not lcSwapPrimed(party).
+  Action lc_rill_custom(actor: group, site: place) "Remind her what a Pair is, and what the ferryman's Pair is" with rill {
+    Requires knows(actor, lc_pair_rule) and lcRillOpen(party) and not masked(actor) and privateHours() and not lcSwapPrimed(party).
     Resolve check(actor, lore, dc_fair).
     Time 3.
     On success { Assert lcSwapPrimed(actor). Increase lcThaw(actor) by 1. }

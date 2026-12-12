@@ -137,10 +137,9 @@ Module ombra "The Book of Faces" {
     On success { Assert rg_heron_flown(actor). Assert handPlayed(actor, hand_heron). Assert arcDone(actor, hand_heron). Retract following(heron, actor). Set handWay(hand_heron) to 1. }
     Result "You take the lid off the basket in the light of the Hall's well, in front of the nineteen Offices and the whole of the Ninth Bell's crowd, and the old heron stands up. She looks at them. She looks, for rather a long time, at the Urn. Then she opens her wings, which are a great deal larger than anyone had been told, and goes up the shaft, slowly, white as a sheet drawn off a face, into the dark of the Chapel roof, and out. Nobody speaks. Somebody, in the gallery, says *her*; and it goes round the Hall like a breath, as a name goes round a room that is not allowed to say it, and nobody is Named.".
   }
-  Action rg_ask_pip_to_speak(actor: group, site: place) "Ask Pip if he will say, in the Hall, what he saw: the Warden said her name" {
-    Speaker pip.
+  Action rg_ask_pip_to_speak(actor: group, site: place) "Ask Pip if he will say, in the Hall, what he saw: the Warden said her name" with pip {
     Description "He is nine. It is the Concord's whole gallery, and the whole crowd, and the Warden of Locks in his green coat. He is not to say the name. He is to say that it was said.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_asked(actor) and ci_candle(actor) and ci_told_warden(actor) and ci_trust(pip) >= 3 and not rg_pip_asked(actor) and not following(pip, actor) and not ci_pip_taken(actor).
+    Requires ci_asked(actor) and ci_candle(actor) and ci_told_warden(actor) and ci_trust(pip) >= 3 and not rg_pip_asked(actor) and not following(pip, actor) and not ci_pip_taken(actor).
     Grave "A child who says a thing in public in Ombra is a person afterwards, whether he wishes it or not.".
     Time 6.
     On success { Assert rg_pip_asked(actor). Assert following(pip, actor). }

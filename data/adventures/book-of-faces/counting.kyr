@@ -121,9 +121,8 @@ Module ombra "The Book of Faces" {
   }
   // The five things that can be done to a man in a nightcap who has been found out; each has a different price.
   // 1. Look at him: the clocks are the only part of him that is true (insight).
-  Action ct_lacke_read(actor: group, site: place) "Look at what the clocks are for, not what they say" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and not ct_lacke_afraid_known(lacke) and not ct_lacke_stiff(lacke) and knows(actor, ct_clocks_fact).
+  Action ct_lacke_read(actor: group, site: place) "Look at what the clocks are for, not what they say" with lacke {
+    Requires ctNight(actor) and not ct_lacke_afraid_known(lacke) and not ct_lacke_stiff(lacke) and knows(actor, ct_clocks_fact).
     Time 2.
     Resolve check(actor, insight, dc_fair).
     On success { Assert ct_lacke_afraid_known(lacke). Assert knows(actor, ct_lacke_after). }
@@ -133,9 +132,8 @@ Module ombra "The Book of Faces" {
   }
   Discovery ct_lacke_after "Lacke winds forty clocks toward the ninth day: he does not fear the Watch so much as the morning after the Drawing, when the Key goes to some other face and nobody will rise for him again.".
   // 2. Be useful to what he loves: name his best clock (lore).
-  Action ct_lacke_maker(actor: group, site: place) "Name the maker of the long-case clock by the stair" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and knows(actor, ct_clocks_fact) and not ct_lacke_warm(lacke) and not ct_lacke_stiff(lacke).
+  Action ct_lacke_maker(actor: group, site: place) "Name the maker of the long-case clock by the stair" with lacke {
+    Requires ctNight(actor) and knows(actor, ct_clocks_fact) and not ct_lacke_warm(lacke) and not ct_lacke_stiff(lacke).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert ct_lacke_warm(lacke). }
@@ -143,9 +141,8 @@ Module ombra "The Book of Faces" {
     Otherwise "'Near, near,' he says, with a pain so gentle it is almost kindness. 'It is a Tollemache, certainly; but you have the wrong decade by thirty years, and that is a different man, a worse man, and a clock you would not wish on a dog.' He corrects you for some time. It is oddly warm.".
   }
   // 3. Make him laugh at himself, privately, the one audience he cannot bear to lose (performance).
-  Action ct_lacke_laugh(actor: group, site: place) "Tell him, gravely, the story of the Assessor who was asked in which Sleeve" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and ct_lacke_warm(lacke) and ct_lacke_end(lacke) == 0 and not ct_lacke_cracked_laugh(lacke).
+  Action ct_lacke_laugh(actor: group, site: place) "Tell him, gravely, the story of the Assessor who was asked in which Sleeve" with lacke {
+    Requires ctNight(actor) and ct_lacke_warm(lacke) and ct_lacke_end(lacke) == 0 and not ct_lacke_cracked_laugh(lacke).
     Time 2.
     Resolve check(actor, performance, dc_fair).
     On success { Assert ct_lacke_cracked_laugh(lacke). }
@@ -155,9 +152,8 @@ Module ombra "The Book of Faces" {
   }
   Relation ct_lacke_cracked_laugh(group).
   // 4. Fear him out of the house (intimidation, hard).
-  Action ct_lacke_threaten(actor: group, site: place) "Stand among the clocks and tell him what the Warrant does to a Warden who steals" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and warrantHeld(actor) and knows(actor, lacke_taxed) and ct_lacke_end(lacke) == 0.
+  Action ct_lacke_threaten(actor: group, site: place) "Stand among the clocks and tell him what the Warrant does to a Warden who steals" with lacke {
+    Requires ctNight(actor) and warrantHeld(actor) and knows(actor, lacke_taxed) and ct_lacke_end(lacke) == 0.
     Time 2.
     Resolve check(actor, intimidation, dc_hard).
     On success { Set ct_lacke_end(lacke) to 3. Assert ct_lacke_gone(lacke). }
@@ -166,9 +162,8 @@ Module ombra "The Book of Faces" {
     Otherwise "He draws himself up in the nightcap, and says, very loudly, to the window, 'WATCH,' and then again, 'WATCH,' and a lantern in the street swings round. You are down the stair before the second shout. Somewhere on the Row a window is opened by someone who will say afterwards that he saw nothing.".
   }
   // 5. Persuade him to be Spent quietly (persuasion, hard; it is easier once the company knows what he fears).
-  Action ct_lacke_dignity(actor: group, site: place) "Ask him to be Spent quietly, and keep his face" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and ct_lacke_afraid_known(lacke) and knows(actor, lacke_taxed) and ct_lacke_end(lacke) == 0.
+  Action ct_lacke_dignity(actor: group, site: place) "Ask him to be Spent quietly, and keep his face" with lacke {
+    Requires ctNight(actor) and ct_lacke_afraid_known(lacke) and knows(actor, lacke_taxed) and ct_lacke_end(lacke) == 0.
     Time 3.
     Resolve check(actor, persuasion, dc_hard).
     On success { Set ct_lacke_end(lacke) to 4. }
@@ -177,19 +172,17 @@ Module ombra "The Book of Faces" {
     Otherwise "'Spent,' says Lacke, as one says a word of a foreign tongue to see whether it has any weight. 'You speak as if there were a form. There is no form. A man cannot ask to be Spent; he is drawn from the Urn,' and then, because he is honest about exactly one thing, 'or whatever it is,' and you know you have lost him. He looks at the clocks, all disagreeing, and says: 'No.'".
   }
   // The gift that needs no tongue: a clock that is honestly wrong. It is bought on the Exchange floor.
-  Action ct_lacke_gift(actor: group, site: place) "Give him the travelling clock that gains eleven minutes a day" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and holding(actor, ct_clock_kind) and knows(actor, ct_clocks_fact) and knows(actor, lacke_taxed) and ct_lacke_end(lacke) == 0.
+  Action ct_lacke_gift(actor: group, site: place) "Give him the travelling clock that gains eleven minutes a day" with lacke {
+    Requires ctNight(actor) and holding(actor, ct_clock_kind) and knows(actor, ct_clocks_fact) and knows(actor, lacke_taxed) and ct_lacke_end(lacke) == 0.
     Time 3.
     On success { Spend ct_clock_kind from actor. Set ct_lacke_end(lacke) to 4. Assert ct_lacke_warm(lacke). }
     Result "He takes it as one takes a child that has been brought in from the rain. He winds it. He sets it by the heron and listens to it for a full minute, and then: 'Eleven minutes a day.' He says it with wonder. 'And it has always been eleven? Then it is not wrong. A thing that is wrong the same amount every day is a thing one can correct. It is only the clocks that are right on Tuesdays that cannot be trusted.' He looks up. His eyes are quite wet. 'You have come about the tax,' he says. 'Of course you have. Sit down. I will write it out. I should like it to be done by someone who understands about the eleven minutes.'".
   }
   // The Face approach: the Key itself, for silence (it opens the strongroom by right, and it is, for the wearer, an Office the
   // Drawing did not give).
-  Action ct_lacke_key(actor: group, site: place) "Take the Key as the price of the matter going no further" {
-    Speaker lacke.
+  Action ct_lacke_key(actor: group, site: place) "Take the Key as the price of the matter going no further" with lacke {
     Grave "The mask is not his to give: the Office is the Drawing's. Worn by a stranger it is a debt on every door in Ombra, and a Bare in the Key is a crime that has no name only because nobody has thought to need one.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and ct_lacke_cracked_laugh(lacke) and not holdsFace(actor, face_key) and ct_lacke_end(lacke) == 0.
+    Requires ctNight(actor) and ct_lacke_cracked_laugh(lacke) and not holdsFace(actor, face_key) and ct_lacke_end(lacke) == 0.
     Time 2.
     On success { Assert holdsFace(actor, face_key). Set ct_lacke_end(lacke) to 5. }
     Result "'I will tell you what it costs,' he says, 'to be the Key.' He takes the brass mask from the shelf where he keeps it with the clocks and holds it in both hands. 'It costs your name. Not at once. One morning you find you are saying what the Office would say, and then one morning there is nobody to say anything else. You would wear it better; you have a face to come back to.' He puts it into your hands. 'Take it. Say the book was in order, if anyone asks, and I shall say you were a visiting Office, and we shall neither of us be asked to be exact.'".
@@ -273,9 +266,8 @@ Module ombra "The Book of Faces" {
     Otherwise "The pans tremble, and settle, and tremble. You are certain of the answer and unable to say it in the Hall's tongue. It takes the good part of an hour to be sure of a thing you knew at the start.".
   }
   // The favour: her loaf at the market's beam (no skill: a thing carried to the right beam).
-  Action ct_weigh_hers(actor: group, site: place) "Ask Cob to weigh the Assessor's loaf on the market's beam" {
-    Speaker ct_cob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ct_cob, site) and ctDay(actor) and holding(actor, ct_hers_kind) and not knows(actor, ct_pound_short).
+  Action ct_weigh_hers(actor: group, site: place) "Ask Cob to weigh the Assessor's loaf on the market's beam" with ct_cob {
+    Requires ctDay(actor) and holding(actor, ct_hers_kind) and not knows(actor, ct_pound_short).
     Time 1.
     On success { Assert knows(actor, ct_pound_short). }
     Result "Cob sets it in the pan with a flourish, as a man does with someone else's good work, and the bronze drum goes up, and the loaf down, with a thump. 'Seventeen,' says Cob, delighted. 'A pound and an ounce, and a cross on it you could moor a boat to. Whoever bakes this is giving it away.' He does not, you see, hear it. He weighs the loaf again, to enjoy it. The ounce is in his own hook.".
@@ -330,9 +322,8 @@ Module ombra "The Book of Faces" {
   Topic ct_cob_cold with ct_cob "Say something to the beam-keeper" when ctBare(actor) once {
     Says "'The beam weighs the Faced,' says Cob, kindly, to his bench. 'I'm that sorry. It's the rule.' He weighs a loaf for no one, to be doing.".
   }
-  Action ct_borrow_pound(actor: group, site: place) "Ask Cob to lend the market's pound, for the Assessor's annual assay" {
-    Speaker ct_cob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ct_cob, site) and ctDay(actor) and not ct_pound_out(actor) and not ct_pound_true(actor) and not ct_cob_owned(actor).
+  Action ct_borrow_pound(actor: group, site: place) "Ask Cob to lend the market's pound, for the Assessor's annual assay" with ct_cob {
+    Requires ctDay(actor) and not ct_pound_out(actor) and not ct_pound_true(actor) and not ct_cob_owned(actor).
     Time 2.
     Resolve check(actor, deception, dc_fair).
     On success { Give ct_market_pound to actor. Assert ct_pound_out(actor). }
@@ -360,9 +351,8 @@ Module ombra "The Book of Faces" {
     Otherwise "The boy with the lantern sits on the next stall again. 'Evening,' he says, and when you freeze, he adds, kindly, 'I did not see anything. Neither did my brother, who is the Watch.'".
   }
   // Telling Cob, who has nothing to be ashamed of but forty years.
-  Action ct_tell_cob(actor: group, site: place) "Tell Cob, plainly, what his father's pound weighs" {
-    Speaker ct_cob.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ct_cob, site) and ctDay(actor) and knows(actor, ct_pound_short) and not ct_pound_true(actor) and not ct_cob_owned(actor).
+  Action ct_tell_cob(actor: group, site: place) "Tell Cob, plainly, what his father's pound weighs" with ct_cob {
+    Requires ctDay(actor) and knows(actor, ct_pound_short) and not ct_pound_true(actor) and not ct_cob_owned(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert ct_cob_owned(actor). Assert ct_pound_true(actor). Assert ct_loaf_dear(bread_market). Assert roundDone(actor, r_pound). }
@@ -370,25 +360,22 @@ Module ombra "The Book of Faces" {
     Otherwise "'My father hung that pound,' says Cob, quietly, 'and he was a man you could set a church by.' He has gone the colour of dough. He will not hear it, and you see that he will not hear it from anyone not wearing the Hall's bronze; and that he will go home and weigh a loaf by it, to be certain.".
   }
   // The Hall's way: a Complaint of Short Weight, by a mask in good standing.
-  Action ct_complain_proof(actor: group, mask: face, site: place) "Lodge a Complaint of Short Weight, with the market's pound laid on the rail" {
-    Speaker assessor.
-    Requires able(actor) and company(actor) and at(actor, site) and at(assessor, site) and ctDay(actor) and wears(actor, mask) and holding(actor, ct_pound_kind) and knows(actor, ct_pound_short) and not ct_pound_true(actor).
+  Action ct_complain_proof(actor: group, mask: face, site: place) "Lodge a Complaint of Short Weight, with the market's pound laid on the rail" with assessor {
+    Requires ctDay(actor) and wears(actor, mask) and holding(actor, ct_pound_kind) and knows(actor, ct_pound_short) and not ct_pound_true(actor).
     Time 2.
     On success { Spend ct_pound_kind from actor. Assert ct_pound_exposed(actor). Assert ct_pound_true(actor). Assert ct_loaf_dear(bread_market). Assert roundDone(actor, r_pound). Increase goodwill(mask) by 1. }
     Result "She does not need the beam. She has it in her hands by the ring, and the bronze face tilts, once, in the way you suppose a woman's face tilts at a note in her husband's hand. 'The Hall accepts the Complaint,' she says, 'against a market and its measure. It has no name for the other party; the form does not leave a space.' She writes. 'By the morning the Drip will have its own again, with the Hall's stamp. The beam-keeper will be told he has been mistaken, and he will be, I think, a very quiet man.' She looks at the pound on the rail. 'Thank you, Mask.'".
   }
-  Action ct_complain_word(actor: group, mask: face, site: place) "Lodge a Complaint of Short Weight against the Drip's market, on a loaf" {
-    Speaker assessor.
-    Requires able(actor) and company(actor) and at(actor, site) and at(assessor, site) and ctDay(actor) and wears(actor, mask) and knows(actor, ct_loaf_short) and not knows(actor, ct_pound_short) and not ct_assessor_warm(assessor) and not ct_pound_true(actor).
+  Action ct_complain_word(actor: group, mask: face, site: place) "Lodge a Complaint of Short Weight against the Drip's market, on a loaf" with assessor {
+    Requires ctDay(actor) and wears(actor, mask) and knows(actor, ct_loaf_short) and not knows(actor, ct_pound_short) and not ct_assessor_warm(assessor) and not ct_pound_true(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert ct_pound_exposed(actor). Assert ct_pound_true(actor). Assert ct_loaf_dear(bread_market). Assert roundDone(actor, r_pound). Increase goodwill(mask) by 1. }
     Result "'A loaf is not a pound,' says the Assessor. 'A loaf is a loaf.' You say that this loaf was a penny-loaf, and that the market has weighed all of the Drip's bread by one hook for two hundred years, and ask her who weighs the hook. A very long pause. 'The Hall,' she says. The bronze face does not move. 'The Hall has not been asked.' She draws a form toward her. 'It is being asked.'".
     Otherwise "'A loaf,' says the Assessor, 'is a loaf,' and weighs your cheese, which you did not bring, for something to do with her hands. The Hall does not act on a feeling about bread. It acts on a pound.".
   }
-  Action ct_complain_warm(actor: group, mask: face, site: place) "Lodge a Complaint of Short Weight, as one who has sat in her kitchen" {
-    Speaker assessor.
-    Requires able(actor) and company(actor) and at(actor, site) and at(assessor, site) and ctDay(actor) and wears(actor, mask) and ct_assessor_warm(assessor) and not holding(actor, ct_pound_kind) and not ct_pound_true(actor) and (knows(actor, ct_loaf_short) or knows(actor, ct_pound_short)).
+  Action ct_complain_warm(actor: group, mask: face, site: place) "Lodge a Complaint of Short Weight, as one who has sat in her kitchen" with assessor {
+    Requires ctDay(actor) and wears(actor, mask) and ct_assessor_warm(assessor) and not holding(actor, ct_pound_kind) and not ct_pound_true(actor) and (knows(actor, ct_loaf_short) or knows(actor, ct_pound_short)).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert ct_pound_exposed(actor). Assert ct_pound_true(actor). Assert ct_loaf_dear(bread_market). Assert roundDone(actor, r_pound). Increase goodwill(mask) by 1. }
@@ -415,9 +402,8 @@ Module ombra "The Book of Faces" {
   Topic ct_marl_cold with ct_marl "Say something to the Magpie" when ctBare(actor) once {
     Says "He looks, with great politeness, at a place four feet to your left, and eats his cake.".
   }
-  Action ct_squeeze_marl(actor: group, site: place) "Tell Tebbit by name what an ounce a pound comes to in ten years" {
-    Speaker ct_marl.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ct_marl, site) and ctDay(actor) and knows(actor, ct_marl_face) and (knows(actor, ct_pound_short) or knows(actor, ct_brokers_gain)) and not ct_pound_true(actor) and not ct_marl_squeezed(actor).
+  Action ct_squeeze_marl(actor: group, site: place) "Tell Tebbit by name what an ounce a pound comes to in ten years" with ct_marl {
+    Requires ctDay(actor) and knows(actor, ct_marl_face) and (knows(actor, ct_pound_short) or knows(actor, ct_brokers_gain)) and not ct_pound_true(actor) and not ct_marl_squeezed(actor).
     Time 2.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert ct_marl_squeezed(actor). Assert ct_marl_paid(actor). Increase quantity(actor, gold) by 25. Assert ct_pound_true(actor). Assert ct_loaf_dear(bread_market). Assert roundDone(actor, r_pound). }
@@ -425,9 +411,8 @@ Module ombra "The Book of Faces" {
     Result "You say his name, low, under the noise, as you would say a figure; and then the figure. He puts down the cake. The slate slides off his stomach and he does not catch it. 'I should like it very much,' says Ambrose Tebbit, with enormous dignity, 'if you would think of this as a fee.' He counts twenty-five into your hand. 'The hook will be seen to by morning. The brokers are not, whatever you may think, monsters. We are men who were once told by a hook that we were being generous.'".
     Otherwise "'I am sure,' says the stout Magpie, 'that I do not know what you mean.' He picks up the slate. 'But I will mention to the Watch, I think, that there is a Bare at the Tally asking money of the Row.' He is quite gentle about it. His cake remains, uneaten, in the saucer, like a verdict.".
   }
-  Action ct_bluff_marl(actor: group, site: place) "Tell him the Assessor weighs the Drip's bread on Thursdays" {
-    Speaker ct_marl.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ct_marl, site) and ctDay(actor) and knows(actor, ct_brokers_gain) and not ct_pound_true(actor) and not ct_marl_bluffed(actor).
+  Action ct_bluff_marl(actor: group, site: place) "Tell him the Assessor weighs the Drip's bread on Thursdays" with ct_marl {
+    Requires ctDay(actor) and knows(actor, ct_brokers_gain) and not ct_pound_true(actor) and not ct_marl_bluffed(actor).
     Time 2.
     Resolve check(actor, deception, dc_fair).
     On success { Assert ct_marl_bluffed(actor). Assert ct_marl_bluff_won(actor). Assert ct_pound_true(actor). Assert ct_loaf_dear(bread_market). Assert roundDone(actor, r_pound). }
@@ -522,9 +507,8 @@ Module ombra "The Book of Faces" {
     Says "The Heron's cowl moves a quarter of an inch toward you and returns. 'The Office is not open to the unfaced,' she says, to the desk, with something that, in a person less afraid, might be apology.".
   }
   // Insight: watch what she does with her sleeve. A failure spoils the day.
-  Action ct_fenn_watch(actor: group, site: place) "Watch her sleeve while she turns the pages" {
-    Speaker fenn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenn, site) and ctDay(actor) and not at(lacke, site) and not knows(actor, ct_fenn_copies) and not ct_fenn_wary(fenn).
+  Action ct_fenn_watch(actor: group, site: place) "Watch her sleeve while she turns the pages" with fenn {
+    Requires ctDay(actor) and not at(lacke, site) and not knows(actor, ct_fenn_copies) and not ct_fenn_wary(fenn).
     Time 2.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, ct_fenn_copies). }
@@ -541,17 +525,15 @@ Module ombra "The Book of Faces" {
     On discuss { Assert ct_fenn_open(fenn). }
   }
   // 1. An hour waited: the only thing she has been asked for, in eleven years, is nothing.
-  Action ct_fenn_sit(actor: group, site: place) "Sit with her through her evening's copying, and say nothing" {
-    Speaker fenn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenn, site) and ctNight(actor) and not ct_fenn_trust(fenn) and not ct_fenn_yields(fenn).
+  Action ct_fenn_sit(actor: group, site: place) "Sit with her through her evening's copying, and say nothing" with fenn {
+    Requires ctNight(actor) and not ct_fenn_trust(fenn) and not ct_fenn_yields(fenn).
     Time 6.
     On success { Assert ct_fenn_trust(fenn). }
     Result "She does not tell you to sit. You sit. She copies, a column at a time, in a hand like a row of small closed doors, and you do not speak, and the kettle does the speaking. At the end of the hour she lays down the pen. 'My mother kept this book for Feast-day cakes. She could not read a figure. She knew by the weight in her hand when a recipe was off.' She looks at the ledger. 'I think that was the whole of her wisdom, and I think I have been trying to do it with money.' She does not say what she will do. The pen stays where she laid it until you go.".
   }
   // 2. The form of words (insight to choose the moment; the reckoning is in the tally-house, and is shown, not told).
-  Action ct_fenn_reckon(actor: group, site: place) "Offer her the form of a reckoning: the books are in error by so much, and no one is named" {
-    Speaker fenn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenn, site) and ctNight(actor) and ct_fenn_open(fenn) and knows(actor, ct_reckoning) and not ct_fenn_yields(fenn) and not ct_fenn_stiff(fenn).
+  Action ct_fenn_reckon(actor: group, site: place) "Offer her the form of a reckoning: the books are in error by so much, and no one is named" with fenn {
+    Requires ctNight(actor) and ct_fenn_open(fenn) and knows(actor, ct_reckoning) and not ct_fenn_yields(fenn) and not ct_fenn_stiff(fenn).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert ct_fenn_yields(fenn). }
@@ -560,9 +542,8 @@ Module ombra "The Book of Faces" {
     Otherwise "You say it a half-second too soon, with the wrong inflection, so that it sounds like what it is, which is a clever trick; and she hears it as one. 'A sum,' she says, in a small, flat voice, 'is a sum.' She turns the ledger face down. 'You had better go.'".
   }
   // 3. The Warrant held over a frightened woman (intimidation): the book is got, and she is broken in getting it.
-  Action ct_fenn_press(actor: group, site: place) "Tell her the Warrant will have the signing hand, in her own name, if she will not give the other" {
-    Speaker fenn.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenn, site) and ctNight(actor) and warrantHeld(actor) and ct_fenn_open(fenn) and not ct_fenn_yields(fenn).
+  Action ct_fenn_press(actor: group, site: place) "Tell her the Warrant will have the signing hand, in her own name, if she will not give the other" with fenn {
+    Requires ctNight(actor) and warrantHeld(actor) and ct_fenn_open(fenn) and not ct_fenn_yields(fenn).
     Time 3.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert ct_fenn_yields(fenn). Assert ct_fenn_cowed(fenn). }

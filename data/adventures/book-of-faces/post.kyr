@@ -274,9 +274,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, ps_dunnage_asked_known). }
   }
   Discovery ps_dunnage_asked_known "Mistress Dunnage knows that someone in the sorting-hall opens the dead letters and delivers some of them by hand, and says she will have found out who by the seventh day.".
-  Action ps_ask_hold(actor: group, site: place) "Ask the Postmaster to put the Burning off a day, on account of the Drawing" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and masked(actor) and publicHours() and ps_lawful_hour()
+  Action ps_ask_hold(actor: group, site: place) "Ask the Postmaster to put the Burning off a day, on account of the Drawing" with dunnage {
+    Requires masked(actor) and publicHours() and ps_lawful_hour()
       and not ps_held(actor) and ps_tryDay(actor) < day(clock).
     Time 3 minutes.
     Resolve check(actor, persuasion, dc_formidable).
@@ -287,9 +286,8 @@ Module ombra "The Book of Faces" {
   }
   Relation ps_dunnage_yielded(group).
   // Redeeming a piece: the lawful way. The Postmaster does not ask what a piece is; the Rule does not.
-  Action ps_redeem(actor: group, site: place) "Redeem the parcel from the Nobodies: twelve coin by weight, in the name of your face" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and masked(actor) and publicHours() and ps_lawful_hour()
+  Action ps_redeem(actor: group, site: place) "Redeem the parcel from the Nobodies: twelve coin by weight, in the name of your face" with dunnage {
+    Requires masked(actor) and publicHours() and ps_lawful_hour()
       and ps_book_found(actor) and not carries(actor, book_of_faces) and not ps_book_burned(actor) and quantity(actor, gold) >= 12.
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(dunnage, gold) by 12. Give book_of_faces to actor. Assert ps_redeemed(actor). }
@@ -301,17 +299,15 @@ Module ombra "The Book of Faces" {
   Topic ps_corbin_cold with ps_corbin "Speak to the boy" when ps_cold_day(actor) {
     Says "The boy looks at your belt, at your boots, at anything but the place where a mask would be. 'I'm not allowed,' he says, in a whisper, and goes red under the Crow. 'Sorry. It's only that I'm not.'".
   }
-  Action ps_pay_boy(actor: group, site: place) "Give the boy two coin to look the other way when you go through to the sorting-hall" {
-    Speaker ps_corbin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_corbin, site) and masked(actor) and publicHours() and not ps_boy_paid(actor) and not wears(actor, face_crow)
+  Action ps_pay_boy(actor: group, site: place) "Give the boy two coin to look the other way when you go through to the sorting-hall" with ps_corbin {
+    Requires masked(actor) and publicHours() and not ps_boy_paid(actor) and not wears(actor, face_crow)
       and quantity(actor, gold) >= 2 and not ps_sacksMoved().
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by 2. Increase quantity(ps_corbin, gold) by 2. Assert ps_boy_paid(actor). }
     Result "The boy takes the coin as a thing he has been told about and never seen. 'I never saw you,' he says, with a conscience. 'I'm not sure what I'm not seeing. But I'm not.'".
   }
-  Action ps_corbin_ask(actor: group, site: place) "Ask Dickon, as if his opinion mattered, what came in by the night-box on the first night" {
-    Speaker ps_corbin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_corbin, site) and ps_speaks(actor) and not ps_rack_known(actor) and ps_corbinDay(actor) < day(clock).
+  Action ps_corbin_ask(actor: group, site: place) "Ask Dickon, as if his opinion mattered, what came in by the night-box on the first night" with ps_corbin {
+    Requires ps_speaks(actor) and not ps_rack_known(actor) and ps_corbinDay(actor) < day(clock).
     Time 5 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert knows(actor, ps_rack_told). Assert ps_rack_known(actor). Assert knows(actor, ps_pell_suspect). }
@@ -319,9 +315,8 @@ Module ombra "The Book of Faces" {
     Result "He thinks very hard, being asked. 'A big grey one,' he says. 'Heavy as a baby. Directed in a clerk's hand, To Nobody, Nowhere. It had a seal on it like a bare oval.' He draws one in the air. 'Nobody is not a name, Mistress Dunnage says, it is a lack of one, and Nowhere is not a door. So that is Wanting, the seventh line. Parcels are the third sack.' He is proud of it. 'Mr. Dacre came in the same morning for the lowest post in the Office, and he sits by that line all night. I think he likes the rhyme.'".
     Otherwise "The boy goes red under the Crow. 'It is not my place,' he says, which is what he has been told, and he goes back to the shelf and straightens a parcel that does not need it. Nobody, you gather, has ever asked him anything he was not told to know.".
   }
-  Action ps_corbin_pay(actor: group, site: place) "Give Dickon five coin and ask what came in by the night-box on the first night" {
-    Speaker ps_corbin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_corbin, site) and ps_speaks(actor) and not ps_rack_known(actor) and quantity(actor, gold) >= 5.
+  Action ps_corbin_pay(actor: group, site: place) "Give Dickon five coin and ask what came in by the night-box on the first night" with ps_corbin {
+    Requires ps_speaks(actor) and not ps_rack_known(actor) and quantity(actor, gold) >= 5.
     Time 3 minutes.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(ps_corbin, gold) by 5. Assert knows(actor, ps_rack_told). Assert ps_rack_known(actor). Assert knows(actor, ps_pell_suspect). }
     Result "The boy looks at five coin as at a sum he has been waiting years to be asked to carry. 'A big grey one,' he says, very fast. 'To Nobody, Nowhere, with a seal like a bare oval. Nobody is not a name and Nowhere is not a door, so that is Wanting, the seventh line, and a parcel is the third sack.' He pockets the coin. 'Mr. Dacre came the same morning and sits by that line all night,' he adds, because he is honest, 'and I do not know why, and I did not tell you.'".
@@ -347,9 +342,8 @@ Module ombra "The Book of Faces" {
     On success { Increase ps_dug(rack) by 1. }
     Result "You take a sack down off its hook, or stand it up off the iron floor, tip it on a table and go through it a piece at a time, as the Office does, reading directions and not letters. It takes an hour. The paper is damp, and gives off the smell of every house it ever went to.".
   }
-  Action ps_dig_with(actor: group, rack: ps_rack, site: place) "Go through the next sack of {rack} with Mabel's quick hands" {
-    Speaker strake.
-    Requires able(actor) and company(actor) and at(actor, site) and at(strake, site) and ps_mabel_trusts(actor) and ps_sacks_at(site) and ps_may_search(actor)
+  Action ps_dig_with(actor: group, rack: ps_rack, site: place) "Go through the next sack of {rack} with Mabel's quick hands" with strake {
+    Requires ps_mabel_trusts(actor) and ps_sacks_at(site) and ps_may_search(actor)
       and ps_dug(rack) < 5 and not ps_book_found(actor).
     Time 3.
     On success { Increase ps_dug(rack) by 1. }
@@ -453,9 +447,8 @@ Module ombra "The Book of Faces" {
   }
   Rule ps_corbin_blamed at dlo_furnace when ps_flue_choked(party) and not ps_boy_dismissed(ps_corbin) and not ps_own_up(party) and watch(clock) >= ps_chokeAt(party) + 6
     says "Mistress Dunnage says nothing to the furnace. She says nothing to the line. She turns to the boy, who had the key to the roof and the poker, and says, in a voice with no edge in it at all, 'The Office has no use for a hand that cannot answer for a wet flue.' The boy takes off his Crow, which is too big, and puts it on the nearest sack, and goes out, and nobody stops him." { Assert ps_boy_dismissed(ps_corbin). Assert at(ps_corbin, offstage). }
-  Action ps_own_up_act(actor: group, site: place) "Tell the Postmaster the flue was no work of the boy's" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and ps_flue_choked(actor) and not ps_boy_dismissed(ps_corbin) and not ps_own_up(actor).
+  Action ps_own_up_act(actor: group, site: place) "Tell the Postmaster the flue was no work of the boy's" with dunnage {
+    Requires ps_flue_choked(actor) and not ps_boy_dismissed(ps_corbin) and not ps_own_up(actor).
     Time 2 minutes.
     On success { Assert ps_own_up(actor). Increase heat(actor) by 1. }
     Result "Mistress Dunnage squares a stack of forms that is already square. 'The Rule,' she says at last, 'does not say who may be wrong.' She does not tell you to leave; she does not need to. 'The boy keeps his place,' she says. 'You will not come into this Office again with that face.' It is, you gather, as near to a courtesy as the Postmaster has.".
@@ -534,9 +527,8 @@ Module ombra "The Book of Faces" {
     On discuss { Give ps_parcel to actor. Assert ps_parcel_given(actor). }
   }
   // Seeing who he is. The Clerk of the Book has ink on the wrong finger and a Chapel knot in his mask-string.
-  Action ps_pell_watch(actor: group, site: place) "Watch the clerk's hands while you ask him about the Registrar" {
-    Speaker pell.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pell, site) and ps_speaks(actor) and not knows(actor, ps_pell_is_pell) and ps_pellDay(actor) < day(clock).
+  Action ps_pell_watch(actor: group, site: place) "Watch the clerk's hands while you ask him about the Registrar" with pell {
+    Requires ps_speaks(actor) and not knows(actor, ps_pell_is_pell) and ps_pellDay(actor) < day(clock).
     Time 4 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, ps_pell_is_pell). }
@@ -544,9 +536,8 @@ Module ombra "The Book of Faces" {
     Result "'The Registrar,' you say, as if idly. The hands go on squaring the forms; it is the little finger that gives him away, the one that stops, in the middle of a stroke, and stays stopped. It is the ink-callus of a man who has written one hand for thirty years, and the knot in the string of his domino is no post-clerk's knot: it is the one they tie on a lectern's ribbon. You know who he is before he has finished not looking at you.".
     Otherwise "'The Registrar,' you say. The clerk squares a form. 'Is dead,' he says. 'It was in the Sleeves.' He goes on squaring, and you have nothing to show for it but a clerk who has noticed that you were looking.".
   }
-  Action ps_pell_press(actor: group, site: place) "Tell him you know whose clerk he was, and ask what he did with the Book" {
-    Speaker pell.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pell, site) and ps_speaks(actor) and knows(actor, ps_pell_is_pell) and not ps_pell_admits(actor) and ps_pellDay(actor) < day(clock).
+  Action ps_pell_press(actor: group, site: place) "Tell him you know whose clerk he was, and ask what he did with the Book" with pell {
+    Requires ps_speaks(actor) and knows(actor, ps_pell_is_pell) and not ps_pell_admits(actor) and ps_pellDay(actor) < day(clock).
     Time 6 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert ps_pell_admits(actor). Assert knows(actor, pell_hid_book). Assert knows(actor, ps_rack_told). Assert ps_rack_known(actor). }
@@ -554,9 +545,8 @@ Module ombra "The Book of Faces" {
     Result "You say it quietly, as one would to someone on a ledge. The clerk's hands stop. He does not deny it; he looks at them, at the ink on the wrong finger, as at something that has been betraying him for a week. 'It is in the Wanting,' he says. 'The third sack of the seventh line. I did not put it in Nobody's own, because that would have been a joke, and she would not have had it joked about.' He takes a breath that seems to go a long way down. 'I will not take it out. I have told you where it is. I would be glad,' he says, 'if you would not ask me to do more.'".
     Otherwise "'There is no Pell in the Office,' says the clerk, and for a moment he looks at you with his whole face, and you see that it is the face of a man who would very much like to be believed. 'There is a Dacre. He is at the counter. If you would like to post something, Dacre will see it posted.' He has said it very steadily, and you have not moved him an inch.".
   }
-  Action ps_pell_lie(actor: group, site: place) "Tell him the Chaplain has sent you for the Book, as the Registrar's executor" {
-    Speaker pell.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pell, site) and ps_speaks(actor) and knows(actor, ps_pell_is_pell) and not ps_pell_admits(actor) and ps_pellDay(actor) < day(clock).
+  Action ps_pell_lie(actor: group, site: place) "Tell him the Chaplain has sent you for the Book, as the Registrar's executor" with pell {
+    Requires ps_speaks(actor) and knows(actor, ps_pell_is_pell) and not ps_pell_admits(actor) and ps_pellDay(actor) < day(clock).
     Time 4 minutes.
     Resolve check(actor, deception, dc_hard).
     On success { Assert ps_pell_admits(actor). Assert knows(actor, pell_hid_book). Assert knows(actor, ps_rack_told). Assert ps_rack_known(actor). Assert ps_pell_lied_to(actor). }
@@ -564,9 +554,8 @@ Module ombra "The Book of Faces" {
     Result "The clerk reads your face as he would a bill of lading, and you watch him decide to believe it, which is a different thing from believing it. 'Father Ansel would have written,' he says. 'He writes to everyone.' But he has put the forms down. 'The third sack of the seventh line. If the Chaplain wants it, the Chaplain may come and take it out of the sack himself, and I will stand beside him.' It is a sentence he has been waiting a week to be asked to say, and you have taken it with a lie.".
     Otherwise "'The Chaplain,' says the clerk, 'does not send people to a counter.' He says it with real regret, as a man tells a boy that the trick is not going to work. 'Good day.'".
   }
-  Action ps_pell_threaten(actor: group, site: place) "Tell him you will say his name aloud in the Wet Post, at noon, from the bridge" {
-    Speaker pell.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pell, site) and ps_speaks(actor) and knows(actor, ps_pell_is_pell) and not ps_pell_admits(actor) and not ps_pell_threatened(actor).
+  Action ps_pell_threaten(actor: group, site: place) "Tell him you will say his name aloud in the Wet Post, at noon, from the bridge" with pell {
+    Requires ps_speaks(actor) and knows(actor, ps_pell_is_pell) and not ps_pell_admits(actor) and not ps_pell_threatened(actor).
     Time 3 minutes.
     Resolve check(actor, intimidation, dc_hard).
     On success { Assert ps_pell_admits(actor). Assert knows(actor, pell_hid_book). Assert knows(actor, ps_rack_told). Assert ps_rack_known(actor). Assert ps_pell_threatened(actor). Assert ps_pell_fled(pell). }
@@ -610,9 +599,8 @@ Module ombra "The Book of Faces" {
   }
   // Sitting up with him: the one thing that needs nothing but an unmasked face and two hours. At two he walks to the Chapel
   // and stands on its steps, and the stranger who sits down on the step beside him is the first person to have done it.
-  Action ps_sit_vigil(actor: group, site: place) "Sit down on the step beside him, and say nothing" {
-    Speaker pell.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pell, site) and at(actor, chapel_steps) and not masked(actor) and privateHours() and not ps_vigil_kept(actor) and ps_pell_home().
+  Action ps_sit_vigil(actor: group, site: place) "Sit down on the step beside him, and say nothing" with pell {
+    Requires at(actor, chapel_steps) and not masked(actor) and privateHours() and not ps_vigil_kept(actor) and ps_pell_home().
     Time 12.
     On success { Assert ps_vigil_kept(actor). Assert ps_pell_admits(actor). Assert knows(actor, pell_hid_book). Assert knows(actor, ps_pell_is_pell). }
     Result "You sit. The step is wet, and the Chapel is a black shape above you with one lamp in the lamp-room window, the Registrar's, which the Chaplain keeps. He does not look at you. After a long time, long enough for the lamp to want trimming, he says, 'I put her mask straight.' And after another long time he tells you the rest: the lamp-room, the Book in his lap, the Office, the night-box. He does not ask you what to do. He tells it as a man tells it who has been saying it to the wall of the sorting-hall for a week, and when he has finished he gets up, and bows to you, quite formally, and goes back across the Candle bridge to the counter and the lamp.".
@@ -650,9 +638,8 @@ Module ombra "The Book of Faces" {
   Topic ps_mabel_work with strake "Ask the young Crow what she does here" when ps_speaks(actor) and publicHours() {
     Says "'Sorting,' says the young Crow, with a smile that shows how often she has said it. 'The rhyme, the sacks, the stamp. If a thing cannot be delivered it comes to us, and we see that it is not delivered correctly.' She reaches for a letter and, without looking, turns it to the table. 'Is there something you would like to post?'".
   }
-  Action ps_mabel_notice(actor: group, site: place) "Watch which letters she turns face down when you come near" {
-    Speaker strake.
-    Requires able(actor) and company(actor) and at(actor, site) and at(strake, site) and ps_speaks(actor) and not knows(actor, ps_mabel_reads) and ps_noticeDay(actor) < day(clock).
+  Action ps_mabel_notice(actor: group, site: place) "Watch which letters she turns face down when you come near" with strake {
+    Requires ps_speaks(actor) and not knows(actor, ps_mabel_reads) and ps_noticeDay(actor) < day(clock).
     Time 6 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, ps_mabel_reads). }
@@ -673,9 +660,8 @@ Module ombra "The Book of Faces" {
     Says "'You are bare,' says Mabel, slowly, as if it had just occurred to her to be glad of it. 'Nobody in the Office can ask a Bare what he was doing on a stair. Nobody can dismiss you.' She takes up the three, and then, after a long pause, gives you all three, the third last, with her fingers on it a moment longer than on the others. 'You are to read them first. I mean that. I was never able to carry a thing I had not read. And tell me,' she says, 'what you do with the third.'".
     On discuss { Give ps_letter_roke to actor. Give ps_letter_wick to actor. Give ps_letter_brandt to actor. Assert ps_mabel_trusts(actor). Assert ps_mabel_leave(actor). }
   }
-  Action ps_mabel_stop(actor: group, site: place) "Ask her to stop, for her own sake, and give you the satchel" {
-    Speaker strake.
-    Requires able(actor) and company(actor) and at(actor, site) and at(strake, site) and ps_mabel_confided(actor) and not masked(actor) and privateHours() and not ps_mabel_dismissed(strake) and not ps_mabel_stopped(actor)
+  Action ps_mabel_stop(actor: group, site: place) "Ask her to stop, for her own sake, and give you the satchel" with strake {
+    Requires ps_mabel_confided(actor) and not masked(actor) and privateHours() and not ps_mabel_dismissed(strake) and not ps_mabel_stopped(actor)
       and not ps_mabel_trusts(actor) and ps_pleadDay(actor) < day(clock).
     Time 12 minutes.
     Resolve check(actor, persuasion, dc_hard).
@@ -685,17 +671,15 @@ Module ombra "The Book of Faces" {
     Otherwise "'No,' says Mabel, and there is nothing unkind in it at all. 'If I stopped, who would? The Rule? I have read what the Rule does with them.' She shuts the satchel. 'Ask me another night. I will not have changed, but you may have.'".
   }
   // The Postmaster: told, argued with, covered for.
-  Action ps_tell_dunnage(actor: group, site: place) "Tell the Postmaster who is opening the dead letters" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and ps_speaks(actor) and knows(actor, ps_mabel_reads) and not ps_told_dunnage(actor)
+  Action ps_tell_dunnage(actor: group, site: place) "Tell the Postmaster who is opening the dead letters" with dunnage {
+    Requires ps_speaks(actor) and knows(actor, ps_mabel_reads) and not ps_told_dunnage(actor)
       and not ps_mabel_kept(actor) and not ps_mabel_dismissed(strake).
     Time 3 minutes.
     On success { Assert ps_told_dunnage(actor). Assert ps_mabel_dismissed(strake). Assert ps_dunnage_favour(actor). Assert knows(actor, ps_filing). Assert knows(actor, ps_drawer_known). }
     Result "Mistress Dunnage hears it without a movement. 'Vickery,' she says; 'Mabel Vickery. She sorts a hundred and ten pieces an hour.' She writes the name on a slip. 'The Rule is a thing a person does not choose, Madam, nor, I find, Sir; I have found it has been choosing me for twenty-six years.' She has the girl sent for. You do not stay for it. When you are at the door she says, without turning, 'The Office does not forget a service. Whatever you wish to see in the hall, you may see. The Filing is in this drawer; I give it to you to read.' She opens it. It is the worst kind of gift: one you have paid for with somebody else's place.".
   }
-  Action ps_plead_clause(actor: group, site: place) "Show the Postmaster that the Rule's own clause lets a clerk redeem a letter for its addressee, for a penny" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and wears(actor, face_crow) and publicHours() and knows(actor, ps_redeem_clause) and knows(actor, ps_mabel_reads)
+  Action ps_plead_clause(actor: group, site: place) "Show the Postmaster that the Rule's own clause lets a clerk redeem a letter for its addressee, for a penny" with dunnage {
+    Requires wears(actor, face_crow) and publicHours() and knows(actor, ps_redeem_clause) and knows(actor, ps_mabel_reads)
       and not ps_mabel_kept(actor) and not ps_mabel_dismissed(strake) and ps_pleadDay(actor) < day(clock).
     Time 10 minutes.
     Resolve check(actor, lore, dc_fair).
@@ -704,9 +688,8 @@ Module ombra "The Book of Faces" {
     Result "You do it as a colleague, in the Office's own words. No piece shall be kept back, you say, save such as be redeemed before the stroke by any person that will pay its carriage and put a name to it; the Rule does not say what the person redeems it for; it says only that she pays. 'A clerk who pays a penny and puts the name of the addressee to a letter is redeeming it,' you say, 'and the Rule says no piece shall be kept back from her.' Mistress Dunnage's face does something that is very rare for it. 'Twenty-six years,' she says, 'I have read that clause for the money in it.' She takes the taper from its stand and puts it in again. 'Vickery will pay a penny a piece, and sign the Redemptions. In the day. In the Office. As an agent.' It is, you see, the first time in forty-one Postmasters that the Rule has been used to deliver anything.".
     Otherwise "You say it, and mean it, and the Postmaster hears it out, and says, 'That is not what the clause is for.' She does not say what it is for. 'I should be glad to be shown,' she says, which is, from her, an invitation to a better argument than yours.".
   }
-  Action ps_plead_proof(actor: group, site: place) "Tell the Postmaster that people have been thanked for being found, and ask her what the Rule is for" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and wears(actor, face_crow) and publicHours() and knows(actor, ps_mabel_reads) and (ps_roke_delivered(actor) or ps_wick_delivered(actor))
+  Action ps_plead_proof(actor: group, site: place) "Tell the Postmaster that people have been thanked for being found, and ask her what the Rule is for" with dunnage {
+    Requires wears(actor, face_crow) and publicHours() and knows(actor, ps_mabel_reads) and (ps_roke_delivered(actor) or ps_wick_delivered(actor))
       and not ps_mabel_kept(actor) and not ps_mabel_dismissed(strake) and ps_pleadDay(actor) < day(clock).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
@@ -715,9 +698,8 @@ Module ombra "The Book of Faces" {
     Result "You put on the counter between you the two cards that came back through the slot in the night, with no stamp: Thank you, whoever you are. She reads them as she reads everything, in full. 'I have been very angry,' says Mistress Dunnage, 'for a long time, at somebody who had found a use for the Office.' She sets the cards in the Redemptions, between the pages, as one files an exhibit. 'The Rule burns what is not claimed. It says nothing against a claim made by the wrong person for the right one. Vickery will stay. She will stop doing it in the dark.'".
     Otherwise "'Cards,' says the Postmaster, looking at them, and then at you. 'Anyone can write a card.' She does not push them back across the counter; she leaves them where they are, as if she might want them later.".
   }
-  Action ps_plead_plain(actor: group, site: place) "Ask the Postmaster, as one of the Office, to let a clerk's kindness stand" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and wears(actor, face_crow) and publicHours() and knows(actor, ps_mabel_reads)
+  Action ps_plead_plain(actor: group, site: place) "Ask the Postmaster, as one of the Office, to let a clerk's kindness stand" with dunnage {
+    Requires wears(actor, face_crow) and publicHours() and knows(actor, ps_mabel_reads)
       and not ps_mabel_kept(actor) and not ps_mabel_dismissed(strake) and ps_pleadDay(actor) < day(clock).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_hard).
@@ -726,9 +708,8 @@ Module ombra "The Book of Faces" {
     Result "You ask it as one Crow of another. She hears you through, in the end, as a person listens who has lost an argument with the thing the argument was about. 'I do not like the Rule when it does this,' she says. 'But I have never found the place where it gives.' She is silent. 'She may stay till the Burning. After the Burning,' she says, 'we shall see what the Office is for.'".
     Otherwise "'A kindness,' says Mistress Dunnage, 'is a Nobody. Nobody asked for it, and nobody can be found to have been given it.' She is not unkind. 'Ask me a better thing.'".
   }
-  Action ps_cover_warrant(actor: group, site: place) "Tell the Postmaster the Stranger's Warrant has asked the clerk to read what the Office burns" {
-    Speaker dunnage.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnage, site) and masked(actor) and publicHours() and warrantLive() and knows(actor, ps_mabel_reads)
+  Action ps_cover_warrant(actor: group, site: place) "Tell the Postmaster the Stranger's Warrant has asked the clerk to read what the Office burns" with dunnage {
+    Requires masked(actor) and publicHours() and warrantLive() and knows(actor, ps_mabel_reads)
       and not ps_mabel_kept(actor) and not ps_mabel_dismissed(strake).
     Time 5 minutes.
     On success { Assert ps_mabel_kept(actor). Assert ps_mabel_warranted(actor). Assert ps_mabel_trusts(actor). Assert ps_mabel_leave(actor). Increase heat(actor) by 1. }
@@ -741,9 +722,8 @@ Module ombra "The Book of Faces" {
     On success { Spend ps_letter_roke from actor. Assert ps_roke_delivered(actor). }
     Result "You knock three times on the third door, as a person knocks who has a thing to put in a hand. A woman of fifty opens it in a nightgown and a shawl with a kettle in her other hand, bare-faced, not at all surprised, because at night a knock is only a knock. You give her the letter. She reads it on her threshold in the lamp from the stair, and you watch her do the sum of nine years: the funeral, the boat, the quarrel about the oars. She does not cry. She says, to the letter, 'He kept the boat.' Then she says, to you, 'Whoever you are, come in and have the tea. I shall not be able to sit still.' You do not stay. When you go down she is reading it again.".
   }
-  Action ps_deliver_wick(actor: group, site: place) "Take the letter to the second door, where the baker lodges" {
-    Speaker ps_wick.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_wick, site) and at(actor, ps_stair) and carries(actor, ps_letter_wick) and not masked(actor) and privateHours().
+  Action ps_deliver_wick(actor: group, site: place) "Take the letter to the second door, where the baker lodges" with ps_wick {
+    Requires at(actor, ps_stair) and carries(actor, ps_letter_wick) and not masked(actor) and privateHours().
     Time 6 minutes.
     On success { Spend ps_letter_wick from actor. Assert ps_wick_delivered(actor). }
     Result "Wick opens the second door in his shirt, with a candle, bare-faced and larger than he looks by day, and sees nothing he knows. You tell him the letter is for him, from the late Master Corley, and he takes it as a man takes a summons. He reads it with his lips moving. There is a long silence on the stair. 'Written off,' he says. 'He said at the christening that it was forgotten. He said it in front of everybody, and I took it for a thing to be remembered. I have gone round the Wet Post by the canal for three years to keep out of sight of his shop.' He turns the page. 'Boots,' he says, in a different voice. 'He remembered the boy.' You leave him sitting on his own threshold with the candle burning down.".
@@ -844,39 +824,34 @@ Module ombra "The Book of Faces" {
   Observe ps_odile_nail near ps_odile when privateHours() "On a nail beside the garret door hangs a Cockle, undyed linen gone soft with wear, and the string of it, where it passes behind the ear, has been mended with a single neat stitch of blue thread. It is hung where she will see it first thing in the morning.".
   Observe ps_odile_flinch near ps_odile when ps_wrong_handed(party) and not ps_parcel_delivered(party) "While the others look at the parcel in your hands, one of them does not. The woman at the dough has stopped, her left hand flat on the board, and then the hand goes up and touches the mask-string behind her ear, where a thread has been mended in blue. She has not looked at the parcel. She has looked at the floor in front of it." teaches ps_odile_is_she.
   // The wrong ones: each declines in his own way, and the declining is a clue of its own.
-  Action ps_give_wick(actor: group, site: place) "Hand the parcel to the tall Cockle with the black string" {
-    Speaker ps_wick.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_wick, site) and carries(actor, ps_parcel) and ps_speaks(actor) and not ps_parcel_delivered(actor).
+  Action ps_give_wick(actor: group, site: place) "Hand the parcel to the tall Cockle with the black string" with ps_wick {
+    Requires carries(actor, ps_parcel) and ps_speaks(actor) and not ps_parcel_delivered(actor).
     Time 2 minutes.
     On success { Assert ps_wrong_handed(actor). }
     Result "Wick reads the direction with his lips, and shakes his head and gives it back, with the peel over his shoulder. 'Not me,' he says. 'I am the one who owes. It is the other, the right one, the wrong way round.' He looks at the parcel a little longer than he need. 'Somebody is going to be glad of it,' he says, and slides the next tray.".
   }
-  Action ps_give_wynne(actor: group, site: place) "Hand the parcel to the apprentice in the large mask" {
-    Speaker ps_wynne.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_wynne, site) and carries(actor, ps_parcel) and ps_speaks(actor) and not ps_parcel_delivered(actor).
+  Action ps_give_wynne(actor: group, site: place) "Hand the parcel to the apprentice in the large mask" with ps_wynne {
+    Requires carries(actor, ps_parcel) and ps_speaks(actor) and not ps_parcel_delivered(actor).
     Time 2 minutes.
     On success { Assert ps_wrong_handed(actor). }
     Result "The girl takes it in both hands, quite carefully, and reads it, and her mask turns up toward you, and she says, gravely, 'It is not me. I was fourteen at Michaelmas, and the Cockle at the counter was never me, I was only allowed to sweep.' She gives it back like something that might spill. 'I would have liked it to be me,' she says.".
   }
-  Action ps_give_bram(actor: group, site: place) "Hand the parcel to the young journeyman with the blue wool" {
-    Speaker ps_bram.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_bram, site) and carries(actor, ps_parcel) and ps_speaks(actor) and not ps_parcel_delivered(actor).
+  Action ps_give_bram(actor: group, site: place) "Hand the parcel to the young journeyman with the blue wool" with ps_bram {
+    Requires carries(actor, ps_parcel) and ps_speaks(actor) and not ps_parcel_delivered(actor).
     Time 2 minutes.
     On success { Assert ps_wrong_handed(actor). }
     Result "'Me,' says Bram Cutter, 'in a wedding-dress.' He laughs, which is a surprise. 'I wear the blue because I cannot knot a string. It is not a clue; it is a failure of the fingers.' He pushes the parcel back across the table with a floury hand. 'Try Odile,' he says, and then, quickly: 'I did not say it. I was talking about the buns.'".
   }
   // The right one, by day in the open bakehouse: taken as the Cockle's, said nothing about, and opened somewhere else.
-  Action ps_give_odile_day(actor: group, site: place) "Hand the parcel to the Cockle with the blue thread, across the table" {
-    Speaker ps_odile.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_odile, site) and carries(actor, ps_parcel) and masked(actor) and publicHours() and not ps_parcel_delivered(actor).
+  Action ps_give_odile_day(actor: group, site: place) "Hand the parcel to the Cockle with the blue thread, across the table" with ps_odile {
+    Requires carries(actor, ps_parcel) and masked(actor) and publicHours() and not ps_parcel_delivered(actor).
     Time 2 minutes.
     On success { Spend ps_parcel from actor. Assert ps_parcel_delivered(actor). }
     Result "She wipes her hands on her apron one at a time, left and then right, and takes it the way she would take a bill she had been expecting. She does not read the direction. She holds it flat against her apron and looks at the oven. 'It is for the Cockle,' she says, in a voice that has no weather in it. 'That is not a person. Nobody will say who it was for, and nobody is going to ask.' She puts it under the table with the flour. At the Ninth Bell it will go home under her coat. You are, for the first time since you came to the bakehouse, quite sure that you have done a thing right and have not been thanked for it, and that she will think of you, if at all, as a Crow.".
   }
   // By night, on her own stair, with a bare face, it is a different delivery.
-  Action ps_give_odile_night(actor: group, site: place) "Knock at the garret, bare-faced, and give her the parcel" {
-    Speaker ps_odile.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ps_odile, site) and at(actor, ps_stair) and carries(actor, ps_parcel) and not masked(actor) and privateHours() and not ps_parcel_delivered(actor)
+  Action ps_give_odile_night(actor: group, site: place) "Knock at the garret, bare-faced, and give her the parcel" with ps_odile {
+    Requires at(actor, ps_stair) and carries(actor, ps_parcel) and not masked(actor) and privateHours() and not ps_parcel_delivered(actor)
       and (knows(actor, ps_odile_is_she) or ps_parcel_read(actor)).
     Time 15 minutes.
     On success { Spend ps_parcel from actor. Assert ps_parcel_delivered(actor). Assert ps_odile_night(actor). }

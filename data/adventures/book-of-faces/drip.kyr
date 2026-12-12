@@ -148,9 +148,8 @@ Module ombra "The Book of Faces" {
   Topic dr_rill_night with rill "Say you are bare, and ask if you may sit in the Patience" when privateHours() and not masked(actor) once {
     Says "'Bare,' says {rill}. It is not an accusation. It is an entry in a book. 'Then sit, and mind the bilge. It is nine inches deep and the one honest thing aboard.' The lantern is trimmed so that her face is a shape and not a person. 'I do not talk about my boat to anyone who has not bailed her. That is not pride. It is only the rule, and the rule is a hundred years old, and so is the cup.' She holds it out, handle first.".
   }
-  Action dr_bail_with_rill(actor: group, site: place) "Take the cup, and bail the Patience with {rill} through the night" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and privateHours() and not masked(actor) and not dr_rill_open(party)
+  Action dr_bail_with_rill(actor: group, site: place) "Take the cup, and bail the Patience with {rill} through the night" with rill {
+    Requires privateHours() and not masked(actor) and not dr_rill_open(party)
       and not dr_rill_insulted(party).
     Resolve check(actor, brawn, dc_fair).
     Time 18.
@@ -162,9 +161,8 @@ Module ombra "The Book of Faces" {
     Says "'The Guild,' says {rill}. 'My mother went in the year of the Sluice, and my brother, and I was seven, on a roof, and the Guild came for the roof. Nine years they fed me. A bowl in the morning, a bowl at night. I was never once hungry and I was never once not owing.' She turns the cup in her hands. 'I paid the Guild back to the last candle at sixteen, and they put a plate on my first boat. P-A-I-D. It's the only word I have ever wanted to read on anything.'".
     On discuss { Assert knows(actor, dr_rill_orphan). }
   }
-  Action dr_rill_read(actor: group, site: place) "Watch how {rill} bails, and the tin on the thwart, and say what you see" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and privateHours() and not masked(actor) and dr_rill_open(party)
+  Action dr_rill_read(actor: group, site: place) "Watch how {rill} bails, and the tin on the thwart, and say what you see" with rill {
+    Requires privateHours() and not masked(actor) and dr_rill_open(party)
       and not knows(actor, dr_gulls_penny) and not dr_rill_cool(party).
     Resolve check(actor, insight, dc_fair).
     Time 3.
@@ -174,9 +172,8 @@ Module ombra "The Book of Faces" {
     On failure { Assert dr_rill_cool(party). }
   }
   Rule dr_rill_warm when hour(clock) == 6 and dr_rill_cool(party) { Retract dr_rill_cool(party). }
-  Action dr_rill_persuade(actor: group, site: place) "Ask {rill} to let the Guild's steward look at the boat" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and dr_rill_open(party) and not dr_rill_guild_ok(party) and not dr_boat_sound(party)
+  Action dr_rill_persuade(actor: group, site: place) "Ask {rill} to let the Guild's steward look at the boat" with rill {
+    Requires dr_rill_open(party) and not dr_rill_guild_ok(party) and not dr_boat_sound(party)
       and not dr_rill_cool(party) and not dr_rill_insulted(party).
     Resolve check(actor, persuasion, dc_hard).
     Time 3.
@@ -220,9 +217,8 @@ Module ombra "The Book of Faces" {
     Says "'On a master's mark, against the berth, out of the fares, at a farthing in the penny.' She says it as a litany. 'A master signs. I cannot sign for her. I have seen the Patience: I have a ledger and eyes. If Ketch will come to my table and put her mark to it I will lend her the planking tomorrow. She will not. She has not signed for anything since she was sixteen.'".
     On discuss { Assert knows(actor, dr_loans). Assert knows(actor, dr_brine_name). }
   }
-  Action dr_ask_loan(actor: group, site: place) "Put Rill's mark to the steward's table, and ask for the planking on the Guild's loan" {
-    Speaker dr_brine.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_brine, site) and wears(actor, face_gull) and dr_rill_guild_ok(party) and knows(actor, dr_loans)
+  Action dr_ask_loan(actor: group, site: place) "Put Rill's mark to the steward's table, and ask for the planking on the Guild's loan" with dr_brine {
+    Requires wears(actor, face_gull) and dr_rill_guild_ok(party) and knows(actor, dr_loans)
       and not dr_boat_sound(party) and not dr_berth_sold(party) and publicHours().
     Resolve check(actor, persuasion, dc_fair).
     Time 6.
@@ -239,9 +235,8 @@ Module ombra "The Book of Faces" {
     Result "Forty clauses of guild law in the old river-tongue, nailed up under the rain-shelf where nobody can stand to read them. The twenty-third says what a surveyor may not do, and the twenty-ninth says who pays. It is the Guild's own law, and the Guild has forgotten it, as a city forgets the oldest thing it ever agreed.".
     Otherwise "Forty clauses in the old river-tongue, each longer than the one before and each beginning *Whereas*. You lose the thread at the twelfth, and the rain finds the back of your neck.".
   }
-  Action dr_lay_case(actor: group, site: place) "Lay the green strakes and the twenty-third Article before the steward" {
-    Speaker dr_brine.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_brine, site) and wears(actor, face_gull) and knows(actor, dr_green_planks) and knows(actor, dr_articles)
+  Action dr_lay_case(actor: group, site: place) "Lay the green strakes and the twenty-third Article before the steward" with dr_brine {
+    Requires wears(actor, face_gull) and knows(actor, dr_green_planks) and knows(actor, dr_articles)
       and not dr_boat_sound(party) and publicHours().
     Time 6.
     On success { Assert dr_ley_struck(party). Assert dr_boat_sound(party). Assert dr_boat_how_right(party). Increase goodwill(face_gull) by 1. }
@@ -250,9 +245,8 @@ Module ombra "The Book of Faces" {
   Rule dr_ley_named_falls when named(dr_ley) and not dr_ley_struck(party) says "The surveyor's name goes out across the landing. By evening it is in the Guild's ledger against every timber he ever sold, and the steward is on her knees in the Patience's bilge with sap on her fingers. The Guild strikes him from its roll, and re-planks the Patience at his forfeit; it is, the steward says, the Articles. It is also a man ruined in a square." {
     Assert dr_ley_struck(party). Assert dr_boat_sound(party). Assert dr_boat_how_right(party). }
   // Mending: the Gull by day (custom), by night asked (a job), by night unasked (charity), and the buying.
-  Action dr_mend_gull(actor: group, site: place) "Mend the Patience as a Gull mends a Gull's boat, in the open, by day" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and wears(actor, face_gull) and publicHours() and holding(actor, dr_oak_kind)
+  Action dr_mend_gull(actor: group, site: place) "Mend the Patience as a Gull mends a Gull's boat, in the open, by day" with rill {
+    Requires wears(actor, face_gull) and publicHours() and holding(actor, dr_oak_kind)
       and knows(actor, dr_green_planks) and not dr_boat_sound(party) and not dr_berth_sold(party).
     Resolve check(actor, mending, dc_fair).
     Time 24.
@@ -261,9 +255,8 @@ Module ombra "The Book of Faces" {
     On failure { Spend dr_oak_kind from actor. }
     Result "You mend her where everybody can see, in a Gull's domino, with {rill} on the thwart handing you nails. Nobody has to be told it is custom, because it is being done in the Gull's colours by one Gull to another's boat, and a Gull may do that for a Gull as the tide may. {rill} says almost nothing all afternoon. At the last strake she says, 'That's a fair job,' and for a Gull that is a speech.".
   }
-  Action dr_mend_night(actor: group, site: place) "Mend the Patience by night as {rill} has allowed, oak and your own hands" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and privateHours() and not masked(actor) and holding(actor, dr_oak_kind)
+  Action dr_mend_night(actor: group, site: place) "Mend the Patience by night as {rill} has allowed, oak and your own hands" with rill {
+    Requires privateHours() and not masked(actor) and holding(actor, dr_oak_kind)
       and dr_rill_consents(party) and knows(actor, dr_green_planks) and not dr_boat_sound(party) and not dr_berth_sold(party).
     Resolve check(actor, mending, dc_fair).
     Time 24.
@@ -282,24 +275,21 @@ Module ombra "The Book of Faces" {
     On failure { Spend dr_oak_kind from actor. Assert dr_rill_cool(party). }
     Result "You work by the lantern with your coat over it, and by the grey the strakes are in and the pitch is down, and the Patience sits a hand higher in the water than she has since March. It is the best thing you have done in Ombra. {rill} wakes at dawn and walks the length of her boat with her hand on the new wood, and says nothing, and sits down, and bails a boat that does not need it. It is a gift. She has not been asked. You will not be spoken to again unless it is put right.".
   }
-  Action dr_pay_penny(actor: group, site: place) "Put a coin on the thwart for the planking, and call it a sale" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and dr_rill_insulted(party) and knows(actor, dr_gulls_penny) and quantity(actor, gold) >= 1.
+  Action dr_pay_penny(actor: group, site: place) "Put a coin on the thwart for the planking, and call it a sale" with rill {
+    Requires dr_rill_insulted(party) and knows(actor, dr_gulls_penny) and quantity(actor, gold) >= 1.
     Time 1.
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(rill, gold) by 1. Retract dr_rill_insulted(party). Assert dr_boat_how_custom(party). }
     Result "'You have been talking to the steward,' says {rill}, after a minute. She picks up the coin, and looks at it, and then she puts it into the tin, and the tin makes the little noise it makes. 'Sold: one boat's planking, to a Gull, for a penny. It is in the Account.' She does not smile. She has lifted, perhaps, the weight of a hand off something, and she is bailing again, but now it is a boat that needs it.".
   }
-  Action dr_buy_ferry(actor: group, site: place) "Buy the Patience outright, forty coin, and hire {rill} to master her" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and quantity(actor, gold) >= 40 and not dr_boat_sound(party) and not dr_rill_insulted(party).
+  Action dr_buy_ferry(actor: group, site: place) "Buy the Patience outright, forty coin, and hire {rill} to master her" with rill {
+    Requires quantity(actor, gold) >= 40 and not dr_boat_sound(party) and not dr_rill_insulted(party).
     Time 6.
     Grave "A ferry bought is a ferry bought: forty coin, and a woman who will say 'master' to you for as long as you keep her.".
     On success { Decrease quantity(actor, gold) by 40. Increase quantity(rill, gold) by 40. Retract dr_berth_sold(party). Assert dr_boat_sound(party). Assert dr_rill_hired(party). Assert dr_boat_how_bought(party). }
     Result "The forty coin goes into the tin, which is not nearly big enough for it, and the Patience is re-planked at the Guild's yard by the end of the week at a price that is not quite forty, and is yours. {rill} says, 'Master,' at every end of every sentence, with a precision of diction that could cut glass. She has not stopped working. She has stopped looking at you.".
   }
-  Action dr_sell_back(actor: group, site: place) "Sell the Patience back to {rill} for a penny" {
-    Speaker rill.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and dr_rill_hired(party) and knows(actor, dr_gulls_penny).
+  Action dr_sell_back(actor: group, site: place) "Sell the Patience back to {rill} for a penny" with rill {
+    Requires dr_rill_hired(party) and knows(actor, dr_gulls_penny).
     Time 1.
     On success { Retract dr_rill_hired(party). Assert dr_boat_how_custom(party). Decrease quantity(rill, gold) by 1. Increase quantity(actor, gold) by 1. }
     Result "'Sold,' says {rill}. She says it with the flat of her hand on the Patience's rail. 'One ferry, as she stands, to the Gull she was bought from, for a penny.' She counts it into your palm. Nobody has ever looked so much like a woman who has been given back her own name. You are forty coin lighter and you do not at all mind.".
@@ -364,9 +354,8 @@ Module ombra "The Book of Faces" {
   Topic dr_nobody_donor with nobody "Ask the Saint who the donor was" when masked(actor) and publicHours() and knows(actor, dr_pot_low) once {
     Says "'No.' The ladle goes round in the copper once, quite slowly. 'If I knew her name it would be a name I knew, and a person who knows a name in this city is a person who is waiting to be asked it. The Saint does not know whom she serves. The Saint does not know who feeds her. It is the whole of the Saint.' She gives you a long look through the eye-holes. 'You may give to the box, if you give bare. I do not take from a face.'".
   }
-  Action dr_nobody_watch(actor: group, site: place) "Watch the Saint's hands while the queue goes by" {
-    Speaker nobody.
-    Requires able(actor) and company(actor) and at(actor, site) and at(nobody, site) and masked(actor) and publicHours() and knows(actor, dr_pot_low) and not knows(actor, dr_nobody_counts).
+  Action dr_nobody_watch(actor: group, site: place) "Watch the Saint's hands while the queue goes by" with nobody {
+    Requires masked(actor) and publicHours() and knows(actor, dr_pot_low) and not knows(actor, dr_nobody_counts).
     Resolve check(actor, insight, dc_fair).
     Time 6.
     On success { Assert knows(actor, dr_nobody_counts). }
@@ -393,17 +382,15 @@ Module ombra "The Book of Faces" {
   Topic dr_nobody_night with nobody "Knock at the kitchen's back door, bare-faced, and ask to sit" when privateHours() and not masked(actor) and not dr_kitchen_shut(party) and not dr_nobody_unhooded(party) once {
     Says "She takes a long time to come to the door, and when she does she has taken the cloth off and holds it in her hand as one holds a dead bird. Under it a woman of sixty-two with a face the colour of porridge and very clear tired eyes looks at you without any interest. 'Bare,' she says. 'Then come in, if you are going to be quiet. I do not have a name, and I do not have a bed to offer. I have the stool, and the fire.' She does not sit herself. 'Say what you came for, and I will say whether I can.'".
   }
-  Action dr_feed_sitting(actor: group, site: place) "Put a hot supper in the Saint's hands and ask her to sit down and eat it" {
-    Speaker nobody.
-    Requires able(actor) and company(actor) and at(actor, site) and at(nobody, site) and privateHours() and not masked(actor) and holding(actor, dr_supper_kind)
+  Action dr_feed_sitting(actor: group, site: place) "Put a hot supper in the Saint's hands and ask her to sit down and eat it" with nobody {
+    Requires privateHours() and not masked(actor) and holding(actor, dr_supper_kind)
       and not dr_nobody_moved(party) and not dr_nobody_unhooded(party) and not dr_kitchen_shut(party).
     Time 3.
     On success { Spend dr_supper_kind from actor. Assert dr_nobody_moved(party). Assert dr_nobody_seated(party). }
     Result "You do not say anything clever. You put the bowl on the three-legged stool, and the stool where the fire is, and you say, 'Sit.' She looks at the bowl as if it were a message. Then she sits, for the first time in twelve years, and eats the barley with a tin spoon, very slowly, and does not look up, and you stand by the door while she does it and look at the rain. At the end of it she says, without turning: 'Nobody has ever brought me a hot dinner. They bring me soup to give away.' It is not thanks. She has put her hands flat on her knees, which is nearer.".
   }
-  Action dr_nobody_joke(actor: group, site: place) "Tell the Saint, quite gravely, about the Assessor of Weights, whom the clerks must call the Pound" {
-    Speaker nobody.
-    Requires able(actor) and company(actor) and at(actor, site) and at(nobody, site) and privateHours() and not masked(actor) and not dr_nobody_moved(party)
+  Action dr_nobody_joke(actor: group, site: place) "Tell the Saint, quite gravely, about the Assessor of Weights, whom the clerks must call the Pound" with nobody {
+    Requires privateHours() and not masked(actor) and not dr_nobody_moved(party)
       and not dr_nobody_unhooded(party) and not dr_kitchen_shut(party) and not dr_nobody_cool(party).
     Resolve check(actor, performance, dc_hard).
     Time 3.
@@ -496,25 +483,22 @@ Module ombra "The Book of Faces" {
     Says "'The thirty-first foot.' She puts her thumb on it without looking. 'Six hundred and four stitches, black, one for each. We did them the winter after, all forty of us, one stitch a night, till it was done. We do not stitch the Offices for that year; there were no Offices that anybody liked. A girl of nineteen had been Treasurer, they say, and the Sluice failed, and the Serene stood in the gallery. We took the black for the Offices.' She takes the thumb away. 'We have not forgotten any of them. That is what a Rain-Wife is for.'".
     On discuss { Assert knows(actor, sluice_known). }
   }
-  Action dr_cloth_lore(actor: group, site: place) "Read the Tally-cloth down its thirty-one feet, and say what the colours are" {
-    Speaker rainmother.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rainmother, site) and masked(actor) and publicHours() and dr_petition_asked(party) and not dr_cloth_read(party).
+  Action dr_cloth_lore(actor: group, site: place) "Read the Tally-cloth down its thirty-one feet, and say what the colours are" with rainmother {
+    Requires masked(actor) and publicHours() and dr_petition_asked(party) and not dr_cloth_read(party).
     Resolve check(actor, lore, dc_fair).
     Time 12.
     On success { Assert dr_cloth_read(party). Assert knows(actor, lie_tally). Assert knows(actor, dr_hesper_known). }
     Otherwise "You walk down the cloth with your finger an inch from it, as the Wives have told you, and every foot is a column of coloured knots. Reds, greens, a great deal of blue. You can tell that it is beautiful. That is all you can tell, and you stand in front of it with your hand open like a child at an altar.".
     Result "The colours are the Offices: gold for the Treasurer, grey for the Physician, blue for the Warden, a dozen more, each in its own stitch. It takes an hour to see it, and then you cannot unsee it. The same colours sit beside one another, year after year, in the same order of person: the baker's blue, the ferryman's, the clerk's. They are never a boy from the eels, never a girl from the umbrella-menders; never a fool. A jar does not choose like that. Somebody has been choosing. And at the nineteenth foot there is one small knot of pink that is not the colour of any Office at all.".
   }
-  Action dr_cloth_count(actor: group, site: place) "Count the Tally-cloth with Tansy Ruddock, a stitch at a time, till you have the sum of it" {
-    Speaker dr_tansy.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_tansy, site) and masked(actor) and publicHours() and dr_petition_asked(party) and not dr_cloth_read(party).
+  Action dr_cloth_count(actor: group, site: place) "Count the Tally-cloth with Tansy Ruddock, a stitch at a time, till you have the sum of it" with dr_tansy {
+    Requires masked(actor) and publicHours() and dr_petition_asked(party) and not dr_cloth_read(party).
     Time 36.
     On success { Assert dr_cloth_read(party). Assert dr_cloth_counting(party). Assert knows(actor, lie_tally). Assert knows(actor, dr_tally_sums). Assert knows(actor, dr_hesper_known). }
     Result "It takes six hours, and nobody is clever. {dr_tansy} reads the colour, you chalk the tally on the floor, and the floor fills. A thousand knots. At the end there are five hundred and eighty-nine Offices in thirty-one years and four hundred and two of them in the trusted trades, which no honest jar would give once in a thousand tries; and {dr_tansy} sits back on her heels and says, in the voice of a woman who has been right for a month and hoped to be wrong, 'There.' At the nineteenth foot, the pink knot is not in the sum at all.".
   }
-  Action dr_pallet_insight(actor: group, site: place) "Watch what Goody Pallet stitches last, with her eyes shut, and does not say" {
-    Speaker rainmother.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rainmother, site) and masked(actor) and publicHours() and dr_petition_asked(party) and not knows(actor, dr_hesper_known)
+  Action dr_pallet_insight(actor: group, site: place) "Watch what Goody Pallet stitches last, with her eyes shut, and does not say" with rainmother {
+    Requires masked(actor) and publicHours() and dr_petition_asked(party) and not knows(actor, dr_hesper_known)
       and not dr_pallet_cool(party).
     Resolve check(actor, insight, dc_fair).
     Time 6.
@@ -553,9 +537,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert dr_pallet_chose(party). Assert dr_wives_waiting(party). }
   }
   // What to tell the Wives, in the hall, by day, with the lamp lit. Three answers, and each leaves something.
-  Action dr_tell_truth(actor: group, site: place) "Tell the Rain-Wives the truth: somebody has been choosing, and the jar is not what it seems" {
-    Speaker rainmother.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rainmother, site) and masked(actor) and publicHours() and dr_cloth_read(party) and not dr_petition_answered(party) and not dr_pallet_cool(party).
+  Action dr_tell_truth(actor: group, site: place) "Tell the Rain-Wives the truth: somebody has been choosing, and the jar is not what it seems" with rainmother {
+    Requires masked(actor) and publicHours() and dr_cloth_read(party) and not dr_petition_answered(party) and not dr_pallet_cool(party).
     Time 6.
     Grave "Told, it is told: forty women will know by dusk, and what the Wives know the Drip knows.".
     On success { Assert dr_told_truth(party). Assert dr_petition_answered(party). Assert dr_march_pending(party). Set dr_march_day(party) to 6. }
@@ -563,9 +546,8 @@ Module ombra "The Book of Faces" {
   }
   Rule dr_truth_kept when dr_told_truth(party) and dr_wives_keep(party) and dr_march_pending(party) and not dr_marchers(party) says "Goody Pallet stands, and the Wives look at her. 'Then we have been well governed by a liar,' she says, 'for thirty-one years, and been fed on it. There will be no march. The lamp goes out.' She goes to the window and puts it out with two fingers. 'I will tell the street the Wives read the cloth and found it good. They will not ask what that cost.' The Rain-Wives sit down, one by one, and take up their sleeves." {
     Retract dr_march_pending(party). }
-  Action dr_tell_lie(actor: group, site: place) "Tell the Rain-Wives, kindly, that the Drawing is fair and the cloth only a pattern" {
-    Speaker rainmother.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rainmother, site) and masked(actor) and publicHours() and dr_cloth_read(party) and not dr_petition_answered(party) and not dr_pallet_cool(party).
+  Action dr_tell_lie(actor: group, site: place) "Tell the Rain-Wives, kindly, that the Drawing is fair and the cloth only a pattern" with rainmother {
+    Requires masked(actor) and publicHours() and dr_cloth_read(party) and not dr_petition_answered(party) and not dr_pallet_cool(party).
     Resolve check(actor, deception, dc_fair).
     Time 6.
     On success { Assert dr_wives_lied(party). Assert dr_petition_answered(party). }
@@ -575,9 +557,8 @@ Module ombra "The Book of Faces" {
   }
   Rule dr_lie_unravels when day(clock) >= 8 and hour(clock) >= 12 and dr_wives_lied(party) and dr_wives_chance(party) and not dr_marchers(party) and not dr_march_pending(party) says "Somebody in the hall has done the sum again, with Tansy Ruddock's chalk; and Tansy has done it after her. The lamp in the window is lit. By dusk forty women are in the street with their sleeves wet and a long strip of linen carried flat between them like a body, and on the strip, in a hand that has had a good deal of practice at keeping quiet, somebody has written: A JAR." {
     Assert dr_march_pending(party). Set dr_march_day(party) to 8. }
-  Action dr_defer_hearing(actor: group, site: place) "Ask the Rain-Wives to wait: put the cloth to the Hearing of the Unseen" {
-    Speaker rainmother.
-    Requires able(actor) and company(actor) and at(actor, site) and at(rainmother, site) and masked(actor) and publicHours() and dr_cloth_read(party) and not dr_petition_answered(party) and not dr_pallet_cool(party).
+  Action dr_defer_hearing(actor: group, site: place) "Ask the Rain-Wives to wait: put the cloth to the Hearing of the Unseen" with rainmother {
+    Requires masked(actor) and publicHours() and dr_cloth_read(party) and not dr_petition_answered(party) and not dr_pallet_cool(party).
     Resolve check(actor, persuasion, dc_fair).
     Time 6.
     On success { Assert dr_deferred(party). Assert dr_petition_answered(party). Assert dr_march_pending(party). Set dr_march_day(party) to 8. }
@@ -637,9 +618,8 @@ Module ombra "The Book of Faces" {
   Topic dr_hal_sit with dr_hal "Sit down by Hal Dunne, bare, and share the jug" when privateHours() and not masked(actor) and at(dr_hal, lamp_yard) once {
     Says "'Sit! Sit.' Hal Dunne moves the jug to make room, and then moves it back, and then pours you a cup you did not ask for with a hand that is not quite steady. 'A stranger. You are bare, so you are a stranger, and strangers are the only people I can bear. My brother is the steward. He is a good man. I am a runner for the Hall of Weights. Did I say that? I run.' He laughs, and it falls over. 'It is quite all right. I shall be all right by the Eighth Day.'".
   }
-  Action dr_hal_read(actor: group, site: place) "Watch Hal Dunne's hands, and the peg with the missing key, and say what you see" {
-    Speaker dr_hal.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_hal, site) and privateHours() and not masked(actor) and not knows(actor, dr_box_taken) and not dr_jory_cool(party).
+  Action dr_hal_read(actor: group, site: place) "Watch Hal Dunne's hands, and the peg with the missing key, and say what you see" with dr_hal {
+    Requires privateHours() and not masked(actor) and not knows(actor, dr_box_taken) and not dr_jory_cool(party).
     Resolve check(actor, insight, dc_fair).
     Time 3.
     On success { Assert knows(actor, dr_box_taken). Assert knows(actor, dr_hal_name). }
@@ -648,9 +628,8 @@ Module ombra "The Book of Faces" {
     Result "He has a key on a string round his neck that he keeps touching, in the way a man touches a tooth. It is not the lamp-house key; it is a small one, brass, for a cask. The peg above his name on the board has been empty since the quarter-day. He has not been drinking to forget. He has been drinking to be where the key is. You do not say it. He sees you looking at the string, and the cup shakes in his hand, and he says, quietly, 'Oh. Oh, you are good at this.'".
   }
   Rule dr_jory_warm when hour(clock) == 6 and dr_jory_cool(party) { Retract dr_jory_cool(party). }
-  Action dr_hal_coax(actor: group, site: place) "Say to Hal, as one who has done worse, that the box may go back and nobody have to know" {
-    Speaker dr_hal.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_hal, site) and privateHours() and not masked(actor) and knows(actor, dr_box_taken) and not dr_box_found(party) and not dr_jory_cool(party).
+  Action dr_hal_coax(actor: group, site: place) "Say to Hal, as one who has done worse, that the box may go back and nobody have to know" with dr_hal {
+    Requires privateHours() and not masked(actor) and knows(actor, dr_box_taken) and not dr_box_found(party) and not dr_jory_cool(party).
     Resolve check(actor, persuasion, dc_fair).
     Time 6.
     On success { Assert dr_box_found(party). Assert dr_hal_shielded(party). Assert knows(actor, dr_cask_known). }
@@ -667,9 +646,8 @@ Module ombra "The Book of Faces" {
     On failure { Assert dr_jory_cool(party). }
     Result "It is the third cask along: an oil-cask with a brass lock the size of a thumbnail, put in an oil-cask because nobody checks them for money. The lock gives with a noise like a held breath. Inside, under the rag, is a canvas bag, and in the bag, thirty-eight coin. Hal Dunne is asleep with his cheek on the wall, and in his sleep he is saying 'twenty-two' over and over, in a small ashamed voice.".
   }
-  Action dr_return_box(actor: group, site: place) "Put the canvas bag of thirty-eight coin in {steward}'s hands" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and dr_box_found(party) and not dr_box_returned(party) and not dr_strike_settled(party).
+  Action dr_return_box(actor: group, site: place) "Put the canvas bag of thirty-eight coin in {steward}'s hands" with steward {
+    Requires dr_box_found(party) and not dr_box_returned(party) and not dr_strike_settled(party).
     Time 3.
     On success { Assert dr_box_returned(party). Increase dr_arrears(party) by 38. Assert dr_jory_trusts(party). }
     Result "{steward} takes the bag, and weighs it, and does not open it. He looks at the peg on the lamp-house door, and then at you, and then away. 'Thirty-eight,' he says. 'It is short.' He does not ask where it was found, or whom from. It is possible he does not need to. 'An Owl does not take a stranger's coin,' he says. 'But a lamp-trimmer may take his own wage from whoever found it in the yard.' He puts it inside his shirt, where the keys are. It is, you gather, the nearest a man of his sort comes to an embrace.".
@@ -679,9 +657,8 @@ Module ombra "The Book of Faces" {
     Says "{steward} does not move. For quite a time he does not move. 'Hal,' he says. 'Hal ran the box.' He goes to the lamp-house door and stands in it, in the rain, with his keys, and comes back. 'I knew,' he says, 'on the first night, and I thought if I did not say it I would not have been told it. That is the whole of being a steward.' He takes the ring from his belt and holds it. 'You have done a hard thing, and I do not thank you for it. I will have it out of him before the Eighth Day, and out of me, and the Owls will have their wage.'".
     On discuss { Assert dr_hal_told(party). Assert dr_jory_trusts(party). }
   }
-  Action dr_pay_arrears(actor: group, site: place) "Pay the Owls what is still owing them, in the box, to the steward's hand" {
-    Speaker steward.
-    Requires able(actor) and company(actor) and at(actor, site) and at(steward, site) and dr_jory_trusts(party) and not dr_strike_settled(party) and not dr_strike_broken(party)
+  Action dr_pay_arrears(actor: group, site: place) "Pay the Owls what is still owing them, in the box, to the steward's hand" with steward {
+    Requires dr_jory_trusts(party) and not dr_strike_settled(party) and not dr_strike_broken(party)
       and quantity(actor, gold) >= 60 - dr_arrears(party).
     Time 3.
     On success { Decrease quantity(actor, gold) by 60 - dr_arrears(party). Set dr_arrears(party) to 60. Assert dr_arrears_paid(party). Assert dr_strike_settled(party). }

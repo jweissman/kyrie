@@ -26,9 +26,8 @@ Module ombra "The Book of Faces" {
     On success { Assert drawingHeld(actor). Assert wayOpenBook(actor). }
     Result "You begin with the first year of the Concord and the first Treasurer, and you read them as the Book gives them, name and street and mask. At the fourth year somebody laughs. At the ninth somebody gets up and goes out, and the doors let in the rain. By the fortieth the hall has gone entirely still, because the people on the benches have realised that every name you read is somebody who is sitting behind them. By the end of the century they are listening, very hard, for their own.".
   }
-  Action way_open_book_consent(actor: group, site: place) "Let Orsolya Hart read only the names of those who consent" {
-    Speaker vane.
-    Requires able(actor) and company(actor) and at(actor, site) and at(vane, site) and at(actor, urn_hall) and drawingWindow() and not drawingHeld(actor) and vaneHolds(actor) and vane_consents(actor) and urnCalled().
+  Action way_open_book_consent(actor: group, site: place) "Let Orsolya Hart read only the names of those who consent" with vane {
+    Requires at(actor, urn_hall) and drawingWindow() and not drawingHeld(actor) and vaneHolds(actor) and vane_consents(actor) and urnCalled().
     Time 60.
     On success { Assert drawingHeld(actor). Assert wayOpenBook(actor). Assert openBookConsent(actor). }
     Result "She stands at the lectern with her bare face lit from underneath and reads out a name, and then waits. A man in a baker's cockle gets up from the fourth row and takes it off, and says, 'That is me.' She reads another. A woman gets up. Nobody is pulled. Fifty-one get up, of nineteen years' Offices and all the Spent, in the oil-light, in the silence, one at a time; and each is cheered, not by the whole hall, but by the one next to them. It takes a very long time. It is the longest the Urn Hall has ever sat.".

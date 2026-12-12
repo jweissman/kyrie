@@ -27,18 +27,16 @@ Module ombra "The Book of Faces" {
   Observe mg_thole_nod near thole when privateHours() and at(thole, collegium_study) "He is awake, and has been for some hours, and is trying to look as if he were not; a man whose arithmetic goes on in the dark, where nobody can mark it.".
   // Getting his ear. He is deaf and proud; the Collegium has a form for everything, and the form for a question is the slate.
   // Either you can put a question in the units the Collegium asks for, or you can speak the old recitative into the trumpet.
-  Action mg_slate(actor: group, site: place) "Write your question on his slate, with its units" {
-    Speaker thole.
-    Requires able(actor) and company(actor) and at(actor, site) and at(thole, site) and not mg_audience(actor).
+  Action mg_slate(actor: group, site: place) "Write your question on his slate, with its units" with thole {
+    Requires not mg_audience(actor).
     Time 2.
     Resolve check(actor, lore, dc_fair).
     On success { Assert mg_audience(actor). }
     Result "You write: HOW LONG HAS THE FRAME BEEN IN ERROR; and, because the slate says STATE UNITS, you add, in years. Thole reads it, and reads the unit, and his whole face opens like a man handed a lit lamp in a cellar. 'Years!' he says aloud, in a voice meant for a lecture-hall. 'Someone has put the years! In eleven years of correspondence nobody has put the years.' He pushes the trumpet off his knee. You are, it appears, in.".
     Otherwise "You write: A LONG TIME. He reads it with the patience of a very large tortoise, and writes under it HOW LONG? and hands the slate back. You spend the better part of an hour pacing out the workroom, because he has found it necessary, in the first instance, to know how big it is.".
   }
-  Action mg_trumpet(actor: group, site: place) "Speak into the ear-trumpet in the Collegium's old recitative" {
-    Speaker thole.
-    Requires able(actor) and company(actor) and at(actor, site) and at(thole, site) and not mg_audience(actor).
+  Action mg_trumpet(actor: group, site: place) "Speak into the ear-trumpet in the Collegium's old recitative" with thole {
+    Requires not mg_audience(actor).
     Time 2.
     Resolve check(actor, performance, dc_fair).
     On success { Assert mg_audience(actor). }
@@ -67,9 +65,8 @@ Module ombra "The Book of Faces" {
   }
   // The frame at work: a hundred and fourth mask, cut in front of the company, falls off before anyone has finished
   // looking at it.
-  Action mg_engine(actor: group, site: place) "Ask him to run the Fitting-frame on a plaster face" {
-    Speaker thole.
-    Requires able(actor) and company(actor) and at(actor, site) and at(thole, site) and mg_audience(actor) and knows(actor, mg_theory) and not mg_engine_seen(actor).
+  Action mg_engine(actor: group, site: place) "Ask him to run the Fitting-frame on a plaster face" with thole {
+    Requires mg_audience(actor) and knows(actor, mg_theory) and not mg_engine_seen(actor).
     Time 4.
     On success { Assert mg_engine_seen(actor). Assert arcBegun(actor, hand_likeness). }
     Result "A hundred feelers come down on the plaster, delicately, each on its jewel; a bell rings; a brass arm pares a sheet of lacquered leather; and a mask comes out of the frame, a thing of such flawless correspondence that it makes the plaster look approximate. Thole fits it to the plaster, where it sits like a lid. Then he fits it to the face of his own student, who has come in to hold the lamp, and it holds for about as long as a held breath, and slides off, and rolls across the floor, and stops with its hollow upward. 'You see,' says Thole, not unkindly, to the slate.".
@@ -116,18 +113,16 @@ Module ombra "The Book of Faces" {
     Result "The short pound rises in the pan, an ounce, no more, and what you cannot stop looking at is that it rises by an ounce *every time*. The Drip's bakers, the Row's brokers, the loaf in a woman's hand: everyone in the Sleeve has fitted to it, and been fitted, as a coat is to a stoop. It is not that it is false. It is that it is false by a fixed amount, and so reliable; and a measure that is wrong the same way every time is a measure two people can agree on. A fit is an agreement; and a custom is an error that has been agreed to be kept.".
   }
   // Cost, from the drowned mask and the boy who cut it, or from the Warden of Locks at his night-table.
-  Action mg_cost_dov(actor: group, site: place) "Ask Dov to put the drowned mask in your hands, and tell you what it cost him to cut" {
-    Speaker dov.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dov, site) and knows(actor, mg_theory) and not knows(actor, mg_cost) and (holdsFace(actor, mk_face_drowned) or mk_dov_trusts(actor)).
+  Action mg_cost_dov(actor: group, site: place) "Ask Dov to put the drowned mask in your hands, and tell you what it cost him to cut" with dov {
+    Requires knows(actor, mg_theory) and not knows(actor, mg_cost) and (holdsFace(actor, mk_face_drowned) or mk_dov_trusts(actor)).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, mg_cost). }
     Result "He puts it in your hands as he might put down a thing that had been in the family, and tells you without any of the usual pretences. It was cut from a man pulled out of the lagoon in the Sluice year; nobody claimed him. 'It fits whoever has nobody,' says Dov Ashe. 'That is all it is: I cut it from a face and it gives the face back to the next one who needs it. That is what a mask is meant to do. Only he was somebody's. Every time it sits on somebody, that is him not being claimed.' He wipes his hands on his apron. 'A fit is something somebody paid for. I do not think it is ever free.'".
     Otherwise "He holds it out and does not let go. 'It's only a mask,' says Dov, and you cannot tell if he is lying to you or to himself, and you leave with the sense of a door that was meant to be opened and was not, by either of you.".
   }
-  Action mg_cost_lacke(actor: group, site: place) "Ask the Warden what the Key has cost him, as one who has had it" {
-    Speaker lacke.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lacke, site) and ctNight(actor) and ct_lacke_warm(lacke) and knows(actor, mg_theory) and not knows(actor, mg_cost).
+  Action mg_cost_lacke(actor: group, site: place) "Ask the Warden what the Key has cost him, as one who has had it" with lacke {
+    Requires ctNight(actor) and ct_lacke_warm(lacke) and knows(actor, mg_theory) and not knows(actor, mg_cost).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, mg_cost). }
@@ -168,25 +163,22 @@ Module ombra "The Book of Faces" {
   // and leaves out the hand that holds it. Three ways to bring him to it, none of them evidence: he has had evidence
   // for forty years.
   Discovery mg_held_by_whom "Dr Thole has changed his mind: the frame is not warped; it measures the shape of a face and leaves out whoever is holding it; a face is a shape held, and the Master of Measures had not once in forty years asked by whom.".
-  Action mg_thole_bare(actor: group, site: place) "Ask him to explain what a face is to someone who has none" {
-    Speaker thole.
-    Requires able(actor) and company(actor) and at(actor, site) and at(thole, site) and mg_led(actor) and mg_audience(actor) and not masked(actor) and not mg_thole_agrees(actor).
+  Action mg_thole_bare(actor: group, site: place) "Ask him to explain what a face is to someone who has none" with thole {
+    Requires mg_led(actor) and mg_audience(actor) and not masked(actor) and not mg_thole_agrees(actor).
     Time 3.
     On success { Assert mg_thole_agrees(actor). Assert knows(actor, mg_held_by_whom). }
     Result "You do not ask him to look at the research. You ask him, plainly, as one who has never worn a face, to explain it. He starts the recitation he has given a thousand times, at the speed of a man who knows it by heart: a face is a shape that is held. He gets to the word held. For the first time in forty years the sentence has to be finished for someone who does not already know what it means. 'Held,' says Thole, and stops. 'By what?' You wait. 'By its owner,' he says, slowly. 'By the one who has it. The Frame measured the shape, all of it, to a sixty-fourth, and left out the hand.' He puts down the trumpet. 'It is not warped.' He writes on the slate, enormous, HELD BY WHOM? and underlines it twice, and looks like a man who has been forgiven by a creditor he did not know he had.".
   }
-  Action mg_thole_lend(actor: group, site: place) "Ask him to hold your mask on his own face, for the length of one sentence" {
-    Speaker thole.
-    Requires able(actor) and company(actor) and at(actor, site) and at(thole, site) and mg_led(actor) and mg_audience(actor) and masked(actor) and not mg_thole_agrees(actor).
+  Action mg_thole_lend(actor: group, site: place) "Ask him to hold your mask on his own face, for the length of one sentence" with thole {
+    Requires mg_led(actor) and mg_audience(actor) and masked(actor) and not mg_thole_agrees(actor).
     Time 3.
     Resolve check(actor, insight, dc_fair).
     On success { Assert mg_thole_agrees(actor). Assert knows(actor, mg_held_by_whom). }
     Result "You wait for the moment when he has the pen down and nothing to correct, and ask him, in the plainest units, to put your mask on. 'In the Collegium,' he says, and then does not finish the sentence. He puts it on. It is the wrong size; it should slip. It does not. He sits quite still in the chair on wheels with a stranger's face on his face. 'It holds,' he says in a very small voice. 'It is held. I am holding it.' A long while. He takes it off, and the gown has gone damp at the collar. 'Forty years,' says Thole. 'The frame cuts the shape and I have never once thought to hold it.' He writes HELD BY WHOM? on the slate and looks at it as one looks at a name.".
     Otherwise "You ask a half-second late, over the top of a sentence of his, and the moment goes by like a ferry you were slow for. 'Not in the Collegium,' says Thole, from far away, and hands the mask back by one edge, as one hands back an unfinished remark.".
   }
-  Action mg_thole_argue(actor: group, site: place) "Tell him, to his face, that the frame is not warped" {
-    Speaker thole.
-    Requires able(actor) and company(actor) and at(actor, site) and at(thole, site) and mg_led(actor) and mg_audience(actor) and not mg_thole_agrees(actor).
+  Action mg_thole_argue(actor: group, site: place) "Tell him, to his face, that the frame is not warped" with thole {
+    Requires mg_led(actor) and mg_audience(actor) and not mg_thole_agrees(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert mg_thole_agrees(actor). Assert knows(actor, mg_held_by_whom). }

@@ -262,10 +262,9 @@ Module ombra "The Book of Faces" {
     Says "'Nobody,' he says, and then, because he is nine, and a boy in the dark will tell a name to anything that does not scare him: 'Pip, if you've to call me something. Pip Treen. It's only what they call me. It ain't mine, it's the Owls'. The steward's got it in a book.'".
     On discuss { Assert knows(actor, ci_pip_named). }
   }
-  Action ci_read_fear(actor: group, site: place) "Watch his hands, and say aloud what he is afraid of" {
-    Speaker pip.
+  Action ci_read_fear(actor: group, site: place) "Watch his hands, and say aloud what he is afraid of" with pip {
     Description "It is not the Watch. A child hiding from the Watch holds his candle away from his body; this one holds it like a wound.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_heard(actor) and ci_found(actor) and not knows(actor, ci_pip_fear) and not ci_told_saw(actor) and ci_open_now() and not ci_pip_taken(actor).
+    Requires ci_heard(actor) and ci_found(actor) and not knows(actor, ci_pip_fear) and not ci_told_saw(actor) and ci_open_now() and not ci_pip_taken(actor).
     Resolve check(actor, insight, dc_fair).
     Time 2 minutes.
     On success { Assert knows(actor, ci_pip_fear). Increase ci_trust(pip) by 1. }
@@ -280,10 +279,9 @@ Module ombra "The Book of Faces" {
     Says "He does not answer at once. You see him go through the things people have said to him, the things he has been told he must do, the Watch, the steward, the Chapel, and then back to the question, which is not in that list and which he turns over like a coin he cannot place. 'Nobody asked,' says Pip, slowly. 'Nobody asked me that. Not ever.' The stub comes down against his knee. 'A candle. A whole one. Not a stub. That nobody's counted, that the steward don't have in his book. That's mine to keep.' He seems astonished to have said it, and then to be unable to stop. 'That's all. That's all I want.'".
     On discuss { Assert ci_asked(actor). Increase ci_trust(pip) by 2. Assert knows(actor, ci_pip_wish). }
   }
-  Action ci_clown(actor: group, site: place) "Do the Assessor of the Pound addressing the Hall of Weights: pompously, to the pigeons" {
-    Speaker pip.
+  Action ci_clown(actor: group, site: place) "Do the Assessor of the Pound addressing the Hall of Weights: pompously, to the pigeons" with pip {
     Description "It is a rule followed to its humane absurd end: the Assessor must be addressed as the Pound. It is, to a boy of nine in the dark, the funniest thing in Ombra.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_heard(actor) and ci_found(actor) and not ci_clowned(actor) and not ci_pip_settled(actor) and ci_open_now() and not ci_pip_taken(actor).
+    Requires ci_heard(actor) and ci_found(actor) and not ci_clowned(actor) and not ci_pip_settled(actor) and ci_open_now() and not ci_pip_taken(actor).
     Resolve check(actor, performance, dc_fair).
     Time 2 minutes.
     On success { Assert ci_clowned(actor). Increase ci_trust(pip) by 1. }
@@ -303,18 +301,16 @@ Module ombra "The Book of Faces" {
     Says "'A big man in a leather apron,' says Pip, 'that smelled of birch and hot tar, and he stood in the door with his hands hanging, and he said, *Oh God, oh no.* And he ran. Fast, for a big one.' He swallows. 'Then a thin man, with ink on his thumbs. He cried. He put her mask on her, careful, the way you would a baby's cap. And he saw me. He *saw* me. And he said, *You saw nothing. You saw nothing, do you hear?* And he took a book off the lectern, and he went, and he left me in the dark. With her.'".
     On discuss { Assert ci_told_others(actor). Assert knows(actor, serene_saw). Assert knows(actor, ci_pip_clerk). }
   }
-  Action ci_give_candle(actor: group, site: place) "Give him a candle of your own, a whole one, that nobody has counted" {
-    Speaker pip.
+  Action ci_give_candle(actor: group, site: place) "Give him a candle of your own, a whole one, that nobody has counted" with pip {
     Description "Tallow, a wick, and nobody's book.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_asked(actor) and not ci_candle(actor) and holding(actor, candle) and not ci_pip_taken(actor).
+    Requires ci_asked(actor) and not ci_candle(actor) and holding(actor, candle) and not ci_pip_taken(actor).
     Time 1 minute.
     On success { Spend candle from actor. Assert ci_candle(actor). Increase ci_trust(pip) by 1. Assert restful(lamp_boys_den). }
     Result "You hold it out across the gap in the sacking, the whole length of it, white and straight and tall as a boy's forearm. For a long moment nothing happens. Then Pip reaches out with one hand, and takes hold of the middle of it, the way you take the arm of someone about to fall; and lights it from the stub, very carefully, with his tongue between his teeth; and pinches the stub out between a finger and thumb that do not flinch, and puts the stub in his hat. 'Nobody's counted that,' he says, in a whisper. 'Have they?' The flame stands straight up in the dark, with nothing in the whole cistern to trouble it.".
   }
-  Action ci_roll_candle(actor: group, site: place) "Ask for the stub, and roll him a whole candle from it and the wax-ends of the den" {
-    Speaker pip.
+  Action ci_roll_candle(actor: group, site: place) "Ask for the stub, and roll him a whole candle from it and the wax-ends of the den" with pip {
     Description "He will have to let go of the stub to let you. It is the first thing he has not let go of since the night she died.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_asked(actor) and not ci_candle(actor) and not holding(actor, candle) and ci_open_now() and not ci_pip_taken(actor).
+    Requires ci_asked(actor) and not ci_candle(actor) and not holding(actor, candle) and ci_open_now() and not ci_pip_taken(actor).
     Resolve check(actor, mending, dc_fair).
     Time 6.
     On success { Assert ci_candle(actor). Increase ci_trust(pip) by 1. Assert restful(lamp_boys_den). }
@@ -322,10 +318,9 @@ Module ombra "The Book of Faces" {
     Result "He gives it to you with both hands, as one gives up a bird. You melt it in the kettle's lid with the wax-ends from the plank, a hundred small soldiers, and stir in a twist of the sail-cloth's thread for a wick, and roll the lot between your palms on the slate until it is whole and long and your hands are burning, and set it to stand. It is lopsided. It is the finest candle in the cisterns. Pip stands it in front of him and holds his hand round the flame, to keep off a draught that is not there. 'That's mine,' he says. 'Out of mine.'".
     Otherwise "The wick drowns in its own wax and the whole thing guts and slumps, and there is nothing in the kettle but a grey sticky smear where the stub was. Pip looks at it. 'That was a good stub,' he says, in a very small voice, and goes behind the sacking, and does not say another word for an hour.".
   }
-  Action ci_tell_nobody(actor: group, site: place) "Tell him a Bare is no one, and what is told to no one has not been Said" {
-    Speaker pip.
+  Action ci_tell_nobody(actor: group, site: place) "Tell him a Bare is no one, and what is told to no one has not been Said" with pip {
     Description "The Concord's cruellest law has one hole in it, and you are standing in it. A Bare cannot Name, and cannot be Named; and a Bare is not a person.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_heard(actor) and ci_told_others(actor) and ci_trust(pip) >= 3 and not ci_may_tell(actor) and ci_open_now() and not ci_pip_taken(actor).
+    Requires ci_heard(actor) and ci_told_others(actor) and ci_trust(pip) >= 3 and not ci_may_tell(actor) and ci_open_now() and not ci_pip_taken(actor).
     Resolve check(actor, persuasion, dc_hard).
     Time 2 minutes.
     On success { Assert ci_may_tell(actor). }
@@ -333,10 +328,9 @@ Module ombra "The Book of Faces" {
     Result "'There's a thing about a Bare,' you tell him. 'A Bare's nobody. Nobody can name you to a Bare, because a Bare isn't anybody the Concord has got. If you tell me a name, you haven't Said it; you've told a wall. And walls aren't Named.' You say it slowly, as it is true. Pip thinks about it for a while, with the lit candle in front of his face. 'A wall,' he says. 'Like the oil-cistern's.' He has a look you recognise, of a child who has found a hole in a fence and is trying to decide whether it is a hole or a trap. 'All right,' he says. 'But you're a wall.'".
     Otherwise "'But you're *somebody*,' says Pip. 'You've got a face. You've got a mouth.' It is perfectly unanswerable, and you do not answer it.".
   }
-  Action ci_sit_with(actor: group, site: place) "Sit by his candle and say nothing, for as long as it takes" {
-    Speaker pip.
+  Action ci_sit_with(actor: group, site: place) "Sit by his candle and say nothing, for as long as it takes" with pip {
     Description "There is a kind of telling that is done by someone else's silence, and takes an hour, and needs nothing but a candle and no questions.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_heard(actor) and ci_told_others(actor) and ci_candle(actor) and not ci_may_tell(actor) and not ci_pip_taken(actor).
+    Requires ci_heard(actor) and ci_told_others(actor) and ci_candle(actor) and not ci_may_tell(actor) and not ci_pip_taken(actor).
     Time 6.
     On success { Assert ci_may_tell(actor). Increase ci_trust(pip) by 1. }
     Result "You sit down on the cold brick, with your back to a pillar, and do not look at him. The candle burns. Nell, who has been standing guard for three nights without sleeping, sits down too, in the end, with the knife across her knees. Tobit puts his head in her lap. For an hour nothing is said at all, and in the dark the drip counts. When it is over Pip says, in the voice of someone speaking to the flame, 'There was another one. After.'".
@@ -381,18 +375,16 @@ Module ombra "The Book of Faces" {
     Says "'Anywhere?' He has not thought it was a thing one was allowed. 'Here, with Nell and Tobit. Only they'd not have me counted.' He thinks. 'Or the birds. There's a man at the Post has birds, white tumblers, and the white tumblers sit on his head. He's got one ear, the other's no good, I've heard him shout. I give them crusts through the grating, on the sly. If there was a place where somebody wanted a boy for the other ear.' A pause. 'It wouldn't be a lamp. But it'd be a whole candle, kind of.'".
     On discuss { Assert ci_where_asked(actor). }
   }
-  Action ci_pip_stays_a(actor: group, site: place) "Tell him he may stay with the boys, and that you will see he is not counted" {
-    Speaker pip.
+  Action ci_pip_stays_a(actor: group, site: place) "Tell him he may stay with the boys, and that you will see he is not counted" with pip {
     Description "It costs six coin, paid to the steward of the Owls for the boys' keep, and it buys what a boy of nine most wants: to stay where he knows the dark.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_where_asked(actor) and ci_candle(actor) and not ci_pip_settled(actor) and not ci_pip_taken(actor) and quantity(actor, gold) >= 6.
+    Requires ci_where_asked(actor) and ci_candle(actor) and not ci_pip_settled(actor) and not ci_pip_taken(actor) and quantity(actor, gold) >= 6.
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(steward, gold) by 6. Assert ci_pip_settled(actor). Assert ci_pip_stays(actor). Assert roundDone(actor, r_pip). }
     Result "You put six coin on the kettle's lid, for the steward, with a message that the three boys in the cistern are a charge on the Owls' account and are not to be counted in anything at all. Pip looks at it, and at you, and at his candle. 'You can't do that,' he says. 'There ain't a way.' And then, to the candle, wonderingly, 'There's a *way*.' Nell says nothing, and comes and stands by his shoulder, and for the first time since you came down, puts the knife away.".
   }
-  Action ci_pip_goes(actor: group, site: place) "Ask him if he would come up to the pigeon-loft at the Post, to Old Gorrell" {
-    Speaker pip.
+  Action ci_pip_goes(actor: group, site: place) "Ask him if he would come up to the pigeon-loft at the Post, to Old Gorrell" with pip {
     Description "He is nine, and has not been in the daylight since the night she died. By day the Drip is masked, and he has a cut-down Owl to go in. The loft is on the far side of the city.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and ci_where_asked(actor) and ci_candle(actor) and not ci_pip_settled(actor) and not following(pip, actor) and not ci_pip_taken(actor).
+    Requires ci_where_asked(actor) and ci_candle(actor) and not ci_pip_settled(actor) and not following(pip, actor) and not ci_pip_taken(actor).
     Time 1 minute.
     On success { Assert following(pip, actor). }
     Result "He gets up, quite slowly, with the candle in one hand and the other held out, a little, to nobody; and Nell, without a word, takes hold of it, and holds it for a moment, and lets go. 'Bring him back,' she says, 'if it's no good.' Pip puts his hat on, with the stub in it, and the leather Owl over his eyes, and takes hold of the back of your coat in his fist. 'I'll be nobody,' he tells you, as one telling the time. 'Up there. Only I'll be nobody *with a candle*.'".
