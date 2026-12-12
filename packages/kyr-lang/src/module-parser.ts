@@ -396,7 +396,7 @@ export class ModuleParser {
     const at = place.children[0]?.children[1]?.sourceString;
     if (parameters.children.length) {
       action.parameters = ModuleParser.ast(parameters.children[0]!) as Operator['parameters'];
-    } else if (at) { action.parameters = ActPlace.parameters.map(p => ({ ...p })); }
+    } else if (at || along.children.length) { action.parameters = ActPlace.parameters.map(p => ({ ...p })); }
     const seen = new Set<string>();
     for (const child of parts.children) {
       const { field, value, once } = ModuleParser.ast(child) as Field & { once?: true };

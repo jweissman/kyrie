@@ -9,26 +9,27 @@ import { ActPrice } from './act-price';
 export class ActPlace {
   static readonly parameters: readonly { name: string; type: string }[] = [{ name: 'actor', type: 'group' },
     { name: 'site', type: 'place' }];
-  // An act at a place, if it is at one; one with someone is at one. Its price, where it has one, paid to them
-  // (ActPrice).
+  // An act at a place, if it is at one, or with someone. Its price, where it has one, paid to them (ActPrice).
   static placed(action: Operator, place: string | undefined, required: boolean,
     o: { payee?: string; gold?: string } = {}): void {
     if (o.gold) { ActPrice.lower(action, Number(o.gold), o.payee, required); }
-    if (place) { this.lower(action, place, required || !!o.gold, o.payee); return; }
-    if (o.payee) { throw new Error(`Action ${action.id} is with ${o.payee}, and wants a place (at …)`); }
+    if (place || o.payee) { this.lower(action, place, required || !!o.gold, o.payee); }
   }
   // The act given its place's guard; written, its own Requires comes after it. Done with someone (`with tess`,
   // OR-6503), they are there too, after the company (at(tess, weir), as 2,119 Requires had written by hand), and it is
-  // spoken with them (its Speaker, where it names none: one naming another is refused).
-  static lower(action: Operator, place: string, required: boolean, along?: string): void {
+  // spoken with them (its Speaker, where it names none: one naming another is refused). With someone and at no place
+  // of its own, it is the company's where it stands and they are there with it (at(tess, site)): the act done with
+  // them wherever they are met.
+  static lower(action: Operator, place: string | undefined, required: boolean, along?: string): void {
     const given = action.parameters ?? [];
     const missing = this.parameters.filter(p => !given.some(g => g.name === p.name && g.type === p.type));
     if (missing.length) {
-      throw new Error(`Action ${action.id} at ${place}: an act at a place is the company's where it stands, and `
-        + `wants the parameters ${missing.map(p => `${p.name}: ${p.type}`).join(', ')}`);
+      throw new Error(`Action ${action.id} ${place ? `at ${place}` : `with ${along}`}: an act at a place is the `
+        + `company's where it stands, and wants the parameters ${missing.map(p => `${p.name}: ${p.type}`).join(', ')}`);
     }
     const guard: Predicate[] = [this.call('able', 'actor'), this.call('company', 'actor'),
-      this.call('at', 'actor', 'site'), this.call('at', 'actor', place), ...along ? [this.call('at', along, place)] : []];
+      this.call('at', 'actor', 'site'), ...place ? [this.call('at', 'actor', place)] : [],
+      ...along ? [this.call('at', along, place ?? 'site')] : []];
     if (along && action.speaker && action.speaker !== along) {
       throw new Error(`Action ${action.id} is with ${along}, and spoken with ${action.speaker}: say one`);
     }

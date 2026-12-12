@@ -5,6 +5,7 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 
 // An act done with someone (OR-6503): `Action … at <place> with <someone>` is the act that writes them there by hand
 // and is spoken with them, said once; the parser lowers it to their presence after the company's and to its Speaker.
+// At no place of its own (`Action … with <someone>`), they are where the company stands (at(<someone>, site)).
 // The codemod (scripts/kyr-with.ts) says so where an act wrote both, each file proved to make what it made; the
 // hand-written presences counted, and the count may only fall.
 const module = (act: string) => `Module t "T" {
@@ -30,8 +31,25 @@ describe('an act done with someone', () => {
     const alone = action('  Action ask "Ask Tess" at yard with tess {\n    Result "ok".\n  }');
     expect(sorted(alone)).toEqual(sorted(action(hand.replace(' and true', ''))));
   });
-  it('is refused with no place, or spoken with someone else', () => {
-    expect(() => ModuleParser.parse(module('  Action ask "Ask Tess" with tess {\n    Result "ok".\n  }'))).toThrow();
+  it('at no place of its own, is the company\'s where it stands, with them there', () => {
+    const anywhere = `  Action ask(actor: group, site: place) "Ask Tess" {
+    Speaker tess. Time 2 minutes.
+    Requires able(actor) and company(actor) and at(actor, site) and at(tess, site) and true.
+    Result "ok".
+  }`;
+    const said = action(
+      '  Action ask "Ask Tess" with tess {\n    Requires true.\n    Time 2 minutes.\n    Result "ok".\n  }');
+    expect(sorted(said)).toEqual(sorted(action(anywhere)));
+    const { text: after, acts } = KyrWith.converted(module(anywhere));
+    expect(acts).toEqual(['ask']);
+    expect(after).toContain('Action ask(actor: group, site: place) "Ask Tess" with tess {\n    Time 2 minutes.');
+    expect(KyrWith.made(after)).toBe(KyrWith.made(module(anywhere)));
+    // One that writes no guard of the company's is not the form's, and is left.
+    expect(KyrWith.converted(module(anywhere.replace('able(actor) and company(actor) and ', ''))).acts).toEqual([]);
+  });
+  it('is refused spoken with someone else, or without the company\'s parameters', () => {
+    expect(() => ModuleParser.parse(module('  Action ask(who: group) "Ask Tess" with tess {\n    Result "ok".\n  }')))
+      .toThrow('wants the parameters');
     expect(() => action('  Action ask "Ask" at yard with tess {\n    Speaker owen.\n    Result "ok".\n  }'))
       .toThrow('is with tess, and spoken with owen');
   });

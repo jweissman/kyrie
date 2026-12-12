@@ -14,7 +14,9 @@ import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
 export class KyrWith {
-  private static readonly action = /^( {2}Action \w+(?:\([^)]*\))? "(?:[^"\\]|\\.)*"(?: once)? at (\w+)) \{$/;
+  // An act's head: its id, parameters, label and once; its place, if it has one; its price, if it has one.
+  private static readonly action =
+    /^( {2}Action \w+(?:\([^)]*\))? "(?:[^"\\]|\\.)*"(?: once)?)(?: at (\w+))?( for \d+ gold)? \{$/;
   // A Requires clause that writes someone's presence by hand: at(<someone>, …) of anyone but the company.
   static readonly presence = /\bat\((?!actor\b|party\b)[a-z_]\w*, /;
   static files(paths: string[]): string[] {
@@ -30,30 +32,41 @@ export class KyrWith {
     return [...new Bun.Glob('**/*.kyrt').scanSync(root)].map(f => join(root, f)).sort();
   }
   // A text with each act it can say so said so: the act's header given `with <someone>`, the presence taken from its
-  // Requires (the clause gone where it was all it said), its Speaker line gone.
+  // Requires (the clause gone where it was all it said), its Speaker line gone. An act at a place wrote them there
+  // first (at(tess, yard)); one at none wrote the company's guard where it stands and them there with it
+  // (able(actor) and company(actor) and at(actor, site) and at(tess, site)), which the form lowers to.
   static converted(text: string): { text: string; acts: string[] } {
     const lines = text.split('\n'), out: string[] = [], acts: string[] = [];
     for (let i = 0; i < lines.length; i++) {
       const head = this.action.exec(lines[i]!), end = head ? lines.indexOf('  }', i) : -1;
-      const made = head && end > i ? this.act(lines.slice(i + 1, end), head[2]!) : undefined;
+      const made = head && end > i ? this.act(lines.slice(i + 1, end), head[2]) : undefined;
       if (!head || !made) { out.push(lines[i]!); continue; }
-      out.push(`${head[1]} with ${made.with} {`, ...made.body, '  }');
+      const at = head[2] ? ` at ${head[2]}` : '';
+      out.push(`${head[1]}${at} with ${made.with}${head[3] ?? ''} {`, ...made.body, '  }');
       acts.push(/Action (\w+)/.exec(head[1]!)![1]!); i = end;
     }
     return { text: out.join('\n'), acts };
   }
-  private static act(body: string[], place: string): { with: string; body: string[] } | undefined {
-    const r = body.findIndex(l => l.startsWith('    Requires ')), s = body.findIndex(l => /^ {4}Speaker \w+\.$/.test(l));
-    const m = r >= 0 ? new RegExp(`^ {4}Requires at\\((\\w+), ${place}\\)( and (.*))?\\.$`).exec(body[r]!) : null;
-    const speaker = s >= 0 ? /^ {4}Speaker (\w+)\.$/.exec(body[s]!)![1] : undefined;
+  private static act(body: string[], place: string | undefined): { with: string; body: string[] } | undefined {
+    const r = body.findIndex(l => l.startsWith('    Requires '));
+    const s = body.findIndex(l => /^ {4}Speaker \w+\.(?: |$)/.test(l));
+    const guard = place ? `at\\((\\w+), ${place}\\)`
+      : 'able\\(actor\\) and company\\(actor\\) and at\\(actor, site\\) and at\\((\\w+), site\\)';
+    const m = r >= 0 ? new RegExp(`^ {4}Requires ${guard}(?:\\.$| and (.*)$)`).exec(body[r]!) : null;
+    // Its Speaker, and what else its line says after it (`Speaker orme. Time 5 minutes.`), which stays.
+    const [, speaker, rest] = s >= 0 ? /^ {4}Speaker (\w+)\.(?: (.*))?$/.exec(body[s]!)! : [];
     if (!m || speaker !== m[1]) { return undefined; }
-    const out = body.flatMap((l, i) => i === s ? [] : i === r ? m[3] ? [`    Requires ${m[3]}.`] : [] : [l]);
+    const out = body.flatMap((l, i) => i === s ? rest ? [`    ${rest}`] : []
+      : i === r ? m[2] ? [`    Requires ${m[2]}`] : [] : [l]);
     return { with: m[1]!, body: out };
   }
   // Where in the text a part stands (a reference's span, the module's sites), which a text written otherwise moves.
   private static readonly placed = new Set(['span', 'spans', 'sites']);
   // What Kyr makes of a text, but for where its parts stand in it, every field in one order.
   static made(text: string): string {
+    try { return this.parsed(text); } catch (e) { return `refused: ${(e as Error).message}`; }
+  }
+  private static parsed(text: string): string {
     const module = ModuleParser.parseWithin(CanonVocabulary.context(), text) as unknown as Record<string, unknown>;
     return JSON.stringify(this.sorted(module));
   }
