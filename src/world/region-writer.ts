@@ -191,12 +191,12 @@ export class RegionWriter {
     const head = `Module ${this.id} ${JSON.stringify(region.name)} {`, parts: string[][] = [[]];
     // (Its templates' sections filled as values: ModuleSource.written.)
     const body = ModuleSource.written(() => this.body(region, taken, vocabulary));
-    const own = body.filter(l => RegionWriter.ownKind.test(l));
+    const own = body.filter(l => ModuleSource.ownKind(l));
     // A file ends only where a statement does: a rule whose words come on the line after its condition had been cut
     // between them (a rover's coming, 11 November: the drowned stair's country failed to parse).
     let depth = 0, size = 0, ended = true;
-    for (const line of [...own, ...body.filter(l => !RegionWriter.ownKind.test(l))]) {
-      if (depth === 0 && ended && size > 40000) { parts.push([]); size = 0; }
+    for (const line of [...own, ...body.filter(l => !ModuleSource.ownKind(l))]) {
+      if (depth === 0 && ended && size > 40000 && !ModuleSource.follows(line)) { parts.push([]); size = 0; }
       // (A declaration made as a value counted as its Kyr, so that the files part where the text's would.)
       const value = ModuleSource.is(line);
       parts.at(-1)!.push(line); size += value ? ModuleSource.width(line) : line.length;
@@ -239,8 +239,6 @@ export class RegionWriter {
   }
   // A file the module reads as Kyr (not what stands beside one for inspection, nor its declarations made as values).
   static readsAsKyr(name: string): boolean { return !/\.ir\.(json|kyr)$/.test(name); }
-  // A kind of thing or creature the country declares for itself (Kind delver_token "a Delver's token" is …).
-  private static readonly ownKind = /^\s*(Kind|Species) [A-Za-z_][\w]* "/;
   // How many blocks a line opens, less those it closes, outside its quoted text.
   private static braces(line: string): number {
     return [...line.replace(/"(?:[^"\\]|\\.)*"/g, '')].reduce((n, c) => n + (c === '{' ? 1 : c === '}' ? -1 : 0), 0);

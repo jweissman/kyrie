@@ -12,11 +12,11 @@ export class TownMatters {
   static lines(s: Settlement): string[] {
     const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
     return [
-      TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'Who owes the house, who lodges `
+      ...TownMatters.topic(keeper, `Ask {${keeper}} what the matter is in ${town}`, `'Who owes the house, who lodges `
         + `upstairs, and what is under the town that nobody goes near,' says {${keeper}}. 'Ask me.'`),
-      TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is poor,' says `
+      ...TownMatters.topic(merchant, `Ask {${merchant}} what the matter is in ${town}`, `'Trade is poor,' says `
         + `{${merchant}}. 'Folk talk of the old places out in the country, and of trouble under the town.'`),
-      TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'The dead do not all lie quiet here,' `
+      ...TownMatters.topic(priest, `Ask {${priest}} what the matter is in ${town}`, `'The dead do not all lie quiet here,' `
         + `says {${priest}}, 'and the living bring me their quarrels.'`)];
   }
   // In the reference game's town, thin and mundane (the owner, 26 November: "extremely simple and mostly mundane, and
@@ -25,15 +25,15 @@ export class TownMatters {
   // Each archetype's three say it in their own words (SettlementArchetypes: the woods' and the coast's).
   static plain(s: Settlement, said: [string, string, string]): string[] {
     const town = s.name, keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
-    return [keeper, merchant, priest].map((who, i) => TownMatters.topic(who, `Ask {${who}} what the matter is in ${town}`,
+    return [keeper, merchant, priest].flatMap((who, i) => TownMatters.topic(who, `Ask {${who}} what the matter is in ${town}`,
       said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`).replace('{priest}', `{${priest}}`)));
   }
-  private static topic(who: string, label: string, says: string): string {
+  private static topic(who: string, label: string, says: string): string[] {
     const q = TownMatters.q, then = [ModuleSource.change('assert', 'toldMatter', who, 'actor')];
-    const kyr = `  Topic ${who}_matter with ${who} ${q(label)} when not toldMatter(${who}, actor) once {\n`
-      + `    Says ${q(says)}.\n    On discuss { Assert toldMatter(${who}, actor). }\n  }`;
-    // The Topic its lines make, as a value (OR-8067).
+    const kyr = [`  Topic ${who}_matter with ${who} ${q(label)} when not toldMatter(${who}, actor) once {\n`
+      + `    Says ${q(says)}.\n    On discuss { Assert toldMatter(${who}, actor). }\n  }`];
+    // The Topic its lines make, as a value (OR-8067): its Kyr one line of the writer's, as it was.
     return ModuleSource.topic({ id: `${who}_matter`, keeper: who, title: label, says, knows: [], once: true, then,
-      when: `not toldMatter(${who}, actor)` }, [kyr], { generator: 'town-matters', construct: 'Topic' })[0]!;
+      when: `not toldMatter(${who}, actor)` }, kyr, { generator: 'town-matters', construct: 'Topic' });
   }
 }

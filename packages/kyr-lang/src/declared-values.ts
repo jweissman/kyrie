@@ -20,11 +20,22 @@ export class DeclaredValues {
     this.placing = values;
     try { return parse(); } finally { this.placing = []; }
   }
+  // A kind of the module's own (`Kind …`, `Species …`) made as a value: declared with the text's own kinds, before
+  // anything else the module declares (ModuleMade, CatalogParser.declare), never where its line was (OR-8067).
+  static kind(d: Declared): boolean {
+    return 'field' in d && (d.field.field === 'localkind' || d.field.field === 'localspecies');
+  }
+  // The module's own kinds made as values, each with where its line was and who made it, a copy each.
+  static kinds(): { field: DeclaredField; at: number; generator: string }[] {
+    return this.placing.filter(d => DeclaredValues.kind(d)).map(d => ({
+      field: structuredClone((d as { field: DeclaredField }).field), at: d.at ?? 0,
+      generator: `${d.provenance.generator}/${d.provenance.construct}` }));
+  }
   // starts: where each of the text's declarations begins, by the character; declare: the text's i-th declared;
   // placed: each value declared, told what it is.
   static interleave(starts: number[], at: { context: VocabularyContext; module: Module; into: Into },
     declare: (i: number) => void, placed: (value: Placed, place: () => void) => void) {
-    const sorted = [...this.placing].sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
+    const sorted = this.placing.filter(d => !DeclaredValues.kind(d)).sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
     let next = 0;
     starts.forEach((start, i) => {
       for (; next < sorted.length && (sorted[next]!.at ?? 0) <= start; next++) {

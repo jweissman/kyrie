@@ -39,8 +39,11 @@ export class ModuleMade {
       goal: { kind: 'boolean', value: false }, budget: { kind: 'number', value: 10 } };
     const information: DiscoveryDefinition[] = [], singleton = new Set<string>(), into = { information, singleton };
     const sites = new DeclarationSites(module);
-    // A module's own kinds come first, wherever they are written, so that its items and people may be of them.
-    sites.together(ModuleMade.kinds(fields, starts), () => CatalogParser.declare(context, module, fields, locate));
+    // A module's own kinds come first, wherever they are written, so that its items and people may be of them: the
+    // text's and those a generator made as values (DeclaredValues.kinds), in the order their lines were.
+    const own = ModuleMade.own(fields, starts);
+    sites.together(own.spans, () => CatalogParser.declare(context, module, own.fields,
+      (i, run) => own.text[i] === undefined ? run() : locate(own.text[i]!, run)));
     // And what a generator declared for it as values, each where its line was (DeclaredValues).
     DeclaredValues.interleave(starts, { context, module, into },
       i => sites.during({ field: fields[i]!.field, at: starts[i]! }, DeclarationSites.primary(fields[i]!),
@@ -97,5 +100,17 @@ export class ModuleMade {
   private static kinds(fields: Field[], starts: number[]) {
     return fields.flatMap(({ field, value }, i) => field === 'localkind' || field === 'localspecies'
       ? [{ name: (value as { id: string }).id, span: { field, at: starts[i]! } }] : []);
+  }
+  // The fields the catalog is declared from: the text's, with the kinds made as values among them where their lines
+  // were (text: each one's index among the text's fields, none for a value's); and the kinds' sites.
+  private static own(fields: Field[], starts: number[]) {
+    const values = DeclaredValues.kinds();
+    if (!values.length) { return { fields, text: fields.map((_f, i) => i), spans: ModuleMade.kinds(fields, starts) }; }
+    const all = [...fields.map((f, i) => ({ f, at: starts[i]!, i })),
+      ...values.map(v => ({ f: v.field as Field, at: v.at, i: undefined }))].sort((a, b) => a.at - b.at);
+    const spans = all.flatMap(({ f, at, i }) => f.field === 'localkind' || f.field === 'localspecies'
+      ? [{ name: (f.value as { id: string }).id, span: { field: f.field, at,
+        ...i === undefined ? { generator: values.find(v => v.at === at && v.field === f)!.generator } : {} } }] : []);
+    return { fields: all.map(x => x.f), text: all.map(x => x.i), spans };
   }
 }

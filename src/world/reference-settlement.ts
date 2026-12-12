@@ -200,12 +200,11 @@ export class ReferenceSettlement {
   // and whatever of value comes up out of the ground, as far as their purse goes.
   private static trader(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
     const q = JSON.stringify, t = s.id;
-    return [`  Person ${t}_merchant ${q(s.merchant)} at ${t}_shop { Role "keeper of the store at ${s.name}, who`
+    return SettlementWriter.purse(`  Person ${t}_merchant ${q(s.merchant)} at ${t}_shop { Role "keeper of the store at ${s.name}, who`
       + ` ${this.archetype(region).words.merchant}". ${SettlementWriter.of(s, 'merchant', region)}`
       + ` Peaceable.${SettlementWriter.pronoun(s, 'merchant', f)} ${this.sells([...this.provisions, ...this.arms, ...this.dearer])}`
-      + ` Buys grave_rings for 8 coin. Buys chapel_plate for 12 coin. }`
-    , SettlementWriter.purse(`${t}_merchant`, 600, [...RegionShops.dealing(`${t}_merchant`, 'general'),
-      ...RegionShops.dealing(`${t}_merchant`, 'arms')], 'reference-settlement')];
+      + ` Buys grave_rings for 8 coin. Buys chapel_plate for 12 coin. }`, { who: `${t}_merchant`, coin: 600, generator: 'reference-settlement',
+      deals: [...RegionShops.dealing(`${t}_merchant`, 'general'), ...RegionShops.dealing(`${t}_merchant`, 'arms')] });
   }
   // Trader 2: what the country gives, and exchange; whatever is gathered or hunted in the woods is bought here, and
   // everything heard of them is told here (the rumours of the country are this one's, as an innkeeper's are). The
@@ -217,11 +216,10 @@ export class ReferenceSettlement {
     const local = own.stock.filter(([w]) => !have.has(w) && !this.provisions.some(([p]) => p === w));
     const buys = [...new Map([...own.buys, ...Herbals.buys()]).entries()]
       .map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ');
-    return [`  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${words.role ?? own.role} at ${s.name}, who`
+    return SettlementWriter.purse(`  Person ${t}_innkeeper ${q(s.innkeeper)} at ${t}_taproom { Role "${words.role ?? own.role} at ${s.name}, who`
       + ` ${words.dealer}". ${SettlementWriter.of(s, 'innkeeper', region)}`
-      + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }`
-    , SettlementWriter.purse(`${t}_innkeeper`, 200, [...RegionShops.dealing(`${t}_innkeeper`, 'remedies'),
-      ...RegionShops.dealing(`${t}_innkeeper`, 'rare')], 'reference-settlement')];
+      + ` Profession herbalist. Peaceable.${SettlementWriter.pronoun(s, 'innkeeper', f)} ${this.sells([...local, ...this.remedies, ...this.chest])}${buys ? ` ${buys}` : ''} }`, { who: `${t}_innkeeper`, coin: 200, generator: 'reference-settlement',
+      deals: [...RegionShops.dealing(`${t}_innkeeper`, 'remedies'), ...RegionShops.dealing(`${t}_innkeeper`, 'rare')] });
   }
   // The shrine: rest (a pallet by its fire for a coin, or a night on its floor for a ration), recovery (a dressing,
   // and the old learning of a restoration) and reflection, at its altar (RegionFaith).

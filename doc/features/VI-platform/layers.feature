@@ -735,6 +735,17 @@ Feature: Architecture and layers
       and canonical game as main (4834283e6), byte for byte. Text on s0 236 -> 162; read back in the core (world)
       64 -> 61. A multi-line value written as its Kyr is its lines, one each, so that a country's files part where
       they did. The old dark's pin reads the deep's lines as Kyr (ModuleSource.text)
+    Note: slice 3 (15 Dec, lang-1215): a country's own kinds as values. A module's own Kind or Species made as a value
+      is declared with the text's own kinds, first and in the order their lines were (DeclaredValues.kinds,
+      ModuleMade.own; packages/kyr-lang/test/value-kinds), so the templates fill them from their shapes like any
+      declaration (TemplateShapes no longer holds them back) and the deep's stones are values too; a country's first
+      file still holds them first (ModuleSource.ownKind). A value that stood in its writer's one line with another
+      keeps that line's width (pad: a town's matters, each trader's purse) and a purse is never where a file is parted
+      (follows), so the files part where they did. Values equal the text path, and each world is main's campaign module
+      and canonical game byte for byte, on all nine of s0, kite, a1, iscoed, mere, thorn, wren, kahitude and ember
+      (mere and wren had moved under slices 1 and 2 before the pad: those two slices' files parted elsewhere there).
+      Text on s0 162 -> 111. Left: origin.kyr (40) and arrival.kyr (11), the towns' Persons (15) and the works'
+      denned Persons, the deep's own lines, the borders' notices (Discovery and leadsTo, filled as a template's parts)
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction

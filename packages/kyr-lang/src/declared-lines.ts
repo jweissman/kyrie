@@ -57,7 +57,7 @@ export class DeclaredLines {
   // How many lines its Kyr takes, and how wide it is on them all, without writing a fact's.
   static lines(d: Declared): number { return d.joined ? 0 : d.kyr === undefined ? 1 : d.kyr.split('\n').length; }
   static width(d: Declared): number {
-    if (d.kyr !== undefined) { return d.kyr.replace(/\n/g, '').length; }
+    if (d.kyr !== undefined) { return d.kyr.replace(/\n/g, '').length + (d.pad ?? 0); }
     if ((d as { initial: Change }).initial.kind === 'set') { return DeclaredLines.kyr(d).length; }
     const { name, args } = (d as { initial: Change }).initial.call as { name: string; args: string[] };
     return '  Initially Assert '.length + name.length + 2 + args.reduce((n, a) => n + a.length, 0)

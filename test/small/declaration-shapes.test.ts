@@ -64,7 +64,7 @@ function drawn() {
   // all their declarations as values (OR-8360, 14 December, read cold: 30 known and 50 filled, where the base had 281
   // and 1 617): what is left as text is the country's own kinds, the reference town's people and the deep's few. Fewer
   // again since the town's head and its facts are values (OR-8067, 15 December: 33 filled, cold; 14 once the
-  // caches, histories and matters are too).
-  expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(10);
-  expect(filled).toBeGreaterThan(10);
+  // caches, histories and matters are too; 9 known and 10 filled once a country's own kinds are values).
+  expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(5);
+  expect(filled).toBeGreaterThan(5);
 }

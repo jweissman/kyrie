@@ -29,7 +29,11 @@ export type DeclaredField = { field: 'action'; value: Operator & { once: true } 
   | Field;
 export type Declared = ({ observation: Observation } | { action: Operator } | { passage: PassageSpec }
   | { initial: Change } | { field: DeclaredField })
-  & { kyr?: string; provenance: Provenance; at?: number; joined?: true };
+  & { kyr?: string; provenance: Provenance; at?: number; joined?: true; pad?: number; follows?: true };
+// pad: the characters its writer's line held besides its Kyr's own (the newlines of one line that stood for several),
+// counted in its width, so that a country's files part where they did when it was that text (RegionWriter.files);
+// follows: it was written on the line after the one before it, in one line of its writer's, and so is never where a
+// file is parted (see follows).
 // One file's declarations made here. Each keeps its place among the file's own by where its line was (at): a file's
 // observations and actions are made by many of its declarations (a thing's states, a discovery's finds, a thing's
 // changes), in the order they are written, so the parser declares each value as it comes to that place, between the
@@ -183,16 +187,21 @@ export class ModuleSource {
       ...t.once ? { once: true } : {}, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
       requires: { kind: 'and', left: TemplatedPredicates.topic(t.keeper, false, ModuleParser.predicate), right: when },
       success: told, failure: [], cost: 1, time: 0 } as unknown as Operator & { once: true };
+    // (Where a writer's one line held its several, their newlines are its pad.)
+    const pad = kyr.reduce((n, k) => n + k.split('\n').length - 1, 0);
     return [ModuleSource.line({ ...t.once ? { field: { field: 'action' as const, value: action } } : { action },
-      kyr: kyr.join('\n'), provenance })];
+      kyr: kyr.join('\n'), provenance, ...pad ? { pad } : {} })];
   }
   // Declarations a generator writes on one line (`Initially Assert a(x). Initially Set b(x) to 3.`), as that one line
   // (DeclaredLines.several): each its value, the first carrying the line's Kyr, so every line after keeps its number.
-  static sharing(ds: readonly Declared[]): string {
+  // follows: on the line after another's in one line of its writer's (the newline between them its pad).
+  static sharing(ds: readonly Declared[], follows = false): string {
     const kyr = ds.map((d, i) => i ? DeclaredLines.kyr(d).trim() : DeclaredLines.kyr(d)).join(' ');
     return ModuleSource.asText ? kyr : DeclaredLines.several(ds.map((d, i) => i ? { ...d, kyr: '', joined: true as const }
-      : { ...d, kyr }));
+      : { ...d, kyr, ...follows ? { pad: 1, follows: true as const } : {} }));
   }
+  // Whether a writer's line is a value written on the line after the one before it (see Declared's follows).
+  static follows(line: string): boolean { return ModuleSource.is(line) && line.includes('"follows":true'); }
   // An initial value, as the parser makes `Initially Set <name>(<args>) to <n>.`
   static set(name: string, args: string[], n: number): Change {
     return { kind: 'set', call: { kind: 'call', name, args }, value: { kind: 'number', value: n } } as Change;
@@ -212,6 +221,13 @@ export class ModuleSource {
   // A declaration's line as it is made: its value, or its Kyr where values are written as their Kyr (asText).
   static value(d: Declared): string { return ModuleSource.asText ? DeclaredLines.kyr(d) : ModuleSource.line(d); }
   static is(line: string): boolean { return DeclaredLines.is(line); }
+  // A writer's line that declares a kind of its module's own (`Kind delver_token "a Delver's token" is …`, `Species
+  // …`), as its Kyr or as a value (OR-8067): what a country's first file holds first (RegionWriter.files).
+  static ownKind(line: string): boolean {
+    if (!line.startsWith(DeclaredLines.mark)) { return /^\s*(Kind|Species) [A-Za-z_][\w]* "/.test(line); }
+    // (Of several on one line, the first, as the line's Kyr begins with it.)
+    return /^\{("several":\[\{)?"field":\{"field":"local(kind|species)"/.test(line.slice(DeclaredLines.mark.length));
+  }
   static read(line: string): Declared { return DeclaredLines.read(line); }
   // A value's line as the Kyr it stands for (written now, for a fact: DeclaredLines.kyr).
   static twin(line: string): string { return DeclaredLines.kyr(DeclaredLines.read(line)); }

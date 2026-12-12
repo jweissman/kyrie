@@ -1408,6 +1408,7 @@
     "test/small/talk-digit-settle.test.ts": 2,
     "test/small/talk-how.test.ts": 271,
     "packages/kyr-lang/test/templated-predicates.test.ts": 190,
+    "packages/kyr-lang/test/value-kinds.test.ts": 460,
     "test/small/text-inference-ratchet.test.ts": 20,
     "test/small/tie-words-timeless.test.ts": 10,
     "test/small/title-ways.test.ts": 21,

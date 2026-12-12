@@ -36,7 +36,9 @@ export class DeepCarried {
       if (!kind) { continue; }
       if (Stones.kinds.has(kind)) {
         const g = Stones.drawn(`${key}:${n}`, kind);
-        lines.push(`  Kind ${g.kind} ${q(g.name)} like ${g.type} worth ${g.worth} described ${q(g.text)}.`,
+        lines.push(ModuleSource.field({ field: 'localkind', value: { id: g.kind, name: g.name, base: { like: g.type },
+          worth: g.worth, description: g.text } }, `  Kind ${g.kind} ${q(g.name)} like ${g.type} worth ${g.worth} `
+          + `described ${q(g.text)}.`, { generator: 'deep-carried', construct: 'Kind' }),
           ModuleSource.item(this.provenance, { id: item, name: g.name, kind: g.kind, place: beyond }));
       } else {
         lines.push(ModuleSource.item(this.provenance, { id: item, name: DeepRooms.called(kind, at.purpose), kind,

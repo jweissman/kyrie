@@ -193,18 +193,22 @@ export class SettlementWriter {
     // Every merchant deals in valuables too, as far as their purse goes: a town's goes further than a hamlet's.
     const purse = ({ town: 600, village: 120 } as Record<string, number>)[s.size] ?? 60;
     const role = f.selling === 'shop' ? t.role : Foundings.fill(Foundings.table.selling.door.role, { role: t.role });
-    return [`  Person ${s.id}_merchant ${q(s.merchant)} at ${s.id}_${f.selling === 'shop' ? 'shop' : 'green'} { Role ${q(role)}. ${this.of(s, 'merchant', region)}`
+    return SettlementWriter.purse(`  Person ${s.id}_merchant ${q(s.merchant)} at ${s.id}_${f.selling === 'shop' ? 'shop' : 'green'} { Role ${q(role)}. ${this.of(s, 'merchant', region)}`
       + `${t.profession ? ` Profession ${t.profession}.` : ''} Peaceable.${this.pronoun(s, 'merchant', f)} ${sells}${buys ? ` ${buys}` : ''} }`,
-    SettlementWriter.purse(`${s.id}_merchant`, purse,
-      RegionShops.dealing(`${s.id}_merchant`, RegionShops.merchants[s.merchantType ?? 'chandler']), 'settlement-writer')];
+    { who: `${s.id}_merchant`, coin: purse, generator: 'settlement-writer',
+      deals: RegionShops.dealing(`${s.id}_merchant`, RegionShops.merchants[s.merchantType ?? 'chandler']) });
   }
-  // A trader's purse, on the line after them: they buy valuables, so far as it goes, and what they deal in (each fact
-  // its value, on its one line: ModuleSource.sharing, OR-8067).
-  static purse(who: string, coin: number, deals: readonly Change[], generator: string): string {
-    const provenance = { generator, construct: 'Initially' };
-    return ModuleSource.sharing([ModuleSource.change('assert', 'buysValuables', who),
-      ModuleSource.set('purse', [who], coin), ModuleSource.set('quantity', [who, 'gold'], coin), ...deals]
-      .map(initial => ({ initial, provenance })));
+  // A trader, and on the line after them their purse: they buy valuables, so far as it goes, and what they deal in
+  // (each fact its value, on its one line: ModuleSource.sharing, OR-8067). As Kyr, the one line of the writer's it was;
+  // as values, the person's line and the facts', counted with the newline between them (pad), so that a country's
+  // files part where they did.
+  static purse(person: string, p: { who: string; coin: number; deals: readonly Change[]; generator: string }):
+    string[] {
+    const provenance = { generator: p.generator, construct: 'Initially' };
+    const facts = ModuleSource.sharing([ModuleSource.change('assert', 'buysValuables', p.who),
+      ModuleSource.set('purse', [p.who], p.coin), ModuleSource.set('quantity', [p.who, 'gold'], p.coin), ...p.deals]
+      .map(initial => ({ initial, provenance })), true);
+    return ModuleSource.asText ? [`${person}\n${facts}`] : [person, facts];
   }
   // The merchant a settlement's trade supports.
   static trade(s: Settlement): MerchantType {
