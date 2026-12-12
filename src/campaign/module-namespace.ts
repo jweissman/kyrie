@@ -1,6 +1,7 @@
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
   type ObservationView, type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename,
   type ActionIdentity, WorldReceipts } from 'kyr-lang';
+import { ModuleKinds } from '../rules/module-kinds';
 import type { BoundRole } from './role-requirements';
 import type { CampaignDefinition, CampaignInstance, InstalledModule } from './definition';
 import type { ExportRole } from './module-exports';
@@ -72,11 +73,8 @@ export class ModuleNamespace {
   // Haskett's wages). The first installed keeps the name; every act and fact of this one names its own.
   private renamed(): string[] {
     const own = this.instance.module.catalog?.items ?? {}, taken = this.bindings.kinds?.items ?? {};
-    const bare = ModuleNamespace.bare;
-    return Object.keys(own).filter(id => taken[id] && bare(taken[id]) !== bare(own[id]!));
+    return Object.keys(own).filter(id => taken[id] && ModuleKinds.differs(taken[id], own[id]!));
   }
-  // What a kind is, whoever declared it (as LocalKinds compares them).
-  private static bare(kind: object): string { return JSON.stringify({ ...kind, source: undefined }); }
   private catalog(catalog: Module['catalog']): Pick<Module, 'catalog'> {
     if (!catalog?.items) { return catalog ? { catalog } : {}; }
     const items = Object.fromEntries(Object.entries(catalog.items).map(([id, k]) => [this.entities[id] ?? id, k]));

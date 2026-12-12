@@ -1,6 +1,7 @@
 import { VocabularyContext, type KindsMade, type LocalKindSpec, type LocalSpeciesSpec, type Vocabulary,
   MercyMacros } from 'kyr-lang';
-import { LocalKinds, type LocalCatalog } from './local-catalog';
+import { LocalKinds } from './local-catalog';
+import type { LocalCatalog } from '../rules/module-kinds';
 import { Canon } from './canon';
 import { FantasyVerbs } from './fantasy-verbs';
 import voices from '../../data/rules/voices.mercy' with { type: 'text' };

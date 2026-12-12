@@ -10,7 +10,7 @@ import { Effects, type EffectContext } from '../src/effects';
 import { Expressions } from '../src/rules/expressions';
 import { ItemCatalog } from '../src/item-catalog';
 import { CombatProjection } from '../src/combat-projection';
-import type { LocalCatalog } from '../src/canon/local-catalog';
+import type { LocalCatalog } from '../src/rules/module-kinds';
 import { KindDefenses } from '../src/kind-defenses';
 import { CombatTelling } from '../src/ui/combat-telling';
 import type { Modifiers } from '../src/rules/modifiers';

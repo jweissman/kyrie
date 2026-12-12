@@ -1,4 +1,4 @@
-import { LocalKinds } from '../canon/local-catalog';
+import { ModuleKinds } from '../rules/module-kinds';
 import { Spatial, Discovery, type DiscoveryBinding, type DiscoveryDefinition, World, ModuleParser, ModuleCompiler,
   ModuleWriter, type Instance, type Operator, type Module, type Person, type Predicate,
   EngineOwned, PutQuestions, Transitions } from 'kyr-lang';
@@ -119,7 +119,7 @@ export class ModuleAssembly {
       rules: [...(rules.rules ?? []), ...(situation.rules ?? [])],
       observations: [...(rules.observations ?? []), ...(situation.observations ?? [])],
       objectives: [...(rules.objectives ?? []), ...(situation.objectives ?? [])],
-      ...LocalKinds.merge(rules.catalog, situation.catalog),
+      ...ModuleKinds.merge(rules.catalog, situation.catalog),
       initial: [...rules.initial, ...situation.initial, ...information.initial,
         ...Discovery.lower(manifest.discoveries ?? []),
         ...(manifest.facts ?? []).map(row => ({ kind: 'assert' as const, call: ModuleWriter.call(row.name, ...row.args) })),

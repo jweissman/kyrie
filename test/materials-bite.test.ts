@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { AbilityUse } from '../src/ability-use';
 import { Canon } from '../src/canon/canon';
 import { CanonValidation } from '../src/canon/canon-validation';
-import type { LocalCatalog } from '../src/canon/local-catalog';
+import type { LocalCatalog } from '../src/rules/module-kinds';
 import { CombatProjection } from '../src/combat-projection';
 import { Content } from '../src/content';
 import { CreatureSchema } from '../src/creature';

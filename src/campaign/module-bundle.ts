@@ -4,7 +4,7 @@ import { RoleRequirements, type RoleContract } from './role-requirements';
 import { WorldConstructs, ModuleParser, KeptParses, TextHash, type VocabularyContext, type ReadAmong, type KindReads,
   type Module, Diagnostics, type SourceFile, Superseded, Bringing, ModuleSource, type FileSource, SemanticRecords,
   Routes, Caches, SceneMap, type WorldRule } from 'kyr-lang';
-import { LocalKinds } from '../canon/local-catalog';
+import { ModuleKinds } from '../rules/module-kinds';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
 import { ModuleNamespace, type ModuleDraft } from './module-namespace';
@@ -268,7 +268,7 @@ export class ModuleBundle {
       ...modules.some(m => m.semantic) ? { semantic: modules.flatMap(m => m.semantic ?? []) } : {},
       ...modules.some(m => m.stagings) ? { stagings: modules.flatMap(m => m.stagings ?? []) } : {},
       ...modules.some(m => m.bound) ? { bound: { acts: modules.flatMap(m => m.bound?.acts ?? []) } } : {},
-      ...LocalKinds.merge(...modules.map(m => m.catalog)) }, !part);
+      ...ModuleKinds.merge(...modules.map(m => m.catalog)) }, !part);
   }
   // `Rules settle.` is the module's, whichever of its files says it: every rule of every file settles (OR-8052). Read
   // as one file's alone, the rules of a script lowered beside its companion Kyr could never settle (a script cannot
@@ -483,7 +483,7 @@ export class ModuleBundle {
     const { context, key, own, mine, combined } = at;
     const made = context.reading(() => {
       const local = context.fork();
-      local.install(LocalKinds.merge(...mine.map(m => m.catalog)).catalog);
+      local.install(ModuleKinds.merge(...mine.map(m => m.catalog)).catalog);
       const parsed = this.merge(local, mine, at.part), shadowed = ModuleShadow.shared(parsed, combined);
       if (at.valued && shadowed.functions.length) {
         throw new Error(`A module declared in part as values names the shared rules' ${shadowed.functions.join(', ')}`);

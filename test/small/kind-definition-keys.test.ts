@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { deserialize, serialize } from 'node:v8';
 import '../../src/content';
-import { LocalKinds } from '../../src/canon/local-catalog';
+import { ModuleKinds } from '../../src/rules/module-kinds';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { CompiledModules } from '../../src/campaign/compiled-modules';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -24,7 +24,7 @@ const among = (name: string, worth: number) => {
   return context;
 };
 const text = 'Module heir "Heir" { Kind made "made" like token. }';
-const parsed = (context: VocabularyContext) => (LocalKinds.merge(ModuleParser.parseWithin(context, text).catalog)
+const parsed = (context: VocabularyContext) => (ModuleKinds.merge(ModuleParser.parseWithin(context, text).catalog)
   .catalog?.items?.made as { value?: number })
   ?.value;
 const source = new OverlayBundleSource(NodeBundleSource.shared, {

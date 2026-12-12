@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/battle';
 import { Canon } from '../src/canon/canon';
-import type { LocalCatalog } from '../src/canon/local-catalog';
+import type { LocalCatalog } from '../src/rules/module-kinds';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { ItemCatalog } from '../src/item-catalog';

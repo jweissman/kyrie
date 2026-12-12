@@ -2,12 +2,7 @@ import { Canon } from './canon';
 import type { ItemKind, Species } from '../rules/catalog-schema';
 import { parseAbility, type KindsMade, type LocalKindSpec, type LocalSpeciesSpec } from 'kyr-lang';
 import { FantasyVerbs } from './fantasy-verbs';
-
-export interface LocalCatalog extends KindsMade {
-  items?: Record<string, ItemKind & { mass?: number }>;
-  species?: Record<string, Species>;
-}
-type Declared = { source?: object };
+import { ModuleKinds, type LocalCatalog } from '../rules/module-kinds';
 
 export class LocalKinds {
   static readonly categories: ItemKind['category'][] = ['weapon', 'armor', 'tool', 'gear', 'consumable', 'equipment',
@@ -74,20 +69,20 @@ export class LocalKinds {
       if (prior && !this.items[id]) {
         throw new Error(`The kind of item ${id} is already in the catalog; give yours another name, or make it like ${id}`);
       }
-      if (prior && LocalKinds.differs(prior, item) && !allowShadow) {
+      if (prior && ModuleKinds.differs(prior, item) && !allowShadow) {
         throw new Error(`The kind of item ${id} is declared differently by two modules`);
       }
-      if (!prior || LocalKinds.differs(prior, item)) { this.items[id] = Object.freeze(item); }
+      if (!prior || ModuleKinds.differs(prior, item)) { this.items[id] = Object.freeze(item); }
     }
     for (const [id, species] of Object.entries(catalog?.species ?? {})) {
       const prior = this.species[id] ?? Canon.species[id];
       if (prior && !this.species[id]) {
         throw new Error(`The species ${id} is already in the catalog; give yours another name, or make it like ${id}`);
       }
-      if (prior && LocalKinds.differs(prior, species) && !allowShadow) {
+      if (prior && ModuleKinds.differs(prior, species) && !allowShadow) {
         throw new Error(`The species ${id} is declared differently by two modules`);
       }
-      if (!prior || LocalKinds.differs(prior, species)) { this.species[id] = Object.freeze(species); }
+      if (!prior || ModuleKinds.differs(prior, species)) { this.species[id] = Object.freeze(species); }
     }
   }
   signature(name: string): string | undefined {
@@ -100,23 +95,4 @@ export class LocalKinds {
     return JSON.stringify({ items: Object.keys(this.items).sort(), species: Object.keys(this.species).sort() });
   }
   local(id: string): boolean { return Object.hasOwn(this.items, id); }
-  static merge(...catalogs: (KindsMade | undefined)[]): { catalog?: LocalCatalog } {
-    for (const family of ['items', 'species'] as const) {
-      const seen = new Map<string, string>();
-      for (const [id, kind] of catalogs.flatMap(c => Object.entries(c?.[family] ?? {}))) {
-        const bare = this.bare(kind as Declared);
-        if (seen.has(id) && seen.get(id) !== bare) {
-          throw new Error(`The kind ${id} is declared differently by two modules`);
-        }
-        seen.set(id, bare);
-      }
-    }
-    const items = Object.assign({}, ...catalogs.map(c => c?.items ?? {})) as NonNullable<LocalCatalog['items']>;
-    const species = Object.assign({}, ...catalogs.map(c => c?.species ?? {})) as NonNullable<LocalCatalog['species']>;
-    const catalog = { ...Object.keys(items).length ? { items } : {},
-      ...Object.keys(species).length ? { species } : {} };
-    return Object.keys(catalog).length ? { catalog } : {};
-  }
-  static differs(a: object, b: object): boolean { return this.bare(a) !== this.bare(b); }
-  private static bare(x: object): string { return JSON.stringify({ ...x, source: undefined }); }
 }

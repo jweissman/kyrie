@@ -1105,7 +1105,9 @@ Feature: Architecture and layers
       test/small/bestiary-port): Canon.creature, catalogued, temperament, habitats, species and variations asked of
       it, the fantasy rules' own row 17 -> 3 (canon-ports.md, section 4). Materials and belief ports (catalog2-1215,
       src/ports/materials.ts, src/ports/belief.ts, test/small/materials-belief-port): the row 3 -> 0, layers 32 -> 29.
-      Next: the runtime's remaining src/canon imports (content's vocabulary, local-catalog, loot-tables, family-names)
+      The modules' own kinds joined in the rules (src/rules/module-kinds.ts: ModuleKinds.merge, differs), asking
+      nothing of the canon: module-assembly, module-bundle and module-installations no longer reach local-catalog
+      (layers 29 -> 26). Next: content's vocabulary, family-names, loot-tables
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

@@ -1,4 +1,4 @@
-import { LocalKinds } from '../canon/local-catalog';
+import { ModuleKinds } from '../rules/module-kinds';
 import { Costs } from '../costs';
 import { RoleRequirements } from './role-requirements';
 import { ModuleWriter, type Instance, type Module, type Signature, World,
@@ -175,7 +175,7 @@ export class ModuleInstallations {
       ...base?.semantic || incoming.semantic ? { semantic: [...base?.semantic ?? [], ...incoming.semantic ?? []] } : {},
       initial: [...(base?.initial ?? []), ...incoming.initial], actions: schemas,
       ...base?.charts || incoming.charts ? { charts: { ...base?.charts, ...incoming.charts } } : {},
-      ...LocalKinds.merge(base?.catalog, incoming.catalog),
+      ...ModuleKinds.merge(base?.catalog, incoming.catalog),
       ...base?.seen || incoming.seen ? { seen: { ...base?.seen, ...incoming.seen } } : {},
       goal: { kind: 'boolean', value: false }, budget: ModuleWriter.number(0) };
   }
