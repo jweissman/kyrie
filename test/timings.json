@@ -1068,6 +1068,7 @@
     "test/small/pin-ranger-mount.test.ts": 1125,
     "test/small/pin-remembered-favour.test.ts": 2474,
     "test/small/prologue-pages.test.ts": 1,
+    "test/small/presenter-graph.test.ts": 352,
     "test/small/promises-kept.test.ts": 1820,
     "test/small/promises.test.ts": 916,
     "test/small/quarry-pit.test.ts": 1612,
