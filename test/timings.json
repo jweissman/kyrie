@@ -2358,6 +2358,7 @@
     "test/small/asserted-facts.test.ts": 514,
     "test/small/two-sense-labyrinth.test.ts": 889,
     "test/small/trade-drawn.test.ts": 850,
-    "test/small/page-typed-reads.test.ts": 2500
+    "test/small/page-typed-reads.test.ts": 2500,
+    "test/small/readout-reads.test.ts": 1300
   }
 }

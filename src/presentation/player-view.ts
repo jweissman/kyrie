@@ -1,3 +1,4 @@
+import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
@@ -310,12 +311,16 @@ export class PlayerView {
       attributes: { strength: f.strength, dexterity: f.dexterity, constitution: f.constitution,
         intelligence: f.intelligence, wisdom: f.wisdom, charisma: f.charisma } }));
   }
-  // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is.
+  // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is. Kept
+  // while nothing it read of the world, nor of the creatures, the groups' members and the planners' waiting, has
+  // changed (ReadoutReads: the readout had read everything, and nothing that asked it could be kept).
   private static present(campaign: Campaign, actor: string, here: string, dark: boolean): PresentEntity[] {
     // Someone whose role turns on what holds is who they are now (see ObservationText.presented).
-    const world = campaign.world, now = ObservationText.presented(world);
-    return Presence.here(campaign, actor, here, dark)
-      .map(e => this.entity(campaign, world, e.roles ? now.get(e.id) ?? e : e));
+    return ReadoutReads.memo(campaign, `present\u0000${actor}\u0000${here}\u0000${dark}\u0000${campaign.playerActor}`, () => {
+      const world = campaign.world, now = ObservationText.presented(world);
+      return Presence.here(campaign, actor, here, dark)
+        .map(e => this.entity(campaign, world, e.roles ? now.get(e.id) ?? e : e));
+    });
   }
   private static spatial(campaign: Campaign, actor: string, location: Entity,
     choices: FrameRows): SpatialScene {
@@ -345,12 +350,11 @@ export class PlayerView {
   }
   private static entity(campaign: Campaign, world: World, e: Entity): PresentEntity {
     if (e.type === 'group') {
-      const read = campaign.readout, ids = read.inhabitants[e.id] ?? [], creatures = read.creatures;
-      const activity = this.activity(campaign, world, e.id);
+      const ids = ReadoutReads.inhabitants(campaign, e.id) ?? [], activity = this.activity(campaign, world, e.id);
       const condition = this.condition(world, e.id, campaign.playerActor);
       return { id: e.id, name: e.name, type: e.type, ...(activity ? { activity } : {}),
         ...(condition ? { condition } : {}),
-        members: ids.map(id => creatures.find(c => c.id === id)!).map(c => ({ name: c.name, raceId: c.raceId,
+        members: ids.map(id => ReadoutReads.creature(campaign, id)!).map(c => ({ name: c.name, raceId: c.raceId,
           classId: c.classId, level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp,
           ...c.backgroundId ? { backgroundId: c.backgroundId } : {},
           ...c.professionId ? { professionId: c.professionId } : {} })),
@@ -392,7 +396,7 @@ export class PlayerView {
   private static activity(campaign: Campaign, world: World, id: string): string | undefined {
     const actor = campaign.actors.find(a => a.id === id && !a.player);
     if (!actor || !world.module.relations.some(r => r.name === 'at') || !this.test(world, 'able', id)) { return undefined; }
-    const explained = Agency.explain(world, actor, campaign.operators, campaign.readout.waiting);
+    const explained = Agency.explain(world, actor, campaign.operators, ReadoutReads.waiting(campaign));
     const pursuing = explained.selected ?? explained.goals.find(g => g.applicable && !g.satisfied)?.id;
     const label = campaign.module.pursuits?.find(p => p.actor === id && p.id === pursuing)?.label;
     if (!label) { return undefined; }
