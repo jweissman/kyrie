@@ -46,10 +46,9 @@ Module larum "The Quiet in the Sky" {
   Discovery living_kills "In Ysgard a wound given by a living hand does not mend at the Hour: the living kill truly here, and nothing else does. Death has not come back to the Field. It came up the Pass.".
   Discovery ice_burial "The Sitters know the only burial there has ever been in Ysgard: a grave cut into the Old Ice, where the man Ithel killed lies with his eyes shut, under the little cairn at the foot of the steps.".
   Discovery quarrel_known "The Sitters say the war began over a game of Tabula: whether a man who came in at noon should play first or last. Nobody has asked them in seven hundred years.".
-  Action play_tabula(actor: group, site: place) "Play Aulus a game of Tabula" {
+  Action play_tabula(actor: group, site: place) "Play Aulus a game of Tabula" with aulus {
     Description "Stones and a board, a game of the Aenean world. He talks while he plays.".
-    Speaker aulus.
-    Requires able(actor) and company(actor) and at(actor, site) and at(aulus, site) and not tabulaWon(actor) and tabulaLost(actor) < 3.
+    Requires not tabulaWon(actor) and tabulaLost(actor) < 3.
     Time 3.
     Resolve check(actor, lore, dc_hard).
     On success { Assert tabulaWon(actor). Assert knows(actor, quarrel_known). Assert knows(actor, ithel_told). Assert knows(actor, living_kills). Assert knows(actor, ice_burial). }

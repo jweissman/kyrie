@@ -43,9 +43,9 @@ Module quarrel "The boundary stones" {
   }
   // A talker's own way to settle it (Mission 20's fourth round, E 140: three accounts of the stones gathered and no way
   // to use them): the priest talked round to say it to the merchant's face.
-  Action priest_witness(actor: group, site: place) "Talk {priest} round to say where the stones stood, to {trader}'s face" {
-    Speaker priest. Time 30 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(priest, site) and knows(actor, priest_knows)
+  Action priest_witness(actor: group, site: place) "Talk {priest} round to say where the stones stood, to {trader}'s face" with priest {
+    Time 30 minutes.
+    Requires knows(actor, priest_knows)
       and not restored(trader) and not bought(actor) and not asked(priest).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert asked(priest). Assert restored(trader). }

@@ -22,9 +22,8 @@ Module tallow "Tallow Deep" {
     On discuss { Assert motiveCurious(actor). }
   }
   // Orpe tests the asker.
-  Action name_ore "Take the black lump from Mistress Orpe's counter and say what it is" at counter {
-    Speaker orpe.
-    Requires at(orpe, counter) and not oreNamed(actor).
+  Action name_ore "Take the black lump from Mistress Orpe's counter and say what it is" at counter with orpe {
+    Requires not oreNamed(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
     On success { Assert oreNamed(actor). Increase quantity(actor, gold) by 6. }

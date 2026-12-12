@@ -68,23 +68,20 @@ Module walk "The Walk of the Milestones" {
 
   // ---- What can be laid before the Bench. Any of the three gives the Bench a reason to hold its hand until noon; the one that
   // answers what actually holds the bailiff gives him leave to give the Walk its leave.
-  Action names_to_bench(actor: group, site: place) "Lay Annet's roll of the names before {dray}, with Hal Dray's among them" {
-    Speaker dray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dray, site) and holding(actor, roll_kind) and knows(actor, hal_named) and not names_spoken(walk).
+  Action names_to_bench(actor: group, site: place) "Lay Annet's roll of the names before {dray}, with Hal Dray's among them" with dray {
+    Requires holding(actor, roll_kind) and knows(actor, hal_named) and not names_spoken(walk).
     Time 10 minutes.
     On success { Assert names_spoken(walk). Assert reprieve(walk). }
     Result "{dray} reads down the roll with a finger, which is not how he reads anything else, and stops. For some time he does not say anything. 'My mother,' he says at last, 'does not know I have heard that name aloud in eleven years.' He puts the roll down very gently. 'I will hold the Bench's hand until noon. I do not say more than that. Do not make me say more.'".
   }
-  Action grant_to_bench(actor: group, site: place) "Lay the milestone's grant of the road before {dray}" {
-    Speaker dray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dray, site) and knows(actor, stone_true) and not grant_shown(walk).
+  Action grant_to_bench(actor: group, site: place) "Lay the milestone's grant of the road before {dray}" with dray {
+    Requires knows(actor, stone_true) and not grant_shown(walk).
     Time 10 minutes.
     On success { Assert grant_shown(walk). Assert reprieve(walk). }
     Result "You give {dray} the inscription as you read it, line by line, and the Office's old phrases for the wayfarer who keeps the road. He asks you to say the third line again, and then the fourth, and then he takes out his tablet and writes it down, slowly, and reads it back to himself. 'Item,' he says, very quietly. 'It is a lawful thing.' He closes the tablet. 'I will hold the Bench's hand until noon.'".
   }
-  Action ledger_to_bench(actor: group, site: place) "Lay the steward's ledger before {dray}, with the note on his debt" {
-    Speaker dray.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dray, site) and holding(actor, walk_ledger_kind) and not ledger_shown(walk).
+  Action ledger_to_bench(actor: group, site: place) "Lay the steward's ledger before {dray}, with the note on his debt" with dray {
+    Requires holding(actor, walk_ledger_kind) and not ledger_shown(walk).
     Time 10 minutes.
     On success { Assert ledger_shown(walk). Assert exposed(walk). Assert reprieve(walk). }
     Result "{dray} reads the last page and does not read the rest. The colour goes out of him, and then comes back, slowly, as anger. 'I have been,' he says, 'a very obliging man.' He closes the ledger. 'I will hold the Bench's hand until noon. And then I will have a word with a gentleman in a plain coat.'".
@@ -109,9 +106,8 @@ Module walk "The Walk of the Milestones" {
     Result "You lift the ledger out from under the purse, and leave the purse, which makes it theft of a rarer kind. The last page has a note, in the same good plain hand: 'Dray's note, bought; 800 crowns; to be called when the Walk is at the Station.'".
   }
   Relation ledger_taken(group).
-  Action confront_orme(actor: group, site: place) "Put the steward's ledger in {orme}'s hand, and watch his face" {
-    Speaker orme.
-    Requires able(actor) and company(actor) and at(actor, site) and at(orme, site) and holding(actor, walk_ledger_kind) and patron_ready(walk).
+  Action confront_orme(actor: group, site: place) "Put the steward's ledger in {orme}'s hand, and watch his face" with orme {
+    Requires holding(actor, walk_ledger_kind) and patron_ready(walk).
     Time 5 minutes.
     On success { Assert exposed(walk). }
     Result "{orme} holds the ledger as one holds something that has been returned from the dead. 'You have been,' he says, with some courtesy, 'thorough.' He turns the ring on his finger once. 'My employer will be disappointed in me. I shall not be disappointed in you. It is rare, in this line, to be bested by someone who then does not do a worse thing.' He gets on his horse. 'Tell the Mile-Keeper the bread will stop. And that I am sorry about it, which is true.'".
@@ -124,9 +120,8 @@ Module walk "The Walk of the Milestones" {
     Says "'The Walk is not a heresy,' says {priest_a}, with the care of a man laying a plank across a ditch. 'It is a custom. I have no canon against customs. But the road is not holy, and a priest who says it is has the order of things wrong. The altar is holy. I should like it understood.' A pause. 'My curate says I am a hard man. I have been a priest forty years. I may be.' If the door is chained, it is on his word.".
   }
   Relation lifted_a(group).
-  Action vigil_a(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_a}, and ask whether it is a heresy" {
-    Speaker priest_a.
-    Requires able(actor) and company(actor) and at(actor, site) and at(priest_a, site) and interdict(walk_a) and capable(actor, rites) and not lifted_a(walk).
+  Action vigil_a(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_a}, and ask whether it is a heresy" with priest_a {
+    Requires interdict(walk_a) and capable(actor, rites) and not lifted_a(walk).
     Time 30 minutes.
     Resolve check(actor, rites, dc_hard).
     On success { Retract interdict(walk_a). Assert lifted_a(walk). Assert state(shrine_door_a, open). }
@@ -137,9 +132,8 @@ Module walk "The Walk of the Milestones" {
     Says "'They are decent people,' says {priest_b}, and sounds, for a moment, as though that were a complaint. 'They have no priest, and they do not seem to want one. They pray at their stones in the open air and they say the Name at the end, and it is a perfectly good Name. I have no case.' He looks at his hands. 'It is the not-asking that bothers me.'".
   }
   Relation lifted_b(group).
-  Action vigil_b(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_b}, and ask whether it is a heresy" {
-    Speaker priest_b.
-    Requires able(actor) and company(actor) and at(actor, site) and at(priest_b, site) and interdict(walk_b) and capable(actor, rites) and not lifted_b(walk).
+  Action vigil_b(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_b}, and ask whether it is a heresy" with priest_b {
+    Requires interdict(walk_b) and capable(actor, rites) and not lifted_b(walk).
     Time 30 minutes.
     Resolve check(actor, rites, dc_hard).
     On success { Retract interdict(walk_b). Assert lifted_b(walk). Assert state(shrine_door_b, open). }
@@ -150,9 +144,8 @@ Module walk "The Walk of the Milestones" {
     Says "'I am told that I am to forbid them,' says {priest_c}, 'and I find I cannot. I was a young man on that road once. If they want to say the names of the dead aloud, I should like to know who has the right to stop them.' He glances at the sky. 'The bishop's man will not see it that way. I will be told so, in writing.'".
   }
   Relation lifted_c(group).
-  Action vigil_c(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_c}, and ask whether it is a heresy" {
-    Speaker priest_c.
-    Requires able(actor) and company(actor) and at(actor, site) and at(priest_c, site) and interdict(walk_c) and capable(actor, rites) and not lifted_c(walk).
+  Action vigil_c(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_c}, and ask whether it is a heresy" with priest_c {
+    Requires interdict(walk_c) and capable(actor, rites) and not lifted_c(walk).
     Time 30 minutes.
     Resolve check(actor, rites, dc_hard).
     On success { Retract interdict(walk_c). Assert lifted_c(walk). Assert state(shrine_door_c, open). }
@@ -163,9 +156,8 @@ Module walk "The Walk of the Milestones" {
     Says "'I have not made up my mind,' says {priest_d}, and then, because that is not true: 'I have made up my mind to say nothing, and I am at some pains to do it well. It is a lonely thing, a decision to say nothing.' He straightens a candle that did not need it.".
   }
   Relation lifted_d(group).
-  Action vigil_d(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_d}, and ask whether it is a heresy" {
-    Speaker priest_d.
-    Requires able(actor) and company(actor) and at(actor, site) and at(priest_d, site) and interdict(walk_d) and capable(actor, rites) and not lifted_d(walk).
+  Action vigil_d(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_d}, and ask whether it is a heresy" with priest_d {
+    Requires interdict(walk_d) and capable(actor, rites) and not lifted_d(walk).
     Time 30 minutes.
     Resolve check(actor, rites, dc_hard).
     On success { Retract interdict(walk_d). Assert lifted_d(walk). Assert state(shrine_door_d, open). }

@@ -128,9 +128,8 @@ Module sennet "The Grand Tour" {
     Says "Old Bethan puts her hands on her hips. 'Josiah Pumphrey,' she says, loud enough for the Quay. 'Your gran, Hester Pumphrey, sold cockles to the sea-folk on those stairs before you were breeched, and sat on the top step to do it, and nobody fined her, and you used to sit in her lap and pull their hair.' The Quay has gone very quiet. The Harbourmaster has gone the colour of a boiled crab. 'That,' he says, 'is neither here nor there.' He looks at the Bylaws. He looks at the plate. 'An hour,' he says. 'Under my eye. For the child. And if she bites anyone it is on your heads.'".
     On discuss { Assert pumphreyRelents(pumphrey). }
   }
-  Action argue_pumphrey(actor: group, site: place) "Argue with Mr. Pumphrey, in front of the whole Quay, that a child going shopping is not a person of the sea" {
-    Speaker pumphrey.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pumphrey, site) and hapennyWish(hapenny) and not pumphreyRelents(pumphrey) and not argued(pumphrey).
+  Action argue_pumphrey(actor: group, site: place) "Argue with Mr. Pumphrey, in front of the whole Quay, that a child going shopping is not a person of the sea" with pumphrey {
+    Requires hapennyWish(hapenny) and not pumphreyRelents(pumphrey) and not argued(pumphrey).
     Time 1 minute.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert pumphreyRelents(pumphrey). Assert argued(pumphrey). }
@@ -139,9 +138,8 @@ Module sennet "The Grand Tour" {
     Otherwise "You put it to him, and he hears you out, and then reads you the Bylaw again, slowly, with the stresses in different places, until the Quay gets bored and goes back to work.".
   }
   Relation argued(group).
-  Action pumphrey_deposit(actor: group, site: place) "Offer Mr. Pumphrey the five coin in advance" {
-    Speaker pumphrey.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pumphrey, site) and hapennyWish(hapenny) and not pumphreyRelents(pumphrey) and quantity(actor, gold) >= 5.
+  Action pumphrey_deposit(actor: group, site: place) "Offer Mr. Pumphrey the five coin in advance" with pumphrey {
+    Requires hapennyWish(hapenny) and not pumphreyRelents(pumphrey) and quantity(actor, gold) >= 5.
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(pumphrey, gold) by 5. Assert pumphreyRelents(pumphrey). Assert pumphreyDeposit(pumphrey). }
     Result "'There is no provision,' says Mr. Pumphrey, 'for paying in advance.' He looks at the coins. He looks at the Bylaws, which have nothing to say. 'I will accept it,' he says, 'as a deposit,' and writes you a receipt in a beautiful hand.".

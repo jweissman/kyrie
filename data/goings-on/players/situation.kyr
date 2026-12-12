@@ -103,26 +103,26 @@ Module players "The players on the green" {
   Topic lem_why with lem "Ask Lem why he took the hat" when not lemSent(lem) and not hatHome(gosse) once {
     Says "'Wages,' says Lem. 'Four months of them. Four coin. He says next town, next town, and at the next town there's a new cloak for the king.' He drinks. 'I took what was mine and then I sat here, because the rest isn't mine and I'm not a thief, I'm just a fool who can't walk back into town.' He looks at the hat. 'There's twelve in it. Take the eight that's theirs if you want. I'm keeping my four.'".
   }
-  Action pay_lem(actor: group, site: place) "Pay Lem his four months' wages from your own purse, and take the hat back to the players" {
-    Speaker lem. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lem, site) and quantity(actor, gold) >= 4
+  Action pay_lem(actor: group, site: place) "Pay Lem his four months' wages from your own purse, and take the hat back to the players" with lem {
+    Time 2 minutes.
+    Requires quantity(actor, gold) >= 4
       and not lemSent(lem) and not hatHome(gosse) and not knows(actor, hat_loose).
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(lem, gold) by 4. Assert lemPaid(lem). Assert lemSent(lem).
       Assert knows(actor, hat_loose). Give hat to actor. Assert knows(actor, lem_kept). Retract at(lem, kiln). }
     Result "Lem looks at the four coins in your hand a long time before he takes them. Then he gets up, and dusts off the hat, and holds it out to you with both hands like a deacon with the plate. 'Tell him I'll see the Trial,' he says. 'From the yard, with the fishwives. Tell Patience I said goodbye.' He goes off along the common, west, not looking back.".
   }
-  Action talk_lem_back(actor: group, site: place) "Talk Lem into taking his four coin from the hat and giving the rest back" {
-    Speaker lem. Time 5 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lem, site) and not lemSent(lem) and not hatHome(gosse)
+  Action talk_lem_back(actor: group, site: place) "Talk Lem into taking his four coin from the hat and giving the rest back" with lem {
+    Time 5 minutes.
+    Requires not lemSent(lem) and not hatHome(gosse)
       and not knows(actor, hat_loose).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert lemSent(lem). Assert knows(actor, hat_loose). Give hat to actor. Assert knows(actor, lem_kept). Retract at(lem, kiln). }
     Result "You tell him what Hepzibah said: that it is written down, that he is owed it, that nobody thinks him a thief who matters. He counts four coins out of the hat into his own pocket, slowly, so you can see it is four. Then he gives you the hat. 'Tell Patience I said goodbye,' he says, and goes off west along the common, toward the march.".
     Otherwise "He holds the hat tighter. 'You're his,' he says. 'You talk like him.'".
   }
-  Action take_hat(actor: group, site: place) "Take the hat off Lem" {
-    Speaker lem. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lem, site) and not lemSent(lem) and not hatHome(gosse)
+  Action take_hat(actor: group, site: place) "Take the hat off Lem" with lem {
+    Time 2 minutes.
+    Requires not lemSent(lem) and not hatHome(gosse)
       and not knows(actor, hat_loose).
     Resolve check(actor, intimidation, dc_easy).
     On success { Assert lemSent(lem). Assert knows(actor, hat_loose). Give hat to actor. Retract at(lem, kiln). }
@@ -140,9 +140,9 @@ Module players "The players on the green" {
     Assert hatHome(gosse). }
 
   // ── Paying, or making the money ─────────────────────────────────────────────────────────────────────────────────
-  Action pay_reckoning(actor: group, site: place) "Pay {keeper} the players' reckoning, eight coin" {
-    Speaker keeper. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(keeper, site) and stuck(gosse) and not gone(gosse)
+  Action pay_reckoning(actor: group, site: place) "Pay {keeper} the players' reckoning, eight coin" with keeper {
+    Time 2 minutes.
+    Requires stuck(gosse) and not gone(gosse)
       and quantity(actor, gold) >= 8 and (knows(actor, on_green) or toldMatter(keeper, actor)).
     On success { Decrease quantity(actor, gold) by 8. Increase quantity(keeper, gold) by 8. Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse).
       Assert state(wagon, free). }

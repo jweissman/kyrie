@@ -71,9 +71,8 @@ Module silent_lord "The silent lord" {
     Says "'There was no muster,' says {keeper}. 'The keep has gone sour. We have three of its spearmen on the green, who say they have not been paid, and the castellan in her own oubliette, and the marshal in the chair. I do not know which of them is the worst.' {keeper} looks at the door. 'The three on the green want a toll for the king's roads. Pay it, or pay for the door.'".
   }
   Relation paid_keeper(group). Relation quash_forged(group).
-  Action show_remission(actor: group, site: place) "Show {crier} the lord's remission of the levy, in the lord's hand" {
-    Speaker crier.
-    Requires able(actor) and company(actor) and at(actor, site) and at(crier, site) and holding(actor, remission_kind) and (state(levy_post, called) or state(levy_post, pressed))
+  Action show_remission(actor: group, site: place) "Show {crier} the lord's remission of the levy, in the lord's hand" with crier {
+    Requires holding(actor, remission_kind) and (state(levy_post, called) or state(levy_post, pressed))
       and not decided(house).
     Time 2 minutes.
     Resolve check(actor, deception, dc_fair).

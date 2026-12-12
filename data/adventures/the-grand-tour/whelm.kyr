@@ -106,16 +106,14 @@ Module sennet "The Grand Tour" {
   }
   Relation mercyTrusts(group). Relation mercyKissed(group). Relation mercyNamed(group). Relation mercyWish(group). Relation mercySawLanterns(group).
   Relation mercyUp(group).
-  Action mercy_breath(actor: group, site: place) "Ask Mercy for breath" {
-    Speaker mercy.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mercy, site) and mercyTrusts(mercy) and not perrinDead(party) and not (granted(actor, breath) and breathUntil(actor) - watch(clock) > 6).
+  Action mercy_breath(actor: group, site: place) "Ask Mercy for breath" with mercy {
+    Requires mercyTrusts(mercy) and not perrinDead(party) and not (granted(actor, breath) and breathUntil(actor) - watch(clock) > 6).
     Time 1 minute.
     On success { Assert granted(actor, breath). Set grantedUntil(actor, breath) to 0. Set breathUntil(actor) to watch(clock) + 18. Assert mercyKissed(actor). }
     Result "She laughs, and takes your face in her two cold hands and kisses you on the mouth, and it tastes of salt and something green, and the water you are breathing goes soft and easy in your chest, like air in a warm room. 'There. Three hours. Then come up, or come back.' She lets go. 'Dry ones always ask so politely.'".
   }
-  Action hapenny_breath(actor: group, site: place) "Ask Ha'penny for some of her breath" {
-    Speaker hapenny.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hapenny, site) and hapennyInvites(hapenny) and not (granted(actor, breath) and breathUntil(actor) - watch(clock) > 3).
+  Action hapenny_breath(actor: group, site: place) "Ask Ha'penny for some of her breath" with hapenny {
+    Requires hapennyInvites(hapenny) and not (granted(actor, breath) and breathUntil(actor) - watch(clock) > 3).
     Time 1 minute.
     On success { Assert granted(actor, breath). Set grantedUntil(actor, breath) to 0. Set breathUntil(actor) to watch(clock) + 6. }
     Result "She puts her arms round your neck and kisses you on the nose, very loud. 'There. An hour. I'm little.' She considers. 'If it runs out, come up. Don't be brave. The brave ones are the ones on the bottom.'".

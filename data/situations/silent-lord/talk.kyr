@@ -174,9 +174,8 @@ Module silent_lord "The silent lord" {
     On success { Decrease quantity(actor, gold) by 80. Increase quantity(marshal, gold) by 80. Assert paid_off(house). Assert befriended(marshal, actor). }
     Result "{marshal} counts it, twice, because a man who has been owed money counts it twice. 'It will be paid out at noon,' he says. 'In the hall, in front of them. I would be glad if you would be there.' He does not say thank you. He holds your eye for a moment longer than he needs to, and that is the same thing.".
   }
-  Action show_order(actor: group, site: place) "Show {marshal} the pay-order in the lord's hand, and say the castellan sent you" {
-    Speaker marshal.
-    Requires able(actor) and company(actor) and at(actor, site) and at(marshal, site) and holding(actor, order_kind) and not paid_off(house).
+  Action show_order(actor: group, site: place) "Show {marshal} the pay-order in the lord's hand, and say the castellan sent you" with marshal {
+    Requires holding(actor, order_kind) and not paid_off(house).
     Time 2 minutes.
     Resolve check(actor, deception, dc_fair).
     On success { Spend order_kind from actor. Assert paid_off(house). Assert befriended(marshal, actor). }

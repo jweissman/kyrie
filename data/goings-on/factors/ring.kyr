@@ -90,9 +90,8 @@ Module factors "The factor who buys old bronze" {
     Says "'What I always do,' says {factor}. 'I keep the book. I have kept it nineteen years and I have never once been asked to add it up.' She turns the blotter a quarter, so that the stair is behind her and you are in front. 'The sum is in the leaf upstairs, in a second hand, and it is not mine. Take it, if the key fits. Whoever wrote that margin is a good deal further up than I am, and goes round, and I have never met him on the same night twice.'".
     On discuss { Assert knows(actor, counting_known). }
   }
-  Action press_factor(actor: group, site: place) "Put the cellar waybill to {factor}, and ask for the book" {
-    Speaker factor.
-    Requires able(actor) and company(actor) and at(actor, site) and at(factor, site) and holding(actor, ring_waybill) and not pressed(factor) and not routed(hands).
+  Action press_factor(actor: group, site: place) "Put the cellar waybill to {factor}, and ask for the book" with factor {
+    Requires holding(actor, ring_waybill) and not pressed(factor) and not routed(hands).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert pressed(factor). Give box_key to actor. Assert knows(actor, counting_known). Assert knows(actor, lieutenant_named). Assert seenSearch(cell). }
@@ -121,9 +120,8 @@ Module factors "The factor who buys old bronze" {
     On success { Decrease quantity(actor, gold) by 20. Increase quantity(lieutenant, gold) by 20. Assert tolerates(lieutenant, actor). Assert toldPrincipal(lieutenant). Assert talkedLieutenant(lieutenant). Assert knows(actor, principal_traced). }
     Result "The man in the good coat counts it twice, with his lips moving. 'I had a mind,' he says, 'that it would be thirty.' The coins go into a drawer that opens by a trick. 'He goes round. The town, here, the Ness, home: two days, three days, never the same night twice. At the Ness he has a loft over the boiling-house, and the ladder goes up from Salt Row. If the lamp in the gable is lit by day he is up it. The Dorothea puts in there from the quay, for four coin, if you ask the captain nicely.' He shuts the drawer. 'I am a man who believes in honest weights. That was an honest weight. Ask me what you like for the next half hour; after that I shall be a man who has never met you.'".
   }
-  Action lt_challenge(actor: group, site: place) "Tell {lieutenant} that a man of his rank should not be sitting at a chandler's table" {
-    Speaker lieutenant.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lieutenant, site) and temper(lieutenant) == 2 and not toldPrincipal(lieutenant) and able(lieutenant).
+  Action lt_challenge(actor: group, site: place) "Tell {lieutenant} that a man of his rank should not be sitting at a chandler's table" with lieutenant {
+    Requires temper(lieutenant) == 2 and not toldPrincipal(lieutenant) and able(lieutenant).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert tolerates(lieutenant, actor). Assert toldPrincipal(lieutenant). Assert talkedLieutenant(lieutenant). Assert knows(actor, principal_traced). }

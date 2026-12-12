@@ -16,9 +16,8 @@ Module wrongboat "The Wrong Boat" {
     On discuss { Assert bessAlly(actor). Assert bessMet(party). Assert following(bess, actor). }
   }
   // Without anything in your hands to show it, "it was Hob Garrod" is a thing you heard shouted on a quay.
-  Action bess_hob_bluff(actor: group, site: place) "Tell Bess the porter shouted Hob Garrod's name, and you know no more" {
-    Speaker bess.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bess, site) and confronted(party) and not bessMet(party) and not bessAlly(party) and not bessKnows(party) and not ladsSwept(party) and accused(party) and not hobKnown(actor) and not knows(actor, private_verse_read) and not hobMet(actor).
+  Action bess_hob_bluff(actor: group, site: place) "Tell Bess the porter shouted Hob Garrod's name, and you know no more" with bess {
+    Requires confronted(party) and not bessMet(party) and not bessAlly(party) and not bessKnows(party) and not ladsSwept(party) and accused(party) and not hobKnown(actor) and not knows(actor, private_verse_read) and not hobMet(actor).
     Time 0.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert bessAlly(actor). Assert bessMet(party). Assert following(bess, actor). }
@@ -27,9 +26,8 @@ Module wrongboat "The Wrong Boat" {
     Otherwise "'A porter shouted a name,' says Bess. 'You have a hamper and a porter. Give me the box and I will go and ask Hob myself.' She holds out her hands, and for the first time her voice is not level.".
   }
   // Standing on it is a gamble: if she believes it she goes, and if she does not she has the box and her thanks.
-  Action stand_on_it(actor: group, site: place) "Tell her it is not hers to ask for" {
-    Speaker bess.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bess, site) and confronted(party) and not bessMet(party) and not bessAlly(party).
+  Action stand_on_it(actor: group, site: place) "Tell her it is not hers to ask for" with bess {
+    Requires confronted(party) and not bessMet(party) and not bessAlly(party).
     Time 0.
     Resolve check(actor, intimidation, dc_hard).
     On success { Retract confronted(party). Assert bessMet(party). Assert bessKnows(party). Assert bessPitied(actor). Set trailLostAt(party) to watch(clock). Retract at(bess, site). Assert at(bess, quay). }
@@ -178,9 +176,8 @@ Module wrongboat "The Wrong Boat" {
   Topic warden_bess_disg with warden "Ask the quay-warden if anyone has asked after a box" when since(150) and disguised(party) {
     Says "'Black sleeves?' says the warden, to your smock, with the face of a man at ease. 'Cart, an hour ago. Asked after three furriners and a hamper. I said I'd not seen any furriners. Been a quiet morning.' He rings the bell for no reason.".
   }
-  Action bluff_warden(actor: group, site: place) "Tell the warden you are Pelham's, born and bred" {
-    Speaker warden.
-    Requires able(actor) and company(actor) and at(actor, site) and at(warden, site) and disguised(actor) and flamboyant(actor) and not wardenBluffed(actor).
+  Action bluff_warden(actor: group, site: place) "Tell the warden you are Pelham's, born and bred" with warden {
+    Requires disguised(actor) and flamboyant(actor) and not wardenBluffed(actor).
     Time 0.
     Resolve check(actor, performance, dc_fair).
     On success { Assert wardenBluffed(actor). Assert hiding(actor). }
@@ -260,9 +257,8 @@ Module wrongboat "The Wrong Boat" {
     Result "It takes all three of you. The wheel goes round with a noise like a cart on stones, and the water answers, a long way below, with a note you feel in your feet. Nobody has told you what is standing on the apron.".
     Otherwise "The wheel screams. Down at the weir two heads turn to look up the path, and then the grey coats are coming up it, not hurrying, because it is a dead end.".
   }
-  Action pay_lads(actor: group, site: place) "Pay the lads fifteen coin to find the wrong woman" {
-    Speaker lads.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lads, site) and quantity(actor, gold) >= 15 and ladsMetAt(party) > 0 and not ladsPaid(actor) and not ladsRouted(actor) and not ladsSwept(actor) and not caught(actor) and not verseSung(actor).
+  Action pay_lads(actor: group, site: place) "Pay the lads fifteen coin to find the wrong woman" with lads {
+    Requires quantity(actor, gold) >= 15 and ladsMetAt(party) > 0 and not ladsPaid(actor) and not ladsRouted(actor) and not ladsSwept(actor) and not caught(actor) and not verseSung(actor).
     Time 2.
     On success { Decrease quantity(actor, gold) by 15. Assert ladsPaid(actor). Retract at(lads, site). }
     Result "The larger lad counts them, twice, in his palm. 'There's a woman at Highfoot,' he says, without conviction, 'who's got the look.' They go off along the bank, arguing about who will say what to the sergeant.".

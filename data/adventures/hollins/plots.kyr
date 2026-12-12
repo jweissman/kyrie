@@ -32,10 +32,9 @@ Module hollins "Behind the Wainscot" {
   }
   Discovery overy_pays "Mr Overy of the Hollins Stone Concern holds a conveyance the Lady signed in the spring, to take effect on her death, but needs the deed; he will pay fifteen coin for it.".
   Relation deedSold(group).
-  Action sell_deed(actor: group, site: place) "Sell Mr Overy the deed of Hollins, for fifteen coin" {
+  Action sell_deed(actor: group, site: place) "Sell Mr Overy the deed of Hollins, for fifteen coin" with overy {
     Grave "With the deed and the conveyance together, the Concern can take the house down when she dies.".
-    Speaker overy.
-    Requires able(actor) and company(actor) and at(actor, site) and at(overy, site) and carries(actor, deed) and not deedSold(party).
+    Requires carries(actor, deed) and not deedSold(party).
     On success { Spend deed from actor. Assert deedSold(party). Increase quantity(actor, gold) by 15. }
     Result "Mr Overy takes the roll in both arms and sits down under it, beaming, and unties the ribbon enough to read the first line, and ties it again. 'Fifteen,' he says, and counts it out. 'You've done Wendle a good turn. A corn exchange. A gaol.' He pats the deed. 'Nobody lives there, after all.'".
   }

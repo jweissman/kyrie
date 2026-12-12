@@ -19,10 +19,9 @@ Module larum "The Quiet in the Sky" {
   Topic jory_ned with jory "Ask Jory Whitlock about his son" when knows(actor, ned_overdue) and not knows(actor, ned_dead) once {
     Says "Jory looks at the second cup on the table, and away. 'Ned took the mule to Wendham,' he says. 'Fleeces. Four days. Three to there and back, and a day for a lass, I'd say, he's sixteen.' He puts the rope down. 'The road's been bad by the Hob Bridge this spring. Men off the fells.' He picks the rope up again. 'He'll have stopped for a lass.'".
   }
-  Action hire_jory(actor: group, site: place) "Pay Jory Whitlock six coin to take you up through the White" {
+  Action hire_jory(actor: group, site: place) "Pay Jory Whitlock six coin to take you up through the White" with jory {
     Description "To the Coming-in, at the head of the Pass on the far side: about three hours, mostly in the white.".
-    Speaker jory.
-    Requires able(actor) and company(actor) and at(actor, site) and at(jory, site) and quantity(actor, gold) >= 6 and not joryGrieving(jory).
+    Requires quantity(actor, gold) >= 6 and not joryGrieving(jory).
     Time 16.
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(jory, gold) by 6. Assert knows(actor, white_known). Assert at(actor, snow_gate). }
     Result "Jory takes a pole from the rack and a coil of rope, and you go up the street and up the path between the black shoulders, and into the white. He walks a yard ahead with the rope between you, and does not talk, and every so often he stops and puts his hand flat on a cairn with a ram's skull on top, the way a man touches a doorpost. 'Keep the last at your back,' he says, once, 'and walk till the next comes.' Then the white thins, and goes blue, and you are standing on a height in a light like the inside of a knife, and the cold has teeth. Jory looks out over it for a moment. Then he turns round without a word and goes back down into the white, and is gone.".

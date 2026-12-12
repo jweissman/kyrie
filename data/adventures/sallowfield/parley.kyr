@@ -4,10 +4,9 @@ Module sallowfield "Three Nights at Sallowfield" {
   Relation bluffed(group). Relation vollLooked(group). Relation fothergillBought(group).
   Relation lowesAsked(group).
   Entity fothergill_known: fact "Lieutenant Fothergill wants the village burned for what the Margrave owes him personally, and Wyre keeps him on a rein.".
-  Action keep_lowes_runner(actor: group, site: place) "Give Kit Lowes the red sash and ask him to run orders for Sallowfield" {
-    Speaker lowes.
+  Action keep_lowes_runner(actor: group, site: place) "Give Kit Lowes the red sash and ask him to run orders for Sallowfield" with lowes {
     Grave "Kit will not carry a report back to Wyre; Sallowfield keeps the boy and loses that leverage.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(lowes, site) and heldScout(lowes) and lowesKind(party) and not lowesCarries(party) and not lowesRunner(party).
+    Requires heldScout(lowes) and lowesKind(party) and not lowesCarries(party) and not lowesRunner(party).
     Time 0.
     On success { Assert lowesRunner(party). Retract at(lowes, site). Assert at(lowes, green). Increase drillBonus(party) by 1. }
     Result "Kit takes the sash in both hands. 'A runner,' he says. 'Not a boy in a cellar.' He ties it, wrong, and reties it. 'I know every hedge. I know where the dogs are.' He is at the green door before the dust has settled, waiting for an order he can be trusted with.".
@@ -27,9 +26,8 @@ Module sallowfield "Three Nights at Sallowfield" {
     On discuss { Assert owedHeard(actor). }
   }
   Relation owedHeard(group).
-  Action let_voll_look "Let Sergeant Voll walk through the granary, and smell it" at granary {
-    Speaker voll.
-    Requires at(voll, granary) and grainSpoiled(party) and not vollLooked(party) and not vollTried(party).
+  Action let_voll_look "Let Sergeant Voll walk through the granary, and smell it" at granary with voll {
+    Requires grainSpoiled(party) and not vollLooked(party) and not vollTried(party).
     Time 0.
     Resolve check(actor, deception, dc_fair).
     On success { Assert vollLooked(party). Assert wyreKnowsSpoiled(party). }

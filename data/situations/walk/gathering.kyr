@@ -79,16 +79,14 @@ Module walk "The Walk of the Milestones" {
     On success { Assert state(gate_bar_b, dropped). }
     Result "A pole of ash, two men, a notch in each post: the bar goes down and the gate is a wall. Nobody says what it is for, and everyone knows.".
   }
-  Action pay_hask_b(actor: group, site: place) "Pay {hask} thirty crowns to be somewhere else tonight" {
-    Speaker hask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hask, site) and flashpoint(f_b) and quantity(actor, gold) >= 30 and not raid_off(walk).
+  Action pay_hask_b(actor: group, site: place) "Pay {hask} thirty crowns to be somewhere else tonight" with hask {
+    Requires flashpoint(f_b) and quantity(actor, gold) >= 30 and not raid_off(walk).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 30. Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
     Result "'The Marcher's horse,' says {hask}, counting it with his thumb, 'is not for sale.' He pockets it. 'But my time is mine, and I find that tonight I have a great deal of it at the other end of the town. You will understand that I shall hear nothing, and that I do not know you.' He turns his horse. 'It is a pity. I should have liked to see what they were.'".
   }
-  Action parley_hask_b(actor: group, site: place) "Ask {hask} to put his orders in writing before he carries them out" {
-    Speaker hask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hask, site) and flashpoint(f_b) and not raid_off(walk).
+  Action parley_hask_b(actor: group, site: place) "Ask {hask} to put his orders in writing before he carries them out" with hask {
+    Requires flashpoint(f_b) and not raid_off(walk).
     Time 15 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
@@ -112,16 +110,14 @@ Module walk "The Walk of the Milestones" {
     On success { Assert state(gate_bar_c, dropped). }
     Result "A pole of ash, two men, a notch in each post: the bar goes down and the gate is a wall. Nobody says what it is for, and everyone knows.".
   }
-  Action pay_hask_c(actor: group, site: place) "Pay {hask} thirty crowns to be somewhere else tonight" {
-    Speaker hask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hask, site) and flashpoint(f_c) and quantity(actor, gold) >= 30 and not raid_off(walk).
+  Action pay_hask_c(actor: group, site: place) "Pay {hask} thirty crowns to be somewhere else tonight" with hask {
+    Requires flashpoint(f_c) and quantity(actor, gold) >= 30 and not raid_off(walk).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 30. Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
     Result "'The Marcher's horse,' says {hask}, counting it with his thumb, 'is not for sale.' He pockets it. 'But my time is mine, and I find that tonight I have a great deal of it at the other end of the town. You will understand that I shall hear nothing, and that I do not know you.' He turns his horse. 'It is a pity. I should have liked to see what they were.'".
   }
-  Action parley_hask_c(actor: group, site: place) "Ask {hask} to put his orders in writing before he carries them out" {
-    Speaker hask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hask, site) and flashpoint(f_c) and not raid_off(walk).
+  Action parley_hask_c(actor: group, site: place) "Ask {hask} to put his orders in writing before he carries them out" with hask {
+    Requires flashpoint(f_c) and not raid_off(walk).
     Time 15 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
@@ -145,16 +141,14 @@ Module walk "The Walk of the Milestones" {
     On success { Assert state(gate_bar_d, dropped). }
     Result "A pole of ash, two men, a notch in each post: the bar goes down and the gate is a wall. Nobody says what it is for, and everyone knows.".
   }
-  Action pay_hask_d(actor: group, site: place) "Pay {hask} thirty crowns to be somewhere else tonight" {
-    Speaker hask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hask, site) and flashpoint(f_d) and quantity(actor, gold) >= 30 and not raid_off(walk).
+  Action pay_hask_d(actor: group, site: place) "Pay {hask} thirty crowns to be somewhere else tonight" with hask {
+    Requires flashpoint(f_d) and quantity(actor, gold) >= 30 and not raid_off(walk).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 30. Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
     Result "'The Marcher's horse,' says {hask}, counting it with his thumb, 'is not for sale.' He pockets it. 'But my time is mine, and I find that tonight I have a great deal of it at the other end of the town. You will understand that I shall hear nothing, and that I do not know you.' He turns his horse. 'It is a pity. I should have liked to see what they were.'".
   }
-  Action parley_hask_d(actor: group, site: place) "Ask {hask} to put his orders in writing before he carries them out" {
-    Speaker hask.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hask, site) and flashpoint(f_d) and not raid_off(walk).
+  Action parley_hask_d(actor: group, site: place) "Ask {hask} to put his orders in writing before he carries them out" with hask {
+    Requires flashpoint(f_d) and not raid_off(walk).
     Time 15 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert raid_off(walk). Assert tolerates(hask, actor). Assert tolerates(riders, actor). }
@@ -201,25 +195,22 @@ Module walk "The Walk of the Milestones" {
   // ---- The duel at the third town, on the sixth day: three lads, a corporal, a chalked door.
   Rule duel_calls heard at green_c when day(clock) >= 6 and at(teague, green_c) and not duel_called(walk)
     says "The corporal has found out who chalked his door. He walks up to the lads with his thumbs in his belt, and says, in front of the whole green: 'Which of you is the one who called me that?' 'Called you what?' says Rhys, with great innocence. 'I only wrote your name.' The silence is very long. 'Name your second,' says {teague}. Rhys swallows, and looks round for someone to be his second, and sees you." { Assert duel_called(walk). }
-  Action race_instead(actor: group, site: place) "Propose that the corporal and the lads run a mile instead, barefoot, and the loser buys the ale" {
-    Speaker teague.
-    Requires able(actor) and company(actor) and at(actor, site) and at(teague, site) and duel_called(walk) and not duel_settled(walk).
+  Action race_instead(actor: group, site: place) "Propose that the corporal and the lads run a mile instead, barefoot, and the loser buys the ale" with teague {
+    Requires duel_called(walk) and not duel_settled(walk).
     Time 30 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert duel_settled(walk). Assert lads_allied(walk). Assert kept(actor). }
     Result "{teague} is silent so long you think you have gone too far. 'Barefoot,' he says. 'On the hard road.' He looks at his boots, which are good boots. 'A mile.' By afternoon half the town has turned out, and the corporal runs, in his stockings, with great dignity and a stitch, and finishes four yards behind Rhys, who is sick behind a hedge from joy. Nobody is hurt. The ale is bought. By evening the corporal has a stave in his hand and has been heard to say that his door will wash.".
     Otherwise "{teague} says that a corporal of the Bench does not race, and the matter goes back to where it was, with a little more air in it.".
   }
-  Action take_duel(actor: group, site: place) "Stand as the lads' second, and take the corporal's challenge yourself" {
-    Speaker teague.
-    Requires able(actor) and company(actor) and at(actor, site) and at(teague, site) and duel_called(walk) and not duel_settled(walk) and memberOf(?m, actor) and awake(?m) and hasCalling(?m, calling_warrior).
+  Action take_duel(actor: group, site: place) "Stand as the lads' second, and take the corporal's challenge yourself" with teague {
+    Requires duel_called(walk) and not duel_settled(walk) and memberOf(?m, actor) and awake(?m) and hasCalling(?m, calling_warrior).
     Time 2 minutes.
     On success { Retract peaceable(teague). Assert assails(teague, actor). Assert duel_settled(walk). Assert bench_blooded(walk). }
     Result "'Very well,' says {teague}, and takes off his jerkin, and hands it to a lad, which is a courtesy and a threat.".
   }
-  Action talk_down_lads(actor: group, site: place) "Take the lads aside and tell them what a corporal's life is worth to a bailiff" {
-    Speaker lads.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lads, site) and duel_called(walk) and not duel_settled(walk).
+  Action talk_down_lads(actor: group, site: place) "Take the lads aside and tell them what a corporal's life is worth to a bailiff" with lads {
+    Requires duel_called(walk) and not duel_settled(walk).
     Time 20 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert duel_settled(walk). }

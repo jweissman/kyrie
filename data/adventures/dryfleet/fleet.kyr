@@ -19,15 +19,13 @@ Module dryfleet "The Sea Is Late" {
   }
   Observe lace_knocked near lace_rib when tried(lace_rib, listening) "You tap a rib with the heel of your hand. It does not ring. It answers, a flat wet knock, like knocking on a loaf. Under your thumb the timber gives." teaches lace_dull.
   Observe keel_knocked near keelson when tried(keelson, listening) "You strike the keelson with the flat of your hand. It rings, one long clean note, and goes on ringing a moment after your hand has left it, down the whole length of the ship." teaches keel_rings.
-  Action put_ballast_open(actor: group, site: place) "Put it to Skellow: the hoard as ballast for the Pleasance, and his crew aboard her" at lace_hold {
-    Speaker skellow.
-    Requires at(skellow, lace_hold) and knows(actor, ballast_known) and knows(actor, hoard_known) and philomelOffers(actor) and skellowOpen(actor) and not skellowAgreed(actor).
+  Action put_ballast_open(actor: group, site: place) "Put it to Skellow: the hoard as ballast for the Pleasance, and his crew aboard her" at lace_hold with skellow {
+    Requires knows(actor, ballast_known) and knows(actor, hoard_known) and philomelOffers(actor) and skellowOpen(actor) and not skellowAgreed(actor).
     On success { Assert skellowAgreed(actor). }
     Result "Skellow listens to all of it, with his eyes on the bath. 'Sixty tons of lead in the bottom of a stage,' he says. 'Nine of mine on her deck, with a *fiddle*.' He begins to laugh, very quietly, the way a man laughs who has discovered a use for a thing he has hated carrying. 'The bath goes in the middle. For the trim.'".
   }
-  Action put_ballast_hard(actor: group, site: place) "Argue the hoard as ballast for the Pleasance with Skellow" at lace_hold {
-    Speaker skellow.
-    Requires at(skellow, lace_hold) and knows(actor, ballast_known) and knows(actor, hoard_known) and philomelOffers(actor) and not skellowOpen(actor) and not skellowCool(actor) and not skellowAgreed(actor).
+  Action put_ballast_hard(actor: group, site: place) "Argue the hoard as ballast for the Pleasance with Skellow" at lace_hold with skellow {
+    Requires knows(actor, ballast_known) and knows(actor, hoard_known) and philomelOffers(actor) and not skellowOpen(actor) and not skellowCool(actor) and not skellowAgreed(actor).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert skellowAgreed(actor). }
     On failure { Assert skellowCool(actor). }

@@ -6,9 +6,8 @@ Module skerrow "The Light on Scarth Holm" {
   Measure walkAt(entity). Measure hettieAt(entity). Initially Set hettieAt(tide) to 4.
   Relation hushTried(group). Relation keepTried(group).
   Relation orrinFreed(group).
-  Action hush_gaff(actor: group, site: place) "Put a hand over Gaff's mouth and keep it there" {
-    Speaker gaff.
-    Requires able(actor) and company(actor) and at(actor, site) and at(gaff, site) and not gaffHushed(party) and not gaffTaken(party) and callN(tide) >= 1 and not hushTried(party).
+  Action hush_gaff(actor: group, site: place) "Put a hand over Gaff's mouth and keep it there" with gaff {
+    Requires not gaffHushed(party) and not gaffTaken(party) and callN(tide) >= 1 and not hushTried(party).
     Time 1.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert gaffHushed(party). }
@@ -53,9 +52,8 @@ Module skerrow "The Light on Scarth Holm" {
   // is sure of her, and the company has the length of two watches to keep him at the lamp.
   Observe orrin_wavers near orrin when hettieWalking(party) and orrinDeclared(party) and not orrinChasing(party) and not orrinHeld(party) and love(tide) < 4 "Seddon is at the head of the stair. His hands will not settle on the rail. She has not looked back at him once tonight, and he knows it.".
   Observe orrin_certain near orrin when hettieWalking(party) and orrinDeclared(party) and not orrinChasing(party) and not orrinHeld(party) and love(tide) >= 4 "Seddon is at the head of the stair with his jersey already inside out. He is not looking at the lamp.".
-  Action hold_orrin(actor: group, site: place) "Put a hand on Seddon's arm: keep the lamp; you will bring her back" {
-    Speaker orrin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(orrin, site) and hettieWalking(party) and orrinDeclared(party) and not orrinChasing(party) and not orrinHeld(party).
+  Action hold_orrin(actor: group, site: place) "Put a hand on Seddon's arm: keep the lamp; you will bring her back" with orrin {
+    Requires hettieWalking(party) and orrinDeclared(party) and not orrinChasing(party) and not orrinHeld(party).
     Time 0.
     On success { Assert orrinHeld(party). }
     Result "'Keep the lamp,' you say. 'We'll bring her.' His hand is on the rail. It stays there. He does not take his eyes from the dark landing.".
@@ -65,9 +63,8 @@ Module skerrow "The Light on Scarth Holm" {
     Says "Piers's whole body unwinds. 'At noon,' he says. 'Together. With the rope.' He takes his hat off his knee and puts it on. 'Thank you. I shall be perfectly ready. I have been ready since Tuesday.'".
     On discuss { Assert piersEscort(party). }
   }
-  Action tell_piers_notice(actor: group, site: place) "Put the Board's notice into Seddon's hand, and stay while he reads it" {
-    Speaker orrin.
-    Requires able(actor) and company(actor) and at(actor, site) and at(orrin, site) and (piersTold(party) or (piersWaits(party) and hour(clock) >= 6 and hour(clock) < 19 and reachedAt(tide) > 0 and watch(clock) >= reachedAt(tide) + 90)) and not noticeGiven(party) and not piersLost(party).
+  Action tell_piers_notice(actor: group, site: place) "Put the Board's notice into Seddon's hand, and stay while he reads it" with orrin {
+    Requires (piersTold(party) or (piersWaits(party) and hour(clock) >= 6 and hour(clock) < 19 and reachedAt(tide) > 0 and watch(clock) >= reachedAt(tide) + 90)) and not noticeGiven(party) and not piersLost(party).
     Time 1.
     On success { Assert noticeGiven(party). }
     Result "Seddon reads it twice, standing, and folds it along its folds. 'First of next month,' he says. 'Well. It has been coming.' He puts it in his pocket and goes on with what he was doing, which was nothing." when hettieTaken(party).

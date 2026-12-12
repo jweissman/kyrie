@@ -52,9 +52,8 @@ Module silent_lord "The silent lord" {
   Topic herald_court with herald "Ask {herald} what news the court has" when true once {
     Says "'A new king in his second year,' says {herald}, 'and a court that has not quite learned to sit still. The marshal of the household has the king's ear, and the queen-mother's party has the rest of him.' He drinks, delicately. 'There is a matter in the March which wants men, and nobody on the council will say what it is, which is how you know it is serious. The levy is for that. I carry it. I do not read what I carry.'".
   }
-  Action put_seals(actor: group, site: place) "Lay the court's spring letter beside the herald's writ, and ask which seal is the king's" {
-    Speaker herald.
-    Requires able(actor) and company(actor) and at(actor, site) and at(herald, site) and knows(actor, herald_false) and not unmasked(house)
+  Action put_seals(actor: group, site: place) "Lay the court's spring letter beside the herald's writ, and ask which seal is the king's" with herald {
+    Requires knows(actor, herald_false) and not unmasked(house)
       and not now(p_feast).
     Time 3 minutes.
     Resolve check(actor, persuasion, dc_fair).
@@ -63,9 +62,8 @@ Module silent_lord "The silent lord" {
     Result "{herald} looks at the two seals for a long time. 'I carry what I am given,' he says at last, quite softly. 'Whoever gave it me did not mean me to read it.' He folds his writ, and the colour has gone from his tabard. 'I will be on the road at first light.'".
     Otherwise "'My dear sir,' says {herald}, smiling, 'you have been talking to a prisoner.' He does not raise his voice. The men behind him do not need him to.".
   }
-  Action buy_off(actor: group, site: place) "Offer {herald} forty crowns to ride on without reading the writ" {
-    Speaker herald.
-    Requires able(actor) and company(actor) and at(actor, site) and at(herald, site) and not unmasked(house) and quantity(actor, gold) >= 40
+  Action buy_off(actor: group, site: place) "Offer {herald} forty crowns to ride on without reading the writ" with herald {
+    Requires not unmasked(house) and quantity(actor, gold) >= 40
       and not now(p_feast).
     Time 3 minutes.
     Resolve check(actor, persuasion, dc_fair).

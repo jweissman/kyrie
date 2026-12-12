@@ -158,9 +158,8 @@ Module walk "The Walk of the Milestones" {
     Says "'Who?' says {pettifer}, and the voice goes up half a tone. 'Nobody. The Walk provides. The Walk is provided for. It is a great mystery.' He looks at the barrel. 'It is a good deal of bread for a mystery, I will grant you. A gentleman comes at night. I do not ask his name. I find that names are bad for trade.'".
     On discuss { Assert knows(actor, orme_seen). }
   }
-  Action pettifer_pay(actor: group, site: place) "Offer {pettifer} twelve crowns to say who it is" {
-    Speaker pettifer.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pettifer, site) and quantity(actor, gold) >= 12 and not knows(actor, skim_known).
+  Action pettifer_pay(actor: group, site: place) "Offer {pettifer} twelve crowns to say who it is" with pettifer {
+    Requires quantity(actor, gold) >= 12 and not knows(actor, skim_known).
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 12. Assert knows(actor, skim_known). Assert knows(actor, orme_seen). }
     Result "'Twelve,' says {pettifer}, in the tone of a man being honest against his interest. 'A steward. Orme. Grey. I carry the tithe-box to him on the fifth night of every town, and he carries a purse back, and I keep a little back from both, for the trouble, naturally.' He stops. 'That last part was not for sale. I have a feeling I have sold it.'".

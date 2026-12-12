@@ -81,10 +81,9 @@ Module hume "Half the Hive" {
   // Linnet's reason for refusing Agnes is that nobody ever wrote down that the dead may go, only that they stay. A
   // company that has a cleric knows the lowland office, which does write it, and which the Brow's keeper has never
   // heard said. Linnet can be moved by the watch (lovers.kyr); this is the other way, and no other calling has it.
-  Action say_carrying_office(actor: group, site: place, c: member) "Have {c} say the lowland office of the carrying, to Linnet, for Agnes Mellor" at mothers_chamber {
-    Speaker linnet.
+  Action say_carrying_office(actor: group, site: place, c: member) "Have {c} say the lowland office of the carrying, to Linnet, for Agnes Mellor" at mothers_chamber with linnet {
     Description "In the lowland office the living say, over the bier, 'We take you.' The Brow has the custom of the dead staying; it has never had the words for the other.".
-    Requires at(linnet, mothers_chamber) and wantsTobit(agnes)
+    Requires wantsTobit(agnes)
       and memberOf(c, actor) and hasCalling(c, calling_cleric) and not linnetPermitsDead(linnet) and not leavingBegun().
     Time 2.
     On success { Assert linnetPermitsDead(linnet). }

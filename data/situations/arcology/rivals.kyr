@@ -165,10 +165,9 @@ Module arcology "The Numbered House" {
     Says "'The drum,' says Brannock. 'The one the Prior wants to put back where it came from, and Merrow wants to melt.' He weighs it in his hand, looks at the coins, looks at the drum. 'Twenty-five. I put it down as dropped in the Void.' He does not smile. 'There is a man at the bottom of a lift somewhere who will be sorry it cost so much.'".
     On discuss { Decrease quantity(actor, gold) by 25. Increase quantity(crew, gold) by 25. Give governor_kind to actor. Retract crewHasGov(house). }
   }
-  Action shame_brannock(actor: group, site: place) "Tell {crew} there is a man nine days in the lift-cage for want of the governor" {
-    Speaker crew.
+  Action shame_brannock(actor: group, site: place) "Tell {crew} there is a man nine days in the lift-cage for want of the governor" with crew {
     Description "He is not a gentle man. He is not that kind of man either.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(crew, site) and able(crew) and crewHasGov(house) and state(salvager, trapped) and knows(actor, lift_cage_known)
+    Requires able(crew) and crewHasGov(house) and state(salvager, trapped) and knows(actor, lift_cage_known)
       and not holding(actor, governor_kind).
     Time 3 minutes.
     Resolve check(actor, persuasion, dc_hard).

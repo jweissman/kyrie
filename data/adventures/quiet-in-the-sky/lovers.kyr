@@ -40,9 +40,8 @@ Module larum "The Quiet in the Sky" {
   Discovery ansel_means "Ansel Haverlock's challenge to Mab Treloar, to meet at the ford at noon without arms before witnesses, is the only form he knows for what he means: in his century it was how a knight asked.".
   Item challenge "Ansel Haverlock's challenge" is challenge_kind at limbo.
   // Ansel can be talked into saying it plainly, first.
-  Action plain_ansel(actor: group, site: place) "Tell Ansel Haverlock to throw the challenge on the fire and write to her plainly" {
-    Speaker ansel.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ansel, site) and challengeGiven(ansel) and not plainWritten(ansel) and not mabInsulted(mab) and holding(actor, challenge_kind) and not anselBalked(ansel).
+  Action plain_ansel(actor: group, site: place) "Tell Ansel Haverlock to throw the challenge on the fire and write to her plainly" with ansel {
+    Requires challengeGiven(ansel) and not plainWritten(ansel) and not mabInsulted(mab) and holding(actor, challenge_kind) and not anselBalked(ansel).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert plainWritten(ansel). Spend challenge from actor. Give plain_letter to actor. }
     On failure { Assert anselBalked(ansel). }
@@ -92,10 +91,9 @@ Module larum "The Quiet in the Sky" {
   // Morrow spars all day, out of habit. It asks the breather in. A cut a living hand gives here does not close at the
   // Hour; Mab carries the first scar in Ysgard, and the company learns what it is by what it has done.
   Relation mabCut(group). Relation mabScarred(group).
-  Action spar_mab(actor: group, site: place) "Spar with Mab Treloar, with blunted pikes" {
+  Action spar_mab(actor: group, site: place) "Spar with Mab Treloar, with blunted pikes" with mab {
     Description "Morrow spars all day. Blunted, it hurts and that is all; whatever it does mends at the Hour.".
-    Speaker mab.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mab, site) and at(actor, morrow_yard) and not mabCut(mab) and beforeTesting().
+    Requires at(actor, morrow_yard) and not mabCut(mab) and beforeTesting().
     Time 3.
     Resolve check(actor, tumbling, dc_hard).
     On success { Assert mabCut(mab). Increase mabTrust(mab) by 1. }
@@ -112,9 +110,8 @@ Module larum "The Quiet in the Sky" {
   }
   Observe mab_lip_seen near mab as sign when mabScarred(mab) "Mab Treloar's lip is scabbed where you split it, and she keeps touching it with her tongue, the way you touch a tooth that has gone.".
   Relation mabComforted(group).
-  Action tend_mab(actor: group, site: place) "Offer Mab a clean bandage and tend the split lip" {
-    Speaker mab.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mab, site) and able(mab) and mabScarred(mab) and knows(actor, living_kills) and holding(actor, bandages) and not mabComforted(mab) and beforeTesting().
+  Action tend_mab(actor: group, site: place) "Offer Mab a clean bandage and tend the split lip" with mab {
+    Requires able(mab) and mabScarred(mab) and knows(actor, living_kills) and holding(actor, bandages) and not mabComforted(mab) and beforeTesting().
     Time 5.
     On success { Spend bandages from actor. Assert mabComforted(mab). Increase mabTrust(mab) by 1. }
     Result "You wet a clean strip with meltwater. Mab flinches before you touch her, then sits still. 'First time I've had to let anybody mend me,' she says. The scar stays. She folds the spare cloth into her sleeve. 'Don't tell the yard I was frightened.' After a moment: 'You can tell Ansel. He'd bow to the bandage.'".
