@@ -1,13 +1,17 @@
 import { AuthoredLand } from '../world/authored-land';
 import { Spatial, EntityIndex, WorldMemo, ObservationText, type Entity, type LandChart, type World } from 'kyr-lang';
 import { WaysInto } from './ways-into';
-import { KeptParts } from './kept-parts';
 import { ActionTime } from '../campaign/action-time';
 import { PassageModel, type WayInfo } from './passage-model';
 import { KnownCountry } from './known-country';
 import { LandModel, type Surveys } from './land-model';
 import type { Chart, RegionChart } from './screen-types';
 import { ChartHere, type Standing } from './chart-here';
+import { PresenterNode } from './presenter-graph';
+
+type WaysAt = { actor: string; dark?: boolean };
+type KnownAt = WaysAt & { sorted: string[]; roam: boolean; home?: string };
+type PartAt = { actor: string; part: 'rooms' | 'region'; stands: Standing; visited: Set<string> };
 
 // Maps from canonical geography at two scales. Local: the rooms of the settlement, wilderness or site the company is
 // in, with stubs for ways that lead elsewhere. Region: those areas and the known routes between them, with travel
@@ -51,18 +55,63 @@ export class ChartModel {
     // Read in the order of the key, whoever asks first: read in the asker's order, the chart drew the ways and the
     // stubs beyond them in the order of whoever had asked first in that world (OR-862).
     const sorted = [...visited].sort(), key = `${this.actor}|${roam}|${home ?? ''}|${dark ?? ''}|${sorted.join(',')}`;
-    const presented = this.entities === ObservationText.presented(this.world);
-    return ChartModel.read.of(this.world, key, () => presented ? this.kept(sorted, { roam, home, dark })
-      : this.read(new Set(sorted), { roam, home, dark }));
+    if (this.entities === ObservationText.presented(this.world)) {
+      return ChartModel.known.of(this.world, { actor: this.actor, sorted, roam, home, dark });
+    }
+    return ChartModel.read.of(this.world, key, () => this.read(new Set(sorted), { roam, home, dark }));
   }
-  // And kept from one world to the next of its line while nothing they read has been written (KeptParts), where they
-  // are named as the world presents its things: an act that moves no one had read every known way of the country
-  // again, for the chart's plan and the journeys' graph alike (perf2, 29 November). Named by the names lent the part,
-  // so that what it asks of them is its own.
-  private kept(sorted: string[], at: { roam: boolean; home?: string; dark?: boolean }): WayInfo[] {
-    const { world, actor } = this;
-    return KeptParts.of(world, `known ways:${actor}|${at.roam}|${at.home ?? ''}|${at.dark ?? ''}`, sorted.join('\u0000'),
-      () => new ChartModel(world, actor, ObservationText.presented(world)).read(new Set(sorted), at));
+  // And kept from one world to the next of its line while nothing they read has been written, where they are named as
+  // the world presents its things: an act that moves no one had read every known way of the country again, for the
+  // chart's plan and the journeys' graph alike (perf2, 29 November). Nodes of the presenter graph (OR-8596): the known
+  // ways keyed by where the company has been (the region's chart and the journeys ask with two sets of places, the
+  // journeys' with a town's streets, and one part kept for both had been read again by each in turn), made of a node
+  // for each part of them, so that what one part reads written (a thing learnt: the ways told) works that part out
+  // again, and the whole holds where it comes out the same (early cutoff).
+  private static readonly known = new PresenterNode('known ways', { read: ChartModel.knownWays });
+  private static readonly placeWays = new PresenterNode('ways from', { read: ChartModel.waysFrom }, 1024);
+  private static readonly toldOf = new PresenterNode('ways told', { read: ChartModel.waysTold });
+  private static readonly ofKind = new PresenterNode('ways by kind', { read: ChartModel.waysOfKind });
+  private static readonly acrossOf = new PresenterNode('ways across', { read: ChartModel.waysAcross });
+  private static knownWays(this: void, world: World, at: KnownAt): WayInfo[] {
+    return ChartModel.at(world, at).graphed(at.sorted, at);
+  }
+  private static waysFrom(this: void, world: World, at: WaysAt & { from: string }): readonly WayInfo[] {
+    return ChartModel.passages(world, at).ways(at.from);
+  }
+  private static waysTold(this: void, world: World, at: WaysAt & { sorted: string[] }): WayInfo[] {
+    return ChartModel.at(world, at).toldWays(ChartModel.passages(world, at), new Set(at.sorted));
+  }
+  private static waysOfKind(this: void, world: World, at: WaysAt & { regional: boolean }): WayInfo[] {
+    const kinds = at.regional ? ChartModel.regional : ChartModel.roads;
+    return ChartModel.at(world, at).kind(ChartModel.passages(world, at), kinds);
+  }
+  private static waysAcross(this: void, world: World, at: KnownAt): WayInfo[] {
+    return ChartModel.at(world, at).across(ChartModel.passages(world, at), new Set(at.sorted), at);
+  }
+  private static at(world: World, at: WaysAt): ChartModel {
+    return new ChartModel(world, at.actor, ObservationText.presented(world));
+  }
+  private static passages(world: World, at: WaysAt): PassageModel {
+    return new PassageModel(world, at.actor, ObservationText.presented(world), at.dark);
+  }
+  // The known ways (as read, below), each part asked of its node, and each by the places it turns on alone: the ways
+  // told by those under the ground the company has been (see toldWays), the ways across the open country by the
+  // stretches of it it has been (see across). Keyed by every place been, both were worked out again at every step.
+  private graphed(sorted: string[], at: KnownAt): WayInfo[] {
+    const { world, actor } = this, by = { actor, ...at.dark === undefined ? {} : { dark: at.dark } };
+    const under = sorted.filter(p => this.entities.get(p)?.space?.shelter === 'underground');
+    const seen = [...sorted.flatMap(from => ChartModel.placeWays.of(world, { ...by, from })),
+      ...ChartModel.toldOf.of(world, { ...by, sorted: under }),
+      ...ChartModel.ofKind.of(world, { ...by, regional: false }),
+      ...ChartModel.acrossOf.of(world, { ...at, sorted: sorted.filter(p => LandModel.tract.test(p)) })];
+    return ChartModel.wayfinding.of(world, actor) ? [...seen, ...ChartModel.ofKind.of(world, { ...by, regional: true })]
+      : seen;
+  }
+  // Whether the company finds its way by the country's every road and path (KnownCountry), a node of its own: the known
+  // ways read nothing of the world themselves, only their parts (what the company knows had been written by most acts).
+  private static readonly wayfinding = new PresenterNode('wayfinding', { read: ChartModel.findsWay });
+  private static findsWay(this: void, world: World, actor: string): boolean {
+    return KnownCountry.of(world, actor).wayfinding;
   }
   private home(): string | undefined { return this.regionOf(this.world.one('at', this.actor)); }
   private static readonly read = new WorldMemo<WayInfo[]>();
@@ -172,11 +221,19 @@ export class ChartModel {
     if (entities !== ObservationText.presented(world)) {
       return model.marked(model.charting(part, at.visited, stands), stands);
     }
-    const from = [...part === 'rooms' ? [stands.home?.id, stands.below] : [stands.region], stands.across, stands.dark,
-      ...at.visited].join('\u0000');
-    const plan = KeptParts.of(world, `${part === 'rooms' ? 'chart' : 'region'}:${actor}`, from,
-      () => new ChartModel(world, actor, ObservationText.presented(world)).charting(part, at.visited, stands));
+    const plan = ChartModel.parts.of(world, { actor, part, stands, visited: at.visited });
     return ChartHere.same(world.module, `${actor}:${part}`, model.marked(plan, stands));
+  }
+  // A part of the chart as a node of the presenter graph (OR-8596): kept by what it is drawn from, and asking the known
+  // ways as a node, so that where the known ways are worked out again to the same ways (a step somewhere new that adds
+  // no way to the country's), the region holds (early cutoff).
+  private static readonly parts = new PresenterNode('chart part', { key: ChartModel.partKey, read: ChartModel.drawn });
+  private static partKey(this: void, { actor, part, stands, visited }: PartAt): string {
+    return [part, actor, ...part === 'rooms' ? [stands.home?.id, stands.below] : [stands.region], stands.across,
+      stands.dark, ...visited].join('\u0000');
+  }
+  private static drawn(this: void, world: World, { actor, part, stands, visited }: PartAt) {
+    return new ChartModel(world, actor, ObservationText.presented(world)).charting(part, visited, stands);
   }
   private charting(part: 'rooms' | 'region', visited: Set<string>, stands: Standing) {
     return part === 'rooms' ? this.rooms(visited, stands) : this.regional(visited, stands);
