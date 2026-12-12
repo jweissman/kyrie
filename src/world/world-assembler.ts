@@ -236,9 +236,11 @@ export class WorldAssembler {
       modules.push(...this.requests(entry, placement, base, { context: { ...context, ...this.wild(placement, region),
         ...StoryPeople.folk(placement, region, kin ? at.family : { own: at.family?.own }) }, region }));
       const word = ScenarioWord.of(entry.manifest, placement, { region, contacts: at.contacts });
-      const own = [`${root}/word-${placement.instance}/module.json`, `${root}/word-${placement.instance}/word.kyr`];
+      const own = [`${root}/word-${placement.instance}/module.json`, `${root}/word-${placement.instance}/word.kyr`,
+        ...word?.ir ? [`${root}/word-${placement.instance}/word.kyr.ir.json`] : []];
       if (word) {
         files[own[0]!] = JSON.stringify(word.manifest); files[own[1]!] = word.source;
+        if (word.ir) { files[own[2]!] = word.ir; }
         modules.push({ id: `${this.prefix(placement.rid)}word${i + 1}`, bundle: own[0]!, imports: word.imports });
       }
       // A placement in the first country its scenario lets wait, with its word: held back until neared, where the
