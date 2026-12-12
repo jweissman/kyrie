@@ -821,6 +821,7 @@
     "test/small/way-labels.test.ts": 780,
     "test/small/weary-fights.test.ts": 1317,
     "test/small/wield.test.ts": 910,
+    "test/small/world-caches.test.ts": 556,
     "test/smaller-defects.test.ts": 605,
     "test/spatial-journey-browser.test.ts": 314,
     "test/speaker.test.ts": 846,
