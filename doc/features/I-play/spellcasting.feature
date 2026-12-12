@@ -49,6 +49,11 @@ Feature: Spellcasting
     In: the SRD fidelity census
     Test: grades the executable effects of spells authored in Kyr text, including the whole ordinary Cure family
 
+  Scenario: Polar Ray is the SRD's eighth-level ranged touch, scaling to twenty-five dice with no save
+    Spec: test/polar-ray.test.ts
+    In: Polar Ray, by the SRD's numbers
+    Test: is an eighth-level evocation, 1d6 a casting level to twenty-five, with spell resistance and no save
+
   @OR-1328 @P1 @requirement
   Scenario: The effect language cannot refer back to what a sentence did
     Wanted: The effect language cannot refer back to what a sentence did: "heal half the damage dealt" (vampiric
