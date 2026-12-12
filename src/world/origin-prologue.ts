@@ -12,8 +12,8 @@ export class OriginPrologue {
   static lines(key: string, values: { approach: string; inn: string; home: string; folk: string }): string[] {
     const chosen = this.drawn(key);
     if (!chosen) { return []; }
-    return KyrTemplates.fill([...this.template.sections.filter(s => s.group === 'base'), chosen].flatMap(s => s.lines),
-      values);
+    return KyrTemplates.runs([...this.template.sections.filter(s => s.group === 'base'), chosen]
+      .flatMap(s => s.lines), values, 'prologue');
   }
   // The meeting drawn by a key (Origins.meeting: the country's, or a life's), its section of the template.
   static drawn(key: string): KyrSection | undefined {

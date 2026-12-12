@@ -24,7 +24,9 @@ const drawn = async (opening?: string) => {
   const region = (await Promise.all(manifests.flatMap(m => m.source.map(async f => ModuleSource.whole(
     await read(`world-iscoed/region/${f}`), m.ir?.[f] ? JSON.parse(await read(`world-iscoed/region/${m.ir[f]}`))
       : undefined))))).join('\n');
-  return { region, origin: await read('world-iscoed/origin/origin.kyr'), opening: await read('world-iscoed/opening/opening.kyr'),
+  const ir = await read('world-iscoed/origin/origin.kyr.ir.json');
+  const own = ModuleSource.whole(await read('world-iscoed/origin/origin.kyr'), ir ? JSON.parse(ir) : undefined);
+  return { region, origin: own, opening: await read('world-iscoed/opening/opening.kyr'),
     campaign: JSON.parse(await read(w.path)) as { modules: { id: string }[] } };
 };
 describe('a life with no stock opening chosen', () => {
