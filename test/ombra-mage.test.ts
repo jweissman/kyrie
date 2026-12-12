@@ -21,9 +21,10 @@ async function audience(g: Ombra) {
   await g.play('>ombra__collegium_study', 'Talk to Dr Aurelian Thole');
   await press(g, 'Write your question', () => g.holds('mg_audience', 'party'));
 }
+// The frame is seen before he speaks of the masks (3c4910ddf, the corpus deepened: ombra_depth's frame_witness).
 async function theory(g: Ombra) {
   await audience(g);
-  await g.play('Ask him for the treatise', 'Ask him about the masks', 'Ask who else has tried', 'Ask whether anything in Ombra', 'Ask what he would give', 'Ask him to run the Fitting-frame');
+  await g.play('Ask him for the treatise', 'Ask him to run the Fitting-frame', 'Ask him about the masks', 'Ask who else has tried', 'Ask whether anything in Ombra', 'Ask what he would give');
 }
 // The three understandings, in the places they are got: the Wall, the Standard Pound, the drowned mask's maker.
 async function sources(g: Ombra) {

@@ -53,7 +53,7 @@ describe('The Eel Bell: two voices', () => {
     expect(journey.holds('at', 'rasp', 'old_mouth')).toBe(true);
     expect(journey.matches('To the eel-weirs')).toHaveLength(1);
     await journey.play('Ask Bream what lies beyond the east weirs', 'Give Bream Rushby the first chart', '=until dawnOn()');
-    expect(journey.latest).toMatch(/first chart in the family.s hand/);
+    expect(journey.latest).toMatch(/our family to see the chart/);
     expect(ended(journey)).toEqual(['eelbell__older_mouth_bream']);
     expect(journey.page).toMatch(/keeper.s hut/);
   }, 300000);

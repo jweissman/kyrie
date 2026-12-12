@@ -160,3 +160,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       and the same walk without the map the poorer for it | the open-ended playthrough, 8 December
     Status: open (11 Dec)
     When: M22-beta, Game
+
+  @OR-8617 @P1 @direction
+  Scenario: The economy reduced to a few loops, and the story gated on them
+    Wanted: Rewards small and mixed: one or two gold a fifth of the time, else meat, herbs, ancient coins or rumours;
+      simple processes paid in fatigue that raise a stock or start a flow; the surplus invested many ways (rations at
+      the least, a safe-house bought and improved, a base for agents acting for the company); the first dungeon, a
+      place to heal and rest and the safe-house's first steps always open, the story's later parts behind resource
+      loops. First a design on paper of the loops and their gates, proved on a tabletop before the engine | the owner,
+      15 December (asks/2026-12-15-standings-tethys-economy.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game

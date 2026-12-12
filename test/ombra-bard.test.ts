@@ -78,7 +78,7 @@ describe('The Wet Stage: the licence', () => {
     expect(p.holds('bd_revoked', 'wet_stage')).toBe(true);
     await p.play('=day 5 13:30');
     expect(p.holds('bd_restored', 'wet_stage')).toBe(true);
-    expect(p.page).toContain('I have explained it to him as one would to a child');
+    expect(p.page).toContain('I explained it as one does to a child');
   });
 
   t('is held by the Codicil\'s footnote, put to the Reader by a company that has read it (a lore check, on the footnote and again on the Reader)', async () => {

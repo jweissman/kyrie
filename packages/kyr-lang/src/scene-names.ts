@@ -4,7 +4,7 @@ import type { SceneFile } from './scene-types';
 // matter's `cast:`, each PERSON page, each Person a fence declares), the sets (each Place) and the things (each Thing).
 // A name is found by its id, by its name or a part of it ("Ysmay" for Ysmay Dreel), or by its role ("the crime boss"),
 // case aside and a leading "the" aside. What no entry answers is said where it is written, never guessed.
-interface Named { id: string; name: string; also: string[] }
+interface Named { id: string; name: string; also: string[]; roles: string[] }
 export class SceneNames {
   readonly cast: Named[] = [];
   readonly sets: Named[] = [];
@@ -33,32 +33,33 @@ export class SceneNames {
       // their own does (HANNE); a role (`the fixer`) is found only whole.
       const named = m?.[2] && /^[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*$/.test(m[2].trim());
       if (m) {
-        this.add(this.cast, m[1]!, named ? m[2]!.trim() : SceneNames.titled(m[1]!), m[2] && !named ? [m[2]] : []);
+        this.add(this.cast, m[1]!, named ? m[2]!.trim() : SceneNames.titled(m[1]!),
+          { roles: m[2] && !named ? [m[2]] : [] });
       }
     }
     // `things: bellrope (the alarm-bell rope)`: what the script's things are called, as its cast is.
     for (const entry of SceneNames.list(f.front.things ?? '')) {
       const m = /^([\w-]+)\s*(?:\(([^)]*)\))?$/.exec(entry);
-      if (m) { this.add(this.things, m[1]!, m[2]?.trim() ?? SceneNames.titled(m[1]!), []); }
+      if (m) { this.add(this.things, m[1]!, m[2]?.trim() ?? SceneNames.titled(m[1]!)); }
     }
     for (const key of ['claims', 'facts']) {
       for (const entry of SceneNames.list(f.front[key] ?? '')) {
         const m = SceneNames.held.exec(entry);
-        if (m) { this.add(this.beliefs, SceneNames.ident(m[1]!), m[2]!.trim(), [m[1]!]); }
+        if (m) { this.add(this.beliefs, SceneNames.ident(m[1]!), m[2]!.trim(), { also: [m[1]!] }); }
       }
     }
     for (const b of f.lead) { if (b.kind === 'fence') { this.declared(b.text); } }
     for (const page of f.pages) {
       if (page.kind === 'PERSON') {
         const name = SceneNames.headed(page.head) ?? SceneNames.titled(page.id);
-        this.add(this.cast, page.id, name, page.beats.flatMap(b => b.kind === 'plain'
-          ? [...b.text.matchAll(/Role "([^"]*)"/g)].map(r => r[1]!) : []));
+        this.add(this.cast, page.id, name, { roles: page.beats.flatMap(b => b.kind === 'plain'
+          ? [...b.text.matchAll(/Role "([^"]*)"/g)].map(r => r[1]!) : []) });
         const pronoun = page.beats.map(b => b.kind === 'plain' ? /\bPronouns (\w+)\./.exec(b.text)?.[1] : undefined)
           .find(Boolean);
         if (pronoun) { this.pronouns.set(page.id, pronoun); }
       }
       if (page.kind === 'THING') {
-        this.add(this.things, page.id, SceneNames.headed(page.head) ?? SceneNames.titled(page.id), []);
+        this.add(this.things, page.id, SceneNames.headed(page.head) ?? SceneNames.titled(page.id));
       }
       for (const b of page.beats) { if (b.kind === 'fence') { this.declared(b.text); } }
     }
@@ -75,17 +76,18 @@ export class SceneNames {
   }
   private declared(kyr: string): void {
     for (const [, kind, id, name] of kyr.matchAll(/\b(Place|Thing|Person)\s+(\w+)\s+"([^"]*)"/g)) {
-      this.add(kind === 'Place' ? this.sets : kind === 'Thing' ? this.things : this.cast, id!, name!, []);
+      this.add(kind === 'Place' ? this.sets : kind === 'Thing' ? this.things : this.cast, id!, name!);
     }
     for (const [, id, body] of kyr.matchAll(/\bPerson\s+(\w+)\s+"[^"]*"[^{}\n]*\{([^}]*)\}/g)) {
       const pronoun = /\bPronouns (\w+)\./.exec(body!)?.[1];
       if (pronoun) { this.pronouns.set(id!, pronoun); }
     }
   }
-  private add(to: Named[], id: string, name: string, also: string[]): void {
+  private add(to: Named[], id: string, name: string, more: { also?: string[]; roles?: string[] } = {}): void {
+    const also = more.also ?? [], roles = more.roles ?? [];
     const known = to.find(n => n.id === id);
-    if (known) { known.also.push(name, ...also); return; }
-    to.push({ id, name, also });
+    if (known) { known.also.push(name, ...also); known.roles.push(...roles); return; }
+    to.push({ id, name, also, roles });
   }
   static list(text: string): string[] {
     const out: string[] = [];
@@ -101,11 +103,16 @@ export class SceneNames {
     return id.split(/[-_]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   }
   private static bare(words: string): string { return words.trim().toLowerCase().replace(/^the\s+/, ''); }
-  private static find(among: readonly Named[], words: string): Named | undefined {
+  // A word of a role finds whoever it is (a speaker tagged MAGPIE), but not where a thing is meant: there `tide` is the
+  // tide, never Piers, a clerk of the Tide Board (the Light on Scarth Holm's `[if tide is low]`).
+  private static find(among: readonly Named[], words: string, byRole = true): Named | undefined {
     const w = this.bare(words);
     return among.find(n => n.id.toLowerCase() === w || this.ident(w) === n.id.toLowerCase())
-      ?? among.find(n => [n.name, ...n.also].some(x => this.bare(x) === w))
-      ?? among.find(n => [n.name, ...n.also].some(x => this.bare(x).split(/[\s,]+/).includes(w)));
+      ?? among.find(n => [n.name, ...n.also, ...n.roles].some(x => this.bare(x) === w))
+      ?? among.find(n => this.called(n, byRole).some(x => this.bare(x).split(/[\s,]+/).includes(w)));
+  }
+  private static called(n: Named, byRole: boolean): string[] {
+    return byRole ? [n.name, ...n.also, ...n.roles] : [n.name, ...n.also];
   }
   person(words: string): string | undefined { return SceneNames.find(this.cast, words)?.id; }
   belief(words: string): string | undefined { return SceneNames.find(this.beliefs, words)?.id; }
@@ -113,7 +120,7 @@ export class SceneNames {
     return SceneNames.find(this.sets, words)?.id ?? (/^[a-z]\w*$/.test(words.trim()) ? words.trim() : undefined);
   }
   thing(words: string): string | undefined {
-    return SceneNames.find(this.things, words)?.id ?? SceneNames.find(this.cast, words)?.id;
+    return SceneNames.find(this.things, words)?.id ?? SceneNames.find(this.cast, words, false)?.id;
   }
   // How a speaker is tagged ("says Ysmay"): the cast's own name where the capitals are it or a part of it, else the
   // capitals as words. Undefined where the cast knows no one by them.

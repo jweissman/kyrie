@@ -11,11 +11,14 @@ import { Placed } from './support/placed';
 // main before the staging (29 November, 136599fc3). Ids are not read: the kit's are its installation's own.
 // Re-pinned for warmwall and windfall (scene-traps-1209, OR-8380): set down at a place, its signs that teach were told
 // on its first page and again with the first act; now once.
+// Re-pinned for twelve (nightly-1215, OR-8578): what is worn can be taken off, so every choice offered now holds a
+// Remove beside the Equip, in the pack's group. And skerrow (f5cf73ad7, OR-8564): its fight with Sergeant Chale is told
+// after its own page by how it turned out.
 type Case = [adventure: string, campaign: string, module: string, coin: string, road: string, local: string,
   digest: string, acts: string[]];
 const cases: Case[] = [
   ['skeel', 'skeel', 'skeel', 'church', 'coast_road', 'holding(actor, pilchard_pie)',
-    '99c8730ea6ce41c2', [
+    'b1fc1564f6b8e035', [
       'Lift the loose flagstone behind Lir Who Gives',
       'Offer the green coin as the first wreck payment',
       'Show the company’s place on the Ash board',
@@ -23,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    'a1628a928937837d', [
+    'd05cb3c509059190', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -31,7 +34,7 @@ const cases: Case[] = [
       'Cross by Seddon’s keeper-line',
       'Hold the chalk causeway against Sergeant Chale']],
   ['tailrace', 'tailrace', 'tailrace', 'sill', 'road', 'holding(actor, tr_herring)',
-    '708b175c907ee60a', [
+    '0b8ffe84d6abf741', [
       'Turn over the flat stone beside the loch road',
       'Offer the blank coin as a mill token',
       'Show the company’s place on the Ash board',
@@ -40,7 +43,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '20c5468e98de6ec6', [
+    '335537009554f9e3', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -48,7 +51,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    '45af2033afa547c6', [
+    '542d2cffe4805bc9', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -56,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '9afb6c86df8c647d', [
+    '08c56968fdd810d5', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -64,7 +67,7 @@ const cases: Case[] = [
       'Carry Hesper’s hush-stone through the salt watch',
       'Break Deacon Lo’s watch at the salt road']],
   ['warmwall', 'warmwall', 'warmwall', 'cold_wheel', 'road', 'holding(actor, wm_maul)',
-    'd394d3a5934381f0', [
+    '83e6edc59273d1fc', [
       'Pull the old wedge from the cold wheelhouse door',
       'Offer the old bath coin as a place in the queue',
       'Show the company’s place on the Ash board',
@@ -72,7 +75,7 @@ const cases: Case[] = [
       'Lift the wheelhouse hatch with Nesta’s maul',
       'Hold the cold-wheel road against Sergeant Crake']],
   ['wetdrusilla', 'wetdrusilla', 'wetdrusilla', 'bilge', 'road', 'holding(actor, ds_bucket)',
-    '58e352d864931b53', [
+    'dc803cc55e3df2df', [
       'Lift the bright-nailed plank under the third rib',
       'Offer the old coin as the Mary’s passage mark',
       'Show the company’s place on the Ash board',
@@ -80,7 +83,7 @@ const cases: Case[] = [
       'Pay the cask-haulers with Alfie’s bucket',
       'Keep Captain Hedd off the Mary’s water casks']],
   ['what-tessary-owes', 'what-tessary-owes', 'tessary', 'cistern', 'causeway_end', 'holding(actor, tide_table)',
-    'ff1d55914fd5f1c6', [
+    'cdfa6606f9fca286', [
       'Search the rush-filled hollow in the causeway stone',
       'Offer the old coin as surety for the causeway',
       'Show the company’s place on the Ash board',
@@ -88,7 +91,7 @@ const cases: Case[] = [
       'Use Nan’s tide-table to cross below Wyle’s board',
       'Keep Sergeant Wyle from closing the causeway']],
   ['windfall', 'windfall', 'windfall', 'sluice_house', 'road', 'holding(actor, wf_sack)',
-    '396aecbf91dfa922', [
+    '5f23267b0d041635', [
       'Turn the stone beneath the sluice-house lintel',
       'Offer the blank coin as the old tide-gate toll',
       'Show the company’s place on the Ash board',
@@ -96,7 +99,7 @@ const cases: Case[] = [
       'Set Tamsin’s sack down as the orchard tithe',
       'Keep Warden Venn from closing the windfall road']],
   ['winter-in-carth', 'a-winter-in-carth', 'gaunt', 'deadfall', 'cross_road', 'following(hern, actor)',
-    '0c05655aabf2f328', [
+    '1c4dca694121fb5d', [
       'Search the yew roots below the white thread',
       'Offer the worn coin as the penitent’s old due',
       'Show the company’s place on the Ash board',
@@ -104,7 +107,7 @@ const cases: Case[] = [
       'Follow Hern over the old fell path',
       'Keep Sister Ord from levying the deadfall road']],
   ['wrayford', 'the-third-night', 'wrayford', 'counting_room', 'drove_road', 'holding(actor, bridge_token_kind)',
-    'ed18a5e08a11669f', [
+    'bd83cf02e4b88f85', [
       'Pry up the new nails in the Bridge Company’s counting-house',
       'Offer the old toll coin as the bridge-company’s first due',
       'Show the company’s place on the Ash board',
@@ -112,7 +115,7 @@ const cases: Case[] = [
       'Show Pinch’s bridge token at the bar',
       'Hold the bridge against Captain Latter']],
   ['wrongboat', 'wrongboat', 'wrongboat', 'hold', 'road', 'bessAlly(actor)',
-    'e5241965d140e48c', [
+    '724ed3759533c865', [
       'Cut the red sailcloth from the onion sack in the Mary’s hold',
       'Offer the blank coin as the old ferrymen’s toll',
       'Show the company’s place on the Ash board',

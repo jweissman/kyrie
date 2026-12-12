@@ -54,7 +54,9 @@ export class Endings {
       module.relations.push({ name: Endings.concluded, types: [], exclusive: false });
     }
     const concluded = { kind: 'call' as const, name: Endings.concluded, args: [] };
-    (module.rules ??= []).push({ id: e.id, say: e.text, when: { kind: 'and', left: e.when,
+    // It settles: it reads the world as its watch leaves it, wherever its file stands among the module's (the Light on
+    // Scarth Holm's crossing, raised to a scene and so written after its endings, came a watch after them: OR-8614).
+    (module.rules ??= []).push({ id: e.id, say: e.text, settles: true, when: { kind: 'and', left: e.when,
       right: { kind: 'not', value: concluded } },
     effects: [{ kind: 'assert', call: { kind: 'call', name: 'reached', args: [e.id] } },
       { kind: 'assert', call: concluded }] });

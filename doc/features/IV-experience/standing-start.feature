@@ -154,3 +154,13 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     Spec: test/features/character/standing-commoner.pin.test.ts
     In: Character › The commoner lives in the engine
     Test: keeps the Bonfire's light from the first frame of a life made through creation, and never wants for it
+
+  @OR-8615 @P2 @direction
+  Scenario: The standings named as the age named them: Villein, Freeholder, Guildsman, Knight, and Lord
+    Wanted: Common, Hero, Aristocrat and Prince renamed Villein, Freeholder, Guildsman and Knight, the logic the same
+      (whether the safe-house is owned, how well it is furnished, whom nearby one may order): the villein the commoner
+      calling, the freeholder any heroic calling, the guildsman and the knight the aristocrat's; a fifth, Lord, a purely
+      strategic start as a prince or a minor king; and a pass over the material (creation's words, the encyclopedia,
+      adventures that name a standing) | the owner, 15 December (asks/2026-12-15-standings-tethys-economy.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game
