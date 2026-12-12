@@ -1,6 +1,7 @@
 import backgrounds from '../../data/catalog/backgrounds.json';
 import occupations from '../../data/generation/scenes/occupations.json';
 import type { Painting } from './painting-metadata';
+import { CreatureConcepts } from '../canon/creature-concepts';
 
 // What a painting's concept is in the game: a person of some work (and which family of work: faith, learning, trade,
 // the wild, the water…), a place, a creature, an event, an object, or an idea; which backgrounds and occupations it
@@ -17,10 +18,7 @@ export class PaintingConcepts {
     'lighthouse', 'limbo', 'mill', 'mountain', 'narthex', 'nowhere', 'palace', 'paradise', 'pandaemonium', 'perdition',
     'redoubt', 'river', 'road', 'ruin', 'salon', 'sanctuary', 'stage', 'street', 'studio', 'temple', 'terrace', 'theater',
     'tower', 'trilith', 'urbs', 'well', 'workshop', 'world', 'galley', 'globe'];
-  static readonly creatures = ['angel', 'bear', 'chimera', 'cyclops', 'demon', 'dog', 'dragon', 'eagle', 'fox', 'goat',
-    'gryphon', 'hare', 'harpy', 'horse', 'hydra', 'lamia', 'leopard', 'lich', 'lion', 'monkey', 'moloch', 'nymph', 'owl',
-    'oxen', 'peacock', 'pegasus', 'python', 'satyr', 'sea-monster', 'siren', 'snake', 'sphinx', 'squirrel', 'tiger',
-    'undine', 'unicorn', 'vampyre', 'whale', 'wolf', 'cthelll', 'sea-king', 'muse', 'goddess', 'novensides'];
+  static readonly creatures = CreatureConcepts.all;
   static readonly events = ['accident', 'assassination', 'avalanche', 'bacchanal', 'banquet', 'brawl', 'call', 'cataclysm',
     'concert', 'conspiracy', 'conversion', 'coronation', 'crash', 'deliverance', 'dissection', 'eruption', 'fair', 'fight',
     'flay', 'gale', 'game', 'harvest', 'honeymoon', 'imprison', 'invasion', 'judgment', 'marriage', 'masquerade', 'party',

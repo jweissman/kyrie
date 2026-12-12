@@ -19,7 +19,7 @@ import { CatalogFields } from './catalog-fields';
 import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
 import variationsData from '../../data/catalog/variations.json'; import type { Variation } from '../creature-variants';
-import { PaintingConcepts } from '../paintings/painting-concepts';
+import { CreatureConcepts } from './creature-concepts';
 
 // Category and reference checks over the canonical catalogs. A creature species cannot be a class, a natural attack
 // cannot be a class technique, a specialization must belong to a real class and open a real school or domain, a
@@ -31,7 +31,7 @@ export class CanonValidation {
     'aberration', 'celestial', 'fey', 'spirit'];
   static readonly deviceTypes = ['engine', 'ward', 'barrier', 'charge', 'vessel'];
   // A creature is painted by one of the collection's creature concepts.
-  static readonly paintings = new Set([...PaintingConcepts.creatures,
+  static readonly paintings = new Set([...CreatureConcepts.all,
     ...[...animalPaintings.portraits, ...monsterPaintings.portraits, ...plantPaintings.portraits,
       ...gemPaintings.portraits, ...gearPaintings.portraits, ...valuablePaintings.portraits, ...armsPaintings.portraits,
       ...armourPaintings.portraits, ...consumablePaintings.portraits, ...pcPaintings.portraits]
