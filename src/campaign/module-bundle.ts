@@ -14,7 +14,7 @@ import { ModuleShadow } from './module-shadow';
 import { CompiledModules, type Compiled } from './compiled-modules';
 import { ModuleCanon } from './module-canon';
 import { FictionalTime } from './fictional-time';
-import { Composition, type Composed, type ManifestEntry } from '../world/compose/composition';
+import { ManifestEntries, Realiser, type Realised, type ManifestEntry } from '../ports/realiser';
 import { ModuleExports, type ExportEntry } from './module-exports';
 import { ModuleFiles } from './module-files';
 import { StandardRules } from './standard-rules';
@@ -59,9 +59,9 @@ export interface CampaignManifest {
   // A campaign of a setting of its own, without the canon (data/imbar): see CanonInstall (BX-01); and the word for its
   // money, where it is not coin.
   canon?: false; currency?: string;
-  // How the campaign's kits were composed into it, when it asks for any; what it may hold back until the company nears
-  // it (see PendingPlacements).
-  composition?: Composed; lazy?: import('./pending-placements').LazyUnit[];
+  // How the campaign's kits were composed into it, when it asks for any, as the setting's realiser gave it (the setting
+  // reads the rest of it back: Composition.of); what it may hold back until the company nears it (PendingPlacements).
+  composition?: Realised; lazy?: import('./pending-placements').LazyUnit[];
   // Where the company begins, as the country names it (its town), where its company comes in after the country (a
   // part: ModuleExtension): what is held back is held by its distance from there.
   start?: string;
@@ -118,11 +118,11 @@ export class ModuleBundle {
       || !manifest.modules.length || (manifest.night && !FictionalTime.keeps(manifest.night))) {
       throw new Error('Invalid campaign manifest');
     }
-    const entries = manifest.modules.map(m => Composition.isKit(m) ? { ...m, kit: source.resolve(m.kit, path) }
+    const entries = manifest.modules.map(m => ManifestEntries.isKit(m) ? { ...m, kit: source.resolve(m.kit, path) }
       : { ...m, bundle: source.resolve(m.bundle, path) });
-    if (!entries.some(e => Composition.isKit(e))) { return { ...manifest, modules: entries as BundleRequest[] }; }
-    const composed = Composition.take(source, path, seed)
-      ?? await Costs.timed('kits', () => Composition.expand(entries, { seed, source, vocabulary }));
+    if (!entries.some(e => ManifestEntries.isKit(e))) { return { ...manifest, modules: entries as BundleRequest[] }; }
+    const realiser = Realiser.given, composed = realiser.take(source, path, seed)
+      ?? await Costs.timed('kits', () => realiser.expand(entries, { seed, source, vocabulary }));
     return { ...manifest, modules: composed.modules, composition: composed };
   }
   // The stream a module's draws are made by: the world's seed, the id its first file declares, and its random identity.

@@ -9,6 +9,7 @@ import { WhyFact } from '../../src/cli/why-fact';
 import { WhyPlacement } from '../../src/cli/why-placement';
 import { WhySources } from '../../src/cli/why-sources';
 import { WhyWriter } from '../../src/cli/why-writer';
+import { Composition } from '../../src/world/compose/composition';
 
 // `kyrie inspect --why` (the maturity track's step 4, the platform maturity study's §7.1): why a fact holds, and why
 // a placement won, told from what the engine keeps, not guessed. Its proving slice is a1's corn-store key-holder:
@@ -98,7 +99,7 @@ describe('kyrie inspect --why', () => {
   it('says why a kit placement won: what each requirement ruled out, the preference, the seeded draw', async () => {
     for (const seed of ['fells', 'moor', 'tarn']) {
       const sources = await Why.loose(seed), lines = await WhyPlacement.report(sources, undefined, 'loose');
-      const placed = (await sources.manifest()).composition!.placements[0]!;
+      const placed = Composition.of(await sources.manifest())!.placements[0]!;
       expect(lines[0]).toBe('raider_hold#loose:');
       expect(lines[1]).toStartWith(`  approach = ${placed.bindings.approach}: 5 weighed, 2 fit; ruled out: `);
       const draw = Binder.draw(RandomStreams.key(RandomStreams.key(seed, 'compose', 'raider_hold#loose'),

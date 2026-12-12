@@ -47,7 +47,7 @@ describe('a country kept for the lives after it', () => {
       // Only who comes installed into the country kept (its company's part first); the country too, begun whole. The
       // kits, which name nothing of the company's part, are the country's: none installed again (start2-1201).
       expect([taken.includes('region'), taken[0]]).toEqual([false, 'region-company']);
-      const kits = (await ModuleBundle.campaign(whole.path, whole.source, Content.vocabulary(), 'wren')).composition!
+      const kits = Composition.of(await ModuleBundle.campaign(whole.path, whole.source, Content.vocabulary(), 'wren'))!
         .placements.flatMap(p => p.modules.map(m => m.id));
       expect([kits.length > 0, taken.filter(id => kits.includes(id))]).toEqual([true, []]);
       expect(kits.every(id => made.includes(id))).toBe(true);

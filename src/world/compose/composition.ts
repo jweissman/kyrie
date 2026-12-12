@@ -7,13 +7,13 @@ import { Kits } from './kit';
 import { Ledger } from './ledger';
 import { Trace } from './trace';
 import { ModuleExports } from '../../campaign/module-exports';
+import { ManifestEntries, type KitEntry, type ManifestEntry, type Realised, type RealiserDomain } from '../../ports/realiser';
 
-// A campaign manifest entry that asks for a kit rather than naming a module: which kit, the installation id its
-// modules are named under, and anything its author fixes (a slot bound to an exported place, a dimension's value).
-export interface KitEntry { kit: string; id: string; fix?: Record<string, string>; optional?: boolean }
-export type ManifestEntry = BundleRequest | KitEntry;
-export interface Composed {
-  modules: BundleRequest[]; ledger: Ledger; trace: Trace; placements: Placement[];
+// A campaign manifest entry that asks for a kit (KitEntry) is the runtime's to declare: its realiser port asks this
+// composition to place it (OR-8593).
+export type { KitEntry, ManifestEntry } from '../../ports/realiser';
+export interface Composed extends Realised {
+  ledger: Ledger; trace: Trace; placements: Placement[];
   // Optional kits that could not be placed, and why.
   refused: { id: string; reason: string }[];
 }
@@ -26,7 +26,14 @@ export interface AssemblyNote { commitments?: string[][] }
 export class Composition {
   static readonly vocabularyPath = 'data/assembly/vocabulary.kyr';
   private static vocabularies = new WeakMap<BundleSource, Promise<Module>>();
-  static isKit(entry: ManifestEntry): entry is KitEntry { return 'kit' in entry; }
+  static isKit(entry: ManifestEntry): entry is KitEntry { return ManifestEntries.isKit(entry); }
+  // What the runtime asks of the setting as it realises a campaign that asks for kits (Realiser, OR-8593), given by
+  // each root's boot: this composition itself, its take and expand.
+  static get realiser(): RealiserDomain { return this; }
+  // A campaign's composition as this composition made it, read back from the manifest that carries it.
+  static of(manifest: { composition?: Realised }): Composed | undefined {
+    return manifest.composition as Composed | undefined;
+  }
   // A composition made already for a campaign's manifest, as a world's assembler makes it to write the inn's count
   // after the kits are placed (WorldAssembler.held), kept for the campaign that loads it from the same source, path
   // and seed: the same entries against the same country as written, but for the count, which the ledger does not read.

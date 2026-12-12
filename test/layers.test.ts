@@ -12,9 +12,8 @@ class Layers {
     rules: ['campaign', 'presentation', 'ui', 'session', 'world', 'narrative'],
     world: ['session', 'autoplay', 'cli'],
   };
-  static readonly debt = [
-    'campaign/module-bundle.ts -> world/compose/composition',
-  ];
+  // None left: the campaign asks the setting's realiser for its kits (OR-8593), and imports no file of the world.
+  static readonly debt: string[] = [];
   static crossings(): string[] {
     const out: string[] = [], imports = /^import\s+(?!type\b)[^;]*?from\s+'(\.[^']+)'/gm;
     // The language in its package (packages/kyr-lang), each of its files of the layer lang.

@@ -38,17 +38,17 @@ class Compose {
 describe('composing kits', () => {
   it('builds the fells\' Hob-Knot from the raider-hold kit with every slot and dimension fixed by its author', async () => {
     const m = await ModuleBundle.campaign(Compose.fells, NodeBundleSource.shared, CanonVocabulary.context(), 'fells');
-    const text = m.composition!.trace.text().join('\n');
+    const text = Composition.of(m)!.trace.text().join('\n');
     expect(text).toContain('approach = fells__knot_foot (fixed)');
     expect(text).toContain('folk: fixed hobs, accepted');
     expect(m.modules.map(x => x.id)).toEqual(expect.arrayContaining(['knotHold', 'knotFolk']));
-    expect(m.composition!.ledger.holds('ambushes', 'knot__band', 'fells__barrows')).toBe(true);
+    expect(Composition.of(m)!.ledger.holds('ambushes', 'knot__band', 'fells__barrows')).toBe(true);
   }, 60000);
   it('binds what a proposal implies even when the author fixed the proposal: the settlement the hobs robbed of its bell', async () => {
     const m = await ModuleBundle.campaign(Compose.fells, NodeBundleSource.shared, CanonVocabulary.context(), 'fells');
-    const placement = m.composition!.placements[0]!;
+    const placement = Composition.of(m)!.placements[0]!;
     expect(placement.bindings.chapel).toBe('fells__market');
-    expect(m.composition!.trace.text().join('\n')).toMatch(/chapel = fells__market \(score \d+, of \d+ considered\)/);
+    expect(Composition.of(m)!.trace.text().join('\n')).toMatch(/chapel = fells__market \(score \d+, of \d+ considered\)/);
     const s = await PlaySession.start(Compose.fells, 'fells', NodeBundleSource.shared);
     expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).toContain('The bell is gone from its frame');
   }, 60000);
@@ -61,16 +61,16 @@ describe('composing kits', () => {
     const { path, source } = await Compose.variant({ id: 'open' });
     const a = await ModuleBundle.campaign(path, source, CanonVocabulary.context(), 'one');
     const b = await ModuleBundle.campaign(path, source, CanonVocabulary.context(), 'one');
-    const placed = a.composition!.placements[0]!;
-    expect(b.composition!.placements[0]).toEqual(placed);
+    const placed = Composition.of(a)!.placements[0]!;
+    expect(Composition.of(b)!.placements[0]).toEqual(placed);
     // Whatever was chosen meets the kit's requirements: a free waypoint, a road within six hours, prey within eight.
-    const ledger = a.composition!.ledger;
+    const ledger = Composition.of(a)!.ledger;
     expect(ledger.holds('waypoint', placed.bindings.approach!)).toBe(true);
     expect(ledger.number('hours', placed.bindings.road!, placed.bindings.approach!)).toBeLessThanOrEqual(6);
     expect(ledger.number('hours', placed.bindings.prey!, placed.bindings.approach!)).toBeLessThanOrEqual(8);
     expect(['hobs', 'outlaws']).toContain(placed.choices.folk!);
     // In mountains Deem proposes a cave three times in four; the trace says what it proposed and why it fits.
-    expect(a.composition!.trace.text().join('\n')).toMatch(/hold: Deem proposes (cave|ringfort), accepted/);
+    expect(Composition.of(a)!.trace.text().join('\n')).toMatch(/hold: Deem proposes (cave|ringfort), accepted/);
   }, 60000);
   it('places a kit into a campaign already under way, taking nothing already taken', async () => {
     const s = await PlaySession.start(Compose.fells, 'fells', NodeBundleSource.shared);
@@ -92,7 +92,7 @@ describe('composing kits', () => {
 describe('a kit that builds on another', () => {
   it('puts a price on the band an earlier placement put in the world, bound through the ledger', async () => {
     const m = await ModuleBundle.campaign(Compose.fells, NodeBundleSource.shared, CanonVocabulary.context(), 'fells');
-    const price = m.composition!.placements.find(p => p.kit === 'bounty')!;
+    const price = Composition.of(m)!.placements.find(p => p.kit === 'bounty')!;
     expect(price.bindings).toEqual({ victim: 'fells__ford_green', power: 'knot__band', chief: 'knotFolk__chief',
       band: 'knotFolk__raiders', lair: 'fells__knot_foot' });
     expect(m.modules.find(x => x.id === 'pricePatron')!.imports).toMatchObject({ chief: 'knotFolk.chief', band: 'knotFolk.raiders' });
@@ -187,7 +187,7 @@ describe('kits in generated regions', () => {
   async function generated(seed: string, terrain: string) {
     const world = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { region: { terrain } });
     const manifest = await ModuleBundle.campaign(world.path, world.source, CanonVocabulary.context(), seed);
-    return { world, placement: manifest.composition!.placements[0]! };
+    return { world, placement: Composition.of(manifest)!.placements[0]! };
   }
   it('holds the raiders off the roads, at a site or in the depths of wild country', async () => {
     const { world, placement } = await generated('fen', 'marsh'), region = world.report.region;

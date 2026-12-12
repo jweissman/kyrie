@@ -5,6 +5,7 @@ import type { WorldReport } from '../world/world-assembler';
 import type { WhySources } from './why-sources';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { ModuleParser } from 'kyr-lang';
+import { Composition } from '../world/compose/composition';
 
 type Candidate = Extract<TraceEntry, { kind: 'candidate' }>;
 type Bound = Extract<TraceEntry, { kind: 'bound' }>;
@@ -16,7 +17,7 @@ type Bound = Extract<TraceEntry, { kind: 'bound' }>;
 // world's assembler placed, by its report: the bindings, and why the scenario was eligible.
 export class WhyPlacement {
   static async report(sources: WhySources, report: WorldReport | undefined, id: string): Promise<string[]> {
-    const composed = (await sources.manifest()).composition;
+    const composed = Composition.of(await sources.manifest());
     const kits = (composed?.placements ?? []).filter(p => p.id === id || p.kit === id
       || Object.values(p.bindings).includes(id) || p.modules.some(m => m.id === id));
     const lines = kits.flatMap(p => this.kit(composed!.trace, `${p.kit}#${p.id}`, sources.seed));
@@ -34,7 +35,7 @@ export class WhyPlacement {
   // The people the assembly ledger knows (Ledger.people): each with what they practise and where they live, and the
   // placement that binds them, where one does; then each placement of a craft's kit that bound nobody who lives there.
   static async people(sources: WhySources): Promise<string[]> {
-    const composed = (await sources.manifest()).composition;
+    const composed = Composition.of(await sources.manifest());
     if (!composed) { return ['Nothing was composed: the campaign places no kits.']; }
     const lines = composed.ledger.people().map(p => {
       const binds = composed.placements.filter(x => Object.values(x.bindings).includes(p.person));

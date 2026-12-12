@@ -1130,7 +1130,15 @@ Feature: Architecture and layers
       closure holds no setting file (about 139 files: campaign, rules, the ports), and it moves to
       packages/kyrie-runtime in platform-separation.md's order. OR-8583 is its last step | the lead, 14 December
       (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
-    Status: open (14 Dec)
+    Status: open (14 Dec). Its first step done (15 Dec): the campaign composes a manifest's kits by asking the Realiser
+      port (src/ports/realiser.ts: take, expand; KitEntry and ManifestEntry declared there), which each root's boot
+      gives as Kyrie.boot's realiser (Composition itself: src/boot/node-boot.ts, web/engine/worker-boot.ts,
+      web/page-boot.ts; Kyrie.ts cannot import the world without the runtime's root and the world reaching each
+      other). module-bundle imports no world file; the composition it carries is opaque to the runtime and read back by
+      the setting (Composition.of). The world <-> campaign cycle is gone (11 edges -> 0: no folder cycle left), the
+      layer lint 34 -> 33, and the campaign's value closure 305 -> 294 files, none of the world (12 -> 0). Still
+      wanted: the closure's 15 canon files and its data (OR-8590's catalog port), then the move to
+      packages/kyrie-runtime
     When: M23, Instruments
 
   @OR-8589 @P3 @direction

@@ -8,6 +8,7 @@ import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { ModuleParser } from 'kyr-lang';
 import { DeltaEvaluator } from './delta-evaluator';
+import { Composition } from '../../src/world/compose/composition';
 
 interface Stage {
   ms: number;
@@ -89,7 +90,7 @@ class RealWorkloads {
 
     const composition = await ModuleBundle.campaign('test/fixtures/fells/campaign.json',
       NodeBundleSource.shared, CanonVocabulary.context(), seed);
-    const ledger = composition.composition!.ledger;
+    const ledger = Composition.of(composition)!.ledger;
     const assemblyEvaluator = new DeltaEvaluator(ledger.world.module,
       ledger.world.snapshot.relations);
     const committed = ledger.commitments.find(c => c.fact)

@@ -6,9 +6,9 @@ import { Kyrie } from '../../src/Kyrie';
 import { Config } from '../../src/ports/config';
 
 // Kyrie, the one composition root (OR-8326; doc/design/kyrie-front-door-2026-12-12.md §1–3): its boot gives each part
-// once, in order, however many times it is asked (the configuration, the setting, the paintings, the installation
-// carried, the parse store); a part asked for before it names itself and the boot; and nothing under src, packages or
-// web/engine imports Kyrie but the boots of the roots themselves.
+// once, in order, however many times it is asked (the configuration, the setting, the paintings, the realiser the
+// root gives, the installation carried, the parse store); a part asked for before it names itself and the boot; and
+// nothing under src, packages or web/engine imports Kyrie but the boots of the roots themselves.
 const root = resolve(import.meta.dir, '../..');
 // A bun run outside the repository (no bunfig.toml, so nothing preloaded), importing the files by their paths.
 const bare = (code: string) => {
@@ -22,9 +22,9 @@ const at = (path: string) => JSON.stringify(`${root}/${path}`);
 describe('Kyrie booted', () => {
   it('is booted here by the preload, each part once and in order, a second boot the same', () => {
     expect(Kyrie.booted).toBe(true);
-    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'carrier', 'store']);
+    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'realiser', 'carrier', 'store']);
     expect(Kyrie.boot()).toBe(Kyrie);
-    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'carrier', 'store']);
+    expect(Kyrie.parts).toEqual(['config', 'setting', 'paintings', 'realiser', 'carrier', 'store']);
     expect(Kyrie.config).toBe(Config.current);
     expect(Kyrie.config.env).toBe('test');
   });
@@ -33,9 +33,13 @@ describe('Kyrie booted', () => {
       try { Repertoire.given; } catch (e) { console.log(String(e)); }
       const { Kyrie } = await import(${at('src/Kyrie.ts')});
       Kyrie.boot({ store: false, env: { JOURNEY_TRACE: '1' } }); Kyrie.boot({ env: {} });
-      console.log(JSON.stringify([Kyrie.parts, Kyrie.config.journeyTrace]));`).split('\n');
+      console.log(JSON.stringify([Kyrie.parts, Kyrie.config.journeyTrace]));
+      const { Realiser } = await import(${at('src/ports/realiser.ts')});
+      try { Realiser.given; } catch (e) { console.log(String(e)); }`).split('\n');
     expect(out[0]).toMatch(/the setting's repertoire before it was given: boot Kyrie at the composition root/);
     expect(JSON.parse(out[1]!)).toEqual([['config', 'setting', 'paintings'], true]);
+    // A root that gives no realiser (OR-8593): a campaign that asks for kits says what it was not given, and by whom.
+    expect(out[2]).toMatch(/the setting's realiser \(a campaign that asks for kits\) before it was given: boot Kyrie/);
   }, 30000);
   it('is imported by no shared code: only the roots\' boots import it', () => {
     const roots = new Set(['src/Kyrie.ts', 'src/boot/node-boot.ts', 'web/engine/worker-boot.ts']);

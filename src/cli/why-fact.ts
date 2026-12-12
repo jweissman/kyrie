@@ -7,6 +7,7 @@ import { WhyUnheld } from './why-unheld';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { Composition } from '../world/compose/composition';
 
 // A fact asked after: its relation, and each argument, or undefined where any will do (at(region__s1_merchant, ?)).
 export interface Asked { name: string; args: (string | undefined)[] }
@@ -125,7 +126,7 @@ export class WhyFact {
   }
   // What the assembly ledger committed of each thing the facts name, by whom.
   private static async assembled(sources: WhySources, asked: Asked, now: string[]): Promise<string[]> {
-    const ledger = (await sources.manifest()).composition?.ledger;
+    const ledger = Composition.of(await sources.manifest())?.ledger;
     if (!ledger) { return []; }
     const named = new Set([...asked.args.filter((a): a is string => !!a),
       ...now.flatMap(f => /\((.*)\)/.exec(f)![1]!.split(', '))]);

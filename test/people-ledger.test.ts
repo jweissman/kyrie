@@ -20,7 +20,8 @@ class PeopleCensus {
   // Places the tinker kit in a drawn country, unfixed, until no town is left; then counts what it did.
   static async of(seed: string): Promise<Census> {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared);
-    const ledger = (await ModuleBundle.campaign(w.path, w.source, CanonVocabulary.context(), seed)).composition!.ledger;
+    const manifest = await ModuleBundle.campaign(w.path, w.source, CanonVocabulary.context(), seed);
+    const ledger = Composition.of(manifest)!.ledger;
     const composer = new Composer(ledger, { seed, source: w.source, context: Composition.context(ledger) });
     const kit = await Kits.load(w.source, w.source.resolve('data/kits/tinker/kit.json'));
     const placed: Placement[] = [];
