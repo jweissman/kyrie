@@ -164,3 +164,11 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
       adventures that name a standing) | the owner, 15 December (asks/2026-12-15-standings-tethys-economy.md)
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8649 @P3 @direction
+  Scenario: Every point spend narrativised
+    Wanted: The owner, 2 December: "every point spend is meaningfully narrativised" (the signet order, the will save):
+      a point spent at a standing's start told as what it bought in the world, not as a number moved | the owner, 2
+      December (memory: owner-entrypoints-1202); unticketed until the lead's spin-down review of 15 December
+    Status: open (15 Dec)
+    When: after M22-beta
