@@ -1826,7 +1826,10 @@
    "duration": "Instantaneous",
    "save": "Will half (harmless); see text",
    "sr": "Yes (harmless); see text",
-   "attack": "none"
+   "attack": "none",
+   "heal": {
+    "amount": 1
+   }
   },
   "cure-moderate-wounds": {
    "name": "Cure Moderate Wounds",
