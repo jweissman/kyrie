@@ -282,10 +282,21 @@ this help the player forget the interface and become interested in what happens 
   only when something is genuinely earned by a find: a map found, a library visited. Backstage is just your character.
   No ovals for opponents' portraits. The first dungeon is unmistakable from the first town, and its quests connect
   forward: the owner's biggest complaint was pointless wandering among thin, unconnected fetch quests.
+  **Amended by the owner, 15 December** (asks/2026-12-15-tethys-company-rail.md; the specification,
+  doc/design/menu-items.md, OR-8098):
+  - At most four menu action items on a page, everything counted, Back and More… among them. Back is the fourth, where
+    there is somewhere to go back to.
+  - The four are four different intentions, one row each.
+  - Every lens is out from the start, folded behind a mostly transparent diamond on the rail's left half (OR-8629).
+    Lenses only filter rows; they never change the world.
+  - The rail's right half holds the diamond, Yourself and the map for the scale, and no act (OR-8624).
+  - More than four only where the engine hints a list: a store's wares, an instrument before play.
 - **No hidden switches** (the owner, 14 December): no flag or address switch reaches an adventure, a world or a mode
   unless the player can also reach it in the player. A world of its own is a row of New Game (FirstChoice's worlds);
   testers' switches are audited to a way in the player or retired (OR-8597).
 - **Unfolding menus only in a fight.** Elsewhere rows are one flat level. Long lists appear only in a store.
+  Each level of a fight's tree (Magic › Abjuration › …) is at most four (the owner, 15 December, OR-8634). Elsewhere a
+  row that opens something asks its own page in place of the four.
 - **The map is an in-world instrument**, not an app (hidden for now, under compactification). It opens for inspection while the character stays in the scene;
   "Put away the map" is an act. **Ways to another hex appear only on the map** (the owner, 25 November, overruling
   "the hex crawl is playable by the action menu alone": one act had carried them across several hexes from a town

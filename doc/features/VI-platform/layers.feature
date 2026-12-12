@@ -1130,7 +1130,10 @@ Feature: Architecture and layers
       imports no src/canon; up to 21 of the layer lint's 30 runtime->setting edges retired, and the canon (with its
       edge to the paintings) out of the core's closure (189 -> 173 files). Held by the layer baseline falling | the
       lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
-    Status: open (14 Dec). 15 December (bestiary-1215): the bestiary a port on the installation (src/ports/bestiary.ts,
+    Spec: test/small/layers.test.ts
+    In: the layers
+    Test: gain no import that goes the wrong way
+    Status: closed (15 Dec, the lead on the helper's word): neither the runtime nor the player imports a setting file (ratchets.json's layers.* edges all 0, canon-ports.* all 0), the campaign's value closure 207 files, none of the canon or data; held by test/small/layers and the ports' specs. Before: open (14 Dec). 15 December (bestiary-1215): the bestiary a port on the installation (src/ports/bestiary.ts,
       test/small/bestiary-port): Canon.creature, catalogued, temperament, habitats, species and variations asked of
       it, the fantasy rules' own row 17 -> 3 (canon-ports.md, section 4). Materials and belief ports (catalog2-1215,
       src/ports/materials.ts, src/ports/belief.ts, test/small/materials-belief-port): the row 3 -> 0, layers 32 -> 29.
