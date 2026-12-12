@@ -31,6 +31,12 @@ export class DeclaredValues {
       field: structuredClone((d as { field: DeclaredField }).field), at: d.at ?? 0,
       generator: `${d.provenance.generator}/${d.provenance.construct}` }));
   }
+  // The capabilities the module's values name (`Entity astronomy: capability "Astronomy".`), a copy each: what its
+  // own kinds may teach or grant is read with them (CatalogParser.declare); each is declared where its line was too.
+  static capabilities(): DeclaredField[] {
+    return this.placing.flatMap(d => 'field' in d && d.field.field === 'entity'
+      && (d.field.value as { type?: string }).type === 'capability' ? [structuredClone(d.field)] : []);
+  }
   // starts: where each of the text's declarations begins, by the character; declare: the text's i-th declared;
   // placed: each value declared, told what it is.
   static interleave(starts: number[], at: { context: VocabularyContext; module: Module; into: Into },

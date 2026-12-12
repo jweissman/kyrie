@@ -1,6 +1,6 @@
 import { Draw } from './land/draw';
 import { WrittenKyr } from './written-kyr';
-import { ModuleSource } from './kyr-values';
+import { ModuleSource, type PersonPart } from './kyr-values';
 import { RegionEcology } from './region-ecology';
 import { Challenge } from './challenge';
 import { RegionWeather } from './region-weather';
@@ -36,13 +36,13 @@ export class RegionStock {
     if (!found) { return []; }
     const beast = RegionEcology.varied(found, { habitat, climate: RegionWeather.climate(region) },
       new Draw(`${site.id}:denned`));
-    const q = JSON.stringify, count = RegionStock.numbers(beast.count, Challenge.of(beast.species));
+    const count = RegionStock.numbers(beast.count, Challenge.of(beast.species));
     // One is called as one ("the cave hound", not "the hounds" said of one: the candidate journey of 6 November).
     const label = count > 1 ? beast.label : beast.role.replace(/^(a|an) /, 'the ');
-    return [`  Person ${site.id}_denned ${q(label)} at ${room} {`,
-      `    Role ${q(`${beast.role}, denned in a room of ${site.name}`)}. Species ${RegionStock.held(beast.species)}. Numbers ${count}. Level 1. Temperament territorial. Lair ${room}.`
-        + (beast.variations ?? []).map(v => ` Variant ${v}.`).join(''),
-      '  }'];
+    return ModuleSource.person({ generator: 'region-stock', construct: 'Person' }, { id: `${site.id}_denned`, name: label,
+      at: room, block: true, parts: [['Role', `${beast.role}, denned in a room of ${site.name}`],
+        ['Species', RegionStock.held(beast.species)], ['Numbers', count], ['Level', 1], ['Temperament', 'territorial'],
+        ['Lair', room], ...(beast.variations ?? []).map(v => ['Variant', v] as PersonPart)] });
   }
   // A first den's skeletal beasts (iscoed's bone-hound pairs) without the SRD skeleton's reduction 5/bludgeoning and
   // proof against cold, held until a blunt weapon is on offer in the first town (srd-proving-cases.md case 53): the

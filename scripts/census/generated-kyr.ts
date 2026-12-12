@@ -79,8 +79,9 @@ export class GeneratedKyr {
       [area, this.walk(join(this.root, dir)).sort().flatMap(f => this.sites(f))]));
   }
   // Kyr written to be read by people, never parsed in play: the printer, and the twins beside a value.
+  // (A Person's parts, PersonParts, are a value's twin too: ModuleSource.person.)
   static readonly apart = ['packages/kyr-lang/src/module-writer.ts', 'packages/kyr-lang/src/module-source.ts',
-    'packages/kyr-lang/src/scene-values.ts'];
+    'packages/kyr-lang/src/scene-values.ts', 'packages/kyr-lang/src/person-parts.ts'];
   static readBack(by = this.census()): Record<string, number> {
     return Object.fromEntries(Object.entries(by).map(([area, sites]) =>
       [area, sites.filter(s => !this.apart.includes(s.file)).length]));

@@ -10,6 +10,7 @@ import { Provinces } from './provinces';
 import { RegionKey } from './region-key';
 import { ReferenceSettlement } from './reference-settlement';
 import { KyrTemplates } from './kyr-template';
+import { ModuleSource } from './kyr-values';
 import text from '../../data/generation/scenes/borders.kyrt' with { type: 'text' };
 
 // The roads out of a region: from the settlement nearest each side, an old road to the edge of the region, marked
@@ -157,9 +158,10 @@ export class RegionBorders {
     const q = JSON.stringify, id = `${b.room}_beyond`, notice = `${b.room}_notice`, after = beyond.after;
     const at = this.posted(region, beyond).map(s => [s.id, SettlementWriter.standing(region, s, 'innkeeper')] as const);
     if (!at.length) { return []; }
-    return [...this.part('notice', { notice, text: q(beyond.notice!.text) }), ...at.flatMap(([sid, place]) =>
-      this.part('source', { notice, sid, place, name: q(beyond.notice!.name) })),
-    ...this.part('noticed', { notice, room: b.room }),
+    const made = { generator: 'borders', construct: 'Discovery' };
+    return [...ModuleSource.discovery(made, { id: notice, text: beyond.notice!.text, sources: at.map(([sid, place]) =>
+      ({ id: `${notice}_${sid}`, text: beyond.notice!.name, place, readers: ['party'] })) }),
+    ModuleSource.asserted(made, 'leadsTo', notice, b.room),
     // The notice is nailed up where travellers are kept, to be read, and not talked of in the room's own words: five
     // of them, every evening, had been the description of an inn (the owner, 7 November: "an enormous paragraph
     // enumerating quest notices or leads instead of a restrained, evocative description of an actual room").

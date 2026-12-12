@@ -1,4 +1,4 @@
-import { ModuleSource, type Change, type Predicate } from './kyr-values';
+import { ModuleSource, type Change, type PersonPart, type Predicate } from './kyr-values';
 import { GenerationSetting } from '../canon/generation-setting';
 import { Livelihoods } from './livelihoods';
 import { RegionGeography } from './region-geography';
@@ -91,8 +91,8 @@ export class SettlementWriter {
         ...this.trade(s).scene ? [this.observe(`${s.id}_shop_scene`, `${s.id}_shop`, { aspect: 'fixture', when: 'true',
           text: this.trade(s).scene! })] : []]
         : [],
-      this.keeper(s, f, region),
-      this.priest(s, f, region),
+      ...this.keeper(s, f, region),
+      ...this.priest(s, f, region),
       ...this.merchant(s, f, region),
       ...TownMatters.lines(s), ...TownMerchant.lines(s, true),
       ...RegionRecruits.traveller(s, i, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
@@ -161,40 +161,47 @@ export class SettlementWriter {
   // Whoever keeps travellers: an innkeeper, or an alehouse-keeper, a guest-master, a sutler, or whoever speaks for a
   // hamlet and has a hayloft; each with what they ask for a night, the food they can spare, and a light for the road
   // (a ranger asked six of a country's people for a candle, and none sold one: the cold evaluation).
-  private static keeper(s: Settlement, f: Founding, region: Region): string {
-    const q = this.q, k = Foundings.table.keeping[f.keeping], stock = this.stock(s, region);
-    const at = f.keeping === 'none' ? `${s.id}_green` : `${s.id}_taproom`;
-    const work = f.keeping === 'inn' ? 'Profession innkeeper.'
-      : `Background ${k.background}. Offers lodging ${q(k.lodging![0])} for ${k.lodging![1]} coin.`;
-    return `  Person ${s.id}_innkeeper ${q(s.innkeeper)} at ${at} { Role ${q(Foundings.fill(k.role, this.words(s)))}. ${this.of(s, 'innkeeper', region)} ${work} Peaceable.${this.pronoun(s, 'innkeeper', f)} `
-      + `Sells rations for ${stock.price} coin from ${f.keeping === 'none' ? Math.min(2, stock.stock) : stock.stock}. `
-      + `Sells torch for 1 coin from ${f.keeping === 'none' ? 1 : 3}. Sells candle for 1 coin from ${f.keeping === 'none' ? 2 : 4}.`
-      + `${s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ` Sells ${what} for ${fee} coin from ${n}.`).join('') : ''} }`;
+  private static keeper(s: Settlement, f: Founding, region: Region): string[] {
+    const k = Foundings.table.keeping[f.keeping], stock = this.stock(s, region), none = f.keeping === 'none';
+    const work: PersonPart[] = f.keeping === 'inn' ? [['Profession', 'innkeeper']]
+      : [['Background', k.background!], ['Offers', 'lodging', k.lodging![0] as string, k.lodging![1] as number]];
+    return ModuleSource.person(this.made, { id: `${s.id}_innkeeper`, name: s.innkeeper,
+      at: none ? `${s.id}_green` : `${s.id}_taproom`, parts: [['Role', Foundings.fill(k.role, this.words(s))],
+        this.of(s, 'innkeeper', region), ...work, ['Peaceable'], ...this.pronoun(s, 'innkeeper', f),
+        ['Sells', 'rations', stock.price, none ? Math.min(2, stock.stock) : stock.stock],
+        ['Sells', 'torch', 1, none ? 1 : 3], ['Sells', 'candle', 1, none ? 2 : 4],
+        ...s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ['Sells', what, fee, n] as PersonPart) : []] });
   }
+  // A townsperson made as a value, by the settlement writer (OR-8067).
+  private static readonly made = { generator: 'settlement-writer', construct: 'Person' };
   // Only a town's priest has the learning to call the dead back, and keeps a copy of the old orders' glossary of the
   // old script, for whoever would read the makers' stones.
-  private static priest(s: Settlement, f: Founding, region: Region): string {
-    const q = this.q;
-    const where = f.holy === 'wayside' ? `${s.id}_green` : `${s.id}_shrine`;
-    return `  Person ${s.id}_priest ${q(s.priest)} at ${where} { Role ${q(this.called(region, s))}. ${this.of(s, 'priest', region)} Profession priest. Peaceable.${this.pronoun(s, 'priest', f)}${s.size === 'town' ? ' Offers raising "a raising of the dead" for 150 coin. Offers restoring "a restoration" for 100 coin. Sells old_glossary for 80 coin from 1.' : ''} }`;
+  private static priest(s: Settlement, f: Founding, region: Region): string[] {
+    return ModuleSource.person(this.made, { id: `${s.id}_priest`, name: s.priest,
+      at: f.holy === 'wayside' ? `${s.id}_green` : `${s.id}_shrine`, parts: [['Role', this.called(region, s)],
+        this.of(s, 'priest', region), ['Profession', 'priest'], ['Peaceable'], ...this.pronoun(s, 'priest', f),
+        ...s.size === 'town' ? [['Offers', 'raising', 'a raising of the dead', 150], ['Offers', 'restoring',
+          'a restoration', 100], ['Sells', 'old_glossary', 80, 1]] as PersonPart[] : []] });
   }
   // The merchant a settlement's trade supports, with that kind of merchant's stock and what they will buy: in a shop,
   // or at their own door on the heart.
   private static merchant(s: Settlement, f: Founding, region: Region): string[] {
-    const t = this.trade(s), q = this.q;
+    const t = this.trade(s);
     const have = t.stock.map(([w]) => w);
     const wares = [...t.stock, ...RegionShops.wares(region, s, { trades: t.trades ?? [], have }),
       // A village's own chandler has its few ordinary things besides (see GeneralStores.village).
       ...Outfitters.needed(s) ? [] : GeneralStores.village(region, s, have)];
-    const sells = wares.map(([what, fee, n]) => `Sells ${what} for ${Herbals.fee(what, fee)} coin from ${n}.`).join(' ');
+    const sells = wares.map(([what, fee, n]) => ['Sells', what, Herbals.fee(what, fee), n] as PersonPart);
     // A herbalist buys what is gathered wild besides (see Herbals).
     const buys = [...t.buys, ...t.profession === 'herbalist' ? Herbals.buys() : []]
-      .map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ');
+      .map(([what, fee]) => ['Buys', what, fee] as PersonPart);
     // Every merchant deals in valuables too, as far as their purse goes: a town's goes further than a hamlet's.
     const purse = ({ town: 600, village: 120 } as Record<string, number>)[s.size] ?? 60;
     const role = f.selling === 'shop' ? t.role : Foundings.fill(Foundings.table.selling.door.role, { role: t.role });
-    return SettlementWriter.purse(`  Person ${s.id}_merchant ${q(s.merchant)} at ${s.id}_${f.selling === 'shop' ? 'shop' : 'green'} { Role ${q(role)}. ${this.of(s, 'merchant', region)}`
-      + `${t.profession ? ` Profession ${t.profession}.` : ''} Peaceable.${this.pronoun(s, 'merchant', f)} ${sells}${buys ? ` ${buys}` : ''} }`,
+    return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${s.id}_merchant`, name: s.merchant,
+      at: `${s.id}_${f.selling === 'shop' ? 'shop' : 'green'}`, parts: [['Role', role], this.of(s, 'merchant', region),
+        ...t.profession ? [['Profession', t.profession] as PersonPart] : [], ['Peaceable'],
+        ...this.pronoun(s, 'merchant', f), ...sells, ...buys] }),
     { who: `${s.id}_merchant`, coin: purse, generator: 'settlement-writer',
       deals: RegionShops.dealing(`${s.id}_merchant`, RegionShops.merchants[s.merchantType ?? 'chandler']) });
   }
@@ -202,13 +209,13 @@ export class SettlementWriter {
   // (each fact its value, on its one line: ModuleSource.sharing, OR-8067). As Kyr, the one line of the writer's it was;
   // as values, the person's line and the facts', counted with the newline between them (pad), so that a country's
   // files part where they did.
-  static purse(person: string, p: { who: string; coin: number; deals: readonly Change[]; generator: string }):
+  static purse(person: string[], p: { who: string; coin: number; deals: readonly Change[]; generator: string }):
     string[] {
     const provenance = { generator: p.generator, construct: 'Initially' };
     const facts = ModuleSource.sharing([ModuleSource.change('assert', 'buysValuables', p.who),
       ModuleSource.set('purse', [p.who], p.coin), ModuleSource.set('quantity', [p.who, 'gold'], p.coin), ...p.deals]
       .map(initial => ({ initial, provenance })), true);
-    return ModuleSource.asText ? [`${person}\n${facts}`] : [person, facts];
+    return ModuleSource.asText ? [...person.slice(0, -1), `${person.at(-1)!}\n${facts}`] : [...person, facts];
   }
   // The merchant a settlement's trade supports.
   static trade(s: Settlement): MerchantType {
@@ -221,9 +228,9 @@ export class SettlementWriter {
     return role === 'innkeeper' && f.keeping === 'guesthouse' ? 'he' : role === 'priest' && f.holy === 'chapel' ? 'he'
       : role === 'merchant' && s.merchantType === 'herbwife' ? 'she' : s.pronouns?.[role];
   }
-  static pronoun(s: Settlement, role: 'innkeeper' | 'priest' | 'merchant', f: Founding): string {
+  static pronoun(s: Settlement, role: 'innkeeper' | 'priest' | 'merchant', f: Founding): PersonPart[] {
     const said = this.said(s, role, f);
-    return said ? ` Pronouns ${said}.` : '';
+    return said ? [['Pronouns', said]] : [];
   }
   // A role's first word as one of them is called (data/catalog/forms.json): a woman keeping a shrine is its priestess
   // (round 5 met "Indira, priest of Cernunnos").
@@ -240,8 +247,8 @@ export class SettlementWriter {
       this.said(s, 'priest', f));
   }
   // A townsperson's people, as a Person says it.
-  static of(s: Settlement, role: 'innkeeper' | 'priest' | 'merchant' | 'traveller', region: Region): string {
-    return `Ancestry ${s.people?.[role] ?? s.folk ?? region.ancestry}.`;
+  static of(s: Settlement, role: 'innkeeper' | 'priest' | 'merchant' | 'traveller', region: Region): PersonPart {
+    return ['Ancestry', s.people?.[role] ?? s.folk ?? region.ancestry];
   }
   // What a place of its size can spare: plenty in a town, a little in a hamlet, dearer (see Livelihoods.larder).
   static stock(s: Settlement, region: Region): { price: number; stock: number } {

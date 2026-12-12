@@ -39,9 +39,7 @@ describe('a declaration filled from its shape', () => {
 function drawn() {
   let texts = 0;
   const differ: string[] = [];
-  let filled = 0;
   for (const seed of ['shapes-a', 'shapes-b']) {
-    filled = DeclarationShapes.fills;
     const vocabulary = Content.vocabulary();
     const files = RegionWriter.files(WorldAssembler.region(seed, [0, 0]), null, {}, Content.vocabulary());
     for (const [name, text] of Object.entries(files)) {
@@ -56,7 +54,6 @@ function drawn() {
       if (!split || JSON.stringify(split) !== JSON.stringify(whole)) { differ.push(`${seed} ${name}`); }
     }
   }
-  filled = DeclarationShapes.fills - filled;
   expect(differ).toEqual([]);
   expect(texts).toBeGreaterThan(20);
   // Shapes became known, and were filled in the second country (fewer since a template's sections are filled as
@@ -65,6 +62,8 @@ function drawn() {
   // and 1 617): what is left as text is the country's own kinds, the reference town's people and the deep's few. Fewer
   // again since the town's head and its facts are values (OR-8067, 15 December: 33 filled, cold; 14 once the
   // caches, histories and matters are too; 9 known and 10 filled once a country's own kinds are values).
-  expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(5);
-  expect(filled).toBeGreaterThan(5);
+  // And none filled once the towns' people, the borders' notices, the milestones and the sky are values too (OR-8067,
+  // slice 4: 4 known, cold, 2 in a shard, and none filled): the deep's riddle and stage are what a country leaves as
+  // text, read where they are. The split still equals the whole parse.
+  expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(0);
 }

@@ -38,6 +38,7 @@ export * from './module-compiler';
 export * from './module-parser';
 export type { ParsedUnit, BoundUnit, ConformedModule } from './module-phases';
 export * from './module-source';
+export type { PersonPart } from './person-parts';
 export * from './module-writer';
 export * from './observation-text';
 export * from './parse';

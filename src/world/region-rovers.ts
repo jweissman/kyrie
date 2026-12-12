@@ -32,7 +32,7 @@ export class RegionRovers {
     }
     if (!homes.length) { return []; }
     const once = this.template.sections.filter(s => s.group === 'country').flatMap(s => s.lines);
-    return [...once, ...homes.flatMap(home => this.write(region, home, cells.filter(c =>
+    return [...KyrTemplates.declared(once, {}, 'roving country'), ...homes.flatMap(home => this.write(region, home, cells.filter(c =>
       Terrain.distance(land, home, c) <= this.range), away)), ...this.road(region, land), ...this.night(region, land)];
   }
   // One band besides that goes up and down a stretch of the country's roads, away from its towns (roving.kyrt's road
