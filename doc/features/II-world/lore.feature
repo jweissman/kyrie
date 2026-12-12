@@ -417,3 +417,29 @@ Feature: Lore, history and the codex
       encyclopedia or deleted with its reason
     When: M22-beta, Game
 
+
+  @OR-8600 @P1 @requirement
+  Scenario: The adventures' prose and dialogue cut toward ten thousand texts
+    Wanted: "50k+ lines of prose? What is happening here, that's so much? … (a) massively reduce that number [we
+      should target _maybe_ 10k, I think it's a ratchet for now]; (b) still make sure everything actually loads in one
+      world". From 21,159 texts and 1.17 million words (kyrie stats, 14 December) toward 10,000: first the inert
+      (1,201 acts and topics nothing reads) and the said-again (2,105 texts); then each large adventure cut by the
+      prose rulings (the axe, at most three sentences a turn, drama in the speech) and decomposed into reusable
+      situations and kits where its story allows, its endings and ids kept; held by the world gate's `texts` ratchet,
+      every adventure still loaded in one world (test/all-in-one-world, test/adventure-library) | the owner, 14
+      December (asks/2026-12-14-prose-volume.md)
+    Status: open (14 Dec)
+    When: M22-beta, World
+
+  @OR-8601 @P3 @direction
+  Scenario: A completely generated world: every module a kit, every choice a Deem selection, realised lazily
+    Wanted: "a _completely_ generated world -- move all adventure modules to kits, make almost everything roll on a
+      scenario table of some kind … force us to lazy-generate things because -- the world just became infinite and it's
+      generated all the way down … almost everything in the game probably should have a Deem selection involved at
+      some level with the person, setting, scenario etc." An experiment beside the reference game, not over the
+      maturity goals: three or four small adventures broken into kits chosen from a scenario table, the world realised
+      as the company moves; measured by the start, the heap, the kits a walk meets, and the reference game's checks
+      unchanged. Shares OR-8600's decomposition and closes OR-8360 from the other side | the owner, 14 December
+      (asks/2026-12-14-generated-world.md)
+    Status: open (14 Dec)
+    When: M23, World

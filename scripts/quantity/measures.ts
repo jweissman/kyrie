@@ -10,6 +10,8 @@ import type { Earned } from './earnings';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
+  // The adventures' prose and dialogue texts (CorpusWorks, as `kyrie stats` counts them).
+  texts?: { prose: number; dialogue: number; words: number };
   delved?: Delved[]; expeditions?: Trip[]; ladder?: Ladder; leads?: Led[]; origins?: Found[];
   // The five expeditions of each reference life (QuantityExpeditions.lives), the first's also as expeditions.
   lives?: Record<string, Trip[]>;
@@ -35,7 +37,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
-  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse';
+  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -141,6 +143,12 @@ export class QuantityMeasures {
     { id: 'bestiary', label: '1. Kinds of the bestiary the deep can field', kind: 'up',
       why: 'as much of the bestiary as possible deployed (the owner, 26 November; OR-1230): its tables and rooms, and '
         + 'beside it every generated placement; may only rise', read: 'bestiary' },
+    // The adventures' prose and dialogue, as `kyrie stats` counts them (the owner, 14 December: "50k+ lines of prose?
+    // What is happening here, that's so much? … we should target _maybe_ 10k, I think it's a ratchet for now").
+    { id: 'texts', label: '10. Prose and dialogue texts of the adventures', kind: 'down',
+      why: 'the corpus had grown to 21,159 texts and 1.17 million words, most of it met by no walk; held to fall, '
+        + 'toward ten thousand (targets.json), by cutting and by stories decomposed into reusable situations',
+      read: 'texts' },
     { id: 'stranded', label: '10. Authored content no played world reaches', kind: 'down',
       why: 'an executable spell offered by an installed calling’s SpellSelection plan is reachable without an authored '
         + 'text mention; other content no world reaches is cost without return, so this may only fall', read: 'stranded' },

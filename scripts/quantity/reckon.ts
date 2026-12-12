@@ -279,6 +279,11 @@ export class Reckon {
     return { value: QuantityBestiary.fielded().size, note: `placed ${QuantityBestiary.placed().size}; never placed `
       + `${unplaced.length} (${unplaced.slice(0, 6).join(', ')})` };
   }
+  static texts(r: Readings): Reading {
+    const t = r.texts;
+    if (!t) { return { value: null, note: 'not read' }; }
+    return { value: t.prose + t.dialogue, note: `${t.prose} prose, ${t.dialogue} dialogue; ${t.words} words` };
+  }
   static stranded(r: Readings): Reading {
     const s = r.stranded;
     if (!s) { return { value: null, note: 'not read' }; }

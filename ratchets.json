@@ -525,6 +525,7 @@
   "quantity.routine": {"direction":"min","value":76},
   "quantity.stranded": {"direction":"min","value":17},
   "quantity.strayed": {"direction":"min","value":0},
+  "quantity.texts": {"direction":"min","value":21159},
   "quantity.unwitnessed": {"direction":"min","value":0},
   "quantity.variety": {"direction":"max","value":6},
   "reads-census.attackUnmet": {"direction":"max","value":40},

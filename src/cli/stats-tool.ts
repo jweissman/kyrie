@@ -44,13 +44,24 @@ export class StatsTool {
     const sorted = [...works].sort((a, b) => this.size(b) - this.size(a)), all = this.total(works);
     const situations = this.count('data/situations'), kits = this.count('data/kits');
     return [`The corpus: ${works.length} adventures, ${situations} situations, ${kits} kits`
-      + `${uncompiled ? ` (${uncompiled} not compiled, not counted)` : ''}`, '',
+      + `${uncompiled ? ` (${uncompiled} not compiled, not counted)` : ''}`, ...this.prose(all), '',
     this.cols(['adventure', 'words', 'prose', 'dialogue', 'places', 'people', 'acts', 'topics', 'endings', 'inert',
       'Kyr lines']), ...sorted.map(w => this.cols(this.cells(w))),
     this.cols(['total', ...this.cells({ ...all, id: 'total' }).slice(1)]),
     this.cols(['median', ...this.medians(works)]), '', 'Derived, over the corpus',
     ...this.figures(works).map(f => `  ${f.label.padEnd(56)} ${this.said(f).padStart(10)}`), '',
     'One adventure beside the corpus: bin/kyrie stats <folder or id>.'];
+  }
+  // The prose and the dialogue, their texts and their words, apart (the owner, 14 December: "make `kyrie stats`
+  // display wc of prose including dialogue lines specifically"); the texts held by the world gate to fall toward
+  // StatsTool.goal (scripts/quantity, `texts`).
+  static readonly goal = 10000;
+  static prose(all: Pick<Work, 'counts'>): string[] {
+    const { prose, dialogue } = all.counts!, texts = prose.lines + dialogue.lines;
+    return [`Prose and dialogue: ${this.n(texts)} texts, ${this.n(prose.words + dialogue.words)} words`
+      + ` (toward ${this.n(StatsTool.goal)} texts)`,
+    `  prose     ${this.n(prose.lines).padStart(8)} texts ${this.n(prose.words).padStart(10)} words`,
+    `  dialogue  ${this.n(dialogue.lines).padStart(8)} texts ${this.n(dialogue.words).padStart(10)} words`];
   }
   static adventure(w: Work, works: Work[]): string[] {
     const medians = this.medians(works), heads = ['words', 'prose lines', 'dialogue lines', 'places', 'people', 'acts',
