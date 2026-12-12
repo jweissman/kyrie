@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { DeemWorkbench } from '../../src/cli/deem-workbench';
 import { WorkbenchSources } from '../../src/cli/workbench-sources';
 import { WorkbenchStudy, type Study } from '../../src/cli/workbench-study';
-import { GenerationSetting } from '../../src/generation-setting';
+import { GenerationSetting } from '../../src/canon/generation-setting';
 
 // The Deem workbench (BRIEF §7): settlements drawn by seed as a player meets them, judged with a reason, drawn again
 // by the same seeds after the data is revised, each verdict said to stand or to have been revised; where a field came

@@ -5,7 +5,7 @@ import { BackgroundCatalog, type BackgroundTables, type OrsinoBackground } from 
 import { Overlays } from '../src/overlays';
 import { Content } from '../src/content';
 import { buildSetting, Template } from 'deem';
-import { GenerationSetting } from '../src/generation-setting';
+import { GenerationSetting } from '../src/canon/generation-setting';
 
 // Orsino's 215 backgrounds, composed from its own rows and Kyr's kind tables: none written out by hand.
 describe('backgrounds compiled from Orsino\'s rows and Kyr\'s kinds', () => {

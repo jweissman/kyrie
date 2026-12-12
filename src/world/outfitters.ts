@@ -1,5 +1,5 @@
 import { Draw } from './land/draw';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import { Communities } from './community/community';
 import { CommunityWriter } from './community/community-writer';
 import { RegionShops } from './region-shops';

@@ -1,5 +1,5 @@
 import { Canon } from '../canon/canon';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import { Draw } from './land/draw';
 import { Foundings } from './founding';
 import type { Contact, Region, Settlement } from './region-writer';

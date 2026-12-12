@@ -1,6 +1,6 @@
 import tongues from 'languages';
 import { Expressions } from '../rules/expressions';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import { RegionLand, type Landmark } from './region-land';
 import { CommonNames } from './common-names';
 import { TongueNames } from './tongue-names';

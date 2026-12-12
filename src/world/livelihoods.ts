@@ -1,6 +1,6 @@
 import { Content } from '../content';
 import { RandomStreams } from '../rules/random-streams';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import type { Atlas } from './land/atlas';
 import type { Seat as Seated } from './land/settling';
 import type { Region, Settlement } from './region-writer';

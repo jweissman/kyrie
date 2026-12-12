@@ -1112,7 +1112,14 @@ Feature: Architecture and layers
       expressions (statMod, apart, another, kindred: FamilyNames' households) moved to the setting
       (src/canon/fantasy-functions.ts), given by SettingInstall (Expressions.extend) and read by Content and the
       mechanics' text as Expressions.stdlib: layers 25 -> 23, family-names out of the campaign's closure (canon 15 ->
-      14). Next: the generation setting and its loot tables
+      14). The generation setting (Deem's tables and templates, the loot tables among them) moved to the setting
+      (src/canon/generation-setting.ts) and asked of the installation (src/ports/generation.ts), given at boot by
+      SettingInstall with the persona's scale (test/small/generation-port): layers 23 -> 22, the campaign's closure
+      287 -> 268 files (canon 14 -> 13, the generation setting and the loot tables out; data 66 -> 48). It keeps 13
+      canon files while content.ts, gathered-modifiers, item-catalog, summoning and voice-context import src/canon: next, the bestiary's isSpecies and species resolve (summoning,
+      voice-context, encyclopedia-entry, content), then the design question of Content itself (it generates the
+      fantasy rules' creatures from the canon's ancestries, CanonRuntime and TraitGrants: a creatures port the setting
+      answers, or Content moved into the setting with the runtime asking it through a port)
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

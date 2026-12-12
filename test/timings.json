@@ -15,6 +15,7 @@
     "test/small/lantern-told-once.test.ts": 880,
     "test/small/materials-belief-port.test.ts": 375,
     "test/small/vocabulary-port.test.ts": 377,
+    "test/small/generation-port.test.ts": 463,
     "test/small/pack-alight.test.ts": 1000,
     "test/small/rest-and-food-said.test.ts": 730,
     "test/small/herb-said.test.ts": 770,

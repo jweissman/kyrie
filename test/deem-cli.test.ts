@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { runGeneration, type DeemValue } from 'deem';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
-import { GenerationSetting } from '../src/generation-setting';
+import { GenerationSetting } from '../src/canon/generation-setting';
 
 // Deem's public CLI reads Kyr's setting folder as it is checked in, without a Kyr runtime. What it draws for a
 // creature is who it is drawn as (its people or kind, for a crowd) and its six qualities; its body is the catalog's,

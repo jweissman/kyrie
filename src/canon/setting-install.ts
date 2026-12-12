@@ -29,6 +29,9 @@ import { CanonOntology } from './canon-ontology';
 import { EffectsRead } from './effects-read';
 import { FantasyFunctions } from './fantasy-functions';
 import { Expressions } from '../rules/expressions';
+import { Persona } from '../ports/persona';
+import { Installed } from '../ports/installed';
+import { GenerationSetting } from './generation-setting';
 
 // Westernesse gives the runtime its parts (MT-16, S6; see SettingPort): Imbar's reckoning of days and its sky's
 // signs, and how its creatures and arms look as they come at the company (data/catalog/telegraphs.json); and the
@@ -50,7 +53,15 @@ export class SettingInstall {
     Canon.reader = EffectsRead;
     // And the expressions the fantasy rules' functions: an ability's modifier, and the names of a story's people.
     Expressions.extend(FantasyFunctions.functions);
+    // And the generation setting (src/ports/generation.ts), given here, never by the canon as it loads: the scripts
+    // that write its generated tables read the canon first (scripts/bootstrap-artifacts.sh). And the persona's scale,
+    // read from its tables and its persona template.
+    Installed.provide('generation', { tables: SettingInstall.generationTables,
+      templates: SettingInstall.generationTemplates });
+    Persona.give(GenerationSetting.tables, GenerationSetting.templates.persona as Record<string, unknown>);
   }
+  private static generationTables(this: void): Record<string, unknown> { return GenerationSetting.tables; }
+  private static generationTemplates(this: void): Record<string, unknown> { return GenerationSetting.templates; }
   private static voice<T>(this: void, id: string): T | undefined {
     return SettingInstall.voices.get(id) as T | undefined;
   }

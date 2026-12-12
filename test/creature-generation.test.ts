@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import { Content, type CreatureGenerationContext } from '../src/content';
 import { Canon } from '../src/canon/canon';
 import { Creation } from '../src/rules/creation';
-import { GenerationSetting } from '../src/generation-setting';
+import { GenerationSetting } from '../src/canon/generation-setting';
 const { templates } = GenerationSetting;
 
 describe('compositional creature generation', () => {

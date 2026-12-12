@@ -1,6 +1,6 @@
 import { Canon } from '../canon/canon';
 import { Expressions } from '../rules/expressions';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import { RegionGeography } from './region-geography';
 import type { Region, Settlement } from './region-writer';
 import { ReferenceSettlement } from './reference-settlement';

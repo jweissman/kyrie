@@ -20,12 +20,12 @@ import { Creation } from './rules/creation';
 import { RandomStreams } from './rules/random-streams';
 import { Fighting } from './rules/fighting';
 import type { Fighter } from './model';
-import { GenerationSetting } from './generation-setting';
+import { Generation } from './ports/generation';
 import { CreatureVariants } from './creature-variants';
 import { SkyGifts } from './rules/sky-gifts';
 import { Persona } from './ports/persona';
-const { tables, templates } = GenerationSetting;
 
+type Setting = ReturnType<typeof buildSetting>;
 export type ClassId = string;
 export type RaceId = string;
 // What an author or the creation screen may say about a creature. traits are the chosen ones (a specialization);
@@ -101,9 +101,21 @@ export class Content {
     return Content.index.byId.get(id);
   }
   private static index?: { of: ArenaAbility[]; length: number; byId: Map<string, ArenaAbility> };
-  private static readonly setting = buildSetting(
-    tables as unknown as Parameters<typeof buildSetting>[0], templates);
-  static { Persona.give(tables as unknown as Record<string, unknown>, templates.persona); }
+  // The generation setting the installation gives (its tables and templates), built again only when its tables differ
+  // from the last built's.
+  private static built?: { of: object; setting: Setting };
+  private static get setting(): Setting {
+    const tables = Generation.tables;
+    if (Content.built?.of !== tables) {
+      Content.built = { of: tables, setting: buildSetting(tables as Parameters<typeof buildSetting>[0],
+        Generation.templates as Parameters<typeof buildSetting>[1]) };
+    }
+    return Content.built.setting;
+  }
+  // A generation table's groups, by its name.
+  private static groups(table: string): Record<string, unknown> {
+    return (Generation.tables[table] as { groups: Record<string, unknown> }).groups;
+  }
   private runtime;
   static settingWith(tables: Parameters<typeof buildSetting>[0], templates: Parameters<typeof buildSetting>[1]) {
     const extra = buildSetting(tables, templates);
@@ -175,7 +187,7 @@ export class Content {
       || Object.keys(context).some(key => key.endsWith('Score'))
       || (context.raceId !== undefined && !Content.race(catalog, context.raceId))
       || (context.classId !== undefined && !Creation.classOf(context.classId))
-      || (context.population !== undefined && !Object.hasOwn(tables.creaturePopulation.groups, context.population))
+      || (context.population !== undefined && !Object.hasOwn(Content.groups('creaturePopulation'), context.population))
       || CreatureSchema.attributes.some(key => context[key] !== undefined
         && (!Number.isSafeInteger(context[key]) || context[key]! < 1))
       || Object.values(context.rolled ?? {}).some(v => !Number.isSafeInteger(v) || v < 3 || v > 18)
@@ -213,7 +225,7 @@ export class Content {
       ?? stream('class').pick(ancestry!.classes.filter(c => Callings.of(c)?.adventuring !== false
         && Callings.of(c)?.drawn !== false)));
     if (ancestry && !ancestry.classes.includes(classId!)) { throw new Error(`${id}: ${Creation.a(raceId)} cannot be ${Creation.a(classId!)}`); }
-    const kind = ancestry?.nameGroup ?? (Object.hasOwn(tables.forename.groups, raceId) ? raceId : 'hero');
+    const kind = ancestry?.nameGroup ?? (Object.hasOwn(Content.groups('forename'), raceId) ? raceId : 'hero');
     const generated = { ...stream('attributes').generate('attributes'),
       name: String(stream('name').generate('creature_name', { kind }).name) };
     const person = species ? undefined : this.person(random, context, { raceId, kind, classId }, generated.name);

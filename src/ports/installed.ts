@@ -5,6 +5,7 @@ import type { BodiesDomain } from './bodies';
 import type { CallingsDomain } from './callings';
 import type { ConditionDomain } from './conditions';
 import type { EffectDomain } from './effects';
+import type { GenerationDomain } from './generation';
 import type { MaterialsDomain } from './materials';
 import type { PresentationDomain } from './presentation-resources';
 import type { RuleConstantsDomain } from './rule-constants';
@@ -23,6 +24,7 @@ export interface InstalledDomain {
   readonly materials?: MaterialsDomain;
   readonly belief?: BeliefDomain;
   readonly vocabulary?: VocabularyDomain;
+  readonly generation?: GenerationDomain;
   readonly abilities?: AbilityDomain;
   readonly traits?: TraitsDomain;
   readonly callings?: CallingsDomain;

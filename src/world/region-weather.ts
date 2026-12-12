@@ -1,5 +1,5 @@
 import { Expressions } from '../rules/expressions';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import { Calendar, type CalendarStart } from '../campaign/calendar';
 import { RegionGeography } from './region-geography';
 import { RegionZones } from './region-zones';

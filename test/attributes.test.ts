@@ -10,7 +10,7 @@ import { CreatureSchema, type Attribute } from '../src/creature';
 import { RandomStreams } from '../src/rules/random-streams';
 import { Expressions } from '../src/rules/expressions';
 import { FantasyFunctions } from '../src/canon/fantasy-functions';
-import { GenerationSetting } from '../src/generation-setting';
+import { GenerationSetting } from '../src/canon/generation-setting';
 const { templates } = GenerationSetting;
 
 class AttributesTest {

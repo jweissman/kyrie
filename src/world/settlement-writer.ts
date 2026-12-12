@@ -1,5 +1,5 @@
 import { ModuleSource, type Predicate } from './kyr-values';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import { Livelihoods } from './livelihoods';
 import { RegionGeography } from './region-geography';
 import { RegionFaith, type Cult } from './region-faith';

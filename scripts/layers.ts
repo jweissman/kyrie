@@ -32,8 +32,7 @@ export class Layers {
     if (/^src\/(handbook|composition)\//.test(path)) { return 'client'; }
     // The registry is the setting's too: the pipeline that makes Orsino's corpus into the setting's catalog, read by
     // the handbook, the world and the clients, the runtime reading only the files it writes (MT-16).
-    if (/^src\/(world|canon|paintings|registry)\//.test(path)
-      || path.startsWith('data/') || path === 'src/generation-setting.ts') { return 'setting'; }
+    if (/^src\/(world|canon|paintings|registry)\//.test(path) || path.startsWith('data/')) { return 'setting'; }
     // The ports are the runtime's (src/ports): what it asks of an installed domain, declared by the layer that asks.
     // And what a kept game must be to be read (src/kept: KeptShape), beneath every layer that reads one.
     if (/^src\/(campaign|rules|ports|kept)\//.test(path) || /^src\/[^/]+$/.test(path)) { return 'runtime'; }

@@ -6,7 +6,7 @@ import { Content, type CreatureGenerationContext } from '../content';
 import { RandomStreams } from '../rules/random-streams'; import { Costs } from '../costs';
 import type { BundleSource } from '../campaign/bundle-source'; import type { BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source'; import { Expressions } from '../rules/expressions';
-import { GenerationSetting } from '../generation-setting';
+import { GenerationSetting } from '../canon/generation-setting';
 import { Overlays } from '../overlays';
 import { PlaceNames } from './place-names';
 import { RegionPeoples } from './region-peoples';
