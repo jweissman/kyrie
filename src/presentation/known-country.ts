@@ -1,4 +1,4 @@
-import { EntityIndex, ModuleWriter, ObservationText, type World, WorldReads } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, ObservationText, type World, WorldMemo } from 'kyr-lang';
 
 // A relation of a module, by its name.
 interface Named { name: string }
@@ -17,16 +17,13 @@ interface Named { name: string }
 // - the places its aims name (an objective held, by the ids its words name).
 // Where it has been is VisitedPlaces', and what stands where (the ways, the land) the world's own geography.
 export class KnownCountry {
-  // Each part read once for its world, with what it read, noted again in any reading under way wherever it is used
-  // again (as Nearby's): kept bare, a part read first outside a keeper (the screen asked the places told of before the
-  // chart) was read by that keeper as nothing, and the region drawn before a place was told of held after (OR-8596).
-  private readonly kept = new Map<string, ReturnType<typeof WorldReads.of<unknown>>>();
+  // Each part read once for its world and company, with what it read, noted again in any reading under way wherever
+  // it is used again (WorldMemo): kept bare, a part read first outside a keeper (the screen asked the places told of
+  // before the chart) was read by that keeper as nothing, and the region drawn before a place was told of held after
+  // (OR-8596).
+  private static readonly parts = new WorldMemo<unknown>();
   private keep<T>(part: string, read: () => T): T {
-    const had = this.kept.get(part);
-    if (had) { WorldReads.noted(had); return had.value as T; }
-    const now = WorldReads.of(read);
-    this.kept.set(part, now);
-    return now.value;
+    return KnownCountry.parts.of(this.world, `${this.actor}\u0000${part}`, read) as T;
   }
   private constructor(private readonly world: World, readonly actor: string) {}
   private static readonly known = new WeakMap<World, Map<string, KnownCountry>>();

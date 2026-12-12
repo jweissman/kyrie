@@ -423,7 +423,7 @@
   "marked-left.breaches": {"direction":"min","value":4},
   "memo-census.client": {"direction":"min","value":3},
   "memo-census.lang": {"direction":"min","value":47},
-  "memo-census.player": {"direction":"min","value":98},
+  "memo-census.player": {"direction":"min","value":90},
   "memo-census.runtime": {"direction":"min","value":57},
   "memo-census.setting": {"direction":"min","value":30},
   "menu-pages.gold": {"direction":"min","value":7.7},

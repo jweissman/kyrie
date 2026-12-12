@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { ExitRow, Screen } from './screen-types';
-import { type Entity, type Objective, EntityIndex, Spatial, ModuleWriter } from 'kyr-lang';
+import { type Entity, type Objective, EntityIndex, Spatial, ModuleWriter, WorldMemo } from 'kyr-lang';
 import { Stakes } from './stakes';
 import type { ResolvedTarget } from './objective-target';
 import { AimAdvances } from './aim-advances';
@@ -29,14 +29,12 @@ export class AimLeading {
   // At a1's Mistlake, following the brothers' errand to the old writing, the aim had named only the place the company
   // stood in, and nothing said that the speaking door was the step: the writing is read in the hall beyond it (PB-16b).
   // Worked out once for each world and place (a world is never changed, only replaced), as the glance is drawn again
-  // and again.
-  private static readonly kept = new WeakMap<object, Map<string, AimLead | undefined>>();
+  // and again; what it read noted again wherever it is used again (WorldMemo).
+  private static readonly kept = new WorldMemo<AimLead | undefined>();
   static of(campaign: Campaign, screen: Screen): AimLead | undefined {
-    const def = Undertakings.followed(campaign), w = campaign.world;
+    const def = Undertakings.followed(campaign);
     if (!def) { return undefined; }
-    const known = this.kept.get(w) ?? this.kept.set(w, new Map()).get(w)!, key = `${def.id}|${screen.place.id}`;
-    if (!known.has(key)) { known.set(key, this.lead(campaign, screen, def)); }
-    return known.get(key);
+    return this.kept.of(campaign.world, `${def.id}|${screen.place.id}`, () => this.lead(campaign, screen, def));
   }
   // Whether what the aim followed waits on lies here, to be found or learned: here is then the step, and no way out
   // toward what the aim names (in the drain, its letters unfound, the way to the undercroft had been gold, and there
@@ -301,15 +299,15 @@ export class AimLeading {
       { barred: true })?.legs : undefined;
     return legs ? [from, ...legs.map(l => l.to)] : [];
   }
-  // Where each place's ways go, read once for each world.
-  private static readonly joined = new WeakMap<object, Map<string, string[]>>();
+  // Where each place's ways go, read once for each world (and noted again wherever it is used again: WorldMemo).
+  private static readonly joined = new WorldMemo<Map<string, string[]>>();
   private static joins(campaign: Campaign): Map<string, string[]> {
-    const w = campaign.world, kept = this.joined.get(w);
-    if (kept) { return kept; }
-    const next = new Map<string, string[]>();
-    for (const l of w.related('connects')) { next.set(l.args[1]!, [...next.get(l.args[1]!) ?? [], l.args[2]!]); }
-    this.joined.set(w, next);
-    return next;
+    const w = campaign.world;
+    return this.joined.of(w, 'joins', () => {
+      const next = new Map<string, string[]>();
+      for (const l of w.related('connects')) { next.set(l.args[1]!, [...next.get(l.args[1]!) ?? [], l.args[2]!]); }
+      return next;
+    });
   }
   static between(campaign: Campaign, from: string, to: string): Set<string> {
     return new Set(this.way(campaign, from, to));

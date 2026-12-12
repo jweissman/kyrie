@@ -1,4 +1,4 @@
-import { type Call, type Change, type Module, type Operator, type Predicate, World, type WorldRule } from 'kyr-lang';
+import { type Call, type Change, type Module, type Operator, type Predicate, World, WorldMemo, type WorldRule } from 'kyr-lang';
 import { Outcome, type Foreseeing } from './outcome';
 
 // What a telling would move someone to do (CL-31; the critical path's third gate, causal telling): a thing the company
@@ -20,17 +20,14 @@ export interface Moved {
 }
 export class Telling {
   private static readonly waiting = new WeakMap<Module, Map<string, WorldRule[]>>();
-  private static readonly kept = new WeakMap<World, Map<string, Moved | null>>();
+  // Read once for each world, act and teller, what it read noted again wherever it is used again (WorldMemo): kept
+  // bare, a keeper that found it kept read nothing of the rule it wakes nor the evidence.
+  private static readonly kept = new WorldMemo<Moved | null>();
   static moved(world: World, action: Operator, company: Foreseeing): Moved | undefined {
     const listener = action.speaker, actor = action.bindings?.actor ?? company.actor;
     if (!listener || !action.topic) { return undefined; }
-    const memo = this.kept.get(world) ?? new Map<string, Moved | null>();
-    this.kept.set(world, memo);
-    const key = `${actor}|${action.id}`;
-    if (memo.has(key)) { return memo.get(key) ?? undefined; }
-    const out = this.read(world, action, { actor, listener, company });
-    memo.set(key, out ?? null);
-    return out;
+    return this.kept.of(world, `${actor}|${action.id}`,
+      () => this.read(world, action, { actor, listener, company }) ?? null) ?? undefined;
   }
   private static read(world: World, action: Operator, at: { actor: string; listener: string; company: Foreseeing }):
     Moved | undefined {

@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lang';
+import { ModuleWriter, type Operator, type Predicate, type World, WorldMemo } from 'kyr-lang';
 
 // Who could join the company (the owner, 11 November: companionship its own facet, grounded in a real recruitment,
 // never in mere friendliness): someone willing to come now, or someone with something to be asked of them whose
@@ -8,19 +8,18 @@ import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lan
 // Kept for each world as it stands, and the speakers whose answer makes them willing for each module, so that the
 // glance, which asks every time, pays once (the glance is worked out in a few milliseconds: glance-kite).
 export class Companions {
-  private static readonly seen = new WeakMap<object, Set<string>>();
+  // What it read noted again wherever it is used again (WorldMemo).
+  private static readonly seen = new WorldMemo<Set<string>>();
   private static readonly making = new WeakMap<object, Operator[]>();
   static possible(campaign: Campaign): Set<string> {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor || !world.relates('willing')) { return new Set(); }
-    const kept = this.seen.get(world);
-    if (kept) { return kept; }
-    const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
-    const who = new Set([...world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!),
-      ...this.speakers(campaign).filter(o => this.askable(world, o, actor)).map(o => o.speaker!)]
-      .filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w))));
-    this.seen.set(world, who);
-    return who;
+    return this.seen.of(world, actor, () => {
+      const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
+      return new Set([...world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!),
+        ...this.speakers(campaign).filter(o => this.askable(world, o, actor)).map(o => o.speaker!)]
+        .filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w))));
+    });
   }
   // Whether such a topic could be asked now, were the company where they are: its author's condition, and not said
   // already (the aspect-truth spec, 19 November: a traveller whose asking was barred, "when false", had lit the way

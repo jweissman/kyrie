@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import { Knowing } from './knowing';
-import { type Entity, type Module, type Operator, ModuleLine, ModuleWriter, EntityIndex, Spatial } from 'kyr-lang';
+import { type Entity, type Module, type Operator, ModuleLine, ModuleWriter, EntityIndex, Spatial, WorldMemo }
+  from 'kyr-lang';
 import { Stakes } from './stakes';
 import { Itineraries } from './itinerary';
 import { AimAdvances } from './aim-advances';
@@ -200,8 +201,9 @@ export class AimLeads {
   // Whether anything the company could do at a place, were it standing there as it is now, would bring about what
   // the aim followed waits on (see AimAdvances): its acts there grounded on the world with the company moved.
   // Only the kinds of act that could: those that change a relation the aim waits on, or end in a fight or a find.
-  // Worked out once for each world (a world is never changed, only replaced), as the glance is drawn again and again.
-  private static readonly answered = new WeakMap<object, Map<string, boolean>>();
+  // Worked out once for each world (a world is never changed, only replaced), as the glance is drawn again and again;
+  // what it read noted again wherever it is used again (WorldMemo).
+  private static readonly answered = new WorldMemo<boolean>();
   // Where someone the aim names stands, still able: the rats' run the company fled back up from is still the aim's.
   // Where the company last saw them (OR-881).
   static occupied(campaign: Campaign, named: Set<string>): Set<string> {
@@ -210,10 +212,8 @@ export class AimLeads {
       .flatMap(id => CompanyRecall.where(campaign, id) ?? []));
   }
   static there(campaign: Campaign, place: string): boolean {
-    const w = campaign.world, known = this.answered.get(w) ?? this.answered.set(w, new Map()).get(w)!;
     const key = `${Undertakings.followed(campaign)?.id ?? ''}|${place}`;
-    if (!known.has(key)) { known.set(key, this.reckoned(campaign, place)); }
-    return known.get(key)!;
+    return this.answered.of(campaign.world, key, () => this.reckoned(campaign, place));
   }
   private static reckoned(campaign: Campaign, place: string): boolean {
     const w = campaign.world, actor = campaign.playerActor ?? 'party', here = w.one('at', actor);

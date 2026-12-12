@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex, ItemNames, ModuleWriter, type World } from 'kyr-lang';
+import { EntityIndex, ItemNames, ModuleWriter, type World, WorldMemo } from 'kyr-lang';
 import { Means } from './means';
 import { VisitedPlaces } from './visited-places';
 import { Waits } from './waits';
@@ -97,15 +97,13 @@ export class Shut {
     const party = campaign.playerActor;
     return !!party && [...Shut.blocks(campaign).things].some(t => !!Shut.wanting(campaign, party, t)?.found?.telling);
   }
-  // The world, and the things in it in a state that blocks a way they are on, once a world.
-  private static readonly blocking = new WeakMap<World, { w: World; things: ReadonlySet<string> }>();
+  // The world, and the things in it in a state that blocks a way they are on, once a world: what it read noted again
+  // wherever it is used again (WorldMemo), or a keeper that found it kept would hold past a door opened.
+  private static readonly blocking = new WorldMemo<ReadonlySet<string>>();
   private static blocks(campaign: Campaign): { w: World; things: ReadonlySet<string> } {
-    const w = campaign.world, kept = Shut.blocking.get(w);
-    if (kept) { return kept; }
-    const things = new Set(w.relates('blocksWhen') ? w.related('blocksWhen')
-      .filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!))).map(b => b.args[0]!) : []);
-    Shut.blocking.set(w, { w, things });
-    return { w, things };
+    const w = campaign.world;
+    return { w, things: Shut.blocking.of(w, 'blocking', () => new Set(w.relates('blocksWhen') ? w.related('blocksWhen')
+      .filter(b => w.test(ModuleWriter.call('state', b.args[0]!, b.args[1]!))).map(b => b.args[0]!) : [])) };
   }
   // A thing on a way between two places, in a state that blocks it.
   private static bar(campaign: Campaign, from: string, to: string): string | undefined {

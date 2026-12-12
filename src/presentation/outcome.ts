@@ -1,5 +1,5 @@
 import { type Call, type Change, type Module, type Operator, type Predicate, World, ModuleWriter, EntityIndex,
-  KeptReading, type Kept } from 'kyr-lang';
+  KeptReading, type Kept, WorldMemo } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 
 // What an act would teach, carried to a later world of its line (see Outcome.carried).
@@ -20,7 +20,8 @@ type Carried = Kept<readonly string[]> & { sight: string; shape: string };
 // its calls), neither of which read a rule's teaching: the harbour lantern made whole, which Eluned Cadwgan's rule
 // answers with where her trade is to be learned, was taught and never blue (the census, the mage's walk, five turns).
 export class Outcome {
-  private static readonly kept = new WeakMap<World, Map<string, readonly string[]>>();
+  // Kept for each world, what it read noted again wherever it is used again (WorldMemo).
+  private static readonly kept = new WorldMemo<readonly string[]>();
   private static readonly waiting = new WeakMap<Module, Map<string, Teacher[]>>();
   // The facts the act would teach the actor, in the order the world's teaching gives them; none where nothing would.
   static taught(module: Module, world: World, action: Operator, actor: string): readonly string[] {
@@ -36,21 +37,16 @@ export class Outcome {
   // What the world holds, foreseen whole: the authoritative prediction, which the diagnostic tools check after.
   private static readonly everything = () => true;
   private static read(module: Module, world: World, action: Operator, company: Foreseeing): readonly string[] {
-    const memo = this.kept.get(world) ?? new Map<string, readonly string[]>();
-    this.kept.set(world, memo);
     const actor = action.bindings?.actor ?? company.actor;
     const key = `${actor}|${action.id}|${company.foresees === this.everything ? 'all' : 'foreseen'}`;
-    const had = this.carrying ? memo.get(key) : undefined;
-    if (had) { return had; }
     // Only what the company would be told it knows: a fact with words (one without is a mark an author keeps, the
     // brother knelt by the cart: CompanyKnowledge).
     const byId = EntityIndex.of(module.entities).byId;
     const read = this.told.bind(this, world, action, { actor, company, byId });
     // Off (the screen's oracle), worked out afresh at every ask, neither kept for the world nor carried.
     if (!this.carrying) { return read(); }
-    const out = company.sight === undefined ? read() : this.carried(world, key, company.sight, read);
-    memo.set(key, out);
-    return out;
+    const sight = company.sight;
+    return this.kept.of(world, key, () => sight === undefined ? read() : this.carried(world, key, sight, read));
   }
   // What an act would teach as the company foresees it, carried from one world of its line to the next while nothing it
   // read has been written (see KeptReading: the world as it stands and as the act would leave it, both of one line)

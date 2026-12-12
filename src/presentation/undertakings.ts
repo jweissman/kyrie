@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters } from 'kyr-lang';
+import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters, WorldMemo }
+  from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../campaign/fictional-time';
@@ -11,6 +12,7 @@ import { AimParts } from './aim-parts';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { ContestedLead } from './contested-lead';
+import { KeptParts } from './kept-parts';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -25,16 +27,16 @@ import { ContestedLead } from './contested-lead';
 // arise as it ended.
 export class Undertakings {
   // Worked out once for a world and its aims (asked some thirty times a turn on the golden walk, by the screen, the
-  // glance and the talk alike): each asker gets its own list.
-  private static readonly holding = new WeakMap<object, { of: readonly Objective[]; held: Objective[] }>();
+  // glance and the talk alike): each asker gets its own list. What it read (each aim's condition) noted again wherever
+  // it is used again (WorldMemo): a journey's part kept by the aims held had read none of them.
+  private static readonly holding = new WorldMemo<readonly Objective[]>();
   static held(campaign: Campaign): Objective[] {
-    const w = campaign.world, of = campaign.module.objectives ?? [], kept = this.holding.get(w);
-    if (kept?.of === of) { return [...kept.held]; }
-    // In a contested opening only its own aims, its drama (ContestedOpening): the origin's errand waits for the town.
-    const own = ContestedOpening.installed(campaign)?.id;
-    const held = of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when));
-    this.holding.set(w, { of, held });
-    return [...held];
+    const w = campaign.world, of = campaign.module.objectives ?? [];
+    return [...this.holding.of(w, KeptParts.token(of), () => {
+      // In a contested opening only its own aims, its drama (ContestedOpening): the origin's errand waits for the town.
+      const own = ContestedOpening.installed(campaign)?.id;
+      return of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when));
+    })];
   }
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.
   static chapter(campaign: Campaign, perceptions: Parameters<typeof Chapters.opened>[1]) {
