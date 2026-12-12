@@ -360,7 +360,7 @@
   "kyr-writers.files.src/world/memorial.ts": {"direction":"min","value":1},
   "kyr-writers.files.src/world/origins.ts": {"direction":"min","value":1},
   "kyr-writers.files.src/world/reference-settlement.ts": {"direction":"min","value":1},
-  "kyr-writers.files.src/world/region-gates.ts": {"direction":"min","value":1},
+  "kyr-writers.files.src/world/region-gates.ts": {"direction":"min","value":0},
   "kyr-writers.files.src/world/region-threads.ts": {"direction":"min","value":1},
   "kyr-writers.files.src/world/region-works.ts": {"direction":"min","value":1},
   "kyr-writers.files.src/world/renewal.ts": {"direction":"min","value":1},

@@ -6,6 +6,7 @@ import { Provinces, type Province } from './provinces';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionBorders } from './region-borders';
+import { ModuleSource, type Entity } from './kyr-values';
 
 // The ways into a country's provinces (see Provinces), written as a march is (RegionBorders) but inside the country:
 // a stretch of its land at the way in, the place the road comes to, the road to it from the nearest town, what is
@@ -22,12 +23,24 @@ export class RegionGates {
     const q = JSON.stringify, id = Provinces.room(p.country), [x, y] = RegionGeography.spot(region, p.gate.cell);
     const from = RegionBorders.from(region, p.gate.seat, p.gate.road), country = Provinces.country(p.country);
     const seen = country.skyline ? ` Ahead, ${country.skyline}.` : '';
-    return [`  Place ${id}_land ${q(`the edge of ${p.name}`)} is wilderness within region at ${x}, ${y}.`,
-      `  Place ${id} ${q(`the way into ${p.name}`)} is room within ${id}_land at 0, 0.`,
-      `  Passage ${id}_road ${q(`the road to ${p.name}`)} is road between ${from.id}_green and ${id} taking `
-        + `${RegionRoads.time(Math.max(30, p.gate.road.hours * RegionRoads.minutesPerHour))}.`,
-      `  Observe ${id}_scene at ${id} when true ${q(`The road goes on into ${p.name}.${seen}`)}.`];
+    const minutes = Math.max(30, p.gate.road.hours * RegionRoads.minutesPerHour), green = `${from.id}_green`;
+    const land = { id: `${id}_land`, name: `the edge of ${p.name}`, type: 'place',
+      space: { kind: 'wilderness', parent: 'region', grid: [x, y] } };
+    const into = { id, name: `the way into ${p.name}`, type: 'place', space: { kind: 'room', parent: `${id}_land`,
+      grid: [0, 0] } };
+    // Each the parser's field or element for its line, its line beside it (ModuleSource; OR-8360).
+    return [ModuleSource.field({ field: 'place', value: land as Entity },
+      `  Place ${land.id} ${q(land.name)} is wilderness within region at ${x}, ${y}.`, this.provenance('Place')),
+    ModuleSource.field({ field: 'place', value: into as Entity },
+      `  Place ${id} ${q(into.name)} is room within ${land.id} at 0, 0.`, this.provenance('Place')),
+    // (A road takes its whole watches: none under ten minutes.)
+    ModuleSource.passage({ id: `${id}_road`, name: `the road to ${p.name}`, sides: [green, id], oneWay: false,
+      kind: 'road', ticks: Math.max(1, Math.ceil(minutes / 10)) }, `  Passage ${id}_road ${q(`the road to ${p.name}`)}`
+      + ` is road between ${green} and ${id} taking ${RegionRoads.time(minutes)}.`, this.provenance('Passage')),
+    ModuleSource.observed({ id: `${id}_scene`, place: id, when: { kind: 'boolean', value: true },
+      text: `The road goes on into ${p.name}.${seen}` }, this.provenance('Observe'))];
   }
+  private static provenance(construct: string) { return { generator: 'region-gates', construct }; }
   // What whoever keeps travellers in each town says of it, asked, as of a country beyond a march (RegionBorders): known
   // from then as heard, with the way in on the map; not passed on once the province is seen through, and told again
   // as old news, the notice taken down, when the company comes back from it.
