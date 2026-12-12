@@ -89,8 +89,29 @@ export class RegionGrowth {
   // Each stand's facts (it grows; each crop is of it) declared as values (ModuleSource: AX-04, by declarations the
   // country's most numerous writer of Initially), their Kyr beside them.
   private static readonly provenance = { generator: 'region-growth', construct: 'Initially' };
+  // A stand, the thing seen growing (`Thing <id> "<name>" at <place> is scenery { State growing "<said>". }`), as the
+  // parser's field for its lines, those lines beside it (as its three lines, where values are written as their Kyr).
+  private static stand(id: string, name: string, at: string, said: string): string[] {
+    const q = JSON.stringify, kyr = [`  Thing ${id} ${q(name)} at ${at} is scenery {`, `    State growing ${q(said)}.`, '  }'];
+    if (ModuleSource.asText) { return kyr; }
+    return [ModuleSource.field({ field: 'thing', value: { id, name, type: 'scenery', site: { anchor: 'at', id: at },
+      states: [{ id: 'growing', flags: [], text: said }], changes: [] } }, kyr.join('\n'),
+    { generator: 'region-growth', construct: 'Thing' })];
+  }
+  // What is found of a stand is gathered, not searched for: `Discovery <stand>_hid "What grows at <place> is …".`
+  private static hid(stand: string, at: string): string {
+    const text = `What grows at ${at} is gathered, not found.`;
+    return ModuleSource.field({ field: 'information', value: { id: `${stand}_hid`, text, sources: [] } },
+      `  Discovery ${stand}_hid ${JSON.stringify(text)}.`, { generator: 'region-growth', construct: 'Discovery' });
+  }
+  // A crop of a stand: `Item <id> "<name>" is <kind> in <stand> hidden until <stand>_hid.`
+  private static crop(id: string, name: string, kind: string, stand: string): string {
+    return ModuleSource.field({ field: 'item', value: { id, kind, place: stand, inside: true, hidden: `${stand}_hid`,
+      name } }, `  Item ${id} ${JSON.stringify(name)} is ${kind} in ${stand} hidden until ${stand}_hid.`,
+    { generator: 'region-growth', construct: 'Item' });
+  }
   static lines(region: Region): string[] {
-    const q = JSON.stringify, lines: string[] = [];
+    const lines: string[] = [];
     const roads = new Set(RegionGeography.roads(region).map(r => r.way)), greens = new Set<string>();
     const climate = RegionWeather.climate(region);
     const wild = this.places(region).map(place => ({ place,
@@ -103,17 +124,15 @@ export class RegionGrowth {
         // A stand by a road is somewhere along it, not wherever the road is seen from; one of a town's, in its gardens.
         const said = roads.has(place.id) ? o.stand!.replace(/ here\b/, ' along the road')
           : greens.has(place.id) ? o.stand!.replace(/ here\b/, ' in the gardens about the green') : o.stand!;
-        lines.push(`  Thing ${stand} ${q(`the ${o.name.toLowerCase()}`)} at ${place.id} is scenery {`,
-          `    State growing ${q(said)}.`, '  }',
-          ModuleSource.asserted(this.provenance, 'grows', stand),
-          `  Discovery ${stand}_hid ${q(`What grows at ${place.id} is gathered, not found.`)}.`);
+        lines.push(...this.stand(stand, `the ${o.name.toLowerCase()}`, place.id, said),
+          ModuleSource.asserted(this.provenance, 'grows', stand), this.hid(stand, place.id));
         for (let n = 1; n <= (o.count ?? 1); n++) {
-          lines.push(`  Item ${stand}_${n} ${q(o.gathered!)} is ${o.yields} in ${stand} hidden until ${stand}_hid.`,
+          lines.push(this.crop(`${stand}_${n}`, o.gathered!, o.yields!, stand),
             ModuleSource.asserted(this.provenance, 'crop', `${stand}_${n}`, stand));
         }
         // What else is cut from it: a pole from the willows (a barrow's switch wants one; no shop near may sell it).
         for (let n = 1; o.cut && n <= (o.cut.count ?? 1); n++) {
-          lines.push(`  Item ${stand}_cut${n} ${q(o.cut.gathered)} is ${o.cut.yields} in ${stand} hidden until ${stand}_hid.`,
+          lines.push(this.crop(`${stand}_cut${n}`, o.cut.gathered, o.cut.yields, stand),
             ModuleSource.asserted(this.provenance, 'crop', `${stand}_cut${n}`, stand));
         }
       }

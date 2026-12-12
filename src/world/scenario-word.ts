@@ -6,6 +6,7 @@ import { ReferenceSettlement } from './reference-settlement';
 import { SettlementWriter } from './settlement-writer';
 import { WorldAssembler, type Placement, type ScenarioManifest } from './world-assembler';
 import { KyrTemplates } from './kyr-template';
+import { ModuleSource } from './kyr-values';
 import text from '../../data/generation/scenes/word.kyrt' with { type: 'text' };
 
 // The module that spreads word of a placed scenario: each hook is an established fact, known to carriers in the
@@ -13,9 +14,14 @@ import text from '../../data/generation/scenes/word.kyrt' with { type: 'text' };
 // the way in, and so does looking about where it starts, when the scenario says what is found there.
 export class ScenarioWord {
   static readonly template = KyrTemplates.parse(text);
-  // A group of the template's lines, filled: lines of the module's own text (it is read whole).
+  // A group of the template's lines, filled: its declarations as values (KyrTemplates.declared), the module's head and
+  // its closing brace as their text.
   private static word(group: string, values: Record<string, string>): string[] {
-    return KyrTemplates.fill(this.template.sections.filter(s => s.group === group).flatMap(s => s.lines), values);
+    const lines = this.template.sections.filter(s => s.group === group).flatMap(s => s.lines);
+    const head = /^Module /.test(lines[0] ?? '') ? 1 : 0, end = lines.at(-1)?.trim() === '}' ? 1 : 0;
+    return [...KyrTemplates.fill(lines.slice(0, head), values),
+      ...KyrTemplates.declared(lines.slice(head, lines.length - end), values, 'word'),
+      ...KyrTemplates.fill(lines.slice(lines.length - end), values)];
   }
   // Word goes from the settlement nearest the trouble to its neighbour along the road: never to the reference game's
   // town, which hears of nothing out in the country but its old woods (the owner, 26 November, OR-1074).
@@ -27,7 +33,17 @@ export class ScenarioWord {
       : region.settlements[(region.settlements.indexOf(home) + 1) % region.settlements.length]!]
       .filter(t => !ReferenceSettlement.is(region, t));
   }
+  // Its text, and what it declares as values beside it (word.kyr.ir.json, which its manifest names: ModuleSource).
   static of(s: ScenarioManifest, placement: Placement, at: { region: Region; contacts: Contact[] }) {
+    const made = ModuleSource.written(() => this.made(s, placement, at));
+    if (!made) { return undefined; }
+    const { text, source } = ModuleSource.parted(this.file, made.lines);
+    const ir = source.declared.length ? JSON.stringify(source) : undefined;
+    return { source: text.join('\n'), imports: made.imports, ...ir ? { ir } : {},
+      manifest: { ...made.manifest, ...ir ? { ir: { [this.file]: `${this.file}.ir.json` } } : {} } };
+  }
+  static readonly file = 'word.kyr';
+  private static made(s: ScenarioManifest, placement: Placement, at: { region: Region; contacts: Contact[] }) {
     const { region, contacts } = at;
     const hooks = s.hooks ?? [];
     if (!hooks.length && !s.route) { return undefined; }
@@ -77,8 +93,8 @@ export class ScenarioWord {
     const names = Object.keys(imports);
     const types = Object.fromEntries(names.map(n => [n, { type: n === 'party' ? 'group' : /^route_in$|^by_/.test(n)
       ? 'passage' : /^h\d+$|^named_/.test(n) ? 'fact' : /_(taproom|shrine|shop|green)$|^at_/.test(n) ? 'place' : 'group' }]));
-    return { source: lines.join('\n'), imports,
-      manifest: { version: 1, source: 'word.kyr', rules: ['world'], globals: ['party'], imports: names, roles: types } };
+    return { lines, imports,
+      manifest: { version: 1, source: this.file, rules: ['world'], globals: ['party'], imports: names, roles: types } };
   }
   // A hook's topic as a stranger would say it, with each place it names as it looks: "trouble at the fallen walls".
   static plainly(text: string, placement: Placement, region: Region): string {

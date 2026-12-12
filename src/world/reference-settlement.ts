@@ -174,7 +174,7 @@ export class ReferenceSettlement {
   // The window table (neighbours.kyrt's table section), its game dealt where the town's people sit.
   private static readonly dealt = KyrTemplates.parse(neighbours).sections.filter(x => x.group === 'table');
   static table(t: string): string[] {
-    return ReferenceSettlement.dealt.flatMap(x => KyrTemplates.fill(x.lines, { t }));
+    return ReferenceSettlement.dealt.flatMap(x => KyrTemplates.declared(x.lines, { t }, 'neighbours table'));
   }
   // The settlement's place on its country's atlas, as SettlementWriter writes it.
   private static cell(region: Region, i: number): string { return RegionGeography.town(region, i).join(', '); }

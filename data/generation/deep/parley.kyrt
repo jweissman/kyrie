@@ -4,7 +4,7 @@
 // way; its lines are quoted, the band named in them as Kyr names it ({b}); {found} the way's discovery, in words.
 --- hidden
   Discovery {told} "{found}" { Found by searching {a}. }
-  Passage {way} "{name}" is {kind} between {a} and {to} taking {minutes} minutes hidden until {told}.
+  Passage {way} "{name}" is {!kind} between {a} and {to} taking {!minutes} minutes hidden until {told}.
 --- open
   Discovery {told} "{found}".
 --- band

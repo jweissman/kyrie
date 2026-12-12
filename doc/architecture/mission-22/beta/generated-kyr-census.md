@@ -327,3 +327,35 @@ written from the same words for inspection and the differential harness, and is 
 differences. test/small/scene-values has a fragment with a cast of two, a PERSON page with several parts to a line
 and its sections, and a persona; it compares them fact for fact. test/small/scene-diagnostics places a fault in a
 PERSON page's own line at that line.
+
+## The country's writers, by what they write as text (values-1214, OR-8360)
+
+The owner, 14 December: "getting rid of generated Kyr in the runtime would be good if only to enable authors to make
+experiences as connected and powerful as the deepworks". The quality gate's measure (scripts/quality/generated-text.ts,
+the declarations a world's start on s0 writes as Kyr text and parses back) was 3 796 of 11 011 on the base (6e4eee000).
+Why each family was text, and what moved it:
+
+| Cause | Families | Fix | On s0 |
+|---|---|---|---:|
+| A template line holding several declarations (`Relation a(group). Relation b(group).`, the word's `Initially Assert knows(…). Initially Assert testimony(…).`) failed the shape layer's spans, and its whole section was written as text | the woods, the waterside's pleasures, the ties, the undertown, the deep's company, the astray | TemplateShapes groups the declarations that share lines, filled together or not at all; DeclaredLines.several writes them as the one line they were (the first carries the Kyr, the rest are joined to it), so every line after keeps its number | 3 796 -> 3 152 |
+| Code that wrote Kyr in strings | RegionGrowth's stands and crops, RegionZones' paths and its pairs straight across, RegionGates' ways into the provinces | the parser's field or element for each line, its line beside it (as TractValues); ModuleSource.sharing for two facts on one line, ModuleSource.set for an initial value | -> 2 009, then 607 -> 297 |
+| A module filled with KyrTemplates.fill, never ModuleSource | ScenarioWord (each placed story's word, 875 declarations) and the first town's window table | declared from the template's shapes; the word's file parted with its values beside it (word.kyr.ir.json, named by its manifest) for the assembler, a renewal and a lazy unit alike | -> 1 134 |
+| A Relation was "read with the module's fields" so that a fault in its types was said at its column | every template's relations | filled from the shape like any declaration, its fault said by its generator as every value's is | -> 739 |
+| A word of Kyr's (outdoors, stair) or a time the parser counts in watches cannot be a hole | the deep's rooms and ways | put in as they are (`{!air}`, `{!kind}`, `{!minutes}`): a shape for each such word or time | -> 607 |
+
+One hazard found on the way: a declaration that keeps where it was written (a Riddle's span, for its semantic record)
+filled from its holed reading kept the template's line and column. Such a declaration is now always read where it is.
+
+**Proof.** Two checks, each on s0 and the generated-ir corpus (a1, kite, thorn, wren, kahitude, mere, ember, iscoed):
+each world begun on the branch is byte for byte the same campaign module and the same canonical game as on the base,
+and each begun with the values written as their Kyr (ModuleSource.asText) is the same as with the values. No trace
+moved.
+
+**What is left: 297**, of which 52 are a country's own kinds (`Kind … is treasure …`, read before anything else the
+module declares, by design), and the rest the reference town's own lines and the settlement writer's (region.kyr's
+head, its places, people and facts), the deep's few, origin.kyr (40, a prologue filled as text) and arrival.kyr (11).
+Those are the next cuts, by file, with a writer each.
+
+Parsed at a fresh start (scripts/performance/fresh-start.ts rounds, against the base): s0 546 -> 219 KB, a1 641 -> 139
+KB. The start's time moved by less than this machine's noise (warm s0, six interleaved runs each: medians about 4.7 s
+here and 4.5 s on the base, the spread 4.1-9.1 s).

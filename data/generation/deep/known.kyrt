@@ -2,9 +2,9 @@
 // A Kyr template (see src/world/kyr-template.ts), written for each level a company has walked through (see
 // src/world/deep/deep-known.ts, which finds the level's rooms, its ends and the ways between). {id} is the way
 // through, {known} knowing it, {been} that the company has been in every room of it, {from} and {to} its ends,
-// {minutes} the ways' time together, {clear} what must hold for it to open (no room stirring, no way armed), all Kyr;
+// {!minutes} the ways' time together, {clear} what must hold for it to open (no room stirring, no way armed), all Kyr;
 // {said}, {name} and {shut} its words.
 --- through
   Discovery {known} "{said}".
   Rule {id}_learned when {!been} and not knows(party, {known}) says "{said}" teaches {known} { }
-  Passage {id} "{name}" is tunnel between {from} and {to} taking {minutes} minutes hidden until {known} opening when {!clear} "{shut}".
+  Passage {id} "{name}" is tunnel between {from} and {to} taking {!minutes} minutes hidden until {known} opening when {!clear} "{shut}".

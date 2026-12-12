@@ -63,6 +63,7 @@ export class Renewal {
             placement, region)}.`)}.`));
       files[`${root}/module.json`] = JSON.stringify(word.manifest);
       files[`${root}/word.kyr`] = word.source.replace(/\}$/, `${talk.join('\n')}\n}`);
+      if (word.ir) { files[`${root}/word.kyr.ir.json`] = word.ir; }
       requests.push({ id: this.id(n), bundle: `${root}/module.json`, imports: word.imports });
     }
     return { requests: this.own(requests, n), source: new OverlayBundleSource(base, files) };

@@ -14,11 +14,26 @@ export class DeclaredLines {
   static readonly mark = '\u0000kyr-ir ';
   static readonly fact = '\u0000kyr-fact\t';
   static line(d: Declared): string { return `${DeclaredLines.mark}${JSON.stringify(d)}`; }
+  // Several declarations on the lines of one (a template's `Relation a(group). Relation b(group).`), as one line: the
+  // first carries the lines' Kyr, each after it is joined to it (on its line, with none of its own), so that a reader
+  // of a writer's lines takes them as the one line they were, and every line after keeps its number.
+  static several(ds: readonly Declared[]): string {
+    return ds.length === 1 ? DeclaredLines.line(ds[0]!) : `${DeclaredLines.mark}${JSON.stringify({ several: ds })}`;
+  }
+  // Each declaration of a value's line (see several), the first standing for the line.
+  static all(line: string): Declared[] {
+    if (!line.startsWith(DeclaredLines.mark)) { return [DeclaredLines.read(line)]; }
+    const d = JSON.parse(line.slice(DeclaredLines.mark.length)) as Declared | { several: Declared[] };
+    return 'several' in d ? d.several : [d];
+  }
   static is(line: string): boolean {
     return line.startsWith(DeclaredLines.mark) || line.startsWith(DeclaredLines.fact);
   }
   static read(line: string): Declared {
-    if (!line.startsWith(DeclaredLines.fact)) { return JSON.parse(line.slice(DeclaredLines.mark.length)) as Declared; }
+    if (!line.startsWith(DeclaredLines.fact)) {
+      const d = JSON.parse(line.slice(DeclaredLines.mark.length)) as Declared | { several: Declared[] };
+      return 'several' in d ? d.several[0]! : d;
+    }
     const [generator, name, ...args] = line.slice(DeclaredLines.fact.length).split('\t');
     return { initial: { kind: 'assert', call: { kind: 'call', name: name!, args } },
       provenance: { generator: generator!, construct: 'Initially' } };
@@ -32,13 +47,18 @@ export class DeclaredLines {
   // What a declaration stands for, as Kyr: its own, or a fact's written now (see fact).
   static kyr(d: Declared): string {
     if (d.kyr !== undefined) { return d.kyr; }
-    const call = (d as { initial: Change }).initial.call as { name: string; args: string[] };
-    return `  Initially Assert ${call.name}(${call.args.join(', ')}).`;
+    const initial = (d as { initial: Change }).initial, call = initial.call as { name: string; args: string[] };
+    // An initial value (ModuleSource.set), or a fact.
+    const value = (initial as { value?: { kind: string; value: number } }).value;
+    return initial.kind === 'set' && value?.kind === 'number'
+      ? `  Initially Set ${call.name}(${call.args.join(', ')}) to ${value.value}.`
+      : `  Initially Assert ${call.name}(${call.args.join(', ')}).`;
   }
   // How many lines its Kyr takes, and how wide it is on them all, without writing a fact's.
-  static lines(d: Declared): number { return d.kyr === undefined ? 1 : d.kyr.split('\n').length; }
+  static lines(d: Declared): number { return d.joined ? 0 : d.kyr === undefined ? 1 : d.kyr.split('\n').length; }
   static width(d: Declared): number {
     if (d.kyr !== undefined) { return d.kyr.replace(/\n/g, '').length; }
+    if ((d as { initial: Change }).initial.kind === 'set') { return DeclaredLines.kyr(d).length; }
     const { name, args } = (d as { initial: Change }).initial.call as { name: string; args: string[] };
     return '  Initially Assert '.length + name.length + 2 + args.reduce((n, a) => n + a.length, 0)
       + Math.max(0, args.length - 1) * 2 + 1;
@@ -52,7 +72,7 @@ export class DeclaredLines {
       if (DeclaredLines.is(line.trimStart())) {
         // Its line kept as wide as its indent, the value where its Kyr would begin (its column, as a parsed line's).
         const indent = line.slice(0, line.length - line.trimStart().length);
-        made.push({ ...DeclaredLines.read(line.trimStart()), at: at + indent.length });
+        made.push(...DeclaredLines.all(line.trimStart()).map(d => ({ ...d, at: at + indent.length })));
         lines.push(indent); at += indent.length + 1; continue;
       }
       lines.push(line); at += line.length + 1;

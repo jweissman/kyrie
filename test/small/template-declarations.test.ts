@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
-import { ModuleParser, ModuleSource, ParseCache } from 'kyr-lang';
+import { DeclaredLines, ModuleParser, ModuleSource, ParseCache } from 'kyr-lang';
 import { KyrTemplates } from '../../src/world/kyr-template';
 
 // A template's section is read by its declarations, each kept by its own holed text with its holes numbered from the
 // first (TemplateShapes; 3 December): a section whose values are alike in one place and not in another, or that a
 // piece put in as it is varies, reads only the declarations no section had, and each field is the one its filled text
-// parses to. And a section whose only declarations not filled are read with the module's fields (a Relation) is not
+// parses to. And a section whose only declarations not filled are read with the module's fields (a local Kind) is not
 // read again plain for them (a fresh s0 had read some 350 of its 420 sections twice).
 const filled = (lines: string[], values: Record<string, string>) => ModuleSource.written(() =>
   ModuleSource.filled(lines, values, KyrTemplates.fill(lines, values), { generator: 'test', construct: 'template' }));
@@ -38,15 +38,32 @@ describe('a template section read by its declarations', () => {
     const section = of('x');
     for (const v of [a, b]) {
       const made = fields(section, v).filter(f => typeof f !== 'string');
-      expect(made).toEqual(parsed(section, v).filter(f => f.field !== 'relation'));
+      expect(made).toEqual(parsed(section, v));
     }
   });
   it('reads again only the declaration no section had', () => {
     const section = of('y');
     fields(section, a);
-    // The second section's Entity and Objective are the first's in canon; its Observe is new; its Relation is read with
-    // the module's fields, and read again for nothing.
+    // The second section's Relation, Entity and Objective are the first's in canon; its Observe is new.
     expect(reads(() => fields(section, b))).toBe(1);
     expect(reads(() => fields(section, { ...b, id: 'tx3', fact: q('A pedlar.') }))).toBe(0);
+  });
+});
+// Several declarations on one line (`Initially Assert a(x). Initially Assert b(x).`) are that line's values together,
+// each the field its text parses to, and the line kept as one: what follows keeps its line, and the file put back
+// whole is the filled text (ModuleSource.parted, .whole).
+describe('declarations that share a line', () => {
+  const lines = ['  Entity {id}_seen: fact "Seen.".', '  Initially Assert knows({who}, {id}_seen). Initially Assert at({id}_x,',
+    '    {town}_green). Initially Set worth({id}_x) to {n}.', '  Observe {id}_sign at {town}_green as sign when true "A sign.".'];
+  const v = { id: 'sh1', who: 's1_innkeeper', town: 's1', n: '4' };
+  it('makes each its field, on the one line they share', () => {
+    const made = filled(lines, v);
+    expect(made.length).toBe(3);
+    const all = made.flatMap(l => ModuleSource.is(l) ? DeclaredLines.all(l) : []);
+    const parsedFields = parsed(lines, v);
+    expect(all.map(d => 'field' in d ? d.field : undefined)).toEqual(parsedFields);
+    const { text, source } = ModuleSource.parted('f', [...made, '}']);
+    expect(text.length).toBe(lines.length + 1);
+    expect(ModuleSource.whole(text.join('\n'), source)).toBe([...KyrTemplates.fill(lines, v), '}'].join('\n'));
   });
 });

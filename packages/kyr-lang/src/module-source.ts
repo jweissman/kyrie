@@ -29,7 +29,7 @@ export type DeclaredField = { field: 'action'; value: Operator & { once: true } 
   | Field;
 export type Declared = ({ observation: Observation } | { action: Operator } | { passage: PassageSpec }
   | { initial: Change } | { field: DeclaredField })
-  & { kyr?: string; provenance: Provenance; at?: number };
+  & { kyr?: string; provenance: Provenance; at?: number; joined?: true };
 // One file's declarations made here. Each keeps its place among the file's own by where its line was (at): a file's
 // observations and actions are made by many of its declarations (a thing's states, a discovery's finds, a thing's
 // changes), in the order they are written, so the parser declares each value as it comes to that place, between the
@@ -86,8 +86,12 @@ export class ModuleSource {
     if (!held) { return filled; }
     const family = provenance.generator.split(' ')[0]!, made = held.filter(h => h.field).length;
     ModuleSource.templated.set(family, (ModuleSource.templated.get(family) ?? 0) + made);
-    return held.flatMap(h => h.field ? [ModuleSource.line({ field: h.field,
-      kyr: filled.slice(h.from, h.to + 1).join('\n'), provenance })] : filled.slice(h.from, h.to + 1));
+    // Declarations that share a line (TemplateShapes) are its one line: its values where each is one, else its text.
+    return TemplateShapes.grouped(held).flatMap(group => {
+      const from = group[0]!.from, to = Math.max(...group.map(h => h.to)), kyr = filled.slice(from, to + 1);
+      return group.every(h => h.field) ? [DeclaredLines.several(group.map((h, i) => ({ field: h.field!,
+        kyr: i ? '' : kyr.join('\n'), provenance, ...i ? { joined: true as const } : {} })))] : kyr;
+    });
   }
   // `Initially Assert <name>(<args>).`, made as the fact its line asserts.
   // Its own line, its value in so many words, never JSON and with no Kyr written beside it (DeclaredLines.fact,
@@ -141,6 +145,17 @@ export class ModuleSource {
     return [ModuleSource.line({ ...t.once ? { field: { field: 'action' as const, value: action } } : { action },
       kyr: kyr.join('\n'), provenance })];
   }
+  // Declarations a generator writes on one line (`Initially Assert a(x). Initially Set b(x) to 3.`), as that one line
+  // (DeclaredLines.several): each its value, the first carrying the line's Kyr, so every line after keeps its number.
+  static sharing(ds: readonly Declared[]): string {
+    const kyr = ds.map((d, i) => i ? DeclaredLines.kyr(d).trim() : DeclaredLines.kyr(d)).join(' ');
+    return ModuleSource.asText ? kyr : DeclaredLines.several(ds.map((d, i) => i ? { ...d, kyr: '', joined: true as const }
+      : { ...d, kyr }));
+  }
+  // An initial value, as the parser makes `Initially Set <name>(<args>) to <n>.`
+  static set(name: string, args: string[], n: number): Change {
+    return { kind: 'set', call: { kind: 'call', name, args }, value: { kind: 'number', value: n } } as Change;
+  }
   // A change of one fact, as the parser makes `Assert <name>(<args>).` (or Retract).
   static change(kind: 'assert' | 'retract', name: string, ...args: string[]): Change {
     return { kind, call: { kind: 'call', name, args } };
@@ -174,8 +189,8 @@ export class ModuleSource {
     let at = start;
     for (const line of lines) {
       if (ModuleSource.is(line)) {
-        const d = ModuleSource.read(line), n = DeclaredLines.lines(d);
-        declared.push({ ...d, at });
+        const all = DeclaredLines.all(line), n = DeclaredLines.lines(all[0]!);
+        declared.push(...all.map(d => ({ ...d, at })));
         for (let i = 0; i < n; i++) { text.push(''); }
         at += n; continue;
       }
@@ -205,6 +220,7 @@ export class ModuleSource {
     let from = 0;
     for (const d of declared) {
       const at = d.at ?? 0;
+      if (d.joined) { continue; }
       if (at < from) { return ModuleSource.backward(text, declared); }
       parts.push(text.slice(from, at), DeclaredLines.kyr(d), '\n'); from = at + DeclaredLines.lines(d);
     }
@@ -213,12 +229,14 @@ export class ModuleSource {
   }
   private static backward(text: string, declared: readonly Declared[]): string {
     let out = text;
-    for (const d of [...declared].sort((a, b) => (b.at ?? 0) - (a.at ?? 0))) {
+    for (const d of [...declared].filter(x => !x.joined).sort((a, b) => (b.at ?? 0) - (a.at ?? 0))) {
       const at = d.at ?? 0;
       out = `${out.slice(0, at)}${DeclaredLines.kyr(d)}\n${out.slice(at + DeclaredLines.lines(d))}`;
     }
     return out;
   }
   // The Kyr the declarations stand for, as a file to read (never parsed in play).
-  static kyr(source: FileSource): string { return source.declared.map(d => DeclaredLines.kyr(d)).join('\n'); }
+  static kyr(source: FileSource): string {
+    return source.declared.filter(d => !d.joined).map(d => DeclaredLines.kyr(d)).join('\n');
+  }
 }
