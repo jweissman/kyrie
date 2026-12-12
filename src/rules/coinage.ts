@@ -1,4 +1,4 @@
-import { Port } from './port';
+import { Port } from '../ports/port';
 
 // What the rules ask of the setting's money (OR-7212): how many of its gold pieces make a coin. Given by the setting
 // (src/canon/setting-install.ts, through CanonOntology).

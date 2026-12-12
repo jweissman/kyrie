@@ -3,7 +3,7 @@ import { Cycles } from '../../scripts/cycles';
 import { HitDicePool } from '../../src/rules/hit-dice-pool';
 import { CharacterFacts, type CharacterFactsDomain } from '../../src/rules/character-facts';
 import { Effecting, type EffectEngine } from '../../src/rules/effecting';
-import type { Port } from '../../src/rules/port';
+import type { Port } from '../../src/ports/port';
 import type { Fighter } from '../../src/model';
 
 // OR-7212's bar (the maturity review of 2 December): a rule runs as a fragment, its ports filled by a tiny fixture,

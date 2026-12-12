@@ -1,5 +1,5 @@
 import type { ArenaAbility } from 'kyr-lang';
-import { Port } from './port';
+import { Port } from '../ports/port';
 import type { Condition } from './catalog-schema';
 
 // What the rules ask of the setting about what can be done and suffered in play (OR-7212): every ability as the fight

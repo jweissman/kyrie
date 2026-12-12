@@ -1,4 +1,4 @@
-import { Port } from './port';
+import { Port } from '../ports/port';
 import type { Ancestry, Skill } from './catalog-schema';
 import type { CompiledBackground } from './background-catalog';
 

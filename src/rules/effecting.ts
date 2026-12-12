@@ -1,5 +1,5 @@
 import type { Effect } from 'kyr-lang';
-import { Port } from './port';
+import { Port } from '../ports/port';
 import type { EffectContext } from '../effect-context';
 import type { Fighter } from '../model';
 import type { Condition } from './catalog-schema';

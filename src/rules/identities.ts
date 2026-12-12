@@ -1,4 +1,4 @@
-import { Port } from './port';
+import { Port } from '../ports/port';
 
 // What the rules ask of the setting's names (OR-7212): an id by its old name, in its family. Given by the setting
 // (src/canon/setting-install.ts, through CanonOntology).
