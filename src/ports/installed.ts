@@ -3,6 +3,7 @@ import type { BeliefDomain } from './belief';
 import type { BestiaryDomain } from './bestiary';
 import type { BodiesDomain } from './bodies';
 import type { CallingsDomain } from './callings';
+import type { CatalogDomain } from './catalog';
 import type { ConditionDomain } from './conditions';
 import type { CreaturesDomain } from './creatures';
 import type { EffectDomain } from './effects';
@@ -27,6 +28,7 @@ export interface InstalledDomain {
   readonly vocabulary?: VocabularyDomain;
   readonly generation?: GenerationDomain;
   readonly creatures?: CreaturesDomain;
+  readonly catalog?: CatalogDomain;
   readonly abilities?: AbilityDomain;
   readonly traits?: TraitsDomain;
   readonly callings?: CallingsDomain;

@@ -7,7 +7,7 @@ import type { Creature } from '../creature';
 // the lead's decision of 15 December, OR-8590): the setting answers it and the runtime keeps the generic Creature.
 // SRD/Orsino is an installable domain beside the kernel, so its peoples, the conditions and abilities as a fight
 // resolves them, the arms sized to a body, and the traits and spells a creature is granted are the fantasy rules'
-// (src/canon/canon.ts: FantasyRules.creatures, from the canon, CanonRuntime and TraitGrants), never read by the
+// (src/canon/fantasy-creatures.ts, given at boot, from the canon, CanonRuntime and TraitGrants), never read by the
 // content from the canon. Asked of with none installed, it says so by name.
 export interface CreatureChooser { pick<T>(options: T[]): T; readonly key?: string }
 export interface CreaturesDomain {

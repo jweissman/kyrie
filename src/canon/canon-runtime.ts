@@ -4,21 +4,10 @@ import { ItemOverlays } from './item-overlays';
 import { FantasyVerbs } from './fantasy-verbs';
 import { Amounts } from '../rules/amounts';
 import { Perks } from '../rules/perks';
-import type { Ability, Condition, Hooks, ItemKind, Modifiers, Perk, Species, WeaponStats } from '../rules/catalog-schema';
+import type { PerkAt, RuntimeItem } from '../ports/catalog';
+import type { Ability, Condition, Hooks, ItemKind, Modifiers, Perk, Species } from '../rules/catalog-schema';
 
-// Where a perk is asked about: the holder's environment, and the weapon it wields.
-export interface PerkAt {
-  environment?: string; weapon?: { weight?: string; missile?: boolean; kind?: string }; armor?: { type?: string };
-}
-
-export interface RuntimeItem {
-  name: string; description: string; value?: number; mass?: number; carries?: number; category?: ItemKind['category']; slot?: string;
-  capability?: string; ability?: string; use?: string; casterLevel?: number;
-  modifiers?: Modifiers; hooks?: Hooks; weapon?: WeaponStats; armorAc?: number; armor?: ItemKind['armor']; fuel?: string;
-  charges?: number; tool?: string[]; aids?: string[]; charm?: ItemKind['charm'];
-  // What it is made of (a dagger of ironglass), where its kind says (see ItemOverlays).
-  material?: string;
-}
+export type { PerkAt, RuntimeItem } from '../ports/catalog';
 
 // Lowers the canonical catalogs into the shapes the executor reads: the ability list for AbilityUse, condition
 // definitions for Effects, item definitions for ItemCatalog, and the passive modifiers of traits.

@@ -1,5 +1,5 @@
 import { Bestiary } from './ports/bestiary';
-import { CanonRuntime, type RuntimeItem } from './canon/canon-runtime';
+import { CatalogPort, type CatalogDomain, type RuntimeItem } from './ports/catalog';
 import { Materials } from './ports/materials';
 import { Bodies } from './ports/bodies';
 import type { HookKey, Hooks, ItemKind, Species, Statistics } from './rules/catalog-schema';
@@ -44,9 +44,20 @@ type Frozen = Readonly<Record<string, ItemDefinition>>;
 // CreatureStore.catalog), or the catalog's alone where nothing of a campaign's is (ItemCatalog.canon: a tool, a spec);
 // none asks the process which campaign is in play, so two campaigns that give one name two kinds each read their own.
 export class CatalogContext {
-  // The catalog's own, as the setting lowered them, before any module's kind joined them.
-  private static readonly base: Frozen = CatalogContext.frozen(CanonRuntime.items());
-  static readonly canon = new CatalogContext({}, {}, {});
+  // The catalog's own, as the setting lowered them, before any module's kind joined them (the installation's, read
+  // when first asked, again only of another), and the catalog of the catalog's alone.
+  private static built?: { of: CatalogDomain; base: Frozen; canon: CatalogContext };
+  private static get base(): Frozen { return this.ownKinds().base; }
+  static get canon(): CatalogContext { return this.ownKinds().canon; }
+  private static ownKinds(): { of: CatalogDomain; base: Frozen; canon: CatalogContext } {
+    const of = CatalogPort.domain;
+    if (this.built?.of !== of) {
+      const base = CatalogContext.frozen(of.items());
+      this.built = { of, base, canon: undefined as unknown as CatalogContext };
+      this.built.canon = new CatalogContext({}, {}, {});
+    }
+    return this.built;
+  }
   private static readonly made = new WeakMap<object, CatalogContext>();
   // A campaign's, from what its modules made of their own kinds: the same made, the same catalog.
   static of(kinds: KindsMade | undefined): CatalogContext {
@@ -108,7 +119,7 @@ export class CatalogContext {
     this.own = CatalogContext.frozen(own);
     this.species = CatalogContext.frozen(species);
     this.itemIds = Object.freeze([...new Set([...Object.keys(CatalogContext.base), ...Object.keys(own)])]);
-    this.definitionIds = Object.freeze([...new Set([...CanonRuntime.itemIds(), ...Object.keys(itemKinds)])]);
+    this.definitionIds = Object.freeze([...new Set([...CatalogPort.domain.itemIds(), ...Object.keys(itemKinds)])]);
     this.itemKinds = CatalogContext.frozen(itemKinds);
     Object.freeze(this);
   }
@@ -129,35 +140,35 @@ export class CatalogContext {
   private static readonly composedItems = new Map<string, ItemDefinition | undefined>();
   private static composed(id: string): ItemDefinition | undefined {
     if (!this.composedItems.has(id)) {
-      const made = CanonRuntime.item(id);
-      this.composedItems.set(id, made ? this.frozen(CanonRuntime.lowered(made)) : undefined);
+      const made = CatalogPort.domain.item(id);
+      this.composedItems.set(id, made ? this.frozen(CatalogPort.domain.lowered(made)) : undefined);
     }
     return this.composedItems.get(id);
   }
   definition(id: string): ItemKind | undefined {
-    return this.itemKinds[id] ?? CanonRuntime.item(id);
+    return this.itemKinds[id] ?? CatalogPort.domain.item(id);
   }
   has(id: string): boolean { return this.find(id) !== undefined; }
-  itemId(id: string): string { return CanonRuntime.resolve('items', id); }
+  itemId(id: string): string { return CatalogPort.domain.resolve('items', id); }
   get ids(): readonly string[] { return this.itemIds; }
   get definitions(): readonly string[] { return this.definitionIds; }
   // The campaign's own kinds, by id.
   get local(): readonly string[] { return Object.keys(this.own); }
-  localSpecies(id: string): Species | undefined { return this.species[CanonRuntime.resolve('species', id)]; }
+  localSpecies(id: string): Species | undefined { return this.species[CatalogPort.domain.resolve('species', id)]; }
   isSpecies(id: string): boolean {
-    const [base, ...variations] = CanonRuntime.resolve('species', id).split('/');
-    return !!base && Object.hasOwn(this.species, base) && variations.every(v => CanonRuntime.isVariation(v))
+    const [base, ...variations] = CatalogPort.domain.resolve('species', id).split('/');
+    return !!base && Object.hasOwn(this.species, base) && variations.every(v => CatalogPort.domain.isVariation(v))
       || Bodies.isCreature(id);
   }
   isBody(id: string): boolean { return this.isSpecies(id) || Bodies.isBody(id); }
   creature(id: string, seen: string[] = []): Species {
-    const named = CanonRuntime.resolve('species', id);
+    const named = CatalogPort.domain.resolve('species', id);
     const cached = this.resolvedSpecies.get(named);
     if (cached) { return cached; }
     if (named.includes('/')) {
       const [base, ...variations] = named.split('/');
       const made = CatalogContext.frozen(Object.hasOwn(this.species, base!)
-        ? CanonRuntime.vary(base!, this.creature(base!, seen), variations) : Bestiary.creature(named));
+        ? CatalogPort.domain.vary(base!, this.creature(base!, seen), variations) : Bestiary.creature(named));
       this.resolvedSpecies.set(named, made);
       return made;
     }
@@ -176,7 +187,7 @@ export class CatalogContext {
   }
   temperament(id: string): string | undefined {
     if (!this.isSpecies(id)) { return undefined; }
-    return CanonRuntime.temperament(this.creature(id));
+    return CatalogPort.domain.temperament(this.creature(id));
   }
   bodyOf(id: string): BodyStatistics | null {
     return this.isBody(id) ? this.bodyStats(this.creature(id)) : null;
@@ -255,11 +266,13 @@ export class CatalogContext {
     return stock;
   }
   // A body's hide: its kind's (a unicorn's), else its people's (a lizardfolk's scales).
-  static hide(raceId: string, natural?: Statistics): number { return natural?.hide ?? CanonRuntime.hide(raceId) ?? 0; }
-  // The weapon a wielder of a people fights with, of its own size (see CanonRuntime.wielded).
-  static wielded(raceId: string | undefined, kind: string): string { return CanonRuntime.wielded(raceId, kind); }
+  static hide(raceId: string, natural?: Statistics): number {
+    return natural?.hide ?? CatalogPort.domain.hide(raceId) ?? 0;
+  }
+  // The weapon a wielder of a people fights with, of its own size (see CatalogDomain.wielded).
+  static wielded(raceId: string | undefined, kind: string): string { return CatalogPort.domain.wielded(raceId, kind); }
   // What a dealer in rare things buys: a wonder, or a thing of a rare make (dagger/ironglass).
-  static wonder(id: string): boolean { return CanonRuntime.isWonder(id); }
+  static wonder(id: string): boolean { return CatalogPort.domain.isWonder(id); }
   // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
   static holds(slot: string): number { return slot === 'ring' ? 2 : 1; }
   // The slots things are worn in, as the body bears them, head to foot and left to right (the character page's body
@@ -275,7 +288,7 @@ export class CatalogContext {
   // check of a Studious mage had read the bare quality.
   quality(creature: Creature, stat: Attribute): number {
     const worn = this.held(creature).reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
-    const traits = CanonRuntime.passives(creature.traits).modifiers
+    const traits = CatalogPort.domain.passives(creature.traits).modifiers
       .reduce((n, m) => n + (m.attributes?.[stat] ?? 0), 0);
     return creature.base[stat] + worn + traits;
   }
@@ -338,7 +351,7 @@ export class CatalogContext {
   }
   // A person's own natural weapons, their people's (Ancestry.natural), each at its own damage.
   private bodied(raceId: string): { bodied?: WeaponProfile[] } {
-    const own = Object.entries(CanonRuntime.natural(raceId) ?? {});
+    const own = Object.entries(CatalogPort.domain.natural(raceId) ?? {});
     return own.length ? { bodied: own.map(([id, damage]) => ({ ...this.body(id), damage })) } : {};
   }
   // A body's own blow: the weapon, in its stat block's own damage where it says one (see StatExpressions), with what

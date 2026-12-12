@@ -75,12 +75,15 @@ export type CreatureGenerationContext = Partial<Record<Attribute, number>> & {
 export class Content {
   static vocabulary(): VocabularyContext { return Vocabularies.context(); }
   // What the creation screen and presenters show: classes and kinds by name.
-  static readonly classes: Record<string, { name: string; playable?: boolean }> = { ...Callings.table() };
+  // Asked of the installation when read, never as this loads (nothing is installed until the setting is).
+  static get classes(): Record<string, { name: string; playable?: boolean }> { return Callings.table(); }
   // A people or a kind of creature by its id, as the catalogs have it now (an adventure's own species among them).
   static race(catalog: ItemCatalog, id: string): { name: string; classes?: string[]; playable?: boolean } | undefined {
     return Creatures.ancestry(id) ?? (catalog.isBody(id) ? catalog.creature(id) : undefined);
   }
-  static readonly playableClasses = Object.entries(Callings.table()).filter(([, c]) => c.playable).map(([id]) => id);
+  static get playableClasses(): string[] {
+    return Object.entries(Callings.table()).filter(([, c]) => c.playable).map(([id]) => id);
+  }
   // The peoples a life may be begun as, and every condition as a fight resolves it: the installation's.
   static get playableRaces(): string[] { return Creatures.playable; }
   static get statuses(): Record<string, Condition> { return Creatures.statuses; }

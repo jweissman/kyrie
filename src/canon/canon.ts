@@ -3,6 +3,7 @@ import { Installed, type InstalledDomain } from '../ports/installed';
 import type { BodyKind } from '../ports/bodies';
 import { FantasyVerbs } from './fantasy-verbs';
 import { CanonVocabulary } from './canon-vocabulary';
+import { FantasyCatalog } from './fantasy-catalog';
 import type { Call, Change, Effect, VocabularyContext, World } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import type { RuleConstantsDomain } from '../ports/rule-constants';
@@ -406,7 +407,7 @@ export class Canon {
   }
 }
 // The fantasy rules as the runtime asks of them (src/ports/installed.ts): their conditions, bodies and bestiary,
-// materials, belief and vocabulary, abilities, traits, callings and rule constants, one installation;
+// materials, belief, vocabulary and catalog, abilities, traits, callings and rule constants, one installation;
 // named the composition root's where they load, and a campaign's unless it brings its own.
 export const FantasyRules: InstalledDomain = Object.freeze({
   id: 'fantasy-rules',
@@ -420,6 +421,7 @@ export const FantasyRules: InstalledDomain = Object.freeze({
   materials: { material: Canon.materialOf.bind(Canon) },
   belief: { domain: Canon.domainOf.bind(Canon) },
   vocabulary: { context: Canon.vocabulary.bind(Canon) },
+  catalog: FantasyCatalog.domain,
   abilities: { ability: Canon.abilityOf.bind(Canon), all: Canon.allAbilities.bind(Canon) },
   traits: { one: Canon.traitOf.bind(Canon), table: Canon.traitTable.bind(Canon) },
   callings: { one: Canon.callingOf.bind(Canon), table: Canon.callingTable.bind(Canon) },

@@ -1,6 +1,6 @@
 import type { Fighter } from './model';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
-import { CanonRuntime } from './canon/canon-runtime';
+import { CatalogPort } from './ports/catalog';
 import { KindDefenses } from './kind-defenses';
 import { Content } from './content';
 import { ConditionAmount } from './rules/condition-amount';
@@ -60,7 +60,7 @@ export class GatheredModifiers {
     const at = { ...fighter.environment ? { environment: fighter.environment } : {},
       ...fighter.equipment?.weapon ? { weapon: fighter.equipment.weapon } : {},
       ...fighter.equipment?.armor ? { armor: fighter.equipment.armor } : {} };
-    return ModifierSet.sum([...conditions, ...counted, ...CanonRuntime.passives(fighter.traits, at).modifiers,
+    return ModifierSet.sum([...conditions, ...counted, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
       fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)]);
   }
   // Frozen through, as far as what it holds is its own (the turn-end harms it lists are the canon's own, and left be).

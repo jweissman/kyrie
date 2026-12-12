@@ -1126,8 +1126,13 @@ Feature: Architecture and layers
       FantasyCreatures (src/canon/fantasy-creatures.ts, from the canon, CanonRuntime, CanonValidation and TraitGrants)
       and given at boot by SettingInstall; content.ts imports no src/canon (test/small/creatures-port). canon-ports 4 ->
       0, canon-reads runtime 131 -> 127, layers 19 -> 15, the campaign's closure 268 -> 251 files (canon 13 -> 8, data
-      48 -> 36). Next: CanonRuntime's items (the item catalog) and passives (the gathered modifiers) behind a
-      CatalogPort, the closure's last canon files
+      48 -> 36). The catalog lowered for play a port (src/ports/catalog.ts: CatalogDomain, CatalogPort, with RuntimeItem
+      and PerkAt declared there), answered by FantasyRules.catalog (FantasyCatalog, src/canon/fantasy-catalog.ts, from
+      CanonRuntime): the item catalog (its own kinds read when first asked, again only of another installation) and the
+      gathered modifiers import no src/canon (test/small/catalog-port). Layers 15 -> 13, and the campaign's value
+      closure 251 -> 210 files, none of src/canon (8 -> 0), data 36 -> 3. Left of the runtime's edges to the setting:
+      herb-recipes, creature-variants and kind-defenses to data/catalog, and the player's (presentation and ui to data
+      and src/world); then the move to packages/kyrie-runtime (OR-8593)
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement
