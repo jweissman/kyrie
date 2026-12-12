@@ -7,9 +7,10 @@ import { GoldenWalk } from '../../test/support/golden-walk';
 
 // The golden walk's still turns (no leg of a journey taken), each timed whole and unwrapped, the runner's idle between
 // turns untimed as the quality walk's: the median and p95 of WALKS walks (default 3), each its own start. PARTS names
-// static methods to time too, each whole where it is outermost: its mean a still turn. Run a base and a branch
-// interleaved, on the same machine, and read the parts, which a loaded machine moves less than the whole.
-//   [WALKS=n] [PARTS=<file>:<Class>:<static method>[,…]] bun scripts/performance/still-turns.ts
+// static methods to time too (or an instance's, `<Class>#<method>`), each whole where it is outermost: its mean a
+// still turn. Run a base and a branch interleaved, on the same machine, and read the parts, which a loaded machine
+// moves less than the whole.
+//   [WALKS=n] [PARTS=<file>:<Class>:<static method>|<file>:<Class>#<method>[,…]] bun scripts/performance/still-turns.ts
 type Fn = (...a: unknown[]) => unknown;
 interface Part { ms: number; open: number }
 class StillTurns {
@@ -17,11 +18,18 @@ class StillTurns {
   private legs = 0;
   private still = 0;
   async wrap(spec: string): Promise<void> {
-    const [file, cls, name] = spec.split(':') as [string, string, string];
-    const owner = (await import(`${process.cwd()}/${file}`) as Record<string, Record<string, Fn>>)[cls]!;
+    // <file>:<Class>:<static method>, or <file>:<Class>#<method>: an instance's, timed on the class's prototype.
+    const [file, named, method] = spec.split(':') as [string, string, string | undefined];
+    const [cls, instance] = named.split('#') as [string, string | undefined], name = instance ?? method!;
+    const exported = (await import(`${process.cwd()}/${file}`) as Record<string, { prototype: object }>)[cls]!;
+    const owner = (instance ? exported.prototype : exported) as Record<string, Fn>;
     const at = { ms: 0, open: 0 }, f = owner[name]!;
-    this.parts.set(`${cls}.${name}`, at);
-    owner[name] = Object.defineProperty(StillTurns.timed.bind(null, at, f, owner), 'length', { value: f.length }) as Fn;
+    this.parts.set(instance ? named : `${cls}.${name}`, at);
+    // As the method itself, called on whatever it is called on (the class, or an instance).
+    owner[name] = new Proxy(f, { apply: StillTurns.applied.bind(null, at) });
+  }
+  private static applied(at: Part, f: Fn, that: unknown, a: unknown[]): unknown {
+    return StillTurns.timed(at, f, that, ...a);
   }
   private static timed(at: Part, f: Fn, that: unknown, ...a: unknown[]): unknown {
     if (at.open) { return f.apply(that, a); }
