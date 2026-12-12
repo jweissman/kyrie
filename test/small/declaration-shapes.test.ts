@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import '../../src/campaign/node-bundle-source';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionWriter } from '../../src/world/region-writer';
-import { ModuleParser, DeclarationParses, DeclarationShapes, type Declared } from 'kyr-lang';
+import { ModuleParser, DeclarationParses, DeclarationShapes, ParseCache, type Declared } from 'kyr-lang';
 import { Content } from '../../src/content';
 
 // A declaration filled from its shape is the declaration its own parse makes (AX-04: a new world's Kyr is some fifteen
@@ -21,34 +21,48 @@ describe('a declaration filled from its shape', () => {
     // A value its parse let go is no filling.
     expect(DeclarationShapes.fill({ field: 'f', value: 'qz0zq' }, ['a', 'b'])).toBeUndefined();
   });
+  // Read cold, with no shape known before the first country (none loaded from the parse store, none kept from a spec
+  // run before it in the process): the shapes known after are those its two countries made known, the same however
+  // warm the machine's store is (OR-8360, 14 December: a warm store had held 193 or more known, CI's cold shard 90 and
+  // a cold process 30, so the floor passed here and failed there).
   it('is what the declaration parses to, in every text of two countries drawn', () => {
-    let texts = 0;
-    const differ: string[] = [];
-    let filled = 0;
-    for (const seed of ['shapes-a', 'shapes-b']) {
-      filled = DeclarationShapes.fills;
-      const vocabulary = Content.vocabulary();
-      const files = RegionWriter.files(WorldAssembler.region(seed, [0, 0]), null, {}, Content.vocabulary());
-      for (const [name, text] of Object.entries(files)) {
-        if (!RegionWriter.readsAsKyr(name)) { continue; }
-        const ir = files[`${name}.ir.json`];
-        const declared = ir ? (JSON.parse(ir) as { declared: Declared[] }).declared : [];
-        DeclarationParses.kept.clear();
-        const split = ModuleParser.chunkedWithin(vocabulary.fork(), text, declared),
-          whole = ModuleParser.wholeWithin(vocabulary.fork(), text, declared);
-        vocabulary.install(whole.catalog);
-        texts++;
-        if (!split || JSON.stringify(split) !== JSON.stringify(whole)) { differ.push(`${seed} ${name}`); }
-      }
+    const store = ParseCache.store, before = [...DeclarationShapes.known];
+    ParseCache.store = undefined;
+    DeclarationShapes.known.clear();
+    try { drawn(); } finally {
+      ParseCache.store = store;
+      DeclarationShapes.known.clear();
+      for (const [k, v] of before) { DeclarationShapes.known.set(k, v); }
     }
-    filled = DeclarationShapes.fills - filled;
-    expect(differ).toEqual([]);
-    expect(texts).toBeGreaterThan(20);
-    // Shapes became known, and were filled in the second country (fewer since a template's sections are filled as
-    // values, never parsed: TemplateShapes, OR-1900; 268 on 28 November). Fewer filled since the country's writers
-    // hand nearly all their declarations as values (OR-8360, 14 December: 100 here, where it had been over 1000):
-    // what is left as text is the country's head, its own kinds and the reference town's own lines.
-    expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(200);
-    expect(filled).toBeGreaterThan(50);
   }, 60000);
 });
+function drawn() {
+  let texts = 0;
+  const differ: string[] = [];
+  let filled = 0;
+  for (const seed of ['shapes-a', 'shapes-b']) {
+    filled = DeclarationShapes.fills;
+    const vocabulary = Content.vocabulary();
+    const files = RegionWriter.files(WorldAssembler.region(seed, [0, 0]), null, {}, Content.vocabulary());
+    for (const [name, text] of Object.entries(files)) {
+      if (!RegionWriter.readsAsKyr(name)) { continue; }
+      const ir = files[`${name}.ir.json`];
+      const declared = ir ? (JSON.parse(ir) as { declared: Declared[] }).declared : [];
+      DeclarationParses.kept.clear();
+      const split = ModuleParser.chunkedWithin(vocabulary.fork(), text, declared),
+        whole = ModuleParser.wholeWithin(vocabulary.fork(), text, declared);
+      vocabulary.install(whole.catalog);
+      texts++;
+      if (!split || JSON.stringify(split) !== JSON.stringify(whole)) { differ.push(`${seed} ${name}`); }
+    }
+  }
+  filled = DeclarationShapes.fills - filled;
+  expect(differ).toEqual([]);
+  expect(texts).toBeGreaterThan(20);
+  // Shapes became known, and were filled in the second country (fewer since a template's sections are filled as
+  // values, never parsed: TemplateShapes, OR-1900; 268 on 28 November). Fewer since the country's writers hand nearly
+  // all their declarations as values (OR-8360, 14 December, read cold: 30 known and 50 filled, where the base had 281
+  // and 1 617): what is left as text is the country's head, its own kinds and the reference town's own lines.
+  expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(20);
+  expect(filled).toBeGreaterThan(40);
+}

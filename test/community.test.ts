@@ -4,7 +4,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from 'kyr-lang';
+import { ModuleSource, ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { SceneModel } from '../src/presentation/scene';
 import { Communities } from '../src/world/community/community';
@@ -118,20 +118,22 @@ describe('names', () => {
   }, 120000);
 });
 
+// What grows, as Kyr: its stands and crops are declared as values (OR-8360), each read as the line it stands for.
+const growth = (region: Parameters<typeof RegionGrowth.lines>[0]) => ModuleSource.text(RegionGrowth.lines(region));
 describe('what grows wild', () => {
   it('grows where the land lets it: willows only by water', async () => {
-    const { w } = await Settled.start(), region = Settled.region(w);
+    const { w } = await Settled.start(), region = Settled.region(w), lines = growth(region);
     for (const place of RegionGrowth.places(region)) {
       const habitats = RegionGrowth.habitats(region, place.cells);
-      const willow = RegionGrowth.lines(region).some(l => l.includes(`Thing ${place.id}_willow `));
+      const willow = lines.some(l => l.includes(`Thing ${place.id}_willow `));
       if (willow) { expect(habitats.has('river')).toBe(true); }
     }
-    expect(RegionGrowth.lines(region).some(l => /_willow "the willow"/.test(l))).toBe(true);
+    expect(lines.some(l => /_willow "the willow"/.test(l))).toBe(true);
   }, 60000);
   // Playing cov13, the barrow's switch wanted a ten-foot pole, and no town near sold one; the willows by the road
   // give one to whoever cuts it.
   it('gives a long pole from the willows, as well as their bark', async () => {
-    const { w } = await Settled.start(), lines = RegionGrowth.lines(Settled.region(w));
+    const { w } = await Settled.start(), lines = growth(Settled.region(w));
     expect(lines.some(l => /_willow_cut1 "a long willow pole" is pole in /.test(l))).toBe(true);
   }, 60000);
 });

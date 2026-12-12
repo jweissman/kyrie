@@ -13,6 +13,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { RegionWriter } from '../src/world/region-writer';
 import { Herbals } from '../src/world/herbals';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { ModuleSource } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
 import type { Plant, Species } from '../src/rules/catalog-schema';
 
@@ -24,6 +25,9 @@ import type { Plant, Species } from '../src/rules/catalog-schema';
 const added: { plants: string[]; species: string[] } = { plants: [], species: [] };
 const region = async (seed: string) =>
   (await WorldAssembler.assemble(seed, NodeBundleSource.shared, {})).report.region as Region;
+// What the country's growth says, as Kyr: its stands and crops are declared as values (OR-8360), each read as the line
+// it stands for.
+const growth = (r: Region) => ModuleSource.text(RegionGrowth.lines(r));
 afterEach(() => {
   for (const id of added.plants.splice(0)) { delete (Canon.plants as Record<string, Plant>)[id]; }
   for (const id of added.species.splice(0)) { delete (Canon.species as Record<string, Species>)[id]; }
@@ -48,7 +52,7 @@ describe('natural history', () => {
       source: { kyr: true } };
     added.plants.push('bog_myrtle');
     expect(RegionGrowth.plants).toContain('bog_myrtle');
-    const grown = (await Promise.all(['a1', 'b2', 'kite'].map(region))).flatMap(r => RegionGrowth.lines(r))
+    const grown = (await Promise.all(['a1', 'b2', 'kite'].map(region))).flatMap(growth)
       .filter(l => l.includes('bog_myrtle'));
     expect(grown.some(l => l.includes('is scenery'))).toBe(true);
     expect(grown.some(l => /Item \w+_bog_myrtle_1 "a handful of bog myrtle" is herbs/.test(l))).toBe(true);
@@ -109,7 +113,7 @@ describe('natural history', () => {
   it('grows a few garden herbs about each town\'s green', () => {
     const region = WorldAssembler.region('a1', [0, 0]);
     const greens = new Map<string, string[]>();
-    for (const l of RegionGrowth.lines(region)) {
+    for (const l of growth(region)) {
       const m = /^ {2}Thing (\w+_green)_(\w+) ".*" at \1 is scenery/.exec(l);
       if (m) { greens.set(m[1]!, [...greens.get(m[1]!) ?? [], m[2]!]); }
     }

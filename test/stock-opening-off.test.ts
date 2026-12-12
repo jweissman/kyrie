@@ -5,6 +5,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { StockOpenings } from '../src/world/stock-openings';
 import { Creation } from '../web/engine/creation';
 import { EngineStarts } from '../web/engine/engine-starts';
+import { ModuleSource } from 'kyr-lang';
 
 // A stock opening is chosen at creation, never by the world (StockOpenings): a life, a kept play or a cold capture
 // that never chose one begins exactly as before. Drawn without it, Iscoed's warrior writes no opening, begins on the
@@ -16,10 +17,13 @@ const drawn = async (opening?: string) => {
   const origin = await PlayTool.given('iscoed', party[0]!);
   const w = await WorldAssembler.assemble('iscoed', NodeBundleSource.shared, { party, origin, ...opening ? { opening } : {} });
   const read = (path: string) => w.source.read(w.source.resolve(path)).catch(() => '');
-  // The country's files, and its company's part's after them (RegionWriter.part).
-  const sources = await Promise.all(['module.json', 'company.json'].map(async m =>
-    (JSON.parse(await read(`world-iscoed/region/${m}`)) as { source: string[] }).source));
-  const region = (await Promise.all(sources.flat().map(f => read(`world-iscoed/region/${f}`)))).join('\n');
+  // The country's files, and its company's part's after them (RegionWriter.part), each whole: what was declared
+  // beside it as values put back as its Kyr where its lines were (ModuleSource.whole), as its writer wrote it.
+  const manifests = await Promise.all(['module.json', 'company.json'].map(async m =>
+    JSON.parse(await read(`world-iscoed/region/${m}`)) as { source: string[]; ir?: Record<string, string> }));
+  const region = (await Promise.all(manifests.flatMap(m => m.source.map(async f => ModuleSource.whole(
+    await read(`world-iscoed/region/${f}`), m.ir?.[f] ? JSON.parse(await read(`world-iscoed/region/${m.ir[f]}`))
+      : undefined))))).join('\n');
   return { region, origin: await read('world-iscoed/origin/origin.kyr'), opening: await read('world-iscoed/opening/opening.kyr'),
     campaign: JSON.parse(await read(w.path)) as { modules: { id: string }[] } };
 };

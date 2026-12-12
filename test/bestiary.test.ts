@@ -11,6 +11,7 @@ import { Draw } from '../src/world/land/draw';
 import { RegionGrowth } from '../src/world/region-growth';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { ModuleSource } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 import { CreatureVariants } from '../src/creature-variants';
 import { BestiaryTool } from '../src/cli/bestiary-tool';
@@ -151,7 +152,7 @@ describe('the bestiary', () => {
   it('grows a plant written into plants.json in a generated country, gathered as the item it gives (hazel)', async () => {
     const lines = (await Promise.all(['a1', 'b2', 'kite'].map(async seed =>
       (await WorldAssembler.assemble(seed, NodeBundleSource.shared, {})).report.region as Region)))
-      .flatMap(r => RegionGrowth.lines(r)).filter(l => l.includes('_hazel'));
+      .flatMap(r => ModuleSource.text(RegionGrowth.lines(r))).filter(l => l.includes('_hazel'));
     expect(lines.some(l => /Thing \w+_hazel "the hazel" at \w+ is scenery/.test(l))).toBe(true);
     expect(lines.some(l => /Item \w+_hazel_1 "a sprig of hazel" is hazel_gathered in/.test(l))).toBe(true);
     expect(Canon.items.hazel_gathered?.name).toBe('Hazel');

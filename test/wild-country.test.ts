@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from 'kyr-lang';
+import { ModuleSource, ModuleWriter } from 'kyr-lang';
 import { RegionZones } from '../src/world/region-zones';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
@@ -44,7 +44,7 @@ describe('wild country', () => {
     for (const seed of ['wren', 'a1', 'b2', 'thorn']) {
       const { region } = (await WorldAssembler.assemble(seed, NodeBundleSource.shared, { scenarios: 0, towns: 0,
         framework: null, origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] })).report;
-      const lines = RegionZones.lines(region);
+      const lines = ModuleSource.text(RegionZones.lines(region));
       expect(region.atlas!.zones.filter(z => !reached(lines, z.id)).map(z => `${seed} ${z.naming.name}`)).toEqual([]);
       if (seed !== 'wren') { continue; }
       // In wren the foot of Ironedge by Selanof is two hours up from Selanof, with no road by it.
@@ -57,7 +57,7 @@ describe('wild country', () => {
     const { region } = (await WorldAssembler.assemble('wren', NodeBundleSource.shared, { scenarios: 0, towns: 0,
       framework: null, origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] })).report;
     const zone = region.atlas!.zones.find(z => z.naming.name === 'Ironedge')!;
-    const trails = RegionZones.lines(region).filter(l => l.startsWith(`  Passage ${zone.id}_trail`));
+    const trails = ModuleSource.text(RegionZones.lines(region)).filter(l => l.startsWith(`  Passage ${zone.id}_trail`));
     // The fells run nearly the width of the country; walked between neighbours, no trail is more than half a day's
     // walking, and every landmark is on one.
     const minutes = trails.map(l => /taking (\d+) (minutes|hours?)/.exec(l)!).map(([, n, unit]) =>
