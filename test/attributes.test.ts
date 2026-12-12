@@ -9,7 +9,7 @@ import { Canon } from '../src/canon/canon';
 import { CreatureSchema, type Attribute } from '../src/creature';
 import { RandomStreams } from '../src/rules/random-streams';
 import { Expressions } from '../src/rules/expressions';
-import { FantasyRules } from '../src/fantasy-rules';
+import { FantasyFunctions } from '../src/canon/fantasy-functions';
 import { GenerationSetting } from '../src/generation-setting';
 const { templates } = GenerationSetting;
 
@@ -24,19 +24,19 @@ describe('score-only attributes and derived statMod', () => {
     const expected = [-3, -3, -2, -2, -1, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
     const expressions = new Expressions('modifiers');
     for (let score = 3; score <= 18; score++) {
-      expect(FantasyRules.statMod(score)).toBe(expected[score - 3]!);
+      expect(FantasyFunctions.statMod(score)).toBe(expected[score - 3]!);
       expect(expressions.integer('statMod(#score)', { score })).toBe(expected[score - 3]!);
     }
     expect(expressions.condition('statMod(#score) < 0', { score: 3 })).toBe(true);
     expect(() => expressions.number('statMod(3)')).toThrow('nonnegative');
     for (const value of [0, -1, 1.5, NaN, Infinity, '10', null]) {
-      expect(() => FantasyRules.statMod(value)).toThrow('ability score');
+      expect(() => FantasyFunctions.statMod(value)).toThrow('ability score');
     }
     const setting = buildSetting({}, {
       probe: { __no_id: true, low: '=statMod(3)', high: '=statMod(18)' },
     });
     const runtime = Template.bootstrapDeem({ seed: 'registered' }, setting);
-    Object.assign(runtime.stdlib, FantasyRules.functions);
+    Object.assign(runtime.stdlib, FantasyFunctions.functions);
     expect(Generator.gen('probe', { __setting: setting, __deemRuntime: runtime })).toEqual({ low: -3, high: 4 });
   });
   it('emits exactly six scores, omitting internal context and redundant score/modifier fields', () => {
@@ -107,11 +107,11 @@ describe('score-only attributes and derived statMod', () => {
       parent: { __no_id: true, strength: 3, '*attributes': '=gen(attributes)', after: '=statMod(#wisdom)' },
     });
     const runtime = Template.bootstrapDeem({ seed }, setting);
-    Object.assign(runtime.stdlib, FantasyRules.functions);
+    Object.assign(runtime.stdlib, FantasyFunctions.functions);
     const nested = Generator.gen('parent', { __setting: setting, __deemRuntime: runtime }) as Record<string, number>;
     // Numeric overlays add to existing values; they do not replace them.
     expect(nested.strength).toBeGreaterThan(3);
-    expect(nested.after).toBe(FantasyRules.statMod(nested.wisdom));
+    expect(nested.after).toBe(FantasyFunctions.statMod(nested.wisdom));
   });
   it('checks the CLI generation entrypoint, including a nested contextual caller', () => {
     const args = { type: 'attributes', seed: 'attribute-review' };

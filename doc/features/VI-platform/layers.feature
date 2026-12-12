@@ -1108,7 +1108,11 @@ Feature: Architecture and layers
       The modules' own kinds joined in the rules (src/rules/module-kinds.ts: ModuleKinds.merge, differs), asking
       nothing of the canon: module-assembly, module-bundle and module-installations no longer reach local-catalog
       (layers 29 -> 26). Content's vocabulary asked of the installation (src/ports/vocabulary.ts, Vocabularies;
-      FantasyRules.vocabulary, test/small/vocabulary-port): layers 26 -> 25. Next: family-names, loot-tables
+      FantasyRules.vocabulary, test/small/vocabulary-port): layers 26 -> 25. The fantasy rules' functions for the
+      expressions (statMod, apart, another, kindred: FamilyNames' households) moved to the setting
+      (src/canon/fantasy-functions.ts), given by SettingInstall (Expressions.extend) and read by Content and the
+      mechanics' text as Expressions.stdlib: layers 25 -> 23, family-names out of the campaign's closure (canon 15 ->
+      14). Next: the generation setting and its loot tables
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

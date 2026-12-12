@@ -1,9 +1,12 @@
-import folk from '../data/generation/scenes/folk.json';
-import { FamilyNames } from './canon/family-names';
-import { Fighting } from './rules/fighting';
-import { Expressions } from './rules/expressions';
+import folk from '../../data/generation/scenes/folk.json';
+import { FamilyNames } from './family-names';
+import { Fighting } from '../rules/fighting';
 
-export class FantasyRules {
+// The functions the fantasy rules give the expressions (OR-7212: the rules import no domain), beside the kernel's
+// own: an ability score's modifier, and the names of a story's people (apart, another, kindred). Given by the
+// setting's install at the composition root (src/canon/setting-install.ts: Expressions.extend), never as the runtime
+// loads, so that the runtime's content and the mechanics' text read them of the expressions (Expressions.stdlib).
+export class FantasyFunctions {
   private static readonly families = (folk as unknown as { family: Record<string, string[]> }).family;
   private static readonly given = (folk as unknown as { given: Record<string, Record<string, string[]>> }).given;
   // An ability score's modifier (the rules' own: Fighting.statMod).
@@ -15,7 +18,7 @@ export class FantasyRules {
   static apart(drawn: unknown, taken: unknown, ancestry: unknown, ...by: unknown[]): string {
     const name = String(drawn), had = new Set(Array.isArray(taken) ? taken.map(String) : []);
     if (!had.has(name)) { return name; }
-    const families = FantasyRules.families[String(ancestry)] ?? FantasyRules.families.human!;
+    const families = FantasyFunctions.families[String(ancestry)] ?? FantasyFunctions.families.human!;
     let h = 2166136261;
     for (const ch of [name, ...by].join('|')) { h = Math.imul(h ^ ch.charCodeAt(0), 16777619); }
     const named = families.map((_, i) => `${name} ${families[((h >>> 0) + i) % families.length]!}`);
@@ -28,14 +31,14 @@ export class FantasyRules {
   static another(drawn: unknown, taken: unknown, ancestry: unknown, who: unknown): string {
     const name = String(drawn), had = new Set(Array.isArray(taken) ? taken.map(String) : []);
     const [pronoun = 'she', part = ''] = String(who).split(':');
-    const folk = FantasyRules.given[String(ancestry)] ?? FantasyRules.given.human!;
+    const folk = FantasyFunctions.given[String(ancestry)] ?? FantasyFunctions.given.human!;
     const all = folk[pronoun] ?? folk.she ?? [], free = all.filter(n => !had.has(n));
     let h = 2166136261;
     for (const ch of [name, part].join('|')) { h = Math.imul(h ^ ch.charCodeAt(0), 16777619); }
     // Every given name of theirs taken already (a dwarf town's ten women's names), one of them with a family's to it,
     // never a name of the other sex (the fever's mother had been Brottor Strakeln: OWN-51).
     return free.length ? free[(h >>> 0) % free.length]!
-      : FantasyRules.apart(all.length ? all[(h >>> 0) % all.length]! : drawn, taken, ancestry, part);
+      : FantasyFunctions.apart(all.length ? all[(h >>> 0) % all.length]! : drawn, taken, ancestry, part);
   }
   // One of a family a story casts, named with the rest of it (see FamilyNames): who the family is (its town and
   // story), their part in it and the family's parts ("Lowmouth:drover|son|she:wife:elder he:son"), and the
@@ -46,10 +49,7 @@ export class FantasyRules {
       taken: Array.isArray(taken) ? taken.map(String) : [], ...typeof own === 'string' && own ? { own } : {} });
     return names[part] ?? part;
   }
-  static readonly functions = { statMod: FantasyRules.statMod, apart: FantasyRules.apart,
-    another: FantasyRules.another, kindred: FantasyRules.kindred };
+  static readonly functions = { statMod: FantasyFunctions.statMod, apart: FantasyFunctions.apart,
+    another: FantasyFunctions.another, kindred: FantasyFunctions.kindred };
 }
 
-// The fantasy rules give the expressions their functions as they load (OR-7212: the rules import no domain); the
-// runtime's Content loads them.
-Expressions.extend(FantasyRules.functions);

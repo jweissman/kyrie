@@ -27,6 +27,8 @@ import { PresentationResources, type EmblemTable, type PaintingFitTable } from '
 import { Canon } from './canon';
 import { CanonOntology } from './canon-ontology';
 import { EffectsRead } from './effects-read';
+import { FantasyFunctions } from './fantasy-functions';
+import { Expressions } from '../rules/expressions';
 
 // Westernesse gives the runtime its parts (MT-16, S6; see SettingPort): Imbar's reckoning of days and its sky's
 // signs, and how its creatures and arms look as they come at the company (data/catalog/telegraphs.json); and the
@@ -46,6 +48,8 @@ export class SettingInstall {
     // And the rules what they ask of the setting (OR-7212), and the canon how it reads an effect.
     CanonOntology.give();
     Canon.reader = EffectsRead;
+    // And the expressions the fantasy rules' functions: an ability's modifier, and the names of a story's people.
+    Expressions.extend(FantasyFunctions.functions);
   }
   private static voice<T>(this: void, id: string): T | undefined {
     return SettingInstall.voices.get(id) as T | undefined;

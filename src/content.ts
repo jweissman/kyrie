@@ -7,7 +7,6 @@ import { buildSetting, Generator, Template } from 'deem';
 import type { DeemValue } from 'deem';
 import { Expressions } from './rules/expressions';
 import { Effects } from './effects';
-import { FantasyRules } from './fantasy-rules';
 import type { ArenaAbility, VocabularyContext } from 'kyr-lang';
 import { Canon } from './canon/canon';
 import { CanonRuntime } from './canon/canon-runtime';
@@ -115,7 +114,7 @@ export class Content {
   }
   constructor(private readonly seed: string, private readonly setting = Content.setting) {
     this.runtime = Template.bootstrapDeem({ seed: Expressions.seed(seed) }, this.setting);
-    Object.assign(this.runtime.stdlib, FantasyRules.functions);
+    Object.assign(this.runtime.stdlib, Expressions.stdlib);
     Content.validate();
   }
   private static checked = false;

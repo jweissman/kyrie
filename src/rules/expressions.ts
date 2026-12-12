@@ -4,12 +4,15 @@ import { CastingLevel } from './casting-level';
 import type { Amount } from 'kyr-lang';
 
 // Deem's expressions as the rules throw them, seeded: the kernel's own functions (an ability score's modifier), and
-// those a rules domain gives as it is installed (the fantasy rules' names for a story's people: src/fantasy-rules.ts,
-// given as that domain loads, which src/content.ts does). OR-7212: the rules import no domain.
+// those a rules domain gives as it is installed (the fantasy rules' names for a story's people:
+// src/canon/fantasy-functions.ts, given by the setting's install at the composition root). OR-7212: the rules import
+// no domain.
 export class Expressions {
   private static functions: Record<string, DeemFunc> = { statMod: Fighting.statMod as DeemFunc };
   // A domain's functions, beside the kernel's (a name given again, the later stands).
   static extend(functions: Record<string, DeemFunc>): void { this.functions = { ...this.functions, ...functions }; }
+  // The kernel's functions and those given, as one table (a Deem runtime's stdlib).
+  static get stdlib(): Readonly<Record<string, DeemFunc>> { return this.functions; }
   private runtime: Deem;
   private readonly base: string;
   // A stream of draws for each key it is asked under (see keyed), made when first asked.

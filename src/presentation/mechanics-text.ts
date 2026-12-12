@@ -1,3 +1,4 @@
+import { Expressions } from '../rules/expressions';
 import { RuleConstants } from '../ports/rule-constants';
 import { Traits } from '../ports/traits';
 import { Abilities } from '../ports/abilities';
@@ -8,7 +9,6 @@ import { Spellcasting } from '../rules/spellcasting';
 import { Content } from '../content';
 import { Deem } from 'deem';
 import { Bestiary } from '../ports/bestiary';
-import { FantasyRules } from '../fantasy-rules';
 import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
 import { Positions } from '../rules/positions';
 import type { Modifiers } from '../rules/modifiers';
@@ -20,8 +20,13 @@ export interface AbilityText { summary: string; details: string[] }
 // Player-facing text derived from typed mechanics, so what an ability is said to do is what it does. With an actor's
 // statistics, formulas are specialized to that actor (statMod(#strength) + 1d6 becomes 1d6 + 2).
 export class MechanicsText {
-  private static readonly preview = new Deem({ seed: 0, stdlib: FantasyRules.functions,
-    pure: Object.keys(FantasyRules.functions) });
+  // The expressions' functions, the kernel's and the setting's, read when first asked (the setting gives its own
+  // at boot: Expressions.extend).
+  private static made?: Deem;
+  private static get preview(): Deem {
+    const stdlib = { ...Expressions.stdlib };
+    return this.made ??= new Deem({ seed: 0, stdlib, pure: Object.keys(stdlib) });
+  }
   private static readonly targets: Record<Target, string> = {
     enemy: 'one enemy', enemies: 'every enemy', ally: 'one ally', allies: 'every ally', party: 'the whole company',
     self: 'yourself', all: 'everyone', 'dead ally': 'a fallen ally', 'random enemy': 'a random enemy',
