@@ -581,3 +581,12 @@ Feature: Testing instruments
     Wanted: A ratchet on the source lines of each architectural boundary (kyr-lang, the runtime, the player, the setting modules, web), read by the layers the import lint knows; each may only fall. Acceptance: the ratchets in ratchets.json, measured by a census script, held by a spec | the owner, 13 December, evening (asks/2026-12-13-ratchet-zero.md)
     Status: open (13 Dec)
     When: M22-beta, Instruments
+
+  @OR-8645 @P2 @requirement
+  Scenario: Every instrument applies to a world of its own
+    Wanted: The contact sheets draw Tethys's pages (its door, its first place, a talk, its company and character pages)
+      at the sheets' sizes; the census and quality walks and cold play walk it as they do Westernesse; each instrument
+      that reads only Westernesse says so by name or is made to read any world | the owner, 15 December
+      (asks/2026-12-15-instruments-cosmopolite-hs.md)
+    Status: open (15 Dec)
+    When: M22-beta, Instruments
