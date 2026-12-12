@@ -121,3 +121,36 @@ recomputing values that could have held; they are in inputs that cannot be stamp
 that grow at every step, and in validating many small nodes. Those are items 2 to 4 above, and each is its own row
 before a graph pays. The next step that would move the still turn is the creatures stamped as the world's names are,
 which would let perception and the withheld rows be kept at all.
+
+## After: the readout stamped (stamps-1215)
+
+The first prerequisite, its smallest slice. `ReadoutReads` (src/campaign/readout-reads.ts) reads the parts of
+`campaign.readout` a presenter asks, each by a stamp, as the world's names are read by theirs:
+
+- a creature by its record, which the store replaces whenever it changes and never changes where it lies
+  (CreatureStore), so the record read is its stamp;
+- every creature by the list of them, made again at any change to any (CreatureStore.live);
+- a group's members by its list, replaced whenever who is in it changes;
+- the planners' waiting, which Agency changes where it lies, by its words.
+
+`ReadoutReads.memo` keeps a reading of the world and these parts while nothing it read of either has changed
+(KeptReading.holds, and every part's stamp the same). A part asked outside such a keeper, or in some other reading
+opened inside one, is read as everything is (WorldReads.all), as `readout` reads it, so no other keeper keeps wrongly.
+A campaign forked copies its records, and nothing kept in one holds in the copy. Its oracle (`ReadoutReads.oracle`)
+works every reading held out whole beside it and throws on a difference; test/screen-oracle turns the keeper off with
+the others (`ReadoutReads.keeping`).
+
+The first reading kept is who is present where the company stands (PlayerView.present, with its groups' members and
+what each is evidently doing). Measured on the golden walk (58 turns), one machine:
+
+- **The oracle held** on every ask: 53 asks, 17 held, 36 worked out (the walk comes somewhere new on most turns,
+  finding 4 above).
+- **PlayerView.present:** 185 and 177 ms over the walk unkept, 169 and 156 ms kept (about 0.4 ms an ask).
+- **Readings a still turn** (quality.ts --only=readings): 215 with the keeper off (10,738 over the walk), 216 with it
+  on (10,782). The kept reading's own check is a reading asked (KeptReading.holds), and what present reads of the
+  world is no kept reading of its own, so nothing it saves is counted there.
+
+test/small/readout-reads holds it on a tiny world: who is present kept across a wait by the oracle, read again where a
+creature, a group's members or the waiting changed, nothing held in a fork, and a part read as everything outside a
+keeper. Next: the withheld rows' readings (Withheld) and the rest of PlayerView.perceive asked through ReadoutReads,
+where they read the creatures.
