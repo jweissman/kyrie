@@ -1,5 +1,6 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
+import { WorldReads } from 'kyr-lang';
 
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
@@ -11,6 +12,10 @@ import type { Operator } from '../campaign/planner';
 // - the log (its length and last entry) and the creatures' records (their store and its version).
 // Each cache had kept a key of its own beside what it derived, so that a part one forgot was an invalidation missed;
 // here there is one key, and a reading keyed by it is dropped with it.
+// What a reading derived turns on the campaign's parts besides the world, which no reading of the world's names can
+// tell (WorldReads): one used again inside a reading under way (a part kept by the world's reads) is read there as
+// everything is (WorldReads.all), so that nothing kept holds it past a change it cannot see. Worked out inside one, it
+// is read there as it is worked out. (None is used again so on the golden walk: test/small/world-caches.)
 export class CampaignReading {
   private static readonly kept = new WeakMap<Campaign, CampaignReading>();
   private readonly readings = new Map<string, unknown>();
@@ -45,7 +50,10 @@ export class CampaignReading {
     let at = this.deriving.get(campaign);
     if (!at) { at = new Map(); this.deriving.set(campaign, at); }
     const kept = at.get(name);
-    if (kept?.world.deref() === world && CampaignReading.same(kept.parts, parts)) { return kept.value as T; }
+    if (kept?.world.deref() === world && CampaignReading.same(kept.parts, parts)) {
+      WorldReads.all();
+      return kept.value as T;
+    }
     const value = derive();
     at.set(name, { world: new WeakRef(world), parts, value });
     return value;
@@ -66,7 +74,8 @@ export class CampaignReading {
     return a.length === b.length && a.every((x, i) => x === b[i]);
   }
   reading<T>(name: string, derive: () => T): T {
-    if (!this.readings.has(name)) { this.readings.set(name, derive()); }
+    if (!this.readings.has(name)) { this.readings.set(name, derive()); return this.readings.get(name) as T; }
+    WorldReads.all();
     return this.readings.get(name) as T;
   }
   // A reading of this one and of what it is read with (a screen of it, the command it is told from), by their
@@ -79,7 +88,8 @@ export class CampaignReading {
       at = at.get(k) as Map<unknown, unknown>;
     }
     const last = by.at(-1);
-    if (!at.has(last)) { at.set(last, derive()); }
+    if (!at.has(last)) { at.set(last, derive()); return at.get(last) as T; }
+    WorldReads.all();
     return at.get(last) as T;
   }
 }

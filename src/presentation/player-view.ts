@@ -3,7 +3,7 @@ import { Crossing } from '../campaign/crossing';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
-  EntityIndex, KyrObservations } from 'kyr-lang';
+  EntityIndex, KyrObservations, WorldReads } from 'kyr-lang';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
@@ -226,7 +226,8 @@ export class PlayerView {
     const key = [campaign.world, log.length, log.at(-1), campaign.installations.length, creatures, creatures.version,
       actor];
     const kept = PlayerRevision.keeping ? this.chronicled.get(campaign) : undefined;
-    if (kept && kept.key.every((x, i) => x === key[i])) { return kept.entries; }
+    // Used again inside a reading under way, read there as everything is (see CampaignReading).
+    if (kept && kept.key.every((x, i) => x === key[i])) { WorldReads.all(); return kept.entries; }
     const entries = Frozen.deep(Chronicle.of(campaign, actor, this.labels(campaign)));
     this.chronicled.set(campaign, { key, entries });
     return entries;

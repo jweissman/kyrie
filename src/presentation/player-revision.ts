@@ -2,6 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import type { Focus, Conversation } from '../session/focus';
 import { CampaignReading } from './campaign-reading';
+import { WorldReads } from 'kyr-lang';
 
 // What the session holds of the player's view apart from the world (the sixth review's second step, 28 November): what
 // the company attends to (the place and its page, or someone talked with, their page and whether their wares are open)
@@ -57,9 +58,11 @@ export class PlayerRevision {
   // The same, of what the campaign's reading is read with (a screen of it, the command told from), by their identity.
   keyed<T>(name: string, by: readonly unknown[], derive: () => T): T { return this.read.keyed(name, by, derive); }
   // What a reader derives from this revision's question as well (a talk's rows, the place's page): worked out once
-  // for this revision, and again for the next question.
+  // for this revision, and again for the next question. Used again inside a reading under way, read there as
+  // everything is (see CampaignReading).
   asked<T>(name: string, derive: () => T): T {
-    if (!this.asks.has(name)) { this.asks.set(name, derive()); }
+    if (!this.asks.has(name)) { this.asks.set(name, derive()); return this.asks.get(name) as T; }
+    WorldReads.all();
     return this.asks.get(name) as T;
   }
 }
