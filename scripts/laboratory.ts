@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { KyrTemplates } from '../src/world/kyr-template';
 import { RegionUndertown } from '../src/world/region-undertown';
 import { TownMatters } from '../src/world/town-matters';
+import { ModuleSource } from 'kyr-lang';
 import type { Settlement } from '../src/world/region-writer';
 
 export class Laboratory {
@@ -27,7 +28,8 @@ export class Laboratory {
       '// data/generation/town/undertown.kyrt: edit those, not this.',
       'Module lab "The undercroft at Lowmouth" {', ...host.filter(l => l.trim()),
       // What the matter is, asked of its keeper, merchant and priest, as the town's own are (see TownMatters).
-      ...TownMatters.lines({ id: 'low', name: 'Lowmouth' } as Settlement),
+      // (Its Topics values, written as their Kyr: ModuleSource.text.)
+      ...ModuleSource.text(TownMatters.lines({ id: 'low', name: 'Lowmouth' } as Settlement)),
       ...sections.flatMap(x => KyrTemplates.fill(x.lines, values)), ...RegionUndertown.notice('low', sections, values),
       '}', ''].join('\n');
   }
