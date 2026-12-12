@@ -13,7 +13,6 @@ export * from './computed-relations';
 export * from './consequence';
 export * from './declaration-parses';
 export * from './declaration-sites';
-export * from './declaration-shapes';
 export * from './declared-reads';
 export * from './diagnostics';
 export * from './discovery';
