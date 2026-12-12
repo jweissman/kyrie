@@ -221,3 +221,16 @@ Feature: The Atlas: marks and their witnesses
     Spec: test/small/row-states.test.ts
     In: the one row's states
     Test: draws the indicator the same at rest, under the hand, at the keys and pressed, in every stylesheet
+
+  @OR-8651 @P2 @direction
+  Scenario: The Atlas's colours as challenges to a heroic attribute
+    Wanted: A light reinterpretation, not a formula (the owner, 15 December): green the colour of gain, worth having,
+      and each other colour "a challenge to the relevant heroic attribute". Red is a fight, strength's. Blue is
+      knowledge won by work: a contested roll, an inference, a source read against another (being told is green).
+      Violet is a wonder or an equation that tests understanding. Coral is narrowed to a genuine charisma challenge
+      (recruiting only where it is hard). Dexterity and constitution are the negative space: few dexterity challenges
+      and little modelling of heights, gaps or high ground; endurance tasks paid in fatigue, made easier by
+      constitution, a colour of their own only if extraordinary ones earn it. Each colour later its own lifestyle and
+      day-flow | the owner, 15 December (asks/2026-12-15-atlas-attributes.md)
+    Status: open (15 Dec)
+    When: after M22-beta
