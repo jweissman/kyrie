@@ -188,7 +188,9 @@ describe('The provinces placed after the first country filled (OR-5910)', () => 
       const atlas = RegionGeography.atlas(region), town = region.settlements[0]!;
       const roads = new Set(atlas.ways.flatMap(w => w.cells));
       const late = (region.provinces ?? []).filter(x => Countries.provinces.find(c => c.id === x.country)!.late);
-      expect(late.map(p => p.country)).toEqual(['glassfall', 'haywad', 'candlewing', 'whaleface', 'skirl']);
+      // Borrowed Bell joined the late provinces with the corpus raised (abc097a41: countries.json marks it late).
+      expect(late.map(p => p.country))
+        .toEqual(['glassfall', 'haywad', 'candlewing', 'whaleface', 'skirl', 'borrowedbell']);
       for (const p of late) {
         expect(Terrain.distance(atlas.land, town.cell!, p.gate.cell)).toBeGreaterThanOrEqual(Provinces.apart);
         expect(roads.has(p.gate.cell)).toBe(false);
