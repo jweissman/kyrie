@@ -1,4 +1,5 @@
-import { PresentationResources } from '../ports/presentation-resources';
+import scenery from '../../data/paintings/scenery.json';
+import { PresentationResources, type SceneryTable } from '../ports/presentation-resources';
 import { CompanyPortraits } from './company-portraits';
 import { CreaturePortraits } from './creature-portraits';
 import { ItemPlates } from './item-plates';
@@ -16,6 +17,8 @@ export class PresentationInstall {
       creaturePortraits: { face: PresentationInstall.face, of: PresentationInstall.creature },
       sittings: { painted: PresentationInstall.painted, of: PresentationInstall.sitting },
       itemPlates: { of: PresentationInstall.item, kind: PresentationInstall.kind },
+      // Which painting for which kind of place (data/paintings/scenery.json).
+      scenery: scenery as unknown as SceneryTable,
     });
   }
   static readonly ids = Likeness.ids;

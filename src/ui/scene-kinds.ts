@@ -1,4 +1,4 @@
-import table from '../../data/paintings/scenery.json';
+import { PresentationResources, type SceneryTable } from '../ports/presentation-resources';
 import type { PlaceRef, Screen } from '../presentation/screen-types';
 import { Commissioned } from './commissioned';
 
@@ -25,8 +25,18 @@ export interface SceneKind {
 // place is, where the kind paints that part its own way.
 export interface Named { kind: SceneKind; word?: string; part?: string }
 export class SceneKinds {
-  static readonly kinds = (table.kinds as SceneKind[]).map(k => SceneKinds.commissioned(k));
-  static readonly generic = new Set<string>(table.generic);
+  // The setting's scenery (src/ports/presentation-resources.ts), read when asked, made once for each.
+  private static made?: { of: SceneryTable; kinds: SceneKind[]; generic: Set<string> };
+  private static read(): { kinds: SceneKind[]; generic: Set<string> } {
+    const of = PresentationResources.scenery();
+    if (this.made?.of !== of) {
+      this.made = { of, kinds: (of.kinds as SceneKind[]).map(k => SceneKinds.commissioned(k)),
+        generic: new Set<string>(of.generic) };
+    }
+    return this.made;
+  }
+  static get kinds(): SceneKind[] { return this.read().kinds; }
+  static get generic(): Set<string> { return this.read().generic; }
   // The kind a place is, by its own words (and which word said it), or by those of what it lies within, the nearest
   // first; its own where that is shown there at all (fits: "the crossing" deep in a mine is no ford, but the mine's).
   static of(screen: Screen, fits?: (kind: SceneKind) => boolean): Named | undefined {

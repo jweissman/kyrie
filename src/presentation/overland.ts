@@ -1,3 +1,4 @@
+import { PresentationResources } from '../ports/presentation-resources';
 import type { Campaign } from '../campaign/campaign';
 import { type LandChart, ObservationText, Spatial, WorldMemo } from 'kyr-lang';
 import { ActionTime } from '../campaign/action-time';
@@ -5,7 +6,6 @@ import { VisitedPlaces } from './visited-places';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
 import type { WayInfo } from './passage-model';
-import tables from '../../data/generation/scenes/tracts.json';
 
 interface Reckoned {
   chart: LandChart; prefix: string; known: Set<number>; tracts: Map<number, string>; placed?: Set<string>;
@@ -20,8 +20,8 @@ interface Reckoned {
 // open ground had laid the way to Joygate in kite straight over fells, three and a half hours shown and six and a half
 // walked, where the way by the wood's path known took five.
 export class Overland {
-  // What a stretch of water not yet seen is reckoned to take: open ground (RegionTracts' meadow).
-  static readonly ordinary = (tables as { land: Record<string, { minutes: number }> }).land.meadow!.minutes;
+  // What a stretch of water not yet seen is reckoned to take: open ground (the setting's: RegionTracts' meadow).
+  static get ordinary(): number { return PresentationResources.openGround(); }
   static readonly way = 'the way across country';
   static readonly unknown = 'country not yet seen';
   private static readonly read = new WorldMemo<Reckoned | undefined>();

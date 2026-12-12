@@ -22,8 +22,12 @@ import voiceInstruments from '../../data/voice/instruments.json';
 import voiceOutmatched from '../../data/voice/outmatched.json';
 import voiceConditions from '../../data/voice/conditions.json';
 import atlas from '../../data/rules/atlas.mercy' with { type: 'text' };
+import proseLint from '../../data/editorial/prose-lint.json';
+import quarters from '../../data/generation/town/quarters.json';
+import tracts from '../../data/generation/scenes/tracts.json';
 import { SettingPort, type SettingTelegraphs } from '../ports/setting-port';
-import { PresentationResources, type EmblemTable, type PaintingFitTable } from '../ports/presentation-resources';
+import { PresentationResources, type EmblemTable, type PaintingFitTable, type ProseLintEntry }
+  from '../ports/presentation-resources';
 import { Canon } from './canon';
 import { CanonOntology } from './canon-ontology';
 import { EffectsRead } from './effects-read';
@@ -48,6 +52,10 @@ export class SettingInstall {
       voice: SettingInstall.voice,
       emblems: emblems as unknown as EmblemTable,
       paintingFit: { rules: fit.rules, paintings: seen.paintings } as PaintingFitTable,
+      // Its editorial's banned words, a town's quarters, and what open ground takes to cross (a meadow's minutes).
+      proseLint: (proseLint as { banned: ProseLintEntry[] }).banned,
+      quarters: quarters.quarters,
+      openGround: (tracts as { land: Record<string, { minutes: number }> }).land.meadow!.minutes,
     });
     // And the rules what they ask of the setting (OR-7212), and the canon how it reads an effect.
     CanonOntology.give();

@@ -39,6 +39,15 @@ export interface ItemPlateResources {
   of(world: World, item: string, catalog: ItemCatalog): Portrait | undefined;
   kind(kind: string, catalog: ItemCatalog): Portrait | undefined;
 }
+// The setting's scenery (data/paintings/scenery.json): which painting for which kind of place and country, by season,
+// and what kind of place a scene is by its words.
+export interface SceneryTable {
+  views: Record<string, string[]>; within: Record<string, string[]>; approaches: Record<string, string[]>;
+  winter: string[]; spring: string[]; summer: string[]; autumn: string[]; winterOpen: string[];
+  places: Record<string, string | string[]>; kinds: unknown[]; generic: string[];
+}
+// A banned expression or construction of the setting's editorial (data/editorial/prose-lint.json), with why.
+export interface ProseLintEntry { phrase?: string; pattern?: string; why: string; evidence: string }
 export interface PresentationDomain {
   // The setting's Atlas, as the Mercy text of its ontology (Emphasis reads it: data/rules/atlas.mercy); none, every
   // act neutral and said by nothing.
@@ -52,6 +61,12 @@ export interface PresentationDomain {
   creaturePortraits: CreaturePortraitResources;
   sittings: SittingResources;
   itemPlates: ItemPlateResources;
+  scenery: SceneryTable;
+  proseLint: readonly ProseLintEntry[];
+  // The quarters of a town by id, each with the roles of the places it holds (data/generation/town/quarters.json).
+  quarters: Record<string, { roles: string[] }>;
+  // What crossing a stretch of open ground takes, in minutes (the land's tracts: a meadow's).
+  openGround: number;
 }
 
 // Presentation resources belong to the installed setting. Readers keep plain behaviour when none has been installed:
@@ -83,6 +98,10 @@ export class PresentationResources {
   static readonly creaturePortraits = (): CreaturePortraitResources => this.current().creaturePortraits;
   static readonly sittings = (): SittingResources => this.current().sittings;
   static readonly itemPlates = (): ItemPlateResources => this.current().itemPlates;
+  static readonly scenery = (): SceneryTable => this.current().scenery;
+  static readonly proseLint = (): readonly ProseLintEntry[] => this.current().proseLint;
+  static readonly quarters = (): Record<string, { roles: string[] }> => this.current().quarters;
+  static readonly openGround = (): number => this.current().openGround;
   static defaults(): PresentationDomain {
     return {
       atlas: '',
@@ -95,6 +114,11 @@ export class PresentationResources {
       creaturePortraits: { face: this.noFace, of: this.noCreature },
       sittings: { painted: this.unpainted, of: this.noSitting },
       itemPlates: { of: this.noItem, kind: this.noKind },
+      scenery: { views: {}, within: {}, approaches: {}, winter: [], spring: [], summer: [], autumn: [], winterOpen: [],
+        places: {}, kinds: [], generic: [] },
+      proseLint: [],
+      quarters: {},
+      openGround: 60,
     };
   }
 }

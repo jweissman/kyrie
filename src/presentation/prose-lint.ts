@@ -1,4 +1,4 @@
-import banned from '../../data/editorial/prose-lint.json';
+import { PresentationResources, type ProseLintEntry } from '../ports/presentation-resources';
 
 // The prose lint (doc/authoring/plain-prose.md; the owner, 17 November night: "a source-level prose linter for exact
 // banned expressions, known bad constructions, repeated filler, and errors in generated substitutions"). Two readings:
@@ -9,12 +9,20 @@ import banned from '../../data/editorial/prose-lint.json';
 //   before a consonant, a sentence begun in lower case, a space before a stop.
 // What it finds fails; what is only suspicious is the watchlist's (data/editorial/watchlist.json), for an editor.
 export interface ProseFinding { rule: string; text: string; match: string }
-interface Entry { phrase?: string; pattern?: string; why: string; evidence: string }
+type Entry = ProseLintEntry;
 
 export class ProseLint {
-  static readonly entries: Entry[] = (banned as { banned: Entry[] }).banned;
-  private static readonly compiled = ProseLint.entries.map(e => ({ e,
-    re: e.pattern ? new RegExp(e.pattern, 'i') : new RegExp(`\\b${ProseLint.escape(e.phrase!)}\\b`, 'i') }));
+  // The setting's editorial's (src/ports/presentation-resources.ts), read when asked, compiled once for each.
+  static get entries(): readonly Entry[] { return PresentationResources.proseLint(); }
+  private static made?: { of: readonly Entry[]; compiled: { e: Entry; re: RegExp }[] };
+  private static get compiled(): { e: Entry; re: RegExp }[] {
+    const of = this.entries;
+    if (this.made?.of !== of) {
+      this.made = { of, compiled: of.map(e => ({ e,
+        re: e.pattern ? new RegExp(e.pattern, 'i') : new RegExp(`\\b${ProseLint.escape(e.phrase!)}\\b`, 'i') })) };
+    }
+    return this.made.compiled;
+  }
   static escape(s: string): string { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   // A banned expression or construction in a narrated string.
   static source(text: string): ProseFinding[] {

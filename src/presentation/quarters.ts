@@ -1,5 +1,5 @@
 import { type Entity, type World, Spatial, ObservationText } from 'kyr-lang';
-import table from '../../data/generation/town/quarters.json';
+import { PresentationResources } from '../ports/presentation-resources';
 import { KeptParts } from './kept-parts';
 
 // One quarter of the town the company is in (see RegionQuarters): its name, the place it is walked to, the places in
@@ -28,7 +28,7 @@ export class Quarters {
     const off = ends.map(id => world.one('inQuarter', id)).find(Boolean);
     if (off) { return off; }
     const role = e.id.replace(/_[a-z]$/, '').split(/_+/).at(-1) ?? '';
-    const named = Object.entries(table.quarters).find(([, q]) => q.roles.includes(role))?.[0];
+    const named = Object.entries(PresentationResources.quarters()).find(([, q]) => q.roles.includes(role))?.[0];
     return named ? [...at.own].find(q => q.endsWith(`_q_${named}`)) : undefined;
   }
   // Kept from one world to the next while nothing they read has been written and the company stands where it stood

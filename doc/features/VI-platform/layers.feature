@@ -1135,8 +1135,12 @@ Feature: Architecture and layers
       creature's variations and the defenses of a kind's variations the bestiary's variations (Bestiary.variations), and
       Orsino's aspects and templates the creatures' port (Creatures.variants, FantasyCreatures, given at boot, since
       orsino/variants.json is written by a script that reads the canon). Layers 13 -> 9 (runtime -> setting 0), and the
-      campaign's value closure 210 -> 207 files, data 3 -> 0. Left: the player's nine (presentation and ui to data and
-      src/world); then the move to packages/kyrie-runtime (OR-8593)
+      campaign's value closure 210 -> 207 files, data 3 -> 0. The player's five edges to the setting's data given at
+      boot as presentation resources (src/ports/presentation-resources.ts: scenery, proseLint, quarters, openGround;
+      SettingInstall and PresentationInstall give them, plain where none is installed): the scenery and the kinds of
+      scene, the prose lint, a town's quarters and the overland's open ground read them, each made once for what is
+      given. Layers 9 -> 4. Left: the player's four readings of src/world (the journeys' terrain words, the chart and
+      headings' authored land, the screen's seat line); then the move to packages/kyrie-runtime (OR-8593)
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

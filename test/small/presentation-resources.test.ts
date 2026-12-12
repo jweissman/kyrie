@@ -5,6 +5,14 @@ import { Voice, type VoiceTable } from '../../src/narrative/voice';
 import { Fits } from '../../src/ui/fits';
 import { Emblems } from '../../src/presentation/emblems';
 import { Signs } from '../../src/presentation/signs';
+import { ProseLint } from '../../src/presentation/prose-lint';
+import { Overland } from '../../src/presentation/overland';
+import { Scenery } from '../../src/ui/scenery';
+import { SceneKinds } from '../../src/ui/scene-kinds';
+import scenery from '../../data/paintings/scenery.json';
+import proseLint from '../../data/editorial/prose-lint.json';
+import quarters from '../../data/generation/town/quarters.json';
+import tracts from '../../data/generation/scenes/tracts.json';
 
 class OtherPresentation {
   static voice<T>(id: string): T | undefined {
@@ -28,6 +36,8 @@ describe('installed presentation resources', () => {
       expect(Signs.emblem('absent')).toBeUndefined();
       expect(Signs.acts.talk).toBe('·');
       expect(Fits.fits({ place: { name: 'a place' } }, 'absent')).toBe(true);
+      expect([ProseLint.entries, ProseLint.source('a banned word'), Scenery.views, SceneKinds.kinds,
+        PresentationResources.quarters()]).toEqual([[], [], {}, [], {}]);
     });
   });
   it('gives Westernesse its installed table and portrait resources', () => {
@@ -35,6 +45,13 @@ describe('installed presentation resources', () => {
     expect(Object.keys(PresentationResources.emblems().sets).length).toBeGreaterThan(0);
     expect(PresentationResources.paintingFit().rules.length).toBeGreaterThan(0);
     expect(PresentationResources.likeness().ids.size).toBeGreaterThan(0);
+    // Its scenery, its editorial's banned words, a town's quarters and what open ground takes (OR-8590: the player
+    // reads them of the installation, no file of the setting's data).
+    expect(PresentationResources.scenery()).toBe(scenery as never);
+    expect(ProseLint.entries).toBe(proseLint.banned as never);
+    expect(PresentationResources.quarters()).toBe(quarters.quarters);
+    expect(Overland.ordinary).toBe(tracts.land.meadow.minutes);
+    expect(SceneKinds.kinds.length).toBe(scenery.kinds.length);
   });
   it('reads tables and derived signs from the installation in scope', () => {
     const presentation: PresentationDomain = { ...PresentationResources.defaults(),
