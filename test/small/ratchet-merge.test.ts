@@ -17,14 +17,51 @@ describe('ratchet ledger merge', () => {
     expect(text.split('\n').slice(1, 4).map(line => JSON.parse(`{${line.replace(/,$/, '')}}`)))
       .toEqual([{ A: base.rising }, { a: base.falling }, { z: base.falling }]);
   });
-  it('rejects weakening, deletion and incompatible directions', () => {
-    expect(() => RatchetMerge.merge(base, { ...base, falling: { direction: 'min', value: 11 } }, base)).toThrow();
-    expect(() => RatchetMerge.merge(base, { rising: base.rising }, base)).toThrow();
-    expect(() => RatchetMerge.merge(base, base, { ...base, rising: { direction: 'min', value: 10 } })).toThrow();
+  it('rejects weakening and incompatible directions, by the key', () => {
+    expect(() => RatchetMerge.merge(base, { ...base, falling: { direction: 'min', value: 11 } }, base))
+      .toThrow('Weakened ratchet: falling');
+    expect(() => RatchetMerge.merge(base, base, { ...base, rising: { direction: 'max', value: 9 } }))
+      .toThrow('Weakened ratchet: rising');
+    expect(() => RatchetMerge.merge(base, base, { ...base, rising: { direction: 'min', value: 10 } }))
+      .toThrow('Incompatible ratchet: rising');
+    expect(() => RatchetMerge.merge({}, { a: base.falling }, { a: { direction: 'max', value: 10 } })).toThrow();
   });
-  it('unions independently added keys', () => {
+  // OR-8609: the cases of 14 December's four stopped rebases, each resolved by hand to main's file.
+  const min = (value: number) => ({ direction: 'min' as const, value });
+  const max = (value: number) => ({ direction: 'max' as const, value });
+  it('keeps a key new on either side, and the stricter of one new on both', () => {
     expect(RatchetMerge.merge({}, { a: base.falling }, { b: base.rising }))
       .toEqual({ a: base.falling, b: base.rising });
+    const main = { kept: min(5) }, branch = { kept: min(5), 'quantity.texts': min(21159), 'quantity.words': min(9) };
+    expect(RatchetMerge.merge(main, main, branch)).toEqual(branch);
+    expect(RatchetMerge.merge({}, { a: min(4), b: max(4) }, { a: min(3), b: max(5) }))
+      .toEqual({ a: min(3), b: max(5) });
+  });
+  it('takes a value lowered on one side and unchanged on the other', () => {
+    const fork = { 'layers.player->setting': min(20), 'canon-reads.player creature': min(4) };
+    const lowered = { ...fork, 'layers.player->setting': min(12) };
+    expect(RatchetMerge.merge(fork, fork, lowered)).toEqual(lowered);
+    expect(RatchetMerge.merge(fork, lowered, fork)).toEqual(lowered);
+  });
+  it('takes the stricter for its direction where both sides changed a key', () => {
+    const fork = { 'quality.local.readings': min(224), 'perk-map.boosted': max(10) };
+    const main = { 'quality.local.readings': min(223), 'perk-map.boosted': max(12) };
+    const branch = { 'quality.local.readings': min(220), 'perk-map.boosted': max(11) };
+    expect(RatchetMerge.merge(fork, main, branch)).toEqual({ 'quality.local.readings': min(220),
+      'perk-map.boosted': max(12) });
+    expect(RatchetMerge.both(fork, main, branch)).toEqual(['perk-map.boosted', 'quality.local.readings']);
+    expect(RatchetMerge.remeasure(RatchetMerge.both(fork, main, branch)))
+      .toEqual(['bun scripts/quality/quality.ts --update']);
+  });
+  it('removes a key removed on one side and unchanged on the other, and keeps one tightened against a removal', () => {
+    const moved = 'knowledge-door.["src/ui/services.ts","facts"]';
+    const fork = { [moved]: min(2), kept: min(5) };
+    expect(RatchetMerge.merge(fork, { kept: min(5) }, { ...fork, kept: min(4) })).toEqual({ kept: min(4) });
+    expect(RatchetMerge.merge(fork, { ...fork, kept: min(4) }, { kept: min(5) })).toEqual({ kept: min(4) });
+    expect(RatchetMerge.merge(fork, { kept: min(5) }, { ...fork, [moved]: min(1) }))
+      .toEqual({ [moved]: min(1), kept: min(5) });
+    expect(RatchetMerge.merge(fork, { kept: min(5) }, { kept: min(5) })).toEqual({ kept: min(5) });
+    expect(() => RatchetMerge.merge(fork, { kept: min(5) }, { ...fork, [moved]: min(3) })).toThrow();
   });
   it('never raises a falling limit or lowers a rising limit', () => {
     const ledger = Ratchets.read('ratchets.json');

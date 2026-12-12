@@ -22,7 +22,8 @@ for i in $(seq 1 40); do
   if [ "$busy" = "0" ]; then
     git fetch -q
     if ! git merge-base --is-ancestor origin/main HEAD; then
-      git -c "merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B" rebase -q origin/main \
+      git -c "merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B" \
+        -c "merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B" rebase -q origin/main \
         || { echo "REBASE CONFLICT"; git rebase --abort; exit 1; }
       # The generated files, which bun install does not write again when nothing changed (OR-7780).
       bash scripts/bootstrap-artifacts.sh > "$logs/land-bootstrap.log" 2>&1 || { echo "BOOTSTRAP RED"; exit 1; }

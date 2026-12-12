@@ -27,12 +27,20 @@ import { KyrModern } from './kyr-modern';
 import { KyrCensus } from './kyr-modern/census';
 import { KyrWith } from './kyr-with';
 import { KyrPrice } from './kyr-price';
+import { GeneratedKyr } from './census/generated-kyr';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
   if (command === 'merge' && args.length === 3) {
     const [base, ours, theirs] = args as [string, string, string];
     Ratchets.write(ours, RatchetMerge.merge(Ratchets.read(base), Ratchets.read(ours), Ratchets.read(theirs)));
+  } else if (command === 'remeasure' && args.length === 3) {
+    // After a rebase (rebase-register.sh): the keys both sides moved whose census this file's update does not write.
+    const [base, ours, theirs] = args.map(file => Ratchets.read(file)) as [RatchetLedger, RatchetLedger, RatchetLedger];
+    const commands = RatchetMerge.remeasure(RatchetMerge.both(base, ours, theirs));
+    if (commands.length) {
+      console.log(`RATCHETS MOVED ON BOTH SIDES, the stricter kept; measure again:\n  ${commands.join('\n  ')}`);
+    }
   } else if (command === 'update' && args.length === 0) {
     const counts = SpecHorizons.census();
     const speech = SpeechLint.census(), empty = EmptyWords.count();
@@ -51,6 +59,7 @@ if (import.meta.main) {
       ...KyrModern.improvements(KyrModern.counted(KyrCensus.run())),
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
+      ...Ratchets.falling('generated-kyr', GeneratedKyr.readBack()),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
@@ -71,6 +80,7 @@ if (import.meta.main) {
     await QualityBaseline.write();
     await QuantityBaseline.write();
   } else {
-    throw new Error('Usage: bun scripts/ratchets.ts merge <base> <ours> <theirs> | update');
+    throw new Error('Usage: bun scripts/ratchets.ts merge <base> <ours> <theirs> | remeasure <base> <ours> <theirs>'
+      + ' | update');
   }
 }

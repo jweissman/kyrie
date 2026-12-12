@@ -7,7 +7,9 @@ L=$(cd "$(dirname "$0")" && pwd)
 owner=$(git worktree list --porcelain | awk 'NR == 1 { print $2 }')
 [ "$(git worktree list | wc -l)" -gt 1 ] && [ "$(git rev-parse --show-toplevel 2> /dev/null)" = "$owner" ] \
   && { echo "REFUSED: a rebase in the owner's checkout"; exit 9; }
-git fetch -q origin && git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' \
+# The branch as it was and where it forked, for the ledger's keys both sides moved (below, after the measurement).
+git fetch -q origin && orig=$(git rev-parse HEAD) && fork=$(git merge-base origin/main HEAD) \
+  && git -c 'merge.ratchets.driver=bun scripts/ratchets.ts merge %O %A %B' \
   -c 'merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B' rebase origin/main > /dev/null 2>&1
 for i in $(seq 1 80); do
   [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ] || break
@@ -19,6 +21,13 @@ for i in $(seq 1 80); do
       # migration's ids unioned (resolve-register.py); the census taken and written again below, only ever falling.
       doc/architecture/bugs.md|doc/features/*.feature|doc/architecture/registers-migration.json) ;;
       doc/architecture/feature-census.json) git checkout --theirs "$f" && features=1 ;;
+      # The ratchet ledger, merged key by key (scripts/ratchet-merge.ts). Git's driver has merged it already unless it
+      # refused a key (a ratchet weakened, a direction changed): run again here so that the stop names the key
+      # (OR-8609: four stops of 14 December said "STOP: ratchets.json" alone, and were resolved to main's file).
+      ratchets.json) d=$(mktemp -d); { git show ":1:$f" 2> /dev/null || echo '{}'; } > "$d/b"
+        git show ":2:$f" > "$d/o" && git show ":3:$f" > "$d/t" && bun scripts/ratchets.ts merge "$d/b" "$d/o" "$d/t" \
+          2> "$d/e" && cp "$d/o" "$f" && git add "$f" \
+          || { echo "STOP: $f: $(sed -n 's/^error: //p' "$d/e" | head -1)"; git rebase --abort; exit 2; } ;;
       doc/architecture/feature-map.json) python3 "$L/feature-map-merge.py" || { git rebase --abort; exit 2; } ;;
       doc/architecture/mission-22/planning.json) python3 "$L/planning-merge.py" || { git rebase --abort; exit 2; } ;;
       # The horizon census's ledger, a line appended by every branch that starts a tiny world (OR-407): both sides'
@@ -50,8 +59,16 @@ for i in $(seq 1 80); do
 done
 git merge-base --is-ancestor origin/main HEAD || { echo "NOT REBASED (a dirty tree, or a stop)"; exit 4; }
 if [ -f ratchets.json ]; then
+  # The censuses it can measure from the code (layers, cycles, canon-reads, canon-ports, kyr-writers, generated-kyr,
+  # the knowledge door …) written again from the tree as rebased, so a key both sides lowered holds the code's reading.
   bun scripts/ratchets.ts update || { echo "RATCHET MEASUREMENT WENT BACK"; exit 5; }
   git diff --quiet ratchets.json || git commit -q -m "Measure ratchets after the rebase" ratchets.json
+  # Those it cannot (the walks: quality, quantity …), where both sides moved a key: the command, for a person or CI.
+  if [ -n "${fork:-}" ] && git cat-file -e "$fork:ratchets.json" 2> /dev/null \
+    && git cat-file -e "$orig:ratchets.json" 2> /dev/null; then
+    d=$(mktemp -d) && git show "$fork:ratchets.json" > "$d/b" && git show origin/main:ratchets.json > "$d/o" \
+      && git show "$orig:ratchets.json" > "$d/t" && bun scripts/ratchets.ts remeasure "$d/b" "$d/o" "$d/t"
+  fi
 fi
 # Rows filed in the record since the two registers (doc/architecture/registers.md) moved to them: the buglist, a
 # feature file, or the bankrupt batch (scripts/features/migrate.ts, re-runnable), committed on their own.
