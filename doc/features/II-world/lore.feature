@@ -443,3 +443,55 @@ Feature: Lore, history and the codex
       (asks/2026-12-14-generated-world.md)
     Status: open (14 Dec)
     When: M23, World
+
+  @OR-8604 @P2 @requirement
+  Scenario: A creature's page says what the creature is: its breath, its family, its variants
+    Wanted: "Is there really nothing more we can say about a dragon? Do we even model breath weapons faithfully?
+      Aren't there dragon families? Maybe we need a variants section?" A creature's entry from what the bestiary and
+      the rules hold of it: its attacks and its breath as the fight engine plays them (checked against the SRD, a
+      breath weapon's shape, save and recharge), its family (the chromatic and metallic dragons, their ages), and a
+      variants section from the catalog's variations; where the engine does not model what the SRD says, a row of its
+      own | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md)
+    Status: open (15 Dec)
+    When: M22-beta, World
+
+  @OR-8605 @P2 @requirement
+  Scenario: The book of magic opens on the spells by calling and level, each a link, not on the slots table
+    Wanted: "PHB magic shouldn't start off with spell slots, it has to be the least interesting possible thing? Orsino
+      _did_ have a similar table -- but it was actually clicking links to the spells by level (which would be nice to
+      do here in the same table spaces, ie by class)." Magic's first page a table by calling and spell level whose
+      cells are the spells themselves, each a link to its entry; the slots table later, under the callings that cast |
+      the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md)
+    Status: open (15 Dec)
+    When: M22-beta, World
+
+  @OR-8606 @P2 @requirement
+  Scenario: The encyclopedia's contents condensed: a level whose only child is its entries is one folder
+    Wanted: "The TOCs are similarly very chaotic and unhelpful. They either need to condense some levels more
+      intelligently (`Level 1 > 19 entries v` could logically be one folder instead of two entries -- it has no other
+      siblings than 'entries')." A contents node with one child folds into it (Level 1 with its 19 entries, one
+      folder), held by a spec over every book's contents: no node with a single child folder | the owner, 15 December
+      (asks/2026-12-15-encyclopedia-browse.md)
+    Status: open (15 Dec)
+    When: M22-beta, World
+
+  @OR-8607 @P2 @requirement
+  Scenario: A calling's page: an epigram, plain prose joined, its aspects with its feats
+    Wanted: "The callings are still a mess. There are italicized paragraphs that should be strung together, and not
+      _all_ need to be italicized. The first sentence can be an italicized epigram floating above though. 'Its ways'
+      is _not_ a helpful heading; again, maybe better just to say 'Aspects' or not say it at all (ie merge with the
+      feats table, which also suggests that we haven't really modelled feats very effectively)." The first sentence an
+      italic epigram, the rest one plain run of prose; "Its ways" gone, its aspects told with the feats table; and the
+      feats' own modelling reviewed (what a feat is, what it grants) as a row of its own if wanting | the owner, 15
+      December (asks/2026-12-15-encyclopedia-browse.md)
+    Status: open (15 Dec)
+    When: M22-beta, World
+
+  @OR-8608 @P3 @requirement
+  Scenario: "In play" forbidden in the encyclopedia's words
+    Wanted: "What does 'In Play' mean? Everything is 'In Play'. I'm tempted to forbid that phrase from the
+      encyclopedia user text." The phrase removed from every heading and line the encyclopedia shows, each section
+      named for what it holds, and a lint that refuses it in the books' text | the owner, 15 December
+      (asks/2026-12-15-encyclopedia-browse.md)
+    Status: open (15 Dec)
+    When: M22-beta, World
