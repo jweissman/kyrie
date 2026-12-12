@@ -717,6 +717,16 @@ Feature: Architecture and layers
       unchanged (3,741 here, as on main): the facts were values already, and this slice moves their transport, not
       what is text. Left: the observations, passages and template fields, which still travel as JSON lines and are
       read several times each (50,848 line reads on main; RegionWriter's sizing read every line)
+    Note: the close-out, slice 1 (15 Dec, lang-1215): the country's head and the towns' facts as values. Its
+      Description and its own Place, its terrain and seats (RegionWriter); the reference town's places, doors, size,
+      shrine's rest and why (ReferenceSettlement, through ModuleSource.place, door, description, entity); every
+      trader's purse and dealings on their one line (SettlementWriter.purse, RegionShops.dealing); each townsperson's
+      nature, role and grades (TownNatures) and the shrine-keeper's coin (TownStanding), by ModuleSource.sharing. The
+      module from values equals the text path's (ModuleSource.asText), module JSON and canonical game, on s0, kite, a1
+      and iscoed. Declarations handed over as text on s0: 297 -> 236 (quality `text`, local baseline lowered); read
+      back in the core 75 -> 64 (generated-kyr.world); ReferenceSettlement no longer a writer of Kyr as text. Left:
+      the country's own kinds (52, declared first by the catalog), the towns' Persons and their matters' Topics, the
+      works' histories and caches, the deep's rolled Items, origin.kyr and arrival.kyr (the prologue, filled as text)
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction

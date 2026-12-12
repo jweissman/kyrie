@@ -129,6 +129,26 @@ export class ModuleSource {
     return ModuleSource.field({ field: 'entity', value: { id, type, name } },
       `  Entity ${id}: ${type} ${JSON.stringify(name)}.`, provenance);
   }
+  // `Place <id> "<name>" is <kind>[ within <parent>][ at <x>, <y>].`, made as the field its line is (a town's rooms,
+  // a country's own place: OR-8067).
+  static place(provenance: Provenance, p: { id: string; name: string; kind: string; parent?: string;
+    grid?: readonly number[] }): string {
+    const space = { kind: p.kind, ...p.parent ? { parent: p.parent } : {}, ...p.grid ? { grid: [...p.grid] } : {} };
+    return ModuleSource.field({ field: 'place', value: { id: p.id, name: p.name, type: 'place', space } as Entity },
+      `  Place ${p.id} ${JSON.stringify(p.name)} is ${p.kind}${p.parent ? ` within ${p.parent}` : ''}`
+      + `${p.grid ? ` at ${p.grid.join(', ')}` : ''}.`, provenance);
+  }
+  // `Passage <id> "<name>" is <kind> between <a> and <b>.`, made as the parser's field for its line (a door).
+  static door(provenance: Provenance, d: { id: string; name: string; kind: string; sides: [string, string] }): string {
+    const [a, b] = d.sides;
+    return ModuleSource.passage({ id: d.id, name: d.name, sides: [a, b], oneWay: false, kind: d.kind },
+      `  Passage ${d.id} ${JSON.stringify(d.name)} is ${d.kind} between ${a} and ${b}.`, provenance);
+  }
+  // `Description "<words>".`, made as the field its line is.
+  static description(provenance: Provenance, words: string): string {
+    return ModuleSource.field({ field: 'description', value: words }, `  Description ${JSON.stringify(words)}.`,
+      provenance);
+  }
   // The lines standing for a Topic made as a value: its condition is the generator's few words, read as the parser
   // reads a predicate, once for each text (each keeper of the country asked of one land beyond has the same: fifteen
   // parses of each had put a cold set-out over its predicate budget, 1072 of 1000); its words and what it teaches

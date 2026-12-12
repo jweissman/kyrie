@@ -284,15 +284,15 @@ export class RegionWriter {
     // in another quarter opening off that quarter's heart, not off the green.
     return RegionQuarters.laidOut(region, lines);
   }
+  private static readonly head = { generator: 'region-writer', construct: 'head' }; // (as values: OR-8067)
   private static before(region: Region, taken: Record<string, string>): string[] {
-    const q = JSON.stringify, lines: string[] = [];
-    lines.push(
-      `  Description ${q(`${region.name}: ${this.terrain(region.terrain)} country, home to ${this.peoples(region)}, who keep the faith of ${region.deity}.${this.meaning(region)}`)}.`,
-      `  Place region ${q(region.name)} is region within ${ModuleCanon.imbar}.`,
-      `  Initially Assert terrain(region, ${region.terrain}).`);
+    const lines: string[] = [
+      ModuleSource.description(this.head, `${region.name}: ${this.terrain(region.terrain)} country, home to ${this.peoples(region)}, who keep the faith of ${region.deity}.${this.meaning(region)}`),
+      ModuleSource.place(this.head, { id: 'region', name: region.name, kind: 'region', parent: ModuleCanon.imbar }),
+      ModuleSource.asserted(this.head, 'terrain', 'region', region.terrain)];
     region.settlements.forEach((s, i) => lines.push(...this.settlement(s, i, region)));
     // A city of the canon is built here: the canon's identity is seated in it (Dun Rìerdan: see WorldShape.seat).
-    lines.push(...region.settlements.filter(s => s.seat).map(s => `  Initially Assert seatOf(${s.seat}, ${s.id}).`));
+    lines.push(...region.settlements.filter(s => s.seat).map(s => ModuleSource.asserted(this.head, 'seatOf', s.seat!, s.id)));
     // Each road runs through its own stretch of country, where travellers can be met or waylaid; the land decides
     // how long it takes and what it asks (see RegionGeography).
     lines.push(...RegionRoads.lines(region), ...RegionZones.lines(region), ...RegionSights.lines(region),

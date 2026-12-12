@@ -9,6 +9,7 @@ import shops from '../../data/generation/scenes/shops.json';
 import folk from '../../data/generation/scenes/folk.json';
 import gems from '../../data/catalog/items/gems.json';
 import { RegionKey } from './region-key';
+import { ModuleSource, type Change } from './kyr-values';
 import { KyrTemplates } from './kyr-template';
 import settlement from '../../data/generation/town/settlement.kyrt' with { type: 'text' };
 
@@ -42,6 +43,11 @@ export class RegionShops {
   static dealsIn(who: string, family?: string): string {
     const trade = family && this.trades[family];
     return trade ? ` Initially Assert dealsIn(${who}, ${trade}).` : '';
+  }
+  // The same, as the fact a trader's line asserts (ModuleSource.sharing: OR-8067).
+  static dealing(who: string, family?: string): Change[] {
+    const trade = family && this.trades[family];
+    return trade ? [ModuleSource.change('assert', 'dealsIn', who, trade)] : [];
   }
   // The kinds a town keeps, drawn for the town: none of the family its merchant or chandler already sells.
   static chosen(region: Region, i: number): string[] {

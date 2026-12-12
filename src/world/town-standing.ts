@@ -1,4 +1,5 @@
 import text from '../../data/generation/town/bond.kyrt' with { type: 'text' };
+import { ModuleSource } from './kyr-values';
 import table from '../../data/generation/town/standing.json';
 import { KyrTemplates } from './kyr-template';
 import { RegionKey } from './region-key';
@@ -50,7 +51,8 @@ export class TownStanding {
       sold: this.say(this.said.sold, names),
       ...this.spoken(this.said.trader, names) };
     return [...this.people.flatMap(p => TownNatures.lines(`${t}_${p}`, natures[p])),
-      `  Initially Set quantity(${t}_priest, gold) to 3.`,
+      ModuleSource.sharing([{ initial: ModuleSource.set('quantity', [`${t}_priest`, 'gold'], 3),
+        provenance: { generator: 'town-standing', construct: 'Initially' } }]),
       ...['shrine', 'bell', 'steps', 'asks', 'trader'].flatMap(g => KyrTemplates.group(this.template, g, values,
         'town standing'))];
   }

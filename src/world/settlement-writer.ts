@@ -1,4 +1,4 @@
-import { ModuleSource, type Predicate } from './kyr-values';
+import { ModuleSource, type Change, type Predicate } from './kyr-values';
 import { GenerationSetting } from '../canon/generation-setting';
 import { Livelihoods } from './livelihoods';
 import { RegionGeography } from './region-geography';
@@ -93,7 +93,7 @@ export class SettlementWriter {
         : [],
       this.keeper(s, f, region),
       this.priest(s, f, region),
-      this.merchant(s, f, region),
+      ...this.merchant(s, f, region),
       ...TownMatters.lines(s), ...TownMerchant.lines(s, true),
       ...RegionRecruits.traveller(s, i, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
       this.observe(`${s.id}_day`, `${s.id}_green`, { aspect: 'fixture', when: 'not dark()',
@@ -180,7 +180,7 @@ export class SettlementWriter {
   }
   // The merchant a settlement's trade supports, with that kind of merchant's stock and what they will buy: in a shop,
   // or at their own door on the heart.
-  private static merchant(s: Settlement, f: Founding, region: Region): string {
+  private static merchant(s: Settlement, f: Founding, region: Region): string[] {
     const t = this.trade(s), q = this.q;
     const have = t.stock.map(([w]) => w);
     const wares = [...t.stock, ...RegionShops.wares(region, s, { trades: t.trades ?? [], have }),
@@ -193,11 +193,18 @@ export class SettlementWriter {
     // Every merchant deals in valuables too, as far as their purse goes: a town's goes further than a hamlet's.
     const purse = ({ town: 600, village: 120 } as Record<string, number>)[s.size] ?? 60;
     const role = f.selling === 'shop' ? t.role : Foundings.fill(Foundings.table.selling.door.role, { role: t.role });
-    return `  Person ${s.id}_merchant ${q(s.merchant)} at ${s.id}_${f.selling === 'shop' ? 'shop' : 'green'} { Role ${q(role)}. ${this.of(s, 'merchant', region)}`
-      + `${t.profession ? ` Profession ${t.profession}.` : ''} Peaceable.${this.pronoun(s, 'merchant', f)} ${sells}${buys ? ` ${buys}` : ''} }\n`
-      + `  Initially Assert buysValuables(${s.id}_merchant). Initially Set purse(${s.id}_merchant) to ${purse}.`
-      + ` Initially Set quantity(${s.id}_merchant, gold) to ${purse}.`
-      + RegionShops.dealsIn(`${s.id}_merchant`, RegionShops.merchants[s.merchantType ?? 'chandler']);
+    return [`  Person ${s.id}_merchant ${q(s.merchant)} at ${s.id}_${f.selling === 'shop' ? 'shop' : 'green'} { Role ${q(role)}. ${this.of(s, 'merchant', region)}`
+      + `${t.profession ? ` Profession ${t.profession}.` : ''} Peaceable.${this.pronoun(s, 'merchant', f)} ${sells}${buys ? ` ${buys}` : ''} }`,
+    SettlementWriter.purse(`${s.id}_merchant`, purse,
+      RegionShops.dealing(`${s.id}_merchant`, RegionShops.merchants[s.merchantType ?? 'chandler']), 'settlement-writer')];
+  }
+  // A trader's purse, on the line after them: they buy valuables, so far as it goes, and what they deal in (each fact
+  // its value, on its one line: ModuleSource.sharing, OR-8067).
+  static purse(who: string, coin: number, deals: readonly Change[], generator: string): string {
+    const provenance = { generator, construct: 'Initially' };
+    return ModuleSource.sharing([ModuleSource.change('assert', 'buysValuables', who),
+      ModuleSource.set('purse', [who], coin), ModuleSource.set('quantity', [who, 'gold'], coin), ...deals]
+      .map(initial => ({ initial, provenance })));
   }
   // The merchant a settlement's trade supports.
   static trade(s: Settlement): MerchantType {

@@ -2,6 +2,7 @@ import { buildSetting, Generator, Template, type DeemValue } from 'deem';
 import data from '../../data/generation/scenes/natures.json';
 import { Draw } from './land/draw';
 import { PersonWords, type Feature } from '../ports/person-words';
+import { ModuleSource } from './kyr-values';
 
 // A person's nature, role and graded features (the owner's eco and chancery models, OR-2537): drawn by Deem
 // (data/generation/scenes/natures.json's townsperson), keyed by the person's own stable id, the nature weighted by what
@@ -22,10 +23,13 @@ export class TownNatures {
     }
     return { nature: v.nature, role: v.role, grades };
   }
-  // The person's facts, as the world holds them.
+  // The person's facts, as the world holds them: on one line, each its value (ModuleSource.sharing: OR-8067).
   static lines(id: string, n: Nature): string[] {
-    return [`  Initially Assert natureOf(${id}, nature_${n.nature}). Initially Assert roleOf(${id}, role_${n.role}).`
-      + PersonWords.features.map(f => ` Initially Set grade(${id}, feature_${f}) to ${n.grades[f]}.`).join('')];
+    const provenance = { generator: 'town-natures', construct: 'Initially' };
+    return [ModuleSource.sharing([ModuleSource.change('assert', 'natureOf', id, `nature_${n.nature}`),
+      ModuleSource.change('assert', 'roleOf', id, `role_${n.role}`),
+      ...PersonWords.features.map(f => ModuleSource.set('grade', [id, `feature_${f}`], n.grades[f]))]
+      .map(initial => ({ initial, provenance })))];
   }
   // The voice they speak in: droll where their wit is high, grim where their demeanor is low, plain otherwise.
   static voice(n: Nature): 'droll' | 'grim' | 'plain' {
