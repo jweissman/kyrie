@@ -3,7 +3,7 @@ import { Effects, type EffectContext } from './effects';
 import { Defenses, type Defense, type Mitigated } from './rules/defenses';
 import { Fighting } from './rules/fighting';
 import { FighterBody } from './rules/fighter-body';
-import variations from '../data/catalog/variations.json';
+import { Bestiary } from './ports/bestiary';
 import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
 
@@ -27,7 +27,7 @@ export class KindDefenses {
   static fractions(fighter: Fighter): { resistances: Record<string, number> }[] {
     const body = FighterBody.of(fighter), kind = body ? Defenses.fractions(body.defenses) : {};
     const varied = (fighter.variations ?? []).flatMap(id => {
-      const r = (variations.variations as Record<string, { resistances?: Record<string, number> }>)[id]?.resistances;
+      const r = (Bestiary.variations as Record<string, { resistances?: Record<string, number> }>)[id]?.resistances;
       return r ? [{ resistances: r }] : [];
     });
     return [...Object.keys(kind).length ? [{ resistances: kind }] : [], ...varied];
@@ -42,7 +42,7 @@ export class KindDefenses {
     const turned = blows ? undefined : defenses.find(d => d.kind === 'reduction'
       && (d.to ?? ['physical']).some(k => k === 'physical' || physical.includes(k)));
     const mends = defenses.find(d => d.kind === 'regeneration');
-    const type = (fighter.variations ?? []).map(id => (variations.variations as Record<string, { type?: string }>)[id]
+    const type = (fighter.variations ?? []).map(id => (Bestiary.variations as Record<string, { type?: string }>)[id]
       ?.type).find(Boolean);
     return { ...type ? { type } : {}, immune, blows, halved: halved.filter(k => k !== 'physical' && !physical.includes(k)),
       worse: Object.entries(fractions).filter(([k, v]) => v < 0 && k !== 'all').map(([k]) => k),

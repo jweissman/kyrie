@@ -1,5 +1,5 @@
-import variants from '../data/catalog/orsino/variants.json';
-import variations from '../data/catalog/variations.json';
+import { Bestiary } from './ports/bestiary';
+import { Creatures } from './ports/creatures';
 import { Deem, type DeemValue } from 'deem';
 import type { ItemCatalog } from './item-catalog';
 import type { Creature } from './model';
@@ -47,7 +47,8 @@ export interface Variation {
 // made, adding to its attributes, its abilities and its traits, and said in its name. Aspects are drawn by rarity:
 // most creatures met are common, a few are rare, and a very few are legendary.
 export class CreatureVariants {
-  static readonly table = variants as unknown as Variants;
+  // The installation's, read when asked (src/ports/creatures.ts: Orsino's aspects and templates).
+  static get table(): Variants { return Creatures.variants; }
   static readonly weights: Record<string, number> = { common: 50, uncommon: 25, rare: 15, epic: 7, legendary: 3 };
   static aspect(id: string): Variant | undefined { return this.table.aspects[id]; }
   // Orsino's undead templates are variations of their own axis (undeath: skeletal, spectral, vampiric, rotting).
@@ -67,7 +68,10 @@ export class CreatureVariants {
     const list = this.table.rarity[tier] ?? this.table.rarity.common!;
     return list[pick(list.length)]!;
   }
-  static readonly variations = variations.variations as Record<string, Variation>;
+  // The bestiary's variations as the runtime reads them (src/ports/bestiary.ts), read when asked.
+  static get variations(): Record<string, Variation> {
+    return Bestiary.variations as unknown as Record<string, Variation>;
+  }
   // A creature's variations, if they are known ones, fit its kind and type, and none shares an axis with another: why
   // not, else nothing.
   static refused(catalog: ItemCatalog, ids: string[], species?: string): string | undefined {

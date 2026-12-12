@@ -1,5 +1,5 @@
 import { Installed } from './installed';
-import type { Habitat, Overlay, Species } from '../rules/catalog-schema';
+import type { Habitat, Overlay, Plant, Species } from '../rules/catalog-schema';
 
 // The bestiary a setting installs, as the runtime asks of it (platform separation's stage 3, canon-ports.md: the
 // fantasy rules' own, bodies and creatures first). The runtime had read the creatures, their temperaments and the
@@ -18,8 +18,9 @@ export interface BestiaryDomain {
   catalogued(): string[];
   // How a kind meets a company (tame, wary, hostile), or none.
   temperament(id: string): string | undefined;
-  // The kinds of country life is met in, by id.
+  // The kinds of country life is met in, by id, and the plants that grow in them (what each yields, by its id).
   habitats(): Record<string, Habitat>;
+  plants(): Record<string, Plant>;
   // The base kinds, by id, and what may vary them (a variation's overlay, by id).
   species(): Record<string, Species>;
   variations(): Record<string, Overlay>;
@@ -31,6 +32,7 @@ export class Bestiary {
   static get catalogued(): string[] { return this.installed().catalogued(); }
   static temperament(id: string): string | undefined { return this.installed().temperament(id); }
   static get habitats(): Record<string, Habitat> { return this.installed().habitats(); }
+  static get plants(): Record<string, Plant> { return this.installed().plants(); }
   static get species(): Record<string, Species> { return this.installed().species(); }
   static get variations(): Record<string, Overlay> { return this.installed().variations(); }
   private static installed(): BestiaryDomain { return Installed.need('bestiary'); }

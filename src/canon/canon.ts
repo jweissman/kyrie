@@ -389,6 +389,7 @@ export class Canon {
   static cataloguedKinds(): string[] { return this.catalogued; }
   static speciesId(id: string): string { return this.resolve('species', id); }
   static habitatTable(): Record<string, Habitat> { return this.habitats; }
+  static plantTable(): Record<string, Plant> { return this.plants; }
   static speciesTable(): Record<string, Species> { return this.species; }
   static variationTable(): Record<string, Overlay> { return this.variations; }
   // The language's reading of the canon, for the vocabulary's port (src/ports/vocabulary.ts): made as it is asked,
@@ -417,6 +418,7 @@ export const FantasyRules: InstalledDomain = Object.freeze({
   bestiary: { creature: Canon.creature.bind(Canon), temperament: Canon.temperament.bind(Canon),
     isSpecies: Canon.isSpecies.bind(Canon), resolve: Canon.speciesId.bind(Canon),
     catalogued: Canon.cataloguedKinds.bind(Canon), habitats: Canon.habitatTable.bind(Canon),
+    plants: Canon.plantTable.bind(Canon),
     species: Canon.speciesTable.bind(Canon), variations: Canon.variationTable.bind(Canon) },
   materials: { material: Canon.materialOf.bind(Canon) },
   belief: { domain: Canon.domainOf.bind(Canon) },

@@ -1130,9 +1130,13 @@ Feature: Architecture and layers
       and PerkAt declared there), answered by FantasyRules.catalog (FantasyCatalog, src/canon/fantasy-catalog.ts, from
       CanonRuntime): the item catalog (its own kinds read when first asked, again only of another installation) and the
       gathered modifiers import no src/canon (test/small/catalog-port). Layers 15 -> 13, and the campaign's value
-      closure 251 -> 210 files, none of src/canon (8 -> 0), data 36 -> 3. Left of the runtime's edges to the setting:
-      herb-recipes, creature-variants and kind-defenses to data/catalog, and the player's (presentation and ui to data
-      and src/world); then the move to packages/kyrie-runtime (OR-8593)
+      closure 251 -> 210 files, none of src/canon (8 -> 0), data 36 -> 3. The runtime's last four edges to the setting's
+      data behind the installation's ports: the remedies of what grows read the bestiary's plants (Bestiary.plants), a
+      creature's variations and the defenses of a kind's variations the bestiary's variations (Bestiary.variations), and
+      Orsino's aspects and templates the creatures' port (Creatures.variants, FantasyCreatures, given at boot, since
+      orsino/variants.json is written by a script that reads the canon). Layers 13 -> 9 (runtime -> setting 0), and the
+      campaign's value closure 210 -> 207 files, data 3 -> 0. Left: the player's nine (presentation and ui to data and
+      src/world); then the move to packages/kyrie-runtime (OR-8593)
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

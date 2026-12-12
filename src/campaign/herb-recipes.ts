@@ -1,4 +1,4 @@
-import plants from '../../data/catalog/plants.json';
+import { Bestiary } from '../ports/bestiary';
 import { type Instance, ModuleWriter } from 'kyr-lang';
 import type { ItemCatalog } from '../item-catalog';
 
@@ -16,9 +16,9 @@ export class HerbRecipes {
     const module = instance.module;
     if (!module.relations.some(r => r.name === 'takes')) { return; }
     const kinds = new Set(module.entities.filter(e => e.type === 'itemkind').map(e => e.id)), authored = HerbRecipes.pairs(instance);
-    const all = plants.plants as Record<string, { name: string; yields?: string; uses?: string[] }>;
-    for (const [id, p] of Object.entries(all)) {
-      const herb = p.yields === id ? `${id}_gathered` : p.yields;
+    // What each yields is by its id (the canon's: a plant that yields itself yields <id>_gathered).
+    for (const p of Object.values(Bestiary.plants)) {
+      const herb = p.yields;
       if (!herb || !kinds.has(herb)) { continue; }
       for (const [use, aid, made, how] of HerbRecipes.by.filter(([u]) => (p.uses ?? []).includes(u))) {
         if (authored.has(`${herb},${aid}`)) { continue; }

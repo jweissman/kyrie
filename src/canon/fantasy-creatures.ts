@@ -1,7 +1,9 @@
+import variants from '../../data/catalog/orsino/variants.json';
 import type { ArenaAbility } from 'kyr-lang';
 import type { CreatureChooser, CreaturesDomain } from '../ports/creatures';
 import type { Ancestry, Condition } from '../rules/catalog-schema';
 import type { Creature } from '../creature';
+import type { Variants } from '../creature-variants';
 import { Canon } from './canon';
 import { CanonRuntime } from './canon-runtime';
 import { CanonValidation } from './canon-validation';
@@ -31,9 +33,11 @@ export class FantasyCreatures {
   static formations(this: void, ids: string[] | undefined): string[] { return TraitGrants.formations(ids); }
   static granted(this: void, creature: Creature, how: { spells?: string[]; prepared?: boolean },
     chooser: CreatureChooser): string[] { return TraitGrants.abilities(creature, how, chooser); }
+  static variants(this: void): Variants { return variants as unknown as Variants; }
   static readonly domain: CreaturesDomain = Object.freeze({
     ancestry: FantasyCreatures.ancestry, playable: FantasyCreatures.playable, statuses: FantasyCreatures.statuses,
     abilities: FantasyCreatures.abilities, wielded: FantasyCreatures.wielded, validate: FantasyCreatures.validate,
     traits: FantasyCreatures.traits, formations: FantasyCreatures.formations, granted: FantasyCreatures.granted,
+    variants: FantasyCreatures.variants,
   });
 }

@@ -2,6 +2,7 @@ import type { ArenaAbility } from 'kyr-lang';
 import { Installed } from './installed';
 import type { Ancestry, Condition } from '../rules/catalog-schema';
 import type { Creature } from '../creature';
+import type { Variants } from '../creature-variants';
 
 // What the runtime's content asks of a setting to make a creature (platform separation's stage 3, canon-ports.md;
 // the lead's decision of 15 December, OR-8590): the setting answers it and the runtime keeps the generic Creature.
@@ -28,6 +29,9 @@ export interface CreaturesDomain {
   traits(creature: Creature, chosen: string[] | undefined, chooser: CreatureChooser): string[];
   formations(ids: string[] | undefined): string[];
   granted(creature: Creature, how: { spells?: string[]; prepared?: boolean }, chooser: CreatureChooser): string[];
+  // What makes one creature of a kind other than the rest (Orsino's aspects, drawn by rarity) and the dead of a kind
+  // (its templates).
+  variants(): Variants;
 }
 export class Creatures {
   static ancestry(id: string): Ancestry | undefined { return this.installed().ancestry(id); }
@@ -42,5 +46,6 @@ export class Creatures {
   static formations(ids: string[] | undefined): string[] { return this.installed().formations(ids); }
   static granted(creature: Creature, how: { spells?: string[]; prepared?: boolean }, chooser: CreatureChooser):
     string[] { return this.installed().granted(creature, how, chooser); }
+  static get variants(): Variants { return this.installed().variants(); }
   private static installed(): CreaturesDomain { return Installed.need('creatures'); }
 }

@@ -19,8 +19,8 @@ describe('the bestiary port', () => {
     expect(Bestiary.temperament(id)).toBe(Canon.temperament(id));
     expect([Bestiary.isSpecies(id), Bestiary.isSpecies('no-such-kind'), Bestiary.resolve('no-such-kind')])
       .toEqual([Canon.isSpecies(id), false, 'no-such-kind']);
-    expect([Bestiary.habitats, Bestiary.species, Bestiary.variations])
-      .toEqual([Canon.habitats, Canon.species, Canon.variations]);
+    expect([Bestiary.habitats, Bestiary.species, Bestiary.variations, Bestiary.plants])
+      .toEqual([Canon.habitats, Canon.species, Canon.variations, Canon.plants]);
   });
   it('answers the runtime\'s rules from the installation in scope, and leaves the canon\'s as it was', () => {
     const before = Summoning.habitat('urban');
