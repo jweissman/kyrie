@@ -3,7 +3,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { ModuleWriter } from 'kyr-lang';
-import { Instruments } from '../src/presentation/instruments';
+import { NightSky } from '../src/campaign/night-sky';
 import { ScreenModel } from '../src/ui/screen-model';
 import { SettingPort } from '../src/ports/setting-port';
 
@@ -37,7 +37,7 @@ describe('the night sky, watched', () => {
     // own sign as the instrument says it; the telling and the instrument the page shows never disagree.
     sky('clear');
     const screen = ScreenModel.build(c);
-    const night = Instruments.night(c, { place: screen.place.id, daylight: screen.expedition.daylight })!;
+    const night = NightSky.of(c, { place: screen.place.id, daylight: screen.expedition.daylight })!;
     const told = text(said(await r.ask(JSON.stringify({ act: watch }))));
     if (night.sign) { expect(told).toContain(night.sign.name); }
     else { expect(SettingPort.sky.signs.filter(x => told.includes(x.name))).toEqual([]); }
