@@ -17,18 +17,16 @@ import { Journey } from '../src/session/journey';
 import { Itineraries } from '../src/presentation/itinerary';
 import { ScreenViews } from '../src/presentation/screen-views';
 import { Ombra } from './support/ombra';
-import { PresenterNode } from '../src/presentation/presenter-graph';
 
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part
 // it leaves unasked, is the screen built afresh (OR-860 to OR-864): with the player's revision, the page's kept parts,
 // the members' sheets and techniques and what an act would teach carried off (PlayerRevision.keeping,
-// KeptParts.keeping, CharacterSheets.keeping, AbilityRows.keeping, the presenter graph's nodes (PresenterNode.keeping),
-// Outcome.carrying, WorldMemo.carrying), every reading
+// KeptParts.keeping, CharacterSheets.keeping, AbilityRows.keeping, Outcome.carrying, WorldMemo.carrying), every reading
 // is worked out whole at every ask (the map's searches too: KeptParts.keeping). At every
 // turn of the golden walk, and at every stop of a seeded journey on a1, the screen and the narrator's leaf are the same
 // either way, on the same campaign. And at every hour of a wait in Ombra, whose people's roles turn on where they are
 // and the hour (a part is kept by the names it asks: AskedEntities), each hour's page built as a journey builds it.
-const keepers = [PlayerRevision, KeptParts, CharacterSheets, AbilityRows, PresenterNode];
+const keepers = [PlayerRevision, KeptParts, CharacterSheets, AbilityRows];
 const afresh = <T>(f: () => T): T => {
   for (const k of keepers) { k.keeping = false; }
   Outcome.carrying = false; WorldMemo.carrying = false;

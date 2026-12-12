@@ -38,9 +38,6 @@ export class WorldReads {
   }
   // Whether any reading is under way.
   static under(): boolean { return this.open.length > 0; }
-  // How many readings are under way, one within another: a reader that keeps what it asked by its own means (a node of
-  // the presenter graph) asks whether the reading open now is its own, none opened since.
-  static get depth(): number { return this.open.length; }
   // Everything asked of at once.
   static all(): void { this.saw(this.every); }
   // Names read by a reading kept and used again (see the head), and what of them it picked. Noted once in each reading
