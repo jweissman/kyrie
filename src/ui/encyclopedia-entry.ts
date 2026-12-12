@@ -1,13 +1,13 @@
-import { Canon } from '../canon/canon';
+import { Bestiary } from '../ports/bestiary';
 import type { ItemCatalog } from '../item-catalog';
 
 // Where something met in play is in the encyclopedia (M19-147: nothing in play led to it): a creature by its base kind
 // (a great rat is a rat), by the id of its entry and the name of its kind to search by where it has none of its own.
 export class EncyclopediaEntry {
-  // And what it looks like, as its kind varies (see Canon.creature), for whoever says it.
+  // And what it looks like, as its kind varies (see Bestiary.creature), for whoever says it.
   static creature(catalog: ItemCatalog, raceId: string): { id: string; name: string; looks?: string } | undefined {
     if (!catalog.isSpecies(raceId)) { return undefined; }
-    const base = this.catalogued(catalog, Canon.resolve('species', raceId).split('/')[0]!),
+    const base = this.catalogued(catalog, Bestiary.resolve(raceId).split('/')[0]!),
       kind = catalog.creature(raceId);
     return { id: `species-${base.replace(/_/g, '-')}`, name: kind.name, ...kind.looks ? { looks: kind.looks } : {} };
   }
@@ -16,7 +16,7 @@ export class EncyclopediaEntry {
   // is. Its link had named an entry that was nowhere (the boundary inventory, 14 November).
   private static catalogued(catalog: ItemCatalog, id: string, seen: string[] = []): string {
     const like = !seen.includes(id) ? catalog.localSpecies(id)?.variantOf : undefined;
-    return like ? this.catalogued(catalog, Canon.resolve('species', like).split('/')[0]!, [...seen, id]) : id;
+    return like ? this.catalogued(catalog, Bestiary.resolve(like).split('/')[0]!, [...seen, id]) : id;
   }
   // A thing by its kind of item (a rusted longsword is a longsword), where the catalog knows it (OR-8504: every thing
   // named in play opens its own entry).

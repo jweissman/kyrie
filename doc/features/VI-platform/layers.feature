@@ -1115,11 +1115,17 @@ Feature: Architecture and layers
       14). The generation setting (Deem's tables and templates, the loot tables among them) moved to the setting
       (src/canon/generation-setting.ts) and asked of the installation (src/ports/generation.ts), given at boot by
       SettingInstall with the persona's scale (test/small/generation-port): layers 23 -> 22, the campaign's closure
-      287 -> 268 files (canon 14 -> 13, the generation setting and the loot tables out; data 66 -> 48). It keeps 13
-      canon files while content.ts, gathered-modifiers, item-catalog, summoning and voice-context import src/canon: next, the bestiary's isSpecies and species resolve (summoning,
-      voice-context, encyclopedia-entry, content), then the design question of Content itself (it generates the
-      fantasy rules' creatures from the canon's ancestries, CanonRuntime and TraitGrants: a creatures port the setting
-      answers, or Content moved into the setting with the runtime asking it through a port)
+      287 -> 268 files (canon 14 -> 13, the generation setting and the loot tables out; data 66 -> 48). The
+      bestiary's port asks whether an id is a kind and its own id (Bestiary.isSpecies, resolve): summoning, the voice's
+      context, the encyclopedia's entry and content's species read it; canon-ports' resolution 8 -> 1, canon-reads
+      player 5 -> 0 and runtime 134 -> 131, layers 22 -> 19. Left: the closure's 13 canon files, reached through
+      content.ts (Canon's ancestries, playable peoples and items' resolve; CanonRuntime's statuses, abilities, wielded
+      arms; CanonValidation.assert; TraitGrants), the item catalog and the gathered modifiers (CanonRuntime: items,
+      passives). That is a design question, not a port per read: Content is the fantasy rules' creature generator (a
+      creature from a people, a calling, traits and spells), so either a creatures port the setting answers (make,
+      statuses, arena) with the runtime keeping the generic Creature, or Content moved into the setting and the campaign
+      asking it through one; CanonRuntime likewise is the catalog lowered for play, an items port on the installation
+      (OR-8590's CatalogPort as written)
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

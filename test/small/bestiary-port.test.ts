@@ -17,6 +17,8 @@ describe('the bestiary port', () => {
     expect(Bestiary.creature(id)).toBe(Canon.creature(id));
     expect(Bestiary.catalogued).toEqual(Canon.catalogued);
     expect(Bestiary.temperament(id)).toBe(Canon.temperament(id));
+    expect([Bestiary.isSpecies(id), Bestiary.isSpecies('no-such-kind'), Bestiary.resolve('no-such-kind')])
+      .toEqual([Canon.isSpecies(id), false, 'no-such-kind']);
     expect([Bestiary.habitats, Bestiary.species, Bestiary.variations])
       .toEqual([Canon.habitats, Canon.species, Canon.variations]);
   });

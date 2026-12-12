@@ -1,5 +1,4 @@
 import { Bestiary } from '../ports/bestiary';
-import { Canon } from '../canon/canon';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
 import { Owed } from './owed';
@@ -120,14 +119,14 @@ export class VoiceContext {
   static species(campaign: Campaign, actor: string): string | undefined {
     const readout = campaign.readout, member = readout.inhabitants?.[actor]?.[0];
     const id = member ? readout.creatures.find(c => c.id === member)?.raceId : undefined;
-    return id && Canon.isSpecies(id) ? id : undefined;
+    return id && Bestiary.isSpecies(id) ? id : undefined;
   }
   // A species is spoken of as the domestic kind it is, or is like: "the hall dog" is a dog.
   static base(species: string): string {
     let at: string | undefined = species;
     for (let n = 0; at && n < 6; n++) {
       if (this.kinds.includes(at)) { return at; }
-      at = Canon.isSpecies(at) ? Bestiary.creature(at).variantOf : undefined;
+      at = Bestiary.isSpecies(at) ? Bestiary.creature(at).variantOf : undefined;
     }
     return species;
   }

@@ -205,7 +205,7 @@ export class Content {
   }
   private created(catalog: ItemCatalog, id: string, asked: CreatureGenerationContext, random: string): Creature {
     // A kind by a name it was once known by (organisms.json's grey wolf is the wolf: data/catalog/aliases.json).
-    const context = asked.raceId ? { ...asked, raceId: Canon.resolve('species', asked.raceId) as RaceId } : asked;
+    const context = asked.raceId ? { ...asked, raceId: Bestiary.resolve(asked.raceId) as RaceId } : asked;
     if (Content.invalid(catalog, context)) { throw new Error(`Invalid creature generation context for ${id}`); }
     const speciesFamily = context.raceId && catalog.isBody(context.raceId)
       ? context.raceId : undefined;

@@ -3,7 +3,6 @@ import { RuleConstants } from './ports/rule-constants';
 import type { Effect } from 'kyr-lang';
 import type { EffectContext } from './effects';
 import type { Fighter } from './model';
-import { Canon } from './canon/canon';
 
 type Summon = Extract<Effect, { kind: 'summon' }>;
 
@@ -46,14 +45,14 @@ export class Summoning {
     const called = effect.byAncestry?.[owner.raceId] ?? effect.from ?? [effect.creature];
     const here = Summoning.habitat(owner.environment);
     if (!here) { return called; }
-    const animals = called.every(id => Canon.isSpecies(id) && Bestiary.creature(id).kind === 'animal');
+    const animals = called.every(id => Bestiary.isSpecies(id) && Bestiary.creature(id).kind === 'animal');
     const wild = animals ? Bestiary.catalogued.filter(id => Bestiary.creature(id).kind === 'animal' && Summoning.lives(id, here)
       && Bestiary.temperament(id) !== 'tame' && !Bestiary.creature(id).variantOf) : [];
     const local = [...new Set([...called.filter(id => Summoning.lives(id, here)), ...wild])];
     return local.length ? local : called;
   }
   private static lives(id: string, here: string): boolean {
-    return Canon.isSpecies(id) && !!Bestiary.creature(id).habitats?.includes(here);
+    return Bestiary.isSpecies(id) && !!Bestiary.creature(id).habitats?.includes(here);
   }
   // The kind of country a fight's ground is (Orsino's environment: a town, a cave, the region's terrain).
   static habitat(environment?: string): string | undefined {

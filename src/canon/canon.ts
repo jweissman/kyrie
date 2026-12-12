@@ -386,6 +386,7 @@ export class Canon {
   }
   // The bestiary's tables, for its port (src/ports/bestiary.ts).
   static cataloguedKinds(): string[] { return this.catalogued; }
+  static speciesId(id: string): string { return this.resolve('species', id); }
   static habitatTable(): Record<string, Habitat> { return this.habitats; }
   static speciesTable(): Record<string, Species> { return this.species; }
   static variationTable(): Record<string, Overlay> { return this.variations; }
@@ -405,14 +406,15 @@ export class Canon {
   }
 }
 // The fantasy rules as the runtime asks of them (src/ports/installed.ts): their conditions, bodies and bestiary,
-// materials, belief and vocabulary, abilities, traits, callings and rule constants, one installation; named the
-// composition root's where they load, and a campaign's unless it brings its own.
+// materials, belief and vocabulary, abilities, traits, callings and rule constants, one installation;
+// named the composition root's where they load, and a campaign's unless it brings its own.
 export const FantasyRules: InstalledDomain = Object.freeze({
   id: 'fantasy-rules',
   conditions: { condition: Canon.conditionOf.bind(Canon), exact: Canon.conditionExact.bind(Canon),
     resolve: Canon.conditionKey.bind(Canon) },
   bodies: { kind: Canon.bodyKind.bind(Canon), soul: Canon.soul.bind(Canon) },
   bestiary: { creature: Canon.creature.bind(Canon), temperament: Canon.temperament.bind(Canon),
+    isSpecies: Canon.isSpecies.bind(Canon), resolve: Canon.speciesId.bind(Canon),
     catalogued: Canon.cataloguedKinds.bind(Canon), habitats: Canon.habitatTable.bind(Canon),
     species: Canon.speciesTable.bind(Canon), variations: Canon.variationTable.bind(Canon) },
   materials: { material: Canon.materialOf.bind(Canon) },
