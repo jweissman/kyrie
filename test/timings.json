@@ -1800,6 +1800,7 @@
     "test/small/dead-not-ordered.test.ts": 1259,
     "test/small/debt-kinds-named.test.ts": 402,
     "test/small/declaration-shapes.test.ts": 7727,
+    "test/small/writers-words.test.ts": 2300,
     "test/small/declared-joined.test.ts": 2158,
     "test/small/declared-verbs.test.ts": 1062,
     "test/small/deep-answers.test.ts": 371,

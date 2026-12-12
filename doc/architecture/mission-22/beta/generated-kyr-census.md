@@ -359,3 +359,28 @@ Those are the next cuts, by file, with a writer each.
 Parsed at a fresh start (scripts/performance/fresh-start.ts rounds, against the base): s0 546 -> 219 KB, a1 641 -> 139
 KB. The start's time moved by less than this machine's noise (warm s0, six interleaved runs each: medians about 4.7 s
 here and 4.5 s on the base, the spread 4.1-9.1 s).
+
+**Main went red, and why the proof missed it (14 December, night).** The branch landed and was reverted (def61f331):
+four specs failed in CI, and three more in the night's lanes. None was the game: on a1 the campaign module and
+the canonical game are byte for byte main's (the worktree's path aside), the green's stands and crops among them.
+Each was a reader of the writers' words:
+
+- test/natural-history, test/bestiary and test/community matched `RegionGrowth.lines` with regexes for its Kyr
+  (`Thing … is scenery`, `Item …_1 "…" is herbs`), and found a value's line in its place;
+- test/stock-opening-off read the country's files as text, and the company's line (` at s1_green.`), now a value
+  of the company's template, stood beside its file, not in it;
+- test/small/declaration-shapes counted the shapes known after two countries, a count that included whatever the
+  parse store had kept from earlier runs: 193 or more on a warm machine, 90 in CI's shard, 30 cold.
+
+The proof compared what the game is made of, never what is read of the words, and the branch's own run took the
+specs reached by the writers only in part: the lazy placements', renewal's and the kept country's, not natural
+history or stock-opening-off (CI's push lane), nor the bestiary or community (the night's); declaration-shapes passed
+on a warm store. Mended: the readers read the words as Kyr (ModuleSource.text for a
+writer's lines, ModuleSource.whole for a file and what was declared beside it); declaration-shapes reads cold, its
+store set aside and no shape known before its first country (cold: 30 known and 50 filled, where the base had 281
+and 1 617). The proof gains a third check, test/small/writers-words, on the push lane: a country's files read whole
+are the files written as text, byte for byte; each writer's lines that hold values, read as Kyr, are its lines
+written as text; and no spec reads such a writer's lines but as Kyr. The specs of the writers touched (natural
+history, the bestiary, community, the wild country, stock-opening-off, the kept country, the lazy placements,
+renewal, growth, the word's leads, the hidden way, composition and the drawn replay) are run before such a branch
+lands, not left to the night.
