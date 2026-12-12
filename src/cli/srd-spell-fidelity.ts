@@ -3,7 +3,6 @@ import concordance from '../../data/sources/srd35/concordance.json';
 import { Amounts } from '../rules/amounts';
 import { Lasting } from '../rules/lasting';
 import { Canon } from '../canon/canon';
-import { CanonRuntime } from '../canon/canon-runtime';
 import type { Ability } from '../rules/catalog-schema';
 import type { Effect } from 'kyr-lang';
 import { SpellResolution } from './srd-spell-resolution';
@@ -22,7 +21,7 @@ export interface SrdSpell {
   name: string; school: string; descriptors: string[]; levels: Record<string, number>; range: string; targets: string;
   duration: string; save: string; sr: string; attack?: string;
   damage?: { dice: string; per?: string; max?: string; type: string; plus?: string };
-  heal?: { dice?: string; amount?: number; plus?: string; max?: string };
+  heal?: { dice: string; plus?: string; max?: string };
 }
 export interface Field { verdict: Verdict; ours: string; theirs: string }
 export const spellFields = ['level', 'school', 'dice', 'type', 'save', 'dc', 'attack', 'resist', 'target', 'duration'] as const;
@@ -43,19 +42,15 @@ export class SpellFidelity {
     return Object.entries(this.map).filter(([id]) => Canon.abilities[id]?.spell).map(([id, key]) => this.row(id, key));
   }
   static row(id: string, key: string, ability: Ability = Canon.abilities[id]!): SpellRow {
-    // Catalog abilities may still be written in Kyr's effect language (`effect`) rather than as lowered `effects`.
-    // Grade the executable ability the fight receives, not only one of its two authoring representations. Cure
-    // Wounds already ran with the SRD's dice, scaling and target, but the ledger had called every one divergent.
-    const executed = ability.effects ? ability : { ...ability, effects: CanonRuntime.ability(id, ability).effects };
     const s = this.spells[key]!, level = this.listed(s, ability.spell!.tradition), r = SpellResolution;
-    const difficulty = r.dc(executed, s, level ?? ability.spell!.level);
+    const difficulty = r.dc(ability, s, level ?? ability.spell!.level);
     const fields = { level: this.level(ability, s), school: this.same(ability.spell!.school ?? '', s.school),
-      dice: this.dice(executed, s), type: this.type(executed, s), save: this.save(executed, s),
+      dice: this.dice(ability, s), type: this.type(ability, s), save: this.save(ability, s),
       dc: level === undefined && (difficulty.ours || difficulty.theirs)
         ? { verdict: 'differs' as const, ours: difficulty.ours, theirs: this.missingList(ability.spell!.tradition) }
-        : this.measured(difficulty), attack: this.measured(r.attack(executed, s)),
-      resist: this.resist(executed, s),
-      target: this.measured(r.target(id, executed, s)), duration: this.same(this.lasts(executed, s), this.theirs(s)) };
+        : this.measured(difficulty), attack: this.measured(r.attack(ability, s)),
+      resist: this.resist(ability, s),
+      target: this.measured(r.target(id, ability, s)), duration: this.same(this.lasts(ability), this.theirs(s)) };
     for (const [field, rule] of Object.entries(this.conversions[id] ?? {})) {
       const f = fields[field as keyof typeof fields];
       if (f?.verdict === 'differs') { fields[field as keyof typeof fields] = { verdict: 'converted', ours: rule, theirs: f.theirs }; }
@@ -108,12 +103,9 @@ export class SpellFidelity {
         strength: 10, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 }));
     } catch { return text; }
   }
-  static srdMean(d: { dice?: string; amount?: number; per?: string; max?: string; plus?: string },
-    level: number): string {
-    if (d.amount !== undefined) { return String(d.amount); }
-    const dice = d.dice!;
-    const [count, sides] = dice.split(/[d+]/).map(Number) as [number, number];
-    const flat = Number(dice.split('+')[1] ?? 0), die = (sides + 1) / 2;
+  static srdMean(d: { dice: string; per?: string; max?: string; plus?: string }, level: number): string {
+    const [count, sides] = d.dice.split(/[d+]/).map(Number) as [number, number];
+    const flat = Number(d.dice.split('+')[1] ?? 0), die = (sides + 1) / 2;
     const most = d.max ? Number(d.max.split('d')[0]) : Infinity;
     const times = d.per === 'level' ? Math.min(level, most) : d.per === 'two levels' ? Math.min(Math.floor(level / 2), most) : 1;
     const cap = Number(d.plus?.match(/(\d+)$/)?.[1] ?? Infinity), plus = d.plus ? Math.min(level, cap) : 0;
@@ -152,20 +144,14 @@ export class SpellFidelity {
   }
   // How long what it lays lasts, at the same four casting levels as harm. The former census called every duration
   // of twenty rounds or more `long`, falsely making a minute, ten minutes and an hour the same spell duration.
-  private static lasts(a: Ability, s: SrdSpell): string {
+  private static lasts(a: Ability): string {
     const laid = a.effects?.find(e => e.kind === 'apply');
     if (laid?.kind !== 'apply') { return 'instant'; }
-    // Acid Arrow deals its first round of harm immediately, then its applied acid accounts for the additional
-    // rounds. Compare the whole spell duration, not only the lingering condition.
-    const first = /^1 round \+/.test(s.duration.toLowerCase()) && a.effects?.some(e => e.kind === 'damage') ? 1 : 0;
-    return this.duration(this.levels.map(level => first + Lasting.at(laid.duration, level)));
+    return this.duration(this.levels.map(level => Lasting.at(laid.duration, level)));
   }
   private static theirs(s: SrdSpell): string {
     const d = s.duration.toLowerCase();
     if (d.startsWith('instantaneous')) { return 'instant'; }
-    if (d === '1 round + 1 round per three levels') {
-      return this.duration(this.levels.map(level => 1 + Math.floor(level / 3)));
-    }
     const scaled = d.match(/^(\d+)\s+(rounds?|min(?:ute)?s?[.]?|hours?)\/level/);
     if (scaled) {
       const unit = scaled[2]!, multiplier = unit.startsWith('round') ? 1 : unit.startsWith('hour') ? 600 : 10;

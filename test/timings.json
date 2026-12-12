@@ -8,7 +8,6 @@
     "data/adventures/romance/specs": 4690,
     "data/adventures/sallowfield/specs": 1100,
     "test/flare.test.ts": 1000,
-      "test/polar-ray.test.ts": 1000,
     "test/gold-rounds.test.ts": 283072,
     "test/gold-rounds-b.test.ts": 255839,
     "test/adventures-entered.test.ts": 254492,

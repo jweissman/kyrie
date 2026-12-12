@@ -425,12 +425,9 @@
   "lightning_bolt": "test/lightning-bolt.test.ts",
   "burning_hands": "test/burning-hands-fireball.test.ts",
   "fireball": "test/burning-hands-fireball.test.ts",
-  "flare": "test/flare.test.ts",
-  "polar_ray": "test/polar-ray.test.ts",
   "sleep": "test/sleep.test.ts",
   "chain_lightning": "test/chain-lightning.test.ts",
   "cure": "test/cure-wounds.test.ts",
-  "cure_minor": "test/cure-wounds.test.ts",
   "cure_moderate": "test/cure-wounds.test.ts",
   "cure_serious": "test/cure-wounds.test.ts",
   "cure_critical": "test/cure-wounds.test.ts",
@@ -470,10 +467,6 @@
   },
   "fireball": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
-  },
-  "cure_minor": {
-   "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 51)",
-   "dc": "harmless: none is made by the living (srd-proving-cases.md, case 51)"
   },
   "cure": {
    "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",

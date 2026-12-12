@@ -44,16 +44,6 @@ Feature: Spellcasting
     In: the SRD fidelity census
     Test: compares durations at four casting levels instead of calling every long duration equal
 
-  Scenario: The executable effects of the five ordinary Cure spells agree with their SRD amounts and targets
-    Spec: test/srd-fidelity.test.ts
-    In: the SRD fidelity census over executable spell effects
-    Test: grades the executable effects of spells authored in Kyr text, including the whole ordinary Cure family
-
-  Scenario: Polar Ray is the SRD's eighth-level ranged touch, scaling to twenty-five dice with no save
-    Spec: test/polar-ray.test.ts
-    In: Polar Ray, by the SRD's numbers
-    Test: is an eighth-level evocation, 1d6 a casting level to twenty-five, with spell resistance and no save
-
   @OR-1328 @P1 @requirement
   Scenario: The effect language cannot refer back to what a sentence did
     Wanted: The effect language cannot refer back to what a sentence did: "heal half the damage dealt" (vampiric
