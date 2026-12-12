@@ -52,7 +52,7 @@ export class Encyclopedia {
         + 'statbox and its levels, and then as Imbar knows it, who takes it up and what folk make of them.'] },
       { id: 'perks', title: EncyclopediaBooks.title('perks'), sections: Encyclopedia.take(phb, ['traits-perk', 'feats']), lede: [
         'What sets a person apart: the gift a life begins with, and the feats a calling offers as it goes on. Each says '
-        + 'what it does in play.'] },
+        + 'what it does.'] },
       { id: 'lives', title: EncyclopediaBooks.title('lives'), sections: Encyclopedia.take(phb, ['backgrounds', 'skills', 'traits-lineage',
         'traits-character', 'traits-sign', 'traits-calling', 'advancement']), lede: ['What a person did before they set '
           + 'out, what they know how to do, what they are born with, and what comes to them as they go on.'] },

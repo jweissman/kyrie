@@ -61,11 +61,13 @@ export class EncyclopediaContents {
   }
   // A chapter's own contents, as its page stands (OR-8552: "TOCs very impoverished and don't reflect the structure of
   // the page"): every section and group at every depth, each by its emblem, and every entry under it by its name, a
-  // long run of them folded under its count (open where there are a dozen or fewer).
+  // long run of them folded under its count (open where there are a dozen or fewer). A section whose only children are
+  // its entries is that fold itself, its name the fold's head and its count beside it (the owner, 15 December: "`Level
+  // 1 > 19 entries v` could logically be one folder instead of two entries", OR-8606).
   toc(c: Chapter): string {
     return `<ol>${c.sections.map(s => EncyclopediaContents.li(s)).join('')}</ol>`;
   }
-  private static li(s: Section): string {
+  static li(s: Section): string {
     const members = [...(s.entries ?? []).map(e => [e.id, e.title] as const),
       ...(s.table?.ids ?? []).map((id, i) => [id, s.table!.rows[i]![0] ?? id] as const)];
     const listed = members.map(([id, t]) => `<li class="member"><a href="#${HandbookHtml.anchor(id)}">${
@@ -73,8 +75,12 @@ export class EncyclopediaContents {
     const folded = members.length ? `<details${members.length <= 12 ? ' open' : ''}><summary>${members.length} ${
       members.length === 1 ? 'entry' : 'entries'}</summary><ol class="members">${listed}</ol></details>` : '';
     const inner = (s.sections ?? []).map(x => this.li(x)).join('');
-    return `<li><a href="#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>${folded}${
-      inner ? `<ol>${inner}</ol>` : ''}</li>`;
+    const head = `<a href="#${HandbookHtml.anchor(s.id)}">${this.mark(s.category)}${this.esc(s.title)}</a>`;
+    if (members.length && !inner) {
+      return `<li><details${members.length <= 12 ? ' open' : ''}><summary>${head}<span class="n">${members.length}</span>`
+        + `</summary><ol class="members">${listed}</ol></details></li>`;
+    }
+    return `<li>${head}${folded}${inner ? `<ol>${inner}</ol>` : ''}</li>`;
   }
   // A chapter's head over its name: its book, and its part's emblem and word, back to that part in its book's page.
   static over(c: Chapter): string {
@@ -109,6 +115,7 @@ td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .chapters .chapter { display: flex; align-items: baseline; gap: 10px; font: 400 21px/1.25 var(--told); }
 .chapters .chapter:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
 .chapters .n { font: 500 11px/1 var(--do); letter-spacing: .18em; color: var(--dim); }
+.toc summary .n { margin-left: 1ch; font: 500 11px/1 var(--do); letter-spacing: .18em; color: var(--dim); }
 .heads { list-style: none; margin: 6px 0 0; padding: 0; font: 400 14.5px/1.9 var(--do); color: var(--dim); }
 .heads ol { list-style: none; margin: 0 0 2px; padding-left: 18px; }
 .toc details { margin: 0 0 4px 4px; } .toc summary { cursor: pointer; color: var(--dim); font-size: 13px; }

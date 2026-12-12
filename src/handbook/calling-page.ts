@@ -124,14 +124,25 @@ export class CallingPage {
   }
   // The rules' traits, read here once (a calling's ways, its first spells, its feats).
   private static get traits() { return Canon.traits; }
-  private static feats(id: string, esc: (s: string) => string): string {
-    const rows = Object.entries(CallingPage.traits).filter(([, t]) => t.category === 'feat'
+  // Its aspects, one table (the owner, 15 December: "'Its ways' is _not_ a helpful heading; again, maybe better just
+  // to say 'Aspects' or not say it at all (ie merge with the feats table)", OR-8607): the ways it is taken up by
+  // first, each chosen at the making, then the feats it offers by level.
+  static aspects(id: string, ways: readonly CallingWay[], esc: (s: string) => string): string {
+    const begun = ways.map(w => `<tr><td>Taken up</td><td>${esc(w.name)}</td><td>${esc(w.line || '—')}</td></tr>`).join('');
+    const feats = Object.entries(CallingPage.traits).filter(([, t]) => t.category === 'feat'
       && (t.requires?.class === id || t.requires?.classes?.includes(id)))
       .sort(([, a], [, b]) => (a.requires?.level ?? 1) - (b.requires?.level ?? 1) || a.name.localeCompare(b.name))
       .map(([trait, t]) => `<tr><td>${t.requires?.level ?? 1}</td><td>${esc(t.name)}</td><td>${esc(
         HandbookText.trait(trait).join(' ') || t.description || '—')}</td></tr>`).join('');
-    return rows ? `<h4 class="feats-head">Feats</h4><div class="scroll"><table class="feats"><thead><tr><th>Level</th><th>Feat</th>`
-      + `<th>What it gives</th></tr></thead><tbody>${rows}</tbody></table></div>` : '';
+    return begun || feats ? `<h4 class="feats-head">Aspects</h4><div class="scroll"><table class="feats"><thead><tr>`
+      + `<th>Level</th><th>Aspect</th><th>What it gives</th></tr></thead><tbody>${begun}${feats}</tbody></table></div>` : '';
+  }
+  // Its telling (OR-8607: "italicized paragraphs that should be strung together … The first sentence can be an
+  // italicized epigram floating above"): its first sentence the epigram, the rest one run of plain prose.
+  static told(text: readonly string[]): { epigram: string; prose: string } {
+    const all = text.map(p => p.trim()).filter(Boolean).join(' ');
+    const m = /^(.+?[.!?])(?:\s+|$)([\s\S]*)$/.exec(all);
+    return m ? { epigram: m[1]!, prose: m[2]!.trim() } : { epigram: all, prose: '' };
   }
   // Its account after its definition: who becomes one, how they are seen, where they gather and what they are paid, in
   // that order, one continuous telling (OR-8552: never under heads).
@@ -148,29 +159,28 @@ export class CallingPage {
       e.levels!.some(x => x.casts) ? `<td>${esc(l.casts ?? '')}</td>` : ''}<td>${esc(l.gains.join('; ') || '—')}</td></tr>`).join('');
     const casts = e.levels?.some(x => x.casts) ? `<th>${e.levels.some(x => /power/.test(x.casts ?? '')) ? 'Powers' : 'Slots'}</th>` : '';
     const classId = e.id.startsWith('class:') ? e.id.slice('class:'.length) : '';
-    const text = (e.text ?? []).map(p => `<p class="text">${esc(p)}</p>`).join('');
+    const { epigram, prose } = CallingPage.told(e.text ?? []);
+    const text = prose ? `<p class="prose">${esc(prose)}</p>` : '';
     const parts = (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${esc(h)}.</b> ${esc(p)}</p>`).join('');
-    const ways = e.ways?.length ? `<div class="ways"><p class="label">Its ways</p>${e.ways.map(w => `<p><b>${esc(w.name)}.</b> ${
-      esc(w.line)}</p>`).join('')}</div>` : '';
     return `<article class="item entry calling-page" id="${anchor}"><h3>${figure}${esc(e.title)}</h3>`
+      + (epigram ? `<p class="epigram">${esc(epigram)}</p>` : '')
       + (own.kind ?? (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : '')) + (StatBlock.html(e, esc) ?? '')
       + `<div class="scroll"><table class="levels"><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th></tr>`
       + `</thead><tbody>${levels}</tbody></table></div>`
-      + (classId ? CallingPage.feats(classId, esc) : '')
-      + (e.rules?.length ? `<div class="rules"><p class="label">In play</p>${e.rules.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : '')
-      + text + parts + ways + see + '</article>';
+      + (classId ? CallingPage.aspects(classId, e.ways ?? [], esc) : '')
+      + (e.rules?.length ? `<div class="rules"><p class="label">Rules</p>${e.rules.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : '')
+      + text + parts + see + '</article>';
   }
   // Its page's own setting, beside the encyclopedia's (the figure's sizes are the design system's: FigureMark.css).
   static readonly css = `
 .entries.pages { columns: 1; } .entries.pages .entry { max-width: 46em; }
 .calling-page:target { background: none; }
 .calling-page h3 { gap: 12px; font: 400 30px/1.15 var(--told); } .calling-page .entry-figure { color: var(--ink); }
-.calling-page .text:first-of-type { font-size: 1.06em; }
+.calling-page .epigram { margin: 2px 0 10px; font: italic 400 1.12em/1.45 var(--told); color: var(--dim); max-width: 40em; }
+.calling-page .prose { margin: 12px 0; font-style: normal; }
 .calling-page .levels { width: 100%; font-size: 14.5px; } .calling-page .levels td:first-child { width: 3.5em; }
-.calling-page .feats { width: 100%; font-size: 14.5px; }
+.calling-page .feats { width: 100%; font-size: 14.5px; } .calling-page .feats td:first-child { white-space: nowrap; }
 .calling-page .feats-head { margin: 18px 0 4px; font: 600 16px/1.3 var(--told); letter-spacing: 0;
   text-transform: none; color: var(--rubric); }
-.calling-page .ways { margin-top: 12px; padding-top: 8px; border-top: 1px dotted var(--rule); font-size: 16px; }
-.calling-page .ways p { margin: 4px 0; }
 ${FigureMark.css}`;
 }

@@ -1,9 +1,12 @@
+import { CallingPage } from '../../src/handbook/calling-page';
 import { describe, expect, it } from 'bun:test';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { CatalogContext } from '../../src/item-catalog';
 import { Handbooks } from '../../src/handbook/handbooks';
 import { HandbookPublisher } from '../../src/handbook/publish';
 import type { Entry, Section } from '../../src/handbook/model';
+import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
+import { EncyclopediaContents } from '../../src/handbook/encyclopedia-contents';
 
 // OR-124, OR-7789 and OR-7812: breadth is not a pile of names. Every chapter has something worth reading,
 // and the major kinds expose the particular lore or consequence that lets a reader tell one entry from another.
@@ -52,4 +55,39 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
     expect(entries('gods').filter(page => !page.text?.join('').trim()).map(page => page.id)).toEqual([]);
     expect(entry('plane:imbar').text?.join(' ')).toMatch(/world under the sky/i);
   });
+  // "What does 'In Play' mean? Everything is 'In Play'" (the owner, 15 December, OR-8608): no heading, lede or line of
+  // the books says it; each section is named for what it holds.
+  it('never says "in play"', () => {
+    const said = book.chapters.flatMap(chapter => [...(chapter.lede ?? []), ...entries(chapter.id).flatMap(page =>
+      [...page.text ?? [], ...(page.parts ?? []).flat(), ...page.rules ?? []].map(line => `${page.id}: ${line}`))]);
+    expect(said.filter(line => /\bin play\b/i.test(line))).toEqual([]);
+    expect(['ability:x', 'item:x', 'trait:x'].map(id => EncyclopediaHtml.rulesNamed(id, false))).toEqual(['Effect', 'Use',
+      'Effect']);
+  });
+  // A section whose only children are its entries is one fold, its name the fold's head (OR-8606: "`Level 1 > 19
+  // entries v` could logically be one folder"); one with groups under it keeps them apart.
+  it('folds a section of entries alone under its own name', () => {
+    const entry = (id: string): Entry => ({ id, title: id } as Entry);
+    const level = EncyclopediaContents.li({ id: 'level-1', title: 'Level 1', entries: [entry('a'), entry('b')] } as Section);
+    expect(level.match(/<details/g)).toHaveLength(1);
+    expect(level).toMatch(/<summary><a href="#[^"]*">Level 1<\/a><span class="n">2<\/span><\/summary>/);
+    expect(level).not.toContain('entries</summary>');
+    const deep = EncyclopediaContents.li({ id: 'spells', title: 'Spells', entries: [entry('c')],
+      sections: [{ id: 'level-1', title: 'Level 1', entries: [entry('a')] } as Section] } as Section);
+    expect(deep).toContain('1 entry</summary>');
+  });
+  // A calling's page (OR-8607: "The first sentence can be an italicized epigram floating above … 'Its ways' is _not_ a
+  // helpful heading … maybe better just to say 'Aspects'"): its first sentence the epigram, the rest one run of plain
+  // prose, its ways told among its aspects, never under "Its ways".
+  it('sets a calling as an epigram, one run of prose and its aspects', () => {
+    expect(CallingPage.told(['A warrior stands.', 'They hold the line.', 'They are paid in bread.']))
+      .toEqual({ epigram: 'A warrior stands.', prose: 'They hold the line. They are paid in bread.' });
+    const page = CallingPage.html({ id: 'class:warrior', title: 'Warrior', text: ['A warrior stands. They hold.'],
+      ways: [{ name: 'Steady', does: 'holds' }] } as unknown as Entry, x => x, { see: '', anchor: 'warrior' });
+    expect(page).toContain('<p class="epigram">A warrior stands.</p>');
+    expect(page).toContain('<p class="prose">They hold.</p>');
+    expect(page).not.toContain('Its ways');
+    expect(page).toContain('Aspects');
+  });
 });
+

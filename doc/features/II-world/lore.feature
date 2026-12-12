@@ -386,8 +386,6 @@ Feature: Lore, history and the codex
       sections and groups nested; a navigational read from the question walks 2,475 pages of the frame, reaches every
       member and has no dead end. Also proved by › has no dead end: every page its way back, and every way back leads
       home to the question
-
-    Status: open (13 Dec)
     How: with OR-8504 (the encyclopedia agent's round 2)
     When: M22-beta, Game
 
@@ -472,7 +470,10 @@ Feature: Lore, history and the codex
       siblings than 'entries')." A contents node with one child folds into it (Level 1 with its 19 entries, one
       folder), held by a spec over every book's contents: no node with a single child folder | the owner, 15 December
       (asks/2026-12-15-encyclopedia-browse.md)
-    Status: open (15 Dec)
+    Spec: test/small/encyclopedia-depth.test.ts
+    In: the encyclopedia gives every part of Imbar a useful account
+    Test: folds a section of entries alone under its own name
+    Status: closed (15 Dec, books2-1215): EncyclopediaContents.li makes a section whose only children are its entries one fold, its name the head and its count beside it; one with groups keeps them apart
     When: M22-beta, World
 
   @OR-8607 @P2 @requirement
@@ -484,7 +485,10 @@ Feature: Lore, history and the codex
       italic epigram, the rest one plain run of prose; "Its ways" gone, its aspects told with the feats table; and the
       feats' own modelling reviewed (what a feat is, what it grants) as a row of its own if wanting | the owner, 15
       December (asks/2026-12-15-encyclopedia-browse.md)
-    Status: open (15 Dec)
+    Spec: test/small/encyclopedia-depth.test.ts
+    In: the encyclopedia gives every part of Imbar a useful account
+    Test: sets a calling as an epigram, one run of prose and its aspects
+    Status: closed (15 Dec, books2-1215): CallingPage.told sets the first sentence as an italic epigram and the rest as one run of plain prose; CallingPage.aspects tells its ways among its aspects with its feats, "Its ways" gone; the feats' own modelling is left to a row of its own if wanted
     When: M22-beta, World
 
   @OR-8608 @P3 @requirement
@@ -493,5 +497,8 @@ Feature: Lore, history and the codex
       encyclopedia user text." The phrase removed from every heading and line the encyclopedia shows, each section
       named for what it holds, and a lint that refuses it in the books' text | the owner, 15 December
       (asks/2026-12-15-encyclopedia-browse.md)
-    Status: open (15 Dec)
+    Spec: test/small/encyclopedia-depth.test.ts
+    In: the encyclopedia gives every part of Imbar a useful account
+    Test: never says "in play"
+    Status: closed (15 Dec, books2-1215): no chapter, entry, part or rule of the books says "in play"; a section of rules is named for what it holds (EncyclopediaHtml.rulesNamed: Special abilities, Use, Effect; Rules on a calling's page)
     When: M22-beta, World

@@ -18,6 +18,11 @@ import { DrawnEmblems } from '../presentation/drawn-emblems';
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
 // like, what it does in play, and where to read on.
 export class EncyclopediaHtml {
+  // What an entry's rules section holds, named so (the owner, 15 December: "What does 'In Play' mean? Everything is 'In
+  // Play'", OR-8608): a creature's special abilities, an item's use, and what anything else does, its effect.
+  static rulesNamed(id: string, creature: boolean): string {
+    return creature ? 'Special abilities' : id.startsWith('item:') ? 'Use' : 'Effect';
+  }
   // Opened over the game (EncyclopediaOverlay's frame): marked within, and its way back puts it away, said to the game.
   static readonly within = 'if (self !== top) { document.documentElement.classList.add(\'within\'); '
     + 'document.addEventListener(\'click\', e => { const a = e.target.closest && e.target.closest(\'.back-to\'); '
@@ -156,7 +161,7 @@ export class EncyclopediaHtml {
     const text = EncyclopediaWords.html(e.text ?? [], this.where, 'text');
     const parts = (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${EncyclopediaHtml.esc(h)}.</b> ${
       EncyclopediaWords.inline(p, this.where)}</p>`).join('');
-    const rules = e.rules?.length ? `<div class="rules"><p class="label">${spell ? 'Effect' : creature ? 'Special abilities' : 'In play'}</p>${
+    const rules = e.rules?.length ? `<div class="rules"><p class="label">${EncyclopediaHtml.rulesNamed(e.id, creature)}</p>${
       e.rules.map(r => this.rule(r)).join('')}</div>` : '';
     const body = creature || ancestry ? facts + text + parts + rules
       : spell ? facts + rules + text + parts
