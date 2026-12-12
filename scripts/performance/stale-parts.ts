@@ -28,7 +28,7 @@ export class StaleParts {
     '../../src/presentation/engaged:Engaged:tabled', '../../src/presentation/headings:Headings:of',
     '../../src/presentation/undertakings:Undertakings:shown', '../../src/presentation/deeds:Deeds:seen',
     '../../src/presentation/trade-model:TradeModel:at', '../../src/presentation/services:Services:of', '../../src/presentation/stakes:Stakes:of',
-    '../../src/presentation/owed:Owed:of', '../../src/presentation/owed:Owed:shown', '../../src/presentation/company-recall:CompanyRecall:of',
+    '../../src/narrative/owed:Owed:of', '../../src/narrative/owed:Owed:shown', '../../src/presentation/company-recall:CompanyRecall:of',
     '../../src/ui/screen-prices:ScreenPrices:items', '../../src/ui/screen-prices:ScreenPrices:fees',
     '../../src/presentation/quarters:Quarters:shown', '../../src/ui/exposure:Exposure:of', '../../src/presentation/carriers:Carriers:worn',
     '../../src/ui/withheld:Withheld:rows', '../../src/ui/choice-grouping:ChoiceGrouping:group',

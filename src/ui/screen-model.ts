@@ -9,7 +9,7 @@ import { Passages } from '../presentation/passages';
 import { KnownNames } from '../presentation/known-names'; import { Engaged } from '../presentation/engaged';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { AbilityRows } from './ability-rows'; import { SpellSchools } from '../presentation/spell-schools';
-import { Portraits } from './portraits'; import { Treasure } from '../presentation/treasure'; import { Owed } from '../presentation/owed'; import { BackgroundCatalog } from '../rules/background-catalog';
+import { Portraits } from './portraits'; import { Treasure } from '../presentation/treasure'; import { Owed } from '../narrative/owed'; import { BackgroundCatalog } from '../rules/background-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions'; import { Advancement } from '../rules/advancement';
 import { Bodies } from '../ports/bodies'; import { Content } from '../content';
 import { Illumination } from './illumination'; import { Wards } from '../presentation/wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';

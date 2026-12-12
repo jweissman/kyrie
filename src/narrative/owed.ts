@@ -1,8 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Change, Module, Operator, World } from 'kyr-lang';
-import { Treasure } from './treasure';
+import { Valuable } from '../campaign/valuable';
 import type { ItemCatalog } from '../item-catalog';
-import { PlayerRevision } from './player-revision';
 
 // Who has something for the company now (the owner, 7 November: the wagoner got out of the ditch would pay two coin
 // to be told so, and nothing showed it; "a payoff waiting is invisible"): someone with a thing to be said to them,
@@ -27,14 +26,15 @@ export class Owed {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor) { return []; }
     const paying = Owed.paid(campaign, campaign.offeredOf(Owed.spoken(campaign.module)) ?? [], actor, world);
-    if (Owed.checking) { Owed.check(paying, Owed.paid(campaign, PlayerRevision.of(campaign).offered, actor, world)); }
+    if (Owed.checking) { Owed.check(paying, Owed.paid(campaign, Owed.checking(campaign), actor, world)); }
     return paying;
   }
   private static paid(campaign: Campaign, offered: readonly Operator[], actor: string, world: World): Operator[] {
     return offered.filter(o => o.topic && o.speaker && Owed.pays(o, actor, world, campaign.catalog));
   }
-  // The oracle (a spec's): what pays, of the topics alone, held to what pays of every act on offer.
-  static checking = false;
+  // The oracle (a spec's): what pays, of the topics alone, held to what pays of every act on offer, as the spec gives
+  // them (PlayerRevision's offered: the presentation it is of stands above this reading).
+  static checking: ((campaign: Campaign) => readonly Operator[]) | undefined;
   static readonly checked = { asked: 0, differ: [] as string[] };
   private static check(some: readonly Operator[], whole: readonly Operator[]) {
     this.checked.asked++;
@@ -68,6 +68,6 @@ export class Owed {
   // A thing given that is worth something: a treasure, or of a kind the catalog prices.
   private static worth(world: World, catalog: ItemCatalog, thing: string): boolean {
     const kind = world.module.relations.some(r => r.name === 'itemKind') ? world.one('itemKind', thing) : undefined;
-    return Treasure.valuable(world, thing) || (catalog.find((kind ?? thing).replace(/^.*__/, ''))?.value ?? 0) > 0;
+    return Valuable.is(world, thing) || (catalog.find((kind ?? thing).replace(/^.*__/, ''))?.value ?? 0) > 0;
   }
 }

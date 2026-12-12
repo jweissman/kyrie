@@ -21,7 +21,7 @@ import { PlayerFrame } from '../../src/presentation/player-frame';
 import { ArrivalAttention } from '../../src/presentation/arrival-attention';
 import { Campaign } from '../../src/campaign/campaign';
 import { AimLeads } from '../../src/presentation/aim-leads';
-import { Owed } from '../../src/presentation/owed';
+import { Owed } from '../../src/narrative/owed';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 

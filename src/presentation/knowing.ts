@@ -1,5 +1,6 @@
 import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
+import { Valuable } from '../campaign/valuable';
 import type { Campaign } from '../campaign/campaign';
 import { type Call, type Operator, ModuleWriter, ObservationText, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
@@ -164,10 +165,7 @@ export class Knowing {
   }
   // Whether something is a treasure (its kind valuable, by the catalog: see Overlays.declareWorth). An engine reading,
   // read through this door by the screen too (ui/treasure).
-  static valuable(w: World, id: string): boolean {
-    const kind = w.module.relations.some(r => r.name === 'valuable') ? w.one('itemKind', id) : undefined;
-    return !!kind && w.test(ModuleWriter.call('valuable', kind));
-  }
+  static valuable(w: World, id: string): boolean { return Valuable.is(w, id); }
   // Whose a thing is, when it is someone's other than the company's: theirs, not spoils to be led to (the page led with
   // the hobs' rings in their own store after "Don't touch nothing", and brought the raiders down on a lone newcomer:
   // register M19-233).

@@ -1,7 +1,7 @@
 import { Canon } from '../canon/canon';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
-import { Owed } from '../presentation/owed';
+import { Owed } from './owed';
 import type { Campaign } from '../campaign/campaign';
 import type { Happening } from './happening';
 
