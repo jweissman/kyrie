@@ -110,6 +110,11 @@ export class Words {
     return Words.upper(note.replace(/^(who|that|whose)\s+(?=\S)/i, m => (/^whose/i.test(m) ? 'Whose ' : '')));
   }
   static short(name: string): string { return name.split(', ')[0]!; }
+  // The last thing done and the first thing that came of it, said as one, the act a sentence with its stop: where a
+  // game is taken up again (EngineHost's recap), as every client tells it.
+  static recalled(said: string, told: string): string {
+    return `${said}${/[.!?]$/.test(said) ? '' : '.'} ${told}`.trim();
+  }
   // Choices that differ in one part only (four words to press on a casket) are said once, the words apart: what they
   // share before and after, and each one's own part; nothing when they have too little in common to be worth it.
   static shared(labels: string[]): { lead: string; tail: string; parts: string[] } | undefined {

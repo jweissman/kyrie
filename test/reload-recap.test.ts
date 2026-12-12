@@ -27,6 +27,8 @@ describe('a game taken up again', () => {
     const opened = new Kept(), frame = await opened.handle({ kind: 'resume', saved });
     expect(frame.leaf.recap?.aim).toBe(last.screen.objectives[0]);
     expect(frame.leaf.recap?.last?.said).toBe(last.entries.at(-1)!.said);
+    const told = frame.question?.told?.find(p => p.kind === 'recap'), was = frame.leaf.recap!.last!;
+    expect(told?.kind === 'recap' && told.last?.line).toBe(`${was.said}${/[.!?]$/.test(was.said) ? '' : '.'} ${was.told}`.trim());
     const next = await opened.handle({ kind: 'perform', command: 'wait' });
     expect(next.leaf.recap).toBeUndefined();
   }, 120000);

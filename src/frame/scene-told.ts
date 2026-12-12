@@ -4,6 +4,7 @@ import type { Screen } from '../presentation/screen-types';
 import type { Focus } from '../session/focus';
 import { Illumination } from '../ui/illumination';
 import { Typography } from '../presentation/typography';
+import { Words } from '../presentation/words';
 import { ToldLines } from '../presentation/told-lines';
 import { SpeechTurns } from '../presentation/speech-turns';
 import { Sure } from '../presentation/sure';
@@ -25,7 +26,7 @@ import { Sure } from '../presentation/sure';
 // (the Look lens), something having been done where the company stands; travel: the journey just made, leg by leg,
 // is the frame's (Frame.travel), drawn as it went.
 export type ToldPart =
-  | { kind: 'recap'; aim?: string; last?: { said: string; told: string; at: string } }
+  | { kind: 'recap'; aim?: string; last?: { said: string; told: string; at: string; line: string } }
   | { kind: 'journey'; lines: string[]; travel?: true }
   | { kind: 'came'; text: string }
   | { kind: 'dark'; text: string }
@@ -211,7 +212,8 @@ export class SceneTold {
     const placeLines = stayed && situation.length ? [this.first(situation[0]!)] : situation;
     return [
       ...recap && (recap.aim || recap.last) ? [{ kind: 'recap' as const, ...recap.aim ? { aim: recap.aim } : {},
-        ...recap.last ? { last: recap.last } : {} }] : [],
+        ...recap.last ? { last: { ...recap.last, line: Words.recalled(recap.last.said, recap.last.told) } } : {} }]
+        : [],
       ...dark ? [{ kind: 'dark' as const, text: dark }] : [],
       ...at.travel || leaf.moved && leaf.journey?.length ? [{ kind: 'journey' as const,
         lines: leaf.moved ? leaf.journey ?? [] : [], ...at.travel ? { travel: true as const } : {} }] : [],

@@ -98,13 +98,13 @@ export class Told {
     </>;
   }
   // Where the company left off, taken up again: what it is about, and the last thing it did.
-  static Recap({ recap }: { recap: NonNullable<Frame['leaf']['recap']> }) {
+  static Recap({ recap }: { recap: Extract<ToldPart, { kind: 'recap' }> }) {
     return (
       <div className="recap" aria-label="Where you left off">
         <p className="label">Where you left off</p>
         {recap.aim && <p>{Typography.curl(recap.aim)}</p>}
         {recap.last && <p className="last"><span className="at">{recap.last.at}</span> {Typography.curl(
-          `${recap.last.said}${/[.!?]$/.test(recap.last.said) ? '' : '.'} ${recap.last.told}`.trim())}</p>}
+          recap.last.line)}</p>}
       </div>
     );
   }
