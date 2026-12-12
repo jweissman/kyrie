@@ -22,6 +22,11 @@ describe('an aim as a row says it', () => {
   it('cuts an aim that says how things stand at a joint, not at its first word', () => {
     expect(AimSaid.short('The toll-boy is in the lockup for a toll he says he paid.')).toBe('The toll-boy is in the lockup');
   });
+  // The owner's Tethys (15 December): "Resolve to find out why the survey outpost", a question left open by the cut.
+  it('never cuts inside a question it has begun', () => {
+    expect(AimSaid.short('Find out why the survey outpost on Tethys IV went silent.'))
+      .toBe('Find out why the survey outpost on Tethys IV went silent');
+  });
 });
 
 // The aim followed, kept in view on the resting scene (OR-8140): its title, and its parts counted where it has more

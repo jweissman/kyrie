@@ -34,9 +34,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('What Tessary Owes in the browser', 
     const shots = process.env.TESSARY_SHOTS;
     if (shots) { await mkdir(shots, { recursive: true }); }
     const shot = async (name: string) => { if (shots) { await page.screenshot({ path: join(shots, `${width}-${name}.png`) }); } };
-    await page.waitForSelector('[data-action="start"]');
     await shot('title');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await shot('causeway');
     await act(d, '^To the Landgate');

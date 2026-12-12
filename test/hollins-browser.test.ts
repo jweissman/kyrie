@@ -34,8 +34,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Behind the Wainscot in the browser'
   it('comes down the moor road into Bootscrape, goes in by the Slot, and is in the Hall when the Clock strikes', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, query: '?campaign=hollins' });
-    await page.waitForSelector('[data-action="start"]');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Play begins on the map, Bootscrape's card over it; entered, the moor road is told.
     await d.enter();

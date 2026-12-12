@@ -23,8 +23,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('preparing spells', () => {
   it('goes from the place to the caster\'s page, and a spell is prepared in place of another there', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 820, height: 1180 },
       { site, pointer: true, query: '?campaign=test/fixtures/march/serewater-march.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // What you can do of yourself is with time (the time lens, Wait…).
     await driver.enter();

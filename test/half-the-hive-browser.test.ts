@@ -38,9 +38,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Half the Hive in the browser', () =
   it.each([[1440, 900, false], [390, 844, true]] as const)('at %ix%i', async (width, height, pointer) => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
       { site, pointer, query: '?campaign=half-the-hive' });
-    await page.waitForSelector('[data-action="start"]');
     await Page_.shot(page, `title-${width}`);
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await Page_.shot(page, `drove-road-${width}`);
     await Page_.act(d, '^To Smoke End');

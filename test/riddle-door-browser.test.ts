@@ -24,8 +24,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a riddle on a way', () => {
   it('shows every word in view under the door, and a word pressed asks first and then does that word', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: true, query: '?campaign=test/fixtures/probes/riddle-door/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // The door is on a way off this place: a thing at hand (the things lens), whose seven acts do not fit the four, so
     // it is one row; focused, its words are one row beside its other acts; focused, the four words are the four rows,
@@ -57,8 +55,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a riddle on a way', () => {
   it('replaces the foreground with its words, each once, commits nothing, and gives the surroundings back', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: true, query: '?campaign=test/fixtures/probes/riddle-door/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     const acts = () => page.evaluate(() => [...document.querySelectorAll('[data-act]')]
       .filter(e => (e as HTMLElement).offsetParent !== null).map(e => e.getAttribute('data-act')!));

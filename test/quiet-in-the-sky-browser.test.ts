@@ -34,8 +34,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Quiet in the Sky in the browser
   it('comes up the valley road into Larum, goes up through the White with the guide, and down onto the Field to Halt', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, query: '?campaign=the-quiet-in-the-sky' });
-    await page.waitForSelector('[data-action="start"]');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     expect(await text(page)).toMatch(/turf-roofed houses/);
     if (shots) { await page.screenshot({ path: `${shots}/browser-1-valley-road.png` }); }

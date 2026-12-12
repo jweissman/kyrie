@@ -1,0 +1,41 @@
+/// <reference lib="dom" />
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { SiteBuild } from '../src/cli/site-build';
+import { MonoBrowser } from './support/mono-browser';
+
+// A world of its own chosen at the door (OR-8611, the owner, 15 December: Tethys "took me to a 'party selection' page
+// (which doesn't make sense, the party selection flow should have been disabled a long time ago?) but I couldn't click
+// anything and the page seemed hung"): it sets out with the company its author made, on its first place, and no roster
+// to form a party from is drawn on the way. Opt in with KYRIE_BROWSER=1.
+describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => {
+  let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
+  beforeAll(async () => {
+    site = await mkdtemp(join(tmpdir(), 'kyrie-world-door-'));
+    await SiteBuild.site(site, {});
+    browser = await MonoBrowser.launch();
+  }, 300000);
+  afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); }, 60000);
+  for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    it(`opens Tethys on its first place, with no roster on the way, at ${size.width} by ${size.height}`, async () => {
+      const page = await browser.newPage({ viewport: size });
+      const errors: string[] = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.goto(`file://${join(site, 'index.html')}`);
+      await page.locator('.world[href*="tethys"]').click();
+      let roster = false;
+      const watching = setInterval(() => {
+        void page.getByText('Ready companies').count().then(n => { roster ||= n > 0; }, () => undefined);
+      }, 100);
+      // As the door opens it, in the console's own dress (the Spectrum): its first place named at the head.
+      await page.waitForFunction(() => document.body.innerText.includes('Halcyon’s docking ring')
+        || document.body.innerText.includes("Halcyon's docking ring"), undefined, { timeout: 60000 });
+      clearInterval(watching);
+      expect(roster).toBe(false);
+      expect(errors).toEqual([]);
+      await page.close();
+    }, 120000);
+  }
+});

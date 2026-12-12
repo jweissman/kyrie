@@ -57,10 +57,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     pointer) => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
       { site, pointer, query: '?campaign=test/fixtures/march/serewater-march.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    // Setting out is answered at once, before the world is built.
-    await page.click('[data-action="start"]');
-    expect(await page.waitForSelector('[data-mode="loading"]', { timeout: 150 })).toBeTruthy();
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     expect(await page.textContent('[data-id="place"]')).toBe('Reedwake quay');
     // The company's portraits are for their cards in a fight, their pages and their mark on the map, never what is

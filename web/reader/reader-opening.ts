@@ -55,9 +55,18 @@ export class ReaderOpening {
       // A drawn country's life is the engine's to hold (EngineCreation): where it stands, asked once it is drawn.
       const creation = setting.generated && campaign === 'world'
         ? await app.engine.request<CreationState>({ kind: 'creation' }) : undefined;
-      app.setState({ phase: 'company', campaign, seed: seed ?? choice?.seed ?? 'kyr', setting,
+      const formed = { campaign, seed: seed ?? choice?.seed ?? 'kyr', setting,
         party: creation ? [creation.member, ...party.slice(1)] : party, editing: -1,
-        origin: creation ? creation.origin : first?.id, named: false, creation });
+        origin: creation ? creation.origin : first?.id, named: false, creation };
+      // A world of its own (Tethys, chosen at the door or in New Game) sets out with the company its author made: a
+      // player never forms a party from a roster (the owner, 6 November; 15 December: "a 'party selection' page …
+      // should have been disabled a long time ago"). Set out once the page holds it, never drawing the roster.
+      if (!setting.generated) {
+        await new Promise<void>(done => app.setState({ ...formed, phase: 'loading' }, done));
+        await this.setOut();
+        return;
+      }
+      app.setState({ phase: 'company', ...formed });
       // Where the life begins is the world's (CreationFlow.circumstance); an address may name one (?origin=kin), for a
       // tester or a spec that must begin in a known circumstance.
       const named = app.props.query.get('origin');

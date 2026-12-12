@@ -18,8 +18,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`is a plain sheet on parchment at ${size.width}×${size.height}`, async () => {
       const { page, driver: d, errors } = await MonoBrowser.page(browser, size, { site, query: '?campaign=low-water' });
-      await page.waitForSelector('[data-action="start"]');
-      await d.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await d.mode('c');
       await page.waitForSelector('.character .values');

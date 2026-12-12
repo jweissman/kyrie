@@ -24,8 +24,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a thing on a way', () => {
   it('shows what can be done with it under it, and looking closer tells what it is', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?campaign=test/fixtures/probes/trapped-way/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Look…: what is on a way off this place is a thing at hand, its acts under its name in the things lens (never a
     // way's in Go…).
@@ -39,8 +37,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a thing on a way', () => {
   it('lets what can be tried on a thing that bars the way be tried', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 820, height: 1180 },
       { site, pointer: true, query: '?campaign=test/fixtures/probes/barred-way/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await (await driver.inLens('look', /^Push and pull/)).click();
     await driver.settle();
@@ -52,8 +48,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a thing on a way', () => {
   it('tells a trap that strikes on the way in before the place it leaves spent', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 820, height: 1180 },
       { site, pointer: true, query: '?campaign=test/fixtures/probes/trapped-way/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // The gate is the yard's one way on, offered on the scene as itself, "To the shed…" (M19-109). A way with a risk
     // on it asks first (the owner's play, 31 October: nothing that may hurt is done unasked).
@@ -76,8 +70,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a thing on a way', () => {
   it('leads a company a trap has put to sleep with lying as it is, until it wakes', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: true, query: '?campaign=test/fixtures/probes/sleep-rune/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // The one way on, among the engine's four (Glance.offer) or as itself.
     const way = page.locator('.act.opens-go, ol.led [data-act^="exit:"][data-act*="/0:"]').first();

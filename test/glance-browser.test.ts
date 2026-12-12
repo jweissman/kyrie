@@ -170,8 +170,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
   it('marks a way with no coming back before it is taken, and asks again', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?campaign=test/fixtures/probes/endings-ways/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // The drop is the ledge's one way on, so the scene offers it as itself, "To the still water…" (M19-109: two
     // clicks for no choice); the places lens, turned on by its key, still holds it, and says on it what it risks.
@@ -200,8 +198,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
     const steps = await Glancing.freezeland();
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?campaign=the-liberty-of-the-ice' });
-    await page.waitForSelector('[data-action="start"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     for (const step of steps) { await Glancing.act(page, d, step); }
     expect((await d.inspect()).glance?.sight).toBe('pellam__freezeland_scene');

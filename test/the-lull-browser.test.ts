@@ -34,8 +34,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Lull in the browser', () => {
   it('comes down the march road into Sixways, waits at the stone, and goes down into the Lull on its morning', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, query: '?campaign=the-lull' });
-    await page.waitForSelector('[data-action="start"]');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Play begins on the map, with Sixways' card over it; entered, the hamlet is told.
     await d.enter();

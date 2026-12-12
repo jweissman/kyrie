@@ -39,8 +39,11 @@ export class AimSaid {
     // toll he says he paid") had read "The for a toll he says he paid" (the atlas census, AT-01).
     const verb = title.split(' ')[0]!, told = AimSaid.stating.test(verb);
     if (sought && !told && `${verb} for ${sought[1]}`.length <= room) { return `${verb} for ${sought[1]}`; }
+    // Never inside a question it has begun: "Find out why the survey outpost on Tethys IV went silent" had read "…why
+    // the survey outpost" (the owner's Tethys, 15 December). Cut before its word, or not at all.
+    const asked = / (?:how|what|who|where|whether|why) /.exec(title)?.index ?? Infinity;
     const joints = [...title.matchAll(AimSaid.joints)]
-      .map(m => m.index!).filter(i => i >= 12 && i <= room);
+      .map(m => m.index!).filter(i => i >= 12 && i <= room && i <= asked);
     return joints.length ? title.slice(0, joints.at(-1)) : title;
   }
   static readonly room = 40;

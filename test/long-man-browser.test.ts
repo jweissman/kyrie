@@ -43,8 +43,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Long Man in the browser', () =>
 
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
       { site, pointer, query: '?campaign=the-long-man' });
-    await page.waitForSelector('[data-action="start"]');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await Merrow.act(d, '^To Merrow green', '^Into the Drowned Ox', '^Talk to Martin', '^A torch');
     // A bought torch goes to whoever already carries one: Bran, the warrior, who set out with one; and it is bought

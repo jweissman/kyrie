@@ -58,8 +58,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the portraits as drawn', () => {
   it.each([[1280, 800], [1024, 1366]] as const)('at %ix%i', async (width, height) => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
       { site, query: '?campaign=low-water' });
-    await page.waitForSelector('[data-action="start"]');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Play begins on the place (Mission 20's amendment 1): M raises the map, where the company's likeness stands (the
     // map earned: hidden under compactification until one is found, OR-1245).

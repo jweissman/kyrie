@@ -50,8 +50,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Low Water in the browser', () => {
   it.each([[1440, 900, false], [390, 844, true]] as const)('at %ix%i', async (width, height, pointer) => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
       { site, pointer, query: '?campaign=low-water' });
-    await page.waitForSelector('[data-action="start"]');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // The Rim at rest is told in its first three sentences. The rest of its telling had been the Look lens's (L,
     // OR-71), gone with the one menu (OR-1492), and no other look tells it, nor the Story (OR-2820, wanted lower: a

@@ -21,8 +21,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a kept game with a thing of its own
   it('is taken up again after a reload', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?campaign=test/fixtures/probes/local-kind/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.do('ox', 'Take');
     await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.summary'), null, { timeout: 30000 });

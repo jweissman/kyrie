@@ -32,8 +32,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a grave act on the page', () => {
   it('says what it costs on the first choosing, and is done on the second', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?campaign=test/fixtures/probes/grave/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Looked at, the statue shows what can be done to it.
     await Grave.touch(page, /statue/i);
@@ -53,8 +51,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a grave act on the page', () => {
   it('tells, in a thing\'s own view, what its change did to the place', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?campaign=test/fixtures/probes/sump-gate/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await Grave.touch(page, /sluice|gate/i);
     await driver.settle();
@@ -69,8 +65,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a grave act on the page', () => {
   it('shows the answers to a question put, as answers', async () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: false, query: '?campaign=test/fixtures/probes/question/probe.campaign.json' });
-    await page.waitForSelector('[data-action="start"]');
-    await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.pick(c => /#talk$/.test(c.id) && /Callow/.test(c.label), 'Callow');
     await driver.pick(c => /Ask Callow what he wants/.test(c.label), 'the question');

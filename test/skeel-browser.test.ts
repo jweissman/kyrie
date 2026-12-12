@@ -48,8 +48,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Fair Weather in the browser', () =>
   it('comes down the coast road into Skeel, reads the tide-board, and meets the dog on the Strand', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, query: '?campaign=skeel' });
-    await page.waitForSelector('[data-action="start"]');
-    await d.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     expect(await text(page)).toMatch(/nine miles of shining water/);
     if (shots) { await page.screenshot({ path: `${shots}/browser-1-coast-road.png` }); }
