@@ -361,7 +361,11 @@
    "OR-7113": "s7's first dungeon, a reference seed of the world gate, not the slice's s0 start; filed by reckon-1202 (2 Dec) on the gate's five-expedition lives, the lead to place it on reading",
    "OR-6306": "found on the runner's pressed-on telling of a test world's fight (Atlas 'danger', green); whether the supported first fifteen minutes' press-on drops a fight's last act is not yet seen (the lead to place it on reading: yard-1201, 1 Dec)",
    "OR-8566": "a grave act from the look lens; met by its spec in a1, not on the reference first hour's path",
-   "OR-8620": "Tethys, a world of its own reached at the door, not the supported first hour in Westernesse; P1 for Tethys's own playability (the owner's play of 15 December)", "OR-8655": "the encyclopedia, reached from the title, not on the first hour's path", "OR-8652": "Tethys, a world of its own, not the supported first hour in Westernesse", "OR-8653": "the encyclopedia, reached from the title, not on the first hour's path", "OR-8641": "the heap a turn keeps over a whole walk, the quality gate's measure of the engine, not a defect a player meets in the first hour"
+   "OR-8620": "Tethys, a world of its own reached at the door, not the supported first hour in Westernesse; P1 for Tethys's own playability (the owner's play of 15 December)",
+   "OR-8655": "the encyclopedia, reached from the title, not on the first hour's path",
+   "OR-8652": "Tethys, a world of its own, not the supported first hour in Westernesse",
+   "OR-8653": "the encyclopedia, reached from the title, not on the first hour's path",
+   "OR-8641": "the heap a turn keeps over a whole walk, the quality gate's measure of the engine, not a defect a player meets in the first hour"
   }
  },
  "active": {
@@ -412,11 +416,6 @@
    }
   ],
   "platform": [
-   {
-    "id": "OR-8067",
-    "owner": "Language builder (lang-1215): the generated families as values, s0's text 297 → 162 in two slices; the country's Kinds next",
-    "accept": "no generated declaration handed to the bundle as text; the text writer and its parse path deleted; the fresh start measured again"
-   },
    {
     "id": "OR-8432",
     "owner": "The lead (performance), with the presenter graph (OR-8596)",
