@@ -73,7 +73,7 @@ describe('a place says what is so', () => {
       const e = { type: 'gain', turn: 0, actor: id, target: id, amount: 300, seen: 'deserters on the road',
         detail: 'experience: deserters on the road, seen through' } as CombatEvent;
       const text = CombatPresenter.format(e, state);
-      return { text, ...Narration.gain(e, state, text) };
+      return { text, ...Narration.gain(e, state) };
     };
     expect(Narration.tidy([gained('w'), gained('c')]))
       .toEqual(['Wenna and Cyril each gain 300 experience: deserters on the road, seen through.']);

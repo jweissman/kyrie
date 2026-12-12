@@ -11,7 +11,7 @@ const state = { combatants: [{ id: 'w', name: 'Wenna' }, { id: 'r', name: 'the r
   turn: 0, actor: '', outcome: null } as unknown as BattleState;
 const made = (e: CombatEvent): Tidied & { kind: string } => {
   const text = CombatPresenter.format(e, state);
-  return { text, kind: 'event', ...LineMoments.moment(e, state), ...Narration.gain(e, state, text) };
+  return { text, kind: 'event', ...LineMoments.moment(e, state), ...Narration.gain(e, state) };
 };
 const seen = (id: string): CombatEvent => ({ type: 'gain', turn: 0, actor: id, target: id, amount: 300,
   seen: 'the fever', detail: 'experience: the fever, seen through' });

@@ -149,7 +149,7 @@ export class CombatModel {
       over = e.type === 'end' || (over && e.type !== 'initiative');
       const line = over && e.type !== 'action' ? CombatPresenter.format(e, state) : '';
       // Each with what it gained, so that several who each gain the same are said once (Narration.gain).
-      if (line) { lines.push({ text: line, ...LineMoments.moment(e, state), ...Narration.gain(e, state, line) }); }
+      if (line) { lines.push({ text: line, ...LineMoments.moment(e, state), ...Narration.gain(e, state) }); }
     }
     const after = [...new Set(Narration.tidy(lines))];
     return { ...this.build(battle, called, faces, { said }), after };

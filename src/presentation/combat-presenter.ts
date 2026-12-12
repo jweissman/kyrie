@@ -53,9 +53,24 @@ export class CombatPresenter {
     const what = event.detail ?? '';
     if (event.amount === undefined) { return `${target}: ${what}.`; }
     if (what.startsWith('level ')) { return `${target} reaches ${what} (+${event.amount} HP).`; }
-    if (event.amount === 1 && what !== 'experience' && /^(the|a|an) |\w['’]s /i.test(what)) { return `${target} takes ${what}.`; }
+    if (this.taken(event)) { return `${target} takes ${what}.`; }
     if (event.amount === 1 && /^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return `${target} takes ${Words.article(what.toLowerCase())}.`; }
     return `${target} gains ${event.amount} ${this.counted(event)}.`;
+  }
+  // One thing taken into the hands, by its name's article or owner ("the deeds of the held", "Davy's red coat").
+  private static taken(event: { detail?: string; amount?: number }): boolean {
+    const what = event.detail ?? '';
+    return event.amount === 1 && what !== 'experience' && /^(the|a|an) |\w['’]s /i.test(what);
+  }
+  // Experience gained, as its line says it (gained: "Elen gains 10 experience: the fever, seen through."): who, how
+  // much, and what for, from the event itself (Narration.gain; OR-5203), never read back from the line.
+  static experience(event: { detail?: string; amount?: number }, target: string):
+    { who: string; amount: string; what: string } | undefined {
+    const what = event.detail ?? '';
+    if (event.amount === undefined || !target || !/^experience(: [^.]+)?$/.test(what) || this.taken(event)) {
+      return undefined;
+    }
+    return { who: target, amount: String(event.amount), what: what.slice('experience'.length) };
   }
   // One thing got, as its line says it (gained: "Elen takes the silver.", "Elen gains 1 Torch."): who, and the thing in
   // the line's words, from the event itself (LineMoments: got; OR-5203), never read back from the line.
@@ -71,16 +86,21 @@ export class CombatPresenter {
     return (event.amount ?? 0) > 1 && /^[A-Z]/.test(what) ? Counted.plural(`${what.charAt(0).toLowerCase()}${what.slice(1)}`)
       : what;
   }
-  private static save(event: Extract<CombatEvent, { type: 'save' }>, target: string): string {
+  // rolls: whether the roll's terms are said (a fight's page condensed says a roll by whether it was made, alone).
+  private static save(event: Extract<CombatEvent, { type: 'save' }>, target: string, rolls = true): string {
     if (event.immune) { return `${target} is immune (${event.kind}).`; }
+    if (!rolls && event.die !== undefined) {
+      return `${target} ${event.success ? 'passes' : 'fails'} the ${event.kind ?? event.stat ?? ''} save.`;
+    }
     const terms = event.die === undefined ? `${event.rolled}` : [`d20 ${event.die}`, `${event.stat} ${event.modifier}`,
       ...event.level !== undefined ? [`level ${event.level}`] : [], ...event.bonus ? [`bonus ${event.bonus}`] : []]
       .join(' + ') + ` = ${event.rolled}`;
     return `${target} ${event.success ? 'passes' : 'fails'} the ${event.kind ?? event.stat ?? ''} save (${terms} `
       + `against ${event.difficulty}${event.limit ? '; three saves already made' : ''}).`;
   }
-  private static check(event: Extract<CombatEvent, { type: 'check' }>, actor: string): string {
+  private static check(event: Extract<CombatEvent, { type: 'check' }>, actor: string, rolls = true): string {
     if (!event.actor) { return `None of you can try it (${event.skill}).`; }
+    if (!rolls && !event.unrolled) { return `${actor} ${event.success ? 'makes' : 'fails'} the ${event.skill} check.`; }
     const terms = [`${event.stat} ${event.modifier}`, ...event.trained ? [`${event.skill} ${event.trained}`] : [],
       ...event.tool && event.using ? [`${(event.usingName ?? event.using.replace(/_/g, ' ')).toLowerCase()} ${event.tool}`] : []];
     if (event.unrolled) {
@@ -124,9 +144,17 @@ export class CombatPresenter {
     const kind = event.kind ?? event.stat ?? '';
     return /^\w+$/.test(kind) ? `${target} ${event.success ? 'resists' : 'fails to resist'} (${kind}).` : undefined;
   }
+  // A line as a fight condensed to its turning points says it, from its event (OR-5203): its dice the chronicle's
+  // alone, a blow's, a spell's against resistance, a check's and a save's ("Wenna makes the athletics check.").
+  // Undefined where it says the line as made; never cut out of the line's words.
+  static undiced(event: CombatEvent, state: BattleState): string | undefined {
+    if (!['attack', 'resist', 'check', 'save'].includes(event.type)) { return undefined; }
+    const bare = this.format(event, state, false, false);
+    return bare === this.format(event, state) ? undefined : bare;
+  }
   // dice: whether a blow's rolls are said ("rolled 5, needed 14"): the chronicle's, not a scene's (see blows in
-  // ActionFeedbackView: a flight had been told with them).
-  static format(event: CombatEvent, state: BattleState, dice = true): string {
+  // ActionFeedbackView: a flight had been told with them); rolls: whether a check's and a save's are (see undiced).
+  static format(event: CombatEvent, state: BattleState, dice = true, rolls = true): string {
     const known = [...state.combatants, ...state.departed ?? []];
     const actor = 'actor' in event ? known.find(f => f.id === event.actor)?.name ?? event.actor : '';
     const target = 'target' in event ? known.find(f => f.id === event.target)?.name ?? event.target : '';
@@ -158,8 +186,8 @@ export class CombatPresenter {
         + ` ${o.roll}`).join(', ')}.`;
       // A foe's death save is nothing to the player ("the rat fails the death save … against 25": the owner, 8
       // November).
-      case 'save': return event.kind === 'death' && this.foe(event, state) ? '' : this.save(event, target);
-      case 'check': return this.check(event, actor);
+      case 'save': return event.kind === 'death' && this.foe(event, state) ? '' : this.save(event, target, rolls);
+      case 'check': return this.check(event, actor, rolls);
       case 'status': if (this.told(event.detail, 'begins')) { return this.told(event.detail, 'begins')!.replace('{target}', target); }
         return `${target} gains ${event.detail} `
         + (event.clock === 'until-removed' ? 'until removed.' : event.clock === 'world-time'

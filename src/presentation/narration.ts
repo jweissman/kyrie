@@ -2,6 +2,7 @@
 // Turning the lines a command produced into what a player reads: sentences start with a capital, one fight is told
 // by its turning points rather than every blow, and what everyone gained is said once.
 import type { Typed } from './line-moments';
+import { CombatPresenter } from './combat-presenter';
 import { ScreenEconomy } from './screen-economy';
 import { Words } from './words';
 import type { BattleState, CombatEvent } from '../model';
@@ -51,13 +52,13 @@ export class Narration {
     return text.toLowerCase().replace(/\b(your|a|an|the|his|her|their|its)\s+/g, '').replace(/\s+/g, ' ').trim();
   }
   static tidy(lines: Tidied[], blows = 0): string[] { return this.told(lines, blows).map(l => l.text); }
-  // Experience gained, as its event says it, where its line says it so (CombatPresenter.format: the line it is told
-  // in, given by what tells it).
-  static gain(e: CombatEvent, state: BattleState, text: string): { gained?: Gained } {
-    if (e.type !== 'gain' || e.amount === undefined || !/^experience(: [^.]+)?$/.test(e.detail)) { return {}; }
+  // Experience gained, as its event says it and its line tells it (CombatPresenter.experience), never by the line's
+  // words (OR-5203).
+  static gain(e: CombatEvent, state: BattleState): { gained?: Gained } {
+    if (e.type !== 'gain') { return {}; }
     const who = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.target)?.name ?? e.target;
-    const gained = { who, amount: String(e.amount), what: e.detail.slice('experience'.length) };
-    return who && text === `${who} gains ${gained.amount} experience${gained.what}.` ? { gained } : {};
+    const gained = CombatPresenter.experience(e, who);
+    return gained ? { gained } : {};
   }
   // Hurt on the way in (a trap's blade), what happened comes before the place, whose telling says what it left (play
   // 9 read "The hidden switch has gone off, and is spent." before "A scything blade swings through the air.").
@@ -102,10 +103,10 @@ export class Narration {
     // rule's words) is no blow, and is told.
     return this.fallen(clean.filter((l, i) => !l.from || l.turning || l.concluded || !!l.down?.length
       || (l.own && kept(l)) || !!clean[i + 1]?.ours
-      || (!!clean[i + 2]?.ours && !!l.hit && l.hit === clean[i + 1]?.hurt)).map(l => {
-      const text = l.text.replace(/ \((?:d20 |rolled \d)[^)]*\)/, '');
-      return this.made(text === l.text ? l : this.other(text));
-    }));
+      || (!!clean[i + 2]?.ours && !!l.hit && l.hit === clean[i + 1]?.hurt))
+      // Its dice the chronicle's alone, said without them as its event says it (bare: see retold), never cut out of its
+      // words (OR-5203).
+      .map(l => this.made(l.bare === undefined ? l : this.other(l.bare))));
   }
   // Who a fight left down, as its end says them ("Wenna is down.", "Wenna and Bran are down.").
   private static downed(down: string[]): string {
@@ -115,7 +116,14 @@ export class Narration {
   // who set so too where only its case changed; where its words changed, it is no longer what it was.
   // Its words as the telling says them, from its event (Typed's retold, CombatPresenter.retold), where they are still
   // the words it was made with; never rewritten from its words (OR-5203).
+  // And, where its words are still those it was made with, its words without its dice (undiced: bare), as a fight
+  // condensed says it.
   private static retold(l: Tidied): Owned {
+    const out = this.recased(l), dice = l.undiced;
+    return dice && dice.made === l.text && out.text === this.sentence(l.text)
+      ? { ...out, bare: this.sentence(dice.to) } : out;
+  }
+  private static recased(l: Tidied): Owned {
     const text = this.sentence(l.retold && l.retold.made === l.text ? l.retold.to : l.text);
     if (text === l.text) { return { ...l, own: true }; }
     const { roll, ended, levelled, gained, ...rest } = l;
@@ -130,7 +138,7 @@ export class Narration {
   private static made(l: Owned): Tidied {
     const out = { ...l };
     delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt; delete out.retold;
-    delete out.ours;
+    delete out.ours; delete out.undiced; delete out.bare;
     return out;
   }
   private static none(this: void): boolean { return false; }
@@ -148,22 +156,24 @@ export class Narration {
   // "Elen gains 10 experience. Bran gains 10 experience." → "Elen and Bran each gain 10 experience." (and the same for
   // experience for something seen through: "…each gain 300 experience: the fever, seen through."): by what each
   // gained, as it was made (Gained), never by the words.
+  // Who each gained it are kept as they are said together (names), never split back out of the words that say them.
   private static shared(lines: Owned[]): Owned[] {
     const out: Owned[] = [];
+    let names: string[] = [];
     for (const line of lines) {
       const m = line.gained, prior = m ? out.at(-1)?.gained : undefined;
       if (m && prior && prior.amount === m.amount && prior.what === m.what) {
         // A name was capitalised as the start of its own sentence ("The Ninth Assessor gains…"); inside a list it is
         // not.
-        const names = [...prior.who.split(/, | and /), m.who]
-          .map((n, i) => i ? n.replace(/^(The|A|An) /, w => w.toLowerCase()) : n);
+        names = [...names, m.who.replace(/^(The|A|An) /, w => w.toLowerCase())];
         const was = out.at(-1)!.ended, who = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
         out[out.length - 1] = this.other(`${who} each gain ${m.amount} experience${m.what}.`,
           { gained: { ...m, who }, ...was && line.ended ? { ended: { ...was, who, gain: 'each gain' } } : {} });
-      } else { out.push(line); }
+      } else { out.push(line); names = m ? [m.who] : []; }
     }
     return out;
   }
 }
 // A line as it is tidied, and whether it is still the line it was made as (see told).
-type Owned = Tidied & { own?: boolean };
+// bare: its words without its dice, as a fight condensed says it (see retold).
+type Owned = Tidied & { own?: boolean; bare?: string };

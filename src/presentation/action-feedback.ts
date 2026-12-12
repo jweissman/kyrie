@@ -271,7 +271,7 @@ export class ActionFeedbackView {
   private static line(e: CampaignEvent['combat'][number], at: { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean },
     dice = true): FeedbackLine {
     const text = CombatPresenter.format(e, at.names, dice);
-    return { text, ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names, text),
+    return { text, ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
       ...e.type === 'gain' && e.item ? { item: e.item } : {},
       ...e.type === 'check' || (e.type === 'save' && !at.fight) ? { rolled: true as const } : {} };
   }

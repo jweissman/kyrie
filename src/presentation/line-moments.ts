@@ -40,6 +40,9 @@ export interface Typed {
   // retold: the line as the act's telling says it, from its event (CombatPresenter.retold): made, its words as made,
   // and to, as told; never rewritten from its words (OR-5203).
   retold?: { made: string; to: string };
+  // undiced: the line as a fight condensed to its turning points says it, from its event (CombatPresenter.undiced):
+  // made, its words as made with its dice, and to, without them; never cut out of its words (OR-5203).
+  undiced?: { made: string; to: string };
 }
 export class LineMoments {
   // How far off, in words.
@@ -68,9 +71,10 @@ export class LineMoments {
   // done it), a level gained and what it gave, or experience for something seen through. Set on the line as it is
   // made (ActionFeedback.immediate), never read back from its words, nor joined to it by them (OR-5201, OR-5203).
   static moment(e: CombatEvent, state: BattleState): Typed {
-    const to = CombatPresenter.retold(e, state), made = to === undefined ? undefined : CombatPresenter.format(e, state);
+    const to = CombatPresenter.retold(e, state), bare = CombatPresenter.undiced(e, state);
+    const made = to === undefined && bare === undefined ? undefined : CombatPresenter.format(e, state);
     return { ...this.made(e, state), ...this.fought(e, state), ...to !== undefined && made !== to
-      ? { retold: { made: made!, to } } : {} };
+      ? { retold: { made: made!, to } } : {}, ...bare !== undefined ? { undiced: { made: made!, to: bare } } : {} };
   }
   // What the line is to a fight's telling, by its event: see Typed.
   private static fought(e: CombatEvent, state: BattleState): Typed {

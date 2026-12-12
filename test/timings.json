@@ -1885,6 +1885,7 @@
     "test/small/threads.test.ts": 4500,
     "test/small/threat-bearing.test.ts": 238,
     "test/small/tidied-lines.test.ts": 218,
+    "test/small/narration-typed.test.ts": 464,
     "test/small/tiny-horizon.test.ts": 2013,
     "test/small/tongues.test.ts": 768,
     "test/small/town-knows-less.test.ts": 1379,

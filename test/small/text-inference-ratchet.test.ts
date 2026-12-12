@@ -96,7 +96,10 @@ describe('the page\'s reads of words', () => {
     const root = join(import.meta.dir, '../..');
     const read = ['src/presentation/narration.ts', 'src/presentation/line-moments.ts']
       .map(f => readFileSync(join(root, f), 'utf8')).join('\n');
-    for (const gone of ['gains (\\d+) experience', 'each gain|gains', 'static keyed(', 'moments.get(']) {
+    for (const gone of ['gains (\\d+) experience', 'each gain|gains', 'static keyed(', 'moments.get(',
+      // Nor a condensed fight's dice cut out of its words, experience known by its sentence, or who gained it split
+      // out of the words that said them together (OR-5203: CombatPresenter.undiced and .experience).
+      'd20 |rolled', 'experience${gained.what}', "split(/, | and /)"]) {
       expect(read).not.toContain(gone);
     }
   });
