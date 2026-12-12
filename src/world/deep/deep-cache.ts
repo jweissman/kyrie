@@ -1,4 +1,5 @@
 import { Canon } from '../../canon/canon';
+import { ModuleSource } from '../kyr-values';
 import { Draw } from '../land/draw';
 import { DeepHistory } from './deep-history';
 import { DeepRooms } from './deep-rooms';
@@ -26,7 +27,8 @@ export class DeepCache {
     const filled = Object.fromEntries(Object.entries(words).map(([k, v]) => [k, DeepHistory.fill(v, at.values)]));
     return [...DeepRooms.section('cache', { ...filled, id, room: room.id, level: level.id, x: String(x), y: String(y) }),
       ...this.kept(purpose, `${at.key}:cache`).map((kind, n) =>
-        `  Item ${id}_kept${n} ${this.q(DeepRooms.called(kind, purpose))} is ${kind} at ${id}_chamber.`)];
+        ModuleSource.item({ generator: 'deep-cache', construct: 'Item' }, { id: `${id}_kept${n}`,
+          name: DeepRooms.called(kind, purpose), kind, place: `${id}_chamber` }))];
   }
   // What was put by: an arm or armour, a thing of use, and one or two of the makers' own valuables (or a stone).
   static kept(purpose: DeepPurpose, key: string): string[] {

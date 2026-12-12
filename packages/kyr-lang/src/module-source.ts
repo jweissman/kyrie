@@ -144,6 +144,27 @@ export class ModuleSource {
     return ModuleSource.passage({ id: d.id, name: d.name, sides: [a, b], oneWay: false, kind: d.kind },
       `  Passage ${d.id} ${JSON.stringify(d.name)} is ${d.kind} between ${a} and ${b}.`, provenance);
   }
+  // `Item <id> "<name>" is <kind> at|in <place>[ hidden until <fact>].`, made as the field its line is (a cache's
+  // find, a band's carried things: OR-8067).
+  static item(provenance: Provenance, i: { id: string; name: string; kind: string; place: string; inside?: boolean;
+    hidden?: string }): string {
+    const value = { id: i.id, kind: i.kind, place: i.place, ...i.inside ? { inside: true } : {},
+      ...i.hidden ? { hidden: i.hidden } : {}, name: i.name };
+    return ModuleSource.field({ field: 'item', value }, `  Item ${i.id} ${JSON.stringify(i.name)} is ${i.kind} `
+      + `${i.inside ? 'in' : 'at'} ${i.place}${i.hidden ? ` hidden until ${i.hidden}` : ''}.`, provenance);
+  }
+  // `Discovery <id> "<text>"[ { Found by searching <place> "<text>". … }]`, made as the field its lines are; as its
+  // Kyr, each of its lines its own, as a writer's lines are (a country's files part where they did).
+  static discovery(provenance: Provenance, d: { id: string; text: string; found?: { place: string; text: string }[] }):
+    string[] {
+    const q = JSON.stringify, found = d.found?.length ? d.found : undefined;
+    const kyr = found ? [`  Discovery ${d.id} ${q(d.text)} {`,
+      ...found.map(f => `    Found by searching ${f.place} ${q(f.text)}.`), '  }'].join('\n')
+      : `  Discovery ${d.id} ${q(d.text)}.`;
+    if (ModuleSource.asText) { return kyr.split('\n'); }
+    return [ModuleSource.field({ field: 'information', value: { id: d.id, text: d.text, sources: [],
+      ...found ? { found: found.map(f => ({ ...f })) } : {} } }, kyr, provenance)];
+  }
   // `Description "<words>".`, made as the field its line is.
   static description(provenance: Provenance, words: string): string {
     return ModuleSource.field({ field: 'description', value: words }, `  Description ${JSON.stringify(words)}.`,

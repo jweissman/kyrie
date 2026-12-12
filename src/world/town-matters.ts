@@ -1,4 +1,5 @@
 import type { Settlement } from './region-writer';
+import { ModuleSource } from './kyr-values';
 
 // What is the matter here: the broad question a stranger can put to whoever keeps a town's travellers, its merchant
 // and its priest (the owner, OR-423: "the player knows too much"; doc/design/conversation-and-combat.md §1). A new
@@ -28,8 +29,11 @@ export class TownMatters {
       said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`).replace('{priest}', `{${priest}}`)));
   }
   private static topic(who: string, label: string, says: string): string {
-    const q = TownMatters.q;
-    return `  Topic ${who}_matter with ${who} ${q(label)} when not toldMatter(${who}, actor) once {\n`
+    const q = TownMatters.q, then = [ModuleSource.change('assert', 'toldMatter', who, 'actor')];
+    const kyr = `  Topic ${who}_matter with ${who} ${q(label)} when not toldMatter(${who}, actor) once {\n`
       + `    Says ${q(says)}.\n    On discuss { Assert toldMatter(${who}, actor). }\n  }`;
+    // The Topic its lines make, as a value (OR-8067).
+    return ModuleSource.topic({ id: `${who}_matter`, keeper: who, title: label, says, knows: [], once: true, then,
+      when: `not toldMatter(${who}, actor)` }, [kyr], { generator: 'town-matters', construct: 'Topic' })[0]!;
   }
 }

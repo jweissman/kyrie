@@ -1,5 +1,6 @@
 import { Draw } from './land/draw';
 import { WrittenKyr } from './written-kyr';
+import { ModuleSource } from './kyr-values';
 import { RegionEcology } from './region-ecology';
 import { Challenge } from './challenge';
 import { RegionWeather } from './region-weather';
@@ -62,9 +63,11 @@ export class RegionStock {
   }
   private static cache(site: Site, room: string, values: Record<string, string>): string[] {
     if (!values.cache) { return []; }
-    const q = JSON.stringify, found = `${site.id}_cache_found`;
-    return [`  Discovery ${found} ${q(`Behind a loose stone low in the wall, someone long after the makers put by ${values.cachename}, wrapped in rotten cloth.`)} {`,
-      `    Found by searching ${room} ${q('A stone low in the wall is loose; behind it, wrapped in rotten cloth, something put by.')}.`, '  }',
-      `  Item ${site.id}_cache ${q(values.cachename!)} is ${values.cache} at ${room} hidden until ${found}.`];
+    const found = `${site.id}_cache_found`, provenance = { generator: 'region-stock', construct: 'cache' };
+    return [...ModuleSource.discovery(provenance, { id: found, text: `Behind a loose stone low in the wall, someone long `
+      + `after the makers put by ${values.cachename}, wrapped in rotten cloth.`, found: [{ place: room,
+      text: 'A stone low in the wall is loose; behind it, wrapped in rotten cloth, something put by.' }] }),
+    ModuleSource.item(provenance, { id: `${site.id}_cache`, name: values.cachename!, kind: values.cache,
+      place: room, hidden: found })];
   }
 }

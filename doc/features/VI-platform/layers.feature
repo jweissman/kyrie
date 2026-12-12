@@ -727,6 +727,14 @@ Feature: Architecture and layers
       back in the core 75 -> 64 (generated-kyr.world); ReferenceSettlement no longer a writer of Kyr as text. Left:
       the country's own kinds (52, declared first by the catalog), the towns' Persons and their matters' Topics, the
       works' histories and caches, the deep's rolled Items, origin.kyr and arrival.kyr (the prologue, filled as text)
+    Note: slice 2 (15 Dec, lang-1215): each town's matter Topic (TownMatters, ModuleSource.topic), the works' caches
+      (RegionStock: a Discovery found by searching, and its Item hidden until it), the country's history (RegionWorks:
+      its Discoveries, and the Observe near the company that reveals the great work), the deep's caches, chests' gifts
+      and bands' carried things (DeepCache, DeepOrder, DeepCarried, ModuleSource.item and discovery). Values equal the
+      text path on s0, kite, a1 and iscoed; and slices 1 and 2 together leave each of the four the same campaign module
+      and canonical game as main (4834283e6), byte for byte. Text on s0 236 -> 162; read back in the core (world)
+      64 -> 61. A multi-line value written as its Kyr is its lines, one each, so that a country's files part where
+      they did. The old dark's pin reads the deep's lines as Kyr (ModuleSource.text)
     When: M22-beta, Instruments
 
   @OR-7972 @P2 @direction

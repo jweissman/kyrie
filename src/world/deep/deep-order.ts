@@ -1,4 +1,5 @@
 import { Draw } from '../land/draw';
+import { ModuleSource } from '../kyr-values';
 import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
 import type { DeepContent } from './deep-pacing';
@@ -50,6 +51,7 @@ export class DeepOrder {
   private static gift(id: string, purpose: DeepPurpose, draw: Draw): string[] {
     const own = (purpose.valuables?.minor ?? []).map(v => v.id), tier = Stones.tiers.minor ?? [];
     const kind = own.length && draw.chance(0.6) ? draw.pick(own) : tier.length ? draw.pick(tier) : undefined;
-    return kind ? [`  Item ${id}_gift ${JSON.stringify(DeepRooms.called(kind, purpose))} is ${kind} in ${id}.`] : [];
+    return kind ? [ModuleSource.item({ generator: 'deep-order', construct: 'Item' }, { id: `${id}_gift`,
+      name: DeepRooms.called(kind, purpose), kind, place: id, inside: true })] : [];
   }
 }

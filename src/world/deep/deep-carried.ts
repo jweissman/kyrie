@@ -5,6 +5,7 @@ import type { DeepPurpose } from './deep-purposes';
 import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
 import { KyrTemplates } from '../kyr-template';
+import { ModuleSource } from '../kyr-values';
 import { LootTables } from '../../canon/loot-tables';
 
 // What a band of newcomers to a deep site carries (OR-1622: newcomers moving into emptied rooms had brought nothing to
@@ -16,6 +17,7 @@ import { LootTables } from '../../canon/loot-tables';
 export interface Carried { things: { key: string }[]; count: number; tier: string; coin: number }
 export class DeepCarried {
   static readonly q = JSON.stringify;
+  private static readonly provenance = { generator: 'deep-carried', construct: 'Item' };
   static readonly template = KyrTemplates.parse(text);
   static readonly kinds = new Set(Object.keys(treasure.possessionCount.groups));
   // The depths the template's tiers are written for; deeper is as the deepest.
@@ -35,8 +37,11 @@ export class DeepCarried {
       if (Stones.kinds.has(kind)) {
         const g = Stones.drawn(`${key}:${n}`, kind);
         lines.push(`  Kind ${g.kind} ${q(g.name)} like ${g.type} worth ${g.worth} described ${q(g.text)}.`,
-          `  Item ${item} ${q(g.name)} is ${g.kind} at ${beyond}.`);
-      } else { lines.push(`  Item ${item} ${q(DeepRooms.called(kind, at.purpose))} is ${kind} at ${beyond}.`); }
+          ModuleSource.item(this.provenance, { id: item, name: g.name, kind: g.kind, place: beyond }));
+      } else {
+        lines.push(ModuleSource.item(this.provenance, { id: item, name: DeepRooms.called(kind, at.purpose), kind,
+          place: beyond }));
+      }
       things.push(item);
     }
     if (roll.coin > 0) {

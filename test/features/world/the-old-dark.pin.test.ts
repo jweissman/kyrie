@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleSource } from 'kyr-lang';
 import { DeepBelow } from '../../../src/world/deep/deep-below';
 import { DeepLayouts } from '../../../src/world/deep/deep-layout';
 import { DeepPacing } from '../../../src/world/deep/deep-pacing';
@@ -35,7 +36,8 @@ describe('World › The old dark below the makers\' works', () => {
     expect(found.filter(k => !grand.has(k))).toEqual([]);
     const den = below.find(c => c.room.role === 'den')!;
     expect(den.dwellers).toBeUndefined();
-    const lines = DeepBelow.lines(deep, layout, key).join('\n');
+    // (Its values read as their Kyr, as every reader of a writer's words reads them.)
+    const lines = ModuleSource.text(DeepBelow.lines(deep, layout, key)).join('\n');
     expect(lines).toMatch(/Person ud_below_warden "[^"]+" at ud_below_den \{[^}]*Level 8\.[^}]*Lair ud_below_den\. \}/);
     // What it lies on waits under it, and is set down where it falls.
     expect(lines).toContain('Place ud_below_hoard "under the hoard" is room within ud_below.');

@@ -27,6 +27,7 @@ import { Draw } from './land/draw';
 import { Foundings } from './founding';
 import { Canon } from '../canon/canon';
 import { ItemNames, type VocabularyContext } from 'kyr-lang';
+import { ModuleSource, ModuleWriter, type Observation, type Predicate } from './kyr-values';
 import type { Region, Settlement, Site } from './region-writer';
 import { RegionKey } from './region-key';
 
@@ -164,19 +165,33 @@ export class RegionWorks {
     return fact;
   }
   private static facts(region: Region): string[] {
-    const history = region.history!, q = JSON.stringify, first = history.makers[0]!, s = history.successors;
+    const history = region.history!, first = history.makers[0]!, s = history.successors;
     const lines = [...RegionRenewal.lines()];
-    lines.push(...history.makers.flatMap((m, i) => [`  Discovery history_${m.art} ${q(i ? `${m.epithet.replace(/^t/, 'T')} made things in this country too, before the folk. ${m.craft} ${m.belief}`
-      : `Before the folk came, ${m.epithet} held this country. ${m.craft} ${m.belief}`)}.`,
-    `  Discovery history_${m.art}_fate ${q(`How ${m.epithet} ended: ${m.fate}`)}.`]));
+    // Each the field its line makes (OR-8067).
+    lines.push(...history.makers.flatMap((m, i) => [this.told(`history_${m.art}`, i ? `${m.epithet.replace(/^t/, 'T')} made things in this country too, before the folk. ${m.craft} ${m.belief}`
+      : `Before the folk came, ${m.epithet} held this country. ${m.craft} ${m.belief}`),
+    this.told(`history_${m.art}_fate`, `How ${m.epithet} ended: ${m.fate}`)]));
     // The kingdom came after all of them: cut in the Barrow-Kin's barrow, it did not follow the Water-Wardens alone.
     const before = history.makers.map(m => m.epithet).join(' and ');
-    lines.push(`  Discovery history_successors ${q(`After ${before} came the kingdom of ${s.name}, where the power lay with ${s.were}. It fell to ${s.fall}.`)}.`);
+    lines.push(this.told('history_successors', `After ${before} came the kingdom of ${s.name}, where the power lay with ${s.were}. It fell to ${s.fall}.`));
     const great = region.sites.find(x => x.work?.great);
     const seat = great && RegionGeography.seats(region).find(x => x.site === great);
-    if (great && seat) {
-      lines.push(`  Observe ${great.id}_revealed near party when knows(party, history_${first.art}) and knows(party, history_${first.art}_fate) and not knows(party, ${great.id}_found) ${q(`Put together, what you have of ${first.epithet}, who they were and how they ended, points somewhere no single stone names: where they went at the end. If it is right, it was ${RegionSites.where(seat, region)}.`)} teaches ${great.id}_found.`);
-    }
+    if (great && seat) { lines.push(this.revealed(great.id, first, RegionSites.where(seat, region))); }
     return lines;
+  }
+  private static readonly chronicle = { generator: 'region-works', construct: 'history' };
+  private static told(id: string, text: string): string {
+    return ModuleSource.discovery(this.chronicle, { id, text })[0]!;
+  }
+  private static knows(fact: string): Predicate { return ModuleWriter.call('knows', 'party', fact); }
+  // Put together, what the company has of the first makers points to where they went at the end (an Observe near the
+  // company, as a value).
+  private static revealed(great: string, first: { art: string; epithet: string }, where: string): string {
+    const text = `Put together, what you have of ${first.epithet}, who they were and how they ended, points somewhere no single stone names: where they went at the end. If it is right, it was ${where}.`;
+    const when = ModuleSource.all(this.knows(`history_${first.art}`), this.knows(`history_${first.art}_fate`),
+      { kind: 'not', value: this.knows(`${great}_found`) });
+    return ModuleSource.observe({ id: `${great}_revealed`, place: 'party', anchor: 'near', when, text,
+      teaches: `${great}_found` } as Observation, `  Observe ${great}_revealed near party when ${ModuleSource.condition(when)} `
+      + `${JSON.stringify(text)} teaches ${great}_found.`, this.chronicle);
   }
 }

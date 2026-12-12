@@ -63,7 +63,8 @@ function drawn() {
   // values, never parsed: TemplateShapes, OR-1900; 268 on 28 November). Fewer since the country's writers hand nearly
   // all their declarations as values (OR-8360, 14 December, read cold: 30 known and 50 filled, where the base had 281
   // and 1 617): what is left as text is the country's own kinds, the reference town's people and the deep's few. Fewer
-  // again since the town's head and its facts are values (OR-8067, 15 December: 16 known and 33 filled, cold).
+  // again since the town's head and its facts are values (OR-8067, 15 December: 33 filled, cold; 14 once the
+  // caches, histories and matters are too).
   expect([...DeclarationShapes.known.values()].filter(v => typeof v === 'object').length).toBeGreaterThan(10);
-  expect(filled).toBeGreaterThan(20);
+  expect(filled).toBeGreaterThan(10);
 }

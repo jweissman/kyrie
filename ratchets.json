@@ -128,7 +128,7 @@
   "generated-kyr.campaign": {"direction":"min","value":1},
   "generated-kyr.kyr-lang": {"direction":"min","value":42},
   "generated-kyr.session": {"direction":"min","value":0},
-  "generated-kyr.world": {"direction":"min","value":64},
+  "generated-kyr.world": {"direction":"min","value":61},
   "geometry.1280x800,390x844": {"direction":"min","value":1},
   "geometry.1280x800,820x1180,390x844": {"direction":"min","value":1},
   "knowledge-door.[\"src/campaign/night-sky.ts\",\"creatures\"]": {"direction":"min","value":2},
