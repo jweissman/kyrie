@@ -1107,7 +1107,8 @@ Feature: Architecture and layers
       src/ports/materials.ts, src/ports/belief.ts, test/small/materials-belief-port): the row 3 -> 0, layers 32 -> 29.
       The modules' own kinds joined in the rules (src/rules/module-kinds.ts: ModuleKinds.merge, differs), asking
       nothing of the canon: module-assembly, module-bundle and module-installations no longer reach local-catalog
-      (layers 29 -> 26). Next: content's vocabulary, family-names, loot-tables
+      (layers 29 -> 26). Content's vocabulary asked of the installation (src/ports/vocabulary.ts, Vocabularies;
+      FantasyRules.vocabulary, test/small/vocabulary-port): layers 26 -> 25. Next: family-names, loot-tables
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

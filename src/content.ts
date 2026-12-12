@@ -13,7 +13,7 @@ import { Canon } from './canon/canon';
 import { CanonRuntime } from './canon/canon-runtime';
 import { TraitGrants } from './canon/trait-grants';
 import { CanonValidation } from './canon/canon-validation';
-import { CanonVocabulary } from './canon/canon-vocabulary';
+import { Vocabularies } from './ports/vocabulary';
 import { CreatureSchema, type Attribute, type Creature } from './creature';
 import { CombatProjection } from './combat-projection';
 import { Overlays } from './overlays';
@@ -76,7 +76,7 @@ export type CreatureGenerationContext = Partial<Record<Attribute, number>> & {
   company?: number;
 };
 export class Content {
-  static vocabulary(): VocabularyContext { return CanonVocabulary.context(); }
+  static vocabulary(): VocabularyContext { return Vocabularies.context(); }
   // What the creation screen and presenters show: classes and kinds by name.
   static readonly classes: Record<string, { name: string; playable?: boolean }> = { ...Callings.table() };
   // A people or a kind of creature by its id, as the catalogs have it now (an adventure's own species among them).

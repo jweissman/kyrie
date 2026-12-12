@@ -9,6 +9,7 @@ import type { MaterialsDomain } from './materials';
 import type { PresentationDomain } from './presentation-resources';
 import type { RuleConstantsDomain } from './rule-constants';
 import type { TraitsDomain } from './traits';
+import type { VocabularyDomain } from './vocabulary';
 
 // What a setting installs for the runtime's rules to ask of (the installed context, OR-520; platform-separation.md,
 // the third review): small capabilities, each owned by the layer that asks, held together by one installation. Never a
@@ -21,6 +22,7 @@ export interface InstalledDomain {
   readonly bestiary?: BestiaryDomain;
   readonly materials?: MaterialsDomain;
   readonly belief?: BeliefDomain;
+  readonly vocabulary?: VocabularyDomain;
   readonly abilities?: AbilityDomain;
   readonly traits?: TraitsDomain;
   readonly callings?: CallingsDomain;

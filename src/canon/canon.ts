@@ -2,7 +2,8 @@ import abilities from '../../data/catalog/abilities.json';
 import { Installed, type InstalledDomain } from '../ports/installed';
 import type { BodyKind } from '../ports/bodies';
 import { FantasyVerbs } from './fantasy-verbs';
-import type { Call, Change, Effect, World } from 'kyr-lang';
+import { CanonVocabulary } from './canon-vocabulary';
+import type { Call, Change, Effect, VocabularyContext, World } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import type { RuleConstantsDomain } from '../ports/rule-constants';
 import aliases from '../../data/catalog/aliases.json';
@@ -388,6 +389,9 @@ export class Canon {
   static habitatTable(): Record<string, Habitat> { return this.habitats; }
   static speciesTable(): Record<string, Species> { return this.species; }
   static variationTable(): Record<string, Overlay> { return this.variations; }
+  // The language's reading of the canon, for the vocabulary's port (src/ports/vocabulary.ts): made as it is asked,
+  // since the vocabulary reads the canon in turn.
+  static vocabulary(): VocabularyContext { return CanonVocabulary.context(); }
   // A material and a faith's domain by id, for their ports (src/ports/materials.ts, src/ports/belief.ts).
   static materialOf(id: string): Material | undefined {
     return Object.hasOwn(this.materials, id) ? this.materials[id] : undefined;
@@ -401,8 +405,8 @@ export class Canon {
   }
 }
 // The fantasy rules as the runtime asks of them (src/ports/installed.ts): their conditions, bodies and bestiary,
-// materials and belief, abilities, traits, callings and rule constants, one installation; named the composition
-// root's where they load, and a campaign's unless it brings its own.
+// materials, belief and vocabulary, abilities, traits, callings and rule constants, one installation; named the
+// composition root's where they load, and a campaign's unless it brings its own.
 export const FantasyRules: InstalledDomain = Object.freeze({
   id: 'fantasy-rules',
   conditions: { condition: Canon.conditionOf.bind(Canon), exact: Canon.conditionExact.bind(Canon),
@@ -413,6 +417,7 @@ export const FantasyRules: InstalledDomain = Object.freeze({
     species: Canon.speciesTable.bind(Canon), variations: Canon.variationTable.bind(Canon) },
   materials: { material: Canon.materialOf.bind(Canon) },
   belief: { domain: Canon.domainOf.bind(Canon) },
+  vocabulary: { context: Canon.vocabulary.bind(Canon) },
   abilities: { ability: Canon.abilityOf.bind(Canon), all: Canon.allAbilities.bind(Canon) },
   traits: { one: Canon.traitOf.bind(Canon), table: Canon.traitTable.bind(Canon) },
   callings: { one: Canon.callingOf.bind(Canon), table: Canon.callingTable.bind(Canon) },

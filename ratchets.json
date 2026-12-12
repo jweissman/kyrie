@@ -423,7 +423,7 @@
   "layers.src/content.ts -> src/canon/canon": {"direction":"min","value":1},
   "layers.src/content.ts -> src/canon/canon-runtime": {"direction":"min","value":1},
   "layers.src/content.ts -> src/canon/canon-validation": {"direction":"min","value":1},
-  "layers.src/content.ts -> src/canon/canon-vocabulary": {"direction":"min","value":1},
+  "layers.src/content.ts -> src/canon/canon-vocabulary": {"direction":"min","value":0},
   "layers.src/content.ts -> src/canon/trait-grants": {"direction":"min","value":1},
   "layers.src/content.ts -> src/generation-setting": {"direction":"min","value":1},
   "layers.src/creation/creation-entries.ts -> src/canon/canon": {"direction":"min","value":0},
