@@ -167,9 +167,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic slee_caught with slee "Ask Slee whether Madame Sallow sent him to let the owlbear out" when sleeCaught(slee) once {
     Says "'Madame,' says Slee, brushing straw off his waistcoat, 'has never in her life sent me to do anything. She sends me to make things easy. What I do to make them easy, she is too busy to ask.' He smiles his forgettable smile. 'She will have the circus either way. I merely wished her to have it a little more cheaply, and at a little less risk of sentiment.' He looks at you. 'You won't tell her. Nobody ever does. People like a thing made easy.'".
   }
-  Action tell_sallow(actor: group, site: place) "Set before Madame Sallow what her man has been doing to Wapshott's" {
-    Speaker sallow. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sallow, site) and evidence(actor) >= 2 and not sleeExposed(slee).
+  Action tell_sallow(actor: group, site: place) "Set before Madame Sallow what her man has been doing to Wapshott's" with sallow {
+    Time 3.
+    Requires evidence(actor) >= 2 and not sleeExposed(slee).
     On success { Assert sleeExposed(slee). Assert sleeGone(slee). Assert offstage(slee). }
     Result "You tell her all of it, and set down what you have: the lad's words, the ticket in the hymnal, the grease on the ladder, the grey glove on the cage pin. Madame Sallow listens without a movement. When you have finished she closes her account-book, very gently, as if it were asleep. 'Varney,' she says, not loudly. Slee is there, in the tent door, smiling. 'Your wages to the end of the month,' she says, 'and a horse, and the road, and if I see you within a day's ride of anything of mine I will have the camel sit on you.' He goes. She sits on in the empty tent while the lamps are put out around her. 'I have never cheated,' she says at last, to nobody. 'Not once. Not even Florian.'".
   }
@@ -201,9 +201,9 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Entity fee_owed: fact "Wapshott's owes the Clerk of the Goose Fair five coin of pitch-toll, and the jury will note who pays.".
   Relation feePaid(concern).
-  Action pay_fee(actor: group, site: place) "Pay the Clerk of the Fair Wapshott's pitch-toll, five coin" {
-    Speaker pettigrew. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pettigrew, site) and knows(actor, fee_owed) and not feePaid(wapshotts) and quantity(actor, gold) >= 5.
+  Action pay_fee(actor: group, site: place) "Pay the Clerk of the Fair Wapshott's pitch-toll, five coin" with pettigrew {
+    Time 2 minutes.
+    Requires knows(actor, fee_owed) and not feePaid(wapshotts) and quantity(actor, gold) >= 5.
     On success { Decrease quantity(actor, gold) by 5. Assert feePaid(wapshotts). Increase fairScore(wapshotts) by 1. }
     Result "Master Pettigrew writes a receipt in a large slow hand, blots it, and gives it to you as if it were a knighthood. 'The first time in nineteen years,' he says. 'I shall tell my wife.'".
   }

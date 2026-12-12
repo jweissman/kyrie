@@ -64,9 +64,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic harrow_young with harrow "Ask Captain Harrow about the hook-claw calf" when knows(actor, harrow_known) {
     Says "'Took it from a den in the forest,' says Harrow. 'The mother was out. I am told she has been looking for it since. I would not go into the forest, if I were you.' He is not joking. 'Forty coin, if you want it, and the cage.'".
   }
-  Action buy_calf "Buy the hook-claw calf from Captain Harrow, forty coin" at harrow_camp {
-    Speaker harrow.
-    Requires at(harrow, harrow_camp) and quantity(actor, gold) >= 40 and not calfBought(party) and not calfFreed(party).
+  Action buy_calf "Buy the hook-claw calf from Captain Harrow, forty coin" at harrow_camp with harrow {
+    Requires quantity(actor, gold) >= 40 and not calfBought(party) and not calfFreed(party).
     Time 0.
     On success { Decrease quantity(actor, gold) by 40. Assert calfBought(party). Assert harrowFriend(party). }
     Result "Harrow counts the coin twice, and nods at the least of the crates. 'You'll want the cage back,' he says. 'You will not get it.' Inside it a young hook-claw the size of a cat looks at you sidelong, with the whole of its face, and clicks once.".
@@ -82,9 +81,8 @@ Module circus "Wapshott's Peregrine Circus" {
     says "Harrow's men look up from their mugs at the sound, and do not move. The calf comes out of the crate in a single sideways flow, and is gone into the mangroves with its tail out straight." {
     Assert calfFreed(party). Assert tolerates(hook_claws, party). Assert hookTolerates(party). Assert harrowBeaten(party). Retract tolerates(harrow_men, party).
   }
-  Action parley_harrow "Argue with Captain Harrow that the island is not his to thin" at harrow_camp {
-    Speaker harrow.
-    Requires at(harrow, harrow_camp) and not harrowFriend(party) and not harrowBeaten(party).
+  Action parley_harrow "Argue with Captain Harrow that the island is not his to thin" at harrow_camp with harrow {
+    Requires not harrowFriend(party) and not harrowBeaten(party).
     Time 0.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert harrowFriend(party). }

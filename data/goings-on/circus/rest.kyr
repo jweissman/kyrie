@@ -79,9 +79,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Tries looking.
   }
   Initially Assert state(keepers_book, boxed).
-  Action read_book(actor: group, site: place) "Ask Jabez to show you the Keepers' Book" {
-    Speaker jabez. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(jabez, site) and at(keepers_book, site) and regard(jabez) >= 1 and not knows(actor, inventory_known).
+  Action read_book(actor: group, site: place) "Ask Jabez to show you the Keepers' Book" with jabez {
+    Time 6.
+    Requires at(keepers_book, site) and regard(jabez) >= 1 and not knows(actor, inventory_known).
     On success { Assert knows(actor, inventory_known). Increase regard(jabez) by 1. }
     Result "Jabez lifts the book out of its box with both hands, as you would lift a sleeping child, and opens it on the table. The first pages are in a clerk's hand, brown and spiky: THE INVENTORIE OF THE MENAGERIE ROYALL AS IT LAY AT THE KING'S REST AT THE LAST PROGRESSE. Then a list. THE BISHOP, a tortoise of the isle of Ascensioun, given to the King by the Admiral, and his Diett. A LION of Barbary, NEBUCHADNEZZAR, the third of that Name, and his Wiff. THE GLIMMER, a Fox of the Fennes that burneth colde. A HOBBE of the Kitchenne, in Service, not to be Thanked. Two BEARES of the Owle Kind, very savage. SALAMANDERS of the Warme-House, a dozen, not to be let grow colde. And at the last, in a different ink: THE LEGGE OF THE GREAT WORME, from the Marle at the third Towne, the rest of Him being still under the Field. In the margins, in six hands, three hundred years of notes, and Jabez knows every one by heart.".
   }

@@ -40,9 +40,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Assert watchedEntree(actor). }
     Result "You watch him from the side, where the house cannot see you and you can see both him and them. And you see what you never could from the benches: that the laugh does not come when he falls. It comes a moment after, when he looks. He waits until the house has finished being frightened for him; and then he looks at the ladder; and the look is the joke. He times it to their breathing. He is conducting them.".
   }
-  Action learn_look(actor: group, site: place) "Ask Mumchance to teach you the Look" {
-    Speaker mumchance. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mumchance, site) and fallLearned(actor) and watchedEntree(actor) and freeHour()
+  Action learn_look(actor: group, site: place) "Ask Mumchance to teach you the Look" with mumchance {
+    Time 6.
+    Requires fallLearned(actor) and watchedEntree(actor) and freeHour()
       and not lookLearned(actor) and triedLookDay(actor) < day(clock).
     Resolve check(actor, performance, dc_fair).
     On success { Assert lookLearned(actor). Assert teaches(mumchance, taunt). }
@@ -50,9 +50,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "He sits you on a bucket facing Pip, and makes Pip drop a plate, and makes you look at the plate. Forty times. Too soon, and nobody has seen the plate. Too late, and everybody has stopped caring. On the forty-first Pip laughs out loud before she can stop herself, and Mumchance says, 'There.' Then, more quietly: 'That look, held a little longer, at a man who means you harm, makes him look at you and nobody else. Bulls do it. Bullies do it. It's useful, in a tight place, to be the one everyone's looking at, if you know what you'll do with it.'".
     Otherwise "Forty times you look at the plate. Every time, Pip just watches you look at it. 'You're looking because you know you should,' says Mumchance. 'Look because you can't help it. Tomorrow.'".
   }
-  Action learn_feint(actor: group, site: place) "Fence with Mumchance in the backyard, a stick each, for the Feint" {
-    Speaker mumchance. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mumchance, site) and lookLearned(actor) and freeHour()
+  Action learn_feint(actor: group, site: place) "Fence with Mumchance in the backyard, a stick each, for the Feint" with mumchance {
+    Time 6.
+    Requires lookLearned(actor) and freeHour()
       and not feintLearned(actor) and triedFeintDay(actor) < day(clock).
     Resolve check(actor, deception, dc_fair).
     On success { Assert feintLearned(actor). Assert teaches(mumchance, feint). Assert teaches(mumchance, dodge). }
@@ -72,9 +72,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Entity mirror_heard: fact "After the Gentle Art's four foundations come the Riposte and, Mumchance says, the Mirror: he once saw an old clown at Dunmere hold up empty hands and send a conjuror's fire back the way it came.".
 
   // The Wire: balance, from the Sylph, for one who can already fall.
-  Action learn_wire(actor: group, site: place) "Ask Zéphyrine to teach you on the low practice wire" {
-    Speaker zephyrine. Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(zephyrine, site) and fallLearned(actor) and regard(zephyrine) >= 1 and freeHour()
+  Action learn_wire(actor: group, site: place) "Ask Zéphyrine to teach you on the low practice wire" with zephyrine {
+    Time 12.
+    Requires fallLearned(actor) and regard(zephyrine) >= 1 and freeHour()
       and not wireLearned(actor) and triedWireDay(actor) < day(clock).
     Resolve check(actor, tumbling, dc_hard).
     On success { Assert wireLearned(actor). }
@@ -99,9 +99,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "An hour in the ring between the Quinceys, each of whom gives you instructions meant for the other. 'Tuck tighter,' says Hal, 'not like some people.' 'Land on the ball of the foot,' says Dunstan, 'which some people never learned.' By the end you can do a cartwheel, a back-roll and a thing that is nearly a handspring, and both of them, separately, tell you that you have a gift.".
     Otherwise "An hour in the ring between the Quinceys, who both tell you that your cartwheel is a crime, and then argue about whose fault it is, through Pip.".
   }
-  Action learn_band(actor: group, site: place) "Learn a part with Fipps and the band" {
-    Speaker fipps. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fipps, site) and freeHour() and not bandLearned(actor).
+  Action learn_band(actor: group, site: place) "Learn a part with Fipps and the band" with fipps {
+    Time 6.
+    Requires freeHour() and not bandLearned(actor).
     Resolve check(actor, performance, dc_easy).
     On success { Assert bandLearned(actor). Assert canTurn(actor, turn_band). Increase regard(fipps) by 1. }
     Result "Fipps sits you on an upturned tub between Tom Gale and his cornet and Abel Rudd and his drum, and teaches you the Grand Entry, the Galop and the Sylph's Waltz, by singing them at you with his eyes shut. 'Music,' he says, 'is just counting, with feeling. The counting is the easy part. The feeling,' he taps the serpent, 'is what she won't do.' By the end Abel Rudd, who cannot hear, nods at you, which Fipps says is the highest honour in the band.".
@@ -234,9 +234,9 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   // Arm-wrestling the Ox, once a day, at the cookhouse table.
   Measure wrestledDay(group). Relation beatHonoria(group).
-  Action wrestle_honoria(actor: group, site: place) "Arm-wrestle Honoria Bulstrode across the cookhouse table" {
-    Speaker honoria. Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(honoria, site) and freeHour() and wrestledDay(actor) < day(clock).
+  Action wrestle_honoria(actor: group, site: place) "Arm-wrestle Honoria Bulstrode across the cookhouse table" with honoria {
+    Time 1.
+    Requires freeHour() and wrestledDay(actor) < day(clock).
     Resolve check(actor, brawn, dc_formidable).
     On success { Set wrestledDay(actor) to day(clock). Assert beatHonoria(actor). Increase regard(honoria) by 1. }
     On failure { Set wrestledDay(actor) to day(clock). }

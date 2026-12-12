@@ -51,9 +51,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Set keptDay(actor) to day(clock). Increase welfare(wapshotts) by 1. Increase regard(billie) by 1. }
     Result "An hour with a fork and a barrow and Billie, who says nothing while you work and then, at the end, hands you a mug of tea with five sugars in it, because that is how she was given it at your age, on a drove road in the rain.".
   }
-  Action buy_feed(actor: group, site: place) "Buy two days' feed for the menagerie from Billie's dealer, three coin" {
-    Speaker billie. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(billie, site) and menagerieOpen(wapshotts) and quantity(actor, gold) >= 3 and feed(wapshotts) < 6.
+  Action buy_feed(actor: group, site: place) "Buy two days' feed for the menagerie from Billie's dealer, three coin" with billie {
+    Time 2 minutes.
+    Requires menagerieOpen(wapshotts) and quantity(actor, gold) >= 3 and feed(wapshotts) < 6.
     On success { Decrease quantity(actor, gold) by 3. Increase feed(wapshotts) by 2. Increase regard(billie) by 1. }
     Result "Billie writes a note to the corn-chandler and the knacker, and counts your coins into her coat. 'That's them right till Thursday,' she says.".
   }
@@ -238,9 +238,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, wap_wants_cage). }
   }
   Entity wap_wants_cage: fact "Colonel Wapshott will take the hob on every term but one: he wants him in a gilded cage, exhibited.".
-  Action persuade_hob_terms(actor: group, site: place) "Persuade the Colonel that a hob who works the show unseen is worth more than a hob in a cage" {
-    Speaker wapshott. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wapshott, site) and knows(actor, wap_wants_cage) and not hobJoined(ninepence) and not hobAtInn(ninepence) and not triedHobTerms(actor).
+  Action persuade_hob_terms(actor: group, site: place) "Persuade the Colonel that a hob who works the show unseen is worth more than a hob in a cage" with wapshott {
+    Time 3.
+    Requires knows(actor, wap_wants_cage) and not hobJoined(ninepence) and not hobAtInn(ninepence) and not triedHobTerms(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert colonelAgreesHob(wapshotts). }
     On failure { Assert triedHobTerms(actor). }

@@ -133,9 +133,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "The doors are bronze and a hand thick, and the bar drops. Four cages. Six people go in. Mr Mudge and Aggie Nunn stay by the fire to keep it, because somebody must, and Mr Mudge says so loudly enough to be heard by the cages.".
     Otherwise "The bar jams on the third door. Somebody's arm is through it when it drops.".
   }
-  Action hold_door_billie(actor: group, site: place) "Let Billie hold the door with her shoulder while the rest go in" {
-    Speaker billie.
-    Requires able(actor) and company(actor) and at(actor, site) and at(billie, site) and billieField(wapshotts) and (at(actor, landing) or at(actor, cage_row)) and huntOn(wapshotts) and not refuged(party).
+  Action hold_door_billie(actor: group, site: place) "Let Billie hold the door with her shoulder while the rest go in" with billie {
+    Requires billieField(wapshotts) and (at(actor, landing) or at(actor, cage_row)) and huntOn(wapshotts) and not refuged(party).
     Time 0.
     On success { Assert refuged(party). }
     Result "'I've held worse,' says Billie, and does. She talks to the dark through the bars in the voice she uses to the horses, and it goes on until the grey.".

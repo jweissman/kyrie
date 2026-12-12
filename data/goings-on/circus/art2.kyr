@@ -35,17 +35,17 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "Honoria makes him a bucket of custard. He stands at one side of the ring and throws, with a fencing-master's wrist, and for the first hour every custard finds you. 'You're getting out of the way,' he says. 'Don't get out of the way. Be where it isn't, and leave something where it is.' In the second hour you learn to leave your hat. In the third a custard leaves his hand, and you are not where it goes, and your hat is, and it goes past your hat and on, all the way, into Pip's face where she is sitting on the ring boards. Mumchance sits down in the sawdust and laughs till he cannot get up. 'That,' he says, wiping his eyes, 'is the Riposte. The blow goes on to someone who deserved it more.'".
     Otherwise "Three hours of custard. You go to bed yellow. 'Tomorrow,' says Mumchance. 'Honoria will make more. She thinks it's good for you.'".
   }
-  Action amuse_pell(actor: group, site: place) "Give Mother Pell Mumchance's look, the one at the ladder" {
-    Speaker motherpell. Time 1.
-    Requires able(actor) and company(actor) and at(actor, site) and at(motherpell, site) and lookLearned(actor) and not madePellLaugh(actor).
+  Action amuse_pell(actor: group, site: place) "Give Mother Pell Mumchance's look, the one at the ladder" with motherpell {
+    Time 1.
+    Requires lookLearned(actor) and not madePellLaugh(actor).
     Resolve check(actor, performance, dc_fair).
     On success { Assert madePellLaugh(actor). Increase regard(motherpell) by 2. }
     Result "You give her the Look: Mumchance's, at the ladder, the one that says the world has done this to you personally. Mother Pell stares. Then she laughs so hard the bath-chair rolls a yard backward, and she has to be fetched. 'Gus Fell,' she says, wiping her eyes with a shawl. 'Gus Fell to the life. He's given you his face. The old fool's given somebody his face.'".
     Otherwise "You give her the Look. 'Very nice,' she says. 'Whose is it meant to be?'".
   }
-  Action learn_echo(actor: group, site: place) "Ask Mother Pell to teach you the voices" {
-    Speaker motherpell. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(motherpell, site) and (madePellLaugh(actor) or regard(motherpell) >= 2) and not echoLearned(actor)
+  Action learn_echo(actor: group, site: place) "Ask Mother Pell to teach you the voices" with motherpell {
+    Time 6.
+    Requires (madePellLaugh(actor) or regard(motherpell) >= 2) and not echoLearned(actor)
       and triedEchoDay(actor) < day(clock).
     Resolve check(actor, performance, dc_fair).
     On success { Assert echoLearned(actor). Assert teaches(motherpell, echo). Assert canTurn(actor, turn_voices). }
@@ -107,9 +107,9 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // ── The forms of a court, from Hench ────────────────────────────────────────────────────────────────────────
-  Action learn_court(actor: group, site: place) "Ask Hench to teach you the forms of a court" {
-    Speaker hench. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hench, site) and knows(actor, letter_known) and not courtTaught(actor).
+  Action learn_court(actor: group, site: place) "Ask Hench to teach you the forms of a court" with hench {
+    Time 6.
+    Requires knows(actor, letter_known) and not courtTaught(actor).
     Resolve check(actor, insight, dc_fair).
     On success { Assert courtTaught(actor). Increase regard(hench) by 1. }
     Result "Hench sets two chairs in the wardrobe wagon, one for the Dowager and one for the Steward, and puts a hatbox on each, and for an hour you bow to hatboxes. 'One does not turn one's back on the dais. One does not laugh until Her Serene Highness has laughed, and then one laughs a little less. One does not speak to a dowager who is also an archduchess until she has decided which she is today; she will tell you by the hand she offers.' He corrects your knee with his tape-measure. 'And one never, ever, explains a joke at court. If a joke has to be explained at court, one has simply died, and must lie still.' At the end you can bow to a hatbox as if it owned a country, and Hench, for the first time, says 'Good.'".

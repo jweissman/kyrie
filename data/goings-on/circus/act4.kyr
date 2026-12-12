@@ -63,16 +63,14 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic billie_eggs with billie "Ask Billie what to do with the eggs" when knows(actor, eggs_known) {
     Says "'Keep them warm and keep them quiet and keep him out of it,' says Billie. 'A clutch hatches in a dark nest, not in a ring. Honoria's oven, the cool end, with a damp cloth. Or I'll do it under a lamp in the straw, if you'll shift the wagon.' She looks at the eggs with an expression you have not seen on her. 'They'll be wild, whatever we do. Don't let him name them.'".
   }
-  Action warm_oven(actor: group, site: place) "Ask Honoria to put the eggs in the cool end of her oven" {
-    Speaker honoria.
-    Requires able(actor) and company(actor) and at(actor, site) and at(honoria, site) and crateOpened(wapshotts) and not eggsKept(wapshotts) and not eggsHatched(wapshotts).
+  Action warm_oven(actor: group, site: place) "Ask Honoria to put the eggs in the cool end of her oven" with honoria {
+    Requires crateOpened(wapshotts) and not eggsKept(wapshotts) and not eggsHatched(wapshotts).
     Time 1.
     On success { Assert eggsKept(wapshotts). Increase regard(honoria) by 1. }
     Result "Honoria looks at the eggs, and at you, and takes off her apron and wraps the first in it. 'They'll want turning,' she says. 'Like a loaf.' She carries them to the oven one by one, as if they were the Archbishop.".
   }
-  Action warm_lamp(actor: group, site: place) "Ask Billie to make them a nest under a lamp" {
-    Speaker billie.
-    Requires able(actor) and company(actor) and at(actor, site) and at(billie, site) and crateOpened(wapshotts) and not eggsKept(wapshotts) and not eggsHatched(wapshotts) and regard(billie) >= 1.
+  Action warm_lamp(actor: group, site: place) "Ask Billie to make them a nest under a lamp" with billie {
+    Requires crateOpened(wapshotts) and not eggsKept(wapshotts) and not eggsHatched(wapshotts) and regard(billie) >= 1.
     Time 1.
     On success { Assert eggsKept(wapshotts). Increase regard(billie) by 1. }
     Result "Billie says nothing at all. She makes a nest of the clean straw in the corner of the beast tent, lined with her own coat, and moves a lamp until it is exactly right, and stands over it with her arms folded. Nobody else is to come in.".

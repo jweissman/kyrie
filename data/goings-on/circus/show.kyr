@@ -17,9 +17,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule admit_hand when (hand(party) or booked(party, ?t)) and not admitted(party) { Assert admitted(party). }
   Rule admit_ends when admitted(party) and not hand(party) and not booked(party, ?t) and ticketDay(party) < day(clock) { Retract admitted(party). }
 
-  Action buy_ticket(actor: group, site: place) "Buy a ticket for tonight's show from Ada, one coin" {
-    Speaker ada. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ada, site) and pitched(wapshotts) and not admitted(actor)
+  Action buy_ticket(actor: group, site: place) "Buy a ticket for tonight's show from Ada, one coin" with ada {
+    Time 1 minute.
+    Requires pitched(wapshotts) and not admitted(actor)
       and quantity(actor, gold) >= 1 and hour(clock) >= 12 and hour(clock) < 21.
     On success { Decrease quantity(actor, gold) by 1. Increase strongbox(wapshotts) by 1. Set ticketDay(actor) to day(clock). Assert admitted(actor). }
     Result "Ada takes your coin, bites it, which is a joke, and tears a ticket off a roll: a square of pink card that says WAPSHOTT'S. ADMIT ONE. NO REFUNDS IN CASE OF ACTS OF GOD, FIRE, OR THE COLONEL. 'Doors at seven,' she says. 'Find a bench by the ring and stay put; it runs two hours, a turn every twenty minutes, and the wire's last.'".
@@ -190,9 +190,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, audition_asked). }
   }
   Entity audition_asked: fact "Colonel Wapshott will give you a turn in his ring if you audition for him at a morning rehearsal, between nine and noon.".
-  Action audition(actor: group, site: place) "Audition for the Colonel in the ring" {
-    Speaker wapshott. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wapshott, site) and ringHere(site) and rehearsal() and knows(actor, audition_asked)
+  Action audition(actor: group, site: place) "Audition for the Colonel in the ring" with wapshott {
+    Time 3.
+    Requires ringHere(site) and rehearsal() and knows(actor, audition_asked)
       and not auditioned(actor) and not failedAudition(actor, wapshotts).
     Resolve check(actor, performance, dc_easy).
     On success { Assert auditioned(actor). Increase regard(wapshott) by 1. }
@@ -238,22 +238,22 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Set rehearsedDay(actor) to day(clock). Increase prep(actor) by 1. Set cuedDay(actor) to day(clock). }
     Result "An hour with the band on the steps of the cookhouse wagon. Abel Rudd, who is deaf, watches your feet and comes in on the drum exactly when your heel comes down. Fipps conducts with a sausage.".
   }
-  Action rehearse_spiel(actor: group, site: place) "Rehearse tonight's spiel with the Colonel" {
-    Speaker wapshott. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wapshott, site) and booked(actor, turn_spiel) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
+  Action rehearse_spiel(actor: group, site: place) "Rehearse tonight's spiel with the Colonel" with wapshott {
+    Time 6.
+    Requires booked(actor, turn_spiel) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
     On success { Set rehearsedDay(actor) to day(clock). Increase prep(actor) by 1. }
     Result "An hour in the Colonel's wagon while he walks up and down declaiming and you walk up and down behind him declaiming the same thing slightly later. 'Breathe from the BOOTS,' he says. 'Say LADIES as if you mean it and GENTLEMEN as if you are not sure. Never say anything once that you can say three times.'".
   }
-  Action cue_band(actor: group, site: place) "Agree with Fipps how the band will bring you on tonight" {
-    Speaker fipps. Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fipps, site) and (booked(actor, turn_clown) or booked(actor, turn_tumble) or booked(actor, turn_spiel))
+  Action cue_band(actor: group, site: place) "Agree with Fipps how the band will bring you on tonight" with fipps {
+    Time 2.
+    Requires (booked(actor, turn_clown) or booked(actor, turn_tumble) or booked(actor, turn_spiel))
       and cuedDay(actor) < day(clock) and hour(clock) < 19.
     On success { Set cuedDay(actor) to day(clock). Increase prep(actor) by 1. }
     Result "'A roll on the drum,' says Fipps, 'and the cornet goes up, and I come in under with the serpent, BUMP, and that's you.' He hums it. 'Wait for the bump. Everything is in the bump.'".
   }
-  Action fit_costume(actor: group, site: place) "Ask Hench to fit you with something to go on in" {
-    Speaker hench. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hench, site) and auditioned(actor) and not costumed(actor).
+  Action fit_costume(actor: group, site: place) "Ask Hench to fit you with something to go on in" with hench {
+    Time 6.
+    Requires auditioned(actor) and not costumed(actor).
     On success { Assert costumed(actor). Give motley to actor. Assert knows(actor, motley_given). }
     Result "Hench measures you without asking, with the tape and his eyes, and goes into the wardrobe wagon, and comes out twenty minutes later with something over his arm: a jacket of patched silk in nine colours, the sleeves too long on purpose, the buttons as big as biscuits. 'Motley,' he says. 'It belonged to a man called Tumbling Ned Pye, who is dead, so he will not mind. It hangs right. Do not sweat in it.'".
   }
@@ -265,9 +265,9 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // Spangles: Hench must have the costumes whole by seven, and a second pair of hands in the afternoon helps.
   Measure spangledDay(group). Relation spangled(concern).
-  Action help_hench(actor: group, site: place) "Help Hench sew the spangles back on the costumes before the show" {
-    Speaker hench. Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hench, site) and pitched(wapshotts) and hour(clock) >= 12 and hour(clock) < 19
+  Action help_hench(actor: group, site: place) "Help Hench sew the spangles back on the costumes before the show" with hench {
+    Time 6.
+    Requires pitched(wapshotts) and hour(clock) >= 12 and hour(clock) < 19
       and spangledDay(actor) < day(clock).
     Resolve check(actor, mending, dc_easy).
     On success { Set spangledDay(actor) to day(clock). Assert spangled(wapshotts). Increase regard(hench) by 1. }

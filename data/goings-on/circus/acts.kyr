@@ -69,15 +69,15 @@ Module circus "Wapshott's Peregrine Circus" {
     Otherwise "You shout it, and somewhere a dog barks, and the biggest of the three men laughs. 'That's not yours to shout, flattie,' he says.".
   }
   Relation shoutedRube(group).
-  Action raiders_paid(actor: group, site: place) "Offer the men from Dunmere twelve coin to go home, which is more than they are paid" {
-    Speaker raiders. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(raiders, site) and raidOn(wapshotts) and quantity(actor, gold) >= 12.
+  Action raiders_paid(actor: group, site: place) "Offer the men from Dunmere twelve coin to go home, which is more than they are paid" with raiders {
+    Time 2 minutes.
+    Requires raidOn(wapshotts) and quantity(actor, gold) >= 12.
     On success { Decrease quantity(actor, gold) by 12. Increase quantity(raiders, gold) by 12. Assert raidStopped(wapshotts). Retract raidOn(wapshotts). }
     Result "The biggest one weighs the coins in his hand, and looks at his friends, and at the ropes, and does a sum. 'The gent in grey said a shilling a rope,' he says. 'He didn't say anything about a better offer.' They go back over the hedge, and one of them, from the far side, wishes you a good night.".
   }
-  Action raiders_told(actor: group, site: place) "Tell the men from Dunmere whose ropes these are, and who sleeps in the cookhouse wagon thirty feet away" {
-    Speaker raiders. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(raiders, site) and raidOn(wapshotts) and not toldRaiders(actor).
+  Action raiders_told(actor: group, site: place) "Tell the men from Dunmere whose ropes these are, and who sleeps in the cookhouse wagon thirty feet away" with raiders {
+    Time 2 minutes.
+    Requires raidOn(wapshotts) and not toldRaiders(actor).
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert raidStopped(wapshotts). Retract raidOn(wapshotts). Increase evidence(actor) by 1. }
     On failure { Assert toldRaiders(actor). }
@@ -94,9 +94,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "You grab the nearest one's lantern and run, and they come after you, into the guy-ropes: forty of them, in the dark, at the height of a man's shin, and you know where every one is because you have been tripping over them for days. You go through them like a hare through a hedge. Behind you there is a sound like a bag of tools being dropped down a well, three times. By the time they have got up, every wagon door is open.".
     Otherwise "You run into the guy-ropes with a stolen lantern and the first rope you meet is the one you forgot, and you go down, and the lantern goes out, and the three of them stand over you in the dark, breathing.".
   }
-  Action raiders_feinted(actor: group, site: place) "Feint: look past them at the cookhouse wagon, and call out to Honoria as if she were already on the steps" {
-    Speaker raiders. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(raiders, site) and raidOn(wapshotts) and feintLearned(actor) and not ledRaiders(actor).
+  Action raiders_feinted(actor: group, site: place) "Feint: look past them at the cookhouse wagon, and call out to Honoria as if she were already on the steps" with raiders {
+    Time 1 minute.
+    Requires raidOn(wapshotts) and feintLearned(actor) and not ledRaiders(actor).
     Resolve check(actor, deception, dc_easy).
     On success { Assert raidStopped(wapshotts). Retract raidOn(wapshotts). }
     On failure { Assert ledRaiders(actor). }

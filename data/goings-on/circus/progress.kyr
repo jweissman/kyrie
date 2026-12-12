@@ -82,9 +82,9 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Entity billie_will_quit: fact "Billie Ostrander will give up the menagerie if the Colonel signs Sir Gervase's contract with its first clause, that any beast of the Inventory is his to buy first.".
   // Each clause may be struck by talk; or traded.
-  Action strike_beasts(actor: group, site: place) "Talk Sir Gervase out of the first clause: no beast of the Inventory is for sale" {
-    Speaker fenwick. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenwick, site) and knows(actor, fenwick_contract) and clauseBeasts(wapshotts) and not fenwickSigned(wapshotts) and not triedBeasts(actor).
+  Action strike_beasts(actor: group, site: place) "Talk Sir Gervase out of the first clause: no beast of the Inventory is for sale" with fenwick {
+    Time 3.
+    Requires knows(actor, fenwick_contract) and clauseBeasts(wapshotts) and not fenwickSigned(wapshotts) and not triedBeasts(actor).
     Resolve check(actor, persuasion, dc_hard).
     On success { Retract clauseBeasts(wapshotts). }
     On failure { Assert triedBeasts(actor). }
@@ -92,15 +92,15 @@ Module circus "Wapshott's Peregrine Circus" {
     Otherwise "'But a first right is nothing,' says Sir Gervase kindly, 'unless you mean to sell. You don't mean to sell. So it costs you nothing.' The logic is perfect, and you can find nothing to say to it.".
   }
   Relation triedBeasts(group).
-  Action strike_hob(actor: group, site: place) "Tell Sir Gervase what Ninepence would do to anyone who came at him with calipers" {
-    Speaker fenwick. Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenwick, site) and knows(actor, fenwick_contract) and clauseHob(wapshotts) and not fenwickSigned(wapshotts).
+  Action strike_hob(actor: group, site: place) "Tell Sir Gervase what Ninepence would do to anyone who came at him with calipers" with fenwick {
+    Time 2.
+    Requires knows(actor, fenwick_contract) and clauseHob(wapshotts) and not fenwickSigned(wapshotts).
     On success { Retract clauseHob(wapshotts). }
     Result "You tell him about the milk. All the milk, for ever, from here to the sea, and his own dairy at Coldharbour first. Sir Gervase goes a little pale under the pink. 'A sourcing hob,' he says, 'is very well attested in the literature.' He crosses the clause out. 'An afternoon's conversation,' he writes above it. 'If the hob consents.' He shows you. 'Will that do?'".
   }
-  Action trade_leg(actor: group, site: place) "Promise Sir Gervase the first look at whatever is found in the marl-pit, in place of owning it" {
-    Speaker fenwick. Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenwick, site) and knows(actor, fenwick_contract) and clauseLeg(wapshotts) and not fenwickSigned(wapshotts).
+  Action trade_leg(actor: group, site: place) "Promise Sir Gervase the first look at whatever is found in the marl-pit, in place of owning it" with fenwick {
+    Time 2.
+    Requires knows(actor, fenwick_contract) and clauseLeg(wapshotts) and not fenwickSigned(wapshotts).
     On success { Retract clauseLeg(wapshotts). Assert promiseMade(first_look). }
     Result "'The first look,' says Sir Gervase. He thinks about it with his eyes shut. 'Before anyone. Before the Colonel.' He opens them. 'Done. A first look is worth more than a jar.' He crosses out the clause and writes over it, in a tiny hand: FIRST LOOK. Then he underlines it three times.".
   }
@@ -155,9 +155,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, coach_known). }
   }
   Entity coach_known: fact "The Colonel has ordered a gilded state coach for the Revels, twenty-five coin on delivery in three days.".
-  Action stop_coach(actor: group, site: place) "Talk the Colonel out of the gilded state coach" {
-    Speaker wapshott. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wapshott, site) and knows(actor, coach_known) and not coachCome(wapshotts) and not coachStopped(wapshotts) and not triedCoach(actor).
+  Action stop_coach(actor: group, site: place) "Talk the Colonel out of the gilded state coach" with wapshott {
+    Time 3.
+    Requires knows(actor, coach_known) and not coachCome(wapshotts) and not coachStopped(wapshotts) and not triedCoach(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert coachStopped(wapshotts). Increase regard(ada) by 1. }
     On failure { Assert triedCoach(actor). }

@@ -23,15 +23,15 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic lusk_strike with lusk "Ask Lusk what it would take for the lads to play" when strikeOn(wapshotts) {
     Says "'Two stands owed,' says Lusk. 'Twenty coin.' He looks at you, not unkindly. 'I'll not cross them. They're right. If somebody paid the arrears, we'd have the big top up and lit by seven, and not a word said.'".
   }
-  Action pay_arrears(actor: group, site: place) "Pay Lusk's lads their arrears out of your own purse" {
-    Speaker lusk. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lusk, site) and strikeOn(wapshotts) and quantity(actor, gold) >= arrears(wapshotts) * 10.
+  Action pay_arrears(actor: group, site: place) "Pay Lusk's lads their arrears out of your own purse" with lusk {
+    Time 2 minutes.
+    Requires strikeOn(wapshotts) and quantity(actor, gold) >= arrears(wapshotts) * 10.
     On success { Decrease quantity(actor, gold) by arrears(wapshotts) * 10. Set arrears(wapshotts) to 0. Retract strikeOn(wapshotts). Increase regard(lusk) by 2. }
     Result "Lusk counts it, carefully, twice, and divides it among eight caps on the grass. The lads stand up. One of them shakes your hand. Lusk says, 'Thank you.' It is the most anybody has heard from him since the spring.".
   }
-  Action talk_lads_round(actor: group, site: place) "Talk Lusk's lads into playing tonight, on your word they will be paid at the Fair" {
-    Speaker lusk. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lusk, site) and strikeOn(wapshotts) and not talkedLads(actor).
+  Action talk_lads_round(actor: group, site: place) "Talk Lusk's lads into playing tonight, on your word they will be paid at the Fair" with lusk {
+    Time 3.
+    Requires strikeOn(wapshotts) and not talkedLads(actor).
     Resolve check(actor, persuasion, dc_hard).
     On success { Retract strikeOn(wapshotts). Set arrears(wapshotts) to 1. Assert talkedLads(actor). Assert promiseMade(lads_promise). }
     On failure { Assert talkedLads(actor). }
@@ -42,9 +42,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Promise lads_promise "to see Lusk's canvasmen paid what they are owed" to lusk
     kept when arrears(wapshotts) < 1 and not strikeOn(wapshotts) and noteSettled(wapshotts) "Lusk nods to you across the backyard: the lads are paid."
     broken when arrears(wapshotts) >= 2 "Lusk's lads are sitting on the grass again, and Lusk does not look at you." { Decrease regard(lusk) by 2 or to nothing. }.
-  Action pay_wages(actor: group, site: place) "Put ten coin of your own into the strongbox for the wages" {
-    Speaker ada. Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(ada, site) and pitched(wapshotts) and quantity(actor, gold) >= 10.
+  Action pay_wages(actor: group, site: place) "Put ten coin of your own into the strongbox for the wages" with ada {
+    Time 2 minutes.
+    Requires pitched(wapshotts) and quantity(actor, gold) >= 10.
     On success { Decrease quantity(actor, gold) by 10. Increase strongbox(wapshotts) by 10. Increase regard(ada) by 1. Assert lentColonel(actor). }
     Result "Ada looks at the coins, and at you, and writes in the ledger, in a column of its own, your name and the sum. 'That's a loan,' she says, 'whatever you say, and it'll be paid, whatever he says.'".
   }
@@ -100,9 +100,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "You talk {seller} down from the price the Colonel always pays to the price anyone else would, and then a little further, for the circus's sake and the sake of the Ox's pie. Three days' flour, oats and bacon go up to the field in a handcart, and Honoria, when she sees it, kisses you on the top of the head.".
     Otherwise "{seller} has met the Colonel, and knows a circus when one stands in the shop. You get a day's worth for four coin, and a look.".
   }
-  Action give_rations(actor: group, site: place) "Give Honoria two of your own rations for the larder" {
-    Speaker honoria. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(honoria, site) and quantity(actor, rations) >= 2.
+  Action give_rations(actor: group, site: place) "Give Honoria two of your own rations for the larder" with honoria {
+    Time 1 minute.
+    Requires quantity(actor, rations) >= 2.
     On success { Decrease quantity(actor, rations) by 2. Increase larder(wapshotts) by 1. Increase regard(honoria) by 1. }
     Result "Honoria takes them as if they were a bunch of violets. 'That's thirty dinners' worth of soup,' she says, which cannot be true, and somehow is.".
   }
@@ -116,9 +116,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "An hour up on the canvas of the big top, spread-eagled on the warm slope of it with the field below, sewing a seam with a palm and a needle as long as your hand while Lusk sews toward you from the other end. When your stitches meet his in the middle he looks at them, and then at you, and nods.".
     Otherwise "An hour up on the canvas, and your stitches will not lie flat. Lusk comes along the seam behind you and takes them all out, without a word, and does them again.".
   }
-  Action lend_colonel(actor: group, site: place) "Lend the Colonel ten coin, against the Fair" {
-    Speaker wapshott. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wapshott, site) and quantity(actor, gold) >= 10 and not lentColonel(actor) and metCircus(actor).
+  Action lend_colonel(actor: group, site: place) "Lend the Colonel ten coin, against the Fair" with wapshott {
+    Time 1 minute.
+    Requires quantity(actor, gold) >= 10 and not lentColonel(actor) and metCircus(actor).
     On success { Decrease quantity(actor, gold) by 10. Increase strongbox(wapshotts) by 10. Assert lentColonel(actor). Increase regard(wapshott) by 1. Decrease regard(ada) by 0. }
     Result "The Colonel takes the coins as a bishop takes a relic, and kisses one, and gives them to Ada, who was standing behind him and did not want him to see her face. 'You will be repaid,' he says, 'TENFOLD.' Ada writes down: ten.".
   }
@@ -133,9 +133,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, quincey_trunk). }
   }
   Entity quincey_trunk: fact "Hench has the late Barnaby Quincey's trunk in the wardrobe wagon, bought with the lumber of the Waggoner's loft at Dunmere.".
-  Action search_trunk(actor: group, site: place) "Go through Barnaby Quincey's old trunk with Hench" {
-    Speaker hench. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hench, site) and knows(actor, quincey_trunk) and not knows(actor, wheel_bill).
+  Action search_trunk(actor: group, site: place) "Go through Barnaby Quincey's old trunk with Hench" with hench {
+    Time 3.
+    Requires knows(actor, quincey_trunk) and not knows(actor, wheel_bill).
     On success { Assert knows(actor, wheel_bill). Give wheel_playbill to actor. Assert knows(actor, playbill_given). }
     Result "Under the Margravine's second-best petticoat, a battered trunk with B.Q. on the lid: a pair of tights darned past darning, a wooden leg with a shoe on it, a bundle of letters to a Mrs Quincey, and a playbill, foxed and soft as cloth, from a fair at Marlow twenty-four years ago. MR BARNABY QUINCEY, it says, WILL PERFORM, FOR THE FIRST TIME BEFORE ANY PUBLIC, THE QUINCEY WHEEL, OF HIS OWN INVENTION, WITH MR TOBIAS GROAT. Beneath it, a woodcut: two men back to back, going over each other like the spokes of a wheel. Hench reads it over your shoulder. 'Twenty-four years,' he says. 'The boys are twenty-two.'".
   }
@@ -174,9 +174,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, pruett_waits). }
   }
   Entity pruett_waits: fact "Mrs Pruett of the tripe-lane will not go up to the circus to her daughter, but says her daughter's mother is where she left her.".
-  Action persuade_pruett(actor: group, site: place) "Persuade Mrs Pruett to come round to the back of the big top after the show, just once" {
-    Speaker pruett. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pruett, site) and knows(actor, pruett_waits) and not reunited(pruett) and not triedPruett(actor) and here(tober_c).
+  Action persuade_pruett(actor: group, site: place) "Persuade Mrs Pruett to come round to the back of the big top after the show, just once" with pruett {
+    Time 3.
+    Requires knows(actor, pruett_waits) and not reunited(pruett) and not triedPruett(actor) and here(tober_c).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert reunited(pruett). Assert walksForHer(zephyrine). Increase regard(zephyrine) by 2. Increase larder(wapshotts) by 2. }
     On failure { Assert triedPruett(actor). }
@@ -208,9 +208,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Decrease quantity(actor, gold) by 2. Increase quantity(seller, gold) by 2. Assert camphor(actor). }
     Result "{seller} sells you a twist of camphor in blue paper. It smells like a winter cupboard.".
   }
-  Action camphor_to_honoria(actor: group, site: place) "Give Honoria the camphor for Mumchance's liniment" {
-    Speaker honoria. Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(honoria, site) and camphor(actor).
+  Action camphor_to_honoria(actor: group, site: place) "Give Honoria the camphor for Mumchance's liniment" with honoria {
+    Time 1 minute.
+    Requires camphor(actor).
     On success { Retract camphor(actor). Assert liniment(mumchance). Set linimentDay(mumchance) to day(clock) + 4. Increase regard(honoria) by 1. Increase regard(mumchance) by 1. }
     Result "Honoria takes the camphor and sniffs it and nods, and mixes it in a saucepan with goose-grease, turpentine and something from a brown bottle, and the backyard fills with a smell like a horse's funeral. She takes it to Mumchance in a jar. He rubs it on his knees, sitting on his bucket, without a word; and after a while he stands up, and bends, and straightens, and does a small, perfect, entirely unnecessary pratfall onto the grass, and lies there looking at the sky. 'Ah,' he says.".
   }
@@ -229,9 +229,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Greets "A girl of eight with her father's enormous serious face, in miniature, is sitting under the table drawing a tent on a slate. 'Is my dad coming?' she says. 'Has he got the big top up? Is it the red one? It's always the red one.'".
   }
   Relation nellAtShow(group).
-  Action persuade_aske(actor: group, site: place) "Ask Mrs Aske to bring Nell to the circus tonight, to see her father's tent lit" {
-    Speaker aske. Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(aske, site) and knows(actor, nell_known) and here(tober_b) and not nellAtShow(nell) and not triedAske(actor).
+  Action persuade_aske(actor: group, site: place) "Ask Mrs Aske to bring Nell to the circus tonight, to see her father's tent lit" with aske {
+    Time 3.
+    Requires knows(actor, nell_known) and here(tober_b) and not nellAtShow(nell) and not triedAske(actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert nellAtShow(nell). }
     On failure { Assert triedAske(actor). }
