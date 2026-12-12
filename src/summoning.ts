@@ -1,3 +1,4 @@
+import { Bestiary } from './ports/bestiary';
 import { RuleConstants } from './ports/rule-constants';
 import type { Effect } from 'kyr-lang';
 import type { EffectContext } from './effects';
@@ -45,20 +46,20 @@ export class Summoning {
     const called = effect.byAncestry?.[owner.raceId] ?? effect.from ?? [effect.creature];
     const here = Summoning.habitat(owner.environment);
     if (!here) { return called; }
-    const animals = called.every(id => Canon.isSpecies(id) && Canon.creature(id).kind === 'animal');
-    const wild = animals ? Canon.catalogued.filter(id => Canon.creature(id).kind === 'animal' && Summoning.lives(id, here)
-      && Canon.temperament(id) !== 'tame' && !Canon.creature(id).variantOf) : [];
+    const animals = called.every(id => Canon.isSpecies(id) && Bestiary.creature(id).kind === 'animal');
+    const wild = animals ? Bestiary.catalogued.filter(id => Bestiary.creature(id).kind === 'animal' && Summoning.lives(id, here)
+      && Bestiary.temperament(id) !== 'tame' && !Bestiary.creature(id).variantOf) : [];
     const local = [...new Set([...called.filter(id => Summoning.lives(id, here)), ...wild])];
     return local.length ? local : called;
   }
   private static lives(id: string, here: string): boolean {
-    return Canon.isSpecies(id) && !!Canon.creature(id).habitats?.includes(here);
+    return Canon.isSpecies(id) && !!Bestiary.creature(id).habitats?.includes(here);
   }
   // The kind of country a fight's ground is (Orsino's environment: a town, a cave, the region's terrain).
   static habitat(environment?: string): string | undefined {
     if (!environment) { return undefined; }
     if (environment === 'urban') { return 'settlement'; }
-    return Object.entries(Canon.habitats).find(([id, h]) => id === environment || h.terrains?.includes(environment)
+    return Object.entries(Bestiary.habitats).find(([id, h]) => id === environment || h.terrains?.includes(environment)
       || h.sites?.includes(environment))?.[0];
   }
   // Past the limit the oldest go back whence they came, and leave the fight.

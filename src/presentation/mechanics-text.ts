@@ -7,7 +7,7 @@ import { Conditions } from '../ports/conditions';
 import { Spellcasting } from '../rules/spellcasting';
 import { Content } from '../content';
 import { Deem } from 'deem';
-import { Canon } from '../canon/canon';
+import { Bestiary } from '../ports/bestiary';
 import { FantasyRules } from '../fantasy-rules';
 import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
 import { Positions } from '../rules/positions';
@@ -284,7 +284,7 @@ export class MechanicsText {
     return effects.map(x => this.effect(x, actor, x.target === 'self' ? 'yourself' : 'it')).join(' / ');
   }
   static species(ids: string[]): string[] {
-    return ids.map(id => Bodies.isCreature(id) ? Canon.creature(id).name.toLowerCase() : id);
+    return ids.map(id => Bodies.isCreature(id) ? Bestiary.creature(id).name.toLowerCase() : id);
   }
   // A die a caster level, to a cap (roll(cappedLevel(10), 6)): said as the SRD says it, "1d6 per caster level, to
   // 10d6", with whatever the rest adds; a cap alone (cappedLevel(5)) as "1 per caster level, to 5".

@@ -1101,7 +1101,9 @@ Feature: Architecture and layers
       imports no src/canon; up to 21 of the layer lint's 30 runtime->setting edges retired, and the canon (with its
       edge to the paintings) out of the core's closure (189 -> 173 files). Held by the layer baseline falling | the
       lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
-    Status: open (14 Dec)
+    Status: open (14 Dec). 15 December (bestiary-1215): the bestiary a port on the installation (src/ports/bestiary.ts,
+      test/small/bestiary-port): Canon.creature, catalogued, temperament, habitats, species and variations asked of
+      it, the fantasy rules' own row 17 -> 3 (canon-ports.md, section 4); materials and the economy next
     When: M22-beta, Instruments
 
   @OR-8591 @P2 @requirement

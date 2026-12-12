@@ -1,3 +1,4 @@
+import { Bestiary } from './ports/bestiary';
 import { ItemCatalog } from './item-catalog';
 import { Spellcasting } from './rules/spellcasting';
 import { Callings } from './ports/callings';
@@ -128,8 +129,8 @@ export class Content {
       }
     }
     // And what a body's blows carry (its kind's or a variation's riders), as any effect.
-    const ridden = [...Object.values(Canon.species).map(s => s.statistics?.riders),
-      ...Object.values(Canon.variations).map(v => v.riders)];
+    const ridden = [...Object.values(Bestiary.species).map(s => s.statistics?.riders),
+      ...Object.values(Bestiary.variations).map(v => v.riders)];
     for (const effect of ridden.flatMap(r => Object.values(r ?? {}).flat())) { Effects.validate(effect, ids); }
     Content.checked = true;
   }

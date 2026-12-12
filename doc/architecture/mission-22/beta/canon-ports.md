@@ -197,6 +197,20 @@ of their own; creation asking an installed creation capability; the allotment so
 no calling, no ancestry of the catalog's and no abilities, alternating with a Westernesse life in one process
 (test/boundary-coexist) as before.
 
+## 4. The fantasy rules' own: the bestiary (15 December)
+
+The first group of the fourth row, bodies and creatures, is a port of its own: `BestiaryDomain` (src/ports/bestiary.ts)
+on the installation, beside the bodies' port, answered by `FantasyRules.bestiary` from the canon. It asks a body's
+record (`creature`), the bestiary's own kinds (`catalogued`), a kind's `temperament`, the kinds of country
+(`habitats`), and the base kinds and their variations (`species`, `variations`, read where a blow's riders are
+validated). Summoning, the item catalog, the content's validation, the voice's context and the mechanics' text ask
+it; an installation that brings no bestiary is refused by name (test/small/bestiary-port, where a made-up bestiary
+answers Summoning.habitat within its scope and the canon's is untouched after).
+
+It took 14 of the row's 17 reads (root 11, narrative 2, presentation 1), and the mechanics' text's edge to the
+canon. The row's 3 left are materials and the economy's: `materials` (the creature's and the item catalog's) and
+`domains` (the campaign's items), the next group, with currency an installed capability.
+
 ## The order, and what each deletes
 
 1. **The rule constants:** done here (OR-2240). It deleted 26 Canon reads, `Content.rules` and nine wrong-way edges.

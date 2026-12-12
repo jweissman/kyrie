@@ -1,3 +1,4 @@
+import { Bestiary } from '../ports/bestiary';
 import { Canon } from '../canon/canon';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
@@ -15,7 +16,7 @@ export class VoiceContext {
   // pairs: each kind of happening already told of each actor ("pet:o__bolt").
   static of(campaign: Campaign, h: Happening, pairs: Set<string>): Record<string, string> {
     const actor = h.actor ?? '', world = campaign.world, company = campaign.playerActor ?? 'party';
-    const species = this.species(campaign, actor), kind = species ? Canon.creature(species).kind ?? 'creature' : 'person';
+    const species = this.species(campaign, actor), kind = species ? Bestiary.creature(species).kind ?? 'creature' : 'person';
     const place = world.one('at', company), shelter = (place && PlaceShelter.of(campaign, place)) ?? 'outdoors';
     return { bond: this.bond(campaign, actor, company), manner: this.manner(campaign, actor),
       pronoun: this.pronoun(campaign, actor, kind), kind, ...species ? { species: this.base(species) } : {},
@@ -126,7 +127,7 @@ export class VoiceContext {
     let at: string | undefined = species;
     for (let n = 0; at && n < 6; n++) {
       if (this.kinds.includes(at)) { return at; }
-      at = Canon.isSpecies(at) ? Canon.creature(at).variantOf : undefined;
+      at = Canon.isSpecies(at) ? Bestiary.creature(at).variantOf : undefined;
     }
     return species;
   }

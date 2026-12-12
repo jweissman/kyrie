@@ -1,4 +1,5 @@
 import type { AbilityDomain } from './abilities';
+import type { BestiaryDomain } from './bestiary';
 import type { BodiesDomain } from './bodies';
 import type { CallingsDomain } from './callings';
 import type { ConditionDomain } from './conditions';
@@ -15,6 +16,7 @@ export interface InstalledDomain {
   readonly id: string;
   readonly conditions?: ConditionDomain;
   readonly bodies?: BodiesDomain;
+  readonly bestiary?: BestiaryDomain;
   readonly abilities?: AbilityDomain;
   readonly traits?: TraitsDomain;
   readonly callings?: CallingsDomain;

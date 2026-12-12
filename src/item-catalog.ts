@@ -1,3 +1,4 @@
+import { Bestiary } from './ports/bestiary';
 import { CanonRuntime, type RuntimeItem } from './canon/canon-runtime';
 import { Canon } from './canon/canon';
 import { Bodies } from './ports/bodies';
@@ -156,13 +157,13 @@ export class CatalogContext {
     if (named.includes('/')) {
       const [base, ...variations] = named.split('/');
       const made = CatalogContext.frozen(Object.hasOwn(this.species, base!)
-        ? CanonRuntime.vary(base!, this.creature(base!, seen), variations) : Canon.creature(named));
+        ? CanonRuntime.vary(base!, this.creature(base!, seen), variations) : Bestiary.creature(named));
       this.resolvedSpecies.set(named, made);
       return made;
     }
     const own = this.species[named];
     if (!own) {
-      const made = CatalogContext.frozen(Canon.creature(id, seen));
+      const made = CatalogContext.frozen(Bestiary.creature(id, seen));
       this.resolvedSpecies.set(named, made);
       return made;
     }
