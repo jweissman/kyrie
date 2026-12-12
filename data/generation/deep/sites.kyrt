@@ -25,9 +25,10 @@
 --- level
   Place {level} {!name} is level within {site}_site.
 --- room
-  // A room as it looks: {air} "outdoors" or "underground"; {!seen} when it is seen (a drowned level's once the
-  // water is down, and only then).
-  Place {room} {!name} is room within {level} at {x}, {y} {air}.
+  // A room as it looks: {!air} "outdoors" or "underground", a word of Kyr's put in as it is (as a way's kind is, and
+  // its minutes, which the parser counts in watches), so that the rest is filled as values; {!seen} when it is seen
+  // (a drowned level's once the water is down, and only then).
+  Place {room} {!name} is room within {level} at {x}, {y} {!air}.
   Observe {room}_scene at {room} when {!seen} {!scene}.
 --- dark
   // How an unlit room is told in the pitch dark, where its sight is not (doc/design/direction-2026-11-29-senses.md).
@@ -39,7 +40,7 @@
 --- way
   // The ways the mechanisms do not write themselves: the galleries, the ladders, the ore pass. {!oneway} and
   // {!needs} as Kyr, or nothing.
-  Passage {id} {!name} is {kind} between {a} and {b}{!oneway} taking {minutes} minutes{!needs}.
+  Passage {id} {!name} is {!kind} between {a} and {b}{!oneway} taking {!minutes} minutes{!needs}.
 --- ore
   // What the site was worked for, where it was left: lumps of ore in the stopes and the tubs.
   Item {room}_ore{n} {!name} is {kind} at {room}.
