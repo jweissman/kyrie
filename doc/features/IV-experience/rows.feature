@@ -1229,3 +1229,12 @@ Feature: Rows, lenses and the frame
       (asks/2026-12-15-indicators-housekeeping.md)
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8658 @P2 @requirement
+  Scenario: Yourself without the calling's emblem, and a time lens apart
+    Wanted: "What is the 'sun' lens? I get it's 'yourself' but -- it's strange to use your class emblem there … 'waiting'
+      doesn't count as 'yourself' (there should be a separate 'time' lens)": the self lens marked as the self, not by
+      the calling's emblem; waiting and the turning of the day under a time lens of their own; part of OR-8629's audit
+      | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md)
+    Status: open (15 Dec)
+    When: M22-beta, Game

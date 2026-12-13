@@ -590,3 +590,12 @@ Feature: Testing instruments
       (asks/2026-12-15-instruments-cosmopolite-hs.md)
     Status: open (15 Dec)
     When: M22-beta, Instruments
+
+  @OR-8661 @P2 @requirement
+  Scenario: A stuck-finder for authors, over any campaign
+    Wanted: "I keep getting stuck in a loop with Tethys and broken gold. Maybe there's some verification we can do
+      mechanically to help authors identify places where things get stuck": one command an author runs on a campaign
+      (Tethys first) that reports where the gold loops or stops and where no act leads on, by gold continuity and the
+      bounded model checker over fragments (OR-8154), each finding at its line | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md)
+    Status: open (15 Dec)
+    When: M22-beta, Instruments
