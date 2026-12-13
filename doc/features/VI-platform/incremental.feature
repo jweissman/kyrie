@@ -732,3 +732,17 @@ Feature: Incremental computation
       (asks/2026-12-14-cqs-switches.md)
     Status: open (14 Dec)
     When: M22-beta, Instruments
+
+  @OR-8671 @P2 @direction
+  Scenario: One committed-event contract and one tracked CampaignReading between Campaign, Session and Presenter
+    Wanted: Campaign answers what is true and what may happen, the Presenter what deserves attention now, as a pure
+      function of a versioned reading; Session owns lifecycle, focus and orchestration. A committed event (action
+      identity, receipt, typed changes and consequences, the reads it invalidates) is the contract; the Presenter
+      recomputes only the nodes those reads feed. In slices: inventory and classify Presentation's direct reads (109 of
+      245 files import Campaign, 61 query the world, 6 read through CampaignReading, 16 Dec); a counted ratchet on direct
+      traversal, only falling; truth and legality behind CampaignReading; OR-5201/5203/8131's typed consequences; keyed
+      readings and published invalidations; the costliest family first (seating, or aim and ways), engine pages and
+      traces proved unchanged; the contract the kyrie-runtime/kyrie-player boundary. No facade, no directory moves |
+      the owner, 16 December (asks/2026-12-16-two-kernels.md)
+    Status: open (16 Dec)
+    When: M22-beta, Instruments
