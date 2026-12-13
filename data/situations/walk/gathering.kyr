@@ -224,8 +224,8 @@ Module walk "The Walk of the Milestones" {
   Rule bench_blood when (dead(teague) or dead(hask) or dead(dray)) and not bench_blooded(walk) { Assert bench_blooded(walk). Increase strife(walk) by 1. }
 
   // ---- The warrior reads the Bench, and puts stewards on the line.
-  Action read_bench(actor: group, site: place) "Watch how the Bench's men stand, and who among them has a hand on a pommel" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bench_men, site) and memberOf(?m, actor) and awake(?m) and hasCalling(?m, calling_warrior) and not bench_read(walk).
+  Action read_bench(actor: group, site: place) "Watch how the Bench's men stand, and who among them has a hand on a pommel" before bench_men {
+    Requires memberOf(?m, actor) and awake(?m) and hasCalling(?m, calling_warrior) and not bench_read(walk).
     Time 10 minutes.
     On success { Assert bench_read(walk). }
     Result "You do not look at any of them. You look at their hands, and at the wall behind them, and who is standing where the corporal would not want them. Two of the three stand slack at the knee, with the weight on the heel: they will not strike a pilgrim. They are looking at the walkers the way you look at a street you grew up in. The third keeps his hand on his pommel and is not sure he has a reason. He is the one who will go first, if anyone does, and everyone else will go where he goes.".

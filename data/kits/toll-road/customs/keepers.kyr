@@ -109,9 +109,9 @@ Module toll_customs "Customs-men on the road" {
   Rule riders_take when summoned(party) and hostile(chief, party) and together(riders, party) and patience(riders) <= 0
     and able(riders) and not captured(riders, party) and not jailed(party)
     says "The captain loses patience. 'Take them.' It is not much of a struggle." { Assert captured(riders, party). }
-  Action go_with(actor: group, site: place) "Go with the lord's riders" {
+  Action go_with(actor: group, site: place) "Go with the lord's riders" before riders {
     Description "They take what they can of the fine from your purse, and you spend the night in the lord's lockup. In the morning you are let go, and quits with the lord.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(riders, site) and able(riders) and hostile(chief, actor).
+    Requires able(riders) and hostile(chief, actor).
     Time 0.
     On success { Assert captured(riders, actor). }
   }
@@ -137,9 +137,9 @@ Module toll_customs "Customs-men on the road" {
     and state(lockup_bar, barred) says "In the morning a man in the lord's livery unbars the door. 'Out,' he says. 'You're quits with the lord. Don't make him remember you.'" {
     Assert state(lockup_bar, unbarred). Retract jailed(party).
   }
-  Action pay_fine(actor: group, site: place) "Pay the lord's fine, twenty coin" {
+  Action pay_fine(actor: group, site: place) "Pay the lord's fine, twenty coin" before riders {
     Description "The lord's riders take twenty coin for his toll-house, write you down, and go home; the settlement serves you again.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(riders, site) and able(riders) and hostile(chief, actor)
+    Requires able(riders) and hostile(chief, actor)
       and quantity(actor, gold) >= 20.
     On success { Decrease quantity(actor, gold) by 20. Increase quantity(chief, gold) by 20. Retract hostile(chief, actor).
       Assert tolerates(riders, actor). Retract refusesService(provider, actor). Retract warned(riders, actor). Retract at(riders, site).

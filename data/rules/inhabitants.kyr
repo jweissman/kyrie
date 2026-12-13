@@ -225,9 +225,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   }
   Goal false.
   // A tame creature lets itself be made much of, by anyone it has not taken against.
-  Action pet(actor: group, animal: group, site: place) "Make much of {animal}" {
+  Action pet(actor: group, animal: group, site: place) "Make much of {animal}" before animal {
     Description "Crouch down, hold out a hand, scratch behind its ears.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(animal, site) and temperament(animal, temper_tame)
+    Requires temperament(animal, temper_tame)
       and able(animal) and not hostile(animal, actor).
     Time 0.
     On success { Assert petted(animal, actor). Assert tolerates(animal, actor). Assert greeted(animal, actor). }
@@ -240,9 +240,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Relation hears(temperament). Relation spokenTo(group, group).
   Initially Assert hears(temper_territorial). Initially Assert hears(temper_defensive).
   Initially Assert hears(temper_wary). Initially Assert hears(temper_proud).
-  Action talk_round(actor: group, hearers: group, site: place) "Ask {hearers} to let you by" {
+  Action talk_round(actor: group, hearers: group, site: place) "Ask {hearers} to let you by" before hearers {
     Time 3 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hearers, site) and able(hearers) and talks(hearers)
+    Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
       and not routed(hearers) and not spokenTo(hearers, actor).
     Resolve check(actor, persuasion, dc_fair).
@@ -254,9 +254,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Result "You talk it over with {hearers}, and in the end you are let be.".
     Otherwise "You talk it over with {hearers}, and get nowhere: there will be no more patience for you here.".
   }
-  Action face_down(actor: group, hearers: group, site: place) "Warn {hearers} off" {
+  Action face_down(actor: group, hearers: group, site: place) "Warn {hearers} off" before hearers {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hearers, site) and able(hearers) and talks(hearers)
+    Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
       and not routed(hearers) and not spokenTo(hearers, actor).
     Resolve check(actor, intimidation, dc_hard).
@@ -274,9 +274,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // company is there; gone, and a night to think it over, the band knows it was lied to, and falls on the company the
   // next time it is met.
   Relation deceived(group, group). Relation seenThrough(group, group).
-  Action pass_off(actor: group, hearers: group, site: place) "Tell {hearers} you are after the same thing" {
+  Action pass_off(actor: group, hearers: group, site: place) "Tell {hearers} you are after the same thing" before hearers {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hearers, site) and able(hearers) and talks(hearers)
+    Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
       and not routed(hearers) and not spokenTo(hearers, actor) and not renounced(actor, deception).
     Resolve check(actor, deception, dc_fair).
@@ -311,10 +311,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Said without a pronoun, which a band and one alike agree with ("Give the footpads what it asks": Hessel friction 8).
   // Offered only where a price was set: an unset tribute reads as nothing, and "the price named" had then taken no coin
   // and said it was paid (OR-1480). A proud one without a price is met by talk, a warning off or a fight.
-  Action pay_tribute(actor: group, lord: group, site: place) "Pay {lord} the price named" {
+  Action pay_tribute(actor: group, lord: group, site: place) "Pay {lord} the price named" before lord {
     Time 2 minutes.
     Description "A proud creature names a price for letting you pass; paid, it keeps its word.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(lord, site) and warned(lord, actor) and able(lord)
+    Requires warned(lord, actor) and able(lord)
       and temperament(lord, temper_proud) and tribute(lord) > 0 and quantity(actor, gold) >= tribute(lord).
     On success {
       Decrease quantity(actor, gold) by tribute(lord). Increase quantity(lord, gold) by tribute(lord).

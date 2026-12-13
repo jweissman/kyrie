@@ -223,9 +223,9 @@ Module arcology "The Numbered House" {
   // The ranger reads the creature runs: the owlbear's feeding-run is a line in the ferns, and its sleep is at noon.
   Observe owl_runs at foot as sign noticed by woodcraft when able(owlbear) "The owlbear's run goes pool to carrion in a line you could lay a rule along: it comes up out of the ferns at the east side for the rim's leavings, and goes back to the south wall at noon to sleep in the dry. In between, the ground by the south wall is trodden by nothing but its own belly. There is a way round the beast that keeps to the ferns and takes an hour." teaches owl_runs.
   Discovery owl_runs "The owlbear feeds along a line in the ferns and sleeps at noon on the south wall; a person who keeps to the ferns can go round it.".
-  Action slip_the_run "Take the owlbear's line through the ferns, and go round it" at foot {
+  Action slip_the_run "Take the owlbear's line through the ferns, and go round it" at foot before owlbear {
     Description "A beast that keeps a road is a beast that can be walked round, if you keep to what it does not.".
-    Requires at(owlbear, foot) and able(owlbear) and capable(actor, woodcraft)
+    Requires able(owlbear) and capable(actor, woodcraft)
       and knows(actor, owl_runs) and not tolerates(owlbear, actor).
     Time 60 minutes.
     On success { Assert tolerates(owlbear, actor). Retract warned(owlbear, actor). Retract halts(owlbear, actor). }
@@ -237,9 +237,9 @@ Module arcology "The Numbered House" {
     says "{?m} does not look at the foreman. {?m} looks at the hands, and counts them, and counts them again. 'Two up, two back,' {?m} says, very low. 'The two in front are paid, and stand wide, to stay out of each other's way, and the foreman is behind the left of them, where he can reach both. The man on the right is thinking about his knee.' A breath. 'None of them is thinking about the person behind him. That line breaks at the right. It is a hired line. A man who is afraid of the foreman is not afraid of you.'" teaches crew_read {
   }
   Discovery crew_read "Brannock's line is a hired one: two paid spears up and two back, a foreman behind the left, and the man on the right thinking about his knee.".
-  Action break_the_line(actor: group, site: place, m: member) "Have {m} step out and face Brannock's line, at the right" {
+  Action break_the_line(actor: group, site: place, m: member) "Have {m} step out and face Brannock's line, at the right" before crew {
     Description "A hired line holds while the man behind it does. It does not hold against somebody who has noticed.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(crew, site) and able(crew) and memberOf(m, actor) and hasCalling(m, calling_warrior) and awake(m)
+    Requires able(crew) and memberOf(m, actor) and hasCalling(m, calling_warrior) and awake(m)
       and knows(actor, crew_read) and not peaceable(crew) and not tolerates(crew, actor) and not assails(crew, actor).
     Time 3 minutes.
     Resolve check(actor, intimidation, dc_easy).

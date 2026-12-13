@@ -201,9 +201,9 @@ Module drove "The held drove" {
   // What was done answered where it was done (Sprint 2, S2-5; cold play 4: Bran's "sell, drink, go home" went
   // nowhere, the drove dropped out of the story, and nothing at the landing knew the drover was out): the drove taken
   // to the sales with him, his share for the four found; the landing heard of it; the road west said as his own.
-  Action drive_to_sales "Help Bran take the drove to the sales" at pens {
+  Action drive_to_sales "Help Bran take the drove to the sales" at pens before bran {
     Time 1 hours.
-    Requires at(bran, pens) and freed(actor)
+    Requires freed(actor)
       and not fined(actor) and not sold(actor).
     // His thanks for what was done: on the ink, none of the four was found (ST-10).
     Result "Thirty-six bullocks through the lanes to the sale-yard, Owain at the back with a stick. They go at a good price. Bran pays you out of it in the yard: four coin. 'For the four you found,' he says." when not halved(actor) and knows(actor, found_drowned).

@@ -41,24 +41,24 @@ Module walk "The Walk of the Milestones" {
   Topic dray_leave with dray "Ask {dray} what it would take to give the Walk leave" when true once {
     Says "'Leave,' says {dray}. He looks at the post. 'I cannot give what I have not been given. I would have to be shown that it was lawful, or that it was kind, or that I was not being driven. One of those would do. I have not been shown any.' A pause that goes on one breath too long. 'Do not tell me which. I will know it when I see it.'".
   }
-  Action read_dray_kin(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dray, site) and bound_by(m_kin) and capable(actor, insight) and not knows(actor, bound_seen).
+  Action read_dray_kin(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" before dray {
+    Requires bound_by(m_kin) and capable(actor, insight) and not knows(actor, bound_seen).
     Time 5 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, bound_seen). }
     Result "'It was a thing my mother said once,' says {dray}, 'at a table, that I would rather she had not. About my brother. It is not a thing that is for sale, and I should be obliged if you did not make it one.' He does not say what. You noticed the hand: it stopped on the word 'brother'.".
     Otherwise "{dray} says nothing you can use, and says it very carefully.".
   }
-  Action read_dray_duty(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dray, site) and bound_by(m_duty) and capable(actor, insight) and not knows(actor, bound_seen).
+  Action read_dray_duty(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" before dray {
+    Requires bound_by(m_duty) and capable(actor, insight) and not knows(actor, bound_seen).
     Time 5 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, bound_seen). }
     Result "'I am a man of the book,' says {dray}, with some force. 'If the Bench's book says a thing, I do it, and if it does not, I wait for it to. I would give them leave tomorrow, if the book said the road was theirs to keep. It does not. I have looked.'".
     Otherwise "{dray} says nothing you can use, and says it very carefully.".
   }
-  Action read_dray_debt(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dray, site) and bound_by(m_debt) and capable(actor, insight) and not knows(actor, bound_seen).
+  Action read_dray_debt(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" before dray {
+    Requires bound_by(m_debt) and capable(actor, insight) and not knows(actor, bound_seen).
     Time 5 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, bound_seen). }
@@ -99,8 +99,8 @@ Module walk "The Walk of the Milestones" {
     says "You have the shape of it now: a grey steward in a good plain coat, a purse at every camp, and a chalk-seller who takes his cut from both. Whoever is paying wants more than bread. The steward's chest travels with him, and he does not leave it unwatched for long." { }
 
   // ---- The steward's chest and ledger. He goes where the Walk goes, a day behind it, and the thief's way is the lock.
-  Action take_ledger(actor: group, site: place) "Take the ledger from the steward's open chest" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(orme_chest, site) and state(orme_chest, open) and not holding(actor, walk_ledger_kind) and not ledger_taken(walk).
+  Action take_ledger(actor: group, site: place) "Take the ledger from the steward's open chest" before orme_chest {
+    Requires state(orme_chest, open) and not holding(actor, walk_ledger_kind) and not ledger_taken(walk).
     Time 5 minutes.
     On success { Give walk_ledger_kind to actor. Assert ledger_taken(walk). Assert knows(actor, ledger_found). Assert knows(actor, orme_seen). }
     Result "You lift the ledger out from under the purse, and leave the purse, which makes it theft of a rarer kind. The last page has a note, in the same good plain hand: 'Dray's note, bought; 800 crowns; to be called when the Walk is at the Station.'".

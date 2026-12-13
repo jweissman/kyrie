@@ -34,15 +34,15 @@ Module factors "The factor who buys old bronze" {
   Observe cellar_scene at cellar when true "The cellar runs back under the whole yard: barrels on their sides, sacks stencilled NORTH, a bell with its clapper wrapped in felt, a trestle with a scale and a stamp. Every sack has a key and a ring pressed into its lead seal.".
   Item waybill "a cellar waybill" is ring_waybill at gone.
   Kind ring_waybill "a cellar waybill" is document teaching waybill_read described "A greasy waybill in a clerk's round hand, stamped with a key and a ring.".
-  Action pay_cell(actor: group, site: place) "Pay the cellar-men six coin to have not seen you" {
+  Action pay_cell(actor: group, site: place) "Pay the cellar-men six coin to have not seen you" before cell {
     Description "The cheapest way into any cellar.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(cell, site) and able(cell) and quantity(actor, gold) >= 6 and not tolerates(cell, actor).
+    Requires able(cell) and quantity(actor, gold) >= 6 and not tolerates(cell, actor).
     Time 1.
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(cell, gold) by 6. Assert tolerates(cell, actor). Assert seenSearch(cell). }
     Result "The big one weighs the coin in his hand and puts it in his apron. 'You were never here,' he says, 'and neither was the bell.' Behind him the others go back to their barrels. The Exchange has taken a note of your face.".
   }
-  Action lie_to_cell(actor: group, site: place) "Say the factor sent you down to count the lot" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(cell, site) and able(cell) and not tolerates(cell, actor) and not turned(lieutenant).
+  Action lie_to_cell(actor: group, site: place) "Say the factor sent you down to count the lot" before cell {
+    Requires able(cell) and not tolerates(cell, actor) and not turned(lieutenant).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert tolerates(cell, actor). }
@@ -114,8 +114,8 @@ Module factors "The factor who buys old bronze" {
     Pleads "The man in the good coat slides down the crate with a hand on his side. 'The book,' he says. 'The desk. Take it. I'm not paid for this.'".
   }
   // What he gives up, whatever the price: the Principal goes round, and a lit lamp in the gable at the Ness says he is in.
-  Action lt_bribe(actor: group, site: place) "Offer {lieutenant} twenty coin to say where the Principal is" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(lieutenant, site) and temper(lieutenant) == 1 and quantity(actor, gold) >= 20 and not toldPrincipal(lieutenant) and able(lieutenant).
+  Action lt_bribe(actor: group, site: place) "Offer {lieutenant} twenty coin to say where the Principal is" before lieutenant {
+    Requires temper(lieutenant) == 1 and quantity(actor, gold) >= 20 and not toldPrincipal(lieutenant) and able(lieutenant).
     Time 1.
     On success { Decrease quantity(actor, gold) by 20. Increase quantity(lieutenant, gold) by 20. Assert tolerates(lieutenant, actor). Assert toldPrincipal(lieutenant). Assert talkedLieutenant(lieutenant). Assert knows(actor, principal_traced). }
     Result "The man in the good coat counts it twice, with his lips moving. 'I had a mind,' he says, 'that it would be thirty.' The coins go into a drawer that opens by a trick. 'He goes round. The town, here, the Ness, home: two days, three days, never the same night twice. At the Ness he has a loft over the boiling-house, and the ladder goes up from Salt Row. If the lamp in the gable is lit by day he is up it. The Dorothea puts in there from the quay, for four coin, if you ask the captain nicely.' He shuts the drawer. 'I am a man who believes in honest weights. That was an honest weight. Ask me what you like for the next half hour; after that I shall be a man who has never met you.'".
@@ -128,26 +128,26 @@ Module factors "The factor who buys old bronze" {
     Result "The jovial face stiffens, and then, slowly, goes in the other direction. 'A chandler's,' says {lieutenant}. 'Yes. I had a coast once. They gave me a bonded store behind a rope-walk and said it was a promotion.' He takes the stopper out of something. 'He goes round, the Principal, and not as often as the books say. Here, the Ness, the town. At the Ness it is a loft over the boiling-house, up a ladder from Salt Row, and there is a lamp in the gable that is lit by day when he is in. Go by the Dorothea.' He drinks. 'You have not heard this from me, and by tonight nobody will have heard anything from me at all.'".
     Otherwise "The man in the good coat smiles with a good deal of teeth. 'I am quite comfortable,' he says.".
   }
-  Action lt_frighten(actor: group, site: place) "Lay the factor's day-book leaf before {lieutenant}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(lieutenant, site) and temper(lieutenant) == 3 and holding(actor, ring_leaf) and not toldPrincipal(lieutenant) and able(lieutenant).
+  Action lt_frighten(actor: group, site: place) "Lay the factor's day-book leaf before {lieutenant}" before lieutenant {
+    Requires temper(lieutenant) == 3 and holding(actor, ring_leaf) and not toldPrincipal(lieutenant) and able(lieutenant).
     Time 1.
     On success { Assert tolerates(lieutenant, actor). Assert toldPrincipal(lieutenant). Assert talkedLieutenant(lieutenant). Assert knows(actor, principal_traced). }
     Result "The man in the good coat reads the second hand in the margin, and sits down on a crate as if the crate had been pulled from under him. 'That is mine,' he says. 'That is my hand. He will see that. He sees everything that has a sum in it.' His mouth works. 'The Ness. He is at the Ness when he is not here. A loft over the boiling-house, the ladder from Salt Row, and a lamp in the gable, lit by day, if he is up it. The Dorothea will put you in.' He looks at the plank door. 'Put it down that I was frightened. I should like it on record that I was.'".
   }
-  Action lt_secret_skim(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(lieutenant, site) and secret(lieutenant) == 1 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).
+  Action lt_secret_skim(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" before lieutenant {
+    Requires secret(lieutenant) == 1 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).
     Time 2.
     On success { Assert turned(lieutenant). Assert tolerates(lieutenant, actor). Assert talkedLieutenant(lieutenant). Assert toldPrincipal(lieutenant). Assert knows(actor, principal_traced). }
     Result "The man in the good coat goes through the margin with you, line by line, and by the eleventh he has stopped denying it. 'A tenth,' he says. 'A tenth off every lot, since the spring. He does not know. He will know when somebody who can add shows him.' He looks at the plank door, and at you. 'I should like that somebody not to be you, but if it must be: I will sign a paper, and I will be at the Ness when it is read. The loft over the boiling-house. Sooner than the ring knows I have gone over.'".
   }
-  Action lt_secret_school(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(lieutenant, site) and secret(lieutenant) == 2 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).
+  Action lt_secret_school(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" before lieutenant {
+    Requires secret(lieutenant) == 2 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).
     Time 2.
     On success { Assert turned(lieutenant). Assert tolerates(lieutenant, actor). Assert talkedLieutenant(lieutenant). Assert toldPrincipal(lieutenant). Assert knows(actor, principal_traced). }
     Result "One line in the margin is not a sum. It is a fee: a half-year, to a school in Orsett, entered against a lot of weir-metal. The man in the good coat does not say anything for some time. 'She is nine,' he says. 'The Principal pays it. He sends me the receipt.' He looks at the leaf as at a hostage. 'If he is not there to pay it, then I am not afraid of him. Say he is not going to be there. The Ness: the loft, and the lamp in the gable.'".
   }
-  Action lt_secret_watch(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(lieutenant, site) and secret(lieutenant) == 3 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).
+  Action lt_secret_watch(actor: group, site: place) "Put the margin of the leaf to {lieutenant}, line by line" before lieutenant {
+    Requires secret(lieutenant) == 3 and holding(actor, ring_leaf) and not turned(lieutenant) and able(lieutenant).
     Time 2.
     On success { Assert turned(lieutenant). Assert tolerates(lieutenant, actor). Assert talkedLieutenant(lieutenant). Assert toldPrincipal(lieutenant). Assert knows(actor, principal_traced). }
     Result "The margin has a small mark against every third line: a dot, in red. The man in the good coat covers it with a hand, and then takes the hand away. 'Every lot that went wrong,' he says, 'I told the harbourmaster. Not Dacey Hoe, a man she is not told about. A year of it.' A twist of a smile. 'I have been trying to be arrested very slowly. Take him at the Ness, in the loft, and let me be in the dock beside him.'".
@@ -183,9 +183,9 @@ Module factors "The factor who buys old bronze" {
     Says "'The House is above me,' says the Principal, 'in the way the sky is above a drain. Marchbank has never asked what the ring is. He signs what is put before him and reads the totals. I find that a satisfactory arrangement, and so, I think, does he.'".
   }
   // Four ways the Principal can be got past, or put down. A fight is the fifth.
-  Action expose_principal(actor: group, site: place) "Lay the waybill, the leaf and the lieutenant's word before the Principal" {
+  Action expose_principal(actor: group, site: place) "Lay the waybill, the leaf and the lieutenant's word before the Principal" before principal {
     Description "All three ranks read: the cellar, the book, the coast. He cannot say it is only a waybill.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(principal, site) and knows(actor, waybill_read) and knows(actor, ledger_read) and knows(actor, principal_traced) and not routed(principal) and not offered(principal) and not stood(principal).
+    Requires knows(actor, waybill_read) and knows(actor, ledger_read) and knows(actor, principal_traced) and not routed(principal) and not offered(principal) and not stood(principal).
     Time 2.
     Grave "If he runs, he runs for good, and the ring has no head. If he has more nerve than that he may buy you, or he may say that he will not go; and a man who will not go, in a loft at the end of a pier, is a fighter of the fourth or fifth rank. A lieutenant who has gone over to you takes the nerve out of him.".
     On success { Assert principalMet(actor). Assert tolerates(principal, actor). }
@@ -214,14 +214,14 @@ Module factors "The factor who buys old bronze" {
     says "The man on the ladder has come up it. The Principal puts on the coat, and the black trunk is under the table, and the hour is over." {
     Retract tolerates(principal, party). Set standAt(principal) to 0.
   }
-  Action take_principal_silver(actor: group, site: place) "Take the Principal's sixty crowns, and write nothing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(principal, site) and offered(principal) and not routed(principal).
+  Action take_principal_silver(actor: group, site: place) "Take the Principal's sixty crowns, and write nothing" before principal {
+    Requires offered(principal) and not routed(principal).
     Time 1.
     On success { Increase quantity(actor, gold) by 60. Assert tolerates(principal, actor). Retract offered(principal). }
     Result "The crowns are counted into your hand, new-minted, from a bag with a key and a ring on it. 'You are sensible,' says the Principal, 'and the coast will be quiet.' They do not smile. They have written you down.".
   }
-  Action refuse_principal(actor: group, site: place) "Refuse the Principal's sixty crowns" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(principal, site) and offered(principal) and not routed(principal).
+  Action refuse_principal(actor: group, site: place) "Refuse the Principal's sixty crowns" before principal {
+    Requires offered(principal) and not routed(principal).
     Time 1.
     On success { Retract offered(principal). Retract tolerates(principal, actor). }
     Result "'Then it is not a matter of money,' says the Principal, and puts the book away, slowly, and you understand that you have been given a courtesy and that it has been used up.".
@@ -250,8 +250,8 @@ Module factors "The factor who buys old bronze" {
   Rule bravos_by_night when hired(principal) and at(bravos, counting_room) and dark() and at(party, taproom) and not routed(bravos) and not tolerates(bravos, party) says "The taproom's lamp has been put out. On the stair, a board that always creaked does not." {
     Retract at(bravos, counting_room). Assert at(bravos, taproom).
   }
-  Action pay_bravos(actor: group, site: place) "Pay the hired men five coin to be somewhere else" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bravos, site) and able(bravos) and quantity(actor, gold) >= 5 and not tolerates(bravos, actor).
+  Action pay_bravos(actor: group, site: place) "Pay the hired men five coin to be somewhere else" before bravos {
+    Requires able(bravos) and quantity(actor, gold) >= 5 and not tolerates(bravos, actor).
     Time 1.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(bravos, gold) by 5. Assert tolerates(bravos, actor). }
     Result "The hired men take it without looking at it. 'Might be cold on the stair,' says one, and they sit down on it.".

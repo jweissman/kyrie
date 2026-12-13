@@ -139,8 +139,8 @@ Module walk "The Walk of the Milestones" {
     Says "'It is the dust,' says {leader}. The sleeve is dark where it was held to the mouth. 'It is a great deal of dust, on a long road.' A look that does not leave room. 'If I am to get to the Station, I will get to it. Nobody is to be sent for. Do you hear?'".
     On discuss { Assert knows(actor, cough_known). }
   }
-  Action tend_leader(actor: group, site: place) "Bind the Mile-Keeper's chest and make the Mile-Keeper rest an hour" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(leader, site) and knows(actor, cough_known) and capable(actor, mending) and not cough_tended(actor).
+  Action tend_leader(actor: group, site: place) "Bind the Mile-Keeper's chest and make the Mile-Keeper rest an hour" before leader {
+    Requires knows(actor, cough_known) and capable(actor, mending) and not cough_tended(actor).
     Time 60 minutes.
     Resolve check(actor, mending, dc_fair).
     On success { Assert cough_tended(actor). Assert cough_tended(walk). }
@@ -164,8 +164,8 @@ Module walk "The Walk of the Milestones" {
     On success { Decrease quantity(actor, gold) by 12. Assert knows(actor, skim_known). Assert knows(actor, orme_seen). }
     Result "'Twelve,' says {pettifer}, in the tone of a man being honest against his interest. 'A steward. Orme. Grey. I carry the tithe-box to him on the fifth night of every town, and he carries a purse back, and I keep a little back from both, for the trouble, naturally.' He stops. 'That last part was not for sale. I have a feeling I have sold it.'".
   }
-  Action lift_tithe(actor: group, site: place) "Slip {pettifer}'s tithe-box out of the barrel and look at it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(pettifer, site) and capable(actor, stealth) and not knows(actor, skim_known).
+  Action lift_tithe(actor: group, site: place) "Slip {pettifer}'s tithe-box out of the barrel and look at it" before pettifer {
+    Requires capable(actor, stealth) and not knows(actor, skim_known).
     Time 10 minutes.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert knows(actor, skim_known). }

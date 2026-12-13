@@ -67,39 +67,39 @@ Module arcology "The Numbered House" {
     State counted "The needle of the dial stands at the figure it was given, and the post is warm to the touch, as if it had thought about it.".
   }
   Observe post_plate at lodge of post as reading when state(post, waiting) "The plate under the dial has one line cut on it, and it is a question: HOW MANY ARE YOU, AND HOW MANY LED? It does not say which hand to count with.".
-  Action give_one(actor: group, site: place) "Give the post your number: one" {
+  Action give_one(actor: group, site: place) "Give the post your number: one" before usher {
     Description "The post asks how many you are, and how many you lead.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(usher, site) and not counted(actor) and not dead(usher) and state(post, waiting).
+    Requires not counted(actor) and not dead(usher) and state(post, waiting).
     Time 1 minute. On success { Set offered(actor) to 1. }
     Result "You give the post your number. The needle swings and waits.".
   }
-  Action give_two(actor: group, site: place) "Give the post your number: two" {
+  Action give_two(actor: group, site: place) "Give the post your number: two" before usher {
     Description "The post asks how many you are, and how many you lead.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(usher, site) and not counted(actor) and not dead(usher) and state(post, waiting).
+    Requires not counted(actor) and not dead(usher) and state(post, waiting).
     Time 1 minute. On success { Set offered(actor) to 2. }
     Result "You give the post your number. The needle swings and waits.".
   }
-  Action give_three(actor: group, site: place) "Give the post your number: three" {
+  Action give_three(actor: group, site: place) "Give the post your number: three" before usher {
     Description "The post asks how many you are, and how many you lead.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(usher, site) and not counted(actor) and not dead(usher) and state(post, waiting).
+    Requires not counted(actor) and not dead(usher) and state(post, waiting).
     Time 1 minute. On success { Set offered(actor) to 3. }
     Result "You give the post your number. The needle swings and waits.".
   }
-  Action give_four(actor: group, site: place) "Give the post your number: four" {
+  Action give_four(actor: group, site: place) "Give the post your number: four" before usher {
     Description "The post asks how many you are, and how many you lead.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(usher, site) and not counted(actor) and not dead(usher) and state(post, waiting).
+    Requires not counted(actor) and not dead(usher) and state(post, waiting).
     Time 1 minute. On success { Set offered(actor) to 4. }
     Result "You give the post your number. The needle swings and waits.".
   }
-  Action give_five(actor: group, site: place) "Give the post your number: five" {
+  Action give_five(actor: group, site: place) "Give the post your number: five" before usher {
     Description "The post asks how many you are, and how many you lead.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(usher, site) and not counted(actor) and not dead(usher) and state(post, waiting).
+    Requires not counted(actor) and not dead(usher) and state(post, waiting).
     Time 1 minute. On success { Set offered(actor) to 5. }
     Result "You give the post your number. The needle swings and waits.".
   }
-  Action give_six(actor: group, site: place) "Give the post your number: six" {
+  Action give_six(actor: group, site: place) "Give the post your number: six" before usher {
     Description "The post asks how many you are, and how many you lead.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(usher, site) and not counted(actor) and not dead(usher) and state(post, waiting).
+    Requires not counted(actor) and not dead(usher) and state(post, waiting).
     Time 1 minute. On success { Set offered(actor) to 6. }
     Result "You give the post your number. The needle swings and waits.".
   }

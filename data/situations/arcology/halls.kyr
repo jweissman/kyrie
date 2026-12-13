@@ -102,17 +102,17 @@ Module arcology "The Numbered House" {
   }
   Item governor "the lift's governor" is governor_kind in drawer.
   Kind governor_kind "a brass governor" is gear worth 20 weighing 3 described "A drum of bronze the size of a pumpkin, geared at its rim, with a spindle in its middle and a spring inside. The ring on its housing is stamped with a figure, and the figure is the number of the lift.".
-  Action turn_ring(actor: group, site: place) "Turn the ring one notch" {
+  Action turn_ring(actor: group, site: place) "Turn the ring one notch" before drawer {
     Description "The ring clicks round a notch at a time.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(drawer, site) and state(drawer, locked).
+    Requires state(drawer, locked).
     Time 1 minute.
     On success { Increase notch(ring) by 1. }
     Result "The ring clicks round one notch.".
   }
   Rule ring_wraps when notch(ring) >= 7 { Set notch(ring) to 1. }
-  Action press_ring(actor: group, site: place) "Press the ring home" {
+  Action press_ring(actor: group, site: place) "Press the ring home" before drawer {
     Description "Press on the ring at whatever notch it stands.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(drawer, site) and state(drawer, locked).
+    Requires state(drawer, locked).
     Time 1 minute.
     On success { Assert pressed(drawer). }
     Result "You lean on the ring.".
@@ -150,9 +150,9 @@ Module arcology "The Numbered House" {
     State roused "The Marshal stands in the way with its spear levelled.".
     State wound_down "The Marshal stands as it did, but the key is out of its back, and the stillness is a different thing: not waiting, only done.".
   }
-  Action pull_key(actor: group, site: place) "Draw the winding-key out of the Marshal's back" {
+  Action pull_key(actor: group, site: place) "Draw the winding-key out of the Marshal's back" before marshal {
     Description "A slow, quiet, close thing to do; the Marshal is still enough to be mistaken for a statue, and is not.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(marshal, site) and state(marshal, dormant) and capable(actor, stealth).
+    Requires state(marshal, dormant) and capable(actor, stealth).
     Time 10 minutes.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert state(marshal, wound_down). Assert peaceable(marshal). Give winding_key_kind to actor. }

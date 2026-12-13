@@ -135,9 +135,9 @@ Module arcology "The Numbered House" {
     Warns "Something huge uncoils among the ferns at the edge of the pool and turns its head to look at you. It is covered in feathers and fur in equal parts, and its eyes are round and yellow. It breathes in, slowly, through a beak the length of your forearm. It will not have you here long.".
     Comes "The owlbear comes out of the ferns at a rolling run, all beak and claws and a hoarse falsetto scream.".
   }
-  Action bait_owlbear(actor: group, site: place) "Leave rations at the edge of the pool for the owlbear" {
+  Action bait_owlbear(actor: group, site: place) "Leave rations at the edge of the pool for the owlbear" before owlbear {
     Description "Beasts that live on what falls will take what is put down.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(owlbear, site) and able(owlbear) and quantity(actor, rations) >= 1 and not tolerates(owlbear, actor).
+    Requires able(owlbear) and quantity(actor, rations) >= 1 and not tolerates(owlbear, actor).
     Time 3 minutes.
     On success { Decrease quantity(actor, rations) by 1. Assert tolerates(owlbear, actor). Retract warned(owlbear, actor). }
     Result "You put your rations down at the edge of the pool and back away. The owlbear looks at you, and then at the food, and then, with great dignity, stops looking at you.".

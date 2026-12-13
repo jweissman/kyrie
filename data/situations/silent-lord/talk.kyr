@@ -19,9 +19,8 @@ Module silent_lord "The silent lord" {
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(porter, gold) by 3. Assert night_open(house). }
     Result "The porter says nothing, and the three crowns go in through the grating and do not come back. The wicket opens. 'You were never here,' he says, 'but mind the dogs.'".
   }
-  Action ask_wicket "Ask the porter to let you out by the wicket" at gatehouse {
-    Requires at(porter, gatehouse)
-      and (hour(clock) >= 21 or hour(clock) < 6) and not night_open(house).
+  Action ask_wicket "Ask the porter to let you out by the wicket" at gatehouse before porter {
+    Requires (hour(clock) >= 21 or hour(clock) < 6) and not night_open(house).
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_easy).
     On success { Assert night_open(house). }
@@ -35,8 +34,8 @@ Module silent_lord "The silent lord" {
     Says "'They are loosed in the ward at the bell,' says {houndsman}, 'and called in at dawn, and they do not know a stranger from a thief, and nor do I.' She jerks her chin at a brindled old dog lying across the end pen. 'That one was his lordship's. He has howled at the chapel nine nights. Nobody has thought to ask him why.' She takes a bone out of the pail, looks at it, puts it back. 'A marrow-bone would quiet the lot of them. The cook will give you one, if she likes you.'".
     On discuss { Assert knows(actor, hounds_bone). Assert knows(actor, dog_howls). }
   }
-  Action make_much "Sit with the lord's old dog in the straw" at kennels {
-    Requires at(old_dog, kennels) and at(houndsman, kennels)
+  Action make_much "Sit with the lord's old dog in the straw" at kennels before old_dog {
+    Requires at(houndsman, kennels)
       and not warms_to(houndsman, actor).
     Time 3.
     On success { Assert warms_to(houndsman, actor). }
@@ -46,8 +45,8 @@ Module silent_lord "The silent lord" {
     Says "{houndsman} looks at the door, and at the dog, and at you. 'There is a drain,' she says at last, 'that goes under the north wall from somewhere under the keep. The old lord sent me down it when I was a girl, after a pup. It comes out in the ditch behind the weed. The air is bad past the second bend; prop the old grating and it clears.' She whistles, low, and the hounds in the pens put their heads down. 'They will not trouble you in the ward, not tonight. I have told them.'".
     On discuss { Assert knows(actor, drain_known). Assert knows(actor, vault_known). Assert tolerates(hounds, actor). }
   }
-  Action throw_bone(actor: group, site: place) "Throw the hounds the marrow-bone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hounds, site) and able(hounds) and holding(actor, bone_kind)
+  Action throw_bone(actor: group, site: place) "Throw the hounds the marrow-bone" before hounds {
+    Requires able(hounds) and holding(actor, bone_kind)
       and not tolerates(hounds, actor).
     Time 1.
     On success { Spend bone_kind from actor. Assert tolerates(hounds, actor). Retract warned(hounds, actor). }
@@ -81,8 +80,8 @@ Module silent_lord "The silent lord" {
     Says "'Monkshood,' says {cook}. 'For the rats. I count it every Saturday against the steward's chalk, and if one root goes it will be found in somebody's soup before it is found in the cellar.' A small hard smile. 'Do not touch it.'".
     On discuss { Assert knows(actor, poison_known). }
   }
-  Action peel_for_cook "Peel and chop for the feast, as the cook directs" at kitchen {
-    Requires at(cook, kitchen) and not befriended(cook, actor).
+  Action peel_for_cook "Peel and chop for the feast, as the cook directs" at kitchen before cook {
+    Requires not befriended(cook, actor).
     Time 12.
     On success { Assert befriended(cook, actor). }
     Result "Two hours of onions and then a goose. By the end the cook has stopped explaining things to you, which is how you know it went well. 'Sit,' she says, and puts something hot in front of you.".
@@ -167,8 +166,8 @@ Module silent_lord "The silent lord" {
     Says "'Pay,' says {marshal}. 'They stopped being paid. They went home. Nobody ordered the army broken. Nobody had to.' The stick taps. 'I have seen it in small. The herald says muster. A muster is a promise to pay. I know what I have heard.'".
     On discuss { Assert knows(actor, reading_garrison). Assert heard_out(marshal, actor). }
   }
-  Action pay_garrison(actor: group, site: place) "Put eighty crowns into the marshal's hand for the garrison" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(marshal, site) and knows(actor, arrears) and not paid_off(house)
+  Action pay_garrison(actor: group, site: place) "Put eighty crowns into the marshal's hand for the garrison" before marshal {
+    Requires knows(actor, arrears) and not paid_off(house)
       and quantity(actor, gold) >= 80.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 80. Increase quantity(marshal, gold) by 80. Assert paid_off(house). Assert befriended(marshal, actor). }
