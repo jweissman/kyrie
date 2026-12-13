@@ -3,15 +3,16 @@
 // someone there by hand (`Requires at(tess, yard) and …`) and which is spoken with them (`Speaker tess.`) says so once,
 // `Action … at yard with tess`, which the parser lowers to the same presence and the same Speaker (ActPlace.lower).
 // Each file converted is proved: what Kyr makes of it after is what it made before, but for where in the text each
-// declaration and reference stands (the module's sites) and the place of the act's Speaker among its fields; a file
-// that would differ otherwise is left as it was, and said. And the hand-written presences counted, by the census the
-// ratchet holds (presences: Requires clauses that write someone but the company at a place). An act of the same shape
-// that names no Speaker at all is done before them (OR-8662), `Action … at yard before lamp`: there, and spoken with no
+// declaration and reference stands (the module's sites) and the place of the act's Speaker among its fields, read
+// among the canon's things and its folder's where alone it is refused; a file that would differ otherwise, or is
+// refused either way, is left as it was, and said. And the hand-written presences counted, by the census the ratchet
+// holds (presences: Requires clauses that write someone but the company at a place). An act of the same shape that
+// names no Speaker at all is done before them (OR-8662), `Action … at yard before lamp`: there, and spoken with no
 // one, which the parser lowers to the same presence and no Speaker.
 //   bun scripts/kyr-with.ts <file.kyr|dir>… [--write]
 //   bun scripts/kyr-with.ts --count
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
@@ -81,13 +82,30 @@ export class KyrWith {
   }
   // Where in the text a part stands (a reference's span, the module's sites), which a text written otherwise moves.
   private static readonly placed = new Set(['span', 'spans', 'sites']);
-  // What Kyr makes of a text, but for where its parts stand in it, every field in one order.
-  static made(text: string): string {
-    try { return this.parsed(text); } catch (e) { return `refused: ${(e as Error).message}`; }
+  // What Kyr makes of a text, but for where its parts stand in it, every field in one order. Read among the canon's
+  // kinds and those its siblings declare, where it has them (the texts of its folder, as a bundle and the corpus digest
+  // read it: an item of a kind declared beside it).
+  static made(text: string, siblings: readonly string[] = []): string {
+    try { return this.parsed(text, siblings); } catch (e) { return `refused: ${(e as Error).message}`; }
   }
-  private static parsed(text: string): string {
-    const module = ModuleParser.parseWithin(CanonVocabulary.context(), text) as unknown as Record<string, unknown>;
+  private static parsed(text: string, siblings: readonly string[]): string {
+    const context = CanonVocabulary.context(), refused: string[] = [];
+    for (const s of siblings) { try { ModuleParser.parseWithin(context, s); } catch { refused.push(s); } }
+    for (const s of refused) { try { ModuleParser.parseWithin(context, s); } catch { /* refused, as in the digest */ } }
+    const module = ModuleParser.parseWithin(context, text) as unknown as Record<string, unknown>;
     return JSON.stringify(this.sorted(module));
+  }
+  // The canon's things, which every world and campaign has before any adventure names one (data/imbar/things.kyr).
+  static readonly things = 'data/imbar/things.kyr';
+  // Whether a file's text after makes what it made: read alone, or, where alone it is refused, among the canon's things
+  // and its folder's. A text refused either way is not proved.
+  static proved(file: string, text: string, after: string): boolean {
+    const alone = this.made(text);
+    if (!alone.startsWith('refused')) { return alone === this.made(after); }
+    const dir = dirname(file), siblings = [this.things, ...readdirSync(dir).sort().filter(f => f.endsWith('.kyr'))
+      .map(f => join(dir, f))].filter(f => f !== file).map(f => readFileSync(f, 'utf8'));
+    const among = this.made(text, siblings);
+    return !among.startsWith('refused') && among === this.made(after, siblings);
   }
   private static sorted(v: unknown): unknown {
     if (Array.isArray(v)) { return v.map(x => this.sorted(x)); }
@@ -103,7 +121,7 @@ if (import.meta.main) {
   for (const file of KyrWith.files(args.filter(a => !a.startsWith('--')))) {
     const text = readFileSync(file, 'utf8'), { text: after, acts } = KyrWith.converted(text);
     if (!acts.length) { continue; }
-    const same = KyrWith.made(text) === KyrWith.made(after);
+    const same = KyrWith.proved(file, text, after);
     console.log(`${same ? 'same' : 'DIFFERS'}  ${file}: ${acts.join(', ')}`);
     if (same && args.includes('--write')) { writeFileSync(file, after); }
   }
