@@ -8,14 +8,14 @@ Module hollins "Behind the Wainscot" {
     Result "A green disc comes away, worn at the rim. A man with a stylus is barely visible. Bootscrape's first carter left it here for the giant who never rose, a token for the long wait before the letterbox opened.".
   }
   Initially Assert serves(hl_hunters, hl_scout).
-  Action hl_refuse "Refuse Mottle's demand for the Wainscot's names" at mat_tap {
-    Requires at(hl_scout, mat_tap) and not hlJoryDiversion(actor).
+  Action hl_refuse "Refuse Mottle's demand for the Wainscot's names" at mat_tap before hl_scout {
+    Requires not hlJoryDiversion(actor).
     Time 1 minute.
     On success { Assert hlProvoked(actor). Assert assails(hl_scout, actor). Assert assails(hl_hunters, actor). }
     Result "Mottle folds Mrs Pyecroft's rat ledger shut. The grey ratters stand up, and the terriers come off their leads.".
   }
-  Action hl_jory_diverts "Ask Jory Mudge to send the scouts to the empty traps" at mat_tap {
-    Requires at(jory, mat_tap) and at(hl_scout, mat_tap) and knows(actor, wainscot_told) and not hlJoryDiversion(actor).
+  Action hl_jory_diverts "Ask Jory Mudge to send the scouts to the empty traps" at mat_tap before jory {
+    Requires at(hl_scout, mat_tap) and knows(actor, wainscot_told) and not hlJoryDiversion(actor).
     Time 5 minutes.
     On success { Assert hlJoryDiversion(actor). Retract at(hl_scout, mat_tap). Retract at(hl_hunters, mat_tap). }
     Result "Jory tells Mottle the rats have gone to the empty traps on the moor. He gives the scouts a true route to nowhere, then sends your company through the kitchen yard.".

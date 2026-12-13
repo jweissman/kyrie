@@ -22,9 +22,8 @@ Module tailrace "The Calf in the Tail-Race" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The grey slate gives the deserters a reason to clear the sill. They will not take a name already entered.".
   }
-  Action trl_local_way "Offer Mabet’s herring at the wheel-sill" at road {
-    Requires at(trl_counting_party, road)
-      and not trlDangerSettled(actor) and holding(actor, tr_herring).
+  Action trl_local_way "Offer Mabet’s herring at the wheel-sill" at road before trl_counting_party {
+    Requires not trlDangerSettled(actor) and holding(actor, tr_herring).
     Time 5 minutes.
     On success { Spend tr_herring from actor. Assert trlDangerSettled(actor). Retract at(trl_counting_party, road). }
     Result "Bale takes the herring as the levy due. His deserters leave the sill open while the wheel turns.".

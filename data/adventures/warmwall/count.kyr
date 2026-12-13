@@ -22,9 +22,8 @@ Module warmwall "The Warm Wall" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The board is enough to send the levies back to the drove road.".
   }
-  Action wwl_local_way "Lift the wheelhouse hatch with Nesta’s maul" at road {
-    Requires at(wwl_counting_party, road)
-      and not wwlDangerSettled(actor) and holding(actor, wm_maul).
+  Action wwl_local_way "Lift the wheelhouse hatch with Nesta’s maul" at road before wwl_counting_party {
+    Requires not wwlDangerSettled(actor) and holding(actor, wm_maul).
     Time 5 minutes.
     On success { Assert wwlDangerSettled(actor). Retract at(wwl_counting_party, road). }
     Result "The maul lifts the hatch without cracking the boards. The party leaves the levies guarding an empty stair.".

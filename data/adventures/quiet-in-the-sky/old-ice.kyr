@@ -19,14 +19,14 @@ Module larum "The Quiet in the Sky" {
   // for good, so whether the Sitters were found at all came down to one roll (the Imbar authors' friction, M19-205).
   Rule stair_search_again when searchedStair(party) and not at(party, ice_stair) { Retract searchedStair(party). }
   Relation bearKilled(group).
-  Action feed_bear(actor: group, site: place) "Throw the bear the slab of roast Brindle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bear, site) and able(bear) and holding(actor, brindle_kind) and not tolerates(bear, actor).
+  Action feed_bear(actor: group, site: place) "Throw the bear the slab of roast Brindle" before bear {
+    Requires able(bear) and holding(actor, brindle_kind) and not tolerates(bear, actor).
     Time 1 minute.
     On success { Spend brindle_slab from actor. Assert tolerates(bear, actor). Retract warned(bear, actor). }
     Result "The slab of ox lands in the snow at its feet. The bear looks at it, and at you, and puts its great head down and sniffs it, and then lies down on the shelf with the meat between its paws and eats it slowly, with its eyes half shut, and does not look at you again.".
   }
-  Action climb_round_bear(actor: group, site: place) "Climb round the bear by the ice towers to the back of the shelf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bear, site) and able(bear) and not tolerates(bear, actor) and not fellFromIce(actor).
+  Action climb_round_bear(actor: group, site: place) "Climb round the bear by the ice towers to the back of the shelf" before bear {
+    Requires able(bear) and not tolerates(bear, actor) and not fellFromIce(actor).
     Time 1.
     Resolve check(actor, climbing, dc_hard).
     On success { Assert tolerates(bear, actor). Retract warned(bear, actor). }

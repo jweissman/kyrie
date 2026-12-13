@@ -41,8 +41,8 @@ Module whaleface "A Face for the Whale" {
     On success { Assert lamplit(actor). }
     Result "Four lanterns go up on four poles. They are yellow, and wrong, and they will do: the mere shows what it is given.".
   }
-  Action begin_walk(actor: group, site: place) "Take the net-line off the capstan and begin the walk" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(netline, site) and state(netline, fast) and following(carys, actor) and following(mererid, actor) and hauling() == 0 and hour(clock) >= 18.
+  Action begin_walk(actor: group, site: place) "Take the net-line off the capstan and begin the walk" before netline {
+    Requires state(netline, fast) and following(carys, actor) and following(mererid, actor) and hauling() == 0 and hour(clock) >= 18.
     Time 10 minutes.
     On success { Assert towing(actor). Assert state(netline, towed). }
     Result "Carys lifts the line. It takes her weight, and then the whole mere's, and she says nothing, and does not breathe. Over the water, very slowly, the whale lifts its head. Then it follows. It comes after the lead boat down the mere at the pace of an oar, level, enormous, hung over the water on its own face, and behind it come all the boats, with their lamps, in a line.".
@@ -113,9 +113,9 @@ Module whaleface "A Face for the Whale" {
     On success { Assert state(whale, freed). Assert state(netline, loosed). Retract towing(actor). Give whalelight to actor. }
     Result "Mererid puts her hand flat on the wet net, and says, 'Now.' Carys opens it. The sky is laid out on the Sheen from edge to edge, and for the length of a breath there are two whales, one on the sand, one over it, both with their heads down, both looking. Then the one above lifts its head, and sees itself whole, and goes up.".
   }
-  Action cut_line(actor: group, site: place) "Cut the net-line" {
+  Action cut_line(actor: group, site: place) "Cut the net-line" before netline {
     Grave "The face will break. The whale will come down to look for it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(netline, site) and (state(netline, fast) or state(netline, towed)).
+    Requires (state(netline, fast) or state(netline, towed)).
     Time 1 minute.
     On success { Assert state(netline, cut). Retract towing(actor). }
     Result "The knife goes through the line with no more trouble than a thread. Then the mere shakes itself, from the quay to the reeds, and lets go of the sky.".

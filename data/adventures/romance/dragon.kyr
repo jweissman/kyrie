@@ -1,12 +1,12 @@
 Module romance "The Rose of Orlane" {
   Relation dragonChallenged(group). Relation dragonBargained(group). Relation dragonSpared(group).
-  Action challenge_dragon "Challenge Avarrax for the bell and the prisoners" at tower {
-    Requires at(avarrax, tower) and able(avarrax) and not dead(avarrax) and not dragonChallenged(actor). Time 0.
+  Action challenge_dragon "Challenge Avarrax for the bell and the prisoners" at tower before avarrax {
+    Requires able(avarrax) and not dead(avarrax) and not dragonChallenged(actor). Time 0.
     On success { Assert dragonChallenged(actor). Retract peaceable(avarrax). }
     Result "'For a bell?' Avarrax asks. 'For strangers?' The dragon laughs, and every coin on the floor jumps. Then the fire comes.".
   }
-  Action bargain_dragon "Lay down steel and offer Avarrax Saint Arda's open hand" at tower {
-    Requires at(avarrax, tower) and able(avarrax) and not dead(avarrax) and knows(actor, arda_mercy)
+  Action bargain_dragon "Lay down steel and offer Avarrax Saint Arda's open hand" at tower before avarrax {
+    Requires able(avarrax) and not dead(avarrax) and knows(actor, arda_mercy)
       and not dragonBargained(actor) and not prisonersFreed(actor). Time 1 minute.
     On success {
       Assert dragonBargained(actor). Assert dragonSpared(actor). Assert prisonersFreed(actor).

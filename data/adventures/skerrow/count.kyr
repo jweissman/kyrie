@@ -33,8 +33,8 @@ Module skerrow "The Light on Scarth Holm" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The old slate unsettles the counters. They leave the oil store uncounted.".
   }
-  Action skr_local_way "Cross by Seddon’s keeper-line" at shore_road {
-    Requires at(skr_counting_party, shore_road) and at(skr_counting_leader, shore_road)
+  Action skr_local_way "Cross by Seddon’s keeper-line" at shore_road before skr_counting_party {
+    Requires at(skr_counting_leader, shore_road)
       and not skrDangerSettled(actor) and lined(actor).
     Time 5 minutes.
     On success { Assert skrDangerSettled(actor). Retract at(skr_counting_party, shore_road). Retract at(skr_counting_leader, shore_road). }

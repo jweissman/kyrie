@@ -46,9 +46,9 @@ Module sennet "The Grand Tour" {
   Observe florian_petal near florian when rivalHas(fire_petal) and keeps(florian, fire_petal) "Florian Mottram has a petal of red glass in his breast pocket, warm, with the light moving in it, and keeps taking it out to look at it.".
   Discovery florian_wish "Florian Mottram's great-grandfather brought home the ember in Cabinet Fourteen; Florian goes to look at it on Sundays. He would like, once, to bring home something he had actually seen himself.".
   Relation florianTraded(group).
-  Action hire_sone_off_the_race "Offer Miss Sone twelve coin to turn the Mottram Tour into a holiday" at glass_market {
+  Action hire_sone_off_the_race "Offer Miss Sone twelve coin to turn the Mottram Tour into a holiday" at glass_market before sone {
     Description "A rival's competence is a thing that can be bought; an independent bear-leader may sell a month of unhurried guidance instead of winning two courts in four days.".
-    Requires at(sone, glass_market) and soneAsked(sone) and not soneHired(sone) and not soneRefused(sone)
+    Requires soneAsked(sone) and not soneHired(sone) and not soneRefused(sone)
       and not florianStopped(florian) and quantity(actor, gold) >= 12.
     Time 5.
     Resolve check(actor, persuasion, dc_hard).

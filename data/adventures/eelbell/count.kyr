@@ -8,14 +8,14 @@ Module eelbell "The Eel Bell" {
     Result "A worn bronze disc comes free. A woman with a sickle is faint on its face. The old Wardens kept one under the tower after the Candlemas flood, for each boat that came home to Quillet.".
   }
   Initially Assert serves(el_levy, el_factor).
-  Action el_refuse "Refuse Captain Brice's charcoal levy" at clearing {
-    Requires at(el_factor, clearing) and not elSmokeTurn(actor).
+  Action el_refuse "Refuse Captain Brice's charcoal levy" at clearing before el_factor {
+    Requires not elSmokeTurn(actor).
     Time 1 minute.
     On success { Assert elRefused(actor). Assert assails(el_factor, actor). Assert assails(el_levy, actor). }
     Result "Brice closes her slate. The weigh-men lift their spears, and Wickens backs against the smouldering clamp.".
   }
-  Action el_turn_smoke "Turn Wickens's vents and lose the tally in the smoke" at clearing {
-    Requires at(wickens, clearing) and at(el_factor, clearing) and helpedWickens(actor) and not elSmokeTurn(actor).
+  Action el_turn_smoke "Turn Wickens's vents and lose the tally in the smoke" at clearing before wickens {
+    Requires at(el_factor, clearing) and helpedWickens(actor) and not elSmokeTurn(actor).
     Time 5 minutes.
     On success { Assert elSmokeTurn(actor). Retract at(el_factor, clearing). Retract at(el_levy, clearing). }
     Result "You turn the wind-boards east, then north. The clamp sends a low blue smoke through the clearing. Wickens walks the sacks into the grey; Brice follows the wrong plume down the ridge.".

@@ -34,8 +34,8 @@ Module sallowfield "Three Nights at Sallowfield" {
   Observe reeds_lights_crowther near crowther when watch(clock) >= 150 and watch(clock) < 214 and not heldScout(lowes) "'Lights in the reeds,' says Crowther, 'last night. A small man, with a lantern shaded. He goes along the hurdles to where they stop and stands there. I don't know what he's counting.'".
   Observe reeds_lights_greenhalgh near greenhalgh when watch(clock) >= 150 and watch(clock) < 214 and not heldScout(lowes) "'There's a lad comes down the reed track at night,' says Greenhalgh. 'Dog won't have him. Small. Boots in his hand.'".
   Relation lowesAlert(group).
-  Action seize_scout "Take the boy in the reeds before he sees you" at reed_marsh {
-    Requires at(lowes, reed_marsh) and not heldScout(lowes).
+  Action seize_scout "Take the boy in the reeds before he sees you" at reed_marsh before lowes {
+    Requires not heldScout(lowes).
     Time 0.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert heldScout(lowes). Retract at(lowes, reed_marsh). Assert at(lowes, taproom). }

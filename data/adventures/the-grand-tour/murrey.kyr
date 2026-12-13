@@ -7,8 +7,8 @@ Module sennet "The Grand Tour" {
   Item philippa_copy "Dame Philippa's own Handbook" is philippa_kind at offstage.
   Item fabian_rubbing "Fabian's copy of a door's load diagram" is mathematical_rubbing at offstage owned by fabian.
   Item shop_copy "a Handbook from the pile" is handbook_kind at murrey_shop owned by fabian.
-  Action buy_handbook(actor: group, site: place) "Buy a copy of Murrey's Handbook for three coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(fabian, site) and at(shop_copy, murrey_shop) and quantity(actor, gold) >= 3.
+  Action buy_handbook(actor: group, site: place) "Buy a copy of Murrey's Handbook for three coin" before fabian {
+    Requires at(shop_copy, murrey_shop) and quantity(actor, gold) >= 3.
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(fabian, gold) by 3. Assert lends(fabian, shop_copy, actor). Give shop_copy to actor. }
     Result "He wraps it in brown paper, though you are going to carry it under your arm, and ties the string in a bow, and then unties it again to show you the folding map of the Plane of Fire, which does not hold still.".

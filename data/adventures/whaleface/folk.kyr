@@ -124,16 +124,16 @@ Module whaleface "A Face for the Whale" {
     Says "Rhodri hears it out. 'Three hundred,' he says. 'In the street.' He does a sum on the capstan with one finger, and it comes out. 'One jar pays the winter. One jar, and nobody has to be sold.' He turns to the crew. 'Stand away from it,' he says. 'Eight oars. Mererid has the first say on the mere, and always had.' To you, quietly, 'The key is in the lock of the shed. Take the crate. It is no use to anyone, and I hate to see it.'".
     On discuss { Assert rhodriYields(actor). Set hauling() to 0. Increase oars() by 8. Give jars_crate to actor. }
   }
-  Action rhodri_jam(actor: group, site: place) "Wedge the capstan's pawl while the crew are looking at the sky" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(capstan, site) and hauling() == 1 and not rhodriYields(actor).
+  Action rhodri_jam(actor: group, site: place) "Wedge the capstan's pawl while the crew are looking at the sky" before capstan {
+    Requires hauling() == 1 and not rhodriYields(actor).
     Resolve check(actor, deception, dc_hard).
     On success { Assert state(capstan, jammed). Set hauling() to 0. Assert rhodriCrossed(actor). }
     Result "A belaying-pin goes into the pawl, and nobody sees it go. When the first turn is called the capstan clacks once and stops dead, and eight men stand looking at it. Rhodri looks at it longest. He does not look at you. He knows, as a man knows who has had a line stolen, and he does not say.".
     Otherwise "Rhodri's hand comes down on yours and the pin. 'No,' he says, quite gently. 'Not that. Go and find other work.'".
   }
-  Action rhodri_haul(actor: group, site: place) "Put your shoulder to the capstan with the crew" {
+  Action rhodri_haul(actor: group, site: place) "Put your shoulder to the capstan with the crew" before capstan {
     Grave "It is gently done, and it cannot be undone: a whale that has followed its face to the ground does not rise.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(capstan, site) and hauling() == 1 and state(netline, fast).
+    Requires hauling() == 1 and state(netline, fast).
     Time 30 minutes.
     On success { Set hauls() to 3. }
     Result "Rhodri says nothing; he moves over on the bar. The capstan clacks and clacks. Over the mere the shadow comes down the street like a tide.".

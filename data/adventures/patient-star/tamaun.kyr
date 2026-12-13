@@ -229,10 +229,9 @@ Module season "Hold One Season" {
     Says "'She wanted the jars,' says Garret. 'Three crowns a jar in Sorne, and there's forty in that vault. I said the light was moving, I'd seen it on the floor. She said go on then, if you're frightened.' He laughs, not much. 'So I went on.'".
   }
   // Pulled out by hand: whoever does it stands in the beam to do it.
-  Action drag_out "Go into the beam and drag Garret out of it" at vault {
+  Action drag_out "Go into the beam and drag Garret out of it" at vault before garret {
     Description "Into the light, an arm round him, and back out to the Ring. It takes a few minutes in the beam.".
-    Requires at(garret, vault)
-      and state(shutter, open) and asleep(garret) and not hobbled(actor).
+    Requires state(shutter, open) and asleep(garret) and not hobbled(actor).
     Time 5 minutes.
     On success { Retract at(garret, vault). Assert at(garret, ring). Retract at(actor, vault). Assert at(actor, ring).
       Assert dragged(garret). }

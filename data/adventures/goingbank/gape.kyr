@@ -9,8 +9,8 @@ Module goingbank "The Going Bank" {
   Query bankGoing() means knows(party, cord_known) or knows(party, cairns_known) or knows(party, walker_known).
   Hazard gb_fall "the guide-line, underfoot" means { Deal (1d6) physical damage to ally unless dexterity save against (11). }
   // ── The kite ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Action kite_east "Fly the Gape in Halloway's kite, west to east" at kite_barn {
-    Requires at(bettony, kite_barn) and onScale(party) and knows(actor, kite_known) and hour(clock) >= 17 and hour(clock) < 20 and not state(walkway, parted).
+  Action kite_east "Fly the Gape in Halloway's kite, west to east" at kite_barn before bettony {
+    Requires onScale(party) and knows(actor, kite_known) and hour(clock) >= 17 and hour(clock) < 20 and not state(walkway, parted).
     Resolve check(actor, climbing, dc_fair).
     Time 30 minutes.
     On success { Assert at(actor, landing). }
@@ -19,8 +19,8 @@ Module goingbank "The Going Bank" {
     On failure { Assert at(actor, plait_east). }
   }
   // ── The drum ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Action strike_stone "Strike the stone as Meggan taught you" at drum_ridge {
-    Requires at(meggan, drum_ridge) and knows(actor, drum_known) and hour(clock) >= 17 and hour(clock) < 21 and not answered(party).
+  Action strike_stone "Strike the stone as Meggan taught you" at drum_ridge before meggan {
+    Requires knows(actor, drum_known) and hour(clock) >= 17 and hour(clock) < 21 and not answered(party).
     Resolve check(actor, performance, dc_fair).
     Time 20 minutes.
     On success { Assert answered(party). }

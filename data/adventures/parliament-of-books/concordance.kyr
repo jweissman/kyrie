@@ -88,8 +88,8 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert fenwickTold(fenwick). }
   }
   Discovery map_fixed "Dr. Fenwick has drawn one true plan of the Stacks in ink that holds, and on it a short way from his hexagon to the Hexagon of Doors; and the number of the spiral stair.".
-  Action give_fenwick_ink(actor: group, site: place) "Give Dr. Fenwick ink that holds, to draw one plan that will stay drawn" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(fenwick, site) and knows(actor, fenwick_met) and (carries(actor, calam_bottle) or carries(actor, wellhead_ink)) and not knows(actor, map_fixed).
+  Action give_fenwick_ink(actor: group, site: place) "Give Dr. Fenwick ink that holds, to draw one plan that will stay drawn" before fenwick {
+    Requires knows(actor, fenwick_met) and (carries(actor, calam_bottle) or carries(actor, wellhead_ink)) and not knows(actor, map_fixed).
     Time 6.
     On success { Assert knows(actor, map_fixed). Assert knows(actor, stair_count). }
     Result "Fenwick takes the ink as if it were the sacrament. He cuts a new nib, slowly, with a penknife that shakes, and draws: not fast now, but the way he must have drawn before he came here, carefully, one line at a time, each line checked. When he lifts the pen the plan stays. He watches it for a long minute, and it stays. 'There,' he says, and his voice cracks. 'One. One true plan of the Library, out of eleven years.' He shows you: the First Hexagon, the spiral, a short way from here to the Hexagon of Doors that he has walked past a thousand times without seeing, and, written very small beside the spiral, the number of its steps.".
@@ -134,8 +134,8 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert haskFell(hask). Assert at(hask, sealed_stacks). Assert at(paperman, sealed_stacks). }
   }
   Relation quiresRecovered(group).
-  Action seize_quires "Take the Concordance's quires from Hask's feet" at rotunda {
-    Requires at(hask, rotunda) and (dead(paperman) or routed(paperman)) and not quiresRecovered(concordance).
+  Action seize_quires "Take the Concordance's quires from Hask's feet" at rotunda before hask {
+    Requires (dead(paperman) or routed(paperman)) and not quiresRecovered(concordance).
     Time 1.
     On success { Assert quiresRecovered(concordance). Assert haskTaken(hask). Assert at(hask, reading_room). }
     Result "Hask does not fight you for them. He watches you gather the red quires off the floor with his big hands hanging, and when you have them all he says, 'He'll write it all again anyway. He's the Author,' and walks away up the gallery toward the Reading Room, and the Errata, who are waiting at the top of it, take him by the sleeves.".

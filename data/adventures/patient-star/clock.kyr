@@ -48,37 +48,37 @@ Module season "The Patient Star" {
     Says "'The Warden,' says the foreman, 'on the Crown's word and the Crown's umber, and God forgive the lot of us. I'm to put the first course on the floor of the Pit by the new moon.' He scratches under his cap. 'They say there are people standing in the glass down there that breathe. I've a mate says he's seen them. I told him if he'd seen them he'd not be here.' He looks at the carts. 'I've not seen them. That's all I'm saying.'".
   }
   // Ways round, each a trade's, each at its own price. The foreman wants a reason he can carry back to Aske.
-  Action turn_train_pay(actor: group, site: place) "Pay the foreman forty crowns to find the Collar road washed out" {
+  Action turn_train_pay(actor: group, site: place) "Pay the foreman forty crowns to find the Collar road washed out" before cover_train {
     Description "Anyone can. The Warden will hear the train was turned, and by whom.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(cover_train, site) and quantity(actor, gold) >= 40 and decreed(ghessil) and not trainTurned(ghessil).
+    Requires quantity(actor, gold) >= 40 and decreed(ghessil) and not trainTurned(ghessil).
     Time 1.
     On success { Decrease quantity(actor, gold) by 40. Retract at(cover_train, collar_top). Assert at(cover_train, no_market). Assert trainTurned(ghessil). Assert tolerates(cover_train, actor). Retract admits(aske, actor). }
     Result "The foreman counts it behind a cart wheel, twice, and then discovers that the road ahead is out at the fill. The carts go back down the Collar road the way they came, one at a time. 'You'll want to be out of New Orrel by the time the Warden asks,' he says, not unkindly.".
   }
-  Action turn_train_ranger(actor: group, who: member, site: place) "Have {who} lead the carts off the Collar road by a herd-way, as if it were the shorter" {
+  Action turn_train_ranger(actor: group, who: member, site: place) "Have {who} lead the carts off the Collar road by a herd-way, as if it were the shorter" before cover_train {
     Description "A ranger knows which of the old herd-ways looks like a road and is not. It costs the day, and no one is blamed.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(cover_train, site) and memberOf(who, actor) and hasCalling(who, calling_ranger) and awake(who) and decreed(ghessil) and not trainTurned(ghessil).
+    Requires memberOf(who, actor) and hasCalling(who, calling_ranger) and awake(who) and decreed(ghessil) and not trainTurned(ghessil).
     Time 12.
     On success { Retract at(cover_train, collar_top). Assert at(cover_train, no_market). Assert trainTurned(ghessil). Assert tolerates(cover_train, actor). }
     Result "{who} walks ahead of the oxen with a hand up, and the foreman, who grew up on the plateau and knows a bad road when he sees one, follows because the herd-way looks like a better one. It runs round the Sink and out by the flats, a day's walk. By dusk the carts are a long way from the Pit and the Coverers are angry only with each other.".
   }
-  Action turn_train_thief(actor: group, who: member, site: place) "Have {who} draw the linchpins of the lead carts in the dark, and be elsewhere" {
+  Action turn_train_thief(actor: group, who: member, site: place) "Have {who} draw the linchpins of the lead carts in the dark, and be elsewhere" before cover_train {
     Description "Quick and clean, and the Warden will know it was done, though not by whom he can swear to. He will not let the Stair to a company he suspects.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(cover_train, site) and memberOf(who, actor) and hasCalling(who, calling_thief) and awake(who) and decreed(ghessil) and not trainTurned(ghessil).
+    Requires memberOf(who, actor) and hasCalling(who, calling_thief) and awake(who) and decreed(ghessil) and not trainTurned(ghessil).
     Time 1.
     On success { Retract at(cover_train, collar_top). Assert at(cover_train, no_market). Assert trainTurned(ghessil). Assert tolerates(cover_train, actor). Retract admits(aske, actor). }
     Result "{who} is among the oxen for the length of a breath, and then is not. The first cart down the Collar road loses a wheel at the lip, the second runs into it, and the third has already been turned round by a foreman who can see the shape of the morning. The linchpins are in a pocket, warm from the pins' own heat. Nobody saw anything.".
   }
-  Action turn_train_cleric(actor: group, who: member, site: place) "Have {who} ask the Waiting to sit in the road, and kneel in it with them, for the held" {
+  Action turn_train_cleric(actor: group, who: member, site: place) "Have {who} ask the Waiting to sit in the road, and kneel in it with them, for the held" before cover_train {
     Description "It takes a day for the Waiting to come up, and they will stay however long it is wanted. A cleric asks it; the Waiting's elder owes you after.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(cover_train, site) and memberOf(who, actor) and hasCalling(who, calling_cleric) and awake(who) and knows(actor, held_feed) and decreed(ghessil) and not trainTurned(ghessil).
+    Requires memberOf(who, actor) and hasCalling(who, calling_cleric) and awake(who) and knows(actor, held_feed) and decreed(ghessil) and not trainTurned(ghessil).
     Time 6.
     On success { Retract at(cover_train, collar_top). Assert at(cover_train, no_market). Assert trainTurned(ghessil). Assert tolerates(cover_train, actor). Assert favours(ruan, motion_descend). }
     Result "They come up the Stair in the afternoon, sixty of the Waiting in their grey, whose people are standing in the glass: and they sit down in the Collar road in rows, and {who} kneels in the front of them and says the names. The foreman takes his cap off. He does not order the poles lifted. After a long time he says, 'I'll tell the Warden the road was full,' and the carts go back down the way they came. Ruan Haldane takes your hand at the lip of the Collar and does not say anything at all.".
   }
-  Action turn_train_scholar(actor: group, who: member, site: place) "Have {who} read the foreman the Crown's own charter: no Pit is covered without the Concord's vote" {
+  Action turn_train_scholar(actor: group, who: member, site: place) "Have {who} read the foreman the Crown's own charter: no Pit is covered without the Concord's vote" before cover_train {
     Description "A reader can find the clause. The foreman can't be made to disobey the Warden; he can be made to wait for a ruling.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(cover_train, site) and memberOf(who, actor) and hasCalling(who, calling_mage) and awake(who) and convened(chapter) and decreed(ghessil) and not trainTurned(ghessil).
+    Requires memberOf(who, actor) and hasCalling(who, calling_mage) and awake(who) and convened(chapter) and decreed(ghessil) and not trainTurned(ghessil).
     Time 3.
     On success { Retract at(cover_train, collar_top). Assert at(cover_train, no_market). Assert trainTurned(ghessil). Assert tolerates(cover_train, actor). }
     Result "{who} has the clause by heart before the foreman has found his spectacles: no Pit, no Collar, and no light of the Uplands to be covered, closed or shut but by the Concord, in session, by vote. The foreman reads it himself, slowly, with his lips. 'It says the Concord,' he says. 'It does not say the Warden.' The carts stop where they are, and begin, one at a time, to turn. Aske will now have to ask the Concord, and has every seat but one.".

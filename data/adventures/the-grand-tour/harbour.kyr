@@ -83,8 +83,8 @@ Module sennet "The Grand Tour" {
     On discuss { Assert bethanFriend(bethan). }
   }
   // One of the cloth, or anyone who knows the rites of the dead, can say them for a man the sea kept.
-  Action bethan_rite(actor: group, site: place) "Say the words for the drowned with Old Bethan, for Ned Saltash, at the edge of the Quay" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bethan, site) and at(actor, quay) and knows(actor, bell_grief) and not bethanAtPeace(bethan)
+  Action bethan_rite(actor: group, site: place) "Say the words for the drowned with Old Bethan, for Ned Saltash, at the edge of the Quay" before bethan {
+    Requires at(actor, quay) and knows(actor, bell_grief) and not bethanAtPeace(bethan)
       and (capable(actor, rites) or craft(actor, craft_faith)).
     Time 2.
     On success { Assert bethanAtPeace(bethan). Assert bethanFriend(bethan). Assert bethanRite(bethan). }

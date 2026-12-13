@@ -15,8 +15,8 @@ Module skerrow "The Light on Scarth Holm" {
     Result "Gaff's eyes go wide over your hand, and then softer. He nods. He does not make another sound the whole of the night.".
     Otherwise "He shoves you off cheerfully, and takes a breath to say something enormous.".
   }
-  Action keep_dib(actor: group, site: place) "Take Dib by the sleeve and keep him by you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dib, site) and not dibWatched(party) and not dibTaken(party) and not keepTried(party).
+  Action keep_dib(actor: group, site: place) "Take Dib by the sleeve and keep him by you" before dib {
+    Requires not dibWatched(party) and not dibTaken(party) and not keepTried(party).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert dibWatched(party). Assert following(dib, party). }
@@ -30,8 +30,8 @@ Module skerrow "The Light on Scarth Holm" {
     On discuss { Assert lowrieRang(party). Retract at(lowrie, keeper_room). Assert at(lowrie, bell_hut). Set bellUntil(tide) to watch(clock) + 12. }
   }
   // Calling Hettie back needs standing with her: the company must have sat with her and heard her out (love of two). One try.
-  Action stop_hettie "Take Hettie by both hands on the landing and say her name" at landing {
-    Requires at(hettie, landing) and hettieWalking(party) and not hettieKept(party) and love(tide) >= 2 and not stopTried(party).
+  Action stop_hettie "Take Hettie by both hands on the landing and say her name" at landing before hettie {
+    Requires hettieWalking(party) and not hettieKept(party) and love(tide) >= 2 and not stopTried(party).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert hettieKept(party). Retract hettieWalking(party). Retract at(hettie, landing). Assert at(hettie, kitchen). }
@@ -39,8 +39,8 @@ Module skerrow "The Light on Scarth Holm" {
     Result "'Hettie,' you say. 'Hettie. It is not him. He would not say it like that.' She stands with her hands in yours, and her face goes through several things, and she says, 'No. He wouldn't. He'd say it as if it were the end of a joke.' Her mouth works. Then she laughs, and has to sit on the step. You take her home.".
     Otherwise "She looks past you. 'I shan't be long,' she says, kindly, and takes her hands away.".
   }
-  Action hold_hettie(actor: group, site: place) "Sit with Hettie, with her hand in yours, and not let go" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hettie, site) and hettieSecret(party) and not hettieHeld(party) and not hettieTaken(party) and not hettieKept(party) and callN(tide) >= 1 and not holdTried(party) and (at(actor, kitchen) or at(actor, lamp_room)).
+  Action hold_hettie(actor: group, site: place) "Sit with Hettie, with her hand in yours, and not let go" before hettie {
+    Requires hettieSecret(party) and not hettieHeld(party) and not hettieTaken(party) and not hettieKept(party) and callN(tide) >= 1 and not holdTried(party) and (at(actor, kitchen) or at(actor, lamp_room)).
     Time 1.
     Resolve check(actor, insight, dc_fair).
     On success { Assert hettieHeld(party). Increase love(tide) by 1. }

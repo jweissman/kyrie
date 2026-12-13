@@ -47,8 +47,8 @@ Module season "The Patient Star" {
     Says "'The Long Hour, which the old king keeps below,' says Mance, 'and whatever comes up the Plumb.' He folds his hands over a letter he has plainly read many times. 'The mother-church holds that a relic of the Virina lies under this plateau. A stone that sings. I am instructed to have it before the Crown does, and to be seen praying while I do.'".
   }
   // Buys reads only the shared catalog, so a kind of this module's own cannot be bought by Buys (ledger, 24).
-  Action sell_plates(actor: group, carrier: member, site: place) "Sell the Long Hour to the prior for six hundred crowns" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(mance, site) and memberOf(carrier, actor)
+  Action sell_plates(actor: group, carrier: member, site: place) "Sell the Long Hour to the prior for six hundred crowns" before mance {
+    Requires memberOf(carrier, actor)
       and awake(carrier) and ownedItem(long_hour, carrier).
     Time 10 minutes.
     Resolve drop(long_hour, carrier).

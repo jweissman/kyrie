@@ -41,9 +41,8 @@ Module raingourd "The Rain-Gourd" {
     }
     Observe waiting_front at waterfront as sign when state(stone, wet) "Nobody goes back indoors. Sanne Tamsel has stood up with the net still over her knees, and the whole waterfront is watching the hill.".
   }
-  Action help_down "Help Oyelle down the goat-track, with Tobi on her other side" at hilltop {
-    Requires at(oyelle, hilltop)
-      and comesDown(actor) and following(tobi, actor).
+  Action help_down "Help Oyelle down the goat-track, with Tobi on her other side" at hilltop before oyelle {
+    Requires comesDown(actor) and following(tobi, actor).
     Time 30 minutes.
     On success { Assert at(oyelle, waterfront). Assert at(tobi, waterfront). Assert at(actor, waterfront). }
     Result "It takes the better part of half an hour. Oyelle swears at every stone on the track, and at Tobi, who is enjoying himself. At the bottom she sits down on an upturned boat by the slipway as if she had walked there every day of her life.".

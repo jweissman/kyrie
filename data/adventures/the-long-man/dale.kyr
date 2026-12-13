@@ -155,9 +155,9 @@ Module longman "The Long Man" {
     Says "'The inside of the Long Man,' says Dunnet. 'Tunnels, dry as a church, all that grey stone. And the wheels. We had the teeth out of the big wheel in the wet tunnel, twelve of them, before the mud stood up.' He looks at his boots. 'The steward keeps it barred now.'".
     On discuss { Assert knows(actor, cellar_known). }
   }
-  Action pay_dunnet(actor: group, site: place) "Give Dunnet three coin toward the wages he is owed" {
+  Action pay_dunnet(actor: group, site: place) "Give Dunnet three coin toward the wages he is owed" before dunnet {
     Description "He is owed three months, and the steward will not pay.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunnet, site) and quantity(actor, gold) >= 3
+    Requires quantity(actor, gold) >= 3
       and not promisedDoor(dunnet).
     On success {
       Decrease quantity(actor, gold) by 3. Increase quantity(dunnet, gold) by 3. Assert promisedDoor(dunnet).
@@ -181,8 +181,8 @@ Module longman "The Long Man" {
   }
   Relation exposed(group).
   Observe venn_waits at landing when exposed(venn) and at(venn, landing) "Aldous Venn sits on the Heron's hatch with a valise on his knees, and does not look up at the hill.".
-  Action claim_bounty(actor: group, carrier: member, face: item, site: place) "Show Aldous Venn {face}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(venn, site) and memberOf(carrier, actor)
+  Action claim_bounty(actor: group, carrier: member, face: item, site: place) "Show Aldous Venn {face}" before venn {
+    Requires memberOf(carrier, actor)
       and ownedItem(face, carrier) and itemKind(face, keeper_mask) and not paidBounty(venn).
     On success { Decrease quantity(venn, gold) by 40. Increase quantity(actor, gold) by 40. Assert paidBounty(venn). }
     Result "Venn turns the grey face over in his hands, and for a moment he looks old. Then he counts out forty crowns, most of them in silver he has clearly borrowed. 'Merrow will sleep tonight,' he says.".

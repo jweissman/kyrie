@@ -14,9 +14,9 @@ Module sennet "The Grand Tour" {
   Rule sexton_cowed when tideTurn() and not bellSilent() and at(sexton, belfry) and not sextonCowed(party) { Assert sextonCowed(party). Assert tolerates(sexton, party). }
   Rule sexton_rouses when sextonCowed(party) and not tideTurn() { Retract sextonCowed(party). }
   Rule sexton_angry when not sextonCowed(party) and not sextonFed(party) and tolerates(sexton, party) { Retract tolerates(sexton, party). }
-  Action feed_sexton(actor: group, site: place) "Tip Old Bethan's eels into the water for the Sexton" {
+  Action feed_sexton(actor: group, site: place) "Tip Old Bethan's eels into the water for the Sexton" before sexton {
     Description "It has eaten what fell for two hundred years. Nobody has ever given it anything.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(sexton, site) and holding(actor, eel_basket_kind) and not sextonFed(actor) and able(sexton).
+    Requires holding(actor, eel_basket_kind) and not sextonFed(actor) and able(sexton).
     Time 1.
     On success { Spend eel_basket_kind from actor. Assert sextonFed(actor). Assert tolerates(sexton, actor). }
     Result "You pull the sack off the creel and the eels go out into the green in a long bright rope, and the Sexton's head comes round faster than anything that size should move, and takes them, the whole rope, in three bites, and swallows; and then it lies looking at you with one round eye the size of a plate, as a dog looks at whoever has fed it, and does not move again while you are there.".

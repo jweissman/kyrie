@@ -22,8 +22,8 @@ Module leaving "The Leaving Supper" {
     On success { Assert assails(lea_drey, actor). Assert assails(lea_drey_guards, actor). }
     Result "Drey gives the standard a sharp jerk. His men level their spears.".
   }
-  Action lea_serve_drey "Swear the Haddle company under Drey's grey standard" at camp {
-    Requires at(lea_drey, camp) and befell(company_sworn_ash) and not leaDreyGone(actor).
+  Action lea_serve_drey "Swear the Haddle company under Drey's grey standard" at camp before lea_drey {
+    Requires befell(company_sworn_ash) and not leaDreyGone(actor).
     Time 10 minutes.
     On success { Assert leaDreyGone(actor). Retract at(lea_drey, camp). Retract at(lea_drey_guards, camp). Assert befell(turncoat_served). Increase quantity(actor, gold) by 8. }
     Result "Drey pays eight marks from the Ash's purse. He takes the supper bell with him.".

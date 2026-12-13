@@ -21,8 +21,8 @@ Module sennet "The Grand Tour" {
     Warns "Five couriers shut the office door. Each has a short blade sewn into a sleeve.".
   }
   Initially Assert serves(tour_couriers, tour_spymaster).
-  Action tour_find_letter "Compare the two tide marks in Pumphrey's ledger" at pumphrey_office {
-    Requires at(tour_spymaster, pumphrey_office) and not tourSpymasterGone(actor).
+  Action tour_find_letter "Compare the two tide marks in Pumphrey's ledger" at pumphrey_office before tour_spymaster {
+    Requires not tourSpymasterGone(actor).
     Time 5 minutes.
     On success { Assert knows(actor, tour_blue_letter). }
     Result "Two copies of the same tide notice lie under the ledger cord. One sends a ship to the Whelm; the other sends it into a shoal.".
@@ -43,8 +43,8 @@ Module sennet "The Grand Tour" {
     On success { Assert assails(tour_spymaster, actor). Assert assails(tour_couriers, actor). }
     Result "The spymaster pulls a thread from their sleeve. The couriers take the office door.".
   }
-  Action tour_serve_spymaster "Give the Blue Cords the letters leaving Sennet" at pumphrey_office {
-    Requires at(tour_spymaster, pumphrey_office) and befell(company_sworn_ash) and not tourSpymasterGone(actor).
+  Action tour_serve_spymaster "Give the Blue Cords the letters leaving Sennet" at pumphrey_office before tour_spymaster {
+    Requires befell(company_sworn_ash) and not tourSpymasterGone(actor).
     Time 10 minutes.
     On success { Assert tourSpymasterGone(actor). Retract at(tour_spymaster, pumphrey_office). Retract at(tour_couriers, pumphrey_office). Assert befell(spymaster_served). Increase quantity(actor, gold) by 8. }
     Result "The spymaster pays eight marks from the Ash's purse. The couriers take every letter from the office.".

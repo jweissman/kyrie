@@ -26,8 +26,8 @@ Module pitchpass "The Pitch of the Glass" {
     On success { Assert state(crate, shattered). }
     Result "You draw the knife across the lashing. The crate goes off the Shelf without any hurry, turning once, and falls a long time. The sound that comes up is a chime that rings for a long moment and then a long thin shiver, like sleet. Nesta does not scream. Her face does something that you will keep.".
   }
-  Action unveil "Take the fleeces off the crate and lift the mirror to the sun" at saddle {
-    Requires at(crate, saddle) and not dark() and not unveiled(actor) and not state(crate, shattered).
+  Action unveil "Take the fleeces off the crate and lift the mirror to the sun" at saddle before crate {
+    Requires not dark() and not unveiled(actor) and not state(crate, shattered).
     Time 3.
     On success { Assert unveiled(actor). }
     Result "Marta and you take the fleeces off one by one. Under the last is the mirror, five feet of it, with the dawn standing in it. Nesta lifts it by its ring, and turns it a hand's breadth. A disc of light goes out over the saddle and across the valley, thirty miles, to a tower none of you can see, and somewhere behind you, in the Cut, the pipes are playing a chord." when state(stops, tuned) and state(crate, sound).

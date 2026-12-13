@@ -12,8 +12,8 @@ Module romance "The Rose of Orlane" {
     Result "Bronze, not gold, with eleven strokes on one face. Some pilgrim carried it up the hill as an offering, six hundred years after it was struck, and the dragon kept it with the rest because it was round.".
   }
   Initially Assert serves(rl_prisers, rl_sergeant).
-  Action rl_fight "Stop Galt's men stripping the bridge" at bridge {
-    Requires at(rl_sergeant, bridge) and not rlFought(actor).
+  Action rl_fight "Stop Galt's men stripping the bridge" at bridge before rl_sergeant {
+    Requires not rlFought(actor).
     Time 1 minute.
     On success { Assert rlFought(actor). Assert assails(rl_sergeant, actor). Assert assails(rl_prisers, actor). }
     Result "Galt hears you out, then hands her crowbar to the nearest levy and picks up the battleaxe she had leaned against the parapet.".
@@ -26,14 +26,14 @@ Module romance "The Rose of Orlane" {
     says "The bell's note is still going up the valley when Orlane starts down the rose road behind you: the smith, the miller's girls, the three who were prisoners, everyone who heard it. They go to stand on the bridge between the cart and the parapet and do not move. Galt counts them, then her four, then has the cart turned round." {
     Assert rlBridgeKept(party). Retract at(rl_sergeant, bridge). Retract at(rl_prisers, bridge).
   }
-  Action rl_buy_bridge "Offer Galt the briar crown for the rest of the swords" at bridge {
-    Requires at(rl_sergeant, bridge) and holding(actor, crown_kind) and not rlBridgeKept(actor).
+  Action rl_buy_bridge "Offer Galt the briar crown for the rest of the swords" at bridge before rl_sergeant {
+    Requires holding(actor, crown_kind) and not rlBridgeKept(actor).
     Time 5 minutes.
     On success { Spend crown_kind from actor. Assert rlBridgeKept(actor). Retract at(rl_sergeant, bridge). Retract at(rl_prisers, bridge). }
     Result "Galt turns the crown so each seed pearl catches the light. 'Gold off a dragon,' she says. 'That will read better on the board than forty swords.' The cart goes back over the hill with a crown on top of the iron.".
   }
-  Action rl_sworn_pass "Show the company’s place on the Ash board" at bridge {
-    Requires at(rl_sergeant, bridge) and befell(company_sworn_ash) and not rlFought(actor).
+  Action rl_sworn_pass "Show the company’s place on the Ash board" at bridge before rl_sergeant {
+    Requires befell(company_sworn_ash) and not rlFought(actor).
     Time 1 minute.
     On success { Assert rlFought(actor). }
     Result "Galt reads the column and nods you over the bridge. Behind you a sword comes out of the parapet with a sound like a tooth.".

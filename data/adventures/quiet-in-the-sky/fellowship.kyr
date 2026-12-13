@@ -18,9 +18,9 @@ Module larum "The Quiet in the Sky" {
     "{?m} runs an eye along the beams, lips moving, and stops under the woodcut of Halvard Eld. 'Look,' {?m} says. 'Every ballad on the wall is in the same metre, the penny-press metre, because old Habakkuk sets them all himself. Except this one. The first verse and the last are one man's work, and the middle is a patch by another, with a worse ear. Somebody put a middle in a ballad that did not have one.' {?m} taps the beam.") as voice_ballads.
   // ── A ranger's way through: the bear on the Sitters' stair ─────────────────────────────────────────────────────────
   // Meat will do, and a climb will do; a ranger has a third thing, which asks for nothing the bear does not already want.
-  Action calm_bear(actor: group, site: place, r: member) "Have {r} speak to the bear, low, from where {r} stands, as to a guard on duty" {
+  Action calm_bear(actor: group, site: place, r: member) "Have {r} speak to the bear, low, from where {r} stands, as to a guard on duty" before bear {
     Description "It has been on watch nine hundred years. It may be glad to be spoken to by someone who knows what a watch is.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(bear, site) and able(bear) and not tolerates(bear, actor)
+    Requires able(bear) and not tolerates(bear, actor)
       and memberOf(r, actor) and hasCalling(r, calling_ranger).
     Time 3.
     On success { Assert tolerates(bear, actor). Retract warned(bear, actor). }
@@ -31,9 +31,9 @@ Module larum "The Quiet in the Sky" {
   // is not relieved takes it out of whoever asked.
   Hazard bear_cuff "a blow from the war-bear" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
   Relation saluteFailed(group).
-  Action salute_bear(actor: group, site: place, w: member) "Have {w} stand to, give the sentry's countersign, and ask to relieve the post" {
+  Action salute_bear(actor: group, site: place, w: member) "Have {w} stand to, give the sentry's countersign, and ask to relieve the post" before bear {
     Description "Not the bear's army, and not the bear's tongue. A soldier's voice, and a soldier's back.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(bear, site) and able(bear) and not tolerates(bear, actor) and not saluteFailed(actor)
+    Requires able(bear) and not tolerates(bear, actor) and not saluteFailed(actor)
       and memberOf(w, actor) and hasCalling(w, calling_warrior) and not companyHasRanger(actor).
     Time 3.
     Resolve check(actor, intimidation, dc_hard).

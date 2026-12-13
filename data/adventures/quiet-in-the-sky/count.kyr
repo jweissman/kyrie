@@ -32,8 +32,8 @@ Module larum "The Quiet in the Sky" {
     Assert lqMarched(party). Assert lqHeraldGone(party). Retract at(lq_herald, banner_lanes). Retract at(lq_lancers, banner_lanes).
   }
   // Ways round. The company may take him on in the lanes, which the dead watch with professional interest.
-  Action lq_fight "Draw on the herald in front of the dead" at banner_lanes {
-    Requires at(lq_herald, banner_lanes) and not lqFought(actor) and not befell(company_sworn_ash).
+  Action lq_fight "Draw on the herald in front of the dead" at banner_lanes before lq_herald {
+    Requires not lqFought(actor) and not befell(company_sworn_ash).
     Time 1 minute.
     On success { Assert lqFought(actor). Assert assails(lq_lancers, actor). Assert assails(lq_herald, actor). }
     Result "The dead step back to make a ring, without being asked, the way soldiers have always done. Somebody starts taking wagers.".
@@ -43,8 +43,8 @@ Module larum "The Quiet in the Sky" {
     Assert lqHeraldGone(party). Retract at(lq_lancers, banner_lanes).
   }
   // Or tell the dead what they already know about the Field: what is made here stays. A stripe would too.
-  Action lq_tell "Tell the dead in the lanes that a stripe, like a spoon, would stay" at banner_lanes {
-    Requires at(lq_herald, banner_lanes) and knows(actor, makings_last) and not lqToldTokens(actor).
+  Action lq_tell "Tell the dead in the lanes that a stripe, like a spoon, would stay" at banner_lanes before lq_herald {
+    Requires knows(actor, makings_last) and not lqToldTokens(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert lqToldTokens(actor). Assert lqHeraldGone(actor). Retract at(lq_herald, banner_lanes). Retract at(lq_lancers, banner_lanes). }

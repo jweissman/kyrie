@@ -35,16 +35,16 @@ Module calamy "A Parliament of Books" {
   Relation runnerEased(group). Relation runnerHeard(group).
   // Four ways: a fight (costly: the tide is also in the room); the letter (an item, from the hook); the stage-chant (a bard
   // alone: the Kindling rhyme is the relay's rule, kept as a skipping song); or the hour, which the tide ends.
-  Action deliver_the_letter "Give the Undelivered the letter from the hook, by hand" at post_house {
+  Action deliver_the_letter "Give the Undelivered the letter from the hook, by hand" at post_house before runner {
     Description "It has been on a nail for eighty years. The courier has been waiting nine hundred.".
-    Requires at(runner, post_house) and holding(actor, post_dead_letter) and not runnerEased(runner) and not dead(runner).
+    Requires holding(actor, post_dead_letter) and not runnerEased(runner) and not dead(runner).
     Time 2.
     On success { Spend post_dead_letter from actor. Assert runnerEased(runner). Assert tolerates(runner, actor). }
     Result "The courier takes the letter in both hands and turns it to read the direction, and its franked face tilts, and tilts again. 'By hand,' it says. 'At the Ford.' It sets down its staff. It breaks no seal; it presses the thumb of a wet glove to the wax, and the wax takes the print and holds it. 'Received,' says the courier, and the word has so much relief in it that the pigeon-holes whisper. It does not look at you again. It goes back to the peg, and hangs its satchel on it with great care, and stands beside it like a man who has been told he may sit down and cannot yet bring himself to.".
   }
-  Action chant_the_stages(actor: group, site: place, b: member) "Chant the stages of the Road to the Undelivered, in the beat of the Kindling rhyme" at post_house {
+  Action chant_the_stages(actor: group, site: place, b: member) "Chant the stages of the Road to the Undelivered, in the beat of the Kindling rhyme" at post_house before runner {
     Description "{b} heard the children skip it on the bridge and knows a relay when {b} hears one. Sew it up (seal), send it home (pass), read it once (the stage reads the direction), leave alone (does not open).".
-    Requires at(runner, post_house) and memberOf(b, actor) and hasCalling(b, calling_bard) and awake(b) and knows(actor, rhyme_heard) and not runnerEased(runner) and not dead(runner).
+    Requires memberOf(b, actor) and hasCalling(b, calling_bard) and awake(b) and knows(actor, rhyme_heard) and not runnerEased(runner) and not dead(runner).
     Time 3.
     On success { Assert runnerEased(runner). Assert tolerates(runner, actor). }
     Result "{b} says the beam of it first, low, under the breath, and then lets the words go out into the cold room in the old square stresses of the board on the wall: the Ford, the Eleventh Stone, the Black Stones, and the rest, a stage to a line, down to the blank. SEW it UP and SEND it ON, and then, because the board has nothing to put there, {b} stops, at the twelfth, in the place where the children say ONE FOR YOU. The courier has turned its head. It says the line back, in the voice of a page: 'Read it once and leave alone.' And then, in a voice that sounds suddenly very young: 'I know that one. Who taught it you?' It sets down its staff. It does not wait for an answer. 'The twelfth,' it says. 'I have always known it. Nobody would tell me it was theirs.'".

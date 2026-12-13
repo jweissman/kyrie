@@ -16,9 +16,9 @@ Module hollins "Behind the Wainscot" {
   Relation belled(group). Relation bellTried(group).
   Kind sleigh_bell_kind "the sleigh bell" is gear worth 1 weighing 3 described "A giant child's silver sleigh bell, deep enough to bathe in, on a red silk ribbon as wide as a sash. It rings if you breathe on it, so you carry it with your hand over the clapper.".
   Item sleigh_bell "the sleigh bell" is sleigh_bell_kind at toy_box.
-  Action bell_cat "Tie the sleigh bell to the Bishop's collar while he sleeps" at counterpane {
+  Action bell_cat "Tie the sleigh bell to the Bishop's collar while he sleeps" at counterpane before bishop {
     Grave "If he wakes, he wakes with you on his neck.".
-    Requires at(bishop, counterpane) and asleep(bishop) and carries(actor, sleigh_bell) and not belled(bishop) and not bellTried(party).
+    Requires asleep(bishop) and carries(actor, sleigh_bell) and not belled(bishop) and not bellTried(party).
     Time 2.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert belled(bishop). Spend sleigh_bell from actor. }

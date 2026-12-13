@@ -121,9 +121,9 @@ Module sennet "The Grand Tour" {
   // Quay; a company that is ashore when she casts off is on the threshold of Mechanus until she comes again, which she
   // does every forty-eight. Her Captain will take a company who asks, once he is sure what it has come down for.
   Measure leftAt(entity).
-  Action put_to_mechanus "Ask Captain Sabe to put out for Mechanus" at rem_deck {
+  Action put_to_mechanus "Ask Captain Sabe to put out for Mechanus" at rem_deck before sabe {
     Description "Twelve watches at the berth, by the ship's reckoning, and not a minute longer. The ship will come again in forty-eight. Whoever is ashore when she goes waits for her.".
-    Requires at(sabe, rem_deck) and at(remainder, hours_quay) and counted(actor) and not boarded(actor).
+    Requires at(remainder, hours_quay) and counted(actor) and not boarded(actor).
     Time 6.
     On success { Retract at(remainder, hours_quay). Assert at(remainder, outer_mechanus_threshold). Assert state(remainder, out). Set mechAt(remainder) to watch(clock). }
     Result "'It is a long time since anyone asked me that,' says Orrel Sabe. He puts the stylus down. 'The Watch has been telling the story of the other berth for eleven generations. None of us has set a foot on it. We keep the ship at the oar.' He gets to his feet, which takes him time. 'Hands to the lines,' he says, in a voice that has not been used for orders, and twenty-two people come out of the watch-room, one at a time, blinking. The Remainder leaves the Quay of Hours the way a ship leaves a slip with its keel greased, without a sound. The ruled sky slides. Ahead, where the level surface meets the ruled sky, a vertical line of light appears, and widens, and is a place.".

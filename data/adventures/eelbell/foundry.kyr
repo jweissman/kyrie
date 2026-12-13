@@ -23,16 +23,16 @@ Module eelbell "The Eel Bell" {
   Discovery hum_known "Posy Rushby's hum is the Grandam's: a low note with a floor under it. A new bell can be pared to match.".
   Initially Set temper(furnace) to 20.
   // ── The pour ───────────────────────────────────────────────────────────────────────────────────────────────────────
-  Action pour(actor: group, site: place) "Tap the crucible and pour the bell" {
+  Action pour(actor: group, site: place) "Tap the crucible and pour the bell" before furnace {
     Grave "A pour is done once. What is in the crucible is what the bell will be.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(furnace, site) and state(furnace, roaring) and watch(clock) >= litAt(furnace) + 36 and bulk(furnace) >= 6 and cutSet(bell) and state(bell, mould).
+    Requires state(furnace, roaring) and watch(clock) >= litAt(furnace) + 36 and bulk(furnace) >= 6 and cutSet(bell) and state(bell, mould).
     Time 2.
     On success { Assert state(bell, cast). Assert state(furnace, emptied). Set pouredAt(bell) to watch(clock). }
     Result "Sount puts both hands on the tapping-bar and you put yours over them. The plug goes. A white rope of bronze pours out of the furnace into the mould's mouth, with a sound like the world being torn, and then there is a smell of scorched hair, and a long silence, and Sount sits down on the ground and laughs until she coughs.".
   }
   // ── Listening ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  Action sound_bell(actor: group, site: place) "Strike the bell and listen to it go out" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bell, site) and (state(bell, bare) or state(bell, hung)) and not cracked(bell).
+  Action sound_bell(actor: group, site: place) "Strike the bell and listen to it go out" before bell {
+    Requires (state(bell, bare) or state(bell, hung)) and not cracked(bell).
     Time 1.
     On success { Assert sounded(bell). }
     Result "A plain flat clang, a pot-lid dropped in a well, and it stops." when strike(bell) == 0.
@@ -42,8 +42,8 @@ Module eelbell "The Eel Bell" {
     Result "A shrill, tinny note, high and small, that sets your teeth on edge." when strike(bell) == 4.
     Result "You strike it with the leather mallet.".
   }
-  Action listen_hum(actor: group, site: place) "Wait for the hum to settle, and listen under the strike" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bell, site) and (state(bell, bare) or state(bell, hung)) and not cracked(bell).
+  Action listen_hum(actor: group, site: place) "Wait for the hum to settle, and listen under the strike" before bell {
+    Requires (state(bell, bare) or state(bell, hung)) and not cracked(bell).
     Time 1.
     On success { Assert sounded(bell). }
     Result "Under the strike a long low note remains, like a cow lowing in a cellar. It has a floor under it, and you cannot tell whether it is the right one." when not knows(actor, hum_known).
@@ -52,8 +52,8 @@ Module eelbell "The Eel Bell" {
     Result "Under the strike the long low note settles, and it is Posy's: the floor under it, the one she hummed to the cat. You feel it in your breastbone." when hum(bell) == 2 and knows(actor, hum_known).
     Result "Under the strike a long low note remains, and it is a stair too high for Posy's. The waist is too thin for that voice now." when hum(bell) >= 3 and knows(actor, hum_known).
   }
-  Action compare_grandam(actor: group, site: place) "Strike the new bell beside the Grandam's cradled lip, and compare their voices" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bell, site) and at(grandam, site)
+  Action compare_grandam(actor: group, site: place) "Strike the new bell beside the Grandam's cradled lip, and compare their voices" before bell {
+    Requires at(grandam, site)
       and state(bell, bare) and state(grandam, cradled) and knows(actor, hum_known) and not grandamCompared(actor).
     Time 6.
     On success { Assert grandamCompared(actor). }
@@ -62,8 +62,8 @@ Module eelbell "The Eel Bell" {
     Result "The low voices agree, but the new strike runs thin above the Grandam. Raise the sound-bow's curve, or the boats will hear the wrong bell." when strike(bell) < 2 and hum(bell) == 2 and not brittle(bell).
     Result "The two bells do not answer the same part of the air. One voice is low, the other high, and Sount asks you to strike and listen once more before anyone takes bronze away.".
   }
-  Action hang_bell(actor: group, site: place) "Raise the bell into the tower and hang it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bell, site) and state(bell, bare) and (dyceHelps(party) or rushbyKnows(party)).
+  Action hang_bell(actor: group, site: place) "Raise the bell into the tower and hang it" before bell {
+    Requires state(bell, bare) and (dyceHelps(party) or rushbyKnows(party)).
     Time 18.
     On success { Assert state(bell, hung). Assert state(frame, hung). Assert at(bell, loft). }
     Result "It takes the gate's old windlass, and every hand in Quillet who will come. When the headstock bolts down into the cheeks, somebody lets go of a rope, and the bell swings, once, and does not ring. Everybody waits for it to ring. Dyce takes his hand off the rope. 'Not now,' he says. 'Tonight.'" when dyceHelps(party).

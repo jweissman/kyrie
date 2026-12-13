@@ -26,8 +26,8 @@ Module thrume "Thrume" {
   Passage spire_stair "the spire stair" is steps between spire_foot and spire_top taking 10 minutes.
   Passage throat_way "the far street" is path between choir and throat_head taking 20 minutes.
   Species court_kin "one of the Quiet Court" like mind_destroyer.
-  Action buy_col "Pay the Weigher ten coin for Col Dunmore" at thrall_market {
-    Requires at(weigher, thrall_market) and quantity(actor, gold) >= 10 and not freed(col).
+  Action buy_col "Pay the Weigher ten coin for Col Dunmore" at thrall_market before weigher {
+    Requires quantity(actor, gold) >= 10 and not freed(col).
     Time 1.
     On success { Decrease quantity(actor, gold) by 10. Increase quantity(weigher, gold) by 10. Assert freed(col). Assert state(col_niche, broken). Assert at(col, chandlery_shop). }
     Result "The Weigher takes the coins without looking at them. A thrall lifts Col out of the niche like a sack, and he wakes, and does not know you, and then he does. He walks up the long way out without speaking. 'His mother,' he says once, at the gate, and that is all. Behind you, someone else is put in his niche.".

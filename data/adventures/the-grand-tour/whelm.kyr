@@ -191,8 +191,8 @@ Module sennet "The Grand Tour" {
   }
   Discovery quance_pushed "It was the Rector, Isadora Quance, who pushed Perrin Halyard off the Balustrade in the fog: he had told her what holds Cloudgate up, and that the Air should have its petal back. Her chain of keys rang; her sleeves hung like a bishop's; she came down alone on the eleven o'clock basket.".
   // A leg set by someone who knows how can carry him up the stairs on his own; otherwise Mercy carries him.
-  Action set_leg(actor: group, site: place) "Take the oar off Perrin Halyard's leg and set it properly" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(perrin, site) and not legSet(perrin) and (capable(actor, mending) or craft(actor, craft_healing)).
+  Action set_leg(actor: group, site: place) "Take the oar off Perrin Halyard's leg and set it properly" before perrin {
+    Requires not legSet(perrin) and (capable(actor, mending) or craft(actor, craft_healing)).
     Time 3.
     On success { Assert legSet(perrin). }
     Result "Mercy set it as you would set a fin, which is to say with great love and in the wrong place. You take the oar off, and feel along the bone while he swears in three languages, one of them Aenean, and pull it straight, and splint it with two of the drowned books, which is the best thing anybody has done with that edition. 'There,' you say. He looks at it, white and sweating. 'I could walk on that,' he says. 'In a week. I could swim on it now.'".

@@ -70,18 +70,18 @@ Module longman "The Long Man" {
   // By day it stands still in its niche, and its face is a mask that a bar can lever off. That lays it, as Venn wants
   // and Ysolt prays for; and then nobody keeps the wall.
   Hazard unmasking "The mask levered off" means { Kill ally. }
-  Action unmask_mower(actor: group, site: place) "Get the bar under the Mower's face and lever it off" {
+  Action unmask_mower(actor: group, site: place) "Get the bar under the Mower's face and lever it off" before mower {
     Description "By day it does not move. Whatever it is, its face is a mask, and a mask comes off.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(mower, site) and at(mower, rest) and able(mower)
+    Requires at(mower, rest) and able(mower)
       and not dark() and holding(actor, crowbar) and not benighted(actor).
     On success { Assert strikes(unmasking, mower). Retract at(mask, core). Assert at(mask, rest). }
     Result "The bar goes in under the grey chin, and you lean on it. The mask comes away with a sound like a cracked bell, and the Mower folds down onto its ledge like a dropped coat, and is still.".
   }
   Observe shutter_looked near leak_gate when tried(leak_gate, looking) and state(leak_gate, jammed) "Each of the twelve sockets is shaped for one of the bell-teeth, and each is bright at its edges where a bar went in and levered the tooth out. Water beads along the crack behind the shutter and runs down into the clay.".
   Observe shutter_seen near leak_gate when tried(leak_gate, looking) and not state(leak_gate, jammed) "Bronze, green with age, on a wheel of twelve sockets; behind it, the crack in the clay core, darker than the clay round it.".
-  Action fit_teeth(actor: group, carrier: member, site: place) "Fit the bell-teeth back into the shutter's wheel" {
+  Action fit_teeth(actor: group, carrier: member, site: place) "Fit the bell-teeth back into the shutter's wheel" before leak_gate {
     Description "Twelve sockets, twelve teeth. Each seats a little lower in pitch than the one before.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(leak_gate, site) and state(leak_gate, jammed)
+    Requires state(leak_gate, jammed)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(teeth, carrier).
     Time 6.
     Resolve drop(teeth, carrier).

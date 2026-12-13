@@ -19,14 +19,14 @@ Module hume "Half the Hive" {
     Warns "Four grey-clad men take the yard's exits. Two carry sacks; two carry short spears.".
   }
   Initially Assert serves(hh_tithe, hh_factor).
-  Action hh_refuse "Refuse Duskfell's levy on the Leavers' Market" at leavers_yard {
-    Requires at(hh_factor, leavers_yard) and not hhSheltered(actor).
+  Action hh_refuse "Refuse Duskfell's levy on the Leavers' Market" at leavers_yard before hh_factor {
+    Requires not hhSheltered(actor).
     Time 1 minute.
     On success { Assert hhRefused(actor). Assert assails(hh_factor, actor). Assert assails(hh_tithe, actor). }
     Result "Duskfell puts down the candle. The candle-men lift their spears, and the Drewes draw their girls behind the moulds.".
   }
-  Action hh_drewes_hide "Ask the Drewes to hide you among the candle-moulds" at leavers_yard {
-    Requires at(drewes, leavers_yard) and at(hh_factor, leavers_yard) and drewesPaid(actor) and not hhSheltered(actor).
+  Action hh_drewes_hide "Ask the Drewes to hide you among the candle-moulds" at leavers_yard before drewes {
+    Requires at(hh_factor, leavers_yard) and drewesPaid(actor) and not hhSheltered(actor).
     Time 5 minutes.
     On success { Assert hhSheltered(actor). Retract at(hh_factor, leavers_yard). Retract at(hh_tithe, leavers_yard). }
     Result "The mother of the Drewes lifts the old shawl off her moulds. The girls move the candles to the front of the table, and the Ash's men count them twice, as ordered. By the time the count is right, the family and your company are gone through the yard's back gate.".

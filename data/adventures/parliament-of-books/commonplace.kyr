@@ -82,8 +82,8 @@ Module calamy "A Parliament of Books" {
   Rule shelfmark_issued when entered(party) and at(party, reading_room) and not knows(party, shelfmark_given) says "A card comes down and stays down: your shelfmark." teaches shelfmark_given { }
   Relation erratiBeaten(group).
   Query crakeWith(a: group) means travelsWith(crake, a).
-  Action be_corrected(actor: group, site: place) "Let the Errata take you to be entered" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(errata, site) and not standing(actor) and not peaceable(errata).
+  Action be_corrected(actor: group, site: place) "Let the Errata take you to be entered" before errata {
+    Requires not standing(actor) and not peaceable(errata).
     Time 3.
     On success { Assert entered(actor). Assert correctedEntry(actor). Assert at(actor, reading_room). Assert peaceable(errata). Assert at(errata, reading_room). }
     Result "The three small red figures take you by the sleeves, not roughly, and walk you back along the long sentence, clause after clause, to the reading room, and stand you in front of the drawers. 'Brought,' says the first. 'By the back,' says the second. 'Entered,' says the Catalogue at last, dryly, 'by the back. Noted.' A card comes down with your name on it, and in the corner, small, in red: CORR.".
