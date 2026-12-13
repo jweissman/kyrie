@@ -49,8 +49,9 @@ describe('an act at a place', () => {
     const root = join(import.meta.dir, '../../data');
     const files = Corpus.files(root), texts = files.map(f => readFileSync(f, 'utf8'));
     expect(files.filter((_, i) => long.test(texts[i]!)).map(f => f.slice(root.length + 1))).toEqual([]);
-    // The templates' acts too (data/generation, data/origins: *.kyrt), their names and places filled where written.
-    const placed = /^\s*Action [\w{}]+(\([^)]*\))? "(?:[^"\\]|\\.)*" at [\w{}]+ \{/gm;
+    // The templates' acts too (data/generation, data/origins: *.kyrt), their names and places filled where written;
+    // with someone or before them there too (OR-6503, OR-8662).
+    const placed = /^\s*Action [\w{}]+(\([^)]*\))? "(?:[^"\\]|\\.)*" at [\w{}]+(?: (?:with|before) [\w{}]+)? \{/gm;
     expect(texts.reduce((n, t) => n + [...t.matchAll(placed)].length, 0))
       .toBeGreaterThanOrEqual(1333 + 58);
   });
