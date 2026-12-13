@@ -228,8 +228,10 @@ export class ChoiceGrouping {
   // One of the place's own (an authored act), and whether it is done rather than said to someone: an act someone
   // speaks (Speaker) and not a Topic is done, though they speak it (letting a boat through the sea-gate, as its
   // boatman asks, had been had only by talking to him: CL-54).
-  private static owned(action: Operator): { own?: boolean; deed?: boolean } {
-    return /^\w+__\w/.test(action.id) ? { own: true, ...action.speaker && action.topic ? {} : { deed: true } } : {};
+  private static owned(action: Operator): { own?: boolean; deed?: boolean; spoken?: boolean } {
+    if (!/^\w+__\w/.test(action.id)) { return {}; }
+    if (action.speaker && action.topic) { return { own: true }; }
+    return { own: true, deed: true, ...action.speaker ? { spoken: true } : {} };
   }
   // A topic's ground, where it has one the company can name (TopicGrounds).
   private static grounded(action: Operator, context: GroupingContext): { ground?: string } {

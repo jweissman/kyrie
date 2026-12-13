@@ -43,7 +43,7 @@ export interface Choice {
   // (see Act, Act.again).
   // spent: done here with nothing new to give, for now (Spent, OR-6700): drawn in neutral grey by every client.
   // lesson: what a lesson teaches, by name (see Act.lesson).
-  answer?: boolean; own?: boolean; deed?: boolean; again?: true; spent?: true; lesson?: string;
+  answer?: boolean; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true; lesson?: string;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
@@ -320,7 +320,8 @@ export class ChoiceList {
       ...(a.does ? { does: a.does } : {}), ...(a.targets ? { targets: a.targets } : {}),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
-      ...(a.deed ? { deed: true } : {}), ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
+      ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}),
+      ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
       ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
       ...SpellSchools.field(a.targets), ...a.price ? { priced: { coin: a.price } } : {} };

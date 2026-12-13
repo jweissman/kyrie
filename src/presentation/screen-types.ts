@@ -80,6 +80,8 @@ export interface Act {
   // One of those own that is done, not said to anyone (no speaker): kept beside a person, not folded into talking to
   // them ("Keep still, as the Wainscot does" had become "Talk to the Lady": Behind the Wainscot's F3).
   deed?: boolean;
+  // A deed someone speaks (Speaker), not a Topic: done at the place, and said to them in their talk too (OR-8659).
+  spoken?: boolean;
   // A fight it begins (a challenge to single combat), weighed up before it is chosen, as an attack is; or, failed, one
   // it brings on (failed: words to a band that talks, OR-2091).
   reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true };

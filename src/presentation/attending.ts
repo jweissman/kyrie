@@ -29,7 +29,7 @@ export class Attending {
     if (['person', 'companion'].includes(s.kind) && s.choices.length) {
       const talk = this.all(s.choices).find(c => this.talking(c));
       // What is done about them, not said to them, stands beside talking to them (Behind the Wainscot's F3).
-      const deeds = s.choices.filter(c => c.deed && !c.children);
+      const deeds = s.choices.filter(c => this.deed(c));
       const rest = this.replies(s.choices.filter(c => !deeds.includes(c)));
       // Someone with nothing to be said to them but goodbye is there, not someone to talk to (the owner, 9 November:
       // a likeness clicked, a conversation opened, and only "Take your leave" in it). What is done about them stays,
@@ -65,10 +65,14 @@ export class Attending {
     const subject = scene.subjects.find(s => s.id === id);
     if (!subject) { return undefined; }
     const leave = this.all(subject.choices).find(c => this.leaving(c));
-    return { subject, replies: this.replies(subject.choices),
+    // What is done about them stands beside talking to them at the place, never among what is said to them (the owner's
+    // play, 15 December, OR-8659: "Give Wenna a hand up" pressed, then offered again in her talk); what they are asked
+    // in so many words (Speaker: pleading with the gatekeeper) is said to them, and is in their talk too.
+    return { subject, replies: this.replies(subject.choices.filter(c => !this.deed(c) || c.spoken)),
       leave: { id: `${id}#leave`, label: 'Take your leave', tone: 'person',
         ...leave?.command ? { command: leave.command, does: 'take_leave' } : {} } };
   }
+  private static deed(c: Choice): boolean { return !!c.deed && !c.children; }
   private static replies(choices: Choice[]): Choice[] {
     return choices.filter(c => !this.talking(c) && !this.leaving(c));
   }

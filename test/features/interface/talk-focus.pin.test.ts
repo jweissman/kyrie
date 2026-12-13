@@ -3,6 +3,7 @@ import { Tiny } from '../../support/tiny';
 import { TalkTruth } from '../../support/talk-truth';
 import type { Frame } from '../../../src/creation/protocol';
 import { MenuTree } from '../../../src/frame/menu-tree';
+import { QuestionMenu } from '../../../src/frame/question-menu';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › A conversation held to its focus
 // (OR-212, the focus contract of OR-177 for talk; BRIEF §5B): a tinker on a green with seven things to be asked, a
@@ -26,6 +27,9 @@ const green = `
     Requires able(actor) and at(actor, site) and at(actor, green) and state(lantern, apart).
     On success { Retract state(lantern, apart). }
   }
+  Action steady(actor: group, site: place) "Steady the tinker's ladder" before tinker {
+    Requires able(actor) and at(actor, site) and at(actor, green).
+  }
   Goal false.`;
 describe('Interface › A conversation held to its focus', () => {
   it('draws her topics alone, every one within reach over its pages, and her leave-taking on each', async () => {
@@ -36,6 +40,9 @@ describe('Interface › A conversation held to its focus', () => {
     expect(pages.length).toBeGreaterThan(1);
     expect(pages.every(p => p.some(a => a.endsWith('#leave')))).toBe(true);
     expect(pages.flat().filter(a => /lantern|mend|lane|dog/.test(a))).toEqual([]);
+    // What is done about her stands beside talking to her at the green, never among what is said to her (OR-8659).
+    expect(pages.flat().filter(a => /ladder/.test(a))).toEqual([]);
+    expect(QuestionMenu.drawn(frame, 'here', []).choices.map(c => c.label)).toContain("Steady the tinker's ladder");
     const asked = new Set(pages.flat().filter(a => /Ask the tinker about/.test(a)));
     expect(asked.size).toBe(7);
     expect(TalkTruth.of(frame)).toEqual([]);
