@@ -439,3 +439,12 @@ Feature: Dungeons and sites
       village, the deep its old workings), a marsh town (stilts and eels, a drowned barrow), a river town (a ford and a
       mill, a weir's undercroft); each its two traders, its shrine, its wild beside it within the hex and its deep's
       words, proved over a pool of seeds
+
+  @OR-8664 @P2 @requirement
+  Scenario: The first dungeon varied by seed, and not dull
+    Wanted: OR-7353 closed on 3 December with the first dungeon varied by seed; on 5 December the owner found it
+      "terminally dull" (owner-play-1204). Variety by seed is not interest: rooms, foes, finds and a reason to go deeper
+      differ in kind, not only in arrangement, read by the fifth-expedition walk (product-critical-path-2026-12-15.md)
+      | the lead's spin-down review, 15 December (rows closed without the thing asked)
+    Status: open (15 Dec)
+    When: M22-beta, World

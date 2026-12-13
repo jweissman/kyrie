@@ -407,5 +407,18 @@ Feature: Countries and regions
       and a led life enters 0 (s0, s4) or 1 (s7). The leads cross hexes while compactification hides the map, so the
       standard experience reaches almost none. The lead's recommendation: bring the nearest dozen into the hex first
       (inHex, absent and entered as the measure), then lift compactification and unhide the map for the rest.
+    Note: 15 Dec, the architecture review (asks/2026-12-15-architecture-review-3.md): compactification's model is lazy
+      activation: module descriptors kept, bodies installed by proximity or discovery (eager kernel, eager local, lazy
+      placed), identities stable whatever the order, save and replay and campaign isolation proved; the same change
+      the cold start wants (perf/spikes-2026-12-15.md).
+    Status: open (15 Dec)
+    When: M22-beta, World
+
+  @OR-8663 @P2 @requirement
+  Scenario: The first country's names in plain Common, by the languages module's dictionary, checked against the ask
+    Wanted: OR-7704 closed on 7 December with the first country and town named in Common; the review found the ask's
+      route (the region, town and world named from the languages module's concept dictionary, the owner, 4 and 6
+      December, asks/2026-12-06-common-names.md) not shown done. Read what landed against the ask; close here on a spec
+      that names a town, a region and the world from the dictionary, or file what is missing | the lead's spin-down review, 15 December (rows closed without the thing asked)
     Status: open (15 Dec)
     When: M22-beta, World

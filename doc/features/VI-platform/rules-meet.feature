@@ -49,3 +49,14 @@ Feature: Two rules met coherently: side effects and secondary collisions
       before commit), scheduled (at a declared boundary), maintenance (an invariant restored); each with its own
       semantics, and the lint naming a rule whose form fits none (with OR-7973) | the owner, 10 December (asks/2026-12-10-kyr-formal-analysis.md)
     Status: open (10 Dec)
+
+  @OR-8666 @P2 @direction
+  Scenario: Orsino's migration and the SRD's alignment closed, and their notes out of the engine's data
+    Wanted: The catalog carries 1,021 notes, 388 of them about Orsino or the SRD, and fidelity marks on about 1,300
+      entries (913 faithful, 373 adapted), many embedded in the object literals the engine reads. Both tracks close
+      only when the engine holds the concepts both need (feats as things, OR-8637; conditions and their durations; the
+      SRD's character arithmetic, srd-arith2-1215). Meanwhile, a first step: the notes moved out of the data the engine
+      reads into the generated audit (the handbooks), so the engine's data is data. Then each closed concept retires
+      its notes | the owner and the lead, 15 December
+    Status: open (15 Dec)
+    When: M22-beta, Instruments

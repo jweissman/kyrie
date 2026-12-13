@@ -599,3 +599,12 @@ Feature: Testing instruments
       bounded model checker over fragments (OR-8154), each finding at its line | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md)
     Status: open (15 Dec)
     When: M22-beta, Instruments
+
+  @OR-8665 @P2 @requirement
+  Scenario: The push lane made cheaper by horizon
+    Wanted: The lead's recommendation of 15 December, agreed by the owner: the 21 slowest test/small files (5–10 s,
+      143 s of kept time) moved to the nightly unless one must fail a push; then the 2–5 s band (135 files, 382 s) moved
+      off whole worlds to a Kyr fragment or the Tiny yard where a fragment proves it ("pay only for the semantics
+      under test"), the world-starters census falling with each | the lead, 15 December
+    Status: open (15 Dec)
+    When: M22-beta, Instruments
