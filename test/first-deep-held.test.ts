@@ -23,7 +23,7 @@ describe('the first dungeon under the old woods', () => {
 
 // The coast's first town (settlement archetypes, OR-7590), over a pool of coast seeds, never one world pinned: its deep
 // under the headland keeps the first dungeon's guarantees. Its walks are test/features/world/gold-to-the-deep's, its
-// texts' properties test/small/fresh-seeds's.
+// texts' properties test/fresh-seeds's.
 const coasts = ['coast2', 'coast6', 'coast9', 'coast12', 'coast18', 'coast21'];
 describe('the coast\'s first town and the deep under its headland', () => {
   it.each(coasts.map(s => [s]))('holds on %s: two levels held, a companion and a light, food and gear at the stair', async seed => {

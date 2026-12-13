@@ -293,7 +293,7 @@
    "name": "Character differentiation",
    "about": "who you are changes what you meet",
    "specs": {
-    "test/small/callings-differ": "creation",
+    "test/callings-differ": "creation",
     "test/inn-work": "company"
    }
   },

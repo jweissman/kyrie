@@ -38,7 +38,7 @@
   {
    "id": "OR-772", "date": "2026-11-25", "found": "the nightly (test/seeds-load, s7)",
    "what": "a world whose first town was founded as a fortress and drawn as the reference settlement would not load: \"Unknown observation place s1_gate\"; a new life rolled into it never began",
-   "class": "engine-throw", "spec": "test/small/fresh-seeds.test.ts",
+   "class": "engine-throw", "spec": "test/fresh-seeds.test.ts",
    "held": "a start, not an act: test/seeds-load begins every kept seed"
   },
   {

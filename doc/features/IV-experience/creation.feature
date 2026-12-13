@@ -30,7 +30,7 @@ Feature: Character creation
       differentiation: it.todo)
 
   Scenario: each see acts the others do not
-    Spec: test/small/callings-differ.test.ts
+    Spec: test/callings-differ.test.ts
     In: three callings in the laboratory
     Test: each see acts the others do not
 

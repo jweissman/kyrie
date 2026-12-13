@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { Laboratory } from '../../scripts/laboratory';
-import { PlayTool } from '../../src/cli/play-tool';
-import { Runner } from '../../src/cli/runner';
-import { RunnerWalk } from '../../src/cli/runner-walk';
-import { RunnerExperience } from '../../src/cli/runner-experience';
+import { Laboratory } from '../scripts/laboratory';
+import { PlayTool } from '../src/cli/play-tool';
+import { Runner } from '../src/cli/runner';
+import { RunnerWalk } from '../src/cli/runner-walk';
+import { RunnerExperience } from '../src/cli/runner-experience';
 
 // Character differentiation (the experience pins' family 5): a calling opens possibilities another does not, in the
 // same place for the same reason. The experience baseline had shown six of b2's seven callings seeing the same 94

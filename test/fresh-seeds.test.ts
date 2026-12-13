@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { FreshSeeds } from '../../src/world/fresh-seeds';
-import { FirstChoice } from '../../src/creation/first-choice';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import { RegionWriter } from '../../src/world/region-writer';
-import { ReferenceSettlement } from '../../src/world/reference-settlement';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { FreshSeeds } from '../src/world/fresh-seeds';
+import { FirstChoice } from '../src/creation/first-choice';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { RegionWriter } from '../src/world/region-writer';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 
 // Every new life begins in the reference game (the owner's playtest, 25 November: "it takes way too long to start up a
 // new world; and once you do it's all very sweaty and unclear how to get to the dungeon, if there is one"): the seed

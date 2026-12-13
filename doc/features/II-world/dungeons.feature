@@ -419,7 +419,7 @@ Feature: Dungeons and sites
 
   @OR-7590 @P1 @direction
   Scenario: The first town is one of several archetypes, chosen by the first country's terrain
-    Spec: test/small/fresh-seeds.test.ts
+    Spec: test/fresh-seeds.test.ts
     In: the coast's first town, over a pool of seeds
     Test: has its two traders, a chandler and a net-maker, and a shrine to the sea's god to rest at
     Status: closed (5 Dec, coast-1205): the reference settlement is one template among archetypes
@@ -429,7 +429,7 @@ Feature: Dungeons and sites
       the cove, the conger's ledge, the fallen stones on the headland's back and the stair down between them, its way
       out drawn among the cliff path, the cove (a strand under the cliff open only at low tide) and the gully. The deep
       under it is the repertoire's, told in the headland's words (each purpose's `coast`). A fresh life draws either.
-      Proved over six coast seeds by properties (test/small/fresh-seeds) and walks (test/features/world/gold-to-the-deep:
+      Proved over six coast seeds by properties (test/fresh-seeds) and walks (test/features/world/gold-to-the-deep:
       every life led by gold into the deep within twelve acts, a first expedition home; test/first-deep-held: the first
       dungeon's guarantees)
 

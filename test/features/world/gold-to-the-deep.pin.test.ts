@@ -39,7 +39,7 @@ describe('World › Gold to the deep', () => {
 // The coast's first town (settlement archetypes, OR-7590), walked over a pool of coast seeds, never one world pinned:
 // every life creation offers is led by the gold alone into the deep under the headland within a dozen acts, never led
 // round nor left with nothing to follow (no softlock); and a first expedition by the quantity gate's careful player
-// goes down and comes home to the house, standing. Its texts' properties are test/small/fresh-seeds's.
+// goes down and comes home to the house, standing. Its texts' properties are test/fresh-seeds's.
 const coasts = ['coast2', 'coast6', 'coast9', 'coast12', 'coast18', 'coast21'];
 describe('World › Gold to the deep, on the coast', () => {
   it.each(coasts.map(s => [s]))('leads every life on %s by gold into the deep, and a first expedition home', async seed => {

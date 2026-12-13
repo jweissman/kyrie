@@ -202,7 +202,7 @@ stays a script (`bun scripts/experience-matrix.ts`, `bun scripts/exploration-sam
 | Continuity of intention | [frontier](../../../../test/small/frontier.test.ts), [held-ways](../../../../test/small/held-ways.test.ts) (laboratory) | the unexplored ways not told from the way back (EX-02, EX-04); a way back drawn worth a look (PF-03) | bearings frontier/retreat/return; no held or exploring retreat in 30 turns |
 | Payoff | [payoff](../../../../test/small/payoff.test.ts) (tiny barrow) | a bond made and never come back to, or come back to and gone (back to a bond 0 on every generated world) | gratitude kept on return, and a torch a coin less |
 | Promise fidelity (held) | [held-aim](../../../../test/small/held-aim.test.ts) (tiny yard) | another aim's person led for what does not serve it (Taklinn's nineteen rumours on b2) | led for the serving question, with the aim's id |
-| Character differentiation | [callings-differ](../../../../test/small/callings-differ.test.ts) (laboratory) | callings that open nothing apart (b2's six identical walks, an instrument's defect) | each pair of warrior, thief and mage 25 to 31 acts apart; floor 20 |
+| Character differentiation | [callings-differ](../../../../test/callings-differ.test.ts) (laboratory) | callings that open nothing apart (b2's six identical walks, an instrument's defect) | each pair of warrior, thief and mage 25 to 31 acts apart; floor 20 |
 
 Repairs behind them: a place the followed aim names, or one on its way, is never idle while the aim is unmet
 (aba50f88); the first step out of a deep enclosure toward an aim outside (AimRoute.door); a barred way's means from
