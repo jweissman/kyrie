@@ -184,8 +184,8 @@ Module quittance "Quittance" {
     Result "She is not a woman who is easily frightened, but she has been frightened for a week, and that has taken the practice out of it. The purse comes out of the bag. The grey paper comes off the back of the door. 'There,' says Prudence Ouseley, and does not look at you, and does not say anything else, and for a long time afterward does not look at the door.".
     Otherwise "'You do not frighten me,' says Prudence Ouseley. 'I have been frightened by experts.' She does not move from the bed. You find that you have been, in some way you cannot place, rather rude.".
   }
-  Action pm_ouseley_lift "While she is out on the stair with the kettle, take the purse and the paper" at pm_garret {
-    Requires at(pm_ouseley, pm_garret) and not pm_found(actor) and not pm_purse(actor) and capable(actor, stealth).
+  Action pm_ouseley_lift "While she is out on the stair with the kettle, take the purse and the paper" at pm_garret before pm_ouseley {
+    Requires not pm_found(actor) and not pm_purse(actor) and capable(actor, stealth).
     Time 5 minutes.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert pm_purse(actor). Assert pm_robbed(actor). Give pm_notice to actor. }

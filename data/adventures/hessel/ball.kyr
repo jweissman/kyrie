@@ -18,9 +18,9 @@ Module hessel "The Banns at Hessel" {
   Rule ball_cherrett when ballNight() and hour(clock) < 23 and cherrettCanGo() and not atBall(cherrett) and not ballLeft(cherrett) { Assert atBall(cherrett). Assert at(cherrett, ballroom). }
   Rule ball_cherrett_late when afterEleven() and cherrettCanGo() and not atBall(cherrett) and not ballLeft(cherrett) and cherrettPushed(cherrett) { Assert atBall(cherrett). Assert at(cherrett, ballroom). }
   Relation ballLeft(group).
-  Action push_cherrett "Push Mrs Cherrett's chair across the Circus to the Ball yourself" at cherrett_parlour {
+  Action push_cherrett "Push Mrs Cherrett's chair across the Circus to the Ball yourself" at cherrett_parlour before cherrett {
     Description "The poles are down; no chairman will push it. It is only across the lawn.".
-    Requires at(cherrett, cherrett_parlour) and ballNight() and hour(clock) < 23
+    Requires ballNight() and hour(clock) < 23
       and householdAdmitted(cherrett) and strike(chairmen) and not stoodWith(actor) and not cherrettPushed(cherrett) and cherrettUp().
     Time 1.
     On success { Assert cherrettPushed(cherrett). Retract at(actor, site). Assert at(actor, ballroom). }
@@ -53,15 +53,15 @@ Module hessel "The Banns at Hessel" {
   Rule offended_out when twissOffended(party) and admitted(party) { Retract admitted(party). }
   // The dances.
   Relation dancedWith(group, group). Relation hartoppClaims(group). Relation hartoppCutOut(group). Relation twissWarned(group).
-  Action dance_ismay "Ask Ismay to stand up with you for the second dance" at ballroom {
-    Requires at(ismay, ballroom) and secondDance() and not dancedWith(actor, ismay) and admitted(actor).
+  Action dance_ismay "Ask Ismay to stand up with you for the second dance" at ballroom before ismay {
+    Requires secondDance() and not dancedWith(actor, ismay) and admitted(actor).
     Time 1 minute.
     On success { Assert dancedWith(actor, ismay). Assert hartoppCutOut(hartopp). }
     Result "Ismay looks at you, and at Dr Hartopp coming across the floor toward her with his hand already out, and says 'Yes,' very quickly, and stands up. You go down the set together. She dances the way she does accounts: exactly, and better than anyone, and without once looking as if she is enjoying it, until the end, when she laughs.".
   }
-  Action dance_mopsa "Ask Mopsa to stand up with you for the second dance, against the Rule" at ballroom {
+  Action dance_mopsa "Ask Mopsa to stand up with you for the second dance, against the Rule" at ballroom before mopsa {
     Description "No companion, governess or paid attendant to stand up in the dances. Signed, Septimus Twiss.".
-    Requires at(mopsa, ballroom) and secondDance() and not dancedWith(actor, mopsa) and admitted(actor).
+    Requires secondDance() and not dancedWith(actor, mopsa) and admitted(actor).
     Time 1 minute.
     On success { Assert dancedWith(actor, mopsa). Increase courtship(mopsa) by 1. }
     Result "Mopsa looks at your hand, and at the Rules on their gold frame by the door, and at Mr Twiss, and then she puts her book down on her chair and stands up. You go down the set. The set notices. The room notices. Mopsa dances very well, as if she had learned it once a long time ago and kept it in a drawer.".
@@ -87,8 +87,8 @@ Module hessel "The Banns at Hessel" {
   Rule rob_dances_celia when thirdDance() and atBall(rob) and atBall(celia) and robCeliaSpoke(rob) and not dancedWith(rob, celia) { Assert dancedWith(rob, celia). }
   // Eleven o'clock. The music stops. Mrs Cherrett's dance, if Mr Twiss will break the oldest Rule of the Rooms.
   Relation cherrettDanced(group). Relation lastDanceAsked(group).
-  Action ask_last_dance "Ask Mr Twiss for one dance more, for Mrs Cherrett" at ballroom {
-    Requires at(twiss, ballroom) and at(cherrett, ballroom) and afterEleven()
+  Action ask_last_dance "Ask Mr Twiss for one dance more, for Mrs Cherrett" at ballroom before twiss {
+    Requires at(cherrett, ballroom) and afterEleven()
       and not gone(cherrett) and not cherrettDanced(cherrett) and not lastDanceAsked(actor).
     Time 2 minutes.
     On success { Assert lastDanceAsked(actor). }

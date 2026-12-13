@@ -20,17 +20,15 @@ Module hessel "The Banns at Hessel" {
     Says "'Peace!' Mrs Cherrett's stick comes down on the floor. 'With that pink-heeled dancing-master! I laughed because the old heron was funny, and so she was.' She glares at the stuffed pike. Then she looks at Ismay, at her ledger by the window, and something in her face gives. 'Oh, very well,' she says. 'Go and tell him I regret it. I don't. But you can tell him so. I'll not choke on the word myself, mind.'".
     On discuss { Assert knows(actor, cherrett_will_regret). }
   }
-  Action apologise_form "Express Mrs Cherrett's regret to Mr Twiss, in form, naming the Rule" at twiss_parlour {
+  Action apologise_form "Express Mrs Cherrett's regret to Mr Twiss, in form, naming the Rule" at twiss_parlour before twiss {
     Description "In his parlour, by one of her household, with the word regret and not the word sorry.".
-    Requires at(twiss, twiss_parlour)
-      and legs(actor) and knows(actor, cherrett_will_regret) and knows(actor, twiss_form) and householdBarred(cherrett) and not twissOffended(actor).
+    Requires legs(actor) and knows(actor, cherrett_will_regret) and knows(actor, twiss_form) and householdBarred(cherrett) and not twissOffended(actor).
     Time 2.
     On success { Assert householdAdmitted(cherrett). Increase twissFavour(twiss) by 1. }
     Result "You stand in the middle of Mr Twiss's carpet and say that Mrs Abigail Cherrett, of the Circus, has charged you to express her very great regret that she was so unhappy as to give offence, in the second figure of the Countess of Arne's minuet, against the spirit of the Rule that the Rooms are for the pleasure of all who keep them. Mr Twiss listens with his eyes shut. When you have done he opens them. 'Regret,' he says softly. 'Not sorry.' He takes a card from his desk and writes on it, in a hand like a garden in a frost. 'Mrs Cherrett and her household,' he says, 'are welcome at the Rooms. Tell her the Countess has asked after her ankle.'".
   }
-  Action apologise_plain "Tell Mr Twiss that Mrs Cherrett is sorry, and ask him to let her household in" at twiss_parlour {
-    Requires at(twiss, twiss_parlour)
-      and legs(actor) and knows(actor, cherrett_will_regret) and not knows(actor, twiss_form) and householdBarred(cherrett) and not twissOffended(actor) and not triedPlain(actor).
+  Action apologise_plain "Tell Mr Twiss that Mrs Cherrett is sorry, and ask him to let her household in" at twiss_parlour before twiss {
+    Requires legs(actor) and knows(actor, cherrett_will_regret) and not knows(actor, twiss_form) and householdBarred(cherrett) and not twissOffended(actor) and not triedPlain(actor).
     Time 2.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert householdAdmitted(cherrett). }
@@ -40,8 +38,8 @@ Module hessel "The Banns at Hessel" {
   }
   Relation triedPlain(group).
   // Anyone not of the household may subscribe to the Season's last week, three coin, as any stranger may.
-  Action subscribe(actor: group, site: place) "Subscribe to the Rooms for the last week of the Season, three coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(twiss, site) and (at(actor, twiss_parlour) or at(actor, vestibule))
+  Action subscribe(actor: group, site: place) "Subscribe to the Rooms for the last week of the Season, three coin" before twiss {
+    Requires (at(actor, twiss_parlour) or at(actor, vestibule))
       and not admitted(actor) and not legs(actor) and not twissOffended(actor) and quantity(actor, gold) >= 3.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 3. Assert admitted(actor). Increase quantity(twiss, gold) by 3. }
@@ -57,8 +55,8 @@ Module hessel "The Banns at Hessel" {
     Says "For the first time his eyes come down from the wall and rest on you, briefly, as on a coat that has been hung on the wrong peg. 'Everything, sir or madam,' he says. 'Twice.' The eyes go back up. 'A duel on the stairs, a proposal in the card-room, an elopement out of the tea-room window, which is not as easy as it looks. Mr Twiss has opened the Rooms every night of the Season for twenty years, and I have stood at this door for eleven of them, and nobody has once asked me what I thought of any of it.' He does not say what he thinks of it now.".
   }
   Relation fitchBribed(group).
-  Action bribe_fitch(actor: group, site: place) "Slip Pocklington five coin to let Mrs Cherrett's household in at the Ball" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(fitch, site) and legs(actor) and householdBarred(cherrett)
+  Action bribe_fitch(actor: group, site: place) "Slip Pocklington five coin to let Mrs Cherrett's household in at the Ball" before fitch {
+    Requires legs(actor) and householdBarred(cherrett)
       and not fitchBribed(actor) and quantity(actor, gold) >= 5.
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(fitch, gold) by 5. Assert fitchBribed(actor). }
@@ -66,8 +64,8 @@ Module hessel "The Banns at Hessel" {
   }
   Relation broccaSober(group). Relation broccaDone(group). Relation twissFrantic(group).
   Observe twiss_frantic at vestibule when twissFrantic(twiss) and not broccaDone(brocca) "Mr Twiss is in the vestibule in his ballroom silks, walking up and down between the mirrors, so that there are a great many of him, all of them frantic. 'The first violin,' he is saying to Pocklington, to the ceiling, to anyone. 'Without a first violin there is no band. Without a band there is no assembly. I have opened these Rooms every night of the Season for twenty years.'".
-  Action sober_brocca "Walk Signor Brocca round the yard and put his head under the pump" at two_poles {
-    Requires at(brocca, two_poles) and not broccaSober(brocca).
+  Action sober_brocca "Walk Signor Brocca round the yard and put his head under the pump" at two_poles before brocca {
+    Requires not broccaSober(brocca).
     Time 3.
     On success { Assert broccaSober(brocca). Assert acceptsEscort(brocca, actor). Assert following(brocca, actor). }
     Result "Twice round the yard, once under the pump, and a pint of the landlord's black coffee that tastes of the pot. Signor Brocca comes up out of the pump-trough like a drowned cat and looks at you with sudden, terrible clarity. 'The Rooms,' he says. 'It is Saturday? It is the Rooms. Twiss will kill me.' He picks up his violin case and holds it to his chest. 'Take me. Take me up the hill.'".

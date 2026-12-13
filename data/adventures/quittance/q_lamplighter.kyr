@@ -179,26 +179,26 @@ Module quittance "Quittance" {
   Topic ll_t_beadle with beadle "Ask Mr Beadle what the quarrel is" when state(ll_lamp_s, quarrel) once {
     Says "'I have had my window broken twice in a year,' says Mr Beadle, 'and the second time the thief stood under the lamp that she has turned to the Steps and was not seen, and I have eleven unredeemed fiddles in there that I am answerable for. A lamp is for the property. And I would add, madam, that I sympathise.'".
   }
-  Action ll_swing_steps(actor: group, site: place) "Swing the Steps lamp to light the stair, for Mrs Strood" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_s, site) and state(ll_lamp_s, quarrel).
+  Action ll_swing_steps(actor: group, site: place) "Swing the Steps lamp to light the stair, for Mrs Strood" before ll_lamp_s {
+    Requires state(ll_lamp_s, quarrel).
     Time 10 minutes.
     On success { Assert state(ll_lamp_s, ready). Assert ll_sideSteps(hob). }
     Result "You set the lamp-arm square to the stair. Mrs Strood unfolds her arms, one at a time. Mr Beadle takes out a pocket-book and writes in it, which is how he cries.".
   }
-  Action ll_swing_shop(actor: group, site: place) "Swing the Steps lamp to light the pawnbroker's window, for Mr Beadle" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_s, site) and state(ll_lamp_s, quarrel).
+  Action ll_swing_shop(actor: group, site: place) "Swing the Steps lamp to light the pawnbroker's window, for Mr Beadle" before ll_lamp_s {
+    Requires state(ll_lamp_s, quarrel).
     Time 10 minutes.
     On success { Assert state(ll_lamp_s, ready). Assert ll_sideShop(hob). }
     Result "You set the lamp-arm to the shop window. Mr Beadle shakes your hand with both of his. At the top of the stair Mrs Strood turns and goes in, and her door is not slammed, which is worse.".
   }
-  Action ll_second(actor: group, site: place) "Pay the Company for a second bracket on the Steps (5 coin), so both may have a lamp" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_s, site) and state(ll_lamp_s, quarrel) and quantity(actor, gold) >= 5.
+  Action ll_second(actor: group, site: place) "Pay the Company for a second bracket on the Steps (5 coin), so both may have a lamp" before ll_lamp_s {
+    Requires state(ll_lamp_s, quarrel) and quantity(actor, gold) >= 5.
     Time 20 minutes.
     On success { Decrease quantity(actor, gold) by 5. Assert state(ll_lamp_s, ready). Assert ll_sideBoth(hob). Increase regard(gasco) by 1. }
     Result "Foreman Gudgeon's man comes down with a bracket under his arm and a receipt. The lamp-rate for a second arm is paid in advance to the Gas Company, which is delighted. The quarrel does not stop; it relocates, and is about whose bracket is the second.".
   }
-  Action ll_share(actor: group, site: place) "Talk both of them into sharing the lamp-rate and the arm, turn and turn about" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_s, site) and state(ll_lamp_s, quarrel) and not ll_shareTried(hob).
+  Action ll_share(actor: group, site: place) "Talk both of them into sharing the lamp-rate and the arm, turn and turn about" before ll_lamp_s {
+    Requires state(ll_lamp_s, quarrel) and not ll_shareTried(hob).
     Time 20 minutes.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert state(ll_lamp_s, ready). Assert ll_sideBoth(hob). Assert ll_shareTried(hob). }
@@ -208,14 +208,14 @@ Module quittance "Quittance" {
   }
   Relation ll_shareTried(group).
   Observe ll_glow at round_glaziers when state(ll_shed, glowing) "A glow of some sort shows inside one of the sheds. It does not flicker." teaches ll_glow_seen.
-  Action ll_taper(actor: group, site: place) "Hold Hob's taper to the flame in the glaziers' shed, and carry what it gives to the corner lamp" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_g, site) and state(ll_lamp_g, out) and state(ll_shed, glowing) and (ll_walking(hob) or ll_handed(hob)).
+  Action ll_taper(actor: group, site: place) "Hold Hob's taper to the flame in the glaziers' shed, and carry what it gives to the corner lamp" before ll_lamp_g {
+    Requires state(ll_lamp_g, out) and state(ll_shed, glowing) and (ll_walking(hob) or ll_handed(hob)).
     Time 15 minutes.
     On success { Assert state(ll_lamp_g, ready). Assert state(ll_shed, given). Assert ll_shedTaper(hob). }
     Result "You hold the taper to the flame, and the flame, which has stood on its bench for five months, leans into it like a cat. It does not burn the wick. It takes the taper as one takes a hand. You carry the little light across the passage in your cupped palm, and the corner lamp's mantle, which was not touched by any other, takes it without a sound. Master Hune stops chewing.".
   }
-  Action ll_glaze_tinder(actor: group, site: place) "Light the corner lamp from the tinder-box, and leave the shed alone" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_g, site) and state(ll_lamp_g, out) and (ll_walking(hob) or ll_handed(hob)).
+  Action ll_glaze_tinder(actor: group, site: place) "Light the corner lamp from the tinder-box, and leave the shed alone" before ll_lamp_g {
+    Requires state(ll_lamp_g, out) and (ll_walking(hob) or ll_handed(hob)).
     Time 5 minutes.
     On success { Assert ll_tinderTried(hob). }
     Result "You strike the tinder-box and hold the flame to the mantle. It takes, glows, and goes out, three times, and the third time the glow in the shed brightens for a moment, as if looking up. The lamp does not light.".
@@ -230,8 +230,8 @@ Module quittance "Quittance" {
   Topic ll_t_nan with nan "Ask Nan why she is in the lamp" when state(ll_lamp_f, occupied) once {
     Says "'Mr Tansy said it's the last one,' says Nan. 'He told my father. If I'm in it he can't, and then it isn't. It's not a rule. It's just what happens.' She is silent for a moment. 'He taught me to hold the pole.'".
   }
-  Action ll_coax(actor: group, site: place) "Coax Nan down with a story about a lamp that was not lit" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_f, site) and state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid) and not ll_coaxTried(hob).
+  Action ll_coax(actor: group, site: place) "Coax Nan down with a story about a lamp that was not lit" before ll_lamp_f {
+    Requires state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid) and not ll_coaxTried(hob).
     Time 20 minutes.
     Resolve check(actor, performance, dc_fair).
     On success { Assert state(ll_lamp_f, ready). Assert ll_childOut(hob). }
@@ -239,8 +239,8 @@ Module quittance "Quittance" {
     Result "You tell her about a lamp that was never lit and a lamplighter who walked past it for forty years because he knew exactly what it was thinking. Nan comes down the ladder at the part about the cat, and sits on the bottom rung with her boots in her hands, and is not at all sorry.".
     Otherwise "Nan listens to the whole of it from the dark, and says, kindly, that she has heard better ones, and that they were all about lamps that were lit.".
   }
-  Action ll_climb(actor: group, site: place) "Climb the ladder and lift Nan out of the lamp-house" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_f, site) and state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid) and not ll_climbTried(hob).
+  Action ll_climb(actor: group, site: place) "Climb the ladder and lift Nan out of the lamp-house" before ll_lamp_f {
+    Requires state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid) and not ll_climbTried(hob).
     Time 10 minutes.
     Resolve check(actor, climbing, dc_fair).
     On success { Assert state(ll_lamp_f, ready). Assert ll_childOut(hob). }
@@ -248,14 +248,14 @@ Module quittance "Quittance" {
     Result "The ladder is wet and the lantern-top is round, but you have her by the back of the coat before she has finished deciding. She says nothing at all all the way down, with great dignity, and then, 'You could have asked.'".
     Otherwise "A rung goes. You hang for a moment by one arm over the Furnace Wharf, and Nan, from inside, says 'Mind the gulls,' and that is all the help she gives.".
   }
-  Action ll_wait(actor: group, site: place) "Sit by the lamp-house door with Nan until she is ready to come out" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_f, site) and state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid).
+  Action ll_wait(actor: group, site: place) "Sit by the lamp-house door with Nan until she is ready to come out" before ll_lamp_f {
+    Requires state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid).
     Time 6.
     On success { Assert state(ll_lamp_f, ready). Assert ll_childOut(hob). }
     Result "You sit with your back to the iron and say nothing for an hour, which is a kind of rudeness she respects. At some point the gulls go quiet. At some point a boot-toe comes out from under the door, and then a boot, and Nan sits down beside you without a word and falls asleep on your arm.".
   }
-  Action ll_hob_speaks(actor: group, site: place) "Ask Hob to tell Nan, himself, that it is over" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hob, site) and at(ll_lamp_f, site) and state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid) and ll_walking(hob) and ll_trusts(hob).
+  Action ll_hob_speaks(actor: group, site: place) "Ask Hob to tell Nan, himself, that it is over" before hob {
+    Requires at(ll_lamp_f, site) and state(ll_lamp_f, occupied) and knows(actor, ll_nan_hid) and ll_walking(hob) and ll_trusts(hob).
     Time 10 minutes.
     On success { Assert state(ll_lamp_f, ready). Assert ll_childOut(hob). Assert ll_moved(hob). }
     Result "Hob puts his face against the iron, where she is, and tells her in his flat voice that it is over, and that it is over whether she is in it or not, and that a lamplighter who has been prevented from lighting a lamp by a child has been paid the highest wage there is. A bolt slides. Nan comes out and takes the pole from him, and holds it, and he lets her.".
@@ -263,8 +263,8 @@ Module quittance "Quittance" {
   Relation ll_childOut(group). Relation ll_coaxTried(group). Relation ll_climbTried(group).
   // ── The lighting ────────────────────────────────────────────────────────────────────────────────────────
   Rule ll_trust when ll_lit(hob) >= 2 and not ll_trusts(hob) { Assert ll_trusts(hob). }
-  Action ll_light(actor: group, site: place, lamp: thing) "Light {lamp} with Hob's taper" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(lamp, site) and ll_lamp(lamp) and state(lamp, ready)
+  Action ll_light(actor: group, site: place, lamp: thing) "Light {lamp} with Hob's taper" before lamp {
+    Requires ll_lamp(lamp) and state(lamp, ready)
       and ll_dusk() and (ll_walking(hob) or ll_handed(hob)).
     Time 3 minutes.
     On success { Assert state(lamp, lit). Increase ll_lit(hob) by 1. }

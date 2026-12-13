@@ -135,20 +135,20 @@ Module quittance "Quittance" {
     Says "'A licence,' says Lord Gaunt-Halloran, 'is a lamp that burns for ever in a ledger.' He is looking at the chandelier without malice. 'One must move with the age. One has always said so, in the age before.'".
   }
   // ── The venting, and where the night's spark goes ───────────────────────────────────────────────────────
-  Action cl_vent(actor: group, site: place) "Vent the hundred lamps into the catch-jars, a row at a time, through the night" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_rack, site) and holding(actor, cl_crate_empty) and not cl_demoDone(wynne) and not state(cl_rack, empty).
+  Action cl_vent(actor: group, site: place) "Vent the hundred lamps into the catch-jars, a row at a time, through the night" before cl_rack {
+    Requires holding(actor, cl_crate_empty) and not cl_demoDone(wynne) and not state(cl_rack, empty).
     Time 36.
     On success { Spend cl_crate_empty from actor. Give cl_full to actor. Assert state(cl_rack, bright). Set cl_ventedAt(wynne) to watch(clock). Assert knows(actor, d_cold_lamp_bound). }
     Result "You open the cocks a quarter-turn each, and set a jar to every one, and wait. They come out slowly, one spark to a lamp, and you move along the row. Somewhere about the thirtieth they all turn together to look at you. It is not an expression. It is only that a hundred small lights, which had been turning as lights turn, all stop turning. When you stopper the last jar the lamps overhead glare white and settle, and the jars in the crate go on watching you. The hall hums like a hive that has been told good news.".
   }
-  Action cl_return_jars(actor: group, site: place) "Carry the catch-jars back to Wynne's shelf" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wynne, site) and holding(actor, cl_crate_full).
+  Action cl_return_jars(actor: group, site: place) "Carry the catch-jars back to Wynne's shelf" before wynne {
+    Requires holding(actor, cl_crate_full).
     Time 5 minutes.
     On success { Spend cl_crate_full from actor. Assert cl_jarred(wynne). }
     Result "You set the jars on the shelf where they were, by their numbers, and they turn to face the wall.".
   }
-  Action cl_tip_pick(actor: group, site: place) "Slip the padlock on the boiler fire-door while the retort-house is empty, and tip the catch-jars in" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_firedoor, site) and holding(actor, cl_crate_full) and not at(mallow, site) and not at(hesketh, site) and not cl_tipTried(wynne).
+  Action cl_tip_pick(actor: group, site: place) "Slip the padlock on the boiler fire-door while the retort-house is empty, and tip the catch-jars in" before cl_firedoor {
+    Requires holding(actor, cl_crate_full) and not at(mallow, site) and not at(hesketh, site) and not cl_tipTried(wynne).
     Time 10 minutes.
     Resolve check(actor, lockwork, dc_fair).
     On success { Spend cl_crate_full from actor. Assert cl_boiled(wynne). Assert state(cl_firedoor, open). }
@@ -156,20 +156,20 @@ Module quittance "Quittance" {
     Result "The padlock is the Company's best, and not good enough. You pour the jars through the door one at a time. The sparks go in like children into the sea, and the boiler's white heart goes blue, and a long way off in the yard a gauge begins to climb.".
     Otherwise "The padlock is the Company's best. It bites a thumb and holds, and somewhere in the yard a boot turns toward the door. You go out the way you came with the crate and the jars watching you.".
   }
-  Action cl_tip_bribe(actor: group, site: place) "Give the stoker on duty five coin to look at his dinner while the catch-jars go into the boiler" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_firedoor, site) and holding(actor, cl_crate_full) and (at(mallow, site) or at(hesketh, site)) and quantity(actor, gold) >= 5.
+  Action cl_tip_bribe(actor: group, site: place) "Give the stoker on duty five coin to look at his dinner while the catch-jars go into the boiler" before cl_firedoor {
+    Requires holding(actor, cl_crate_full) and (at(mallow, site) or at(hesketh, site)) and quantity(actor, gold) >= 5.
     Time 10 minutes.
     On success { Decrease quantity(actor, gold) by 5. Spend cl_crate_full from actor. Assert cl_boiled(wynne). Assert state(cl_firedoor, open). }
     Result "The stoker takes the coin, sits down on the coal-bin with his back to you and his dinner on his knee, and eats it with great attention. The sparks go in like children into the sea. The boiler's white heart goes blue. He does not look up even when the gauge starts to climb. 'Nobody ever remembers the stoker,' he says, with his mouth full. 'It's the principle of the thing.'".
   }
-  Action cl_tip_steward(actor: group, site: place) "Ask Threlfall's men to turn their backs while the catch-jars go into the boiler" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(cl_firedoor, site) and holding(actor, cl_crate_full) and cl_stewardSide(wynne) and (at(mallow, site) or at(hesketh, site) or hour(clock) == 17 or hour(clock) == 5).
+  Action cl_tip_steward(actor: group, site: place) "Ask Threlfall's men to turn their backs while the catch-jars go into the boiler" before cl_firedoor {
+    Requires holding(actor, cl_crate_full) and cl_stewardSide(wynne) and (at(mallow, site) or at(hesketh, site) or hour(clock) == 17 or hour(clock) == 5).
     Time 10 minutes.
     On success { Spend cl_crate_full from actor. Assert cl_boiled(wynne). Assert state(cl_firedoor, open). }
     Result "The stoker on duty has his instructions from his steward: for the next quarter of an hour he is a man with an excellent view of the coal-bin. The sparks go in like children into the sea. The boiler's white heart goes blue.".
   }
-  Action cl_free(actor: group, site: place) "Open the catch-jars to the warm bricks of the old furnace-mouths, and let the sparks go" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ll_lamp_f, site) and holding(actor, cl_crate_full) and knows(actor, d_cold_lamp_bound).
+  Action cl_free(actor: group, site: place) "Open the catch-jars to the warm bricks of the old furnace-mouths, and let the sparks go" before ll_lamp_f {
+    Requires holding(actor, cl_crate_full) and knows(actor, d_cold_lamp_bound).
     Time 15 minutes.
     Grave "Sparks let go do not come back to the lamps. A hundred cold-lamps will be glass.".
     On success { Spend cl_crate_full from actor. Assert cl_freed(wynne). Assert state(cl_rack, empty). }
@@ -205,8 +205,8 @@ Module quittance "Quittance" {
     Result "A lamp that makes no gas, you say, still wants a company to lay its wire and read its dial and send its quarterly bill. 'A meter,' says Lord Gaunt-Halloran slowly, as men say 'a daughter.' 'On a lamp that cannot be seen to burn.' By the end of the quarter-hour he is drafting terms for the inventor on the back of a gas-bill. The Inspectorate, he adds, will be told to lose interest in vapours.".
     Otherwise "'The Company,' says Lord Gaunt-Halloran, 'sells light by the foot. A lamp without a foot...' He makes a gesture of the hand that dismisses a river.".
   }
-  Action cl_buy_key(actor: group, site: place) "Have a gilt first-lamp key struck at the Booths, for the Chairman to open the demonstration with (5 coin)" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(booth_clerk, site) and quantity(actor, gold) >= 5 and not cl_keyBought(gaunt).
+  Action cl_buy_key(actor: group, site: place) "Have a gilt first-lamp key struck at the Booths, for the Chairman to open the demonstration with (5 coin)" before booth_clerk {
+    Requires quantity(actor, gold) >= 5 and not cl_keyBought(gaunt).
     Time 30 minutes.
     On success { Decrease quantity(actor, gold) by 5. Assert cl_keyBought(gaunt). }
     Result "A booth clerk in a paper cap will strike you a gilt key in an hour: THE FIRST LIGHT, with a ribbon. 'It is only brass, of course,' she says brightly. 'But it is insured for gold.'".

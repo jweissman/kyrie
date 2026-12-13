@@ -129,20 +129,20 @@ Module quittance "Quittance" {
     Says "'Walnuts,' says Tabitha. 'In the dish on the mantel. He won't have almonds and he'll have a finger if you offer him ham. Don't uncover him if you want to be quiet. Don't leave him covered if you want to be told anything.'".
   }
   // ── Fusby ────────────────────────────────────────────────────────────────────────────────────────────────
-  Action wk_feed(actor: group, site: place) "Give Fusby a walnut from the dish on the mantel" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fusby, site) and state(wk_cage, open) and wk_mood(wk_fusby) < 2.
+  Action wk_feed(actor: group, site: place) "Give Fusby a walnut from the dish on the mantel" before wk_fusby {
+    Requires state(wk_cage, open) and wk_mood(wk_fusby) < 2.
     Time 5 minutes.
     On success { Increase wk_mood(wk_fusby) by 1. }
     Result "Fusby takes the walnut through the bars in a claw, turns it over twice as a man reads a bill, and cracks it. He looks, afterwards, rather more like a bird who is prepared to be talked to.".
   }
-  Action wk_ham(actor: group, site: place) "Offer Fusby a bit of the cold ham" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fusby, site) and state(wk_cage, open) and wk_mood(wk_fusby) > 0.
+  Action wk_ham(actor: group, site: place) "Offer Fusby a bit of the cold ham" before wk_fusby {
+    Requires state(wk_cage, open) and wk_mood(wk_fusby) > 0.
     Time 2 minutes.
     On success { Decrease wk_mood(wk_fusby) by 1 or to nothing. }
     Result "Fusby takes the ham and a little of your patience and puts both on the floor of the cage. He turns his back.".
   }
-  Action wk_coax(actor: group, site: place) "Sing to Fusby, so that he will think he is accompanying you" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fusby, site) and state(wk_cage, open) and wk_mood(wk_fusby) >= 1 and wk_mood(wk_fusby) <= 2 and wk_run(wk_fusby) == 0 and wk_pos(wk_fusby) < 7.
+  Action wk_coax(actor: group, site: place) "Sing to Fusby, so that he will think he is accompanying you" before wk_fusby {
+    Requires state(wk_cage, open) and wk_mood(wk_fusby) >= 1 and wk_mood(wk_fusby) <= 2 and wk_run(wk_fusby) == 0 and wk_pos(wk_fusby) < 7.
     Time 10 minutes.
     Resolve check(actor, performance, dc_fair).
     On success { Increase wk_cue(wk_fusby) by 1. }
@@ -150,8 +150,8 @@ Module quittance "Quittance" {
     Result "You give him a verse. He listens with his head on one side, and then, as a parrot who has been waiting for his cue, he comes in on the second line.".
     Otherwise "Fusby gives a cruel and exact impression of you, in your own voice, including the breath, and turns his back for the rest of the afternoon.".
   }
-  Action wk_encore(actor: group, site: place) "Give Fusby a whole ballad, with a chorus and a bow, and let him have the room" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fusby, site) and state(wk_cage, open) and wk_mood(wk_fusby) == 2 and wk_run(wk_fusby) == 0 and wk_pos(wk_fusby) < 6.
+  Action wk_encore(actor: group, site: place) "Give Fusby a whole ballad, with a chorus and a bow, and let him have the room" before wk_fusby {
+    Requires state(wk_cage, open) and wk_mood(wk_fusby) == 2 and wk_run(wk_fusby) == 0 and wk_pos(wk_fusby) < 6.
     Time 20 minutes.
     Resolve check(actor, performance, dc_hard).
     On success { Set wk_mood(wk_fusby) to 3. Set wk_run(wk_fusby) to 3. }
@@ -171,8 +171,8 @@ Module quittance "Quittance" {
     On success { Decrease quantity(actor, gold) by 3. Assert knows(actor, wk_order). }
     Result "'In the order he heard it,' says Tabitha, counting. 'The Admiral first, because that's the oldest, then Ros and the line, then the money, then the tea, then some things about a fire down below that I don't like, and the end. The end last. He does the same every morning if he's slept, and nothing twice else. It is the only fair thing about him.'".
   }
-  Action wk_plant_lodger(actor: group, site: place) "Teach Fusby a sentence for the adjuster: 'To Ros, the lodger, all of it, Ros'" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fusby, site) and state(wk_cage, open) and wk_pos(wk_fusby) >= 6 and wk_mood(wk_fusby) >= 2 and not wk_plantL(actor) and not wk_plantW(actor) and not wk_exposed(actor).
+  Action wk_plant_lodger(actor: group, site: place) "Teach Fusby a sentence for the adjuster: 'To Ros, the lodger, all of it, Ros'" before wk_fusby {
+    Requires state(wk_cage, open) and wk_pos(wk_fusby) >= 6 and wk_mood(wk_fusby) >= 2 and not wk_plantL(actor) and not wk_plantW(actor) and not wk_exposed(actor).
     Time 20 minutes.
     Resolve check(actor, deception, dc_hard).
     On success { Assert wk_plantL(actor). Assert wk_fraud(actor). }
@@ -180,8 +180,8 @@ Module quittance "Quittance" {
     Result "You say it to him nine times in a dead man's gruff patience, with the cloth half down, and on the tenth he says it back, word-perfect, in a voice that Mr Teague would have owned. He looks pleased with himself.".
     Otherwise "You say it nine times and on the tenth Fusby says it back in your voice. It is quite unmistakably your voice. He is delighted with it.".
   }
-  Action wk_plant_wife(actor: group, site: place) "Teach Fusby a sentence for the adjuster: 'To the Admiral, all of it, Rosalind'" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_fusby, site) and state(wk_cage, open) and wk_pos(wk_fusby) >= 6 and wk_mood(wk_fusby) >= 2 and not wk_plantL(actor) and not wk_plantW(actor) and not wk_exposed(actor).
+  Action wk_plant_wife(actor: group, site: place) "Teach Fusby a sentence for the adjuster: 'To the Admiral, all of it, Rosalind'" before wk_fusby {
+    Requires state(wk_cage, open) and wk_pos(wk_fusby) >= 6 and wk_mood(wk_fusby) >= 2 and not wk_plantL(actor) and not wk_plantW(actor) and not wk_exposed(actor).
     Time 20 minutes.
     Resolve check(actor, deception, dc_hard).
     On success { Assert wk_plantW(actor). Assert wk_fraud(actor). }
@@ -221,8 +221,8 @@ Module quittance "Quittance" {
     Result "'A parrot,' says Mr Fettiplace, sitting, and taking a pencil from behind the left ear. 'I have been shown a good many worse witnesses.' He opens the notebook at the ribbon, and looks at the cage with the patient face of a man being offered a hymn.".
   }
   // Arguing, reading, and the settlement
-  Action wk_read_widows(actor: group, site: place) "Watch the two Rosalinds receive the mourners, and the mourners receive them" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_rosalind, site) and at(wk_lodger, site) and not knows(actor, wk_meant).
+  Action wk_read_widows(actor: group, site: place) "Watch the two Rosalinds receive the mourners, and the mourners receive them" before wk_rosalind {
+    Requires at(wk_lodger, site) and not knows(actor, wk_meant).
     Time 20 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, wk_hands). Assert knows(actor, wk_trunk). Assert knows(actor, wk_tea). }
@@ -289,8 +289,8 @@ Module quittance "Quittance" {
     On success { Assert knows(actor, d_way_teague). Assert teagueCombination(actor). }
     Result "'The hatch,' says Miss Harbottle, very low, with the mourners behind you. 'The Lamprey's. The wheel is on the inside of the lid. Fish for the fin, fish for the tail, fish-bone for the spine, and three turns left, and it lets you into the part of the cellars that the Office swears is flooded. He found it nine years ago. I worked the pump while he went in. I never asked what he was bringing out.' She turns her palms over in her lap. 'You may have it. It has done what it was going to do.'".
   }
-  Action wk_sit(actor: group, site: place) "Sit the wake through the night with the two Rosalinds" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(wk_lodger, site) and at(wk_rosalind, site) and dark() and watch(clock) < 204 and not wk_sat(actor) and not wk_closed(actor).
+  Action wk_sit(actor: group, site: place) "Sit the wake through the night with the two Rosalinds" before wk_lodger {
+    Requires at(wk_rosalind, site) and dark() and watch(clock) < 204 and not wk_sat(actor) and not wk_closed(actor).
     Time 36.
     On success { Assert wk_sat(actor). }
     Result "You sit the long hours with the candle and the coffin. The mourners go, one by one. At two the Admiral opens a bottle that has been in the sideboard since the year of the Ordinance, and pours three glasses, and puts one by the coffin. At four the lodger is asleep with her head against the wall, and Mrs Teague has put her own shawl over her, without remark. Nobody asks you to go.".

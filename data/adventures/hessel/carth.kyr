@@ -144,17 +144,17 @@ Module hessel "The Banns at Hessel" {
   Entity thrown_told: fact "thrown out of Carth House".
   // Found in his house, the company has the length of his warning to stop his sword with something that is true. What
   // he did is the only thing in the world that can reach him; and the one thing he does not know is what the letter was.
-  Action tell_brother(actor: group, site: place) "Tell him the letter in his wife's work-box was from her brother" {
+  Action tell_brother(actor: group, site: place) "Tell him the letter in his wife's work-box was from her brother" before gervase {
     Description "If it is true, it is the one thing that will reach him.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(gervase, site) and (at(actor, carth_hall) or at(actor, carth_study))
+    Requires (at(actor, carth_hall) or at(actor, carth_study))
       and warned(gervase, actor) and knows(actor, nan_is_lady) and not gervaseFought(gervase).
     Time 1 minute.
     On success { Retract warned(gervase, actor). Assert tolerates(gervase, actor). Assert received(actor). Assert gervaseShaken(gervase). }
     Result "The sword does not come down; it stops, which is worse to watch. 'Who told you that,' says Sir Gervase. It is not a question. You tell him: her brother, from the north, about their mother's will; the letter in the work-box; the snow. He hears it standing, with the point of the sword on his own floor, and then he lets it fall, and it rings on the stone, and he sits down where he stands, like a man who has walked a long way and is not sure it was the right road. 'Sit,' he says, at last. 'Sit, then.'".
   }
-  Action ask_who_waits "Put your hands where he can see them, and ask him whom he sits up for" at carth_hall {
+  Action ask_who_waits "Put your hands where he can see them, and ask him whom he sits up for" at carth_hall before gervase {
     Description "A man who sits facing his own front door all night is waiting for someone.".
-    Requires at(gervase, carth_hall) and warned(gervase, actor)
+    Requires warned(gervase, actor)
       and not gervaseFought(gervase) and not triedAskWaits(actor) and (hour(clock) >= 22 or hour(clock) < 7).
     Time 1 minute.
     Resolve check(actor, insight, dc_hard).
@@ -203,9 +203,9 @@ Module hessel "The Banns at Hessel" {
     Result "Mrs Brannagh comes up from below with her keys, and draws the bolts, and lets you out into the air, and bolts the door behind you.".
   }
   // Sitting up with him for the knock, once received: he tells it.
-  Action sit_up "Sit up with Sir Gervase in the hall, for the knock" at carth_hall {
+  Action sit_up "Sit up with Sir Gervase in the hall, for the knock" at carth_hall before gervase {
     Description "Until two in the morning, in the heat, by the door.".
-    Requires at(gervase, carth_hall) and tolerates(gervase, actor)
+    Requires tolerates(gervase, actor)
       and hour(clock) >= 22 and not gervaseTold(gervase).
     Time 6.
     On success { Assert gervaseTold(gervase). Assert gervaseSatWith(actor). }
@@ -238,8 +238,8 @@ Module hessel "The Banns at Hessel" {
   Discovery knocker_seen "Somebody in a laundress's cloak knocks at Carth House every night at two.".
   Observe knock_from_crescent at crescent when at(nan, crescent) and not carthReunited(carth) "At two in the morning a woman in a grey cloak comes along the Crescent from the top of the Parade, not hurrying, and goes up the steps of Carth House, and knocks, once. Then she stands there with her hand flat on the door, the way you would stand by a horse to feel it breathe. After a while she goes away down the hill." teaches knocker_seen.
   // Following her down.
-  Action follow_knocker "Follow the woman in the grey cloak down the hill, at a distance" at crescent {
-    Requires at(nan, crescent) and not knows(actor, nan_knocks) and not triedFollow(actor).
+  Action follow_knocker "Follow the woman in the grey cloak down the hill, at a distance" at crescent before nan {
+    Requires not knows(actor, nan_knocks) and not triedFollow(actor).
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert knows(actor, nan_knocks). Retract at(actor, crescent). Assert at(actor, laundry_yard). }
@@ -270,8 +270,8 @@ Module hessel "The Banns at Hessel" {
   // The door opened by him: the reunion. He opens it himself only if he knows it is her, and has told the night to
   // someone, and, if he has been told Celia's lungs are sound, the house has had enough of winter.
   // Whether he does it is not a matter of how well it is said, but of what he has been through by then.
-  Action ask_him_open "Tell Sir Gervase to open the door himself" at carth_hall {
-    Requires at(gervase, carth_hall) and at(nan, crescent)
+  Action ask_him_open "Tell Sir Gervase to open the door himself" at carth_hall before gervase {
+    Requires at(nan, crescent)
       and not carthReunited(carth) and not nanFled(nan) and tolerates(gervase, actor) and not askedToOpen(gervase).
     Time 2 minutes.
     On success { Assert askedToOpen(gervase). }
@@ -298,9 +298,9 @@ Module hessel "The Banns at Hessel" {
     On success { Assert celiaOut(celia). Assert celiaTaken(celia). Assert at(celia, cherrett_parlour). Retract at(actor, site). Assert at(actor, cherrett_parlour). }
     Result "She comes over the sill in her fur cap and a cloak over her nightgown and a pair of Brannagh's boots, with Ovid under her arm, and down the railings after you, with your hands to guide her feet, and stands on the pavement of the Crescent in the warm dark and breathes, and breathes. 'It smells of grass,' she says. 'It smells of grass and horses.' You take her up the hill to the Circus, where Mrs Cherrett, roused out of her first sleep in her nightcap, looks the girl in the fur cap up and down, nightcap and all, and says, 'Well, you'll want feeding,' and does not ask a single question.".
   }
-  Action celia_by_kitchen "Take Celia down the back stair and out through the kitchen, with Mrs Brannagh's leave" at carth_drawing {
+  Action celia_by_kitchen "Take Celia down the back stair and out through the kitchen, with Mrs Brannagh's leave" at carth_drawing before celia {
     Grave "Sir Gervase will find his daughter gone, and know who let her go.".
-    Requires at(celia, carth_drawing) and celiaWants(celia)
+    Requires celiaWants(celia)
       and brannaghTrust(brannagh) >= 2 and not celiaOut(celia) and not carthReunited(carth).
     Time 2.
     On success { Assert celiaOut(celia). Assert celiaTaken(celia). Assert at(celia, cherrett_parlour). Retract at(actor, site). Assert at(actor, cherrett_parlour). }

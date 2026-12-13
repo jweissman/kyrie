@@ -46,17 +46,17 @@ Module hessel "The Banns at Hessel" {
   // who heard the peal on Sunday can hum the twelfth bar into the stopped band. Done to Mr Twiss alone it earns him
   // back his dignity and a debt; done aloud it ends the Rule and the Ball goes on, and he loses the one law he has kept.
   Relation barHummed(group). Relation ruleBroken(group). Relation barPrivate(group).
-  Action hum_bar_privately(actor: group, site: place, m: member) "Hum the missing twelfth bar to Mr Twiss, under your breath, as the band stops" at ballroom {
+  Action hum_bar_privately(actor: group, site: place, m: member) "Hum the missing twelfth bar to Mr Twiss, under your breath, as the band stops" at ballroom before twiss {
     Description "{m} heard it in the peal. It is the bar that ends the King's minuet.".
-    Requires at(twiss, ballroom) and afterEleven() and knows(actor, fourth_change)
+    Requires afterEleven() and knows(actor, fourth_change)
       and memberOf(m, actor) and hasCalling(m, calling_bard) and awake(m) and not barHummed(party).
     Time 2 minutes.
     On success { Assert barHummed(party). Assert barPrivate(party). Increase twissFavour(twiss) by 2. }
     Result "{m} hums it, close, to Mr Twiss's collar: eleven bars he knows, and a twelfth that he has always heard as a mistake in the bells. He goes still. 'Again,' he says, very low, and {m} does. His eyes are shut, and his foot, in its dove-grey shoe, is beating the bar. 'I was seven,' he says. 'My father hummed it, wrong, to put me to sleep.' He opens his eyes. 'I shall remember that you did not do it aloud.'".
   }
-  Action hum_bar_aloud(actor: group, site: place, m: member) "Hum the missing twelfth bar aloud, to the stopped band, and let the Rooms hear the minuet end" at ballroom {
+  Action hum_bar_aloud(actor: group, site: place, m: member) "Hum the missing twelfth bar aloud, to the stopped band, and let the Rooms hear the minuet end" at ballroom before twiss {
     Description "It finishes the tune. It also finishes the reason for the Rule.".
-    Requires at(twiss, ballroom) and afterEleven() and knows(actor, fourth_change)
+    Requires afterEleven() and knows(actor, fourth_change)
       and memberOf(m, actor) and hasCalling(m, calling_bard) and awake(m) and not barHummed(party).
     Time 2 minutes.
     On success { Assert barHummed(party). Assert ruleBroken(party). Increase twissFavour(twiss) by 3. Assert cherrettDanced(cherrett). }

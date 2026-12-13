@@ -63,9 +63,9 @@ Module hessel "The Banns at Hessel" {
     Says "'Not his fault!' says Mrs Cherrett, from where they have propped her. 'He let go of me on the Parade! He let go of me like a hot potato!' She glares at you. Then, because she is fair, she thinks. 'What did he let go for, then?' You do not know. 'Well,' she says. 'Well. I'll not turn a man off for a thing nobody can explain to me. Tell him he can carry me tomorrow. Tell him if he drops me again I'll have him stuffed and put beside the pike.'".
     On discuss { Assert kitDefended(kit). Increase goodwill(chairmen) by 1. Increase kitTrust(kit) by 1. }
   }
-  Action bind_ankle(actor: group, site: place) "Strap Mrs Cherrett's ankle properly, and get her up" {
+  Action bind_ankle(actor: group, site: place) "Strap Mrs Cherrett's ankle properly, and get her up" before cherrett {
     Description "A nurse's or a bonesetter's work.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(cherrett, site) and bedbound(cherrett) and not gone(cherrett)
+    Requires bedbound(cherrett) and not gone(cherrett)
       and capable(actor, mending) and not ankleBound(cherrett).
     Time 2.
     On success { Assert ankleBound(cherrett). Retract bedbound(cherrett). Increase softened(cherrett) by 1. }
@@ -195,8 +195,8 @@ Module hessel "The Banns at Hessel" {
   Observe ismay_at_window at cherrett_parlour when at(ismay, cherrett_parlour) and at(kit, circus) and morning() and not seenOnce(ismay_watches) "Ismay is standing at the window with her ledger open in her hands. Down on the Circus lawn the chairmen are waiting with Mrs Cherrett's chair, sitting on its poles, and one of them, the young one, is reading a book. Ismay does not turn a page all the time you are in the room." teaches ismay_watches.
   Discovery ismay_loves_kit "Ismay Cherrett loves Kit Danby, the chairman who carries her grandmother, and has for a year, and has told nobody but Mopsa.".
   Relation ismayBrave(group). Relation ismayStoodBy(group).
-  Action read_ismay "Watch Ismay while the chairmen wait below, and read her face" at cherrett_parlour {
-    Requires at(ismay, cherrett_parlour) and at(kit, circus)
+  Action read_ismay "Watch Ismay while the chairmen wait below, and read her face" at cherrett_parlour before ismay {
+    Requires at(kit, circus)
       and not knows(actor, ismay_loves_kit) and not triedReadIsmay(actor).
     Time 1.
     Resolve check(actor, insight, dc_fair).
@@ -243,9 +243,9 @@ Module hessel "The Banns at Hessel" {
     On discuss { Assert ismayKnowsDrops(ismay). }
   }
   Relation ismayKnowsDrops(group).
-  Action ismay_asks "Stand by Ismay while she asks her grandmother to stop the drops" at cherrett_parlour {
+  Action ismay_asks "Stand by Ismay while she asks her grandmother to stop the drops" at cherrett_parlour before ismay {
     Description "You will be in the room.".
-    Requires at(ismay, cherrett_parlour) and at(cherrett, cherrett_parlour)
+    Requires at(cherrett, cherrett_parlour)
       and ismayKnowsDrops(ismay) and ismayBrave(ismay) and dosed(cherrett) and not gone(cherrett).
     Time 2.
     On success { Assert stoppedBy(cherrett, ismay). Increase softened(cherrett) by 1. }

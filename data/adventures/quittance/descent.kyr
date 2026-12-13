@@ -125,36 +125,36 @@ Module quittance "Quittance" {
   Initially Set tribute(ds_glassmen) to 6.
   Initially Assert ds_apologist(ottoline). Initially Assert ds_apologist(garrity).
   Rule ds_alarm_price when ds_alarm(party) and tribute(ds_glassmen) < 12 { Set tribute(ds_glassmen) to 12. }
-  Action ds_show_licence(actor: group, site: place) "Show the glass men an adjuster's licence" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_glassmen, site) and able(ds_glassmen) and not tolerates(ds_glassmen, actor)
+  Action ds_show_licence(actor: group, site: place) "Show the glass men an adjuster's licence" before ds_glassmen {
+    Requires able(ds_glassmen) and not tolerates(ds_glassmen, actor)
       and holding(actor, adjuster_licence) and not ds_alarm(actor).
     Time 2 minutes.
     On success { Assert tolerates(ds_glassmen, actor). Retract warned(ds_glassmen, actor). }
     Result "The glass men read the card from corner to corner, and stamp it, in the air, with a pen that leaves nothing. 'Licensed to adjust,' says the first. 'Not licensed to proceed. But you are not carrying anything we can find.' They stand aside, in order.".
   }
-  Action ds_show_passage(actor: group, site: place) "Show the glass men a Policy of Passage" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_glassmen, site) and able(ds_glassmen) and not tolerates(ds_glassmen, actor)
+  Action ds_show_passage(actor: group, site: place) "Show the glass men a Policy of Passage" before ds_glassmen {
+    Requires able(ds_glassmen) and not tolerates(ds_glassmen, actor)
       and holding(actor, policy_of_passage).
     Time 2 minutes.
     On success { Assert tolerates(ds_glassmen, actor). Retract warned(ds_glassmen, actor). }
     Result "'Nine days,' reads the second glass man. 'Buried, fished out or put out.' It looks, for a moment, almost wistful. 'Proceed. The Office regrets.'".
   }
-  Action ds_show_writ(actor: group, site: place) "Show the glass men a writ of the Phoenix" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_glassmen, site) and able(ds_glassmen) and not tolerates(ds_glassmen, actor)
+  Action ds_show_writ(actor: group, site: place) "Show the glass men a writ of the Phoenix" before ds_glassmen {
+    Requires able(ds_glassmen) and not tolerates(ds_glassmen, actor)
       and holding(actor, phoenix_writ).
     Time 2 minutes.
     On success { Assert tolerates(ds_glassmen, actor). Retract warned(ds_glassmen, actor). }
     Result "The glass men bow, all three, from the waist, with a noise of fine crockery. A writ of the Phoenix is an audit that has been done by someone else.".
   }
-  Action ds_show_ledger(actor: group, site: place) "Hand the glass men the Ledger of the Unpaid, for their books" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_glassmen, site) and able(ds_glassmen) and not tolerates(ds_glassmen, actor)
+  Action ds_show_ledger(actor: group, site: place) "Hand the glass men the Ledger of the Unpaid, for their books" before ds_glassmen {
+    Requires able(ds_glassmen) and not tolerates(ds_glassmen, actor)
       and holding(actor, tench_ledger).
     Time 10 minutes.
     On success { Assert tolerates(ds_glassmen, actor). Retract warned(ds_glassmen, actor). }
     Result "They pass it down the line, turning the pages with their pens, and when it has been round the third time the first of them says, with the first emotion you have heard in it: 'Eleven hundred. We had eleven hundred and four.' It hands the book back. 'You are in order.'".
   }
-  Action ds_show_forged(actor: group, site: place) "Show the glass men a writ of the Lamprey & River Office, a little damp" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ds_glassmen, site) and able(ds_glassmen) and not tolerates(ds_glassmen, actor)
+  Action ds_show_forged(actor: group, site: place) "Show the glass men a writ of the Lamprey & River Office, a little damp" before ds_glassmen {
+    Requires able(ds_glassmen) and not tolerates(ds_glassmen, actor)
       and holding(actor, forged_writ).
     Time 2 minutes.
     Resolve check(actor, deception, dc_hard).

@@ -8,14 +8,14 @@ Module hessel "The Banns at Hessel" {
     Result "A thin bronze coin drops into the grass. Its face is worn smooth. Lovers have carved names behind the false battlements for years; one pair left this there in place of a wedding gift.".
   }
   Initially Assert serves(hs_press, hs_reader).
-  Action hs_refuse_reader "Refuse Thatch's claim on the banns register" at vestry {
-    Requires at(hs_reader, vestry) and not hsPyneHolds(actor).
+  Action hs_refuse_reader "Refuse Thatch's claim on the banns register" at vestry before hs_reader {
+    Requires not hsPyneHolds(actor).
     Time 1 minute.
     On success { Assert assails(hs_reader, actor). Assert assails(hs_press, actor). }
     Result "Thatch shuts the register. The banns-men lift their clubs, and Mr Pyne puts a hand over the open page.".
   }
-  Action hs_pyne_delays "Ask Mr Pyne to read the banns through the Ash's count" at vestry {
-    Requires at(pyne, vestry) and at(hs_reader, vestry) and cameToHessel(actor) and not hsPyneHolds(actor).
+  Action hs_pyne_delays "Ask Mr Pyne to read the banns through the Ash's count" at vestry before pyne {
+    Requires at(hs_reader, vestry) and cameToHessel(actor) and not hsPyneHolds(actor).
     Time 5 minutes.
     On success { Assert hsPyneHolds(actor). Retract at(hs_reader, vestry). Retract at(hs_press, vestry). }
     Result "Mr Pyne opens the register at the first asking. He reads each couple's name, then leaves the prescribed breath for the parish to object. Hessel is full of people who know an impediment when they hear one. Thatch closes his book and leaves to find quieter names.".
