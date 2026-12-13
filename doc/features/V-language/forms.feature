@@ -1280,7 +1280,7 @@ Feature: Authoring forms and their lint
       same. The irregular rest stays as written, none provable mechanically: 315 with the presence mid-guard, 46
       without the company's guard, 51 with the person elsewhere | the lead, 15 December (OR-6503's report)
     Spec: test/small/act-with.test.ts
-    In: an act written before someone
+    In: an act done before someone or something
     Test: is the act that writes them there, and is spoken with no one
     Status: closed (16 Dec, before-1216): Kyr.ohm's ActionWith is `with` or `before` (one or the other, never both);
       ActPlace lowers before as with but sets no Speaker, and its price is spent. The codemod wrote 526 acts in 206
