@@ -68,7 +68,10 @@ Feature: Narration
   @OR-75 @P1 @requirement
   Scenario: The wagoner's prose to be redone (the owner, 18 November)
     Wanted: The wagoner's prose to be redone (the owner, 18 November)
-    Status: open (20 Nov, tribunal)
+    Spec: test/small/road-meeting-words.test.ts
+    In: the meetings on the road in, before the choice
+    Test: are each told whole, naming whom the company meets
+    Status: closed (16 Dec, the lead's drill-down): the wagoner rewritten plain and literal (a04d98a0), his meeting held whole by the road's words pin; open only on the owner's reading, which no longer gates (the owner, 7 December: humans are never the gate; a person's reading, when it comes, is evidence to file, never the close)
     How: held: the wagoner rewritten plain and literal (a04d98a0); the replay of iscoed's drove still offered every
       step (40ca65e0). Nothing for the code: what would close it is the owner's reading of it again (Gate 2) Awaiting
       the owner's judgment (closeout.md): technically complete; closes on the owner's reading · **25 Nov, the owner's

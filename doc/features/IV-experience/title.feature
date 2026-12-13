@@ -225,7 +225,10 @@ Feature: The title and Play
     Wanted: The owner's reading aloud of the roadside vignettes (FM-03's Gate 2): who, what is at risk and what the
       offered act attempts, intelligible before the choice; "not yet" on 25 November ("I'm still being bounced off the
       ui/experience/content with multiple issues every time I play") | FM-03, closeout.md
-    Status: open (28 Nov)
+    Spec: test/small/road-meeting-words.test.ts
+    In: the meetings on the road in, before the choice
+    Test: are each told whole, naming whom the company meets
+    Status: closed (16 Dec, the lead's drill-down): who, what is at risk and what the act attempts held for every meeting on the road in, by the words' pin; open only on the owner's reading aloud, which no longer gates (the owner, 7 December: humans are never the gate; a person's reading, when it comes, is evidence to file, never the close)
     How: a requirement, the owner's acceptance; read again when play stops bouncing. The words themselves are pinned
       (test/small/road-meeting-words)
     When: M22
@@ -237,7 +240,10 @@ Feature: The title and Play
       with a party is over in seconds, with one fight. Wanted: every new life begins in the reference game's
       settlement (OR-640: only a forest country's first town is one), its dungeon plain from the town, and an
       expedition there more than one fight | doc/design/playtest-2026-11-25.md
-    Status: open (25 Nov)
+    Spec: test/fresh-seeds.test.ts
+    In: a new life's world
+    Test: always begins in the reference game's settlement, with the way down findable in its woods
+    Status: closed (16 Dec, the lead's drill-down): each of its three wanted held, each spec green on main's nightly: every new life begins in the reference game's settlement (test/fresh-seeds, six fresh draws); its dungeon plain from the town, every life led by gold into the deep within a dozen acts (test/features/world/gold-to-the-deep.pin); an expedition more than one fight, down, out, rested and down again (test/features/world/the-reference-loop.pin). "Chaotic and overburdened" is the four rows' and the seam's (OR-8098, OR-8671)
     When: M22-beta, World
 
   @TO-03 @P1 @direction
