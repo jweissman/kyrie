@@ -26,8 +26,8 @@ describe('kyrie lint of a drawn world', () => {
     const [findings] = Object.values(await KyrLint.worlds(['a1'], mistaken));
     const mob = findings!.filter(f => f.check === 'never-there' && f.message.includes('walk__mob'));
     expect(mob.length).toBeGreaterThan(0);
-    // At each rule's own line (262, 264, 266), not the mob's.
+    // At each rule's own line (253, 255, 257), not the mob's.
     expect(mob.map(f => /^([\w/.-]+:\d+): /.exec(f.message)?.[1]).sort())
-      .toEqual([262, 264, 266].map(n => `${gathering}:${n}`));
+      .toEqual([253, 255, 257].map(n => `${gathering}:${n}`));
   }, 120000);
 });
