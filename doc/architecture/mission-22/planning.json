@@ -277,6 +277,7 @@
    "OR-8129",
    "OR-8131",
    "OR-8133",
+   "OR-8669",
    "OR-8148",
    "OR-8300",
    "OR-8303",
@@ -408,6 +409,11 @@
     "id": "OR-8133",
     "owner": "Game stream (next revision): with OR-8098 (rows) and OR-8632 (focus no separate path)",
     "accept": "the item focus page in the one frame; a pile in one press, its count told through the consequence pipeline"
+   },
+   {
+    "id": "OR-8669",
+    "owner": "Game stream (next revision): with OR-8632 (focus no separate path) and OR-8670 (one-off pages ratchet)",
+    "accept": "focus (cards, riddles) drawn in the one frame from the engine's hints; no page template of its own"
    },
    {
     "id": "OR-8097",

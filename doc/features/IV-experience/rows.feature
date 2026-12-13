@@ -1238,3 +1238,29 @@ Feature: Rows, lenses and the frame
       | the owner's play, 15 December, night (asks/2026-12-15-playtest-night.md)
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8667 @P1 @requirement
+  Scenario: Nothing interactive on a page but its four rows and the frame's own controls
+    Wanted: "it feels like it should be possible to enforce that nothing else is interactive on the page": a census
+      over the rendered pages of the census walks counting every interactive element, allowed only the engine's rows
+      (at most four), the rail's diamond and Yourself, and the game menu; lens-walking rows ("Ways…", "People…") are
+      the lenses' work, never rows | the owner's play, 16 December (asks/2026-12-16-playtest-rows-aside-focus.md)
+    Status: open (16 Dec)
+    When: M22-beta, Game
+
+  @OR-8668 @P2 @direction
+  Scenario: The game menu unfolds an aside worth leaving open
+    Wanted: "What if the 'game' hamburger was actually a genuine hamburger and unfolded an aside?": an engine page
+      drawn beside the scene, never a modal: the character large in a round portrait, a reactive run-down worth
+      leaving open in play, and the existing Options and retirement | the owner's play, 16 December
+      (asks/2026-12-16-playtest-rows-aside-focus.md)
+    Status: open (16 Dec)
+    When: M22-beta, Game
+
+  @OR-8670 @P2 @requirement
+  Scenario: One-off page templates counted, the count only falling
+    Wanted: "It would even be nice to have a ratchet for 'one-off pages' that can only go down": the page draws one
+      template the engine fills, or a few stable layouts it hints; a census of the page's templates and layouts beyond
+      the frame, held by a ratchet | the owner's play, 16 December (asks/2026-12-16-playtest-rows-aside-focus.md)
+    Status: open (16 Dec)
+    When: M22-beta, Instruments
