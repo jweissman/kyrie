@@ -164,10 +164,9 @@ Module tessary "What Tessary Owes" {
   Discovery inventory_copied "You have copied pages of the Valuer's inventory: the Muster's names in roll order, those called and those to come.".
   Relation saultInformed(group). Relation caughtCopying(group).
   // By night the Valuer stands on the Watersteps watching the water, with the ledger open on the step beside them.
-  Action copy_inventory "Copy the pages of the Valuer's ledger, open on the step behind them" at tideline_steps {
+  Action copy_inventory "Copy the pages of the Valuer's ledger, open on the step behind them" at tideline_steps before tally {
     Time 2.
-    Requires at(tally, tideline_steps)
-      and dark() and not travelsWith(tally, actor) and not knows(actor, inventory_copied) and not caughtCopying(actor).
+    Requires dark() and not travelsWith(tally, actor) and not knows(actor, inventory_copied) and not caughtCopying(actor).
     Resolve check(actor, stealth, dc_fair).
     On success { Assert knows(actor, inventory_copied). Assert knows(actor, roll_order). Assert knows(actor, durrance_next). }
     On failure { Assert caughtCopying(actor). }
@@ -228,10 +227,10 @@ Module tessary "What Tessary Owes" {
     Says "Several people answer at once. A man with a deed: 'Since breakfast.' A woman with a marriage contract: 'Since Tuesday.' An old man near the front, without turning round: 'My father held this place in the queue before me. I am sealing the lease he came to seal. It has run out, but it is the principle.'".
   }
   Relation reachedKeeper(group).
-  Action wait_in_queue(actor: group, site: place) "Take your place in the queue" {
+  Action wait_in_queue(actor: group, site: place) "Take your place in the queue" before queue {
     Description "It moves. Slowly, but it moves.".
     Time 18.
-    Requires able(actor) and company(actor) and at(actor, site) and at(queue, site) and not reachedKeeper(actor)
+    Requires not reachedKeeper(actor)
       and hour(clock) >= 8 and hour(clock) < 15.
     On success { Assert reachedKeeper(actor). }
     Interrupted when threatened(actor).
