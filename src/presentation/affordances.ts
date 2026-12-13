@@ -84,7 +84,7 @@ export class Affordances {
     // owner, 4 November: "it always guides you back out").
     // A hard fight is one the company would likely win, so it is not one it could lose: grave and deadly are, and so
     // is one that could fell the one who plays (Marks.asks; OR-412).
-    const losing = scene.subjects.some(s => SceneModel.threat(s) && this.asked(s, screen));
+    const losing = scene.subjects.some(s => SceneModel.threat(s) && ThreatBearing.asked(s, screen));
     // The way back is led from danger only: from the dark it had led straight back into the ossuary the company had
     // just left its raiser in, and the follower went to and fro between them a hundred and fifty times. In the dark,
     // light is led with (see Promotion's dark); with nothing to light, the way up or out, toward the light.
@@ -133,10 +133,13 @@ export class Affordances {
     // its step (the oubliette's ruse: the fire banked, Wenna calling up to Kell, had been gold nowhere).
     if (s.kind === 'companion') { return this.remains(s, r); }
     if (s.state) { return this.remains(s, r); }
-    if (SceneModel.threat(s)) { return this.threat(s, r, this.asked(s, screen)); }
+    if (SceneModel.threat(s)) { return this.threat(s, r, ThreatBearing.asked(s, screen)); }
     // Talking to them, or looking at it, is one choice; what is done about them stands beside it (see Attending).
     const opener = s.choices.find(c => !!c.opens);
-    if (opener) { return [...this.choice(s, opener, screen, r), ...this.deeds(s, opener, r)]; }
+    // A deed no one speaks is not in their talk (OR-8659): the aim's own step among them is led for itself, as the
+    // step done about one lying down is.
+    if (opener) { return [...this.choice(s, opener, screen, r), ...this.deeds(s, opener, r),
+      ...this.remains({ ...s, choices: s.choices.filter(c => Attending.unspoken(c)) }, r)]; }
     // An animal, or a creature of no danger: its first gentle act, for what is new about it; or one who could join.
     const joining = Leaves.joining(s.choices, r), gentle = joining ?? this.gentle(s.choices, r);
     if (!gentle) { return []; }
@@ -167,13 +170,8 @@ export class Affordances {
       && !r.done.has(c.command));
     return step ? [this.candidate(step, { subject: s.id, kind: 'act', whys: ['advance'], r })] : [];
   }
-  // A danger: its gentlest act (one of its own first, then any that is neither a risk nor a blow), and the attack.
-  // A fight the page asks of (grave, deadly, or one that could fell the one who plays) is never led with: the lead
-  // goes to the way back, someone to take along, or rest, and the attack stays a plain row, asked (OR-412: thorn's
-  // gold-follower had been led into the vault's keeper and died at its first blow, the ask pressed through).
-  private static asked(s: SceneSubject, screen: Screen): boolean {
-    return Marks.asks(screen.people.find(p => p.id === s.id)?.reckoning ?? { danger: 'grave' });
-  }
+  // A danger: its gentlest act (one of its own first, then any that is neither a risk nor a blow), and the attack;
+  // a fight the page asks of is never led with (ThreatBearing.asked).
   private static threat(s: SceneSubject, r: Reading, asked: boolean): Candidate[] {
     const gentle = this.gentle(ThreatBearing.acts(s, r), r, true), attack = s.choices.find(c => this.kind(c, r) === 'attack');
     // At the place the aim followed is about, the gentle way past what holds it (a parley with the hobs at the gate

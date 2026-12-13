@@ -68,11 +68,13 @@ export class Attending {
     // What is done about them stands beside talking to them at the place, never among what is said to them (the owner's
     // play, 15 December, OR-8659: "Give Wenna a hand up" pressed, then offered again in her talk); what they are asked
     // in so many words (Speaker: pleading with the gatekeeper) is said to them, and is in their talk too.
-    return { subject, replies: this.replies(subject.choices.filter(c => !this.deed(c) || c.spoken)),
+    return { subject, replies: this.replies(subject.choices.filter(c => !this.unspoken(c))),
       leave: { id: `${id}#leave`, label: 'Take your leave', tone: 'person',
         ...leave?.command ? { command: leave.command, does: 'take_leave' } : {} } };
   }
   private static deed(c: Choice): boolean { return !!c.deed && !c.children; }
+  // A deed no one speaks: beside talking to them, never in their talk, nor in the mark of their likeness (OR-8659).
+  static unspoken(c: Choice): boolean { return this.deed(c) && !c.spoken; }
   private static replies(choices: Choice[]): Choice[] {
     return choices.filter(c => !this.talking(c) && !this.leaving(c));
   }
