@@ -14,8 +14,8 @@ export class ActPlace {
   static placed(action: Operator, place: string | undefined, required: boolean,
     o: { payee?: string; present?: string; gold?: string } = {}): void {
     if (o.gold) { ActPrice.lower(action, Number(o.gold), o.payee, required); }
-    const along = o.payee ?? o.present;
-    if (place || along) { this.lower(action, place, required || !!o.gold, along, !o.present); }
+    const who = o.payee ?? o.present;
+    if (place || who) { this.lower(action, place, required || !!o.gold, { who, spoken: !o.present }); }
   }
   // The act given its place's guard; written, its own Requires comes after it. Done with someone (`with tess`,
   // OR-6503), they are there too, after the company (at(tess, weir), as 2,119 Requires had written by hand), and it is
@@ -23,7 +23,8 @@ export class ActPlace {
   // of its own, it is the company's where it stands and they are there with it (at(tess, site)): the act done with
   // them wherever they are met. Done before someone or something (`before altar`, OR-8662, spoken: false), they are
   // there just the same, and it is spoken with no one: presence is the one concept, speech the one thing `with` adds.
-  static lower(action: Operator, place: string | undefined, required: boolean, along?: string, spoken = true): void {
+  static lower(action: Operator, place: string | undefined, required: boolean,
+    { who: along, spoken = true }: { who?: string; spoken?: boolean } = {}): void {
     const given = action.parameters ?? [];
     const missing = this.parameters.filter(p => !given.some(g => g.name === p.name && g.type === p.type));
     if (missing.length) {

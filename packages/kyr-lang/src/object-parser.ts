@@ -28,6 +28,12 @@ export class ObjectParser {
   static At(_at: Node, id: Node) { return { anchor: 'at', id: id.sourceString }; }
   // The word an optional clause of a keyword and one word says (`with tess`, `for 12 gold`), if it is there.
   static word(clause: Node): string | undefined { return clause.children[0]?.children[1]?.sourceString; }
+  // Who an act is with (its payee) or before (present, OR-8662: `with` but spoken with no one, neither its Speaker nor
+  // the one its price is paid to), and its price.
+  static along(along: Node, price: Node): { payee?: string; present?: string; gold?: string } {
+    const who = this.word(along), before = along.children[0]?.children[0]?.sourceString === 'before';
+    return { ...before ? { present: who } : { payee: who }, gold: this.word(price) };
+  }
   // A part of a view from up high (ObservationView).
   static View(_view: Node, part: Node) { return ModuleParser.ast(part); }
   static view(view: Node) { return view.children.length ? { view: ModuleParser.ast(view.children[0]!) } : {}; }

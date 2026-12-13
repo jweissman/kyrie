@@ -408,10 +408,7 @@ export class ModuleParser {
       // A resolve tried once (`… once.`) is latched on its action: WorldConstructs.tried.
       Object.assign(action, { [field]: value }, once ? { tried: true } : {});
     }
-    // `before <X>` (OR-8662) is `with <X>` but spoken with no one: neither its Speaker nor the one its price is paid to.
-    const before = along.children[0]?.children[0]?.sourceString === 'before';
-    ActPlace.placed(action, at, seen.has('requires'), { ...before ? { present: ObjectParser.word(along) }
-      : { payee: ObjectParser.word(along) }, gold: ObjectParser.word(price) });
+    ActPlace.placed(action, at, seen.has('requires'), ObjectParser.along(along, price));
     if (once.children.length) { Object.assign(action, { done: true }); }
     const bound = new Set((action.parameters ?? []).map(p => p.name));
     for (const c of [action.success, action.failure]) { Guards.read(`Action ${action.id}`, c, bound); }
