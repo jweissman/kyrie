@@ -71,7 +71,8 @@ import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'ci' | 'text';
+type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'ci' | 'text'
+  | 'startRatio';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Held = typeof SimplicityCensus.measures[number];
@@ -166,9 +167,18 @@ export class Quality {
       read.breaches = await this.breaches();
       read.tabled = this.tabled();
     }
+    if (read.start && read.fight) { read.startRatio = this.ratio(read.start, read.fight); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }
     if (this.want(only, 'text')) { read.text = await GeneratedText.read(); }
     return read;
+  }
+  // The start against a reckoning it does not touch, read in the same job (OR-8672): a runner slower one night moves
+  // both, and the start's own reading was taken for a slower start (4,698 to 7,667 ms over four nights, while the
+  // rehearsed fight, three against three, rose 37% with it and the start at three of those commits, on one machine,
+  // did not rise). The start's own band stands beside it.
+  static ratio(start: Reading, fight: Reading): Reading {
+    const value = start.value && fight.value ? Math.round(start.value / fight.value) : null;
+    return { value, note: `the start ${start.value ?? '—'} ms over the rehearsed fight ${fight.value ?? '—'} ms, read in the same job` };
   }
   // The readings a CI run printed (see said), from its quality job's log.
   static ran(run: string): Partial<Record<Measure, Reading>> {

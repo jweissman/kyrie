@@ -29,7 +29,8 @@ export class QualityBands {
     'commitment'] as const;
   // What each measure is, as the gate's table says it.
   static readonly labels = { slice: 'Supported slice P0/P1 defects',
-    start: 'New life to first frame (headless ms)', first: 'New life to first act answered (headless ms)',
+    start: 'New life to first frame (headless ms)',
+    startRatio: 'New life to first frame, over the rehearsed fight read beside it (times)', first: 'New life to first act answered (headless ms)',
     ahead: 'New life to first frame, its world made ahead (headless ms)',
     aheadFirst: 'New life to first act, its world made ahead (headless ms)',
     turn: 'Median turn, warrior walk (headless ms)', still: 'Median turn setting out on no journey (headless ms)',
