@@ -5,7 +5,9 @@
 // Each file converted is proved: what Kyr makes of it after is what it made before, but for where in the text each
 // declaration and reference stands (the module's sites) and the place of the act's Speaker among its fields; a file
 // that would differ otherwise is left as it was, and said. And the hand-written presences counted, by the census the
-// ratchet holds (presences: Requires clauses that write someone but the company at a place).
+// ratchet holds (presences: Requires clauses that write someone but the company at a place). An act of the same shape
+// that names no Speaker at all is done before them (OR-8662), `Action … at yard before lamp`: there, and spoken with no
+// one, which the parser lowers to the same presence and no Speaker.
 //   bun scripts/kyr-with.ts <file.kyr|dir>… [--write]
 //   bun scripts/kyr-with.ts --count
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -42,23 +44,40 @@ export class KyrWith {
       const made = head && end > i ? this.act(lines.slice(i + 1, end), head[2]) : undefined;
       if (!head || !made) { out.push(lines[i]!); continue; }
       const at = head[2] ? ` at ${head[2]}` : '';
-      out.push(`${head[1]}${at} with ${made.with}${head[3] ?? ''} {`, ...made.body, '  }');
+      out.push(`${head[1]}${at} ${made.how} ${made.with}${head[3] ?? ''} {`, ...made.body, '  }');
       acts.push(/Action (\w+)/.exec(head[1]!)![1]!); i = end;
     }
     return { text: out.join('\n'), acts };
   }
-  private static act(body: string[], place: string | undefined): { with: string; body: string[] } | undefined {
+  private static act(body: string[], place: string | undefined)
+    : { how: 'with' | 'before'; with: string; body: string[] } | undefined {
     const r = body.findIndex(l => l.startsWith('    Requires '));
     const s = body.findIndex(l => /^ {4}Speaker \w+\.(?: |$)/.test(l));
     const guard = place ? `at\\((\\w+), ${place}\\)`
       : 'able\\(actor\\) and company\\(actor\\) and at\\(actor, site\\) and at\\((\\w+), site\\)';
-    const m = r >= 0 ? new RegExp(`^ {4}Requires ${guard}(?:\\.$| and (.*)$)`).exec(body[r]!) : null;
+    const m = r >= 0 ? this.written(body, r, guard) : undefined;
     // Its Speaker, and what else its line says after it (`Speaker orme. Time 5 minutes.`), which stays.
     const [, speaker, rest] = s >= 0 ? /^ {4}Speaker (\w+)\.(?: (.*))?$/.exec(body[s]!)! : [];
-    if (!m || speaker !== m[1]) { return undefined; }
-    const out = body.flatMap((l, i) => i === s ? rest ? [`    ${rest}`] : []
-      : i === r ? m[2] ? [`    Requires ${m[2]}`] : [] : [l]);
-    return { with: m[1]!, body: out };
+    // Spoken with them, it is with them; naming no Speaker anywhere in it, it is before them (OR-8662).
+    if (!m) { return undefined; }
+    const how = speaker === m.who ? 'with' : s < 0 && !body.some(l => /\bSpeaker\b/.test(l)) ? 'before' : undefined;
+    if (!how) { return undefined; }
+    const out = body.flatMap((l, i) => i === s ? rest ? [`    ${rest}`] : [] : i === r + m.lines - 1
+      ? m.rest ? [`    Requires ${m.rest}`] : [] : i >= r && i < r + m.lines ? [] : [l]);
+    return { how, with: m.who, body: out };
+  }
+  // The presence the act's Requires writes first, and what it says after: on the clause's line (`Requires at(tess,
+  // yard) and …`), or its line's whole where the next goes on (`Requires at(tess, yard)` then `      and …`).
+  private static written(body: string[], r: number, guard: string)
+    : { who: string; rest?: string; lines: number } | undefined {
+    const whole = new RegExp(`^ {4}Requires ${guard}$`).exec(body[r]!);
+    const next = /^ {6,}and (.*)$/.exec(body[r + 1] ?? '');
+    // One whose next line asks the company's gold is left: said on the Requires line, the price census (KyrPrice,
+    // which reads that line) would count a hand-written price it had not, which the price form is for (OR-8483).
+    if (whole && next) { return /quantity\(actor, gold\)/.test(next[1]!) ? undefined : { who: whole[1]!, rest: next[1],
+      lines: 2 }; }
+    const m = new RegExp(`^ {4}Requires ${guard}(?:\\.$| and (.*)$)`).exec(body[r]!);
+    return m ? { who: m[1]!, rest: m[2], lines: 1 } : undefined;
   }
   // Where in the text a part stands (a reference's span, the module's sites), which a text written otherwise moves.
   private static readonly placed = new Set(['span', 'spans', 'sites']);

@@ -397,12 +397,15 @@ Kyr <: KyrEffect {
   // An act done with someone there (`Action ask_tess "Ask Tess" at yard with tess {…}`, OR-6503): they must be at its
   // place, and they are who it is spoken with (its Speaker), as a topic is with its keeper. With no place of its own
   // (`Action rent "Rent a face" with moll {…}`), it is the company's where it stands, and they are there with it.
+  // An act done before someone or something (`Action light "Light the lamp" at shrine before altar {…}`, OR-8662): as
+  // with, they are there, but it is spoken with no one (no Speaker). An act is with one or before one, never both.
   // And its price, said once (`… for 12 gold`, OR-8483): paid to the one it is with, or spent.
   Action = "Action" ident ActionParameters? string ActionOnce? ActionPlace? ActionWith? ActionPrice? "{" ActionPart* "}"
   ActionOnce = "once"
   ActionParameters = "(" ListOf<Parameter, ","> ")"
   ActionPlace = "at" ident
-  ActionWith = "with" ident
+  ActionWith = ActionAlong ident
+  ActionAlong = "with" | "before"
   ActionPrice = "for" integer "gold"
   ActionPart = Requires | Success | Failure | Cost | Time | Resolve | Description | Result | Otherwise | Speaker | Seen | Grave | Press
     | Interruption | Watchful | Meanwhile | Perceived | ActionCalled

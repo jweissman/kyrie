@@ -7,7 +7,8 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // and is spoken with them, said once; the parser lowers it to their presence after the company's and to its Speaker.
 // At no place of its own (`Action … with <someone>`), they are where the company stands (at(<someone>, site)).
 // The codemod (scripts/kyr-with.ts) says so where an act wrote both, each file proved to make what it made; the
-// hand-written presences counted, and the count may only fall.
+// hand-written presences counted, and the count may only fall. Done before someone or something (OR-8662, `before
+// lamp`), it is the same presence spoken with no one: no Speaker.
 const module = (act: string) => `Module t "T" {
   Place yard "the yard" is room at 0, 0 outdoors.
   Entity tess: person "Tess".
@@ -64,5 +65,37 @@ describe('an act done with someone', () => {
   });
   it('holds the hand-written presences to fall', () => {
     expect(KyrWith.count()).toBeLessThanOrEqual(Ratchets.group('presences').handwritten!);
+  });
+});
+describe('an act done before someone or something', () => {
+  const hand = `  Action ask "Light the lamp" at yard {
+    Requires at(tess, yard) and true.
+    Result "ok".
+  }`;
+  it('is the act that writes them there, and is spoken with no one', () => {
+    const said = action(
+      '  Action ask "Light the lamp" at yard before tess {\n    Requires true.\n    Result "ok".\n  }');
+    expect(sorted(said)).toEqual(sorted(action(hand)));
+    expect(said.speaker).toBeUndefined();
+    const anywhere = `  Action ask(actor: group, site: place) "Light the lamp" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(tess, site).
+    Result "ok".
+  }`;
+    const there = action('  Action ask "Light the lamp" before tess {\n    Result "ok".\n  }');
+    expect(sorted(there)).toEqual(sorted(action(anywhere)));
+    expect(there.speaker).toBeUndefined();
+  });
+  it('is with one or before one, never both', () => {
+    expect(() => action('  Action ask "Ask" at yard with tess before owen {\n    Result "ok".\n  }')).toThrow();
+    expect(() => action('  Action ask "Ask" at yard before owen with tess {\n    Result "ok".\n  }')).toThrow();
+  });
+  it('is what the codemod writes where an act wrote them there and names no Speaker, and makes what it made', () => {
+    const text = module(hand), { text: after, acts } = KyrWith.converted(text);
+    expect(acts).toEqual(['ask']);
+    expect(after).toContain('Action ask "Light the lamp" at yard before tess {\n    Requires true.');
+    expect(KyrWith.made(after)).toBe(KyrWith.made(text));
+    // One spoken with someone else is neither with them nor before them, and is left as it was.
+    const other = hand.replace('    Result', '    Speaker owen.\n    Result');
+    expect(KyrWith.converted(module(other)).acts).toEqual([]);
   });
 });
