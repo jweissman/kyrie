@@ -123,8 +123,8 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "'Mr Mudge,' says Aggie, and stirs. 'Mostly.'".
   }
   Rule hatchlings_back when backFromSarn(wapshotts) and hatchlingsPenned(wapshotts) and not hatchlingsHome(party) and not youngAshore(party) and at(hatchlings, hold) { Retract at(hatchlings, hold). Assert travels(hatchlings). Assert post(hatchlings, rk_beasts). }
-  Action carry_young_ashore "Take the young hook-claws ashore in a sack" at hold {
-    Requires at(hatchlings, hold) and hatchlingsPenned(wapshotts) and not youngAshore(party) and not backFromSarn(wapshotts).
+  Action carry_young_ashore "Take the young hook-claws ashore in a sack" at hold before hatchlings {
+    Requires hatchlingsPenned(wapshotts) and not youngAshore(party) and not backFromSarn(wapshotts).
     Time 1.
     On success { Assert youngAshore(party). Retract at(hatchlings, hold). }
     Result "They go into the sack in a heap and a good deal of complaint. It is a sack that breathes.".

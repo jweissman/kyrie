@@ -45,9 +45,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Decrease strongbox(wapshotts) by 2. Increase feed(wapshotts) by 1. Assert feedBoughtToday(wapshotts). }
   Rule feed_reset when feedBoughtToday(wapshotts) and hour(clock) == 9 { Retract feedBoughtToday(wapshotts). }
   Relation feedBoughtToday(concern).
-  Action muck_out(actor: group, site: place) "Help Billie muck out and feed the menagerie" {
+  Action muck_out(actor: group, site: place) "Help Billie muck out and feed the menagerie" before beastpost {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(beastpost, site) and exhibits(wapshotts) >= 1 and keptDay(actor) < day(clock).
+    Requires exhibits(wapshotts) >= 1 and keptDay(actor) < day(clock).
     On success { Set keptDay(actor) to day(clock). Increase welfare(wapshotts) by 1. Increase regard(billie) by 1. }
     Result "An hour with a fork and a barrow and Billie, who says nothing while you work and then, at the end, hands you a mug of tea with five sugars in it, because that is how she was given it at your age, on a drove road in the rain.".
   }
@@ -90,9 +90,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert lentMirror(actor). }
   }
   Relation lentMirror(group).
-  Action mirror_crate(actor: group, site: place) "Hold Hench's glass to the knot-hole and look at the basilisk in it" {
+  Action mirror_crate(actor: group, site: place) "Hold Hench's glass to the knot-hole and look at the basilisk in it" before crate {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(crate, site) and state(crate, sealed) and lentMirror(actor) and not knows(actor, roderick_known).
+    Requires state(crate, sealed) and lentMirror(actor) and not knows(actor, roderick_known).
     On success { Assert knows(actor, roderick_known). }
     Result "You angle the glass at the knot-hole, and look in it, and there, small and furious and upside down, is the basilisk: a bantam cockerel, about the size of a loaf, with a comb dyed bright green and a stare of absolute malice. It sees itself in the glass, and its comb goes up, and it hurls itself at the knot-hole with a scream of 'COCK-A-' that is cut off by the slats.".
   }
@@ -190,9 +190,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Topic billie_fox with billie "Ask Billie how the glimmer-fox is" when exhibit(glimmer) and foxCaught(actor) once {
     Says "'She'll live,' says Billie, 'in the dark, with moths. She won't thrive. Nothing that burns like that was meant to be looked at by a penny a time.' She looks at you. 'When you're ready, take her back. I'll not say I told you. I'll think it.'".
   }
-  Action free_fox(actor: group, site: place) "Carry the glimmer-fox back to the water-meadows, and let her go" {
+  Action free_fox(actor: group, site: place) "Carry the glimmer-fox back to the water-meadows, and let her go" before glimmer {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(glimmer, site) and exhibit(glimmer) and here(tober_c).
+    Requires exhibit(glimmer) and here(tober_c).
     On success { Retract exhibit(glimmer). Retract travels(glimmer). Assert at(glimmer, meadow_c). Assert foxFreed(actor). Assert offstage(glimmer). Decrease draw(wapshotts) by 3 or to nothing. Decrease exhibits(wapshotts) by 1 or to nothing. Increase regard(billie) by 2. Increase draw(wapshotts) by 1. }
     Result "You carry her down in the sack to the frost-line and open it, and she steps out into the grass and stands, and her brush comes up and lights, slowly, from the root, like a wick taking. She looks back at you once. Then she is a light going away along the willows, and the grass whitening behind her. On the way back up, Billie is waiting by the field gate. She does not say anything. She walks back beside you.".
   }
@@ -322,9 +322,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "{merchant_a} weighs out the straps, and the rivets, and asks what they are for, and when you tell {merchant_a} turns quite pale and gives you an extra dozen rivets for nothing.".
     On discuss { Decrease quantity(actor, gold) by 4. Increase quantity(merchant_a, gold) by 4. Assert strapsBought(actor). }
   }
-  Action strap_cage(actor: group, site: place) "Help Lusk iron-strap the cage-wagon" {
+  Action strap_cage(actor: group, site: place) "Help Lusk iron-strap the cage-wagon" before lusk {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lusk, site) and strapsBought(actor) and not cageStrapped(wapshotts) and freeHour().
+    Requires strapsBought(actor) and not cageStrapped(wapshotts) and freeHour().
     Resolve check(actor, mending, dc_easy).
     On success { Assert cageStrapped(wapshotts). Increase regard(lusk) by 1. }
     Result "Two hours with Lusk, a forge-hammer and a bucket of rivets, fitting iron straps round the old cage-wagon's bars and across its floor. Lusk does not speak once. At the end he hangs on the bars with his whole weight, which is considerable, and bounces, and nothing gives. 'There,' he says.".
@@ -338,9 +338,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule billie_to_orchard when billieComes(billie) and dusk() and here(tober_a) and not exhibit(bramble) and not dead(bramble) and not at(billie, orchard_a) {
     Assert away(billie). Assert at(billie, orchard_a). }
   Rule billie_from_orchard when away(billie) and at(billie, orchard_a) and (exhibit(bramble) or dead(bramble) or not dusk()) { Retract away(billie). }
-  Action lure_owlbear_billie(actor: group, site: place) "Throw the honeycomb down on Lusk's net, and keep low and still beside Billie while the owlbear comes" {
+  Action lure_owlbear_billie(actor: group, site: place) "Throw the honeycomb down on Lusk's net, and keep low and still beside Billie while the owlbear comes" before bramble {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and at(billie, site) and honeyBought(actor) and netRigged(actor) and cageStrapped(wapshotts)
+    Requires at(billie, site) and honeyBought(actor) and netRigged(actor) and cageStrapped(wapshotts)
       and not exhibit(bramble) and not dead(bramble).
     Resolve check(actor, woodcraft, dc_easy).
     On success { Assert exhibit(bramble). Assert travels(bramble). Assert post(bramble, rk_beasts). Assert tolerates(bramble, actor). Assert peaceable(bramble).
@@ -350,9 +350,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Otherwise "You throw the comb, and move, a little, and the owlbear sees you and screams, and Billie drags you backwards by the collar into the hedge. The owlbear eats the honey, and stares at the hedge with its head on one side, and goes off up the orchard into the dark. 'Tomorrow,' says Billie, shaking. 'Lie stiller.' She has the comb back out of the net, somehow, sticky with straw.".
   }
   // While it warns, what brings it in instead of a fight: honey on the net, and someone for it to look at.
-  Action lure_owlbear(actor: group, site: place) "Throw the honeycomb down on Lusk's net, and draw the owlbear's eye while it comes" {
+  Action lure_owlbear(actor: group, site: place) "Throw the honeycomb down on Lusk's net, and draw the owlbear's eye while it comes" before bramble {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and honeyBought(actor) and netRigged(actor) and cageStrapped(wapshotts)
+    Requires honeyBought(actor) and netRigged(actor) and cageStrapped(wapshotts)
       and not exhibit(bramble) and not dead(bramble) and not lookLearned(actor).
     Resolve check(actor, woodcraft, dc_hard).
     On success { Assert exhibit(bramble). Assert travels(bramble). Assert post(bramble, rk_beasts). Assert tolerates(bramble, actor). Assert peaceable(bramble).
@@ -361,9 +361,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "You throw the comb down on the net, and step aside, and stand very still and low the way Billie told you, and the owlbear forgets you for the honey. It puts its whole face in the comb with a noise like a bee-skep being sat on, and you pull the rope, and the net closes, and it does not even struggle; it lies in the net licking its claws, wrapped up like a parcel, and looks at you with a round, astonished, sticky face.".
     Otherwise "You throw the comb down on the net, and the owlbear looks at it, and then at you, and decides you are more interesting than honey. It eats the honey anyway, net and all, in one gulp, and tears the net in two, and comes on.".
   }
-  Action lure_owlbear_look(actor: group, site: place) "Throw the honeycomb down on Lusk's net, and give the owlbear the Look while it comes" {
+  Action lure_owlbear_look(actor: group, site: place) "Throw the honeycomb down on Lusk's net, and give the owlbear the Look while it comes" before bramble {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and honeyBought(actor) and netRigged(actor) and cageStrapped(wapshotts)
+    Requires honeyBought(actor) and netRigged(actor) and cageStrapped(wapshotts)
       and not exhibit(bramble) and not dead(bramble) and lookLearned(actor).
     Resolve check(actor, performance, dc_fair).
     On success { Assert exhibit(bramble). Assert travels(bramble). Assert post(bramble, rk_beasts). Assert tolerates(bramble, actor). Assert peaceable(bramble).
@@ -392,17 +392,17 @@ Module circus "Wapshott's Peregrine Circus" {
   Measure looseSince(concern). Relation pinDrawn(concern).
   Rule bramble_loose_told near bramble when brambleLoose(wapshotts) once
     says "There is screaming on the green: people screaming, and under it a long, tearing, ridiculous scream that is not people. Bramble is out. She is standing in the middle of the green with the baker's whole tray of buns in her beak and the baker up the pump, and every child in the town is either running away from her or toward her." { }
-  Action recapture_honey(actor: group, site: place) "Walk out to Bramble with honey on your hands, low and slow, the way Billie showed you, and lead her home" {
+  Action recapture_honey(actor: group, site: place) "Walk out to Bramble with honey on your hands, low and slow, the way Billie showed you, and lead her home" before bramble {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and brambleLoose(wapshotts) and knows(actor, owlbear_ways) and not dead(bramble).
+    Requires brambleLoose(wapshotts) and knows(actor, owlbear_ways) and not dead(bramble).
     Resolve check(actor, woodcraft, dc_fair).
     On success { Retract brambleLoose(wapshotts). Assert peaceable(bramble). Assert tolerates(bramble, actor). Assert travels(bramble). Retract pinDrawn(wapshotts). Increase regard(billie) by 1. }
     Result "You go out to her across the green, low and slow, with your hands held out sticky with honey from the cookhouse jar, talking nonsense in a voice like a kettle; and she stops screaming, and puts down the buns, and comes and licks your hands, purring like a millstone; and you walk her home across the green with your fingers in her ruff and the whole town watching from its windows, and she goes back into her cage of her own accord and lies down with a sigh. Somebody cheers. Then everybody does.".
     Otherwise "You go out to her low and slow with honey on your hands, and she takes the honey and your sleeve with it and goes off down the street with the sleeve, screaming happily.".
   }
-  Action recapture_look(actor: group, site: place) "Draw Bramble's eye with the Look, and walk backwards to the circus with her following" {
+  Action recapture_look(actor: group, site: place) "Draw Bramble's eye with the Look, and walk backwards to the circus with her following" before bramble {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and brambleLoose(wapshotts) and lookLearned(actor) and not dead(bramble).
+    Requires brambleLoose(wapshotts) and lookLearned(actor) and not dead(bramble).
     Resolve check(actor, performance, dc_fair).
     On success { Retract brambleLoose(wapshotts). Assert peaceable(bramble). Assert tolerates(bramble, actor). Assert travels(bramble). Retract pinDrawn(wapshotts). Increase renown(actor) by 1. }
     Result "You stand in front of her and give her the Look, and she stops, and stares, and you walk backwards, slowly, all the way across the green and up the lane and through the field gate and into the cage, staring, and she follows you every step with her head on one side, staring back, like a goose after a bucket. The door clangs. You find you have to sit down. The town, which watched all of it from the windows, will be talking about it for thirty years, mostly wrongly.".
@@ -441,9 +441,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "{merchant_c} sells you a sack of cabbages and does not ask why, because the whole of {town_c} already knows why, and some of them are coming to watch.".
     On discuss { Decrease quantity(actor, gold) by 1. Increase quantity(merchant_c, gold) by 1. Assert cabbages(actor). }
   }
-  Action lead_tortoise(actor: group, site: place) "Lead the tortoise up to the circus with a cabbage on a stick" {
+  Action lead_tortoise(actor: group, site: place) "Lead the tortoise up to the circus with a cabbage on a stick" before methuselah {
     Time 30.
-    Requires able(actor) and company(actor) and at(actor, site) and at(methuselah, site) and at(actor, carrier_c) and tortoiseBought(actor) and cabbages(actor) and here(tober_c) and not tortoiseHome(wapshotts).
+    Requires at(actor, carrier_c) and tortoiseBought(actor) and cabbages(actor) and here(tober_c) and not tortoiseHome(wapshotts).
     On success { Assert tortoiseHome(wapshotts). }
     Result "It takes five hours. You walk backwards up the street of {town_c} with a cabbage on a stick, and the tortoise follows it at the pace of a minute hand, and the whole town comes out to watch, and then goes in for dinner, and comes out again, and you are still there. Children walk beside him. A dog lies down in front of him and is pushed, gently, the length of the green. By the time you turn in at the field gate, a crowd of forty is walking behind you in a procession, and the Colonel comes running out of the big top, sees it, and starts selling them tickets.".
   }
@@ -505,9 +505,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Initially Assert offstage(snake).
   Rule snake_seen when offstage(snake) and knows(party, serpent_muddle) and not snakeCaught(wapshotts) { Retract offstage(snake). Assert at(snake, tober_b). }
   Relation snakeCaught(concern).
-  Action catch_snake(actor: group, site: place) "Catch the grass snake in the pond reeds for the Colonel's menagerie" {
+  Action catch_snake(actor: group, site: place) "Catch the grass snake in the pond reeds for the Colonel's menagerie" before snake {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(snake, site) and knows(actor, serpent_muddle) and not snakeCaught(wapshotts) and here(tober_b).
+    Requires knows(actor, serpent_muddle) and not snakeCaught(wapshotts) and here(tober_b).
     Resolve check(actor, woodcraft, dc_easy).
     On success { Assert snakeCaught(wapshotts). Assert exhibit(snake). Assert travels(snake). Assert post(snake, rk_beasts). Increase draw(wapshotts) by 1. Increase exhibits(wapshotts) by 1. }
     Result "You wade in among the geese, who object, and come out with a grass snake as long as your arm, green and yellow-collared, which pretends to be dead in your hands with great conviction, tongue out. When you carry it into the menagerie Billie looks at it and says, 'It'll go in a bucket.' The Colonel, sent for, looks at it for a long time. 'THE GREAT SERPENT OF {town_b},' he says reverently. 'In a bucket. Yes.'".

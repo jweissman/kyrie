@@ -102,9 +102,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule wat_goes when watOut(wat) and hour(clock) >= 12 { Retract watOut(wat). Assert offstage(wat). }
   Rule bills_hit_reset when onRoad(wapshotts) and billsHit(?g) and not current(wapshotts, ?g) { Retract billsHit(?g). }
   Observe wat_seen near wat when watOut(wat) "A long lad with a paste-pot and a roll of gold-and-blue bills is working his way round {green_a}, whistling, pasting Sallow's over Wapshott's as fast as he can go.".
-  Action collar_wat(actor: group, site: place) "Collar the lad with the paste-pot" {
+  Action collar_wat(actor: group, site: place) "Collar the lad with the paste-pot" before wat {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(wat, site) and watOut(wat) and not watCaught(wat).
+    Requires watOut(wat) and not watCaught(wat).
     Resolve check(actor, intimidation, dc_easy).
     On success { Assert watCaught(wat). }
     Result "You have him by the collar before he can run, and he dangles, paste-brush dripping, protesting that he was at his nan's.".
@@ -120,9 +120,9 @@ Module circus "Wapshott's Peregrine Circus" {
     and not booksChanged(wapshotts) and not bandWatched(wapshotts) and day(clock) >= servedDay(wapshotts) + 1 {
     Assert booksChanged(wapshotts). Assert musicSwapped(wapshotts). }
   Relation booksChanged(concern). Relation bandWatched(concern).
-  Action watch_band(actor: group, site: place) "Sit by the band's music-stands in the backyard until the show, and see nobody touches them" {
+  Action watch_band(actor: group, site: place) "Sit by the band's music-stands in the backyard until the show, and see nobody touches them" before cookfire {
     Time untilShow(clock).
-    Requires able(actor) and company(actor) and at(actor, site) and at(cookfire, site) and noteTold(wapshotts) and pitched(wapshotts) and hour(clock) >= 17 and hour(clock) < 19
+    Requires noteTold(wapshotts) and pitched(wapshotts) and hour(clock) >= 17 and hour(clock) < 19
       and not booksChanged(wapshotts) and not bandWatched(wapshotts).
     On success { Assert bandWatched(wapshotts). }
     Result "You sit on the cookhouse steps by the band's stands with a mug of tea, and at a quarter to seven a long lad with a parcel under his arm comes round the canvas wagon, sees you, stops, and walks off again very fast, whistling, with the parcel. Fipps's books are where Fipps left them.".
@@ -156,9 +156,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule pin_drawn when fairSecond() and hour(clock) >= 5 and hour(clock) < 7 and exhibit(bramble) and not pinGuarded(wapshotts) and not pinTried(wapshotts) {
     Assert pinDrawn(wapshotts). Assert pinTried(wapshotts). }
   Relation pinGuarded(concern). Relation pinTried(concern).
-  Action sit_up_menagerie(actor: group, site: place) "Sit up all night in the menagerie, in the dark by Bramble's cage" {
+  Action sit_up_menagerie(actor: group, site: place) "Sit up all night in the menagerie, in the dark by Bramble's cage" before beastpost {
     Time untilLight(clock).
-    Requires able(actor) and company(actor) and at(actor, site) and at(beastpost, site) and exhibit(bramble) and fairFirst() and dark() and not pinGuarded(wapshotts).
+    Requires exhibit(bramble) and fairFirst() and dark() and not pinGuarded(wapshotts).
     Interrupted when raidOn(wapshotts).
     On success { Assert pinGuarded(wapshotts). Assert pinTried(wapshotts). Assert sleeCaught(slee). Increase evidence(actor) by 3. }
     Result "You sit in the straw in the dark with your back to the iron-strapped cage and Bramble breathing on your neck through the bars, warm and enormous and smelling of mutton. The hours go by. In the grey before dawn the menagerie flap lifts, very softly, and a man in a grey topper comes in with a dark-lantern, goes to the cage door, and puts his gloved hand on the pin. You stand up. Bramble, behind you, screams. Varney Slee drops the lantern and runs into a tent-pole, and you are on him before he can get up, and he sits in the straw and laughs, quite pleasantly. 'Ah,' he says. 'Well. Madame need not know. Need she?'".
@@ -177,9 +177,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule dunstan_bought when fairFirst() and hour(clock) >= 12 and not feudMended(hal) and not dunstanGone(dunstan) and not sleeExposed(slee) {
     Assert dunstanGone(dunstan). Assert away(dunstan). Assert at(dunstan, sallow_ground). }
   Observe dunstan_at_sallow near dunstan when dunstanGone(dunstan) and at(dunstan, sallow_ground) "Dunstan Quincey is here, in a blue jersey with gold piping, tumbling alone on the grass in front of the Hippodrome with a face like a shut door.".
-  Action bring_dunstan(actor: group, site: place) "Show Dunstan his father's playbill, and bring him back to his brother" {
+  Action bring_dunstan(actor: group, site: place) "Show Dunstan his father's playbill, and bring him back to his brother" before dunstan {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(dunstan, site) and dunstanGone(dunstan) and holding(actor, quincey_bill_kind).
+    Requires dunstanGone(dunstan) and holding(actor, quincey_bill_kind).
     On success { Retract dunstanGone(dunstan). Retract away(dunstan). Assert feudMended(hal). Increase regard(dunstan) by 2. Increase regard(hal) by 2. }
     Result "Dunstan reads it standing up in his blue jersey, and reads it again, and then he takes the jersey off and folds it and puts it on the camel, and walks back up the lane beside you without a word; and in the backyard of Wapshott's his brother sees him coming and drops the bucket he is carrying, and the two of them stand and look at each other across the horse lines, and Hal says, 'Your left foot's late,' and Dunstan says, 'I know,' and that is the end of it.".
   }

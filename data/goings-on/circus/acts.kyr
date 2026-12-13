@@ -53,15 +53,15 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert canvasCut(wapshotts). Retract raidOn(wapshotts). Assert offstage(raiders). Set canvas(wapshotts) to 0. }
   Rule raid_beaten when raidOn(wapshotts) and not able(raiders) { Assert raidStopped(wapshotts). Retract raidOn(wapshotts). Increase evidence(party) by 1. }
   Rule raid_gone when raidStopped(wapshotts) and not offstage(raiders) and able(raiders) { Assert offstage(raiders). }
-  Action hey_rube(actor: group, site: place) "Raise the old cry of the circus at the top of your voice: Hey Rube!" {
+  Action hey_rube(actor: group, site: place) "Raise the old cry of the circus at the top of your voice: Hey Rube!" before raiders {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(raiders, site) and raidOn(wapshotts) and (hand(actor) or regard(lusk) >= 2 or regard(honoria) >= 2).
+    Requires raidOn(wapshotts) and (hand(actor) or regard(lusk) >= 2 or regard(honoria) >= 2).
     On success { Assert raidStopped(wapshotts). Retract raidOn(wapshotts). Increase regard(lusk) by 1. Increase evidence(actor) by 1. }
     Result "You shout it: HEY RUBE! And the circus, which was asleep, is not. Wagon doors bang open all round the ring. Lusk comes round the big top in his shirt with a king-stake in each hand; eight canvasmen behind him with mallets; the Quinceys, cartwheeling; Billie with a pitchfork; and last, filling the gap between two wagons, Honoria Bulstrode in a flowered nightgown with a frying-pan. The men from Dunmere look at Honoria for a long moment. Then they are over the hedge, and one of them leaves his hat, and in the hat is a paper with the number of ropes on it and a shilling a rope, in a neat grey hand.".
   }
-  Action hey_rube_flattie(actor: group, site: place) "Shout Hey Rube! as you have heard the circus does, and hope it answers a stranger" {
+  Action hey_rube_flattie(actor: group, site: place) "Shout Hey Rube! as you have heard the circus does, and hope it answers a stranger" before raiders {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(raiders, site) and raidOn(wapshotts) and not hand(actor) and regard(lusk) < 2 and regard(honoria) < 2 and not shoutedRube(actor).
+    Requires raidOn(wapshotts) and not hand(actor) and regard(lusk) < 2 and regard(honoria) < 2 and not shoutedRube(actor).
     Resolve check(actor, performance, dc_hard).
     On success { Assert raidStopped(wapshotts). Retract raidOn(wapshotts). Increase evidence(actor) by 1. }
     On failure { Assert shoutedRube(actor). }
@@ -85,9 +85,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Otherwise "You tell them about the Ox of Abernant, and the biggest of them says he has heard of her and that she is in the bills in letters twice the size she is in life.".
   }
   Relation toldRaiders(group).
-  Action raiders_led(actor: group, site: place) "Lead them a dance through the guy-ropes in the dark, the way a clown goes through a crowd" {
+  Action raiders_led(actor: group, site: place) "Lead them a dance through the guy-ropes in the dark, the way a clown goes through a crowd" before raiders {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(raiders, site) and raidOn(wapshotts) and not ledRaiders(actor).
+    Requires raidOn(wapshotts) and not ledRaiders(actor).
     Resolve check(actor, tumbling, dc_fair).
     On success { Assert raidStopped(wapshotts). Retract raidOn(wapshotts). }
     On failure { Assert ledRaiders(actor). }

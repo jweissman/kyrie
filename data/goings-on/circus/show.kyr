@@ -220,21 +220,21 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert booked(actor, turn_spiel). }
   }
   // Getting ready: each the same day, for the night.
-  Action rehearse_clown(actor: group, site: place) "Rehearse tonight's turn with Mumchance" {
+  Action rehearse_clown(actor: group, site: place) "Rehearse tonight's turn with Mumchance" before mumchance {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mumchance, site) and booked(actor, turn_clown) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
+    Requires booked(actor, turn_clown) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
     On success { Set rehearsedDay(actor) to day(clock). Increase prep(actor) by 1. }
     Result "An hour with Mumchance behind the canvas wagon, with a ladder and a bucket. He shows you nothing new. He makes you do the old thing nine times, and each time he moves your weight a finger's width, and the ninth time you feel the laugh arrive before you have finished doing it, like a dog that has heard its name.".
   }
-  Action rehearse_tumble(actor: group, site: place) "Rehearse tonight's turn with the Brothers Quincey" {
+  Action rehearse_tumble(actor: group, site: place) "Rehearse tonight's turn with the Brothers Quincey" before hal {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hal, site) and at(dunstan, site) and booked(actor, turn_tumble) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
+    Requires at(dunstan, site) and booked(actor, turn_tumble) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
     On success { Set rehearsedDay(actor) to day(clock). Increase prep(actor) by 1. }
     Result "An hour in the ring with the Quinceys, one at each end, both shouting at you instead of at each other, which turns out to be very good for your timing.".
   }
-  Action rehearse_band(actor: group, site: place) "Rehearse tonight's turn with Fipps and the band" {
+  Action rehearse_band(actor: group, site: place) "Rehearse tonight's turn with Fipps and the band" before fipps {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(fipps, site) and booked(actor, turn_band) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
+    Requires booked(actor, turn_band) and rehearsedDay(actor) < day(clock) and hour(clock) < 18.
     On success { Set rehearsedDay(actor) to day(clock). Increase prep(actor) by 1. Set cuedDay(actor) to day(clock). }
     Result "An hour with the band on the steps of the cookhouse wagon. Abel Rudd, who is deaf, watches your feet and comes in on the drum exactly when your heel comes down. Fipps conducts with a sausage.".
   }

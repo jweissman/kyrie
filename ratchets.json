@@ -473,7 +473,7 @@
   "page-template.placements": {"direction":"min","value":198},
   "perk-map.boosted": {"direction":"max","value":56},
   "perk-map.tradedOff": {"direction":"max","value":17},
-  "presences.handwritten": {"direction":"min","value":964},
+  "presences.handwritten": {"direction":"min","value":920},
   "presenter-reads.imports": {"direction":"min","value":108},
   "presenter-reads.queries": {"direction":"min","value":197},
   "prices.handwritten": {"direction":"min","value":151},

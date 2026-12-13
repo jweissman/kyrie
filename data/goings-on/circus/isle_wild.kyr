@@ -85,8 +85,8 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // Ways past the hook-claws.
-  Action fire_hooks "Hold a torch up in the mouth of the hollow" at hook_den {
-    Requires at(hook_claws, hook_den) and able(hook_claws) and capable(actor, flame) and not tolerates(hook_claws, actor).
+  Action fire_hooks "Hold a torch up in the mouth of the hollow" at hook_den before hook_claws {
+    Requires able(hook_claws) and capable(actor, flame) and not tolerates(hook_claws, actor).
     Time 0.
     On success { Retract at(hook_claws, hook_den). Assert at(hook_claws, kingsfoil_hollow). Assert tolerates(hook_claws, actor). }
     Result "They do not like it. One by one the barred heads lower, and the pack goes out of the hollow by the dry stream-bed like water running out of a basin, clicking, its tails out straight. The bare earth where it lay is yours, and you know, quite clearly, that you have made an enemy of the hollow.".
@@ -106,22 +106,22 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe hatchling_clings at hook_den when colonelNamed(wapshotts) and not namedLetGo(wapshotts) and youngAshore(party) and not hookTolerates(party) "One hatchling has attached itself to the Colonel's boot, and every time the Colonel moves, it moves with the boot. The pack watches this with a patience that is almost courteous.".
 
   // Ways past the three-horn herd.
-  Action lay_bamboo "Lay a bundle of bamboo shoots before the cow and back away" at plain_mid {
-    Requires at(three_horns, plain_mid) and holding(actor, bamboo_gathered) and not tolerates(three_horns, actor).
+  Action lay_bamboo "Lay a bundle of bamboo shoots before the cow and back away" at plain_mid before three_horns {
+    Requires holding(actor, bamboo_gathered) and not tolerates(three_horns, actor).
     Time 0.
     On success { Spend bamboo_gathered from actor. Assert tolerates(three_horns, actor). }
     Result "The cow looks at the shoots, and at you, and at the calf. She takes a step, and a mouthful, and another. The herd's frill goes down, one plate at a time, like a house closing its shutters. You are, for the length of a meal, a traveller who brings bamboo.".
   }
-  Action walk_the_herd "Cross the herd-trail at the herd's own pace, never looking at the calf" at plain_mid {
-    Requires at(three_horns, plain_mid) and not tolerates(three_horns, actor).
+  Action walk_the_herd "Cross the herd-trail at the herd's own pace, never looking at the calf" at plain_mid before three_horns {
+    Requires not tolerates(three_horns, actor).
     Time 0.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert tolerates(three_horns, actor). }
     Result "You walk as they graze: three steps, a stop, three steps, a stop. You do not look at the calf. The cow's head follows you across the clay like a weathervane, and lets you go.".
     Otherwise "The cow has an exact idea of how far away you are, and it is not as far as you thought.".
   }
-  Action sit_with_herd "Ask Mumchance to sit by the calf" at plain_mid {
-    Requires at(three_horns, plain_mid) and mumchanceAboard(wapshotts) and (mumNo(wapshotts) or mumMatters(wapshotts)) and not tolerates(three_horns, actor).
+  Action sit_with_herd "Ask Mumchance to sit by the calf" at plain_mid before three_horns {
+    Requires mumchanceAboard(wapshotts) and (mumNo(wapshotts) or mumMatters(wapshotts)) and not tolerates(three_horns, actor).
     Time 0.
     On success { Assert tolerates(three_horns, actor). }
     Result "He sits down on the clay by the calf's flank with his white-gloved hands in his lap. The cow looks at him, and her breath goes in and out, three times, and she lowers her head and goes on tearing at the ferns. Mumchance does not move for an hour.".

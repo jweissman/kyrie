@@ -17,17 +17,17 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "Mumchance holds out his hand. It is the second time. 'The ladder for two,' he says. 'One climbs, one helps; the one who helps is the joke. You'll be the one who helps.' He almost smiles. 'It was Polly's part. She did it with her mouth. You'll have to do it with your feet.'".
     On discuss { Assert partnered(actor). Increase regard(mumchance) by 2. }
   }
-  Action rehearse_partner(actor: group, site: place) "Rehearse the ladder for two with Mumchance, in the empty ring" {
+  Action rehearse_partner(actor: group, site: place) "Rehearse the ladder for two with Mumchance, in the empty ring" before mumchance {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mumchance, site) and partnered(actor) and freeHour() and not partnerRehearsed(actor).
+    Requires partnered(actor) and freeHour() and not partnerRehearsed(actor).
     Resolve check(actor, tumbling, dc_fair).
     On success { Assert partnerRehearsed(actor). }
     Result "Two hours in the empty ring with the ladder. He climbs; you help; he falls. You learn where to stand so that your help is always a foot to the left of where it is needed, and how long to look at him when he lands, and that the whole thing is a conversation in which you never once say a word. At the end he lies in the sawdust and you stand over him with the ladder, and he says, without moving, 'Again,' and you know that it is good.".
     Otherwise "Two hours with the ladder, and every time he falls you catch him, out of kindness, which ruins it. 'Don't help,' he says. 'Help wrongly. Tomorrow.'".
   }
-  Action learn_riposte(actor: group, site: place) "Learn the Riposte from Mumchance: stand in the ring while he throws custards" {
+  Action learn_riposte(actor: group, site: place) "Learn the Riposte from Mumchance: stand in the ring while he throws custards" before mumchance {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mumchance, site) and knowsWhyNow(actor) and answerLearned(actor) and freeHour()
+    Requires knowsWhyNow(actor) and answerLearned(actor) and freeHour()
       and not riposteLearned(actor) and triedRiposteDay(actor) < day(clock).
     Resolve check(actor, tumbling, dc_hard).
     On success { Assert riposteLearned(actor). Assert teaches(mumchance, riposte). Increase regard(mumchance) by 1. }
@@ -53,9 +53,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "An hour beside the bath-chair while the town goes by, with Mother Pell giving you voices like sweets: the innkeeper, a goose, Augustus, Augustus as a goose. 'Don't copy,' she says. 'Copying is mockery, and mockery is cheap. Listen. Listen till you could love them for an hour. Then give it them back.' Toward the end a carter passes, cursing his horse, and you give him back his own curse, in his own voice, and he stops and turns round, quite certain his brother is behind him. Mother Pell claps her mittens. 'The Echo,' she says. 'First step to the Mirror, Gus would say. He only says that because he never could do it.'".
     Otherwise "An hour of voices, and every one of them comes out as you doing a voice. 'You're listening to yourself,' says Mother Pell. 'Listen to them. Tomorrow.'".
   }
-  Action learn_reversal(actor: group, site: place) "Ask Pell and Fell to teach you the mirror-door together" {
+  Action learn_reversal(actor: group, site: place) "Ask Pell and Fell to teach you the mirror-door together" before mumchance {
     Time 12.
-    Requires able(actor) and company(actor) and at(actor, site) and at(mumchance, site) and at(motherpell, site) and pellAndFellMet(mumchance) and riposteLearned(actor) and echoLearned(actor)
+    Requires at(motherpell, site) and pellAndFellMet(mumchance) and riposteLearned(actor) and echoLearned(actor)
       and not reversalLearned(actor) and triedReversalDay(actor) < day(clock).
     Resolve check(actor, tumbling, dc_hard).
     On success { Assert reversalLearned(actor). Assert teaches(mumchance, reversal). Increase regard(mumchance) by 1. Increase regard(motherpell) by 1. }
@@ -122,9 +122,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert pipAsked(pip). }
   }
   Relation pipAsked(group).
-  Action help_pip(actor: group, site: place) "Work out Pip's entrée with her, the middle of it" {
+  Action help_pip(actor: group, site: place) "Work out Pip's entrée with her, the middle of it" before pip {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pip, site) and pipAsked(pip) and freeHour() and not pipReady(pip).
+    Requires pipAsked(pip) and freeHour() and not pipReady(pip).
     Resolve check(actor, performance, dc_fair).
     On success { Assert pipReady(pip). Increase regard(pip) by 2. }
     Result "You work it out together in the backyard among the washing, with Pip falling off the barrel forty times: and the middle, it turns out, is the get-up. She falls off the barrel, and gets up, and the barrel is still there, and she looks at it, and decides to forgive it, and goes to shake its hand, and it rolls away. She does it once more and you laugh out loud before you can stop, and she stops dead and stares at you. 'That's it,' she says. 'That's it, isn't it? Oh, Mumchance is going to be so cross I didn't ask him.'".

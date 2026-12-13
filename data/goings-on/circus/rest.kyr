@@ -121,9 +121,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Discovery seal_seen "On top of Old Tom's hoard on the gatehouse tower lies a gold seal-ring with a crowned wheel." { Known by jabez. }
   Rule seal_noticed when at(party, gate_tower) and sealLost(tobias) and not knows(party, seal_seen) says "On top of the raven's hoard, catching the light, lies a heavy gold seal-ring with a crowned wheel cut in it." teaches seal_seen { }
   Relation sealLost(group). Relation sealBack(group).
-  Action take_seal(actor: group, site: place) "Take the seal-ring off the raven's hoard while he is watching" {
+  Action take_seal(actor: group, site: place) "Take the seal-ring off the raven's hoard while he is watching" before seal_ring {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(seal_ring, site) and at(tom, site) and knows(actor, seal_seen).
+    Requires at(tom, site) and knows(actor, seal_seen).
     Resolve check(actor, stealth, dc_hard).
     On success { Give seal_ring to actor. }
     On failure { Assert strikes(raven_beak, party). }
@@ -131,9 +131,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Otherwise "Your hand is an inch from the ring when Old Tom drives his beak into the back of it like a cobbler's awl, and says, in Jabez's voice, 'Now then.'".
   }
   Hazard raven_beak "A raven's beak" means { Deal (1d3) physical damage to ally. }
-  Action trade_spangles(actor: group, site: place) "Spread Hench's spare spangles on the parapet for Old Tom, and take the ring while he chooses" {
+  Action trade_spangles(actor: group, site: place) "Spread Hench's spare spangles on the parapet for Old Tom, and take the ring while he chooses" before seal_ring {
     Time 2.
-    Requires able(actor) and company(actor) and at(actor, site) and at(seal_ring, site) and at(tom, site) and spangles(actor).
+    Requires at(tom, site) and spangles(actor).
     On success { Give seal_ring to actor. Retract spangles(actor). Increase regard(tom) by 1. }
     Result "You lay the spangles out on the parapet in a little galaxy, silver and gold and one green one, and Old Tom forgets the world. He goes along them one at a time, turning each over with his beak, saying 'Ah,' in Hench's voice, which he cannot possibly have heard; and you lift the ring off his hoard and he does not even look round.".
   }

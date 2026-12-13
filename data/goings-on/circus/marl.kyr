@@ -81,9 +81,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert sluiceOpened(wapshotts). Set sluiceAt(wapshotts) to watch(clock). }
   }
   Rule pit_drains when sluiceOpened(wapshotts) and watch(clock) >= sluiceAt(wapshotts) + 30 and not pitDrained(wapshotts) { Assert pitDrained(wapshotts). }
-  Action save_pike(actor: group, site: place) "Get the great pike into a canvas sling with Billie and carry it down to the river" {
+  Action save_pike(actor: group, site: place) "Get the great pike into a canvas sling with Billie and carry it down to the river" before pike {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(pike, site) and pikeStranded(pike) and not pikeSaved(pike) and not dead(pike) and regard(billie) >= 2.
+    Requires pikeStranded(pike) and not pikeSaved(pike) and not dead(pike) and regard(billie) >= 2.
     On success { Assert pikeSaved(pike). Assert offstage(pike). Increase regard(billie) by 2. }
     Result "Billie comes down the ladder with a length of canvas side-wall and two of Lusk's lads, and between the four of you, up to the knees in clay, you get the pike into it, all of it, thrashing, and carry it up the terraces like a coffin with a temper and down to the river below the sluice; and let it go. It lies in the shallows a long moment, gold eye looking at you. Then it is a long shadow going away downstream, unhurried. Billie wipes her face with her sleeve, which spreads the clay about. 'Well,' she says. 'Somebody had to.'".
   }

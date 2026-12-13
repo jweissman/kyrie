@@ -58,9 +58,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule wheel_reset when pitched(wapshotts) and wheelThrown(wapshotts) { Retract wheelThrown(wapshotts). Retract wheelSettled(wapshotts). Retract wheelOff(wapshotts). }
   Relation wheelSettled(concern).
   Observe wheel_off near lusk when wheelOff(wapshotts) and onRoad(wapshotts) "Halfway along, the canvas wagon is down on one corner in the ditch with its near hind wheel off and lying in the road, and the whole circus is standing round it giving advice. Lusk is under the axle. Bucephalus has gone on alone for a quarter of a mile, and is waiting, with his back to everybody, like a man pretending not to know his family.".
-  Action wheel_on(actor: group, site: place) "Put your shoulder under the canvas wagon while Lusk gets the wheel back on" {
+  Action wheel_on(actor: group, site: place) "Put your shoulder under the canvas wagon while Lusk gets the wheel back on" before lusk {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lusk, site) and wheelOff(wapshotts) and onRoad(wapshotts).
+    Requires wheelOff(wapshotts) and onRoad(wapshotts).
     Resolve check(actor, brawn, dc_fair).
     On success { Retract wheelOff(wapshotts). Increase regard(lusk) by 1. }
     Result "You get your shoulder under the tail of the wagon with three canvasmen and Honoria, who takes most of it, and heave, and the corner comes up out of the ditch an inch, two, and Lusk slides the wheel on and drives the pin home with the heel of his hand. A cheer. Bucephalus, a quarter of a mile off, turns round and comes back as if it had been his idea.".
@@ -89,9 +89,9 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation sellsTo(place, group).
   Initially Assert sellsTo(tober_a, merchant_a). Initially Assert sellsTo(tober_b, merchant_b). Initially Assert sellsTo(tober_c, merchant_c).
   Measure haggledDay(group).
-  Action haggle_larder(actor: group, seller: group, site: place) "Talk {seller} down on flour, oats and bacon for the circus's larder, four coin" {
+  Action haggle_larder(actor: group, seller: group, site: place) "Talk {seller} down on flour, oats and bacon for the circus's larder, four coin" before seller {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(seller, site) and current(wapshotts, ?g) and sellsTo(?g, seller) and pitched(wapshotts)
+    Requires current(wapshotts, ?g) and sellsTo(?g, seller) and pitched(wapshotts)
       and quantity(actor, gold) >= 4 and haggledDay(actor) < day(clock) and larder(wapshotts) < 8
       and knows(actor, larder_known).
     Resolve check(actor, persuasion, dc_fair).
@@ -107,9 +107,9 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "Honoria takes them as if they were a bunch of violets. 'That's thirty dinners' worth of soup,' she says, which cannot be true, and somehow is.".
   }
   // The canvas, mended a seam at a time.
-  Action mend_canvas(actor: group, site: place) "Climb up on the big top with Lusk and mend a rotten seam" {
+  Action mend_canvas(actor: group, site: place) "Climb up on the big top with Lusk and mend a rotten seam" before lusk {
     Time 6.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lusk, site) and pitched(wapshotts) and freeHour() and canvas(wapshotts) < 3 and mendedDay(actor) < day(clock).
+    Requires pitched(wapshotts) and freeHour() and canvas(wapshotts) < 3 and mendedDay(actor) < day(clock).
     Resolve check(actor, mending, dc_fair).
     On success { Increase canvas(wapshotts) by 1. Set mendedDay(actor) to day(clock). Increase regard(lusk) by 1. }
     On failure { Set mendedDay(actor) to day(clock). }
@@ -144,9 +144,9 @@ Module circus "Wapshott's Peregrine Circus" {
     described "A foxed playbill from a fair at Marlow, twenty-four years old: MR BARNABY QUINCEY WILL PERFORM THE QUINCEY WHEEL, OF HIS OWN INVENTION. A woodcut of two men back to back, going over each other like the spokes of a wheel.".
   Item wheel_playbill "Barnaby Quincey's old playbill" is quincey_bill_kind at tober_a hidden until playbill_given.
   Discovery playbill_given "You have Barnaby Quincey's old playbill, from his trunk.".
-  Action show_brothers(actor: group, site: place) "Get both Quinceys together and show them their father's playbill" {
+  Action show_brothers(actor: group, site: place) "Get both Quinceys together and show them their father's playbill" before hal {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(hal, site) and at(dunstan, site) and holding(actor, quincey_bill_kind) and not feudMended(hal) and not dunstanGone(dunstan).
+    Requires at(dunstan, site) and holding(actor, quincey_bill_kind) and not feudMended(hal) and not dunstanGone(dunstan).
     On success { Assert feudMended(hal). Increase regard(hal) by 2. Increase regard(dunstan) by 2. Increase regard(pip) by 1. }
     Result "You put the playbill down on an upturned bucket between them, and stand back. Hal reads it. Dunstan reads it upside down, then goes round and reads it the right way up. Nobody says anything. Somewhere behind the canvas the band is tuning, badly. 'He dreamed it,' says Hal at last, hoarsely. 'He worked it out,' says Dunstan. 'On a slate.' They look at the woodcut, the two men going over each other like a wheel. 'He never said,' says Hal. 'He wanted us to think it was ours,' says Dunstan. And then, without anybody deciding, they are hitting each other, but it is mostly on the shoulders, and it turns into something else, and Pip, watching from the ring boards, bursts into tears and says she is not crying, she has sawdust in both eyes.".
   }
@@ -189,9 +189,9 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert zephAsks(zephyrine). }
   }
   Relation zephAsks(group). Relation reunited(group).
-  Action walk_down_lane(actor: group, site: place) "Walk down the tripe-lane with Zéphyrine to her mother's yard" {
+  Action walk_down_lane(actor: group, site: place) "Walk down the tripe-lane with Zéphyrine to her mother's yard" before zephyrine {
     Time 3.
-    Requires able(actor) and company(actor) and at(actor, site) and at(zephyrine, site) and zephAsks(zephyrine) and here(tober_c) and not reunited(pruett) and not showOn(wapshotts).
+    Requires zephAsks(zephyrine) and here(tober_c) and not reunited(pruett) and not showOn(wapshotts).
     On success { Assert reunited(pruett). Assert walksForHer(zephyrine). Assert at(actor, tripe_lane_c). Assert at(pruett, tripe_lane_c). Increase regard(zephyrine) by 3. Increase larder(wapshotts) by 2. }
     Result "She walks down through {town_c} beside you in her silver wrap with her chin up, past people who know her and do not know her, into the lane; and at the yard gate she stops. Mrs Pruett is scraping tripe. She does not look up. 'You've not been eating,' she says. 'I can see your collar-bones from here.' 'Mother,' says the Sylph of the Wire. 'You'll want your knife back, I expect,' says Mrs Pruett, and puts hers down, and then the two of them are holding each other in a yard full of tripe, and neither of them says anything at all, and you go and look at a wall for a while. When you come back Mrs Pruett is wrapping a great parcel of tripe and honeycomb for the circus. 'Thirty of them,' she says, 'and the horse. Tripe's good for a horse.' It is not, but nobody says so.".
   }
@@ -201,9 +201,9 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── Mumchance's knees ───────────────────────────────────────────────────────────────────────────────────────
   Relation camphor(group).
-  Action buy_camphor(actor: group, seller: group, site: place) "Buy a twist of camphor from {seller} for Mumchance's liniment, two coin" {
+  Action buy_camphor(actor: group, seller: group, site: place) "Buy a twist of camphor from {seller} for Mumchance's liniment, two coin" before seller {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(seller, site) and current(wapshotts, ?g) and sellsTo(?g, seller) and knows(actor, knees_known)
+    Requires current(wapshotts, ?g) and sellsTo(?g, seller) and knows(actor, knees_known)
       and quantity(actor, gold) >= 2 and not camphor(actor).
     On success { Decrease quantity(actor, gold) by 2. Increase quantity(seller, gold) by 2. Assert camphor(actor). }
     Result "{seller} sells you a twist of camphor in blue paper. It smells like a winter cupboard.".

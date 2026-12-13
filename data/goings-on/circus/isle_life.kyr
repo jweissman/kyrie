@@ -111,16 +111,16 @@ Module circus "Wapshott's Peregrine Circus" {
   }
 
   // ── The hook-claws and the hatchlings ────────────────────────────────────────────────────────────────────────
-  Action return_hatchlings "Set the young hook-claws down at the edge of the hollow and step back" at hook_den {
-    Requires at(hook_claws, hook_den) and able(hook_claws)
+  Action return_hatchlings "Set the young hook-claws down at the edge of the hollow and step back" at hook_den before hook_claws {
+    Requires able(hook_claws)
       and youngAshore(party) and (not colonelNamed(wapshotts) or namedLetGo(wapshotts)) and not hookTolerates(party).
     Time 0.
     On success { Assert hookTolerates(party). Assert tolerates(hook_claws, party). Assert hatchlingsHome(party). Assert at(hatchlings, hook_den). Retract youngAshore(party). }
     Result "You open the sack and set them down in the bare earth, and step back, and nobody moves. One of the young goes forward in short, stopped runs, and the biggest of the pack lowers her head to it, and makes a sound you could not have told from a purr. The pack closes round them. When it opens, you are no longer in it, and no one has looked at you since.".
   }
   Observe hook_pack_soft at hook_den when hookTolerates(party) "The pack lies up in its hollow with the young in the middle, and takes no notice of you at all.".
-  Action throw_meat "Throw the pack a ration of meat and back off" at hook_den {
-    Requires at(hook_claws, hook_den) and quantity(actor, rations) >= 2 and not tolerates(hook_claws, actor).
+  Action throw_meat "Throw the pack a ration of meat and back off" at hook_den before hook_claws {
+    Requires quantity(actor, rations) >= 2 and not tolerates(hook_claws, actor).
     Time 0.
     On success { Decrease quantity(actor, rations) by 2. Assert tolerates(hook_claws, actor). }
     Result "The meat lands among them and the pack falls on it in the old silence. You are not forgiven. You are, for as long as it takes to eat, a thing that is not worth the trouble.".

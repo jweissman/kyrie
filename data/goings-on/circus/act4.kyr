@@ -46,8 +46,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule crewe_stays when crateCome(wapshotts) and not voyaged(wapshotts) and current(wapshotts, ?g) and groundRoom(?g, rk_yard, ?r) and not at(crewe, ?r) and not away(crewe) { Assert at(crewe, ?r). }
   Observe crate_scene near sea_crate when state(sea_crate, sealed) "A sea-captain's crate is in the yard, burnt with SARN and a crowned wheel, and the wagon-hands are keeping a yard away from it.".
 
-  Action open_crate(actor: group, site: place) "Prise up the lid of the crate" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(sea_crate, site) and state(sea_crate, sealed) and not crateOpened(wapshotts).
+  Action open_crate(actor: group, site: place) "Prise up the lid of the crate" before sea_crate {
+    Requires state(sea_crate, sealed) and not crateOpened(wapshotts).
     Time 3.
     On success { Assert crateOpened(wapshotts). Assert state(sea_crate, opened). }
     Result "The lid comes up with a shriek of nails and a breath of warm air that smells of eggs and the sea. In the sawdust, in a ring, eleven loaf-big grey eggs lie in a ring like a clutch of stones. One of them rocks, a little, as you watch.".
@@ -93,14 +93,14 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe hatched_loose near hatchlings when hatchlingsLoose(wapshotts) "On the green, in the grey, the hatchlings are everywhere: on the horse-trough, in the gutters, on the stocks, one inside the pump. They are kitten-small and have a hooked claw on each foot. The geese are making a noise you would not have thought geese could.".
 
   // In town: three ways to get them back, none of them a fight.
-  Action coax_meat(actor: group, site: place) "Lay a trail of meat from the green to the beast tent" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hatchlings, site) and hatchlingsLoose(wapshotts) and quantity(actor, rations) >= 1.
+  Action coax_meat(actor: group, site: place) "Lay a trail of meat from the green to the beast tent" before hatchlings {
+    Requires hatchlingsLoose(wapshotts) and quantity(actor, rations) >= 1.
     Time 1.
     On success { Decrease quantity(actor, rations) by 1. Retract hatchlingsLoose(wapshotts). Assert hatchlingsPenned(wapshotts). Assert peaceable(hatchlings). Assert travels(hatchlings). Assert post(hatchlings, rk_beasts). }
     Result "They come in ones and twos, with their heads low and their tails out, tearing at the bait and looking over their shoulders, and after the last of it there is a pen and an open gate, and Billie shutting it.".
   }
-  Action coax_stillness(actor: group, site: place) "Sit down in the middle of the green and be a tree" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hatchlings, site) and hatchlingsLoose(wapshotts).
+  Action coax_stillness(actor: group, site: place) "Sit down in the middle of the green and be a tree" before hatchlings {
+    Requires hatchlingsLoose(wapshotts).
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Retract hatchlingsLoose(wapshotts). Assert hatchlingsPenned(wapshotts). Assert peaceable(hatchlings). Assert travels(hatchlings). Assert post(hatchlings, rk_beasts). }

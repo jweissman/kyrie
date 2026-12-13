@@ -33,8 +33,8 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert billieCageSaid(wapshotts). }
   }
   Relation billieCageSaid(concern).
-  Action read_billie(actor: group, site: place) "Look at what Billie does with her hands while the Colonel talks of the egg" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(billie, site) and at(party, landing) and not billieRead(party).
+  Action read_billie(actor: group, site: place) "Look at what Billie does with her hands while the Colonel talks of the egg" before billie {
+    Requires at(party, landing) and not billieRead(party).
     Time 0.
     Resolve check(actor, insight, dc_fair).
     On success { Assert billieRead(party). Increase regard(billie) by 1. }
@@ -44,8 +44,8 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation billieRead(group).
 
   // ── Mumchance: a man who has been silent for forty years and has never been asked to speak by anyone he trusted ──
-  Action read_mumchance(actor: group, site: place) "Watch Mumchance's face while the Colonel talks" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(mumchance, site) and atSea(wapshotts) and not mumRead(party).
+  Action read_mumchance(actor: group, site: place) "Watch Mumchance's face while the Colonel talks" before mumchance {
+    Requires atSea(wapshotts) and not mumRead(party).
     Time 0.
     Resolve check(actor, insight, dc_fair).
     On success { Assert mumRead(party). }

@@ -31,16 +31,16 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "The Colonel is on the green in less than a minute, in his nightshirt and best hat, with a bucket in one hand and the trumpet in the other. 'HERCULES!' he cries. 'MRS PETTIGREW! DAME HONORINE!' He blows. The effect is as if someone had opened a pie. Eleven small barred animals go up the pump, the church and a sleeping dray-horse; the horse bolts, taking the dray; the geese, who had begun to compose themselves, take heart. 'Colonel,' you say. 'Hush,' says the Colonel, 'they will come to the voice.'".
     On discuss { Assert chaseWorse(wapshotts). Increase hatchLosses(wapshotts) by 2. }
   }
-  Action hold_the_colonel(actor: group, site: place) "Take the trumpet from the Colonel, gently, and sit him on the horse-trough" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hatchlings, site) and hatchlingsLoose(wapshotts) and not chaseWorse(wapshotts).
+  Action hold_the_colonel(actor: group, site: place) "Take the trumpet from the Colonel, gently, and sit him on the horse-trough" before hatchlings {
+    Requires hatchlingsLoose(wapshotts) and not chaseWorse(wapshotts).
     Time 0.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert chaseWorse(wapshotts). Increase regard(billie) by 1. }
     Result "He gives it up as a child gives up a toy it has been told is dangerous. He sits on the trough in his nightshirt with his hat on and his hands between his knees, and watches Billie, in the dawn, take the town's whole night in her bucket.".
     Otherwise "The Colonel evades you with the practised skill of a man who has, for thirty years, avoided creditors.".
   }
-  Action sweep_the_tower(actor: group, site: place) "Go up the church tower with a sack and the Brothers Quincey" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hatchlings, site) and hatchlingsLoose(wapshotts) and loosePhase2(wapshotts).
+  Action sweep_the_tower(actor: group, site: place) "Go up the church tower with a sack and the Brothers Quincey" before hatchlings {
+    Requires hatchlingsLoose(wapshotts) and loosePhase2(wapshotts).
     Time 4.
     Resolve check(actor, tumbling, dc_hard).
     On success { Retract hatchlingsLoose(wapshotts). Assert hatchlingsPenned(wapshotts). Assert peaceable(hatchlings). Assert travels(hatchlings). Assert post(hatchlings, rk_beasts). }
