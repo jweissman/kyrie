@@ -1,6 +1,10 @@
 import * as ohm from 'ohm-js';
 import scene from './Scene.recipe.json';
+import { Caches } from './caches';
+import type { Module } from './module';
+import { ParseCache } from './parse-cache';
 import { PersonaScript } from './persona-script';
+import { TextHash } from './text-hash';
 import type { Beat, PageKind, PersonaParts, SceneAct, SceneFile, ScenePage } from './scene-types';
 
 // The scene script read (Scene.ohm; doc/design/direction-2026-12-01-authoring.md): front matter and pages, each page a
@@ -24,7 +28,23 @@ export class SceneScript {
   }
   static get grammar(): ohm.Grammar { return this.scene.grammar; }
   // A script, or a person's own file (.persona) read as the script it is (PersonaScript).
+  // Kept by the file, its words and the language's edition (OR-8665): the grammar's match is about 85 ms a script, and
+  // the corpus's readers (the speech census, the lints) read every script again. Each reader is given its own copy.
   static read(text: string, file = 'scene'): SceneFile {
+    const key = `\u0004read:${ParseCache.store?.edition ?? ''}:${TextHash.of(`${file}\u0000${text}`)}`;
+    const kept = this.reads.get(key) ?? ParseCache.store?.get(key) as unknown as SceneFile | undefined;
+    if (kept) { this.reads.set(key, kept); return structuredClone(kept); }
+    const read = this.parse(text, file);
+    this.reads.set(key, read);
+    ParseCache.store?.set(key, read as unknown as Module);
+    return structuredClone(read);
+  }
+  private static readonly reads = Caches.make<string, SceneFile>({ name: 'scene reads', layer: 'kyr', scope: 'process',
+    weigh: SceneScript.weight });
+  private static weight(this: void, key: string, value: SceneFile): number {
+    return Caches.parse(key.length + JSON.stringify(value).length / 2);
+  }
+  private static parse(text: string, file: string): SceneFile {
     if (PersonaScript.is(file)) { return PersonaScript.read(this.parts(text, file), file); }
     const { grammar, semantics } = this.scene;
     const match = grammar.match(text.endsWith('\n') ? text : `${text}\n`, 'script');
