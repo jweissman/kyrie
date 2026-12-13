@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { PlayTool } from '../../src/cli/play-tool';
+import { PlayTool } from '../src/cli/play-tool';
 
 const war = new RegExp([
   'First Count', 'counting.coin', 'count_coin', 'ash_tally', 'twelfth seat', "Ferryman's board",

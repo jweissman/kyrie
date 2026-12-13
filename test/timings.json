@@ -1914,7 +1914,7 @@
     "test/small/venturing-surveys.test.ts": 2827,
     "test/small/walk-error.test.ts": 970,
     "test/small/wandering.test.ts": 2864,
-    "test/small/war-stays-out-of-reference.test.ts": 9718,
+    "test/war-stays-out-of-reference.test.ts": 9718,
     "test/small/way-led-once.test.ts": 1141,
     "test/small/ways-of-a-choice.test.ts": 1190,
     "test/small/whom-in-place.test.ts": 351,
