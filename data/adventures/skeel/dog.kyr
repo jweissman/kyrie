@@ -25,25 +25,25 @@ Module skeel "Fair Weather" {
   Measure dogTrust(group). Initially Set dogTrust(admiral) to 0.
   Measure dogKindness(group). Initially Set dogKindness(party) to 0.
   Measure fedDog(group). Initially Set fedDog(party) to 0.
-  Action feed_dog(actor: group, site: place) "Throw the black dog something to eat" {
+  Action feed_dog(actor: group, site: place) "Throw the black dog something to eat" before admiral {
     Description "From a distance, and then sit down, and look away.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(admiral, site) and dogFree() and quantity(actor, rations) >= 1
+    Requires dogFree() and quantity(actor, rations) >= 1
       and fedDog(actor) != watch(clock).
     Time 2.
     On success { Decrease quantity(actor, rations) by 1. Increase dogTrust(admiral) by 1. Set fedDog(actor) to watch(clock). }
     Result "You throw it as far as you can toward him and sit down on the sand and look at the Holm. After a long time you hear him come, and stop, and come, and eat, fast, the way a starved dog eats, and go away again, but not so far.".
   }
-  Action feed_dog_eggs(actor: group, site: place) "Throw the black dog a gannet egg" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(admiral, site) and dogFree() and holding(actor, gannet_eggs_kind)
+  Action feed_dog_eggs(actor: group, site: place) "Throw the black dog a gannet egg" before admiral {
+    Requires dogFree() and holding(actor, gannet_eggs_kind)
       and fedDog(actor) != watch(clock).
     Time 2.
     On success { Increase dogTrust(admiral) by 2. Set fedDog(actor) to watch(clock). }
     Result "The egg lands and does not break. The dog comes for it, and rolls it with his nose, and breaks it, and eats it shell and all, and then looks at you as if you might be a person after all.".
   }
   Relation readDog(group).
-  Action read_dog(actor: group, site: place) "Sit downwind of the black dog, low and still, and let him come to you" {
+  Action read_dog(actor: group, site: place) "Sit downwind of the black dog, low and still, and let him come to you" before admiral {
     Description "The way you would with any frightened animal: no looking, no reaching, all the time in the world.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(admiral, site) and dogFree() and not readDog(actor).
+    Requires dogFree() and not readDog(actor).
     Time 3.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert readDog(actor). Increase dogTrust(admiral) by 2. }
@@ -52,16 +52,16 @@ Module skeel "Fair Weather" {
     Otherwise "You sit, and he watches you sit, and after a while he lies down a long way off, and so do you, and that is all.".
   }
   Observe dog_closer near admiral when dogFree() and dogTrust(admiral) >= 2 and onSands(party) "The black dog lies down twenty feet from you with his chin on his forepaws, watching you, and his tail moves, once, on the sand.".
-  Action call_dog(actor: group, site: place) "Hold out your hand to the black dog" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(admiral, site) and dogFree() and dogTrust(admiral) >= 3.
+  Action call_dog(actor: group, site: place) "Hold out your hand to the black dog" before admiral {
+    Requires dogFree() and dogTrust(admiral) >= 3.
     Time 1.
     On success { Assert following(admiral, actor). Assert knows(actor, dog_named). Assert dogFriend(actor). }
     Result "He comes, low, his whole back end going, and puts his head under your hand, and leans on your leg with all his weight, and shakes. On his rope collar there is a brass tag, green with the sea: CONSTANCY, and under it, ADMIRAL. You say his name. He looks up at you as if you had brought him something he had lost.".
   }
   Relation dogFriend(group).
   // Or run him down. He is quick, and frightened, and he will not thank you for it.
-  Action catch_dog(actor: group, site: place) "Run the black dog down" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(admiral, site) and dogFree() and onSands(actor).
+  Action catch_dog(actor: group, site: place) "Run the black dog down" before admiral {
+    Requires dogFree() and onSands(actor).
     Resolve check(actor, tumbling, dc_hard).
     On success { Assert following(admiral, actor). Assert knows(actor, dog_named). }
     Result "You run him across the sand in a long loop and he doubles back and you throw yourself on him, and for a moment it is all teeth and sand and wet black fur, and then you have him by the rope collar and he goes limp, trembling, and lets you. CONSTANCY, says the brass tag on the collar. ADMIRAL. He will come with you on the rope. He will not look at you.".
@@ -70,8 +70,8 @@ Module skeel "Fair Weather" {
   Rule catch_cost when following(admiral, party) and not dogFriend(party) and dogTrust(admiral) > 0 { Set dogTrust(admiral) to 0. }
   Observe dog_with_you near admiral when following(admiral, party) and dogFriend(party) "Admiral walks at your heel with his nose at your hand.".
   Observe dog_with_you_led near admiral when following(admiral, party) and not dogFriend(party) "Admiral comes on the end of the rope, as far from you as the rope allows.".
-  Action pet_admiral(actor: group, site: place) "Make much of Admiral" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(admiral, site) and (following(admiral, actor) or travelsWith(admiral, actor) or dogHidden(admiral) or dogWithNye(admiral)).
+  Action pet_admiral(actor: group, site: place) "Make much of Admiral" before admiral {
+    Requires (following(admiral, actor) or travelsWith(admiral, actor) or dogHidden(admiral) or dogWithNye(admiral)).
     Time 0.
     On success { Increase dogKindness(actor) by 1. }
     Result "You scratch him behind the ears and he groans and leans on you and his eyes close.".

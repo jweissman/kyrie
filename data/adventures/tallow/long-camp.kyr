@@ -18,9 +18,9 @@ Module tallow "Tallow Deep" {
     }
     Result "Rill takes the food and sets the pot upright. 'I could come with you for a while,' she says. 'I would rather see a door out of here than another face I almost know.'".
   }
-  Action lc_sword_glimmer_act(actor: group, bearer: member, foe: group, site: place) "Raise the sisters' sword against {foe}" {
+  Action lc_sword_glimmer_act(actor: group, bearer: member, foe: group, site: place) "Raise the sisters' sword against {foe}" before foe {
     Description "A brief light strikes the opponent. Any who can still fight will attack; the sword needs a day before it can shine again.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(foe, site) and able(foe)
+    Requires able(foe)
       and distinct(actor, foe) and reaches(actor, foe) and not peaceable(foe)
       and memberOf(bearer, actor) and awake(bearer) and wearing(lc_sisters_sword, bearer)
       and lcKinMet(actor) and not lcSwordAwakened(lc_sisters_sword)
@@ -33,9 +33,9 @@ Module tallow "Tallow Deep" {
     }
     Result "A brief white light runs along the sword and strikes before the fighting begins.".
   }
-  Action lc_sword_radiance_act(actor: group, bearer: member, foe: group, site: place) "Raise the sisters' sword against {foe}" {
+  Action lc_sword_radiance_act(actor: group, bearer: member, foe: group, site: place) "Raise the sisters' sword against {foe}" before foe {
     Description "A line of light strikes the opponent. Any who can still fight will attack; the sword needs a day before it can shine again.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(foe, site) and able(foe)
+    Requires able(foe)
       and distinct(actor, foe) and reaches(actor, foe) and not peaceable(foe)
       and memberOf(bearer, actor) and awake(bearer) and wearing(lc_sisters_sword, bearer)
       and lcKinMet(actor) and lcSwordAwakened(lc_sisters_sword)

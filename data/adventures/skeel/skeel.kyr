@@ -70,10 +70,9 @@ Module skeel "Fair Weather" {
     Says "'Sounding.' He holds one up: a bell of lead on a marked line. 'Heave it, let it run, read the depth off the marks as it goes slack. Tallow in the bottom. Brings you up sand, or shell, or mud.' He looks at it. 'Used to sell forty a year to the pilots. Now I sell one a year, to the Reeve's girl, and she doesn't think I know what she wants it for.'".
   }
   Relation turnedWheel(group). Measure wheelDays(group).
-  Action turn_wheel "Turn Bartle Tonkin's rope-wheel for the afternoon, for two coin" at ropewalk {
+  Action turn_wheel "Turn Bartle Tonkin's rope-wheel for the afternoon, for two coin" at ropewalk before bartle {
     Description "Hard work and no thinking. He pays at the end.".
-    Requires at(bartle, ropewalk)
-      and daylight() and wheelDays(actor) != dayN(reach).
+    Requires daylight() and wheelDays(actor) != dayN(reach).
     Time 18.
     On success { Increase quantity(actor, gold) by 2. Set wheelDays(actor) to dayN(reach). Assert turnedWheel(actor). }
     Result "You turn the wheel for three hours while Bartle walks backward away from you with the hemp, and back, and away, and the strands twist and tighten and become rope. He does not speak once. At the end he counts two coins into your hand and says, 'You'll do,' which from Bartle Tonkin is a speech.".

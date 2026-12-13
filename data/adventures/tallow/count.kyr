@@ -12,9 +12,9 @@ Module tallow "Tallow Deep" {
     says "Word comes up every road at once, as bad word does: the Ash has crossed the Mere, and is not burning anything. It is counting. Grey boards stand in the squares of the eastern marches, and men in grey write down who lives where." teaches tc_war_known {
     Assert befell(ash_count_begun). Set tcDue(party) to watch(clock) + 2160. Set tcNext(party) to watch(clock) + 480.
   }
-  Action tc_take_seat(actor: group, site: place) "Take the twelfth seat at the Ferryman's board" {
+  Action tc_take_seat(actor: group, site: place) "Take the twelfth seat at the Ferryman's board" before tc_assessor {
     Description "Swear to the Ash. Its people will know your name, and so will everyone it has counted.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(tc_assessor, site) and able(tc_assessor)
+    Requires able(tc_assessor)
       and tcAssessorHeard(actor) and not befell(company_sworn_ash) and not befell(company_sworn_ri) and not tcEnded(actor).
     Time 10 minutes.
     On success {

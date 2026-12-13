@@ -26,9 +26,9 @@ Module skeel "Fair Weather" {
   Rule dog_reunited when following(admiral, party) and knows(party, nye_known) and at(party, bothy) and not dogWithNye(admiral) says "The boy drops the knife and has his arms round the dog's neck, and his face in the wet black curls, and the dog is making a sound you have not heard a dog make." { Retract following(admiral, party). Assert dogWithNye(admiral). Assert at(admiral, bothy). Assert reunited(nye). }
   Relation reunited(group).
   // Searching the bothy by force: Ewan will fight for the boy.
-  Action force_bothy "Push past Ewan Marrock into the bothy" at skerry_landing {
+  Action force_bothy "Push past Ewan Marrock into the bothy" at skerry_landing before ewan {
     Grave "He has told you he will fight, and he will.".
-    Requires at(ewan, skerry_landing) and not ewanTrusts() and not knows(actor, nye_known).
+    Requires not ewanTrusts() and not knows(actor, nye_known).
     Time 1 minute.
     On success { Retract peaceable(ewan). Assert assails(ewan, actor). Assert ewanFought(actor). }
     Result "Ewan Marrock takes the club out of his belt.".

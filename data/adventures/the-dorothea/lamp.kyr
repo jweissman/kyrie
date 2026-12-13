@@ -95,16 +95,16 @@ Module dorothea "The Dorothea" {
   // was only ever a reading), or it carries the book and Marren fetches him in the morning, if he is still there.
   Relation bookTaken(group). Relation coinLeft(group).
   Kind lb_notebook "the surveyor's notebook" is treasure worth 50 weighing 1 described "Nine days of readings in a surveyor's hand, in pencil, going lighter toward the end. The second column of the Prefect's Table is copied out in it as a tread, with a note in the margin: NOT A LIST.".
-  Action carry_oswin(actor: group, site: place) "Take Oswin Tarn back up the stair with you, and leave his book on the bench" {
+  Action carry_oswin(actor: group, site: place) "Take Oswin Tarn back up the stair with you, and leave his book on the bench" before oswin {
     Description "A man who has not eaten in nine days, up a hundred feet of dish-worn stair. The book stays.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(oswin, site) and not oswinOut(actor) and not bookTaken(actor).
+    Requires not oswinOut(actor) and not bookTaken(actor).
     Time 6.
     On success { Assert oswinOut(actor). Retract at(oswin, lb_gallery). Assert at(oswin, lb_head). }
     Result "Tarn looks at the notebook for as long as it takes to be afraid of it, and puts it on the bench with the pencil across it, squared, like a man leaving a hat. 'It was a reading,' he says. 'Only ever a reading.' He takes your arm like a man on a ship's deck. He climbs the stair on it, one dish-worn step at a time, saying the numbers he can see in the wall, and at the trap he stops and looks up at the sky he has not seen in nine days. 'Oh,' he says. 'It's still there.'".
   }
-  Action take_oswins_book(actor: group, site: place) "Take Oswin Tarn's notebook for the Collegium, and leave him to be fetched" {
+  Action take_oswins_book(actor: group, site: place) "Take Oswin Tarn's notebook for the Collegium, and leave him to be fetched" before oswin {
     Description "The only true thing he ever found, out of the hands that found it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(oswin, site) and not oswinOut(actor) and not bookTaken(actor).
+    Requires not oswinOut(actor) and not bookTaken(actor).
     Time 1.
     On success { Give lb_notebook to actor. Assert bookTaken(actor). }
     Result "'Take it,' says Tarn, quickly, before he can think, and puts it in your hands. 'If I am wrong, say it was a copyist.' He sits down again, rather carefully, with his back to the wall and his readings gone. 'Send someone,' he says, to the lamp on the table. 'In the morning will do. I shall be very quiet.'".
@@ -112,9 +112,9 @@ Module dorothea "The Dorothea" {
   Rule voice_office at lb_gallery when at(party, lb_gallery) and memberOf(?m, party) and brings(?m, rites) and awake(?m) once
     says "{?m} reads the chalk columns end to end, lips moving, and stops where the two hands meet in a smear. 'Somebody at the Collegium wrote OWED against every year's oil,' {?m} says. 'Somebody on the island wrote KEPT over it. Two hundred years of rubbing out each other's totals.' {?m} puts a thumb in the smear and takes it away grey. 'We have an office for the dead that argues the same point, and we settle it the island's way. I know what to say to this. I'm not sure it will like being said to.'" {
   }
-  Action read_the_office "Read the office for the dead over the tally, aloud, from the lip of the well" at lb_well {
+  Action read_the_office "Read the office for the dead over the tally, aloud, from the lip of the well" at lb_well before governor {
     Description "The Governor keeps the count of the living and the lost. A cleric has a form of words for closing a count.".
-    Requires at(governor, lb_well) and not tolerates(governor, actor) and memberOf(?m, party) and brings(?m, rites) and not governorRests(actor).
+    Requires not tolerates(governor, actor) and memberOf(?m, party) and brings(?m, rites) and not governorRests(actor).
     Time 4.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert tolerates(governor, actor). Assert governorRests(actor). }
@@ -130,8 +130,8 @@ Module dorothea "The Dorothea" {
   Rule voice_hip at lb_well when at(party, lb_well) and memberOf(?m, party) and brings(?m, brawn) and awake(?m) and at(governor, lb_well) once
     says "{?m} looks at the Governor's hip for as long as it takes to be afraid of it, and then at the plate above the left knee. 'Overlap's worn on that side,' {?m} says, low. 'Two hundred years of the same stroke with the same knife. You'd get a blade into that gap, but you'd be in reach to do it.' A breath. 'I'd rather talk to it.'" {
   }
-  Action say_the_word "Say the keepers' word from the lip of the well, three times, the third lower" at lb_well {
-    Requires at(governor, lb_well) and knows(actor, lb_stopword) and not tolerates(governor, actor) and not governorRests(actor).
+  Action say_the_word "Say the keepers' word from the lip of the well, three times, the third lower" at lb_well before governor {
+    Requires knows(actor, lb_stopword) and not tolerates(governor, actor) and not governorRests(actor).
     Time 1.
     On success { Assert tolerates(governor, actor). Assert governorRests(actor). }
     Result "Nine characters, as one, three times, the third time lower. At the first the Governor's finger stops. At the second it lowers the knife. At the third it kneels, and sets its hand flat on the coping, and the green lens in its face goes slowly dark. 'Counted,' it says.".

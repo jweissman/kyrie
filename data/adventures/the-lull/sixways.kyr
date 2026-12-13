@@ -76,14 +76,14 @@ Module lull "The Lull" {
     On discuss { Assert ruthAsked(ruth). }
   }
   Relation ruthAsked(group).
-  Action buy_poppy(actor: group, site: place) "Pay Ruth Coll three coin for a twist of poppy" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ruth, site) and ruthAsked(ruth) and quantity(actor, gold) >= 3 and at(poppy, limbo).
+  Action buy_poppy(actor: group, site: place) "Pay Ruth Coll three coin for a twist of poppy" before ruth {
+    Requires ruthAsked(ruth) and quantity(actor, gold) >= 3 and at(poppy, limbo).
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(ruth, gold) by 3. Retract at(poppy, limbo). Give poppy to actor. }
     Result "Ruth weighs out the poppy, twists the paper, and writes on it. 'Steep it. Don't boil it. If she sleeps a long while, let her.'".
   }
-  Action buy_nightshade(actor: group, site: place) "Pay Ruth Coll four coin for the phial with the black thread" {
+  Action buy_nightshade(actor: group, site: place) "Pay Ruth Coll four coin for the phial with the black thread" before ruth {
     Grave "This is for Hester Lindsell to die by. It cannot be undone.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(ruth, site) and ruthAsked(ruth) and quantity(actor, gold) >= 4 and at(nightshade, limbo).
+    Requires ruthAsked(ruth) and quantity(actor, gold) >= 4 and at(nightshade, limbo).
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(ruth, gold) by 4. Retract at(nightshade, limbo). Give nightshade to actor. }
     Result "Ruth takes the phial down from the top shelf without looking at you, and puts it in your hand, and closes your fingers on it with hers. 'All of it, in something sweet,' she says. 'She'll sleep first.' Then she goes back to her mortar, and grinds, and does not look up again until you have gone.".
   }
@@ -107,9 +107,9 @@ Module lull "The Lull" {
   Discovery chair_ravels "Abel Rooke's wedding chair for Wenna Spurling has come apart at sunset in the Lull three times, in front of the whole town.".
   // A run with the cart: work that holds, because it is done in the world.
   Relation carted(group). Measure runs(group).
-  Action cart_run(actor: group, site: place) "Take a load to the mill towns with Abel Rooke, for four coin" {
+  Action cart_run(actor: group, site: place) "Take a load to the mill towns with Abel Rooke, for four coin" before abel {
     Description "Out along the march road and back: most of a day.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(abel, site) and not lullday() and not dark() and hour(clock) <= 10 and not cartedToday(actor).
+    Requires not lullday() and not dark() and hour(clock) <= 10 and not cartedToday(actor).
     Time 54.
     On success { Increase quantity(actor, gold) by 4. Assert cartedToday(actor). Increase runs(actor) by 1. Assert carted(actor). }
     Result "You load bales and barrels with Abel in the yard, and walk beside the cart behind Dulcie all day along the march road to the mill towns and back, while Abel talks: about Dulcie, about the road, about the price of hay and the way the light goes on the downs in the evening, and about Wenna, and then about the road again. He pays you at the yard gate. The money stays in your hand. It is the most ordinary thing in the world.".

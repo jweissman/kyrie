@@ -7,8 +7,8 @@ Module tallow "Tallow Deep" {
   Relation scattered(group). Relation baited(group). Relation collarRung(group).
   Measure scatteredAt(group). Measure baitedAt(group).
   Measure muffledUntil(group). Relation muffled(group).
-  Action bait_owlbear "Leave a ration of meat in the heather and back away" at scrub {
-    Requires at(owlbear, scrub) and able(owlbear)
+  Action bait_owlbear "Leave a ration of meat in the heather and back away" at scrub before owlbear {
+    Requires able(owlbear)
       and not tolerates(owlbear, actor) and quantity(actor, rations) >= 2.
     Time 0.
     On success { Decrease quantity(actor, rations) by 2. Assert tolerates(owlbear, actor). }
@@ -26,8 +26,8 @@ Module tallow "Tallow Deep" {
     On success { Spend ratsbane from actor. Assert baited(settling_rats). Set baitedAt(settling_rats) to watch(clock). }
     Result "You lay the poison in the silt where the runs go down to the water. The rats do not stir.".
   }
-  Action burn_webs "Put a flame to the webs" at spider_gallery {
-    Requires at(spiders, spider_gallery) and able(spiders)
+  Action burn_webs "Put a flame to the webs" at spider_gallery before spiders {
+    Requires able(spiders)
       and capable(actor, flame).
     Time 0.
     On success { Retract at(spiders, spider_gallery). Assert at(spiders, spider_vault). 
@@ -48,15 +48,15 @@ Module tallow "Tallow Deep" {
   Item guano_a "a sack of guano" is guano_sack at bat_chimney.
   Item guano_b "a sack of guano" is guano_sack at bat_chimney.
   Item guano_c "a sack of guano" is guano_sack at bat_chimney.
-  Action feed_slump "Heap guano on the shore for the slump" at cistern_hall {
-    Requires at(slump, cistern_hall) and able(slump)
+  Action feed_slump "Heap guano on the shore for the slump" at cistern_hall before slump {
+    Requires able(slump)
       and holding(actor, guano_sack) and not tolerates(slump, actor).
     Time 0.
     On success { Spend guano_sack from actor. Assert tolerates(slump, actor). }
     Result "You tip the sack out on the white shore. The water reaches up the stone and takes it, all of it, and the shore is clean. The hall has gone quiet. Whatever is in the water has turned away.".
   }
-  Action lay_dead "Say the Company's burial words over the stacked dead" at ossuary {
-    Requires at(ghouls, ossuary) and able(ghouls) and not ritedFailed(actor)
+  Action lay_dead "Say the Company's burial words over the stacked dead" at ossuary before ghouls {
+    Requires able(ghouls) and not ritedFailed(actor)
       and not knows(actor, vault_laid).
     Time 0.
     Resolve check(actor, rites, dc_hard).
@@ -66,8 +66,8 @@ Module tallow "Tallow Deep" {
     Otherwise "The words go out into the vault and come back changed. The nearest ghoul tips its head and smiles, and the smile is wrong in a way you recognise as grief.".
   }
   // Told by the one who held the lamp how the Foreman laid them, the words are said in his order, and the rite is easier.
-  Action lay_dead_told "Say the burial words in the order Barrick says Carr laid the dead" at ossuary {
-    Requires at(ghouls, ossuary) and able(ghouls) and not ritedFailed(actor)
+  Action lay_dead_told "Say the burial words in the order Barrick says Carr laid the dead" at ossuary before ghouls {
+    Requires able(ghouls) and not ritedFailed(actor)
       and knows(actor, vault_laid).
     Time 0.
     Resolve check(actor, rites, dc_fair).

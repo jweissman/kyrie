@@ -5,8 +5,8 @@ Module tallow "Tallow Deep" {
   // in a vault and its secret in a desk; the Tallymen keep a road they did not make; the village keeps its back
   // turned. Each of them is answerable to something it will not look at.
   Relation namesRead(group). Relation ticked(group).
-  Action read_names "Read the fourteen names aloud over the stacked dead" at ossuary {
-    Requires at(ghouls, ossuary) and able(ghouls) and holding(actor, carr_ledger) and knows(actor, ledger_read).
+  Action read_names "Read the fourteen names aloud over the stacked dead" at ossuary before ghouls {
+    Requires able(ghouls) and holding(actor, carr_ledger) and knows(actor, ledger_read).
     Time 0.
     On success { Slay ghouls. Assert laid(party). }
     Result "You read them: the first to the Foreman, who is not here, and the last to the boy in the first boots. At the ninth, the long hands lie down. At the fourteenth, no one in the vault is eating.".
@@ -48,8 +48,8 @@ Module tallow "Tallow Deep" {
   // Hunger bites: a company that has missed a meal is hurt at every half-day until it eats.
   Hazard hunger_bite "Hunger" means { Deal (1d4) physical damage to ally unless constitution save against (12). }
   Measure gnawAt(group).
-  Action play_cards "Sit in on the Tallymen's game of cards for the loan of the lantern" at tally_room {
-    Requires at(joss, tally_room) and not cardsPlayed(actor).
+  Action play_cards "Sit in on the Tallymen's game of cards for the loan of the lantern" at tally_room before joss {
+    Requires not cardsPlayed(actor).
     Time 1.
     Resolve check(actor, deception, dc_fair).
     On success { Assert cardsPlayed(actor). Assert tolerates(bend_watch, actor). Increase quantity(actor, gold) by 4. }

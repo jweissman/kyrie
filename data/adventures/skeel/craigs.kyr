@@ -54,8 +54,8 @@ Module skeel "Fair Weather" {
   }
   Rule piran_summit at pulpit when following(piran, party) and at(party, pulpit) and not piranUp(piran) says "Piran comes up into the Pulpit beside you on his hands and knees, and stands, holding the rock, and looks. He looks at the sea, and at the Holm, and at Skeel. Then he looks at the back of the niche, and you watch him find the letters there, and the ring, and the new hook. He puts his hand over the hook and holds it, as if it were warm. 'Somebody,' he says, and stops. 'It wasn't him. It was somebody.' He is quiet. Then, quite differently, like a much younger boy: 'He used to say you could see the whole world from up here. You can, nearly.'" { Assert piranUp(piran). }
   Relation piranCarried(group).
-  Action carry_piran "Get Piran up the fixed rope to the camp" at ledges {
-    Requires at(piran, ledges) and piranFell(piran) and not piranCarried(piran).
+  Action carry_piran "Get Piran up the fixed rope to the camp" at ledges before piran {
+    Requires piranFell(piran) and not piranCarried(piran).
     Time 6.
     Resolve check(actor, brawn, dc_fair).
     On success { Assert piranCarried(piran). Retract at(piran, ledges). Assert at(piran, clifftop). Assert carriedPiran(actor). }
@@ -66,9 +66,9 @@ Module skeel "Fair Weather" {
   // ── Work on the ropes ─────────────────────────────────────────────────────────────────────────────────────────────
   Measure ropeDay(group). Initially Set ropeDay(party) to 0.
   Relation climbedFor(group).
-  Action work_ropes "Work a shift on the ropes with Ebrel's crew, for eggs" at clifftop {
+  Action work_ropes "Work a shift on the ropes with Ebrel's crew, for eggs" at clifftop before ebrel {
     Description "Over the edge on a rope, a basket at your hip, three hundred feet of air under you and a gannet at every handhold.".
-    Requires at(ebrel, clifftop) and daylight()
+    Requires daylight()
       and ropeDay(actor) != dayN(reach).
     Time 18.
     Resolve check(actor, climbing, dc_fair).

@@ -10,8 +10,8 @@ Module lull "The Lull" {
     Result "A green bronze disc rests in the grit, a man with a stylus worn down to one eye. The miller says the first shift at the Lull mill was counted on this stone; nobody agrees when the wheel began.".
   }
   Initially Assert serves(lul_stone_guard, lul_aeleth).
-  Action lul_read_stone "Trace the old turn-marks on the striker stone" at strike_post {
-    Requires at(lul_aeleth, strike_post) and not lulAelethGone(actor).
+  Action lul_read_stone "Trace the old turn-marks on the striker stone" at strike_post before lul_aeleth {
+    Requires not lulAelethGone(actor).
     Time 5 minutes.
     On success { Assert knows(actor, lul_stone_record). }
     Result "The marks fall into groups of seven. They count the work week, not the sleepers who came after.".
@@ -20,8 +20,8 @@ Module lull "The Lull" {
     Says "Aeleth traces the groups with one finger. 'They kept the work, not the names,' she says. She turns the Ash board face down and goes back into the valley.".
     On discuss { Assert lulAelethGone(actor). Retract at(lul_aeleth, strike_post). Retract at(lul_stone_guard, strike_post). Assert befell(stone_elf_broken). }
   }
-  Action lul_offer_coin "Give Aeleth the old counting-coin for the empty stone" at strike_post {
-    Requires at(lul_aeleth, strike_post) and holding(actor, count_coin) and not lulAelethGone(actor).
+  Action lul_offer_coin "Give Aeleth the old counting-coin for the empty stone" at strike_post before lul_aeleth {
+    Requires holding(actor, count_coin) and not lulAelethGone(actor).
     Time 5 minutes.
     On success { Spend count_coin from actor. Assert lulAelethGone(actor). Retract at(lul_aeleth, strike_post). Retract at(lul_stone_guard, strike_post). Assert befell(stone_elf_broken). }
     Result "Aeleth turns the blank coin in her fingers. 'A place is not a person,' she says. She leaves it on the stone and walks down the valley.".
@@ -32,8 +32,8 @@ Module lull "The Lull" {
     On success { Assert assails(lul_aeleth, actor). Assert assails(lul_stone_guard, actor). }
     Result "Aeleth gives the stone-keepers a short nod. Six spears come up.".
   }
-  Action lul_serve_aeleth "Swear to keep the striker stones for the Ash" at strike_post {
-    Requires at(lul_aeleth, strike_post) and befell(company_sworn_ash) and not lulAelethGone(actor).
+  Action lul_serve_aeleth "Swear to keep the striker stones for the Ash" at strike_post before lul_aeleth {
+    Requires befell(company_sworn_ash) and not lulAelethGone(actor).
     Time 10 minutes.
     On success { Assert lulAelethGone(actor). Retract at(lul_aeleth, strike_post). Retract at(lul_stone_guard, strike_post). Assert befell(stone_elf_served). Increase quantity(actor, gold) by 8. }
     Result "Aeleth takes eight marks from the Ash's purse. She sets a grey board against the strike-post and watches the road.".

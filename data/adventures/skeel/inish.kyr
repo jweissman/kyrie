@@ -63,9 +63,9 @@ Module skeel "Fair Weather" {
     On discuss { Assert sounded(snd_bar). Increase soundings(reach) by 1. }
   }
   Relation rutterWritten(place).
-  Action write_rutter "Sit with Malachy Sennen and write the Rutter up again" at pilot_house {
+  Action write_rutter "Sit with Malachy Sennen and write the Rutter up again" at pilot_house before malachy {
     Description "Two hours at his table, with the burned book open and your soundings beside it.".
-    Requires at(malachy, pilot_house) and soundings(reach) >= 4 and not rutterWritten(reach).
+    Requires soundings(reach) >= 4 and not rutterWritten(reach).
     Time 12.
     On success { Assert rutterWritten(reach). Give rutter to actor. Assert knows(actor, rutter_known). }
     Result "You write it up with him through the afternoon. He dictates and you write, because his hand shakes; he argues with every figure and accepts every one; he draws the channel on the last clean page from memory and your soundings and gets it, he says, exactly right, and then draws it again because exactly right is not good enough. Toward the end the goat comes in and lies down by the stove. At the end he blots the page, and sits back, and looks at it. 'There,' he says. 'There's the Reach. All of her. Any fool could bring a ship in with that.' He closes the book and pushes it across the table to you. 'Somebody should.'".

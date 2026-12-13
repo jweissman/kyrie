@@ -7,9 +7,9 @@ Module dorothea "The Dorothea" {
   Relation kestrelEvaded(entity). Relation kestrelBoarding(entity).
   Measure hailAt(entity).
   Relation quiet(entity).
-  Action watch_the_hatch "Watch what passes at the after hatch" at deck {
+  Action watch_the_hatch "Watch what passes at the after hatch" at deck before jago {
     Description "Not hiding. Only being where somebody can be seen to be.".
-    Requires at(jago, deck) and not looked(actor).
+    Requires not looked(actor).
     Time 2.
     Resolve check(actor, insight, dc_easy).
     On success { Assert looked(actor). Assert knows(actor, rune_sells). }
@@ -19,9 +19,9 @@ Module dorothea "The Dorothea" {
   Relation offered(entity).
   Relation disgraced(group).
   Relation indebted(group, group).
-  Action unload_casks "Make Rune and Jago Pendry put the casks back" at deck {
+  Action unload_casks "Make Rune and Jago Pendry put the casks back" at deck before jago {
     Description "Pendry is a smuggler and a gentleman. He has no wish to fight on another man's deck.".
-    Requires at(jago, deck) and shamed(actor) and not sold(hull).
+    Requires shamed(actor) and not sold(hull).
     Time 3.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert sold(hull). Retract at(jago, deck). }
@@ -29,9 +29,9 @@ Module dorothea "The Dorothea" {
     Result "Rune lifts the first cask back onto his shoulder and carries it to the hatch, and Jago Pendry watches him do it, and watches the company's faces, and does a sum. 'Another time,' he says, with real regret, and steps over the rail. The cutter's light goes out as it left, one thing at a time.".
     Otherwise "Pendry only smiles, and holds out his hand for the purse he has already paid, and Rune cannot give it back because he has already spent it.".
   }
-  Action force_kestrel_under_the_stern "Put the Dorothea across the Kestrel's bow and make the cutter fall astern" at deck {
+  Action force_kestrel_under_the_stern "Put the Dorothea across the Kestrel's bow and make the cutter fall astern" at deck before jago {
     Description "A ship can fight without ever firing a gun. If the turn is clean, the Kestrel cannot keep her boat against the Dorothea; if it is not, the cutter's hands will have a rail to climb.".
-    Requires at(jago, deck) and not sold(hull) and not kestrelEvaded(hull) and not kestrelBoarding(hull).
+    Requires not sold(hull) and not kestrelEvaded(hull) and not kestrelBoarding(hull).
     Time 2.
     Resolve check(actor, wayfinding, dc_hard).
     On success { Assert kestrelEvaded(hull). Assert sold(hull). Retract at(jago, deck). }
@@ -39,9 +39,9 @@ Module dorothea "The Dorothea" {
     Result "Bascom puts the wheel over without asking which hand has called the turn. The Dorothea comes round hard and the Kestrel's boat snaps taut on its line; to keep his cutter off the Dorothea's stern, Pendry must let go. He does. The dark closes on him, and the casks do not move.".
     Otherwise "The Dorothea's turn comes half a point too late. Her boom sweeps the Kestrel's boat and the line parts; for one hard moment the two hulls touch, wood to wood. The cutter's hands are over the rail before the sound has finished, and the Dorothea lies shivering with her voyage stopped.".
   }
-  Action fire_kestrel_signal "Fire the Dorothea's swivel gun across the Kestrel's bow as a warning" at deck {
+  Action fire_kestrel_signal "Fire the Dorothea's swivel gun across the Kestrel's bow as a warning" at deck before jago {
     Description "It is a declaration, not a broadside. Bascom may ask why her gun has spoken, but the Kestrel cannot keep a quiet trade against open water.".
-    Requires at(jago, deck) and knows(actor, kestrel_signal) and not sold(hull)
+    Requires knows(actor, kestrel_signal) and not sold(hull)
       and not kestrelEvaded(hull) and not kestrelBoarding(hull).
     Time 1.
     On success { Assert gunFired(hull). Assert kestrelEvaded(hull). Assert sold(hull). Retract at(jago, deck). }

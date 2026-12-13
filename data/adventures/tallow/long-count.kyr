@@ -34,65 +34,65 @@ Module tallow "Tallow Deep" {
   Rule lc_ranger_sees_prints when lcCountBegun(party) and not lcCountClosed(party) and at(party, taproom)
     and memberOf(?m, party) and hasCalling(?m, calling_ranger) and awake(?m) and not knows(party, lc_count_prints)
     says "Before anyone has said a word, your ranger is looking at the floor. Three lines of wet prints come in at the door. A fourth goes across the room to Merren's chair and stops there." teaches lc_count_prints { }
-  Action lc_watch_hands(actor: group, rill: group, site: place) "Watch how {rill} holds her spear" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and lcReflection(rill)
+  Action lc_watch_hands(actor: group, rill: group, site: place) "Watch how {rill} holds her spear" before rill {
+    Requires lcReflection(rill)
       and not lcSpent(rill) and not knows(actor, lc_count_hands).
     Time 10 minutes.
     On success { Assert knows(actor, lc_count_hands). }
     Result "She holds it in her left hand, as Rill holds hers in her right. When your Rill shifts her grip, so does she, the other way.".
   }
-  Action lc_force_hand(actor: group, rill: group, site: place) "Put a spear in {rill}'s right hand" {
+  Action lc_force_hand(actor: group, rill: group, site: place) "Put a spear in {rill}'s right hand" before rill {
     Description "She is the equal of your Rill in a fight.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and able(rill)
+    Requires able(rill)
       and lcReflection(rill) and not lcSpent(rill) and knows(actor, lc_count_hands) and peaceable(rill).
     Time 0.
     On success { Retract peaceable(rill). Assert assails(rill, actor). }
     Result "She takes it. The hand closes on the shaft and keeps closing, through the wood, like water round a stick. Then she comes at you with your friend's whole weight.".
   }
-  Action lc_spar(actor: group, fighter: member, rill: group, site: place) "Have {fighter} spar with {rill}" {
+  Action lc_spar(actor: group, fighter: member, rill: group, site: place) "Have {fighter} spar with {rill}" before rill {
     Description "A warrior can learn her timing in one pass and land the first blow. Then she fights in earnest.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and able(rill)
+    Requires able(rill)
       and lcReflection(rill) and not lcSpent(rill) and peaceable(rill)
       and memberOf(fighter, actor) and awake(fighter) and hasCalling(fighter, calling_warrior).
     Time 0.
     On success { Retract peaceable(rill). Assert strikes(lc_spar_blow, rill). Assert assails(rill, actor). }
     Result "{fighter} feints left. She answers right, exactly, as a reflection answers, and {fighter} is already inside the answer. The blow lands. The thing in Rill's coat stops smiling.".
   }
-  Action lc_lift_disc(actor: group, thief: member, rill: group, site: place) "Have {thief} lift what {rill} carries in her coat" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and able(rill)
+  Action lc_lift_disc(actor: group, thief: member, rill: group, site: place) "Have {thief} lift what {rill} carries in her coat" before rill {
+    Requires able(rill)
       and lcReflection(rill) and not lcSpent(rill) and peaceable(rill)
       and memberOf(thief, actor) and awake(thief) and hasCalling(thief, calling_thief).
     Time 10 minutes.
     On success { Retract at(rill, site). Assert lcSpent(rill). Assert lcDiscHeld(rill). }
     Result "Her coat is too heavy on one side. {thief} brushes past and comes away with a brass disc. Rill pats her pocket, looks puzzled, and sits down on nothing. Her coat empties over the ground like a bucket.".
   }
-  Action lc_light_rill(actor: group, mage: member, rill: group, site: place) "Have {mage} conjure light beside {rill}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and able(rill)
+  Action lc_light_rill(actor: group, mage: member, rill: group, site: place) "Have {mage} conjure light beside {rill}" before rill {
+    Requires able(rill)
       and lcReflection(rill) and not lcSpent(rill) and peaceable(rill)
       and memberOf(mage, actor) and awake(mage) and canCast(mage, conjure_light).
     Time 10 minutes.
     On success { Retract at(rill, site). Assert lcSpent(rill). Assert lcDiscHeld(rill). }
     Result "{mage}'s light hangs at her left. Her shadow falls to the left as well, towards it. She looks at the shadow, then at the light, as if one of them has made a mistake. When the light goes out there is a wet patch, and a brass disc in it.".
   }
-  Action lc_charm_rill(actor: group, bard: member, rill: group, site: place) "Have {bard} sing Rill's mother's song to {rill}" {
+  Action lc_charm_rill(actor: group, bard: member, rill: group, site: place) "Have {bard} sing Rill's mother's song to {rill}" before rill {
     Description "A bard's song is the one thing here a reflection cannot help answering, and it answers it backwards.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and able(rill)
+    Requires able(rill)
       and lcReflection(rill) and not lcSpent(rill) and peaceable(rill) and (lcKinMet(actor) or lcAskedFour(rill))
       and memberOf(bard, actor) and awake(bard) and hasCalling(bard, calling_bard).
     Time 10 minutes.
     On success { Retract at(rill, site). Assert lcSpent(rill). Assert lcDiscHeld(rill). }
     Result "{bard} sings the tune Tavi hummed at the Tally. She joins in, and sings it from the end back to the beginning, word for word. Your Rill laughs aloud. The other one stops, ashamed, and is a puddle with a brass disc in it.".
   }
-  Action lc_still_rill(actor: group, monk: member, rill: group, site: place) "Have {monk} sit in stillness beside {rill}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and able(rill)
+  Action lc_still_rill(actor: group, monk: member, rill: group, site: place) "Have {monk} sit in stillness beside {rill}" before rill {
+    Requires able(rill)
       and lcReflection(rill) and not lcSpent(rill) and peaceable(rill)
       and memberOf(monk, actor) and awake(monk) and canCast(monk, meditate).
     Time 30 minutes.
     On success { Retract at(rill, site). Assert lcSpent(rill). Assert lcDiscHeld(rill). }
     Result "{monk} sits and breathes. She sits too. After a while it is plain that she breathes out each time {monk} breathes in. Water does that; people do not. When {monk} stops, she has stopped, and there is only a brass disc on the ground.".
   }
-  Action lc_symbol_rill(actor: group, priest: member, rill: group, site: place) "Have {priest} show {rill} the holy sign" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and able(rill)
+  Action lc_symbol_rill(actor: group, priest: member, rill: group, site: place) "Have {priest} show {rill} the holy sign" before rill {
+    Requires able(rill)
       and lcReflection(rill) and not lcSpent(rill) and peaceable(rill)
       and memberOf(priest, actor) and awake(priest) and hasCalling(priest, calling_cleric).
     Time 10 minutes.
@@ -112,18 +112,16 @@ Module tallow "Tallow Deep" {
     On success { Assert knows(actor, lc_count_prints). }
     Result "The flags by the door are wet. Three lines of prints, each with the left foot leading. A fourth line goes across to Merren's chair and stops under it.".
   }
-  Action lc_unmake_reflection(actor: group, site: place) "Tell her she is not Merren" {
+  Action lc_unmake_reflection(actor: group, site: place) "Tell her she is not Merren" before lc_merren_reflected {
     Description "She will go. What she has been sending east will stop.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_merren_reflected, site)
-      and able(lc_merren_reflected) and knows(actor, lc_merren_wrong) and not lcReflectionTurned(actor).
+    Requires able(lc_merren_reflected) and knows(actor, lc_merren_wrong) and not lcReflectionTurned(actor).
     Time 10 minutes.
     On success { Retract at(lc_merren_reflected, site). Assert lcReflectionUnmade(actor). }
     Result "She looks at her left hand for a long time. 'No,' she agrees. 'I was the count of her.' When you look again, the chair is wet and the ledger lies open at a page of numbers that read the same in neither direction.".
   }
-  Action lc_turn_reflection(actor: group, site: place) "Give her the paper boat from the sill" {
+  Action lc_turn_reflection(actor: group, site: place) "Give her the paper boat from the sill" before lc_merren_reflected {
     Description "The boat was Merren's. What the reflection makes of it is hers.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_merren_reflected, site)
-      and able(lc_merren_reflected) and knows(actor, lc_merren_wrong) and knows(actor, lc_boats_memory)
+    Requires able(lc_merren_reflected) and knows(actor, lc_merren_wrong) and knows(actor, lc_boats_memory)
       and not lcReflectionTurned(actor).
     Time 10 minutes.
     On success { Assert lcReflectionTurned(actor). Assert knows(actor, lc_true_count). Assert knows(actor, lc_counting_city). }
@@ -148,9 +146,9 @@ Module tallow "Tallow Deep" {
     On success { Assert lcPaneOpened(actor). Assert knows(actor, lc_counting_city). Assert knows(actor, lc_true_count). }
     Result "The glass gives like cold water. Beyond it are the terraces round the mere, boats lying on mud, and a long hall of tables where people sit counting. At the nearest a woman in a weather-stained coat writes in a ledger with her boots off. She does not look up. Chalked on the far wall are the Ferryman's posts and their rations, every one. Then the pane is hard again.".
   }
-  Action lc_ferryman_carries(actor: group, site: place) "Ask the Ferryman to take the boat to her" {
+  Action lc_ferryman_carries(actor: group, site: place) "Ask the Ferryman to take the boat to her" before lc_ferryman {
     Description "He would slow his raids, and go east.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_ferryman, site) and able(lc_ferryman)
+    Requires able(lc_ferryman)
       and knows(actor, lc_ferryman_east) and not lcFerrymanDoubts(actor).
     Time 10 minutes.
     On success { Assert lcFerrymanDoubts(actor). Assert lcFerrymanEast(actor). Retract at(lc_ferryman, site). }

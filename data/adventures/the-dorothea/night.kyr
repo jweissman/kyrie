@@ -47,9 +47,9 @@ Module dorothea "The Dorothea" {
     Result "You pile the island's driftwood in the lee of the wall, the dry under the wet, and soak it with the lamp-oil from the tower store, and the third attempt takes. It goes up with a roar that is a kind of joy. A quarter-mile out on the black water a small light that had been going the wrong way turns, and comes in. Marren Kestle has watched you do it from the tower door with the trimming-knife hanging from her hand. 'It's not the lamp,' she says. 'But it's the right idea.'".
     Otherwise "The wood is wet, the wind is round the wrong side, and what you get is a column of smoke and a smell. You will have to try again with something that burns.".
   }
-  Action light_the_ship "Ask Captain Bascom to hang every lantern the Dorothea has from her yards, and fire her gun" at helm {
+  Action light_the_ship "Ask Captain Bascom to hang every lantern the Dorothea has from her yards, and fire her gun" at helm before bascom {
     Description "The Captain's oil is the Captain's. A ship lit like a church can be seen a long way. It will cost her.".
-    Requires at(bascom, helm) and stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
+    Requires stormOn(party) and wenOut(party) and lampOut(party) and not beaconLit(actor) and not shipLit(actor).
     Time 2.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert shipLit(actor). Assert wenSafe(actor). Retract wenOut(actor). Retract at(wen, off_skerrow). Assert at(wen, jetty). Decrease cargo(hull) by 3 or to nothing. }

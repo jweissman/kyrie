@@ -25,8 +25,8 @@ Module lull "The Lull" {
     On discuss { Assert wennaTold(wenna). Assert abelMeans(abel). }
   }
   // Paid help with the chair: the company's work for wages comes apart with it.
-  Action help_chair(actor: group, site: place) "Help Abel Rooke with the chair's joints, for three coin" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(abel, site) and at(actor, rooke_yard) and knows(actor, chair_ravels) and not abelPaidHelp(abel) and not abelMeans(abel) and not lullday().
+  Action help_chair(actor: group, site: place) "Help Abel Rooke with the chair's joints, for three coin" before abel {
+    Requires at(actor, rooke_yard) and knows(actor, chair_ravels) and not abelPaidHelp(abel) and not abelMeans(abel) and not lullday().
     Time 18.
     On success { Increase quantity(actor, gold) by 3. Assert abelPaidHelp(abel). }
     Result "You spend the afternoon with Abel at the chair, paring tenons and driving pegs, and it is a good chair when you have done, square and sound. Abel pays you, gratefully. 'Next Lullday,' he says. 'Fourth time lucky.'".

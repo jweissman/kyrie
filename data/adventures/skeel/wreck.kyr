@@ -57,8 +57,8 @@ Module skeel "Fair Weather" {
     Says "'Then her owners have their grain back, and are glad of it, I am sure.' He spreads his hands flat on the book. 'And we have two failed seasons and the Admiral's factor at Martinmas, and a Lowland salt company on the Strand by spring, and the children of this town eating limpets off the Holm by February. I have counted it. I have counted it many times.' He looks at the stacked sacks, and his voice is very quiet. 'I have counted every grain in this building.'".
   }
   Relation watchedHands(group).
-  Action watch_hender(actor: group, site: place) "Watch Hender Brask's hands while he talks of the Lantern" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hender, site) and not watchedHands(actor) and knows(actor, wreck_known).
+  Action watch_hender(actor: group, site: place) "Watch Hender Brask's hands while he talks of the Lantern" before hender {
+    Requires not watchedHands(actor) and knows(actor, wreck_known).
     Time 1 minute.
     Resolve check(actor, insight, dc_fair).
     On success { Assert watchedHands(actor). Assert knows(actor, hender_shaken). }

@@ -7,9 +7,9 @@ Module tallow "Tallow Deep" {
   Relation lcAssessorGone(group).
   Measure lcWSupply(group). Measure lcWForce(group). Measure lcWDeploy(group). Measure lcWIntel(group). Measure lcWPolity(group).
   Measure lcASupply(group). Measure lcAForce(group). Measure lcADeploy(group). Measure lcAIntel(group). Measure lcAPolity(group).
-  Action lc_take_seat(actor: group, site: place) "Take the twelfth seat at the Ferryman's board" {
+  Action lc_take_seat(actor: group, site: place) "Take the twelfth seat at the Ferryman's board" before lc_assessor {
     Description "Swear to the Ash. Its people will know your name, and so will everyone it has counted.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(lc_assessor, site) and able(lc_assessor)
+    Requires able(lc_assessor)
       and lcAssessorHeard(actor) and not lcSwornAsh(actor) and not lcRallied(actor) and not lcWarEnded(actor).
     Time 10 minutes.
     On success { Assert lcSwornAsh(actor). Give ash_tally to actor. Increase quantity(actor, gold) by 12. Assert lcAssessorGone(actor). Retract at(lc_assessor, site). }

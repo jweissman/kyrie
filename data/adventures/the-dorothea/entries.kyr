@@ -8,9 +8,9 @@ Module dorothea "The Dorothea" {
   Measure raidAt(entity). Measure owesHouse(group).
   Initially Set quantity(latch, gold) to 80.
   Discovery latch_asked "Corwin Latch, clerk of the House at Tolleth, will pay twenty-five crowns for a crate of Ashkeld sulphur with a faded ring on the lid and his number burned into it, and twelve against the fare.".
-  Action sign_the_bond(actor: group, site: place) "Sign the House's protection bond: thirty crowns, owed" {
+  Action sign_the_bond(actor: group, site: place) "Sign the House's protection bond: thirty crowns, owed" before latch {
     Description "The guard-boat will be at Port Ness when the lugger comes. The bond is a lien on your company, to be redeemed at the Tolleth desk.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(latch, site) and raidNews(actor) and not bonded(actor) and not raidTurned(actor).
+    Requires raidNews(actor) and not bonded(actor) and not raidTurned(actor).
     Time 2.
     On success { Assert bonded(actor). Assert raidTurned(actor). Set owesHouse(actor) to 30. }
     Result "Latch writes it out fair and turns it for the company's mark. 'You will find the House exactly as grateful as it is exact,' he says. He blots it. 'The guard-boat leaves at the next tide.' It is, you think, a very good price for a very small boat.".

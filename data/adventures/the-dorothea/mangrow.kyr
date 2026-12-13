@@ -22,9 +22,9 @@ Module dorothea "The Dorothea" {
     opening when storeOpen(party) "The strong-room door is shut. A fig has put one root through the frame and another through the lock, and the iron has stopped being the stronger of the two.".
   Query inGreen(g: group) means at(g, mangrow_yard) or at(g, mangrow_store) or at(g, mangrow_creek) or at(g, mangrow_hide).
   Query onMangrow(g: group) means at(g, mangrow_pier) or at(g, mangrow_yard) or at(g, mangrow_store) or at(g, mangrow_creek) or at(g, mangrow_hide).
-  Action pay_sula(actor: group, site: place) "Pay Sula Weir three coin to pole you up the creek" {
+  Action pay_sula(actor: group, site: place) "Pay Sula Weir three coin to pole you up the creek" before weir {
     Description "The flat boat takes you to the creek mouth in forty minutes. The track takes an hour to the outstation, and the cane has its toll.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(weir, site) and at(actor, mangrow_pier) and not ferried(actor) and quantity(actor, gold) >= 3.
+    Requires at(actor, mangrow_pier) and not ferried(actor) and quantity(actor, gold) >= 3.
     Time 1.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(weir, gold) by 3. Assert ferried(actor). }
     Result "She puts the coin in the cheroot-hand and the cheroot in her mouth, which is as near as she comes to a receipt. 'Sit in the middle,' she says. 'Hands in the boat. Whatever is on the log, it is a log.'".
@@ -64,17 +64,17 @@ Module dorothea "The Dorothea" {
     On success { Spend dorothea_bark from actor. Retract fever(hull). Retract troubled(hull). }
     Result "Mab holds the pannikin and Nipper holds his nose. It takes three tries and a promise about the biscuit. By the second watch the sweat has gone cold and honest, and he is asking whether there is any more of the cheese.".
   }
-  Action pay_vail(actor: group, site: place) "Pay Ennis Vail four coin for a pannikin of the bark and an hour of his ear" {
+  Action pay_vail(actor: group, site: place) "Pay Ennis Vail four coin for a pannikin of the bark and an hour of his ear" before ennis_vail {
     Description "He is a man of principle. His principle is that he has not been paid for six years.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(ennis_vail, site) and not vailTrusts(actor) and quantity(actor, gold) >= 4.
+    Requires not vailTrusts(actor) and quantity(actor, gold) >= 4.
     Time 2.
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(ennis_vail, gold) by 4. Assert vailTrusts(actor). Assert barked(actor). Set swelter(actor) to 0. Set barkEnds(actor) to watch(clock) + 90. }
     Result "He looks at the coin as at a moth he has not seen before. 'It is not enough,' he says, 'and it is the most anyone has given me since I wrote to the Collegium.' He puts it in a packet and labels it. The pannikin, when it comes, is bitter beyond the language.".
   }
   Kind dorothea_strong_key "the strong-room key at Mangrow" is gear worth 1 weighing 0 described "A black iron key as long as a hand, on a loop of fishing-line, with a key-and-ring stamped on the bow and, scratched under it with a nail, a tally of days.".
-  Action tend_osk(actor: group, site: place) "Carry Vail's pannikin behind the cloth and sit with Perrin Osk while he drinks it" {
+  Action tend_osk(actor: group, site: place) "Carry Vail's pannikin behind the cloth and sit with Perrin Osk while he drinks it" before osk {
     Description "He will not take it from a stranger, and then he will, and then he will talk.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(osk, site) and at(actor, mangrow_hide) and vailTrusts(actor) and not oskTended(actor).
+    Requires at(actor, mangrow_hide) and vailTrusts(actor) and not oskTended(actor).
     Time 3.
     On success { Assert oskTended(actor). }
     Result "He drinks it in four swallows and a curse. You sit while the colour goes slowly up his face like water up a wick. When he can hold a cup he looks at it, and at you, and takes a long breath. 'I will tell you what I should have told the House,' he says.".
@@ -131,9 +131,9 @@ Module dorothea "The Dorothea" {
     Result "A leaf with a white underside, a trunk that bleeds when your knife goes in: a quarter of a mile up the bank, where the ground begins to rise. You strip a bale's worth, in the whining dusk, and bring it back with a face that has stopped feeling like yours.".
     Otherwise "Every tree is a fig-leaf and every fig-leaf is the wrong one. You come back with a bleeding hand and a poor opinion of botany.".
   }
-  Action sell_bark(actor: group, site: place) "Sell Wat Garrick a bale of Mangrow bark for the physic's price" {
+  Action sell_bark(actor: group, site: place) "Sell Wat Garrick a bale of Mangrow bark for the physic's price" before pellow {
     Description "He knows the physic. The physic has been asking him for it since Michaelmas.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pellow, site) and holding(actor, dorothea_bark) and quantity(pellow, gold) >= 10.
+    Requires holding(actor, dorothea_bark) and quantity(pellow, gold) >= 10.
     Time 1.
     On success { Spend dorothea_bark from actor. Increase quantity(actor, gold) by 10. Decrease quantity(pellow, gold) by 10. }
     Result "Wat Garrick weighs the bale in his hand, and sniffs it, and goes the colour of a man who has been told a price in a dream. He counts out ten coin without bargaining, which has never happened in his shop, and puts the bale on a hook behind the door where a runner will fetch it. 'There's six households I could name,' he says, 'and I won't.'".

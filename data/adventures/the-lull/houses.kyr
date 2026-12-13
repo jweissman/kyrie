@@ -74,9 +74,9 @@ Module lull "The Lull" {
     On discuss { Assert hobdayAsks(hobday). }
   }
   Relation hobdayAsks(group). Relation hobdayKnows(group).
-  Action tell_names(actor: group, site: place) "Give Hobday Pryce the names of the Weekday Club, for his gift of ten coin" {
+  Action tell_names(actor: group, site: place) "Give Hobday Pryce the names of the Weekday Club, for his gift of ten coin" before hobday {
     Grave "The Club will know who told.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(hobday, site) and hobdayAsks(hobday) and lullOpen() and not hobdayKnows(hobday).
+    Requires hobdayAsks(hobday) and lullOpen() and not hobdayKnows(hobday).
     On success { Assert hobdayKnows(hobday). Increase quantity(actor, gold) by 10. Assert informerPaid(actor). }
     Result "You give him the names, Corin's first. Hobday writes them down on his cuff with a pencil, slowly, and his face gets pinker at one of them, and he does not say which. He counts ten coins into your hand. 'A gift,' he says. 'Freely given.' He does not look at you while he says it.".
   }

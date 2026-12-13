@@ -147,21 +147,21 @@ Module lull "The Lull" {
   Rule wardens_stay_told at mill_bridge when working() and hour(clock) >= 12 and wardensStay() and at(party, mill_bridge) and not spreadFact(wardens_stayed_told)
     says "At noon Hobday Pryce comes down to the top of the bank with his staff and his sash and the wardens behind him, and stands there. He looks at the bridge, and at the young on it, and at his daughter, if she is there, and at Aldith Mote on the timbers in her white apron, if she is. He stands there while the shadow of the Mill crosses the water and reaches the bank. Then he plants his staff in the turf, and sits down on the bank beside it, and the wardens, after a moment, sit down beside him; and they watch, like everybody else." { Assert spreadFact(wardens_stayed_told). Assert wardensAside(wardens). }
   Entity wardens_stayed_told: fact "the wardens sat down".
-  Action talk_down(actor: group, site: place) "Talk Hobday Pryce down off the bank" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hobday, site) and working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club).
+  Action talk_down(actor: group, site: place) "Talk Hobday Pryce down off the bank" before hobday {
+    Requires working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club).
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert wardensAside(wardens). }
     Result "You go up the bank to him and talk, not loud: about his daughter, about what a bridge is for, about what the Lull is for, about what he will look like to the Long Table tonight if he puts his staff through a mended bridge. Hobday listens with his jaw going. Then he plants the staff, and sits down on the bank by it, heavily, and the wardens sit down with him.".
     Otherwise "Hobday hears you out, and shakes his head. 'Rest,' he says, 'is the law of the Lull. I'm sorry for it. Off the bank.'".
   }
-  Action talk_down_easy(actor: group, site: place) "Remind Hobday Pryce what you did for the mothers of Linger, and ask him to sit down" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(hobday, site) and working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club) and hobdayGrateful(hobday).
+  Action talk_down_easy(actor: group, site: place) "Remind Hobday Pryce what you did for the mothers of Linger, and ask him to sit down" before hobday {
+    Requires working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club) and hobdayGrateful(hobday).
     On success { Assert wardensAside(wardens). }
     Result "Hobday looks at you, and remembers, and his face does several things. 'That was meant,' he says at last. 'I said so.' He plants his staff in the turf and sits down on the bank beside it, and after a moment the wardens sit down too.".
   }
-  Action stand_against(actor: group, site: place) "Stand on the bridge-end between the wardens and the Club" {
+  Action stand_against(actor: group, site: place) "Stand on the bridge-end between the wardens and the Club" before wardens {
     Grave "Whatever you do to them here, you will mean.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(wardens, site) and working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club).
+    Requires working() and wardensCame(wardens) and not wardensAside(wardens) and not wardensBroke(club).
     On success { Retract peaceable(wardens). Retract peaceable(hobday). Assert hostile(wardens, actor). Assert hostile(hobday, actor). Assert assails(wardens, actor). Assert assails(hobday, actor). }
     Result "You go and stand on the end of the new timbers with your hands where they can see them, and Hobday comes down the bank at you with the wardens, and nobody in the Lull has seen this in fifty-seven years.".
   }

@@ -23,9 +23,9 @@ Module dorothea "The Dorothea" {
   // Six coin, or the company's backs at the casks, or neither and a quiet hour in the dark. Whichever it is, the
   // Dorothea goes on the noon ebb and does not wait.
   Relation booked(group). Relation workedPassage(group). Relation stowedAway(group). Relation paidFare(group). Relation asked(group).
-  Action carry_casks(actor: group, site: place) "Work your passage: carry casks up the gangway until the tide" {
+  Action carry_casks(actor: group, site: place) "Work your passage: carry casks up the gangway until the tide" before bascom {
     Description "Forty casks short of a full hold, and the whole company's backs. It works whichever call she is to make.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(bascom, site) and at(actor, quay) and asked(actor) and not booked(actor) and capable(actor, brawn) and watch(clock) < sailAfter(hull) - 2.
+    Requires at(actor, quay) and asked(actor) and not booked(actor) and capable(actor, brawn) and watch(clock) < sailAfter(hull) - 2.
     Time 8.
     On success { Assert booked(actor). Assert workedPassage(actor). }
     Result "You carry casks for an hour and a half, and the quay learns your name. Bascom says nothing, which from her is warmth. Her mate, a long man called Rune who has been watching from the rail, says you've a good back, for a landsman, and goes below.".
@@ -45,16 +45,16 @@ Module dorothea "The Dorothea" {
   // and the way home follow it (voyage.kyr, return.kyr). A company left abroad finds her coming back to where it is.
   Relation askedCalls(group).
   Relation ruddSober(group).
-  Action walk_rudd(actor: group, site: place) "Walk Fenwick Pelham up and down the quay until he can see straight" {
+  Action walk_rudd(actor: group, site: place) "Walk Fenwick Pelham up and down the quay until he can see straight" before rudd {
     Description "He will complain the whole way. It takes the better part of an hour.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(rudd, site) and at(actor, quay) and not ruddSober(actor) and not sailed(hull).
+    Requires at(actor, quay) and not ruddSober(actor) and not sailed(hull).
     Time 6.
     On success { Assert ruddSober(actor). }
     Result "You get him up between you and walk him the length of the quay and back, and again, with the gulls watching. By the third turn he has stopped swearing; by the fifth he is reading the sky. 'Southerly by dark,' he says, in a voice from a different man. 'Where am I wanted?'".
   }
-  Action pay_rudd_slate(actor: group, site: place) "Pay Fenwick Pelham's slate at the Anchor, four coin, so that he goes to bed early" for 4 gold {
+  Action pay_rudd_slate(actor: group, site: place) "Pay Fenwick Pelham's slate at the Anchor, four coin, so that he goes to bed early" before rudd for 4 gold {
     Description "The slate by the taproom door has sums on it. Four of them are his.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(rudd, site) and at(actor, quay) and not ruddSober(actor) and not sailed(hull).
+    Requires at(actor, quay) and not ruddSober(actor) and not sailed(hull).
     Time 2.
     On success { Assert ruddSober(actor). }
     Result "The barman wipes four sums off the slate with a thumb. Pelham watches it done with the face of a man at his own funeral, and says nothing, and goes in to sleep, and comes out at noon looking like a bishop.".

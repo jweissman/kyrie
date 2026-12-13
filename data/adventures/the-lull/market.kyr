@@ -23,8 +23,8 @@ Module lull "The Lull" {
   Kind lull_ribbon_kind "one of Quick Nan's ribbons, bought in the Lull" is gear worth 1 weighing 0 described "A length of bright red ribbon off Quick Nan's tray, the kind a Lull child ties to the Strike Post; bought on the Green.".
   Item nan_ribbon "one of Quick Nan's ribbons, bought in the Lull" is lull_ribbon_kind at limbo.
   Initially Assert unmeant(nan_ribbon). Initially Assert ownRavel(nan_ribbon).
-  Action buy_lull_ribbon "Buy a ribbon off Quick Nan's tray for a coin" at green {
-    Requires at(nan, green) and lullOpen() and quantity(actor, gold) >= 1 and at(nan_ribbon, limbo) and not ravelled(nan_ribbon).
+  Action buy_lull_ribbon "Buy a ribbon off Quick Nan's tray for a coin" at green before nan {
+    Requires lullOpen() and quantity(actor, gold) >= 1 and at(nan_ribbon, limbo) and not ravelled(nan_ribbon).
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(nan, gold) by 1. Retract at(nan_ribbon, limbo). Give nan_ribbon to actor. }
     Result "'Lovely choice,' says Nan, and the coin is gone into her apron before the ribbon is in your hand.".
   }
@@ -43,8 +43,8 @@ Module lull "The Lull" {
     On discuss { Assert nanConfronted(nan). }
   }
   Relation nanConfronted(group).
-  Action shame_nan(actor: group, site: place) "Tell Quick Nan what the mothers think it means when the ribbon goes" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(nan, site) and nanConfronted(nan) and not nanReformed(nan) and not nanExposed(nan) and lullOpen().
+  Action shame_nan(actor: group, site: place) "Tell Quick Nan what the mothers think it means when the ribbon goes" before nan {
+    Requires nanConfronted(nan) and not nanReformed(nan) and not nanExposed(nan) and lullOpen().
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert nanReformed(nan). Decrease quantity(nan, gold) by 6 or to nothing. }
     On failure { Assert nanShrugged(nan). }
@@ -52,8 +52,8 @@ Module lull "The Lull" {
     Otherwise "Nan hears you out with her bright smile, and says, 'Sad, love, sad,' and sells a ribbon over your shoulder to the next woman.".
   }
   Relation nanShrugged(group).
-  Action threaten_nan(actor: group, site: place) "Tell Quick Nan that if she sells another ribbon in the Lull, you will see to it she regrets it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(nan, site) and nanConfronted(nan) and not nanReformed(nan) and not nanExposed(nan) and lullOpen().
+  Action threaten_nan(actor: group, site: place) "Tell Quick Nan that if she sells another ribbon in the Lull, you will see to it she regrets it" before nan {
+    Requires nanConfronted(nan) and not nanReformed(nan) and not nanExposed(nan) and lullOpen().
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert nanReformed(nan). }
     On failure { Retract peaceable(gurney). Assert hostile(gurney, actor). Assert assails(gurney, actor). }
@@ -61,9 +61,9 @@ Module lull "The Lull" {
     Otherwise "Nan laughs, and says, 'Gurney,' and the big man comes round the trestle with his hands open, and they do not stay open.".
   }
   // The clever way: keep her talking past four, and let the sunset catch her in the Lull.
-  Action delay_nan(actor: group, site: place) "Keep Quick Nan talking until it is too late for her to leave before sunset" {
+  Action delay_nan(actor: group, site: place) "Keep Quick Nan talking until it is too late for her to leave before sunset" before nan {
     Description "She will want to be over the Tump by sunset. Talk well enough, and she will not notice the shadows.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(nan, site) and at(actor, green) and knows(actor, nan_ribbons_ravel) and lullOpen() and hour(clock) >= 14 and hour(clock) < 16 and not nanDelayed(nan) and not nanReformed(nan) and not nanExposed(nan).
+    Requires at(actor, green) and knows(actor, nan_ribbons_ravel) and lullOpen() and hour(clock) >= 14 and hour(clock) < 16 and not nanDelayed(nan) and not nanReformed(nan) and not nanExposed(nan).
     Resolve check(actor, deception, dc_fair).
     Time 6.
     On success { Assert nanDelayed(nan). }
@@ -85,8 +85,8 @@ Module lull "The Lull" {
     On discuss { Assert nanPartner(nan). }
   }
   Relation nanCarried(group).
-  Action carry_tray "Carry Quick Nan's tray through the morning on the Green, for a third of the take" at green {
-    Requires at(nan, green) and nanPartner(nan) and lullOpen() and hour(clock) < 14 and not nanCarried(actor).
+  Action carry_tray "Carry Quick Nan's tray through the morning on the Green, for a third of the take" at green before nan {
+    Requires nanPartner(nan) and lullOpen() and hour(clock) < 14 and not nanCarried(actor).
     Time 24.
     On success { Increase quantity(actor, gold) by 4. Assert nanCarried(actor). }
     Result "You stand on the Green with the tray round your neck and smile, and the Lull women come, and buy, ribbons mostly, for babies; and at two Nan counts the take on the trestle and pushes your third across. Four coin. It stays in your hand, because you will be over the Tump with it before sunset. You find you do not look at the Post on your way out.".
