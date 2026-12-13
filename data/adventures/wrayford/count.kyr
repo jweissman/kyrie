@@ -23,8 +23,8 @@ Module wrayford "The Third Night" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The board is plain enough to turn the press-gang back toward the river.".
   }
-  Action wry_local_way "Show Pinch’s bridge token at the bar" at drove_road {
-    Requires at(wry_counting_party, drove_road) and at(wry_counting_leader, drove_road)
+  Action wry_local_way "Show Pinch’s bridge token at the bar" at drove_road before wry_counting_party {
+    Requires at(wry_counting_leader, drove_road)
       and not wryDangerSettled(actor) and holding(actor, bridge_token_kind).
     Time 5 minutes.
     On success { Assert wryDangerSettled(actor). Retract at(wry_counting_party, drove_road). Retract at(wry_counting_leader, drove_road). }

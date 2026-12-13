@@ -21,9 +21,8 @@ Module wrayford "The Third Night" {
   Relation jennetKnowsTruth(group). Relation mothersMet(place). Relation mothersWalk(place). Relation mothersWalked(place).
   Measure walkDay(place).
   Relation kitInformedOn(group).
-  Action bring_jennet "Ask Jennet Hobday to come with you to Wain Row, and sit with Maudie Pardoe" at hobday_room {
-    Requires at(jennet, hobday_room)
-      and jennetKnowsTruth(jennet) and jennetTrust(jennet) >= 3 and stillHanging() and not mothersMet(wray) and not captainCome().
+  Action bring_jennet "Ask Jennet Hobday to come with you to Wain Row, and sit with Maudie Pardoe" at hobday_room before jennet {
+    Requires jennetKnowsTruth(jennet) and jennetTrust(jennet) >= 3 and stillHanging() and not mothersMet(wray) and not captainCome().
     Time 6.
     On success { Assert mothersMet(wray). Set walkDay(wray) to dayN(wray) + 1. Assert at(actor, wain_row). Assert at(jennet, pardoe_kitchen). }
     Result "She looks at the bed for a long time. Then she puts on her shawl. You walk with her the length of Bridge Street and up the Cartway and down Wain Row, and people stop in their doorways to watch the toll-keeper's widow go to the carter's widow's door. Maudie Pardoe opens it with flour on her hands. The two women look at each other. Then Maudie stands aside, and Jennet goes in, and the door shuts, and you are not asked in, and you do not ask. After an hour Maudie comes to the door and says to you, quite briskly, as if arranging a wash-day: 'In the morning. Both of them. Over the bridge, in the light, with the city behind us. And let them stop us.'".

@@ -9,9 +9,9 @@ Module wrayford "The Third Night" {
   // His father's clerk by day; at dusk he goes down to the starling under the middle arch, where he always went; home.
   Relation halAway(group).
   Relation halSat(group). Relation halConfessed(group). Relation halKept(group). Relation halToldFather(group). Relation halTold(group).
-  Action sit_hal "Sit down by Hal on the starling, the way you used to" at starling {
+  Action sit_hal "Sit down by Hal on the starling, the way you used to" at starling before hal {
     Description "Half an hour, with the river under your feet.".
-    Requires at(hal, starling) and homecomer(actor) and not halSat(actor).
+    Requires homecomer(actor) and not halSat(actor).
     Time 3.
     On success { Assert halSat(actor). }
     Result "You sit. He moves over without looking, the way he always did, to give you the dry bit. After a while his shoulder is against yours, and neither of you moves it. 'You went away,' he says to the river. 'I know why. I'd have gone with you if I'd had any sense.' The river goes under you, brown and fast and loud. 'I haven't any sense,' he says. 'I've done something.' And then he does not say what.".
@@ -38,9 +38,9 @@ Module wrayford "The Third Night" {
   Relation weptToday(group).
   // The bargain: forty crowns for the boy who drove.
   Relation bargainMade(group). Relation purseTaken(group).
-  Action take_purse(actor: group, site: place) "Take the Company's forty crowns, and give them Kit" {
+  Action take_purse(actor: group, site: place) "Take the Company's forty crowns, and give them Kit" before gidley {
     Grave "Kit will be taken to the captain, alive, for the lord's justice.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(gidley, site) and bargainMade(actor) and not purseTaken(actor)
+    Requires bargainMade(actor) and not purseTaken(actor)
       and not kitTaken(kit).
     Time 2 minutes.
     On success { Increase quantity(actor, gold) by 40. Assert purseTaken(actor). Assert kitTaken(kit). Assert kitSold(kit). Set kitTrust(kit) to 0. }

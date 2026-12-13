@@ -47,17 +47,17 @@ Module wrayford "The Third Night" {
   // Step, and it will be heard on the Wharf; a cleric can say the office there, which is quiet, takes longer than the
   // river will give, and eases the weight on the carrying. Either lets the company by; neither is the same price.
   Relation sungAtStep(group). Relation officeAtStep(group).
-  Action sing_the_step "Sing the carters' hymn over the deep water, loud enough to carry" at wades_step {
+  Action sing_the_step "Sing the carters' hymn over the deep water, loud enough to carry" at wades_step before bargeman {
     Description "The Bargeman was fed on bread. It was sung to as well, by those who knew how.".
-    Requires at(bargeman, wades_step) and able(bargeman)
+    Requires able(bargeman)
       and not tolerates(bargeman, actor) and capable(actor, performance) and knows(actor, wade_hymn).
     Time 2 minutes.
     On success { Assert tolerates(bargeman, actor). Assert sungAtStep(actor). Increase temper(wray) by 1. Assert knows(actor, bargeman_loaf). }
     Result "Your singer stands in the water to the thigh and sings it to the dark, all of it, the way the drovers did on the fell road when the drop frightened them: carry me over, Wade, carry me over. The long shape in the Step turns once, slowly, as a congregation turns, and lies down on the bottom. Across the water, on the Wharf, a window opens. Then another. By morning the eel-men will say that someone was singing at the Step, in a woman's voice, in a man's voice, and that the pike sang back.".
   }
-  Action say_the_step "Say the office of the dead over the deep water, low, and take as long as it takes" at wades_step {
+  Action say_the_step "Say the office of the dead over the deep water, low, and take as long as it takes" at wades_step before bargeman {
     Description "Quiet. And the river will not wait; the mills open at five.".
-    Requires at(bargeman, wades_step) and able(bargeman)
+    Requires able(bargeman)
       and not tolerates(bargeman, actor) and capable(actor, rites) and lowWater().
     Time 6 minutes.
     On success { Assert tolerates(bargeman, actor). Assert officeAtStep(actor). }

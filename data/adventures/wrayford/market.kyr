@@ -9,10 +9,9 @@ Module wrayford "The Third Night" {
   Discovery bench_rule "The Bench of the Bridge Company will pass any motion that costs them nothing they can be seen to lose: not money, not face with the lord, not the toll. Phrased so, they will pass anything." {
     Known by lumley, inchbold, abbess, pell.
   }
-  Action sit_gidley "Keep Alderman Gidley talking by the easel while Tom Lumley paints him" at guild_hall {
+  Action sit_gidley "Keep Alderman Gidley talking by the easel while Tom Lumley paints him" at guild_hall before gidley {
     Description "An hour of the Company's sacrifices, while the painter works.".
-    Requires at(gidley, guild_hall)
-      and at(lumley, guild_hall) and state(portrait, sketched) and not gidleySat(actor).
+    Requires at(lumley, guild_hall) and state(portrait, sketched) and not gidleySat(actor).
     Time 6.
     On success { Assert gidleySat(actor). Assert state(portrait, true_likeness). }
     Result "You ask the Alderman about the Company's burdens, and he tells you, for an hour, standing by the easel, about the cost of the bridge's upkeep, the ingratitude of carters, the lord's unreasonable rent, and his own sleepless nights, with his hand on his heart. Behind him Tom Lumley paints without once looking at his own hand. When Gidley at last goes off to his dinner, Lumley steps back from the canvas and looks at it and says, quite quietly, 'There. There he is.'".
@@ -102,9 +101,8 @@ Module wrayford "The Third Night" {
     On success { Decrease quantity(actor, gold) by 8. Assert ringFreed(actor). }
     Result "She counts the coins twice and puts the ring in your palm without a word, and writes something in the ledger, and you see that it is: lost.".
   }
-  Action argue_ring(actor: group, recipient: member, site: place) "Tell Mistress Pratt that the ring was pawned before Joss was any felon, and is the pawn's, not the lord's" at pawnshop {
-    Requires at(pratt, pawnshop)
-      and knows(actor, ring_pawned) and not ringFreed(actor) and not triedPratt(actor) and not ruling(ruled_felon) and memberOf(recipient, actor)
+  Action argue_ring(actor: group, recipient: member, site: place) "Tell Mistress Pratt that the ring was pawned before Joss was any felon, and is the pawn's, not the lord's" at pawnshop before pratt {
+    Requires knows(actor, ring_pawned) and not ringFreed(actor) and not triedPratt(actor) and not ruling(ruled_felon) and memberOf(recipient, actor)
       and quantity(actor, gold) >= 4.
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_fair).
@@ -159,9 +157,8 @@ Module wrayford "The Third Night" {
   }
   Initially Assert state(offal_cart, waiting).
   Relation inCart(entity). Relation cartFound(place).
-  Action lay_in_cart(actor: group, bearer: member, body: entity, site: place) "Lay {body} in the offal cart, under the tarpaulin" at shambles {
-    Requires at(offal_cart, shambles)
-      and memberOf(bearer, actor) and bearing(bearer, body) and (kempAgrees(actor) or boyBribed(actor)) and not dark().
+  Action lay_in_cart(actor: group, bearer: member, body: entity, site: place) "Lay {body} in the offal cart, under the tarpaulin" at shambles before offal_cart {
+    Requires memberOf(bearer, actor) and bearing(bearer, body) and (kempAgrees(actor) or boyBribed(actor)) and not dark().
     Time 3 minutes.
     On success { Retract bearing(bearer, body). Assert inCart(body). }
     Result "You lay {body} in the bottom of the tumbril, and the leavings of the Shambles go back over him, and the tarpaulin over that. It is the worst thing you have ever done, and the most necessary.".

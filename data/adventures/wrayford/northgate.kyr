@@ -15,9 +15,8 @@ Module wrayford "The Third Night" {
     On success { Assert knows(actor, wade_hymn). Decrease quantity(actor, gold) by 2. Assert gaultSat(actor). }
     Result "He looks at you and the jug and says, 'Suit yourself.' He drinks. He talks about horses, and a woman in Harbury, and the cold on the fell road at four in the morning, and how carters are all the same, and in the end, looking into the jug, how he has hanged eleven men in nineteen years and these were the first who went quiet. 'The big one sang,' he says. 'On the road. Some hymn. Carry me over, something, carry me over.' He looks into the jug. 'Till the rope.'".
   }
-  Action ask_gault_letter "Ask Gault, as he drinks, whether he kept the letter" at wheels_taproom {
-    Requires at(gault, wheels_taproom)
-      and gaultSat(actor) and not letterSeen(actor) and not triedGault(actor) and knows(actor, word_came).
+  Action ask_gault_letter "Ask Gault, as he drinks, whether he kept the letter" at wheels_taproom before gault {
+    Requires gaultSat(actor) and not letterSeen(actor) and not triedGault(actor) and knows(actor, word_came).
     Time 1.
     Resolve check(actor, insight, dc_fair).
     On success { Assert letterSeen(actor). Assert knows(actor, letter_read). }
@@ -27,10 +26,9 @@ Module wrayford "The Third Night" {
   }
   Relation triedGault(group).
   // A thief need not ask: the coat hangs on the back of his chair after the second jug.
-  Action lift_letter "Take the letter out of Gault's coat while he is at the jug" at wheels_taproom {
+  Action lift_letter "Take the letter out of Gault's coat while he is at the jug" at wheels_taproom before gault {
     Description "It hangs on the back of his chair. He is not looking.".
-    Requires at(gault, wheels_taproom)
-      and capable(actor, stealth) and not letterSeen(actor) and not triedLift(actor) and knows(actor, word_came).
+    Requires capable(actor, stealth) and not letterSeen(actor) and not triedLift(actor) and knows(actor, word_came).
     Time 1.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert letterSeen(actor). Assert knows(actor, letter_read). }
@@ -47,9 +45,8 @@ Module wrayford "The Third Night" {
   Discovery tools_pawned "Win Fenner's boy Kester has pawned his dead father's chisels, one by one, at the pawnshop in Cutler's Lane.".
   Discovery pinch_shirt "The morning after the fire, Amos Pinch sent Win Fenner his good shirt to wash, stinking of lamp-oil: a man who has never been near a lamp he could avoid.".
   // Three ways to help a proud woman: unseen, as work, or her husband's tools brought home.
-  Action leave_bread "Leave a loaf on Win Fenner's table while her back is to the copper" at fenner_copper {
-    Requires at(win, fenner_copper)
-      and knows(actor, win_proud) and not winHelped(actor) and not winRefused(actor) and quantity(actor, rations) >= 1.
+  Action leave_bread "Leave a loaf on Win Fenner's table while her back is to the copper" at fenner_copper before win {
+    Requires knows(actor, win_proud) and not winHelped(actor) and not winRefused(actor) and quantity(actor, rations) >= 1.
     Time 2 minutes.
     Resolve check(actor, stealth, dc_fair).
     On success { Decrease quantity(actor, rations) by 1. Assert winHelped(actor). }
@@ -57,9 +54,8 @@ Module wrayford "The Third Night" {
     Result "You put it down behind a pile of shirts, where the children can see it and she cannot, and go out while she is lifting the paddle. Through the window you see the eldest girl look at it, and look at her mother's back, and say nothing at all, and cut it.".
     Otherwise "She turns round before your hand is off it. 'Take that away,' she says, very quietly. 'Take it away, and don't come back with it.'".
   }
-  Action bring_washing(actor: group, carrier: member, bundle: item, site: place) "Give Win Fenner {bundle} to wash, at a shilling" at fenner_copper {
-    Requires at(win, fenner_copper)
-      and memberOf(carrier, actor) and ownedItem(bundle, carrier) and itemKind(bundle, washing_kind) and not winHelped(actor)
+  Action bring_washing(actor: group, carrier: member, bundle: item, site: place) "Give Win Fenner {bundle} to wash, at a shilling" at fenner_copper before win {
+    Requires memberOf(carrier, actor) and ownedItem(bundle, carrier) and itemKind(bundle, washing_kind) and not winHelped(actor)
       and quantity(actor, gold) >= 1.
     Time 2 minutes.
     Resolve drop(bundle, carrier).
@@ -69,9 +65,8 @@ Module wrayford "The Third Night" {
   Kind chisels_kind "Dunstan Fenner's chisels" is gear worth 3 weighing 2
     described "A roll of oiled leather with six chisels in it, the handles dark with a man's hands, the edges kept like razors.".
   Item fenner_chisels "Dunstan Fenner's chisels" is chisels_kind at pawnshop hidden until tools_pawned owned by pratt.
-  Action bring_tools(actor: group, carrier: member, roll: item, site: place) "Put {roll} on Win's table" at fenner_copper {
-    Requires at(win, fenner_copper)
-      and memberOf(carrier, actor) and ownedItem(roll, carrier) and itemKind(roll, chisels_kind) and not toolsHome(win).
+  Action bring_tools(actor: group, carrier: member, roll: item, site: place) "Put {roll} on Win's table" at fenner_copper before win {
+    Requires memberOf(carrier, actor) and ownedItem(roll, carrier) and itemKind(roll, chisels_kind) and not toolsHome(win).
     Time 2 minutes.
     Resolve drop(roll, carrier).
     On success { Assert toolsHome(win). Assert winHelped(actor). Assert winClaims(win). }
@@ -80,9 +75,8 @@ Module wrayford "The Third Night" {
   // A widow's claim, said aloud: Northgate hears it, and is the angrier and the quieter for it.
   Relation winClaimTold(group).
   Relation farrantPressed(group).
-  Action read_farrant "Watch the farrier's face while he says he saw nothing" at carters_yards {
-    Requires at(farrant, carters_yards)
-      and knows(actor, kit_said_chain) and not farrantPressed(actor) and not knows(actor, kit_reins) and not triedFarrant(actor).
+  Action read_farrant "Watch the farrier's face while he says he saw nothing" at carters_yards before farrant {
+    Requires knows(actor, kit_said_chain) and not farrantPressed(actor) and not knows(actor, kit_reins) and not triedFarrant(actor).
     Time 2 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert farrantPressed(actor). Assert knows(actor, kit_reins). }
@@ -99,9 +93,9 @@ Module wrayford "The Third Night" {
   Discovery kit_plan "At midnight on the second night Kit Pardoe and the young carters mean to burn the Bridge Company's counting-house in the Market, with lamp-oil.".
   Relation kitStoodDown(group). Relation kitTurned(group).
   Query kitPlanning() means knows(party, kit_plan) and not kitStoodDown(kit) and not kitTurned(kit) and not kitTaken(kit).
-  Action argue_kit(actor: group, site: place) "Argue Kit out of the counting-house" {
+  Action argue_kit(actor: group, site: place) "Argue Kit out of the counting-house" before kit {
     Description "He does not trust you. He might listen to reason anyway.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(kit, site) and knows(actor, kit_plan)
+    Requires knows(actor, kit_plan)
       and not kitTrusts(actor) and not kitStoodDown(kit) and not kitTurned(kit) and not kitJoined(kit) and not triedKit(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).

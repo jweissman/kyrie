@@ -26,9 +26,9 @@ Module wrayford "The Third Night" {
   Discovery ruled_felon "Pinch has ruled, in writing, at the chain, that the dead on the rail are goods of a felon: forfeit to the lord, not to pass. Whatever else they were, they are now a ruling.".
   Discovery ruled_carcass "Pinch rules that the dead may cross as carcasses, at three pence the hundredweight.".
   Discovery ruled_tithe "Pinch rules that the dead, claimed by the Abbess, cross free as her tithe.".
-  Action press_pinch(actor: group, site: place) "Press Pinch for a ruling, here, now, in front of the crowd" {
+  Action press_pinch(actor: group, site: place) "Press Pinch for a ruling, here, now, in front of the crowd" before pinch {
     Description "Loudly. He has been asked the same question all morning and has no answer.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(pinch, site) and at(actor, gate_road)
+    Requires at(actor, gate_road)
       and not pinchFlustered(pinch) and not dark().
     Time 1.
     On success { Assert pinchFlustered(pinch). Increase temper(wray) by 1. }
@@ -75,9 +75,9 @@ Module wrayford "The Third Night" {
     On success { Assert jennetOpen(jennet). Assert jennetIced(jennet). Increase jennetTrust(jennet) by 1. }
     Result "There is a long silence on the other side of the door. Then the bolt goes back. Jennet Hobday looks at the ice in your arms, and at you, and stands aside, and you carry it in and put it in the tin bath under the bed, where he is, and she watches you do it.".
   }
-  Action sit_jennet "Sit with Jennet Hobday by the bed, and say nothing" at hobday_room {
+  Action sit_jennet "Sit with Jennet Hobday by the bed, and say nothing" at hobday_room before jennet {
     Description "An hour. She does not want talking to.".
-    Requires at(jennet, hobday_room) and not jennetSat(actor).
+    Requires not jennetSat(actor).
     Time 6.
     On success { Assert jennetSat(actor). Increase jennetTrust(jennet) by 1. }
     Result "You sit. She does not tell you to go. After an hour she says, 'He took his father's place at the booth for the Company. A penny a day. He was proud of the penny.' That is all she says.".
@@ -86,17 +86,15 @@ Module wrayford "The Third Night" {
   Discovery corbin_strike "Corbin, sexton of Saint Wade's for forty years, will dig no grave in Wade's Acre while a Wrayford man hangs on the bridge. Nobody in the city can be buried until the carters come down: not the toll-keeper's boy, not Alderman Gidley's aunt.".
   // The truth, told by the one who drove, or by someone else.
   Relation kitToldJennet(group). Relation jennetTold(group). Relation jennetInformed(group).
-  Action kit_tells_jennet "Stand by Kit while he tells Jennet Hobday who was driving" at hobday_room {
-    Requires at(jennet, hobday_room)
-      and travelsWith(kit, actor) and kitConfessed(actor) and not kitToldJennet(jennet).
+  Action kit_tells_jennet "Stand by Kit while he tells Jennet Hobday who was driving" at hobday_room before jennet {
+    Requires travelsWith(kit, actor) and kitConfessed(actor) and not kitToldJennet(jennet).
     Time 3.
     On success { Assert kitToldJennet(jennet). Increase jennetTrust(jennet) by 2. Assert knows(actor, jennet_knows). }
     Result "Kit stands in the doorway with his cap in his hands, and tells her. All of it: the horse, the press, the wheel, his father lifting Ned into the cart like something precious, the bone-setter at Scar Top, the riders on the fell road. He does not cry until he gets to the part where his father said get away home. Jennet Hobday listens without moving. When he has finished she sits a long time. Then she says, 'You used to fish with him. Off the starling.' Kit nods. She looks at the sheet on the bed. 'He said you were the only one of the carters' lot who wasn't a lout.' She does not forgive him. She does not tell him to go, either.".
   }
   Discovery jennet_knows "Jennet Hobday knows who was driving, and why Wat Pardoe said he was.".
-  Action tell_jennet "Tell Jennet Hobday that Kit Pardoe was driving, and Wat took the blame" at hobday_room {
-    Requires at(jennet, hobday_room)
-      and knows(actor, kit_driving) and not kitToldJennet(jennet) and not jennetTold(jennet).
+  Action tell_jennet "Tell Jennet Hobday that Kit Pardoe was driving, and Wat took the blame" at hobday_room before jennet {
+    Requires knows(actor, kit_driving) and not kitToldJennet(jennet) and not jennetTold(jennet).
     Time 2.
     On success { Assert jennetTold(jennet). Assert jennetInformed(jennet). }
     Result "She hears you out without moving. Then she gets up, and puts on her shawl, and goes past you out of the door without a word, and down Bridge Street toward the Guildhall, walking very fast.".

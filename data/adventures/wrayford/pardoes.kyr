@@ -20,18 +20,16 @@ Module wrayford "The Third Night" {
   Item wat_coat "Wat Pardoe's coat" is wat_coat_kind at pardoe_kitchen hidden until coat_given.
   // The vigil: a night sat up with her. It is what is done in Wrayford for the dead, and she is doing it alone, for a
   // man who is not in the house.
-  Action sit_vigil "Sit up with your mother by the fire" at pardoe_kitchen {
+  Action sit_vigil "Sit up with your mother by the fire" at pardoe_kitchen before maudie {
     Description "An hour, by the fire, with the bread proving. Nobody needs to say anything.".
-    Requires at(maudie, pardoe_kitchen)
-      and homecomer(actor) and (hour(clock) >= 20 or hour(clock) < 2) and lastVigil(maudie) != dayN(wray).
+    Requires homecomer(actor) and (hour(clock) >= 20 or hour(clock) < 2) and lastVigil(maudie) != dayN(wray).
     Time 6.
     On success { Increase vigils(maudie) by 1. Set lastVigil(maudie) to dayN(wray). }
     Result "You sit up with her by the fire. The bread proves under its cloth. The clock on the dresser, which your father wound every Sunday, has stopped, and neither of you gets up to wind it.".
   }
-  Action sit_vigil_stranger "Sit up with Maudie Pardoe by the fire" at pardoe_kitchen {
+  Action sit_vigil_stranger "Sit up with Maudie Pardoe by the fire" at pardoe_kitchen before maudie {
     Description "An hour, by the fire. She has let you in; it is what is done in Wrayford for the dead.".
-    Requires at(maudie, pardoe_kitchen)
-      and stranger(actor) and maudieWelcomes(actor) and (hour(clock) >= 20 or hour(clock) < 2) and lastVigil(maudie) != dayN(wray).
+    Requires stranger(actor) and maudieWelcomes(actor) and (hour(clock) >= 20 or hour(clock) < 2) and lastVigil(maudie) != dayN(wray).
     Time 6.
     On success { Increase vigils(maudie) by 1. Set lastVigil(maudie) to dayN(wray). }
     Result "You sit up with her by the fire. She does not talk for a long time, and you do not make her.".
@@ -54,10 +52,9 @@ Module wrayford "The Third Night" {
   // Out with the young carters on the second night (northgate.kyr).
   Relation kitOut(group).
   Discovery kit_said_chain "Kit says he was at the chain the whole night of the rising, and saw nothing of the cart that went over Ned Hobday.".
-  Action sit_with_kit "Sit down by Kit on the ford-stone and say nothing" at under_arches {
+  Action sit_with_kit "Sit down by Kit on the ford-stone and say nothing" at under_arches before kit {
     Description "Half an hour by the water. He will talk or he won't.".
-    Requires at(kit, under_arches)
-      and not kitSat(actor) and not kitBetrayed(kit).
+    Requires not kitSat(actor) and not kitBetrayed(kit).
     Time 3.
     On success { Assert kitSat(actor). Increase kitTrust(kit) by 1. }
     Result "You sit down by him. The water goes by. After a long time he says, 'He used to throw me in off this stone to teach me to swim,' and after a longer time, 'I can't swim,' and almost laughs.".
@@ -70,16 +67,16 @@ Module wrayford "The Third Night" {
   }
   Observe bramble_scene at gate_road when at(bramble, gate_road) and not brambleCame(bramble) and not visitedBefore(gate_road) "Under the gatehouse wall, directly below the rail, a brindled dog lies with his chin on his paws, as close to the wall as he can get, and does not move when people step over him." teaches bramble_there.
   Relation brambleAte(group). Relation brambleCame(group). Relation brambleHome(group). Relation brambleGone(group).
-  Action coat_bramble(actor: group, giver: member, site: place) "Lay Wat's coat down by Bramble" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and memberOf(giver, actor)
+  Action coat_bramble(actor: group, giver: member, site: place) "Lay Wat's coat down by Bramble" before bramble {
+    Requires memberOf(giver, actor)
       and ownedItem(wat_coat, giver) and not brambleCame(bramble) and brambleAte(bramble).
     Time 2 minutes.
     On success { Assert brambleCame(bramble). Assert following(bramble, actor). }
     Result "You spread it on the stones by him. He gets up, stiffly, for the first time in four days, and noses at it, and lies down on it, and then looks up at you, and when you pick it up he stands and waits to be told where.".
   }
-  Action wait_bramble(actor: group, site: place) "Sit by Bramble the way a drover sits by a dog, and wait for him" {
+  Action wait_bramble(actor: group, site: place) "Sit by Bramble the way a drover sits by a dog, and wait for him" before bramble {
     Description "Not looking at him. Letting him come.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(bramble, site) and capable(actor, woodcraft)
+    Requires capable(actor, woodcraft)
       and not brambleCame(bramble) and brambleAte(bramble).
     Time 3.
     On success { Assert brambleCame(bramble). Assert following(bramble, actor). }

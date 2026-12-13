@@ -1,8 +1,7 @@
 Module wrayford "The Third Night" {
-  Action tell_corbin_lie "Tell Corbin that Dorcas Mudd asked after him" at wades_acre {
+  Action tell_corbin_lie "Tell Corbin that Dorcas Mudd asked after him" at wades_acre before corbin {
     Description "She did not.".
-    Requires at(corbin, wades_acre)
-      and dorcasTerms(actor) and corbinTerms(actor) and not corbinLied(actor) and not reconciled(wray) and not triedCorbinLie(actor).
+    Requires dorcasTerms(actor) and corbinTerms(actor) and not corbinLied(actor) and not reconciled(wray) and not triedCorbinLie(actor).
     Time 2 minutes.
     Resolve check(actor, deception, dc_fair).
     On success { Assert corbinLied(actor). }
@@ -41,17 +40,15 @@ Module wrayford "The Third Night" {
   Kind claim_kind "the Abbess's letter" is gear worth 0 weighing 0
     described "A folded sheet sealed in green wax with the Liberty's seal: THE LIBERTY OF SAINT WADE CLAIMS ITS DEAD, WAT PARDOE, DUNSTAN FENNER AND JOSS WILDER, TO BE BURIED IN WADE'S ACRE AS IT HAS ALWAYS BURIED WRAYFORD, AND THEY ARE TO CROSS AS THE LIBERTY'S TITHE. I. CRANE, ABBESS.".
   Item claim_letter "the Abbess's letter" is claim_kind at limbo.
-  Action ask_claim(actor: group, recipient: member, site: place) "Ask the Abbess to put her claim to the dead in writing" at abbess_court {
-    Requires at(abbess, abbess_court)
-      and knows(actor, abbess_terms) and abbessRegard(abbess) >= 1 and not abbessClaims(abbess) and memberOf(recipient, actor).
+  Action ask_claim(actor: group, recipient: member, site: place) "Ask the Abbess to put her claim to the dead in writing" at abbess_court before abbess {
+    Requires knows(actor, abbess_terms) and abbessRegard(abbess) >= 1 and not abbessClaims(abbess) and memberOf(recipient, actor).
     Time 1.
     Resolve acquire(claim_letter, claim_kind, recipient).
     On success { Assert abbessClaims(abbess). }
     Result "She writes it herself, without a draft, in a hand like a row of pikes, and seals it in green, and gives it to you. 'If the city stands aside,' she says, 'they are mine. Show that to the collector. Show it to the reeve. Show it to the captain, if it comes to that. And then go away and let me get on.'".
   }
-  Action argue_claim "Argue to the Abbess that charity cannot wait on jurisdiction" at abbess_court {
-    Requires at(abbess, abbess_court)
-      and knows(actor, abbess_terms) and abbessRegard(abbess) < 1 and not triedAbbess(actor).
+  Action argue_claim "Argue to the Abbess that charity cannot wait on jurisdiction" at abbess_court before abbess {
+    Requires knows(actor, abbess_terms) and abbessRegard(abbess) < 1 and not triedAbbess(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Increase abbessRegard(abbess) by 1. }
@@ -61,9 +58,8 @@ Module wrayford "The Third Night" {
   }
   Relation triedAbbess(group).
   // A cleric's office for the dead: the thing she cannot do herself, since to say it on the bridge is to cross it.
-  Action offer_rites "Offer to say the office of the dead for the three, on the bridge, as a priest of no parish" at abbess_court {
-    Requires at(abbess, abbess_court)
-      and capable(actor, rites) and not ritesOffered(actor).
+  Action offer_rites "Offer to say the office of the dead for the three, on the bridge, as a priest of no parish" at abbess_court before abbess {
+    Requires capable(actor, rites) and not ritesOffered(actor).
     Time 1.
     On success { Assert ritesOffered(actor). Increase abbessRegard(abbess) by 1. }
     Result "The Abbess takes off her spectacles. 'A priest of no parish,' she says. 'Who can stand on the lord's bridge and say the words over Wrayford's dead without it meaning that the Liberty crossed it.' For the first time she looks at you as if you were of use. 'Yes. Do. Tonight, at the curfew, under the rail. And come back to me after.'".
@@ -104,9 +100,8 @@ Module wrayford "The Third Night" {
   }
   Relation clouted(group). Relation margeryBought(group). Relation margerySettled(group).
   Discovery margery_fate "The bear, Margery, dances only for Robin Tull. If she will not dance, Sim Clout will sell her to the baiting at Harbury at Michaelmas.".
-  Action persuade_robin "Talk Robin Tull into going home to his mother" at bear_garden {
-    Requires at(robin, bear_garden)
-      and knows(actor, robin_gone) and not robinHome(robin) and not robinStays(robin) and not triedRobin(actor).
+  Action persuade_robin "Talk Robin Tull into going home to his mother" at bear_garden before robin {
+    Requires knows(actor, robin_gone) and not robinHome(robin) and not robinStays(robin) and not triedRobin(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert robinHome(robin). Retract at(robin, bear_garden). Assert at(robin, tull_shop). }
@@ -124,16 +119,14 @@ Module wrayford "The Third Night" {
       Retract at(robin, bear_garden). Assert at(robin, tull_shop). Retract at(margery, bear_garden). Assert at(margery, abbess_court). }
     Result "Clout counts the coins twice and unhooks the chain. You walk Margery down Overbridge Street on it with Robin at her other side, and all the Liberty comes to its doors to watch, and the Abbess comes to her gate, and looks at the bear, and at you, and says, 'I see,' and has the gate opened. Robin goes home to his mother after that without being asked, because he can come and visit on Sundays.".
   }
-  Action settle_margery "Show Robin how a drover settles a beast with a low whistle, so anyone can work her" at bear_garden {
-    Requires at(robin, bear_garden)
-      and capable(actor, woodcraft) and knows(actor, margery_fate) and not margerySettled(actor) and not robinHome(robin).
+  Action settle_margery "Show Robin how a drover settles a beast with a low whistle, so anyone can work her" at bear_garden before robin {
+    Requires capable(actor, woodcraft) and knows(actor, margery_fate) and not margerySettled(actor) and not robinHome(robin).
     Time 2.
     On success { Assert margerySettled(actor). Assert robinHome(robin). Retract at(robin, bear_garden). Assert at(robin, tull_shop). }
     Result "It is the whistle a drover uses for a nervous cow, low and two notes, and the old bear lifts her head at it. You have Robin teach it to Sim Clout, who is bad at it, and then Clout does it, badly, and Margery gets up on her hind legs and turns round once, as if humouring him. Robin watches with his mouth open. 'She'll do it for him now,' he says. 'She'll do it for anyone.' He sounds, for a moment, bereft. Then he goes home.".
   }
-  Action face_clout "Tell Sim Clout that if he lays that strap on the boy again, you will have his ears" at bear_garden {
-    Requires at(clout, bear_garden)
-      and knows(actor, robin_gone) and not clouted(actor) and not robinHome(robin).
+  Action face_clout "Tell Sim Clout that if he lays that strap on the boy again, you will have his ears" at bear_garden before clout {
+    Requires knows(actor, robin_gone) and not clouted(actor) and not robinHome(robin).
     Time 1.
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert clouted(actor). Assert robinStays(robin). }

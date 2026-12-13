@@ -3,8 +3,8 @@ Module wrayford "The Third Night" {
   Discovery ring_missing "Annis Pye was to marry Joss Wilder at Harvest. She sells pies at the Bridge End, under him. His betrothal ring is not on his hand; she watched them hang him and looked for it, and it was not there." {
     Known by annis.
   }
-  Action give_ring(actor: group, giver: member, site: place) "Give Annis Pye Joss Wilder's ring" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(annis, site) and memberOf(giver, actor) and ownedItem(joss_ring, giver)
+  Action give_ring(actor: group, giver: member, site: place) "Give Annis Pye Joss Wilder's ring" before annis {
+    Requires memberOf(giver, actor) and ownedItem(joss_ring, giver)
       and not annisRing(annis).
     Time 2 minutes.
     Resolve drop(joss_ring, giver).

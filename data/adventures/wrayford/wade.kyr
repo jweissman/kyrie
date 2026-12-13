@@ -24,17 +24,17 @@ Module wrayford "The Third Night" {
   // thrown on the water, as Wat did; or a fight that a lone carrier will probably lose.
   Species bargeman_kind "the Bargeman" like great_pike temperament ambush described "A pike older than the bridge, as long as a ferry-boat, the colour of the riverbed, with a lower jaw like a cellar door and eyes like two pennies under water. The eel-men call it the Bargeman because it has taken more cargo off this river than the Company.".
   Discovery bargeman_loaf "When Wat Pardoe carried the calf over the ford in the year of the big snow, he threw his loaf into the deep water at Wade's Step first, for the Bargeman, the way the old drovers did, and went over while it was eating.".
-  Action feed_bargeman "Throw bread into the deep water at Wade's Step, the way the old drovers did" at wades_step {
+  Action feed_bargeman "Throw bread into the deep water at Wade's Step, the way the old drovers did" at wades_step before bargeman {
     Description "It takes whatever falls in.".
-    Requires at(bargeman, wades_step) and able(bargeman)
+    Requires able(bargeman)
       and not tolerates(bargeman, actor) and quantity(actor, rations) >= 1.
     Time 2 minutes.
     On success { Decrease quantity(actor, rations) by 1. Assert tolerates(bargeman, actor). }
     Result "The loaf floats a moment, turning, pale on the black water. Then the water under it bulges, and opens, and there is a mouth there wider than a cart-wheel, and the loaf is gone, and the river closes over the place as if it had never been. You go on along the stones with your heart going, and nothing touches you.".
   }
-  Action fight_bargeman "Go at the Bargeman with whatever you have, there in the water" at wades_step {
+  Action fight_bargeman "Go at the Bargeman with whatever you have, there in the water" at wades_step before bargeman {
     Description "Up to your thighs in the river, at night, against a thing as long as a boat.".
-    Requires at(bargeman, wades_step) and able(bargeman)
+    Requires able(bargeman)
       and not tolerates(bargeman, actor) and not assails(bargeman, actor).
     Time 1 minute.
     On success { Retract peaceable(bargeman). Assert hostile(bargeman, actor). Assert assails(bargeman, actor). }
@@ -54,15 +54,15 @@ Module wrayford "The Third Night" {
     Result "You put two loaves in the basket that hangs on its rope by the gate-ward's door, and pull the bell, and the basket goes up into the dusk. For a while nothing. Then a rider's face over the parapet, and another. 'Whose?' says Gault's voice. You tell him: Pardoe's widow's. There is a long silence on the leads. Then the basket comes down again, empty, and Gault leans over and looks at you, and at the rail, and says, quite loud, to nobody: 'My lads are tired. They'll sleep sound tonight, all of them. So will I.'".
   }
   // To Jennet: refused, or held.
-  Action give_jennet_bread "Give Jennet Hobday a loaf of Maudie Pardoe's bread" at hobday_room {
-    Requires at(jennet, hobday_room) and maudieBread(actor)
+  Action give_jennet_bread "Give Jennet Hobday a loaf of Maudie Pardoe's bread" at hobday_room before jennet {
+    Requires maudieBread(actor)
       and quantity(actor, rations) >= 1 and not jennetBread(jennet) and not breadRefused(jennet) and jennetTrust(jennet) < 2.
     Time 2 minutes.
     On success { Assert breadRefused(jennet). }
     Result "She looks at it, and at you, and you watch her understand whose it is. 'Pardoe bread,' she says. 'Take it out of this room.' She does not raise her voice. You take it out of the room.".
   }
-  Action give_jennet_bread_held "Give Jennet Hobday a loaf of Maudie Pardoe's bread, and say who sent it" at hobday_room {
-    Requires at(jennet, hobday_room) and maudieBread(actor)
+  Action give_jennet_bread_held "Give Jennet Hobday a loaf of Maudie Pardoe's bread, and say who sent it" at hobday_room before jennet {
+    Requires maudieBread(actor)
       and quantity(actor, rations) >= 1 and not jennetBread(jennet)
       and jennetTrust(jennet) >= 2 and (not breadRefused(jennet) or jennetSat(actor)).
     Time 2 minutes.
@@ -73,8 +73,8 @@ Module wrayford "The Third Night" {
   // On the second morning, at the hour Gidley comes to weep, Maudie Pardoe walks down to the Bridge End with a loaf
   // and stands under her husband for an hour, and looks at the gate-ward's door the whole time.
   Relation maudieAtRail(group). Relation stoodWithMaudie(group).
-  Action stand_with_maudie "Stand with Maudie Pardoe under the rail" at gate_road {
-    Requires at(maudie, gate_road) and maudieAtRail(maudie)
+  Action stand_with_maudie "Stand with Maudie Pardoe under the rail" at gate_road before maudie {
+    Requires maudieAtRail(maudie)
       and not stoodWithMaudie(actor).
     Time 3.
     On success { Assert stoodWithMaudie(actor). Increase temper(wray) by 1. }

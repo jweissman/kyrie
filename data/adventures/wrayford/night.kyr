@@ -3,9 +3,8 @@ Module wrayford "The Third Night" {
   Kind gate_key_kind "the gate-ward's key" is gear worth 0 weighing 0
     described "A long iron key on a loop of leather, warm from a sergeant's belt.".
   Item gate_key "the gate-ward's key" is gate_key_kind at limbo owned by gault.
-  Action lift_key(actor: group, recipient: member, site: place) "Lift the gate-ward's key off Gault's belt while he is at the jug" at wheels_taproom {
-    Requires at(gault, wheels_taproom)
-      and capable(actor, stealth) and memberOf(recipient, actor) and not keyLifted(actor) and not triedKey(actor) and gaultSat(actor).
+  Action lift_key(actor: group, recipient: member, site: place) "Lift the gate-ward's key off Gault's belt while he is at the jug" at wheels_taproom before gault {
+    Requires capable(actor, stealth) and memberOf(recipient, actor) and not keyLifted(actor) and not triedKey(actor) and gaultSat(actor).
     Time 1.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert keyLifted(actor). }
@@ -91,25 +90,25 @@ Module wrayford "The Third Night" {
   // The whole city carrying its dead over the bridge in daylight is not a thing the reeve can answer by taking one man.
   Query unlawfulDown() means takenDown(wray) and not releaseUnderway(wray).
   Relation lawfulRelease(place).
-  Action give_self_up(actor: group, site: place) "Tell the reeve it was you who cut them down" {
+  Action give_self_up(actor: group, site: place) "Tell the reeve it was you who cut them down" before hulme {
     Grave "He will have to take you for it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(hulme, site) and unlawfulDown() and not reckoned(wray) and not dark().
+    Requires unlawfulDown() and not reckoned(wray) and not dark().
     Time 1.
     On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Assert reckoned(wray). Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
     Result "Simon Hulme hears you out with his eyes shut. 'I know,' he says at last. 'I knew when I heard. Who else.' He calls his constable. At the door of the cellar he puts his hand on your shoulder, once, and takes it away.".
   }
   // Kit taken for what you did: you may take his place.
-  Action free_kit(actor: group, site: place) "Tell the reeve it was you who cut them down, not Kit, and that he is to let your brother go" {
+  Action free_kit(actor: group, site: place) "Tell the reeve it was you who cut them down, not Kit, and that he is to let your brother go" before hulme {
     Grave "He will have to take you for it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(hulme, site) and kitBlamed(kit) and kitTaken(kit) and not gaveSelfUp(actor) and homecomer(actor) and not dark().
+    Requires kitBlamed(kit) and kitTaken(kit) and not gaveSelfUp(actor) and homecomer(actor) and not dark().
     Time 1.
     On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Retract kitBlamed(kit). Retract kitTaken(kit). Assert at(kit, carters_yards). Assert kitStoodDown(kit). Increase kitTrust(kit) by 2.
       Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
     Result "Simon Hulme does not reach for his pen. 'I know,' he says. 'I knew it was you before he said a word, and so did he, and he said nothing, which is your father all over.' He calls the constable. Kit passes you on the cellar stair coming up as you go down, and stops, and you do not let him say anything.".
   }
-  Action free_kit_stranger(actor: group, site: place) "Tell the reeve it was you who cut them down, and that Kit Pardoe had nothing to do with it" {
+  Action free_kit_stranger(actor: group, site: place) "Tell the reeve it was you who cut them down, and that Kit Pardoe had nothing to do with it" before hulme {
     Grave "He will have to take you for it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(hulme, site) and kitBlamed(kit) and kitTaken(kit) and not gaveSelfUp(actor) and stranger(actor) and not dark().
+    Requires kitBlamed(kit) and kitTaken(kit) and not gaveSelfUp(actor) and stranger(actor) and not dark().
     Time 1.
     On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Retract kitBlamed(kit). Retract kitTaken(kit). Assert at(kit, carters_yards). Assert kitStoodDown(kit). Increase kitTrust(kit) by 2.
       Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
@@ -124,9 +123,8 @@ Module wrayford "The Third Night" {
   Relation unknownHands(place).
   // ── The third night: Maudie ───────────────────────────────────────────────────────────────────────────────────────
   Relation maudieTaken(group). Relation maudieHeld(group). Relation maudieGone(group).
-  Action hold_maudie "Keep your mother at home tonight, whatever she says" at pardoe_kitchen {
-    Requires at(maudie, pardoe_kitchen)
-      and homecomer(actor) and (thirdNight() or thirdDay() and hour(clock) >= 18) and stillHanging() and not maudieHeld(maudie).
+  Action hold_maudie "Keep your mother at home tonight, whatever she says" at pardoe_kitchen before maudie {
+    Requires homecomer(actor) and (thirdNight() or thirdDay() and hour(clock) >= 18) and stillHanging() and not maudieHeld(maudie).
     Time 1.
     On success { Assert maudieHeld(maudie). }
     Result "She has the bread knife on the table in front of her. You sit down across from her, between her and the door, and do not move. She looks at the door behind you, and then at you. Then she says, 'You'd stop me.' You say nothing. 'You'd stop me, and let him hang there.' She puts both hands flat on the table either side of the knife and looks at them. 'All right,' she says at last. 'All right. You've your father's look. I'll not forgive you for it.' And she does not go.".

@@ -6,8 +6,8 @@ Module wrayford "The Third Night" {
   Measure captainView(group). Initially Set captainView(sefton) to 0.
   Relation captainMet(group). Relation captainPinch(group). Relation captainFuneral(group). Relation companyOffersKit(place).
   Discovery captain_question "Captain Sefton has one question for Wrayford: is it in rebellion? Ten hanged for every rider hurt, and the carters' row burned, if it is; the toll money taken and her riders home if it is not.".
-  Action meet_captain "Walk beside the captain's horse and tell her what Wrayford is, before the Bench does" at south_road {
-    Requires at(sefton, south_road) and captainMet(actor) and not triedCaptain(actor).
+  Action meet_captain "Walk beside the captain's horse and tell her what Wrayford is, before the Bench does" at south_road before sefton {
+    Requires captainMet(actor) and not triedCaptain(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
     On success { Increase captainView(sefton) by 1. Assert triedCaptain(actor). }
@@ -16,15 +16,15 @@ Module wrayford "The Third Night" {
     Otherwise "She listens to the first sentence and then says, 'I'll see for myself,' and touches her horse, and you are walking alone.".
   }
   Relation triedCaptain(group).
-  Action tell_captain_fire "Tell the captain at supper that there was no rising: a riot, and a thief" at guild_hall {
-    Requires at(sefton, guild_hall) and knows(actor, fire_pinch)
+  Action tell_captain_fire "Tell the captain at supper that there was no rising: a riot, and a thief" at guild_hall before sefton {
+    Requires knows(actor, fire_pinch)
       and (carries(actor, daybook) or pinchExposed(wray)) and not captainPinch(actor).
     Time 1.
     On success { Assert captainPinch(actor). Increase captainView(sefton) by 2. Assert pinchExposed(wray). }
     Result "You tell her about the flask in the ash, and the shirt, and the day-book, and what is in it, and when you have finished she turns, slowly, to look down the table at Alderman Gidley, who has gone the colour of the swan. 'So the carters broke a chain,' she says, 'and threw your board in the river, and your collector burned your toll-house to hide that he was robbing you.' She puts her bread down. 'That is not a rising, Alderman. That is a riot, and a thief.' Nobody at the table says anything at all.".
   }
-  Action tell_captain_funeral "Tell the captain that Wrayford will bury its dead, not burn" at guild_hall {
-    Requires at(sefton, guild_hall) and not captainFuneral(actor)
+  Action tell_captain_funeral "Tell the captain that Wrayford will bury its dead, not burn" at guild_hall before sefton {
+    Requires not captainFuneral(actor)
       and (buried(wat_dead) or mothersMet(wray) or releaseUnderway(wray)).
     Time 1.
     On success { Assert captainFuneral(actor). Increase captainView(sefton) by 1. }

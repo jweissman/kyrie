@@ -9,8 +9,8 @@ Module wrayford "The Third Night" {
   Relation ambushLaid(place). Relation fireTried(place). Relation boardSunk(place). Relation fireFought(place).
   Entity board_fact: fact "The board in the river".
   // Standing in the door at the last moment, with a brother who trusts you.
-  Action stand_in_door "Stand in the counting-house door, and tell Kit no" at counting_room {
-    Requires at(kit, counting_room) and cartersOut(carters)
+  Action stand_in_door "Stand in the counting-house door, and tell Kit no" at counting_room before kit {
+    Requires cartersOut(carters)
       and kitTrusts(actor) and not fireFought(wray) and not kitStoodDown(kit).
     Time 1 minute.
     On success { Assert kitStoodDown(kit). Retract cartersOut(carters). Retract kitOut(kit). Assert at(kit, wheels_taproom). Assert at(carters, wheels_taproom). }

@@ -36,10 +36,9 @@ Module wrayford "The Third Night" {
   // Two old people across the water, and the messages carried between them.
   Relation dorcasLied(group). Relation corbinLied(group). Relation corbinAsked(group). Relation reconciled(place).
   Relation dorcasCarries(group). Relation corbinDigs(group). Relation boatArranged(group).
-  Action tell_dorcas_lie "Tell Dorcas that Corbin says she is the only one on the river he'd trust with them" at ferry_stage {
+  Action tell_dorcas_lie "Tell Dorcas that Corbin says she is the only one on the river he'd trust with them" at ferry_stage before dorcas {
     Description "He said nothing of the kind.".
-    Requires at(dorcas, ferry_stage)
-      and dorcasTerms(actor) and corbinTerms(actor) and not dorcasLied(actor) and not reconciled(wray) and not triedDorcasLie(actor).
+    Requires dorcasTerms(actor) and corbinTerms(actor) and not dorcasLied(actor) and not reconciled(wray) and not triedDorcasLie(actor).
     Time 2 minutes.
     Resolve check(actor, deception, dc_fair).
     On success { Assert dorcasLied(actor). }
@@ -48,10 +47,9 @@ Module wrayford "The Third Night" {
     Otherwise "She looks at you with great contempt. 'Corbin never said that in his life,' she says. 'Corbin doesn't know that many words.'".
   }
   Relation triedDorcasLie(group). Relation triedCorbinLie(group).
-  Action corbin_asks "Persuade Corbin to row over and ask Dorcas himself" at wades_acre {
+  Action corbin_asks "Persuade Corbin to row over and ask Dorcas himself" at wades_acre before corbin {
     Description "It will take some doing.".
-    Requires at(corbin, wades_acre)
-      and dorcasTerms(actor) and corbinTerms(actor) and not reconciled(wray) and not corbinAsked(actor) and not triedCorbinAsk(actor).
+    Requires dorcasTerms(actor) and corbinTerms(actor) and not reconciled(wray) and not corbinAsked(actor) and not triedCorbinAsk(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert corbinAsked(actor). Assert reconciled(wray). Assert dorcasCarries(actor). Assert corbinDigs(actor). }
