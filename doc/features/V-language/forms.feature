@@ -953,6 +953,12 @@ Feature: Authoring forms and their lint
       sentries, wolves), 315 more with no Speaker otherwise written, 46 whose guard has no company(actor), 51 with the
       one there at another place, 10 at a place writing at(<someone>, site), and 3 in data/origins/prologue.kyrt (a
       template the codemod does not prove)
+    Note: third slice, 16 Dec (before-1216): the acts of the form's shape that name no Speaker are done `before <X>`
+      (OR-8662), 526 converted in eight batches and 2 more `with` whose Requires went on at the next line; the
+      hand-written presences 1,011 to 537. Left, each a call: the 315 with the presence mid-guard, the 46 without the
+      company's guard, the 51 with the one there elsewhere, 8 whose next line asks the company's gold (left for the
+      price form, OR-8483: said on the Requires line, the price census would count them), 4 in what-tessary-owes/plot
+      spoken with the board inline (`Time 1. Speaker board.`), raingourd's pour_with nested, and the templates (.kyrt)
     When: M22-beta, Instruments
 
   @OR-6504 @P3 @requirement
@@ -1261,4 +1267,24 @@ Feature: Authoring forms and their lint
     Status: open (14 Dec)
     How: packages/kyr-lang/doc/design/how-kyr-builds-a-world.md, short of a formal spec, each example a fragment its
       spec plays (a Tiny world), so the statement stays true
+    When: M22-beta, Instruments
+
+  @OR-8662 @P2 @requirement
+  Scenario: An act done before someone or something, present and unspoken to
+    Wanted: The lead's ruling as creative director (15 December, the owner having asked for one, OR-6503's remainder):
+      `Action <id> "…" [at <place>] before <X> { … }` lowers as `with` does (the company's guard, at(X, site), then the
+      act's own Requires) but sets no Speaker. Presence is the one concept; speech is the one thing `with` adds.
+      "Before" reads as English ("done before the sentries", "light the lamp before the shrine") and is no keyword
+      yet (`near` and `beside` anchor observations). Then the 541 acts of exactly that shape that name no Speaker
+      (people present but not spoken to, groups, things) are converted by scripts/kyr-with.ts, each file proved the
+      same. The irregular rest stays as written, none provable mechanically: 315 with the presence mid-guard, 46
+      without the company's guard, 51 with the person elsewhere | the lead, 15 December (OR-6503's report)
+    Spec: test/small/act-with.test.ts
+    In: an act written before someone
+    Test: is the act that writes them there, and is spoken with no one
+    Status: closed (16 Dec, before-1216): Kyr.ohm's ActionWith is `with` or `before` (one or the other, never both);
+      ActPlace lowers before as with but sets no Speaker, and its price is spent. The codemod wrote 526 acts in 206
+      files as `before`, in eight batches, each file proved the same (read among the canon's things and its folder
+      where alone it is refused; a file refused both ways is no longer passed as proved) and the corpus digest
+      written again for those files alone. The rest of the 541 left, each named in OR-6503's third note
     When: M22-beta, Instruments
