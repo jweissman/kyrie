@@ -723,3 +723,12 @@ Feature: Character creation
       show it (calling, qualities, kit, purse, sign), read before the life is begun | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8674 @P2 @requirement
+  Scenario: A world without a names table names an unnamed protagonist of its own
+    Wanted: a protagonist set out with no name in a world that has no names table (an authored world such as Tethys;
+      only a generated country's setting carries names) is named Wenna, a Westernesse name, by the generic player
+      (CreationDefaults.named's last resort). The setting names its own last resort, or creation asks again for a name
+      | the lead, 16 December, reading the owner's question of what else is hard-coded
+    Status: open (16 Dec)
+    When: M22-beta, Game

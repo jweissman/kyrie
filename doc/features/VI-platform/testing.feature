@@ -608,3 +608,13 @@ Feature: Testing instruments
       under test"), the world-starters census falling with each | the lead, 15 December
     Status: open (15 Dec)
     When: M22-beta, Instruments
+
+  @OR-8673 @P2 @requirement
+  Scenario: The combat engine's sides named for what they are
+    Wanted: the two sides of a fight are typed `Team = 'fighters' | 'goblins'` (src/model.ts), the opposing side named
+      for the first arena's foes; 33 uses in 19 files read `outcome === 'goblins'` as "the other side won", whatever was
+      fought (the owner, 16 December: "it feels like this shouldn't work at all, it's so completely specific"). Renamed
+      to the company and its opponents, with the kept traces and any saved game's sides re-pinned in the same change |
+      the owner, 16 December
+    Status: open (16 Dec)
+    When: M22-beta, Instruments
