@@ -14,6 +14,7 @@
     "test/small/look-closely-says.test.ts": 710,
     "test/small/lantern-told-once.test.ts": 880,
     "test/small/materials-belief-port.test.ts": 375,
+    "test/small/presenter-reads.test.ts": 469,
     "test/small/vocabulary-port.test.ts": 377,
     "test/small/generation-port.test.ts": 463,
     "test/small/creatures-port.test.ts": 432,
