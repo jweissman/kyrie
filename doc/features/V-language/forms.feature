@@ -931,7 +931,10 @@ Feature: Authoring forms and their lint
     Wanted: `Action <id> "…" at <place> with <person>`, lowered to `at(<person>, site)` and its Speaker, the act's
       participant in the semantic record; the 1,185 acts in 69 owners that write the person's presence by hand
       converted by codemod, proved by the corpus digest | kyr-corpus-anatomy-1201.md §5.4
-    Status: open (1 Dec)
+    Spec: test/small/act-with.test.ts
+    In: an act done with someone
+    Test: is what the codemod writes where an act wrote both, and makes what it made
+    Status: closed (16 Dec, the lead's drill-down): the form is the language's (`with`, and `before` beside it, OR-8662) and every act of its shape a codemod could prove the same is converted: 562 by `with`, 526 by `before`; the hand-written presences 1,546 to 537, held to fall (ratchets.json presences.handwritten; test/small/act-with). The irregular rest, each a call of its own, split to OR-8675
     Note: 13 Dec, re-counted: 2 119 Requires clauses write at(<someone>, …) by hand; the form goes in Kyr, where they are (the lead's call), first slice in language-unblock-2026-12-13.md
     Note: first slice, 10 Dec (with-1210): `Action <id> "…" at <place> with <someone> { … }` (Kyr.ohm's ActionWith),
       lowered by ActPlace to the act that wrote it by hand: at(<someone>, <place>) after the company's guard, before
@@ -959,6 +962,12 @@ Feature: Authoring forms and their lint
       company's guard, the 51 with the one there elsewhere, 8 whose next line asks the company's gold (left for the
       price form, OR-8483: said on the Requires line, the price census would count them), 4 in what-tessary-owes/plot
       spoken with the board inline (`Time 1. Speaker board.`), raingourd's pour_with nested, and the templates (.kyrt)
+    When: M22-beta, Instruments
+
+  @OR-8675 @P3 @requirement
+  Scenario: The irregular hand-written presences, each a call of its own
+    Wanted: (split from OR-6503, 16 December) the 537 acts that still write a person's presence by hand, none of them provable by the codemod: 315 with the presence mid-guard, 46 without the company's guard, 51 with the one there at another place, 8 whose next line asks the company's gold (the price form, OR-8483), 4 in what-tessary-owes/plot spoken with the board inline, raingourd's pour_with nested, and the templates (.kyrt) the codemod does not read. Each converted by hand to `with` or `before` where it means one, its file proved the same, the count falling | the lead, 16 December (OR-6503's third note)
+    Status: open (16 Dec)
     When: M22-beta, Instruments
 
   @OR-6504 @P3 @requirement
