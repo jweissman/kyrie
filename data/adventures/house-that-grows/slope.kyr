@@ -126,41 +126,41 @@ Module hhg "The House That Grows" {
     Says "Neme looks at her collar. 'It's got a name on it because I kept losing it,' she says. 'I put the marble in the pocket so I could find the coat. It's a bad system.' She laughs, once. 'If you've got the marble, I'd like it back.'".
   }
   Relation marbleBack(group).
-  Action give_marble(actor: group, site: place) "Give Neme the orange-glass marble from her coat" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(neme, site) and carries(actor, marble) and not nemeTrusts(party).
+  Action give_marble(actor: group, site: place) "Give Neme the orange-glass marble from her coat" before neme {
+    Requires carries(actor, marble) and not nemeTrusts(party).
     On success { Spend marble from actor. Assert nemeTrusts(party). Assert marbleBack(party). }
     Result "She holds it up to the grey light and squints through it, and for a moment the whole front hall is the colour of weak tea. 'There,' she says. 'Now I know where I am.' She does not say thank you. She puts it in her pocket with a kind of savagery, and stands a little straighter.".
   }
   // ---- The choice at the front door: three answers, each of which costs something ----
   Relation tobuChair(group).
   // 1. Open the door, with her, and take her out into the Strewnfield. The house, finished, stops growing; Kezu sleeps.
-  Action let_neme_out "Take Neme's hand, open the front door, and walk out by it with her" at front_hall {
+  Action let_neme_out "Take Neme's hand, open the front door, and walk out by it with her" at front_hall before neme {
     Description "No one has ever come into the house by its front door. This is the first to go out of it.".
-    Requires at(neme, front_hall) and state(gate_leaf, open) and nemeTrusts(party) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
+    Requires state(gate_leaf, open) and nemeTrusts(party) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
     Time 2.
     On success { Assert nemeFree(party). Retract doorIn(kezu_bed). Retract sleepwalking(kezu). Assert at(neme, the_sill). Assert state(sill_wind, slack). Assert at(party, the_sill). }
     Result "The door opens outward, which it has never done. The wind comes in smelling of pond and barley, and Neme steps onto the sill in her torn coat with her chin up, and holds your hand a great deal harder than you expected. Below you, a very long way, a ring of houses faces a pond, and in every one a watcher in a loft turns, one after another, to look up. Behind you the house breathes out, and for the first time in its life stops growing.".
   }
   // 2. Ask Tobu to sit the chair for good, and leave the girl her house: the watcher's price.
-  Action tobu_takes_chair "Ask Tobu to go up and take the child's chair for good, and tell Neme she may go" at front_hall {
+  Action tobu_takes_chair "Ask Tobu to go up and take the child's chair for good, and tell Neme she may go" at front_hall before neme {
     Description "A watched house does not grow. A watcher in the chair is a watcher for good.".
-    Requires at(neme, front_hall) and state(gate_leaf, open) and nemeTrusts(party) and following(tobu, actor) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
+    Requires state(gate_leaf, open) and nemeTrusts(party) and following(tobu, actor) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
     Time 3.
     On success { Assert nemeSits(party). Assert tobuChair(party). Assert watcher(tobu). Retract following(tobu, actor). Assert at(tobu, long_hall). Assert sitting(tobu). Retract doorIn(kezu_bed). Retract sleepwalking(kezu). Assert at(neme, the_sill). Assert at(party, the_sill). }
     Result "Tobu hears out the whole of it with his hands in his coat, and says, 'Eleven coat-hooks. I counted them a hundred times.' He goes up the Slope without looking back, and in a little while the knocking stops, and the front door swings out on a morning it has never seen, and Neme goes down the stone steps with her hand in yours. Somewhere up in the Long Hall, in a chair the right size for someone small, a young man from Cobble Ring has begun to count doors.".
   }
   // 3. Shut the gate on her and go: the house stays as it was, and goes on.
-  Action leave_the_gate "Shut the gate again, and leave Neme to her knocking" at front_hall {
-    Requires at(neme, front_hall) and not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
+  Action leave_the_gate "Shut the gate again, and leave Neme to her knocking" at front_hall before neme {
+    Requires not nemeFree(party) and not nemeSits(party) and not nemeLeft(party).
     Time 1.
     On success { Assert nemeLeft(party). Assert state(gate_leaf, barred). Assert at(party, slope). }
     Result "You tell her you will come back. She says, quite kindly, 'They all say that,' and turns round to face her door. The gate closes behind you on its own, and the brass bar drops, and after a little while, from behind it, the knocking begins again: eleven, and the wait.".
   }
   // ---- The letter, and the vote ----
   Entity letter_read: fact "the brother's letter".
-  Action give_letter_reeve(actor: group, site: place) "Give the reeve the Lifted brother's letter, with Sabe's reading of it" {
+  Action give_letter_reeve(actor: group, site: place) "Give the reeve the Lifted brother's letter, with Sabe's reading of it" before tessa {
     Description "The reeve has not heard from her brother since the famine year. The letter is not about the sale; it changes how the sale feels.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(tessa, site) and holding(actor, hhg_undal_letter)
+    Requires holding(actor, hhg_undal_letter)
       and not voted(tessa) and not persuaded(tessa, letter_read) and sellVotes(tessa) >= 2.
     On success { Spend hhg_undal_letter from actor. Assert persuaded(tessa, letter_read). Decrease sellVotes(tessa) by 2. }
     Result "The reeve reads it standing, with her lips moving on the Undal, which she taught herself from a child's primer in the year he went. She reads it twice. Then she goes to the window, and stands there with her back to you for a time. 'He says it's a thing to be answered,' she says at last. 'Not a thing to be sold.' She does not turn round. 'Four arcs for selling. I'll have to speak to the other five.'".
@@ -174,14 +174,14 @@ Module hhg "The House That Grows" {
   }
   Initially Set tribute(riggers) to 4.
   Relation riggersSettled(group).
-  Action show_token "Show the riggers Sabe Orrel's knot, and say that Sabe sent you" at rigging_foot {
-    Requires at(riggers, rigging_foot) and holding(actor, hhg_netters_token) and not riggersSettled(party).
+  Action show_token "Show the riggers Sabe Orrel's knot, and say that Sabe sent you" at rigging_foot before riggers {
+    Requires holding(actor, hhg_netters_token) and not riggersSettled(party).
     Time 1 minutes.
     On success { Assert riggersSettled(party). Assert tolerates(riggers, actor). Assert at(riggers, nowhere). }
     Result "The one in front takes the tarred loop, turns it in the light, and swears, at length and without repeating herself. 'That's Sabe's,' she says. 'That's Sabe's own keeper's.' She gives it back as if it were hot. 'Isele will have a word anyway. It will be a different one.' They go back along the net with their pins hanging, and one of them looks over his shoulder at you the whole way.".
   }
-  Action pay_knot_fee "Pay the riggers four coin for the knot, to the Knot House's purse" at rigging_foot {
-    Requires at(riggers, rigging_foot) and quantity(actor, gold) >= 4 and not riggersSettled(party).
+  Action pay_knot_fee "Pay the riggers four coin for the knot, to the Knot House's purse" at rigging_foot before riggers {
+    Requires quantity(actor, gold) >= 4 and not riggersSettled(party).
     Time 1 minutes.
     On success { Decrease quantity(actor, gold) by 4. Increase quantity(riggers, gold) by 4. Assert riggersSettled(party). Assert tolerates(riggers, actor). Assert at(riggers, nowhere). }
     Result "The tall rigger counts the coin twice, bites one, and hands it to the youngest, who puts it in a purse with a knot on it. 'Fee paid,' she says. 'That's the knot. The cutting's another matter, but Isele doesn't take cuttings from a fee-payer on a Monday.' They go back along the net, not hurrying.".

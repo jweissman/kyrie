@@ -70,9 +70,9 @@ Module corrow "Let One Remember" {
     On discuss { Assert knows(actor, stray_syllables). }
   }
   Discovery stray_syllables "Each of the Strays at Keld mutters one syllable over and over, each his own; together they are pieces of something.".
-  Action name_strays(actor: group, site: place) "Ask Teshen to give each Stray a name and a place, aloud, as the Keld do" {
+  Action name_strays(actor: group, site: place) "Ask Teshen to give each Stray a name and a place, aloud, as the Keld do" before strays {
     Description "A Stray named aloud by someone who means it, and given a place, stops taking.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(strays, site) and travelsWith(teshen, actor)
+    Requires travelsWith(teshen, actor)
       and not namedStrays(keld).
     Time 2.
     On success { Assert namedStrays(keld). Assert at(strays, keld_green). }

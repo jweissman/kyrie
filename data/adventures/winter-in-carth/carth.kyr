@@ -109,9 +109,9 @@ Module gaunt "A Winter in Carth" {
   Rule granny_to_fire at house_place when state(hearth, ablaze) and grannyGone(carth_vigil) and grannyIn(carth_vigil) and carthNight() and not spread(granny_to_fire)
     says "Through the byre door the old woman comes in, feeling along the wall toward the warmth, saying 'Ralph? Ralph, there's a fire.'" { Assert spread(granny_to_fire). }
   Entity granny_to_fire: fact "the old woman comes to the fire".
-  Action ask_will_light "Ask Will Scaife to light the hearth himself, for the child" at house_place {
+  Action ask_will_light "Ask Will Scaife to light the hearth himself, for the child" at house_place before will {
     Description "It is his house, and his vigil, and his child.".
-    Requires at(will, house_place) and state(hearth, cold) and vigilOn()
+    Requires state(hearth, cold) and vigilOn()
       and dowsieBurning(dowsie) and not scaifesConsent(carth_vigil) and not triedWill(actor).
     Time 2.
     Resolve check(actor, persuasion, dc_hard).
@@ -128,8 +128,8 @@ Module gaunt "A Winter in Carth" {
   Rule will_lights when scaifesConsent(carth_vigil) and not annisOrdered(carth_vigil) and state(hearth, cold) and vigilOn() and carthNight() {
     Assert state(hearth, ablaze). Assert dowsieSafe(dowsie). Retract dowsieBurning(dowsie). Assert grannyIn(carth_vigil). Retract at(granny, carth_byre). Assert at(granny, house_place). }
   // Hern's own refusal, told to the house that is keeping what he would not.
-  Action hern_confesses "Ask Hern to tell the Scaifes what penance he refused last winter" at house_place {
-    Requires at(hern, house_place) and knows(actor, vigil_refused)
+  Action hern_confesses "Ask Hern to tell the Scaifes what penance he refused last winter" at house_place before hern {
+    Requires knows(actor, vigil_refused)
       and knows(actor, vigil_kept) and not hernConfessed(hern) and not hernDead(hern).
     Time 2.
     On success { Assert hernConfessed(hern). }
@@ -185,8 +185,8 @@ Module gaunt "A Winter in Carth" {
   }
   // The old woman in the byre: sat with, she is watched over; laid out with the rites, he is let go, and she comes in.
   Relation sawGranny(group).
-  Action sit_with_granny "Sit up in the byre with Old Mother Scaife" at carth_byre {
-    Requires at(granny, carth_byre) and not sawGranny(actor).
+  Action sit_with_granny "Sit up in the byre with Old Mother Scaife" at carth_byre before granny {
+    Requires not sawGranny(actor).
     Time 6.
     On success { Assert sawGranny(actor). Assert grannyWatched(carth_vigil). }
     Result "You sit on the straw in the dark by the cow's warm side, and the old woman talks to Ralph: about a dance at Martinmas in a year with no name, about a pig, about how cold it is. After a while she stops talking, and you hear her get up off the stool, and the hurdle creak, and the sheet move. She has lain down beside him, under the sheet, against him, with her arms round him; to warm him. 'There,' she says, quite content. 'There.' You understand, then, how the dead man comes to have moved in the night.".

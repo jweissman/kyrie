@@ -17,9 +17,9 @@ Module lowwater "Low Water" {
   // The price is the reading itself: the office is long, the company stands at the water in the dark for the whole of
   // it, and the Reflected say the cleric's own name back at the end, once, in the cleric's voice.
   Relation officeSaid(group).
-  Action say_the_office(actor: group, site: place, c: member) "Say the office of the dead over the Reflected, and name them" {
+  Action say_the_office(actor: group, site: place, c: member) "Say the office of the dead over the Reflected, and name them" before reflected {
     Description "They are water that was people. The hymn quiets them; a bell breaks them; only the office tells them they are done.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(reflected, site) and dark() and memberOf(c, actor)
+    Requires dark() and memberOf(c, actor)
       and hasCalling(c, calling_cleric) and awake(c) and approach(bowl) >= 1 and not reflectedStilled(bowl).
     Time 4.
     On success { Assert reflectedStilled(bowl). Assert officeSaid(actor). Decrease approach(bowl) by 2. }

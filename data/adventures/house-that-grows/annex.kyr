@@ -92,8 +92,8 @@ Module hhg "The House That Grows" {
   Topic guards_in with guards "Ask the guards to let you into the house" when at(guards, barley) and not lends(dace, slate, actor) {
     Says "'Company property,' says one, not getting up. 'Mister Dace says who goes in.'".
   }
-  Action guards_turn(actor: group, site: place) "Ask the guards to turn their backs for Dace's mapmaker" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(guards, site) and keepsWatch(guards) and lends(dace, slate, actor).
+  Action guards_turn(actor: group, site: place) "Ask the guards to turn their backs for Dace's mapmaker" before guards {
+    Requires keepsWatch(guards) and lends(dace, slate, actor).
     On success { Assert averted(guards). Set avertedUntil(guards) to watch(clock). Increase avertedUntil(guards) by 3. }
     Result "The guards look at Dace's slate under your arm, shrug, and turn their stools round.".
   }
@@ -127,24 +127,24 @@ Module hhg "The House That Grows" {
     Result "You chalk the walls, the doors as they are, the furniture at its size.".
   }
   Query mapStale(x: place) means mapped(x) and grown(x) > mappedAt(x).
-  Action sell_map(actor: group, carrier: member, site: place) "Give Dace back his slate, with your map of the house" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dace, site) and memberOf(carrier, actor)
+  Action sell_map(actor: group, carrier: member, site: place) "Give Dace back his slate, with your map of the house" before dace {
+    Requires memberOf(carrier, actor)
       and ownedItem(slate, carrier) and mapped(bedroom) and mapped(cup_shelf)
       and not (mapped(?x) and grown(?x) > mappedAt(?x)) and not mapped(coats_high) and not mapped(long_hall) and not paidMap(dace).
     Resolve drop(slate, carrier).
     On success { Assert at(slate, nowhere). Assert paidMap(dace). Decrease quantity(dace, gold) by 500. Increase quantity(actor, gold) by 500. }
     Result "Dace walks the glass with the slate and his cord, room by room, and comes back satisfied. He counts five hundred marks in Company paper into your hand. 'He'll want more,' he says. 'He always does.'".
   }
-  Action sell_map_high(actor: group, carrier: member, site: place) "Give Dace back his slate, with your map of the house and the city's rooms" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dace, site) and memberOf(carrier, actor)
+  Action sell_map_high(actor: group, carrier: member, site: place) "Give Dace back his slate, with your map of the house and the city's rooms" before dace {
+    Requires memberOf(carrier, actor)
       and ownedItem(slate, carrier) and mapped(bedroom) and mapped(cup_shelf) and (mapped(coats_high) or mapped(long_hall))
       and not (mapped(?x) and grown(?x) > mappedAt(?x)) and not paidMap(dace).
     Resolve drop(slate, carrier).
     On success { Assert at(slate, nowhere). Assert paidMap(dace). Decrease quantity(dace, gold) by 1000. Increase quantity(actor, gold) by 1000. }
     Result "Dace reads the slate twice, and the second time his lips move. 'The Long Hall,' he says. 'He'll go himself.' He counts a thousand marks in Company paper into your hand and does not look happy about it.".
   }
-  Action sell_stale_map(actor: group, carrier: member, site: place) "Give Dace back his slate, with your map of the house" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dace, site) and memberOf(carrier, actor)
+  Action sell_stale_map(actor: group, carrier: member, site: place) "Give Dace back his slate, with your map of the house" before dace {
+    Requires memberOf(carrier, actor)
       and ownedItem(slate, carrier) and mapped(bedroom) and mapped(?x) and grown(?x) > mappedAt(?x) and not paidMap(dace).
     Resolve drop(slate, carrier).
     On success { Assert at(slate, nowhere). Assert doubted(dace). }
@@ -259,9 +259,9 @@ Module hhg "The House That Grows" {
   Initially Assert state(drawer, shut).
   Observe pammu_gone at barley as event when folded(pammu) and at(watchers, barley) "One of the stools is empty, and the widows will not look at it. 'Pammu,' says one. 'In the low hour. We were all three nodding.'" teaches pammu_taken.
   Discovery pammu_taken "In the low hour, while the watchers nodded, the folded man came out of the house and put Old Pammu away.".
-  Action unfold(actor: group, site: place) "Sit before the drawer and stare at it for an hour" {
+  Action unfold(actor: group, site: place) "Sit before the drawer and stare at it for an hour" before drawer {
     Description "A folded person comes out only for someone who watches the drawer an hour without looking away. It is the stare.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(drawer, site) and state(drawer, full)
+    Requires state(drawer, full)
       and stareTrained(actor) and companyLooks(actor, site).
     Time 6. Interrupted when not companyLooks(actor, site).
     On success { Assert state(drawer, shut). Retract folded(pammu). Assert at(pammu, site). Assert watcher(pammu). Assert acceptsEscort(pammu, actor). }

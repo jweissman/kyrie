@@ -134,27 +134,25 @@ Module corrow "The Road the Star Came Down" {
   Topic unsaid_wants with unsaid "Ask the Unsaid what it wants" when not unsaidCrossed(margin) and not unsaidSent(margin) and not unsaidSlain(margin) and not unsaidHoused(margin) {
     Says "It does not speak. Things speak for it: a lost hat says 'I', a Peleth ledger says 'was', a gravestone name nobody reads says 'mine'. Slowly, out of a hundred dropped words, you hear it: I WAS SAID ONCE AND THEN NOT. I AM THE SAYING WITHOUT THE THING. I HAVE THREE PIECES OF A ROAD THAT A KEEPER DROPPED. TELL ME THE REST. OR SAY ME, AT THE SEAM, AND I WILL FIND IT MYSELF.".
   }
-  Action house_unsaid(actor: group, site: place) "Ask Teshen to give the Unsaid a name and a place: the reeve's empty house in Keld Hollow" {
+  Action house_unsaid(actor: group, site: place) "Ask Teshen to give the Unsaid a name and a place: the reeve's empty house in Keld Hollow" before unsaid {
     Description "A Stray named aloud by someone who means it, and given a place, stops taking. The reeve's house is empty now that Corin is home.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(unsaid, site) and travelsWith(teshen, actor)
+    Requires travelsWith(teshen, actor)
       and knows(actor, unsaid_is_name) and webbNamed(webb) and not nicheClosed(keld) and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin) and not unsaidCrossed(margin).
     Time 2.
     On success { Assert unsaidHoused(margin). Assert at(unsaid, reeve_house). Assert knows(actor, road_fragments). }
     Result "Teshen walks into the gathering until the things it wears brush her face, and stands there. 'You're the name of the star,' she says, 'that was said and then not. That's who you are. It's not nothing; it's a name.' The coats and the hats go still. 'And your place is the reeve's house in the Hollow, where Corin lived, because Corin's gone home and the house is waiting for somebody, and the somebody is you.' For a long time nothing moves. Then the Unsaid walks past her, very slowly, out of the gathering and down the grey road, shedding gloves, toward Keld Hollow. When it is gone there are three things lying where it stood: three pieces of a road.".
   }
-  Action send_unsaid(actor: group, site: place) "Tell the Unsaid where its body went" {
+  Action send_unsaid(actor: group, site: place) "Tell the Unsaid where its body went" before unsaid {
     Description "North-north-east, and up: the road the star came down. Telling is acting.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(unsaid, site)
-      and (knows(actor, wenna_band) or knows(actor, horn_bearing) or knows(actor, nail_negative))
+    Requires (knows(actor, wenna_band) or knows(actor, horn_bearing) or knows(actor, nail_negative))
       and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin) and not unsaidCrossed(margin).
     Time 1.
     On success { Assert unsaidSent(margin). Assert at(unsaid, limbo). Assert knows(actor, road_fragments). }
     Result "You tell it: north-north-east and up, the road the star came down, the way the horn points. The things it wears turn, all together, like a field of barley in wind, toward a direction that is not a direction in the grey. Then they fall. Coats, hats, ledgers, fog: all of it drops in a heap where it stood, and in the heap lie three pieces of a road, and the Unsaid is gone, up and out, after its body.".
   }
-  Action unmake_unsaid(actor: group, site: place) "Tear the forgotten things off the Unsaid until there is nothing left to wear them" {
+  Action unmake_unsaid(actor: group, site: place) "Tear the forgotten things off the Unsaid until there is nothing left to wear them" before unsaid {
     Description "Everything it wears was taken from somebody.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(unsaid, site)
-      and not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin) and not unsaidCrossed(margin).
+    Requires not unsaidHoused(margin) and not unsaidSent(margin) and not unsaidSlain(margin) and not unsaidCrossed(margin).
     Time 6.
     On success { Assert unsaidSlain(margin). Assert at(unsaid, limbo). Assert knows(actor, road_fragments). }
     Result "You pull. Coats come away, and hats, and names, and the fog it wears like wool tears and drifts off, and under each thing there is another, and you pull for an hour while it says nothing at all. At the end there is a heap of the forgotten, and nothing standing in it, and three pieces of a road at the bottom. Then the heap is not there. Everything it took has gone home at once: across the whole grey country things are lifting and going, and through the grey sky above the mountain's place something enormous and invisible is falling, back, toward where it belongs.".

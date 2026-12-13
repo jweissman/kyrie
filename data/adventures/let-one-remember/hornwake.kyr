@@ -74,8 +74,8 @@ Module corrow "Let One Remember" {
     State entered "Your names are in the hoist book for the season.".
   }
   Passage hoist_ride "the hoist" is shaft between hoist_feet and hoist_house taking 6 hours opening when not lost(hightown) and not crashed(hightown) "There is nothing for the cradles to go up to.".
-  Action enter_book(actor: group, site: place) "Pay Lene Tallow twelve silver to enter the company in the hoist book for the season" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(lene, site) and quantity(actor, gold) >= 12
+  Action enter_book(actor: group, site: place) "Pay Lene Tallow twelve silver to enter the company in the hoist book for the season" before lene {
+    Requires quantity(actor, gold) >= 12
       and state(hoist_book, unpaid).
     Time 1.
     On success { Decrease quantity(actor, gold) by 12. Assert state(hoist_book, entered). }
@@ -159,8 +159,8 @@ Module corrow "Let One Remember" {
   Topic jory_gate with jory "Ask Jory Askew about his gatepost" when true once {
     Says "'Concord stone,' says Jory. 'Whole line of them, all the way to the lake. My grandfather hung the gate on it.' He looks at you, and at the chain in the recess. 'Keld come every spring and read them aloud, all sixty-one. They want to read mine, they pay. It's my gatepost.'".
   }
-  Action pay_jory(actor: group, site: place) "Pay Jory Askew five silver for leave to read his gatepost" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(jory, site) and quantity(actor, gold) >= 5 and not gatePaid(actor).
+  Action pay_jory(actor: group, site: place) "Pay Jory Askew five silver for leave to read his gatepost" before jory {
+    Requires quantity(actor, gold) >= 5 and not gatePaid(actor).
     Time 0.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(jory, gold) by 5. Assert gatePaid(actor). }
     Result "Jory pockets it without counting. 'Read away,' he says. 'Whatever it says, it's still my gatepost.'".

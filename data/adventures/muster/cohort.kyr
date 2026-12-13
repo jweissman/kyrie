@@ -16,15 +16,15 @@ Module muster "The Long Muster's Road" {
   Relation valleyTold(group). Measure toldAt(group). Relation scoutGiven(group). Relation pardoned(group). Relation merulaKnowsSon(group).
   Relation goldReturned(group). Relation sealNoted(group). Relation doseTold(group). Relation hobbeShut(group). Relation hearthOwes(group). Relation brandShut(group). Relation brandTold(group). Relation prefectReadSeal(group). Relation forgeryKnown(group).
   Relation orsaConfessed(group). Relation gaiusPontus(group). Relation liviaMapped(group). Relation hobbeFreed(group). Relation gaiusSecret(group).
-  Action answer_challenge "Answer the sentries' challenge in the old script, out of the glossary" at gate {
-    Requires at(sentries, gate) and able(sentries)
+  Action answer_challenge "Answer the sentries' challenge in the old script, out of the glossary" at gate before sentries {
+    Requires able(sentries)
       and holding(actor, old_glossary) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     On success { Assert tolerates(sentries, actor). Retract warned(sentries, actor). Assert admitted(actor). }
     Result "You read the answer off the glossary's page, falling over every second syllable: VENIMUS A SEPTENTRIONE, we come from the north; NON HOSTES, not enemies; NUNTIUM FERIMUS, we bring word. The captain on the wall listens with his head down, and then lifts it. 'He speaks like a clerk from the schools,' he says. 'Admit them.'".
   }
-  Action plead_without_glossary "Make signs and shout the little Aenean you have, and hold up your empty hands" at gate {
-    Requires at(sentries, gate) and able(sentries)
+  Action plead_without_glossary "Make signs and shout the little Aenean you have, and hold up your empty hands" at gate before sentries {
+    Requires able(sentries)
       and not holding(actor, old_glossary) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     Resolve check(actor, lore, dc_formidable).
@@ -33,15 +33,15 @@ Module muster "The Long Muster's Road" {
     Result "Somewhere between the roadside inscriptions and the milestones you have a hundred words. You shout them in the wrong order, and one of the guards laughs, and says something to the others, and a spear goes up. 'Ad Praetorium,' he says, with great slowness, as to a child. To the Praetorium.".
     Otherwise "The captain listens to the whole of it with the particular patience of the very well-bred. 'Not Aenean,' he says to the others. 'Not even Hale.' The spears stay level until morning.".
   }
-  Action deliver_pouch "Hold up a courier's pouch with the Cohort's own seal" at gate {
-    Requires at(sentries, gate) and able(sentries)
+  Action deliver_pouch "Hold up a courier's pouch with the Cohort's own seal" at gate before sentries {
+    Requires able(sentries)
       and holding(actor, courier_pouch) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     On success { Spend courier_pouch from actor. Assert tolerates(sentries, actor). Retract warned(sentries, actor). Assert admitted(actor). }
     Result "The voice on the wall stops. A spear comes up. 'That is ours,' says one of them. 'That is the seal.' The captain comes down the wall-stair and takes it out of your hand with two fingers, and looks at the wheel, and at the date, and at you. 'Where?' he says. 'The Eagle,' you say. 'The stack.' He gives it to a boy, who runs. 'Then you walked the Viaduct,' says the captain. 'Come in. The Prefect will want you.'".
   }
-  Action claim_relief "Say that you are the relief the General promised, come at last" at gate {
-    Requires at(sentries, gate) and able(sentries) and not tolerates(sentries, actor) and not gateRebuffed(actor).
+  Action claim_relief "Say that you are the relief the General promised, come at last" at gate before sentries {
+    Requires able(sentries) and not tolerates(sentries, actor) and not gateRebuffed(actor).
     Time 0.
     Resolve check(actor, deception, dc_formidable).
     On success { Assert tolerates(sentries, actor). Retract warned(sentries, actor). Assert admitted(actor). Assert claimedRelief(actor). }
@@ -66,8 +66,8 @@ Module muster "The Long Muster's Road" {
   Kind itinerarium_kind "a copy of the Itinerarium" is document teaching itinerarium_read described "A red-bound book in the legion's square hand: every mile of the road, every mansio, every halt.".
   Discovery itinerarium_read "The Itinerarium of the Long Muster lists every halt on the road and, in a later hand, the engineers' note that the fifth arch of the Viaduct can be bridged by a rope-way from the north pier.".
   Item itinerarium_copy "a copy of the Itinerarium" is itinerarium_kind at nowhere.
-  Action press_brand "Press the Aquilifer on why he polishes one wing every night" at shrine {
-    Requires at(brand, shrine) and admitted(actor) and not brandTold(actor) and not brandShut(actor) and not goldReturned(actor).
+  Action press_brand "Press the Aquilifer on why he polishes one wing every night" at shrine before brand {
+    Requires admitted(actor) and not brandTold(actor) and not brandShut(actor) and not goldReturned(actor).
     Time 1.
     Resolve check(actor, insight, dc_hard).
     On success { Assert brandTold(actor). Assert knows(actor, brass_known). }

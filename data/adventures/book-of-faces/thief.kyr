@@ -248,8 +248,8 @@ Module ombra "The Book of Faces" {
     On success { Assert th_via_guest(actor). Assert th_was_guest(actor). Assert th_bells_off(actor). }
     Result "She talks, tonight, as she has not in a long while: about her master, who cut the first Treasurer's mask she ever saw; about the winter she nearly went home. You put more in her cup than she asks. By midnight her words have slowed, and her head goes down by degrees onto her hand, as a lamp goes down when the oil is low. She is asleep in her chair with the stove ticking and the kettle on the hob. It is a quarter past twelve. There is a chain about her neck, and something small and brass on it, and her breathing is the breathing of a woman who trusts the room.".
   }
-  Action th_lift_key(actor: group, site: place) "Lift the cellar key from the chain about her sleeping neck" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(pavane, site) and th_via_guest(actor) and not th_have_key(actor).
+  Action th_lift_key(actor: group, site: place) "Lift the cellar key from the chain about her sleeping neck" before pavane {
+    Requires th_via_guest(actor) and not th_have_key(actor).
     Time 3 minutes.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert th_have_key(actor). }

@@ -28,8 +28,8 @@ Module pellam "The Liberty of the Ice" {
     On success { Assert assails(ice_pellow, actor). Assert assails(ice_pellow_guards, actor). }
     Result "Pellow closes the ledger. The guards turn the keys in the Exchange doors.".
   }
-  Action ice_serve_pellow "Promise Pellow the Ash's wool tally" at exchange_floor {
-    Requires at(ice_pellow, exchange_floor) and befell(company_sworn_ash) and not icePellowGone(actor).
+  Action ice_serve_pellow "Promise Pellow the Ash's wool tally" at exchange_floor before ice_pellow {
+    Requires befell(company_sworn_ash) and not icePellowGone(actor).
     Time 10 minutes.
     On success { Assert icePellowGone(actor). Retract at(ice_pellow, exchange_floor). Retract at(ice_pellow_guards, exchange_floor). Assert befell(councillor_served). Increase quantity(actor, gold) by 8. }
     Result "Pellow pays eight marks from the Ash's account. His clerk opens the counting-house to the wool wagons.".

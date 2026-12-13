@@ -19,14 +19,14 @@ Module ombra "The Book of Faces" {
     Warns "Four grey-clad book-bearers stand by the dormitory door. Two have clubs under their coats; two hold the ledgers shut.".
   }
   Initially Assert serves(bf_bookmen, bf_assessor).
-  Action bf_refuse "Refuse Sorn's census of the Hospice" at hospice_hall {
-    Requires at(bf_assessor, hospice_hall) and not bfTibbShelter(actor).
+  Action bf_refuse "Refuse Sorn's census of the Hospice" at hospice_hall before bf_assessor {
+    Requires not bfTibbShelter(actor).
     Time 1 minute.
     On success { Assert bfProvoked(actor). Assert assails(bf_assessor, actor). Assert assails(bf_bookmen, actor). }
     Result "Sorn closes his ledger. The book-bearers block the dormitory door, and Mother Tibb puts her hand over the Hospice's own names.".
   }
-  Action bf_tibb_shelters "Ask Mother Tibb to enter your company under the ninth bed" at hospice_hall {
-    Requires at(tibb, hospice_hall) and at(bf_assessor, hospice_hall) and gt_asked(actor) and not bfTibbShelter(actor).
+  Action bf_tibb_shelters "Ask Mother Tibb to enter your company under the ninth bed" at hospice_hall before tibb {
+    Requires at(bf_assessor, hospice_hall) and gt_asked(actor) and not bfTibbShelter(actor).
     Time 5 minutes.
     On success { Assert bfTibbShelter(actor). Retract at(bf_assessor, hospice_hall). Retract at(bf_bookmen, hospice_hall). }
     Result "Mother Tibb turns the ledger around and writes NINE where Sorn wrote your names. 'There are nine beds,' she says. 'If you have more than that, you have made a mistake.' The book-bearers follow the clerk out to count the square again.".

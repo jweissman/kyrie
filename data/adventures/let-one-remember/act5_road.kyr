@@ -27,9 +27,9 @@ Module corrow "The Road the Star Came Down" {
   Topic wenna_who with wenna "Ask the old woman who she is" when state(wenna, keeping) once {
     Says "She does not look at you. 'Elsewhere,' she says. 'Elsewhere. Elsewhere.' Then, as if the word had caught on something: 'I was keeping something. I put everything else down so I could carry it. My name was the last thing.' Her hands tighten. 'Elsewhere.'".
   }
-  Action give_lens(actor: group, site: place) "Put Wenna's lens in the old woman's hands" {
+  Action give_lens(actor: group, site: place) "Put Wenna's lens in the old woman's hands" before wenna {
     Description "She ground it in 2601 and kept it in a drawer, with her mother's ring, where she kept things so they would stay. It came home to the Coyle house in 2719 because she had forgotten it.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(wenna, site) and carries(actor, wenna_lens) and state(wenna, keeping).
+    Requires carries(actor, wenna_lens) and state(wenna, keeping).
     Time 1.
     On success { Assert state(wenna, herself). }
     Result "She takes it without looking, the way a hand takes something it has held ten thousand times, and her thumb goes across its face, feeling for the hum of a high spot, and finds none: a true surface makes no sound at all. She lifts it to her eye and looks at you through it. 'Wen,' she says, slowly, as if somebody had called her across a weir. 'Wenna. Coyle.' She lowers it. 'Somebody followed.'".
@@ -40,31 +40,31 @@ Module corrow "The Road the Star Came Down" {
   // The last choice: the setting's first law, at the scale of the planes.
   Relation endedOne(place). Relation endedGiven(place). Relation endedNone(place). Relation endedFollowed(place).
   Query ended(p: place) means endedOne(p) or endedGiven(p) or endedNone(p) or endedFollowed(p).
-  Action take_charge(actor: group, site: place) "Take the charge from Wenna: the one of you who kept the road keeps the jewel now" {
+  Action take_charge(actor: group, site: place) "Take the charge from Wenna: the one of you who kept the road keeps the jewel now" before wenna {
     Description "Never none, never two. One walks it, always one.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(wenna, site) and state(wenna, herself) and not ended(beyond)
+    Requires state(wenna, herself) and not ended(beyond)
       and (oneKeeps(actor) or carries(actor, needle)).
     Time 6.
     On success { Assert endedOne(beyond). }
     Result "She does not lay it in stone; there is no stone here that remembers. She puts it into the hands of the one who kept the road, and closes their fingers on it with hers, and holds them closed while she tells them, slowly, as you would tell a child the way home, everything she knows: where it is, what it is, that it must always be one. When she lets go she is only an old woman, very tired, standing at the end of a road. 'I'll sit down now,' she says, and does, on the edge of nothing, with her lens in her lap, and closes her eyes, and does not open them again. Behind you, on the road, the Nail goes still. Its quarry is known to exactly one mind again. It will fall as slowly as it fell for two thousand years.".
   }
-  Action give_heart(actor: group, site: place) "Take the Hush from Wenna and give it to the thing that follows" {
+  Action give_heart(actor: group, site: place) "Take the Hush from Wenna and give it to the thing that follows" before wenna {
     Description "It says it is its own. It says there are eight more.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(wenna, site) and not ended(beyond).
+    Requires not ended(beyond).
     Time 2.
     On success { Assert endedGiven(beyond). }
     Result "Wenna lets you take it. She does not fight; she is too tired. You walk back along the road with nine faces of light in your hands to the thing lying across it, and hold it out, and the Nail takes it. Not with a hand: the jewel is simply in it, and it is whole. It rises off the road without hurry, a hill of black iron going up into a sky that is not a sky, and turns, and goes away toward wherever such things come from, and the light of it goes a long time. Behind you, through the open door, very far down, every lost thing in the Corrow begins to come home at once.".
   }
-  Action let_none(actor: group, site: place) "Let the road go out of the last of you, and out of Wenna, so that no mind knows where the jewel is" {
+  Action let_none(actor: group, site: place) "Let the road go out of the last of you, and out of Wenna, so that no mind knows where the jewel is" before wenna {
     Description "Never none: a jewel no mind knows slips into the plane it binds. The plane comes undone.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(wenna, site) and not ended(beyond).
+    Requires not ended(beyond).
     Time 6.
     On success { Assert endedNone(beyond). }
     Result "Wenna understands what you mean to do before you have finished saying it, and does not stop you. The Unaskers' hum, or the Lettings' words, or simply turning away: whatever you use, it works. Nobody knows where the Hush is. Not her, not you. For a moment it lies in her open hands, lit from inside, known to nobody. Then her hands are empty. And behind you, through the door, very far down, the grey country that it bound begins to come apart into the Corrow, and everything forgotten there for two thousand six hundred years comes home at once.".
   }
-  Action follow_on(actor: group, site: place) "Go on with Wenna, a thought ahead of the Nail, for ever" {
+  Action follow_on(actor: group, site: place) "Go on with Wenna, a thought ahead of the Nail, for ever" before wenna {
     Description "Then nobody in the Corrow ever learns where the jewel went, or where you went.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(wenna, site) and state(wenna, herself) and not ended(beyond).
+    Requires state(wenna, herself) and not ended(beyond).
     Time 6.
     On success { Assert endedFollowed(beyond). }
     Result "You walk beside her. She is glad of the company. You find you can think of elsewhere too, all of you, after a while, and that it is not so lonely shared among a few, though the rule says it should be one. Behind you the Nail comes on, one thought behind. Ahead there is always more road.".

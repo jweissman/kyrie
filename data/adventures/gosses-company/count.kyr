@@ -8,14 +8,14 @@ Module pentrice "Gosse's Company" {
     Result "A thin bronze disc slips out. Its man with a stylus has been worn to a hand. When Pentrice first licensed every line on a stage, printers kept a coin under the stone for the sheets they dared not print.".
   }
   Initially Assert serves(gc_press, gc_sergeant).
-  Action gc_refuse "Refuse Ock's press-gang at the Westgate" at westgate {
-    Requires at(gc_sergeant, westgate) and not gcBailiffWay(actor).
+  Action gc_refuse "Refuse Ock's press-gang at the Westgate" at westgate before gc_sergeant {
+    Requires not gcBailiffWay(actor).
     Time 1 minute.
     On success { Assert gcProvoked(actor). Assert assails(gc_sergeant, actor). Assert assails(gc_press, actor). }
     Result "Ock rolls the levy sheet shut. His men draw their clubs, and Grimsditch moves between the writ and the company.".
   }
-  Action gc_bailiff_diverts "Ask Grimsditch to take the Ash count outside the Soke" at westgate {
-    Requires at(grimsditch, westgate) and at(gc_sergeant, westgate) and bailiffWarned(grimsditch) and not gcBailiffWay(actor).
+  Action gc_bailiff_diverts "Ask Grimsditch to take the Ash count outside the Soke" at westgate before grimsditch {
+    Requires at(gc_sergeant, westgate) and bailiffWarned(grimsditch) and not gcBailiffWay(actor).
     Time 5 minutes.
     On success { Assert gcBailiffWay(actor). Retract at(gc_sergeant, westgate). Retract at(gc_press, westgate). }
     Result "Grimsditch opens the writ and points to the boundary of the Soke. 'You cannot distrain here,' he says. Ock folds his levy-roll. He and his men take the road out to find a jurisdiction that will have them.".

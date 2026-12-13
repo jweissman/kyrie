@@ -42,9 +42,9 @@ Module gaunt "A Winter in Carth" {
     Says "Bess Ackroyd sits quite still. Then she laughs, which you have not heard her do; it is a short dry sound like a stick breaking. 'Every back,' she says. 'Paid in advance, I'll be bound; Grizel Dinsdale always pays in advance.' She shuts the ledger. 'So we're paid for Ash Day already, every one of us. And if we stay at home, there's not a proxy to be had in Gaunt for love nor money, and every burgess that wants to be clean for the gilding will have to—' She stops, and looks at the pegs. 'Will have to do it themselves,' she says. 'Barefoot. In the snow. In front of the Row.' She stands up. 'I'll call them out. They'll come, for that. They'd pay to see that.'".
     On discuss { Assert strikeCalled(barefoot). }
   }
-  Action persuade_strike "Tell Bess Ackroyd the Row should come out on Ash Day, and you will stand with it" at barefoot_hall {
+  Action persuade_strike "Tell Bess Ackroyd the Row should come out on Ash Day, and you will stand with it" at barefoot_hall before bess {
     Description "Without the Stand bought out, the Row would lose the year's best wage. She will want a reason she can say to them.".
-    Requires at(bess, barefoot_hall) and knows(actor, strike_threat)
+    Requires knows(actor, strike_threat)
       and (rowWorked(actor) or broughtWood(actor)) and not strikeCalled(barefoot) and not woodOpened(thackray) and not triedStrike(actor).
     Time 3.
     Resolve check(actor, persuasion, dc_fair).
@@ -54,9 +54,9 @@ Module gaunt "A Winter in Carth" {
     Otherwise "The Hall hears you out, politely, with their feet in their bowls. Then Bess says, 'Ash Day's three days' bread. You've not got children,' and that is the end of it.".
   }
   Relation triedStrike(group).
-  Action bargain_for_row "Carry Bess Ackroyd's terms to the Wood-reeve and make the settlement public" at wood_exchange {
+  Action bargain_for_row "Carry Bess Ackroyd's terms to the Wood-reeve and make the settlement public" at wood_exchange before thackray {
     Description "The Row will keep working on Ash Day only if Thackray yields in writing: the dead-wood right, the booked wage and no winter dismissals.".
-    Requires at(thackray, wood_exchange) and knows(actor, row_terms) and thackrayChanged()
+    Requires knows(actor, row_terms) and thackrayChanged()
       and not woodOpened(thackray) and not rowSettlement(barefoot).
     Time 5.
     Resolve check(actor, persuasion, dc_hard).

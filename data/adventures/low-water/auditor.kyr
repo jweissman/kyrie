@@ -48,9 +48,9 @@ Module lowwater "Low Water" {
   Rule reflected_learned when at(reflected, ?p) and at(party, ?p) and dark() and approach(bowl) >= 1 and not knows(party, reflected_known) and not broken(reckoner)
     says "You look for a long time before you are sure what you are looking at." teaches reflected_known { }
   // They can be sung down: the Seventh, which they cannot abide, being the verse that keeps the door's mouth small.
-  Action sing_down(actor: group, site: place) "Sing the Seventh Remainder at the Reflected, four deep notes, over and over" {
+  Action sing_down(actor: group, site: place) "Sing the Seventh Remainder at the Reflected, four deep notes, over and over" before reflected {
     Description "Deep, deep, deep, deep. The cupful.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(reflected, site) and dark() and knows(actor, remainders_tones) and not reflectedStilled(bowl) and approach(bowl) >= 1.
+    Requires dark() and knows(actor, remainders_tones) and not reflectedStilled(bowl) and approach(bowl) >= 1.
     Time 2.
     On success { Assert reflectedStilled(bowl). }
     Result "You sing it badly, and then less badly: four low notes, alike, over and over, like somebody counting. The Reflected stop singing. They turn their clear faces toward you, all together, and listen, and one by one they go down into the water as if somebody had let go of them.".

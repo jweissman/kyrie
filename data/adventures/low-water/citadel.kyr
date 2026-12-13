@@ -131,9 +131,9 @@ Module lowwater "Low Water" {
   Observe heart_carried near reflected when keeps(reflected, ninth_heart) and dark() "Among the Reflected one goes with its hands cupped in front of it, as you would carry a light in wind; and in its hands, through the water of its fingers, something breathes, all the colours of deep water.".
   Observe heart_on_stair at stair_foot when keeps(reflected, ninth_heart) "Up the stair in the water, very far up, a light is climbing: all the colours of deep water, carried in cupped hands, step after step, slowly, toward the dark.".
   // It can be taken back from them with the Lector's bell, wherever they stand with it, or on the stair.
-  Action ring_for_heart(actor: group, site: place) "Ring the Ear's bell at the Reflected who carry the heart" {
+  Action ring_for_heart(actor: group, site: place) "Ring the Ear's bell at the Reflected who carry the heart" before reflected {
     Description "High, and deep. The Fourth: the last door, least.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(reflected, site) and keeps(reflected, ninth_heart) and carries(actor, ear_bell).
+    Requires keeps(reflected, ninth_heart) and carries(actor, ear_bell).
     Time 1.
     On success { Retract keeps(reflected, ninth_heart). Assert at(ninth_heart, site). Assert heartRecovered(actor). Retract heartRising(bowl). Assert reflectedStilled(bowl). Increase approach(bowl) by 1. }
     Result "You ring it. The Reflected stop, all of them, mid-step, and the one with the cupped hands turns its clear face toward you with your own attentive look; and then its hands are only water, and the water falls, and the stone drops into it and lies on the ground, breathing, all the colours of deep water. Somewhere a long way below the Mere, in a voice that is no voice of yours, something says, quite quietly, as a clerk says it when a sum comes out wrong: 'Oh.'".
@@ -146,9 +146,9 @@ Module lowwater "Low Water" {
     Result "You climb with the bell held over your head, ringing it, high and deep, every tenth step, until your arm is numb and the stair has gone so far up that the copied city is a coin under you. The light comes down to meet you. It does not mean to; it is carried down, step by step, by a figure of water with your own face, which sets it down on the step at your feet as if it were returning something it had borrowed, and goes back down the stair into the water, and is the water.".
   }
   // Or sung out of their hands: the Seventh, the cupful, the verse they cannot abide, sung at the one that carries it.
-  Action sing_for_heart(actor: group, site: place) "Sing the Seventh at the one with cupped hands, until it lets go" {
+  Action sing_for_heart(actor: group, site: place) "Sing the Seventh at the one with cupped hands, until it lets go" before reflected {
     Description "Deep, deep, deep, deep. The mouth at its least. A cupful, and no more.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(reflected, site) and keeps(reflected, ninth_heart) and dark() and knows(actor, remainders_tones).
+    Requires keeps(reflected, ninth_heart) and dark() and knows(actor, remainders_tones).
     Time 4.
     Resolve check(actor, persuasion, dc_hard).
     On success { Retract keeps(reflected, ninth_heart). Assert at(ninth_heart, site). Assert heartRecovered(actor). Retract heartRising(bowl). Assert reflectedStilled(bowl). }

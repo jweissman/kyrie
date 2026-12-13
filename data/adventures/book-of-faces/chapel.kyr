@@ -202,8 +202,8 @@ Module ombra "The Book of Faces" {
   Relation ch_buried(group). Relation ch_cuffed(group). Measure ch_burial_way(group).
   // The stranger is still to be buried: on the steps, or in the company's arms.
   Query ch_body_here(c: group) means at(ch_body, chapel_steps) or carries(c, ch_body).
-  Action ch_open_boot(actor: group, site: place) "Look in the dead stranger's boot" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ch_body, site) and not knows(actor, ch_stranger_name).
+  Action ch_open_boot(actor: group, site: place) "Look in the dead stranger's boot" before ch_body {
+    Requires not knows(actor, ch_stranger_name).
     Time 2 minutes.
     On success { Assert knows(actor, ch_stranger_name). }
     Result "Folded small in the left boot, under the insole, in a waxed paper: a card, in a hand that wrote as it was taught to, and then more slowly. EDRIC SALT, CHANDLER, OF WENNICK. I WAS NINE DAYS IN THIS CITY AND NOBODY SAID MY NAME. IF I DIE HERE, CRY IT ONCE, ALOUD, IN A SQUARE, AS IF I WERE SOMEBODY. IT IS ALL I ASK. THE REST YOU MAY DO AS YOU LIKE.".
@@ -215,8 +215,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert ch_stole(actor). }
   }
   Relation ch_stole(group).
-  Action ch_bury_rite(actor: group, site: place) "Read the office over the stranger, in Father Ansel's stole, and let him down into the water" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(ch_body, site) and at(actor, chapel_steps) and ch_stole(actor) and knows(actor, ch_stranger_name) and not ch_buried(actor).
+  Action ch_bury_rite(actor: group, site: place) "Read the office over the stranger, in Father Ansel's stole, and let him down into the water" before ch_body {
+    Requires at(actor, chapel_steps) and ch_stole(actor) and knows(actor, ch_stranger_name) and not ch_buried(actor).
     Grave "A Bare is given to the Cuff; it takes him, and he is not seen again. You will have said his name over him, once, quietly, and the rite is the only thing of yours that will go down with him.".
     Time 6.
     Resolve check(actor, rites, dc_fair).

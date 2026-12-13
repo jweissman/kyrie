@@ -41,16 +41,16 @@ Module pentrice "Gosse's Company" {
     says "The Moon's pot-boy comes running, scarlet, shouting before he has got his breath: 'Patience is out! She's in the Gullet, at the honey! The fishwives have got knives and a man from the bear-garden's coming!'" { Assert spread(bear_loose_known). }
   Discovery bear_loose_known "Patience has got out of her stall at the Moon and gone to the honey stall in the Gullet; the bear-ward of the Soke is coming for her.".
   Observe bear_in_gullet at gullet when at(the_bear, gullet) and not following(the_bear, party) "In the middle of the Gullet, sitting on her haunches with her nose in Ma Tolly's honey-pots and bees all over her face, is Patience. The fishwives stand round her at a distance with gutting knives, shouting. Patience is ignoring them, with a honey-pot on one paw, like a woman at a funeral who has found the cake.".
-  Action honey_bear(actor: group, site: place) "Hold out a pot of honey to Patience, and walk backward toward home" {
+  Action honey_bear(actor: group, site: place) "Hold out a pot of honey to Patience, and walk backward toward home" before the_bear {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(the_bear, site) and quantity(actor, honey) >= 1 and not following(the_bear, actor)
+    Requires quantity(actor, honey) >= 1 and not following(the_bear, actor)
       and not bearTaken(the_bear) and bearLoose(the_bear) and not bearHome(the_bear).
     On success { Decrease quantity(actor, honey) by 1. Assert acceptsEscort(the_bear, actor). Assert following(the_bear, actor). Assert fed(the_bear). }
     Result "Patience lifts her head out of Ma Tolly's pots and looks at the honey in your hand with the deepest interest. You walk backward. She comes, on all fours, with the patience of her name, and the fishwives part for her like water.".
   }
-  Action calm_bear(actor: group, site: place) "Talk low to Patience, get a hand on her collar, and lead her" {
+  Action calm_bear(actor: group, site: place) "Talk low to Patience, get a hand on her collar, and lead her" before the_bear {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(the_bear, site) and not following(the_bear, actor) and not bearTaken(the_bear)
+    Requires not following(the_bear, actor) and not bearTaken(the_bear)
       and bearLoose(the_bear) and not bearHome(the_bear) and not triedBear(actor).
     Resolve check(actor, woodcraft, dc_fair).
     On success { Assert acceptsEscort(the_bear, actor). Assert following(the_bear, actor). }
@@ -104,9 +104,9 @@ Module pentrice "Gosse's Company" {
     Result "Bowle counts it twice and goes and unlocks the end pen without a word.".
   }
   // Back at the Moon: given honey on the night, she will come on in the third act; otherwise she must be coaxed.
-  Action feed_bear(actor: group, site: place) "Give Patience a pot of honey" {
+  Action feed_bear(actor: group, site: place) "Give Patience a pot of honey" before the_bear {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(the_bear, site) and quantity(actor, honey) >= 1 and not fed(the_bear).
+    Requires quantity(actor, honey) >= 1 and not fed(the_bear).
     On success { Decrease quantity(actor, honey) by 1. Assert fed(the_bear). }
     Result "Patience takes the pot between her paws like a baby and empties it with her tongue, slowly, with her eyes shut.".
   }
@@ -429,9 +429,9 @@ Module pentrice "Gosse's Company" {
     On success { Decrease quantity(actor, gold) by 30. Increase quantity(grimsditch, gold) by 30. Assert bailiffDone(grimsditch). }
     Result "Grimsditch counts it, writes PAID on the writ, and tears it across with a flourish.".
   }
-  Action bar_stable "Put your back against the loft-stair door and hold it against the bailiff" at moon_yard {
+  Action bar_stable "Put your back against the loft-stair door and hold it against the bailiff" at moon_yard before grimsditch {
     Time 1.
-    Requires at(grimsditch, moon_yard) and not bailiffDone(grimsditch)
+    Requires not bailiffDone(grimsditch)
       and not costumesTaken(pentrice) and not triedBar(actor).
     Resolve check(actor, brawn, dc_fair).
     On success { Assert bailiffDone(grimsditch). Increase slight(clay) by 1. }
@@ -452,9 +452,9 @@ Module pentrice "Gosse's Company" {
   Discovery shad_seen "Inchbald the printer's boy, Shad, lies on a beam over the loft during rehearsals, taking the play down in shorthand for a pirate quarto.".
   Rule shad_seen_told when shadAtWork(shad) and tday(pentrice) >= 2 and at(party, moon_loft) and at(kit, moon_loft) and not knows(party, shad_seen)
     says "'There's a boy on the beam,' says Kit, pointing straight up, quite loud. Everyone looks up. A thin boy with a wax tablet looks down at them, frozen, like a cat on a shelf." teaches shad_seen { }
-  Action catch_shad "Go up into the rafters after the boy on the beam" at moon_loft {
+  Action catch_shad "Go up into the rafters after the boy on the beam" at moon_loft before shad {
     Time 2 minutes.
-    Requires at(shad, moon_loft) and knows(actor, shad_seen) and not shadStopped(shad)
+    Requires knows(actor, shad_seen) and not shadStopped(shad)
       and not triedShad(actor) and not shadDown(shad).
     Resolve check(actor, climbing, dc_fair).
     On success { Assert shadStopped(shad). Retract at(shad, moon_loft). Assert at(shad, press_room). }

@@ -21,8 +21,8 @@ Module lowwater "Low Water" {
     Assert lwGateTaken(party). Assert lwReaderGone(party). Increase approach(bowl) by 2.
     Retract at(lw_reader, w_aeneans). Retract at(lw_sappers, w_aeneans).
   }
-  Action lw_fight "Put out the reader's lamp and go for his sappers" at w_aeneans {
-    Requires at(lw_reader, w_aeneans) and not lwFought(actor) and not befell(company_sworn_ash).
+  Action lw_fight "Put out the reader's lamp and go for his sappers" at w_aeneans before lw_reader {
+    Requires not lwFought(actor) and not befell(company_sworn_ash).
     Time 1 minute.
     On success { Assert lwFought(actor). Assert assails(lw_sappers, actor). Assert assails(lw_reader, actor). }
     Result "The lamp goes over. In the dark there is the clatter of a saw dropped on stone, and Maudrey's voice, high and furious: 'Mind the gate! Whatever you do, mind the gate!'".
@@ -32,8 +32,8 @@ Module lowwater "Low Water" {
     Assert lwReaderGone(party). Retract at(lw_sappers, w_aeneans).
   }
   // A reader can be read to. The third column was stopped on purpose: the cut is a hand's, and the company can show him.
-  Action lw_show "Show Maudrey the third column was closed by its own people" at w_aeneans {
-    Requires at(lw_reader, w_aeneans) and knows(actor, wheels_counted) and not lwShown(actor).
+  Action lw_show "Show Maudrey the third column was closed by its own people" at w_aeneans before lw_reader {
+    Requires knows(actor, wheels_counted) and not lwShown(actor).
     Time 20 minutes.
     Resolve check(actor, lore, dc_hard).
     On success { Assert lwShown(actor). Assert lwReaderGone(actor). Retract at(lw_reader, w_aeneans). Retract at(lw_sappers, w_aeneans). }

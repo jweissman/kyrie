@@ -31,8 +31,8 @@ Module hhg "The House That Grows" {
     Says "Haddo looks at the marks on the glass, then at the barley. 'It grew here before her board came,' he says. Sabine folds the thread. She will not count a room she cannot place.".
     On discuss { Assert htgGlassGone(actor). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_broken). }
   }
-  Action htg_turn_the_watchers "Turn your back while the watchers open the glass door" at barley {
-    Requires at(htg_sabine, barley) and knows(actor, doors_known) and not htgGlassGone(actor).
+  Action htg_turn_the_watchers "Turn your back while the watchers open the glass door" at barley before htg_sabine {
+    Requires knows(actor, doors_known) and not htgGlassGone(actor).
     Time 1 minute.
     On success { Assert htgGlassGone(actor). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_broken). }
     Result "The door opens when you look away. Sabine takes one step into a room that was not there, then the house shuts it behind her.".
@@ -43,8 +43,8 @@ Module hhg "The House That Grows" {
     On success { Assert assails(htg_sabine, actor). Assert assails(htg_panes, actor). }
     Result "Sabine gives a short order. The wardens draw their blades.".
   }
-  Action htg_serve_sabine "Promise Sabine the fallen room for the Ash's count" at barley {
-    Requires at(htg_sabine, barley) and befell(company_sworn_ash) and not htgGlassGone(actor).
+  Action htg_serve_sabine "Promise Sabine the fallen room for the Ash's count" at barley before htg_sabine {
+    Requires befell(company_sworn_ash) and not htgGlassGone(actor).
     Time 10 minutes.
     On success { Assert htgGlassGone(actor). Retract at(htg_sabine, barley). Retract at(htg_panes, barley). Assert befell(glass_mage_served). Increase quantity(actor, gold) by 8. }
     Result "Sabine gives you eight marks from her case. The wardens lift their board into the room and follow her through.".

@@ -69,25 +69,25 @@ Module lowwater "Low Water" {
   // They give you one watch, the time it takes a reflection to notice that it is being looked at; then they come.
   Measure doublesTurn(group).
   // Four ways past them besides a fight: the Seventh, the bell, an honest measure, or keeping off the landing at night.
-  Action sing_doubles(actor: group, site: place) "Sing the Seventh at your doubles" {
+  Action sing_doubles(actor: group, site: place) "Sing the Seventh at your doubles" before doubles {
     Description "Four low notes, alike. They are made of the same water as the rest.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(doubles, site) and doublesLoose(actor) and not doublesLaid(actor) and knows(actor, remainders_tones).
+    Requires doublesLoose(actor) and not doublesLaid(actor) and knows(actor, remainders_tones).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert doublesLaid(actor). }
     Result "You sing it at yourselves. Your doubles open their mouths to sing it back, and cannot; it is the one verse the water was never taught backward. They come apart where they stand, the way a reflection comes apart when a stone goes in.".
     Otherwise "You sing it, but your voices shake, and your doubles sing it back at you perfectly, a moment late, and keep coming.".
   }
-  Action ring_doubles(actor: group, site: place) "Ring the Ear's bell at your doubles" {
+  Action ring_doubles(actor: group, site: place) "Ring the Ear's bell at your doubles" before doubles {
     Description "High, and deep.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(doubles, site) and doublesLoose(actor) and not doublesLaid(actor) and carries(actor, ear_bell).
+    Requires doublesLoose(actor) and not doublesLaid(actor) and carries(actor, ear_bell).
     Time 1.
     On success { Assert doublesLaid(actor). }
     Result "The bell's two notes go out over the landing, and your doubles stop as if somebody had called their names, and the right ones, and stand there, and are water, and run down the steps into the mud.".
   }
-  Action measure_doubles(actor: group, site: place) "Ask Isaura to measure your doubles with her ell-rod, and call the figures" {
+  Action measure_doubles(actor: group, site: place) "Ask Isaura to measure your doubles with her ell-rod, and call the figures" before doubles {
     Description "Measured honestly, a reflection is only a reflection.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(doubles, site) and doublesLoose(actor) and not doublesLaid(actor) and travelsWith(isaura, actor).
+    Requires doublesLoose(actor) and not doublesLaid(actor) and travelsWith(isaura, actor).
     Time 2.
     On success { Assert doublesLaid(actor). }
     Result "Isaura walks straight up to her own double with the ell-rod and lays it against its arm, and calls the figure, loud, the way the Office calls a figure in the square: 'Left arm, one ell and a hand.' The double's rod is in its left hand; she has measured its right arm and called it left. It looks down at itself. She goes along the line of them, one by one, calling every figure true, and every figure is the wrong way round; and one by one, as they hear what they are, they lie down in the water they are made of. She is shaking when she has done. 'They can copy anything,' she says. 'They can't check it.'".

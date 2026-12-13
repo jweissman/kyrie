@@ -25,9 +25,9 @@ Module gaunt "A Winter in Carth" {
     On discuss { Assert abelKnows(abel). }
   }
   // Taking over his fasts: the complication. Joan, told her proxy is changed, thinks harder.
-  Action take_abels_fast "Take Abel Lumb's fast for Mistress Pickersgill on yourself, so he can eat" at the_stand {
+  Action take_abels_fast "Take Abel Lumb's fast for Mistress Pickersgill on yourself, so he can eat" at the_stand before abel {
     Description "Threepence a day, and her thoughts on your account.".
-    Requires at(abel, the_stand) and knows(actor, abel_fasts) and not abelBearing(actor) and not abelFed(abel) and not fastToday(actor) and daytime().
+    Requires knows(actor, abel_fasts) and not abelBearing(actor) and not abelFed(abel) and not fastToday(actor) and daytime().
     Time 2 minutes.
     On success { Assert abelBearing(actor). Assert abelFed(abel). Assert fastToday(actor). Set fastedOn(actor) to dayN(gaunt_town). Assert hungry(actor). Set nextMeal(actor) to watch(clock) + 144. Assert joanThinksHarder(joan). }
     Result "The clerk crosses out LUMB, A. and writes you in against PICKERSGILL, J., IMPURE THOUGHTS, and Abel is lifted out of his pen and taken off to the Fat Lamb by two proxies for a bowl of mutton, protesting, looking back at you over his shoulder like a dog being taken to a different house. By evening the clerk has news for you, with a straight face: Mistress Pickersgill came down to watch, and found her fasts being kept by a stranger, and went home, and has sent word that she will need fourteen this week.".

@@ -57,8 +57,8 @@ Module pellam "The Liberty of the Ice" {
   Rule stairs_owed at court when owedStairs(party) > 0 and hour(clock) >= 16 and firstDay() and at(party, court) and at(broom, court) and not stairsCase(party) says "The Court's waterman-clerk calls: 'Tredgold's men against a stranger, for a penny a stair, a hand shaken.' Everybody turns round to look at you. Justice Broom points her trumpet. 'Did you shake?' You did. 'Then pay,' she says, 'or tell me something I've not heard.'" {
     Assert stairsCase(party). }
   Relation stairsCase(group).
-  Action argue_stairs "Tell the Reeve that Swan Stairs is one stair, of twelve steps, and a penny a stair is a penny" at court {
-    Requires at(broom, court) and stairsCase(actor)
+  Action argue_stairs "Tell the Reeve that Swan Stairs is one stair, of twelve steps, and a penny a stair is a penny" at court before broom {
+    Requires stairsCase(actor)
       and owedStairs(actor) > 1 and not stairsArgued(actor).
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_fair).

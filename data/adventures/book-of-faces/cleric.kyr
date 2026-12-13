@@ -45,8 +45,8 @@ Module ombra "The Book of Faces" {
   Query penitentsWaiting() means penitentsCome() and (at(cl_cooper, confessionals) or at(cl_warden, confessionals) or at(cl_clerk, confessionals)) and not masked(party).
   // The silence. A Hearer who has nothing clever to say may say nothing, which is its own rite: the box is for waiting.
   // It needs no skill, and it earns what skill would, one night at a time.
-  Action cl_wait_with(actor: group, who: group, site: place) "Say nothing, and wait with {who}" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(who, site) and cl_open(who) and cl_waitnight(who) != day(clock) and hearer(actor) and not masked(actor).
+  Action cl_wait_with(actor: group, who: group, site: place) "Say nothing, and wait with {who}" before who {
+    Requires cl_open(who) and cl_waitnight(who) != day(clock) and hearer(actor) and not masked(actor).
     Time 3.
     On success { Increase cl_trust(who) by 1. Set cl_waitnight(who) to day(clock). }
     Result "You say nothing. The candle in the tin shade burns down a finger's width. On the other side of the grille a person is breathing on purpose, the way you breathe when you are trying to be heard to be calm; and then not on purpose; and at the end of half an hour there is the small sound of someone who has been waiting to be asked a question, and has stopped waiting for it.".

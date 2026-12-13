@@ -69,9 +69,9 @@ Module lowwater "Low Water" {
   // At three on the third afternoon, the Guild's bailiffs come to the dig it now owns.
   Relation clashed(entity). Relation stoodBetween(group).
   Measure clashAt(entity). Relation sentAway(group).
-  Action stand_between "Stand between the bailiffs and the diggers, and talk them down" at dig {
+  Action stand_between "Stand between the bailiffs and the diggers, and talk them down" at dig before bailiffs {
     Description "Talk to both sides at once, before anybody swings.".
-    Requires at(bailiffs, dig) and not clashed(dig) and not stoodBetween(actor).
+    Requires not clashed(dig) and not stoodBetween(actor).
     Time 1.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert stoodBetween(actor). Assert clashed(dig). Assert sentAway(bailiffs). Retract at(bailiffs, dig). Assert at(bailiffs, quill_outer). }
@@ -79,8 +79,8 @@ Module lowwater "Low Water" {
     Result "You get between them with your hands open and say the things you say, and keep saying them, until the biggest bailiff looks at the paper and at Dov and at you and decides it is not worth his wages. 'The Master'll hear of it,' he says, and they go. Dov lets out a breath that is almost a laugh.".
     Otherwise "You get between them and talk, and for a moment it holds, and then Dov says the wrong word and the biggest bailiff says a worse one, and it is not your argument any more.".
   }
-  Action show_warrant "Show the bailiffs the Office's warrant, and tell them the dig is under assessment" at dig {
-    Requires at(bailiffs, dig) and not clashed(dig) and warranted(actor) and travelsWith(isaura, actor).
+  Action show_warrant "Show the bailiffs the Office's warrant, and tell them the dig is under assessment" at dig before bailiffs {
+    Requires not clashed(dig) and warranted(actor) and travelsWith(isaura, actor).
     Time 1.
     On success { Assert clashed(dig). Assert sentAway(bailiffs). Retract at(bailiffs, dig). Assert at(bailiffs, quill_outer). }
     Result "Isaura takes the warrant out of her coat and reads it aloud, all of it, in the voice of the Office, to the end, including the seal. The bailiffs listen. When she has finished the biggest of them says, 'Right,' and they go back up the Ward steps. Dov looks at his sister as if he had never seen her before.".

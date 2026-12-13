@@ -58,9 +58,9 @@ Module tessary "What Tessary Owes" {
   Initially Assert asleep(held_files).
   Initially Assert asleep(davy). Initially Assert heldNow(davy).
   Relation davyWoke(place).
-  Action wake_davy(actor: group, site: place) "Lay Davy's coat over his shoulders" {
+  Action wake_davy(actor: group, site: place) "Lay Davy's coat over his shoulders" before davy {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(davy, site) and carries(actor, davy_coat)
+    Requires carries(actor, davy_coat)
       and heldNow(davy) and not davyWoke(ossel).
     On success { Assert davyWoke(ossel). Retract asleep(davy). }
     Result "You put the red coat round his shoulders, the darned elbow and all, and he shivers once, the whole length of him, and opens his eyes. 'Mam?' he says. Then he sees you, and the white floor, and the files of sleepers going away on either side of him, and his face does the thing a face does when a dream turns out not to be one. 'I put my boots together,' he says. 'Didn't I? She'll never believe it.'".
@@ -72,9 +72,9 @@ Module tessary "What Tessary Owes" {
   Rule davy_wakes_again when davyWoke(ossel) and heldNow(davy) and at(party, ranks) and asleep(davy) { Retract asleep(davy). }
   // Durrance, if she was taken: her own oath, said to her to its last words, wakes her.
   Relation durranceWoke(place).
-  Action wake_durrance(actor: group, site: place) "Say the Muster's oath to Durrance, to the very end: 'until it release me'" {
+  Action wake_durrance(actor: group, site: place) "Say the Muster's oath to Durrance, to the very end: 'until it release me'" before durrance {
     Time 1 minute.
-    Requires able(actor) and company(actor) and at(actor, site) and at(durrance, site) and heldNow(durrance)
+    Requires heldNow(durrance)
       and knows(actor, oath_words) and not durranceWoke(ossel).
     On success { Assert durranceWoke(ossel). Retract asleep(durrance). }
     Result "You say it into her face, the way she said it to you in the Drum: I swear to keep the city of Tessary, its walls and its people, while I live or until it release me. At release her eyes open. She looks at you for a long moment without knowing you, and then knowing you. 'Until it release me,' she says. 'Nobody ever listens to that part.' She tries to move her feet, and cannot. 'Well,' she says. 'Here I am, then. Where's the one doing the calling? I said I'd like to look at them.'".

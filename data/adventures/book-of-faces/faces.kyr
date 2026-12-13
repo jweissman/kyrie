@@ -41,22 +41,22 @@ Module ombra "The Book of Faces" {
   // aloud, which is Naming. A person's file says what lifting their mask teaches (unmaskTeaches) and what being
   // Named does to them.
   Relation unmaskTeaches(group, fact). Relation lifted(group).
-  Action lift_mask_warranted(actor: group, who: group, truth: fact, site: place) "Lift {who}'s mask, by the Warrant" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(who, site) and unmaskTeaches(who, truth) and warrantLive()
+  Action lift_mask_warranted(actor: group, who: group, truth: fact, site: place) "Lift {who}'s mask, by the Warrant" before who {
+    Requires unmaskTeaches(who, truth) and warrantLive()
       and not lifted(who) and not knows(actor, truth).
     Time 1 minute.
     On success { Assert lifted(who). Assert knows(actor, truth). Increase heat(actor) by 1. }
     Result "You put two fingers under the edge of the mask, as the Warrant allows, and lift. It is not nearly as dramatic as it sounds. It is a face. The face knows what it has just been; it does not forgive you.".
   }
-  Action lift_mask_bold(actor: group, who: group, truth: fact, site: place) "Lift {who}'s mask, with no leave" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(who, site) and unmaskTeaches(who, truth) and not warrantLive()
+  Action lift_mask_bold(actor: group, who: group, truth: fact, site: place) "Lift {who}'s mask, with no leave" before who {
+    Requires unmaskTeaches(who, truth) and not warrantLive()
       and not lifted(who) and not knows(actor, truth).
     Time 1 minute.
     On success { Assert lifted(who). Assert knows(actor, truth). Increase heat(actor) by 3. }
     Result "You lift it. Somebody in the street has seen you do it, and in the way of the city has seen nothing, and will say so to the first Watch domino they meet.".
   }
-  Action name_aloud(actor: group, who: group, truth: fact, site: place) "Name {who} aloud, in the street" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(who, site) and unmaskTeaches(who, truth) and knows(actor, truth)
+  Action name_aloud(actor: group, who: group, truth: fact, site: place) "Name {who} aloud, in the street" before who {
+    Requires unmaskTeaches(who, truth) and knows(actor, truth)
       and publicHours() and not named(who).
     Time 1 minute.
     On success { Assert named(who). Increase heat(actor) by 2. }

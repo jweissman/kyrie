@@ -61,9 +61,9 @@ Module gaunt "A Winter in Carth" {
     On success { Assert leafUsed(actor). Assert grantShown(actor). Assert at(woodmen, limbo). }
     Result "You give them the nine lines as you read them, the rubric and then the plain, standing in the snow before the board on its post. The biggest of the woodmen listens with his billhook on his shoulder, and when you have finished he goes to the post and puts his hand on the old cut letters under the Wood-reeve's board, TO THE POOR OF GAUNT, THE FALLEN WOOD, FOR EVER, as if they had just that moment appeared. 'I knew that,' he says, in an odd voice. 'My father said. I never knew it was wrote.' The three of them go back into the holly without another word, and do not come out. Thackray has not been told.".
   }
-  Action leaf_to_hawise "Lay the nine lines of the first leaf before Dame Hawise, as the Bishop wrote them" at penitentiary {
+  Action leaf_to_hawise "Lay the nine lines of the first leaf before Dame Hawise, as the Bishop wrote them" at penitentiary before hawise {
     Description "It tells the Lady Penitentiary what her keys are for. It opens nothing at the Wood.".
-    Requires at(hawise, penitentiary) and not masked(hawise) and knows(actor, first_leaf) and not leafUsed(actor) and not hawiseReadLeaf(hawise).
+    Requires not masked(hawise) and knows(actor, first_leaf) and not leafUsed(actor) and not hawiseReadLeaf(hawise).
     Time 3.
     On success { Assert leafUsed(actor). Assert hawiseReadLeaf(hawise). Increase hawiseReasons(hawise) by 1. }
     Result "Dame Hawise listens with her pen laid across the page. When you have finished she gets up, and unhooks the billet of keys from her belt, and counts them aloud on the desk, one by one, in the voice of the Row, which she uses when she is frightened. 'Thirty-one,' she says. 'I have counted them every Michaelmas for eleven years, and never once asked why a Lady carries thirty-one of a thing whose first line is a number.' She puts them in your hand. 'Try them,' says the Lady Penitentiary, 'if you can think where.' You cannot. She takes them back. 'To keep and not to have,' she says. 'I have been had, by these, for eleven years.' She sits down.".

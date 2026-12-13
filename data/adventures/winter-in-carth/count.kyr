@@ -33,8 +33,8 @@ Module gaunt "A Winter in Carth" {
     Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The tally-board gives the levies a reason to go. They take no walker.".
   }
-  Action car_local_way "Follow Hern over the old fell path" at cross_road {
-    Requires at(car_counting_party, cross_road) and at(car_counting_leader, cross_road)
+  Action car_local_way "Follow Hern over the old fell path" at cross_road before car_counting_party {
+    Requires at(car_counting_leader, cross_road)
       and not carDangerSettled(actor) and following(hern, actor).
     Time 5 minutes.
     On success { Assert carDangerSettled(actor). Retract at(car_counting_party, cross_road). Retract at(car_counting_leader, cross_road). }

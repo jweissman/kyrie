@@ -80,8 +80,8 @@ Module pentrice "Gosse's Company" {
     Says "She looks you up and down with all the shrewdness the stage has given her. 'I want to play,' she says. 'Not in a box, not at a window, not at the end of a corridor with a husband at the other end. I want to play a part that is a person.' She takes off the cap. 'I am Oriel Marchant. I should like it very much if you helped me.'".
     On discuss { Assert orielHelped(actor). Assert knows(actor, oriel_unmasked). }
   }
-  Action unmask_oriel "Look hard at the page, and then at Kit, and then at the page" at rot_wings {
-    Requires at(oriel, rot_wings) and kitTaken(party) and not knows(actor, oriel_unmasked).
+  Action unmask_oriel "Look hard at the page, and then at Kit, and then at the page" at rot_wings before oriel {
+    Requires kitTaken(party) and not knows(actor, oriel_unmasked).
     Time 0.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, oriel_unmasked). Assert orielHelped(actor). }

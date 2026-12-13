@@ -490,9 +490,9 @@ Module ombra "The Book of Faces" {
     Result "You go in between the Postmaster and the fire with a sack on your shoulder, and the Crows along the wall do not move, because the Rule does not tell them what to do about this. You tear the oilcloth open on the iron floor and the Book is in your arms, and somebody says, in a voice that is nothing to do with the Office, 'Thief,' and somebody else, 'It is not a Nobody's; it was only ever posted to one,' and you are through the door.".
     Otherwise "The sack is heavier than it looks and the Crow who has it does not let go; there is a brief and entirely silent tug of war, which the Rule wins. The sack goes into the fire in the Crow's hands, and the Book goes up with it, and Mistress Dunnage says its number, as she has said all the others.".
   }
-  Action ps_snatch_slip "Slip the third sack of the seventh line out of the line while Mabel spills a table of letters" at dlo_furnace {
+  Action ps_snatch_slip "Slip the third sack of the seventh line out of the line while Mabel spills a table of letters" at dlo_furnace before strake {
     Grave "A sack taken from the Burning is not a Nobody's any more. If it goes wrong, the sack goes in with the Book in it.".
-    Requires at(strake, dlo_furnace) and ps_mabel_trusts(actor) and ps_burning() and (ps_rack_known(actor) or ps_book_found(actor))
+    Requires ps_mabel_trusts(actor) and ps_burning() and (ps_rack_known(actor) or ps_book_found(actor))
       and not carries(actor, book_of_faces) and not ps_book_burned(actor) and masked(actor).
     Time 2 minutes.
     Resolve check(actor, stealth, dc_fair).

@@ -111,9 +111,9 @@ Module tessary "What Tessary Owes" {
   Species goose_kind "a goose" like hen tame described "A big white goose with an orange bill and an opinion of everyone.".
   Observe plum_crate near plum when at(plum, landing) and not plumLoose(ossel) "In a crate by the brazier a big white goose is hissing steadily at the ebb-runners, who are ignoring it. A ribbon round its neck says PLUM in gold thread.".
   Relation plumLoose(place). Measure distractedUntil(place).
-  Action release_plum "Knock the peg out of the goose's crate" at landing {
+  Action release_plum "Knock the peg out of the goose's crate" at landing before plum {
     Time 1 minute.
-    Requires at(plum, landing) and not plumLoose(ossel).
+    Requires not plumLoose(ossel).
     On success { Assert plumLoose(ossel). Assert acceptsEscort(plum, actor). Assert unseen(actor, slake). Assert unseen(actor, runners).
       Assert tolerates(slake, actor). Assert tolerates(runners, actor). Retract assails(slake, actor). Retract assails(runners, actor).
       Set distractedUntil(ossel) to watch(clock) + 3. }

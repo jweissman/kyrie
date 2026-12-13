@@ -212,9 +212,9 @@ Module pentrice "Gosse's Company" {
   }
   Event swale_reads near swale when keeps(swale, swale_letter) "Swale takes the letter as if it might be hot. He reads it at the window with his back to the room, twice, and then he stands there a long time with it in his hand. Then he crosses the loft, the whole length of it, to where Pudding is sitting on the floor, and says, in his ordinary voice, which you have never heard: 'The bishop and the goat. Tell it me again, Jem. I didn't hear the end.' Pudding tells it. Swale laughs until he has to sit down beside him." then {
     Assert reconciled(swale). }
-  Action lock_them_in "Lock Swale and Pudding in the loft together for the morning, with the Ghost's scenes" at moon_loft {
+  Action lock_them_in "Lock Swale and Pudding in the loft together for the morning, with the Ghost's scenes" at moon_loft before swale {
     Time 6.
-    Requires at(swale, moon_loft) and at(pudding, moon_loft)
+    Requires at(pudding, moon_loft)
       and not reconciled(swale) and not rehearsedGhost(swale) and daytime() and week() and not swaleGone(swale) and bookCome(pentrice).
     Resolve check(actor, lockwork, dc_easy).
     On success { Assert rehearsedGhost(swale). }

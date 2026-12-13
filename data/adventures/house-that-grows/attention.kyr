@@ -61,8 +61,8 @@ Module hhg "The House That Grows" {
     On success { Assert averted(keeper). Set avertedUntil(keeper) to watch(clock). Increase avertedUntil(keeper) by 3. }
     Result "Through the glass, a voice: 'Who's that?' Then, after a moment, 'All right. I'm not looking.'".
   }
-  Action ask_look_away(actor: group, keeper: group, site: place) "Ask {keeper} to look at you, not the door" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(keeper, site) and watcher(keeper) and keepsWatch(keeper)
+  Action ask_look_away(actor: group, keeper: group, site: place) "Ask {keeper} to look at you, not the door" before keeper {
+    Requires watcher(keeper) and keepsWatch(keeper)
       and not company(keeper) and not following(keeper, actor) and not staying(keeper) and not post(keeper, site).
     On success { Assert averted(keeper). Set avertedUntil(keeper) to watch(clock). Increase avertedUntil(keeper) by 3. }
     Result "{keeper} looks at you instead, and waits.".

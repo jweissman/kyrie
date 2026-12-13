@@ -92,9 +92,9 @@ Module corrow "Let One Remember" {
   }
   // Licences. The Registry writes down who goes below it, and when they come back by the stair.
   Relation licensed(group). Relation below(group). Measure wentDown(group). Relation backByStair(group).
-  Action buy_licence(actor: group, site: place) "Buy a licence to go below the Registry, two silver a head" {
+  Action buy_licence(actor: group, site: place) "Buy a licence to go below the Registry, two silver a head" before assessor {
     Description "The Assessor enters your names, your purpose and the hour in its roll.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(assessor, site) and quantity(actor, gold) >= 6
+    Requires quantity(actor, gold) >= 6
       and not licensed(actor).
     Time 1.
     On success { Decrease quantity(actor, gold) by 6. Assert licensed(actor). }
@@ -231,9 +231,9 @@ Module corrow "Let One Remember" {
     Role "an eel seven metres long, eighty years in the dark". Species silver_eel.
   }
   Relation fed(group).
-  Action feed_silver(actor: group, site: place) "Throw the Old Silver your rations" {
+  Action feed_silver(actor: group, site: place) "Throw the Old Silver your rations" before old_silver {
     Description "It is starving. Everything it ate died when the water cooled.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(old_silver, site) and quantity(actor, rations) >= 2
+    Requires quantity(actor, rations) >= 2
       and not fed(old_silver).
     Time 1.
     On success { Decrease quantity(actor, rations) by 2. Assert fed(old_silver). Assert tolerates(old_silver, actor). }

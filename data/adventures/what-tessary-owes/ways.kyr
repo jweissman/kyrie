@@ -39,17 +39,17 @@ Module tessary "What Tessary Owes" {
     On success { Assert knows(actor, weight_given). Retract at(kept_weight, chapel). }
     Result "Ancel stands on the altar-step and reaches up among the weights, turning the little paper tags to the light, and comes down with a lead one rubbed smooth as a pebble. 'Forty years,' he says. 'A sailor's wife. He came home. She died last winter, and he the winter before, and it has hung here kept all that while.' He puts it in your hand and closes your fingers over it. 'Bring the cord back, if you can. I like to know where they go.'".
   }
-  Action give_weight(actor: group, giver: member, site: place) "Hold out the weight of a kept promise to the Forsworn" at plunge {
+  Action give_weight(actor: group, giver: member, site: place) "Hold out the weight of a kept promise to the Forsworn" at plunge before forsworn {
     Time 1 minute.
-    Requires at(forsworn, plunge) and able(forsworn)
+    Requires able(forsworn)
       and memberOf(giver, actor) and carries(actor, kept_weight) and not forswornAppeased(ossel) and not benighted(actor).
     Resolve drop(kept_weight, giver).
     On success { Assert forswornAppeased(ossel). Retract assails(forsworn, actor). Assert tolerates(forsworn, actor). Retract at(kept_weight, plunge). }
     Result "You hold it out on its cord, and they stop. All of them, all at once, the way the soldiers stopped on the Steps. The nearest puts out a hand that is not quite a hand and takes the weight, and holds it, and for a moment, in the torn dark where its face should be, something is almost there: a mouth, an old man's mouth, about to say a name. Then it is gone. They draw back against the walls of the plunge-room, all of them, with the weight passed from hand to hand among them like something warm, and leave the drain-mouth clear.".
   }
-  Action slip_forsworn "Slip along the pool's edge to the drain while the Forsworn face the arch" at plunge {
+  Action slip_forsworn "Slip along the pool's edge to the drain while the Forsworn face the arch" at plunge before forsworn {
     Time 1.
-    Requires at(forsworn, plunge) and able(forsworn)
+    Requires able(forsworn)
       and not forswornAppeased(ossel) and not triedSlipping(actor) and state(forsworn_watch, standing).
     Resolve check(actor, stealth, dc_hard).
     On success { Assert state(forsworn_watch, parted). Assert unseen(actor, forsworn). }
@@ -73,9 +73,9 @@ Module tessary "What Tessary Owes" {
     On discuss { Assert state(runners_box, open). Assert slakeGaveLetter(ossel). }
   }
   Relation slakeGaveLetter(place).
-  Action bribe_lightermen(actor: group, site: place) "Give the lightermen two coin each to finish their game somewhere else" {
+  Action bribe_lightermen(actor: group, site: place) "Give the lightermen two coin each to finish their game somewhere else" before lightermen {
     Time 2 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(lightermen, site) and able(lightermen)
+    Requires able(lightermen)
       and not tolerates(lightermen, actor) and not assails(lightermen, actor) and quantity(actor, gold) >= 6.
     On success { Decrease quantity(actor, gold) by 6. Increase quantity(lightermen, gold) by 6. Assert tolerates(lightermen, actor). }
     Result "The biggest of them looks at the coins, and at his mates, and at the door to Panhythe, where the Factor is not. 'Never saw you,' he says, and they go and sit on the salt-sacks by the far wall with their backs to the trap-door.".
@@ -107,19 +107,17 @@ Module tessary "What Tessary Owes" {
     On discuss { Assert knows(actor, eelmother_known). }
   }
   Relation eelmotherFed(place).
-  Action feed_eelmother(actor: group, giver: member, cone: item, site: place) "Throw {cone} into the channel" at throat_foot {
+  Action feed_eelmother(actor: group, giver: member, cone: item, site: place) "Throw {cone} into the channel" at throat_foot before eelmother {
     Time 1 minute.
-    Requires at(eelmother, throat_foot)
-      and able(eelmother) and dark() and lowWater() and memberOf(giver, actor) and ownedItem(cone, giver) and itemKind(cone, hot_eels)
+    Requires able(eelmother) and dark() and lowWater() and memberOf(giver, actor) and ownedItem(cone, giver) and itemKind(cone, hot_eels)
       and not eelmotherFed(ossel).
     Resolve drop(cone, giver).
     On success { Assert eelmotherFed(ossel). Assert tolerates(eelmother, actor). Retract assails(eelmother, actor). }
     Result "The cone hits the black water and opens, and the smell of vinegar goes up, and the great head turns away from you toward it with something you would swear was pleasure. She takes the whole thing, paper and all, in one movement, and slides back down into the channel to see if there is any more. You go past the end of her while she looks.".
   }
-  Action slip_eelmother "Wait for her to turn to the channel, and go by along the wall" at throat_foot {
+  Action slip_eelmother "Wait for her to turn to the channel, and go by along the wall" at throat_foot before eelmother {
     Time 1.
-    Requires at(eelmother, throat_foot)
-      and able(eelmother) and dark() and lowWater() and not tolerates(eelmother, actor) and not triedEel(actor).
+    Requires able(eelmother) and dark() and lowWater() and not tolerates(eelmother, actor) and not triedEel(actor).
     Resolve check(actor, stealth, dc_hard).
     On success { Assert tolerates(eelmother, actor). }
     On failure { Assert triedEel(actor). Assert assails(eelmother, actor). }

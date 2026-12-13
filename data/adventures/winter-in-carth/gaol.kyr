@@ -74,9 +74,9 @@ Module gaunt "A Winter in Carth" {
   }
   // His chest: a cold night given away and not tended kills him by the Fast. Tended, by someone with the skill, or by
   // the Lady's physician, he mends enough to stand on Ash Day.
-  Action tend_hern "Tend Hern's chest" at gaol_cell {
+  Action tend_hern "Tend Hern's chest" at gaol_cell before hern {
     Description "Steam, and a mustard plaster, and making him lie still, which is the hard part.".
-    Requires at(hern, gaol_cell) and capable(actor, mending) and hernFailing(hern) and not hernTended(hern).
+    Requires capable(actor, mending) and hernFailing(hern) and not hernTended(hern).
     Time 6.
     On success { Assert hernTended(hern). }
     Result "You make him lie down, which takes most of the hour, and steam his chest with a kettle and a towel, and put a plaster on him that makes him swear in the language of the Row, which is extensive. By the end of it the rattle in his breath has gone back down to somewhere you can bear to listen to. 'I'll live till Wednesday,' he says, accusingly, 'thanks to you.'".
@@ -113,8 +113,8 @@ Module gaunt "A Winter in Carth" {
     Says "Prudence Garth goes white, and then, because you are a stranger and she has been waiting a week to tell somebody, she tells you. Her mother is three years behind in her pains: a lie to an Assessor about a hen, assessed, never paid, doubled, doubled again. Next Lady Day they'll put her on the Register as a defaulter, and a defaulter can't be served in the Shambles. And a canon of the Fabric, a pleasant round man, said there was an informer's fee for the night Hern's friends came for him; six shillings; exactly. She looks at her darned gloves. 'I do believe him,' she says. 'I believe every word. And I'm going to tell them at eight.'".
     On discuss { Assert knows(actor, prudence_informs). }
   }
-  Action pay_pru(actor: group, site: place) "Give Prudence Garth six shillings for her mother's pains, and ask her to tell nobody anything" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(prudence, site) and knows(actor, prudence_informs) and not prudenceTurned(prudence) and not informed(prudence) and quantity(actor, gold) >= 6.
+  Action pay_pru(actor: group, site: place) "Give Prudence Garth six shillings for her mother's pains, and ask her to tell nobody anything" before prudence {
+    Requires knows(actor, prudence_informs) and not prudenceTurned(prudence) and not informed(prudence) and quantity(actor, gold) >= 6.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 6. Assert prudenceTurned(prudence). Retract informs(prudence). }
     Result "Prudence Garth looks at the shillings in her palm as if they were something she had dropped long ago and stopped looking for. 'It's the same money,' she says. 'It's exactly the same money.' Then she closes her hand on it and goes off up the Row toward a door with a hen-coop beside it, running, which you have not seen her do, and does not come back to thank you, which you understand.".

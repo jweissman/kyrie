@@ -11,17 +11,17 @@ Module pellam "The Liberty of the Ice" {
     Assert supped(party). }
   Discovery harker_terms_known "Master Harker will pay sixty coin for the Hawsfold flock: thirty in hand when he and the Squire shake on the ice, thirty at the Landing, once it is landed before the Reeve, hand to hand.".
   // He shows a buyer his stock, after supper: he is proud of it.
-  Action see_stock "Ask Master Harker to show you his hired, as a man who may buy" at harker_parlour {
-    Requires at(harker, harker_parlour) and squireBelieved(harker) and indenturesOffered(actor)
+  Action see_stock "Ask Master Harker to show you his hired, as a man who may buy" at harker_parlour before harker {
+    Requires squireBelieved(harker) and indenturesOffered(actor)
       and not stockShown(actor) and hour(clock) >= 19 and hour(clock) < 22.
     Time 3.
     On success { Assert stockShown(actor). Assert showingStock(harker). Assert at(actor, bond_floor). Assert at(harker, bond_floor). Assert state(bond_lock, open). }
     Result "He takes you himself, with a lantern, down Fleece Row and over the bridge and along Hay Wharf in the frost, talking all the way about the virtue of work; and Kemble unlocks the bondhouse for him, and he walks you down the straw among his hired with the lantern held up, so you can see their faces, the way a man shows a horse's teeth. 'Strong,' he says. 'Willing. Every one shook of their own free will.' Tansy Hobb is there, with her pail, looking at you.".
   }
   // ── The handshake on the flock, under the Glove ───────────────────────────────────────────────────────────────────
-  Action shake_flock_coin(actor: group, site: place) "Walk down to the Glove Post with Master Harker and shake on the flock, for thirty coin in hand" {
+  Action shake_flock_coin(actor: group, site: place) "Walk down to the Glove Post with Master Harker and shake on the flock, for thirty coin in hand" before harker {
     Grave "A hand shaken on the ice binds: shake on the flock, and if it is landed you owe Master Harker two hundred ewes at the shearing, in any court in the country.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(harker, site) and termsHeard(actor) and squireBelieved(harker) and not flockShook(actor)
+    Requires termsHeard(actor) and squireBelieved(harker) and not flockShook(actor)
       and hour(clock) >= 8 and hour(clock) < 21 and not iceGone() and not landingAt(lisk) and not harkerShort(harker).
     Time 3.
     On success { Assert flockShook(actor). Assert shook(actor, flock_bargain). Assert earnestTaken(actor). Increase quantity(actor, gold) by 30. Decrease quantity(harker, gold) by 30.
@@ -31,9 +31,9 @@ Module pellam "The Liberty of the Ice" {
   Entity indenture_bargain: bargain "twenty indentures, against the flock, with Master Harker".
   Kind indentures_kind "twenty indentures" is gear worth 0 weighing 0 described "Twenty indentures of hiring in Kemble's hand, each with its little drawn hand for shaken, made over by Josias Harker to the Squire of Hawsfold against two hundred fell ewes. Tansy Hobb's is on top.".
   Item indentures "twenty indentures" is indentures_kind at limbo.
-  Action shake_flock_hands(actor: group, site: place) "Walk down to the Glove Post with Master Harker and shake on the flock, for the twenty indentures" {
+  Action shake_flock_hands(actor: group, site: place) "Walk down to the Glove Post with Master Harker and shake on the flock, for the twenty indentures" before harker {
     Grave "A hand shaken on the ice binds: shake on the flock, and if it is landed you owe Master Harker two hundred ewes at the shearing, in any court in the country; and the twenty hired are landed to you.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(harker, site) and indenturesOffered(actor) and squireBelieved(harker) and not flockShook(actor)
+    Requires indenturesOffered(actor) and squireBelieved(harker) and not flockShook(actor)
       and hour(clock) >= 8 and hour(clock) < 21 and not iceGone() and not landingAt(lisk).
     Time 3.
     On success { Assert flockShook(actor). Assert shook(actor, flock_bargain). Assert indenturesTraded(actor). Assert shook(actor, indenture_bargain).
@@ -42,8 +42,8 @@ Module pellam "The Liberty of the Ice" {
   }
   Initially Assert serves(bar_man, harker).
   Initially Assert state(bar_watch, clear).
-  Action slip_bar "Go out by the North Bar on the far side of a hay-sledge, where Harker's man is not looking" at north_bar {
-    Requires at(bar_man, north_bar) and flockShook(actor) and not barSlipped(actor) and not barTried(actor) and not dark().
+  Action slip_bar "Go out by the North Bar on the far side of a hay-sledge, where Harker's man is not looking" at north_bar before bar_man {
+    Requires flockShook(actor) and not barSlipped(actor) and not barTried(actor) and not dark().
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert barSlipped(actor). Assert at(actor, north_road). }
@@ -51,8 +51,8 @@ Module pellam "The Liberty of the Ice" {
     Result "A hay-sledge goes out through the North Bar with a farmer walking at its horse's head, and you walk on the far side of it, close, matching its pace, and at the Bar Harker's man is looking at the farmer, and then you are on the North Road in the snow, and nobody calls after you.".
     Otherwise "You walk out beside a hay-sledge, and at the Bar the horse shies, and Harker's man looks round, and sees you, and grins. 'Squire,' he says. Not today.".
   }
-  Action lie_bar "Tell Harker's man the Squire is only going up to the first farm, to send word to Hawsfold about the shearing" at north_bar {
-    Requires at(bar_man, north_bar) and flockShook(actor) and not barSlipped(actor) and not barLied(actor).
+  Action lie_bar "Tell Harker's man the Squire is only going up to the first farm, to send word to Hawsfold about the shearing" at north_bar before bar_man {
+    Requires flockShook(actor) and not barSlipped(actor) and not barLied(actor).
     Time 2 minutes.
     Resolve check(actor, deception, dc_hard).
     On success { Assert barSlipped(actor). Assert at(actor, north_road). }

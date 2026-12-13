@@ -54,14 +54,14 @@ Module pellam "The Liberty of the Ice" {
   Relation kembleDrunk(group). Relation kembleTalked(group).
   Kind bond_key_kind "a heavy iron key" is gear worth 0 weighing 0 described "A heavy iron key on a brass ring, with HAY WHARF stamped on the bow.".
   Item bond_key "Kemble's bondhouse key" is bond_key_kind at limbo.
-  Action gin_kemble "Stand Silas Kemble hot gin at the Lamb, one after another, and listen" at lamb {
-    Requires at(kemble, lamb) and quantity(actor, gold) >= 3 and not kembleDrunk(actor) and not iceGone().
+  Action gin_kemble "Stand Silas Kemble hot gin at the Lamb, one after another, and listen" at lamb before kemble {
+    Requires quantity(actor, gold) >= 3 and not kembleDrunk(actor) and not iceGone().
     Time 6.
     On success { Decrease quantity(actor, gold) by 3. Assert kembleDrunk(actor). Assert knows(actor, hired_sold). Assert kembleTalked(actor). }
     Result "Hot gin with Bel's honey in it, and then another, and Kemble's red nose goes redder and his voice goes up, thin and confiding, a clerk's voice, all figures. 'Eight a head,' he says, at the fourth, to his glass. 'Eight a head, landed, and it costs him a farthing a day to keep them in that barn. Gallowmoor. Gallowmoor's the hills, I suppose, in a manner of speaking. Very deep hills.' He laughs at that, a long time, and then puts his head on his arms on the table, and the key on his waistcoat chain swings and taps against the bench.".
   }
-  Action lift_kemble_key "Unhook the bondhouse key from Kemble's waistcoat chain while he sleeps on the table" at lamb {
-    Requires at(kemble, lamb) and kembleDrunk(actor) and at(bond_key, limbo) and not iceGone().
+  Action lift_kemble_key "Unhook the bondhouse key from Kemble's waistcoat chain while he sleeps on the table" at lamb before kemble {
+    Requires kembleDrunk(actor) and at(bond_key, limbo) and not iceGone().
     Time 1 minute.
     On success { Assert at(bond_key, lamb). }
     Result "The chain is a cheap one and the hook comes undone with a thumbnail. Kemble says 'Seven, eight,' into his sleeve, and does not wake. Bel, behind her plank, watches you do it, and goes on wiping a cup.".
@@ -74,8 +74,8 @@ Module pellam "The Liberty of the Ice" {
   }
   // Old Fowke will drink anything, and drinks it faster in company.
   Relation sodden(group).
-  Action sodden_fowke "Sit down by old Fowke's brazier with a bottle of Bel's gin, and keep him company" at hay_wharf {
-    Requires at(fowke, hay_wharf) and not asleep(fowke) and not sodden(fowke) and quantity(actor, gold) >= 2.
+  Action sodden_fowke "Sit down by old Fowke's brazier with a bottle of Bel's gin, and keep him company" at hay_wharf before fowke {
+    Requires not asleep(fowke) and not sodden(fowke) and quantity(actor, gold) >= 2.
     Time 6.
     On success { Decrease quantity(actor, gold) by 2. Assert sodden(fowke). Assert asleep(fowke). }
     Result "He looks at the bottle for some time, as if it were a bad dog he had met before. Then he moves up on his keg. He tells you about the last Frost, when he was a young man and walked across the river to Bankside on the ice for a bet and came back married; about his wife, who is dead; about Harker, who pays on the nail; about the noises the bondhouse makes in the night, which are only the fleeces settling. By the bottom of the bottle he is asleep with his chin on his chest, and the brazier ticks.".

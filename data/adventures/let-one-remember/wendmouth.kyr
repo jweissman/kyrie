@@ -41,9 +41,9 @@ Module corrow "Let One Remember" {
   Topic webb_talk with webb "Ask Corin Webb about his work" when not webbNamed(webb) once {
     Says "'Letters,' says Webb, with a pleasant, forgettable smile. 'The consul writes to Lusk, Lusk writes to the consul, and I write it all down so it stays.' He tidies a stack that is already tidy. 'I take an interest in old things. The Short Grey. The Keld. The grey country they came back from.' He says the last words slowly, tasting them. 'Eleven years I've been here. You'd think I'd be bored of it.'".
   }
-  Action name_webb(actor: group, site: place) "Ask Teshen to give Corin Webb his own name and his own place, aloud" {
+  Action name_webb(actor: group, site: place) "Ask Teshen to give Corin Webb his own name and his own place, aloud" before webb {
     Description "He is Corin, son of the reeve of Keld Hollow, who was in the far field when the fog came, and was never found.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(webb, site) and travelsWith(teshen, actor)
+    Requires travelsWith(teshen, actor)
       and knows(actor, webb_is_stray) and knows(actor, hollow_missing) and not webbNamed(webb) and able(webb).
     Time 1.
     On success { Assert webbNamed(webb). }

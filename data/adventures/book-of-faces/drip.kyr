@@ -187,8 +187,8 @@ Module ombra "The Book of Faces" {
     On discuss { Assert dr_rill_consents(party). }
   }
   // The hull: what is under the paint. Mending reads the work; woodcraft reads the wood.
-  Action dr_hull_mending(actor: group, site: place) "Go along the Patience's strakes with a mender's eye" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and (wears(actor, face_gull) or dr_rill_open(party))
+  Action dr_hull_mending(actor: group, site: place) "Go along the Patience's strakes with a mender's eye" before rill {
+    Requires (wears(actor, face_gull) or dr_rill_open(party))
       and not knows(actor, dr_green_planks) and not dr_boat_sound(party) and not dr_berth_sold(party).
     Resolve check(actor, mending, dc_fair).
     Time 3.
@@ -196,8 +196,8 @@ Module ombra "The Book of Faces" {
     Result "Under the paint the new strakes are the wrong colour at the heart: sappy, pale, and wet in a way no sound oak is wet, weeping at every nail and already starting from their neighbours. Someone has laid green timber, soaked in tar to look dry. It is good work to look at, and the work of a man who knew exactly what he was putting where.".
     Otherwise "Wet wood is wet wood. You go along her from stem to stern, and every strake looks like a boat that has been in the rain.".
   }
-  Action dr_hull_woodcraft(actor: group, site: place) "Knock on the Patience's strakes and listen to the wood" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and (wears(actor, face_gull) or dr_rill_open(party))
+  Action dr_hull_woodcraft(actor: group, site: place) "Knock on the Patience's strakes and listen to the wood" before rill {
+    Requires (wears(actor, face_gull) or dr_rill_open(party))
       and not knows(actor, dr_green_planks) and not dr_boat_sound(party) and not dr_berth_sold(party).
     Resolve check(actor, woodcraft, dc_fair).
     Time 3.
@@ -265,8 +265,8 @@ Module ombra "The Book of Faces" {
     On failure { Spend dr_oak_kind from actor. }
     Result "You work by the lantern until the grey. When the last strake is down and the pitch is on it she comes aboard, and walks the length of the Patience with her hand on the new wood, and at the stem she takes a coin from her tin and puts it in your hand. 'One penny,' she says. 'For six strakes of seasoned oak, sold to a Gull, to be paid for. It is in the book.' It is a very large coin. You do not say so.".
   }
-  Action dr_mend_unasked(actor: group, site: place) "Mend the Patience in the dark, while {rill} sleeps, and say nothing" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(rill, site) and privateHours() and not masked(actor) and holding(actor, dr_oak_kind)
+  Action dr_mend_unasked(actor: group, site: place) "Mend the Patience in the dark, while {rill} sleeps, and say nothing" before rill {
+    Requires privateHours() and not masked(actor) and holding(actor, dr_oak_kind)
       and knows(actor, dr_green_planks) and not dr_rill_consents(party) and not dr_boat_sound(party) and not dr_berth_sold(party).
     Resolve check(actor, mending, dc_fair).
     Time 24.
@@ -408,14 +408,14 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, dr_urn_hand). }
   }
   // Securing the pot. Eight points of supply carry the kitchen to the Drawing and past it.
-  Action dr_fund_pot(actor: group, site: place) "Put thirty coin in the Saint's alms-box, bare, with no name" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(nobody, site) and not masked(actor) and quantity(actor, gold) >= 30 and not dr_pot_secured(party) and not dr_kitchen_shut(party).
+  Action dr_fund_pot(actor: group, site: place) "Put thirty coin in the Saint's alms-box, bare, with no name" before nobody {
+    Requires not masked(actor) and quantity(actor, gold) >= 30 and not dr_pot_secured(party) and not dr_kitchen_shut(party).
     Time 2.
     On success { Decrease quantity(actor, gold) by 30. Increase dr_supply(party) by 8. Assert dr_pot_by_coin(party). }
     Result "The box is a tin one, by the door, with a slot, and a hole in the bottom stopped with a rag. The coins make a noise in it like a cough. The Saint does not look round: she hears, as she hears everything in her kitchen, and her ladle does not pause. 'Next,' she says. It is an answer.".
   }
-  Action dr_give_ration(actor: group, site: place) "Leave a ration in the Saint's larder" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(nobody, site) and quantity(actor, rations) >= 1 and not dr_pot_secured(party) and not dr_kitchen_shut(party).
+  Action dr_give_ration(actor: group, site: place) "Leave a ration in the Saint's larder" before nobody {
+    Requires quantity(actor, rations) >= 1 and not dr_pot_secured(party) and not dr_kitchen_shut(party).
     Time 1.
     On success { Decrease quantity(actor, rations) by 1. Increase dr_supply(party) by 1. }
     Result "You put it on the larder shelf, among the sacks. It looks very small there. The Saint says nothing; she does not take from a face, but a ration on a shelf is nobody's.".
@@ -637,8 +637,8 @@ Module ombra "The Book of Faces" {
     On failure { Assert dr_jory_cool(party). }
     Result "You do not argue. You say what you did once, which was less than this and a good deal worse, and nobody found out, and it was a long time before you could look at your own hands. He listens as a drowning man listens to a rope. At the end he takes the key from his neck without a word, and goes to the cask at the back of the lamp-house, and comes back with a canvas bag that clinks, and puts it in your lap. 'Thirty-eight,' he says. 'I lost twenty-two on an eel. I could not tell him. Take it to Jory. Do not say me.'".
   }
-  Action dr_find_cask(actor: group, site: place) "While Hal sleeps it off, find the cask and what is in it" {
-    Requires able(actor) and company(actor) and at(actor, site) and at(dr_hal, site) and privateHours() and not masked(actor) and knows(actor, dr_box_taken) and not dr_box_found(party).
+  Action dr_find_cask(actor: group, site: place) "While Hal sleeps it off, find the cask and what is in it" before dr_hal {
+    Requires privateHours() and not masked(actor) and knows(actor, dr_box_taken) and not dr_box_found(party).
     Resolve check(actor, lockwork, dc_fair).
     Time 6.
     On success { Assert dr_box_found(party). Assert knows(actor, dr_cask_known). }

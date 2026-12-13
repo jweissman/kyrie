@@ -9,9 +9,9 @@ Module lowwater "Low Water" {
   Relation halmBelow(group).
   Item glossary "the Collegium's glossary of the old script" is old_glossary in satchel.
   Relation soldGlossary(group).
-  Action buy_glossary(actor: group, site: place) "Buy the Collegium's glossary of the old script from Halm, thirty coin" {
+  Action buy_glossary(actor: group, site: place) "Buy the Collegium's glossary of the old script from Halm, thirty coin" before halm {
     Description "It lets whoever carries it make out the old marks.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(halm, site) and knows(actor, glossary_offered)
+    Requires knows(actor, glossary_offered)
       and not soldGlossary(halm) and quantity(actor, gold) >= 30.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 30. Increase quantity(halm, gold) by 30. Assert soldGlossary(halm).

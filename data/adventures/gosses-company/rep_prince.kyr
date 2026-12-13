@@ -74,8 +74,8 @@ Module pentrice "Gosse's Company" {
   Observe x2_told near captain when x2(rierdan) and at(tiernan, hm_yard) and not x2c(rierdan) "The Prince has two foils and a bet of fifty crowns that he can touch the captain before the captain touches him. The captain is much the bigger. He is also drunk, but has not been told that this is the wrong kind.".
   Observe x3_told near tiernan when x3(rierdan) and at(tiernan, hm_chapel) and not x3c(rierdan) "The Margrave kneels at the rail with his back to the room. Behind him the Prince has drawn his sword. He has not moved. He is breathing hard, as if from a long stair.".
   // The counters.
-  Action stand_by_prince "Stand beside the Prince on the rampart and say nothing" at hm_rampart {
-    Requires at(tiernan, hm_rampart) and x1(rierdan) and not x1c(rierdan).
+  Action stand_by_prince "Stand beside the Prince on the rampart and say nothing" at hm_rampart before tiernan {
+    Requires x1(rierdan) and not x1c(rierdan).
     Time 2.
     On success { Assert x1c(rierdan). Assert tiernanTrust(actor). Assert e3Ghost(actor). }
     Result "You stand a pace behind his elbow. At last he says, without turning, 'You are the first person who has stayed. Everyone else announces they are going to stay, and then does.' The cold place stirs, and takes the shape of an old man with an apple in his hand. It looks past you. It says one sentence to the Prince, who has gone white, and you do not hear it. The cold place goes quiet. When he turns his face is wet and he is grinning. 'I'll need you for the chapel,' he says. 'I mean to behave badly.'".

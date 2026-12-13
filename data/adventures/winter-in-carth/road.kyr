@@ -17,16 +17,16 @@ Module gaunt "A Winter in Carth" {
   Topic beadle_heresy with beadle "Ask the beadle what Hern's heresy is" when knows(actor, beadle_offer) once {
     Says "The beadle lowers his voice, though there is nobody on the fell but the three of you and a crow. 'He says penance can't be borne by another. Or he says it can, but it does no good. Or he says nobody's sorry. It depends which day you hear him.' He shakes his head. 'Thirty years he bore it for half the Guildhall, and the best at it there ever was. Forty nights on the Minster steps for the old Wood-reeve, and never moved. And then last winter he wouldn't, and now he won't stop talking.' He looks at Hern with something like love. 'He's the only man I ever saw do a penance properly. That's the joke of it.'".
   }
-  Action take_custody "Take Ninian Hern into your custody, for the beadle's two shillings now and eight at the Fell Gate" at cross_road {
+  Action take_custody "Take Ninian Hern into your custody, for the beadle's two shillings now and eight at the Fell Gate" at cross_road before hern {
     Description "He will walk with you to Gaunt, and you will answer for him there.".
-    Requires at(hern, cross_road) and knows(actor, beadle_offer)
+    Requires knows(actor, beadle_offer)
       and not custody(actor) and not refusedCustody(actor).
     Time 2 minutes.
     On success { Assert custody(actor). Assert acceptsEscort(hern, actor). Assert following(hern, actor). Increase quantity(actor, gold) by 2. }
     Result "The beadle counts two shillings into your palm out of a purse that is mostly string. 'He's yours,' he says. 'Eight more at the Fell Gate. Don't lose him. And don't listen to him: he's very persuasive and he's always wrong.' Hern has finished not-mending his sandal. He throws it into the snow, stands up on his bare feet, and shakes your hand, solemnly, as if a bargain had been struck. 'My custodian,' he says. 'I've never had one. I've been one, often. It's very restful, being had.'".
   }
-  Action refuse_custody "Tell the beadle you will not take the old man in" at cross_road {
-    Requires at(hern, cross_road) and knows(actor, beadle_offer)
+  Action refuse_custody "Tell the beadle you will not take the old man in" at cross_road before hern {
+    Requires knows(actor, beadle_offer)
       and not custody(actor) and not refusedCustody(actor).
     Time 1 minute.
     On success { Assert refusedCustody(actor). Assert hernAhead(hern). Assert at(hern, limbo). }
@@ -34,9 +34,9 @@ Module gaunt "A Winter in Carth" {
   }
   // A beadle's foot bound is a beadle grateful, and a beadle knows the canons better than the canons.
   Relation footBound(group).
-  Action bind_foot(actor: group, site: place) "Bind up the beadle's frozen foot" {
+  Action bind_foot(actor: group, site: place) "Bind up the beadle's frozen foot" before beadle {
     Description "Snow first, not fire; then warm hands, and wool.".
-    Requires able(actor) and company(actor) and at(actor, site) and at(beadle, site) and capable(actor, mending) and not footBound(beadle).
+    Requires capable(actor, mending) and not footBound(beadle).
     Time 3.
     On success { Assert footBound(beadle). Assert knows(actor, sentence_borne). }
     Result "You rub the foot with snow until he swears, and then with your hands until he weeps, and then wrap it in a stocking of your own and his hat. 'I'll keep it,' he says, surprised. He watches you a while. Then he says, low, so that Hern will not hear: 'There's a thing in the canons nobody reads. Putting-out's a penance. The greatest there is, but a penance. And any penance may be borne by another.' He looks at Hern on the step. 'I've always wondered if anybody would. Nobody ever has, because nobody who was put out ever had a friend.'".
@@ -111,8 +111,8 @@ Module gaunt "A Winter in Carth" {
     On success { Retract hernTesting(hern). Assert saidChosen(actor). }
     Result "Hern laughs out loud, there on the drovers' road, and the sound goes away over the snow. He comes back. 'Not who I was,' he says. 'No. I'm a man who's been called after on a road, which I wasn't when I set out.' He falls in beside you. 'Keep it anyway. That's not the Flow, and it's not the One. I don't know what it is. It's better than both.'".
   }
-  Action bring_him_back "Go after him and take him by the arm" at drovers_way {
-    Requires at(hern, drovers_way) and hernTesting(hern) and not hernFled(hern).
+  Action bring_him_back "Go after him and take him by the arm" at drovers_way before hern {
+    Requires hernTesting(hern) and not hernFled(hern).
     Time 1 minute.
     On success { Retract hernTesting(hern). }
     Result "You take him by the arm, which is like taking hold of a bundle of sticks in a coat. He does not resist. 'Well,' he says, and looks at your hand on his sleeve. 'That's an answer. It's the beadle's answer, mind.' He turns round and comes, quite cheerfully. 'You'll find that a lot of people will give you the beadle's answer, in Gaunt. It's the one that doesn't need saying.'".

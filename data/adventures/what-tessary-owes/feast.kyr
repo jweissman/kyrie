@@ -109,9 +109,9 @@ Module tessary "What Tessary Owes" {
     Says "Factor Sault hears you out with her head on one side. 'Warden of the Settlement,' she says. 'Hold the note and never use it but to send them home. And for that?' You tell her: the salt springs of Hethra, which the war was fought for, and which nobody else in Tessary knows how to work. She laughs. 'You've been talking to Amaury.' She turns the paper cone over, point down. 'They'd still owe me,' she says. 'The city. For ever.' She looks at the Balance. 'All right. Write it down, whatever you people write it on. I'll swear it. I'd rather be owed than hated, and I'd rather be either than beaten.'".
     On discuss { Assert saultWarden(ossel). }
   }
-  Action stop_sault(actor: group, site: place) "Stand between the Factor and the Balance" {
+  Action stop_sault(actor: group, site: place) "Stand between the Factor and the Balance" before sault {
     Time 0.
-    Requires able(actor) and company(actor) and at(actor, site) and at(sault, site) and saultInChamber(ossel) and able(sault)
+    Requires saultInChamber(ossel) and able(sault)
       and not saultWarden(ossel) and not matured(ossel) and not assails(sault, actor).
     On success { Assert assails(sault, actor). Assert assails(lightermen, actor). }
     Result "'Don't,' says Factor Sault, almost kindly, and draws.".
@@ -125,11 +125,10 @@ Module tessary "What Tessary Owes" {
   Initially Assert takesPrisoners(sault).
   // The Valuer's last resort: in the chamber at the Settlement, with nothing else left, they can take the black
   // glass out of the pan and break it. A Scruple who breaks the note breaks a promise held by the Balance.
-  Action ask_tear "Ask the Valuer to take the War Note out of the pan and break it" at weighing_chamber {
-    Speaker tally. Time 1 minute.
+  Action ask_tear "Ask the Valuer to take the War Note out of the pan and break it" at weighing_chamber with tally {
+    Time 1 minute.
     Grave "The Valuer will be breaking a promise the Balance holds. You know what happens to a Scruple who does.".
-    Requires at(tally, weighing_chamber)
-      and tallySawDefaults(ossel) and not indictmentFiled(ossel) and not brokeFaith(actor) and night(ossel) == 14 and hour(clock) >= 0
+    Requires tallySawDefaults(ossel) and not indictmentFiled(ossel) and not brokeFaith(actor) and night(ossel) == 14 and hour(clock) >= 0
       and hour(clock) < 2 and not released(ossel) and not deedsDelivered(ossel) and not noteTorn(ossel).
     On success { Assert noteTorn(ossel). Assert tallyUnravelled(ossel). Retract travelsWith(tally, actor). Retract willing(tally, actor). Assert tallyBelow(ossel). }
     Result "The Valuer looks at you, and then up at the Balance, for a long moment. 'Yes,' they say. 'Somebody should break it who knows what it is.' They climb the side of the pan like a child climbing into a boat, and walk across the bottom of it to the sheet of black glass, and pick it up in both ruled hands, and break it over their knee. It breaks like ice. The pointer of the Balance swings, slowly, all the way across the dial. And the ruled lines on the Valuer's face begin, very gently, to come undone. 'Oh,' they say, looking at their hands. 'That is what it feels like.' They sit down in the bottom of the pan. 'Tell the child,' they say, 'that the eel was very kind,' and then there is nobody in the grey coat at all.".
