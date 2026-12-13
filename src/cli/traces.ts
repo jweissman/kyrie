@@ -3,7 +3,7 @@
 // the browser, by `kyrie keep <transcript.json> <name>`: its transcript, and where its commands come to. Each is a file
 // of test/fixtures/traces, and test/traces.test.ts plays each again and holds it to what was kept.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { basename, join } from 'node:path';
+import { basename, isAbsolute, join, relative, resolve } from 'node:path';
 import { PlaySession, type Transcript } from '../session/play-session';
 import { DrawnWorld } from '../composition/drawn-world';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
@@ -20,10 +20,20 @@ export class Traces {
   static readonly about = 'Kept by bin/kyrie play --keep, or bin/kyrie keep, and played again by test/traces.test.ts:'
     + ' what it came to must be what it comes to.';
   static async keep(name: string, kept: Omit<Kept, 'about'>, root = process.cwd()): Promise<string> {
+    const outside = this.outside(kept.play ?? [], root);
+    if (outside) { throw new Error(`not kept: its steps are read from ${outside}, outside the repository, where no one else can play them again; put them under test/fixtures first`); }
     const path = join(this.dir, `${name}.json`);
     await mkdir(join(root, this.dir), { recursive: true });
     await writeFile(join(root, path), `${JSON.stringify({ about: this.about, ...kept }, null, 1)}\n`);
     return path;
+  }
+  // A steps file a play reads that is not in the repository (AU-43: warmwall-door kept with `--steps /tmp/s5k.json`
+  // could be played nowhere else).
+  static outside(play: readonly string[], root: string): string | undefined {
+    const steps = play[play.indexOf('--steps') + 1];
+    if (!play.includes('--steps') || !steps) { return undefined; }
+    const at = relative(root, resolve(root, steps));
+    return at.startsWith('..') || isAbsolute(at) ? steps : undefined;
   }
   // A transcript saved from the browser, kept beside where its commands come to. A generated world's is drawn again
   // from its seed, and is kept with its world's name, not where it was drawn on the machine that drew it.

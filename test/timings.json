@@ -11,6 +11,7 @@
     "test/gold-rounds.test.ts": 283072,
     "test/gold-rounds-b.test.ts": 255839,
     "test/adventures-entered.test.ts": 254492,
+    "test/small/trace-kept-steps.test.ts": 398,
     "test/small/look-closely-says.test.ts": 710,
     "test/small/lantern-told-once.test.ts": 880,
     "test/small/materials-belief-port.test.ts": 375,
