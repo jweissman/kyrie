@@ -48,7 +48,7 @@ export class BoardLayer {
   static async soon(grid: HexGrid, land: BoardLand, by: Made): Promise<BoardLayer> {
     const layer = new BoardLayer(grid, land, by);
     const parts = layer.parts();
-    // Each part measured (test/board-update-browser: none to hold the page as a board made again had).
+    // Each part measured (test/board-update: none to hold the page as a board made again had).
     for (let at = performance.now(), done = false; !done; at = performance.now()) {
       done = !!parts.next().done; performance.measure('board:part', { start: at });
       if (!done) { await new Promise(resolve => setTimeout(resolve, 0)); }

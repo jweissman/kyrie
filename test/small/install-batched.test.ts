@@ -14,7 +14,8 @@ import type { ModuleInstallations } from '../../src/campaign/module-installation
 // road in last): those before the last neither project nor settle as they come, and the last projects once, over the
 // actors the batch touched, and settles the world's rules once. The world after it is the world after the same modules
 // installed one by one, each projected and settled as it came: fact for fact, in the same order, the same digest.
-// The fells with the outlaws' hold and folk joined (the fragment of test/crossing-batched, kite's two crossings).
+// The fells with the outlaws' hold and folk joined (the fragment of kite's two crossings, whose whole-world spec
+// was retired on 16 December for this one).
 const fixture = 'test/fixtures/fells/campaign.json';
 async function joined(batched: boolean) {
   const fells = await PlaySession.start(fixture, 'install-batched', NodeBundleSource.shared);

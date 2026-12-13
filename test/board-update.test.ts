@@ -11,7 +11,7 @@ import { Heard } from './support/heard';
 // country, so an update, whatever roads and places come to be known; and the board updated (each part changed drawn
 // again, the land laid again where its roads or places change) draws what a new board would. Another country, or a
 // land of another shape, takes a new board. The board's own drawing, read back after an update, is checked against
-// the same in the browser (test/board-update-browser).
+// the same in the browser (its browser twin, flaky on CI, retired on 16 December for this spec).
 describe('the map at a journey\'s end', () => {
   it('is updated in place, and draws what a board made again would', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1']));

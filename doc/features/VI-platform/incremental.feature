@@ -177,7 +177,7 @@ Feature: Incremental computation
     Test: project and settle once, coming to the world installed one by one comes to
     Sources: OR-5060 (beyond-1201, 1 Dec): each of a crossing's eight modules had projected and settled the world as it
       came; now the road in, last, does it once (kite's southern crossing: settled 0.39 to 0.04 s, projected 0.33 to
-      0.10 s), held by test/crossing-batched (kite's two crossings, one by one and as a batch, the same facts in order)
+      0.10 s), held by test/small/install-batched (the fragment of kite's two crossings, one by one and as a batch, the same facts in order)
 
   Scenario: A province's adventure is parsed as the map is asked the way to its gate
     Spec: test/prepared-toward.test.ts

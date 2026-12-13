@@ -24,7 +24,7 @@ import march from '../../data/generation/wild/march.kyrt' with { type: 'text' };
 // A region reached first from another side has its own march-stone on this side already: only the road is new.
 export class Frontier {
   static readonly march = KyrTemplates.parse(march);
-  // Under the oracle (test/crossing-batched), each of a crossing's modules projected and settled as it comes, as
+  // Under the oracle (test/small/install-batched), each of a crossing's modules projected and settled as it comes, as
   // before they were joined as one batch: the world after either the same.
   static oneByOne = false;
   // made: what the world was drawn with (its terrain, if one was asked for), to draw what it held back the same way.
