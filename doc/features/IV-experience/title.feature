@@ -509,5 +509,8 @@ Feature: The title and Play
       menu action item rack that's extra large and centered ... a good lab for m22": built beside the standing title as an
       engine hint, compared on contact sheets; it amends "the title has no hero wordmark" (29 November) for the
       experiment, the standing ruling kept until the owner chooses | the owner, 17 December (asks/2026-12-17-cleanse-title.md)
-    Status: open (17 Dec)
+    Spec: test/features/interface/engine-pages.pin.test.ts
+    In: Interface › Pages the engine draws
+    Test: gives the title its rows, rail and hints: the ways in, Options and the encyclopedia, over the embers, its name
+    Status: closed (17 Dec, title-1217): made the title, not a version beside it (the owner: "don't create feature flags or gate on human verification -- just adjust main to the new style if you think it's better"): the engine's hint heading: 'hero', "westernesse." across the middle and a large centred rack, looked at 1280x800, 1920x1080 and 390x844; AGENTS.md's ruling replaced
     When: M22-beta, Game
