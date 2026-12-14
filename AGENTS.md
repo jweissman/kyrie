@@ -252,8 +252,10 @@ this help the player forget the interface and become interested in what happens 
   December; doc/architecture/mission-22/beta/asks/2026-12-13-encyclopedia.md): the encyclopedia is its own light
   application, organic parchment set once for all its pages, never a parchment slab on the glass; its plates are
   printed in 1–2 bit ink, never a photo negative.
-- **The title has no hero wordmark:** negative space, the painting or the embers, and the product's identity small at
-  the hard right.
+- **The title is heroic** (the owner, 17 December, superseding "no hero wordmark" and the restraint of 2 December for
+  it): the game's name huge across the middle, in lower case with its stop ("westernesse."), the sigil above it and
+  its line under it, the ways in a large centred rack; the embers behind, and no light. It is M22's laboratory for
+  the menu action item (OR-8688).
 - **Every change to the page is looked at:** it lands with a contact sheet at 1280 and 390 that its builder has looked
   at page by page. Its contrast is held by the contact sheet's ratchet (scripts/contact-sheet-contrast.ts).
 - **Compactification: unity of place** (the owner, 26 November, night; doc/design/direction-2026-11-26-compactification.md).

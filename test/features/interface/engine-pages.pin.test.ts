@@ -28,7 +28,7 @@ describe('Interface › Pages the engine draws', () => {
     expect(OpeningPages.title().rows.map(r => r.id)).toEqual(['begin']);
     const page = OpeningPages.title(kept);
     expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue']);
-    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name' });
+    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'hero' });
     // And its rail (OR-4850): Options and the encyclopedia, the engine's rows with their own acts, apart from its rows.
     expect(page.rail).toEqual([OpeningPages.tools, OpeningPages.book]);
     // Its line under the name, the engine's words (OR-529), drawn under the heading; the studio's emblem the column's

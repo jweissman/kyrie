@@ -55,10 +55,14 @@ export class TitlePage {
       // No hero (OR-501, the owner, 24 November: "it doesn't need a huge 'Westernesse'"): the game's name, the page's
       // heading, small in the frame's own type at the head of the ways in, at the hard right, the studio's emblem
       // beside it and the page's line under it (OR-529); the embers keep the space. How a new game begins asks in its place (BeginMenu), the name not kept over it.
-      menu={over ? <BeginMenu.View app={app} /> : <nav className="title-menu" aria-label={page.ask}>
-        {page.hints.heading === 'name' && <TitlePage.Sigil studio={named.studio} />}
-        {page.hints.heading === 'name' && <h1 className="mark" aria-label={Identity.spoken(named.game)}>
-          <span>{named.game}</span></h1>}
+      // The hero (the owner, 17 December, M22's menu laboratory: "a huge stylized 'westernesse.' hero text and centered
+      // menu items ... a 'heroic' version of the menu action item rack that's extra large and centered"): the game's name
+      // in lower case with its stop, across the page, the ways in a large rack under it; no light behind either.
+      menu={over ? <BeginMenu.View app={app} /> : <nav className={`title-menu${page.hints.heading === 'hero' ? ' hero' : ''}`}
+        aria-label={page.ask}>
+        {page.hints.heading && <TitlePage.Sigil studio={named.studio} />}
+        {page.hints.heading && <h1 className="mark" aria-label={Identity.spoken(named.game)}>
+          <span>{page.hints.heading === 'hero' ? `${named.game.toLowerCase()}.` : named.game}</span></h1>}
         {page.line && <p className="title-line">{page.line}</p>}
         <ul>{page.rows.map(row => <li key={row.id}>{TitlePage.row(app, row, item)}</li>)}</ul>
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}

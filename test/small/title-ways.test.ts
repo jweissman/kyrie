@@ -13,7 +13,7 @@ describe("the title's ways in", () => {
   const app = { state: {}, props: { query: new URLSearchParams() }, opening } as never;
   const html = renderToStaticMarkup(createElement(TitlePage.View, { app }));
   it('offers New Game alone as a way in with nothing kept, Options and the encyclopedia on its rail', () => {
-    const menu = /<nav class="title-menu"[^>]*>(.*?)<\/nav>/s.exec(html)?.[1] ?? '';
+    const menu = /<nav class="title-menu[^"]*"[^>]*>(.*?)<\/nav>/s.exec(html)?.[1] ?? '';
     expect([...menu.matchAll(/data-action="([^"]+)"/g)].map(m => m[1])).toEqual(['begin']);
     const rail = /<nav class="title-rail"[^>]*>(.*?)<\/nav>/s.exec(html)?.[1] ?? '';
     expect([...rail.matchAll(/data-action="([^"]+)"/g)].map(m => m[1])).toEqual(['options', 'encyclopedia']);

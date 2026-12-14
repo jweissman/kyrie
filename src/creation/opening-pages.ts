@@ -28,7 +28,7 @@ export type Instrument = 'stars' | 'emblems';
 // is its own light application, the folio's form on the books' parchment (Folio.ink), its rubrics red; set once for
 // every page of the books, never page by page, while the title, play and Options keep the dark glass.
 export type Theme = 'folio' | 'spectrum' | 'books';
-export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: Theme;
+export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name' | 'hero'; theme?: Theme;
   present?: 'cards';
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
 // What a row before play does (OR-2410), the engine's to say and every client's to send as it is, never a row's id
@@ -121,7 +121,7 @@ export class OpeningPages {
   // its heading and its line under it, the embers behind it.
   static title(kept?: Kept): EnginePage {
     const step = FirstChoice.title(kept);
-    return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'name' },
+    return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'hero' },
       line: Identity.line,
       rows: step.cards.map(c => ({ id: c.id, label: c.name, said: c.said,
         act: c.id === 'begin' ? { kind: 'new' } as const : { kind: 'continue' } as const,

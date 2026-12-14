@@ -95,6 +95,15 @@ html, body { overflow: hidden; }
 .title-menu ul { display: grid; gap: 6px; }
 .title-menu:not(.begin-menu) { width: min(400px, 100%); }
 .title-menu:not(.begin-menu) ul { gap: 8px; }
+/* The hero title (the owner, 17 December: M22's menu laboratory): the game's name huge, in lower case with its stop, across
+   the page; the ways in an extra-large rack centred under it. Nothing lights it (29 November): the embers alone behind. */
+.title-menu.hero { width: min(760px, 100%); display: flex; flex-direction: column; align-items: center; }
+.title-menu.hero .mark { display: block; margin: 0 0 clamp(18px, 3vh, 36px); text-align: center; color: var(--ink);
+  font: 400 clamp(46px, 11vw, 148px)/0.95 var(--told); letter-spacing: -0.02em; text-transform: none; }
+.title-menu.hero .title-line { margin: 0 0 clamp(22px, 4vh, 44px); text-align: center; font-size: clamp(15px, 1.6vw, 20px); }
+.title-menu.hero ul { width: min(520px, 100%); gap: 12px; }
+.title-menu.hero .title-sigil { margin: 0 0 14px; }
+:root .title-menu.hero .way-in.choice-row.choice-row { height: clamp(60px, 8vh, 84px); justify-content: center; }
 /* The sigil at the column's head, alone (TitlePage.Sigil): the tower and its light drawn in a hairline of the name's
    ink, a little taller than the name is set, at the column's left edge with everything under it; no light about it. */
 .title-menu .title-sigil { display: block; margin: 0 0 18px; color: var(--dim); }
@@ -127,6 +136,11 @@ html, body { overflow: hidden; }
   --row-tone: rgb(236, 230, 217); }
 :root .title-menu .way-in.choice-row.choice-row > .row-label { font: 500 15px/1.2 var(--do); letter-spacing: .26em;
   text-transform: uppercase; padding-left: .26em; }
+/* The hero title's rack (the owner, 17 December, superseding the restraint of 2 December for it): its words large in
+   the told face, centred, no capitals spaced out. */
+:root .title-menu.hero .way-in.choice-row.choice-row { justify-content: center; padding: 0 30px; }
+:root .title-menu.hero:not(.begin-menu) .way-in.choice-row.choice-row > .row-label { font: 400 clamp(24px, 2.4vw, 32px)/1.2 var(--told);
+  letter-spacing: .01em; text-transform: none; padding-left: 0; }
 /* Restrained (the owner, 2 December: "The buttons are too large. The title page needs greater restraint, elegance and
    compositional balance"): the ways in the size of the name's own type and a little more, in a narrow column, the
    height of a touch and no more, their ground the faintest; still the only rows on the page, their mark at the left. */
@@ -383,15 +397,12 @@ html, body { overflow: hidden; }
   padding-right: var(--menu-edge); text-align: left; }
 .title-page:is([data-mode="begin"], [data-mode="closed"]) .begin-menu { width: var(--menu-rows); }
 /* The title conforms to the one frame (OR-382, the owner's ruling of 24 November: "the title is ideally just a normal
-   page from the engine"; OR-501: no hero): on a wide screen its name and rows in the frame's menu column at the hard
-   right, on the screen's middle, as how a life begins asks there; on a narrow one the rows the safe zone's width. */
+   page from the engine"): on a wide screen, as on a narrow one, the hero title (the owner, 17 December) stands on the
+   screen's middle, its name across it and its ways in a rack under it, the title differing by its hints alone. */
 @media (min-width: 900px) and (orientation: landscape) {
   .title-page[data-mode="title"] { padding: 0; }
-  .title-page[data-mode="title"] .title-main { width: 100%; align-items: flex-end; padding-right: var(--menu-edge);
-    text-align: left; }
-  .title-page[data-mode="title"] .title-menu { width: var(--menu-rows); }
-  /* Its ways in in the frame's own column, as every page's (menu-placement, OR-7130): the title differs by its hints
-     alone (AGENTS.md), its restraint the rows' height and type (OR-7192), not a column of its own. */
+  .title-page[data-mode="title"] .title-main { width: 100%; align-items: center; text-align: center; }
+  .title-page[data-mode="title"] .title-menu { width: min(860px, 100%); }
 }
 /* The oracle (OR-1151): a developer's, in a dev build or with ?oracle alone. A small neutral ring in the corner the
    frame leaves (its margin, bottom left), never over the stage's words; pressed, what is seen as plain text in an
