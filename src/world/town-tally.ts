@@ -165,11 +165,10 @@ export class TownTally {
     return KyrTemplates.group(this.template, group, { ...shared, ...values }, 'town tally');
   }
   static up(x: string): string { return x.charAt(0).toUpperCase() + x.slice(1); }
-  // What the standing bounty pays, said: by the band, at each depth.
+  // What the standing bounty pays, said: by the band, the first level's, and more below it (one short sentence: the
+  // four depths' fees in one had been a run-on of 48 words, test/first-hour-speakers).
   static bounty(depths: number): string {
-    const said = ['the first level', 'the second', 'the third', 'anything below that'];
-    return Array.from({ length: Math.min(depths, said.length) }, (_, i) =>
-      `${this.fees[Math.min(i, this.fees.length - 1)]} coin a band in ${said[i]}`).join(', ');
+    return `${this.fees[0]} coin a band on the first level${depths > 1 ? ', and more the deeper it is' : ''}`;
   }
   // A job's words, facts only: what, where, for how much.
   private static said(at: TallyTown, j: TallyJob, o: { co: string; levels: DeepLevel[]; rooms: Map<string, string> }):
@@ -195,9 +194,9 @@ export class TownTally {
         offer: `'${lost} went down ${into} and did not come up,' says ${K}. 'Last chalked in ${room}. Bring back the tally-stick: ${pay} coin.'`,
         aim: `Search ${room}, ${level}, for ${lost}'s tally-stick.`, told: `Give ${K} ${lost}'s tally-stick`,
         spent: ` Spend ${j.id}_stick from actor.` },
-      warden: { fact: `${o.co} pays ${pay} coin for ${band}, at the very bottom, ${level}.`,
-        offer: `'${TownTally.up(band)} keeps the very bottom, ${level},' says ${K}. 'The wardens' work: ${pay} coin.'`,
-        aim: `Put down ${band} in ${room}, at the very bottom, ${level}.`, told: `Tell ${K} the work in ${room} is done` } };
+      warden: { fact: `${o.co} pays ${pay} coin for ${band}, at the bottom, ${level}.`,
+        offer: `'${TownTally.up(band)} keeps the bottom, ${level},' says ${K}. 'The wardens' work: ${pay} coin.'`,
+        aim: `Put down ${band} in ${room}, at the bottom, ${level}.`, told: `Tell ${K} the work in ${room} is done` } };
     const w = words[j.kind], up = TownTally.up;
     return { j: j.id, tier: String(j.tier), pay, room: j.room, fact: up(w.fact!), offer: w.offer!, aim: up(w.aim!),
       owed: `Tell ${K} at the board: ${pay} coin are owed.`, told: w.told!,

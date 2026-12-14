@@ -106,6 +106,7 @@ export class SceneTold {
     const life = this.life(at), opened = focus?.kind === 'place' ? focus.opened : undefined;
     const before = !!g.life?.danger;
     return [
+      ...this.recap(at),
       ...struck && told ? [this.happened(told, { struck })] : [],
       ...g.came ? [{ kind: 'came' as const, text: g.came }] : [],
       ...dark ? [{ kind: 'dark' as const, text: dark }] : [],
@@ -193,6 +194,15 @@ export class SceneTold {
     return lines.filter(l => Typography.curl(l) !== roll).map(l => beside.reduce((rest, said) => rest.replace(said, ''),
       Typography.curl(l)).replace(/\s{2,}/g, ' ').trim()).filter(Boolean);
   }
+  // A game taken up again: what the company is about and the last thing it did, once, first, whether the frame is told
+  // by its glance or without one (PT-36; test/reload-recap: a resumed frame has a glance, and the recap had been told
+  // only without one). The aim is recalled only where the foot does not say it (on the road).
+  private static recap({ leaf, bound }: ToldOf): ToldPart[] {
+    const recap = leaf.recap && { ...leaf.recap, aim: bound ? leaf.recap.aim : undefined };
+    if (!recap || (!recap.aim && !recap.last)) { return []; }
+    return [{ kind: 'recap' as const, ...recap.aim ? { aim: recap.aim } : {},
+      ...recap.last ? { last: { ...recap.last, line: Words.recalled(recap.last.said, recap.last.told) } } : {} }];
+  }
   // With no glance: where the company left off, the dark's note, the way here, the place (recalled by its first
   // sentence while something is done in it, what came of it first), who is about, and what has changed (M17-05: who
   // and what is here after the place's first paragraph). What the place says already is not told again as what came
@@ -205,15 +215,11 @@ export class SceneTold {
     const stayed = !leaf.moved && !!told, struck = !stayed && !!told?.struck;
     const beside = new Set(this.beside(at.subjects));
     const situation = leaf.situation.filter(p => !beside.has(Typography.curl(p)));
-    // Taken up again, the aim is recalled only where the foot does not say it (on the road).
-    const recap = leaf.recap && { ...leaf.recap, aim: at.bound ? leaf.recap.aim : undefined };
     const dark = screen.dark ? this.dark(screen, leaf.glance?.need, leaf.situation) : undefined;
     const presence = this.presence(at, leaf.presence);
     const placeLines = stayed && situation.length ? [this.first(situation[0]!)] : situation;
     return [
-      ...recap && (recap.aim || recap.last) ? [{ kind: 'recap' as const, ...recap.aim ? { aim: recap.aim } : {},
-        ...recap.last ? { last: { ...recap.last, line: Words.recalled(recap.last.said, recap.last.told) } } : {} }]
-        : [],
+      ...this.recap(at),
       ...dark ? [{ kind: 'dark' as const, text: dark }] : [],
       ...at.travel || leaf.moved && leaf.journey?.length ? [{ kind: 'journey' as const,
         lines: leaf.moved ? leaf.journey ?? [] : [], ...at.travel ? { travel: true as const } : {} }] : [],

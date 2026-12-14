@@ -111,7 +111,7 @@
   // The standing bounty: every band of the deep put down or driven off is tallied, by its depth; the Company's wardens paid double.
   // Asked when nothing is chalked, the keeper says so: the board is never empty.
   Topic {t}_bounty_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) and not lowly(actor) {
-    Says "'Nothing chalked. {coup} pays for every band put down in {site}: {bounty}.'".
+    Says "'Nothing chalked. {coup} pays for every band put down in {site}. {bounty}.'".
   }
   // A commoner is told the bounty is not theirs: the board's heroic work asks a hero.
   Topic {t}_lowly_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) and lowly(actor) {

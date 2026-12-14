@@ -227,7 +227,7 @@
     "seen": "A shepherd on {heart} holds a lamb that has not grown since autumn. He wants it blessed.",
     "ask": "priest",
     "about": "the shepherd's lamb",
-    "says": "'It drank on the Ghessil Uplands, out west,' says {who}. 'A light lies on the glass there that slows whatever drinks it. People walked into it last autumn and stand in it yet, alive.'",
+    "says": "'It drank on the Ghessil Uplands, out west,' says {who}. 'A light lies on the glass there and slows anything that drinks it. People walked into it last autumn and stand in it yet, alive.'",
     "aim": "Go west up onto the Ghessil Uplands, to Quell."
    }
   },
@@ -303,7 +303,7 @@
     "seen": "A pair of soldier's boots stands on the shrine's step, set neatly side by side.",
     "ask": "priest",
     "about": "the boots on the shrine's step",
-    "says": "'A woman from Tessary left them,' says {who}. 'Her son came home from the war and walked into the sea at the ebb, barefoot, in step with eleven others. She asked the gods where he went.'",
+    "says": "'A woman from Tessary left them,' says {who}. 'Her son came home from the war and walked barefoot into the sea, in step with eleven others. She asked the gods where he went.'",
     "aim": "Take the east road to Tessary on the Ossel."
    }
   },
@@ -612,7 +612,7 @@
     "seen": "A pedlar's handcart stands on {heart}. On it is a bolt of good cloth, half of it unravelled into loose thread.",
     "ask": "innkeeper",
     "about": "the unravelled cloth",
-    "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Whatever is made there without meaning it comes apart at sunset.'",
+    "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Anything made there without meaning it comes apart at sunset.'",
     "aim": "Go north past Sixways, to the way into the Lull."
    }
   },
@@ -1328,7 +1328,7 @@
     "seen": "A plait of dry grass hangs on the shrine's door, tied in a wedding knot.",
     "ask": "priest",
     "about": "the plait of grass",
-    "says": "'From Tarrow Lip, up north,' says {who}. 'They plait a bridge of grass across the Gape each spring, to Ketter. This year it came out nine paces short, and there is a wedding to be held in the middle of it.'",
+    "says": "'From Tarrow Lip, up north,' says {who}. 'They plait a bridge of grass across the Gape each spring, to Ketter. This year it came out nine paces short, with a wedding due in the middle of it.'",
     "aim": "Go north to Tarrow Lip, on the Gape."
    }
   },
@@ -1699,7 +1699,7 @@
     "seen": "A carter on {heart} is selling loaves at a price nobody here will pay. He says they are going south, to a town that has no bread.",
     "ask": "merchant",
     "about": "the carter's dear loaves",
-    "says": "'For Corsey, over the Pan,' says {who}. 'Their bread died nineteen days ago. Their Master Baker waits at Maing with a crock of new starter, for a land-sloop and a pair of good ears.'",
+    "says": "'For Corsey, over the Pan,' says {who}. 'Their bread died nineteen days ago. Their Master Baker waits at Maing with new starter, for a land-sloop and good ears.'",
     "aim": "Go south to Maing, on the Pan."
    }
   },
@@ -1833,7 +1833,7 @@
     "seen": "A boy on {heart} is selling pale pearls off a tray. He says they are warm, and one of them ticked.",
     "ask": "merchant",
     "about": "the warm pearls",
-    "says": "'Winnard pearls,' says {who}. 'From Ebbscar, south on the coast, where a hill of shell has come up out of the mud for a three-day fair. They call them sleeper-pearls.'",
+    "says": "'Winnard pearls,' says {who}. 'From Ebbscar, south on the coast, where a hill of shell comes up out of the mud for a fair. They call them sleeper-pearls.'",
     "aim": "Go south to Ebbscar, for the fair on Old Winnard."
    }
   },
@@ -2038,7 +2038,7 @@
     "seen": "A dyer on {heart} has hung a skein of silk to dry, yellow as a lit window. His board says: CANDLE-GOLD, FROM WENNOCK.",
     "ask": "merchant",
     "about": "the candle-gold silk",
-    "says": "'Candle-gold,' says {who}. 'The dust off a moth's wing, from Wennock in the Candlewood. Once a year the moths rise out of the oaks there, lit like glow-worms, and the dyers go up with jars.'",
+    "says": "'Candle-gold,' says {who}. 'The dust off a moth's wing, from Wennock in the Candlewood. Once a year the moths rise out of the oaks like glow-worms, and the dyers go up with jars.'",
     "aim": "Go west to Wennock, in the Candlewood, before the moths rise."
    }
   },

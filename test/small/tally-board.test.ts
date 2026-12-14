@@ -39,7 +39,7 @@ describe('the tally-board', () => {
     // Asked again with the job in hand, the keeper names the standing bounty: never nothing.
     await t.play(work);
     expect(T.told(t)).toMatch(
-      /Nothing chalked\. The Stair Company pays for every band put down in the barrow: 2 coin a band/);
+      /Nothing chalked\. The Stair Company pays for every band put down in the barrow\. 2 coin a band on the first/);
     // Done (by whatever its kind asks), paid: the next is chalked and asked for.
     for (let k = 1; k <= 3; k++) {
       const job = jobs[k - 1]!;
@@ -105,7 +105,8 @@ describe('the tally-board', () => {
   it('is never empty: asked with nothing chalked, the keeper names the standing bounty', async () => {
     const lines = T.kyr().replace(/Initially Assert oak_posted\(oak_job1\)\./, '');
     expect(lines).toContain('Topic oak_bounty_ask with oak_innkeeper "Ask {oak_innkeeper} what work there is" when oak_heard(actor) and not (oak_posted(?j) and not oak_taken(?j))');
-    expect(TownTally.bounty(4)).toBe('2 coin a band in the first level, 5 coin a band in the second, 10 coin a band in the third, 20 coin a band in anything below that');
+    // Said short (the four depths' fees in one sentence had been a run-on of 48 words: test/first-hour-speakers).
+    expect(TownTally.bounty(4)).toBe('2 coin a band on the first level, and more the deeper it is');
   });
   it('gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it', async () => {
     const first = (kind: string) => Array.from({ length: 80 }, (_, i) => `s${i}`)

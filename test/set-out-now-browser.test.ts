@@ -53,8 +53,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Set out now in the page', () => {
     await page.waitForSelector('[data-mode="begin"]', { timeout: 2000 });
     const rows = await page.$$eval('.begin-menu [data-action]', els => els.map(e => [e.getAttribute('data-action'),
       e.textContent?.trim(), e.querySelector('svg') ? 'icon' : '']));
+    // A world of its own is a row of New Game (the owner, 14 December: no hidden switches): Tethys among them.
     expect(rows).toEqual([['build', 'Create a character', ''], ['set-out-now', 'A new life, at once', ''],
-      ['back', 'Back', '']]);
+      ['world:data/campaigns/tethys.campaign.json', 'Another world: Tethys', ''], ['back', 'Back', '']]);
     const ms = await page.evaluate(() => new Promise<number>(done => {
       const began = performance.now();
       const seen = () => document.querySelector('.stage[data-mode="explore"], .stage[data-mode="prologue"]');
