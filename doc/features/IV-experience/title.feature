@@ -514,3 +514,9 @@ Feature: The title and Play
     Test: gives the title its rows, rail and hints: the ways in, Options and the encyclopedia, over the embers, its name
     Status: closed (17 Dec, title-1217): made the title, not a version beside it (the owner: "don't create feature flags or gate on human verification -- just adjust main to the new style if you think it's better"): the engine's hint heading: 'hero', "westernesse." across the middle and a large centred rack, looked at 1280x800, 1920x1080 and 390x844; AGENTS.md's ruling replaced
     When: M22-beta, Game
+
+  @OR-8690 @P2 @direction
+  Scenario: The hero title worth its place
+    Wanted: "The new hero title needs some work. Even 'large' menu action items should not have different typefaces or styling (if they're always small caps in the game it should be the same here). The title is underwhelming somehow": the rack's styling mended the same day (the rows' one face and small caps, only larger); what would make the title land is a design question, its composition, scale and motion within the rulings (no light behind it) | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game

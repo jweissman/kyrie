@@ -194,3 +194,9 @@ Feature: Conversation held to its focus
     Wanted: In a conversation the hero's portrait drawn large beside the speaker's, composed by what the TV prototype taught (a clean subject against its field), so the content is shown off. Acceptance: the conversation page looked at with both portraits at 1280 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
     Status: open (12 Dec)
     When: M23, Game
+
+  @OR-8692 @P1 @requirement
+  Scenario: One standing pattern of play that works, in either world
+    Wanted: "Tethys still doesn't come close to working as a game ... it's not obvious how to do anything ... Is it able to reuse canned situations from the adventuring pool? We should try to create at least one standing pattern -- eg go out on patrol, find an Incident, resolve it, return to hq ... this much should work in Westernesse too, ie it seems like the core game engine motion still isn't working anywhere": go out from the base on an errand of the place's kind (a patrol), meet an incident drawn from the situations pool, resolve it by the acts it offers, come back and be told what came of it; the same pattern in Westernesse and in Tethys, held by a walk of each that a gold-follower and a wanderer finish | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
