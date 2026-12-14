@@ -181,8 +181,11 @@ export class ContinuityCensus {
         event.consequences ?? [], c.playerActor ?? '', authored);
       this.add(this.classes, classes); this.add(this.witnesses, witnesses);
       this.add(this.tabled, new Map(tabled.map(n => [n, tabled.filter(x => x === n).length])));
-      const out: Breach[] = unclassified.map(line => ({ ...where, invariant: 'classified',
-        what: `unclassified: ${event.action}: ${line}` }));
+      // A covered change no line of the telling witnesses is a breach too (OR-8131's closure: every one marked covered
+      // carries the witness that told it), so that none comes back unseen.
+      const out: Breach[] = [...unclassified.map(line => ({ ...where, invariant: 'classified',
+        what: `unclassified: ${event.action}: ${line}` })), ...tabled.map(name => ({ ...where, invariant: 'witnessed',
+        what: `covered by the kernel's table alone: ${event.action}: ${name}` }))];
       const owed = ActConsequences.untold(event.consequences ?? [], event.combat);
       const ended = (event.consequences ?? []).some(o => o.kind === 'fight-ended');
       if (!owed.length && !ended) { return out; }

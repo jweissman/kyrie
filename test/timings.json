@@ -2077,6 +2077,7 @@
     "test/small/mercy-macros.test.ts": 1018,
     "test/small/mercy-ontology.test.ts": 417,
     "test/small/milestones-seen.test.ts": 317,
+    "test/small/milestone-earned.test.ts": 433,
     "test/small/mission-exit.test.ts": 785,
     "test/small/module-extension.test.ts": 2241,
     "test/small/morale-shaken.test.ts": 2698,

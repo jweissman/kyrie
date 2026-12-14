@@ -12,7 +12,7 @@ Three of seven proved (5 authorial leverage, 6 portable platform, 7 independent 
 
 | § 11 | Condition | What stands between it and proved | Closed by |
 |---|---|---|---|
-| 1 | Defect gate | 17 P0/P1 of the slice's 223 (0 P0) | the steps named beside each, below |
+| 1 | Defect gate | 17 P0/P1 of the slice's 223 (0 P0); 17 of 224 after the open's first day | the steps named beside each, below |
 | 2 | Trust and integrity | a nightly run to its end; the Atlas census read in it | the floor (OR-8672) |
 | 3 | Responsive play | start 4.7×, first act 3.2×, decision 1.1×, still turn 2.1×, leg 3.4×, browser act 1.5× | the owner's ruling below, then steps 3–6 |
 | 4 | Played quality | 21 of the owner's P0/P1 reports (defects and requirements; 4 directions told apart); OR-2053 | the frame and four (step 8), the loop (step 9), the oubliette |
@@ -42,7 +42,8 @@ not speed, and the still turn's fall is the dependency nodes' (step 6).
 ## The defects that must be repaired (condition 1, the slice's 17)
 
 - The floor: OR-8672 (the nightly).
-- The command's result (step 4): OR-5201, OR-5203, OR-8131.
+- The command's result (step 4): OR-5201, OR-5203 (OR-8131 closed 18 December: no change covered by the kernel's
+  table alone, an unwitnessed one now a breach of the continuity census).
 - The start (step 5, lazy activation): OR-23, OR-1138, OR-7110, OR-7614.
 - The gold (step 7): OR-8094.
 - The one frame and four (step 8): OR-8098, OR-8669, OR-8133.
@@ -50,11 +51,15 @@ not speed, and the still turn's fall is the dependency nodes' (step 6).
 - The dialect on the oubliette (step 10): OR-8097.
 - The corpus in the hex: OR-8125, answered by OR-8698's triage (shelving is a disposition, placing 61 adventures is
   not the aim).
-- The prose: OR-8570 (a room told whole as a fight begins), OR-8660 (creation's "Learn these three" below the fold).
+- The prose: OR-8570 (a lit room told whole again: mended on prose-1218), OR-8660 (creation's "Learn these three"
+  below the fold).
+- Found at the open: OR-8700 (a second assault announced in a fight, never fought: an act that lies).
 
 ## The investments that close them (the order, adopted 17 December)
 
-1. The floor (OR-8672, OR-8692, browser groups, the startRatio baseline).
+1. The floor (OR-8672, browser groups, the startRatio baseline, the world gate's six red measures each read to its
+   row: OR-2016, OR-2017, OR-2170 and others. The hand-over's "seven measures, OR-8692" named the wrong row: OR-8692
+   is the owner's standing pattern of play, a requirement under condition 4).
 2. The supported entry (rowcut-1217 OR-8694, mystic-1217 OR-8165, OR-8693).
 3. One player projection per command (OR-8695): one answer to what the player may do and perceives.
 4. The command's complete result (OR-5201, OR-5203, OR-8131 → OR-8671, OR-8696): closes the language track's gate 2.
