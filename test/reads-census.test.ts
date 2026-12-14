@@ -115,6 +115,11 @@ import kept from '../ratchets.json';
 // believed_again: rules 4,045 -> 4,048), and core's stood_first asking whether the company has stood anywhere before
 // where it stands, so that no move wakes it once it has: rules 4,021.
 // The debt's two shared laws (debt_called, debt_settled: OR-8159), each asked once: 4,023, below main's 4,045.
+// The owner's corpus raise of 11 December (abc097a41 and the seven after it: every conversation a world consequence,
+// authored conflict deepened, an encounter's talk preparing its fight): rules of the world's own, solved over the walk,
+// 4,023 -> 4,029, bisected to those eight on 17 December (OR-8679), the owner allowing the rise. And settled unmet
+// 1,993 -> 1,871, bisected to 0f7afdff2 (OR-8587): the coin a counter's wares want read only for its wares, the priced
+// acts no counter offers no longer grounded every turn, so not settled unmet either: work no longer asked at all.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
