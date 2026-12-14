@@ -215,11 +215,25 @@ export class GlanceLines {
     // a long-legged rough-coated hound, grey-brindled, deep in the chest, with a long jaw" had been four clauses of
     // one arrival); the rest is its card's.
     const first = row.entry?.looks && Sentences.split(row.entry.looks)[0];
-    const looks = first && `${/^[^,;:]+/.exec(first)![0].replace(/[.!?]$/, '')}.`;
+    const looks = first && `${this.clause(first, last).replace(/[.!?]$/, '')}.`;
     if (!looks) { return `${called}${what}.`; }
     const like = `${looks.charAt(0).toLowerCase()}${looks.slice(1)}`;
     if (row.many) { return named ? `${called}, each ${like}` : `${called}${what}. Each is ${like}`; }
     return warned ? looks : `${called}${what}. ${looks}`;
+  }
+  // A sentence's first clause, whole: a comma between the words before its noun does not end it. "The forgotten
+  // centipedes are here, each a long." had cut "A long, many-legged centipede" at its first comma, and "Each is a
+  // pale." the spirits' "A pale, half-seen figure of mist": a part of one word (but its article) goes on to the next,
+  // unless that word is the kind itself ("A goshawk, grey above": kind, its last word).
+  static clause(sentence: string, kind?: string): string {
+    const parts = sentence.split(/(?<=[,;:])/);
+    let said = parts[0]!;
+    for (let i = 1; i < parts.length && said.endsWith(',') && this.lone(parts[i - 1]!, kind); i++) { said += parts[i]; }
+    return said.replace(/[,;:]$/, '');
+  }
+  private static lone(part: string, kind?: string): boolean {
+    const words = part.replace(/[,;:]$/, '').trim().replace(/^(?:an?|the|this|its) /i, '').split(/\s+/);
+    return words.length === 1 && !(kind && words[0]!.toLowerCase().includes(kind.replace(/s$/, '')));
   }
   private static curl(text: string): string { return Typography.curl(FictionalTime.prose(text)); }
   private static owned(kept: Line[], defs: Map<string, Observation>,

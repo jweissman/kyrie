@@ -29,4 +29,14 @@ describe('a creature present', () => {
     expect(said).toStartWith('The wolves are here, each ');
     expect(said).not.toContain('wolfs');
   });
+  // Its looks' first clause whole: a comma between the words before its noun does not end it. The bone hall had told
+  // "The forgotten centipedes are here, each a long." ("A long, many-legged centipede") and "Each is a pale." (the
+  // spirits' "A pale, half-seen figure of mist") on the mage's first hour.
+  it('says its looks whole where a comma parts the words before its noun', async () => {
+    const t = await start(`${Atlas.ground}
+      Person crawlers "the forgotten centipedes" at green { Role "centipedes of the old drains". Species centipede.
+        Numbers 2. Level 1. Temperament territorial. Lair green. }`,
+    { horizon: ['probing', 'inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+    expect(t.look().glance.life?.text).toBe('The forgotten centipedes are here, each a long, many-legged centipede.');
+  });
 });
