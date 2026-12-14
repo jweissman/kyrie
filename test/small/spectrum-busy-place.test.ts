@@ -9,7 +9,7 @@ import { ZxScreen, type ZxParts } from '../../web/reader/spectrum/zx-screen';
 // frame by frame): the act's words stand in the lines' place, one line, never after them (set after them the box of
 // words had grown a line and the rows moved under the hand); and the status line's place name, longer than its line,
 // ends in an ellipsis rather than mid-word (OR-7268, the blind cold play of 2 December: "The stair under the
-// fallen s").
+// fallen s"); and the console line's clock never runs into the way out beside it (OR-8694).
 class Busy {
   static readonly css = readFileSync(join(import.meta.dir, '../../web/reader/spectrum.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
@@ -32,5 +32,11 @@ describe('the Spectrum while a press is answered', () => {
   });
   it('ends a place name too long for the status line in an ellipsis', () => {
     expect(Busy.css).toMatch(/\.zx-where, \.zx-status \{[^}]*text-overflow: ellipsis/);
+  });
+  // OR-8694: at 390 the console line ran into the way out ("8:00 A.M. GAME"): the line ends in an ellipsis, never a
+  // glyph cut at the mark, and the mark stands as far from it as the line's own halves stand apart (two spaces).
+  it('keeps the console line and the way out apart at every width', () => {
+    expect(Busy.css).toMatch(/\.zx-console-line \{[^}]*text-overflow: ellipsis/);
+    expect(Busy.css).toMatch(/\.zx-game \{[^}]*margin-left: 2ch/);
   });
 });

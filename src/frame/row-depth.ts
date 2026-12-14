@@ -150,10 +150,19 @@ export class RowDepth {
   private static object(head: string): boolean {
     const words = head.split(/\s+/), last = words.at(-1)!;
     if (this.asking(words)) { return true; }
-    if (this.particles.has(last.toLowerCase())) { return false; }
+    if (this.particles.has(last.toLowerCase()) || this.subject(words)) { return false; }
     if (words.length > 1 && /^[A-Z]/.test(last)) { return !/^(Ask|Tell)$/.test(words[0]!) || words.length > 2; }
     return words.slice(1, -1).some((w, i) => this.articles.test(w) && words.length - (i + 1) <= 5);
   }
+  // A head that ends on a clause's subject still waiting for its verb ("Resolve to find out why the survey outpost",
+  // shed of "on Tethys IV went silent": OR-8694): the words after its last "why", "whether", "how" … are a thing named
+  // after its article and no copula, so what was shed held the clause's verb.
+  private static subject(words: readonly string[]): boolean {
+    const k = words.findLastIndex((w, i) => i > 0 && this.openers.test(w)), rest = words.slice(k + 1);
+    return k > 0 && rest.length >= 2 && this.articles.test(rest[0]!)
+      && !rest.some(w => this.copulas.has(w.toLowerCase()));
+  }
+  private static readonly openers = /^(why|whether|how|where|when|who|what|if)$/i;
   private static readonly particles = new Set(['down', 'up', 'out', 'in', 'off', 'away', 'back', 'across', 'over',
     'through', 'about', 'around', 'round', 'along', 'there', 'here', 'it', 'them', 'him', 'her', 'you', 'us', 'me', 'went', 'come',
     'came', 'go', 'is', 'are']);
