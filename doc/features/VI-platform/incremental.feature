@@ -756,6 +756,9 @@ Feature: Incremental computation
       CampaignReading.of is asked once or a small constant number of times a command, the rows, screen, leaf and trace
       are the same (the oracle kept), no new mutable ownership, and the still turn falls measurably
       (scripts/performance/still-turns.ts) | asks/2026-12-17-architecture-review-4.md
+      Amended by the lead, 18 December (perf/spikes-2026-12-15.md, "The still turn's asks counted"): the forty asks
+      are kept readings found again, about 2 ms of a still turn, and the screen, leaf and perceiving are each worked out
+      once already; so the still turn is held not slower, and its fall is OR-8596's (dependency nodes), not this row's
     Status: open (17 Dec)
     When: M22-beta, Instruments
 

@@ -8,11 +8,11 @@ import { GoldenWalk } from '../../test/support/golden-walk';
 // The golden walk's still turns (no leg of a journey taken), each timed whole and unwrapped, the runner's idle between
 // turns untimed as the quality walk's: the median and p95 of WALKS walks (default 3), each its own start. PARTS names
 // static methods to time too (or an instance's, `<Class>#<method>`), each whole where it is outermost: its mean a
-// still turn. Run a base and a branch interleaved, on the same machine, and read the parts, which a loaded machine
-// moves less than the whole.
+// still turn, and its calls a still turn (nested ones counted too). Run a base and a branch interleaved, on the same
+// machine, and read the parts, which a loaded machine moves less than the whole.
 //   [WALKS=n] [PARTS=<file>:<Class>:<static method>|<file>:<Class>#<method>[,…]] bun scripts/performance/still-turns.ts
 type Fn = (...a: unknown[]) => unknown;
-interface Part { ms: number; open: number }
+interface Part { ms: number; open: number; calls: number }
 class StillTurns {
   private readonly parts = new Map<string, Part>();
   private legs = 0;
@@ -23,7 +23,7 @@ class StillTurns {
     const [cls, instance] = named.split('#') as [string, string | undefined], name = instance ?? method!;
     const exported = (await import(`${process.cwd()}/${file}`) as Record<string, { prototype: object }>)[cls]!;
     const owner = (instance ? exported.prototype : exported) as Record<string, Fn>;
-    const at = { ms: 0, open: 0 }, f = owner[name]!;
+    const at = { ms: 0, open: 0, calls: 0 }, f = owner[name]!;
     this.parts.set(instance ? named : `${cls}.${name}`, at);
     // As the method itself, called on whatever it is called on (the class, or an instance).
     owner[name] = new Proxy(f, { apply: StillTurns.applied.bind(null, at) });
@@ -32,6 +32,7 @@ class StillTurns {
     return StillTurns.timed(at, f, that, ...a);
   }
   private static timed(at: Part, f: Fn, that: unknown, ...a: unknown[]): unknown {
+    at.calls++;
     if (at.open) { return f.apply(that, a); }
     const t0 = performance.now();
     at.open++;
@@ -48,12 +49,12 @@ class StillTurns {
     const r = new Runner(journey.session), still: number[] = [];
     r.said();
     for (const line of GoldenWalk.lines()) {
-      const was = this.legs, t0 = performance.now(), had = [...this.parts.values()].map(p => p.ms);
+      const was = this.legs, t0 = performance.now(), had = [...this.parts.values()].map(p => [p.ms, p.calls] as const);
       await AsMeant.ask(r, line);
       const ms = performance.now() - t0;
       r.idle();
       if (this.legs === was) { still.push(ms); this.still++; } else {
-        [...this.parts.values()].forEach((p, i) => { p.ms = had[i]!; });
+        [...this.parts.values()].forEach((p, i) => { [p.ms, p.calls] = had[i]!; });
       }
     }
     return still;
@@ -70,7 +71,7 @@ class StillTurns {
     }
     t.step = step;
     console.log(`all: ${s.said(all)} mean ${(all.reduce((a, b) => a + b, 0) / all.length).toFixed(1)} ms`);
-    for (const [k, p] of s.parts) { console.log(`${k}: ${(p.ms / s.still).toFixed(2)} ms a still turn`); }
+    for (const [k, p] of s.parts) { console.log(`${k}: ${(p.ms / s.still).toFixed(2)} ms, ${(p.calls / s.still).toFixed(1)} calls a still turn`); }
     return 0;
   }
 }
