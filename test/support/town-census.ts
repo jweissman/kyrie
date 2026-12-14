@@ -47,10 +47,14 @@ export class TownCensus {
       });
     });
     const lost = [...plain].filter(p => !paged.has(p)).map(p => `${p} (${byId.get(p)?.name})`);
-    console.log(`${seed}: ${plain.size} places of the town reached from its heart; the heart's own ways `
-      + `${(all.get(heart) ?? []).length}; quarters ${quarters.map(q => q.name).join(', ') || 'none'}`);
+    // The heart's own ways within the town: a road out to another country or hex is the map's, never the page's (the
+    // owner, 25 November), and had raised the count with each province placed (the corpus raise's Bell Landing, 11
+    // December), nothing on the page changed by it.
+    const own = (all.get(heart) ?? []).filter(inTown);
+    console.log(`${seed}: ${plain.size} places of the town reached from its heart; the heart's own ways in the town `
+      + `${own.length}; quarters ${quarters.map(q => q.name).join(', ') || 'none'}`);
     expect(plain.size).toBeGreaterThan(3);
     expect(lost).toEqual([]);
-    expect((all.get(heart) ?? []).length).toBeLessThanOrEqual(ways);
+    expect(own.length).toBeLessThanOrEqual(ways);
   }
 }

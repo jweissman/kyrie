@@ -87,9 +87,10 @@ describe('every resting page of the census walks', () => {
     expect(crossings).toEqual([]);
   });
 });
-// And the town's ways themselves (OR-8098, ways follow topology): see TownCensus.
+// And the town's ways themselves (OR-8098, ways follow topology): see TownCensus. The heart's ways within the town
+// alone since 17 December (a road to another country is the map's), measured then: s0 7, iscoed 10, a1 11.
 describe('every place of the first town is reached by the ways its pages offer', () => {
-  it('s0', () => TownCensus.census('s0', 13), 60000);
-  it('iscoed', () => TownCensus.census('iscoed', 16), 60000);
-  it('a1', () => TownCensus.census('a1', 16), 60000);
+  it('s0', () => TownCensus.census('s0', 7), 60000);
+  it('iscoed', () => TownCensus.census('iscoed', 10), 60000);
+  it('a1', () => TownCensus.census('a1', 11), 60000);
 });
