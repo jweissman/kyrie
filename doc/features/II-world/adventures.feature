@@ -1143,3 +1143,21 @@ Feature: Adventures and their endings
       foot, and the 45 unreached of 1 December fall to none
     When: M22-beta, World
 
+  @OR-8698 @P1 @direction
+  Scenario: The corpus reduced by decomposition: triaged, tightened toward unity of place, its measures ratcheted
+    Wanted: Every adventure classed kept, decomposed or shelved; the worst fifth (by reachability, inert share and words
+      per act) decomposed into missions, situations, kits and cast; the shelved installed nowhere and kept whole; the kept
+      tightened toward several acts a place and every line advancing plot or character. Measured by bin/kyrie stats as
+      ratchets moved only by the world: acts a place (1.0 on 17 December) rising; words (1,165,193), inert acts and
+      topics (1,201, 12.7%) and texts said again (2,105) falling. One exemplary adventure first (the oubliette's,
+      OR-8097), read aloud, the model for the rest | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md)
+    Status: open (17 Dec)
+    When: M22-beta, World
+
+  @OR-8699 @P2 @requirement
+  Scenario: A cast the assembler places only where a role is asked
+    Wanted: People of decomposed adventures kept as a cast, each with the roles and hooks it can fill (keeper, witness,
+      rival, the one who knows); placed only where a situation or a feature asks that role (OR-8127), never at random;
+      a census naming every placement's reason | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md)
+    Status: open (17 Dec)
+    When: M22-beta, World
