@@ -1,7 +1,7 @@
 import { relative } from 'node:path';
 import type { BundleSource } from '../campaign/bundle-source';
 import { ModuleBundle, type BundleManifest, type CampaignManifest } from '../campaign/module-bundle';
-import { Diagnostics } from 'kyr-lang';
+import { Diagnostics, ModuleSource } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 
@@ -45,12 +45,15 @@ export class WhySources {
     const files = new Map<string, SourceLine[][]>(), seen = new Set<string>();
     for (const request of (await this.manifest()).modules) {
       const bundle = JSON.parse(await this.source.read(request.bundle)) as BundleManifest;
-      const own: SourceLine[][] = [];
-      for (const file of [bundle.source].flat().map(f => this.source.resolve(f, request.bundle))) {
+      const own: SourceLine[][] = [], values = await ModuleSource.sources(bundle, request.bundle, this.source);
+      for (const [n, file] of [bundle.source].flat().map(f => this.source.resolve(f, request.bundle)).entries()) {
         if (seen.has(`${request.id} ${file}`)) { continue; }
         seen.add(`${request.id} ${file}`);
         const name = relative(NodeBundleSource.root, file);
-        own.push((await this.source.read(file)).split('\n').map((text, i) => ({ file: name, line: i + 1, text })));
+        // With what was declared beside it as values put back where its lines were (ModuleSource.whole): since the
+        // generated declarations went to the bundle as values, the file's text held none of them (OR-8676).
+        own.push(ModuleSource.whole(await this.source.read(file), values[n]).split('\n')
+          .map((text, i) => ({ file: name, line: i + 1, text })));
       }
       // A part of a module (ModuleExtension) is read as its host's, whose ids it has.
       const id = request.under ?? request.id;
