@@ -444,12 +444,8 @@ export class Narrator {
     // So does what was learned, when the scene shows it: the dog's muddy coat, not the note of it.
     const bare = voiced.length && (/^You do /.test(feedback.result ?? '')
       || (feedback.discoveries.length > 0 && feedback.result === feedback.discoveries.join(' ')));
-    // What stopped an activity is told among what happened, in its place, not first as the result as well: the wait's
-    // last rule had been told before the rules written before it (A Winter in Carth's 3: the morning before the night
-    // it ended, the company's tally before Carth's account).
-    const stopped = event.cut && feedback.events.some(e => FictionalTime.prose(e) === feedback.result);
-    const telling = spoken.length || bare || stopped ? []
-      : feedback.result ? [{ text: feedback.result, kind: 'telling' as const }] : [];
+    const own = this.unstopped(event, feedback);
+    const telling = spoken.length || bare || !own ? [] : [{ text: own, kind: 'telling' as const }];
     // How a fight ended is told after the blows that ended it: What Tessary Owes' cold playtest read "Your company is
     // defeated" before "Bettany Slake hits Ivo" (W23).
     // Its lines are the fight's, as the fight's end event says, for the page to know them by (the owner, 11 November:
@@ -515,6 +511,16 @@ export class Narrator {
       ...act ? { act } : {},
       tone: fight ? 'fight' : event.result === 'failure' ? 'fail' : 'act', ...feedback.taken?.length
         ? { aims: feedback.taken } : {}, ...Narration.placeFirst(true, out) ? {} : { struck: true } };
+  }
+  // What stopped an activity is told among what happened, in its place, not first as the result as well: the wait's
+  // last rule had been told before the rules written before it (A Winter in Carth's 3: the morning before the night
+  // it ended, the company's tally before Carth's account). Nor as the last words of the result, after what was done:
+  // the bone hall's wall levered out had told "The corpse-lights stand their ground and watch you. They will not wait
+  // long." under it, and again among what happened.
+  private static unstopped(event: CampaignEvent, feedback: ActionFeedback): string | undefined {
+    const result = feedback.result, stop = event.cut && result
+      ? feedback.events.map(e => FictionalTime.prose(e)).find(e => result === e || result.endsWith(` ${e}`)) : undefined;
+    return stop ? result.slice(0, -stop.length).trim() || undefined : result || undefined;
   }
   // What the act brought to light that its author marked as a revelation (a body found, who drowned the miller): told
   // as one, set apart from what else happened, not in the run of it (NAR-14).
