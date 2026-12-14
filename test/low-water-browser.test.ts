@@ -55,7 +55,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Low Water in the browser', () => {
     // OR-71), gone with the one menu (OR-1492), and no other look tells it, nor the Story (OR-2820, wanted lower: a
     // place's telling held back at a glance is there to be read).
     await d.enter();
-    await Page_.act(d, '^To the head of the Stair', '^Talk to Isaura', 'waiting for you');
+    // The talk the four lead with asks its led question in the one press (OR-1451): her "waiting for you" is asked as
+    // she is turned to, and her answer owes the rest.
+    await Page_.act(d, '^To the head of the Stair', '^Talk to Isaura');
     expect(await Page_.seen(page, 'join the company')).toBe('seen');
     await Page_.act(d, 'join the company');
     await d.away();
