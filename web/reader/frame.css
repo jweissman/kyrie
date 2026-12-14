@@ -136,11 +136,9 @@ html, body { overflow: hidden; }
   --row-tone: rgb(236, 230, 217); }
 :root .title-menu .way-in.choice-row.choice-row > .row-label { font: 500 15px/1.2 var(--do); letter-spacing: .26em;
   text-transform: uppercase; padding-left: .26em; }
-/* The hero title's rack (the owner, 17 December, superseding the restraint of 2 December for it): its words large in
-   the told face, centred, no capitals spaced out. */
+/* The hero title's rack (the owner, 17 December): the rows' one face and small caps, as every row of the game is
+   ("even 'large' menu action items should not have different typefaces or styling"), centred and only larger. */
 :root .title-menu.hero .way-in.choice-row.choice-row { justify-content: center; padding: 0 30px; }
-:root .title-menu.hero:not(.begin-menu) .way-in.choice-row.choice-row > .row-label { font: 400 clamp(24px, 2.4vw, 32px)/1.2 var(--told);
-  letter-spacing: .01em; text-transform: none; padding-left: 0; }
 /* Restrained (the owner, 2 December: "The buttons are too large. The title page needs greater restraint, elegance and
    compositional balance"): the ways in the size of the name's own type and a little more, in a narrow column, the
    height of a touch and no more, their ground the faintest; still the only rows on the page, their mark at the left. */
