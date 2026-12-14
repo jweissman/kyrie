@@ -1264,3 +1264,39 @@ Feature: Rows, lenses and the frame
       the frame, held by a ratchet | the owner's play, 16 December (asks/2026-12-16-playtest-rows-aside-focus.md)
     Status: open (16 Dec)
     When: M22-beta, Instruments
+
+  @OR-8681 @P2 @requirement
+  Scenario: Body copy readable at a glance on every page
+    Wanted: Body copy on creation's pages, the pack, the character page and the fight is small and grey on near black: a larger base size and line height, warm ivory rather than mid-grey, every body line at 4.5:1 or more on the contact sheets (scripts/contact-sheet-contrast.ts the measure, its ratchet only falling) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
+
+  @OR-8682 @P2 @requirement
+  Scenario: One plate for words over a painting
+    Wanted: The plates of words over a painting (the opening, a talk, the town, the rest, the ways within the hex, the climb, the lenses) differ in width, padding and opacity: one plate, the frame's, with one measure, padding, hairline edge and scrim, held by the contact sheets; with OR-8669 and OR-8670's one template | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
+
+  @OR-8683 @P2 @requirement
+  Scenario: A row's states unmistakable everywhere
+    Wanted: Hover, the keys' focus, chosen, shut and taken told apart at a glance on every page that offers rows, creation's decks (sign, calling, specialty, learn, perk, card) and both fights among them; read by OR-8667's census over the rendered pages | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
+
+  @OR-8684 @P2 @requirement
+  Scenario: A fight ends in its own telling, and the page after it sums it up
+    Wanted: The end of a fight and the page after it are too sparse: won or lost, the wounds, what was taken and what was gained, and on, told from the fight's typed consequences (OR-8131), its last act said (OR-6306) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
+
+  @OR-8685 @P2 @requirement
+  Scenario: Conversation portraits framed alike
+    Wanted: The portrait on a conversation's page is cropped tall, half-length or wide by its painting: one matted plate of fixed proportion and margin, the portrait chosen for it (with OR-149) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
+
+  @OR-8686 @P2 @requirement
+  Scenario: The fight's acting one and target unmistakable, at every aspect
+    Wanted: Who acts and whom they aim at drawn plainly, the order of turns shown, the life bars in the page's warm palette, and the larger company's stack holding at 16:9 and 16:10 (a Steam Deck) without overflow | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
