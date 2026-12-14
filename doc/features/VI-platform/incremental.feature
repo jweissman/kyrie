@@ -746,3 +746,24 @@ Feature: Incremental computation
       the owner, 16 December (asks/2026-12-16-two-kernels.md)
     Status: open (16 Dec)
     When: M22-beta, Instruments
+
+  @OR-8695 @P1 @requirement
+  Scenario: One player projection per command, acquired once and passed down
+    Wanted: OR-8671's first slice (the fourth architecture review, 17 December): a PlayerProjection (the revision, the
+      frame, the snapshot, the screen and the command's result) acquired once in PlaySession after the commit and passed
+      to the feedback, the screen, the narration, the attention's transition and the clients, in place of PlayerRevision,
+      PlayerFrame and CampaignReading asked as globals (39 times a still turn, 17 December). Accepted when
+      CampaignReading.of is asked once or a small constant number of times a command, the rows, screen, leaf and trace
+      are the same (the oracle kept), no new mutable ownership, and the still turn falls measurably
+      (scripts/performance/still-turns.ts) | asks/2026-12-17-architecture-review-4.md
+    Status: open (17 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8696 @P2 @requirement
+  Scenario: The command's transaction a coordinator, returning its result and projection
+    Wanted: PlaySession.performing's transaction extracted as a CommandCoordinator in the player layer, returning
+      { result, projection, receipt }; no semantics moved merely to shorten the method; direct Campaign.execute* callers
+      ratcheted to it; every client reading the projection it returns. With OR-8671's typed result, so that Session
+      coordinates and Campaign alone assembles what a command meant | asks/2026-12-17-architecture-review-4.md
+    Status: open (17 Dec)
+    When: M22-beta, Instruments
