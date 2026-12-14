@@ -413,7 +413,11 @@ Feature: Aims and the gold thread
   Scenario: The followed aim on the resting scene
     Wanted: One quiet line under the place's name names the followed aim and its progress ("Earn your living · 2 of 20", OR-8040's
       count), so the player always knows what they mean to do, with or without the gold | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
-    Status: open (9 Dec)
+    Spec: test/small/aim-short.test.ts
+    In: the aim followed, at rest
+    Test: is said by its title, with its parts done counted
+    Status: closed (8 Dec, befe9c796; closed 17 Dec in the lead's review of the sprint's backlog): the followed aim kept in
+      view on the resting scene beside the purse, its title and its parts done counted (AimSaid.resting)
 
   Scenario: lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
