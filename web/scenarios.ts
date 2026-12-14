@@ -5,7 +5,9 @@ import type { WorldChoice } from '../src/creation/first-choice';
 export interface ScenarioEntry {
   manifest: string; title: string; seed: string; note: string; detail: string; recommended?: boolean;
   // A world of its own, offered on New Game beside the country drawn here: its name there and its line.
-  world?: { name: string; line: string; picture: string };
+  // Its client, where it asks one (the owner, 6 December: a renderer per world; 17 December: Tethys "in Spec, not
+  // Mono").
+  world?: { name: string; line: string; picture: string; client?: 'spec' | 'mono' };
 }
 // Build-time snapshot of the authored files; keys are the same repo-relative paths the CLI reads.
 export class Scenarios {
@@ -22,7 +24,7 @@ export class Scenarios {
       note: 'The liner Gloriana went down with all hands thirty years ago. Last week she answered a hail.',
       detail: 'A station, a dead outpost on Tethys IV and a rival captain',
       world: { name: 'Tethys', line: 'A retro-space serial. A liner lost thirty years answers a hail.',
-        picture: 'scene-moon-harbor' } },
+        picture: 'scene-moon-harbor', client: 'spec' } },
     { manifest: 'data/campaigns/the-long-man.campaign.json', title: 'The Long Man', seed: 'merrow',
       note: 'A long straight ridge lies across the head of Merrowdale, and the village under it says a giant king is buried there. Something tall walks its crest at night, and the steward has posted forty crowns to have it laid.',
       detail: 'A dale, a wall, a lake and three days before the storm', recommended: true },

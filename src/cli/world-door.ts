@@ -12,10 +12,11 @@ import { Identity } from '../presentation/identity';
 export interface Door { name: string; line: string; picture: string; href: string }
 export class WorldDoor {
   // This game's own console first (its name and line as its title says them), then each world of its own.
-  static doors(worlds: readonly { name: string; line: string; picture: string; id: string }[]): Door[] {
+  static doors(worlds: readonly { name: string; line: string; picture: string; id: string; client?: string }[]):
+    Door[] {
     return [{ name: Identity.spoken(), line: Identity.line, picture: 'scene-castle-bailey', href: 'mono.html' },
       ...worlds.map(w => ({ name: w.name, line: w.line, picture: w.picture,
-        href: `mono.html?campaign=${encodeURIComponent(w.id)}` }))];
+        href: `mono.html?campaign=${encodeURIComponent(w.id)}${w.client ? `&client=${w.client}` : ''}` }))];
   }
   static html(doors: readonly Door[]): string {
     const e = WorldDoor.escape, first = doors[0]!;

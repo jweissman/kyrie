@@ -3,7 +3,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { EngineHost } from '../web/engine/engine-host';
 import { FirstChoice, type Way } from '../src/creation/first-choice';
-import { Scenarios } from '../web/scenarios';
 import type { Request } from '../src/creation/protocol';
 import { ReaderOpening } from '../web/reader/reader-opening';
 import type { ReaderApp, AppState } from '../web/reader/reader-app';
@@ -83,8 +82,8 @@ describe('a new game, set out on at once', () => {
     // the engine for them.
     const before = page.asked.length;
     expect(page.mode()).toBe('begin');
-    expect(page.actions()).toEqual(FirstChoice.step({ worlds: Scenarios.worlds }).cards.map(c => c.id));
-    expect(page.actions()).toEqual(['build', 'set-out-now', 'world:data/campaigns/tethys.campaign.json', 'back']);
+    expect(page.actions()).toEqual(FirstChoice.step().cards.map(c => c.id));
+    expect(page.actions()).toEqual(['build', 'set-out-now', 'back']);
     const html = page.html();
     for (const card of FirstChoice.step().cards) { expect(html).toContain(card.name); }
     // The name is the title page's alone: the question stands by itself (OR-160), so nothing above it moves.
@@ -191,7 +190,7 @@ describe('a new game, set out on at once', () => {
     await page.opening.boot();
     page.press('begin');
     expect(page.mode()).toBe('begin');
-    expect(page.actions()).toEqual(['build', 'set-out-now', 'world:data/campaigns/tethys.campaign.json', 'back']);
+    expect(page.actions()).toEqual(['build', 'set-out-now', 'back']);
     expect(page.html()).toContain('Your saved game is replaced as this life sets out.');
     const seeds = await page.aheads(1);
     expect(seeds[0]).not.toBe('bakelo');

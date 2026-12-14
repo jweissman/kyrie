@@ -294,8 +294,8 @@ this help the player forget the interface and become interested in what happens 
   - The rail's right half holds the diamond, Yourself and the map for the scale, and no act (OR-8624).
   - More than four only where the engine hints a list: a store's wares, an instrument before play.
 - **No hidden switches** (the owner, 14 December): no flag or address switch reaches an adventure, a world or a mode
-  unless the player can also reach it in the player. A world of its own is a row of New Game (FirstChoice's worlds);
-  testers' switches are audited to a way in the player or retired (OR-8597).
+  unless the player can also reach it in the player. A world of its own is a door of the site's front page, opening in its own
+  client (the owner, 17 December, superseding a row of New Game: OR-8691); testers' switches are audited to a way in the player or retired (OR-8597).
 - **Unfolding menus only in a fight.** Elsewhere rows are one flat level. Long lists appear only in a store.
   Each level of a fight's tree (Magic › Abjuration › …) is at most four (the owner, 15 December, OR-8634). Elsewhere a
   row that opens something asks its own page in place of the four.

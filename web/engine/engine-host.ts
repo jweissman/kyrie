@@ -91,7 +91,9 @@ export class EngineHost {
     switch (request.kind) {
       case 'catalog': return Creation.catalog(); case 'setting': return this.creation.setting(request.campaign);
       case 'world': case 'ahead': case 'seed': return this.foresight.asked(request);
-      case 'beginning': return FirstChoice.step({ ...request.kept ? { kept: request.kept } : {}, worlds: Scenarios.worlds });
+      // New Game makes a life in this world alone: a world of its own is chosen at the door before any world (the
+      // owner, 17 December, OR-8691: "'Another World' should not be an option in Creation").
+      case 'beginning': return FirstChoice.step(request.kept ? { kept: request.kept } : {});
       case 'idle': await this.idle(); return null;
       case 'creation': return request.step ? this.chosen(request.step, request.value ?? '') : this.made.state();
       // Set out now (rolled): the life drawn whole from the flow's defaults, as the start made ahead was (OR-120).

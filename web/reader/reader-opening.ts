@@ -362,12 +362,11 @@ export class ReaderOpening {
     this.app.setState({ phase: 'begin', memorial: undefined, error: '' });
     if (!this.foreseen || (seed && seed !== this.foreseen.seed)) { this.foresee(seed); }
   };
-  // What New Game says of the game kept here (FirstChoice.step): a new life always begins in a country never seen.
+  // What New Game says of the game kept here (FirstChoice.step): a new life always begins in a country never seen, in
+  // this world; a world of its own is chosen at the door before any world (the owner, 17 December, OR-8691).
   where(): Where {
     const kept = this.kept()?.seed;
-    const worlds = (this.app.state.catalog?.campaigns ?? [])
-      .flatMap(c => c.standalone ? [{ id: c.id, ...c.standalone }] : []);
-    return { ...kept && !this.released ? { kept } : {}, ...worlds.length ? { worlds } : {} };
+    return kept && !this.released ? { kept } : {};
   }
   private released = false;
   // The seed a new game will use, named as the title shows, and its country drawn for it in the engine while the
