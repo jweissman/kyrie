@@ -502,3 +502,12 @@ Feature: The title and Play
       | the owner, 15 December (asks/2026-12-15-playtest-evening.md)
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8688 @P2 @direction
+  Scenario: A heroic title as the menu's laboratory
+    Wanted: "a version with a huge stylized \"westernesse.\" hero text and centered menu items; ... a 'heroic' version of the
+      menu action item rack that's extra large and centered ... a good lab for m22": built beside the standing title as an
+      engine hint, compared on contact sheets; it amends "the title has no hero wordmark" (29 November) for the
+      experiment, the standing ruling kept until the owner chooses | the owner, 17 December (asks/2026-12-17-cleanse-title.md)
+    Status: open (17 Dec)
+    When: M22-beta, Game
