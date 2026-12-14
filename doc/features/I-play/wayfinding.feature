@@ -201,13 +201,13 @@ Feature: Wayfinding and bearings
     Status: open (7 Dec)
     When: M22-beta, Instruments
 
-  @OR-8128 @P1 @requirement
+  @OR-8128 @P1 @requirement @deferred
   Scenario: Outdoors between regions, indoors on a storey, and the hex at once
     Wanted: The place-mark and the rows say which tier the company stands in: outdoors, a region of the hex, travelling to an
       adjacent region or into a site; indoors, a site's room and storey ("The mill · cellar"). The hex at once is an
       instrument page drawn outdoors, opened by an act from a height or a map found, laying out what the character knows:
       regions, sites within them, ways between, the unknown blank | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
-    Status: open (9 Dec)
+    Status: deferred (17 Dec, the sprint's close-out: held for later sprints at its open, after the town's topology and on the one place tree)
     Note: raised to P1, 13 December: "we really do need that 'meso' map of the whole hex at once" | the owner
       (asks/2026-12-13-priest-plates-simplicity.md)
 
