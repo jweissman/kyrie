@@ -1,20 +1,44 @@
 import { expect, it } from 'bun:test';
 import meetings from '../data/generation/wild/meetings.kyrt' with { type: 'text' };
 import lovers from '../data/adventures/quiet-in-the-sky/lovers.kyr' with { type: 'text' };
-import folk from '../data/adventures/wrongboat/folk.kyr' with { type: 'text' };
-import box from '../data/adventures/wrongboat/box.kyr' with { type: 'text' };
-import sides from '../data/adventures/wrongboat/sides.kyr' with { type: 'text' };
-import clock from '../data/adventures/wrongboat/clock.kyr' with { type: 'text' };
+import folkKyr from '../data/adventures/wrongboat/folk.kyr' with { type: 'text' };
+import boxKyr from '../data/adventures/wrongboat/box.kyr' with { type: 'text' };
+import sidesKyr from '../data/adventures/wrongboat/sides.kyr' with { type: 'text' };
+import clockKyr from '../data/adventures/wrongboat/clock.kyr' with { type: 'text' };
 import wake from '../data/adventures/wrongboat/wake.kyr' with { type: 'text' };
 import { KyrTemplates } from '../src/world/kyr-template';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { RegionMeetings } from '../src/world/region-meetings';
-import { Consequence } from 'kyr-lang';
+import { Consequence, MercyPhrases, ModuleSource, SceneLowering } from 'kyr-lang';
+import { readFileSync } from 'node:fs';
 import { PlaySession } from '../src/session/play-session';
 import { Journey } from '../src/session/journey';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { Tiny } from './support/tiny';
 
+// The Wrong Boat's acts and people are its scene scripts' since the corpus was raised (11 December): each module
+// read as
+// its own Kyr and the Kyr its scene lowers to, written as text (ModuleSource.asText).
+const folkScene = readFileSync('data/adventures/wrongboat/folk.scene', 'utf8');
+const boxScene = readFileSync('data/adventures/wrongboat/box.scene', 'utf8');
+const sidesScene = readFileSync('data/adventures/wrongboat/sides.scene', 'utf8');
+const clockScene = readFileSync('data/adventures/wrongboat/clock.scene', 'utf8');
+const phrases = MercyPhrases.library(readFileSync('data/rules/scene.mercy', 'utf8'), 'scene.mercy');
+const lowered = (kyr: string, scene: string, file: string): string => {
+  const was = ModuleSource.asText;
+  ModuleSource.asText = true;
+  // One module's body: the file's own without its closing brace, the script's without its head, so that a fragment
+  // read across the two is whole.
+  try {
+    const script = SceneLowering.lower([{ file, text: scene }], phrases).modules[0]!.kyr;
+    return `${kyr.replace(/\n\}\s*$/, '')}\n${script.replace(/^[^\n]*\{\n/, '')}`;
+  }
+  finally { ModuleSource.asText = was; }
+};
+const box = lowered(boxKyr, boxScene, 'box.scene');
+const folk = lowered(folkKyr, folkScene, 'folk.scene');
+const sides = lowered(sidesKyr, sidesScene, 'sides.scene');
+const clock = lowered(clockKyr, clockScene, 'clock.scene');
 function between(text: string, start: string, end: string): string {
   const from = text.indexOf(start), to = text.indexOf(end, from);
   if (from < 0 || to <= from) { throw new Error(`Missing authored fragment: ${start} / ${end}`); }
@@ -43,19 +67,23 @@ async function river(): Promise<Tiny> {
     Relation ladsPaid(group). Relation ladsRouted(group). Relation ladsSwept(group). Relation beatenUp(group).
     Relation caught(group). Relation emptyHanded(group). Relation ladsMet(group). Measure ladsMetAt(group).
     Query escort() means bessAlly(party) and together(bess, party).
+    Query loot() means holding(party, music_box) or holding(party, hamper_kind).
+    Measure trailLostAt(group).
     ${between(clock, '  Query ladsDealt()', '  Query escort()')}
     ${between(clock, '  Query ladsBlock()', '  Query aboard()')}
     Rule face_bess when at(party, quay) and not bessMet(party) { Assert confronted(party). }
     ${between(box, '  Relation hamperOpened', '  // The ways of being rid')}
     ${between(box, '  Action surrender_box', '\n}')}
-    ${between(folk, '  Person teague ', '  // Shim Garrod')}
-    ${between(folk, '  Person parr ', '  Topic parr_woman ')}
+    ${between(folk, '  Person teague ', '  Person shim ')}
+    ${between(folk, '  Topic teague_lost ', '  Topic shim_side ')}
+    ${between(folk, '  Person parr ', '  Person dolly ')}
+    ${between(folk, '  Topic parr_label ', '  Topic parr_woman ')}
     ${between(sides, '  Person hoby ', '  Action hide_in_booth')}
     ${between(sides, '  Topic bess_where ', '  // Without anything')}
     ${between(sides, '  Topic bess_private ', '  Topic bess_hob_known')}
     ${between(clock, '  Action hide_in_galley', '  Action swear_false')}
-    ${between(clock, '  Rule lads_meet ', '  Observe lads_stand_off ')}
-    ${between(sides, '  Action pay_lads', '  // ── The Last Pint')}
+    ${between(clock, '  Rule lads_meet ', '  Action fight_lads')}
+    ${between(sides, '  Action pay_lads', '  Topic quill_ask ')}
     ${between(wake, '  Ending returned_public ', '  Ending bargain ')}
     Initially Give hamper_kind to party.
     Initially Set quantity(party, gold) to 20.
@@ -108,7 +136,7 @@ it("lets care earn Mab's existing confidence without healing away the lasting wo
     Discovery living_kills "A living hand leaves a lasting wound.". Discovery old_partners "Mab and Ansel met on the Field.".
     Initially Assert mabScarred(mab). Initially Assert knows(party, living_kills).
     Initially Assert knows(party, old_partners). Initially Give bandages to party.
-    ${between(lovers, '  Relation mabComforted', '  // She carries it')}
+    ${between(lovers, '  Relation mabComforted', '  Topic mab_show')}
     ${between(lovers, '  Topic mab_ansel ', '  Topic ansel_mab ')}`);
   expect(t.journey.find('Ask Mab Treloar about Ansel Haverlock')).toBeUndefined();
   await t.play('Offer Mab a clean bandage and tend the split lip', 'Ask Mab Treloar about Ansel Haverlock');
