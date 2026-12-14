@@ -103,6 +103,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     await cdp.send('CSS.enable'); await cdp.send('DOM.enable');
     await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
     expect(await Sent.ground(page, row)).toBe(false);
+    // The hand moves off it: its hover is a real hand's again (the forced state let go, as a hand leaving lets it go),
+    // and the row it left is not lit; under a hand, a row's ground is deeper since hover came back (OR-8093).
+    await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
     await page.mouse.move(40, 40, { steps: 2 }); await page.mouse.move(60, 52, { steps: 2 });
     await page.waitForTimeout(200);
     expect(await Sent.ground(page, row)).toBe(false);
