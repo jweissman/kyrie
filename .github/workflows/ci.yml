@@ -56,16 +56,16 @@ jobs:
   # The player's contracts, first and on their own, so that a broken one says so in minutes rather than at the end
   # of the suite (the reviews of 9 November): an aim's target, the map's journeys and the campaign's refusal of any
   # other way into the next hex, the choices on the page; and the opening played as a player who knows only the page.
-  # The suite below runs them again with everything else. The small worlds beside them, a job of their own (17
+  # The suite below runs them again with everything else. The small worlds beside them, in two jobs of their own (17
   # December: run after the contracts in one job, 34 + 28 + 149 s, it was the push run's longest by a minute, and every
   # landing waits on the push run).
   intent:
-    name: ${{ matrix.part == 'small' && 'the small worlds' || 'player contracts' }}
+    name: ${{ matrix.part == 'contracts' && 'player contracts' || format('the small worlds {0}/2', matrix.part) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix: { part: [contracts, small] }
+      matrix: { part: [contracts, 1, 2] }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -90,8 +90,8 @@ jobs:
       - if: matrix.part == 'contracts'
         run: bun run test:honest
       # The rules on small worlds (test/small, Mission 21's fast loop): seconds, and the first to say a rule broke.
-      - if: matrix.part == 'small'
-        run: bun run test:small
+      - if: matrix.part != 'contracts'
+        run: KYRIE_SMALL_PART=${{ matrix.part }}/2 bun run test:small
   # The specs that read the images themselves (the images lane, *-images.test.ts: the paintings in assets/bg against
   # data/paintings/sources.json, the company's sheets in assets/pcs against their cuts), on the one checkout that has
   # assets/. Every other job, and a builder's worktree (tools/worktree.sh), is without it (the owner, 25 November).
