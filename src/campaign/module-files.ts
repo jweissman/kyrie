@@ -18,4 +18,8 @@ export class ModuleFiles {
     const own = await SceneModules.lower(situations, texts.slice(0, situations.length), source);
     return [...own, ...texts.slice(situations.length)];
   }
+  // A module's own files lowered as its loading lowers them, without the rest: what a journey's preparing reads ahead.
+  static async scenes(situations: string[], source: BundleSource): Promise<string[]> {
+    return SceneModules.lower(situations, await Promise.all(situations.map(f => source.read(f))), source);
+  }
 }

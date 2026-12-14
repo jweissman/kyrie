@@ -326,11 +326,13 @@ export class ModuleBundle {
     const local = context.fork();
     const manifest = JSON.parse(await source.read(path)) as BundleManifest;
     const { situations, rules } = await StandardRules.paths(manifest, path, source), read: Ahead[] = [];
-    const values = await this.sources(manifest, path, source);
+    // Its scene scripts lowered first, as its loading lowers them (ModuleFiles.scenes): read raw, a script had parsed
+    // as nothing, and the journey to it had lowered and parsed them all cold (test/prepared-toward, OR-8672).
+    const values = await this.sources(manifest, path, source), lowered = await ModuleFiles.scenes(situations, source);
     for (const [i, file] of [...situations, ...rules].entries()) {
-      const text = await source.read(file), own = i < situations.length, declared = values[i]?.declared ?? [];
-      this.ahead(local, text, declared);
-      if (own) { read.push({ text, kinds: local.fingerprint(), declared }); }
+      const own = i < situations.length, declared = values[i]?.declared ?? [];
+      this.ahead(local, own ? lowered[i]! : await source.read(file), declared);
+      if (own) { read.push({ text: lowered[i]!, kinds: local.fingerprint(), declared }); }
       await new Promise(resolve => setTimeout(resolve, 0));
     }
     // Those of its own read before all its kinds were known, read again among them, as its loading will (see `own`).
