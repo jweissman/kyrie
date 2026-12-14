@@ -17,6 +17,16 @@ describe('the names a scene script reads', () => {
     expect(names.person('clerk')).toBe('piers');
     expect(names.speaker('CLERK')?.id).toBe('piers');
   });
+  // A name said whole is whoever it names, before a word inside a thing's name (OR-8672): A Parliament of Books's
+  // `heron to quay` had moved "the chained book on the heron lectern", the heron never coming for Bet's fish; so Ned a
+  // brake in Cleave, Huw a mead barrel in Half the Hive, Perrin a coffin on the Grand Tour.
+  it('finds the one said whole before a thing whose name holds the word', () => {
+    const names = new SceneNames();
+    names.things.push({ id: 'exemplar', name: 'the chained book on the heron lectern', also: [], roles: [] });
+    names.cast.push({ id: 'heron', name: 'a grey heron', also: [], roles: [] });
+    expect(names.thing('heron')).toBe('heron');
+    expect(names.thing('lectern')).toBe('exemplar');
+  });
   // The module's own Kyr beside its scripts (OR-8636): the scene raise had left Hal Brewin, declared in quell.kyr, no
   // pronoun, and every line of his tagged "they say".
   it('reads whom the module\'s own Kyr declares, with their pronouns', () => {

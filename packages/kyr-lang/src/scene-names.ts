@@ -110,10 +110,18 @@ export class SceneNames {
   // A word of a role finds whoever it is (a speaker tagged MAGPIE), but not where a thing is meant: there `tide` is the
   // tide, never Piers, a clerk of the Tide Board (the Light on Scarth Holm's `[if tide is low]`).
   private static find(among: readonly Named[], words: string, byRole = true): Named | undefined {
+    return this.whole(among, words) ?? this.part(among, words, byRole);
+  }
+  // By its id or a name or role said whole.
+  private static whole(among: readonly Named[], words: string): Named | undefined {
     const w = this.bare(words);
     return among.find(n => n.id.toLowerCase() === w || this.ident(w) === n.id.toLowerCase())
-      ?? among.find(n => [n.name, ...n.also, ...n.roles].some(x => this.bare(x) === w))
-      ?? among.find(n => this.called(n, byRole).some(x => this.bare(x).split(/[\s,]+/).includes(w)));
+      ?? among.find(n => [n.name, ...n.also, ...n.roles].some(x => this.bare(x) === w));
+  }
+  // By a word of what it is called.
+  private static part(among: readonly Named[], words: string, byRole: boolean): Named | undefined {
+    const w = this.bare(words);
+    return among.find(n => this.called(n, byRole).some(x => this.bare(x).split(/[\s,]+/).includes(w)));
   }
   private static called(n: Named, byRole: boolean): string[] {
     return byRole ? [n.name, ...n.also, ...n.roles] : [n.name, ...n.also];
@@ -123,8 +131,11 @@ export class SceneNames {
   place(words: string): string | undefined {
     return SceneNames.find(this.sets, words)?.id ?? (/^[a-z]\w*$/.test(words.trim()) ? words.trim() : undefined);
   }
+  // Said whole first, a thing or one of the cast, before a word inside another's name: `heron to quay` is the cast's
+  // heron, never "the chained book on the heron lectern" (A Parliament of Books, OR-8672: its heron had never come).
   thing(words: string): string | undefined {
-    return SceneNames.find(this.things, words)?.id ?? SceneNames.find(this.cast, words, false)?.id;
+    return (SceneNames.whole(this.things, words) ?? SceneNames.whole(this.cast, words)
+      ?? SceneNames.part(this.things, words, true) ?? SceneNames.part(this.cast, words, false))?.id;
   }
   // How a speaker is tagged ("says Ysmay"): the cast's own name where the capitals are it or a part of it, else the
   // capitals as words. Undefined where the cast knows no one by them.
