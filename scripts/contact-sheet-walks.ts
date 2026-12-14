@@ -34,10 +34,17 @@ export class SheetWalks {
       await page.click('.title-rail [data-action="options"]');
       await page.waitForSelector('[data-mode="options"]');
     });
-    await cam.step('encyclopedia', 'The encyclopedia, from the title\'s rail: its four', async () => {
+    await cam.step('encyclopedia', 'The encyclopedia, opened apart from the title\'s rail: which book', async () => {
       await page.click('.options-page [data-action="back"]');
-      await page.click('.title-rail [data-action="encyclopedia"]');
-      await page.waitForSelector('[data-action="peoples"]');
+      // Opened apart, in a tab of its own (its own application: the owner, 14 December): the walk follows it there,
+      // its address shown in the walk's page for the camera. Waiting on the title for a card the tab holds, the step
+      // had been read as the encyclopedia not reached (OR-8680).
+      const [apart] = await Promise.all([page.context().waitForEvent('page'),
+        page.click('.title-rail [data-action="encyclopedia"]')]);
+      await apart.waitForLoadState();
+      const href = apart.url();
+      await apart.close();
+      await page.goto(href); await page.waitForLoadState();
     });
     await page.close();
   }
