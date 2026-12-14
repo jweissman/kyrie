@@ -74,7 +74,10 @@ describe('a row\'s intent', () => {
       ['Ask why nobody will take her through the cut', 'Ask why nobody will take her through the cut'],
       ['Kynes: what is out in the country round', 'Ask what is out in the country round'],
       ['Sit down across from Morwen Ashlock to play', 'Sit down across from Morwen Ashlock to play'],
-      ['Find the jar of day the embalmers kept', 'Find the jar of day the embalmers kept']];
+      ['Find the jar of day the embalmers kept', 'Find the jar of day the embalmers kept'],
+      // OR-8694: never shed the verb of a clause ("… why the survey outpost" over "On Tethys IV went silent").
+      ['Resolve to find out why the survey outpost on Tethys IV went silent',
+        'Resolve to find out why the survey outpost on Tethys IV went silent']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
   });
   it('keeps the words after an object pronoun when they complete the act', () => {
