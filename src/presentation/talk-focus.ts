@@ -16,9 +16,11 @@ export class TalkFocus {
   static readonly lodging: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest']);
   // Never a compound act (the owner, 17 November): "Ask › about the mill" is one act, drawn as one simple row with the
   // words of both, and an act that opens others is none of them but its parts.
+  // A part with words of its own standing alone (Choice.alone: "Buy a torch for Wenna · 1 coin") says those, the
+  // engine's one wording for every client (OR-8678: the store had said "Buy: A torch — 1 coin", the runner the other).
   static simple(replies: Choice[]): Choice[] {
     return replies.flatMap(c => !c.children?.length ? [c]
-      : TalkFocus.simple(c.children.map(k => ({ ...k, label: TalkFocus.composed(c.label, k.label) }))));
+      : TalkFocus.simple(c.children.map(k => ({ ...k, label: k.alone ?? TalkFocus.composed(c.label, k.label) }))));
   }
   private static composed(parent: string, child: string): string {
     return /^(for|to|with|of|about|by)\b/i.test(child) ? `${parent} ${child}` : `${parent}: ${child}`;
