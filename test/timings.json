@@ -1280,6 +1280,7 @@
     "test/small/creation-replies.test.ts": 343,
     "test/small/creation-ways.test.ts": 1789,
     "test/small/creature-presence.test.ts": 1146,
+    "test/small/onset-once.test.ts": 1620,
     "test/small/cross-hex-act.test.ts": 782,
     "test/small/crow-route.test.ts": 1318,
     "test/small/cycles.test.ts": 44,

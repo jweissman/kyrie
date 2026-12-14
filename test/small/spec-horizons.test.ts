@@ -157,6 +157,7 @@ import kept from '../../ratchets.json';
 // +1: a figment seen through by a sense it does not fool, on the figments (figment-1214, OR-8585).
 // +3: the waterside's boat, chalked riddle and drawing, Fun Friday's pins, on the inhabitants, belongings and
 // probing (pins-1214).
+// +1: who comes at the company as something is done told once, on the inhabitants and belongings (prose-1218).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
