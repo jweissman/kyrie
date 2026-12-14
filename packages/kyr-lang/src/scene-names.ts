@@ -138,9 +138,9 @@ export class SceneNames {
       ?? SceneNames.part(this.things, words, true) ?? SceneNames.part(this.cast, words, false))?.id;
   }
   // How a speaker is tagged ("says Ysmay"): the cast's own name where the capitals are it or a part of it, else the
-  // capitals as words. Undefined where the cast knows no one by them.
-  speaker(caps: string): { id: string; tag: string } | undefined {
-    const who = SceneNames.find(this.cast, caps);
+  // capitals as words. Undefined where the cast knows no one by them. byRole: found by a word of their role too.
+  speaker(caps: string, byRole = true): { id: string; tag: string } | undefined {
+    const who = SceneNames.find(this.cast, caps, byRole);
     if (!who) { return undefined; }
     const words = caps.toLowerCase().split(/\s+/), parts = who.name.split(/[\s,]+/);
     const own = words.map(w => parts.find(p => p.toLowerCase() === w));
@@ -162,9 +162,11 @@ export class SceneNames {
     }
     return found.sort((a, b) => a.at - b.at).map(f => f.id);
   }
-  // A cast member named in capitals at the start of a direction (`DIEGO, the crime boss, lumbers …`).
+  // A cast member named in capitals at the start of a direction (`DIEGO, the crime boss, lumbers …`): by their name,
+  // or their role said whole, never by a word inside their role (the Banns at Hessel's chapter `SUNDAY: the third time
+  // of asking` had brought on Kit Danby, "a young chairman in his Sunday coat", and been told as "Sunday: …": OR-8672).
   introduced(direction: string): string | undefined {
     const caps = /^([A-Z][A-Z' -]*[A-Z])\b/.exec(direction)?.[1];
-    return caps ? this.speaker(caps)?.id : undefined;
+    return caps ? this.speaker(caps, false)?.id : undefined;
   }
 }

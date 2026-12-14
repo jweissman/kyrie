@@ -72,7 +72,7 @@ export class SceneTold {
       }
     }
     const caps = /^([A-Z][A-Z' -]*[A-Z])\b/.exec(text)?.[1];
-    const tag = caps && who ? at.names.speaker(caps)?.tag : undefined;
+    const tag = caps && who ? at.names.speaker(caps, false)?.tag : undefined;
     return this.names(tag ? `${tag}${text.slice(caps!.length)}` : text, at, line);
   }
   // The protagonist named as the engine names the company; a member of theirs it does not yet hold (a nickname), and

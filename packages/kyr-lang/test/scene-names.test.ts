@@ -17,6 +17,17 @@ describe('the names a scene script reads', () => {
     expect(names.person('clerk')).toBe('piers');
     expect(names.speaker('CLERK')?.id).toBe('piers');
   });
+  // A direction's capitals bring someone on by their name, or their role said whole, never by a word inside their role
+  // (OR-8672): the Banns at Hessel's chapter `SUNDAY: the third time of asking` had brought on Kit Danby, "a young
+  // chairman in his Sunday coat", and been told as "Sunday: …".
+  it('brings on no one in a direction by a word of their role', () => {
+    const names = new SceneNames();
+    names.cast.push({ id: 'kit', name: 'Kit Danby', also: [], roles: ['a young chairman in his Sunday coat'] });
+    expect(names.introduced('SUNDAY: the third time of asking.')).toBeUndefined();
+    expect(names.introduced('KIT DANBY comes in')).toBe('kit');
+    expect(names.introduced('A YOUNG CHAIRMAN IN HIS SUNDAY COAT comes in')).toBe('kit');
+    expect(names.speaker('CHAIRMAN')?.id).toBe('kit');
+  });
   // A name said whole is whoever it names, before a word inside a thing's name (OR-8672): A Parliament of Books's
   // `heron to quay` had moved "the chained book on the heron lectern", the heron never coming for Bet's fish; so Ned a
   // brake in Cleave, Huw a mead barrel in Half the Hive, Perrin a coffin on the Grand Tour.
