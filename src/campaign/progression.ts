@@ -1,7 +1,7 @@
 import type { CreatureStore } from '../creature-store';
 import type { CombatEvent } from '../model';
 import { FieldUse } from './field-use';
-import { World, ModuleWriter, type Change, Milestones, ObservationText } from 'kyr-lang';
+import { World, ModuleWriter, type Change, Milestones, ObservationText, type Predicate } from 'kyr-lang';
 import type { CampaignDefinition, InstalledModule } from './definition';
 import type { ModuleStatus } from './campaign-types';
 
@@ -56,9 +56,12 @@ export class Progression {
     // And the milestones achieved since (What Tessary Owes: a company grows by what it resolves, not only by fights).
     Progression.milestones(world, seen, award, { definition, player });
   }
-  // Experience for each milestone achieved since last asked, given to the company that did it, once: by its own act,
-  // or while it is at one of its module's places, as a module seen through is (one met by others far off was the
-  // company's too: the architecture review's A22).
+  // Experience for each milestone achieved since last asked, given to the company that did it, once: by its own act;
+  // or one whose condition is the company's own doing wherever it stands, its company named in it (travelsWith(?helper,
+  // party), knows(party, cut): found someone, or learnt something, only the company can); or while it is at one of its
+  // module's places, as a module seen through is (one met by others far off was the company's too: the architecture
+  // review's A22). Its own deed had earned nothing where the company stood outside its module's places: Dai recruited
+  // in the adit, not the taproom (OR-8577).
   static milestones(world: World, seen: Record<string, number>,
     award: { elapsed: number; store: CreatureStore; party: string[]; events: CombatEvent[]; own?: boolean },
     by?: { definition: CampaignDefinition; player?: string }) {
@@ -84,7 +87,16 @@ export class Progression {
   private static earned(world: World, id: string, own: boolean | undefined,
     by?: { definition: CampaignDefinition; player?: string }): boolean {
     const m = by?.definition.installations?.find(i => id.startsWith(`${i.id}__`));
-    return !!own || !m || !by?.player || this.present(world, m, by.player);
+    return !!own || !m || !by?.player || this.names(world, id, by.player) || this.present(world, m, by.player);
+  }
+  // Whether the milestone's condition names the company itself, not under a negation.
+  private static names(world: World, id: string, player: string): boolean {
+    const rule = world.module.rules?.find(r => r.id === `${id}_achieved`);
+    return !!rule && this.named(rule.when, player);
+  }
+  private static named(p: Predicate, player: string): boolean {
+    return p.kind === 'call' ? p.args.includes(player)
+      : p.kind === 'and' || p.kind === 'or' ? this.named(p.left, player) || this.named(p.right, player) : false;
   }
   private static present(world: World, m: InstalledModule, player: string): boolean {
     const places = [...world.module.entities.filter(e => e.type === 'place' && e.id.startsWith(`${m.id}__`)).map(e => e.id),

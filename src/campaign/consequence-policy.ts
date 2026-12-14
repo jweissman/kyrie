@@ -42,8 +42,12 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
   'stageDue', 'tolerates', 'peaceable', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
-  'arrivedAt', 'toldMatter', 'toldBy', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able', 'awake'] as const;
-const covered = ['knows', 'learned', 'weary', 'fallen', 'dead', 'yields', 'yielded', 'routed', 'willing', 'grateful',
+  'arrivedAt', 'toldMatter', 'toldBy', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able', 'awake',
+  // A band's terms, whether its fight is a bout (core.kyr's yields), are its disposition, as peaceable is: what comes
+  // of them is told by the fight's own lines (yielded, routed). The adit's badger takes them as a light shows it
+  // (OR-8576), and nothing has happened yet that a line could tell.
+  'yields'] as const;
+const covered = ['knows', 'learned', 'weary', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'grateful',
   'achieved', 'keyholder', 'hire'] as const;
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;

@@ -367,8 +367,8 @@ export class Campaign implements WatchHost {
     }
     const seen = Perceptions.settle(this, { before, after, happenings });
     event.changes.push(...seen.noted); ActConsequences.perceived(event, seen.perceptions, this.module);
-    // What the rules did in answer to what was learned (see CampaignTick.answer) may have sent someone home.
-    if (seen.answered) { this.updateOutcome(); }
+    // What the rules did in answer to what was learned (CampaignTick.answer): someone sent home, a milestone (OR-8577).
+    if (seen.answered) { event.combat.push(...this.resolutions(combat, false)); this.updateOutcome(); }
     this.log.push(event);
     return structuredClone(event);
   }
@@ -440,11 +440,12 @@ export class Campaign implements WatchHost {
     this.commit(after);
   }
   // Experience changes what members may train; the facts must agree with the store before anything is saved.
-  private resolutions(events: CombatEvent[], own: boolean) {
-    if (!this.definition) { return; }
+  // What it gave, as an event may tell it.
+  private resolutions(events: CombatEvent[], own: boolean): CombatEvent[] {
+    const from = events.length; if (!this.definition) { return []; }
     Progression.resolutions(this.world, this.definition, this.observations, { elapsed: this.current.elapsed,
       store: this.creatures, party: this.current.partyIds, events, own });
-    this.refresh();
+    this.refresh(); return events.slice(from).filter(e => e.visibility !== 'private');
   }
   // Each actor's facts are projected again only when its part of the creatures, actors and world has changed.
   private projection = new Projection();
