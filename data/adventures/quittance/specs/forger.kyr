@@ -34,20 +34,20 @@ Module quittance_forger_specs "The Mark-Forger" {
     Expect not told "Over every fourth door".
   }
 
-  Spec improving_her_marks_lore "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the first life)" seed a with bard, bard, bard {
+  Spec improving_her_marks_lore "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the first life)" seed b with bard, bard, bard {
     Play warned, "Show Ma Gedge what is wrong with her feathers".
     Expect fg_better(party).
     Play "Ask Ma Gedge to show you how a plate is cast".
     Expect measure fg_doors(party) = 20.
   }
 
-  Spec improving_her_marks_lore_2 "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the second life)" seed quittance with bard, bard, bard {
+  Spec improving_her_marks_lore_2 "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the second life)" seed a with bard, bard, bard {
     Play warned, "Show Ma Gedge what is wrong with her feathers".
     Expect not fg_better(party).
     Expect fg_trusted(party).
   }
 
-  Spec improving_her_marks_lore_3 "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the third life)" seed c with cleric, cleric, cleric {
+  Spec improving_her_marks_lore_3 "improving her marks: a lore check against the true bird, or a mender's file, each adds doors, a failure costs only an hour (the third life)" seed a with cleric, cleric, cleric {
     Play warned, "Take the file from Ma Gedge".
     Expect fg_better(party).
   }

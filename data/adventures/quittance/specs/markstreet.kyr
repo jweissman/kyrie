@@ -140,7 +140,7 @@ Module quittance_markstreet_specs "Mark Street" {
     Expect ms_book_taken(ms_nine).
   }
 
-  Spec pulling_plate_stealth_both "pulling the plate (stealth): both brigades stand down and the Salvors come for a third" seed d with thief, thief, thief {
+  Spec pulling_plate_stealth_both "pulling the plate (stealth): both brigades stand down and the Salvors come for a third" seed c with thief, thief, thief {
     Play fire, "Prise the gilt bird".
     Expect state(ms_plate, ms_bare).
     Play "=+4".
@@ -162,7 +162,7 @@ Module quittance_markstreet_specs "Mark Street" {
     Expect measure regard(lamprey) = 1.
   }
 
-  Spec stealth_check_that_fails "a stealth check that fails draws both captains on the company, and costs time and the brigades' regard" seed quittance with thief, thief, thief {
+  Spec stealth_check_that_fails "a stealth check that fails draws both captains on the company, and costs time and the brigades' regard" seed a with thief, thief, thief {
     Play fire, "Prise the gilt bird".
     Expect state(ms_plate, ms_bird).
     Expect ms_caught(party).
@@ -190,7 +190,7 @@ Module quittance_markstreet_specs "Mark Street" {
     Expect measure arc(garrity) = 1.
   }
 
-  Spec intimidating_mate_warrior_moves "intimidating the mate (warrior) moves him, a failure makes the Lamprey an enemy (the first life)" seed c with warrior, warrior, warrior {
+  Spec intimidating_mate_warrior_moves "intimidating the mate (warrior) moves him, a failure makes the Lamprey an enemy (the first life)" seed a with warrior, warrior, warrior {
     Play fire, "Tell Mate Marchbanks what the Lamprey's pump".
     Expect ms_v_phoenix(ms_nine).
     Expect measure regard(lamprey) = 0.
