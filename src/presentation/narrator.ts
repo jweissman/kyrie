@@ -187,7 +187,7 @@ export class Narrator {
     const kept = this.unsaid(screen.observed.filter(o => this.tells(this.def(defs, o.id), { shelter, known,
       arrived: under, turned, here: screen.place.id, seen: seenBefore.has(o.id) })
       && !(/__shut$/.test(o.id) && seenBefore.has(o.id)) && !altered.includes(o)), opening);
-    const exchange = told && this.exchange(campaign, told);
+    const exchange = told && this.exchange(campaign, told, screen.place.id);
     // What the last command did to the place (a trap sprung, a wonder gone quiet) is told as what happened, not again
     // in the place's telling under it. What looking closely, prodding or listening found is the answer to it, and told
     // as that; anything else newly seen in a place come to is told with the place.
@@ -431,7 +431,7 @@ export class Narrator {
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // What came of the command. Something learned by asking is said in the words of whoever told it, where they told
   // it: the journal keeps it, but the page does not send the player there to find out what was said.
-  private static exchange(campaign: Campaign, told: Told): Exchange {
+  private static exchange(campaign: Campaign, told: Told, here: string): Exchange {
     const { event } = told, action = campaign.operator(event.action), feedback = Spoken.kept(campaign, action, told);
     const informant = action?.schema === 'ask' ? action.bindings?.informant : undefined;
     const speaker = informant ? this.nameOf(campaign, informant) : undefined;
@@ -461,7 +461,7 @@ export class Narrator {
     // A thing changed is told by what came of it (the water going down) before how it is now (the well dry); a wait,
     // by how the place has become (night on the crest) before what broke it off (the Mower come up onto it).
     const changing = /^change_thing/.test(action?.schema ?? ''), waiting = /^wait/.test(action?.schema ?? '');
-    const { seen, result: done } = Readings.last(campaign, told, changing, result);
+    const { seen, result: done } = Readings.last(campaign, told, { changing, here }, result);
     // A chapter opens the telling, of a walk or a wait; one come to by an act that passed the time follows the act (the
     // Grand Tour's "Sennet wakes to the winch-gang's horn" was told before the night's bed and supper: GTR-X05).
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
