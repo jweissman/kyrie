@@ -1,7 +1,8 @@
-# Haystack v0.3.1 adoption experiment
+# Haystack provider adoption experiment
 
 Date: 11 December 2026  
-Needlestack: `v0.3.1`, commit `5df7901`  
+Needlestack first trial: `v0.3.1`, commit `5df7901`
+Current candidate: `v0.3.3`, commit `95e6f6f`
 Kyrie experiment: `experiment/haystack-v031`
 
 ## BLUF
@@ -26,6 +27,71 @@ numbers would make the census appear stronger while making it unstable.
 
 The recommended path is to merge this only as an informational shadow, observe five real revisions, make the three
 identity mutations executable, and then reconsider promotion. Keep Kyrie's native gate during that window.
+
+## BLUF after the v0.3.3 retry (14 December 2026)
+
+`v0.3.3` is a meaningful improvement and is suitable for the passive provider shadow in this PR. It is not yet a
+replacement for Kyrie's native gate or landing procedure. The provider contract remains compatible, `hs verify`
+holds, and parity still reports zero disagreements. The same three required source-removal cases remain unexecuted,
+however, so parity is not established and `hs` still refuses promotion. That refusal is the correct result.
+
+The release also answers much of the lead builder's interactive feedback: reads now detect changed inputs; warm
+verification and planning queries have been substantially shortened upstream; `hs next` reads Kyrie's supported
+slice and active-queue declarations; and the landing documentation now maps Kyrie's existing scripts rather than
+assuming a blank-slate repository. These changes make `hs` more useful beside Kyrie's tools, but do not transfer
+authority to it.
+
+### Retry evidence
+
+- The release binary identified itself as `hs 0.3.3 (95e6f6f)` and matched its published SHA-256 digest.
+- `hs provider check --name native --no-worktree --json` held all executed rules: 3,467 items, 200 pins and 322
+  capabilities. Its two provider runs took 2.8 s and 1.6 s in this checkout.
+- `hs verify --json` passed in 4.1 s. The large cold result is still dominated by Kyrie's 1.9 MB provider snapshot;
+  it is not evidence for the much faster warm-read measurements reported upstream.
+- `hs adopt parity --json` found zero disagreements. Cold, warm, provider-failure, malformed-output,
+  truncated-output, changed-input, linked-worktree and recovery cases behaved correctly.
+- Parity exited nonzero with `established: false`: missing item, missing pin and missing capability were all `not run`.
+  The attempted automatic pin mutation again removed a proof line rather than the authoritative feature declaration,
+  so the provider correctly continued to emit the pin.
+- The first local `verify` and parity attempts were blocked by this agent sandbox's read-only linked-worktree Git
+  metadata. Repeating them with permission to write only that experiment metadata passed/reached the substantive
+  result above. This is execution-environment friction, not a Needlestack failure.
+
+### What v0.3.3 closes
+
+| Earlier friction | v0.3.3 result | Kyrie call |
+| --- | --- | --- |
+| Register reads could silently use a stale accepted snapshot | Reads check declared inputs and refresh after edits | Addressed; useful in the inner loop |
+| `hs next` ignored the supported slice and active queue | It now reads `planning.json` and respects those declarations | Addressed enough to trial, with native views still authoritative |
+| Landing was described abstractly | Upstream replayed a Kyrie-shaped landing day and mapped all 18 landing/machine scripts | Addressed as evaluation material |
+| Gate worktrees could lack dependencies or accidentally read the source checkout | `[land] link`/`setup` now prepares the integration worktree | Addressed upstream |
+| Partial landing failures were vague or immediately retried | Failure names the requirement/test; a rejected lane remains failed at its SHA | Addressed upstream |
+| Slow history, verify and general reports discouraged use | Upstream reports large warm-path reductions on the Kyrie trial tree | Promising; measure again in ordinary lead-builder use |
+
+### What remains before responsibility moves
+
+1. **Establish provider parity.** Author `[adopt.mutations]` operations against the actual item, pin declaration and
+   capability sources. All twelve required cases must run and agree. This is still the blocker for an active gate.
+2. **Build the observation window.** The passive job must agree with the native oracle on five ordinary revisions,
+   with no provider failure or nondeterminism. A new release does not substitute for this evidence.
+3. **Keep landing external and read-only.** The new external queue adapter is a good next experiment, but it should
+   only display Kyrie's queue. Do not let it enqueue, gate, push or tidy Kyrie yet.
+4. **Close landing-semantic gaps before replacement.** Needlestack's own mapping still calls out CI watch/resume,
+   per-entry full-CI prerequisites, Kyrie's reverts guard, JSON merge drivers, cache seeding, and ratchet conflicts
+   where both sides changed a key. Kyrie's procedure remains the authority while any of these matter.
+5. **Measure locally, do not inherit upstream numbers.** Compare repeated warm `show`, `similar`, `history`, `next`
+   and `verify` calls in the lead builder's real checkout, including immediately after an uncommitted register edit.
+
+### Recommended next experiment for the lead builder
+
+Merge only the passive/provider portion when required CI is green. Then use `hs` for read-side work for several
+days: duplicate search, row context/history, change-aware status and planning suggestions. In parallel, add the three
+explicit parity mutations. A separate, disposable branch may point `[landing.external]` at a checked-in Kyrie-owned
+adapter and compare its view with `scripts/landing/queue.sh`; it must not run `hs landing ... --apply`.
+
+Promotion is mechanical: when the parity report is established, five revision observations agree, identity gaps are
+understood, and one narrow responsibility has an offboarding proof, propose that responsibility explicitly. Until
+then, the native scripts decide and `hs` explains.
 
 ## What the experiment changes
 

@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun install --global github:jweissman/needlestack#5df7901   # hs 0.3.1, pinned
+      - run: bun install --global github:jweissman/needlestack#95e6f6fa3c65b4752190abb7fe958d5951a44348   # hs 0.3.3, pinned
       - run: hs --version
       # The window's observations, kept between runs (they live in .git/haystack, outside the working tree).
       - uses: actions/cache/restore@v4
