@@ -104,7 +104,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
       const round = Math.abs(p.width - p.height) <= 1 && p.top >= card.top && p.bottom <= card.bottom + 0.5;
       return [round, !name || p.right <= name.left + 0.5 || p.bottom <= name.top + 0.5];
     }));
-    expect(await page.locator('.fight .status .company .member').count()).toBe(3);
+    expect(await page.locator('.fight .company .member').count()).toBe(3);
     // A foe's likeness is a plate on its card, never an oval (OR-1493): never over its words.
     expect((await panel('foes')).every(([, clear]) => clear)).toBe(true);
     // The first foe seen whole above the hand, on a phone and on a small laptop (at 1180 by 820 the third of the

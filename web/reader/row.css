@@ -29,8 +29,9 @@
   .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"], .quiet-row, .move.quiet) {
   background-color: color-mix(in oklab, var(--row-tone) 4%, transparent); }
 /* Under the hand: its ground a little deeper in its own tone (a row's colour is never replaced as the hand passes over
-   it: the owner, 18 November), its mark untouched (OR-8093). */
-:root :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
+   it: the owner, 18 November), its mark untouched (OR-8093). Never while the hand is still on a page that came under
+   it (PressGuard's data-still: OR-97, test/press-guard-browser), as it had been until hover came back. */
+:root:not([data-still]) :is(.shell, .world-page, .talk, .fight, .field-map, .composed)
   .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--row-tone) var(--row-hover), transparent); }
 /* Where the keys are, or what is considered. */
