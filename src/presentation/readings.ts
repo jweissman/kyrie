@@ -3,6 +3,9 @@ import type { Told } from './narrator';
 import { FictionalTime } from '../campaign/fictional-time';
 import { FeedbackSights } from './feedback-sights';
 import type { SightPart } from './line-moments';
+import { CompanySenses } from './company-senses';
+import { CompanyRecall } from './company-recall';
+import { GlanceLines } from './glance-lines';
 
 // What is read in a thing changed is told after how the thing is now: a receipt read had told "A wheel; no wing."
 // before the receipt it reads, "He was hit…" before the body under the cloth (cold play 6, CL-55). A reading is an
@@ -16,14 +19,32 @@ export class Readings {
   }
   // What was seen where the company stayed, what was read in a thing changed last; and the act's result, unless it is
   // only what was read (told there).
-  static last<R extends { text: string }>(campaign: Campaign, told: Told, changing: boolean, result: R[]):
-    { seen: { text: string; kind: 'change'; sight?: SightPart }[]; result: R[] } {
-    const seen = told.moved ? [] : FeedbackSights.lines(told.feedback);
+  // here: where the company stands.
+  static last<R extends { text: string }>(campaign: Campaign, told: Told, { changing, here }: { changing: boolean;
+    here: string }, result: R[]): { seen: { text: string; kind: 'change'; sight?: SightPart }[]; result: R[] } {
+    const seen = told.moved ? [] : this.again(campaign, told, here, FeedbackSights.lines(told.feedback));
     const read = changing ? this.of(campaign, told.event) : new Set<string>();
     if (!read.size) { return { seen, result }; }
     const later = seen.filter(l => read.has(FictionalTime.prose(l.text)));
     return { seen: [...seen.filter(l => !later.includes(l)), ...later],
       result: result.filter(l => !later.some(x => x.text === l.text)) };
+  }
+  // The place seen again where the company stayed (a light lit where one had gone out) is recalled by its first
+  // sentence, as a place come back to is (Narrator.recalled), and only what of it was not told before is told with it:
+  // Wenna's torch lit in the bone hall told the hall, its casket and riddle, the spent switch, the scratched stone and
+  // the frieze again, every word told before, under the fight the light fell into (OR-8570). Its own scene among what
+  // was seen, told before, says it is seen again; a thing changed seen anew (a door shut, opened again) is told.
+  private static again<S extends { text: string }>(campaign: Campaign, told: Told, here: string, seen: S[]): S[] {
+    const recall = CompanyRecall.of(campaign), defs = CompanySenses.observations(campaign);
+    const said = new Map((told.event.perceptions ?? []).map(p => [FictionalTime.prose(p.text), p]));
+    const before = seen.map(l => !!said.get(l.text) && recall.told(said.get(l.text)!.text));
+    const scene = seen.findIndex((l, i) => {
+      const def = defs.get(said.get(l.text)?.id.split('@')[0] ?? '');
+      return !!def && def.place === here && (def.aspect ?? 'fixture') === 'fixture' && before[i];
+    });
+    if (scene < 0) { return seen; }
+    return seen.flatMap((l, i) => i === scene ? [{ ...l, text: GlanceLines.recalled(l.text, 1) }]
+      : before[i] ? [] : [l]);
   }
   // Where an act reveals something (an inciting event: the captain's threat through the grate), what else it made
   // seen (the pit by firelight, a way's shut words, Wenna's nail) is held for a look, so that the turn keeps to its
