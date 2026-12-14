@@ -5,6 +5,7 @@ import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { ColdPlay, type ColdRound } from './cold-play';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
+import { RegisterKinds } from '../register-kinds';
 import { AtomicFile } from '../../src/cli/atomic-file';
 
 // M22-beta's exit conditions (doc/architecture/mission-22/beta/BRIEF.md §11), each read from the instruments that
@@ -107,7 +108,11 @@ export class MissionExit {
   static readonly departure = 'OR-2053';
   static played(today: string, rows: Row[]): Condition {
     const loop = 'test/features/world/the-reference-loop.pin.test.ts', owners = this.owners(rows);
-    const pri = owners.filter(r => r.pri === 'P0' || r.pri === 'P1'), { counting, above } = this.rounds(today);
+    // A direction the owner's play asked for (a design to make, not a failure seen) is told apart, never counted
+    // against the condition, and never hidden (the hand-over of 17 December; register-kinds.ts's three kinds).
+    const high = owners.filter(r => r.pri === 'P0' || r.pri === 'P1'), { counting, above } = this.rounds(today);
+    const directed = high.filter(r => (r.kind ?? RegisterKinds.kind(r.id)) === 'direction');
+    const pri = high.filter(r => !directed.includes(r));
     const departure = rows.find(r => r.id === this.departure), compared = !!departure && !PlanningViews.live(departure);
     return { n: 4, name: 'Played quality', implemented: this.has(loop),
       proved: this.has(loop) && pri.length === 0 && compared,
@@ -123,8 +128,9 @@ export class MissionExit {
       cold: above, human: null,
       evidence: [`the reference loop walked (${loop}: trades, finds the way down, descends, retreats, recovers, `
         + 'sells and descends again)', this.cold(today),
-      `the owner's reports still open: ${owners.length}, ${pri.length} of them P0/P1${pri.length
-        ? `: ${pri.map(r => r.id).join(', ')}` : ''}`, `the departure comparison (${this.departure}): `
+      `the owner's reports still open: ${owners.length}, ${pri.length} of them P0/P1 defects or requirements${pri.length
+        ? `: ${pri.map(r => r.id).join(', ')}` : ''}`, ...directed.length ? [`directions among them, told apart and `
+        + `not counted: ${directed.map(r => r.id).join(', ')}`] : [], `the departure comparison (${this.departure}): `
         + `${compared ? 'closed' : 'open'}`] };
   }
   static language(): Condition {
