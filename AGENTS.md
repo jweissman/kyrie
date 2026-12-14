@@ -358,7 +358,9 @@ this help the player forget the interface and become interested in what happens 
   stacked in a worktree of its own by `scripts/landing/stack.sh <sha>...` (it refuses the owner's checkout); a stop
   names the file a person must resolve. Landings in order go through one queue file run by
   `scripts/landing/queue.sh <file>` (a line a branch's head or a batch of shas; it stops on a red main except for a
-  `mend…` line, and stops after a landing that leaves main red), not hand-made chains of waits. `scripts/support`
+  `mend…` line, and stops after a landing that leaves main red), not hand-made chains of waits. Plain lines waiting in a row land
+  together, one gate and one wait on main's CI; a `solo…` or `mend…` line lands alone, and a batch that fails its gate
+  is taken again a line at a time. `scripts/support`
   names every tool in one word (`worktree`, `heavy`, `gate`, `stack`, `queue`, `queue-add`, `rebase`, `finish`, `guard`,
   `red`). Give every git-changing command a guarded `cd <worktree> || exit 1`.
   doc/architecture/features.json merges by key (a merge driver, scripts/landing/features-merge.ts, main's value on a
