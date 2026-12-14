@@ -36,4 +36,13 @@ describe('the exit conditions', () => {
     expect(MissionExit.level({ ...none, human: 'the owner, 7 Dec' })).toContain('played by a person (the owner, 7 Dec)');
     expect(MissionExit.markdown(cs)).toContain('evidence, never a requirement');
   });
+  it('tells a direction the owner asked for apart from a defect, never counting it and never hiding it', () => {
+    const owner = (id: string, kind: 'defect' | 'direction') => ({ id, pri: 'P1', state: 'open', kind,
+      what: 'the owner\'s play, 8 December', status: 'open' }) as unknown as Parameters<typeof MissionExit.played>[1][number];
+    const played = MissionExit.played('2026-11-29', [owner('OR-1', 'defect'), owner('OR-2', 'direction')]);
+    const said = played.evidence.join('\n');
+    expect(said).toContain('1 of them P0/P1 defects or requirements: OR-1');
+    expect(said).toContain('directions among them, told apart and not counted: OR-2');
+    expect(played.criteria.find(c => c.name.startsWith('the owner'))!.blockers).toEqual(['OR-1']);
+  });
 });
