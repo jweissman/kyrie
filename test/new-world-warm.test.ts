@@ -5,6 +5,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Costs } from '../src/costs';
 import { ParseCache, KeptParses, ModuleParser } from 'kyr-lang';
+import { WorldGrid } from '../src/world/world-grid';
 
 // A new world started warm (AX-04: what a player gets; OR-144's Set out now): in a process that has started one
 // already, a world of a seed never drawn, its Kyr written new, through its first screen and what it tells. The
@@ -30,7 +31,11 @@ describe('a new world, warm', () => {
   it('starts within its budget, its new Kyr parsed among the stages', async () => {
     const tag = `warm${Date.now() % 1000000}`;
     await Warm.start('a1');
-    await Warm.start(`${tag}-x`);
+    // The second new world of the first's country's terrain, so that what is new in it is its own drawing, not the
+    // first town of an archetype (the woods', the coast's, the marsh's) the process has not yet written once.
+    const x = `${tag}-x`, terrain = WorldGrid.land(x, [0, 0]).terrain;
+    const y = Array.from({ length: 64 }, (_, k) => `${tag}-y${k}`).find(s => WorldGrid.land(s, [0, 0]).terrain === terrain)!;
+    await Warm.start(x);
     const contexts = new Map<string, Parameters<typeof ModuleParser.chunkedWithin>[0]>(), get = ParseCache.get;
     const looked = spyOn(ParseCache, 'get').mockImplementation((context, key, size) => {
       const found = get.call(ParseCache, context, key, size);
@@ -44,7 +49,7 @@ describe('a new world, warm', () => {
       const k = key(context, text, declared); keyed.set(k, { text, declared }); return k;
     });
     const kept = spyOn(ParseCache, 'set');
-    const run = await Warm.start(`${tag}-y`);
+    const run = await Warm.start(y);
     const texts = kept.mock.calls.map(([, k]) => {
       const context = contexts.get(k), read = keyed.get(k);
       if (!context || !read) { throw new Error('No context captured for a new parse'); }

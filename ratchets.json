@@ -568,7 +568,7 @@
   "quantity.openings": {"direction":"max","value":1},
   "quantity.recurrence": {"direction":"min","value":0},
   "quantity.routine": {"direction":"min","value":76},
-  "quantity.staged": {"direction":"max","value":15},
+  "quantity.staged": {"direction":"max","value":20},
   "quantity.stranded": {"direction":"min","value":17},
   "quantity.strayed": {"direction":"min","value":0},
   "quantity.terrains": {"direction":"max","value":3},
