@@ -53,31 +53,31 @@ export class BookStage {
   // creation, their people and calling, how far they had come), how it ended in plain bright words, what they did
   // there, who fell with them, and the two things that can be done, as the menu's own rows.
   // The engine's page of it (EndingPage, OR-2416), as the Spectrum draws it too, each row sending its act (PageActs).
+  // On the frame's slots (PageFrame), its rows the frame's: what is told scrolls in its own room over them, and the rows
+  // stand whole in the window whatever the telling's length (OR-8770: at 390 by 844 a death's telling had run Back to
+  // the title past the window's foot, the whole page one scroller).
   static Ending({ app }: { app: ReaderApp }) {
     const frame = app.state.frame!, ending = EndingPage.of(frame), did = ending.did;
-    return (
-      <div className="ending-page" id="page">
-        <header className="ending-head" {...PageFrame.slot('header')}>
-          <p className="eyebrow">{Typography.curl(ending.title)}</p>
-          <h1 className="who">{Typography.curl(ending.who)}</h1>
-          {ending.what && <p className="what">{Typography.curl(ending.what)}</p>}
-          <Stage.When frame={frame} />
-        </header>
-        <div className="ending-col">
-          <div className="ending-told" {...PageFrame.slot('narrative')}>
-            {ending.lines.map((l, i) => <p key={i} className={i === 0 ? 'how' : undefined}>{Typography.curl(l)}</p>)}
-          </div>
-          {did.length > 0 && <section className="ending-did" aria-label="What you did">
-            <h2>What you did</h2>
-            <ul>{did.map(d => <li key={d}>{Typography.curl(d)}</li>)}</ul>
-          </section>}
-          {ending.fellows && <p className="ending-fellows">{Typography.curl(ending.fellows)}</p>}
-          <ol {...PageFrame.slot('menu')} className="led ending-menu" aria-label="What can be done now">
-            {ending.rows.map(r => <li key={r.id}><ChoiceRow.Button className="led-act" data={{ action: r.id }}
-              onClick={PageActs.take(app, r)} plain="neutral" label={r.label} /></li>)}
-          </ol>
+    return <PageFrame.View kind="ending" className="ending-page" column="ending-col"
+      header={<header className="ending-head">
+        <p className="eyebrow">{Typography.curl(ending.title)}</p>
+        <h1 className="who">{Typography.curl(ending.who)}</h1>
+        {ending.what && <p className="what">{Typography.curl(ending.what)}</p>}
+        <Stage.When frame={frame} />
+      </header>}
+      narrative={<div className="ending-read">
+        <div className="ending-told">
+          {ending.lines.map((l, i) => <p key={i} className={i === 0 ? 'how' : undefined}>{Typography.curl(l)}</p>)}
         </div>
-      </div>
-    );
+        {did.length > 0 && <section className="ending-did" aria-label="What you did">
+          <h2>What you did</h2>
+          <ul>{did.map(d => <li key={d}>{Typography.curl(d)}</li>)}</ul>
+        </section>}
+        {ending.fellows && <p className="ending-fellows">{Typography.curl(ending.fellows)}</p>}
+      </div>}
+      menu={<ol className="led ending-menu" aria-label="What can be done now">
+        {ending.rows.map(r => <li key={r.id}><ChoiceRow.Button className="led-act" data={{ action: r.id }}
+          onClick={PageActs.take(app, r)} plain="neutral" label={r.label} /></li>)}
+      </ol>} />;
   }
 }

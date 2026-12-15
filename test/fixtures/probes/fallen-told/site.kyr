@@ -1,0 +1,16 @@
+Module fallen_told "Where the snow keeps them" {
+  // The end of a life whose telling is longer than a phone's window (OR-8770): Back to the title had stood past the
+  // window's foot under it. The cold kills as the company lies down in the snow, and the ending is told at length.
+  Place field "the field" is wilderness.
+  Place height "the height" is room within field at 0, 0 outdoors.
+  Company party "You" of 1 at height.
+  Hazard white_cold "the cold of the height" means "Deal (40d10) cold damage to ally.".
+  Action lie_down(actor: group) "Lie down in the snow" {
+    Requires able(actor) and company(actor) and at(actor, height).
+    Time 1 minute.
+    On success { Assert strikes(white_cold, actor). }
+    Result "You lie down in the snow.".
+  }
+  Observe height_scene at height when true "A white height over a white plain.".
+  Ending kept "The Snow Keeps You" when dead(party) "The snow comes down all that night and all the next day, and by the third morning the height is one white slope with no mark on it. The herders who cross it in spring find your pack where the drift gave it up, the straps cut by the cold, and they carry it down to the village under the pass. Nobody there knew your name. They hang the pack from the beam of the long house, where the travellers' things are kept, and for a few winters after the children ask whose it was. The old woman who keeps the fire says it belonged to someone who went up alone, and that the mountain does not give back what it takes, and that this is the whole of the story.".
+}

@@ -320,6 +320,7 @@
     "test/encyclopedia-browser.test.ts": 565,
     "test/encyclopedia-overlay.test.ts": 12,
     "test/encyclopedia.test.ts": 4390,
+    "test/ending-reach-browser.test.ts": 662,
     "test/ending.test.ts": 1486,
     "test/endings-held.test.ts": 1263,
     "test/endings-lint.test.ts": 1352,
