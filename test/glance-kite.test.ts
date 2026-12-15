@@ -85,7 +85,8 @@ describe('kite at a glance', () => {
     const first = Kite.g.words();
     const glance = await Kite.g.to('region__s2_green');
     expect(glance.arrival).toBe('return');
-    expect(glance.sight?.text).toBe('The road runs down between the houses of Brightbridge straight into the Redwater, and out dark with wet on the far bank.');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Brightbridge is Brookfast).
+    expect(glance.sight?.text).toBe('The road runs down between the houses of Brookfast straight into the Redwater, and out dark with wet on the far bank.');
     expect(glance.life).toBeUndefined();
     expect(Kite.g.words().glance).toBeLessThan(first.glance);
     expect(glance.acts.slice(0, 2).map(a => a.why)).toEqual(['named', 'kin']);
@@ -103,7 +104,7 @@ describe('kite at a glance', () => {
     await Kite.g.to('region__s5_s2_way');
     const glance = await Kite.g.to('region__s2_green');
     expect(glance.arrival).toBe('return');
-    expect(glance.sight).toEqual({ id: 'region__s2_night', text: 'Brightbridge is shuttered for the night.' });
+    expect(glance.sight).toEqual({ id: 'region__s2_night', text: 'Brookfast is shuttered for the night.' });
     expect(glance.changed).toEqual([]);
   });
   // The way back is led with only from a fight the company would lose (see Glance): the den's hounds, biting with

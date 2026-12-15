@@ -69,7 +69,7 @@ describe('the map', () => {
     const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'a1', w.source);
-    for (const way of [/s1_green\)$/, /to the edge of Oakhurst/, /charcoal-burners/]) {
+    for (const way of [/s1_green\)$/, /to the edge of Oakwood/, /charcoal-burners/]) {
       const c = PlayerView.choices(s.campaign).find(x => way.test(x.choice.name) || way.test(x.choice.id))!;
       await s.leg(c.choice.id);
     }
@@ -80,13 +80,13 @@ describe('the map', () => {
     // The old bank is known of, from the edge of the wood (the way there starts there), but not yet been to: only
     // heard of, a mark on the map and no more (OWN-23).
     expect(land.marks.find(m => m.name === 'the old bank')).toMatchObject({ visited: false, here: false, state: 'heard' });
-    expect(land.zones.map(z => z.name)).toEqual(['Oakhurst']);
+    expect(land.zones.map(z => z.name)).toEqual(['Oakwood']);
     expect(land.zones[0]!.cells).toContain(clearing.cell);
     // The road out of Lowmouth runs over the road's own cells, half of it to the country between the two towns.
     const road = region.edges.find(e => e.road && e.from === 'region__s1' && e.to === 'region__s1_s4_land')!;
     expect(road).toMatchObject({ road: true });
     expect(road.course![0]).toBe(42);
-    // Lowmouth (Murkstede, "black stead" in Westron, before the heartland's places had Common names) says what it
+    // Riverview (Lowmouth before OR-8722's rename, Murkstede, "black stead" in Westron, before that) says what it
     // means, and is not glossed on the map.
     expect(land.glosses).not.toHaveProperty('region__s1');
   }, 60000);

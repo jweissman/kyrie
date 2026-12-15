@@ -21,11 +21,12 @@ describe('a scenario of its own beside a Westernesse life, in one process', () =
     const alone = await society();
     await alone.play('To the plots', 'Talk to Stan Mullery', 'Ask Stan Mullery about plot 14', 'Take your leave');
     const westAlone = await westernesse();
-    await westAlone.play('To the landing at Oakhythe', 'To Finnan\'s house');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
+    await westAlone.play('To the landing at Streamhold', 'To Finnan\'s house');
 
     const allotment = await society(), west = await westernesse();
     await allotment.play('To the plots');
-    await west.play('To the landing at Oakhythe');
+    await west.play('To the landing at Streamhold');
     await allotment.play('Talk to Stan Mullery', 'Ask Stan Mullery about plot 14');
     await west.play('To Finnan\'s house');
     await allotment.play('Take your leave');

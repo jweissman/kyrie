@@ -39,7 +39,8 @@ describe('two modules in one town', () => {
   it('offers neither\'s actions at the other\'s places', async () => {
     const c = (await DrawnWorld.start('a1', { origin: 'wanderer',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] }, NodeBundleSource.shared)).campaign;
-    const party = c.playerActor ?? 'party', town = c.module.entities.find(e => e.name === 'Lowmouth')!;
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
+    const party = c.playerActor ?? 'party', town = c.module.entities.find(e => e.name === 'Riverview')!;
     const rooms = c.module.entities.filter(e => e.type === 'place' && e.space?.kind === 'room' && e.space.parent === town.id);
     const owners = new Set(rooms.map(r => Offered.module(r.id)));
     expect([...owners].sort()).toEqual(['circus', 'fellowship', 'origin', 'players', 'quarrel', 'region', 'walk']);

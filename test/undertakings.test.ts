@@ -16,7 +16,8 @@ describe('the aim followed', () => {
     // The wanderer comes with no errand of their own, and nothing is followed for them.
     expect(j.screen().aims?.length).toBeGreaterThan(0);
     expect(followed()).toBeUndefined();
-    for (const step of ['To the landing at Lowmouth', 'Read the notice']) { await j.step(step); }
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
+    for (const step of ['To the landing at Riverview', 'Read the notice']) { await j.step(step); }
     // Three jobs heard of at once: none of them is followed for the player.
     expect(followed()).toBeUndefined();
     for (const step of ['To Mik\'s salt-house', 'Talk to Mik', 'Ask Mik about the rats', 'Take your leave']) {

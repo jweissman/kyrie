@@ -10,7 +10,8 @@ describe('the notice on the well-post', () => {
   it('teaches leads, and asking a giver makes that job an aim', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Aud']));
     const held = () => Undertakings.held(j.campaign).map(o => o.id);
-    await j.step('To the landing at Lowmouth');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
+    await j.step('To the landing at Riverview');
     const before = held();
     await j.step('Read the notice');
     expect(held()).toEqual(before);

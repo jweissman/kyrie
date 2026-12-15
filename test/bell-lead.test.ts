@@ -19,8 +19,9 @@ class Bell {
   static aims(j: Journey): string[] { return ScreenModel.build(j.campaign).objectives; }
 }
 
+// Re-pinned on purpose: OR-8722's rename in the library's Common (Brightbridge is Brookfast).
 describe('the bell the hobs took', () => {
-  it('is an aim, and Joygate somewhere to set out for, from the bridge-foot of Brightbridge', async () => {
+  it('is an aim, and Joygate somewhere to set out for, from the bridge-foot of Brookfast', async () => {
     const j = await Bell.start();
     expect(Bell.aims(j).join(' ')).not.toMatch(/[Hh]obs/);
     await j.step('^To the bridge-foot');
@@ -36,7 +37,7 @@ describe('the bell the hobs took', () => {
     expect(Bell.aims(j).join(' ')).not.toContain('Hobs took a bell');
     await j.play('^Call to the hobs for a parley', '>raidersHold__pit', '^Wenna: light a torch', '^Untie the shepherd',
       '^Ask [\\w ]+ about the hobs$');
-    expect(j.taken.at(-1)!.told).toContain('They took the bell out of the frame at Brightbridge');
+    expect(j.taken.at(-1)!.told).toContain('They took the bell out of the frame at Brookfast');
     expect(Bell.aims(j)).toContain('Hobs cannot abide a bell: rung in their hold at Joygate, one would send them '
       + 'running.');
   }, 240000);

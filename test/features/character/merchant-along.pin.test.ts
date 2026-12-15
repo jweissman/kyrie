@@ -11,7 +11,8 @@ import { AnswerCensus } from '../../../scripts/answer-census';
 describe('Character › A town\'s merchant got to know, and asked along', () => {
   it('tells where home was, where next and the trade, then comes along for twenty coin, the counter shut', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Aud']));
-    for (const step of ['To the landing at Lowmouth', 'To Mik\'s salt-house']) { await j.step(step); }
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
+    for (const step of ['To the landing at Riverview', 'To Mik\'s salt-house']) { await j.step(step); }
     // Nothing of them asked before Mik has said what the matter is: no grounds for it.
     expect(j.offers('Ask Mik where home was')).toBe(false);
     await j.step('Ask Mik what the matter is');
