@@ -64,11 +64,13 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     // The heading never shrinks (the telling as tall as its heading, whatever the page lacks room for).
     expect(narrow).toContain('.fight:not(.reading) > .slot > .telling { flex-shrink: 0; }');
     // The turn a fixed region that clips, its lines at its foot; Fresh the part of it that shrinks and scrolls. 100 px
-    // since OR-8306 (150 had stood half empty over the hand, which then had room for one row whole on a phone).
-    expect(narrow).toMatch(new RegExp('> \\.slot > \\.turn \\{ box-sizing: border-box; height: 100px;\\s*flex: none; '
+    // since OR-8306 (150 had stood half empty over the hand, which then had room for one row whole on a phone); its
+    // head 4 px since OR-8749, room for the newest line whole (a blow's three lines had had 55 px, its head cut), under
+    // a fade of 8 px that leaves its first line clear.
+    expect(narrow).toMatch(new RegExp('> \\.slot > \\.turn \\{ box-sizing: border-box; height: 100px;\\s*padding-top: 4px;\\s*flex: none; '
       + 'flex-flow: column nowrap; justify-content: flex-end;[^}]*overflow: hidden; \\}'));
     expect(narrow).toContain('.fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto;');
-    expect(narrow).toContain('.fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }');
+    expect(narrow).toContain('.fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }');
     // On a wide screen the telling over the rows fades where it goes on, as the field does.
     expect(css).toContain('.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }');
     expect(css).toContain('.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }');

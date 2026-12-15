@@ -27,18 +27,20 @@ class Rows {
       };
       const gap = px(getComputedStyle(document.documentElement).getPropertyValue('--row-gap') || '0px');
       document.querySelectorAll('[data-menu]').forEach((menu, m) => {
+        // Each row with its words, so that what breaks the distance is named (OR-8745).
         const rows = [...menu.querySelectorAll('.choice-row')].filter(r => !r.parentElement?.closest('.choice-row'))
-          .map(r => r.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
+          .map(r => Object.assign(r.getBoundingClientRect(), { words: (r.textContent ?? '').trim().slice(0, 24) }))
+          .filter(r => r.width > 0 && r.height > 0);
         const said = [...menu.querySelectorAll('p, h1, h2, h3, h4, .label, summary')]
           .filter(e => !e.closest('.choice-row')).map(e => e.getBoundingClientRect()).filter(r => r.height > 0);
-        const columns = new Map<number, DOMRect[]>();
+        const columns = new Map<number, (typeof rows)[number][]>();
         for (const r of rows) { const x = Math.round(r.left); columns.set(x, [...columns.get(x) ?? [], r]); }
         for (const [x, col] of columns) {
           const sorted = col.sort((a, b) => a.top - b.top);
           const off = sorted.slice(1).flatMap((r, i) => {
             const above = sorted[i]!, between = said.some(s => s.top >= above.bottom - 1 && s.bottom <= r.top + 1);
             const g = Math.round((r.top - above.bottom) * 10) / 10;
-            return between || Math.abs(g - gap) <= 1 ? [] : [g];
+            return between || Math.abs(g - gap) <= 1 ? [] : [`${g} (${above.words} / ${r.words})`];
           });
           if (off.length) { out.push(`${at}: menu ${m} at x ${x}: gaps ${off.join(', ')} where ${gap} is the one`); }
         }

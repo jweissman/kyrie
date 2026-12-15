@@ -47,5 +47,15 @@ describe('Interface › The Spectrum\'s statbox says every name whole', () => {
     const desk = ZxGrids.of(1280, 800, 1), gauges = ZxSides.stats(Statbox.member());
     expect(gauges.map(g => ZxScreen.named(g, false))).toContain('CONSTITUTION');
     expect(Statbox.widest(false)).toBeLessThanOrEqual(Statbox.line(ZxGrids.place(desk, true, 10).width));
+    expect(ZxScreen.short(gauges, desk)).toBe(false);
+  });
+  // A desk's narrower box (OR-8748: sixteen cells at 1024 by 768, eighteen at 820 by 1180, where the names whole had
+  // been cut): the short names and a bar of four, as on a phone.
+  it('says each quality short at a desk whose box is too narrow for the names whole', () => {
+    const gauges = ZxSides.stats(Statbox.member());
+    for (const grid of [ZxGrids.of(1024, 768, 1), ZxGrids.of(820, 1180, 1)]) {
+      expect(ZxScreen.short(gauges, grid)).toBe(true);
+      expect(Statbox.widest(true)).toBeLessThanOrEqual(Statbox.line(ZxGrids.place(grid, true, 10).width));
+    }
   });
 });

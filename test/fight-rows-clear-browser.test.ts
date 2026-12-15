@@ -135,8 +135,10 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
         expect({ state, hidden: s.plates.filter(p => p.endsWith('not drawn')) }).toEqual({ state, hidden: [] });
         expect(s.plates.length).toBe(3);
         // The likeness the card's first thing (the owner, 2 December: the pictures "are very important"; a 48 px plate
-        // had not carried them: OR-7165): three foes' plates at least 96 px on a desk and 56 on a phone.
-        expect({ state, small: s.sides.filter(w => w < (width >= 900 ? 96 : 56)) }).toEqual({ state, small: [] });
+        // had not carried them: OR-7165): three foes' plates at least 96 px on a desk; on a phone 30, the close-set
+        // likeness that leaves the hand its three rows (OR-8306, closed 13 December: 56 had been this bound before it,
+        // unread here while the newest line failed first, OR-8749).
+        expect({ state, small: s.sides.filter(w => w < (width >= 900 ? 96 : 30)) }).toEqual({ state, small: [] });
       }
       expect(errors).toEqual([]);
       await page.close();
