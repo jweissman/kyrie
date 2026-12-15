@@ -87,11 +87,14 @@ export class ZxWalk {
   // owner, 29 November: a row's words shown on hover grew the page under it, moved the row from under the pointer and
   // flickered for ever). selector: the rows (the Spectrum's by default; the painted page's buttons for its check);
   // measured: what is read before and after (the rows themselves by default; the fight's regions for its check).
+  // The page let settle first (still): a page whose words were still coming (the opening's last page, its answer's
+  // telling arriving under the busy line) had moved its Go on… under no pointer, read as moved by the hover (OR-7129).
   async steady(selector = '.zx-row', measured = selector): Promise<string[]> {
     const boxes = () => this.page.locator(measured).evaluateAll(els => els.map(e => {
       const r = e.getBoundingClientRect();
       return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}`;
     }));
+    await this.still(boxes);
     const moved: string[] = [], n = await this.page.locator(selector).count();
     for (let i = 0; i < n; i++) {
       await this.page.mouse.move(0, 0);
@@ -105,6 +108,23 @@ export class ZxWalk {
     }
     await this.page.mouse.move(0, 0);
     return moved;
+  }
+  // Until nothing is under way and the boxes read stand where they stood a moment before, three times running (at most
+  // five seconds): what the hover then moves, it moves.
+  async still(boxes: () => Promise<string[]>) {
+    let was = '', same = 0;
+    for (let i = 0; i < 25 && same < 3; i++) {
+      await this.page.waitForSelector('.zx:not([aria-busy]), .shell', { timeout: 60000 }).catch(() => undefined);
+      const now = (await boxes()).join('|');
+      same = now === was ? same + 1 : 0;
+      was = now;
+      await this.page.waitForTimeout(200);
+    }
+  }
+  // A row taken by its id (the engine's: set-out-now), by its number on the keys or by a tap.
+  async row(id: string) {
+    const n = await this.page.locator(`.zx-row[data-row="${id}"]`).first().getAttribute('data-n');
+    await this.take(Number(n));
   }
   // Each painting filtered, and drawn.
   async filtered(): Promise<{ src: string; ms: number; filter: number }[]> {
