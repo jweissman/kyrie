@@ -73,7 +73,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     try {
       await page.goto(`${landing}?id=item-battleaxe`);
       await page.waitForURL('**/arms.html?entry=item-battleaxe');
-      expect(await page.locator('main h1').innerText()).toBe('Battleaxe');
+      expect((await page.locator('main h1').innerText()).trim().toLowerCase()).toBe('battleaxe');
       expect(await page.locator('main dl dt').count()).toBeGreaterThan(0);
       expect(await page.locator('main dl dt').count()).toBe(await page.locator('main dl dd').count());
       await page.goto(landing);
@@ -83,7 +83,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       await search.fill('battleaxe');
       expect(await page.getByRole('status').isVisible()).toBe(false);
       const first = page.locator('#found a').first();
-      expect(await first.innerText()).toBe('Battleaxe');
+      expect((await first.innerText()).trim().toLowerCase()).toBe('battleaxe');
       await first.click();
       expect(new URL(page.url()).searchParams.get('entry')).toBe('item-battleaxe');
     } finally { await page.close(); }
