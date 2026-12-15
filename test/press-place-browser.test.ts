@@ -71,9 +71,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press\'s words in their own place
 
   it('painted: the telling held, nothing cut, no row moved; the talk opens with its speaker\'s name in view', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=a1' });
-    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+    // A scripted life, which meets the wagoner on the causeway (MonoBrowser.scripted): a1's default life made at
+    // creation meets what is drawn by who it is (Origins.meeting), and since names-1219 the boy it had talked to was
+    // not there (OR-8773).
+    await MonoBrowser.scripted(page, 'a1', 'kin');
     await page.waitForTimeout(1200);
     const rows = '.glance [data-menu] .choice-row';
     const frames = await Rhythm.press(page, rows), before = frames[0]!, busy = frames.filter(f => f.busy);
@@ -81,10 +82,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press\'s words in their own place
     expect(busy.filter(f => f.rows.join(' ') !== before.rows.join(' ')).map(f => f.rows.join(' '))).toEqual([]);
     expect([...new Set(busy.flatMap(f => f.cut))]).toEqual([]);
     expect(Rhythm.arrived(frames).length).toBe(1);
-    // The talk, held for (the boy's row asks a hold), and its first page read as it settles.
+    // The talk, held for, and its first page read as it settles.
     await page.waitForSelector('[data-mode="explore"]:not([aria-busy])');
     await page.waitForTimeout(600);
-    const talk = page.locator('.choice-row[data-act]', { hasText: /the boy/ }).first(), t = (await talk.boundingBox())!;
+    const talk = page.locator('.choice-row[data-act]', { hasText: /the wagoner/ }).first();
+    const t = (await talk.boundingBox())!;
     await page.mouse.move(t.x + t.width / 2, t.y + t.height / 2, { steps: 3 });
     await page.mouse.down(); await page.waitForTimeout(1400); await page.mouse.up();
     await page.waitForSelector('.talk header.speaker h1', { timeout: 60000 });
