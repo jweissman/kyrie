@@ -136,7 +136,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(press(sheltered, 'Strike a match')).toBeUndefined();
     expect(press(sheltered, 'Turn your back')).toMatchObject({ kind: 'hold', ms: Presses.ms });
     await sheltered.play('Turn your back to the draught');
-    expect(sheltered.campaign.world.number(ModuleWriter.call('toBeat', 'dc_draught'))).toBe(16);
+    expect(sheltered.campaign.world.number(ModuleWriter.call('toBeat', 'dc_draught'))).toBe(12);
   }, 60000);
   // Then, quickly (the owner, 6 December: "the next interactions should be a conversation, recruitment, combat"), in
   // the order the knot asks since 19 December (OR-8733: "Maybe the first combat just comes from wandering the dungeon
@@ -490,7 +490,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     await armed(j);
     expect(has(j, 'gearBack')).toBe(true);
     const slip = wayOut(j, 'Slip out through the wheel-slot');
-    expect(slip?.about).toMatch(/Seen, you are pitched into the ford.*Aled hangs at noon/);
+    expect(slip?.about).toMatch(/Seen, you are pitched into the ford.*Aled is left to Morrow.s noose/);
     expect(await census(j, /oubliette_(pit|cellar|yard)$/)).toEqual([]);
   }, 300000);
   // Wenna's plan, taken: the fire banked, her call up to Kell, and Kell down under you off the ladder; the grate open
