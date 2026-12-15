@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
+import { ActionFeedbackView } from '../../src/presentation/action-feedback';
+import { PlayerView } from '../../src/presentation/player-view';
 
 // A band that comes at the company while it fights another is met in the same command, as the first was, and told
 // coming between the two fights (OR-8700): on the mage's first hour, as the corpse-lights' fight in the bone hall
 // ended, "The swift banshees come at you without a sound." was told and nothing came of it, the banshees' assault left
 // standing as the company walked on to the gallery. The barrow-king's chamber in miniature (test/small/onset-once),
 // with his thane beside him: both warn as the company comes in; the king's time is up as a candle is lit, and the
-// thane's runs out in the fight with the king.
-const howe = `
+// thane's runs out in the fight with the king. thane: the thane's level (a thane far above the company beats it).
+const howe = (thane = 1) => `
   Place flutes "the fluted hall" is room at 0, 0 underground.
   Place throne "the high chamber" is room at 1, 0 underground.
   Passage high "the steps up" is steps between flutes and throne.
@@ -18,12 +20,12 @@ const howe = `
     Warns "The king on the seat lifts his skull from his chest.".
   }
   Person thane "the barrow-thane" at throne {
-    Role "the king's last thane". Species revenant. Level 1. Temperament territorial. Lair throne.
+    Role "the king's last thane". Species revenant. Level ${thane}. Temperament territorial. Lair throne.
     Warns "The thane by the seat turns his skull toward you.".
   }
   Goal false.`;
-const warned = async () => {
-  const t = await Tiny.start(howe, { horizon: ['inhabitants', 'belongings'],
+const warned = async (thane?: number) => {
+  const t = await Tiny.start(howe(thane), { horizon: ['inhabitants', 'belongings'],
     party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
   await t.perform('light_item(t__party_1__torch)');
   await t.perform('go(t__high,t__throne)');
@@ -56,5 +58,38 @@ describe('a band that comes at the company as it fights another', () => {
     t.campaign.execute(t.campaign.offered().find(o => o.id.startsWith('light_item(party,t__party_1__candle'))!.id);
     expect(t.world.related('assails')).toEqual([]);
     expect(t.campaign.history.at(-1)!.combat.filter(e => e.type === 'end')).toHaveLength(2);
+  });
+});
+// Each fight's end told once, in its place, and the act's outcome the last fight's (OR-8701): the act had been told by
+// its first fight's end, so that a command whose first fight was won and whose next was lost said won; and the second
+// fight's "The fight is won." was dropped as said already, by its words, so that its lines ended on its last blow.
+// Each end is known by its own event (Typed: bout), never by its words.
+describe('a command of several fights', () => {
+  const lit = async (thane?: number) => {
+    const t = await warned(thane), before = PlayerView.observe(t.campaign);
+    await t.perform('light_item(t__party_1__candle)');
+    const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
+    const ended = (t.leaf.exchange?.lines ?? []).flatMap(l => l.concluded ? [l.text] : []);
+    return { said, ended, feedback: ActionFeedbackView.read(t.campaign, t.campaign.history.at(-1)!, before) };
+  };
+  it('tells a fight won and the next lost each in its place, and is lost', async () => {
+    const { said, ended, feedback } = await lit(12);
+    expect(ended).toEqual(['The fight is won.', 'The fight is lost.']);
+    const won = said.indexOf('The fight is won.'), thane = said.indexOf('The barrow-thane comes at you.');
+    expect(won).toBeGreaterThan(said.indexOf('The barrow-king falls.'));
+    expect(thane).toBeGreaterThan(won);
+    expect(said.indexOf('The fight is lost.')).toBeGreaterThan(said.indexOf('Ama falls.'));
+    expect(said.indexOf('Ama falls.')).toBeGreaterThan(thane);
+    expect(feedback.ended).toBe(true);
+    expect(feedback.result).toStartWith('The fight is lost.');
+  });
+  it('tells two fights won each with its own end', async () => {
+    const { said, ended, feedback } = await lit();
+    expect(ended).toEqual(['The fight is won.', 'The fight is won.']);
+    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.lastIndexOf('The fight is won.');
+    expect(said.indexOf('The fight is won.')).toBeLessThan(thane);
+    expect(last).toBeGreaterThan(said.indexOf('The barrow-thane falls.'));
+    expect(said.indexOf('The barrow-thane falls.')).toBeGreaterThan(thane);
+    expect(feedback.result).toBe('The fight is won.');
   });
 });
