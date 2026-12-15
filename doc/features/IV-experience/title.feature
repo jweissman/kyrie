@@ -480,8 +480,17 @@ Feature: The title and Play
   @OR-8440 @P3 @direction
   Scenario: The Wonders open their chapter in the frame, as the other three do
     Wanted: From the title's four, the Wonders still open their chapter of the static encyclopedia apart (a new tab): the catalog of a life's making holds no wonders. Their chapter and each wonder's page drawn in the one frame from the item catalog's wonders, as BookPages draws the ancestries, the callings and the perks. Split from OR-2901 (closed 13 December) | the lead, 13 December
-    Status: open (13 Dec)
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: opens Wonders and each wonder in the frame, drawn by both clients
+    Status: closed (15 Dec): the Referee’s Guide’s Wonders card opens the generated Wonders chapter in the one
+      frame; its sections open there, and every wonder is a leaf drawn by the painted page and the Spectrum
     When: M22-beta, Game
+
+  Scenario: opens Wonders and each wonder in the frame, drawn by both clients
+    Spec: test/features/interface/encyclopedia-four.pin.test.ts
+    In: Interface › The encyclopedia, brought back subtly
+    Test: opens Wonders and each wonder in the frame, drawn by both clients
 
   Scenario: opens the ancestries and the perks in the frame, each a chapter and each thing a page
     Spec: test/features/interface/encyclopedia-four.pin.test.ts
