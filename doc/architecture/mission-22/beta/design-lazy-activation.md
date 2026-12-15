@@ -133,12 +133,53 @@ The machine was loaded (the warm start read 4.4 s, not 3.2), so read the differe
    | Composing the world, cold | 3191 | 2973 | 218 |
    | Installs, cold | 2152 | 1978 | 174 |
 
+## Built (19 December, lazy2-1219)
+
+3. **A placement's word held apart from its body.** Those who tell of a kit's placement in its inns (KitWord's
+   tellers, `Placement.tellers`) are offered to wait each on its own (a `LazyUnit` marked `word`), whether or not
+   their placement may: they hold no one, and what they say is read only in their own inn. Their lead (`leadsTo`) and
+   the place's name stay installed, since they are read wherever the company learns of the placement. A word unit is
+   not among those that may wait for the paintings (`PendingPlacements.mayWait`): counted among them, it moved the
+   tinkers' apprentice's face (journalist to navigator) by the shares' count. The golden walk's life holds the raiders'
+   two tellers (s5 and s4, 14 and 19 hexes) and takes them up at s5 and s4; s0 holds the same two.
+   The oracle: every command's record (`campaign.history`, one line a command) over the golden walk lazy and whole and
+   the lazy placements' fixture lazy and eager, byte for byte main's; WalkedFaces' every face and step the same, lazy
+   and whole. The start: within the machine's noise (two word modules, about 16 to 36 ms cold each; interleaved six a
+   side on a loaded machine, warm 3619 -> 3576 ms, cold 7058 -> 7103, installs cold 2560 -> 2454).
+4. **A placement held back contributes nothing** (the reframe's fifth step): `LazyProof.contributed` (its people
+   acting, its rules, its entities, facts and measures, any row offered that names it), held empty by
+   test/lazy-placements while the fever, the bell and the fold wait, and not empty in the world installed whole.
+
+## What the howe and the arcology need (found 19 December)
+
+Their first-town hooks are not word alone: they read the body's running state. The howe's hiring-man arrives on the
+first green on day 2 (an actor of the body), and the green and the taproom then follow its raid (`raid_done`,
+`howe_overrun`, the crew's `stirDay`); the arcology's carters' tale (day 3) teaches the body's own rumour, its bill on
+the first taproom waits on `rivalStage(house) >= 8`, and its scenario word (word10, at the first town) imports the
+body's facts and asserts `leadsTo` and `revealedBy`, known from the first frame. So neither site can wait for its
+approach: only until its first hook could fire, which is a time, not a place. A split into word modules that import
+nothing of the site would change what the first town says (an authoring and design call), not only where it is
+installed.
+
+**Tried and taken back: every offered placement held through the first frame.** With the hold's distance at zero, the
+golden walk's life held the factors, the den, the arcology, the howe and the fourth tinker too, and took them up
+between frames before the first command (`PlaySession.takeUp`, as the page's host does) or after it (the runner).
+The start (start-stages, four a side, interleaved on one tree): to the first frame 3410 -> 3103 ms warm, 6532 -> 5771
+cold (installs 2262 -> 1576); but the first act, in a client that takes nothing up between frames, 216 -> 701 warm and
+214 -> 1435 cold, more than the start saved, since each placement taken up projects everyone again (five projections
+against one). The record was the same over all 65 entries modulo order, never byte for byte: a placement taken up is
+appended to the world, so the first command's changes listed `withheld(arcology__bronze_ring_set_mirror)` after the
+adit's seam, not before it. Not landed.
+
 ## The next deferrals, in order
 
-3. The raiders' far word (their tellers at s2 and s4, 14 and 19 hexes; no people): a placement's hook modules held
-   apart from its body, about 55 ms cold.
-4. The howe and the arcology (about 0.3 s cold each, the two costliest after who comes): their first-town hooks split
-   into word modules that import nothing of the site, the site held until its approach is entered. Authoring, not
-   engine work.
-5. The drawing of the country (825 ms warm: the kits placed and placing 430 of it) is the other dominant stage; it is
-   kept by a country made ahead (CountryCache) and is not a deferral.
+1. Take-up in the world's order: a placement taken up joined where the world installed whole holds it (or the record's
+   changes read in a canonical order), so that holding a placement the first command already touches moves no byte of
+   the record. The precondition for anything in the first hex.
+2. One projection per take-up, however many placements it takes up (today each placement's last install projects
+   everyone): the cost the first act paid above.
+3. A placement due by the hour its first hook may fire (the howe by day 2, the arcology by day 3), declared by its
+   scenario beside `lazy` and checked by the oracle, taken up between frames as it nears that hour.
+4. The drawing of the country (825 ms warm: the kits placed and placing 430 of it) is the other dominant stage; it is
+   kept by a country made ahead (CountryCache), which the page's worker does not keep yet (the reframe's seventh
+   step, not begun).

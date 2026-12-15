@@ -480,6 +480,16 @@ Feature: Start-up and loading
       country restored settled registers as projected the kits' actors, never projected before it was kept, so a
       narrower re-reading leaves their facts unwritten (tried: 3,100 facts fewer); first the country's projection kept
       as it stands at its keeping
+    Note: lazy activation's third batch (19 Dec, lazy2-1219; design-lazy-activation.md): a kit placement's tellers wait
+      apart from its body (Placement.tellers, a word LazyUnit; the raiders' two, 14 and 19 hexes, held and taken up at
+      s5 and s4), and a placement held back contributes nothing (LazyProof.contributed, test/lazy-placements). The
+      record after every command byte for byte main's over the golden walk lazy and whole and the lazy placements'
+      fixture; the start within the noise (two word modules). Found: the howe's and the arcology's first-town hooks
+      read their bodies' running state, so they can wait only until their first hook may fire (a time, not a place);
+      every offered placement held through the first frame took 3410 -> 3103 ms warm and 6532 -> 5771 cold off the first
+      frame but added 485 warm and 1221 cold to the first act in a client with no frames between (a projection per
+      placement taken up), and moved the record's order (a placement taken up is appended to the world), so not landed.
+      Next: take-up in the world's order, one projection per take-up, a placement due by its first hook's hour
     Note: measured by its six stages (9 Dec, coldstart-1209: start-stages.ts --kept, five runs, p50, local): to the
       first frame 1911 ms; the country restored 146, its drawing taken up 329, who comes installed 870 (its modules
       loaded and compiled 350, everyone projected 185, its people placed 107, its rules settled 92, their creatures 88,
