@@ -4,14 +4,13 @@ import type { CampaignEvent } from './campaign-types';
 import type { Moment } from '../model';
 import { CampaignTick, type TickHost } from './campaign-tick';
 import type { Battle } from '../arena';
+import type { CommandResult } from './command-result';
 
 export interface EngagementHost extends TickHost {
   operator(id: string): Operator | undefined;
   // What has happened so far, as it is kept (not a copy: the log was copied whole on every command, the slowest
   // thing in a long game).
   readonly history: readonly CampaignEvent[];
-  // Replaces the last recorded event with a fuller account of the same command.
-  amend(event: CampaignEvent): void;
 }
 // When someone falls on the company. A fact that a group assails the company, while both stand in one place and the
 // assailant can fight, stops whatever the company was doing; the fight that follows is an attack the company did not
@@ -62,8 +61,9 @@ export class Engagement {
   // The attack the company is drawn into: the standard attack, against the assailant, where they stand. A company
   // that has just run from a fight it chose has gone back the way it came first, and is not fallen on again by what
   // it ran from (the cold playtest fled the cave spiders, and "The ferocious cave spiders come at you!" followed).
-  static assault(host: EngagementHost): Operator | undefined {
-    this.withdraw(host);
+  // result: the command's, as it stands (its part not yet written, which a company that ran is kept by).
+  static assault(host: EngagementHost, result: CommandResult): Operator | undefined {
+    this.withdraw(host, result);
     const foe = this.foe(host), player = host.playerActor;
     if (!foe || !player) { return undefined; }
     const here = host.world.one('at', player);
@@ -73,18 +73,19 @@ export class Engagement {
   // told and dropped (OR-8700: the banshees down the passage as the corpse-lights' fight ended, left standing as the
   // company walked on); not where the company ran from its fight, or fell in it. Four at most in one command, a bound
   // a world that spends each assault never reaches. met: how many it has met.
-  static next(host: EngagementHost, battle: Battle, met: number): Operator | undefined {
+  static next(host: EngagementHost, result: CommandResult, battle: Battle, met: number): Operator | undefined {
     const held = battle.state.outcome === 'fighters'
       || battle.events.some(e => e.type === 'end' && e.fled?.team === 'goblins');
-    return held && met < 4 ? this.assault(host) : undefined;
+    return held && met < 4 ? this.assault(host, result) : undefined;
   }
-  // The assault is over: it no longer stands, and a company that ran from it goes back the way it came.
-  static after(host: EngagementHost, first: CampaignEvent, fight: CampaignEvent, assault: Operator): CampaignEvent {
-    const player = host.playerActor!, world = host.world, foe = assault.bindings!.opponent!;
+  // The assault is over: it no longer stands, and a company that ran from it goes back the way it came. The fight told
+  // with all of the command before it (result), the command's next part.
+  static after(host: EngagementHost, result: CommandResult, fight: CampaignEvent, assault: Operator): CampaignEvent {
+    const player = host.playerActor!, world = host.world, foe = assault.bindings!.opponent!, first = result.event;
     const changes: Change[] = [{ kind: 'retract', call: ModuleWriter.call('assails', foe, player) }];
     const ran = this.ran(fight);
     const here = world.one('at', player);
-    const back = ran ? this.cameFrom(host.history, player, here) : undefined;
+    const back = ran ? this.cameFrom([...host.history, fight], player, here) : undefined;
     if (back && here) {
       changes.push({ kind: 'retract', call: ModuleWriter.call('at', player, here) },
         { kind: 'assert', call: ModuleWriter.call('at', player, back) });
@@ -106,7 +107,6 @@ export class Engagement {
       prelude: first.prelude ? this.onset(first.prelude, first, came)
         : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
         ...(first.perceptions?.length ? { perceptions: first.perceptions } : {}) }, ...(back ? { fledTo: back } : {}) };
-    host.amend(told);
     return told;
   }
   // A fight met after another in one command: what was done before the first is still the prelude, and who came at the
@@ -122,10 +122,10 @@ export class Engagement {
   private static coming(perceived: string, foe: string): boolean {
     return [`${foe}__arrives`, `${foe}_wanders`].includes(perceived.split('@')[0]!);
   }
-  private static withdraw(host: EngagementHost) {
-    const event = host.history.at(-1), player = host.playerActor, world = host.world;
+  private static withdraw(host: EngagementHost, result: CommandResult) {
+    const event = result.kept, player = host.playerActor, world = host.world;
     if (!event || !player || !this.ran(event)) { return; }
-    const here = world.one('at', player), back = this.cameFrom(host.history.slice(0, -1), player, here);
+    const here = world.one('at', player), back = this.cameFrom(host.history, player, here);
     if (!back || !here) { return; }
     // Whoever would have come at it where it stood does not, and is not said to: the company has gone.
     const foe = this.foe(host), gone = foe && this.announced(host, foe, (event.perceptions ?? []).filter(p => p.kind === 'event'));
@@ -134,7 +134,7 @@ export class Engagement {
       ...foe ? [{ kind: 'retract' as const, call: ModuleWriter.call('assails', foe, player) }] : []]);
     host.commitWorld(after);
     const { response, ...rest } = event;
-    host.amend({ ...rest, ...response && response !== gone ? { response } : {},
+    result.keep({ ...rest, ...response && response !== gone ? { response } : {},
       perceptions: event.perceptions?.filter(p => p.text !== gone),
       changes: [...event.changes, ...CampaignTick.diff(world, after)], fledTo: back });
   }
