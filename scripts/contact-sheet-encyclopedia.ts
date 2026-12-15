@@ -15,15 +15,17 @@ export class SheetEncyclopedia {
     ['handbook', 'players.html', 'The Player\'s Handbook apart: its subjects, then its index'],
     ['handbook-index', 'players.html#contents-head', 'The Player\'s Handbook apart: its index, every part by its emblem'],
     ['bestiary', 'bestiary.html', 'The Bestiary apart: its subjects'],
-    ['calling', 'callings.html#class-warrior', 'The encyclopedia: a calling\'s page'],
-    ['creature', 'creatures.html#species-tyrant', 'The encyclopedia: a creature, its plate whole'],
-    ['spell', 'magic.html#ability-charm', 'The encyclopedia: a spell, its facts first (the owner\'s OSR manual)'],
-    ['ancestry', 'peoples.html#ancestry-elf', 'The encyclopedia: an ancestry, its stat block and one account'],
+    ['calling', 'callings.html?entry=class-warrior', 'The encyclopedia: a calling\'s page'],
+    ['creature', 'creatures.html?entry=species-tyrant', 'The encyclopedia: a creature, its plate whole'],
+    ['spell', 'magic.html?entry=ability-charm', 'The encyclopedia: a spell, its facts first'],
+    ['ancestry', 'peoples.html?entry=ancestry-elf', 'The encyclopedia: an ancestry, its stat block and one account'],
     ['order', 'creatures.html#species-beast', 'The encyclopedia: an order of creatures by its emblem'],
     ['items', 'arms.html#wonders-kept-items-ring', 'The encyclopedia: a kind of thing of power, the rings'],
     ['weapons', 'arms.html#weapons', 'The encyclopedia: the weapons, each variant under its base'],
     ['wonders', 'wonders.html', 'The encyclopedia: the wonders, by their kinds'],
-    ['people', 'peoples.html#species-locatah', 'The encyclopedia: a people met abroad, the Locatah']];
+    ['wonder', 'wonders.html?entry=wonder-celestial-observatory', 'The encyclopedia: a wonder, read on its own'],
+    ['weapon', 'arms.html?entry=item-battleaxe', 'The encyclopedia: a weapon, read on its own'],
+    ['people', 'peoples.html?entry=species-locatah', 'The encyclopedia: a people met abroad, the Locatah']];
   static async walk(run: SheetRun): Promise<void> {
     for (const render of SheetEncyclopedia.renders) { await SheetEncyclopedia.book(run, render); }
     const page = await run.browser.newPage({ viewport: run.size, ...run.reduced ? { reducedMotion: 'reduce' } : {} });
@@ -32,7 +34,11 @@ export class SheetEncyclopedia {
     for (const [id, href, said] of SheetEncyclopedia.apart) {
       cam.broken = false;
       await cam.step(id, said, async () => {
-        await page.goto(`file://${join(run.site, 'encyclopedia', href)}`); await page.waitForTimeout(600);
+        await page.goto(`file://${join(run.site, 'encyclopedia', href)}`);
+        if (href.includes('?entry=')) {
+          await page.locator('main article h1').waitFor();
+        }
+        await page.waitForTimeout(600);
       });
     }
     await page.close();
