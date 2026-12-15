@@ -26,7 +26,8 @@ describe('a town at hand', () => {
       return Narrator.leaf(c, ScreenModel.build(c)).glance!;
     };
     const elmham = at('region__t205'), entry = elmham.acts.find(a => a.enters)!;
-    expect(entry.label).toBe('Enter Elmham');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Elmham is Riverhold).
+    expect(entry.label).toBe('Enter Riverhold');
     expect(entry.command).toMatch(/^go\([^,]+,region__s3_green\)$/);
     expect(entry.aspects).toContain('exploration');
     expect(entry.aspects.every(a => ['exploration', 'companionship', 'undertaking'].includes(a))).toBe(true);

@@ -26,9 +26,10 @@ describe('the war stays outside the reference first hour', () => {
 
     holdsNoWar();
     look();
-    await j.play('To the landing at Oakhythe');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
+    await j.play('To the landing at Streamhold');
     look();
-    await j.play('Into the old woods above Oakhythe');
+    await j.play('Into the old woods above Streamhold');
     look();
     await j.play('To the old ride');
     look();

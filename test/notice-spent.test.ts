@@ -11,14 +11,15 @@ describe('the notice on the well-post, its jobs paid', () => {
     const c = j.campaign, held = () => Undertakings.held(c).map(o => o.id);
     const notes = () => j.screen().knowledge.map(k => k.text).filter(t => /^A notice on the post by the well/.test(t));
     const leads = () => (j.screen().leads ?? []).map(l => l.id);
-    for (const step of ['To the landing at Lowmouth', 'Read the notice', 'To Mik\'s salt-house', 'Talk to Mik',
-      'Ask Mik about the rats', 'Take your leave', 'To the landing at Lowmouth', 'To the old corn-store',
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
+    for (const step of ['To the landing at Riverview', 'Read the notice', 'To Mik\'s salt-house', 'Talk to Mik',
+      'Ask Mik about the rats', 'Take your leave', 'To the landing at Riverview', 'To the old corn-store',
       'a torch: Light', 'Down to the corn-store cellar', 'To the rat-runs']) { await j.step(step); }
     await j.step('Attack');
     await j.step('To the nest');
     await j.step('Attack');
     for (const step of ['To the rat-runs', 'To the corn-store cellar', 'Up to the old corn-store',
-      'To the landing at Lowmouth', 'To Mik\'s salt-house', 'Talk to Mik', 'Tell Mik the rats']) { await j.step(step); }
+      'To the landing at Riverview', 'To Mik\'s salt-house', 'Talk to Mik', 'Tell Mik the rats']) { await j.step(step); }
     // Paid: nothing of the rats is held, the aims are few, and the notice is still a lead for its other jobs.
     expect(held().filter(id => /_u_rats_/.test(id))).toEqual([]);
     expect(held().length).toBeLessThanOrEqual(3);

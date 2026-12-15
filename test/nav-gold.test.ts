@@ -75,14 +75,15 @@ describe('Go… and the gold, for a player come home', () => {
   it('sets the town out by its parts as it names them, every shop round its heart, not where you stand', async () => {
     await Page.walk(g, 'region__s2_green');
     const page = Page.at(g), list = new Map(page.list());
-    expect(page.where()).toBe('The bridge-foot at Brightbridge');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Brightbridge is Brookfast).
+    expect(page.where()).toBe('The bridge-foot at Brookfast');
     // The heart's part of the town is called as the heart is; its own places are in it, each by its own name, and the
     // shops are off the market street, gone to by the market's one way (ways follow topology, OR-8098).
-    expect([...list.keys()]).toEqual(['In the bridge-foot', 'About Brightbridge', 'Out of Brightbridge']);
+    expect([...list.keys()]).toEqual(['In the bridge-foot', 'About Brookfast', 'Out of Brookfast']);
     expect(list.get('In the bridge-foot')).toEqual(expect.arrayContaining(['Shrine of Boann', 'Taproom of the Merry Sun']));
     expect(list.get('In the bridge-foot')).not.toEqual(expect.arrayContaining(['Averil’s chandlery']));
     expect([...list.values()].flat().filter(n => /^(Green|Bridge-foot)/.test(n))).toEqual([]);
-    expect(list.get('About Brightbridge')).toEqual(['Edge of town', 'Market', 'Waterside']);
+    expect(list.get('About Brookfast')).toEqual(['Edge of town', 'Market', 'Waterside']);
     // Nothing is marked as an aim the company follows here, so nothing is said beside the list unasked, and Go… is
     // not marked either.
     // The country's roads are the map's (the owner, 15 November: not among the four, nor in Go… unless the map is
@@ -104,10 +105,10 @@ describe('Go… and the gold, for a player come home', () => {
     expect(page.touched).toHaveLength(1);
     await g.perform(page.touched[0]!.command!);
     const there = Page.at(g);
-    expect(there.where()).toBe('The waterside at Brightbridge');
+    expect(there.where()).toBe('The waterside at Brookfast');
     // From there the heart is listed by its own name, and has been.
     const back = there.row('Bridge-foot');
-    expect(back.group).toBe('About Brightbridge');
+    expect(back.group).toBe('About Brookfast');
     there.setState({ hovered: back.c.id });
     expect(there.preview()).toContain('You have been there.');
     expect(there.preview()).not.toMatch(/Market|the green/);
@@ -125,7 +126,7 @@ describe('Go… and the gold, for a player come home', () => {
     const card = Page.text(renderToStaticMarkup(createElement(WorldStage.Town, { app: page.app, screen, town })));
     // Where it stands first; then the map's rows, the engine's journeys from here (MapRows, OR-152), a house of the
     // town setting out by its door as the square does (OR-151), and the last row putting the map away.
-    expect(card).toMatch(new RegExp('^You are in Brightbridge Averil’s chandlery\\. (?:(?:To|Set out for) [^.]+? )*'
+    expect(card).toMatch(new RegExp('^You are in Brookfast Averil’s chandlery\\. (?:(?:To|Set out for) [^.]+? )*'
       + '(?:More places… \\d+ of \\d+ )?Put away the map$'));
     expect(card).not.toMatch(/\bgate\b/i);
   }, 60000);

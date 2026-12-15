@@ -14,7 +14,8 @@ const labels = (s: Said) => s.offer.primary.map(o => o.label);
 describe('Choice & Consequence › Nothing offered that cannot be paid for', () => {
   it('leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
-    for (const step of ['To the landing at Oakhythe', 'To Levan\'s store']) { await j.step(step); }
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
+    for (const step of ['To the landing at Streamhold', 'To Levan\'s store']) { await j.step(step); }
     const r = new Runner(j.session), talk = () => r.ask(JSON.stringify({ act: 'talk:region__s1_merchant' }));
     // A torch, a candle and two rations carried, and nothing found to sell: what Levan says leads, and Trade waits a
     // page down.
@@ -30,7 +31,7 @@ describe('Choice & Consequence › Nothing offered that cannot be paid for', () 
     expect(lit.filter(l => /^Buy (a torch|a candle)/.test(l))).toHaveLength(1);
     // An empty purse at Finnan's: a penny a hand at Morwen's table is read as short, and not drawn; only a counter's
     // dear wares are kept, for its own page.
-    await j.step('To the landing at Oakhythe');
+    await j.step('To the landing at Streamhold');
     await j.step('To Finnan\'s house');
     j.coin(0);
     const c = j.campaign;

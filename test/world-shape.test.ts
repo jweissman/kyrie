@@ -18,8 +18,9 @@ import { GeneratedWorld } from './support/generated';
 class Shape {
   static readonly seeds = ['a1', 'b2', 'd4', 'g7', 'h8', 'kite', 'wren', 'thorn'];
   // The first town of the seeds the descents play (test/fixtures/descent), as they were before the shape.
-  static readonly towns: Record<string, string> = { a1: 'Lowmouth', wren: 'Highburgh', thorn: 'Misthythe',
-    d4: 'Rainmeet', b2: 'Broadmeet' };
+  // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview, Highburgh Brookvillage).
+  static readonly towns: Record<string, string> = { a1: 'Riverview', wren: 'Brookvillage', thorn: 'Riverview',
+    d4: 'Streamwatch', b2: 'Glenhold' };
   static called(seed: string, x: number, y: number): string {
     return PlaceNames.regionName(WorldGrid.drawn(seed, x, y));
   }

@@ -31,7 +31,8 @@ describe('the foreground, flat', () => {
   it('draws what a thing led by its name alone holds, in its own words', async () => {
     const { app } = await Town.at('region__s1_shrine');
     const shown = GlanceStage.offered(app) ?? [];
-    expect(shown.map(a => a.label)).toContain('Climb the tower and look out over Thornhaven');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Thornhaven is Brookwatch).
+    expect(shown.map(a => a.label)).toContain('Climb the tower and look out over Brookwatch');
     expect(shown.map(a => a.label)).not.toContain('the tower of the shrine');
   }, 120000);
   it('names what a try is done to, and listens at the way, not at its padlock', async () => {

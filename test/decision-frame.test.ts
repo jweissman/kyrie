@@ -29,9 +29,9 @@ describe('the frame after an act, in kite', () => {
   beforeAll(async () => { g = await Glanced.country('kite'); }, 120000);
   it('comes somewhere: where it now is, the aims it gave, and what the place leads with', async () => {
     const v = await g.choose(/,region__s2_green\)$/);
-    expect(v.after).toMatchObject({ attempt: 'Take the road to the bridge-foot at Brightbridge',
-      result: 'You arrive at the bridge-foot at Brightbridge.' });
-    expect(v.after!.changed[0]).toBe('Now at the bridge-foot at Brightbridge');
+    expect(v.after).toMatchObject({ attempt: 'Take the road to the bridge-foot at Brookfast',
+      result: 'You arrive at the bridge-foot at Brookfast.' });
+    expect(v.after!.changed[0]).toBe('Now at the bridge-foot at Brookfast');
     // Come upon unasked, the hobs' bell is an aim to take up (OR-248), told as one.
     expect(v.after!.changed).toContainEqual(expect.stringMatching(/^To take up: Hobs took a bell/));
     // The aim's gold way first (the owner, 18 November: a golden option first), before the brother.
@@ -44,9 +44,10 @@ describe('the frame after an act, in kite', () => {
   it('says what an answer opened, and leads a company of one to the brother who would now join it', async () => {
     await g.perform('talk_to(drover__son)');
     const v = await g.perform('drover__son_plan');
-    // (Walter: his given name drawn apart from the town's, the Company's hand and its overdue delver among them.)
-    expect(v.after).toMatchObject({ attempt: 'Ask Walter Sedge what he means to do',
-      result: '\'Go after him,\' says Walter Sedge.' });
+    // (Lambert: his given name drawn apart from the town's, the Company's hand and its overdue delver among them. He
+    // was Walter Sedge until OR-8722 renamed the town: the drover's kin are drawn by the town's name.)
+    expect(v.after).toMatchObject({ attempt: 'Ask Lambert Brook what he means to do',
+      result: '\'Go after him,\' says Lambert Brook.' });
     expect(v.after!.next).toMatchObject({ choice: 'drover__son#talk', command: 'recruit(drover__son)', why: 'companion' });
     expect(v.acts.find(a => a.choice === 'drover__son#talk')).toMatchObject({ for: 'recruit(drover__son)',
       note: 'would join you' });
