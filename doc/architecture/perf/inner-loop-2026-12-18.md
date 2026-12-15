@@ -92,3 +92,17 @@ by the world's identity (CampaignReading), so any change, however unrelated, mak
 the screen be worked out whole again. That is exactly OR-8596's case (dependency nodes): a reading that knows what it
 read is kept across a change to anything else, and the unrelated change above would cost microseconds. It is also why
 a still turn costs about 90 ms locally when its own act costs a few: the turn's change invalidates everything.
+
+### Corrected the same night (19 December, the dependency-nodes builder's bench, nodes-1219: scripts/performance/unrelated-change.ts)
+
+The "unrelated" fact above was not unrelated: `knows(party, region__bench_fact)` is read by the legal actions (a schema
+lists the company's knowledge, kept as `knows(party, ·)`) and by perceiving (CompanyKnowledge), so its milliseconds
+were honest recomputation, not stale invalidation. A fact no layer reads, `knows(region__nobody, …)`, with the legal
+actions kept by what they read (a 20-line prototype behind an oracle): the legal actions 1.1 → 0.08 ms, the rows 2.2 →
+0.11, perceiving 4.6 → 2.0, the screen 14 → 8.8. **But on the golden walk a whole kept reading held across 0 of 51 still
+turns**: every turn writes what the readings read (`at`, the clock's `untilDark` and `watch`, knowledge, `willing`,
+`state`), and the still turn did not move (interleaved on/off/on/off: 94.7, 92.0, 92.1, 97.2 ms). So the dependency
+nodes that pay are finer than a whole reading: perceiving kept part by part, the clock read apart from what it does not
+change; the legal actions woken by the change's delta and binding, not by any write to a relation they read. The
+still turn's cost is not a cache missed; it is work done whole that only parts of needed doing.
+

@@ -730,6 +730,14 @@ Feature: Incremental computation
       nodes of ScreenModel.build (the offered rows and their grouping, the chart, the people present) as keyed nodes,
       the still turn and readings a turn measured against main | the owner, 14 December
       (asks/2026-12-14-cqs-switches.md)
+      The first family tried (19 Dec, nodes-1219: the bench scripts/performance/unrelated-change.ts; the prototype
+      not landed): a whole reading kept by what it read held across 0 of 51 still turns of the golden walk (every turn
+      writes at, the clock, knowledge), and the still turn did not move. The design for the families that will pay:
+      perceiving as parts (present 1.73 ms a still turn, Presence.sensed 0.80, labels 0.68, Undertakings.held 0.47,
+      Frozen.deep 0.43, CompanyKnowledge 0.28; the elapsed time and minutes read apart, never through readout, which
+      reads everything), each part a node; the legal actions woken by a change's delta and binding (the clock-like facts
+      untilDark and watch wake every schema that reads them; a join listing knows(party, ·) wakes for any new
+      knowledge), and why they are asked 1.8 times a still turn
     Status: open (14 Dec)
     When: M22-beta, Instruments
 
