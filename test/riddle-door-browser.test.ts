@@ -61,8 +61,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a riddle on a way', () => {
       .filter(e => (e as HTMLElement).offsetParent !== null).map(e => e.getAttribute('data-act')!));
     const before = await acts(), told = (await driver.inspect()).log.length;
     // The surroundings: whatever the place leads with before the door is attended to (since AT-01 the four hold only
-    // what has a reason, not a wait or a camp).
-    const around = before.filter(a => !/Press the word/.test(a));
+    // what has a reason, not a wait or a camp), less the door's own row, which stays drawn at the head of its acts as
+    // what is attended to (its acts' ids are under its own: exit:p__hall/0:Look at the speaking door/0:…).
+    const around = before.filter(a => !/Press the word|speaking door/.test(a));
     const back = (now: string[]) => around.some(a => now.includes(a));
     expect(around.length).toBeGreaterThan(0);
     await driver.inLens('look', /speak|say|word/i, /door/i);

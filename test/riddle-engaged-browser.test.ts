@@ -51,21 +51,22 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the old woman\'s riddle on the page
       expect(stop).toEqual(expect.any(String));
       await d.act(stop!);
       // Stopped for, her riddle's page is open, her answers first (OR-1463: a thing's acts are its own page's, the
-      // engaged frame open on it); put away, the place's menu leads with her riddle, one act from it, and has nothing
-      // besides the ways off the green (the engine's rows, as the runner offers them: the-old-womans-riddle.pin).
+      // engaged frame open on it); put away, the place's menu as drawn leads with her answers, and has nothing
+      // besides the ways off the green (the engine's rows, as the runner offers them: the-old-womans-riddle.pin). Read
+      // as drawn: the inspection's choices are the scene's whole list, not the four (OR-7120: its first was a way).
       const labels = async () => (await d.offered()).map(c => c.label);
       expect((await labels()).slice(0, 3).every(l => answers.test(l))).toBe(true);
       for (let i = 0; i < 3 && (await d.inspect()).mode !== 'explore'; i++) { await d.key('Escape'); }
       expect((await d.inspect()).mode).toBe('explore');
-      const rows = (await d.inspect()).choices.map(c => c.label);
-      expect(rows[0]).toMatch(/riddle/);
-      expect(rows.filter(r => /Owain|take it up/.test(r))).toEqual([]);
-      expect(rows.filter(r => !/riddle/.test(r) && !/^(To |Into |Out |Up |Down |More|Something else)/.test(r)))
-        .toEqual([]);
-      await d.act('region__s1_pl_riddle#look');
-      await d.act((await id(/Tell her it is a river/))!);
-      const after = await page.locator('[data-menu] [data-action]').evaluateAll(es => es
+      const drawn = () => page.locator('[data-menu] [data-action]').evaluateAll(es => es
         .map(e => (e as HTMLElement).innerText.split('\n')[0]!.trim()));
+      const rows = await drawn();
+      expect(rows.slice(0, 3).every(r => answers.test(r))).toBe(true);
+      expect(rows.filter(r => /Owain|take it up/.test(r))).toEqual([]);
+      expect(rows.filter(r => !answers.test(r) && !/^(To |Into |Out |Up |Down |Ways|More|Next page|Back)/.test(r)))
+        .toEqual([]);
+      await d.act((await d.offered()).find(c => /^Tell her it is a river/.test(c.label))!.id);
+      const after = await drawn();
       expect(after.filter(r => answers.test(r))).toEqual([]);
       expect(errors).toEqual([]);
       await page.close();
