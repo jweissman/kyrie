@@ -89,7 +89,7 @@ export class Outmatched {
   // stair while the vent was read apart (OR-7353), and back since one fact opens the vent from either side.
   private static spent(campaign: Campaign, screen: Screen): boolean {
     if (campaign.readout.partyIds.length > 1) { return false; }
-    const lead = AimLeading.of(campaign, screen), next = lead?.next[0];
+    const lead = AimLeading.at(campaign, screen), next = lead?.next[0];
     if (!lead || !next || !['toward', 'deeper', 'here'].includes(lead.source)) { return false; }
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, next);
     return !!site && AimLeading.goneInto(campaign, site) && !AimLeading.rest(campaign, screen.place.id, site);

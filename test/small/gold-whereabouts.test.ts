@@ -54,7 +54,7 @@ describe('an aim written toward someone', () => {
     // On the lane he is not there: the company is where it knows him to be, and the gold does not go on into the shop
     // where he is (before: the shop's door).
     await t.play('To the lane');
-    expect(AimLeading.of(t.campaign, t.screen)?.source).toBe('here');
+    expect(AimLeading.at(t.campaign, t.screen)?.source).toBe('here');
     expect(gold(t)).toEqual([]);
   }, 60000);
 });
