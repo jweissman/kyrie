@@ -15,7 +15,8 @@ const names = SceneNames.of([]);
 // A setting that knows one kind of thing and one ability, and nothing else.
 function setting(known: { kind?: string; ability?: string }): Vocabulary {
   const none = () => { throw new Error('no kinds of a module here'); };
-  return { id: 'test', fork() { return this; }, fingerprint: () => '', item: none, species: none, install: () => undefined,
+  return { id: 'test', fork() { return this; }, fingerprint: () => '', item: none, species: none, people: none,
+    install: () => undefined,
     signature: () => undefined, kind: (id: string) => id === known.kind ? { name: id } : undefined,
     ability: (id: string) => id === known.ability ? { name: id } : undefined };
 }

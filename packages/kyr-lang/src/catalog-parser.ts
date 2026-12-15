@@ -1,6 +1,7 @@
 import type * as ohm from 'ohm-js';
 import { ModuleParser } from './module-parser';
-import { type KindsMade, type LocalKindSpec, type LocalSpeciesSpec, type VocabularyContext } from './vocabulary';
+import { type KindsMade, type LocalKindSpec, type LocalPeopleSpec, type LocalSpeciesSpec,
+  type VocabularyContext } from './vocabulary';
 import type { Entity, Module } from './module';
 
 type Node = ohm.Node;
@@ -11,6 +12,7 @@ type Field = { field: string; value: unknown };
 //   Kind oath_tablet "an oath-tablet" like old_glossary granting oath.
 //   Kind day_tonic "a day tonic" is consumable worth 3 using "Heal (2d4) health to ally.".
 //   Species hall_dog "the hall dog" like cave_hound tame living in hall.
+//   People android "Android" playable { Raise intelligence by 1. Grant humanoid. Take up commoner. }
 // Read before anything else the module declares, so its items and people may be of them wherever they are written.
 export class CatalogParser {
   static LocalKind(_k: Node, id: Node, name: Node, body: Node): Field {
@@ -49,6 +51,32 @@ export class CatalogParser {
   static Living(_l: Node, _in: Node, list: Node) {
     return { habitats: list.asIteration().children.map(c => c.sourceString) };
   }
+  // A people of its own (OR-8713): its head, then each statement of its body joined into one record.
+  static LocalPeople(_p: Node, id: Node, name: Node, body: Node): Field {
+    return { field: 'localpeople', value: { id: id.sourceString, name: ModuleParser.ast(name) as string,
+      ...ModuleParser.ast(body) as object } as LocalPeopleSpec };
+  }
+  static PeopleBody(heads: Node, _o: Node, parts: Node, _c: Node) {
+    const spec: Omit<LocalPeopleSpec, 'id' | 'name'> = { qualities: {}, grants: [], teaches: [], callings: [], never: [] };
+    for (const h of heads.children) { Object.assign(spec, ModuleParser.ast(h)); }
+    for (const part of parts.children) {
+      const alt = part.children[0]!, kind = alt.ctorName.replace('PeoplePart_', ''), list = CatalogParser.ids(alt);
+      if (kind === 'quality') {
+        const by = Number(alt.children[3]!.sourceString) * (alt.children[0]!.sourceString === 'Lower' ? -1 : 1);
+        for (const q of list) { spec.qualities[q] = (spec.qualities[q] ?? 0) + by; }
+      } else {
+        spec[({ grant: 'grants', teach: 'teaches', take: 'callings', never: 'never' } as const)[kind]!].push(...list);
+      }
+    }
+    return spec;
+  }
+  static Playable(_p: Node) { return { playable: true }; }
+  static From(_f: Node, id: Node) { return { homeland: id.sourceString }; }
+  static Named(_n: Node, _a: Node, id: Node) { return { nameGroup: id.sourceString }; }
+  private static ids(alt: Node): string[] {
+    const list = alt.children.find(c => c.ctorName === 'NonemptyListOf')!;
+    return list.asIteration().children.map(c => c.sourceString);
+  }
   static readonly actions = {
     LocalKind: CatalogParser.LocalKind, KindBody: CatalogParser.KindBody, SpeciesBody: CatalogParser.SpeciesBody,
     KindBase_is: CatalogParser.KindIs, KindBase_like: CatalogParser.KindLike,
@@ -58,7 +86,13 @@ export class CatalogParser {
     LocalSpecies: CatalogParser.LocalSpecies,
     SpeciesPart_tame: CatalogParser.Tame, SpeciesPart_temperament: CatalogParser.Temperament,
     SpeciesPart_described: CatalogParser.Described, SpeciesPart_living: CatalogParser.Living,
+    LocalPeople: CatalogParser.LocalPeople, PeopleBody: CatalogParser.PeopleBody,
+    PeopleHead_playable: CatalogParser.Playable, PeopleHead_from: CatalogParser.From,
+    PeopleHead_named: CatalogParser.Named, PeopleHead_described: CatalogParser.Described,
   };
+  // Whether a declaration's field is one of the module's own kinds (a Kind, a Species, a People), declared before the
+  // rest.
+  static own(field: string): boolean { return ['localkind', 'localspecies', 'localpeople'].includes(field); }
   // The module's own kinds, made and joined to the catalogs, from the declarations that make them.
   static declare(context: VocabularyContext, module: Module, fields: Field[],
     located: (i: number, run: () => void) => void) {
@@ -73,9 +107,12 @@ export class CatalogParser {
       } else if (field === 'localspecies') {
         const spec = value as LocalSpeciesSpec;
         (catalog.species ??= {})[spec.id] = context.species(module.id, spec);
+      } else if (field === 'localpeople') {
+        const spec = value as LocalPeopleSpec;
+        (catalog.peoples ??= {})[spec.id] = context.people(module.id, spec);
       }
     }));
-    if (!catalog.items && !catalog.species) { return; }
+    if (!catalog.items && !catalog.species && !catalog.peoples) { return; }
     context.install(catalog);
     module.catalog = catalog;
     // A kind declared here is a kind of thing in this world whether or not any of it is placed yet; what it weighs

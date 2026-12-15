@@ -1,5 +1,5 @@
 import type { KindsMade } from 'kyr-lang';
-import type { ItemKind, Species } from './catalog-schema';
+import type { Ancestry, ItemKind, Species } from './catalog-schema';
 
 // The kinds of thing modules declare for themselves (Kind and Species blocks: kyr-lang's KindsMade), as the campaign
 // joins them: what each module made, one catalog, a kind two modules declare differently refused. Joining them asks
@@ -8,11 +8,12 @@ import type { ItemKind, Species } from './catalog-schema';
 export interface LocalCatalog extends KindsMade {
   items?: Record<string, ItemKind & { mass?: number }>;
   species?: Record<string, Species>;
+  peoples?: Record<string, Ancestry>;
 }
 type Declared = { source?: object };
 export class ModuleKinds {
   static merge(...catalogs: (KindsMade | undefined)[]): { catalog?: LocalCatalog } {
-    for (const family of ['items', 'species'] as const) {
+    for (const family of ['items', 'species', 'peoples'] as const) {
       const seen = new Map<string, string>();
       for (const [id, kind] of catalogs.flatMap(c => Object.entries(c?.[family] ?? {}))) {
         const bare = this.bare(kind as Declared);
@@ -24,8 +25,9 @@ export class ModuleKinds {
     }
     const items = Object.assign({}, ...catalogs.map(c => c?.items ?? {})) as NonNullable<LocalCatalog['items']>;
     const species = Object.assign({}, ...catalogs.map(c => c?.species ?? {})) as NonNullable<LocalCatalog['species']>;
+    const peoples = Object.assign({}, ...catalogs.map(c => c?.peoples ?? {})) as NonNullable<LocalCatalog['peoples']>;
     const catalog = { ...Object.keys(items).length ? { items } : {},
-      ...Object.keys(species).length ? { species } : {} };
+      ...Object.keys(species).length ? { species } : {}, ...Object.keys(peoples).length ? { peoples } : {} };
     return Object.keys(catalog).length ? { catalog } : {};
   }
   // Whether two declarations of a kind differ, whoever declared them (their sources aside).

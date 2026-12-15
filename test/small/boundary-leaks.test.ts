@@ -15,11 +15,18 @@ const kyr = readFileSync(join(import.meta.dir, '../fixtures/boundary/tethys.kyr'
 const own = () => start(kyr, { own: true });
 const labels = (t: Tiny) => t.journey.choices().map(c => c.label);
 describe('the setting/framework boundary, as it leaks', () => {
-  // L1: a company is made only of the catalog's ancestries and callings (Content.playableRaces, playableClasses);
-  // nor can a module declare a kind of person (a module's Kind is a kind of item, of the catalog's bases). Half
-  // repaired: a campaign of its own may make its company of any of the catalog's callings, a commoner among them (the
-  // allotment society: test/small/boundary-allotment); a kind of person of its own, as here, it still may not.
-  it.failing('lets a campaign of its own make a company of its own kinds of people', async () => {
+  // L1: a company was made only of the catalog's ancestries and callings (Content.playableRaces, playableClasses).
+  // Repaired for its people: a campaign of its own may make its company of any of the catalog's callings, a commoner
+  // among them (the allotment society: test/small/boundary-allotment), and of a people its module declares (OR-8713:
+  // the fixture's People android, read through the campaign's catalog).
+  it('lets a campaign of its own make a company of its own kinds of people', async () => {
+    const t = await start(kyr,
+      { own: true, party: [{ name: 'Unit Seven', raceId: 'android', classId: 'warrior' }] });
+    expect(t.campaign.readout.creatures.find(c => c.name === 'Unit Seven')).toMatchObject({ raceId: 'android',
+      traits: expect.arrayContaining(['humanoid', 'tough']) });
+  });
+  // L1's remainder: a calling of its own (Calling engineer …) a module may not yet declare (the design's "A calling").
+  it.failing('lets a campaign of its own make a company of its own callings', async () => {
     const t = await start(kyr,
       { own: true, party: [{ name: 'Unit Seven', raceId: 'android', classId: 'engineer' }] });
     expect(t.campaign.readout.creatures.find(c => c.name === 'Unit Seven')).toBeDefined();

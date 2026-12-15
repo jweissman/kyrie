@@ -19,6 +19,12 @@
   Passage approach "the approach to the outpost" is path between pad and airlock.
   Passage inner "the inner hatch" is door between airlock and lab.
   Company party "You" of 1 at dock.
+  // Its own people (OR-8713): a company of the station may be made of them, of the catalog's callings.
+  People android "Android" playable described "A made body round a trained mind, built for the stations." {
+    Raise intelligence, constitution by 1. Lower charisma by 1.
+    Grant humanoid, tough.
+    Take up warrior, commoner.
+  }
 
   // What the company can do here that no fantasy company can: read a dead machine, and bring it back.
   Entity systems: capability "Systems".
