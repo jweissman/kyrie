@@ -1796,6 +1796,7 @@
     "test/small/cold-one-heard.test.ts": 5374,
     "test/small/cold-page-lines.test.ts": 1031,
     "test/small/cold-play-health.test.ts": 292,
+    "test/small/command-as-act.test.ts": 880,
     "test/small/command-invocation.test.ts": 1832,
     "test/small/compiled-files.test.ts": 251,
     "test/small/compose-scans.test.ts": 744,

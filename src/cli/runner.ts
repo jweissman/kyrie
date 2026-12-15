@@ -374,8 +374,9 @@ export class Runner {
     if (act.startsWith('follow:')) { this.now = undefined; await this.session.leg(act); return this.said('look'); }
     // Whether the company goes on talking after it is the session's (Focusing.after: a plea to Wat, made in his talk,
     // is said in it by what came of it, its dice the log's: test/small/talk-roll-said).
+    // The row's act sent with it, its id the command's key (CommandCoordinator, OR-8696): never found again by a frame.
     this.doing = { act, before: PlayerView.observe(this.campaign), since: this.campaign.history.length,
-      label: this.names().get(act), leg: this.lead(act) };
+      label: this.names().get(act), leg: this.lead(act, PlayerFrame.of(this.campaign).row(act)?.action.id) };
     return this.went();
   }
   // Anything asked once the story has ended is answered with the ending, and what it offers done (CL-53: a look after
@@ -390,9 +391,9 @@ export class Runner {
     return this.said('arrive');
   }
   // An act set going: what stood before it is let go.
-  private lead(act: string): Promise<CampaignEvent> {
+  private lead(act: string, grounded?: string): Promise<CampaignEvent> {
     this.now = undefined;
-    return this.session.leg(act, this.fight.controller);
+    return this.session.leg(act, this.fight.controller, grounded);
   }
   // The act going on: its next turn of a fight, if one began, else what came of it.
   private async went(): Promise<Said | { error: string }> {
