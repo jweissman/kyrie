@@ -11,6 +11,7 @@ import { Installed } from '../ports/installed';
 import { ModuleInstallations } from './module-installations';
 import { OwnInstallation } from './own-installation';
 import { PendingPlacements } from './pending-placements';
+import { JoinOrder } from './join-order';
 import { StoryCasts } from './story-casts';
 import { CampaignTick } from './campaign-tick';
 import { BegunRules } from './begun-rules';
@@ -46,8 +47,11 @@ export class CampaignAssembly {
       : undefined;
     const made = CountryCache.boundary(modules);
     let campaign = kept?.campaign; const held = kept?.held ?? new Set<string>();
-    let last = modules.findLastIndex(r => !held.has(r.id));
+    let last = this.last(modules, held);
     for (const [i, request] of modules.entries()) {
+      // One held back, where it would have been installed (JoinOrder): taken up, it joins there.
+      const slot = held.has(request.id) && !(kept && i < made);
+      if (slot) { campaign!.joins.slot(request.id, i, JoinOrder.joined(campaign!)); }
       if (held.has(request.id) || (kept && i < made)) { continue; }
       if (key && i === made && !kept) { this.checked(campaign!); countries!.keep(key, campaign!); }
       await step?.(i, modules.length);
@@ -63,9 +67,11 @@ export class CampaignAssembly {
         const pending = await this.hold(campaign, holding);
         PendingPlacements.keep(campaign, pending);
         for (const r of pending.flatMap(p => p.requests)) { held.add(r.id); }
-        last = modules.findLastIndex(r => !held.has(r.id));
+        last = this.last(modules, held);
       }
     }
+    // The last held back, everyone projected and settled after what would have come before it (JoinOrder).
+    if (last < 0) { campaign!.refreshProjection(); Costs.time('rules settled', () => CampaignTick.settle(campaign!)); }
     // Settled when the last is in: everyone's facts projected once (as the last is taken in, before its rules settle;
     // here again only what settling changed), and the joined whole checked. Then begun: its rules fired once, before
     // anyone acts (begin), and what they changed projected (timed with the settling).
@@ -75,6 +81,10 @@ export class CampaignAssembly {
       Costs.time('settle', () => { this.begin(campaign!); campaign!.refreshProjection(); });
     });
     CanonInstall.named(campaign!, manifest); return campaign!;
+  }
+  // The last installed, when everyone is projected and settled: where the last of all is held back, none.
+  private static last(modules: readonly BundleRequest[], held: ReadonlySet<string>): number {
+    return held.has(modules.at(-1)!.id) ? -1 : modules.length - 1;
   }
   // A game begun, its rules fired once before anyone acts, as a watch fires them: a module begins in the world its
   // Initially changes make, its rules then fired (packages/kyr-lang/doc/reference/semantics.md; OR-7975). A price made

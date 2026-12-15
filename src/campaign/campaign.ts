@@ -21,7 +21,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { OwnInstallation } from './own-installation';
+import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -111,7 +111,7 @@ export class Campaign implements WatchHost {
       compiled, definition: this.definition && arrays(this.definition), current, creatures,
       log: structuredClone(this.log), encounter: this.encounter, observations: structuredClone(this.observations),
       executing: false, held: OwnInstallation.hold(this.held.base), committed, grounding: new CampaignGrounding(),
-      projection, grounds: this.grounds, vocabulary: this.vocabulary.fork() });
+      projection, grounds: this.grounds, vocabulary: this.vocabulary.fork(), joins: this.joins.fork() });
     return copy;
   }
 
@@ -131,9 +131,12 @@ export class Campaign implements WatchHost {
       ModuleInstallations.declared(draft, this.module.catalog, { party: request.chosen, canonless: !!canonless });
       const next = ModuleInstallations.prepare({ module: this.module, world: this.current.world, live: this.world,
         budget: this.current.deadline, campaign: this.definition }, draft, request.begun ?? elapsed, checked);
-      const { actors, store, world } = ModuleInstallations.populate(next, this.creatures, this.current,
-        { part: !!draft.part, prior: this.definition });
-      this.compiled = next.module; this.definition = next.campaign; this.creatures = store;
+      const { actors, ...populated } = ModuleInstallations.populate(next, this.creatures, this.current,
+        { part: !!draft.part, prior: this.definition }), was = JoinOrder.joined(this);
+      // Taken up after the world was assembled, set where the world installed whole holds it (JoinOrder).
+      const { module, definition, world, store } = this.joins.place(request.id, was, populated,
+        { ...next, own: draft.instance.module });
+      this.compiled = module; this.definition = definition; this.creatures = store;
       this.commit(world); this.current.deadline = next.budget;
       for (const actor of actors) { this.current.inhabitants[actor.id] = [...actor.members]; }
       // The company come into a country made without it: who plays it from now (Campaign: a country made ahead).
@@ -147,8 +150,7 @@ export class Campaign implements WatchHost {
       // What it stages, after it, as a scenario's modules are (StagedSituations).
       for (const staged of draft.staged ?? []) { await this.install(staged, source, checked, everyone); }
   }); }
-  private installBoundary() {
-    if (this.executing || this.creatures.hasActiveLeases) { throw new Error('Install only between commands'); } }
+  private installBoundary() { if (this.executing || this.creatures.hasActiveLeases) { throw new Error('Install only between commands'); } }
   // Read many times a turn (the page's observation reads both), so given as they are, for reading only.
   get installations(): readonly InstalledModule[] { return this.definition?.installations ?? []; }
   get schemas(): Operator[] { return structuredClone(this.definition?.schemas ?? []); }
@@ -290,7 +292,7 @@ export class Campaign implements WatchHost {
   }); }
   // Made when first asked for: a campaign forked or restored is made without its fields (see fork).
   // The grounds' mode this campaign's glances are drawn in, where its start asked one (OR-8435); else the process's.
-  private crossed?: Crossing; grounds?: 'production' | 'census' | 'strict';
+  private crossed?: Crossing; grounds?: 'production' | 'census' | 'strict'; joins = new JoinOrder();
   get crossing(): Crossing { return this.crossed ??= new Crossing(); }
   // What a command undoes to if it throws, and what its receipt is told against: the world itself and the creature
   // store's records, which are replaced when they change and never changed where they lie, so neither is copied.
@@ -432,8 +434,7 @@ export class Campaign implements WatchHost {
   }); }
   settleWatch(combat: CombatEvent[]) { return Installed.within(this.installation, () => {
       this.commit(Progression.check(this.world, this.definition!, this.current.elapsed));
-      this.resolutions(combat, false);
-      this.observe();
+      this.resolutions(combat, false); this.observe();
   }); }
   private apply(action: Operator, success: boolean) {
     const before = this.world, done = HostTransitions.apply(before, action, this.operators.schema(action), success);
