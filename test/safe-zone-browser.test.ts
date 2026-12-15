@@ -106,7 +106,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
       }
       await p.check('after-fight');
       await p.to('region__s2_u_cellar'); await p.to('region__s2_u_store'); await p.to('region__s2_green');
-      // Out by the map to the next hex, and back into Millholm's own country (a1: hex 89) by its step.
+      // Out by the map to the next hex, and back into Fenkeep's own country (a1: hex 89) by its step.
       await driver.mode('m');
       await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });
       await p.check('map');
@@ -119,15 +119,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
       await MonoDriver.press(page, '.plan [data-action="set-out"]');
       await driver.settle();
       await p.check('hex');
-      // Into Millholm's own country (a1: hex 89), as a journey across country comes to it or is stopped in it: the
+      // Into Fenkeep's own country (a1: hex 89), as a journey across country comes to it or is stopped in it: the
       // board's tap on the hex takes the town, so the journey is made as automation makes one (kyrieMono.act).
       await page.evaluate(() => (window as unknown as { kyrieMono: { act(c: string, s: string): void } }).kyrieMono
-        .act('travel:region__t89', 'Go to the country about Millholm'));
+        .act('travel:region__t89', 'Go to the country about Fenkeep'));
       // A journey made from the scene comes to the country's scene, its way into the town among the acts (no map card).
       await page.waitForSelector('ol.led li', { timeout: 60000 });
       await p.check('town-hex');
-      const into = page.locator('ol.led li', { hasText: 'Millholm' }).locator('button').first();
-      expect(await into.textContent()).toContain('Millholm');
+      const into = page.locator('ol.led li', { hasText: 'Fenkeep' }).locator('button').first();
+      expect(await into.textContent()).toContain('Fenkeep');
       await into.click();
       await driver.settle();
       expect(await p.here()).toMatch(/^region__s2_/);

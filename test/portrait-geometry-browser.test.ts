@@ -13,7 +13,7 @@ import { Turned } from './support/turned';
 
 // Portraits are true circles (OR-504, the owner's playtest of 24 November): wherever a face is drawn small, its box is
 // square and round, and its picture covers it. Measured on the first hour's pages that draw faces, at a laptop's
-// 1280 by 800 and a phone's 390 by 844: who is here on Millholm's green, the character's page of the book, the people
+// 1280 by 800 and a phone's 390 by 844: who is here on Fenkeep's green, the character's page of the book, the people
 // of a busy place, and the company and the rats in a fight. Opt in with KYRIE_BROWSER=1.
 interface Face { where: string; w: number; h: number; round: boolean; cover: boolean }
 class Faces {

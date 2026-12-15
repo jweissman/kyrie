@@ -45,7 +45,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the map\'s board, in three dimensio
     await page.focus('[data-action="map-place"][data-id="region__s4"]');
     await page.keyboard.press('Enter');
     const card = await page.textContent('.enter-card');
-    expect(card).toContain('Brockfield');
+    expect(card).toContain('Grassland');
     // How long by the ways the company knows, and when it would come there, set out as facts (see RouteCard).
     expect(card).toMatch(/TimeAbout \d+½? hours?Arrive\d/);
     // Seen is not there: travelled to, come to its gate on the map, then entered (the owner, 5 November).

@@ -1,4 +1,4 @@
-^Take the road to the bailey of Rainmeet
+^Take the road to the bailey of Streamwatch
 ^Take the door of the Silk Ship
 ^Ask Adrian what the matter is
 ^Ask Adrian about the singing halls
@@ -8,7 +8,7 @@
 ^Buy a torch for Wenna
 ^Buy a torch for Gareth
 ^Take the door of the Silk Ship to the bailey
-^Take the path into Elmholt
+^Take the path into Elmgrove
 ^Take the track to Speech Hollow
 ^Light a torch
 ^Take the way in to the mouth of the hall
@@ -28,8 +28,8 @@
 ^Take the smooth passage to the hall of doors
 ^Take the passage to the mouth of the hall
 ^Take the way in to Speech Hollow
-^Take the track to the edge of Elmholt
-^Take the path into Elmholt to the bailey
+^Take the track to the edge of Elmgrove
+^Take the path into Elmgrove to the bailey
 ^Take Liora's door
 ^Ask Liora what the matter is
 ^Ask Liora what is in the singing halls
@@ -40,13 +40,13 @@
 ^Buy a flask of lamp oil for Gareth
 ^Buy a flask of lamp oil for Gareth
 ^Take Liora's door
-^Take the Swiftbourne road
-^Take the ford of the Swiftbourne|^Take the road to .*Hawkmill|^Take .* to the green
+^Take the Quickstream road
+^Take the ford of the Quickstream|^Take the road to .*Mossrun|^Take .* to the green
 ^Ask Akarn whether
 ^Ask Akarn to join
 ^Ask Zharash what the One is|^Ask Zharash
-^Take the path into Elmholt to the edge of Elmholt by Hawkmill
-^Take a carters' track, soft with leaf to the edge of Elmholt by Rainmeet
+^Take the path into Elmgrove to the edge of Elmgrove by Mossrun
+^Take a carters' track, soft with leaf to the edge of Elmgrove by Streamwatch
 ^Take the track to Speech Hollow
 ^Fill a lantern from a flask of lamp oil and light it
 ^Take the way in to the mouth of the hall

@@ -236,7 +236,7 @@
 {"act":"region__s1_priest#talk"}
 {"act":"region__s1_priest#talk"}
 {"act":"region__s1_priest/0:Talk/0:Ask Samwise what lies past the passage-grave"}
-{"act":"region__s1_priest/0:Talk/0:Ask Samwise what the matter is in Oakhythe"}
+{"act":"region__s1_priest/0:Talk/0:Ask Samwise what the matter is in Streamhold"}
 {"act":"region__s1_priest#talk"}
 {"act":"region__s1_priest/0:Talk/0:Ask Samwise what lies past the halls of the dead"}
 {"act":"take_leave(region__s1_priest)"}

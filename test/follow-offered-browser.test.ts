@@ -65,7 +65,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('following an aim', () => {
     await page.click('.rc-go.aimed');
     await page.waitForTimeout(8000);
     // Never inert: some control to go on with is on the page, whether the map or the scene. (Known gap, register PB-14:
-    // stopped on the road by a meeting, the map offers Enter here but not the aim's own gold Set out to Millholm.)
+    // stopped on the road by a meeting, the map offers Enter here but not the aim's own gold Set out to Fenkeep.)
     expect(await page.locator('button:visible').count()).toBeGreaterThan(0);
     // The map is a focus with its own menu (travel, the nearest roads, Put away the map): a road is taken from it
     // as an act,

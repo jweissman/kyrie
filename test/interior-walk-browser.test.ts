@@ -10,7 +10,7 @@ import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 
 // The interior walk in the browser (the owner, 14 November: CN-08, the half of the acceptance the page shows; the
-// headless half is test/interior-walk). In a1's undertown at Millholm, under the corn-store: the salter talked to in
+// headless half is test/interior-walk). In a1's undertown at Fenkeep, under the corn-store: the salter talked to in
 // the town first, then in, where the rail's map has given way to the compass and the column has the way on and the
 // way out; a light; the lenses switched, each the scene's own and nothing done by it; the next place by the compass;
 // a thing looked at; the rats fought with the target changed from one turn to the next; the place as it was after the
