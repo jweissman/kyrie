@@ -479,12 +479,13 @@
    field once, as the Spectrum's painting shakes. ---- */
 /* The company under the foes (OR-8024: it had been a line of numbers in the head): each a small face, the name and
    numbers over a bar in the company's green; the one acting marked by a tick of the page's ink at the row's right, no
-   underline, no hue; one down dimmed, the face grey. */
+   underline, no hue; one down dimmed, the face grey. Each face a true circle, as every small face of the company is
+   (OR-504; a foe's plate alone square-cornered: it had been drawn square here since OR-8024, test/portrait-geometry). */
 :root .fight .side.company { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .fight .company .member { position: relative; display: grid; grid-template-columns: var(--mface) minmax(0, 1fr);
   grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 4px 14px 4px 0; --mface: 36px; }
 .fight .company .member > .face { grid-row: 1 / span 2; width: var(--mface); height: var(--mface); overflow: hidden;
-  display: grid; place-items: center; background: var(--lift); border: 1px solid var(--edge); border-radius: 2px;
+  display: grid; place-items: center; background: var(--lift); border: 1px solid var(--edge); border-radius: 50%;
   font: 300 18px/1 var(--told); color: var(--dim); }
 .fight .company .member > .face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 28%; }
 .fight .company .member .who { display: flex; align-items: baseline; gap: 8px; min-width: 0;
