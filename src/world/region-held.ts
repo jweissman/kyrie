@@ -71,6 +71,7 @@ export class RegionHeld {
       const trace = new Trace();
       trace.entries.push(...k.trace);
       return { modules: k.modules, placements: k.placements, refused: k.refused, trace,
+        ...Composition.waiting(k.placements),
         ledger: Ledger.restore(await Composition.vocabulary(at.vocabulary, at.source), k.commitments) };
     } catch { return undefined; }
   }

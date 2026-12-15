@@ -58,7 +58,7 @@ export class CampaignAssembly {
       }
       campaign = await this.country(request, { seed, source, vocabulary, manifest, names, party, last: i === last });
       // What it may hold back until the company nears it, held back, the country being in (see PendingPlacements).
-      if (at.lazy && manifest.lazy?.length) {
+      if (at.lazy && PendingPlacements.offered(manifest).length) {
         const pending = await this.hold(campaign, holding);
         PendingPlacements.keep(campaign, pending);
         for (const r of pending.flatMap(p => p.requests)) { held.add(r.id); }
@@ -96,7 +96,7 @@ export class CampaignAssembly {
   // What a country holds back until the company nears it, held by where the company begins (see PendingPlacements).
   private static hold(campaign: Campaign, at: { lazy?: boolean; manifest: CampaignManifest;
     modules: BundleRequest[]; source: BundleSource; path: string }) {
-    const lazy = at.lazy ? at.manifest.lazy ?? [] : [];
+    const lazy = at.lazy ? PendingPlacements.offered(at.manifest) : [];
     return lazy.length ? PendingPlacements.hold(campaign, lazy, at.modules, { source: at.source, path: at.path,
       start: at.manifest.start }) : Promise.resolve([]);
   }

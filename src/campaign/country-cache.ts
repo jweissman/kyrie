@@ -40,7 +40,7 @@ export class CountryCache {
     const at0 = this.boundary(modules);
     if (!manifest.country || at0 < 0) { return undefined; }
     return JSON.stringify([manifest.country, at.seed, !!at.lazy, at.installation, manifest.names ?? [], manifest.start,
-      manifest.lazy ?? [], manifest.calendar, manifest.night, manifest.canon, manifest.currency,
+      PendingPlacements.offered(manifest), manifest.calendar, manifest.night, manifest.canon, manifest.currency,
       modules.slice(0, at0)]);
   }
   // A copy of the country kept, and the ids of what it holds back; none, where this life's would hold back otherwise.
