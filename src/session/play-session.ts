@@ -262,7 +262,9 @@ export class PlaySession {
     if (command.startsWith('follow:') || Focusing.is(command) || PlaySession.taking(command)) {
       return this.perform(command, controller);
     }
-    const to = this.whither(command, act), given = act === undefined ? undefined : { act };
+    // Resolved once, here: where it goes and the command itself read from the same act (a row's id had been found
+    // again through the frame twice a command, OR-8750's census).
+    const given = { act: CommandCoordinator.act(this.campaign, command, act) }, to = this.whither(command, given.act);
     return to ? this.campaign.crossing.travelling(to, () => this.perform(command, controller, given))
       : this.perform(command, controller, given);
   }

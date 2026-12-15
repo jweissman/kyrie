@@ -817,7 +817,12 @@ Feature: Incremental computation
       that send a key without its act; and every client reading the Commanded it is given (PlaySession.command: its
       result, receipt and projection) in place of a frame of its own asked after (OR-8696's remainder) |
       asks/2026-12-19-architecture-reframe.md ("Sending the grounded act is correct")
-    Status: open (19 Dec)
+    Status: open (19 Dec; census the same day, in-process, every command's resolution counted: the golden walk's
+      runner sends every act, 0 of 84 found through the frame; a player who follows the page's lead (HonestPlayer, a1,
+      80 steps) sends the row's id, 174 of 180 and 120 of 122 found through the frame, twice a command. Resolved once
+      in PlaySession.leg, the same walks find 87 and 60, the record byte for byte the same. The rest is the screen's
+      choices, which journeys and the headless players read, carrying the act their row has (Journey.choices reads
+      ChoiceList over the screen, whose choices hold only the row's command))
     When: M22-beta, Instruments
 
   @OR-8751 @P2 @requirement
