@@ -2,6 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import { DeclaredReads, type Operator, ModuleWriter } from 'kyr-lang';
 import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
+import { Nearby } from '../campaign/nearby';
 
 // What stands between the company and where its aim goes, met there already: a keeper that warned it off, still at
 // its post, that the company reckons beyond it (DangerSense: grave or deadly). The World agent's walk of the first
@@ -20,7 +21,7 @@ export class Guarded {
     const w = campaign.world, party = campaign.playerActor;
     if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }
     // warning is the inhabitants' relation: a world without them has no keepers (DeclaredReads.optional).
-    const there = Guarded.there(campaign, place);
+    const there = Nearby.standing(w, place);
     const keepers = [...new Set(DeclaredReads.optional(w, 'warning').map(r => r.args[0]!))]
       .filter(g => there.has(g) && w.one('at', g) === place && w.test(ModuleWriter.call('able', g)));
     // Only where nothing but a fight answers it: one the author gave another answer (the man with the black candle,
@@ -37,18 +38,14 @@ export class Guarded {
   private static felling(campaign: Campaign, place: string): string | undefined {
     return Guarded.bands(campaign, place).find(g => !!DangerSense.reckon(campaign, g)?.mortal);
   }
-  // The bands standing able at a place, none of the company's own, nor peaceable.
+  // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
+  // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
+  // questions a still turn of the golden walk: OR-8596).
   private static bands(campaign: Campaign, place: string): string[] {
     const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
-    const there = Guarded.there(campaign, place);
+    const there = Nearby.standing(w, place);
     return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place
       && w.test(ModuleWriter.call('able', g)) && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', g))));
-  }
-  // Who stands at a place, read once (at(?, place)), so that where each of the world's bands is is asked only of
-  // those there (OR-8596: every band of the world had been asked after for every place weighed, some 440 questions a
-  // still turn of the golden walk).
-  private static there(campaign: Campaign, place: string): ReadonlySet<string> {
-    return new Set(campaign.world.relatedTo('at', place).map(r => r.args[0]!));
   }
   // Whether a room's dwellers the company reckons could end it, as it would meet them there (DangerSense.there): the
   // page leads into none (Marks.dreaded at the door; OR-412, OR-2092), so none is the rest of a site still to be gone

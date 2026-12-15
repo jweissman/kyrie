@@ -1,6 +1,8 @@
-import { type World, ModuleWriter, WorldReads } from 'kyr-lang';
+import { type World, ModuleWriter, QueryIndex, WorldReads } from 'kyr-lang';
 
 interface Near { near: Set<string>; beside: Set<string> }
+// What stands at a place, and what is inside an open container there (see Nearby.there).
+export interface There { at: ReadonlySet<string>; opened: ReadonlySet<string> }
 
 // What a company is near, and the ways it stands beside, wherever it stands: each read from the indexes of what is
 // where it is (relatedTo), once for a world and a company, where Anchoring.perceives asks of one thing at a
@@ -62,8 +64,19 @@ export class Nearby {
     return world.relatedTo(name, second).map(r => r.args[0]!);
   }
   private static add(to: Set<string>, ids: readonly string[]) { for (const id of ids) { to.add(id); } }
+  // Whatever stands at a place (at(?, place)), read once for whoever asks of many where each of them is.
+  static standing(world: World, place: string): ReadonlySet<string> { return new Set(this.firsts(world, 'at', place)); }
+  // Whatever stands at a place, as asking at(thing, place) of each would find it, and whatever is inside an open
+  // container of those (as within finds it), read once for everyone who could be there (Presence: OR-8596, some 940
+  // questions a still turn of the golden walk); nothing read ahead (each asked) where the world has no at or a query
+  // answers it.
+  static there(world: World, place: string): There | undefined {
+    if (!world.relates('at') || QueryIndex.of(world.module, 'at')) { return undefined; }
+    const at = this.standing(world, place);
+    return { at, opened: this.opened(world, at) };
+  }
   // Whatever is inside an open container among these (those standing at a place): within, for all of them at once.
-  static opened(world: World, there: ReadonlySet<string>): ReadonlySet<string> {
+  private static opened(world: World, there: ReadonlySet<string>): ReadonlySet<string> {
     const out = new Set<string>();
     if (!world.relates('inside')) { return out; }
     for (const box of there) {
