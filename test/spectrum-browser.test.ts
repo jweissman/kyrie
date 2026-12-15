@@ -38,6 +38,11 @@ async function reference(page: Page) {
   await page.evaluate(`window.kyrieMono.begin(${JSON.stringify(ZxHour.life)})`);
   await page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
 }
+// Where the walk stood, and elsewhere than the stair, the way it walked there.
+const ZxWalkAt = { async stood(walk: ZxWalk) {
+  const at = await walk.place();
+  return /stair/i.test(at) ? at : `${at}, walked: ${walk.walked.join(' > ')}`;
+} };
 const at = (page: Page, query: string) => page.goto(`${page.url().split('?')[0]!}${query}`);
 describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
@@ -65,7 +70,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     expect(await page.evaluate(() => document.documentElement.dataset.render)).toBe('spectrum');
     await reference(page);
     const seen = await walk.toTheStair();
-    expect(await walk.place()).toMatch(/stair/i);
+    expect(await ZxWalkAt.stood(walk)).toMatch(/stair/i);
     expect(seen.every(t => ['scene', 'talk', 'page', 'book', 'fight'].includes(t))).toBe(true);
     expect(await page.locator('.shell').count()).toBe(0);
     const timings = await walk.filtered();
@@ -82,7 +87,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     await opened(page, walk);
     await reference(page);
     await walk.toTheStair();
-    expect(await walk.place()).toMatch(/stair/i);
+    expect(await ZxWalkAt.stood(walk)).toMatch(/stair/i);
     // Nothing runs off the side of a phone.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await walk.filtered()).length).toBeGreaterThan(2);
