@@ -12,9 +12,11 @@ const months = 'January|February|March|April|May|June|July|August|September|Octo
 const dated = new RegExp(`\\b[Mm]ission[- ]\\d+|\\b20\\d\\d-\\d\\d-\\d\\d\\b|\\b\\d{1,2} (${months})\\b`);
 
 describe('the documentation', () => {
+  // Its build read where install wrote it (an install output: the case below), not built again here (OR-8706: the
+  // folders' dates from git's history had been 1.8 of the file's 2.5 seconds).
   it('builds the inventory without counting its own output', () => {
     expect(DocInventory.walk('doc')).not.toContain(DocInventory.out);
-    expect(DocInventory.render()).toContain('# What doc/ holds');
+    expect(readFileSync(DocInventory.out, 'utf8')).toContain('# What doc/ holds');
   });
   it('builds declared install outputs and keeps generated outputs out of Git', () => {
     const outputs = generated.outputs, tracked = Bun.spawnSync(['git', 'ls-files', '-z']);
