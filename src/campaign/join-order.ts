@@ -1,16 +1,16 @@
-import type { Module, Placing, World } from 'kyr-lang';
+import { WorldSlots, type Module, type Placing, type World } from 'kyr-lang';
 import type { Campaign } from './campaign';
 import type { CampaignDefinition } from './definition';
 import { CreatureStore } from '../creature-store';
 import { JoinedCheck } from './joined-check';
 import { RuleWakes } from './rule-wakes';
 import { ModuleInstallations } from './module-installations';
+import { KeptJoins, type KeptJoinOrder, type SlotHeld } from './kept-joins';
 
 // What a campaign is as a module joins it: its module, its definition, its world and its creatures.
 export interface Joined { module: Module; definition: CampaignDefinition; world: World; store: CreatureStore }
 // Where a module held back would have joined the world (its slot, as the world was assembled: what was installed
-// before it, at its place in the installation's order, its rank).
-interface Slot extends Joined { rank: number }
+// before it, at its place in the installation's order, its rank): SlotHeld.
 // A list as a module joined it, as it stood at the module's slot, and as the module declares it; which list it is
 // (its entries read by their keys: see key), and the modules it is of, for an entity found by its id.
 interface Lists<T> { was: readonly T[]; slot: readonly T[]; own?: readonly T[]; list?: string;
@@ -22,10 +22,10 @@ interface Rank { rank: number }
 // observations, people, creatures, facts and measures) after what was installed before it and holds still, so that
 // the record of every command after (what changed, in the order the world holds it; who was perceived, in its
 // module's order) is what the world installed whole would have kept, byte for byte. Held with the campaign while it
-// is played (and with its copies), never kept with a game: a game opened again takes up what it holds back after
-// everything, as before.
+// is played (and with its copies), and kept with a game (KeptJoins): a game opened again takes up what it holds back
+// where the game never kept would have.
 export class JoinOrder {
-  private readonly slots = new Map<string, Slot>();
+  private readonly slots = new Map<string, SlotHeld>();
   // What was placed by a module taken up, by the rank of its slot: entries of the world and of its lists.
   private readonly ranks = new Map<unknown, number>();
   // The lists of the module and of its definition that a module's join adds to, each by what names an entry once: its
@@ -43,7 +43,54 @@ export class JoinOrder {
     return { module: c.module, definition: c.tickState.definition, world: c.world, store: c.tickState.creatures };
   }
   // Kept as the world is assembled, for a module held back: where it would have been installed.
-  slot(id: string, rank: number, at: Joined) { this.slots.set(id, { ...at, rank }); }
+  slot(id: string, rank: number, at: Joined) {
+    this.slots.set(id, { module: at.module, definition: at.definition, world: at.world,
+      creatures: JoinOrder.ids(at.store), rank });
+  }
+  // Kept with a game, while it holds a slot (see KeptJoins): by what each list and each name of the world holds still.
+  kept(now: Joined): KeptJoinOrder | undefined {
+    if (!this.slots.size) { return undefined; }
+    const is = { ...now, creatures: JoinOrder.ids(now.store) }, keys = { module: JoinOrder.module,
+      definition: JoinOrder.definition };
+    const out: KeptJoinOrder = { slots: [...this.slots].map(([id, slot]) => KeptJoins.slot(id, slot, is, keys)),
+      ranks: [], entries: [], listed: [] };
+    let listed: Map<unknown, number>[] | undefined;
+    // What was placed after every slot still held is never read again (see earlier).
+    const top = Math.max(...[...this.slots.values()].map(s => s.rank));
+    for (const [k, rank] of this.ranks) {
+      if (rank >= top) { continue; }
+      if (typeof k === 'string') { out.ranks.push([k, rank]); continue; }
+      listed ??= (['initial', 'semantic'] as const).map(list => new Map(KeptJoins.read(now.module, list)
+        .map((x, i) => [x, i])));
+      const entry = WorldSlots.entryOf(now.world, k as object), at = listed.findIndex(l => l.has(k));
+      if (entry) { out.entries.push([entry, rank]); } else if (at >= 0) {
+        out.listed.push([['initial', 'semantic'][at]!, listed[at]!.get(k)!, rank]);
+      }
+    }
+    return out;
+  }
+  // A campaign's, for its save (none where it holds no slot).
+  static keptOf(c: Campaign): { joins?: KeptJoinOrder } {
+    const joins = c.joins.kept(this.joined(c)); return joins ? { joins } : {};
+  }
+  // Found again in a game opened from one kept (none kept: none held).
+  static restored(kept: KeptJoinOrder | undefined, now: Joined): JoinOrder {
+    const order = new JoinOrder();
+    if (!kept) { return order; }
+    const is = { ...now, creatures: JoinOrder.ids(now.store) }, keys = { module: this.module,
+      definition: this.definition };
+    for (const slot of kept.slots) { order.slots.set(slot.id, KeptJoins.held(slot, is, keys)); }
+    for (const [k, rank] of kept.ranks) { order.ranks.set(k, rank); }
+    for (const [entry, rank] of kept.entries) {
+      const found = WorldSlots.entry(now.world, entry);
+      if (found) { order.ranks.set(found, rank); }
+    }
+    for (const [list, i, rank] of kept.listed) {
+      const found = KeptJoins.read(now.module, list)[i];
+      if (found !== undefined) { order.ranks.set(found, rank); }
+    }
+    return order;
+  }
   // A copy's, the same slots and what was placed so far.
   fork(): JoinOrder {
     const copy = new JoinOrder();
@@ -59,6 +106,7 @@ export class JoinOrder {
     next: { module: Module; campaign?: CampaignDefinition; own: Module }): Joined {
     const now = { ...joined, module: next.module, definition: next.campaign! }, slot = this.slots.get(id);
     if (!slot) { return now; }
+    this.slots.delete(id);
     const at = { rank: slot.rank, own: next.own };
     const module = this.lists(JoinOrder.module, at, [was.module, slot.module, now.module]);
     const catalog = this.catalog(at, [was.module, slot.module, module]);
@@ -69,10 +117,10 @@ export class JoinOrder {
     // ModuleLine), and its world under it.
     const moved = placedModule !== now.module;
     if (moved) { JoinedCheck.joined(placedModule, was.module); RuleWakes.joined(was.module, placedModule); }
-    const placed = now.world.placed(was.world, slot.world, this.placing(slot.rank));
+    const placed = now.world.placed(was.world, KeptJoins.world(slot), this.placing(slot.rank));
     const world = moved ? placed.withModule(placedModule) : placed;
     const ids = JoinOrder.ids.bind(JoinOrder);
-    const creatures = this.order(ids(now.store), { was: ids(was.store), slot: ids(slot.store) }, at);
+    const creatures = this.order(ids(now.store), { was: ids(was.store), slot: slot.creatures }, at);
     const store = creatures || catalog ? now.store.with(catalog ? CreatureStore.catalogOf(catalog) : now.store.catalog,
       [], creatures ?? ids(now.store)) : now.store;
     return { module: placedModule, definition, world, store };

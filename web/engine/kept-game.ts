@@ -81,6 +81,7 @@ export class KeptGame {
       ...save.actionFormat ? { actionFormat: save.actionFormat } : {}, ...save.schemas ? { schemas: save.schemas } : {},
       state, creatures: save.creatures,
       events: save.events, encounter: save.encounter, observations: save.observations,
+      ...save.joins ? { joins: save.joins } : {},
       facts: live ? this.differLive(live, facts.measures, world) : this.differ(facts, world) } } };
   }
   // The same, from the world itself. A relation it still shares with the last world kept (the same list of facts: a

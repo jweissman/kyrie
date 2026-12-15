@@ -154,6 +154,8 @@ describe('a placement held back until it is neared', () => {
     for (const command of walk.slice(-2)) { await lazy.perform(command); await kept.perform(command); }
     expect(LazyProof.owned(kept.campaign, held)).toEqual(LazyProof.owned(lazy.campaign, held));
     expect(kept.transcript.steps.map(s => s.digest)).toEqual(lazy.transcript.steps.map(s => s.digest));
+    // Its record the same, in the order the world holds it: the game kept takes it up at its slot (KeptJoins).
+    expect(JSON.stringify(kept.campaign.history)).toBe(JSON.stringify(lazy.campaign.history));
     const again = await Lazily.start(true);
     await again.replay(lazy.transcript.steps);
     expect(again.transcript.steps.map(s => s.digest)).toEqual(lazy.transcript.steps.map(s => s.digest));

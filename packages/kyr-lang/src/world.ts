@@ -4,7 +4,7 @@ import { ComputedRelations } from './computed-relations'; import { RelationViews
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
 import { WorldDiff } from './world-diff'; import { ForkedMap } from './forked-map';
-import { SharedFacts } from './shared-facts'; import { WorldPlacing, type Placing } from './world-placing';
+import { SharedFacts } from './shared-facts'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -95,13 +95,15 @@ export class World {
   // The same facts and measures, the names `before` held where it held them, and those written since (a placement's,
   // taken up late) placed where a world that had them from the first holds them: after what it held at `slot` (where
   // the placement would have joined) and holds still (WorldPlacing; OR-7850). Without a slot, only the names.
-  placed(before: World, slot?: World, placing?: Placing): World {
-    const next = World.fork(this);
-    next.byName = WorldPlacing.names(this.byName, before.byName, next.owned, slot && { slot: slot.byName, placing });
+  // A slot is a world, or its names as a game kept them and found them again (WorldSlots).
+  placed(before: World, slot?: World | WorldNamed, placing?: Placing): World {
+    const next = World.fork(this), [names, measures] = slot instanceof World ? World.named(slot) : slot ?? [];
+    next.byName = WorldPlacing.names(this.byName, before.byName, next.owned, names && { slot: names, placing });
     next.measuresByName = WorldPlacing.names(this.measuresByName, before.measuresByName, next.ownedMeasures,
-      slot && { slot: slot.measuresByName, placing });
-    return next;
+      measures && { slot: measures, placing }); return next;
   }
+  // Its facts and its measures by name, as it holds them (WorldSlots): for reading only.
+  static named(w: World): WorldNamed { return [w.byName, w.measuresByName]; }
   // The names of the relations it holds facts of, in the order it holds them.
   relationNames(): string[] { WorldReads.all(); return [...this.byName.keys()]; }
   of(first: string): Call[] { return this.relationNames().flatMap(name => this.related(name, first)); }

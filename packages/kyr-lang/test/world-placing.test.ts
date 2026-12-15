@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser, ModuleWriter, World, type Change, type Placing } from 'kyr-lang';
+import { ModuleParser, ModuleWriter, World, WorldSlots, type Change, type Placing } from 'kyr-lang';
 
 // What a world is given late (a placement held back and taken up, OR-7850) placed where a world that had it from the
 // first holds it (World.placed): its facts after what the world held at the placement's slot and holds still, its
@@ -53,6 +53,18 @@ describe('a world given late what it would have held from the first', () => {
       const both = placed.apply(second).placed(placed, slot, Placed.placing(ranks, two));
       expect(Placed.listed(both)).toEqual(Placed.listed(whole));
     }
+  });
+  it('holds it so in a world opened again, its slot kept with the game and found again', () => {
+    const whole = slot.apply(h).apply(later).apply(command), before = slot.apply(later).apply(command);
+    // Kept by the world as it stood (its facts, and its slot by what it holds still), and opened from them.
+    const kept = WorldSlots.kept(slot, before), opened = new World(m, structuredClone(before.view));
+    expect(kept.relations.find(([name]) => name === 'seen')).toEqual(['seen', [[0, 1]]]);
+    const found = WorldSlots.found(JSON.parse(JSON.stringify(kept)) as typeof kept, opened), now = opened.apply(h);
+    expect(Placed.listed(now)).not.toEqual(Placed.listed(whole));
+    expect(Placed.listed(now.placed(opened, found, Placed.placing(new Map(), 1)))).toEqual(Placed.listed(whole));
+    const entry = before.related('seen')[0]!;
+    expect(WorldSlots.entry(opened, WorldSlots.entryOf(before, entry)!)).toEqual(entry);
+    expect(WorldSlots.entryOf(before, { ...entry })).toBeUndefined();
   });
   it('leaves the names it held where they stood, a name emptied and written again', () => {
     const before = slot.apply(later);

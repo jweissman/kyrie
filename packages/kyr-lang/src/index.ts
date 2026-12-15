@@ -114,3 +114,4 @@ export * from './kyr-objectives';
 export * from './invocations';
 export * from './senses';
 export * from './world-placing';
+export * from './world-slots';

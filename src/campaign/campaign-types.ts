@@ -62,6 +62,8 @@ export interface CampaignSave {
   version: 1; module: Module; definition?: CampaignDefinition; state: Omit<CampaignState, 'party' | 'creatures'>;
   creatures: Creature[]; events: CampaignEvent[]; encounter: number;
   observations: Record<string, number>;
+  // Where each module it holds back joins when it is taken up (JoinOrder, KeptJoins), while it holds one.
+  joins?: import('./kept-joins').KeptJoinOrder;
 }
 // A save being resumed: copied unless handed over (owned); its module checked unless this engine kept it (trusted);
 // and its creature facts checked against its creatures unless it was kept whole by this very engine, its facts kept

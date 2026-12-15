@@ -1,3 +1,4 @@
+import type { Call } from './module';
 import { ForkedMap } from './forked-map';
 import { SharedFacts } from './shared-facts';
 
@@ -11,6 +12,8 @@ export interface Placing {
   placed(entry: object): void; placedName(name: string): void;
 }
 type Named<V> = ForkedMap<string, Map<string, V>>;
+// A world's facts and measures by name (World.named).
+export type WorldNamed = readonly [Named<Call>, Named<{ call: Call; value: number }>];
 export class WorldPlacing {
   // A world's names, those `before` held where it held them (a name emptied and written again since stands where it
   // stood: a placement's clock, wound back to catch it up, had moved the watch after every name written since), and

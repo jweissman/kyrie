@@ -67,7 +67,8 @@ export class Campaign implements WatchHost {
       if (facts instanceof Projection) { this.projection = facts; } else if (facts === 'stale') { this.refresh(); }
       // A game kept by an earlier build may carry its fights' weariness on whoever fought them (HeldConditions).
       if (!restored.trusted && HeldConditions.release(this.creatures)) { this.refresh(); }
-      return;
+      // Where what it holds back joins, as it was kept (JoinOrder).
+      if (saved.joins) { this.joins = JoinOrder.restored(saved.joins, JoinOrder.joined(this)); } return;
     }
     if (!instance.campaign) { throw new Error('A campaign is a composition of installed modules'); }
     this.definition = instance.campaign; const content = new Content(`${seed}:campaign`);
@@ -185,7 +186,7 @@ export class Campaign implements WatchHost {
     const save = { version: 1 as const, actionFormat: 'schemas' as const, module: SemanticRecords.unwritten(this.module),
       ...SavedSchemas.of(this.definition, this.module), state: this.current,
       creatures: live ? this.creatures.live as Creature[] : this.creatures.snapshot, events: this.log,
-      encounter: this.encounter, observations: this.observations };
+      encounter: this.encounter, observations: this.observations, ...JoinOrder.keptOf(this) };
     return live ? save : structuredClone(save);
   }
   static restore(saved: CampaignSave, handed: Omit<Restored, 'save'> = {}): Campaign {
