@@ -117,5 +117,5 @@ Feature: Looking, searching and reading a place
       rolls the place's (or the hex's middle scale's) exploration table on Deem, a roll a time-step (the topic of
       exploration as a table roll per action point), what it finds placed by the world's own generators (a way, a thing,
       someone, a hazard, a sign), never a list of what is already on the page
-    Status: open (19 Dec)
+    Status: duplicate of OR-8126 (19 Dec: the living hex's Explore lottery, refined by the owner the same night)
     When: M22-beta, Game

@@ -16,3 +16,9 @@ OR-8734 (a situation as interlocking incidents), OR-8735 (a hundred starts sampl
 town's basics and its unusual sites, a dungeon in the hex), OR-8736 (Explore…), OR-8737 (the economy's tabletop
 resources, first slice), OR-8738 (the cold-play bots refreshed and run as the score). No human gate: rows that waited on
 a person's call (the rail's two rulings, OR-8719; the names, OR-8722) are the lead's to decide and do.
+
+## Later the same night, on Explore… (verbatim)
+
+> You may want to review relevant design docs around Exploration -- the idea would be certain areas, eg large Jungles or Woods, but maybe Deserts etc might have an action "Explore..." -- this could come up for large structures too. But it would just roll on a scenario table to see what you find, whether just a new POI in the hex, or roll an encounter table, or a treasure cache, or nothing. It should cost a fatigue point to perform
+
+Filed onto OR-8126 (the living hex's Explore lottery, 9 December), which OR-8736 duplicates.
