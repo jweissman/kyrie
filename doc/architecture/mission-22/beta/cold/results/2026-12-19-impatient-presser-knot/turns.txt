@@ -1,0 +1,1278 @@
+== turn 0 arrive | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, morning
+  > It is pitch dark. Without a light you can see nothing.
+  > ‘Wake up,’ says Wenna, a fierce whisper, off to your left, low to the stone. ‘Wake up! You fell hard. Kell threw you down himself, on a sell-sword’s word.’ ‘You paid a penny to sleep in our loft, and broke Kell’s nose when Morrow’s riders came in at midnight,’ says Wenna, in the dark. ‘You picked a bad ford to cross, stranger.’ ‘Morrow hangs my father from our own wheel at noon,’ says Wenna, through the bars. ‘I’ve a flint, and all my tinder’s wet. You’re lying on the only dry straw down here. Have you a light?’
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 1 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now, and the grate sees only your back.
+  [led] ["oubliette__strike_a_match_three_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, three left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, three left · unlikely | Strike a match, three left · unlikely ['knowledge', 'undertaking']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 2 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Again. Slower. Let it take before you breathe.’
+  > Pitch dark. Two matches left.
+  [led] ["oubliette__strike_a_match_two_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, two left · unlikely | Strike a match, two left · unlikely ['knowledge', 'undertaking']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 3 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.
+  [led] ["oubliette__strike_a_match_two_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, two left · unlikely | Strike a match, two left · unlikely ['knowledge', 'undertaking']  1
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 4 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘It’s the toll-pit. The grate’s bolted from above, and Kell sits on it with the key. Nobody climbs out while he’s up there.’
+  [led] ["oubliette__strike_a_match_two_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, two left · unlikely | Strike a match, two left · unlikely ['knowledge', 'undertaking']  1
+  P focus:on | Ask Wenna Hale to go on []  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 4 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Kell has to come down to us.’
+  [led] ["oubliette__strike_a_match_two_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, two left · unlikely | Strike a match, two left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 5 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Careful. That’s two.’
+  > Pitch dark. One match left.
+  [led] ["oubliette__strike_a_match_one_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, one left · unlikely | Strike a match, one left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 5 inspect | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 8:08 a.m.
+  > It is pitch dark. Without a light you can see nothing.
+  > In the dark you can hear Wenna Hale close by.
+  > Aud fails the woodcraft check (d20 4 + wisdom -1 = 3 against 16).
+  > Following: Pitch dark, and three matches. Make a light.
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [led] ["oubliette__strike_a_match_one_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, one left · unlikely | Strike a match, one left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 5 inspect | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 8:08 a.m.
+  > It is pitch dark. Without a light you can see nothing.
+  > In the dark you can hear Wenna Hale close by.
+  > Following: Pitch dark, and three matches. Make a light.
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [led] ["oubliette__strike_a_match_one_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, one left · unlikely | Strike a match, one left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 6 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Here. Reach through the bars.’
+  > A flint and steel comes into your hand, warm from her bodice. Steel rings on flint, close to the straw, and the straw takes.
+  > ‘There. Now I can see your face.’
+  > ‘Father leaded this grille in himself. Get yourself out, then get me out. Kell wants the silver more than Morrow does. If I tell him I’ll show him where it’s hid, he’ll come down for it alone. He has the key.’
+  > ‘Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.’
+  > A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.
+  > Following: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 7 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > You heap wet straw over the fire until only a red eye shows under it. ‘Kell! Kell, I’ll show you where Father hid it. You alone. Not him.’ ‘Me alone? And the stranger?’ ‘Hasn’t stirred since you threw him. Dead, or near it.’ A key in a lock. A bolt drawn back. The ford-keepers’ ladder comes down, and a lantern after it.
+  > Following: Kell's lantern comes down the ladder. Take him as he steps off it.
+  [led] ["oubliette__take_kell_as_he_steps_off_the_ladder"]
+  [going] {"kind": "step", "act": "company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_kell', "Kell's lantern comes down the ladder. Take him as he steps off it.")]
+  P company/0:Take Kell as he steps off the ladder · an even chance · one try | Take Kell as he steps off the ladder · an even chance · one try ['undertaking']  1
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 8 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > Kell twists away and goes up the ladder like a cat, shouting. ‘Captain! They’re loose in the hole!’ The ladder goes up after him. The bolt slams home. ‘Clever. Then stay down there till noon.’ Boots go off across the boards, and the grate is left unwatched.
+  > Following: Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.
+  [led] ["oubliette__climb_to_the_grate_and_wrench_at_its_rusted_bar"]
+  [going] {"kind": "step", "act": "company/0:Climb to the grate and wrench at its rusted bar · likely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_climb', 'Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.')]
+  P company/0:Climb to the grate and wrench at its rusted bar · likely | Climb to the grate and wrench at its rusted bar · likely ['undertaking']  10
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 9 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > Your fingers slip on the wet stone. You drop back into the straw, and the bar is looser for it.
+  [led] ["oubliette__climb_to_the_grate_and_wrench_at_its_rusted_bar"]
+  [going] {"kind": "step", "act": "company/0:Climb to the grate and wrench at its rusted bar · likely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_climb', 'Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.')]
+  P company/0:Climb to the grate and wrench at its rusted bar · likely | Climb to the grate and wrench at its rusted bar · likely ['undertaking']  10
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   220
+  (+0 hidden routine rests)
+== turn 10 outcome | at region__s1_oubliette_pit | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The rusted bar comes out of the stone. You lift the grate on your shoulders and roll out onto the cellar boards.
+  > Following: Up the ford-keepers' ladder, through the grate.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'exploration', 'companionship']  2
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  (+0 hidden routine rests)
+== turn 11 arrive | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the wheel-race cellar
+  > Black water runs under the floor. Grey daylight falls through the wheel-slot.
+  > Your gear lies in a heap by the wheel-shaft, where Morrow’s men threw it.
+  > You see your ring mail, your torch and your ten-foot pole.
+  > Following: Your gear lies in a heap by the wheel-shaft. Take it back.
+  > Need: Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  [led] ["oubliette__cut_aled_hale_loose_from_the_wheel_shaft", "take_pile(region__member_party_1)"]
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.')]
+  P oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft | Cut Aled Hale loose from the wheel-shaft ['undertaking', 'companionship', 'knowledge']  2
+  P company/0:Gather up what lies here, for Aud | Gather up what lies here, for Aud ['exploration']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here   20
+  R oubliette__held_1#look | Collect your longsword for Aud   
+  R oubliette__held_2#look | Collect your ring mail for Aud   
+  R oubliette__held_3#look | Collect your torch for Aud   
+  R oubliette__held_4#look | Collect your ten-foot pole for Aud   
+  R oubliette__held_5#look | Collect your candle for Aud   
+  R talk_to(oubliette__miller) | Talk to Aled Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  (+1 hidden routine rests)
+== turn 12 outcome | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > You gather up what lies here.
+  > You gather your longsword, your ring mail, your torch, your ten-foot pole and your candle.
+  > Following: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.
+  [led] ["oubliette__cut_aled_hale_loose_from_the_wheel_shaft"]
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft | Cut Aled Hale loose from the wheel-shaft ['undertaking', 'companionship', 'knowledge']  2
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration'] ['warned'] 10
+  R company/0:Search here | Search here  ['warned'] 20
+  R talk_to(oubliette__miller) | Talk to Aled Hale   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 210
+  (+3 hidden routine rests)
+== turn 13 outcome | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The ropes fall. Aled takes his threshing-flail off its hook.
+  > ‘Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they’re all on us. Then I’ll stand with you.’
+  > Two rats the size of cats come up out of the race, squealing.
+  > ‘Forty years of the lord’s share under that floor. The charter gave the mill the toll, and no lord has come for his share since.’
+  > ‘For a while, then.’
+  > The race rats are watching you. In 9 minutes they will be on you.
+  [led] ["attack(oubliette__rats)"]
+  [company] ["Aled Hale, human warrior, 16 of 16"]
+  [going] {"kind": "step", "act": "oubliette__rats/0:Attack"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P oubliette__rats/0:Attack | Attack the race rats ['danger', 'undertaking'] ['fight'] 10
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+4 hidden routine rests)
+== turn 14 fight | at None | None
+  > You fall on the race rats.
+  > Rat 2's gnawing bite catches Aled Hale, for 2. Aled Hale does not bleed from it.
+  > Rat 1 darts at Aled Hale's ankles, teeth first.
+  > Aud 14/14 · Aled Hale 14/16 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:cleave:oubliette__rats_person | Cleave at Rat 1 ['danger']  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:oubliette__rats_person | Sweeping Strike at Rat 1 ['danger']  
+  R fight:sweep:oubliette__rats_person_2 | Sweeping Strike at Rat 2 ['danger']  
+  R fight:taunt:oubliette__rats_person | Taunt at Rat 1 ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 15 fight | at None | None
+  > Aud uses Sweeping Strike on Rat 1, and misses.
+  > Rat 1 darts at Aled Hale's ankles, teeth first.
+  > Aud 14/14 · Aled Hale 14/16 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:oubliette__miller_person | Flee []  
+  P fight:auto | Let Aled Hale fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:cleave:oubliette__rats_person | Cleave at Rat 1 ['danger']  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:oubliette__miller_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__miller_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__miller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__rats_person | Sweeping Strike at Rat 1 ['danger']  
+  R fight:sweep:oubliette__rats_person_2 | Sweeping Strike at Rat 2 ['danger']  
+  R fight:taunt:oubliette__rats_person | Taunt at Rat 1 ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:oubliette__miller_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__miller_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__miller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 16 fight | at None | None
+  > Aled Hale uses Sweeping Strike on Rat 1, and it lands, for 2. Rat 1 falls. Aled Hale says coldly: ‘Another one falls.’
+  > Rat 2 darts at Aled Hale's ankles, teeth first.
+  > Aud 14/14 · Aled Hale 14/16 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 17 fight | at None | None
+  > Aud uses Cleave on Rat 2, and misses. Aud swears under their breath and sets their feet again.
+  > Rat 2 darts at Aled Hale's ankles, teeth first.
+  > Aud 14/14 · Aled Hale 14/16 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:oubliette__miller_person | Flee []  
+  P fight:auto | Let Aled Hale fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:oubliette__miller_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__miller_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__miller_person | Second Wind ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:oubliette__miller_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__miller_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__miller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 18 fight | at None | None
+  > Aled Hale uses Cleave on Rat 2, and misses.
+  > Rat 2's gnawing bite misses Aled Hale.
+  > Rat 2 darts at Aled Hale's ankles, teeth first.
+  > Aud 14/14 · Aled Hale 14/16 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:oubliette__miller_person | Flee []  
+  P fight:auto | Let Aled Hale fight this turn []  
+  R fight:defend:oubliette__miller_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__miller_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__miller_person | Second Wind ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:oubliette__miller_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__miller_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__miller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 19 fight | at None | None
+  > Aled Hale strikes at Rat 2 and misses.
+  > Rat 2's gnawing bite catches Aled Hale, for 1. Aled Hale does not bleed from it.
+  > Aud 14/14 · Aled Hale 13/16 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 20 outcome | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > Aud hits Rat 2 with the longsword, for 9. It falls. Rat 1 is beaten, and yields. It is beaten, and yields. Aud stands over what is left a moment, breathing hard, and does not look pleased.
+  > The fight is won.
+  > The rats slide back into the race and are gone.
+  > Following: Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.
+  [led] ["oubliette__take_the_iron_bar_off_the_wheel_shaft"]
+  [company] ["Aled Hale, human warrior, 13 of 16"]
+  [going] {"kind": "step", "act": "company/0:Take the iron bar off the wheel-shaft"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_bar', "Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna."), ('oubliette__o_bell', "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.")]
+  P company/0:Take the iron bar off the wheel-shaft | Take the iron bar off the wheel-shaft ['undertaking']  1
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  R company/0:Search here | Search here   20
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   730
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   190
+  (+5 hidden routine rests)
+== turn 21 outcome | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The bar is cold and heavy, long enough to lever with.
+  > Following: Wenna is under the race-grating. Lever it up with the iron bar.
+  [led] ["oubliette__lever_up_the_race_grating_and_pull_wenna_out", "oubliette__slip_out_through_the_wheel_slot_to_the_ford"]
+  [company] ["Aled Hale, human warrior, 13 of 16"]
+  [going] {"kind": "step", "act": "company/0:Lever up the race-grating, and pull Wenna out"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_wenna', 'Wenna is under the race-grating. Lever it up with the iron bar.'), ('oubliette__o_bell', "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.")]
+  P company/0:Lever up the race-grating, and pull Wenna out | Lever up the race-grating, and pull Wenna out ['undertaking', 'exploration']  10
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  R company/0:Search here | Search here   20
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   730
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   190
+  (+5 hidden routine rests)
+== turn 22 outcome | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor. ‘Took you long enough.’
+  > ‘Good. Now that bell-rope, before one of them up there leans on it.’
+  > ‘A real blade. Maybe you’re some use after all.’
+  > Following: The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.
+  [led] ["change_thing(oubliette__bellrope_cut)", "oubliette__wenna_morrow"]
+  [company] ["Aled Hale, human warrior, 13 of 16", "Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "oubliette__bellrope#look"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_bell', "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.")]
+  P oubliette__bellrope#look | Cut the bell-rope ['undertaking', 'exploration']  
+  P oubliette__wenna/0:Talk/0:Ask Wenna about Morrow | Ask Wenna about Morrow ['exploration']  
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  R company/0:Search here | Search here   20
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale ['exploration', 'knowledge']  
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   720
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+  (+5 hidden routine rests)
+== turn 23 outcome | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Now they can sleep till Michaelmas.’
+  > The bell-rope hangs cut, a yard above the floor.
+  > Following: Captain Morrow keeps the mill yard. Stop him before noon.
+  [led] ["oubliette__wenna_morrow", "go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_yard)"]
+  [company] ["Aled Hale, human warrior, 13 of 16", "Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_yard', 'Captain Morrow keeps the mill yard. Stop him before noon.')]
+  P oubliette__wenna/0:Talk/0:Ask Wenna about Morrow | Ask Wenna about Morrow ['undertaking']  
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  P company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R company/0:Search here | Search here   20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge', 'undertaking']  
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   720
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+  (+4 hidden routine rests)
+== turn 24 outcome | at region__s1_oubliette_cellar | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘A sell-sword who calls himself captain. No lord sent him. His six rode till dawn from the upper ford for our silver.’
+  [led] ["go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_yard)"]
+  [company] ["Aled Hale, human warrior, 13 of 16", "Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_yard"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_yard', 'Captain Morrow keeps the mill yard. Stop him before noon.')]
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['undertaking', 'exploration']  2
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  P company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  P focus:on | Ask Wenna Hale to go on []  
+  R company/0:Search here | Search here   20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   720
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+  (+4 hidden routine rests)
+== turn 25 arrive | at region__s1_oubliette_yard | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the mill yard at the ford above Streamhold · windy
+  > Full daylight. The wheel stands still over the ford.
+  > Captain Morrow is here.
+  > Captain Morrow turns from the wheel, his axe already out.
+  > Captain Morrow will give you a few minutes, no more.
+  > Following: Captain Morrow holds the mill yard by no right. Talk him off it.
+  [led] ["oubliette__tell_morrow_he_has_no_right_to_the_mill"]
+  [company] ["Aled Hale, human warrior, 13 of 16", "Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_parley', 'Captain Morrow holds the mill yard by no right. Talk him off it.'), ('oubliette__o_slip', 'Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.')]
+  P oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try | Tell Morrow he has no right to the mill · likely · one try ['danger', 'undertaking', 'knowledge'] ['warned'] 5
+  P oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · an even chance · one try | Tell Morrow the silver lies in the toll-pit · an even chance · one try ['danger', 'knowledge'] ['warned'] 5
+  P oubliette__captain/0:Attack | Attack Captain Morrow ['danger'] ['fight'] 10
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+4 hidden routine rests)
+== turn 26 outcome | at region__s1_oubliette_yard | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > Morrow hears you out, his axe on his shoulder. ‘The lord’s share, is it? And the lord’s men on my heels for ever, for a sack of pennies.’ He spits. His band saddles, and they splash away over the ford.
+  > Hoofbeats on the ford, going away.
+  > ‘You told him it was the lord’s share. Then the lord’s reeve can count it.’
+  > Aled presses a purse into your hand.
+  > ‘This much is mine to give.’
+  > Aled cuts the noose down from the wheel and stays by his mill.
+  > ‘They rode for Streamhold. I’m coming. I want to see where they stop.’
+  > You gain 10 coin.
+  > The wheel turns again over the ford.
+  > An aim: Go to Finnan's house and ask after the work in Streamhold that others will not do · follow 1
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [next] {"text": "Go to Finnan's house and ask after the work in Streamhold that others will not do.", "follow": "origin__work"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do.")]
+  P exit:region__s1_approach | To the road into Streamhold ['exploration']  20
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   710
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   170
+  (+6 hidden routine rests)
+== turn 26 inspect | at region__s1_oubliette_yard | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > the mill yard at the ford above Streamhold · 30 Haysel, 9:12 a.m. · windy
+  > Aled Hale, the miller at the ford, roped to his own wheel-shaft, is here.
+  > Aud makes the persuasion check (d20 17 + charisma 0 = 17 against 7).
+  > Following: Go to Finnan's house and ask after the work in Streamhold that others will not do.
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [led] ["travel:region__s1_taproom"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "travel:region__s1_taproom"}
+  [next] {"text": "Work is heard of at Finnan's house", "act": "travel:region__s1_taproom", "label": "To Finnan's house"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do.")]
+  P travel:region__s1_taproom | To Finnan's house ['undertaking', 'exploration']  31
+  P exit:region__s1_approach | To the road into Streamhold ['exploration']  20
+  P travel:region__s1_green | To the landing at Streamhold ['exploration']  30
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   710
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   170
+  (+4 hidden routine rests)
+== turn 27 arrive | at region__s1_taproom | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > Finnan's house
+  > A fire in the middle of the floor, and the smoke going up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door.
+  > ‘Thea there is looking for work,’ says Finnan. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > You see the cards on the window table.
+  > The children of Streamhold play at Garrick Thorne killing the Blackwater wolf. He is the town’s hero. Wax runs out under a narrow door off the green, white and warm. Boats put in at Streamhold because the Mosspool is shallow and foul everywhere else along this shore. What boats bring in, carts take away. The oldest house in Streamhold is the Haywards’. The old woods come down to the last field above Streamhold.
+  > Following: Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.
+  [led] ["region__s1_wood_asked"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "region__s1_innkeeper#talk"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_innkeeper#talk | Ask Finnan about the old woods ['undertaking', 'knowledge']  
+  P region__s1_traveller#talk | Thea: whether she would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  P region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   680
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   140
+  (+5 hidden routine rests)
+== turn 28 outcome | at region__s1_taproom | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > ‘Go up by the field path and stay on the ride,’ says Finnan. ‘Bring back woundwort: there’s a price for it here. Keep out of the holly, where a boar has had two dogs this year.’
+  > Finnan looks at your boots before your face.
+  > ‘You’re not from here. What brings you up to the old woods?’
+  > An aim: The old stones lie up the ride · follow 1
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [next] {"text": "The old stones lie up the ride, under the beeches.", "follow": "region__s1_wood_go"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P region__s1_innkeeper#talk | Say you are going up to the old stones ['exploration', 'knowledge']  
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_traveller#talk | Thea: whether she would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Talk/0:Say you have come for herbs | Say you have come for herbs ['exploration', 'knowledge']  
+  R region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Say you are only passing through · an even chance · one try | Say you are only passing through · an even chance · one try ['knowledge']  1
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Aud to read the woods | Pay Finnan 5 coin to teach Aud to read the woods ['exploration']  60
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Wenna Hale to read the woods | Pay Finnan 5 coin to teach Wenna Hale to read the woods ['exploration']  60
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   680
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   140
+  (+6 hidden routine rests)
+== turn 29 outcome | at region__s1_taproom | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > ‘Then stay on the ride,’ says Finnan. ‘The slope goes up to them where the beeches start. Go to the shrine first: Samwise knows what is under the stones.’
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_innkeeper#talk | Ask Finnan what the matter is in Streamhold ['exploration', 'knowledge']  
+  P region__s1_traveller#talk | Thea: whether she would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Haggle with Finnan · an even chance · one try | Haggle with Finnan · an even chance · one try ['exploration', 'knowledge']  
+  R region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Aud to read the woods | Pay Finnan 5 coin to teach Aud to read the woods ['exploration']  60
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Wenna Hale to read the woods | Pay Finnan 5 coin to teach Wenna Hale to read the woods ['exploration']  60
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   680
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   140
+  (+6 hidden routine rests)
+== turn 29 inspect | at region__s1_taproom | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > Finnan's house · 30 Haysel, 9:43 a.m. · windy
+  > A fire in the middle of the floor, and the smoke going up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench. Antlers hang on every wall here: sconces made of them, hooks made of them, a chandelier of them over the fire. A board on the wall is ruled into six depths, one under another, the lower ones bare of chalk. Above it Gervase Gosling and Jennet Gosling are cut and struck through: hands the barrow under the beeches kept.
+  > A map of the country is pinned up by the door, drawn in a careful hand.
+  > ‘Thea there is looking for work,’ says Finnan. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > At the window table an old woman lays out patience with cards as soft as cloth. She cheats, slowly and with great care.
+  > The tally-board hangs by the door, chalked with the Company’s work.
+  > Finnan, a woodwright at Streamhold, who trades in what the woods give and hears what is seen in them, is here. Oswy Hart, a big, soft-spoken hunter who brings the house its venison, is here. Garrick Thorne, a grey, broad old man with a famous sword he no longer draws, is here. So are Thea, Morwen Ashlock and Juliana Pendle.
+  > Following: The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [led] ["travel:region__s1_wood_stones", "go(region__s1_inn_door,region__s1_green)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "travel:region__s1_wood_stones"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P travel:region__s1_wood_stones | To the fallen stones under the beeches ['undertaking', 'exploration']  81
+  P exit:region__s1_green | To the landing at Streamhold ['exploration']  1
+  P region__s1_innkeeper#talk | Ask Finnan who drew the map by the door ['knowledge']  
+  P region__s1_traveller#talk | Thea: whether she would come along ['companionship']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Haggle with Finnan · an even chance · one try | Haggle with Finnan · an even chance · one try ['exploration', 'knowledge']  
+  R region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Aud to read the woods | Pay Finnan 5 coin to teach Aud to read the woods ['exploration']  60
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Wenna Hale to read the woods | Pay Finnan 5 coin to teach Wenna Hale to read the woods ['exploration']  60
+  R region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   680
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   140
+  (+5 hidden routine rests)
+== turn 30 arrive | at region__s1_wood_stones | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > the fallen stones under the beeches
+  > Under the beeches the ground rises to a long mound. Great mossy stones lie fallen along it, set in a row once by Caelumturris.
+  > You see the humming stone.
+  > Following: Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.
+  [led] ["go(region__s1_wood_down,region__s1_ud)", "go(region__s1_wood_beeches,region__s1_wood_burners)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "gilded", "act": "exit:region__s1_ud"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('region__s1_wood_below', 'Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.')]
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['undertaking', 'companionship']  2
+  P exit:region__s1_wood_burners | To the charcoal-burners' clearing ['exploration']  30
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P travel:region__s1_green | To the landing at Streamhold []  80
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_wood_ride | To the old ride   30
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  (+11 hidden routine rests)
+== turn 31 arrive | at region__s1_ud | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > the stair under the fallen stones
+  > Your foot finds the edge of a ledge. Far below, water drips into water.
+  > Need: Dark, a light to hand
+  > Provisions: Food for 2 days · Nothing lit · 2 torches, 2 candles to spare.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [need] ["Dark, a light to hand"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}]
+  aims: []
+  P light:oubliette__held_3 | Aud: light your torch []  
+  P light:oubliette__held_5 | Aud: light your candle []  
+  P light:oubliette__wenna_person__torch | Wenna Hale: light a torch []  
+  R region__s1_ud_waiting#talk | Talk to Lambert ['companionship']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_mouth | Into the barrow under the beeches by the way in ['exploration']  2
+  R exit:region__s1_wood_stones | Up to the fallen stones under the beeches   2
+  R light:oubliette__wenna_person__candle | Wenna Hale: light a candle   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  (+1 hidden routine rests)
+== turn 32 outcome | at region__s1_ud | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > Aud lights your torch.
+  > The steps come out on a ledge over a hall that could hold the whole of Streamhold. Its pillars go down past your light, and far down water lies still.
+  > The stair ends at a door of dressed stone set in the rock, older than the woods above it. On the lintel, cut in the old script: CAELUMTURRIS.
+  > Nothing lives on the ledge. Beech roots come down through the rock over the door and stop a hand short of it, dead and grey.
+  > Marks run along the kerb-stones of the forecourt in the old script.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_mouth | Into the barrow under the beeches by the way in ['exploration']  2
+  P region__s1_ud_waiting#talk | Talk to Lambert ['companionship']  
+  P company/0:Search here | Search here ['knowledge']  20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_wood_stones | Up to the fallen stones under the beeches   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 33 arrive | at region__s1_ud_barrow_mouth | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > the forecourt
+  > Standing stones make a court in the dark under the old woods. It curves in to a low door under a lintel of one stone.
+  > A cold comes out of the robbers’ camp, and a breath let out and never drawn in.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_passage | To the long passage ['exploration']  2
+  P exit:region__s1_ud_barrow_robbers/0:Go | To the robbers' camp ['exploration', 'danger'] ['heard'] 2
+  P exit:region__s1_ud_barrow_robbers/0:Draw out what is in there, and wait for it here | Draw out what is in the robbers' camp, and wait for it here ['exploration', 'danger'] ['fight', 'heard'] 5
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 34 arrive | at region__s1_ud_barrow_passage | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > the long passage
+  > A passage of upright slabs runs into the mound, roofed so low you go bent. The slabs are cut with spirals and lines like roads.
+  > You see scattered coins, a string of amber beads and a tiny rough zircon.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P company/0:Gather up what lies here, for Aud | Gather up what lies here, for Aud ['payoff']  2
+  P region__s1_ud_barrow_passage_wonder_living_mural#look | Study the mural ['wonder', 'exploration']  
+  P company/0:Search here | Search here ['knowledge']  20
+  R region__s1_ud_barrow_passage_coins/0:Gather up the coins | Gather up the coins ['exploration']  
+  R region__s1_ud_barrow_passage_coins/0:Look closely | Look closely at scattered coins   
+  R region__s1_ud_barrow_passage_find0#look | Collect a string of amber beads for Aud ['payoff']  
+  R region__s1_ud_barrow_passage_gem0#look | Collect a tiny rough zircon for Aud ['payoff']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_chamber/0:Risk the glowing rune — Aud goes first | To the cross-chamber — risk the glowing rune — Aud goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Look closely | Look closely at the glowing rune ['exploration']  2
+  R exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Prod it with the pole | Prod the glowing rune with the pole ['exploration']  2
+  R exit:region__s1_ud_barrow_mouth | To the forecourt   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 35 outcome | at region__s1_ud_barrow_passage | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > Aud gathers up what lies here.
+  > Aud gathers a string of amber beads and a tiny rough zircon.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_passage_wonder_living_mural#look | Study the mural ['wonder', 'exploration']  
+  P region__s1_ud_barrow_passage_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_chamber/0:Risk the glowing rune — Aud goes first | To the cross-chamber — risk the glowing rune — Aud goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Look closely | Look closely at the glowing rune ['exploration']  2
+  R exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Prod it with the pole | Prod the glowing rune with the pole ['exploration']  2
+  R exit:region__s1_ud_barrow_mouth | To the forecourt   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 36 outcome | at region__s1_ud_barrow_passage | Aud, human warrior, 14 of 14 | purse {'coin': 22, 'rations': 2}
+  > The painted people move faster the longer you watch, and you learn how they do it.
+  > Wenna Hale learns Haste.
+  > The paint is flaking and still.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_passage_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_chamber/0:Risk the glowing rune — Aud goes first | To the cross-chamber — risk the glowing rune — Aud goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Look closely | Look closely at the glowing rune ['exploration']  2
+  R exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Prod it with the pole | Prod the glowing rune with the pole ['exploration']  2
+  R exit:region__s1_ud_barrow_mouth | To the forecourt   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 36 inspect | at region__s1_ud_barrow_passage | None
+  > Look at scattered coins:
+  aims: []
+  P region__s1_ud_barrow_passage_coins/0:Gather up the coins | Gather up the coins []  
+  P region__s1_ud_barrow_passage_coins/0:Look closely | Look closely at scattered coins []  
+  (+0 hidden routine rests)
+== turn 37 outcome | at region__s1_ud_barrow_passage | Aud, human warrior, 14 of 14 | purse {'coin': 31, 'rations': 2}
+  > Nine coin, all told, most of it old and some of it good.
+  > A rotted pouch lies empty under a fallen stone.
+  > You gain 9 coin.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_chamber/0:Risk the glowing rune — Aud goes first | To the cross-chamber — risk the glowing rune — Aud goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  P exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Look closely | Look closely at the glowing rune ['exploration']  2
+  P exit:region__s1_ud_barrow_chamber/0:Look at the glowing rune/0:Prod it with the pole | Prod the glowing rune with the pole ['exploration']  2
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_mouth | To the forecourt   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 38 arrive | at region__s1_ud_barrow_chamber | Aud, human warrior, 14 of 14 | purse {'coin': 31, 'rations': 2}
+  > the cross-chamber
+  > The passage opens into a cross-shaped chamber, its roof stepped in to a single capstone. Stone basins of ash stand in the arms.
+  > From a side recess comes the slow scrape of a whetstone on steel.
+  > You see a string of amber beads.
+  > A bolt of lightning strikes down.
+  > The magical rune has gone off, and is spent.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_back_stone | To the back-stone ['exploration']  2
+  P exit:region__s1_ud_barrow_recess2 | To the north recess ['exploration']  2
+  P region__s1_ud_barrow_chamber_find0#look | Collect a string of amber beads for Aud ['payoff']  
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_passage/0:Go | To the long passage   2
+  R exit:region__s1_ud_barrow_recess/0:Go | To a side recess ['exploration', 'danger'] ['heard'] 2
+  R exit:region__s1_ud_barrow_recess/0:Draw out what is in there, and wait for it here | Draw out what is in a side recess, and wait for it here ['exploration', 'danger'] ['fight', 'heard'] 5
+  R exit:region__s1_ud_barrow_passage/0:Look at the glowing rune | Look closely at the glowing rune   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 580
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   40
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 39 outcome | at region__s1_ud_barrow_chamber | Aud, human warrior, 14 of 14 | purse {'coin': 31, 'rations': 2}
+  > Aud takes a string of amber beads.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_back_stone | To the back-stone ['exploration']  2
+  P exit:region__s1_ud_barrow_recess2 | To the north recess ['exploration']  2
+  P exit:region__s1_ud_barrow_recess/0:Go | To a side recess ['exploration', 'danger'] ['heard'] 2
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_recess/0:Draw out what is in there, and wait for it here | Draw out what is in a side recess, and wait for it here ['exploration', 'danger'] ['fight', 'heard'] 5
+  R exit:region__s1_ud_barrow_passage/0:Go | To the long passage   2
+  R exit:region__s1_ud_barrow_passage/0:Look at the glowing rune | Look closely at the glowing rune   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 580
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   40
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 40 arrive | at region__s1_ud_barrow_back_stone | Aud, human warrior, 14 of 14 | purse {'coin': 31, 'rations': 2}
+  > the back-stone
+  > The chamber’s far arm ends in a tall uncarved stone. A draught comes up from below where it meets the wall.
+  > The vicious beetles are here, each a beetle as big as a hand.
+  > You see scattered coins and a broken dagger.
+  > Need: The stair behind the portal stone: A portal stone stands down across the stair, as heavy as a house-wall, and its counterweight will not move. Or by the gap over the portal stone
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [need] ["The stair behind the portal stone: A portal stone stands down across the stair, as heavy as a house-wall, and its counterweight will not move. Or by the gap over the portal stone"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_back_stone_dwellers/0:Attack | Attack the vicious beetles ['danger'] ['fight'] 10
+  P region__s1_ud_barrow_back_stone_find0#look | Collect a broken dagger for Aud ['payoff']  
+  P region__s1_ud_barrow_back_stone__s1_ud_halls_stair_foot_wheel#look | Lever the jammed counterweight free ['exploration']  
+  R company/0:Search here | Search here  ['warned'] 20
+  R region__s1_ud_barrow_back_stone_coins/0:Gather up the coins | Gather up the coins ['exploration']  
+  R region__s1_ud_barrow_back_stone_coins/0:Look closely | Look closely at scattered coins   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_chamber | To the cross-chamber   2
+  R exit:region__s1_ud_barrow_mouth | To the forecourt ['exploration']  6
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused', 'warned'] 580
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 40
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 41 outcome | at region__s1_ud_barrow_back_stone | Aud, human warrior, 14 of 14 | purse {'coin': 31, 'rations': 2}
+  > You set your shoulder to it and heave. It gives with a groan that carries.
+  > The counterweight runs free in its slot, and the portal stone can be raised off the stair and let down again.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_back_stone_dwellers/0:Attack | Attack the vicious beetles ['danger'] ['fight'] 10
+  P exit:region__s1_ud_halls_stair_foot/0:Go | Down to the foot of the stair ['exploration', 'danger'] ['heard'] 3
+  P region__s1_ud_barrow_back_stone_find0#look | Collect a broken dagger for Aud ['payoff']  
+  R company/0:Search here | Search here  ['warned'] 20
+  R region__s1_ud_barrow_back_stone_coins/0:Gather up the coins | Gather up the coins ['exploration']  
+  R region__s1_ud_barrow_back_stone_coins/0:Look closely | Look closely at scattered coins   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_halls_stair_foot/0:Draw out what is in there, and wait for it here | Draw out what is in the foot of the stair, and wait for it here ['exploration', 'danger'] ['fight', 'heard'] 5
+  R exit:region__s1_ud_barrow_chamber | To the cross-chamber   2
+  R exit:region__s1_ud_barrow_mouth | To the forecourt   6
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused', 'warned'] 580
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 40
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)
+== turn 42 fight | at None | None
+  > The restless dead come at you without a sound.
+  > 'Here,' says Swein Pendle, from a niche in the wall. 'My leg is broken. The others went on to the king's door.'
+  > Spirit 1 and Spirit 2 fan out round Wenna Hale, claws out.
+  > Aud 14/14 · Wenna Hale 12/12 | against you: Spirit 1 14/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person | Cleave at Spirit 1 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person_2 | Cleave at Spirit 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person | Sweeping Strike at Spirit 1 ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person_2 | Sweeping Strike at Spirit 2 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 43 fight | at None | None
+  > Aud uses Sweeping Strike on Spirit 1, and it lands, for 2. Spirit 1's armour is torn open. Spirit 1 goes down.
+  > Spirit 1 and Spirit 2 fan out round Wenna Hale, claws out.
+  > Aud 14/14 · Wenna Hale 12/12 | against you: Spirit 1 12/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person | Cleave at Spirit 1 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person_2 | Cleave at Spirit 2 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person | Sweeping Strike at Spirit 1 ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person_2 | Sweeping Strike at Spirit 2 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 44 fight | at None | None
+  > Wenna Hale uses Sweeping Strike on Spirit 1, and misses.
+  > Spirit 2's claws catch Wenna Hale, for 4. Wenna Hale's armour is torn open. Spirit 1 cannot act.
+  > Spirit 1 reaches for Aud with grave-cold hands.
+  > Spirit 2 reaches for Wenna Hale with grave-cold hands.
+  > Aud 14/14 · Wenna Hale 8/12 | against you: Spirit 1 12/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person | Cleave at Spirit 1 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person_2 | Cleave at Spirit 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 45 fight | at None | None
+  > Aud uses Cleave on Spirit 1, and misses.
+  > Spirit 2's claws catch Wenna Hale, for 1. Wenna Hale's armour is torn open.
+  > Spirit 1 reaches for Aud with grave-cold hands.
+  > Aud 14/14 · Wenna Hale 7/12 | against you: Spirit 1 12/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person | Cleave at Spirit 1 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person_2 | Cleave at Spirit 2 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 46 fight | at None | None
+  > Wenna Hale uses Second Wind. Wenna Hale recovers 5. Spirit 1 cannot act.
+  > Spirit 2's claws catch Wenna Hale, for 1. Wenna Hale's armour is torn open. Spirit 1 cannot act.
+  > Aud 14/14 · Wenna Hale 11/12 | against you: Spirit 1 12/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 47 fight | at None | None
+  > Aud hits Spirit 1 with the longsword, for 3. Its armour is torn open.
+  > Your blows barely bite them, and they keep most of their strength: you could fall back.
+  > Aud 14/14 · Wenna Hale 11/12 | against you: Spirit 1 9/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person | Cleave at Spirit 1 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person_2 | Cleave at Spirit 2 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 48 fight | at None | None
+  > Wenna Hale uses Cleave on Spirit 1, and misses. It gets up.
+  > Spirit 1 reaches for Aud with grave-cold hands.
+  > Spirit 2 reaches for Wenna Hale with grave-cold hands.
+  > Aud 14/14 · Wenna Hale 11/12 | against you: Spirit 1 9/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 49 fight | at None | None
+  > Wenna Hale hits Spirit 1 with the battleaxe, for 2.
+  > Spirit 1 reaches for Aud with grave-cold hands.
+  > Spirit 2 reaches for Wenna Hale with grave-cold hands.
+  > Aud 14/14 · Wenna Hale 11/12 | against you: Spirit 1 7/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 50 fight | at None | None
+  > Aud strikes at Spirit 1 and misses.
+  > Spirit 1's claws miss Aud.
+  > Spirit 2's claws catch Wenna Hale, for 3. Wenna Hale's armour is torn open.
+  > Spirit 2's claws miss Wenna Hale.
+  > Spirit 1's claws catch Wenna Hale, for 3. Wenna Hale's armour is torn open.
+  > Aud 14/14 · Wenna Hale 5/12 | against you: Spirit 1 7/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person | Sweeping Strike at Spirit 1 ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person_2 | Sweeping Strike at Spirit 2 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 51 fight | at None | None
+  > Aud uses Guard on Wenna Hale. Until their guard acts again, blows aimed at Wenna Hale meet the guard instead.
+  > Aud 14/14 · Wenna Hale 5/12 | against you: Spirit 1 7/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person | Sweeping Strike at Spirit 1 ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person_2 | Sweeping Strike at Spirit 2 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 52 fight | at None | None
+  > Wenna Hale uses Sweeping Strike on Spirit 1, and misses.
+  > Spirit 1 reaches for Wenna Hale with grave-cold hands.
+  > Spirit 2 reaches for Aud with grave-cold hands.
+  > Aud 14/14 · Wenna Hale 5/12 | against you: Spirit 1 7/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 53 fight | at None | None
+  > Wenna Hale uses Flee. Wenna Hale tries to get away, and cannot.
+  > Spirit 2's claws catch Aud, for 3. Aud's armour is torn open.
+  > Aud steps in front of Wenna Hale. Spirit 1's claws catch Aud, for 2. Wenna Hale is no longer guarded.
+  > Aud 9/14 · Wenna Hale 5/12 | against you: Spirit 1 7/14 · Spirit 2 14/14
+  aims: []
+  P fight:melee:region__s1_ud_halls_stair_foot_dwellers_person | Melee Attack at Spirit 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:region__s1_ud_halls_stair_foot_dwellers_person_2 | Melee Attack at Spirit 2 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person | Cleave at Spirit 1 ['danger']  
+  R fight:cleave:region__s1_ud_halls_stair_foot_dwellers_person_2 | Cleave at Spirit 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person | Sweeping Strike at Spirit 1 ['danger']  
+  R fight:sweep:region__s1_ud_halls_stair_foot_dwellers_person_2 | Sweeping Strike at Spirit 2 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person | Taunt at Spirit 1 ['danger']  
+  R fight:taunt:region__s1_ud_halls_stair_foot_dwellers_person_2 | Taunt at Spirit 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 54 outcome | at region__s1_ud_barrow_back_stone | Aud, human warrior, 9 of 14 | purse {'coin': 31, 'rations': 2}
+  > Aud uses Flee. Aud gets away.
+  > Coming along the passage toward you: the restless dead.
+  > Need: Wenna Hale: 5 of 12
+  [company] ["Wenna Hale, human warrior, 5 of 12"]
+  [need] ["Wenna Hale: 5 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_lift', 'Get Swein Pendle up, and bring him out.')]
+  P exit:region__s1_ud_barrow_mouth | To the forecourt []  6
+  P follow:region__s1_stake_lift | Resolve to get Swein Pendle up []  
+  P region__s1_ud_barrow_back_stone_find0#look | Collect a broken dagger for Aud ['payoff']  
+  R region__s1_ud_barrow_back_stone_coins/0:Gather up the coins | Gather up the coins ['exploration']  
+  R region__s1_ud_barrow_back_stone_coins/0:Look closely | Look closely at scattered coins   
+  R company/0:Search here | Search here  ['warned'] 20
+  R region__s1_ud_barrow_back_stone_dwellers/0:Attack | Attack the vicious beetles ['danger'] ['fight'] 10
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_chamber | To the cross-chamber ['exploration']  2
+  R exit:region__s1_ud_halls_stair_foot/0:Go | Down to the foot of the stair ['danger'] ['heard'] 3
+  R exit:region__s1_ud_halls_stair_foot/0:Draw out what is in there, and wait for it here | Draw out what is in the foot of the stair, and wait for it here ['danger'] ['fight', 'heard'] 5
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused', 'warned'] 560
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 20
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+4 hidden routine rests)

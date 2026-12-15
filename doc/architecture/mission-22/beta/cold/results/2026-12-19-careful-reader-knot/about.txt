@@ -1,0 +1,3 @@
+world s0, as human/cleric/Ifor, at 5e1e56b2d, opening oubliette (the terminal runner, headless)
+model claude-sonnet-5-5 (claude -p, tools held to send.sh, show.py and its own log and report); prompt scripts/cold-play/prompt.md at 5e1e56b2d; judged by cold/briefs/judge.md on the reference loop's version 2, the same model, its tools held to the round's folder
+the player's log.md was not written: its Edit rule named the folder without the absolute path's leading //, and refused it (the judge read its report and turns)

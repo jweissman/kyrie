@@ -78,11 +78,15 @@ case "$agent" in
       | sort -V | tail -1)
     cl=${CLAUDE_BIN:-${native:-$(command -v claude)}}
     [ -x "$cl" ] || { echo "no claude to play with (set CLAUDE_BIN)" >&2; "$0" --stop "$dir"; exit 2; }
-    # A model named, an older install's own default being retired (COLD_MODEL to play another). A file is allowed by
-    # an Edit rule, which covers writing it (a Write rule is not matched by file permission checks).
+    # A model named, an older install's own default being retired (COLD_MODEL to play another). A file rule names an
+    # absolute path with a leading // (a single / is read from the project's root): "Edit(/var/…/log.md)" had been
+    # refused, and no player's log was written (open-1219's three rounds). Its log and report are begun empty, so that
+    # Edit and Write both hold; played.txt is its to read.
+    echo "# log" > "$dir/log.md"; echo "# report" > "$dir/report.md"
     "$cl" -p "$(cat "$dir/prompt.md")" --model "${COLD_MODEL:-claude-sonnet-5-5}" --output-format text \
-      --allowedTools "Bash($dir/send.sh:*)" "Bash(python3 $dir/show.py:*)" \
-      "Edit($dir/log.md)" "Edit($dir/report.md)" < /dev/null > "$dir/agent.txt" 2>&1 || true
+      --allowedTools "Bash($dir/send.sh:*)" "Bash(python3 $dir/show.py:*)" "Read(/$dir/played.txt)" \
+      "Edit(/$dir/log.md)" "Edit(/$dir/report.md)" "Write(/$dir/log.md)" "Write(/$dir/report.md)" \
+      < /dev/null > "$dir/agent.txt" 2>&1 || true
     "$0" --stop "$dir"; echo "report: $dir/report.md" ;;
   codex)
     ( cd "$dir" && codex exec "$(cat "$dir/prompt.md")" > "$dir/agent.txt" 2>&1 ) || true

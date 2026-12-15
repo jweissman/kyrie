@@ -1,0 +1,42 @@
+{"look":true}
+{"act":"company/0:Wait a while"}
+{"act":"company/0:Wait an hour"}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:page:1"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Feel through the straw"}
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Strike a match, three left · unlikely"}
+{"act":"company/0:Strike a match, two left · unlikely"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:page:1"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Strike a match, one left · unlikely"}
+{"act":"company/0:Search here"}
+{"look":true}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna who she is"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about the toll-silver"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"company/0:Take Kell as he steps off the ladder · likely · one try"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"oubliette__held_1#look"}
+{"act":"oubliette__held_2#look"}
+{"act":"oubliette__held_3#look"}
+{"act":"oubliette__held_4#look"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"company/0:Lift the wheel-pit flags and dig"}
+{"act":"oubliette__held_4#look"}
+{"act":"company/0:Wait an hour"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
