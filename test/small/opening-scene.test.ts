@@ -29,7 +29,8 @@ describe('an opening in scene form', () => {
     // Morrow resolved four ways (OR-8733): talked round, outwitted, paid or fought.
     expect(source).toContain('Core captain "Captain Morrow in the mill yard, talked round, outwitted, paid or fought" of '
       + 'captain resolved when (beaten(party) or paid(party) or talked(party) or penned(party)).');
-    // Its incidents interlock (OR-8734): the grate forced before the cellar, the means found past the rats before Wenna.
+    // Its incidents interlock (OR-8734): the grate forced before the cellar, the means found past the rats before
+    // Wenna.
     expect(source).toContain('Incident grate "the grate bolted over the toll-pit, with Kell\'s key in it" of kell resolved '
       + 'when (grateForced(party)).');
     expect(source).toContain('Incident means "Aled\'s iron bar on the wheel-shaft, past the rats" of party resolved when '
