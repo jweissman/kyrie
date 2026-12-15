@@ -46,7 +46,12 @@ export class ZxWalk {
   // wandered Riverkeep's ford, lanes and Hall for its 32 steps, never led: OR-8748). Read apart from the page (pick),
   // so that a headless walk takes the same rows from the engine's frames (World › Gold to the deep:
   // test/features/world/gold-to-the-deep).
-  // each: called as each page is come to (a contact sheet's picture of it).
+  // The page draws four rows at most (More… for the rest, the ways on a page of their own), where the headless walk
+  // reads them all: where nothing on the page reads as the barrow's, its next page and its ways are read first, once
+  // from each place, before the gold is followed (the reference life's walk had followed its gold into Finnan's house
+  // and stood there, its way to the old woods unread on the ways' page: OR-7129).
+  // each: called as each page is come to (a contact sheet's picture of it). walked: each place and the row taken there.
+  readonly walked: string[] = [];
   async toTheStair(each?: (i: number, template: string) => Promise<void>): Promise<string[]> {
     const seen: string[] = [], tried = new Set<string>();
     for (let i = 0; i < 32; i++) {
@@ -55,10 +60,19 @@ export class ZxWalk {
       seen.push(template ?? '');
       await each?.(i, template ?? '');
       if (ZxWalk.stair(place)) { return seen; }
-      await this.take(ZxWalk.pick(rows, place, template, tried).n);
+      const pick = ZxWalk.unread(rows, place, tried) ?? ZxWalk.pick(rows, place, template, tried);
+      this.walked.push(`${place}: ${pick.text}`);
+      await this.take(pick.n);
       await this.page.waitForTimeout(900);
     }
     return seen;
+  }
+  // The page's next page or its ways, not yet read from here, where no row on this one reads as the barrow's.
+  static unread<R extends Pick<ZxWalkRow, 'text'>>(rows: R[], place: string, tried: Set<string>): R | undefined {
+    if (rows.some(r => ZxWalk.ways.some(w => w.test(r.text)))) { return undefined; }
+    const next = rows.find(r => /^(More…|Ways)/.test(r.text) && !tried.has(`${place}|${r.text}`));
+    if (next) { tried.add(`${place}|${next.text}`); }
+    return next;
   }
   static stair(place: string): boolean { return /stair/i.test(place); }
   // The row the walk to the stair takes here (toTheStair), the place's tried rows kept in tried.
