@@ -68,8 +68,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         expect(await WayOut.escape(page)).toBeLessThanOrEqual(2);
         await page.keyboard.press('Escape');
         await page.waitForSelector(WayOut.play);
-        // From a conversation: within two.
-        await page.locator('[data-choice], .zx [data-row]', { hasText: /^talk to /i }).first().click();
+        // From a conversation: within two. A talk's row by its act (#talk), whatever its words: drawn as its intent it
+        // reads "Pay the robbers three coin" where the pedlar is met (a1's kin, since names-1219's re-roll).
+        await page.locator('[data-choice$="#talk"]:visible, .zx [data-row$="#talk"]').first().click();
         await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect: () => { mode: string } } })
           .kyrieMono.inspect().mode === 'talk');
         expect(await WayOut.escape(page)).toBeLessThanOrEqual(2);
