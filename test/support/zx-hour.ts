@@ -18,6 +18,9 @@ export interface ZxPage {
 }
 export class ZxHour {
   static readonly world = 's0';
+  // The life the town and the deep are walked in (town): the reference life, as the first hour's pins make it.
+  static readonly life = { campaign: 'world', seed: ZxHour.world, origin: 'herbs', opening: 'none',
+    party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] };
   // A talk's leave, never a reply that begins with the word (the wagoner's "Leave him to it" had been taken for it,
   // and the hour stood in his talk to its end: OR-8748).
   static readonly leave = /^Take your leave$|^Leave$/;
@@ -154,15 +157,16 @@ export class ZxHour {
   // The life made begins where every new life does, in the oubliette under the mill (its first scene, read), a dark
   // cell with no store; and a life made at creation meets on its way in what is drawn by who it is, in a country of
   // its own (OR-8748: set out on the road, the hour met the robbers' fight at the town's edge, a store of another
-  // name, or none). The town is walked in a life set out as a spec scripts it (MonoBrowser.scripted), on the road
-  // into s0's town, whose meeting is the country's own: the wagoner.
+  // name, or none). The town is walked in a life set out as a spec scripts it (MonoBrowser.scripted): s0's reference
+  // life, come for herbs to Streamhold's landing, whose store is Levan's and whose deep is under the fallen stones (the
+  // hour had walked a life come for kin, set down on the road into Riverkeep, a hex from the deep, which its gold never
+  // leads to: its 32 steps wandered the town and met no fight, OR-8748).
   async town(): Promise<{ bought: boolean; sold: boolean }> {
     await this.look('the first scene');
-    await this.page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed: ZxHour.world,
-      origin: 'kin', opening: 'none', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] })})`);
+    await this.page.evaluate(`window.kyrieMono.begin(${JSON.stringify(ZxHour.life)})`);
     await this.page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
     await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
-    await this.look('the road into the town');
+    await this.look('the town');
     if (await this.take(/^Talk to/)) { await this.look('a talk'); await this.take(ZxHour.leave); }
     await this.look('the scene again');
     // The store, from wherever the first scene is: straight to it where a way says so, else by the town's open place.
@@ -230,9 +234,7 @@ export class ZxHour {
       const t = await this.walk.template(), rows = await this.rows();
       if (t === 'fight') { rounds++; await this.look(`the fight, ${rounds}`); await this.held(`the fight, ${rounds}`); }
       else if (rounds) { await this.look('after the fight'); return rounds; }
-      const pick = t === 'fight' ? rows.find(r => /^Strike|^Attack/i.test(r.text)) ?? rows[0]!
-        : rows.find(r => /down|descend|go in|into the|deeper|below/i.test(r.text)) ?? rows.find(r => r.gold)
-          ?? rows.find(r => /leave/i.test(r.text)) ?? rows[0]!;
+      const pick = ZxWalk.below(rows, t === 'fight');
       await this.walk.take(pick.n);
       // The act just done, offered again, is held to be done again (Frame.repeat): Enter again, or a hold.
       if (await this.page.locator(`.zx-row[data-n="${pick.n}"].armed`).count()) { await this.walk.take(pick.n); }

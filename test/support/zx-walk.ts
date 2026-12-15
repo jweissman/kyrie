@@ -37,11 +37,15 @@ export class ZxWalk {
   static readonly ways = [/stair under|down to the stair/i, /fallen stones/i, /old ride/i, /old woods/i];
   // A row that takes the company somewhere (a way, never Yourself, a wait or a page of its own).
   static way(text: string): boolean { return /^(To|Out to|Down|Up|Into|Back to|Across)\b/i.test(text); }
-  // From the first scene to the stair: the stair's way where it is offered, else the way that reads nearest the barrow
-  // (its aim taken up as a player would), else leave a talk, else a way not yet taken from here (the town's heart
-  // first), else the ways' own page, else back. A fresh country's first place is anyone's (the road in, a store: since
-  // every new life began in the oubliette, a walk with no stock opening drawn begins in a country never seen, OR-8672),
-  // so the walk finds the stones from wherever it stands, each way from each place tried once.
+  // From the first scene to the stair: the stair's way where it is offered, else the way the page leads with (its gold:
+  // the life's reason leads every life to the deep, as the gold-follower walks it), else the way that reads nearest the
+  // barrow (its aim taken up as a player would), else leave a talk, else a way not yet taken from here (the town's
+  // heart first), else the ways' own page, else back. A fresh country's first place is anyone's (the road in, a store:
+  // since every new life began in the oubliette, a walk with no stock opening drawn begins in a country never seen,
+  // OR-8672), so the walk finds the deep from wherever it stands, each row from each place tried once (the walk had
+  // wandered Riverkeep's ford, lanes and Hall for its 32 steps, never led: OR-8748). Read apart from the page (pick),
+  // so that a headless walk takes the same rows from the engine's frames (World › Gold to the deep:
+  // test/features/world/gold-to-the-deep).
   // each: called as each page is come to (a contact sheet's picture of it).
   async toTheStair(each?: (i: number, template: string) => Promise<void>): Promise<string[]> {
     const seen: string[] = [], tried = new Set<string>();
@@ -50,20 +54,35 @@ export class ZxWalk {
       const place = await this.place(), rows = await this.rows(), template = await this.template();
       seen.push(template ?? '');
       await each?.(i, template ?? '');
-      if (/stair/i.test(place)) { return seen; }
-      const fresh = (r: ZxWalkRow) => !tried.has(`${place}|${r.text}`);
-      const pick: ZxWalkRow = ZxWalk.ways.map(w => rows.find(r => w.test(r.text) && fresh(r))).find(Boolean)
-        ?? rows.find(r => template === 'talk' && /leave/i.test(r.text))
-        ?? rows.find(r => ZxWalk.way(r.text) && /market|road into|green|square/i.test(r.text) && fresh(r))
-        ?? rows.find(r => ZxWalk.way(r.text) && fresh(r))
-        ?? rows.find(r => /^Ways/.test(r.text) && fresh(r))
-        ?? rows.find(r => /^(The way back|Back)$/.test(r.text))
-        ?? rows[0]!;
-      tried.add(`${place}|${pick.text}`);
-      await this.take(pick.n);
+      if (ZxWalk.stair(place)) { return seen; }
+      await this.take(ZxWalk.pick(rows, place, template, tried).n);
       await this.page.waitForTimeout(900);
     }
     return seen;
+  }
+  static stair(place: string): boolean { return /stair/i.test(place); }
+  // The row the walk to the stair takes here (toTheStair), the place's tried rows kept in tried.
+  static pick<R extends Pick<ZxWalkRow, 'text' | 'gold'>>(rows: R[], place: string, template: string | null,
+    tried: Set<string>): R {
+    const fresh = (r: R) => !tried.has(`${place}|${r.text}`);
+    const pick = rows.find(r => ZxWalk.ways[0]!.test(r.text) && fresh(r))
+      ?? rows.find(r => r.gold && fresh(r))
+      ?? ZxWalk.ways.map(w => rows.find(r => w.test(r.text) && fresh(r))).find(Boolean)
+      ?? rows.find(r => template === 'talk' && /leave/i.test(r.text))
+      ?? rows.find(r => ZxWalk.way(r.text) && /market|road into|green|square/i.test(r.text) && fresh(r))
+      ?? rows.find(r => ZxWalk.way(r.text) && fresh(r))
+      ?? rows.find(r => /^Ways/.test(r.text) && fresh(r))
+      ?? rows.find(r => /^(The way back|Back)$/.test(r.text))
+      ?? rows[0]!;
+    tried.add(`${place}|${pick.text}`);
+    return pick;
+  }
+  // Below the stair, toward the first fight (ZxHour.fight): a blow at a foe in a fight, else the way down, else the
+  // page's lead, else a leave.
+  static below<R extends Pick<ZxWalkRow, 'text' | 'gold'>>(rows: R[], fight: boolean): R {
+    return fight ? rows.find(r => /^Strike|^Attack/i.test(r.text)) ?? rows[0]!
+      : rows.find(r => /down|descend|go in|into the|deeper|below/i.test(r.text)) ?? rows.find(r => r.gold)
+        ?? rows.find(r => /leave/i.test(r.text)) ?? rows[0]!;
   }
   // Each row hovered in turn, and every row's box read before and after: what moved, by the hovered row's words (the
   // owner, 29 November: a row's words shown on hover grew the page under it, moved the row from under the pointer and
