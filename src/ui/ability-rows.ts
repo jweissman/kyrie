@@ -10,15 +10,19 @@ import type { MemberRow } from '../presentation/screen-types';
 export class AbilityRows {
   // Worked out once for each set of abilities, qualities and level, not on every page (OR-1362): what each says is
   // the catalogue's and the member's numbers'. The few lately asked for are kept; never changed by a reader.
+  // Kept for each installation's abilities (Content.abilities is the installation's: OR-8702, campaign isolation).
   static of(m: { abilities?: string[]; attributes?: Record<string, number>; level: number }): MemberRow['abilities'] {
-    const key = JSON.stringify([m.abilities ?? [], m.attributes ?? {}, m.level]), had = this.kept.get(key);
+    const catalogue = Content.abilities;
+    let kept = this.kept.get(catalogue);
+    if (!kept) { kept = new Map(); this.kept.set(catalogue, kept); }
+    const key = JSON.stringify([m.abilities ?? [], m.attributes ?? {}, m.level]), had = kept.get(key);
     if (had && this.keeping) { return had; }
     const rows = this.made(m);
-    this.kept.delete(key); this.kept.set(key, rows);
-    if (this.kept.size > 32) { this.kept.delete(this.kept.keys().next().value!); }
+    kept.delete(key); kept.set(key, rows);
+    if (kept.size > 32) { kept.delete(kept.keys().next().value!); }
     return rows;
   }
-  private static readonly kept = new Map<string, MemberRow['abilities']>();
+  private static readonly kept = new WeakMap<object, Map<string, MemberRow['abilities']>>();
   // Off (the screen's oracle), every row is worked out afresh.
   static keeping = true;
   private static made(m: { abilities?: string[]; attributes?: Record<string, number>; level: number }):

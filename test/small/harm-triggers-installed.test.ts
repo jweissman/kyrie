@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { HarmTriggers } from '../../src/rules/harm-triggers';
 import { CatalogContext } from '../../src/item-catalog';
+import { AbilityRows } from '../../src/ui/ability-rows';
 import { Installed, type InstalledDomain } from '../../src/ports/installed';
 import type { Condition } from '../../src/rules/catalog-schema';
 
@@ -8,7 +9,8 @@ import type { Condition } from '../../src/rules/catalog-schema';
 // each set off their own (campaign isolation, AGENTS.md's standing rulings; r4 §6). They had been kept once a kind for
 // the whole process, by whichever installation asked first: a campaign whose rules define frostbite on cold harm gave
 // it to the next campaign's cold blows, or withheld it from its own if another had asked first. So had a composed
-// thing (a base and what varies it), kept by its id for the process whatever the installation's catalog made of it.
+// thing (a base and what varies it), kept by its id for the process whatever the installation's catalog made of it;
+// and so had a member's ability rows, kept by the abilities' ids whatever the installation said each did.
 const frostbite = { name: 'frostbite', description: 'A made-up bite of the cold.', lifetime: 'persistent', modifiers: {},
   trigger: 'cold' } as unknown as Condition;
 const domain = (id: string, bitten: boolean): InstalledDomain => {
@@ -40,4 +42,17 @@ describe('the conditions a kind of harm sets off', () => {
     expect(Installed.within(other, () => CatalogContext.canon.find('dagger/great')?.name)).not.toBe(first);
     expect(Installed.within(base, () => CatalogContext.canon.find('dagger/great')?.name)).toBe(first);
   });
+  it('tell each installation\'s own abilities in a member\'s rows, asked alternately in one process', () => {
+    const base = Installed.current(), creatures = base.creatures!, id = creatures.abilities()[0]!.id;
+    const asked = creatures as unknown as Record<string, (...a: unknown[]) => unknown>;
+    const own = Object.fromEntries(Object.keys(asked).map(k => [k, (...a: unknown[]) => asked[k]!(...a)]));
+    const renamed = creatures.abilities().map(a => a.id === id ? { ...a, name: 'Another Name' } : a);
+    own.abilities = () => renamed;
+    const other = { ...base, id: 'other', creatures: own as unknown as typeof creatures } as InstalledDomain;
+    const name = () => AbilityRows.of({ abilities: [id], level: 1 })[0]?.name;
+    const first = Installed.within(base, name);
+    expect(Installed.within(other, name)).toBe('Another Name');
+    expect(Installed.within(base, name)).toBe(first);
+  });
 });
+
