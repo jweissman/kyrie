@@ -26,9 +26,9 @@ export class MonoBrowser {
   // meets on its way in what the country alone draws (Origins.meeting), never what a life made at creation draws by
   // who it is, so its first scene stands still when names or the making change (OR-8722: a1's kin's default life,
   // renamed, met the pedlar and the robbers where the specs had met the wagoner and his cart).
-  static async scripted(page: Page, seed: string, origin: string, classId = 'warrior') {
+  static async scripted(page: Page, seed: string, origin?: string, classId = 'warrior') {
     await page.waitForFunction(() => 'kyrieMono' in window, null, { timeout: 120000 });
-    await page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed, origin,
+    await page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed, ...origin ? { origin } : {},
       party: [{ name: 'Wenna', raceId: 'human', classId }] })})`);
     await page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
   }
