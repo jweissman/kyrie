@@ -20,6 +20,8 @@ export interface Placement {
   declines?: Record<string, string>;
   // What an innkeeper's count of the old places says of the place it claims (KitManifest.told).
   told?: { place: string; says: string };
+  // Whether its kit lets it wait until the company nears it (KitManifest.lazy).
+  lazy?: true;
 }
 
 // Places kits into a world being assembled. For each request: bind the slots to committed places, let Deem propose
@@ -60,7 +62,7 @@ export class Composer {
     const place = named[kit.manifest.claims?.[0] ?? ''];
     return { kit: kit.manifest.id, id: request.id, bindings: named, choices, entities, modules,
       ...kit.manifest.declines ? { declines: kit.manifest.declines } : {},
-      ...says && place ? { told: { place, says } } : {} };
+      ...says && place ? { told: { place, says } } : {}, ...kit.manifest.lazy ? { lazy: true as const } : {} };
   }
   // Deem's proposal for each dimension in turn. A proposal that implies more (a chapel the hobs robbed) is accepted
   // only if what it implies can be bound now; those bindings join the placement's.

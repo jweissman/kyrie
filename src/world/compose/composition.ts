@@ -83,7 +83,12 @@ export class Composition {
       modules.push(...placement.modules);
     }
     return { modules: await this.country(modules, placements, source), ledger, trace: composer?.trace ?? new Trace(),
-      placements, refused };
+      placements, refused, ...this.waiting(placements) };
+  }
+  // The placements whose kits let them wait, as the runtime holds them back (Realised.lazy; PendingPlacements).
+  static waiting(placements: readonly Placement[]): Pick<Realised, 'lazy'> {
+    const lazy = placements.filter(p => p.lazy).map(p => ({ id: p.id, modules: p.modules.map(m => m.id) }));
+    return lazy.length ? { lazy } : {};
   }
   // The kits that name nothing of a part (the company's, installed into its country at Play: ModuleExtension), nor of
   // a kit that does, installed with the country, before its first part: a country made ahead holds them, and who comes
