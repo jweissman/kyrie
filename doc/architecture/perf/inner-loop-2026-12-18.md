@@ -32,12 +32,28 @@ The cold half-second is paid once a process; `--no-isolate` already pays it once
 950 files take 242 s and not 950 × their kept times. The warm floor, tens of milliseconds a world and an act, is the
 work itself.
 
+## The warm floor, split
+
+In one process, after three fragments started (medians of ten or twenty):
+
+| Part | Warm ms |
+|---|---|
+| a fragment's start whole (`Tiny.start`, `horizon: []`) | 45 |
+| of it, the session's start (`PlaySession.start`): installing 31 (its grammar match 13.6, the creatures 4.4, joined 1.4, settle 1.2) | 25–46 |
+| Kyr's grammar alone (`ModuleParser.parse`): a two-line fragment; forty places | 1.5–2.3; 20 (about 0.5 a declaration; 12 cold) |
+| the engine's act (a wait, `PlaySession.perform`) | 2.9 |
+| what the company perceives and the screen built after it | 5.1 |
+| `Tiny.play` whole (its label found, the act, the screen, the leaf, the page) | 16.7 |
+
+So **the engine's act is already milliseconds**. A step through the test harness costs about six times the act,
+almost all of it the participant-facing projection the spec usually never reads (r4 §7: headless execution should
+not construct what no one reads). And a world's start is the install, not the grammar alone.
+
 ## What follows (OR-8706's order)
 
-1. **The floor of a warm fragment** (46 ms a world, about 30 an act): profiled as the still turn was, its parts
-   counted; the owner's milliseconds are reached here or not at all. The still turn's finding (the screen, the leaf
-   and perceiving, each worked out once, whole) is likely the act's floor too; a spec that asks no screen should
-   build none.
+1. **The floor of a warm fragment**: a step that asks no page builds none (a Tiny step's projection made lazy: about
+   17 ms to about 3), and the install's 31 ms read stage by stage (its grammar match, the creatures). This is where
+   the owner's milliseconds are, and it is OR-8695's same seam: the projection acquired when it is asked for.
 2. **test/small's 163 world and corpus files** (27% of its time): each moved to the lowest tier that proves its claim,
    or out to the nightly, by the acceptance ladder; the tiers held by a ratchet on test/small's wall time and on its
    world-starting files.
