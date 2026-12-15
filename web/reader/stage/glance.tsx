@@ -407,7 +407,9 @@ export class GlanceStage {
   // Someone talked to is not: a conversation is theirs, and its questions speak of them ("Ask about his work").
   static flat(app: ReaderApp, a: Promoted): Promoted[] {
     const c = GlanceStage.choice(app, a.choice), kids = c?.opens === 'talk' ? [] : c?.children ?? [];
-    const alone = (k: Choice) => k.alone || (/\b(it|its|him|his|her|them|their)\b/i.test(k.label) ? undefined : k.label);
+    // What it is called standing alone is the engine's (Choice.alone, set wherever its label leans on its group's, a
+    // pronoun for what the group names: test/small/alone-set); else its label stands alone (OR-5201).
+    const alone = (k: Choice) => k.alone || k.label;
     if (!kids.length || kids.length > 3 || !kids.every(k => k.command && !k.disabled && !k.children && alone(k))) { return [a]; }
     return kids.map(k => {
       const kid: Promoted = { ...a, choice: k.id, label: alone(k)!, command: k.command! };

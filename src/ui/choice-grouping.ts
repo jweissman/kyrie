@@ -25,7 +25,8 @@ export class ChoiceGrouping {
     travel: { slot: 'exit', param: 'destination', path: ['Go'], moves: true },
     go: { slot: 'exit', param: 'destination', path: ['Go'], moves: true },
     // Beside the way in, how to meet what is heard there: go in to it, or draw it out (the follow-up review).
-    draw_out: { slot: 'exit', param: 'whence', path: ['Draw out what is in there, and wait for it here'] },
+    draw_out: { slot: 'exit', param: 'whence', path: ['Draw out what is in there, and wait for it here'],
+      alone: 'Draw out what is in {whence}, and wait for it here' },
     risk: { slot: 'exit', param: 'destination', path: ['Risk {trap}', '{victim} goes first'], passage: 'hazard',
       via: '{trap}', risk: true },
     change_thing: { slot: 'target', param: 'thing', path: ['{how}'] },
