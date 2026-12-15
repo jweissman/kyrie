@@ -53,6 +53,6 @@ it. The first hour never reaches the arcology, the den, the raiders, the toll, t
 Deferring the five far kits through PendingPlacements (held 2+ hexes away, taken up when neared, shown or imported,
 caught up through the watches it waited) saved about 0.2 s warm and 0.7 s cold, with the same rows and words, but a
 face changed when they were taken up (OR-8741): paintings are the one identity that depends on activation order. So:
-OR-8741 first, then the far kits marked lazy, the raiders' far tellers held, the howe's and the arcology's first-town
+OR-8742 first, then the far kits marked lazy, the raiders' far tellers held, the howe's and the arcology's first-town
 hooks split from their sites (authoring), and the country's drawing served by a country made ahead.
 
