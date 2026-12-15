@@ -312,22 +312,24 @@ export class KnownWays {
   // page's rows). A way is barred where every way the company knows there is blocked, guarded or wants what it has not
   // got, and what bars it is the world's bar (bar). A snare's way is crossed at a risk, whatever the company carries to
   // make it safe (the lead's ruling of 19 December: the rows had called it barred where one way of making it safe
-  // wanted gear). In the order the page lists its exits (Passages.exits): the open first, the nearest kind, by name.
+  // wanted gear), and said crossed at a risk (risk: no way there open, a hazard on it). In the order the page lists
+  // its exits (Passages.exits): the open first, the nearest kind, by name.
   private static readonly stood = new WorldMemo<Stand>();
   static stand(campaign: Campaign, here: string): Stand {
     const actor = campaign.playerActor ?? 'party', w = campaign.world;
     return this.stood.of(w, `${actor}|${here}`, () => {
-      const entities = ObservationText.presented(w), shut = new Map<string, boolean>();
+      const entities = ObservationText.presented(w), shut = new Map<string, boolean>(), open = new Set<string>();
       for (const way of new PassageModel(w, actor, entities).ways(here)) {
         shut.set(way.to, (shut.get(way.to) ?? true) && ['blocked', 'guarded', 'needs'].includes(way.status));
+        if (way.status === 'open') { open.add(way.to); }
       }
       const passages = new Passages(entities, w, actor), order = KnownWays.order;
       return { here, ways: [...shut].map(([to, barred]) => {
-        const bars = barred ? this.bar(campaign, here, to) : undefined;
-        return { to, barred, ...bars ? { bars } : {}, rank: order.indexOf(passages.transition(here, to)),
-          name: entities.get(to)?.name ?? to };
+        const bars = barred ? this.bar(campaign, here, to) : undefined, risk = !barred && !open.has(to);
+        return { to, barred, ...bars ? { bars } : {}, ...risk ? { risk } : {},
+          rank: order.indexOf(passages.transition(here, to)), name: entities.get(to)?.name ?? to };
       }).sort((a, b) => Number(a.barred) - Number(b.barred) || a.rank - b.rank || a.name.localeCompare(b.name))
-        .map(({ to, barred, bars }) => ({ to, barred, ...bars ? { bars } : {} })) };
+        .map(({ to, barred, bars, risk }) => ({ to, barred, ...bars ? { bars } : {}, ...risk ? { risk } : {} })) };
     });
   }
   private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];

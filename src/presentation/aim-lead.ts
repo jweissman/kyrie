@@ -1,6 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { type Entity, type Objective, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
-import type { Stand } from './stand';
+import type { Stand, StandWay } from './stand';
 import { Stakes } from './stakes';
 import type { ResolvedTarget } from './objective-target';
 import { AimAdvances } from './aim-advances';
@@ -172,11 +172,20 @@ export class AimLeading {
     // Nothing it waits on is known to lie within, so the rooms are exploration, never gold (the lead's ruling of 13
     // November, PL-23: the debt's gold had walked the hobs' hold into an empty spy-crack); the lead says so, a frontier
     // the page names (AimContinuity), its next the way in, or what bars it (Ironkeep's portcullis).
-    const into = inward.find(e => !e.barred), bar = inward.find(e => e.barred)?.bars;
+    const into = this.weighed(campaign, stand, inward).find(e => !e.barred), bar = inward.find(e => e.barred)?.bars;
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
     if (!into && bar) { return { aim, source: 'barred', next: [bar] }; }
     return into ? { aim, source: 'deeper', next: [into.to] } : this.unfinished(campaign, stand, aim);
+  }
+  // The ways on from here, those crossed at a risk last where dwellers here would fall on the company: a snare's way is
+  // crossed at a risk (the lead's ruling of 19 December), but its handling is an act done in place, and the dwellers
+  // fall on a company that lingers, so an open way wins where there is one, even a longer one (the ruling of 19
+  // December on the adit's crossing: the gold had said the quieting words over the air shaft among the goblins, where
+  // the old stope led on to the pump-room unfought). Where none is open, the way at a risk is still the lead's.
+  private static weighed(campaign: Campaign, stand: Stand, ways: readonly StandWay[]): readonly StandWay[] {
+    if (!ways.some(e => e.risk) || !Guarded.fallOn(campaign, stand.here)) { return ways; }
+    return ways.toSorted((a, b) => Number(!!a.risk) - Number(!!b.risk));
   }
   // Within a site, every way on from here been along, and a room of it still to be gone to past them (rest): its first
   // step there, back through rooms been to, as from anywhere in the site (OR-7363: the robbers' camp a dead end, back
