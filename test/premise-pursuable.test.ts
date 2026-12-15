@@ -6,6 +6,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import { Narrator } from '../src/presentation/narrator';
 import { Stakes } from '../src/presentation/stakes';
 import { EntityIndex, Spatial } from 'kyr-lang';
+import { Pursuit } from '../src/session/pursuit';
 
 // Every origin's premise is pursuable from the first page (the blind playtest, 13 November: BP-05). "A dead man's
 // map" named Greyhold, the map drew it, and nothing routed to it. On a1, each origin's own errand: where it sends the
@@ -34,7 +35,7 @@ describe('the first page of every origin on a1', () => {
         ...screen.mapped ?? []];
       const routed = plans.some(p => reach.has(p.id)) || named.some(id => here.has(id))
         || [...reach].some(id => here.has(id) && byId.get(id)?.space?.kind === 'settlement');
-      Undertakings.follow(c, aim.id);
+      Pursuit.follow(c, aim.id);
       const gold = Narrator.leaf(c, ScreenModel.build(c)).glance?.acts.find(a => a.continues);
       if (!routed || !gold) {
         out.push(`${origin}: at ${screen.place.id}, toward ${named.join(',')}; routed ${routed}; gold ${gold?.label}`);

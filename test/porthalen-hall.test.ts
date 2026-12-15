@@ -2,7 +2,7 @@ import { KnownWays } from '../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { FirstQuarter } from '../scripts/first-quarter';
 import { AutoplayRun } from '../src/autoplay/run';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import type { Quarter } from '../scripts/first-quarter';
@@ -48,7 +48,7 @@ describe('Porthalen Hall, by the gold', () => {
       // (The Hall's avenue off the home fields, its quarter: KnownWays.quarterFirst, OR-8098.)
       for (const a of KnownWays.quarterFirst(c, x)) { await s.leg(a); }
     }
-    Undertakings.follow(c, 'region__s1_rooke_aim_seal');
+    Pursuit.follow(c, 'region__s1_rooke_aim_seal');
     const screen = ScreenModel.build(c), g = Narrator.leaf(c, screen).glance!;
     expect(screen.place.name).toBe('the forecourt of Porthalen Hall');
     expect(g.acts.filter(a => a.continues)).toEqual([]);

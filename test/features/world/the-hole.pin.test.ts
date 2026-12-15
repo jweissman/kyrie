@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { Grounds } from '../../../src/presentation/grounds';
 import { Surfaces } from '../../../src/presentation/surfaces';
-import { Undertakings } from '../../../src/presentation/undertakings';
+import { Pursuit } from '../../../src/session/pursuit';
 import { ModuleWriter } from 'kyr-lang';
 
 // The second opening (OR-2310; doc/design/direction-2026-11-28-openings.md): "it began the morning an army appeared on
@@ -30,7 +30,7 @@ ${given}  }
   const start = (given = '', seed = 'tiny') => Tiny.start(farm(given), { horizon: [], seed });
   const id = (local: string) => `tarmy__${local}`;
   // The aim taken up, as the page's row does (its id the staging's, not the fragment's own).
-  const take = (t: Tiny) => { Undertakings.follow(t.campaign, id('hidden_out')); t.look(); };
+  const take = (t: Tiny) => { Pursuit.follow(t.campaign, id('hidden_out')); t.look(); };
   const aspects = (t: Tiny) => new Set([...t.glance.acts, ...t.glance.offer?.rest ?? []].flatMap(a => a.aspects));
   beforeAll(() => { Grounds.mode = 'strict'; });
   afterAll(() => { Grounds.mode = 'production'; });

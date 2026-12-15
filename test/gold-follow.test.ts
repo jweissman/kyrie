@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Undertakings } from '../src/presentation/undertakings';
 import type { Glance as View } from '../src/presentation/glance-types';
 import { Glanced } from './support/glanced';
+import { Pursuit } from '../src/session/pursuit';
 
 // Gold is the next step of the one aim the player chose to follow, and nothing else (the owner, 12 November): a new
 // character sees none; following an aim gives one act its gold; another aim, however interesting, is never gold;
@@ -19,7 +20,7 @@ describe('gold, by Follow this', () => {
     expect([Undertakings.followed(c), gold(g.glance)]).toEqual([undefined, []]);
     // Followed, one act is its next step, and that act alone is gold.
     const errand = Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id;
-    Undertakings.follow(c, errand);
+    Pursuit.follow(c, errand);
     const followed = Glanced.of(s).glance;
     expect(gold(followed).map(a => a.continues)).toEqual([true]);
     // Out on the landing, among the town's own aims and notices, still the one.
@@ -28,12 +29,12 @@ describe('gold, by Follow this', () => {
     // Another aim followed instead: the gold is its, and not the debt's.
     const other = Undertakings.held(c).find(o => o.id !== Undertakings.followed(c)?.id);
     if (other) {
-      Undertakings.follow(c, other.id);
+      Pursuit.follow(c, other.id);
       expect(Undertakings.followed(c)?.id).toBe(other.id);
       expect(gold(Glanced.of(s).glance).length).toBeLessThanOrEqual(1);
     }
     // Let go of, nothing is gold.
-    Undertakings.follow(c);
+    Pursuit.follow(c);
     expect(gold(Glanced.of(s).glance)).toEqual([]);
   }, 120000);
 });

@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Undertakings } from '../src/presentation/undertakings';
 import { Glanced } from './support/glanced';
+import { Pursuit } from '../src/session/pursuit';
 
 // The aim chosen goes on into its own next part, whatever else arises beside it (the owner's play of 11 November: the
 // rats chosen and killed, two aims arose, the nest and the old ways beyond, and the page had fallen back to the
@@ -16,7 +17,7 @@ describe('a chosen aim, its part done', () => {
     c.commitWorld(c.world.apply([{ kind: 'assert', call: call(`${t}_given`, `${t}_rats_job`) },
       { kind: 'retract', call: call('at', 'party', c.world.one('at', 'party')!) },
       { kind: 'assert', call: call('at', 'party', `${t}_cellar`) }]));
-    Undertakings.follow(c, `${t}_rats_job_aim`);
+    Pursuit.follow(c, `${t}_rats_job_aim`);
     // What the fight won brings, as a command's end reads it: the job's part done, the run seen.
     const before = Undertakings.held(c).map(o => o.id);
     c.commitWorld(c.world.apply([{ kind: 'assert', call: call('knows', 'party', `${t}_rats_source`) },
@@ -26,7 +27,7 @@ describe('a chosen aim, its part done', () => {
     // 19 November): not one more aim beside the nest's.
     expect(Undertakings.held(c).map(o => o.id)).toContain(`${t}_rats_job_run`);
     expect(Undertakings.held(c).map(o => o.id)).not.toContain(`${t}_onward_sought`);
-    Undertakings.after(c, before);
+    Pursuit.after(c, before);
     expect(Undertakings.followed(c)?.id).toBe(`${t}_rats_job_run`);
     expect(Undertakings.chosen(c)).toBe(true);
     // In the dark of the cellar, a light first; then the way down the run is the aim's, and carries it on.

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Glance } from '../src/presentation/glance';
 import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 
 // The aim followed is the engine's, by id (Mission 19, journal and intentions; the handoff's first repair): the
 // player's choice, or the company's own errand, and nothing else (the owner's play of 7 November: the aim followed had
@@ -24,14 +25,14 @@ describe('the aim followed', () => {
     // Nor the one taken up, until the player follows it.
     expect(followed()).toBeUndefined();
     const rats = j.screen().aims!.find(a => /Clear the rats out of the corn-store cellar/.test(a.text))!;
-    Undertakings.follow(j.campaign, rats.id);
+    Pursuit.follow(j.campaign, rats.id);
     expect([Undertakings.followed(j.campaign)?.id, Undertakings.chosen(j.campaign)]).toEqual([rats.id, true]);
     // Leads that say "your aim" are the rats': none of the other jobs' people, who are "another aim".
     const leads = Glance.of(j.campaign, j.screen(), undefined, { kept: [], known: true, changed: [] }).acts;
     expect(leads.filter(a => a.note === 'your aim' || a.note === 'toward your aim').map(a => a.label).join(' | '))
       .toMatch(/landing|corn-store/i);
     // Given back, nothing is followed: the wanderer has no errand to fall back on.
-    Undertakings.follow(j.campaign);
+    Pursuit.follow(j.campaign);
     expect([Undertakings.followed(j.campaign), Undertakings.chosen(j.campaign)]).toEqual([undefined, false]);
   }, 120000);
 });

@@ -5,6 +5,7 @@ import { Undertakings } from '../src/presentation/undertakings';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import type { PlaySession } from '../src/session/play-session';
+import { Pursuit } from '../src/session/pursuit';
 
 // Where what the aim waits on is found by searching, the place it is searched for is never idle until it has been: a
 // company that came to the inn's back garden over the boundary stones and wandered off to the shrine unsearched had
@@ -21,7 +22,7 @@ describe('the boundary stones', () => {
     const s = await DrawnWorld.start('a1', { origin: 'wanderer', party: [{ name: 'Wynn', raceId: 'human',
       classId: 'bard' }] }, NodeBundleSource.shared);
     const c = s.campaign;
-    Undertakings.follow(c, Undertakings.held(c).find(o => /boundary stones/.test(o.text))!.id);
+    Pursuit.follow(c, Undertakings.held(c).find(o => /boundary stones/.test(o.text))!.id);
     for (const to of [/^To the landing/, /^Into the Lucky Phoenix/, /^Out to the inn's back garden/,
       /^To the shrine/]) {
       await Offered.take(s, to);

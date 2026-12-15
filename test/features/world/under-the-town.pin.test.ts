@@ -7,6 +7,7 @@ import { Undertakings } from '../../../src/presentation/undertakings';
 import { PlayerView } from '../../../src/presentation/player-view';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { FirstQuarter } from '../../../scripts/first-quarter';
+import { Pursuit } from '../../../src/session/pursuit';
 
 // Under the town (doc/design/first-hour-beats.md, 15–35 minutes): fewer, stranger things below, and one sight of awe
 // at the bottom. The warrior walks by the gold from the corn-store's rats job down through the cellar, the runs, the
@@ -28,7 +29,7 @@ describe('under the town, by the gold', () => {
     for (let step = 0; step < spec.steps && c.running && !c.world.test({ kind: 'call', name: 'region__s1_ud_beheld',
       args: ['party'] } as never); step++) {
       const aims = Undertakings.held(c);
-      if (aims.length && !Undertakings.followed(c, aims)) { Undertakings.follow(c, FirstQuarter.nearest(s, aims).id); }
+      if (aims.length && !Undertakings.followed(c, aims)) { Pursuit.follow(c, FirstQuarter.nearest(s, aims).id); }
       const sit = AutoplayRun.situation(s, step, true, 'undertaking');
       // A fight met is answered, as a player at the fourth level answers it, by choosing it: the page leads into none
       // that could end the one who plays (OR-412: the vault's keeper), and, the aim's own beyond one alone, says to

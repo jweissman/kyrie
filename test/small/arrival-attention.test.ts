@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Arrivals } from '../support/arrivals';
-import { Undertakings } from '../../src/presentation/undertakings';
+import { Pursuit } from '../../src/session/pursuit';
 import { Travel } from '../../src/session/travel';
 import { ArrivalAttention } from '../../src/presentation/arrival-attention';
 
@@ -38,7 +38,7 @@ describe('where a leg comes', () => {
     // And the reasons' own rows (OR-5412: AttentionReads) held to the whole frame's verdict at every leg.
     ArrivalAttention.checking = true; ArrivalAttention.checked.asked = 0; ArrivalAttention.checked.differ.length = 0;
     for (const [passage, to, reasons, stops] of cases) {
-      if (to === 'well' && passage === 'p10') { Undertakings.follow(c, 'arrivals__water'); }
+      if (to === 'well' && passage === 'p10') { Pursuit.follow(c, 'arrivals__water'); }
       if (to === 'well' && passage === 'p11') { await s.leg('arrivals__riddle'); Arrivals.returning(s); }
       const before = Travel.condition(c), way = Arrivals.way(s, passage);
       const event = await s.leg(way);

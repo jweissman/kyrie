@@ -20,6 +20,7 @@ import { KnownWays } from '../src/presentation/known-ways';
 import { Stakes } from '../src/presentation/stakes';
 import { Itineraries } from '../src/presentation/itinerary';
 import type { PlaySession } from '../src/session/play-session';
+import { Pursuit } from '../src/session/pursuit';
 
 interface Step { step: number; command: string; place: string; minute: number; fight: boolean; taken: string[];
   done: string[]; under: boolean }
@@ -83,8 +84,8 @@ export class FirstQuarter {
       // (OR-417: the Hall cellar's rats beyond a mage and the hand, Carlin in the taproom).
       const help = between ? glance?.acts.find(a => a.why === 'help') : undefined;
       const next = !help && (fro || between) ? aims.find(o => o.id !== Undertakings.followed(c, aims)?.id) : undefined;
-      if (next) { Undertakings.follow(c, next.id); }
-      else if (aims.length && !Undertakings.followed(c, aims)) { Undertakings.follow(c, this.nearest(s, aims).id); }
+      if (next) { Pursuit.follow(c, next.id); }
+      else if (aims.length && !Undertakings.followed(c, aims)) { Pursuit.follow(c, this.nearest(s, aims).id); }
       // Nor, the need said, does a player take the way it says is beyond them while nothing else is led (its four still
       // show it: only gold is the aim's step).
       // Nor, the aim's place shut to it (Shut: the press-door locked, nothing to open it), a way or a walk back to it.

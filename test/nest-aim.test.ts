@@ -5,7 +5,7 @@ import { Journey } from '../src/session/journey';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import type { PlaySession } from '../src/session/play-session';
 
 // The aim's gold where the aim is (round 7, both players): in the rats' nest, with the nest's aim followed and the
@@ -38,7 +38,7 @@ describe('the rats\' nest', () => {
     await choose(s, /rats_job_ask/);
     await walk('region__s1_u_warren');
     await s.perform('attack(region__s1_u_rats)');
-    Undertakings.follow(s.campaign, 'region__s1_u_rats_job_run');
+    Pursuit.follow(s.campaign, 'region__s1_u_rats_job_run');
     await choose(s, /nest_way/);
     // A light made only where none burns: a second, lit before the buck, had given him the first blow as the dice
     // fall with the hour (the walk a minute longer by the market street, OR-8098).

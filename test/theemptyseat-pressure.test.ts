@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import steps from './fixtures/theemptyseat/journey.json';
@@ -131,7 +131,7 @@ describe('the Empty Seat carries causes across acts', () => {
       'Ask Hest for the latest news from Dun Rì');
     expect(j.holds('knows', 'party', 'ri_siege_begun')).toBe(true);
     expect(j.holds('ordersGiven', 'party')).toBe(false);
-    Undertakings.follow(j.campaign, 'theemptyseat__council_warning');
+    Pursuit.follow(j.campaign, 'theemptyseat__council_warning');
     const glance = Narrator.leaf(j.campaign, ScreenModel.build(j.campaign)).glance!;
     expect(glance.acts.filter(act => act.continues)).toHaveLength(1);
     await j.play('>theemptyseat__oath_hall');

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Glanced } from './support/glanced';
 import { PlayerView } from '../src/presentation/player-view';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 
 // What the page leads with is what the aim followed asks (the owner, 4 November: talking to Theren about the rats
 // was not marked while the rats job was followed, and the first thing on each page was). Family leads while the
@@ -22,7 +22,7 @@ describe('the aim followed leads', () => {
     await take(/^Read the notice/);
     await g.to('region__s2_shop');
     await take(/^Ask .* about the rats/);
-    Undertakings.follow(c, 'region__s2_u_rats_job_aim');
+    Pursuit.follow(c, 'region__s2_u_rats_job_aim');
     const glance = await g.to('region__s2_green');
     const brother = glance.acts.find(a => a.choice === 'drover__son#talk');
     expect(glance.acts[0]!.choice).not.toBe('drover__son#talk');

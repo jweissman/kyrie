@@ -6,6 +6,7 @@ import { Glanced } from '../support/glanced';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { CompanyGoals } from '../../web/reader/company-goals';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
+import { Pursuit } from '../../src/session/pursuit';
 
 // The gold follows the job taken up (OR-7985). On the cold round of 7 December Edith, following "Earn your living",
 // asked Holgar about the rats in the corn-store and took the job; for the rest of the round the gold led back to the
@@ -42,7 +43,7 @@ const start = () => Tiny.start(`Module standing "A standing" { ${town} }`, { hor
 describe('a job taken up', () => {
   it('is followed, the gold on its way, and the aim it was taken over is followed again once it is done', async () => {
     const t = await start(), c = t.campaign;
-    Undertakings.follow(t.campaign, 'standing__living'); t.look();
+    Pursuit.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store');
     expect(Undertakings.followed(c)?.id).toBe('standing__rats_job_aim');
     await t.play('Take your leave');
@@ -54,19 +55,19 @@ describe('a job taken up', () => {
   // for work at Finnan's, had gone round between the stair and the stones (World › The first level led on).
   it('is not followed over an aim of a story the player follows, only over the life\'s own errand', async () => {
     const t = await Tiny.start(town, { horizon: [], seed: 'job', party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
-    Undertakings.follow(t.campaign, 't__living'); t.look();
+    Pursuit.follow(t.campaign, 't__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store');
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__living');
   }, 30000);
   it('is not a rumour among several that a question gave rise to', async () => {
     const t = await start(), c = t.campaign;
-    Undertakings.follow(t.campaign, 'standing__living'); t.look();
+    Pursuit.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'for news');
     expect(Undertakings.followed(c)?.id).toBe('standing__living');
   }, 30000);
   it('can be set aside for any aim held, by the Follow rows the company\'s page draws', async () => {
     const t = await start();
-    Undertakings.follow(t.campaign, 'standing__living'); t.look();
+    Pursuit.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store', 'Take your leave');
     const frame = Glanced.of(t.session).frame(), state = { frame, view: 'here', open: [], cursor: 0 } as unknown as AppState;
     const app = { get state() { return state; } } as unknown as ReaderApp;

@@ -29,6 +29,7 @@ import { Focusing, type Focus, type Conversation } from './focus';
 import type { Told as Opened } from '../presentation/prologue';
 import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
+import { Pursuit } from './pursuit';
 
 // digest: what the game was after it (see Digest).
 export interface TranscriptStep { command: string; combat?: Command[]; digest?: string }
@@ -346,7 +347,7 @@ export class PlaySession {
           return { words, voiced: [...barked, ...words.told, ...Telling.tell(this.campaign, event)] };
         })));
         open.reach('told');
-        open.time('settle', () => Costs.time('aims', () => Undertakings.after(this.campaign, aims, asked)));
+        open.time('settle', () => Costs.time('aims', () => Pursuit.after(this.campaign, aims, asked)));
         open.reach('settled');
         const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(this.campaign)));
         this.steps.push({ command, ...combat.length ? { combat } : {}, digest });
@@ -422,7 +423,7 @@ export class PlaySession {
       combat: [], response: '' };
   }
   // An aim set aside, gone back to where it has a step, read from the frame now the command has ended.
-  private resumed() { this.spend('settle', () => Costs.time('aims', () => Undertakings.resume(this.campaign, id => AimOpen.open(this.campaign, id)))); }
+  private resumed() { this.spend('settle', () => Costs.time('aims', () => Pursuit.resume(this.campaign, id => AimOpen.open(this.campaign, id)))); }
   // A fight's turn put to the player's controller: while it waits, the fight's page may be drawn (Campaign.fighting).
   private async asked(controller: CombatController, battle: Battle): Promise<Command> {
     this.campaign.fighting = true;
@@ -434,7 +435,7 @@ export class PlaySession {
     // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now (a stale one is
     // refused).
     if (aim && !Undertakings.held(this.campaign).some(o => o.id === aim)) { throw new Error(`No aim ${aim} is held`); }
-    Undertakings.follow(this.campaign, aim || undefined);
+    Pursuit.follow(this.campaign, aim || undefined);
     this.steps.push({ command: `follow:${aim}`, digest: Digest.of(this.campaign) });
     // Told as the act it is, a decision, not by the aim's words again: the row taken said them, and the menu leads
     // toward it in gold (the owner, 29 November: "If we're letting you take up that aim, and it's in the recommended

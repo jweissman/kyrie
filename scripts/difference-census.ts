@@ -20,6 +20,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { PlayerView } from '../src/presentation/player-view';
 import { CampaignTick } from '../src/campaign/campaign-tick';
 import { FirstQuarter } from './first-quarter';
+import { Pursuit } from '../src/session/pursuit';
 
 export type Kind = 'met' | 'spoke' | 'offered' | 'found' | 'answered';
 export const kinds: Kind[] = ['met', 'spoke', 'offered', 'found', 'answered'];
@@ -82,7 +83,7 @@ export class DifferenceCensus {
     sets: Record<Kind, Set<string>> }, step: number): Promise<boolean> {
     const { s, player, metrics, sets } = at, c = s.campaign, aims = Undertakings.held(c);
     for (const o of aims) { sets.offered.add(`aim:${this.key(o.id)}`); }
-    if (aims.length && !Undertakings.followed(c, aims)) { Undertakings.follow(c, FirstQuarter.nearest(s, aims).id); }
+    if (aims.length && !Undertakings.followed(c, aims)) { Pursuit.follow(c, FirstQuarter.nearest(s, aims).id); }
     for (const p of ScreenModel.build(c).people) {
       const e = c.module.entities.find(x => x.id === p.id);
       if (e?.type === 'group') { sets.met.add(this.person(p.id, e.name)); }

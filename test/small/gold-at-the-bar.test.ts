@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Alone } from '../support/alone';
 import type { Journey } from '../../src/session/journey';
-import { Undertakings } from '../../src/presentation/undertakings';
+import { Pursuit } from '../../src/session/pursuit';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
@@ -29,7 +29,7 @@ class Bar {
       exports: ['green', 'bar', 'far', 'innkeeper'], imports: { post: 'bar', market: 'green', provider: 'innkeeper' }, ...seed ? { seed } : {} });
     a.journey.coin(coin);
     const aim = a.journey.campaign.module.objectives?.find(o => /onward$/.test(o.id))?.id;
-    Undertakings.follow(a.journey.campaign, aim);
+    Pursuit.follow(a.journey.campaign, aim);
     await a.journey.play('To the bar on the road');
     return a.journey;
   }

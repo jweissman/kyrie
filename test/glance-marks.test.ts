@@ -5,7 +5,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ChoiceList } from '../src/presentation/choice-list';
 import { Attending } from '../src/presentation/attending';
 import { Glanced } from './support/glanced';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 
 // What a choice risks is said on it before it is chosen (the cold review's quick corrections): a way with no coming
 // back, and a fight and how it would go, on the glance and wherever else the page draws the choice; the one that
@@ -29,7 +29,7 @@ class Pipe {
         party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }, { name: 'Bo', raceId: 'human', classId: 'warrior' }] }) });
     return PlaySession.start(source.resolve('gm.campaign.json'), 'gm', source).then(s => {
       // The aim followed, as a player would choose it: none is followed for them (the owner, 12 November).
-      Undertakings.follow(s.campaign, 'g__down');
+      Pursuit.follow(s.campaign, 'g__down');
       return s;
     });
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Undertakings } from '../../src/presentation/undertakings';
+import { Pursuit } from '../../src/session/pursuit';
 
 // Under a town, gone through, the way up is led, marked, by a way the company can take (OR-411). On thorn's
 // gold-follower, the dead laid and the priest to be told, the way toward the churchyard had gone by the crypt's stair
@@ -42,7 +42,7 @@ describe('under a town, gone through', () => {
     for (const way of ['go(t__mouth,t__adit)', 'go(t__cut,t__hall)', 'go(t__arch,t__crypt)', 'go(t__arch,t__hall)']) {
       await t.perform(way);
     }
-    Undertakings.follow(t.campaign, 't__tell');
+    Pursuit.follow(t.campaign, 't__tell');
     t.look();
     const walked: string[] = [];
     for (let step = 0; step < 6 && t.where() !== 't__green'; step++) {

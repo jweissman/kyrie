@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { Act } from '../web/reader/stage/act';
 import { Wayfinder } from '../web/reader/stage/wayfinder';
@@ -53,7 +53,7 @@ async function taken(level: number): Promise<Glanced> {
   await g.s.leg('region__s1_u_pickers_job_ask');
   await g.to('region__s1_chandlery');
   // Followed, as the playtester followed it in the Notes.
-  Undertakings.follow(g.s.campaign, 'region__s1_u_pickers_job_aim');
+  Pursuit.follow(g.s.campaign, 'region__s1_u_pickers_job_aim');
   return g;
 }
 

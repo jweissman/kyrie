@@ -12,7 +12,7 @@ import type { Screen } from '../presentation/screen-types';
 import { Typography } from '../presentation/typography';
 import { AimSaid } from '../presentation/aim-said';
 import { ReckonedAhead } from '../presentation/reckoned-ahead';
-import { Undertakings } from '../presentation/undertakings';
+import { Pursuit } from '../session/pursuit';
 import { Promises } from '../presentation/promises';
 import { TerminalScene, type Turned } from './terminal-scene';
 import { PlayTool } from './play-tool';
@@ -430,7 +430,7 @@ export class Runner {
     const id = typeof by === 'number' ? aims[by - 1]?.id ?? String(by) : by;
     if (id !== null && !aims.some(a => a.id === id)) { return { error: `no aim: ${id}` }; }
     this.now = undefined;
-    if (id !== null) { await this.session.leg(`follow:${id}`); } else { Undertakings.follow(this.campaign); }
+    if (id !== null) { await this.session.leg(`follow:${id}`); } else { Pursuit.follow(this.campaign); }
     return this.said('look');
   }
   // A lens looked through: no world act, no time; its acts as the offer, each as the scene offers it (Offers ranks a

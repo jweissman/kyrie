@@ -11,6 +11,7 @@ import type { Successor } from '../src/presentation/glance-types';
 import { AimAdvances } from '../src/presentation/aim-advances';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { Pursuit } from '../src/session/pursuit';
 
 // The thread of the gold, followed from the reason the company came (the owner's player report, 12 November: led
 // out of a place and back to it, and nothing there to advance the aim). A company that follows its errand and takes
@@ -26,7 +27,7 @@ class Thread {
     // and with no map carried the step across is said, never gold (OR-7112).
     Earned.grant(s.campaign);
     const c = s.campaign, trail: string[] = [], seen = new Map<string, number>();
-    Undertakings.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
+    Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     let next: Successor | undefined;
     for (let i = 0; i < most && c.running; i++) {
       const aim = Undertakings.followed(c)?.id;
@@ -71,7 +72,7 @@ describe('the gold\'s thread', () => {
     const s = await DrawnWorld.start('kahitude', { origin: 'map', party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] },
       NodeBundleSource.shared);
     const c = s.campaign, aim = Undertakings.held(c).find(o => Undertakings.errand(c, o))!;
-    Undertakings.follow(c, aim.id);
+    Pursuit.follow(c, aim.id);
     const door = c.world.related('revealedBy').find(r => r.args[0] === 'origin__cache')!;
     const place = c.module.observations!.find(o => o.teaches === door.args[1])!.place!;
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', c.world.one('at', 'party')!) },
@@ -85,7 +86,7 @@ describe('the gold\'s thread', () => {
     const s = await DrawnWorld.start('a1', { origin: 'map',
       party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
     const c = s.campaign, aim = Undertakings.held(c).find(o => Undertakings.errand(c, o))!;
-    Undertakings.follow(c, aim.id);
+    Pursuit.follow(c, aim.id);
     const door = c.world.related('revealedBy').find(r => r.args[0] === 'origin__cache')!;
     const place = c.module.observations!.find(o => o.teaches === door.args[1])!.place!;
     await GeneratedWorld.travel(s, place);
@@ -108,7 +109,7 @@ describe('the gold\'s thread', () => {
       party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
     const c = s.campaign;
     await s.leg(PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
-    Undertakings.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
+    Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     GeneratedWorld.put(s, 'w2_hall');
     await s.leg(PlayerView.choices(c).find(x => /light a candle|light a torch/i.test(x.choice.name))!.choice.id);
     const next = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.continues);
@@ -122,7 +123,7 @@ describe('the gold\'s thread', () => {
       party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
     const c = s.campaign;
     await s.leg(PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
-    Undertakings.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
+    Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     GeneratedWorld.put(s, 'w2');
     const next = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.continues);
     expect(next?.choice).toMatch(/^exit:region__w2_stair\//);

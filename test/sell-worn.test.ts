@@ -6,6 +6,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Undertakings } from '../src/presentation/undertakings';
 import { Carriers } from '../src/presentation/carriers';
+import { Pursuit } from '../src/session/pursuit';
 
 // Selling what someone of the company has on or in hand is asked about first: a bard's only crossbow had gone at one
 // key, and a companion's armour sat on the counter with the rest (round 7).
@@ -29,7 +30,7 @@ describe('a sale of what is in hand', () => {
     const c = s.campaign, shop = c.world.one('at', 'region__s2_merchant')!;
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', c.world.one('at', 'party')!) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', shop) }]));
-    Undertakings.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
+    Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     const worn = Carriers.worn(c), led = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts;
     expect(worn.size).toBeGreaterThan(0);
     const done = (a: (typeof led)[number]) => [a.command ?? '', a.for ?? '', ...(a.inside ?? []).filter(x => x.aspects.includes('undertaking')).map(x => x.command)];

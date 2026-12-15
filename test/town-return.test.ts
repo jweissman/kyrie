@@ -3,6 +3,7 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import { Glanced } from './support/glanced';
 import type { CreatureStore } from '../src/creature-store';
 import type { PlaySession } from '../src/session/play-session';
+import { Pursuit } from '../src/session/pursuit';
 
 // Back in town with what was won, the page leads with what it can be put to: someone here who buys a treasure the
 // company carries, someone who teaches what it has earned and can pay for (a company back from a site was shown
@@ -57,7 +58,7 @@ describe('back in town with what was won', () => {
       { kind: 'assert', call: ModuleWriter.call('earned', s.campaign.playerActor ?? 'party', 'the_map') }]));
     await s.leg(PlayerView.choices(s.campaign).find(x => /^Ask .*old cisterns/.test(x.choice.name))!.choice.id);
     // The aim it gives followed, as the player chooses it (the owner, 12 November: none is followed for them).
-    Undertakings.follow(s.campaign, Undertakings.held(s.campaign).find(o => !before.has(o.id))!.id);
+    Pursuit.follow(s.campaign, Undertakings.held(s.campaign).find(o => !before.has(o.id))!.id);
     expect(Glanced.of(s).glance.acts[0]).toMatchObject({ label: 'Set out for Moonlake', why: 'named' });
   }, 120000);
 });

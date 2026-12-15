@@ -20,6 +20,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import { ScreenViews } from '../../src/presentation/screen-views';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
+import { Pursuit } from '../../src/session/pursuit';
 
 // A game played for its glance (OWN-18, OWN-19): each command as the page does it, and the page told of it, with
 // what the glance led with and what the page draws to choose among.
@@ -42,7 +43,7 @@ export class Glanced {
   // owner, 12 November), and a spec of the page with an aim is of a player who has chosen one.
   static following(s: PlaySession): PlaySession {
     const errand = Undertakings.held(s.campaign).find(o => Undertakings.errand(s.campaign, o));
-    if (errand) { Undertakings.follow(s.campaign, errand.id); }
+    if (errand) { Pursuit.follow(s.campaign, errand.id); }
     return s;
   }
   static of(s: PlaySession) { return new Glanced(s); }

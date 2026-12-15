@@ -3,6 +3,7 @@ import { Tiny } from './support/tiny';
 import { Undertakings } from '../src/presentation/undertakings';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { PlayerView } from '../src/presentation/player-view';
+import { Pursuit } from '../src/session/pursuit';
 
 // An aim set aside for another is followed again when that one is done (OR-179, undertaking continuity): the warrior's
 // walk let Bran out, his sale followed, then chose the cold boat at the pans, and once it was fetched nothing was
@@ -24,8 +25,8 @@ const yard = `
 describe('an aim set aside', () => {
   it('is followed again once the one chosen over it is done, and said as the aim now', async () => {
     const t = await Tiny.start(yard), c = t.campaign;
-    Undertakings.follow(c, 't__sale');
-    Undertakings.follow(c, 't__boat');
+    Pursuit.follow(c, 't__sale');
+    Pursuit.follow(c, 't__boat');
     const before = PlayerView.observe(c);
     await t.perform('t__fetch(party,t__yard)');
     expect(Undertakings.followed(c)?.id).toBe('t__sale');
@@ -34,15 +35,15 @@ describe('an aim set aside', () => {
   });
   it('is not one never chosen: with nothing set aside, nothing is followed when the aim followed is done', async () => {
     const t = await Tiny.start(yard), c = t.campaign;
-    Undertakings.follow(c, 't__boat');
+    Pursuit.follow(c, 't__boat');
     await t.perform('t__fetch(party,t__yard)');
     expect(Undertakings.followed(c)).toBeUndefined();
   });
   it('is dropped from those set aside once it is done itself', async () => {
     const t = await Tiny.start(yard.replace('Objective sale when not sold(party)',
       'Objective sale when not sold(party) and not heard(party)')), c = t.campaign;
-    Undertakings.follow(c, 't__sale');
-    Undertakings.follow(c, 't__boat');
+    Pursuit.follow(c, 't__sale');
+    Pursuit.follow(c, 't__boat');
     await t.perform('t__fetch(party,t__yard)');
     expect(Undertakings.followed(c)).toBeUndefined();
     expect(c.tickState.current.following).toBeUndefined();

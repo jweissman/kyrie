@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { ScreenModel } from '../src/ui/screen-model';
 
 // A job asked after in the town is an aim of its own, not told under another aim for naming the same town: in the
@@ -18,7 +18,7 @@ describe('the notice\'s jobs', () => {
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call(given, id('_u_dead_job')) },
       { kind: 'assert', call: ModuleWriter.call(given, id('_u_spiders_job')) },
       { kind: 'assert', call: ModuleWriter.call('knows', 'party', id('_u_notice')) }]));
-    Undertakings.follow(c, c.module.objectives!.find(o => o.id.endsWith('_u_dead_job_aim'))!.id);
+    Pursuit.follow(c, c.module.objectives!.find(o => o.id.endsWith('_u_dead_job_aim'))!.id);
     const aims = ScreenModel.build(c).aims!, crypt = aims.find(a => a.id.endsWith('_u_dead_job_aim'))!;
     expect((crypt.about ?? []).join(' ')).not.toMatch(/quarry|corn-store/);
     expect(aims.some(a => a.id.endsWith('_u_spiders_job_aim'))).toBe(true);

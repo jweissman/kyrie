@@ -3,7 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Outmatched } from '../src/presentation/outmatched';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { Glanced } from './support/glanced';
 
 // The owner's play of 11 November: "Lay the dead in the crypt under the churchyard, and find out who raised them" led
@@ -25,7 +25,7 @@ class Crypt {
     // (OR-412), which is not what this spec is of.
     const help = Outmatched.help(c)!;
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('travelsWith', help, 'party') }]));
-    Undertakings.follow(c, c.module.objectives!.find(o => o.id.endsWith('_u_dead_job_aim'))!.id);
+    Pursuit.follow(c, c.module.objectives!.find(o => o.id.endsWith('_u_dead_job_aim'))!.id);
     return { s, c, id };
   }
   static aims(g: Glanced): string[] {

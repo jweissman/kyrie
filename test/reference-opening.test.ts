@@ -3,7 +3,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Prologue } from '../src/presentation/prologue';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { Typography } from '../src/presentation/typography';
 
 // The reference game's opening come over the hills, on s0 (the lead's headless play of 27 November): what the opening
@@ -28,7 +28,7 @@ describe('the reference opening, over the hills', () => {
     expect(opening.told.beats[0]!.replace(/’/g, "'")).toContain(`has no inn. Work is heard of at ${house}`);
     expect(screen.objectives[0]).toContain(`Go to ${house}`);
     // Followed from the road, the gold is the way to the house.
-    Undertakings.follow(c, 'origin__work');
+    Pursuit.follow(c, 'origin__work');
     const gold = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.filter(a => a.aspects.includes('undertaking'));
     expect(gold.map(a => a.command)).toEqual(['travel:region__s1_taproom']);
     // At the house, the next aim asks Finnan by name and his calling's first words, never his whole description.

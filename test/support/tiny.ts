@@ -9,7 +9,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { Narrator, type Leaf } from '../../src/presentation/narrator';
 import type { Glance } from '../../src/presentation/glance-types';
-import { Undertakings } from '../../src/presentation/undertakings';
+import { Pursuit } from '../../src/session/pursuit';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Itineraries } from '../../src/presentation/itinerary';
 import type { Tally } from '../../src/costs';
@@ -85,7 +85,7 @@ export class Tiny {
   where(who = 'party'): string | undefined { return this.journey.at(who); }
   // The aim chosen in the notes (Follow this), by its id in the module, or none.
   follow(aim?: string): this {
-    Undertakings.follow(this.campaign, aim === undefined ? undefined : `t__${aim}`);
+    Pursuit.follow(this.campaign, aim === undefined ? undefined : `t__${aim}`);
     return this.look();
   }
   // Steps by the labels a player sees (see Journey), then the page as it is drawn after them.

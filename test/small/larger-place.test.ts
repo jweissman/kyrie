@@ -7,7 +7,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { PlayerView } from '../../src/presentation/player-view';
-import { Undertakings } from '../../src/presentation/undertakings';
+import { Pursuit } from '../../src/session/pursuit';
 import { SeenThrough } from '../../src/presentation/seen-through';
 
 // After the town's jobs, the larger place (T24-18, review A: every notice job a small dungeon, and after each the
@@ -64,7 +64,7 @@ class Town {
   }
   // A job followed and done, and what the page then offers to pull next (see Succession).
   static async done(j: Journey, id: string) {
-    Undertakings.follow(j.campaign, `${id}__aim`);
+    Pursuit.follow(j.campaign, `${id}__aim`);
     const c = j.campaign, before = PlayerView.observe(c), event = await j.session.leg(`${id}__finish(party,host__yard)`);
     const screen = ScreenModel.build(c);
     return Narrator.leaf(c, screen, { event, feedback: ActionFeedbackView.read(c, event, before),

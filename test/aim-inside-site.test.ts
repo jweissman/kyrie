@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter, type Change } from 'kyr-lang';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { Glanced } from './support/glanced';
 
 // The fresh playtest of 7 November: in the crypt under the lone tower, following "Something is wrong at Lapisspira"
@@ -21,7 +21,7 @@ describe('an aim at the place a site stands at', () => {
       { kind: 'assert', call: ModuleWriter.call('at', 'party', place) },
       { kind: 'retract', call: ModuleWriter.call('unlit', place) }]));
     held.commit(held.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'tower__lights') }]));
-    Undertakings.follow(c, 'tower__rumoured');
+    Pursuit.follow(c, 'tower__rumoured');
     put('tower__crypt');
     await g.perform('wait');
     const out = g.screen.exits.find(e => e.destination.id === 'region__w9')!;

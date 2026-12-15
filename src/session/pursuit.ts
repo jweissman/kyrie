@@ -1,0 +1,79 @@
+import type { Campaign } from '../campaign/campaign';
+import { Undertakings } from '../presentation/undertakings';
+
+// The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
+// command into its next part or a job taken up, and gone back to once the command that set it aside has ended. Moved
+// out of Undertakings (src/presentation), which reads the aims held and what they lead to and now writes nothing: the
+// campaign's current state is the session's to change, never the page's. What an aim leads to is still read there.
+export class Pursuit {
+  // The player's choice in the notes; none, and nothing is followed.
+  static follow(campaign: Campaign, id?: string) {
+    const current = campaign.tickState.current;
+    if (id && !Undertakings.held(campaign).some(o => o.id === id)) { throw new Error(`No aim ${id} is held`); }
+    // One chosen over another still held sets that one aside, to come back to (OR-179).
+    const was = current.following, held = new Set(Undertakings.held(campaign).map(o => o.id));
+    const aside = [...was?.aside ?? [], ...was?.chosen && was.id !== id && held.has(was.id) ? [was.id] : []]
+      .filter(a => a !== id);
+    if (!id) { delete current.following; return; }
+    current.following = { id, chosen: true, ...aside.length ? { aside } : {} };
+  }
+  // asked: the question put to someone (a topic) the command was, by its id, where it was one.
+  static after(campaign: Campaign, before: string[], asked?: string) {
+    const current = campaign.tickState.current, kept = current.following, held = Undertakings.held(campaign);
+    const was = new Set(before), now = new Set(held.map(o => o.id));
+    const arisen = held.filter(o => !was.has(o.id)), gone = before.filter(id => !now.has(id));
+    const then = (campaign.module.objectives ?? []).filter(o => was.has(o.id));
+    const followed = kept?.chosen && then.some(o => o.id === kept.id) ? kept.id : undefined;
+    // A job asked for is taken up and followed in place of the company's own errand, which is set aside to be gone back
+    // to once the job is done (OR-7985): the one aim that arose of a question put to someone, where the question is
+    // that job's own asking (by their ids, as part reads a job's parts: …_job_ask, …_job_aim), while what is followed
+    // is the errand the life itself sets (its standing's or its origin's: Earn your living, Bran's sale), which waits
+    // in the background of every job. Edith, following "Earn your living", took the corn-store's rats from Holgar, and
+    // every step of the job was "another aim", the gold leading back to the salt-house. Never a rumour a question let
+    // fall (Gesk at the windlass had told of the road-wood's writing, and the gold had gone off the sea-gate: CL-33);
+    // nor over a story's aim the player follows (a lead, an opening's drama: the monk following Captain Morrow, asked
+    // for work at Finnan's, had gone round between the stair and the stones), which the Follow rows turn from.
+    const job = asked && arisen.length === 1 && Undertakings.part(arisen[0]!.id, asked) ? arisen[0] : undefined;
+    const errand = followed && then.find(o => o.id === followed);
+    if (job && errand && !gone.includes(errand.id) && Undertakings.background(errand)) {
+      Pursuit.follow(campaign, job.id);
+      return;
+    }
+    if (followed && gone.includes(followed)) {
+      // Or the one aim of the same story that arose with its going: the feverwort given, keeping the cups (the owner, 9
+      // November: the errand's next part had been one aim among the town's, and the page had led off to the rats).
+      // Or, among several that arose, the one that is the same job's next part, by its id alone (the rats' cellar
+      // cleared, the nest down their run, beside the old ways onward: the owner's play of 11 November had fallen back
+      // from the rats, chosen, to the errand, and no way was gold).
+      const part = arisen.filter(o => Undertakings.part(o.id, followed));
+      // Or, where the same command gave rise to aims of other stories as well, the company's own errand of its story
+      // alone: the brothers' letter given, the errand's next part had arisen with the woods' own aim to go down, and
+      // nothing was followed on, so that no way out of the shrine was gold (OR-2036, the Atlas census).
+      const story = Undertakings.story(followed);
+      const same = arisen.filter(o => Undertakings.errand(campaign, o) && Undertakings.story(o.id) === story);
+      const lone = arisen.length === 1 && (Undertakings.errand(campaign, arisen[0]!)
+        || Undertakings.story(arisen[0]!.id) === story) ? arisen[0] : same.length === 1 ? same[0] : undefined;
+      const next = part.length === 1 ? part[0] : lone, aside = (kept?.aside ?? []).filter(a => now.has(a));
+      // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
+      // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
+      // before it, had been left followed by nobody); nothing else is followed for them.
+      // Gone back to once the command has ended, where it has a step then (see resume).
+      if (!next) { delete current.following; if (aside.length) { current.resume = aside; } return; }
+      current.following = { id: next.id, chosen: true, ...aside.length ? { aside } : {} };
+    }
+  }
+  // Back to the aim last set aside, once the command that ended the one chosen over it has ended, where that aim has a
+  // step now (open, read from the frame: AimOpen in src/ui, which builds the screen, so the session passes it); one the
+  // page would say is beyond the company is passed over (the first quarter hour's gold walks: the Hall's seal, set
+  // aside at the landing for the oak because it was beyond the company there, had been taken up again at once, and the
+  // walk led away from the Hall).
+  static resume(campaign: Campaign, open: (id: string) => boolean) {
+    const current = campaign.tickState.current, aside = current.resume;
+    if (!aside) { return; }
+    delete current.resume;
+    if (current.following) { return; }
+    const held = new Set(Undertakings.held(campaign).map(o => o.id)), back = aside.filter(a => held.has(a));
+    const on = [...back].reverse().find(a => open(a)), rest = back.filter(a => a !== on);
+    if (on) { current.following = { id: on, chosen: true, ...rest.length ? { aside: rest } : {} }; }
+  }
+}

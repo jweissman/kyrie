@@ -2,7 +2,7 @@ import { KnownWays } from '../src/presentation/known-ways';
 import { describe, expect, it } from 'bun:test';
 import { FirstQuarter } from '../scripts/first-quarter';
 import { AutoplayRun } from '../src/autoplay/run';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { PlayerView } from '../src/presentation/player-view';
@@ -27,7 +27,7 @@ describe('the keeper of the vault', () => {
     for (const a of asked) { for (const x of KnownWays.quarterFirst(s.campaign, a)) { await s.leg(x); } }
     for (const x of q.steps.slice(0, opened + 1)) { await s.leg(x.command); }
     const look = () => {
-      Undertakings.follow(c, 'region__s1_u_vault_sought');
+      Pursuit.follow(c, 'region__s1_u_vault_sought');
       const screen = ScreenModel.build(c), g = Narrator.leaf(c, screen).glance!;
       return { place: screen.place.name, gold: g.acts.filter(a => a.continues).map(a => a.choice),
         led: g.acts.map(a => a.choice), need: g.need ?? [] };

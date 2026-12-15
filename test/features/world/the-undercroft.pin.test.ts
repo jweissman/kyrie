@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { Grounds } from '../../../src/presentation/grounds';
 import { Surfaces } from '../../../src/presentation/surfaces';
-import { Undertakings } from '../../../src/presentation/undertakings';
+import { Pursuit } from '../../../src/session/pursuit';
 
 // The first opening (OR-2320; doc/design/direction-2026-11-28-openings.md): shut in under a shrine in a storm, staged
 // by a shrine's own Kyr with its roles bound (data/situations/undercroft), on the kernel alone, every glance in the
@@ -33,7 +33,7 @@ ${given}  }
   const start = (given = '', seed = 'tiny') => Tiny.start(shrine(given), { horizon: [], seed });
   const id = (local: string) => `tstorm__${local}`;
   // The aim taken up, as the page's row does (its id the staging's, not the fragment's own).
-  const take = (t: Tiny) => { Undertakings.follow(t.campaign, id('shut_in_out')); t.look(); };
+  const take = (t: Tiny) => { Pursuit.follow(t.campaign, id('shut_in_out')); t.look(); };
   const aspects = (t: Tiny) => new Set([...t.glance.acts, ...t.glance.offer?.rest ?? []].flatMap(a => a.aspects));
   beforeAll(() => { Grounds.mode = 'strict'; });
   afterAll(() => { Grounds.mode = 'production'; });

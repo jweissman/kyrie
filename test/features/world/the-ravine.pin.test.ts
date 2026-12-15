@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { Grounds } from '../../../src/presentation/grounds';
 import { Surfaces } from '../../../src/presentation/surfaces';
-import { Undertakings } from '../../../src/presentation/undertakings';
+import { Pursuit } from '../../../src/session/pursuit';
 
 // The third opening (OR-2310; doc/design/direction-2026-11-28-openings.md): fallen into a ravine in the ruined
 // arcology, staged by a ruin's own Kyr with its roles bound (data/situations/ravine), on the kernel alone, every glance
@@ -29,7 +29,7 @@ ${given}  }
   const start = (given = '', seed = 'tiny') => Tiny.start(ruin(given), { horizon: [], seed });
   const id = (local: string) => `tfall__${local}`;
   // The aim taken up, as the page's row does (its id the staging's, not the fragment's own).
-  const take = (t: Tiny) => { Undertakings.follow(t.campaign, id('fallen_out')); t.look(); };
+  const take = (t: Tiny) => { Pursuit.follow(t.campaign, id('fallen_out')); t.look(); };
   const lighted = async () => { const t = await start(); await t.play('Feel through the scree for the lantern'); return t; };
   const aspects = (t: Tiny) => new Set([...t.glance.acts, ...t.glance.offer?.rest ?? []].flatMap(a => a.aspects));
   beforeAll(() => { Grounds.mode = 'strict'; });
