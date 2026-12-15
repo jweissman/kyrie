@@ -8,8 +8,8 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
 // The landing's column within the fold, its aims and all (FH-07; M20's E5: "the column still runs past the fold with
-// the new aims", last seen in round 7). On the reference game's first town (the forest world s0, Oakhythe), at a
-// desk's 1280 by 800: the way in, its aim just given, and the landing at Oakhythe. The page never scrolls; the told
+// the new aims", last seen in round 7). On the reference game's first town (the forest world s0, Streamhold), at a
+// desk's 1280 by 800: the way in, its aim just given, and the landing at Streamhold. The page never scrolls; the told
 // column holds the whole of what is told without cutting it (Scrolled.mark's reckoning: more than 4 px past what it
 // shows); the aim, where it is said, is in view; and every row of the one menu stands inside the screen. Opt in with
 // KYRIE_BROWSER=1.
@@ -47,7 +47,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the landing\'s column, within the f
     browser = await MonoBrowser.launch();
   }, 600000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
-  it('holds the way in and the landing at Oakhythe whole at 1280x800, the aim and every row in view', async () => {
+  it('holds the way in and the landing at Streamhold whole at 1280x800, the aim and every row in view', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?world=s0' });
     await Fold.begin(page);
     const way = await Fold.read(page);

@@ -11,7 +11,7 @@ import { FightSave } from './support/fight-save';
 
 // The fight holds still (CN-06, the owner, 14 November: "Selecting an enemy currently causes its card to expand
 // vertically … switching targets must not reflow the scene"; "the highlighted menu unexpectedly becomes a horizontal
-// row"). Three banshees in the hall of the bones (it had been the rats under Millholm's corn-store), at a laptop's 1280
+// row"). Three banshees in the hall of the bones (it had been the rats under Fenkeep's corn-store), at a laptop's 1280
 // by 800 and an iPad upright: every card, the hand and each row of its menu keep their boxes from choosing, through a
 // kind opened and put away, aiming and moving the reticle from foe to foe, to after the blow; the menu is a column;
 // nothing is outside the safe zone.
@@ -65,7 +65,7 @@ class Walk {
 
   constructor(readonly page: Page, readonly d: MonoDriver) {}
   // Into a fight of three as the page is given it (FightSave: the long gallery's banshees in the hall of the bones, a
-  // candle lit). It had been walked to the rats under Millholm's corn-store by the places lens and the salter's job,
+  // candle lit). It had been walked to the rats under Fenkeep's corn-store by the places lens and the salter's job,
   // a walk the one menu (OR-1492) and the earned stage no longer offer: the walk, not the fight, had gone red.
   async banshees() {
     const { page, d } = this;

@@ -9,8 +9,8 @@ import { MonoBrowser } from './support/mono-browser';
 // The way a journey would go is laid on the map before it is set out on (OPR-03: "the route preview no longer shows
 // before setting out", counted fixed as not reproduced headlessly, and never checked in the page). The map raised from
 // the stage (M) had been given no plan: it laid its own shortest way over the land known, and nothing where any of it
-// lay under the mist. In a1 a debtor in Lowmouth chooses Mistshaw, two and a half hours by the road, most of it unseen:
-// the way is laid over every hex of it, from Lowmouth to the town.
+// lay under the mist. In a1 a debtor in Riverview chooses Valerun, two and a half hours by the road, most of it unseen:
+// the way is laid over every hex of it, from Riverview to the town.
 describe.skipIf(!process.env.KYRIE_BROWSER)('a place chosen on the map', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
@@ -20,7 +20,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place chosen on the map', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  // Its card's "Around Lowmouth, 13 places" is the way back to where the company stands, among them: it had only shut
+  // Its card's "Around Riverview, 13 places" is the way back to where the company stands, among them: it had only shut
   // the map, a list promised and none shown (the second blind playtest, BL-05: "Around Harewater, 25 places"). It
   // opens the place's ways (Go…). One life for both (a world begun is most of a case's cost; they had begun two).
   it('is laid on the map before setting out, over the mist too, and is put away from its own menu, back to the place', async () => {
@@ -37,8 +37,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place chosen on the map', () => {
     await page.waitForFunction(() => Number(document.querySelector('.field-land.board')?.getAttribute('data-way')) > 0,
       null, { timeout: 10000 }).catch(() => undefined);
     const laid = Number(await page.getAttribute('.field-land.board', 'data-way'));
-    expect(await page.textContent('.enter-card, .plan, .route-card')).toContain('Mistshaw');
-    // Lowmouth's hex, the road's three, Mistshaw's (JourneyCourse.planned: 42, 43, 44, 45, 46).
+    expect(await page.textContent('.enter-card, .plan, .route-card')).toContain('Valerun');
+    // Riverview's hex, the road's three, Valerun's (JourneyCourse.planned: 42, 43, 44, 45, 46).
     expect(laid).toBe(5);
     await page.focus('[data-action="map-place"][data-id="region__z3_edge"]');
     await page.keyboard.press('Enter');
