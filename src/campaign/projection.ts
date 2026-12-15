@@ -2,6 +2,7 @@ import { CreatureFacts } from './creature-facts';
 import { Environment } from './environment';
 import { QuietWatches } from './quiet-watches';
 import { Redeclared, type Joined } from './redeclared';
+import { JoinedLives } from './joined-lives';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CreatureStore } from '../creature-store';
@@ -9,7 +10,10 @@ import type { World } from 'kyr-lang';
 
 interface Scan { world: World; store: CreatureStore; records: boolean; places: boolean; all: boolean;
   touched: Set<string | undefined>; moved: Set<string | undefined>; references: Map<string, string>; joined?: Joined }
-interface Input { actor: CampaignActor; members: readonly Creature[]; environment?: string }
+// joined: a group with none of its own left, its bodies in the company, which its life is read by (JoinedLives).
+interface Input {
+  actor: CampaignActor; members: readonly Creature[]; environment?: string; joined?: readonly Creature[];
+}
 // Which actors' facts are projected again (see CreatureFacts.project). An actor's projection turns on its members'
 // records, the environment where it stands, and what the world holds of the relations the projection writes and
 // reads about it; an actor none of these has changed for since the last projection is left as it is. What changed is
@@ -47,9 +51,9 @@ export class Projection {
     if (this.seen !== world || this.store !== was || this.revision !== was.version) { return copy; }
     copy.seen = to.world; copy.store = store; copy.revision = store.version;
     for (const [id, input] of this.inputs) {
-      const members = input.members.map(c => store.peek(c.id));
-      if (members.every((c, i) => JSON.stringify(c) === JSON.stringify(input.members[i]))) {
-        copy.inputs.set(id, { ...input, members });
+      const members = input.members.map(c => store.peek(c.id)), joined = input.joined?.map(c => store.peek(c.id));
+      if (Projection.alike(input.members, members) && Projection.alike(input.joined ?? [], joined ?? [])) {
+        copy.inputs.set(id, { ...input, members, ...joined ? { joined } : {} });
       }
     }
     return copy;
@@ -73,7 +77,7 @@ export class Projection {
     for (const actor of actors) {
       if (read && !read.has(actor.id)) { continue; }
       p.inputs.set(actor.id, { actor, members: actor.members.map(id => store.peek(id)),
-        environment: Environment.of(world, actor.id) });
+        environment: Environment.of(world, actor.id), ...Projection.joined(world, actor, store) });
     }
     return p;
   }
@@ -138,8 +142,12 @@ export class Projection {
     const members = at.records || !kept ? actor.members.map(id => at.store.peek(id)) : kept.members;
     const environment = at.places || !kept || at.moved.has(actor.id) ? Environment.of(at.world, actor.id)
       : kept.environment;
-    if (keep) { this.inputs.set(actor.id, { actor, members, environment }); }
+    // Its bodies in the company, where it has none of its own: read again where the records or who joined it changed.
+    const { joined } = at.records || !kept || at.touched.has(actor.id) ? Projection.joined(at.world, actor, at.store)
+      : kept;
+    if (keep) { this.inputs.set(actor.id, { actor, members, environment, ...joined ? { joined } : {} }); }
     if (at.all || !kept || Projection.replaced(kept.members, members)
+      || Projection.replaced(kept.joined ?? [], joined ?? [])
       || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))
       || (at.joined && Redeclared.others(at.joined, actor, members,
         { world: at.world, catalog: at.store.catalog, environment }))) {
@@ -182,6 +190,17 @@ export class Projection {
     }
     this.index = { references, named };
     return named;
+  }
+  // A group with none of its own left, its bodies in the company (JoinedLives): a recruit dying there kills it
+  // (OR-8744: a group read again only for its own members, of whom it had none, was never written dead).
+  private static joined(world: World, actor: CampaignActor, store: CreatureStore): { joined?: readonly Creature[] } {
+    if (actor.members.length) { return {}; }
+    const joined = JoinedLives.of(world, actor, store);
+    return joined.length ? { joined } : {};
+  }
+  // Whether a copy's records are each the same as here (see forked).
+  private static alike(was: readonly Creature[], is: readonly Creature[]): boolean {
+    return is.every((c, i) => JSON.stringify(c) === JSON.stringify(was[i]));
   }
   private static replaced(was: readonly Creature[], is: readonly Creature[]): boolean {
     return was.length !== is.length || is.some((c, i) => c !== was[i]);
