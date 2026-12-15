@@ -34,13 +34,12 @@ class Sent {
     return page.evaluate(() => (window as unknown as { kyrieMono: { inspect(): { selected?: string } } })
       .kyrieMono.inspect().selected);
   }
-  // Whether this row is lit: its ground other than a row's at rest.
-  static ground(page: Page, selector: string) {
-    return page.evaluate(sel => {
-      const hot = document.querySelector(sel);
-      const cold = [...document.querySelectorAll('.choice-row')].find(e => e !== hot && !e.matches('.sel, :focus-visible, :hover'));
-      return !!hot && !!cold && getComputedStyle(hot).backgroundColor !== getComputedStyle(cold).backgroundColor;
-    }, selector);
+  // This row's ground, read once any change to it has run its course (a row's ground eases over --quick). Whether it is
+  // lit is read against its own ground at rest, never another row's: a row the four lead with in gold has a ground of
+  // its own, and the talk's row had been read lit beside a quiet one whenever the page led with it (OR-8720's flake).
+  static async ground(page: Page, selector: string) {
+    await page.waitForTimeout(300);
+    return page.evaluate(sel => getComputedStyle(document.querySelector(sel)!).backgroundColor, selector);
   }
   static async over(page: Page, selector: string) {
     const b = (await page.locator(selector).first().boundingBox())!;
@@ -101,14 +100,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     const cdp = await context.newCDPSession(page), { root } = await cdp.send('DOM.getDocument');
     const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: row });
     await cdp.send('CSS.enable'); await cdp.send('DOM.enable');
+    const rest = await Sent.ground(page, row);
     await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
-    expect(await Sent.ground(page, row)).toBe(false);
+    expect(await Sent.ground(page, row)).toBe(rest);
     // The hand moves off it: its hover is a real hand's again (the forced state let go, as a hand leaving lets it go),
     // and the row it left is not lit; under a hand, a row's ground is deeper since hover came back (OR-8093).
     await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
     await page.mouse.move(40, 40, { steps: 2 }); await page.mouse.move(60, 52, { steps: 2 });
-    await page.waitForTimeout(200);
-    expect(await Sent.ground(page, row)).toBe(false);
+    expect(await Sent.ground(page, row)).toBe(rest);
     expect(errors).toEqual([]);
     await context.close();
   }, 300000);
