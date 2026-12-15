@@ -1,0 +1,79 @@
+import { useLayoutEffect, type RefObject } from 'react';
+import { Scrolled } from './scrolled';
+import { HeadWatch } from './head-watch';
+
+// The place's head gives way, never the rows nor the newest telling (OR-8718, the lead's call of 19 December). Where
+// the panel stands under the head (a phone, an upright tablet), the panel is never less tall than what it must hold
+// (--need: the newest paragraph whole, OR-243, and the rows under it with their reserved line); where the head as it
+// is would stand in that room, it is set smaller (compact: its words smaller, its lines closer), then to its name,
+// where and how deep, and the purse (least), then lifted into the band over the safe zone (lifted: it is read, never
+// touched), each as wide as what stands beside it leaves (the rail, the game's mark); and last, should even that not
+// do, cut at its foot rather than drawn under the telling. At 390 by 844 Wenna's eight lines and the four rows had
+// needed 608 px beside a head of 233, and Strike a match stood past the window's foot, reached by the keys alone. The
+// painting stays whole behind; what the head leaves out is the Book's and the telling's. Beside the panel (a wide
+// screen) the head has its own room and is never set smaller.
+export class HeadYield {
+  static readonly steps = ['compact', 'least', 'lifted'] as const;
+  // Between the head's foot and the telling's top, and between the head and what stands beside it.
+  static readonly clear = 8;
+  // What may stand beside the head: the rail's marks and the game's mark in its corner.
+  static readonly beside = '.scene-rail, .game-mark';
+  static use(page: RefObject<HTMLElement | null>, key: unknown) {
+    useLayoutEffect(() => {
+      const el = page.current;
+      if (!el) { return undefined; }
+      const watch = new HeadWatch(el, HeadYield.fit.bind(HeadYield, el));
+      return watch.stop.bind(watch);
+    }, [page, key]);
+  }
+  static fit(el: HTMLElement) {
+    const card = el.querySelector<HTMLElement>('.world-bar > .title-block');
+    const focus = el.querySelector<HTMLElement>('.world-body > .focus');
+    const told = focus?.querySelector<HTMLElement>(':scope > .glance > .told-col');
+    const rows = focus?.querySelector<HTMLElement>(':scope > .glance > .do-col');
+    HeadYield.set(el, undefined);
+    if (!card || !focus || !told || !rows) { el.style.removeProperty('--need'); delete el.dataset.over; return; }
+    Scrolled.newest(told);
+    const f = getComputedStyle(focus);
+    const need = Math.ceil(parseFloat(getComputedStyle(told).minHeight) + rows.offsetHeight + parseFloat(f.paddingTop)
+      + parseFloat(f.paddingBottom));
+    el.style.setProperty('--need', `${need}px`);
+    // Beside the panel, not over it (a wide screen): the head keeps its room, and the panel its own measure.
+    if (focus.getBoundingClientRect().left >= card.getBoundingClientRect().right) { delete el.dataset.over; return; }
+    el.dataset.over = '';
+    // Who is here stands under the rail's foot once the head is set smaller (rest.css, --faces-top).
+    const rail = el.querySelector<HTMLElement>('.scene-rail')?.getBoundingClientRect();
+    if (rail?.height) { el.style.setProperty('--rail-foot', `${Math.ceil(rail.bottom - el.getBoundingClientRect().top)}px`); }
+    else { el.style.removeProperty('--rail-foot'); }
+    if (HeadYield.fits(el, card, focus)) { return; }
+    for (const step of HeadYield.steps) {
+      HeadYield.set(el, step);
+      HeadYield.widen(el, card);
+      if (HeadYield.fits(el, card, focus)) { return; }
+    }
+    const room = HeadYield.room(focus) - card.getBoundingClientRect().top;
+    el.style.setProperty('--head-h', `${Math.max(0, Math.floor(room))}px`);
+  }
+  // Whether the head's foot, or who is here under it, stands clear of the telling, the head's bar measured as it now
+  // is (--bar-h, as Scrolled.useTall writes it once the frame is drawn).
+  private static fits(el: HTMLElement, card: HTMLElement, focus: HTMLElement): boolean {
+    el.style.setProperty('--bar-h', `${Math.ceil(card.parentElement!.getBoundingClientRect().height)}px`);
+    const faces = el.querySelector<HTMLElement>('.surface .portraits')?.getBoundingClientRect();
+    const foot = Math.max(card.getBoundingClientRect().bottom, faces?.height ? faces.bottom : 0);
+    return foot <= HeadYield.room(focus);
+  }
+  private static room(focus: HTMLElement): number {
+    return focus.getBoundingClientRect().top + parseFloat(getComputedStyle(focus).paddingTop) - HeadYield.clear;
+  }
+  // As wide as what stands beside it leaves (its own room, --rail-room, is kept for the rail's widest).
+  private static widen(el: HTMLElement, card: HTMLElement) {
+    const head = card.getBoundingClientRect();
+    const by = [...el.ownerDocument.querySelectorAll<HTMLElement>(HeadYield.beside)].map(b => b.getBoundingClientRect())
+      .filter(b => b.width && b.top < head.bottom && b.bottom > head.top && b.left > head.left).map(b => b.left);
+    if (by.length) { el.style.setProperty('--head-w', `${Math.floor(Math.min(...by) - HeadYield.clear - head.left)}px`); }
+  }
+  private static set(el: HTMLElement, step: string | undefined) {
+    for (const p of ['--head-w', '--head-h']) { el.style.removeProperty(p); }
+    if (step) { el.dataset.head = step; } else { delete el.dataset.head; }
+  }
+}

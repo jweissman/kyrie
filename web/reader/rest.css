@@ -694,3 +694,44 @@
 @media (max-width: 599px) {
   .shell.scene-full:has(.scene-rail > button:nth-of-type(3)) { --rail-room: 0px; --rail-under: 74px; }
 }
+
+/* ---- The place's head gives way, never the rows nor the newest telling (OR-8718, the lead's call of 19 December; see
+   HeadYield, which measures and chooses). Where the panel stands under the head, it is never less tall than what it
+   must hold (--need: the newest paragraph whole and the rows under it), up to the zone's top; and where the head as it
+   is would stand in that room, it is set smaller (compact), then to its name, where and how deep, and the purse
+   (least), then lifted into the band over the safe zone, which nothing touched is in (lifted); as wide as what stands
+   beside it leaves (--head-w), and at the very last cut at its foot (--head-h). The painting stays whole behind. Read
+   from the page as HeadYield measures it (data-over: the head over the panel, as on a phone or an upright tablet),
+   not from a size. ---- */
+:root .shell.scene-full .world-page.scale-scene[data-over] .world-body > .focus.focus {
+  max-height: max(min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-h, 0px) + 40px)),
+    min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
+/* With who is here under the head, the panel under them (scale.css), as tall as it must be all the same. */
+:root .shell.scene-full .world-page.scale-scene.talking[data-over] .world-body > .focus.focus {
+  max-height: max(calc(var(--vh) - var(--bar-h, 200px) - 48px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
+/* Set smaller, the head keeps who is here under it and under the rail's foot, the panel under them. */
+.shell.scene-full .world-page.scale-scene[data-head] {
+  --faces-top: max(calc(var(--rail-foot, 0px) + 8px), calc(var(--bar-h, 0px) - 8px)); }
+:root .shell.scene-full .world-page.scale-scene[data-head] .surface :is(.portraits, .lens-strip) { top: var(--faces-top); }
+:root .shell.scene-full .world-page.scale-scene.talking[data-head] .world-body > .focus.focus {
+  max-height: max(calc(var(--vh) - var(--faces-top) - 78px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar { padding-bottom: 28px; }
+.shell.scene-full .world-page.scale-scene[data-head="lifted"] > .world-bar {
+  padding-top: max(calc(env(safe-area-inset-top) + 8px), 16px); }
+:root .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .title-block {
+  max-width: var(--head-w, calc(100% - var(--rail-room, 132px))); max-height: var(--head-h, none); overflow: hidden;
+  margin: calc(var(--rail-under, 0px) - 8px) -12px -8px; padding: 8px 12px; }
+:root .shell.scene-full .world-page.scale-scene[data-head="lifted"] > .world-bar .title-block { margin-top: -8px; }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .chapter { margin: 0 0 2px; font-size: 10px; }
+:root .shell.scene-full .world-page.scale-scene[data-head] > .world-bar h1.place { margin: 0 0 3px; font-size: 16px;
+  line-height: 1.2; }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .when { gap: 0 8px; font-size: 10.5px; line-height: 1.4;
+  letter-spacing: .02em; text-transform: none; }
+/* An hour no longer news keeps no room here (see Stage.When): the head is already drawn otherwise. */
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .when .hour.stale { display: none; }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar :is(.stage-purse, .stage-aim) { display: inline;
+  margin: 0; font-size: 10.5px; line-height: 1.4; }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .stage-purse + .stage-aim::before { content: ' · '; }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .sky-sense { margin-top: 2px; }
+.shell.scene-full .world-page.scale-scene:is([data-head="least"], [data-head="lifted"]) > .world-bar
+  :is(.chapter, .when .hour, .stage-aim, .sky-sense) { display: none; }
