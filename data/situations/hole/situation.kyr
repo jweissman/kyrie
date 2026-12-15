@@ -1,5 +1,5 @@
 Module hole "Hiding from the army" {
-  Description "An army came over the hills in the morning, and the company went to ground in a farm's old hiding-hole under a hurdle as it rushed over. Five things are down there with it: the army's dog, the farm's crock of coin, names cut in the roof-post, the hurdle pinned by a horse that went down across it, and the army's standard, dropped, hanging through the gap. The way out is the creep the dog came in by, into the country after: the burned farm, a straggler at its ashes, and the road the army took.".
+  Description "An army came over the hills in the morning, and the company went to ground in a farm's old hiding-hole under a hurdle as it rushed over. Five things are down there with it: the army's dog, the farm's crock of coin, names cut in the roof-post, the hurdle pinned by a horse that went down across it, and the army's standard, dropped, hanging through the gap. A straggler of the army sits on the dead horse to sell the drummer to its provost. The way out is past him: talked, bought or tricked off the horse, or met in the yard by the creep the dog came in by; then the country after: the burned farm and the road the army took.".
   Entity party: group "Your company".
   Place hole "the hole" is room.
   Place farm "the farm" is room.
@@ -12,15 +12,28 @@ Module hole "Hiding from the army" {
   // standard (strange); the drummer beside you; the creep the dog came in by, out into the burned farm; and the chain:
   // a fight there pays and gives the standard's tassel, the tassel makes the undertaking, and the standard's head set
   // back on its staff is a wonder that teaches the old roads and shows where the army is going.
+  // The knot (the owner, 19 December, OR-8733, as the oubliette's: "at least three things to do to resolve the
+  // situation … You need to be able to negotiate … the first combat just comes from wandering the dungeon to find
+  // something"; OR-7913): why the company is held is a fact said at the hurdle (a dead horse across it, and Hob, a
+  // straggler of the drummer's own company, sitting on the horse to sell the drummer to the army's provost). Hob is
+  // resolved four ways, each a change the world keeps: talked off the horse (persuasion, easier with the drummer, who
+  // knows him): he hauls it off and goes home down the lane; bought off with the farm's crock: he hauls it off and goes
+  // with the crock; tricked (deception, easier with the drummer to beat the provost's call): he runs over the ridge
+  // after the army, his sack dropped, the horse still on the hurdle; or fought in the yard, come up by the creep:
+  // beaten, he runs up the army's road sworn to tell the provost; won, he takes the drummer back to the army. The creep
+  // is the means, and the army's dog stands in its mouth: the first fight, met looking for the way out. Hob gone, the
+  // horse can be heaved off from below, a roll of brawn each failure eases. A failed talk or trick is met, and the
+  // other ways stand.
   Situation hidden "Hiding from the army" at hole {
     Incident dark "the dark under the hurdle: a light let in" of party resolved when not benighted(party).
-    Incident dog "the army's dog in the hole" of dog resolved when not able(dog) or routed(dog) or yielded(party, dog).
+    Incident dog "the army's dog, in the mouth of the creep it came in by" of dog resolved when not able(dog) or routed(dog) or yielded(party, dog).
     Incident crock "the farm's crock in the wall" of crock resolved when not at(crock, hole).
     Incident names "the names cut in the roof-post" of names resolved when state(names, read).
     Incident standard "the army's standard, hanging through the gap" of standard resolved when state(standard, raised).
-    Core hurdle "the hurdle, pinned from above: the way out" of hurdle resolved when been(party, farm) or state(hurdle, open).
-    Turn "the creep the dog came in by" when creepFound(party).
-    Done when been(party, farm).
+    Incident hurdle "the hurdle, pinned by a dead horse: the way out" of hurdle resolved when been(party, farm) or state(hurdle, open).
+    Core straggler "Hob on the dead horse over the hurdle: talked off, bought off, tricked or fought" of straggler resolved when hobDone(party).
+    Turn "Hob is gone from the horse" when hobDone(party).
+    Done when been(party, farm) and hobDone(party).
   }
 
   // What the tables draw by the country: the army, the crock, the standard and where its roads go.
@@ -49,6 +62,10 @@ Module hole "Hiding from the army" {
     Pleads "The dog breaks off and is gone into the roots at the back of the hole.".
   }
   Initially Set encounterXp(dog) to 10.
+  // A bout, not a killing (core.kyr's yields): beaten, the dog runs into the roots; the company beaten, the dog goes off
+  // into them done with it. Either way the creep's mouth is clear.
+  Initially Assert yields(dog).
+  Query dogClear(a: group) means not able(dog) or routed(dog) or yielded(a, dog).
   // The creep found (creepFound): what the aims read, so that none names the fact that shows the way, nor the way
   // itself before it is found. Found by the dog's going, by the names read, or by searching.
   Discovery way_found "The creep the dog came in by" {
@@ -59,7 +76,7 @@ Module hole "Hiding from the army" {
   // Out of the hole, the dog goes after its own: it does not wait in the hole for the company to come back by it.
   Event dog_bolts at farm when gotOut(party) and at(dog, hole) and able(dog) and not routed(dog) "The army's dog comes out of the creep behind you at a run, and is gone up the army's road after its own." then {
     Retract at(dog, hole). }
-  Event dog_gone at hole when (not able(dog) or routed(dog)) and not creepFound(party) "Where the dog went, the roots at the back of the hole still swing: behind them a low creep runs off under the orchard, propped with old boards, and the smell of smoke comes along it." teaches way_found.
+  Event dog_gone at hole when dogClear(party) and not creepFound(party) "Where the dog went, the roots at the back of the hole still swing: behind them a low creep runs off under the orchard, propped with old boards, and the smell of smoke comes along it." teaches way_found.
 
   // ── The crock (to take): what the farm hid here against an army ───────────────────────────────────────────────────
   Kind crock_kind "the farm's crock" like steel_coin worth 3 described "A brown crock stopped with wax, heavy with what a farm keeps back against a bad year.".
@@ -77,11 +94,14 @@ Module hole "Hiding from the army" {
   // ── The hurdle (the way out): pinned by a horse that went down across it ─────────────────────────────────────────
   Thing hurdle "the hurdle" at hole {
     State closed_down "The hurdle you pulled over you is laid across the top of the hole, turf on it.".
-    State pinned "The hurdle lifts a finger's width and no more: something heavy is down across it. By the smell, and the flies, a horse.".
+    State pinned "The hurdle lifts a finger's width and no more: a dead horse is down across it.".
     State open "The hurdle is thrown back, and the sky over the hole.".
     Change heave "Put your shoulder to the hurdle" from closed_down to pinned.
   }
   Passage mouth "the mouth of the hole" is climb between hole and farm opening when state(hurdle, open) "The hurdle will not lift: a dead horse is down across it.".
+  // Why the company is held, said as the hurdle is tried: the horse, and the man sitting on it.
+  Entity held: fact "A dead horse pins the hurdle. Hob, a straggler of the drummer's own company, sits on it to sell the drummer to the army's provost, who flogs a runaway.".
+  Event hob_heard at hole when state(hurdle, pinned) and at(straggler, farm) and able(straggler) and not knows(party, held) "Over your head the hurdle creaks as a man settles on the horse. 'Drummer? I heard you go to ground,' he says. 'Stay put. The provost pays a shilling a runaway.' {fellow} whispers: 'Hob. From my company.'" teaches held then { }
   // From above, once the company has come round: the dead horse dragged off it.
   Thing horse "the dead horse" at farm {
     State down "A cavalry horse lies dead across the hurdle over the farm's hiding-hole, its saddle gone.".
@@ -89,6 +109,21 @@ Module hole "Hiding from the army" {
     Change haul "Drag the dead horse off the hurdle" from down to hauled when gotOut(party).
   }
   Rule horse_hauled when state(horse, hauled) and not state(hurdle, open) { Assert state(hurdle, open). }
+  // Hob gone, the horse heaved off from below: a horse's weight against the edge of a hurdle, each failure leaving it
+  // shifted (as the oubliette's grate is eased: a weak arm comes through in the end).
+  Entity dc_hob_horse: difficulty "against the dead horse".
+  Initially Set toBeat(dc_hob_horse) to 16.
+  Action heave_horse(actor: group, site: place) "Heave the dead horse off the hurdle" {
+    Description "A cavalry horse's weight, and only the hurdle's edge to push on. Each try shifts it.".
+    Requires able(actor) and at(actor, hole) and at(actor, site) and not benighted(actor) and state(hurdle, pinned)
+      and not at(straggler, farm).
+    Time 10 minutes.
+    Resolve check(actor, brawn, dc_hob_horse).
+    On success { Assert state(horse, hauled). }
+    On failure { Decrease toBeat(dc_hob_horse) by 2. }
+    Result "Your back under the hurdle, your feet on the post. The horse slides, and goes over into the mud with a sound like a dropped sack.".
+    Otherwise "The hurdle lifts a hand's breadth and drops. The horse has shifted.".
+  }
 
   // ── The standard (strange): the army's, dropped as it went over, and older than the army ────────────────────────────
   Kind head_kind "the standard's head" like bronze_bearing worth 0 weighing 1 described "A bronze hand the size of your own, open, a star cut in its palm. Its socket is torn where it was wrenched from a staff.".
@@ -116,24 +151,84 @@ Module hole "Hiding from the army" {
   Observe companion_seen near fellow of fellow when not benighted(party) and not travelsWith(fellow, party) "{fellow} is crouched against the clay with a drum held to his chest, white in the grey light.".
 
   // ── The burned farm: the creep, a fight that pays, and the standard's tassel ────────────────────────────────────────
-  Passage creep "the creep under the orchard" is crawl between hole and farm hidden until way_found taking 10 minutes.
+  Passage creep "the creep under the orchard" is crawl between hole and farm hidden until way_found taking 10 minutes opening when dogClear(party) "The army's dog stands in the mouth of the creep, its hackles up. It will not let you by.".
   Observe farm_scene at farm when true "The farmhouse is a black shell, its roof gone, its smoke going straight up into a sky the army has left empty. The yard is trodden to mud by a thousand feet.".
   // Armed as he is said to be, with a spear: bare-handed, a commoner's fists had laid a warrior out one fight in eighteen,
   // and a fight that could fell the one who plays is never led, nor the words that could end in it (OR-2091; OR-2660).
   Person straggler "a straggler" at farm {
-    Role "a straggler of the army, going through what the fire left". Ancestry human. Numbers 1. Level 1. Temperament territorial. Lair farm. Pronouns he.
+    Role "Hob, a straggler of the drummer's company, sitting on the dead horse to sell the drummer". Ancestry human. Numbers 1. Level 1. Temperament territorial. Lair farm. Pronouns he.
     Carries spear.
-    Warns "In the yard a soldier in a torn coat is turning over the ashes with a spear. He straightens and looks at you, and does not put the spear down.".
+    Warns "On the dead horse sits a soldier in a torn coat, a spear across his knees. He gets up, and does not put the spear down.".
     Comes "The straggler comes at you with the spear.".
     Pleads "The straggler throws down the spear and runs for the road.".
   }
   Initially Set encounterXp(straggler) to 20.
+  // A bout, not a killing: beaten, he runs up the army's road sworn to tell the provost where its drummer went; the
+  // company beaten, he takes the drummer back over the ridge with him.
+  Initially Assert yields(straggler).
+  Relation hobTalked(group) private. Relation hobDeaf(group) private. Relation hobTricked(group) private.
+  Relation hobWise(group) private. Relation hobPaid(group) private. Relation sworn(group, group).
+  Query hobDone(a: group) means not at(straggler, farm) or not able(straggler) or routed(straggler) or yielded(a, straggler).
+  Query hobSits() means at(straggler, farm) and able(straggler) and not routed(straggler) and not tolerates(straggler, party).
   Entity head_mark: fact "The standard's tassel".
-  Event sack_turned at farm when (not able(straggler) or routed(straggler) or yielded(party, straggler)) and not knows(party, head_mark) "In the straggler's sack, among the farm's spoons, are a few coins and a tassel of old gold thread on a bronze pin: the pin that held the standard's head to its staff. The head is not in the sack. Up the army's road, where the ruts go over the ridge, a crow is pecking at something that shines." teaches head_mark then {
+  Entity hob_home: fact "Hob of the drums went home down the lane. He will tell no provost where the drummer went.".
+  Entity hob_paid: fact "Hob went down the lane with the farm's crock under his arm.".
+  Entity hob_fled: fact "Hob ran over the ridge after the army, sure the provost's men were behind him.".
+  Entity hob_sworn: fact "Hob ran up the army's road, sworn to tell the provost who has its drummer.".
+  Entity hob_took: fact "Hob took the drummer back over the ridge to the army's provost.".
+  // Talked off the horse, through the hurdle: the army is over the ridge, and no provost comes back for one drummer.
+  Entity dc_hob_greed: difficulty "against his greed".
+  Initially Set toBeat(dc_hob_greed) to 15.
+  Rule dc_greed_eased when travelsWith(fellow, party) and toBeat(dc_hob_greed) > 10 { Set toBeat(dc_hob_greed) to 10. }
+  Action talk_hob(actor: group, site: place) "Tell Hob no provost comes back for one drummer" {
+    Description "Talked round, he hauls the horse off and goes home. Fail, and he has heard enough.".
+    Requires able(actor) and at(actor, hole) and at(actor, site) and not benighted(actor)
+      and knows(actor, held) and hobSits() and not hobTalked(actor) and not hobDeaf(actor).
+    Time 5 minutes.
+    Resolve check(actor, persuasion, dc_hob_greed).
+    On success { Assert hobTalked(actor). Assert state(horse, hauled). Retract at(straggler, farm). Assert knows(actor, hob_home). Assert knows(actor, head_mark). }
+    On failure { Assert hobDeaf(actor). }
+    Result "A long quiet over the hurdle. 'Over the ridge by now,' Hob says. 'And my feet bleeding.' The horse goes over into the mud. A tassel of old gold thread on a bronze pin drops through the gap: 'Off the flag. The corporal wrenched its head off for the bronze, and lost it on the ridge where the crow is.' Then his boots, going away down the lane.".
+    Otherwise "'Shilling's a shilling,' says Hob, and spits through the gap.".
+  }
+  // Tricked off it: the provost's men coming back down the lane, the drummer beating their call.
+  Entity dc_hob_fear: difficulty "against his fear of the provost".
+  Initially Set toBeat(dc_hob_fear) to 14.
+  Rule dc_fear_eased when travelsWith(fellow, party) and toBeat(dc_hob_fear) > 10 { Set toBeat(dc_hob_fear) to 10. }
+  Action trick_hob(actor: group, site: place) "Make Hob think the provost's men are coming back" {
+    Description "Believed, he runs and leaves the horse where it lies. Seen through, he will hear no more.".
+    Requires able(actor) and at(actor, hole) and at(actor, site) and not benighted(actor)
+      and knows(actor, held) and hobSits() and not hobTricked(actor) and not hobWise(actor).
+    Time 5 minutes.
+    Resolve check(actor, deception, dc_hob_fear).
+    On success { Assert hobTricked(actor). Retract at(straggler, farm). Assert knows(actor, hob_fled). }
+    On failure { Assert hobWise(actor). }
+    Result "The provost's call, beaten on a drum under the ground, and a shout for the guard. Hob swears, and his boots go off up the ridge at a run. Something drops in the mud by the horse.".
+    Otherwise "Hob laughs. 'The provost's three miles off and riding the other way.'".
+  }
+  // Bought off: the farm's crock pushed up through the gap.
+  Action pay_hob(actor: group, site: place) "Push the farm's crock up through the gap to Hob" {
+    Description "The farm's savings, given to the man who would sell the drummer.".
+    Requires able(actor) and at(actor, hole) and at(actor, site) and not benighted(actor)
+      and knows(actor, held) and hobSits() and holding(actor, crock_kind).
+    Time 3 minutes.
+    On success { Spend crock_kind from actor. Assert hobPaid(actor). Assert state(horse, hauled). Retract at(straggler, farm). Assert knows(actor, hob_paid). Assert knows(actor, head_mark). }
+    Result "A hand takes the crock through the gap. Wax cracks, and Hob laughs. The horse goes over into the mud, and a tassel of old gold thread on a bronze pin drops through after it: 'Off the flag. Its head's on the ridge where the crow is.' He goes off down the lane.".
+  }
+  // Tricked away, his sack is left by the horse: the tassel in it.
+  Event sack_dropped at farm when hobTricked(party) and at(party, farm) and not knows(party, head_mark) "By the dead horse lies the sack Hob dropped as he ran: the farm's spoons, a few coins and a tassel of old gold thread on a bronze pin, the pin that held the standard's head to its staff. Up the army's road, where the ruts go over the ridge, a crow is pecking at something that shines." teaches head_mark then {
+    Increase quantity(party, gold) by 5. }
+  // Fought and beaten, he runs up the army's road, sworn to tell the provost.
+  Event hob_runs at farm when routed(straggler) and at(party, farm) and not sworn(straggler, party) "'The provost will hear of you,' Hob says, and runs up the army's road." teaches hob_sworn then {
+    Assert sworn(straggler, party). Retract at(straggler, farm). }
+  // The company beaten, he takes the drummer back to the army.
+  Event hob_takes at farm when yielded(party, straggler) and at(party, farm) and travelsWith(fellow, party) "Hob gets {fellow} by the collar while you are down. 'A shilling's a shilling,' he says, and drags him off up the army's road." teaches hob_took then {
+    Retract travelsWith(fellow, party). Retract at(fellow, farm). Retract at(straggler, farm). }
+  Event sack_turned at farm when (not able(straggler) or routed(straggler) or yielded(party, straggler)) and at(party, farm) and not hobTricked(party) and not knows(party, head_mark) "In the straggler's sack, among the farm's spoons, are a few coins and a tassel of old gold thread on a bronze pin: the pin that held the standard's head to its staff. The head is not in the sack. Up the army's road, where the ruts go over the ridge, a crow is pecking at something that shines." teaches head_mark then {
     Increase quantity(party, gold) by 5. }
   // Talked round, he gives up the tassel and says where the head went, but not the farm's coins, and goes his way.
   Event tassel_given at farm when tolerates(straggler, party) and able(straggler) and not routed(straggler) and not yielded(party, straggler) and not knows(party, head_mark) "The straggler spits, and digs in his sack, and holds out a tassel of old gold thread on a bronze pin. 'Off the flag,' he says. 'The corporal wrenched its head off for the bronze and lost it when the horse went down. Up there, over the ridge, where the crow is.' He shoulders his sack and goes off down the lane." teaches head_mark then {
-    Retract at(straggler, farm). }
+    Retract at(straggler, farm). Assert hobTalked(party). }
   // The drummer knows him (OR-2661): a man of the company he beat the step for, who lets the boy talk him round, with
   // no roll. A sure way past him for a company the fight could cost a life (OR-2091: words at an even chance whose
   // failure could fell the one who plays are never led), beside the fight that pays; and the tassel given as above.
@@ -155,9 +250,14 @@ Module hole "Hiding from the army" {
   Rule got_out when been(party, farm) and not gotOut(party) { Assert gotOut(party). }
   Objective hidden_out when not benighted(party) and not travelsWith(fellow, party) and not creepFound(party) and not gotOut(party) toward fellow, hole "{fellow} is down here with you. Keep together, and get out.".
   Objective hidden_way when travelsWith(fellow, party) and state(hurdle, closed_down) and not creepFound(party) and not gotOut(party) toward hurdle "Get out of the hole: the hurdle is overhead.".
-  Objective hidden_creep when state(hurdle, pinned) and not creepFound(party) and not gotOut(party) "The hurdle is pinned from above. The dog got in here some other way: find it.".
-  Objective hidden_go when creepFound(party) and not gotOut(party) toward farm "Go out by the creep, the way the dog came in.".
-  Objective hidden_farm when gotOut(party) and not knows(party, head_mark) and not state(standard, raised) toward straggler "Someone is going through what the fire left of the farm. Whatever was taken from the standard went with the army's stragglers.".
+  // Led first to the talk, while it is untried (as the oubliette's yard leads to Morrow's: never the fight as the one
+  // golden path); the talk spent, to the trick, the crock or the creep.
+  Objective hidden_hob when state(hurdle, pinned) and at(straggler, farm) and able(straggler) and not routed(straggler) and knows(party, held) and not hobTalked(party) and not hobDeaf(party) and not gotOut(party) "Hob sits on the dead horse over the hurdle, to sell {fellow}. Talk him off it.".
+  Objective hidden_past when state(hurdle, pinned) and at(straggler, farm) and able(straggler) and not routed(straggler) and hobDeaf(party) and not creepFound(party) and not gotOut(party) "Hob will not hear you. Trick him, buy him off, or find the way the dog came in.".
+  Objective hidden_creep when state(hurdle, pinned) and not at(straggler, farm) and not creepFound(party) and not gotOut(party) "The hurdle is pinned from above. The dog got in here some other way: find it, or heave the horse off.".
+  Objective hidden_dog when creepFound(party) and not dogClear(party) and not gotOut(party) toward dog "The army's dog stands in the mouth of the creep. Get past it.".
+  Objective hidden_go when creepFound(party) and dogClear(party) and not gotOut(party) toward farm "Go out by the creep, the way the dog came in.".
+  Objective hidden_farm when gotOut(party) and not hobDone(party) and not knows(party, head_mark) and not state(standard, raised) toward straggler "Someone is going through what the fire left of the farm. Whatever was taken from the standard went with the army's stragglers.".
   Objective hidden_head when knows(party, head_mark) and not state(standard, raised) and not carries(party, head) toward road "The standard's head went up the army's road: find it.".
   Objective hidden_home when carries(party, head) and not state(standard, raised) toward standard "Bring the bronze hand back to the standard in the hole.".
   Goal state(standard, raised).

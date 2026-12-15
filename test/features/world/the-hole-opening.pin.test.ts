@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { OpeningBeats } from '../../../scripts/opening-beats';
 import { StockOpenings } from '../../../src/world/stock-openings';
 import { PlayTool } from '../../../src/cli/play-tool';
+import { Glanced } from '../../support/glanced';
+import { GoldRounds } from '../../support/gold-rounds';
 
 // The hole begun in the reference country (OR-2310): `--opening hole` on s0, the brothers' errand, played by the
 // page's gold as a cold player follows it on the runner's own offer (scripts/opening-beats.ts), every glance in the
@@ -9,7 +11,7 @@ import { PlayTool } from '../../../src/cli/play-tool';
 // the hurdle) and nothing else; at the light, the four colours of the hole drawn, its own aim offered before the
 // life's errand and gold on taking it up; the drummer beside you; the burned farm come up into by the creep, never the
 // town first; the chain closed by the old standard's wayfinding. The current start stays the default (OR-2311
-// chooses). A whole drawn life, about ten seconds: CI's suite and the night's (test/lanes.json).
+// chooses). Whole drawn lives, about ten seconds each: CI's suite and the night's (test/lanes.json).
 describe('the hole, opened in the reference country', () => {
   it('holds its beats, by act, in the strict grounds', async () => {
     const b = await OpeningBeats.walk({ world: 's0', origin: 'order', opening: 'hole', strict: true });
@@ -21,15 +23,42 @@ describe('the hole, opened in the reference country', () => {
     for (const a of ['danger', 'payoff', 'knowledge', 'wonder'] as const) { expect(b.beats[a]?.acts).toBe(1); }
     expect(b.beats.undertaking?.acts).toBe(2);
     expect(b.beats.companion?.acts).toBeLessThanOrEqual(3);
-    expect(b.beats.release?.acts).toBeLessThanOrEqual(5);
+    // Six since the knot (OR-7913): Hob on the horse, or the dog in the creep's mouth, stands before the farm.
+    expect(b.beats.release?.acts).toBeLessThanOrEqual(6);
     expect(b.beats.release?.said).toBe('region__s1_hole_farm');
     expect(b.beats.chain?.said).toBe('wayfinding');
     expect(b.beats.chain!.acts).toBeLessThanOrEqual(12);
   }, 120000);
-  it('is begun only when asked: the country keeps its own start', () => {
-    // s0's own draw is the reference game's constrained opening (OR-7910), never this one unasked.
+  it('is drawn beside the oubliette for a new life, s0 keeping the oubliette', () => {
+    // Its knot brought to the oubliette's standard (OR-7913), it is drawn among the openings a new life in the
+    // reference game begins in; s0's own draw stays the oubliette, and asked by name, it is begun anywhere.
+    expect(StockOpenings.drawable).toEqual(['hole', 'oubliette']);
     expect(StockOpenings.chosen('s0')).toBe('oubliette');
+    expect(StockOpenings.chosen('subotegi')).toBe('hole');
     expect(StockOpenings.chosen('s0', 'hole')).toBe('hole');
     expect(PlayTool.parse(['--world', 's0', '--opening', 'hole']).opening).toBe('hole');
   });
+  // A life on the census's first seed (subotegi), begun in what is drawn there for a new life: why the company is
+  // held said at the hurdle, Hob talked off the horse, and up into the burned farm; the gold's contract read at every
+  // move.
+  it('begins a life in it where it is drawn, and is talked out of by its own words', async () => {
+    const drawn = StockOpenings.chosen('subotegi')!;
+    const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'subotegi', '--as', 'human/warrior/Aud',
+      '--opening', drawn]));
+    const broken: string[] = [];
+    const played = async (words: string, roll?: 'pass' | 'fail') => {
+      j.roll(roll);
+      try { await j.play(words); } finally { j.roll(); }
+      const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
+      if (b) { broken.push(`${words}: ${b}`); }
+    };
+    expect(j.campaign.installations.some(i => i.id === 'hole')).toBe(true);
+    await played('Put your eye to the gap in the hurdle');
+    await played('Put your shoulder to the hurdle');
+    expect(j.campaign.world.related('knows').some(r => r.args[0] === 'party' && /__held$/.test(r.args[1]!))).toBe(true);
+    await played('Tell Hob no provost comes back', 'pass');
+    await played('Up to the');
+    expect(j.campaign.world.one('at', 'party')).toMatch(/_hole_farm$/);
+    expect(broken).toEqual([]);
+  }, 60000);
 });
