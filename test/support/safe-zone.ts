@@ -9,6 +9,11 @@ export class SafeZone {
   static readonly touched = 'button, a[href], [role="button"], input, select, textarea, [data-action], [data-choice], '
     + '[data-pick], .portrait';
   static async breaches(page: Page): Promise<string[]> {
+    // Read at rest: a page's entrance run out first (the Book's leaf comes up from 6 px low over 220 ms, leaf-up, and
+    // the pack's last tile had been read past the foot by those pixels at 1180 by 820: OR-2393), never one that loops.
+    await page.evaluate(() => Promise.race([new Promise(r => setTimeout(r, 2000)), Promise.all(document.getAnimations()
+      .filter(a => a.effect?.getComputedTiming().iterations !== Infinity)
+      .map(a => a.finished.catch(() => undefined)))]));
     return page.evaluate((touched: string) => {
       const zone = document.querySelector('.safe-zone')?.getBoundingClientRect();
       if (!zone) { return ['no safe zone drawn: open the page with ?safe']; }
