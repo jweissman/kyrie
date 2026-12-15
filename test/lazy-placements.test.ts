@@ -46,7 +46,8 @@ class Lazily {
 describe('a placement held back until it is neared', () => {
   it('is, when first neared, what the world installed whole holds there, and nothing else differs', async () => {
     const eager = await Lazily.start(false), lazy = await Lazily.start(true);
-    expect([LazyProof.pending(eager.campaign), LazyProof.pending(lazy.campaign)]).toEqual([[], held]);
+    expect([LazyProof.pending(eager.campaign), LazyProof.pending(lazy.campaign)]).toEqual([[], ['drover', ...held]]);
+    expect(PendingPlacements.soon(lazy.campaign)).toEqual(['drover']);
     expect(lazy.campaign.installed.filter(id => held.includes(id))).toEqual([]);
     expect(PendingPlacements.unfit(eager.campaign, held)).toEqual([]);
     expect(LazyProof.seen(lazy)).toEqual(LazyProof.seen(eager));
@@ -74,7 +75,7 @@ describe('a placement held back until it is neared', () => {
       'state(fold__hay, fold__burnt)']));
     expect(lazy.campaign.world.one('at', 'fold__shepherd')).toBe('home__far_green');
     const at = lazy.campaign.history.at(-2)!.elapsed;
-    expect(PendingPlacements.neared(lazy.campaign)).toEqual(held.map(id => ({ id, at })));
+    expect(PendingPlacements.neared(lazy.campaign)).toEqual([{ id: 'drover', at: 0 }, ...held.map(id => ({ id, at }))]);
   }, 30000);
   // Taken up, its modules joined to the world: the world's rules held idle before are held across the join where
   // nothing they read was written (RuleWakes.joined, OR-127), not asked afresh as each settles; the full computation
@@ -144,7 +145,7 @@ describe('a placement held back until it is neared', () => {
     expect(LazyProof.pending(lazy.campaign)).toEqual([]);
     expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
     const at = lazy.campaign.history.at(-2)!.elapsed;
-    expect(PendingPlacements.neared(lazy.campaign)).toEqual(held.map(id => ({ id, at })));
+    expect(PendingPlacements.neared(lazy.campaign)).toEqual([{ id: 'drover', at: 0 }, ...held.map(id => ({ id, at }))]);
   }, 30000);
   it('is held back in a game kept, and taken up on coming in, as in the game never kept; its record replays', async () => {
     const lazy = await Lazily.start(true);

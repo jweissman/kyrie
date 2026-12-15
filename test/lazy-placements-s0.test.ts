@@ -10,8 +10,8 @@ import { WalkedFaces } from './support/walked-faces';
 // s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none of
 // the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
 // disputation, the arcology, the howe, the keep, the fellowship and the walk, their words anchored by OR-1821, all two
-// hexes or more from the first inn; the circus, the den and the drover, marked too, are near enough or imported, and
-// installed), each of them fit to wait (PendingPlacements.unfit: no one of theirs acting on goals that ask after the
+// hexes or more from the first inn; the circus, the drover and the toll, nearer, are held only through the first frame
+// and taken up before the first command, the den with the drover, who imports it: OR-7850), each far one fit to wait (PendingPlacements.unfit: no one of theirs acting on goals that ask after the
 // company, no pressure, nothing said wherever the company is); two hundred hours in the first town are the same to the
 // company in both lives, step by step; and at 0, 30, 100 and 200 hours each held back, taken up then in a copy of the
 // lazy life, holds what the world installed whole holds, caught up through the watches it waited, its people by their
@@ -38,11 +38,16 @@ class LazyS0 {
 describe('s0, its far placements held back', () => {
   it('installs none of them, is the same to the company meanwhile, and each is, taken up, what it would have been', async () => {
     const eager = await LazyS0.start(false), lazy = await LazyS0.start(true);
-    const held = PendingPlacements.held(lazy.campaign).map(p => p.id);
-    expect(held).toEqual(['factors', 'players', 'broodhollow', 'unquiettower', 'disputation', 'arcology', 'boundhowe',
-      'silentlord', 'fellowship', 'walking', 'raidersWord1Teller1', 'raidersWord1Teller2']);
+    const held = PendingPlacements.held(lazy.campaign).map(p => p.id), soon = PendingPlacements.soon(lazy.campaign);
+    expect(held).toEqual(['factors', 'players', 'broodhollow', 'den', 'unquiettower', 'disputation', 'drover', 'circus',
+      'arcology', 'boundhowe', 'silentlord', 'fellowship', 'walking', 'raidersWord1Teller1', 'raidersWord1Teller2', 'toll']);
+    // Those nearer than two hexes held only through the first frame (the toll unfit to wait: taken up at once), the den
+    // with the drover, who imports it.
+    expect(soon).toEqual(['drover', 'circus', 'toll']);
+    const far = ['factors', 'players', 'broodhollow', 'unquiettower', 'disputation', 'arcology', 'boundhowe',
+      'silentlord', 'fellowship', 'walking', 'raidersWord1Teller1', 'raidersWord1Teller2'];
     expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);
-    for (const p of PendingPlacements.held(lazy.campaign)) {
+    for (const p of PendingPlacements.held(lazy.campaign).filter(x => !x.soon)) {
       expect([p.id, PendingPlacements.unfit(eager.campaign, p.requests.map(r => r.id))]).toEqual([p.id, []]);
     }
     expect(LazyProof.seen(lazy)).toEqual(LazyProof.seen(eager));
@@ -52,7 +57,7 @@ describe('s0, its far placements held back', () => {
       const a = await eager.perform('wait_hour(party)'), b = await lazy.perform('wait_hour(party)');
       expect([h, LazyProof.seen(lazy, b)]).toEqual([h, LazyProof.seen(eager, a)]);
     }
-    expect(PendingPlacements.held(lazy.campaign).map(p => p.id)).toEqual(held);
+    expect(PendingPlacements.held(lazy.campaign).map(p => p.id)).toEqual(far);
   }, 600000);
 });
 

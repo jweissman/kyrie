@@ -10,6 +10,7 @@ import { Tactics } from '../tactics';
 import { PlayerView } from '../presentation/player-view';
 import type { Memorial } from '../memorial';
 import { Crossing } from '../campaign/crossing';
+import { PendingPlacements } from '../campaign/pending-placements';
 import { Travel, type Journeyed } from './travel';
 import { HexBoundary } from '../hex-boundary';
 import { Undertakings } from '../presentation/undertakings'; import { HeldLead } from '../presentation/held-lead';
@@ -315,6 +316,7 @@ export class PlaySession {
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
+    await this.soon();
     const began = performance.now(), resolved = Costs.time('resolve', () => this.resolving(command, id));
     const open = this.last = new OpenCommand(command, performance.now() - began);
     try {
@@ -367,6 +369,13 @@ export class PlaySession {
     return true;
   }
   static taking(command: string): boolean { return command.startsWith('take-up:'); }
+  // What the world held only through the first frame and nothing took up between frames (a runner, a hand pressing at
+  // once), taken up before the command, where it would have been taken up between (PendingPlacements.soon): no step of
+  // its own, so that a replay does the same where its transcript took nothing up between.
+  private async soon(): Promise<void> {
+    const soon = this.expander?.takeUp ? PendingPlacements.soon(this.campaign) : [];
+    if (soon.length) { await Costs.timed('expand', () => this.expander!.takeUp!(this.campaign, soon)); }
+  }
   private stopping?: () => boolean;
   private async takingUp(command: string): Promise<CampaignEvent> {
     if (!this.expander?.takeUp) { throw new Error(`Nothing held back can be taken up here (${command})`); }
