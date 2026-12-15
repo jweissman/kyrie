@@ -363,7 +363,7 @@ export class PlaySession {
         open.reach('settled');
         const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(this.campaign)));
         this.steps.push({ command, ...combat.length ? { combat } : {}, digest });
-        if (voiced.length || words.unsaid.length) { this.campaign.told(voiced, words.unsaid); }
+        if (voiced.length || words.unsaid.length) { this.campaign.result?.tell(voiced, words.unsaid); }
       } catch (error) { this.steps.length = kept; this.campaign.undo(); throw error; }
       this.attending.after(this.campaign, { command, event, ahead, fought: fights.length > 0 });
       if (voiced.length || words.unsaid.length) { event.voiced = voiced; }
@@ -389,13 +389,11 @@ export class PlaySession {
     return { id, aims: Undertakings.held(this.campaign).map(o => o.id),
       ...action?.topic ? { asked: action.schema ?? action.id } : {} };
   }
-  // What a placement taken up after the command said in its watch is kept in the command's record
-  // (PendingPlacements.nearing), and told with it.
+  // What a placement taken up after the command said in its watch is kept with its result (PendingPlacements.heard),
+  // and told with it.
   private recorded(event: CampaignEvent) {
-    const record = this.campaign.history.at(-1);
-    if (record?.action === event.action && (record.perceptions?.length ?? 0) > (event.perceptions?.length ?? 0)) {
-      event.perceptions = structuredClone(record.perceptions);
-    }
+    const heard = this.campaign.result?.perceptions;
+    if ((heard?.length ?? 0) > (event.perceptions?.length ?? 0)) { event.perceptions = structuredClone(heard); }
   }
   // What the world held back that the company has come within reach of, taken up between frames, while the player
   // reads (OR-6680): a step of the session's own (take-up:<ids>), kept in the transcript with its digest as follow:'s
