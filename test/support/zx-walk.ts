@@ -47,14 +47,15 @@ export class ZxWalk {
   // so that a headless walk takes the same rows from the engine's frames (World › Gold to the deep:
   // test/features/world/gold-to-the-deep).
   // The page draws four rows at most (More… for the rest, the ways on a page of their own), where the headless walk
-  // reads them all: where nothing on the page reads as the barrow's, its next page and its ways are read first, once
-  // from each place, before the gold is followed (the reference life's walk had followed its gold into Finnan's house
-  // and stood there, its way to the old woods unread on the ways' page: OR-7129).
+  // reads them all: where the stair's own way is not on the page, its next page and its ways are read first, once from
+  // each place, before anything else is taken (the reference life's walk had followed its gold into Finnan's house and
+  // stood there, its way to the old woods unread on the ways' page; and come to the fallen stones, gone on to the
+  // charcoal-burners' clearing, the way down to the stair on the ways' page: OR-7129).
   // each: called as each page is come to (a contact sheet's picture of it). walked: each place and the row taken there.
   readonly walked: string[] = [];
   async toTheStair(each?: (i: number, template: string) => Promise<void>): Promise<string[]> {
     const seen: string[] = [], tried = new Set<string>();
-    for (let i = 0; i < 32; i++) {
+    for (let i = 0; i < 40; i++) {
       await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
       const place = await this.place(), rows = await this.rows(), template = await this.template();
       seen.push(template ?? '');
@@ -67,10 +68,11 @@ export class ZxWalk {
     }
     return seen;
   }
-  // The page's next page or its ways, not yet read from here, where no row on this one reads as the barrow's.
+  // The page's next page or its ways, not yet read from here, where the stair's way is not on this one.
   static unread<R extends Pick<ZxWalkRow, 'text'>>(rows: R[], place: string, tried: Set<string>): R | undefined {
-    if (rows.some(r => ZxWalk.ways.some(w => w.test(r.text)))) { return undefined; }
-    const next = rows.find(r => /^(More…|Ways)/.test(r.text) && !tried.has(`${place}|${r.text}`));
+    if (rows.some(r => ZxWalk.ways[0]!.test(r.text))) { return undefined; }
+    const fresh = (re: RegExp) => rows.find(r => re.test(r.text) && !tried.has(`${place}|${r.text}`));
+    const next = fresh(/^More…/) ?? fresh(/^Ways/);
     if (next) { tried.add(`${place}|${next.text}`); }
     return next;
   }

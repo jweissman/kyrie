@@ -5,10 +5,10 @@ import { EngineHost } from '../../web/engine/engine-host';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { HostsLetGo } from '../support/hosts-let-go';
 
-// An engine host is let go as a spec ends (OR-8790; test/support/hosts-let-go). After a frame it arms what is done while
-// a player reads: the game kept, then the world held back within reach taken up 400 ms on (EngineTakeUp.at), and the
-// danger ahead reckoned. A spec ended within those 400 ms had left it armed in test:small's shared process, where it
-// came due in whatever spec ran next and was counted there (install-batched counted another campaign's projections
+// An engine host is let go as a spec ends (OR-8790; test/support/hosts-let-go). After a frame it arms what is done
+// while a player reads: the game kept, then the world held back within reach taken up 400 ms on (EngineTakeUp.at), and
+// the danger ahead reckoned. A spec ended within those 400 ms had left it armed in test:small's shared process, where
+// it came due in whatever spec ran next and was counted there (install-batched counted another campaign's projections
 // and settlings, OR-8771). Let go, it takes nothing up; asked again, it arms as before.
 async function played() {
   const session = await PlaySession.start('test/fixtures/ford-road/campaign.json', 'host-let-go',
