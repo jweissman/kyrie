@@ -133,16 +133,13 @@ export class PendingPlacements {
   // What was taken up between frames said, until the next command tells it.
   private static readonly aheadSaid = new WeakMap<Campaign, Happening[]>();
   static readonly stopped = 'Taking up what the world held back was given up for a command';
-  // What the placements taken up after a command said in its watch, kept in the command's record and told with it
-  // (PlaySession reads the record again), as the world installed whole told it in that command's own: a story come
+  // What the placements taken up after a command said in its watch, kept with the command's result while it is open
+  // and told with it (CommandResult.heard), as the world installed whole told it in that command's own: a story come
   // into by one step from two hexes off, the ringer's nod on his green. After the words of rules the step already had,
   // and before what was seen.
   static heard(campaign: Campaign, said: readonly Happening[]) {
-    const event = campaign.history.at(-1);
-    if (!said.length || !event) { return; }
-    const rules = new Set((campaign.module.rules ?? []).map(r => r.id)), seen = event.perceptions ?? [];
-    const at = seen.findIndex(x => !rules.has(x.id.split('@')[0]!)), cut = at < 0 ? seen.length : at;
-    event.perceptions = [...seen.slice(0, cut), ...said, ...seen.slice(cut)];
+    const rules = new Set((campaign.module.rules ?? []).map(r => r.id));
+    campaign.result?.heard([...said], id => rules.has(id));
   }
   // Those within reach parsed ahead, while the player reads (see Frontier.prepare): taking one up then pays its join.
   static async prepare(campaign: Campaign, source: BundleSource): Promise<void> {
