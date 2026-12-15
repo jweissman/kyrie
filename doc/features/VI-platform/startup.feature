@@ -800,5 +800,7 @@ Feature: Start-up and loading
       world, a walk), each tier's cost held by a ratchet, the slow specs made cheaper at the lowest tier that proves
       their claim; perf, deferred generation (OR-7850) and the packages (OR-8703, OR-8704) brought to it together.
       OR-7494 raised to it | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
-    Status: open (18 Dec)
+    Status: open (18 Dec; 19 Dec: test/small's one-process outlier, 20 s for a spec of 1 s, halved and found to be
+      the corpus's cold lowering, not anything earlier in the process; the worktree seed now keeps it
+      (perf/inner-loop-2026-12-18.md))
     When: M22-beta, Instruments

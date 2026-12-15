@@ -33,8 +33,10 @@ for g in check:fast test:small; do
     "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?; fi
   echo "$g exit $r" >> "$S/${TAG}-run.log"
   [ $r -ne 0 ] && done_ 1
-  # A passed check:fast leaves the worktree's caches warm: kept as the seed for the next worktree and gate.
-  [ "$g" = check:fast ] && "$L/../machine/cache-seed.sh" out "$G" >> "$S/${TAG}-run.log" 2>&1
+  # A passed gate leaves the worktree's caches warm: kept as the seed for the next worktree and gate. After test:small
+  # too, which alone lowers the corpus's scene scripts into the parse store (OR-8706: kept after check:fast only, the
+  # seed never held them, and a tree's first spec to lower them paid 7 to 18 s cold).
+  "$L/../machine/cache-seed.sh" out "$G" >> "$S/${TAG}-run.log" 2>&1
 done
 # Main may have moved while the gates ran: rebased again with the register's resolver, so land.sh's own rebase meets
 # nothing (and land.sh runs check:fast again when main moved).

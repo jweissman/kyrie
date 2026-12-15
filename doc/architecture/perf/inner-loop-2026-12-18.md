@@ -117,3 +117,11 @@ province's scene scripts (693 scripts, 4.6 MB; 7.4 s cold, 0.14 s kept by KeptLo
 after the specs that change the parse store (ParseCache.store), they are fast, so the cause is something else earlier
 in the process, not yet found; it is 11% of the one-process run and the next thing OR-8706 measures, by halving the
 files before them.
+
+Halved on 19 December, in a fresh worktree at main: succession-witnesses alone 18.1 s; after all 848 files before it
+in one process 0.56 s; after either half of them 0.56 and 0.34 s; alone again, warm, 1.1 s. Nothing earlier in the
+process slows it: the 20 s is the cold lowering of the corpus's scene scripts, paid by whichever spec lowers them first
+in a tree whose parse store has none for the language's present version (the store is kept by version, so every change
+to packages/kyr-lang/src leaves the lowerings cold). The seed a new worktree is given (scripts/machine/cache-seed.sh)
+had been kept after check:fast alone, which lowers no scene, so it never held them; the gate now keeps it after
+test:small as well.
