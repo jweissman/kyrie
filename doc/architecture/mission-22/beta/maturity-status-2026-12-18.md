@@ -48,7 +48,7 @@ needs no new representation: the projection already holds it.
 | A people or a calling | **no form** | ancestries and callings are the catalog's JSON alone; a module may declare a kind of thing (`Kind`) or a species `like` another, not a kind of person: the boundary's one pinned leak (L1, test/small/boundary-leaks) and the first thing Tethys and gamma's constitutional variation need |
 | A historically intelligible situation; a character, relationship or undertaking | yes | situations and kits, the scene dialect, `Person`, objectives and milestones, promises |
 | A question, answer, challenge and consequence | yes | `Topic … when … once`, `answering`, `Action` with `Resolve check(…)`, `On success`; the authoring exercise (authoring-exercise-2026-12-18.md): 15 lines, no native change |
-| A generated creature, object or place | yes | Deem templates (`.kyrt`), variations, `Species … like` |
+| A generated creature, object or place | yes, untyped | Deem templates (`.kyrt`), variations, `Species … like`; but a template's placeholders are untyped (a `{x}` may be a name, a number, a condition, words, a duration or declarations, known only to the TypeScript writer that fills it), so a template cannot be checked by its file (OR-8707) |
 | A higher-level process kept whole | partly | Occasions, Promises and Routes survive as declarations; the structural ply (r4 §8) is not yet authored |
 | The mechanics explained to a person | generated | MechanicsText from the typed effects, for every ability, whichever way it was written |
 
