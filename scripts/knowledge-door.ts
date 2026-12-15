@@ -57,6 +57,7 @@ export class KnowledgeDoor {
     const manifest = {
       'src/presentation/knowing.ts': 'the one knowledge projector',
       'src/presentation/player-view.ts': 'perceived state',
+      'src/presentation/perceived-parts.ts': 'perceived state, part by part (OR-8596)',
       'src/presentation/player-revision.ts': 'the one projected revision',
       'src/presentation/company-knowledge.ts': 'what the company knows',
       'src/presentation/company-map.ts': 'what the company remembers',

@@ -738,6 +738,14 @@ Feature: Incremental computation
       reads everything), each part a node; the legal actions woken by a change's delta and binding (the clock-like facts
       untilDark and watch wake every schema that reads them; a join listing knows(party, ·) wakes for any new
       knowledge), and why they are asked 1.8 times a still turn
+      Perceiving's first parts (19 Dec, perceive-1219): the clock and the company's ids read apart (Campaign.elapsed,
+      minutes, partyIds), what is sensed kept by where the company stands, its members and what they carry by their
+      records (PerceivedParts), held to the whole by an oracle at 1,780 perceptions of the golden walk and the
+      continuity census's walks, none differing (scripts/performance/perceive-oracle.ts). Perceiving's own share a
+      still turn 2.63 -> 2.20 ms (interleaved, three each; the frame built inside it and who is present apart), and
+      after an unrelated change 4.9 -> 3.1 ms; the still turn did not move. Not kept, as read: what the company holds
+      and is (its facts and measures change nearly every turn), the names (presented again for each world by whoever
+      asks first), and who is present at a place (Presence.here, held 4 of 36 asks: every move of anyone near writes at)
     Status: open (14 Dec)
     When: M22-beta, Instruments
 
