@@ -56,11 +56,11 @@ describe('the coast\'s first town, over a pool of seeds', () => {
   it('is the coast archetype on every seed, drawn as a fresh life draws', () => {
     expect(drawn.map(x => [x.seed, x.town && ReferenceSettlement.archetype(x.region).id])).toEqual(coasts.map(s => [s, 'coast']));
     expect(coasts.every(s => FreshSeeds.referenced(s))).toBe(true);
-    // A fresh life draws either archetype: over sixty draws both come up.
+    // A fresh life draws every archetype: over sixty draws each comes up.
     let n = 0;
     const kinds = new Set(Array.from({ length: 60 }, () => FreshSeeds.seed(() => `fresh${n++}`))
       .map(seed => ReferenceSettlement.archetype(WorldAssembler.region(seed, [0, 0])).id));
-    expect([...kinds].sort()).toEqual(['coast', 'woods']);
+    expect([...kinds].sort()).toEqual(['coast', 'marsh', 'woods']);
   });
   it('has its two traders, a chandler and a net-maker, and a shrine to the sea\'s god to rest at', () => {
     for (const { seed, text, t } of drawn) {
@@ -90,6 +90,49 @@ describe('the coast\'s first town, over a pool of seeds', () => {
       const own = text.split('\n').filter(l => new RegExp(`\\b${t}_(wood|ud\\b|green|shop|taproom|shrine|innkeeper|merchant|priest|tr_)`).test(l));
       const said = own.flatMap(l => l.match(/"[^"]*"/g) ?? [])
         .filter(x => /\bwoods\b|beech|holly|charcoal|burners'/i.test(x));
+      expect([seed, said]).toEqual([seed, []]);
+    }
+  });
+});
+
+// The marsh's first town (OR-7591), over a pool of marsh seeds a fresh life draws: a town of staithes, a chandler and
+// a reed-cutter who sells eels, its dungeon under the island in the fen one obvious way from its heart within its hex,
+// and none of the woods' or the headland's words. Its start whole (basics, an unusual site, the dungeon held in the
+// hex) is test/start-census's.
+const marshes = ['subotegi', 'kobokedo', 'hetujedo', 'tafofuwe'];
+describe('the marsh\'s first town, over a pool of seeds', () => {
+  const drawn = marshes.map(seed => {
+    const region = WorldAssembler.region(seed, [0, 0]), town = ReferenceSettlement.of(region);
+    const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
+    return { seed, region, town, text, t: town?.id ?? '' };
+  });
+  it('is the marsh archetype on every seed, its two traders and a shrine to rest at', () => {
+    expect(drawn.map(x => [x.seed, x.town && ReferenceSettlement.archetype(x.region).id]))
+      .toEqual(marshes.map(s => [s, 'marsh']));
+    for (const { seed, text, t } of drawn) {
+      const person = (who: string) => text.split('\n').find(l => l.startsWith(`  Person ${t}_${who} `)) ?? '';
+      expect([seed, /Sells lantern .* Sells rope /.test(person('merchant')),
+        /Role "reed-cutter and eel-seller/.test(person('innkeeper')), text.includes(`Initially Assert restful(${t}_shrine).`)])
+        .toEqual([seed, true, true, true]);
+    }
+  });
+  it('shows its dungeon from the town, one way out into the fen and down, within the town\'s hex', () => {
+    for (const { seed, text, t } of drawn) {
+      const has = (re: string) => new RegExp(re).test(text);
+      expect([seed, has(`Observe ${t}_wood_above at ${t}_green .* teaches ${t}_wood_seen`),
+        has(`Place ${t}_wood "the fen beyond .*" is site within ${t} `),
+        has(`Place ${t}_wood_stones "the fallen stones on the island" is room within ${t}_wood `),
+        has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
+        has(`Objective ${t}_wood_below when .* toward ${t}_ud `),
+        has(`Initially Assert leadsTo\\(${t}_wood_stones_known, ${t}_wood_stones\\)`)])
+        .toEqual([seed, true, true, true, true, true, true]);
+    }
+  });
+  it('says none of the woods\' or the headland\'s words in its own places', () => {
+    for (const { seed, text, t } of drawn) {
+      const own = text.split('\n').filter(l => new RegExp(`\\b${t}_(wood|ud\\b|green|shop|taproom|shrine|innkeeper|merchant|priest|tr_)`).test(l));
+      const said = own.flatMap(l => l.match(/"[^"]*"/g) ?? [])
+        .filter(x => /\bwoods\b|beech|holly|charcoal|burners'|headland|strand|conger|salt-boil/i.test(x));
       expect([seed, said]).toEqual([seed, []]);
     }
   });
