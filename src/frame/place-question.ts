@@ -395,7 +395,12 @@ export class PlaceQuestion {
     const kid = row.only && row.does ? Attending.all(kids).find(k => k.command === row.does && !k.children?.length)
       : undefined;
     if (!kid) { return c; }
-    const thing = { ...c, label: kid.label, command: kid.command! };
+    // And what that act asks before it is done (Grave.asks), so that the question finds it armed when chosen once
+    // (ArmedRow) and no client does it at one press (OR-8715: the statue's Break, pressed in the lens, armed again and
+    // again, never said nor done).
+    const { grave, risk, about, marks } = kid;
+    const thing = { ...c, label: kid.label, command: kid.command!, ...grave ? { grave } : {}, ...risk ? { risk } : {},
+      ...about ? { about } : {}, ...marks?.length ? { marks } : {} };
     delete thing.children;
     return thing;
   }
