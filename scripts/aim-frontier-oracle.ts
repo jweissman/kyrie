@@ -60,20 +60,21 @@ export class AimFrontierOracle {
     const g = AimAside.guarded(c, at.stand, at.lead), into = !!g && this.gilded(screen, at)?.destination.id === g.room;
     return g && (into || !g.step) ? g.room : undefined;
   }
+  // The rows' demand as it was before the lead's ruling: the glance's way on (gold, or a way acting on the step, not
+  // a retreat), a keeper here making a demand, nothing offered meeting it; read here without the world's condition.
   private static rowsDemand(c: Campaign, screen: Screen, at: Both): string | undefined {
-    const cands = at.cands.filter(x => !x.held);
-    const met = AimDemand.of(c, { lead: at.lead, acts: at.acts, cands,
-      acting: AimContinuity.acting(c, screen, at.lead, cands) });
-    return met && 'said' in met ? `held by ${this.keepers(c, at.lead)[0]}` : undefined;
+    const cands = at.cands.filter(x => !x.held), keepers = this.keepers(c, at.lead), frame = PlayerFrame.of(c);
+    const acting = AimContinuity.acting(c, screen, at.lead, cands), gold = at.acts.find(a => a.continues);
+    const on = gold ? cands.find(x => x.choice === gold.choice) : acting.find(x => this.way(x));
+    if (!keepers.length || !on || !this.way(on) || on.whys.includes('retreat')) { return undefined; }
+    const meets = cands.some(x => !x.barred
+      && this.tolerated(frame.row(x.command ?? x.choice)?.action.success ?? [], keepers));
+    return meets ? undefined : `held by ${keepers[0]}`;
   }
-  // Not moved (OR-8741's remainder): a keeper here who makes a demand, the lead's known way going on from here, and
-  // no act the company can take now that would meet it.
+  private static way(c: Candidate): boolean { return !!c.exit || c.kind === 'travel' || c.choice.startsWith('travel:'); }
   private static worldDemand(c: Campaign, at: Both): string | undefined {
-    const frame = PlayerFrame.of(c), here = at.stand.here, keepers = this.keepers(c, at.lead);
-    if (!keepers.length || frame.rows.some(r => this.tolerated(r.action.success ?? [], keepers))) { return undefined; }
-    const step = new Set(at.lead.next.map(id => CompanyRecall.where(c, id) ?? id));
-    const first = KnownWays.first(c, here, id => id !== here && step.has(id), { able: true });
-    return first && first !== CompanyRecall.of(c).came ? `held by ${keepers[0]}` : undefined;
+    const held = AimDemand.stands(c, at.stand, at.lead);
+    return held?.said ? `held by ${held.keepers[0]}` : undefined;
   }
   private static keepers(c: Campaign, lead: AimLead): string[] {
     return AimDemand.keepers(c, PlayerFrame.of(c)).filter(g => !lead.next.includes(g)
