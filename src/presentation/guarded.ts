@@ -20,8 +20,9 @@ export class Guarded {
     const w = campaign.world, party = campaign.playerActor;
     if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }
     // warning is the inhabitants' relation: a world without them has no keepers (DeclaredReads.optional).
+    const there = Guarded.there(campaign, place);
     const keepers = [...new Set(DeclaredReads.optional(w, 'warning').map(r => r.args[0]!))]
-      .filter(g => w.one('at', g) === place && w.test(ModuleWriter.call('able', g)));
+      .filter(g => there.has(g) && w.one('at', g) === place && w.test(ModuleWriter.call('able', g)));
     // Only where nothing but a fight answers it: one the author gave another answer (the man with the black candle,
     // talked round or his candle put out by the rite) is still the aim's way in, to be answered there (OR-163).
     return keepers.find(g => !Guarded.answered(campaign, g) && DangerSense.beyond(campaign, g))
@@ -39,8 +40,15 @@ export class Guarded {
   // The bands standing able at a place, none of the company's own, nor peaceable.
   private static bands(campaign: Campaign, place: string): string[] {
     const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
-    return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && w.one('at', g) === place
+    const there = Guarded.there(campaign, place);
+    return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place
       && w.test(ModuleWriter.call('able', g)) && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', g))));
+  }
+  // Who stands at a place, read once (at(?, place)), so that where each of the world's bands is is asked only of
+  // those there (OR-8596: every band of the world had been asked after for every place weighed, some 440 questions a
+  // still turn of the golden walk).
+  private static there(campaign: Campaign, place: string): ReadonlySet<string> {
+    return new Set(campaign.world.relatedTo('at', place).map(r => r.args[0]!));
   }
   // Whether a room's dwellers the company reckons could end it, as it would meet them there (DangerSense.there): the
   // page leads into none (Marks.dreaded at the door; OR-412, OR-2092), so none is the rest of a site still to be gone

@@ -62,6 +62,16 @@ export class Nearby {
     return world.relatedTo(name, second).map(r => r.args[0]!);
   }
   private static add(to: Set<string>, ids: readonly string[]) { for (const id of ids) { to.add(id); } }
+  // Whatever is inside an open container among these (those standing at a place): within, for all of them at once.
+  static opened(world: World, there: ReadonlySet<string>): ReadonlySet<string> {
+    const out = new Set<string>();
+    if (!world.relates('inside')) { return out; }
+    for (const box of there) {
+      const inside = world.relatedTo('inside', box);
+      if (inside.length && !world.test(ModuleWriter.call('shut', box))) { for (const r of inside) { out.add(r.args[0]!); } }
+    }
+    return out;
+  }
   // Inside an open container that stands at the place.
   static within(world: World, entity: string, place: string): boolean {
     if (!world.relates('inside')) { return false; }
