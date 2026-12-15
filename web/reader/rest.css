@@ -634,7 +634,9 @@
 :root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
   .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--ground) 74%, transparent); }
-:root .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
+/* Under the hand, never while it is still on a page that came under it (PressGuard's data-still, as row.css: OR-97;
+   unguarded here, a resting scene's row lit under a hand that had not moved, OR-8720; :where keeps its weight). */
+:root:where(:not([data-still])) .shell.scene-full .world-page.scale-scene .focus [data-slot="menu"]
   .choice-row.choice-row:hover:not(.shut, [disabled], [aria-disabled="true"]) {
   background-color: color-mix(in oklab, color-mix(in oklab, var(--row-tone) var(--row-hover), var(--ground)) 82%,
     transparent); }
