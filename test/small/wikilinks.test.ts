@@ -83,7 +83,8 @@ describe('wikilinks in told words', () => {
   });
   it('resolves the book\'s own wikilinks into its entries as it is built', () => {
     const gods = new EncyclopediaHtml(book).chapter(book.chapters.find(c => c.id === 'gods')!);
-    expect(gods).toMatch(/Prayed to through (?:<a class="wikilink" href="gods\.html#deity-[a-z-]+">[A-Z][a-z]+<\/a>)/);
+    const prayer = /Prayed to through <a class="wikilink" href="gods\.html\?entry=deity-[a-z-]+">[A-Z][a-z]+<\/a>/;
+    expect(gods).toMatch(prayer);
     expect(gods).not.toContain('[[');
   });
   it('holds the names a script resolves against to the book (bun scripts/encyclopedia-names.ts)', () => {

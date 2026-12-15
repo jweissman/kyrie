@@ -6,6 +6,9 @@ import { HandbookHtml } from './render-html';
 // entry it names, resolved against the book's own entries as the page is built; one naming no entry fails the build
 // there.
 export class EncyclopediaWords {
+  static leaf(id: string, chapter = ''): string {
+    return `${chapter ? `${chapter}.html` : ''}?entry=${encodeURIComponent(HandbookHtml.anchor(id))}`;
+  }
   private static readonly indices = new WeakMap<Map<string, Where>, WikiIndex>();
   // The book's entries by name and by id, the first of each name kept.
   static index(where: Map<string, Where>): WikiIndex {
@@ -23,7 +26,7 @@ export class EncyclopediaWords {
     const resolved = Wikilinks.resolve(text, this.index(where), at);
     return Wikilinks.spans(resolved).map(s => {
       const w = s.link ? where.get(s.link) : undefined;
-      return w ? `<a class="wikilink" href="${w.chapter}.html#${HandbookHtml.anchor(s.link!)}">${HandbookHtml.esc(s.text)}</a>`
+      return w ? `<a class="wikilink" href="${this.leaf(s.link!, w.chapter)}">${HandbookHtml.esc(s.text)}</a>`
         : HandbookHtml.esc(s.text);
     }).join('');
   }

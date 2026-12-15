@@ -1,11 +1,11 @@
-import { useEffect, type MouseEvent } from 'react';
+import { useEffect, useRef, type MouseEvent } from 'react';
 import type { ReaderApp } from './reader-app';
 
 // The encyclopedia while a game is played: an entry opens over the game, in the game, and is put away to go on where
 // one was (the owner's play of 10 November: an entry had taken the player out of the game to another page). What opens
 // is the one encyclopedia, the books' own pages (encyclopedia/), at the entry play linked to (the front door's ?id=
-// takes it to its chapter, the entry in view): its rail of books and chapters, its front door, its contents and its
-// pages of a chapter's entries at once (the owner, 14 December: "it shouldn't have to use the menu action items to
+// takes it to its own reading view): its rail of books and chapters, its front door, and its chapter listings
+// (the owner, 14 December: "it shouldn't have to use the menu action items to
 // navigate … there can still be big group views … we shouldn't lose the top Rail … a link somewhere back to the
 // encyclopedia front door"). Opened over the game, its own way back puts it away (it says so to the game: .within,
 // EncyclopediaHtml.within), as Escape does; the page adds no control of its own (test/small/page-controls). On the
@@ -14,7 +14,7 @@ export class EncyclopediaOverlay {
   static readonly link = 'a[href^="encyclopedia/"]';
   // A link into the encyclopedia, clicked in play: opened over the game, not followed.
   static caught(app: ReaderApp, e: MouseEvent): void {
-    if (app.state.phase !== 'play' || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
+    if (app.state.phase !== 'play' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
     const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>(EncyclopediaOverlay.link);
     if (!a) { return; }
     e.preventDefault();
@@ -26,10 +26,13 @@ export class EncyclopediaOverlay {
   }
   static View({ app }: { app: ReaderApp }) {
     const entry = app.state.entry, close = () => app.setState({ entry: undefined });
+    const frame = useRef<HTMLIFrameElement>(null);
     useEffect(() => {
       if (!entry) { return undefined; }
       const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-      const said = (m: MessageEvent) => { if (EncyclopediaOverlay.away(m.data)) { close(); } };
+      const said = (m: MessageEvent) => {
+        if (m.source === frame.current?.contentWindow && EncyclopediaOverlay.away(m.data)) { close(); }
+      };
       window.addEventListener('keydown', key, true);
       window.addEventListener('message', said);
       return () => { window.removeEventListener('keydown', key, true); window.removeEventListener('message', said); };
@@ -37,7 +40,7 @@ export class EncyclopediaOverlay {
     if (!entry) { return null; }
     return (
       <div className="enc-overlay enc-frame" data-books="" role="dialog" aria-modal="true" aria-label="The encyclopedia">
-        <iframe className="enc-page" src={entry} title="The encyclopedia" />
+        <iframe ref={frame} className="enc-page" src={entry} title="The encyclopedia" />
       </div>
     );
   }

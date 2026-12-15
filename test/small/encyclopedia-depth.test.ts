@@ -7,6 +7,7 @@ import { HandbookPublisher } from '../../src/handbook/publish';
 import type { Entry, Section } from '../../src/handbook/model';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaContents } from '../../src/handbook/encyclopedia-contents';
+import { EncyclopediaWords } from '../../src/handbook/encyclopedia-words';
 
 // OR-124, OR-7789 and OR-7812: breadth is not a pile of names. Every chapter has something worth reading,
 // and the major kinds expose the particular lore or consequence that lets a reader tell one entry from another.
@@ -60,6 +61,16 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
     const markup = new EncyclopediaHtml(book).chapter(chapter);
     const links = [...markup.matchAll(/class="entry-link"><a href="\?entry=([^"]+)"/g)].map(match => match[1]);
     expect(links).toEqual(entries('wonders').map(e => e.id.replace(/[^a-zA-Z0-9]+/g, '-')));
+  });
+  it('gives every indexed entry a linked destination, including the rows in tables', () => {
+    const html = new EncyclopediaHtml(book);
+    const routes = new Map(book.chapters.map(c => [c.id,
+      new Set([...html.chapter(c).matchAll(/href="(\?entry=[^"]+)"/g)].map(m => m[1]))]));
+    const indexed = [...book.where()];
+    expect(indexed.filter(([id, where]) => !routes.get(where.chapter)?.has(EncyclopediaWords.leaf(id)))).toEqual([]);
+    const arms = html.chapter(book.chapters.find(c => c.id === 'arms')!);
+    expect(arms).toMatch(/<tr class="item" id="item-battleaxe"><td>.*href="\?entry=item-battleaxe"/);
+    expect(html.landing()).toContain('"arms.html?entry=item-battleaxe"');
   });
   // "What does 'In Play' mean? Everything is 'In Play'" (the owner, 15 December, OR-8608): no heading, lede or line of
   // the books says it; each section is named for what it holds.

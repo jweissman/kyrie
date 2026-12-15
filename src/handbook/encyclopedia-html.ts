@@ -25,8 +25,10 @@ export class EncyclopediaHtml {
   }
   // Opened over the game (EncyclopediaOverlay's frame): marked within, and its way back puts it away, said to the game.
   static readonly within = 'if (self !== top) { document.documentElement.classList.add(\'within\'); '
+    + 'const leave = () => parent.postMessage({ kyrie: \'encyclopedia-away\' }, \'*\'); '
     + 'document.addEventListener(\'click\', e => { const a = e.target.closest && e.target.closest(\'.back-to\'); '
-    + 'if (a) { e.preventDefault(); parent.postMessage({ kyrie: \'encyclopedia-away\' }, \'*\'); } }); }';
+    + 'if (a) { e.preventDefault(); leave(); } }); '
+    + 'document.addEventListener(\'keydown\', e => { if (e.key === \'Escape\') { e.preventDefault(); leave(); } }); }';
   private readonly where: ReturnType<Encyclopedia['where']>;
   private readonly ruleNames: Set<string>;
   private readonly contents: EncyclopediaContents;
@@ -41,7 +43,7 @@ export class EncyclopediaHtml {
   private static esc(s: string): string { return HandbookHtml.esc(s); }
   private link(id: string): string {
     const w = this.where.get(id);
-    return w ? `<a href="${w.chapter}.html#${HandbookHtml.anchor(id)}">${EncyclopediaHtml.named(id, 'emblem inline')}${
+    return w ? `<a href="${EncyclopediaWords.leaf(id, w.chapter)}">${EncyclopediaHtml.named(id, 'emblem inline')}${
       EncyclopediaHtml.esc(w.title)}</a>` : '';
   }
   // A page of the book by its tab on the table, the open one marked as the Book's are.
@@ -70,17 +72,17 @@ export class EncyclopediaHtml {
   // The opening page asks which book (OR-8503: EncyclopediaShelf), then holds the search over every entry, for
   // whoever would look one thing up; the books' contents are each book's own page.
   landing(): string {
-    const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', `${w.chapter}.html#${HandbookHtml.anchor(id)}`]);
+    const index = [...this.where].map(([id, w]) => [w.title, w.kind ?? '', EncyclopediaWords.leaf(id, w.chapter)]);
     const body = `<main class="landing">${this.shelf.question()}`
       + '<input type="search" id="find-all" placeholder="Or look something up" aria-label="Look something up">'
       + '<ol id="found" hidden></ol>'
+      + '<p id="no-results" role="status" hidden>No entries match.</p>'
       + `<script type="application/json" id="index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script></main>`;
     return this.page(EncyclopediaHtml.title, body);
   }
   private listed(e: Entry): string {
-    const at = encodeURIComponent(HandbookHtml.anchor(e.id));
     const label = EncyclopediaHtml.esc(`Read ${e.title}`);
-    const link = `<p class="entry-link"><a href="?entry=${at}" aria-label="${label}">Read entry</a></p>`;
+    const link = `<p class="entry-link"><a href="${EncyclopediaWords.leaf(e.id)}" aria-label="${label}">Read entry</a></p>`;
     return this.entry(e).replace(/<\/article>$/, () => `${link}</article>`);
   }
   // A book's own page: its subjects as cards, then its index for whoever would wander.
@@ -115,9 +117,13 @@ export class EncyclopediaHtml {
       + (s.sections ?? []).map(x => this.section(x, depth + 1)).join('') + '</section>';
   }
   private table(t: Table): string {
-    const rows = t.rows.map((r, i) => `<tr class="item"${t.ids?.[i] ? ` id="${HandbookHtml.anchor(t.ids[i]!)}"` : ''}>`
-      + r.map((c, j) => `<td>${j ? '' : EncyclopediaContents.mark(t.categories?.[i])}${EncyclopediaHtml.esc(c)}</td>`)
-        .join('') + '</tr>').join('');
+    const rows = t.rows.map((r, i) => {
+      const id = t.ids?.[i], at = id ? ` id="${HandbookHtml.anchor(id)}"` : '';
+      const name = EncyclopediaHtml.esc(r[0] ?? '');
+      return `<tr class="item"${at}><td>${EncyclopediaContents.mark(t.categories?.[i])}${
+        id ? `<a href="${EncyclopediaWords.leaf(id)}">${name}</a>` : name}</td>`
+        + r.slice(1).map(c => `<td>${EncyclopediaHtml.esc(c)}</td>`).join('') + '</tr>';
+    }).join('');
     return `<div class="scroll"><table><thead><tr>${t.head.map(h => `<th>${EncyclopediaHtml.esc(h)}</th>`).join('')}`
       + `</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
@@ -324,42 +330,70 @@ th { color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--rule); 
     nav.scrollLeft += open.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - open.offsetWidth) / 2;
   }
   const find = document.getElementById('find');
-  const askedEntry = new URLSearchParams(location.search).get('entry');
-  const entry = askedEntry && document.getElementById(askedEntry);
-  if (entry && entry.matches('article.entry')) {
-    const layout = document.querySelector('.layout');
-    const title = entry.querySelector('h3');
-    const back = entry.querySelector('.entry-link a');
-    const chapter = document.querySelector('#book h1');
-    if (layout && title && back && chapter) {
-      back.href = location.pathname + '#' + encodeURIComponent(entry.id);
-      back.textContent = 'Back to ' + chapter.textContent;
-      back.removeAttribute('aria-label');
-      document.title = title.textContent + ' · ' + document.title;
-      const heading = document.createElement('h1');
-      heading.append(...title.childNodes);
-      title.replaceWith(heading);
-      const main = document.createElement('main');
-      main.append(entry);
-      layout.replaceWith(main);
-    }
-  }
+  const asked = new URLSearchParams(location.search);
+  const entry = document.getElementById(asked.get('entry') || '');
+  if (entry && readEntry(entry)) { return; }
   if (find) { find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let any = false;
     document.querySelectorAll('.item').forEach(el => { const on = !q || el.textContent.toLowerCase().includes(q);
       el.hidden = !on; any = any || on; }); document.getElementById('nothing').hidden = any; }); }
   const all = document.getElementById('find-all'), found = document.getElementById('found');
+  const noResults = document.getElementById('no-results');
   if (all) { const index = JSON.parse(document.getElementById('index').textContent);
     all.addEventListener('input', () => { const q = all.value.trim().toLowerCase(); found.innerHTML = '';
+      noResults.hidden = true;
       found.hidden = q.length < 2; if (q.length < 2) { return; }
-      index.filter(([t]) => t.toLowerCase().includes(q)).slice(0, 40).forEach(([t, k, href]) => {
+      const rank = title => { const t = title.toLowerCase();
+        return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : 3; };
+      index.filter(([t]) => rank(t) < 3).sort(([a], [b]) => rank(a) - rank(b)).slice(0, 40)
+        .forEach(([t, k, href]) => {
         const li = document.createElement('li'), a = document.createElement('a'); a.href = href; a.textContent = t;
         li.appendChild(a); if (k) { const s = document.createElement('span'); s.className = 'k'; s.textContent = k;
-          li.appendChild(s); } found.appendChild(li); }); });
+          li.appendChild(s); } found.appendChild(li); });
+      noResults.hidden = found.childElementCount > 0;
+    });
     // Opened from the game at an entry (?id=item-lantern) or a name (?q=lantern): to the entry, or its search.
-    const asked = new URLSearchParams(location.search), id = asked.get('id'), q = asked.get('q');
-    const at = id && index.find(([, , href]) => href.endsWith('#' + id));
+    const id = asked.get('id'), q = asked.get('q');
+    const at = id && index.find(([, , href]) => href.endsWith('?entry=' + encodeURIComponent(id)));
     if (at) { location.replace(at[2]); }
     else if (q || id) { all.value = q || id.replace(/^[a-z]+-/, '').replace(/-/g, ' '); all.dispatchEvent(new Event('input')); }
+  }
+  function readEntry(entry) {
+    const layout = document.querySelector('.layout'), chapter = document.querySelector('#book h1');
+    const article = entry.matches('article.entry') ? entry : rowEntry(entry);
+    const title = article && article.querySelector('h3');
+    if (!layout || !chapter || !title) { return false; }
+    document.title = title.textContent + ' · ' + document.title;
+    const heading = document.createElement('h1');
+    heading.append(...title.childNodes);
+    title.replaceWith(heading);
+    const back = document.createElement('a'), line = document.createElement('p');
+    back.href = location.pathname + '#' + encodeURIComponent(entry.id);
+    back.textContent = 'Back to ' + chapter.textContent;
+    line.append(back);
+    article.querySelector('.entry-link')?.remove();
+    const main = document.createElement('main');
+    main.append(line, article);
+    layout.replaceWith(main);
+    return true;
+  }
+  function rowEntry(row) {
+    if (!row.matches('tr.item')) { return null; }
+    const article = document.createElement('article'), title = document.createElement('h3');
+    const facts = document.createElement('dl'), [name, ...values] = row.cells;
+    const columns = row.closest('table').tHead.rows[0].cells;
+    title.append(...name.childNodes);
+    const link = title.querySelector('a');
+    if (link) { link.replaceWith(...link.childNodes); }
+    values.forEach((cell, i) => {
+      if (!cell.textContent.trim()) { return; }
+      const term = document.createElement('dt'), value = document.createElement('dd');
+      term.textContent = columns[i + 1].textContent;
+      value.append(...cell.childNodes);
+      facts.append(term, value);
+    });
+    article.className = 'entry';
+    article.append(title, facts);
+    return article;
   }
 })();
 `;
