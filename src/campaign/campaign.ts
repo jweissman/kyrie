@@ -263,11 +263,11 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { play(battle); }
-        const event = this.complete(action, checkpoint, battle), assault = Engagement.assault(this);
-        if (!assault) { return structuredClone(this.log.at(-1) ?? event); }
-        battle = this.encounterBattle(assault.id, true); play(battle);
-        const fight = this.complete(assault, this.checkpoint(), battle);
-        return Engagement.after(this, event, fight, assault.bindings!.opponent!);
+        let event = this.complete(action, checkpoint, battle), met = 0;
+        for (let assault = Engagement.assault(this); assault; assault = Engagement.next(this, battle, ++met)) {
+          battle = this.encounterBattle(assault.id, true); play(battle);
+          event = Engagement.after(this, event, this.complete(assault, this.checkpoint(), battle), assault); }
+        return structuredClone(this.log.at(-1) ?? event);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
   executeAsync(id: string, play: (battle: Battle) => Promise<void>, via: ExecutionContext = {}) {
@@ -277,11 +277,11 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { await play(battle); }
-        const event = this.complete(action, checkpoint, battle), assault = Engagement.assault(this);
-        if (!assault) { return structuredClone(this.log.at(-1) ?? event); }
-        battle = this.encounterBattle(assault.id, true); await play(battle);
-        const fight = this.complete(assault, this.checkpoint(), battle);
-        return Engagement.after(this, event, fight, assault.bindings!.opponent!);
+        let event = this.complete(action, checkpoint, battle), met = 0;
+        for (let assault = Engagement.assault(this); assault; assault = Engagement.next(this, battle, ++met)) {
+          battle = this.encounterBattle(assault.id, true); await play(battle);
+          event = Engagement.after(this, event, this.complete(assault, this.checkpoint(), battle), assault); }
+        return structuredClone(this.log.at(-1) ?? event);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
   // Made when first asked for: a campaign forked or restored is made without its fields (see fork).

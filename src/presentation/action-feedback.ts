@@ -263,8 +263,11 @@ export class ActionFeedbackView {
     if (!event.prelude) { return this.blows(event.combat, before, at); }
     // And the roll of what was done, before what came of it: a warning-off failed into a fight told no roll (CL-10).
     const rolled = event.combat.slice(0, split).filter(e => e.type === 'check').map(e => this.line(e, at));
-    return [...this.blows(event.combat.slice(0, split), before, at), ...rolled, ...onset ? [{ text: onset }] : [],
-      ...this.blows(event.combat.slice(split), before, at)];
+    // Each band met after another in the same command, after the fight before it (OR-8700).
+    const onsets = [{ fought: split, told: onset ? [onset] : [] }, ...event.prelude.onsets ?? []];
+    return [...this.blows(event.combat.slice(0, split), before, at), ...rolled, ...onsets.flatMap((o, i) => [
+      ...o.told.map(text => ({ text })),
+      ...this.blows(event.combat.slice(o.fought, onsets[i + 1]?.fought), before, at)])];
   }
   // A line of what happened made from its event (dice: whether a blow's are said), with what it is and gained; a roll
   // made outside a fight (a check; a save where the act was no fight) is marked as one.
