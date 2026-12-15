@@ -106,3 +106,14 @@ nodes that pay are finer than a whole reading: perceiving kept part by part, the
 change; the legal actions woken by the change's delta and binding, not by any write to a relation they read. The
 still turn's cost is not a cache missed; it is work done whole that only parts of needed doing.
 
+
+## test/small read by file, warm (19 December)
+
+One process over test/small's 964 files with a JUnit report (scripts/test-small.sh's list, `--no-isolate`, 439 s on a
+loaded machine; the gate's three shards take about 130 s): 379 s of tests, warm about 0.3 of their kept (cold, alone)
+times in every tenth of the alphabet but one. In that tenth two files took 20 s each where alone they take 1.6 s
+(test/small/succession-witnesses) and 0.8 s (test/small/scene-raise-ids, untimed until now): both lower every
+province's scene scripts (693 scripts, 4.6 MB; 7.4 s cold, 0.14 s kept by KeptLowerings and the parse store). Run
+after the specs that change the parse store (ParseCache.store), they are fast, so the cause is something else earlier
+in the process, not yet found; it is 11% of the one-process run and the next thing OR-8706 measures, by halving the
+files before them.
