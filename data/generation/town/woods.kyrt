@@ -69,7 +69,21 @@
   // Asked, the one who buys what the woods give asks back, and tells what they know of the woods.
   Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the old woods" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
     Says "'{advice},' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year.'".
-    On discuss { Assert knows(actor, {t}_wood_stones_known). }
+    On discuss { Assert knows(actor, {t}_wood_stones_known). Assert knows(actor, {t}_wood_dogs). }
+  }
+  // Whose dogs the boar had, asked on what was just told: the dealer's grudge, and, read right, where the boar lies up.
+  Entity {t}_wood_dogs: fact "The old boar of the woods has killed two dogs in the holly this year.".
+  Topic {t}_wood_dogs_asked with {dealer} "Ask {{dealer}} whose dogs the boar had" when knows(actor, {t}_wood_dogs) once {
+    Says "'Mine,' says {{dealer}}, and looks at the fire. 'Two good dogs. I'd give a lot to see that tusk on my door.'".
+  }
+  Action {t}_wood_dogs_lair(actor: group, site: place) "Ask {{dealer}} where the boar lies up" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and knows(actor, {t}_wood_dogs) and not knows(actor, {t}_wood_tracks).
+    Time 1 minute.
+    Resolve check(actor, insight, dc_fair).
+    On success { Assert knows(actor, {t}_wood_tracks). }
+    Result "{{dealer}} lowers their voice. 'Off the ride, through the holly. Follow the churned ground: it runs to a wallow under the alders.'".
+    Otherwise "'Up there somewhere,' says {{dealer}}, and will say no more of it.".
   }
   // The one who buys what the woods give asks the company in turn (OR-850; packages/kyr-lang/src/put-questions.ts):
   // what brings it up to the woods, as soon as it is spoken with, and what it carries, once it has something green in
