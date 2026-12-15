@@ -50,12 +50,15 @@ describe('the place at rest', () => {
       const p = page(n), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));
       expect([c.menus, c.promoted, c.rows]).toEqual([1, 0, q.rows.length + q.controls.length]);
       expect(q.rows.length).toBeLessThanOrEqual(4);
-      // The way back the compass's (OR-8198): to the page before, or from the person lens's to the four.
+      // The way back the last row (OR-8724, no longer the rail's): to the page before, or from the person lens's to the
+      // four.
       // Next within its run: the place's pages, or the person lens's.
       const own = asked.page.own!, end = (n < own ? own : asked.page.of) - 1;
       expect(q.controls.map(r => r.command)).toEqual(n < end ? [`focus:page:${n + 1}`] : []);
       expect(q.back?.command).toBe(`focus:page:${n === own ? 0 : n - 1}`);
-      expect(q.rows.filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
+      expect(q.rows.at(-1)?.id).toBe(PlaceQuestion.back);
+      expect(q.rows.slice(0, -1).filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
+        .toEqual([]);
       q.rows.forEach(r => { seen.add(r.id); labels.push(r.label); });
       headings.push(...(q.groups ?? []).map(g => g.label));
     }

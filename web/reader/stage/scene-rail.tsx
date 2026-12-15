@@ -32,22 +32,21 @@ type Standing = { lit?: Attested } | { dim: true } | { shut: string } | Record<s
 // their own. Each says in words what it is, to a pointer and to a reader of the page.
 export class SceneRail {
   // The rail as the engine lists it (RailMarks, OR-8296; the owner, 12 December: "the Rail is a _mess_ now"): one list,
-  // every mark drawn by one component (SceneRail.Drawn): the way back, the lenses, the tools. Two or more lenses are
+  // every mark drawn by one component (SceneRail.Drawn): the lenses, then the tools (no way back: OR-8724). Two or more lenses are
   // gathered behind the diamond (OR-1084), folded or unfolded at it; one lens stands alone. Folded, the strip cannot be
   // pressed: the diamond alone is.
   static View({ app, onMap, alone }: { app: ReaderApp; draw?: Draw; onMap?: boolean; alone?: boolean }) {
     const list = RailMarks.of(app.state.frame, onMap ? { onMap } : {}), lenses = RailMarks.folded(list);
-    const ways = list.marks.filter(m => m.kind === 'way'), tools = list.marks.filter(m => m.kind === 'tool');
+    const tools = list.marks.filter(m => m.kind === 'tool');
     const open = list.gathered && Folded.open(app);
     const drawn = (m: RailMark) => <SceneRail.Drawn key={m.part} app={app} mark={m} />;
     return (
       <nav {...PageFrame.slot('rail')} className={`scene-rail${open ? ' unfolded' : ''}${onMap ? ' on-map' : ''}`}
         {...list.gathered ? { 'data-fold': 'folded' } : {}} data-alone={alone || undefined}
         aria-label="The lenses, the compass and your book">
-        {ways.map(drawn)}
         {list.gathered ? <><div className="lenses-fold" id="lenses-fold" role="group" aria-label="The lenses">
           {lenses.map(drawn)}</div><Folded.Mark app={app} open={open} /></> : lenses.map(drawn)}
-        {tools.length > 0 && ways.length + lenses.length > 0 && <span className="rail-gap" aria-hidden="true" />}
+        {tools.length > 0 && lenses.length > 0 && <span className="rail-gap" aria-hidden="true" />}
         {tools.map(drawn)}
       </nav>
     );
@@ -56,7 +55,6 @@ export class SceneRail {
   static Drawn({ app, mark }: { app: ReaderApp; mark: RailMark }) {
     const search = Pastime.search(app), wait = Pastime.wait(app);
     switch (mark.part) {
-      case 'back': return <SceneRail.Back app={app} mark={mark} />;
       case 'person': return <SceneRail.Person app={app} mark={mark} />;
       case 'talk': return <SceneRail.Talk app={app} />;
       case 'look': return <SceneRail.Mark app={app} part="look" glyph={mark.glyph} words={mark.label}
@@ -110,18 +108,10 @@ export class SceneRail {
   static Books({ app, onMap }: { app: ReaderApp; alone?: boolean; onMap?: boolean }) {
     return <SceneRail.View app={app} onMap={onMap} alone />;
   }
-  // The way back on the compass's side (OR-8198; the owner, 11 December: "Back can become an icon on a nav-path that
-  // takes you back, so you could find it from the compass"): the engine's (PlaceAsked.back), never a row, drawn by the
-  // one act as a glyph (Act.View); its pip the fold of what it goes back to.
-  static Back({ app, mark }: { app: ReaderApp; mark: RailMark }) {
-    const lit = Fold.mark(mark.leaves ?? [], Guidance.shown(app));
-    return <Act.View choice={mark.act!} draw={Act.draw(app)} variant="glyph"
-      className={`rail-mark back-mark${lit ? ' lit' : ''}`} said={mark.label}>
-      <Glyphs.View id={mark.glyph} className="rail-glyph" /><Pip.View mark={lit} /></Act.View>;
-  }
   // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"), given from the first
   // page of a life: the company's own acts on a page of their own (PlaceAsked.self), pressed while it is shown, and
-  // touched again back to the four. Its mark the leader's emblem; one of the lenses, gathered with them (OR-8296).
+  // touched again back to the four. Its mark one glyph of its own, always the same (OR-8724: never the calling's); one of
+  // the lenses, gathered with them (OR-8296).
   static Person({ app, mark }: { app: ReaderApp; mark: RailMark }) {
     const lit = Fold.mark(mark.leaves ?? [], Guidance.shown(app));
     return <Act.View choice={mark.act!} draw={Act.draw(app)} variant="glyph"

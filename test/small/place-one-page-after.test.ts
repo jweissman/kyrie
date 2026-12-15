@@ -53,14 +53,14 @@ describe('the rest past the four', () => {
     const offer = t.glance.offer!.primary.slice(0, 4).map(o => o.command ?? o.choice);
     expect(first.rows.slice(0, first.promoted).map(r => r.command ?? r.id)).toEqual(offer);
     expect(first.controls.map(c => c.command ?? '')).toEqual(['focus:page:1']);
-    // The rest four at a time (OR-8098), the next page, the way back the compass's (OR-8198), no kind folded into pages
-    // of its own.
+    // The rest three at a time and Back the fourth (OR-8098; OR-8724, the way back off the rail), the next page, no
+    // kind folded into pages of its own.
     const all = Array.from({ length: first.page.of - 1 }, (_, i) => page(t, i + 1));
-    expect(all.every(p => p.rows.length <= 4)).toBe(true);
+    expect(all.every(p => p.rows.length <= 4 && p.rows.at(-1)?.id === PlaceQuestion.back)).toBe(true);
     expect([after.back?.id, after.back?.command]).toEqual([PlaceQuestion.back, 'focus:page:0']);
     expect(after.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
-    expect(all.flatMap(p => p.rows).filter(r => r.id.startsWith('place:kind:') || /^focus:page:/.test(r.command ?? '')))
-      .toEqual([]);
+    expect(all.flatMap(p => p.rows.slice(0, -1)).filter(r => r.id.startsWith('place:kind:')
+      || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
     expect(after.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });
     // Every way of the square's own is on a page; the back yard, two steps off by the lane, is on none.
     const drawn = new Set([...first.rows, ...all.flatMap(p => p.rows)].flatMap(r => [r.id, r.command ?? '']));

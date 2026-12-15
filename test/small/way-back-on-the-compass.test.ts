@@ -6,12 +6,16 @@ import { TerminalPlace } from '../../src/cli/terminal-place';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuCensus } from '../support/menu-census';
 
-// Back and Yourself out of the four's frame (OR-8198; the owner, 11 December: "Back can become an icon on a nav-path
-// that takes you back, so you could find it from the compass if you had to. 'Yourself' I think just becomes the person
-// lens again, because that's basically what it is, so if we need it, we can give you the person lens from the
-// beginning"). The engine's question says both, apart from its rows and controls: the way back (PlaceAsked.back), drawn
-// by the page as the rail's back icon beside the compass, the terminal's back, the runner's page.back; the person lens
-// (PlaceAsked.self) from the first page, the company's own acts on a page of their own, never turned to by next.
+// Re-pinned on purpose (OR-8724; the owner, 18 December: "There should be no 'back' icon in the rail"): the way
+// back is the fourth of the four again, the last of the rows, where there is somewhere to go back to
+// (doc/design/menu-items.md rule 3, the owner's amendment of 15 December: "it should just be the fourth menu
+// item"), never on the rail. OR-8198 (the owner, 11 December: "Back can become an icon on a nav-path that takes you
+// back, so you could find it from the compass") had drawn it as the rail's back icon beside the compass; that half is
+// taken back, the file keeping its name for its history. The other half stands: Yourself the person lens
+// (PlaceAsked.self) from the first page, the company's own acts on a page of their own, never turned to by next,
+// drawn on the rail by one glyph of its own, always the same, never the leader's calling emblem (OR-8724:
+// "'yourself' should _not_ be a changing icon based on player class"). The engine's question says the way back as
+// its last row and as PlaceAsked.back, which the terminal types as back and the runner lists as page.back.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 0, 1 outdoors.
@@ -33,7 +37,7 @@ const drawn = (framed: Frame, n: number) =>
 const menu = (html: string) => /<ol[^>]*class="led[^"]*"[\s\S]*?<\/ol>/.exec(html)?.[0] ?? '';
 
 describe('the way back and the person lens', () => {
-  it('stand out of the four: the way back on the compass, the person lens from the first page', async () => {
+  it('the way back the fourth row, never on the rail; the person lens on the rail from the first page', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = asked(framed, 0), self = first.page.own!;
@@ -45,24 +49,28 @@ describe('the way back and the person lens', () => {
       on: false });
     // Next never turns to the person lens's page: the last of the place's has no next.
     expect(asked(framed, self - 1).controls).toEqual([]);
-    // A page after the four: the way back to the page before, never a row nor a control.
+    // A page after the four: the way back to the page before, the last of at most four rows, never a control.
     const second = asked(framed, 1);
     expect(second.back?.command).toBe('focus:page:0');
-    expect([...second.rows, ...second.controls].map(r => r.id)).not.toContain(PlaceQuestion.back);
+    expect(second.rows.length).toBeLessThanOrEqual(4);
+    expect(second.rows.at(-1)).toMatchObject({ id: PlaceQuestion.back, label: 'Back', command: 'focus:page:0' });
+    expect(second.controls.map(r => r.id)).not.toContain(PlaceQuestion.back);
     // The person lens's page: the company's own, the character's page first; pressed, and turned back to the four.
     const mine = asked(framed, self);
     expect(mine.rows[0]?.command).toBe('view:company');
     expect(mine.self).toMatchObject({ on: true, command: 'focus:page:0' });
     expect(mine.back?.command).toBe('focus:page:0');
+    expect(mine.rows.at(-1)?.id).toBe(PlaceQuestion.back);
     // Off the first page's rows on every page: no Back, no Yourself, no character's page.
     for (let n = 0; n < self; n++) {
       expect(asked(framed, n).rows.map(r => r.command)).not.toContain('view:company');
     }
-    // The page: the back icon and the person lens on the rail, out of the menu.
-    const html = drawn(framed, 1);
-    expect(html).toMatch(/<nav[^>]*scene-rail[\s\S]*data-choice="place:back"[\s\S]*<\/nav>/);
+    // The page: the way back the menu's last row and never on the rail; the person lens on the rail, by its own glyph.
+    const html = drawn(framed, 1), rail = /<nav[^>]*scene-rail[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
+    const last = /data-choice="place:back"[^]*<\/button><\/li>(<li class="look-line"[^>]*><\/li>)?<\/ol>$/;
+    expect(menu(html)).toMatch(last);
+    expect(rail).not.toMatch(/place:back|back-mark/);
     expect(drawn(framed, 0)).toMatch(/class="act act-glyph rail-mark person-mark[^"]*"[^>]*data-choice="place:self"/);
-    expect(menu(html)).not.toContain('place:back');
     expect(menu(drawn(framed, 0))).not.toMatch(/place:back|place:self|Yourself/);
     // The terminal: back and you; the runner: page.back and page.self.
     expect(TerminalPlace.offered(second, new Map(), { all: [], shown: [] })?.back?.command).toBe('focus:page:0');
@@ -77,6 +85,17 @@ describe('the way back and the person lens', () => {
     const first = asked(MenuTree.framed(came), 0);
     expect(first.back).toMatchObject({ id: PlaceQuestion.wayCame, label: 'The way back', tone: 'way' });
     expect(first.back?.command).toBeTruthy();
+    // Led among the four by the way itself (the yard's four lead with the kitchen's door): that row is the way back,
+    // and no second row goes that way (one row an intention: doc/design/menu-items.md rule 5).
+    expect(first.rows.filter(r => r.command === first.back!.command)).toHaveLength(1);
+    expect(first.rows.map(r => r.id)).not.toContain(PlaceQuestion.wayCame);
+    // Not led by it: three led, then the way the company came, the fourth (OR-8724).
+    const g = came.leaf.glance!, unled = { ...came, leaf: { ...came.leaf, glance: { ...g, offer: { ...g.offer!,
+      primary: g.offer!.primary.filter(o => o.choice !== way.id) } } } } as Frame;
+    const four = asked(MenuTree.framed(unled), 0);
+    expect(four.rows.length).toBeLessThanOrEqual(4);
+    expect(four.promoted).toBeLessThanOrEqual(3);
+    expect(four.rows.at(-1)).toMatchObject({ id: PlaceQuestion.wayCame, command: first.back!.command });
     expect(first.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
     expect(PlaceQuestion.previous(first)?.command).toBe(first.back!.command!);
   });

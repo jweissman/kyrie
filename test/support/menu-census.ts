@@ -106,15 +106,17 @@ export class MenuCensus {
   private static readonly dangling = /\b(of|a|an|the|some|with|to|for|from|on|in|at|into|about|by)$/i;
   // Each page of the place's question that shows more than four selectable rows, or a row that turns or leaves the
   // page rather than doing something (a Back, a Leave, Something else, More: OR-8098, "we should _never_ show more than
-  // four items, even including 'Back' or 'something else...'"), which are the frame's controls, never rows.
+  // four items, even including 'Back' or 'something else...'"), which are the frame's controls, never rows; the way
+  // back the one turning row there is, and only as the last (OR-8724).
   static crowded(frame: Frame): string[] {
     const first = frame.question?.place;
     if (!first) { return []; }
     return Array.from({ length: first.page.of }, (_, n) => MenuTree.question(frame, { kind: 'place', page: n }).place)
       .flatMap((q, n) => {
         if (!q) { return []; }
-        const turning = q.rows.filter(r => /^(Back|Leave|Something else|More)\b/.test(r.label)
-          || /^focus:page:/.test(r.command ?? ''));
+        // The way back is a row, the last of them (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth").
+        const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
+          && (/^(Back|Leave|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')));
         return [...q.rows.length > 4 ? [`page ${n}: ${q.rows.length} rows`] : [],
           ...turning.map(r => `page ${n}: a row "${r.label}"`)];
       });

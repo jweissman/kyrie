@@ -71,10 +71,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page in proportion', () => {
       const marks = await Targets.boxes(page, '.scene-rail .rail-mark');
       expect(marks.length).toBeGreaterThan(4);
       expect(Targets.faults(marks)).toEqual([]);
-      // Inside the screen, and clear of the rows above them.
+      // Inside the screen, and clear of the rows: below them, or above them where the rail stands at the top of a
+      // phone's or an upright tablet's safe zone (OR-8197).
       for (const m of marks) { expect(m.x).toBeGreaterThanOrEqual(0); expect(m.x + m.w).toBeLessThanOrEqual(width); }
-      const lowest = Math.max(...(await Targets.boxes(page, '.world-page .focus ol.led .choice-row')).map(b => b.y + b.h));
-      expect(Math.min(...marks.map(m => m.y))).toBeGreaterThan(lowest);
+      const rows = await Targets.boxes(page, '.world-page .focus ol.led .choice-row');
+      const lowest = Math.max(...rows.map(b => b.y + b.h)), highest = Math.min(...rows.map(b => b.y));
+      const top = Math.min(...marks.map(m => m.y)), foot = Math.max(...marks.map(m => m.y + m.h));
+      expect(top > lowest || foot < highest).toBe(true);
       if (tablet) { expect(await Targets.size(page, '.setting > p')).toBeGreaterThanOrEqual(18); }
     }
     await page.close();

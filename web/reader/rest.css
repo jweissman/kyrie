@@ -667,21 +667,26 @@
    them. Touched things stay inside the zone (test/safe-zone-browser); the game's mark alone is the corner's. ---- */
 @media (max-width: 899px), (orientation: portrait) {
   .shell.scene-full .scene-rail { top: var(--safe-t); bottom: auto; right: var(--safe-x); }
-  .shell.scene-full .world-page.scale-scene > .world-bar .title-block { max-width: calc(100% - 132px); }
+  /* The room the rail takes beside it (--rail-room) or above it (--rail-under), set below by the rail's marks. */
+  .shell.scene-full .world-page.scale-scene > .world-bar .title-block { max-width: calc(100% - var(--rail-room, 132px));
+    margin-top: calc(var(--rail-under, 0px) - 12px); }
   .shell.scene-full .world-page.scale-scene .world-body > .focus { padding-bottom: var(--safe-b); }
 }
 
-/* ---- The way back and the person lens on a phone's rail (OR-8198): the rail longer by them, its marks a little
-   smaller and closer (40 px, as the folded rail's are smaller still), three in the room two had had, and the place's
-   head leaving it the room each mark more takes, never running under it. ---- */
+/* ---- The rail over the place's head on a phone (OR-8719): its marks 44 px with 8 px between, as at every size
+   (OR-1087, scale.css; OR-8198 had made them 40 px and 2 px apart only to fit the way back beside the lenses, and the
+   way back has left the rail: OR-8724). The place's head leaves it the room its marks take (52 px a mark, the rail's
+   ends and a gap), never running under it. ---- */
 @media (max-width: 899px), (orientation: portrait) {
-  .shell.scene-full .scene-rail { gap: 2px; }
   /* No rule between the lenses and the tools where the rail stands over the place's head: the head leaves it the room
      its marks take, and no more (OR-8297: the rule had pushed the rail over the title block at 820). */
   .shell.scene-full .scene-rail > .rail-gap { display: none; }
-  :root .shell.scene-full .scene-rail > .rail-mark { width: 40px; height: 40px; }
-  .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) .world-page.scale-scene > .world-bar .title-block {
-    max-width: calc(100% - 172px); }
-  .shell.scene-full:has(.scene-rail > button:nth-of-type(5)) .world-page.scale-scene > .world-bar .title-block {
-    max-width: calc(100% - 214px); }
+  .shell.scene-full:has(.scene-rail > button:nth-of-type(3)) { --rail-room: 172px; }
+  .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) { --rail-room: 224px; }
+  .shell.scene-full:has(.scene-rail > button:nth-of-type(5)) { --rail-room: 276px; }
+}
+/* On a phone, four marks or more leave the head too narrow beside them (at 390 "Lowmouth" ran out of a box 110 px
+   wide, its hour over the painting below AA): the head the page's width, under the rail. */
+@media (max-width: 599px) {
+  .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) { --rail-room: 0px; --rail-under: 74px; }
 }
