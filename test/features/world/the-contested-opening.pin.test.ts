@@ -26,11 +26,11 @@ const fought = async (host: EngineHost, command: string): Promise<Frame> => {
 // situation it is (the owner, 12 December: doc/design/oubliette-situation-2026-12-12.md): the toll-pit under the mill
 // at the ford, begun on reference seeds. Its properties, never a transcript: the life wakes in the pitch dark to
 // Wenna's whisper from the wet pen, the threat said there before any press, and the first act offered makes a light;
-// Wenna's plan is the way out of the pit (Kell taken off the ladder, or the grate climbed to when he gets away); she is
-// won by rescue from below (OR-8733: the race rats fought, the first fight, and Aled's iron bar under the race-grating);
-// and an untied knot (the alarm-bell rope) puts the band in the yard beside the captain, where a cut one leaves him
-// alone. Whole drawn lives, about thirty seconds: CI's suite and the night's. The knot's three resolutions of Morrow
-// are the-oubliette-knot.pin's.
+// Wenna's plan is the way out of the pit (Kell taken off the ladder, or the grate climbed to when he gets away); she
+// is won by rescue from below (OR-8733: the race rats fought, the first fight, and Aled's iron bar under the
+// race-grating); and an untied knot (the alarm-bell rope) puts the band in the yard beside the captain, where a cut
+// one leaves him alone. Whole drawn lives, about thirty seconds: CI's suite and the night's. The knot's three
+// resolutions of Morrow are the-oubliette-knot.pin's.
 const begin = async (world: string): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;
 const morrow = (c: Campaign) => DangerSense.there(c, 'oubliette__captain')!;
@@ -182,8 +182,8 @@ describe('the contested opening, the oubliette under the mill', () => {
   // The drama is the aim: led by its gold alone, a fight answered by the company's tactics as the page's turns are,
   // from the flint through the ruse (or the grate climbed to), the gear, the rats, the bar, Wenna, the bell-rope, the
   // yard, to Morrow resolved, and the opening let go: the origin's errand the company's again. In the yard the gold
-  // leads to the talk first (OR-8733: "You need to be able to negotiate"), Morrow standing alone with the bell-rope cut;
-  // talked round where it comes off (take 'pass'), and beaten where he will not hear it.
+  // leads to the talk first (OR-8733: "You need to be able to negotiate"), Morrow standing alone with the bell-rope
+  // cut; talked round where it comes off (take 'pass'), and beaten where he will not hear it.
   const led = async (world: string, take: 'pass' | 'fail') => {
     const host = new EngineHost(() => undefined);
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: world, origin: 'order', opening: 'oubliette',
