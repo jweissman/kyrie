@@ -10,17 +10,20 @@
     Says "{{s}_innkeeper} lifts the lid of the chest: 'A delver took it off a finger in the barrows.' The ring goes down on the bench. 'It turns a blow, they say: a hundred and fifty coin.'".
     On discuss { Set price({s}_innkeeper_ring_of_protection_1) to 150. }
   }
-// ---- The owner's town encounters (6 December), written with the ring into the reference game's first town only.
-// {t} is the settlement's id (as {s}), {town} its name. The teleplays are
-// doc/design/teleplays/town-antlers.md, town-hero.md and town-wicks.md; the ask is
-// doc/architecture/mission-22/beta/asks/2026-12-06-town-encounters.md. Nothing here is handed out: each begins with
-// a thing seen in the town and a question put to the right person, and each ends in a change the town keeps.
+// ---- The town's own encounters, written with the ring into the reference game's first town only, drawn from a
+// repertoire (OR-8754: every start had had the same three). Three kinds, one of each drawn for a town by its world's
+// seed (ReferenceSettlement.encounters): a room of Trader 2's house (house), a trouble out in the wild beside the town
+// (wild) and a door off the green (door). {t} is the settlement's id (as {s}), {town} its name, {wild} the wild
+// beside it as the archetype names it (the old woods, the headland, the fen). The owner's three of 6 December are one
+// of each kind; their teleplays are doc/design/teleplays/town-antlers.md, town-hero.md and town-wicks.md, the ask
+// doc/architecture/mission-22/beta/asks/2026-12-06-town-encounters.md. Nothing here is handed out: each begins with a
+// thing seen in the town and a question put to the right person, and each ends in a change the town keeps.
 //
 // ---- The antler tavern (a Fun Friday): Oswy Hart, who hunts for the house, has hung every rack he ever took in its
 // taproom. Asked about them, he wants the bare room upstairs made over without one more pair, and asks the company
 // out after an elk at first light. The room is made over one of three ways, kept; the hunt is a morning in the woods,
 // for a haunch smoked into rations.
---- antlers
+--- house antlers
   Relation {t}_ant_asked(group). Relation {t}_ant_hunted(group). Measure {t}_ant_day(group).
   Entity {t}_ant_racks: fact "Every rack of antlers in the house was taken by Oswy Hart, who hunts for it.".
   Entity {t}_ant_room_known: fact "Oswy Hart has a bare room over the taproom to make over, and no antlers allowed in it.".
@@ -80,7 +83,7 @@
 // play at being him. His sword hand shakes now; seen, he owns it, and pays the company to clear the wolves come back
 // to the old woods, and let him bring their pelts home as his. The company keeps his secret, or lets the truth out;
 // a mystic may counsel him to tell it himself, and a thief may stage the kill for the children to find.
---- hero
+--- wild hero
   // The legend a claim the children hold (belief.kyr: Wat for them), his shaking hand a fact against it, the pelts on
   // his door or a kill come upon a fact for it; the bargain his debt to the company (dominion's owes), settled by
   // whichever ending comes. Six private flags had stood for these (the corpus thread,
@@ -197,7 +200,7 @@
 // ---- The Wizard of the Wicks: a narrow door off the green, wax running out under it. Within, a man in a lumpy white
 // cloak sells candles that never stop growing. Helped to heat, scrape and find the mother candle, he gives the company
 // the one card of his own: the Wick (data/catalog/items/arcana.json; its rules are data/rules/arcana.kyr's).
---- wicks
+--- door wicks
   Relation {t}_wk_asked(group). Relation {t}_wk_hot(group). Relation {t}_wk_scraped(group). Relation {t}_wk_clean(group).
   Entity {t}_wk_seen: fact "Wax runs out under a narrow door off the green, white and warm.".
   Observe {t}_wk_trickle at {t}_green as sign when not {t}_wk_clean(party) "Under a narrow door across the way a white tongue of wax has run out over the step and set." teaches {t}_wk_seen.
@@ -242,4 +245,104 @@
     On success { Assert {t}_wk_clean(actor). Give the_wick to actor. }
     Result "'That's her, the mother of them all!' cries the Wizard of the Wicks, pinching out a stub no longer than a thumb. 'As I promised: the Wick. Omens in it, and there is no other.'".
     Otherwise "'Not that one,' says the Wizard of the Wicks. 'Nor that. She's in here, I know it!'".
+  }
+//
+// ---- The lodger's trunk (house): a delver lodged under the eaves of Trader 2's house, went down under the stones in
+// the spring and did not come up, and his boots still stand at the stair-foot. Asked whose they are, Trader 2 lets the
+// company up to his room for half of what his trunk holds. Forced, it gives his coin, his lantern and his book, which
+// tells of the deep beside the town.
+--- house lodger
+  Relation {t}_lg_asked(group).
+  Entity {t}_lg_boots: fact "A pair of boots stands at the stair-foot in {innkeeper}'s house, grey with dust.".
+  Entity {t}_lg_told: fact "{innkeeper}'s lodger went down under the stones in {wild} in the spring and never came up. His trunk is still in his room under the eaves.".
+  Entity {t}_lg_book: fact "The lodger's book says the stair under the stones in {wild} goes down further than {town} believes. Cold air comes up it at night.".
+  Observe {t}_lg_seen at {t}_taproom as fixture when true "A pair of boots stands at the stair-foot, grey with dust." teaches {t}_lg_boots.
+  Topic {t}_lg_ask with {t}_innkeeper "Ask {{t}_innkeeper} whose boots stand at the stair" when knows(actor, {t}_lg_boots) once {
+    Says "'The lodger's, gone under the stones since spring,' says {{t}_innkeeper}. 'Open his trunk, and half of it is yours.'".
+    On discuss { Assert {t}_lg_asked(actor). Assert knows(actor, {t}_lg_told). }
+  }
+  Place {t}_lg_room "the lodger's room under the eaves" is room within {t} at 1, 0 indoors.
+  Passage {t}_lg_stair "the steep stair behind the boots" is stair between {t}_taproom and {t}_lg_room hidden until {t}_lg_told.
+  Observe {t}_lg_room_scene at {t}_lg_room as fixture when true "A cot and a candle-end on a saucer. A map of {wild} is pinned over the bed, three crosses on it in ink.".
+  Thing {t}_lg_trunk "the lodger's trunk" at {t}_lg_room {
+    State strapped "A brass-bound trunk stands at the foot of the cot. Its lock is green with age.".
+    State rifled "The lodger's trunk stands open and empty, its lid against the wall.".
+  }
+  Action {t}_lg_force(actor: group, site: place) "Force the lodger's trunk" {
+    Requires able(actor) and at(actor, site) and at({t}_lg_trunk, site) and {t}_lg_asked(actor) and state({t}_lg_trunk, strapped).
+    Time 20 minutes.
+    Resolve check(actor, brawn, dc_fair).
+    On success { Retract state({t}_lg_trunk, strapped). Assert state({t}_lg_trunk, rifled). Increase quantity(actor, gold) by 9. Give lantern to actor. Assert knows(actor, {t}_lg_book). }
+    Result "The lock tears out of the wood. Under a cloak lie a lantern and eighteen coins, nine of them the keeper's. At the bottom is a small book.".
+    Otherwise "The lid groans and holds.".
+  }
+//
+// ---- The stray goat (wild): Nell's goat has gone out into the wild beside the town after a bell, and Nell asks at
+// every door on the green. Found on the wall of an old fold, where a bell hangs on the gatepost and rings with no wind,
+// the goat is coaxed down and goes home, and Nell pays in cheese.
+--- wild goat
+  Relation {t}_gt_asked(group).
+  Entity {t}_gt_lost: fact "Nell's goat has strayed out into {wild}, and Nell is asking after her on the green.".
+  Entity {t}_gt_way: fact "Nell's goat went out after a bell, toward the old fold in {wild}.".
+  Person {t}_gt_nell "Nell" at {t}_green {
+    Role "a girl of ten with a crook taller than she is". Ancestry human. Level 1. Peaceable. Manner cheerful. Pronouns she.
+    Greets "'Have you seen my goat?' says Nell. 'She's brown, with one horn.'".
+    Greets "'She's on the thatch again,' says Nell. 'Isn't she wonderful?'" when state({t}_gt_goat, fetched).
+  }
+  Observe {t}_gt_asking at {t}_green as sign when not dark() and not state({t}_gt_goat, fetched) "A girl with a crook goes from door to door, asking after a goat." teaches {t}_gt_lost.
+  Topic {t}_gt_ask with {t}_gt_nell "Ask Nell where her goat went" when knows(actor, {t}_gt_lost) once {
+    Says "'After the bell at the fold!' says Nell. 'Bring her back, and you'll have cheese.'".
+    On discuss { Assert {t}_gt_asked(actor). Assert knows(actor, {t}_gt_way). }
+  }
+  Place {t}_gt_fold "the old fold" is room within {t}_wood at 1, 3 outdoors.
+  Passage {t}_gt_fold_way "the path out to the old fold" is path between {t}_wood_edge and {t}_gt_fold taking 20 minutes hidden until {t}_gt_way.
+  Observe {t}_gt_fold_scene at {t}_gt_fold as fixture when true "A ring of tumbled wall stands on a rise, nettles inside it. A sheep-bell hangs from the gatepost, green with age.".
+  Observe {t}_gt_bell at {t}_gt_fold as ambience by sound when true "The bell on the gatepost rings once. There is no wind.".
+  Thing {t}_gt_goat "Nell's goat" at {t}_gt_fold {
+    State astray "A brown goat with one horn stands on top of the fold wall, staring at the bell. She will not come down.".
+    State fetched "Nell's goat stands on the thatch of a low house by the green, eating it.".
+  }
+  Action {t}_gt_coax(actor: group, site: place) "Coax Nell's goat down off the wall" {
+    Requires able(actor) and at(actor, site) and at({t}_gt_goat, site) and state({t}_gt_goat, astray).
+    Time 30 minutes.
+    Resolve check(actor, woodcraft, dc_fair).
+    On success { Retract state({t}_gt_goat, astray). Assert state({t}_gt_goat, fetched). Retract at({t}_gt_goat, {t}_gt_fold). Assert at({t}_gt_goat, {t}_green). }
+    Result "A handful of grass and a low voice, and at last the goat steps down. She trots off toward {town} without looking back.".
+    Otherwise "The goat looks at you, then at the bell, and stays exactly where she is.".
+  }
+  Topic {t}_gt_thanks with {t}_gt_nell "Tell Nell her goat is home" when state({t}_gt_goat, fetched) and {t}_gt_asked(actor) once {
+    Says "'She walked in by herself!' says Nell, and fills your arms with three rounds of cheese.".
+    On discuss { Increase quantity(actor, rations) by 3. }
+  }
+//
+// ---- The stopped clock (door): across the green a shuttered shop ticks. The clockmaker died in the winter, and his
+// apprentice works on behind the shutters to finish his last clock, promised to the shrine. A wheel short, its teeth
+// are worked out with her, and the clock goes up over the shrine's door, where the town keeps it.
+--- door clock
+  Relation {t}_ck_asked(group).
+  Entity {t}_ck_heard: fact "A shuttered shop across the green ticks, though it has been shut since the winter.".
+  Observe {t}_ck_ticking at {t}_green as sign by sound when not state({t}_ck_clock, hung) "Across the green a shuttered shop is ticking." teaches {t}_ck_heard.
+  Place {t}_ck_shop "the clockmaker's shuttered shop" is room within {t} at 0, 0 indoors.
+  Passage {t}_ck_door "the shuttered door" is door between {t}_green and {t}_ck_shop hidden until {t}_ck_heard.
+  Observe {t}_ck_shop_scene at {t}_ck_shop as fixture when true "Clocks cover every wall, all stopped but one. On the bench a great clock lies open, its wheels in rows on a cloth.".
+  Person {t}_ck_ada "Ada Tench" at {t}_ck_shop {
+    Role "the dead clockmaker's apprentice, sixteen, with oil to her elbows". Ancestry human. Level 1. Peaceable. Manner proud. Pronouns she.
+    Greets "'Shut that! The draught gets in the springs,' says Ada Tench.".
+    Greets "'Hear it?' says Ada Tench, pointing across the green. 'Every hour, to the minute.'" when state({t}_ck_clock, hung).
+  }
+  Thing {t}_ck_clock "the clockmaker's last clock" at {t}_ck_shop {
+    State unfinished "The great clock lies open on the bench. One of its rows of wheels is short a wheel.".
+    State hung "The clockmaker's last clock hangs over the shrine's door, and strikes the hours.".
+  }
+  Topic {t}_ck_ask with {t}_ck_ada "Ask Ada Tench about the clock on the bench" when knows(actor, {t}_ck_heard) once {
+    Says "'His last, promised to the shrine,' says Ada Tench. 'A wheel is missing, and I can't work out its teeth.'".
+    On discuss { Assert {t}_ck_asked(actor). }
+  }
+  Action {t}_ck_count(actor: group, site: place) "Work out the missing wheel's teeth with Ada Tench" {
+    Requires able(actor) and at(actor, site) and at({t}_ck_ada, site) and {t}_ck_asked(actor) and state({t}_ck_clock, unfinished).
+    Time 2 hours.
+    Resolve check(actor, lore, dc_fair).
+    On success { Retract state({t}_ck_clock, unfinished). Assert state({t}_ck_clock, hung). Retract at({t}_ck_clock, {t}_ck_shop). Assert at({t}_ck_clock, {t}_green). Increase quantity(actor, gold) by 8. }
+    Result "'Forty-two!' says Ada Tench, and cuts the wheel from brass. Then the clock goes up over the shrine's door. She pays you eight coin of the shrine's.".
+    Otherwise "The numbers will not come out even. 'Again tomorrow,' says Ada Tench.".
   }

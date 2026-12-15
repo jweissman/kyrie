@@ -41,7 +41,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
   | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words'
-  | 'terrains' | 'openings' | 'inhex' | 'basics' | 'unusual' | 'staged';
+  | 'terrains' | 'openings' | 'inhex' | 'basics' | 'unusual' | 'sites' | 'staged';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -279,6 +279,10 @@ export class QuantityMeasures {
     { id: 'unusual', label: '12. Starts whose town has an unusual site (%)', kind: 'band', floor: 100,
       why: '"and at least some unusual sites" (the owner, 19 December): a room of the town beyond its basics, every '
         + 'start', read: 'unusual' },
+    { id: 'sites', label: '12. Unusual sites of the first towns, by kind, across the starts', kind: 'up',
+      why: '"at least some unusual sites" (the owner, 19 December), drawn from a repertoire so that two starts differ '
+        + 'in what is found in their town (OR-8754): each room of a town beyond its basics by its kind; may only rise',
+      read: 'sites' },
     { id: 'staged', label: '12. Situations and kits a new life begins with, across the starts', kind: 'up',
       why: 'situations come from a varied repertoire (AGENTS.md; OR-310, OR-311): the stories installed with a new '
         + 'life, near enough to be begun with it; may only rise', read: 'staged' },

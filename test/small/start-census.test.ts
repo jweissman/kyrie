@@ -23,6 +23,13 @@ describe('a hundred starts, drawn', () => {
     // Every opening begun in is one of the library's, and the drawable ones alone.
     expect(drawn.every(d => d.opening && StockOpenings.drawable.includes(d.opening))).toBe(true);
   });
+  // The first town's encounters, one of each kind drawn from uneasy.kyrt's repertoire by the world's seed (OR-8754):
+  // every one drawn somewhere among the hundred, and no kind the same in every start.
+  it('draws the town\'s encounters from the repertoire, never fewer kinds met', () => {
+    expect(QuantityStarts.sitesMet(drawn).value).toBeGreaterThanOrEqual(ratchet.encounters);
+    expect(drawn.every(d => d.encounters.length === 3)).toBe(true);
+    for (const at of [0, 1, 2]) { expect(new Set(drawn.map(d => d.encounters[at])).size).toBeGreaterThan(1); }
+  });
   it('draws the same hundred every time, none twice', () => {
     expect(QuantityStarts.seeds(100)).toEqual(drawn.map(d => d.seed));
     expect(new Set(drawn.map(d => d.seed)).size).toBe(100);

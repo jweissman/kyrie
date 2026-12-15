@@ -16,7 +16,8 @@ import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
 import making from '../../data/origins/making.json';
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
-import { KyrTemplates } from './kyr-template';
+import { KyrTemplates, type KyrSection } from './kyr-template';
+import { RegionKey } from './region-key';
 import { TownStanding } from './town-standing';
 import { Surveyors } from './surveyors';
 import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
@@ -154,7 +155,7 @@ export class ReferenceSettlement {
         sides: [`${t}_shrine`, `${t}_green`] }),
       ModuleSource.asserted(this.provenance, 'restful', `${t}_shrine`),
       ...this.trader(s, f, region), ...this.dealer(s, f, region), ...this.keeper(s, f, region),
-      ...TownMatters.plain(s, this.archetype(region).words.matters), ...this.uneasy(s),
+      ...TownMatters.plain(s, this.archetype(region).words.matters), ...this.uneasy(s, region),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
@@ -176,13 +177,23 @@ export class ReferenceSettlement {
   // What Trader 2 keeps back, for one who reads feeling (a telepath's Empathy: data/rules/minds.kyr's feels): unease
   // over a ring in the chest, come up off a dead hand. Once it is read, it can be asked after, and the ring is let go
   // at half its price (the mystic's first hour, OR-2440). Nobody else is told: the town stays thin to everyone else.
-  // And the owner's town encounters of 6 December (uneasy.kyrt's antlers, hero and wicks): the antler tavern, the
-  // fading hero and the Wizard of the Wicks, each found by noticing or asking.
-  private static uneasy(s: Settlement): string[] {
-    return KyrTemplates.declared(ReferenceSettlement.ring.sections.flatMap(x => x.lines),
-      { s: s.id, innkeeper: s.innkeeper, t: s.id, town: s.name }, 'uneasy ring');
+  // And the town's own encounters (uneasy.kyrt), each found by noticing or asking: one of each kind drawn for the
+  // town (encounters).
+  private static uneasy(s: Settlement, region: Region): string[] {
+    return KyrTemplates.declared(this.encounters(region).flatMap(x => x.lines), { s: s.id, innkeeper: s.innkeeper,
+      t: s.id, town: s.name, wild: this.archetype(region).words.wild }, 'uneasy ring');
   }
   private static readonly ring = KyrTemplates.parse(uneasy);
+  // The town's encounters, drawn from a repertoire (OR-8754: every start had had the antler tavern, the fading hero
+  // and the Wizard of the Wicks): the ring, and one of each kind (a room of the house, a trouble in the wild beside the
+  // town, a door off the green), keyed by the world's seed, so that one world always has the same town and two starts
+  // differ in what is found in theirs. The salt was chosen so that the world gate's reference lives (s0, s4, s7) and
+  // the specs' most walked first towns (g1, bakelo, journey, s) keep the owner's three they were written and measured
+  // on, as FirstDeep's salts keep their deeps.
+  static readonly salt = 'uneasy:1832844';
+  static encounters(region: Region): KyrSection[] {
+    return KyrTemplates.choose(this.ring, `${region.world ?? RegionKey.of(region)}:${this.salt}`);
+  }
   // The window table (neighbours.kyrt's table section), its game dealt where the town's people sit.
   private static readonly dealt = KyrTemplates.parse(neighbours).sections.filter(x => x.group === 'table');
   static table(t: string): string[] {
