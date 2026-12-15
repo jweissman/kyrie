@@ -98,18 +98,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
     await outOfTheAdit(d);
-    // Told of somewhere across the country first, by the notice on the well-post (the sea-gate at Gatesend): since the
-    // map draws what the company knows (OR-810), a company come up out of the adit has heard of no other town.
-    const green = await d.inspect();
-    const notice = [...green.choices, ...green.sections.flatMap(x => x.choices)]
-      .find(c => /^Read the notice on the well-post/.test(c.label));
-    expect(notice?.id).toEqual(expect.any(String));
-    expect(await d.act(notice!.id)).not.toBe('fallback');
+    // A town across the country among the map's rows, a page at a time (More places…): the map draws what the
+    // company knows (OR-810), the country's towns among them, after the walks about Porthalen (Gatesend; the notice on
+    // the well-post now tells only of the town's own jobs). A way into the next hex is one too, by go(…): not that.
     const here = (await d.inspect()).place?.id;
     await d.key('m');
-    // A journey across the country among the map's rows (a way into the next hex is one too, by go(…): not that).
-    const far = await page.locator(':is([data-action="map-view"], [data-action="map-road"])[data-choice^="travel:"]'
-      + ':not(:has-text("Enter "))').first().getAttribute('data-choice');
+    const town = page.locator(':is([data-action="map-view"], [data-action="map-road"])[data-choice^="travel:"]',
+      { hasText: /Gatesend/ }), more = page.locator('[data-action="more-places"]');
+    for (let p = 0; p < 12 && !await town.count() && await more.count(); p++) { await more.click(); await d.settle(); }
+    const far = await town.first().getAttribute('data-choice');
     expect(far).toMatch(/^travel:/);
     await d.key('Escape');
     const said = await d.act(far!);

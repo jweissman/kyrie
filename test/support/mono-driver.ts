@@ -321,6 +321,11 @@ export class MonoDriver {
     const has = async (q: string) => (await this.page.locator(q).count()) > 0;
     const road = `[data-action="map-road"][data-choice="${id}"]`, view = `[data-action="map-view"][data-choice="${id}"]`;
     const go = `[data-action="set-out"][data-choice="${id}"]`, on = '[data-action="go-on"]';
+    // The map's places a page at a time (More places…, OR-152), turned until the place is among them, or round.
+    const more = '[data-action="more-places"]';
+    for (let p = 0; p < 24 && !await has(road) && !await has(view) && await has(more); p++) {
+      await this.page.click(more); await this.settle();
+    }
     if (await has(road)) { await this.click(road); } else {
       if (await has(view)) { await this.click(view); }
       if (await has(go)) { await MonoDriver.press(this.page, go); } else if (await has(on)) {
