@@ -4,6 +4,11 @@ import { CompanyPortraits } from './company-portraits';
 import type { Campaign } from '../campaign/campaign';
 
 type Creature = Campaign['readout']['creatures'][number];
+// What painting the world's people goes by (Sittings.sitting): who is given what, and in what country, so far.
+interface Painting {
+  chosen: Map<string, string | undefined>; given: Map<string, string>; taken: Set<string>[]; of: Map<string, number>;
+  placed: Set<string>; creatures: Map<string, Creature>; sole: Map<string, string>; shun?: Set<string>;
+}
 
 // Who in a world is painted in what, the same wherever they are met: their own likeness, or one for their work and
 // what they are to others (see Likeness). No two people of one country hang in one painting: a country (all that is
@@ -49,10 +54,12 @@ export class Sittings {
   // Painted country by country, a country drawn later beyond the march, sharing the world's outermost place with the
   // first, had been painted before a ship's crew held long before it, and changed their faces (Aggie Nunn, when the
   // Wapshotts' fourth act came in): whoever the world holds later is painted after everyone it held before.
-  // A placement that may wait (PendingPlacements.waits) is painted after everyone else, by its id, from what they
-  // leave, apart from every other that may wait: so that whether and when it is taken up changes no face but its
-  // own people's, the world installed whole and one that takes it up late alike. The traveller recruited in the first
-  // taproom had changed face when the tinkers far off were taken up (OR-8742).
+  // A placement that may wait (PendingPlacements.waits) is painted after everyone the world holds from the start,
+  // from what they leave, apart from every other that may wait: so that whether and when it is taken up changes no
+  // face but its own people's, the world installed whole and one that takes it up late alike. The traveller recruited
+  // in the first taproom had changed face when the tinkers far off were taken up (OR-8742). A country drawn beyond the
+  // march is painted after these too, so that its coming changes none of theirs (a1's tower's necromancer had lost
+  // his scholar's painting to it).
   private static sitting(campaign: Campaign): Map<string, string | undefined> {
     const chosen = new Map<string, string | undefined>(), given = new Map<string, string>();
     const creatures = new Map(campaign.readout.creatures.map(c => [c.id, c]));
@@ -67,19 +74,45 @@ export class Sittings {
     const placed = new Set(all.filter(id => this.portrayed(campaign, id, creatures)
       || Likeness.placed(this.asked(campaign, id, creatures))));
     const ids = this.order(eager, id => placed.has(id)), sole = this.sole(campaign, eager, creatures);
-    this.paint(campaign, ids, { chosen, given, taken, of, placed, creatures, sole });
-    // Those that may wait, each placement from what the rest left, apart from one another.
-    const left = taken.map(t => new Set(t)), kept = new Map(given), units = new Map<string, string[]>();
-    for (const id of all.filter(x => late.has(this.module(x)))) {
+    const at = { chosen, given, taken, of, placed, creatures, sole };
+    this.paint(campaign, ids.filter(id => !this.beyond(id)), at);
+    this.waited(campaign, all.filter(x => late.has(this.module(x))), late, at);
+    this.paint(campaign, ids.filter(id => this.beyond(id)), at);
+    return chosen;
+  }
+  // Those that may wait, each placement from what the world's first people left, in a share of the paintings of its
+  // own (shares), never one another holds: painted from the same leavings in sorted order, the brood's shepherd and a
+  // story's bailiff had been one painting in cov11, and two placements could share one, whichever was taken up first.
+  // Where its share has nothing that fits, any none holds; where none is left, they are met by their emblem, as a
+  // country beyond the march's people are, never in a painting another holds. What they are given the country beyond
+  // avoids.
+  private static waited(campaign: Campaign, ids: readonly string[], late: Map<string, string>, at: Painting) {
+    const left = at.taken.map(t => new Set(t)), kept = new Map(at.given), units = new Map<string, string[]>();
+    for (const id of ids) {
       const unit = late.get(this.module(id))!;
       units.set(unit, [...units.get(unit) ?? [], id]);
     }
+    const all = [...new Set(late.values())].sort();
     for (const unit of [...units.keys()].sort()) {
-      const own = left.map(t => new Set([...t, ...units.get(unit)!.flatMap(id => this.own(campaign, id) ?? [])]));
-      this.paint(campaign, this.order(units.get(unit)!, id => placed.has(id)),
-        { chosen, given: new Map(kept), taken: own, of, placed, creatures, sole });
+      const people = units.get(unit)!, own = people.flatMap(id => this.own(campaign, id) ?? []);
+      const taken = left.map(t => new Set([...t, ...own]));
+      this.paint(campaign, this.order(people, id => at.placed.has(id)),
+        { ...at, given: new Map(kept), taken, shun: this.shares(campaign, all, unit) });
+      for (const id of people) {
+        const painting = at.chosen.get(id), n = at.of.get(id)!;
+        if (!painting) { continue; }
+        at.taken[n]!.add(painting);
+        if (!at.given.has(painting)) { at.given.set(painting, String(n)); }
+      }
     }
-    return chosen;
+  }
+  // Every painting but those of one placement's share: each painting (the old masters' and the peoples' portraits)
+  // the share of one of the placements that may wait, by a hash of the world's seed and its id, the same whichever
+  // of them the world holds yet.
+  private static shares(campaign: Campaign, units: readonly string[], unit: string): Set<string> {
+    const seed = campaign.readout.seed;
+    const every = [...Likeness.ids, ...CompanyPortraits.all.map(p => `${CompanyPortraits.prefix}${p.id}`)];
+    return new Set(every.filter(p => units[this.hash(`${seed}\u0000${p}`) % units.length] !== unit));
   }
   // The module someone is of, by their id (tinker2Apprentice__tomos), and the placements that may wait by module.
   private static module(id: string): string { return id.slice(0, Math.max(0, id.indexOf('__'))); }
@@ -87,18 +120,21 @@ export class Sittings {
     return new Map((campaign.tickState.current.waits ?? []).flatMap(u => u.modules.map(m => [m, u.id] as const)));
   }
   // Each in turn given the best left that fits their country, apart from what was given before them elsewhere.
-  private static paint(campaign: Campaign, ids: readonly string[], at: { chosen: Map<string, string | undefined>;
-    given: Map<string, string>; taken: Set<string>[]; of: Map<string, number>; placed: Set<string>;
-    creatures: Map<string, Creature>; sole: Map<string, string> }) {
-    const { chosen, given, taken, of, placed, creatures, sole } = at;
+  // One that may wait (shun: the paintings of the others' shares) is given one of its share none holds, else any
+  // none holds, else none: met by their emblem, as the country beyond's are (see waited).
+  private static paint(campaign: Campaign, ids: readonly string[], at: Painting) {
+    const { chosen, given, taken, of, placed, creatures, sole, shun } = at;
     for (const id of ids) {
       const n = of.get(id)!, held = new Set([...given].filter(([, c]) => c !== String(n)).map(([p]) => p));
       // A country drawn beyond the march gives its own people none the world holds already: where none is left,
       // they are met by their emblem (a ship's cook and an eel-man over the march had shared one). Nor does one whose
       // words place them nowhere, but a life's own cast (see order).
       const apart = this.beyond(id) || (!placed.has(id) && !this.life(id));
-      const painting = this.fit(campaign, id, apart ? { taken: new Set([...taken[n]!, ...given.keys()]), creatures,
-        sole } : { taken: taken[n]!, held, creatures, sole });
+      const strict = new Set([...taken[n]!, ...given.keys()]);
+      const painting = shun ? this.fit(campaign, id, { taken: new Set([...strict, ...shun]), creatures, sole })
+        ?? this.fit(campaign, id, { taken: strict, creatures, sole })
+        : this.fit(campaign, id, apart ? { taken: strict, creatures, sole }
+          : { taken: taken[n]!, held, creatures, sole });
       chosen.set(id, painting);
       if (painting) { taken[n]!.add(painting); if (!given.has(painting)) { given.set(painting, String(n)); } }
     }
