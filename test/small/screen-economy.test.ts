@@ -32,17 +32,17 @@ describe('the screen\'s economy', () => {
     expect(lines.map(l => [l.kind, l.text])).toEqual([['speech', '‘Well?’'], ['learned', notes![0]!.text]]);
   });
   it('leaves an engine update out of the flow, in every client', () => {
-    const update = { kind: 'event' as const, text: 'Oswy gains 300 experience: the brothers’ errand, seen through.' };
-    expect(ScreenEconomy.update(update.text)).toBe(true);
-    const tagged = { ...update, update: true as const };
+    const update = { kind: 'event' as const, text: 'Oswy gains 300 experience: the brothers’ errand, seen through.',
+      update: true as const };
+    expect(ScreenEconomy.updated(update)).toBe(true);
+    const tagged = ScreenEconomy.parted(update)[0]!;
     expect(ToldLines.said([letter[0]!, tagged]).map(l => l.text)).toEqual([letter[0]!.text]);
     expect(ToldLines.said([letter[0]!, tagged], true).map(l => l.text)).toEqual([letter[0]!.text]);
     expect(TalkLines.lines(given([letter[0]!, tagged]), { id: 'samwise#talk' } as Choice, '').map(l => l.text))
       .toEqual([letter[0]!.text]);
-    expect(['Oswy and Thea each gain 422 experience.', 'Elen reaches level 2 (+6 HP).', '−1 coin (21 now)',
-      'You know this level now. Until it changes, you can cross it without stopping.'].every(t => ScreenEconomy.update(t)))
-      .toBe(true);
-    expect(['You take the shrine’s coil of rope.', 'The first spirit falls.'].some(t => ScreenEconomy.update(t))).toBe(false);
+    // Known by what the line was made as, never its words (OR-5203: test/small/update-typed): the same words made as no
+    // update are said.
+    expect(ScreenEconomy.parted({ kind: 'event', text: update.text })[0]!.update).toBeUndefined();
   });
   it('keeps the log, where the engine\'s updates are, within the Book beside the notes', () => {
     const app = { state: { frame: { screen: { surfaces: ['the_journal'], party: [] } } } } as unknown as ReaderApp;

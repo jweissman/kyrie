@@ -104,7 +104,23 @@ describe('the page\'s reads of words', () => {
       // out of the words that said them together (OR-5203: CombatPresenter.undiced and .experience).
       'd20 |rolled', 'experience${gained.what}', "split(/, | and /)",
       // Nor harm on the way in known by "takes N damage" in a line's words: by the line's damage event (harm).
-      'static readonly harm', 'this.harm.test(']) {
+      'static readonly harm', 'this.harm.test(',
+      // Nor a thing got said already by its who and what matched in another line's words, nor a line said again in
+      // other articles by its gist: by the thing the act's words name (names) and the thing a condition's use began
+      // it with (used) (OR-5203).
+      'o.text.includes(m.who)', 'static gist(', 'ScreenEconomy.update(']) {
+      expect(read).not.toContain(gone);
+    }
+  });
+  // Nor an engine update known by its words, nor parted by its sentences read again (OR-5203, OR-6306): by what the
+  // line was made as (Typed's update and parted), set where each is made (test/small/update-typed holds the readings
+  // deleted, as its oracle).
+  it('in the engine, know no update by a line\'s words and part none by its sentences', () => {
+    const root = join(import.meta.dir, '../..');
+    const read = ['src/presentation/screen-economy.ts', 'src/presentation/narrator.ts', 'src/ui/combat-telling.ts']
+      .map(f => readFileSync(join(root, f), 'utf8')).join('\n');
+    for (const gone of ['static readonly updates', 'static update(text', 'Sentences.split(line.text)',
+      'reaches level \\d+', 'You know this level now\\b', 'damage\\b/.test(line.text)']) {
       expect(read).not.toContain(gone);
     }
   });

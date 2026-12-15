@@ -30,6 +30,15 @@ export interface Census { screens: Screened[]; most: { lines: number; words: num
 export class ScreenCensus {
   static readonly callings = ['warrior', 'mage', 'monk', 'thief'];
   static readonly moves = 40;
+  // An engine update read in a screen's words, as a player reads them: the census's own witness that none is in the
+  // flow. The engine knows an update by what its line was made as (ScreenEconomy.updated, OR-5203) and reads none of
+  // these; they are the readings it had, kept here as the instrument that checks it (and test/small/update-typed's
+  // oracle).
+  static readonly updates: readonly RegExp[] = [
+    /\b(gains?|each gain) \d+ experience\b/, /\breaches level \d+\b/, /^[A-Z][\w’' -]* gains \d+ [^.]+\.$/,
+    /[−-]\d+ coin\b/, /\+\d+ coin\b/, /\bcoin \(\d+ now\)/, /^You know this level now\b/,
+  ];
+  static update(text: string): boolean { return this.updates.some(r => r.test(text)); }
   // A screen past these is crowded (the owner: "a screen shouldn't give you that much at once").
   static readonly bounds = { lines: 4, clauses: 10 };
   static async walk(calling: string, moves = this.moves): Promise<Screened[]> {
@@ -68,7 +77,7 @@ export class ScreenCensus {
       || this.taken(l, g.screen.aims));
     const sentences = lines.flatMap(l => Sentences.split(l));
     return { at, lines, words: lines.reduce((n, l) => n + l.split(/\s+/).filter(w => /\w/.test(w)).length, 0),
-      clauses: ScreenEconomy.clausesOf(lines), doubled, updates: lines.filter(l => ScreenEconomy.update(l)),
+      clauses: ScreenEconomy.clausesOf(lines), doubled, updates: lines.filter(l => ScreenCensus.update(l)),
       unsensed: sentences.filter(x => !ScreenEconomy.senses(x).length),
       mixed: sentences.filter(x => ScreenEconomy.senses(x).length > 1) };
   }

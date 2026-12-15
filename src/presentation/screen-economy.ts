@@ -1,38 +1,41 @@
 import { ClauseLoad } from './clause-load';
 import { Sentences } from './sentences';
+import type { Typed } from './line-moments';
 
 // What a screen says at once, and of what kind (the owner, 29 November, after playing mono: "a screen shouldn't give
 // you that much at once … user text in the narrative flow but direct action or speech, or direct description of a
 // sensory event … tag everything that engine outputs with a specific sense, and audit that the prose is discrete, ie
 // focusing on one sense per sentence … penalize pages not just with long sentences but too many clauses").
-// - update: an engine update (experience, a level, a thing or coin got, a note taken, a level learned by heart): the
-//   engine log's and the Book's, never the flow's.
+// - update: an engine update (experience, a level, a count got, a note said as it is noted, a level learned by heart):
+//   the engine log's and the Book's, never the flow's, as the line was made (Typed's update). Coin got is a note's
+//   (Noted: tally), never a line of the flow.
 // - clauses: a sentence's clauses, one and one more for each joint (ClauseLoad's commas, colons, dashes and the
 //   conjunctions that chain them).
 // - senses: the senses a sentence reaches the company by, read from its words (a lexicon, until the language declares
 //   them: doc/design/direction-2026-11-29-senses.md); speech is heard. None for told knowledge, a thing known.
 export type Sense = 'sight' | 'sound' | 'smell' | 'touch' | 'taste';
 export class ScreenEconomy {
-  static readonly updates: readonly RegExp[] = [
-    /\b(gains?|each gain) \d+ experience\b/, /\breaches level \d+\b/, /^[A-Z][\w’' -]* gains \d+ [^.]+\.$/,
-    /[−-]\d+ coin\b/, /\+\d+ coin\b/, /\bcoin \(\d+ now\)/, /^You know this level now\b/,
-  ];
-  static update(text: string): boolean { return this.updates.some(r => r.test(text)); }
-  // A line of what happened that is an update: one of the above, or a blow's damage in a fight told after it (the
-  // fight's own page and log tell each blow; the flow tells who struck and who fell).
-  static updated(line: { text: string; kind: string }): boolean {
-    return this.update(line.text) || line.kind === 'fight' && /\btakes? \d+ [a-z]+ damage\b/.test(line.text);
+  // A line of what happened that is an update, as it was made (Typed's update: a level, a count gained, a note said as
+  // it is noted), or harm done in a fight told after it (harm: the fight's own page and log tell each blow; the flow
+  // tells who struck and who fell). Never known by its words (OR-5203): the regexes over a line's text that had said
+  // so ("gains N experience", "reaches level N", "takes N slashing damage", "You know this level now") are deleted,
+  // kept only in test/small/update-typed as its oracle.
+  static updated(line: { kind: string; update?: true; harm?: true }): boolean {
+    return !!line.update || line.kind === 'fight' && !!line.harm;
   }
-  // A line parted into what the flow tells and the update it carries, sentence by sentence: a fight's last blow told in
-  // one line with the harm it did ("Aud uses Cleave on Rat 1, and it lands, for 10. Rat 1 falls. Rat 2 takes 8
-  // slashing damage. Rat 2 falls.") had been taken whole for an update, and the blow that ended the fight and both
-  // falls were never said (OR-6306). Only the update's own sentences go to the log.
-  static parted<L extends { text: string; kind: string }>(line: L): (L & { update?: true })[] {
-    if (!this.updated(line)) { return [line]; }
-    const sentences = Sentences.split(line.text), told = sentences.filter(t => !this.updated({ ...line, text: t }));
-    if (!told.length || told.length === sentences.length) { return [{ ...line, update: true as const }]; }
-    return [{ ...line, text: told.join(' ') },
-      { ...line, text: sentences.filter(t => !told.includes(t)).join(' '), update: true as const }];
+  // A line parted into what the flow tells and the update it carries: a fight's last blow told in one line with the
+  // harm it did ("Aud uses Cleave on Rat 1, and it lands, for 10. Rat 1 falls. Rat 2 takes 8 slashing damage. Rat 2
+  // falls.") had been taken whole for an update, and the blow that ended the fight and both falls were never said
+  // (OR-6306). Only the update's own sentences go to the log: by the parts the line was made of (parted, where its
+  // words are still those it was made with), never by its sentences read again for their words (OR-5203).
+  static parted<L extends { text: string; kind: string } & Pick<Typed, 'update' | 'parted'> & { harm?: true }>(
+    line: L): (L & { update?: true })[] {
+    const out = { ...line }, parts = line.parted;
+    delete out.parted;
+    if (this.updated(line)) { return [{ ...out, update: true as const }]; }
+    if (!parts || parts.made !== line.text) { return [out]; }
+    return parts.told ? [{ ...out, text: parts.told }, { ...out, text: parts.logged, update: true as const }]
+      : [{ ...out, update: true as const }];
   }
   static clauses(sentence: string): number { return 1 + ClauseLoad.of(sentence).joints; }
   static clausesOf(lines: readonly string[]): number {

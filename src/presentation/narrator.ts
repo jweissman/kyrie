@@ -14,6 +14,7 @@ import { Typography } from './typography';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences';
+import { ActConsequences } from '../campaign/act-consequences';
 import { SaidBy } from './said-by'; import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
@@ -33,8 +34,9 @@ import type { Glance as GlanceView } from './glance-types'; import type { Asked 
 // What it is besides, where it is a moment, a roll or a part of a view (see LineMoments).
 export interface ExchangeLine extends Typed {
   text: string; kind: 'speech' | 'telling' | 'event' | 'change' | 'fight' | 'roll' | 'opening' | 'revelation'; by?: string;
-  // An engine update (experience gained, a level, a thing or coin got: ScreenEconomy.update): the log's and the Book's,
-  // never said in the flow (the owner, 29 November), kept here for what reads the moment (a level's news).
+  // An engine update (experience gained, a level, a count got, a note said as noted: ScreenEconomy.updated, by what the
+  // line was made as): the log's and the Book's, never said in the flow (the owner, 29 November), kept here for what
+  // reads the moment (a level's news).
   // The consequences of the act it tells (ToldConsequences, OR-8131), for the census to hold none untold.
   update?: true; consequences?: import('../campaign/act-consequences').ActConsequence[];
   // Harm done, the line made from a damage event (Narration.made), so that hurt on the way in is told first.
@@ -446,8 +448,9 @@ export class Narrator {
     // So does what was learned, when the scene shows it: the dog's muddy coat, not the note of it.
     const bare = voiced.length && (/^You do /.test(feedback.result ?? '')
       || (feedback.discoveries.length > 0 && feedback.result === feedback.discoveries.join(' ')));
-    const own = this.unstopped(event, feedback);
-    const telling = spoken.length || bare || !own ? [] : [{ text: own, kind: 'telling' as const }];
+    // The act's own words, with the things they name as its author wrote them (names: a thing got said already).
+    const own = this.unstopped(event, feedback), names = action ? ActConsequences.said(action, event.result === 'success') : [];
+    const telling = spoken.length || bare || !own ? [] : [{ text: own, kind: 'telling' as const, ...names.length ? { names } : {} }];
     // How a fight ended is told after the blows that ended it: What Tessary Owes' cold playtest read "Your company is
     // defeated" before "Bettany Slake hits Ivo" (W23).
     // Its lines are the fight's, as the fight's end event says, for the page to know them by (the owner, 11 November:
