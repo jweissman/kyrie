@@ -3,6 +3,7 @@ import { EntityIndex, ModuleWriter } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { AimLeading } from './aim-lead';
+import { KnownWays } from './known-ways';
 import { Guarded } from './guarded';
 import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
@@ -58,7 +59,7 @@ export class AimAside {
   // The way on from here its bar the lead's step: here, and the room beyond that way.
   private static barred(campaign: Campaign, screen: Screen, bar: string): { here: string; to: string; on: string[] } {
     const here = screen.place.id;
-    const on = screen.exits.filter(e => AimLeading.bar(campaign, here, e.destination.id) === bar
+    const on = screen.exits.filter(e => KnownWays.bar(campaign, here, e.destination.id) === bar
       || e.acts.some(a => this.targets(a, bar))).map(e => e.destination.id);
     return { here, to: here, on };
   }
