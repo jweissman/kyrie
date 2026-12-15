@@ -124,5 +124,9 @@ Feature: Choices that change what follows
     Wanted: "It might help to think about a Situation being several interlocking Incidents that each require resolution
       before it can progress." Kyr's Incident (resolved when …) composed into a situation whose next stage waits on its
       incidents; the oubliette the first written so | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+      The lead's reading (19 Dec): Kyr has it already, no new mechanism: `Situation … { Incident … resolved when …. Core …
+      resolved when …. Turn … when …. Done when …. }` (packages/kyr-lang/src/situations.ts), a semantic record the lint
+      and tools read, progress held by the ordinary declarations' own conditions (the adit opening is written so). The
+      oubliette declares no Situation: writing it so is OR-8733's first step
     Status: open (19 Dec)
     When: M22-beta, Instruments

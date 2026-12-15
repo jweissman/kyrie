@@ -806,6 +806,10 @@ Feature: Openings
       company is held (lawful or not, said), Morrow negotiated with, outwitted or fought (each with its consequence), the
       first fight met below while looking for the means to free Wenna, contested acts; proved by three cold-play bots
       each resolving it a different way. With OR-8721, OR-8730 | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+      The lead's plan (19 Dec): the oubliette declared as a Situation in Kyr's existing form (OR-8734), its core
+      incidents interlocking (Wenna freed needs the means found below; the way out needs Morrow resolved), Morrow a core
+      incident resolved when negotiated, outwitted or fought, each written as ordinary acts with their consequence on the
+      factions (OR-8692's pattern of a world change); the bout's telling mended first (OR-8730)
     Status: open (19 Dec)
     When: M22-beta, World
 
