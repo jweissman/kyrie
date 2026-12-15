@@ -1178,3 +1178,8 @@ Feature: Adventures and their endings
       a census naming every placement's reason | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md)
     Status: open (17 Dec)
     When: M22-beta, World
+
+  Scenario: on a coast seed, lies past the foot of the headland in the trampled snow
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: on a coast seed, lies past the foot of the headland in the trampled snow
