@@ -586,7 +586,7 @@ Feature: Openings
     Test: sees the pit by a mage's Light, no match struck, and Wenna says so
 
   Scenario: climbs out where Kell gets away, the grate wrenched open by a roll that each failure eases (OR-8733)
-    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    Spec: test/opening-players.test.ts
     In: the oubliette's knot
     Test: climbs out where Kell gets away, the grate wrenched open by a roll that each failure eases
 
@@ -799,7 +799,7 @@ Feature: Openings
 
   @OR-8733 @P1 @requirement
   Scenario: The oubliette's knot: three ways to resolve it, none of them only killing Morrow
-    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    Spec: test/opening-players.test.ts
     In: the oubliette's knot
     Test: is talked round: Morrow rides off whole, the lord's share left for the reeve
     Status: closed (19 Dec, knot-1219): the oubliette's ## Stakes interlock (OR-8734): the grate forced (Wenna's ruse
@@ -813,28 +813,28 @@ Feature: Openings
       toll-pit, the ladder drawn up; the silver given; or fought: his band sworn to remember the company (feud). A failed
       talk or trick is met (Morrow hears no more of it) and the other ways stand. Proved headlessly on s0, each path
       played by its words through the ordinary interface, the gold's contract held at every turn (GoldRounds.breach):
-      the-oubliette-knot.pin (six cases, the gold-led walk among them); the-contested-opening.pin's gold walks re-pinned
+      test/opening-players' knot (six cases, the gold-led walk among them); the-contested-opening.pin's gold walks re-pinned
       (s0 talked round, pufopude refused and beaten); the rats a bout (a lone thief had died to them). The cold-play
       bots' three ways are OR-8777's · before: open (19 Dec)
     When: M22-beta, World
 
   Scenario: The oubliette's Morrow outwitted, penned in his own toll-pit (OR-8733)
-    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    Spec: test/opening-players.test.ts
     In: the oubliette's knot
     Test: is outwitted: Morrow penned in his own toll-pit, the ladder drawn up after him
 
   Scenario: The oubliette's Morrow fought where talk fails, his band sworn to remember the company (OR-8733)
-    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    Spec: test/opening-players.test.ts
     In: the oubliette's knot
     Test: is fought where talk and the trick fail: Morrow beaten, his band sworn to remember the company
 
   Scenario: The oubliette's first fight met below, looking for the means to free Wenna (OR-8733)
-    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    Spec: test/opening-players.test.ts
     In: the oubliette's knot
     Test: meets its first fight below, looking for the means to free Wenna, and frees her only by it
 
   Scenario: The oubliette led by its gold to the yard, the talk in gold beside the trick and the fight (OR-8733)
-    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    Spec: test/opening-players.test.ts
     In: the oubliette's knot
     Test: is led by its gold from the dark to the yard, where the three ways stand together
 

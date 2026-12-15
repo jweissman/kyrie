@@ -136,7 +136,7 @@ Feature: Choices that change what follows
       rats before the means (Aled's iron bar, an incident of its own), the means before Wenna, Morrow (the core,
       resolved when talked round, outwitted, paid or fought) before the ford road. The lowering pinned in
       test/small/opening-scene (the grate's and the means' incidents, the core's four resolutions); the interlock played
-      in test/features/world/the-oubliette-knot.pin (no bar before the rats, no Wenna before the bar). What the script
+      in test/opening-players' knot (no bar before the rats, no Wenna before the bar). What the script
       cannot say, an incident that waits on another, is OR-8776 · before: open (19 Dec)
     When: M22-beta, Instruments
 
