@@ -74,8 +74,9 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     // Left alone two days, the poison is laid as the merchant said, told where the company is, and she is gone.
     for (const wait of ['Wait until dark', 'Wait until first light', 'Wait until dark', 'Wait until first light',
       'Wait until dark']) { await given.journey.step(wait); }
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Newmeet is Glenwatch).
     expect(given.journey.campaign.events.map(e => e.response).join(' '))
-      .toContain('Word comes round Newmeet: Falkor has laid poison under the grain');
+      .toContain('Word comes round Glenwatch: Falkor has laid poison under the grain');
     expect([given.journey.holds('region__s1_u_runaway_lost', job),
       given.journey.holds('at', 'region__s1_u_runaway', 'region__s1_u_warren')]).toEqual([true, false]);
   }, 240000);
