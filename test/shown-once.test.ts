@@ -8,7 +8,7 @@ import { Tiny } from './support/tiny';
 describe('a line seen once', () => {
   it('is told on coming to it, though seeing it taught what it says', async () => {
     const kyr = readFileSync('test/fixtures/probes/shown-once/gate.kyr', 'utf8');
-    const j = (await Tiny.start(kyr, { seed: 'k', horizon: [] })).journey;
+    const j = (await Tiny.start(kyr, { pages: true, seed: 'k', horizon: [] })).journey;
     await j.play('^To the yard');
     expect(j.taken.at(-1)!.page).toContain('A word is chalked on the yard gate');
     expect(j.holds('knows', 'party', 'p__word')).toBe(true);

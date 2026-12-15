@@ -11,7 +11,7 @@ const root = join(import.meta.dir, '../..');
 const phrases = MercyPhrases.library(readFileSync(join(root, 'data/rules/scene.mercy'), 'utf8'), 'scene.mercy');
 const script = readFileSync(join(root, 'test/fixtures/scene/street-debts.scene'), 'utf8');
 const kyr = () => SceneLowering.texts([{ file: 'street-debts.scene', text: script }], phrases)[0]!.kyr;
-const start = () => Tiny.start(kyr(), { rules: ['world', 'bonds'] });
+const start = () => Tiny.start(kyr(), { pages: true, rules: ['world', 'bonds'] });
 const offered = (t: Tiny, label: string) => t.journey.matches(label).length > 0;
 describe('the owner\'s scene, written as a script and played', () => {
   it('moves Diego by its stage direction, and pays, warms, tells and recruits by its interstitials', async () => {

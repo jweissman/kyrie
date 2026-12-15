@@ -44,7 +44,8 @@ export class Tiny {
   // files, in the order its manifest names them.
   static async start(kyr: string | readonly string[], options: { party?: CreatureGenerationContext[]; rules?: string[];
     horizon?: string[]; seed?: string; chart?: LandChart; calendar?: CalendarStart; canon?: string[]; own?: boolean;
-    night?: 'none'; currency?: string; earned?: boolean; base?: BundleSource } = {}): Promise<Tiny> {
+    night?: 'none'; currency?: string; earned?: boolean; base?: BundleSource; pages?: boolean } = {}):
+    Promise<Tiny> {
     if (options.horizon && options.rules) { throw new Error('A tiny world takes a horizon or its rules, not both'); }
     const horizon = options.horizon && new Horizon(options.horizon);
     const started = () => Tiny.started(kyr, horizon
@@ -54,7 +55,8 @@ export class Tiny {
     return tiny;
   }
   private static async started(kyr: string | readonly string[],
-    options: Parameters<typeof SingleModule.source>[1] & { seed?: string; earned?: boolean }): Promise<Tiny> {
+    options: Parameters<typeof SingleModule.source>[1] & { seed?: string; earned?: boolean; pages?: boolean }):
+    Promise<Tiny> {
     // What its start alone cost (CostScope), never what other work in the process did meanwhile.
     KyrOracle.ready();
     const { value: session, costs } = await CostScope.of(() => {
@@ -64,6 +66,7 @@ export class Tiny {
     // The earned stage (OR-1245): every surface earned at once, for a rule of the map or the lenses proved here.
     if (options.earned) { Earned.grant(session.campaign); }
     const tiny = new Tiny(Journey.of(session, true));
+    tiny.journey.unpaged = !options.pages;
     tiny.costs = costs;
     // Beside the reference interpreter, where KYR_ORACLE asks (OR-2561).
     tiny.oracle = KyrOracle.begin(typeof kyr === 'string' ? kyr : kyr.join('\n'), tiny.world);

@@ -45,7 +45,7 @@ const framed = (t: Tiny) => MenuTree.framed({ screen: Itineraries.charted(t.camp
 const page = (t: Tiny, n: number) => MenuTree.question(framed(t), { kind: 'place', page: n }).place!;
 describe('the rest past the four', () => {
   it('is one list four at a time, by kind, the ways first: no page under a page, no other place of the town', async () => {
-    const t = await Tiny.start(town, { horizon: ['probing'] });
+    const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });
     // The back yard known, two steps off by the lane: a walk of the town's (Itineraries.around).
     await t.play('To the lane'); await t.play('To the back yard'); await t.play('To the lane'); await t.play('To the square');
     const first = page(t, 0), after = page(t, 1);
@@ -69,7 +69,7 @@ describe('the rest past the four', () => {
     expect(drawn.has('travel:t__yard')).toBe(false);
   });
   it('leads its ways with those not yet taken, a way been along after them', async () => {
-    const t = await Tiny.start(town, { horizon: ['probing'] });
+    const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });
     await t.play('To the quay');
     await t.play('To the square');
     const n = page(t, 0).page.of, rows = Array.from({ length: n - 1 }, (_, i) => page(t, i + 1)).flatMap(p => p.rows);
@@ -84,7 +84,7 @@ describe('the rest past the four', () => {
   // presses deep, Something else… › Something else… › Other ways from here… › More of… (OR-7989). And a walk of the
   // town's an aim names stays among the ways though it is no step of this place's.
   it('puts a way an aim names first among its ways, a walk of the town\'s among them', async () => {
-    const t = await Tiny.start(town, { horizon: ['probing'] });
+    const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });
     await t.play('To the lane'); await t.play('To the back yard'); await t.play('To the lane'); await t.play('To the square');
     const four = new Set(page(t, 0).rows.slice(0, 4).map(r => r.id));
     const held = t.screen.exits.map(e => e.id).filter(id => !four.has(id)).at(-1)!;
@@ -96,7 +96,7 @@ describe('the rest past the four', () => {
   // A way the act just done told of by name (Glance.pointed, TellingPoints) leads the ways past the four, as the
   // hill-path after Look up at the hill (OR-8006: it had stood eighteenth of twenty-one); the four are the offer's.
   it('leads its ways with the one the act just done told of', async () => {
-    const t = await Tiny.start(town, { horizon: ['probing'] });
+    const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });
     const four = page(t, 0).rows.slice(0, 4).map(r => r.id);
     await t.perform('t__look_quay(party,t__square)');
     expect(t.glance.pointed).toEqual(['exit:t__quay']);

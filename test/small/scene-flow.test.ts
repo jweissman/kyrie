@@ -74,7 +74,7 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
   });
   it('plays a check failed and offered again, then the page it leads to', async () => {
     const kyr = lowered(body).modules[0]!.kyr;
-    const t = await Tiny.start(`${kyr.trimEnd().slice(0, -1)}${world}\n}\n`, { horizon: [] });
+    const t = await Tiny.start(`${kyr.trimEnd().slice(0, -1)}${world}\n}\n`, { pages: true, horizon: [] });
     t.campaign.forced = 'fail';
     await t.play('Strike a light, two left');
     expect(t.journey.offers('Strike a light, one left')).toBe(true);

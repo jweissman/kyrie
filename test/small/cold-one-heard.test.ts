@@ -56,7 +56,7 @@ describe('cold play 1, heard', () => {
     expect(lines.join('\n')).not.toContain(keeper);
   });
   it('names what each row is done to and whom it asks, on every page of the place', async () => {
-    const t = await Tiny.start(vault, { horizon: ['inhabitants', 'belongings', 'canon'] });
+    const t = await Tiny.start(vault, { pages: true, horizon: ['inhabitants', 'belongings', 'canon'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     const labels = Array.from({ length: first.page.of }, (_, n) =>

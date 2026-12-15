@@ -40,7 +40,7 @@ const cellar = `
   Goal false.`;
 describe('a way that asks who goes first', () => {
   it('is gone by each of the company, by name, from Go…', async () => {
-    const t = await Tiny.start(cellar, { party: [{ name: 'Wenna', raceId: 'human', classId: 'cleric' },
+    const t = await Tiny.start(cellar, { pages: true, party: [{ name: 'Wenna', raceId: 'human', classId: 'cleric' },
       { name: 'Brand', raceId: 'human', classId: 'warrior' }] }), g = Glanced.of(t.session);
     t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('unlit', 't__cistern') }]));
     await g.perform('wait');
