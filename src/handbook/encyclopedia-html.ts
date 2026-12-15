@@ -77,6 +77,12 @@ export class EncyclopediaHtml {
       + `<script type="application/json" id="index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script></main>`;
     return this.page(EncyclopediaHtml.title, body);
   }
+  private listed(e: Entry): string {
+    const at = encodeURIComponent(HandbookHtml.anchor(e.id));
+    const label = EncyclopediaHtml.esc(`Read ${e.title}`);
+    const link = `<p class="entry-link"><a href="?entry=${at}" aria-label="${label}">Read entry</a></p>`;
+    return this.entry(e).replace(/<\/article>$/, () => `${link}</article>`);
+  }
   // A book's own page: its subjects as cards, then its index for whoever would wander.
   bookPage(b: Book): string {
     const body = `<main class="landing">${this.shelf.book(b, this.contents.index(b, c => EncyclopediaHtml.count(c.sections)))}</main>`;
@@ -105,7 +111,7 @@ export class EncyclopediaHtml {
       EncyclopediaHtml.esc(s.title)}</${h}>`
       + (s.intro ?? []).map(p => `<p class="intro">${EncyclopediaHtml.esc(p)}</p>`).join('')
       + (s.table ? this.table(s.table) : '') + (entries.length ? `<div class="entries${groups ? ` ${groups}` : ''}">${
-        entries.map(e => this.entry(e)).join('')}</div>` : '')
+        entries.map(e => this.listed(e)).join('')}</div>` : '')
       + (s.sections ?? []).map(x => this.section(x, depth + 1)).join('') + '</section>';
   }
   private table(t: Table): string {
@@ -318,6 +324,26 @@ th { color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--rule); 
     nav.scrollLeft += open.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - open.offsetWidth) / 2;
   }
   const find = document.getElementById('find');
+  const askedEntry = new URLSearchParams(location.search).get('entry');
+  const entry = askedEntry && document.getElementById(askedEntry);
+  if (entry && entry.matches('article.entry')) {
+    const layout = document.querySelector('.layout');
+    const title = entry.querySelector('h3');
+    const back = entry.querySelector('.entry-link a');
+    const chapter = document.querySelector('#book h1');
+    if (layout && title && back && chapter) {
+      back.href = location.pathname + '#' + encodeURIComponent(entry.id);
+      back.textContent = 'Back to ' + chapter.textContent;
+      back.removeAttribute('aria-label');
+      document.title = title.textContent + ' · ' + document.title;
+      const heading = document.createElement('h1');
+      heading.append(...title.childNodes);
+      title.replaceWith(heading);
+      const main = document.createElement('main');
+      main.append(entry);
+      layout.replaceWith(main);
+    }
+  }
   if (find) { find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let any = false;
     document.querySelectorAll('.item').forEach(el => { const on = !q || el.textContent.toLowerCase().includes(q);
       el.hidden = !on; any = any || on; }); document.getElementById('nothing').hidden = any; }); }
