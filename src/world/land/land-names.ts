@@ -10,7 +10,8 @@ export interface Naming { name: string; gloss: string; tongue: string; modifier:
 // The land's own names, in the tongue of the folk who live by it: a river for its swans or its colour, a wood for
 // its trees or what lives in it, a fen for its mist, a moor for its wind, the fells for their iron or their snow.
 // No two are named so alike that a traveller could take one for the other, nor alike any settlement or site. The folk
-// of the human heartland name their land in plain Common (the Swanbourne, Oakhurst, Snowpike), which needs no gloss.
+// of the human heartland, and of a world's first country, name their land in the languages library's Common, its
+// concepts said as they are (the Swansbrook, Oakwood, Snowpeak: OR-8722), which needs no gloss.
 export class LandNames {
   static readonly modifiers: Record<Feature, string[]> = {
     river: ['swans', 'white', 'black', 'gray', 'quick', 'deep', 'willow', 'birch', 'cold', 'salt', 'red', 'fish', 'wide',

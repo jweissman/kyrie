@@ -108,16 +108,16 @@ export class PlaceNames {
   }
   // The tongue each settlement is named in: its own folk's, so that a dwarf hold in human country has a Khuzdul name.
   // In the human heartland the rest are named in plain Common, but for one built round the makers' work (see
-  // Foundings), which keeps the name it had in the old kingdom's day, in Westron.
+  // Foundings), which keeps the name it had in the old kingdom's day, in Westron. In the first country, all in Common.
   private static settled(region: Region, tongue: string, kinds?: string[]): string[] {
-    // A first country of another folk is called in Common, but its other settlements keep their folk's own tongue.
     const heartland = CommonNames.human(region);
     return region.settlements.map((s, i) => {
       // In the heartland a people of a tongue of its own (TongueNames: the lizardfolk) is named in Common like its
       // neighbours, as the half-orcs are: only the old kingdoms' peoples, the elves and the dwarves, keep their own.
       const own = heartland && TongueNames.of(s.folk ?? '') ? undefined : this.tongues[s.folk ?? ''];
-      // The first town of the first country is the first a life meets, and is named in Common whoever built it.
-      if (i === 0 && CommonNames.first(region)) { return 'common'; }
+      // The first country is the first a life meets, and every place in it is named in Common whoever built it (the
+      // owner, 18 December: "for the first hex everything has a normal interpretable common name"; OR-8722).
+      if (CommonNames.first(region)) { return 'common'; }
       if (!heartland || (own && own !== tongue)) { return own ?? tongue; }
       return kinds?.[i] === 'ancient' ? tongue : 'common';
     });
@@ -194,8 +194,10 @@ export class PlaceNames {
     if (parts.some(p => !p)) { return {}; }
     const dictionary = tongues.getDictionary(tongue);
     if (tongue === 'common') {
-      const name = apart ? parts.map(p => this.say(dictionary, [p!])).join(' ') : this.say(dictionary, parts as string[]);
-      return { name, feature: parts[0], affix: parts.at(-1) };
+      // Said by the library's own concepts: a word of Deem's it lacks by the nearest it has (CommonNames.said).
+      const said = [...new Set(parts.map(p => CommonNames.said(p!)))];
+      const name = apart ? said.map(p => this.say(dictionary, [p])).join(' ') : this.say(dictionary, said);
+      return { name, feature: said[0], affix: said.at(-1) };
     }
     try {
       return { name: this.say(dictionary, parts.map(p => TongueNames.word(tongue, p!))),

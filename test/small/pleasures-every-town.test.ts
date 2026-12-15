@@ -58,7 +58,7 @@ describe('pleasant things to do, in every generated town', () => {
       }
     }
     const a1 = WorldAssembler.region('a1', [0, 0]), home = a1.settlements[0]!;
-    expect(home.name).toBe('Lowmouth');
+    expect(home.name).toBe('Riverview'); // Lowmouth, renamed in the library's Common (OR-8722)
     expect(RegionWaterside.lines(a1, home).join('\n')).toContain('Ask {s1_r');
     expect(watersides).toBeGreaterThan(3);
     console.log(`${watersides} watersides`);

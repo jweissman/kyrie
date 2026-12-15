@@ -18,6 +18,12 @@ export class OldPlaces {
     const towns = new Set(region.settlements.map(t => t.name));
     return region.sites.map((s, i) => {
       const common = said[i];
+      // One of an old kind the old tongue had no words for kept what Deem drew it to mean, in English: said in
+      // Common, the library's (OR-8722), with no old name to learn.
+      if (!common && !s.gloss && !s.work && PlaceNames.old.includes(s.kind)) {
+        const plain = PlaceNames.inCommon(s);
+        return plain && !towns.has(plain) ? { ...s, name: plain } : s;
+      }
       if (!common || said.filter(c => c === common).length > 1 || towns.has(common)) { return s; }
       // A work's old name is what its makers cut over its door, not what the folk wore it down to: the two had been
       // cut on one place in two spellings (LAPISTUMUL over the way in, LAPISTUMULO on the lintel: CO-04).
