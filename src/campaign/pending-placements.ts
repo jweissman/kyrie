@@ -49,7 +49,7 @@ export class PendingPlacements {
   // The units of the manifest held back from a world being assembled, its first module (the country) installed.
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { source: BundleSource; path: string; start?: string }): Promise<PendingPlacement[]> {
-    const held = this.fit(campaign, units, modules, at.start);
+    const held = this.fit(campaign, units, modules, { start: at.start });
     return Promise.all(held.map(async ({ unit, requests, places }) => ({ id: unit.id, places,
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
       ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
@@ -61,7 +61,7 @@ export class PendingPlacements {
   // kept with the game (the state's `waits`), so that what is painted of them is the same in a world installed whole
   // and in one that takes them up late (Sittings; OR-8742). Not a word held apart, which has no one to paint.
   static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[], start?: string) {
-    const waits = this.fit(campaign, units, modules, start).filter(h => !h.unit.word)
+    const waits = this.fit(campaign, units, modules, { start }).filter(h => !h.unit.word)
       .map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }
@@ -69,15 +69,16 @@ export class PendingPlacements {
     return campaign.tickState.current.waits ?? [];
   }
   // Each unit whose places all lie `apart` hexes or more from where the company begins, and that nothing else imports.
-  private static fit(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[], at?: string) {
-    const start = at ?? campaign.world.one('at', 'party') ?? '';
+  private static fit(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
+    at: { start?: string; apart?: number }) {
+    const start = at.start ?? campaign.world.one('at', 'party') ?? '', apart = at.apart ?? this.apart;
     const byId = new Map(modules.map(r => [r.id, r]));
     let held = units.flatMap(u => {
       const requests = u.modules.flatMap(id => byId.get(id) ?? []);
       if (requests.length !== u.modules.length) { return []; }
       const places = this.places(campaign, requests);
       const far = Crossing.hexes(campaign.module, start, places);
-      return far !== undefined && far >= this.apart ? [{ unit: u, requests, places }] : [];
+      return far !== undefined && far >= apart ? [{ unit: u, requests, places, far }] : [];
     });
     // Nothing installed may import what is held back (an origin's kin, the drover's oxen at the den).
     for (;;) {
@@ -96,7 +97,7 @@ export class PendingPlacements {
     const near = this.within(campaign, this.near), shown = this.revealed(campaign).filter(p => !near.includes(p));
     const due = [...near, ...shown], said: Happening[] = [...this.aheadSaid.get(campaign) ?? []];
     this.aheadSaid.delete(campaign);
-    for (const p of due) { said.push(...await this.take(campaign, p, source)); }
+    said.push(...await this.take(campaign, due, source));
     this.heard(campaign, said);
     return due.map(p => p.id);
   }
@@ -124,10 +125,8 @@ export class PendingPlacements {
   // for its session to put the world back as it was (a command pressed meanwhile goes first: EngineTakeUp).
   static async takeUp(campaign: Campaign, ids: readonly string[], source: BundleSource,
     stop?: () => boolean): Promise<Happening[]> {
-    const want = new Set(ids), said: Happening[] = [];
-    for (const p of this.held(campaign).filter(x => want.has(x.id))) {
-      said.push(...await this.take(campaign, p, source, stop));
-    }
+    const want = new Set(ids), said = await this.take(campaign, this.held(campaign).filter(x => want.has(x.id)), source,
+      stop);
     // Told with the next command, as it nears (see nearing).
     this.aheadSaid.set(campaign, [...this.aheadSaid.get(campaign) ?? [], ...said]);
     return said;
@@ -164,29 +163,33 @@ export class PendingPlacements {
   // Before a module is installed: anything held back that it imports, or that holds one of these modules.
   static async needed(campaign: Campaign, ids: readonly string[], source: BundleSource): Promise<void> {
     const want = new Set(ids);
-    for (const p of this.held(campaign).filter(x => x.requests.some(r => want.has(r.id)))) {
-      await this.take(campaign, p, source);
-    }
+    await this.take(campaign, this.held(campaign).filter(x => x.requests.some(r => want.has(r.id))), source);
   }
   static async before(campaign: Campaign, request: BundleRequest, source: BundleSource): Promise<void> {
     if (!this.held(campaign).length) { return; }
     await this.needed(campaign, Object.values(request.imports ?? {}).map(v => v.split('.')[0]!), source);
   }
-  // Its modules installed in the world's order, as at the world's start, and the watch it was taken up at recorded.
-  private static async take(campaign: Campaign, p: PendingPlacement, source: BundleSource,
+  // Their modules installed in the world's order, as at the world's start, each where the world installed whole holds
+  // it (JoinOrder), and the watch each was taken up at recorded; everyone projected and the world settled once, as the
+  // last is in (each placement's last had projected everyone again: five taken up at once, five projections, OR-7850);
+  // then each caught up, the names the world held standing where they stood (World.placed: the clock wound back).
+  private static async take(campaign: Campaign, ps: readonly PendingPlacement[], source: BundleSource,
     stop?: () => boolean): Promise<Happening[]> {
-    const current = campaign.tickState.current;
-    if (!current.held?.some(x => x.id === p.id)) { return []; }
-    current.held = current.held.filter(x => x.id !== p.id);
-    current.neared = [...current.neared ?? [], { id: p.id, at: current.elapsed }];
-    const from = this.source(p, source);
-    for (const [i, r] of p.requests.entries()) {
+    const current = campaign.tickState.current, ids = new Set(ps.map(p => p.id));
+    const taking = current.held?.filter(x => ids.has(x.id)) ?? [];
+    if (!taking.length) { return []; }
+    current.held = current.held!.filter(x => !ids.has(x.id));
+    current.neared = [...current.neared ?? [], ...taking.map(p => ({ id: p.id, at: current.elapsed }))];
+    const requests = taking.flatMap(p => [this.source(p, source)].flatMap(from => p.requests.map(r => ({ r, from }))));
+    for (const [i, { r, from }] of requests.entries()) {
       if (stop?.()) { throw new Error(PendingPlacements.stopped); }
       await this.before(campaign, r, source);
       await campaign.install({ ...r, bundle: this.found(r.bundle, source), begun: 0 }, from, false,
-        i === p.requests.length - 1);
+        i === requests.length - 1);
     }
-    return this.caughtUp(campaign, p.requests.map(r => r.id));
+    const before = campaign.world, said = taking.flatMap(p => this.caughtUp(campaign, p.requests.map(r => r.id)));
+    campaign.commitWorld(campaign.world.placed(before));
+    return said;
   }
   // Its own rules run through the watches it waited (see CampaignTick.caughtUp), and the shared rules with them; and
   // its own people acting through them as they would have, by their planner (OR-1822).

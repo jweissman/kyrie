@@ -46,8 +46,12 @@ export class CampaignAssembly {
       : undefined;
     const made = CountryCache.boundary(modules);
     let campaign = kept?.campaign; const held = kept?.held ?? new Set<string>();
-    let last = modules.findLastIndex(r => !held.has(r.id));
+    // The last installed, when everyone is projected and settled: where the last of all is held back, none.
+    const lastOf = () => held.has(modules.at(-1)!.id) ? -1 : modules.length - 1;
+    let last = lastOf();
     for (const [i, request] of modules.entries()) {
+      // One held back, where it would have been installed (JoinOrder): taken up, it joins there.
+      if (held.has(request.id) && !(kept && i < made)) { campaign!.joins.slot(request.id, i, campaign!.joined); }
       if (held.has(request.id) || (kept && i < made)) { continue; }
       if (key && i === made && !kept) { this.checked(campaign!); countries!.keep(key, campaign!); }
       await step?.(i, modules.length);
@@ -63,9 +67,11 @@ export class CampaignAssembly {
         const pending = await this.hold(campaign, holding);
         PendingPlacements.keep(campaign, pending);
         for (const r of pending.flatMap(p => p.requests)) { held.add(r.id); }
-        last = modules.findLastIndex(r => !held.has(r.id));
+        last = lastOf();
       }
     }
+    // The last held back, everyone projected and settled after what would have come before it (JoinOrder).
+    if (last < 0) { campaign!.refreshProjection(); Costs.time('rules settled', () => CampaignTick.settle(campaign!)); }
     // Settled when the last is in: everyone's facts projected once (as the last is taken in, before its rules settle;
     // here again only what settling changed), and the joined whole checked. Then begun: its rules fired once, before
     // anyone acts (begin), and what they changed projected (timed with the settling).

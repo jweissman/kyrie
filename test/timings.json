@@ -42,6 +42,7 @@
     "packages/kyr-lang/test/templated-predicates.test.ts": 190,
     "packages/kyr-lang/test/transition-perceived.test.ts": 212,
     "packages/kyr-lang/test/value-kinds.test.ts": 460,
+    "packages/kyr-lang/test/world-placing.test.ts": 420,
     "test/a-yield-ends-the-fight.test.ts": 200,
     "test/ability-rows.test.ts": 167,
     "test/acid-arrow.test.ts": 737,

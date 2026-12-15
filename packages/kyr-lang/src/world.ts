@@ -3,9 +3,8 @@ import type { Call, Change, Module, NumberValue, Predicate, Signature, Value, Wo
 import { ComputedRelations } from './computed-relations'; import { RelationViews } from './relation-views';
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
-import { WorldDiff } from './world-diff';
-import { ForkedMap } from './forked-map';
-import { SharedFacts } from './shared-facts';
+import { WorldDiff } from './world-diff'; import { ForkedMap } from './forked-map';
+import { SharedFacts } from './shared-facts'; import { WorldPlacing, type Placing } from './world-placing';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
 // (by identity or length) rebuilds the index.
@@ -20,19 +19,15 @@ type Measure = { call: Call; value: number }; type Measured = Exclude<Change, { 
 // number of names, not the number of facts (Mission 15's profile: a country of 130,000 facts copied whole for every
 // change). Calls held by a world are never mutated.
 export class World {
-  private byName: ForkedMap<string, Map<string, Call>>;
-  private measuresByName: ForkedMap<string, Map<string, Measure>>;
-  private owned = new Set<string>();
-  private ownedMeasures = new Set<string>();
-  private count = 0;
-  private measureCount = 0;
+  private byName: ForkedMap<string, Map<string, Call>>; private measuresByName: ForkedMap<string, Map<string, Measure>>;
+  private owned = new Set<string>(); private ownedMeasures = new Set<string>();
+  private count = 0; private measureCount = 0;
   // A globally unique stamp per write to each relation or measure name, so views derived from some names can tell
   // whether those names changed between two worlds.
   private stamps = new Stamps();
   // Which line of worlds this one is of: a world built from state starts one, and the worlds forked from it are of
   // it; only between worlds of one line do stamps say what changed.
-  private static lines = 0;
-  private lineage = ++World.lines;
+  private static lines = 0; private lineage = ++World.lines;
   // The world's content as two order-free sums of each fact's and measure's hash, kept as they are written, so that
   // telling two worlds apart (a planner's visited states) never sorts every fact (see key).
   private sums: [number, number] = [0, 0];
@@ -97,6 +92,16 @@ export class World {
     for (const [name, values] of next.measuresByName) { if (!values.size) { next.measuresByName.delete(name); } }
     return next;
   }
+  // The same facts and measures, the names `before` held where it held them, and those written since (a placement's,
+  // taken up late) placed where a world that had them from the first holds them: after what it held at `slot` (where
+  // the placement would have joined) and holds still (WorldPlacing; OR-7850). Without a slot, only the names.
+  placed(before: World, slot?: World, placing?: Placing): World {
+    const next = World.fork(this);
+    next.byName = WorldPlacing.names(this.byName, before.byName, next.owned, slot && { slot: slot.byName, placing });
+    next.measuresByName = WorldPlacing.names(this.measuresByName, before.measuresByName, next.ownedMeasures,
+      slot && { slot: slot.measuresByName, placing });
+    return next;
+  }
   // The names of the relations it holds facts of, in the order it holds them.
   relationNames(): string[] { WorldReads.all(); return [...this.byName.keys()]; }
   of(first: string): Call[] { return this.relationNames().flatMap(name => this.related(name, first)); }
@@ -137,8 +142,7 @@ export class World {
       queries: new Map(module.queries.map(q => [q.name, q])),
       source: [module.relations, module.measures, module.queries],
       lengths: [module.relations.length, module.measures.length, module.queries.length] };
-    World.signatures.set(module, built);
-    return built;
+    World.signatures.set(module, built); return built;
   }
   private bind(call: Call, bindings: Record<string, string>): Call {
     return { ...call, args: call.args.map(arg => World.value(arg, bindings)) };
