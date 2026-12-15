@@ -47,18 +47,23 @@ export class Morale {
   // A bout to yielding (yields: Fair Weather's FWR-17, three village lads with their fists who killed or were killed;
   // the Quiet in the Sky's QIS-04, a sparring bout): one who falls in it is beaten, not killed, and stays down; a side
   // yields once more than half of those who stood for it when it began are down (one alone, at its first fall), and
-  // every fallen is left with a little life. The first fall of either side had ended it, so that a company of three
-  // yielded with two still standing (the owner, 13 December: the oubliette's yard, Wenna down and the company thrown
-  // out). What was summoned does not count. The side that has won, if the bout is over.
+  // every fallen is left with a little life, the beaten side's yielding and the winner's coming round. The first fall
+  // of either side had ended it, so that a company of three yielded with two still standing (the owner, 13 December:
+  // the oubliette's yard, Wenna down and the company thrown out). What was summoned does not count. The side that has
+  // won, if the bout is over.
   static yielded(fighters: Fighter[], upright: Set<string>, at: { events: CombatEvent[]; turn: number }):
     Outcome | undefined {
     const stood = fighters.filter(f => upright.has(f.id) && !f.summoner), fallen = stood.filter(f => f.hp === 0);
     const sides = new Set((['fighters', 'goblins'] as const).filter(team =>
       2 * fallen.filter(f => f.team === team).length > stood.filter(f => f.team === team).length));
     if (!sides.size) { return undefined; }
+    const beaten = new Set<string>(sides);
+    // The beaten side's fallen yield; the winning side's come round (OR-8730: Nest, down in the yard while Wenna fought
+    // on and felled Morrow, had been said to yield in the company's win, and then read as dead when she healed).
     for (const f of fallen) {
       f.hp = 1;
-      at.events.push({ type: 'revive', turn: at.turn, actor: f.id, target: f.id, detail: 'yields', amount: 1 });
+      at.events.push({ type: 'revive', turn: at.turn, actor: f.id, target: f.id,
+        detail: beaten.has(f.team) ? 'yields' : 'comes round', amount: 1 });
     }
     return sides.size > 1 ? 'draw' : sides.has('fighters') ? 'goblins' : 'fighters';
   }
