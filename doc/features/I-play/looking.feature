@@ -111,5 +111,11 @@ Feature: Looking, searching and reading a place
     Wanted: "It would be really nice to work out the 'Explore...' action" (the resting scene's discreet Go… / Explore…,
       AGENTS.md): what exploring a place does (a table rolled per action point, what is found, what it costs), one row of
       the four, the same in every client | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+      The lead's reading (19 Dec): no act explores today. "explore" is only the name of the place's section list
+      (ChoiceList.explore: who and what is here, the ways, what the company can do); the nearest act is `search`
+      (data/rules/discovery.kyr: Search a site, once). Composition before invention: Explore… as one act of the four that
+      rolls the place's (or the hex's middle scale's) exploration table on Deem, a roll a time-step (the topic of
+      exploration as a table roll per action point), what it finds placed by the world's own generators (a way, a thing,
+      someone, a hazard, a sign), never a list of what is already on the page
     Status: open (19 Dec)
     When: M22-beta, Game
