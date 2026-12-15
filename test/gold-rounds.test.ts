@@ -29,7 +29,8 @@ describe('the gold over twenty lives, the first ten', () => {
 // throws), and never goes to and fro between two places.
 describe('the gold on seed owner10, a commoner ranger from the oubliette', () => {
   it('leads on for 160 moves, round nowhere and silent nowhere', async () => {
-    const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: 'ranger' }, 160);
+    const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: 'ranger',
+      opening: 'oubliette' }, 160);
     expect(r.places[0]).toBe('region__s1_oubliette_pit');
     expect([r.stopped, r.rounds, r.breaches]).toEqual([undefined, [], []]);
     expect(r.places.length).toBeGreaterThan(142);
