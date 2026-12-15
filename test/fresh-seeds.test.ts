@@ -5,6 +5,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { RegionWriter } from '../src/world/region-writer';
 import { ReferenceSettlement } from '../src/world/reference-settlement';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { SettlementArchetypes } from '../src/world/settlement-archetypes';
 
 // Every new life begins in the reference game (the owner's playtest, 25 November: "it takes way too long to start up a
 // new world; and once you do it's all very sweaty and unclear how to get to the dungeon, if there is one"): the seed
@@ -60,7 +61,7 @@ describe('the coast\'s first town, over a pool of seeds', () => {
     let n = 0;
     const kinds = new Set(Array.from({ length: 60 }, () => FreshSeeds.seed(() => `fresh${n++}`))
       .map(seed => ReferenceSettlement.archetype(WorldAssembler.region(seed, [0, 0])).id));
-    expect([...kinds].sort()).toEqual(['coast', 'marsh', 'woods']);
+    expect([...kinds].sort()).toEqual(['coast', 'marsh', 'mountain', 'woods']);
   });
   it('has its two traders, a chandler and a net-maker, and a shrine to the sea\'s god to rest at', () => {
     for (const { seed, text, t } of drawn) {
@@ -133,6 +134,52 @@ describe('the marsh\'s first town, over a pool of seeds', () => {
       const own = text.split('\n').filter(l => new RegExp(`\\b${t}_(wood|ud\\b|green|shop|taproom|shrine|innkeeper|merchant|priest|tr_)`).test(l));
       const said = own.flatMap(l => l.match(/"[^"]*"/g) ?? [])
         .filter(x => /\bwoods\b|beech|holly|charcoal|burners'|headland|strand|conger|salt-boil/i.test(x));
+      expect([seed, said]).toEqual([seed, []]);
+    }
+  });
+});
+
+// The mountain's first town (OR-8753), over a pool of mountain seeds a fresh life draws: a village of slate roofs under
+// a pass, a chandler and a shepherd who sells fleeces, its dungeon under the shoulder of the fell one obvious way from
+// its heart within its hex, and none of the woods', the headland's or the fen's words. A dwarven mountain is that
+// people's home, never the reference game's town. Its start whole is test/start-census's.
+const mountains = ['taloruwa', 'suramoja', 'tapagado', 'fagagaja'];
+describe('the mountain\'s first town, over a pool of seeds', () => {
+  const drawn = mountains.map(seed => {
+    const region = WorldAssembler.region(seed, [0, 0]), town = ReferenceSettlement.of(region);
+    const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
+    return { seed, region, town, text, t: town?.id ?? '' };
+  });
+  it('is the mountain archetype on every seed, its two traders and a shrine to rest at', () => {
+    expect(drawn.map(x => [x.seed, x.town && ReferenceSettlement.archetype(x.region).id]))
+      .toEqual(mountains.map(s => [s, 'mountain']));
+    for (const { seed, text, t } of drawn) {
+      const person = (who: string) => text.split('\n').find(l => l.startsWith(`  Person ${t}_${who} `)) ?? '';
+      expect([seed, /Sells lantern .* Sells rope /.test(person('merchant')),
+        /Role "shepherd and wool-seller/.test(person('innkeeper')), text.includes(`Initially Assert restful(${t}_shrine).`)])
+        .toEqual([seed, true, true, true]);
+    }
+    // A dwarven mountain is that people's own (SettlementArchetypes.mountain.unless).
+    expect(SettlementArchetypes.written('mountain', 'dwarf')).toBe(false);
+  });
+  it('shows its dungeon from the town, one way up the fell and down, within the town\'s hex', () => {
+    for (const { seed, text, t } of drawn) {
+      const has = (re: string) => new RegExp(re).test(text);
+      expect([seed, has(`Observe ${t}_wood_above at ${t}_green .* teaches ${t}_wood_seen`),
+        has(`Place ${t}_wood "the fell above .*" is site within ${t} `),
+        has(`Place ${t}_wood_stones "the fallen stones on the shoulder of the fell" is room within ${t}_wood `),
+        has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
+        has(`Objective ${t}_wood_below when .* toward ${t}_ud `),
+        has(`Initially Assert leadsTo\\(${t}_wood_stones_known, ${t}_wood_stones\\)`)])
+        .toEqual([seed, true, true, true, true, true, true]);
+    }
+  });
+  it('says none of the woods\', the headland\'s or the fen\'s words in its own places', () => {
+    for (const { seed, text, t } of drawn) {
+      const own = text.split('\n').filter(l => new RegExp(`\\b${t}_(wood|ud\\b|green|shop|taproom|shrine|innkeeper|merchant|priest|tr_)`).test(l));
+      const said = own.flatMap(l => l.match(/"[^"]*"/g) ?? [])
+        .filter(x => /\bwoods\b|beech|\bholly\b|charcoal-burn|burners'|headland|strand|conger|salt-boil/i.test(x)
+          || /\bfen\b|staithe|causeway/i.test(x));
       expect([seed, said]).toEqual([seed, []]);
     }
   });

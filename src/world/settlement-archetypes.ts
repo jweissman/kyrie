@@ -17,6 +17,10 @@ import type { DeepPurpose } from './deep/deep-purposes';
 //   - marsh: the fen country's (OR-7591), a town of staithes and reed thatch: a chandler on piles and a reed-cutter
 //     who sells eels, and the fen beyond the last staithe, its old causeway, the reed-cutters' staithe, the pike's mere
 //     and the island of fallen stones with the deep under it (woods.kyrt's `marsh` groups), all within the town's hex.
+//   - mountain: the fell country's (OR-8753), a village of slate roofs under a pass: a chandler of dry stone and a
+//     shepherd who sells fleeces, and the fell above it, its drove-way, the slate quarry, the bear's cave under the
+//     crag and the fallen stones on its shoulder with the deep under them (woods.kyrt's `mountain` groups), all within
+//     the town's hex. A dwarven mountain is that people's home, as a lizardfolk marsh is.
 // Each archetype's wild beside the town is written with the woods' ids ({t}_wood_*), so that what reads them (the
 // origins, the tally, the counsel, the deep's second door) reads any of them.
 export interface ArchetypeWords {
@@ -103,7 +107,25 @@ export class SettlementArchetypes {
       found: 'The way down into {site} is between the fallen stones on the island in the fen.',
       awe: 'The steps come out on a ledge over a hall that could hold the whole of {town}. Black water fills it from wall to wall, still as glass, and your light lies on it and does not sink.',
     } };
-  static readonly all: SettlementArchetype[] = [this.woods, this.coast, this.marsh];
+  static readonly mountain: SettlementArchetype = {
+    id: 'mountain', terrains: ['mountain'], template: SettlementArchetypes.wilds, prefix: 'mountain',
+    unless: ['dwarf'], approaches: ['drove', 'quarry', 'gill'],
+    words: {
+      wild: 'the fell', witness: 'A shepherd',
+      merchant: 'sells what the fell asks for and buys what comes down off it',
+      dealer: 'keeps sheep, sells fleeces, and hears what is seen up on the fell',
+      role: 'shepherd and wool-seller',
+      green: 'Above the last roof the fell goes up in grey scree to the sky.',
+      shop: 'A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
+      tap: 'A fire of peat and heather in the middle of the floor, and the smoke going up through a gap in the slates. Fleeces are piled on the benches, and crooks lean by the door. Whoever comes down off the fell comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.',
+      matters: ["'Snow, and the price of wool,' says {keeper}. 'What comes down off the fell comes through here.'",
+        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the high pasture, and now and then for the stones.'",
+        "'Births and falls,' says {priest}. 'The fell takes its tithe in broken legs.'"],
+      named: 'Under the fallen stones on the shoulder of the fell above {town} a stair goes down, into {site}.',
+      found: 'The way down into {site} is between the fallen stones on the shoulder of the fell.',
+      awe: 'The steps come out on a ledge over a hall that could hold the whole of {town}. Its far wall is the bare rock of the fell, and cold air pours past you down into the dark.',
+    } };
+  static readonly all: SettlementArchetype[] = [this.woods, this.coast, this.marsh, this.mountain];
   // Every terrain an archetype is written for.
   static readonly terrains = new Set(this.all.flatMap(a => a.terrains));
   static of(terrain: string): SettlementArchetype | undefined {

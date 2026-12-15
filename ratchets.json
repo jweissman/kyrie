@@ -572,7 +572,7 @@
   "quantity.staged": {"direction":"max","value":20},
   "quantity.stranded": {"direction":"min","value":17},
   "quantity.strayed": {"direction":"min","value":0},
-  "quantity.terrains": {"direction":"max","value":3},
+  "quantity.terrains": {"direction":"max","value":4},
   "quantity.texts": {"direction":"min","value":21159},
   "quantity.unwitnessed": {"direction":"min","value":0},
   "quantity.variety": {"direction":"max","value":6},
