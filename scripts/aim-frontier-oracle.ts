@@ -37,7 +37,8 @@ export class AimFrontierOracle {
   static rows(name: string, c: Campaign, screen: Screen, at: Both): string | undefined {
     if (name === 'guard') { return this.rowsGuard(c, screen, at); }
     if (name === 'demand') { return this.rowsDemand(c, screen, at); }
-    if (name === 'mapless') { return at.across || this.across(c, screen, at.lead) ? 'mapless' : undefined; }
+    // The rows' reading had also been DoableJourneys.across over the afforded rows (gone with the switch).
+    if (name === 'mapless') { return this.across(c, screen, at.lead) ? 'mapless' : undefined; }
     return at.help?.who;
   }
   static world(name: string, c: Campaign, screen: Screen, at: Both): string | undefined {

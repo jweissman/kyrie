@@ -14,6 +14,7 @@ import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { Stakes } from './stakes';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
@@ -141,13 +142,17 @@ export class AimAside {
     }
     return undefined;
   }
-  // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped): someone it names where the
-  // company knows them to be, else where the aim's words say they are found (CompanySenses.toldAt), or where its
-  // author says it is gone to by (AimLeading.route).
+  // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped), the lead's ruling on OR-8741
+  // (19 December: mapless is the lead's step's, never a row the aims pass by): someone it names where the company knows
+  // them to be, else where the aim's words say they are found (CompanySenses.toldAt), else the first place its words
+  // name, never seen ("Tell the reeve at {town}", as Stakes.addresses reads it), or where its author says it is gone
+  // to by (AimLeading.route).
   static across(campaign: Campaign, stand: Stand, lead: AimLead): boolean {
     const aim = Undertakings.held(campaign).find(o => o.id === lead.aim);
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const said = aim && [...Stakes.said(campaign, aim)].find(p => byId.get(p)?.space);
     const next = lead.next.map(id => CompanyRecall.where(campaign, id)
-      ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? id);
+      ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? said ?? id);
     return KnownWays.unmapped(campaign, stand.here, [...next, ...AimLeading.route(campaign, stand)?.next ?? []]);
   }
   // Help to be had for the aim followed (Outmatched.needed), where a known way reaches them.
