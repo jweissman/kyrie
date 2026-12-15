@@ -9743,6 +9743,120 @@
    "shows": "a round tribunal under glass vaults, a bench of judges' seats before a crescent emblem, a lectern on the floor, tiered benches",
    "era": "late",
    "light": "lamplit"
+  },
+  "scene-moon-academy": {
+   "form": "exterior",
+   "shows": "a domed observatory and its colonnade on the moon, a still pool before them, cypresses, a crescent Earth in the black sky",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-moon-campfire": {
+   "form": "exterior",
+   "shows": "a camp on the lunar plain under a canvas awning, a low glowing hearth between cushioned seats, a habitat door open and a lander behind",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-moon-deepworks": {
+   "form": "landscape",
+   "shows": "a great terraced pit mined into the moon, a hoist tower above its shaft, a château on the rim, seen from a balustraded balcony",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-moon-pool": {
+   "form": "interior",
+   "shows": "a long pool under arches open to the lunar plain, couches and a lantern beside it, a crescent Earth above",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-moon-promenade": {
+   "form": "interior",
+   "shows": "a vaulted gallery of lamps and a balustrade beside a great round window onto the lunar plain, a crescent Earth in it",
+   "era": "late",
+   "light": "dim, lamplit"
+  },
+  "scene-moon-quarters": {
+   "form": "interior",
+   "shows": "a small vaulted cell with a bed in an alcove, a desk and books, a skylight and a window onto a garden arcade",
+   "era": "late",
+   "light": "dim, lamplit"
+  },
+  "scene-moon-ruins": {
+   "form": "landscape",
+   "shows": "ruined arches and broken colonnades on the grey lunar plain, steps to nowhere, a crescent Earth above",
+   "era": "late",
+   "light": "night"
+  },
+  "scene-moon-salon": {
+   "form": "interior",
+   "shows": "a velvet chaise and red curtains in a lamplit salon, a balustrade under an arch open onto a cratered lunar plain",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-moon-temple": {
+   "form": "exterior",
+   "shows": "a still black pool between lit colonnades and a temple door, arches reflected in it, a crescent Earth over the hills",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-starship-academy": {
+   "form": "interior",
+   "shows": "a great hall of galleries and a seated statue, an armillary sphere hung in it, a station ring and a planet beyond its windows",
+   "era": "late",
+   "light": "dim, lamplit"
+  },
+  "scene-starship-arcade": {
+   "form": "interior",
+   "shows": "an empty arcade of tall arches open on a nebula among the stars, lamps on its pillars",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-starship-bridge": {
+   "form": "interior",
+   "shows": "a dark bridge of consoles before slanted windows, the curve of a planet beyond",
+   "era": "late",
+   "light": "dim, lamplit"
+  },
+  "scene-starship-command-deck": {
+   "form": "interior",
+   "shows": "a command deck, a high chair on a dais before a great window onto a planet and its moon, laurel banners hung either side",
+   "era": "late",
+   "light": "dim, lamplit"
+  },
+  "scene-starship-garden": {
+   "form": "interior",
+   "shows": "a garden under a glass vault, flowering trees and beds along a winding path, a bench and lanterns, stars beyond the windows",
+   "era": "late",
+   "light": "lamplit"
+  },
+  "scene-starship-harbor": {
+   "form": "interior",
+   "shows": "a vast hangar gallery open on space, a ship drifting past the curve of a planet, crates on the deck",
+   "era": "late",
+   "light": "dim, lamplit"
+  },
+  "scene-starship-lounge": {
+   "form": "interior",
+   "shows": "a sunken lounge of couches around a glowing round table under a hanging ring of light, trees about it, stars beyond",
+   "era": "late",
+   "light": "night, lamplit"
+  },
+  "scene-starship-quarters": {
+   "form": "interior",
+   "shows": "a narrow cabin, a bed and a desk with books under a round window onto a planet and a station ring",
+   "era": "late",
+   "light": "dim, lamplit"
+  },
+  "scene-starship-shrine": {
+   "form": "interior",
+   "shows": "a quiet shrine, a low altar with a smoking bowl and white flowers before a crescent sigil, a cushion on the rug, candles",
+   "era": "late",
+   "light": "candlelit"
+  },
+  "scene-starship-study": {
+   "form": "interior",
+   "shows": "a library of tall shelves and reading tables, an armillary globe lit on a desk, a planet beyond the arched window",
+   "era": "late",
+   "light": "dim, lamplit"
   }
  }
 }
