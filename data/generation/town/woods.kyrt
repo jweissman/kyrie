@@ -513,9 +513,6 @@
   Item {t}_wood_windfall_ring "a ring of green bronze from the fallen cliff-edge" is grave_rings at elsewhere.
   Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
   Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "A piece of the cliff-edge has come down in the gale. The torn turf beside the path is full of old stones.".
-// The way out to the stones, drawn for each world (FirstDeep.approach): up the cliff path, round by the salt-boilers'
-// cove, or up the gully from the strand. The cove's way is the strand under the cliff, tide-bound (the sea covers it
-// but for the day's low water), with the goat-track up from the cove always open beside it; the gold leads by the goat-track.
   // Out past the foot of the headland, the room of glass the woods' town has below its woods (data/situations/
   // growing-room, OR-5950): its field drawn by the country (the trampled snow of the frost country), found on coming up
   // from below, grown on each return; {dealer} pays for a true drawing of it.
@@ -525,6 +522,9 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+// The way out to the stones, drawn for each world (FirstDeep.approach): up the cliff path, round by the salt-boilers'
+// cove, or up the gully from the strand. The cove's way is the strand under the cliff, tide-bound (the sea covers it
+// but for the day's low water), with the goat-track up from the cove always open beside it; the gold leads by the goat-track.
 --- coastapproach cliff
 >> lie: along the cliff path
 >> advice: Go out along the strand and up the cliff path
@@ -651,3 +651,304 @@
   Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the coast road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
   Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
   Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the conger.".
+// The marsh's wild beside its first town (settlement archetypes, OR-7591): the fen beyond the town's last staithe, its
+// groups the woods' own under the prefix "marsh" (SettlementArchetypes.marsh), the same ids written. {t} is the town's
+// id, {town} its name, {w} the deep place under the island in the fen and {site} its name, {old} the first makers as
+// the folk call them, {dealer} the reed-cutter who buys what the fen gives and hears what is seen on it; {!wet} and
+// {!windy} are the country's wet and windy weathers. Places of their own in the fen, none on the way to another: two
+// known from the first (the old causeway and the reed-cutters' staithe), one found by its signs (the pike's mere), and
+// the fallen stones on the island, seen from the causeway; between them the way down, in plain sight once the company
+// stands there. What is under it is still found out by asking. Every way in the fen takes time, the causeway is lost at
+// night, and there is a beast in the mere that will fight for it. Nothing here is an errand.
+--- marshbase
+  Place {t}_wood "the fen beyond {town}" is site within {t} at 0, 4.
+  Place {t}_wood_edge "the end of the causeway" is room within {t}_wood at 1, 2 outdoors.
+  Place {t}_wood_ride "the old causeway" is room within {t}_wood at 1, 1 outdoors.
+  Place {t}_wood_burners "the reed-cutters' staithe" is room within {t}_wood at 2, 1 outdoors.
+  Place {t}_wood_wallow "the black mere in the reeds" is room within {t}_wood at 0, 1 outdoors.
+  Passage {t}_wood_path "the boardwalk out of the town" is path between {t}_green and {t}_wood_edge taking 15 minutes.
+  Passage {t}_wood_into "the old causeway into the fen" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
+  Passage {t}_wood_burnway "the cut through the reeds to the staithe" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
+  Passage {t}_wood_runs "the reed-runs out to the mere" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
+  Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
+  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "The boards end at a bank of black peat. An old causeway of laid stones goes on out into the reeds, a foot above the water.".
+  Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The fen is one flat dark. Water talks among the reeds, and the causeway is lost a pace out without a light.".
+  Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The causeway runs straight out through reeds higher than your head. Here and there a stone is gone, and the water shows under it.".
+  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "On the causeway the dark is complete. Something heavy goes into the water close by, and does not come up.".
+  Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "A white mist lies on the fen to the height of a man. A bittern booms in it, near and then far.".
+  Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Duck feathers float in a run through the reeds, and a heron's leg lies on the stones, bitten through. A beast feeds off this way." teaches {t}_wood_tracks.
+  Entity {t}_wood_tracks: fact "A run through the reeds goes from the causeway to a black mere where a big beast feeds.".
+  Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A staithe of old piles on the open water, bundles of cut reed stacked on it, a hut of reed and turf at its back. Nobody has cut here since the winter.".
+  Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A round mere among the reeds, black and still. Lily-pads lie on it, and nothing else moves.".
+  Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells of rotting reed, and of fish.".
+  // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
+  Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A duck's wing floats among the lily-pads. The pads round it are torn.".
+  Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Under the far bank the reeds are flattened into a hollow, where something long lies up out of the sun.".
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, with cut steps falling away into the black. Cold air comes up them, and the smell of standing water." teaches {t}_wood_door.
+  Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Under the moss on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
+  Entity {t}_wood_mark: fact "Beside the slot on the island in the fen, {old} cut a closed eye in the stone.".
+  // The door-stone, the fen's one marvel: it hums under the ear like a struck bell.
+  Thing {t}_wood_doorstone "the humming stone" at {t}_wood_stones {
+    Marvel.
+    Tries listening.
+    State still "One stone lies apart from the rest, on its back, and the moss will not grow on its face.".
+  }
+  Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "With your ear on it, the stone hums low, the way a bell goes on after the stroke. Under your cheek its face is cut with a closed eye." teaches {t}_wood_mark.
+  Discovery {t}_wood_door "A stepped slot runs down into the dark between the two biggest stones on the island in the fen.".
+  // The reed-cutters' hut: what they left, found by searching, or told by the reed-cutter once trusted.
+  Item {t}_wood_lamp "a reed-cutter's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
+  Item {t}_wood_oil "the reed-cutter's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
+  Discovery {t}_wood_hut "A lamp lies under the bench in the reed-cutters' hut. Above it, an eye is scratched into the bench, closed." {
+    Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the bench above it, and a closed eye.".
+  }
+  Item {t}_wood_herbs "a bunch of bog-myrtle" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
+  Discovery {t}_wood_wort "Bog-myrtle grows along the old causeway where the stones are sunk." {
+    Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it. You pick what you can carry.".
+  }
+  // The beast of the fen: it fights for its mere, and another comes in a season later.
+  Person {t}_wood_boar "the old pike of the mere" at {t}_wood_wallow {
+    Role "a pike as long as a boat's oar, green-gold and barred, its jaw hooked with age". Species pike. Numbers 1. Level 2. Temperament territorial. Lair {t}_wood_wallow.
+    Warns "The lily-pads part, and a long green head comes up out of the mere, its mouth full of teeth.".
+  }
+  Initially Set encounterXp({t}_wood_boar) to 100.
+  // Seen from the staithe: the ground for asking after the fen.
+  Entity {t}_wood_seen: fact "Beyond the last staithe at {town} the fen goes out flat to an island of stones.".
+  Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last staithe the reeds go out flat to the sky, and far out an island stands up with grey stones along its back." teaches {t}_wood_seen.
+  Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the fen" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
+    Says "'{advice},' says {{dealer}}. 'Bring back bog-myrtle: there's a price for it here. Stay out of the reed-runs to the mere: a pike took a dog off the bank there last summer, and the dog was no small one.'".
+    On discuss { Assert knows(actor, {t}_wood_stones_known). }
+  }
+  Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
+  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you out to the fen" when addressed({dealer}, actor) once {
+    Says "{{dealer}} looks at your boots before your face. 'You're no reed-cutter. What brings you out to the fen?'".
+    On discuss { Assert {t}_wood_met(actor). }
+  }
+  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
+    Says "'Bog-myrtle, then,' says {{dealer}}. 'It grows along the old causeway, where the stones have sunk. Bring it here for a price.'".
+    On discuss { Assert knows(actor, {t}_wood_wort). }
+  }
+  Topic {t}_wood_why_stones with {dealer} "Say you are going out to the old stones" answering {t}_wood_why when true {
+    Says "'Then {keep},' says {{dealer}}. '{slope} Ask at the shrine before you go: {{t}_priest} knows what is under the stones.'".
+    On discuss { Assert knows(actor, {t}_wood_stones_known). }
+  }
+  Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
+    Time 1 minute.
+    Resolve check(actor, deception, dc_fair).
+    On success { Assert knows(actor, {t}_wood_tracks). }
+    On failure { Assert knows(actor, {t}_wood_stones_known). }
+    Result "'Then keep out of the reed-runs,' says {{dealer}}. 'There's a pike in the black mere off the causeway. Where the feathers float, that's its water.'".
+    Otherwise "'Passing through,' says {{dealer}}, and laughs. 'Nobody passes through a fen. You've the stones in your face. {slope} Ask at the shrine before you go.'".
+  }
+  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
+    Says "{{dealer}} has smelled the leaves in your pack. 'Show me that. Do you know what you've got there?'".
+    On discuss { Assert {t}_wood_shown(actor). }
+  }
+  Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
+    Time 1 minute.
+    Resolve check(actor, woodcraft, dc_fair).
+    On success { Give yarrow_poultice to actor. }
+    Result "Bog-myrtle: the smell of it gives it away. {{dealer}} nods, and gives you a poultice. 'For the next one of you that bleeds.'".
+    Otherwise "You call it sweet willow. 'Bog-myrtle,' says {{dealer}}. 'I can teach you the fen's signs. Five coin.'".
+  }
+  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
+    Says "'Bog-myrtle, against the midges and the fever,' says {{dealer}}. 'I could teach you the fen's signs. Five coin.'".
+  }
+  Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the fen" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_met(actor) and memberOf(pupil, actor) and awake(pupil) and not brings(pupil, woodcraft) and quantity(actor, gold) >= 5.
+    Time 6.
+    Resolve tutor(pupil, woodcraft).
+    On success { Decrease quantity(actor, gold) by 5. Increase quantity({dealer}, gold) by 5. }
+    Result "{{dealer}} takes {pupil} along the reed-edge for an hour: where an otter ate, and reed bent an hour ago.".
+  }
+  // The bog-myrtle shown, the reed-cutter trusts the company with why the cutters left the staithe, which opens the
+  // hut there and tells what the old ones cut on the stones, which the shrine-keeper asks.
+  Topic {t}_wood_burners_told with {dealer} "Ask {{dealer}} why the reed-cutters left the staithe" when {t}_wood_shown(actor) and not knows(actor, {t}_wood_hut) once {
+    Says "{{dealer}} puts the bog-myrtle down. 'My mother left her lamp under the bench in the cutters' hut. There's an eye cut on the stone out there, she said, shut.'".
+    On discuss { Assert knows(actor, {t}_wood_hut). Assert knows(actor, {t}_wood_mark). }
+  }
+  Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the stones in the fen only to one who can name the mark cut on them.".
+  Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been out and seen what is cut on them.".
+  Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones in the fen" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
+    Asks "'So you know where the stones are,' says {{t}_priest}. 'Every child on the staithes knows that. Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
+    Answer {t}_rite_sun "Say a heron, standing" "'A heron?' says {{t}_priest}. 'Then you haven't been out there. Go out there, then come back.'".
+    Answer {t}_rite_door "Say a closed eye" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Answer {t}_rite_hand "Say an eel" "'Then you haven't looked,' says {{t}_priest}. 'Go out to them. Come back when you have.'".
+    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut a closed eye over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go out to them,' says {{t}_priest}. 'Come back when you have.'".
+    Again {t}_rite_again "Tell {{t}_priest} a closed eye is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Wrong teaches {t}_rite_look.
+    Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
+  }
+  Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the island in the fen. Nobody in {town} goes out there.".
+  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones in the fen.".
+  Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the island in the fen a stair goes down into the dark. Take more light than seems sensible.".
+  // The fen goes on without the company, by the world's own clock: bog-myrtle grows back, twice, and not in winter;
+  // some nights after the pike is killed a young one comes up the runs into the mere; rain shows the runs to anyone;
+  // and once the company has been down under the stones, the next gale tears a bank of the mere away, with something
+  // in it.
+  Measure {t}_wood_regrow(place). Relation {t}_wood_picked(place). Measure {t}_wood_boarless(place).
+  Initially Set {t}_wood_boarless({t}_wood) to 5.
+  Item {t}_wood_herbs2 "bog-myrtle grown back" is herbs at elsewhere.
+  Item {t}_wood_herbs3 "bog-myrtle grown back" is herbs at elsewhere.
+  Rule {t}_wood_bare when not at({t}_wood_herbs, {t}_wood_ride) and not at({t}_wood_herbs2, {t}_wood_ride) and not at({t}_wood_herbs3, {t}_wood_ride) and knows(party, {t}_wood_wort) and not {t}_wood_picked({t}_wood) and (at({t}_wood_herbs2, elsewhere) or at({t}_wood_herbs3, elsewhere)) { Assert {t}_wood_picked({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
+  Rule {t}_wood_growing when {t}_wood_picked({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
+  Rule {t}_wood_grown when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and at({t}_wood_herbs2, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs2, elsewhere). Assert at({t}_wood_herbs2, {t}_wood_ride). }
+  Rule {t}_wood_grown3 when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and not at({t}_wood_herbs2, elsewhere) and at({t}_wood_herbs3, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs3, elsewhere). Assert at({t}_wood_herbs3, {t}_wood_ride). }
+  Observe {t}_wood_regrown at {t}_wood_ride as sign when at({t}_wood_herbs2, {t}_wood_ride) or at({t}_wood_herbs3, {t}_wood_ride) "Where you picked the bog-myrtle, it has come up again between the sunk stones.".
+  Person {t}_wood_young "a young pike" at elsewhere {
+    Role "barred and quick, come up the reed-runs into the old one's mere". Species pike. Numbers 1. Level 1. Temperament territorial. Lair {t}_wood_wallow.
+  }
+  Initially Set encounterXp({t}_wood_young) to 50.
+  Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
+  Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh feathers float in the run off the causeway. A new beast has taken the old pike's mere.".
+  Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is out in the fen now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
+    Says "'There's a young pike come up into the mere where the big one lived,' says {{dealer}}. 'And the bog-myrtle is back on the causeway.'".
+  }
+  Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain beats the reeds flat along the causeway. Where they lie down, a run shows going off through them to open water." teaches {t}_wood_tracks.
+  Item {t}_wood_windfall_ring "a ring of green bronze from the torn bank" is grave_rings at elsewhere.
+  Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
+  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "The gale has torn away a bank of peat beside the causeway. The black face of it is full of old stones.".
+  // Out past the end of the causeway, the room of glass the woods' town has below its woods (data/situations/
+  // growing-room, OR-5950): its field drawn by the country (the flattened reeds of the fen), found on coming up from
+  // below, grown on each return; {dealer} pays for a true drawing of it.
+  Stage {t}_grows "the room in the reeds" of growing-room at {t}_wood_edge {
+    Given terrain "marsh".
+    wood bound to {t}_wood.
+    deep bound to {w}.
+    buyer bound to {dealer}.
+  }
+// The way out to the stones, drawn for each world (FirstDeep.approach): along the old causeway, by boat from the
+// reed-cutters' staithe, or along the dyke from the end of the causeway. The staithe's way is the open water, a punt
+// poled across it, which the fen floods past poling but for the day's light; the reed-runs from the staithe always
+// open beside it; the gold leads by the runs.
+--- marshapproach causeway
+>> lie: at the far end of the old causeway
+>> advice: Go out to the end of the boards and along the old causeway
+>> keep: stay on the causeway
+>> slope: The causeway runs straight out to the island.
+>> route: the boardwalk, then the old causeway out to the island
+>> from: burners
+>> topx: 2
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood at 1, 0 outdoors.
+  Passage {t}_wood_beeches "the reed-runs up from the staithe" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
+  Passage {t}_wood_slope "the causeway out to the island" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
+  Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Where the causeway ends, an island stands up out of the reeds, grey stones in a broken row along its back." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the old causeway.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
+--- marshapproach staithe
+>> lie: across the water from the reed-cutters' staithe
+>> advice: Go out along the causeway and over to the reed-cutters' staithe
+>> keep: go as far as the reed-cutters' staithe
+>> slope: The reed-runs go round to them from the staithe; by day a punt across the open water is quicker.
+>> route: the causeway to the reed-cutters' staithe, then the runs round to the island
+>> from: ride
+>> topx: 1
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood at 2, 0 outdoors.
+  Passage {t}_wood_beeches "the reed-runs round from the staithe" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
+  // The punt's way: poled over the open water from the end of the causeway to the staithe, only by daylight.
+  Passage {t}_wood_tideway "the punt across the open water" is path between {t}_wood_edge and {t}_wood_burners taking 15 minutes opening when hour(clock) >= 8 and hour(clock) < 16 "The light is going: nobody poles across the open water after dark.".
+  Observe {t}_wood_burners_stones at {t}_wood_burners as fixture when not dark() "Across the water from the staithe an island stands up out of the reeds. Grey stones lie in a broken row along its back." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, round by the runs from the reed-cutters' staithe.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_burnway). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_beeches).
+--- marshapproach dyke
+>> lie: at the end of the old dyke
+>> advice: Go along the old dyke from the end of the boards
+>> keep: take the dyke
+>> slope: It goes straight out to them, above the reeds.
+>> route: the old dyke, straight out from the end of the boards
+>> from: ride
+>> topx: 1
+>> topy: 0
+  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood at 0, 2 outdoors.
+  Passage {t}_wood_hollow "the old dyke out into the fen" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
+  Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "An old dyke goes off along the edge of the reeds, grassed over. Far along it an island stands up, grey stones broken along its back." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the old dyke.".
+  Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
+  Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_hollow).
+// The deep's second door: its vent's head in the fen, as in the woods (woods.kyrt's `top`).
+--- marshtop
+  Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
+  Passage {t}_wood_topway "an otter's run through the reeds" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
+  Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes hidden until {t}_wood_top_known.
+  Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
+  Discovery {t}_wood_top_known "{topknown}" {
+    Found by searching {t}_wood_{from} "{topsign}".
+  }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "Inside, {top} comes out by its own crawl." teaches {vent}_found { }
+  Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
+--- marshtopvia causeway
+  Initially Assert leadsVia({t}_wood_top_known, {t}_wood_burnway).
+--- marshstair
+  Discovery {w}_named {!named}.
+  Entity {w}_found: fact {!found}.
+  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
+  Initially Assert unlit({w}).
+  Relation {w}_beheld(group).
+  Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
+  Observe {w}_dark at {w} as sound when benighted(party) "Your boot stops at the lip of a ledge. Far below, water drips into still water, slow as a clock.".
+// The town's traveller, met at the fire (OR-7452): what the pike did to a friend of theirs, told on the way; the pike
+// put down with them along and its jaw laid on the friend's marker at the staithe, which gives them a perk; a turn by
+// whether the company has been below the stones; and an exit the world keeps.
+--- marshcompanion
+  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
+  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
+  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
+  Measure {t}_tr_at(group).
+  Entity {t}_tr_story1: fact "Two summers ago the traveller's friend went into the black mere after a shot duck, and the old pike took him by the leg and held him under.".
+  Entity {t}_tr_story2: fact "The reed-cutters set up a marker post for the traveller's friend at their staithe, the winter before they left.".
+  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old pike dead, and has not dared the mere alone.".
+  Entity {t}_tr_tusk: fact "The old pike's jaw hangs on the marker post at the reed-cutters' staithe, over the traveller's friend.".
+  Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the fen" when travelsWith({t}_traveller, actor) once {
+    Says "'It took my friend by the leg in the black mere,' says {{t}_traveller}. 'Two summers ago. He went in after a duck and did not come up.'".
+    On discuss { Assert knows(actor, {t}_tr_story1). }
+  }
+  Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
+    Says "'The reed-cutters set a post for him at their staithe,' says {{t}_traveller}. 'The fen never gave him back.'".
+    On discuss { Assert knows(actor, {t}_tr_story2). }
+  }
+  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
+    Says "'The pike,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the edge of the mere and could not go in alone.'".
+    On discuss { Assert knows(actor, {t}_tr_story3). }
+  }
+  Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old pike a long time, then cuts its jaw free with a knife." { Assert {t}_tr_stood(party). }
+  Action {t}_tr_quest(actor: group, member: member, site: place) "Hang the pike's jaw on the post with {{t}_traveller}" {
+    Speaker {t}_traveller.
+    Requires able(actor) and at(actor, site) and at(actor, {t}_wood_burners) and travelsWith({t}_traveller, actor) and memberOf(member, actor) and joinedAs(member, {t}_traveller) and awake(member) and knows(actor, {t}_tr_story2) and {t}_tr_stood(actor) and not {t}_tr_laid(actor).
+    Time 30 minutes.
+    Resolve bestow(member, tactician).
+    On success { Assert {t}_tr_laid(actor). Assert {t}_tr_perk_given(member, tactician). Assert knows(actor, {t}_tr_tusk). }
+    Result "{{t}_traveller} finds the post at the end of the staithe and hangs the jaw on it. 'There,' says {{t}_traveller}, and walks back along the boards lighter.".
+  }
+  Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A pike's jaw hangs on the post at the end of the staithe, white against the black water.".
+  Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
+    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows the fen. Next time we are by its fire, I stay.'".
+    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_stay(actor). }
+  }
+  Topic {t}_tr_turn_road with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and not been(actor, {w}) and not {t}_tr_bound(actor) once {
+    Says "'Onward,' says {{t}_traveller}. 'I came for the pike. Next time we are on the staithes, I go.'".
+    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
+  }
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the staithe. 'This is me,' says {{t}_traveller}, looking down the dyke road." { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
+    Speaker {t}_traveller.
+    Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
+    Time 10 minutes.
+    On success { Retract travelsWith({t}_traveller, actor). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(actor). }
+    Result "{{t}_traveller} looks down the dyke road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
+  }
+  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the dyke road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the pike.".

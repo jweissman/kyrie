@@ -1086,6 +1086,18 @@ Feature: Adventures and their endings
     In: the room in the barley
     Test: on a coast seed, lies past the foot of the headland in the trampled snow
 
+  @OR-8755 @P2 @requirement
+  Scenario: A situation staged in a drawn country draws its tables by that country, unasked
+    Wanted: a Stage written into a generated region (woods.kyrt's room that grows) draws its tables by its manifest's
+      fixed context (growing-room's terrain "forest") unless the staging says Given terrain "…" by hand: the coast's and
+      the marsh's towns name their terrain in the template, and a situation staged by a region template of every
+      terrain would need one group per terrain. The staging should take the country's own context (terrain, ancestry)
+      where it gives none, as a scenario placed by the assembler does (WorldAssembler's context), so that a situation
+      dropped into any start's hex speaks in that country's words | vary-1219, 19 December (OR-8735's census)
+    Status: open (19 Dec)
+    How: StagedSituations.requests given the installing module's context (the region's drawn values) under spec.given
+    When: M22-beta, Instruments
+
   @OR-7401 @P2 @requirement
   Scenario: The adventures census's curious company eats from its pack and buys what a province sells for its way
     Wanted: The vanilla census never buys or eats: Muster's life starved at Day 6 13:46, about 18 h before

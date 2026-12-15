@@ -589,7 +589,7 @@
     "test/foundings.test.ts": 14473,
     "test/frame-browser.test.ts": 341,
     "test/frame-words.test.ts": 128006,
-    "test/fresh-seeds.test.ts": 5692,
+    "test/fresh-seeds.test.ts": 6260,
     "test/frontier-replay.test.ts": 45173,
     "test/frontier.test.ts": 95637,
     "test/frozen-modules.test.ts": 60210,
@@ -2402,6 +2402,6 @@
     "test/wrongboat-2.test.ts": 39412,
     "test/wrongboat.test.ts": 39289,
     "test/small/start-census.test.ts": 990,
-    "test/start-census.test.ts": 9170
+    "test/start-census.test.ts": 19800
   }
 }

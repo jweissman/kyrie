@@ -14,6 +14,9 @@ import type { DeepPurpose } from './deep/deep-purposes';
 //     `coast` groups). The
 //     first country has no shore on the world's shape (WorldShape.coast: none for the first country, whose land is its
 //     seed's), so the sea is the hex's own: the strand, the headland and the deep are all within the town's hex.
+//   - marsh: the fen country's (OR-7591), a town of staithes and reed thatch: a chandler on piles and a reed-cutter
+//     who sells eels, and the fen beyond the last staithe, its old causeway, the reed-cutters' staithe, the pike's mere
+//     and the island of fallen stones with the deep under it (woods.kyrt's `marsh` groups), all within the town's hex.
 // Each archetype's wild beside the town is written with the woods' ids ({t}_wood_*), so that what reads them (the
 // origins, the tally, the counsel, the deep's second door) reads any of them.
 export interface ArchetypeWords {
@@ -79,7 +82,25 @@ export class SettlementArchetypes {
       found: 'The way down into {site} is between the fallen stones on the headland, beyond the strand.',
       awe: 'The steps come out on a ledge over a sea-cave that could hold the whole of {town}. Its walls go down past your light, and far down the sea moves in the dark, rising and falling.',
     } };
-  static readonly all: SettlementArchetype[] = [this.woods, this.coast];
+  static readonly marsh: SettlementArchetype = {
+    id: 'marsh', terrains: ['marsh'], template: SettlementArchetypes.wilds, prefix: 'marsh',
+    approaches: ['causeway', 'staithe', 'dyke'],
+    words: {
+      wild: 'the fen', witness: 'A reed-cutter',
+      merchant: 'sells what the fen asks for and buys what comes out of it',
+      dealer: 'cuts reed, sells eels, and hears what is seen out on the fen',
+      role: 'reed-cutter and eel-seller',
+      green: 'Past the last staithe the reeds begin, and open water shines among them.',
+      shop: 'A long room on piles over the water: coils of rope and eel-traps along one wall, poles and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.',
+      tap: 'A peat fire in the middle of the floor, and the smoke going up through the reed thatch. Eel-traps hang from the rafters, and bundles of cut reed stand by the door. Whoever comes in off the fen comes here first, to sell what they cut or caught and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench.',
+      matters: ["'Water, and the price of eels,' says {keeper}. 'What comes in off the fen comes through here.'",
+        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the punts, and now and then for the island.'",
+        "'Births and fevers,' says {priest}. 'The fen breathes them in and out.'"],
+      named: 'Under the fallen stones on the island in the fen beyond {town} a stair goes down, into {site}.',
+      found: 'The way down into {site} is between the fallen stones on the island in the fen.',
+      awe: 'The steps come out on a ledge over a hall that could hold the whole of {town}. Black water fills it from wall to wall, still as glass, and your light lies on it and does not sink.',
+    } };
+  static readonly all: SettlementArchetype[] = [this.woods, this.coast, this.marsh];
   // Every terrain an archetype is written for.
   static readonly terrains = new Set(this.all.flatMap(a => a.terrains));
   static of(terrain: string): SettlementArchetype | undefined {

@@ -433,12 +433,28 @@ Feature: Dungeons and sites
       every life led by gold into the deep within twelve acts, a first expedition home; test/first-deep-held: the first
       dungeon's guarantees)
 
-  @OR-7591 @P2 @direction
-  Scenario: The mountain, the marsh and the river have first towns of their own
-    Status: open: the next archetypes after the coast (SettlementArchetypes): a mountain town (a pass-fort or a mining
-      village, the deep its old workings), a marsh town (stilts and eels, a drowned barrow), a river town (a ford and a
-      mill, a weir's undercroft); each its two traders, its shrine, its wild beside it within the hex and its deep's
-      words, proved over a pool of seeds
+  Scenario: The marsh has a first town of its own, the fen beside it and the deep under its island (OR-7591)
+    Spec: test/fresh-seeds.test.ts
+    In: the marsh's first town, over a pool of seeds
+    Test: shows its dungeon from the town, one way out into the fen and down, within the town's hex
+
+  Scenario: The marsh's first town keeps its two traders and a shrine, in none of the woods' or the headland's words
+    Spec: test/fresh-seeds.test.ts
+    In: the marsh's first town, over a pool of seeds
+    Test: says none of the woods' or the headland's words in its own places
+
+  @OR-8753 @P2 @direction
+  Scenario: The mountain and the river have first towns of their own
+    Wanted: the archetypes after the woods, the coast and the marsh (SettlementArchetypes; OR-7591 closed for the marsh,
+      19 December, vary-1219): a mountain town (a pass-fort or a mining village, the deep its old workings) and a river
+      town (a ford and a mill, a weir's undercroft); each its two traders, its shrine, its wild beside it within the hex
+      and its deep's words (each purpose's own dress), proved over a pool of seeds. The census of a hundred starts
+      (scripts/quantity/starts.ts, OR-8735) reads three terrains of four: the mountain is the one never begun in
+    Status: open (19 Dec)
+    How: one more archetype entry and its template groups (woods.kyrt's `marsh` groups the latest pattern), its words
+      on each deep purpose; the river is a landmark of a country, not a terrain of the region table, so a river town is
+      an archetype chosen by the first town's site (on a river), which SettlementArchetypes.of cannot yet ask
+    When: M22-beta, World
 
   @OR-8664 @P2 @requirement
   Scenario: The first dungeon varied by seed, and not dull
