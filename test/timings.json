@@ -2221,6 +2221,7 @@
     "test/small/process-wide.test.ts": 400,
     "test/small/project-health.test.ts": 1262,
     "test/small/projection-joined.test.ts": 1973,
+    "test/small/joined-life-projected.test.ts": 590,
     "test/small/promotion-obligations.test.ts": 386,
     "test/small/push-lane.test.ts": 1358,
     "test/small/put-question-lint.test.ts": 439,
