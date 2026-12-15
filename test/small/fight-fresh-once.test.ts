@@ -57,6 +57,19 @@ describe('a fight told once on a phone', () => {
     expect(counted(shown)).toEqual(counted(whole));
     expect(shown.filter(l => l.includes('What it cost'))).toHaveLength(1);
   });
+  // How the fight began, until the company first acts (OR-8772: on a phone the log is a touch away, and The Long Man's
+  // thing in the floor came on in the log alone, "faster than mud should" never read at 390 by 844).
+  it('draws its onset once before the company acts: in Fresh, and not again in the log', () => {
+    const onset = 'The rats come up out of the drain at you.';
+    const begun = { ...frame, opening: [onset], combat: { ...frame.combat!, exchanges: [] } } as Frame;
+    const { whole, shown, fresh } = phone(begun);
+    expect(fresh).toContain(onset);
+    expect(counted(shown)).toEqual(counted(whole));
+    // Over, its end is Fresh's, not how it began.
+    const over = { ...begun, combat: { ...begun.combat!, outcome: 'victory', after: ['The rats break and run.'] } } as Frame;
+    expect(phone(over).fresh).not.toContain(onset);
+    expect(counted(phone(over).shown)).toEqual(counted(phone(over).whole));
+  });
   it('hides the marked lines from the log exactly where Fresh is drawn', () => {
     const css = readFileSync(new URL('../../web/reader/fight.css', import.meta.url), 'utf8');
     const block = css.slice(css.indexOf('@media (max-width: 899px), (orientation: portrait) {\n  .fight .turn .fresh'));

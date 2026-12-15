@@ -260,7 +260,8 @@ export class FightStage {
     return <>
       {combat.standing && <p className={`began reckoning ${combat.standing.danger}`} data-region="reckoning"
         data-fresh={FightStage.unacted(combat) || undefined}>{Typography.curl(combat.standing.text)}</p>}
-      {frame.opening.filter(Boolean).map((l, i) => <p key={`o${i}`} className="began">{Typography.curl(l)}</p>)}
+      {frame.opening.filter(Boolean).map((l, i) => <p key={`o${i}`} className="began"
+        data-fresh={FightStage.beginning(combat) || undefined}>{Typography.curl(l)}</p>)}
       {combat.moment && <p className="moment">{Typography.curl([combat.reckoned ?? '', combat.moment === 'seen'
         ? 'It has not reached you yet.' : 'It is on you, but not yet round you.'].filter(Boolean).join(' '))}</p>}
       {first && combat.known?.map((l, i) => <p key={`k${i}`} className="known">{Typography.curl(l)}</p>)}
@@ -285,12 +286,16 @@ export class FightStage {
     const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours), latest = [...FightStage.fresh(lines)].map(i => lines[i]!);
     const reckoning = FightStage.unacted(combat) ? combat.standing : undefined, at = useRef(null);
+    // How the fight began (the foe come on in its own words), until the company first acts: the log is a touch away on
+    // a phone, and its onset had been told only there (OR-8772: The Long Man's thing in the floor at 390 by 844).
+    const began = FightStage.beginning(combat) ? app.state.frame!.opening.filter(Boolean) : [];
     // Within the turn's fixed region, at its newest, what came before under a fade at its head (fight.css).
     Scrolled.useEnd(at, `${combat.exchanges.length}:${combat.outcome ?? ''}`);
-    if (!latest.length && !combat.outcome && !reckoning) { return null; }
+    if (!latest.length && !combat.outcome && !reckoning && !began.length) { return null; }
     return <div className="fresh" aria-live="polite" data-region="fresh" ref={at}>
       {/* Its first sentence, as the head had said it: the rest is the log's, at its head (the whole fight). */}
       {reckoning && <p className={`reckoning ${reckoning.danger}`}>{Typography.curl(reckoning.text.split(/(?<=\.) /)[0]!)}</p>}
+      {began.map((l, i) => <p key={`b${i}`} className="began">{Typography.curl(l)}</p>)}
       {latest.map((l, i) => <p key={`f${i}`} className="told latest">{Typography.curl(l.text)}</p>)}
       {combat.outcome && (combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
@@ -298,10 +303,15 @@ export class FightStage {
   }
   // Before the company has first acted, the fight standing: the reckoning is Fresh's on a phone (OR-8024, never hidden
   // there), and the log's copy is not drawn beside it.
+  // Before the company has first acted, the fight not over: its onset is Fresh's on a phone, as the reckoning is.
+  static beginning(combat: { exchanges: readonly { actor?: string }[]; allies: readonly { id: string }[];
+    outcome: string | null }): boolean {
+    const ours = new Set(combat.allies.map(a => a.id));
+    return !combat.outcome && !combat.exchanges.some(e => e.actor && ours.has(e.actor));
+  }
   static unacted(combat: { exchanges: readonly { actor?: string }[]; allies: readonly { id: string }[]; outcome: string | null;
     standing?: unknown }): boolean {
-    const ours = new Set(combat.allies.map(a => a.id));
-    return !!combat.standing && !combat.outcome && !combat.exchanges.some(e => e.actor && ours.has(e.actor));
+    return !!combat.standing && FightStage.beginning(combat);
   }
   // Which of the telling's lines Fresh says again on a phone: the newest two of what came since the company last acted.
   static fresh(lines: readonly { kind: string }[]): Set<number> {
