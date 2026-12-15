@@ -15,10 +15,11 @@ export class FightSave {
     { name: 'Naivara', raceId: 'elf', classId: 'ranger' }, { name: 'Hild', raceId: 'dwarf', classId: 'cleric' },
     { name: 'Osric', raceId: 'human', classId: 'mage' }];
   // Bands by how many they are: the bone hall's keeper, the long gallery's banshees, the mourners' hall's centipedes
-  // (five; six with one more of them, a copy of the last).
+  // (five); six, the banshees with three more, copies of the last, who come on as the candle is lit (six centipedes
+  // attacked had felled a lone thief before the company's first turn, so that the fight was never drawn: OR-8672).
   static readonly bands: Record<number, string> = { 1: 'region__s1_ud_halls_bone_hall_dwellers',
     3: 'region__s1_ud_halls_gallery_dwellers', 5: 'region__s1_ud_halls_mourners_dwellers',
-    6: 'region__s1_ud_halls_mourners_dwellers' };
+    6: 'region__s1_ud_halls_gallery_dwellers' };
   private static kept = new Map<string, Promise<string>>();
   static async text(company: number, foes: number): Promise<string> {
     const key = `${company}x${foes}`;

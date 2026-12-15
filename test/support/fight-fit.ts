@@ -144,14 +144,17 @@ export class FightFit {
     return page.evaluate(() => [...new Set([...document.querySelectorAll('.fight .fighter')]
       .map(f => { const r = f.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; }))]);
   }
-  // The room between the field of cards and the column beside it (the telling, the hand's rows): the layout's gap, not
-  // an empty track (the foes' track had stood 282 px wider than its cards, OR-4280).
+  // The room in the field past its cards: the field as wide as its cards, not an empty track (the foes' track had stood
+  // 282 px wider than its cards, OR-4280). Since OR-8024 the telling and the hand's rows are the frame's menu column at
+  // the right, as every page's rows are, so the painting between the field and that column is the frame's, not a track
+  // of the field's (OR-8672: read against the column, the gap had grown with the window, 219 px at 1280, 634 at 1920).
   static async gap(page: Page): Promise<number> {
     return page.evaluate(() => {
       const cards = [...document.querySelectorAll('.fight .fighter')].map(e => e.getBoundingClientRect().right);
-      const column = [...document.querySelectorAll('.fight .hand-menu > *, .fight .beat')].map(e =>
-        e.getBoundingClientRect().left + parseFloat(getComputedStyle(e).paddingLeft));
-      return Math.round(Math.min(...column) - Math.max(...cards));
+      const field = [...document.querySelectorAll('.fight .field')].find(e => e.getBoundingClientRect().width > 0);
+      if (!field || !cards.length) { return 0; }
+      return Math.round(field.getBoundingClientRect().right - parseFloat(getComputedStyle(field).paddingRight)
+        - Math.max(...cards));
     });
   }
 }
