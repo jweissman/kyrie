@@ -24,14 +24,14 @@ const carried = (t: Tiny) => (hp(t).inventory ?? []).filter(i => i.definition ==
 
 describe('a kind of the module\'s own, used', () => {
   it('is declared with its use, and no catalogue file names it', async () => {
-    const t = await Tiny.start(yard()), tonic = t.campaign.catalog.find('day_tonic');
+    const t = await Tiny.start(yard(), { horizon: ['services'] }), tonic = t.campaign.catalog.find('day_tonic');
     expect([tonic?.category, tonic?.use, tonic?.value])
       .toEqual(['consumable', 'Heal (2d4) health to ally.', 3]);
     expect(t.campaign.catalog.local).toContain('day_tonic');
   });
 
   it('is used on one who is hurt, mends them by its dice, and is used up', async () => {
-    const t = await Tiny.start(yard());
+    const t = await Tiny.start(yard(), { horizon: ['services'] });
     await t.play('Take');
     expect(carried(t)).toBe(1);
     // Whole, it does nothing for anyone, and is not offered.
@@ -53,8 +53,8 @@ describe('a kind of the module\'s own, used', () => {
   });
 
   it('refuses at once an effect the language does not read, or a use on what is not used up', async () => {
-    await expect(Tiny.start(yard('Mend a bit.'))).rejects.toThrow(/Kind day_tonic is using "Mend a bit\."/);
-    await expect(Tiny.start(yard(undefined, 'is gear'))).rejects
+    await expect(Tiny.start(yard('Mend a bit.'), { horizon: ['services'] })).rejects.toThrow(/Kind day_tonic is using "Mend a bit\."/);
+    await expect(Tiny.start(yard(undefined, 'is gear'), { horizon: ['services'] })).rejects
       .toThrow('Kind day_tonic is using: what is used up is consumable, not gear');
   });
 });

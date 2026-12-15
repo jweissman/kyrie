@@ -32,7 +32,7 @@ const yard = `
 
 describe('the place at rest', () => {
   it('is one menu: the engine\'s four, then the rest four at a time, every row of the scene on a page', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0), asked = first.question!.place!;
@@ -79,7 +79,7 @@ describe('the place at rest', () => {
   // asked for (SpeechOwed) had stood after the four, five acts and Something else…: it stands among them, the fourth
   // going to the head of the next page, every row still on a page.
   it('holds four acts on a page with a speaker\'s rest asked for, the fourth on the next page', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const owed = { with: 'wat', by: 'Wat', turns: ['And the rest.'], said: 'Wat says.' };
     const plain = MenuTree.question(framed, { kind: 'place', page: 0 }).place!;

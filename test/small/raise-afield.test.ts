@@ -16,7 +16,7 @@ const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'cleric' as con
   { name: 'Wat', raceId: 'human' as const, classId: 'warrior' as const, level: 3 }];
 // Wat dead where he fell; Aud, a vitalist of the seventh level, with Raise Dead in her fourth-level slot, or not.
 const dead = async (prepared: boolean) => {
-  const t = await Tiny.start(glade, { party });
+  const t = await Tiny.start(glade, { horizon: ['services'], party });
   const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
   const ids = ['Aud', 'Wat'].map(n => t.campaign.readout.creatures.find(c => c.name === n)!.id);
   const lease = store.acquire(ids);

@@ -13,7 +13,7 @@ const vault = `
   Goal false.`;
 describe('a warning about to be spent', () => {
   it('marks a take, which spends its minute, and nothing with time to spare', async () => {
-    const t = await Tiny.start(vault), c = t.session.campaign, screen = ScreenModel.build(c);
+    const t = await Tiny.start(vault, { horizon: ['services'] }), c = t.session.campaign, screen = ScreenModel.build(c);
     const take = (left: number) => {
       const o = Offers.scene([], [], [], { campaign: c,
         screen: { ...screen, warned: { by: 'the keeper of the vault', left, id: 't__keeper' } } });

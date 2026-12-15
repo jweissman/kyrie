@@ -39,7 +39,7 @@ async function thread(t: Tiny, most = 10): Promise<string[]> {
 
 describe('the gold\'s thread, in miniature', () => {
   it('goes to the door, searches there, takes the box, and is done', async () => {
-    const t = (await Tiny.start(murkweard)).follow('marked');
+    const t = (await Tiny.start(murkweard, { horizon: ['services'] })).follow('marked');
     const trail = await thread(t);
     expect(trail).toEqual(['t__inn: To the door of Murkweard', 't__door: Search here', 't__door: Look at the dead man\'s box']);
     expect(t.world.test({ kind: 'call', name: 'carries', args: ['party', 't__cache'] })).toBe(true);
@@ -48,7 +48,7 @@ describe('the gold\'s thread, in miniature', () => {
   // Gone on in past the door, the box not yet found, the gold leads back out to it, not on up the wall-walk (round 10,
   // S at Murkweard).
   it('leads back out to where the box is hidden, from inside the place past it', async () => {
-    const t = (await Tiny.start(murkweard)).follow('marked');
+    const t = (await Tiny.start(murkweard, { horizon: ['services'] })).follow('marked');
     t.journey.put('party', 't__walk');
     expect((await thread(t.look())).slice(0, 3)).toEqual(['t__walk: To the gate-passage',
       't__gate: To the door of Murkweard', 't__door: Search here']);

@@ -12,7 +12,7 @@ const cellar = `
 const search = (t: Tiny) => ScreenModel.build(t.campaign).camp.find(a => a.does === 'search');
 describe('a search in a failing light', () => {
   it('says the light will give out first, and is not barred', async () => {
-    const t = await Tiny.start(cellar);
+    const t = await Tiny.start(cellar, { horizon: ['services'] });
     await t.play('Pack › A torch › Light');
     expect(search(t)?.about ?? '').not.toMatch(/give out first/);
     for (let i = 0; i < 12 && (ScreenModel.build(t.campaign).expedition.flame?.left ?? 99) >= 20; i++) {

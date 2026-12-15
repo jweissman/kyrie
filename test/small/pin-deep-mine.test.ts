@@ -17,7 +17,7 @@ const mine = `
   Item ore "a lump of star-iron" is ore_lump at stope hidden until vein_found.`;
 describe('a deep mine', () => {
   it('is gone down into, searched, taken from, left, and found again as it was left, across a save', async () => {
-    const t = await Tiny.start(mine);
+    const t = await Tiny.start(mine, { horizon: ['services'] });
     await t.play('Pack › A torch › Light', 'To the stope', 'Search');
     await t.play('a lump of star-iron: Take');
     expect(t.journey.at('t__ore')).not.toBe('t__stope');

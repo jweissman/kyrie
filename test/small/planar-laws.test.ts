@@ -26,7 +26,7 @@ const ama: CreatureGenerationContext = { name: 'Ama', raceId: 'human', classId: 
 // A conjurer of the thirteenth level, who can cast a seventh-level spell and knows Plane Shift.
 const ysabel: CreatureGenerationContext = { name: 'Ysabel', raceId: 'human', classId: 'mage', level: 13,
   traits: ['conjurer'] };
-const start = (at: string, party = [ama], extra = '') => Tiny.start(world(at, extra), { party, canon });
+const start = (at: string, party = [ama], extra = '') => Tiny.start(world(at, extra), { horizon: ['canon'], party, canon });
 const hp = (t: Tiny, i = 1) => t.campaign.readout.creatures.find(c => c.id === `t__party_${i}`)!.state.hp;
 const hurt = (t: Tiny, i: number, hp: number) => {
   const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire([`t__party_${i}`]);
@@ -75,7 +75,7 @@ describe('the planes\' laws and Plane Shift', () => {
   it('puts every outer plane under a law, the Abyss, Nirvana and the Mount of the Exalted among them', async () => {
     const outer = ['arcadia', 'cthell', 'gehenna', 'hades', 'limbo', 'mechanus', 'pandemonium', 'ysgard', 'zephyrus',
       'abyss', 'nirvana', 'exalted'];
-    const t = await Tiny.start(world('hall'), { party: [ama], canon: ['imbar', ...outer.map(p => `outer_${p}`)] });
+    const t = await Tiny.start(world('hall'), { horizon: ['canon'], party: [ama], canon: ['imbar', ...outer.map(p => `outer_${p}`)] });
     const laws = outer.map(p => t.world.one('law', `outer_${p}`));
     expect(laws.every(l => !!l && Canon.conditions[l]?.law)).toBe(true);
     expect(laws.slice(-3).map(l => Canon.conditions[l!]!.modifiers.bonusSpellDC)).toEqual([-1, 1, 1]);

@@ -28,7 +28,7 @@ const kindles = (t: Tiny) => [...new Set(t.journey.choices().map(c => c.command)
 
 describe('a healing cantrip between fights', () => {
   it('mends each hurt member once, and again only after a rest', async () => {
-    const t = await Tiny.start(ledge, { party: party as never });
+    const t = await Tiny.start(ledge, { horizon: ['probing', 'services'], party: party as never });
     // The ice, risked, hurts whoever risks it (eight).
     await t.perform('risk(t__ice,t__member_party_1)');
     const first = kindles(t);

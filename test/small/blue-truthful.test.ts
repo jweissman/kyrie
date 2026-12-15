@@ -38,7 +38,7 @@ const led = (t: Tiny, by: RegExp): Promoted | undefined =>
 
 describe('blue, only for what teaches', () => {
   it('draws an authored reading that teaches as something to learn, and reading it teaches it', async () => {
-    const t = await Tiny.start(lane);
+    const t = await Tiny.start(lane, { horizon: ['probing', 'inhabitants'] });
     const tablet = led(t, /t__tablet/)!;
     expect(tablet.aspects).toContain('knowledge');
     // The reading inside bears the lesson (and, the place's own act, worth a look, which has no tone: AT-07).
@@ -47,7 +47,7 @@ describe('blue, only for what teaches', () => {
     expect(t.world.test({ kind: 'call', name: 'knows', args: [t.campaign.playerActor!, 't__oak'] })).toBe(true);
   });
   it('draws a change that teaches nothing, the first try at a way barred, and a sign\'s gentle act, as no lesson', async () => {
-    const t = await Tiny.start(lane, { party: [{ name: 'Brann', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(lane, { horizon: ['probing', 'inhabitants'], party: [{ name: 'Brann', raceId: 'human', classId: 'warrior' }] });
     expect(led(t, /t__slate/)?.aspects ?? []).not.toContain('knowledge');
     const heave = led(t, /Heave the portcullis/);
     expect(heave).toBeDefined();

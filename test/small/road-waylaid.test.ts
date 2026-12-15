@@ -23,7 +23,7 @@ const acts = (t: Tiny) => [...t.screen.camp, ...t.screen.exits.flatMap(e => e.ac
 
 describe('a way watched after dark', () => {
   it('says who lies in wait there on the camp, and on the way onto it at night', async () => {
-    const t = await Tiny.start(road(''));
+    const t = await Tiny.start(road(''), { horizon: ['services'] });
     expect(acts(t).filter(a => a.grave)).toEqual([]);
     await t.perform('wait_for_dark(party)');
     const onto = acts(t).find(a => a.command?.startsWith('go(') && a.command.includes('t__road'));
@@ -39,13 +39,13 @@ describe('a way watched after dark', () => {
   // The hobs' waylay rolls the band's fortune on the road for the day since OR-1345: read as a roll the same, so the
   // way is said to be watched whatever that day's fortune is.
   it('says who lies in wait there when the band\'s roll is its fortune on the road', async () => {
-    const t = await Tiny.start(road('', 'fortune(raiders, road)'));
+    const t = await Tiny.start(road('', 'fortune(raiders, road)'), { horizon: ['services'] });
     await t.perform('wait_for_dark(party)');
     const onto = acts(t).find(a => a.command?.startsWith('go(') && a.command.includes('t__road'));
     expect(onto?.grave).toBe('The raiding party lie in wait by that way after dark, and it is dark.');
   });
   it('says nothing where the band that would lie in wait is lying low', async () => {
-    const t = await Tiny.start(road('Initially Assert quiet(raiders).'));
+    const t = await Tiny.start(road('Initially Assert quiet(raiders).'), { horizon: ['services'] });
     await t.perform('wait_for_dark(party)');
     expect(acts(t).filter(a => a.grave)).toEqual([]);
   });

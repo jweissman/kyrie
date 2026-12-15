@@ -18,7 +18,7 @@ const knight = [{ name: 'Brand', raceId: 'human', classId: 'warrior', level: 6 }
 type Hurt = { type: string; target: string; damageType?: string; amount: number; modifiers?: { resistance?: number } };
 describe('the fiery blade', () => {
   it('is taken up, equipped, and burns each foe as its nature answers fire', async () => {
-    const t = await Tiny.start(yard, { party: knight });
+    const t = await Tiny.start(yard, { horizon: ['inhabitants', 'services'], party: knight });
     await t.play('a longsword of flames: Take');
     await t.play('a longsword of flames: Equip');
     await t.play('the kiln-wight, a thing of the kiln: Attack');

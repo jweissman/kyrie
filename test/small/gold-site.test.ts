@@ -24,20 +24,20 @@ const golden = (t: Tiny) => t.gold.map(a => a.label);
 
 describe('gold inside a site', () => {
   it('walks on into a room not yet been to for an aim waiting on what is not known to be there, and says so', async () => {
-    const t = await Tiny.start(hold('Objective debt when quantity(party, gold) < 50 toward hold "You owe fifty coin: what is in such places could pay it.".'));
+    const t = await Tiny.start(hold('Objective debt when quantity(party, gold) < 50 toward hold "You owe fifty coin: what is in such places could pay it.".'), { horizon: ['probing', 'services'] });
     await t.follow('debt').play('To the hall');
     expect(golden(t)).toEqual([expect.stringMatching(/crack/)]);
     expect((t.glance.continuance as { said?: string }).said)
       .toMatch(/^Nothing here is known to hold what your aim waits on/);
   });
   it('leads on to what the aim names inside it', async () => {
-    const t = await Tiny.start(hold('Relation read(entity). Objective words when not read(writing) toward writing "Copy the old writing in {hold}.".'));
+    const t = await Tiny.start(hold('Relation read(entity). Objective words when not read(writing) toward writing "Copy the old writing in {hold}.".'), { horizon: ['probing', 'services'] });
     await t.follow('words').play('To the hall');
     expect(golden(t)).toEqual([expect.stringMatching(/crack/)]);
   });
   // What would pay it, once seen lying there, is the debt's next step (spoils, for an aim short of coin).
   it('is on taking what would pay the debt, once it is seen', async () => {
-    const t = await Tiny.start(hold('Item casket "a jewelled box" is jeweled_box at hall. Objective debt when quantity(party, gold) < 50 toward hold "You owe fifty coin: what is in such places could pay it.".'));
+    const t = await Tiny.start(hold('Item casket "a jewelled box" is jeweled_box at hall. Objective debt when quantity(party, gold) < 50 toward hold "You owe fifty coin: what is in such places could pay it.".'), { horizon: ['probing', 'services'] });
     await t.follow('debt').play('To the hall');
     expect(golden(t)).toEqual([expect.stringMatching(/jewelled box/)]);
   });

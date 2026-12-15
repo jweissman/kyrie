@@ -11,7 +11,7 @@ import { Tiny } from '../support/tiny';
 const kyr = readFileSync(join(import.meta.dir, '../fixtures/boundary/tethys.kyr'), 'utf8');
 describe('the Tethys expedition', () => {
   it('is played on the platform\'s journey and actions, two scales deep, to a report and a sale', async () => {
-    const t = await Tiny.start(kyr, { own: true });
+    const t = await Tiny.start(kyr, { horizon: ['belongings', 'canon'], own: true });
     t.journey.roll('pass');
     const start = t.campaign.readout.elapsed, purse = t.journey.measure('quantity', 'party', 'gold');
     await t.play('To the landing pad on Tethys IV');
@@ -28,10 +28,10 @@ describe('the Tethys expedition', () => {
     expect(t.journey.measure('quantity', 'party', 'gold')).toBe(purse + 65);
   });
   it('is a world without Imbar: no plane, no city of the canon, its system in no plane', async () => {
-    const t = await Tiny.start(kyr, { own: true }), ids = t.campaign.module.entities.map(e => e.id);
+    const t = await Tiny.start(kyr, { horizon: ['belongings', 'canon'], own: true }), ids = t.campaign.module.entities.map(e => e.id);
     expect(ids.filter(id => /^(imbar|dun_ri)$|^plane_(fire|water|air|earth)/.test(id))).toEqual([]);
     expect(t.campaign.module.entities.find(e => e.id === 't__system')?.space?.parent).toBeUndefined();
-    const imbar = await Tiny.start(kyr);
+    const imbar = await Tiny.start(kyr, { horizon: ['belongings', 'canon'] });
     expect(imbar.campaign.module.entities.some(e => e.id === 'imbar')).toBe(true);
   });
 });

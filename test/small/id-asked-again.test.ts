@@ -18,7 +18,7 @@ const torches = (t: Tiny) => t.world.related('ownedItem').filter(r => t.world.on
 
 describe('an act asked again', () => {
   it('is the same act by the id it was offered by', async () => {
-    const t = await Tiny.start(shop, {});
+    const t = await Tiny.start(shop, { horizon: ['belongings', 'services'],});
     t.journey.coin(10); t.look();
     const r = new Runner(t.session);
     said(await r.ask(JSON.stringify({ act: 't__mabel#talk' })));

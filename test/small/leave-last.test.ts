@@ -25,7 +25,7 @@ const ask = async (r: Runner, line: object) => {
 
 describe('what leaves', () => {
   it('comes last, in the place, in a talk, and among the engine\'s rows', async () => {
-    const t = await Tiny.start(shop, {});
+    const t = await Tiny.start(shop, { horizon: ['belongings', 'services'],});
     t.journey.coin(20); t.look();
     const r = new Runner(t.session);
     const ways = Leaving.ways(t.screen), trails = (os: { id: string; label: string; does?: string }[]) => {
@@ -57,7 +57,7 @@ describe('what leaves', () => {
 });
 describe('a trader\'s wares', () => {
   it('are bought and haggled for within the trader\'s talk, not offered one by one in the place', async () => {
-    const t = await Tiny.start(shop, {});
+    const t = await Tiny.start(shop, { horizon: ['belongings', 'services'],});
     t.journey.coin(20); t.look();
     const r = new Runner(t.session);
     const here = flat([...(await ask(r, { look: true })).offer.primary, ...(await ask(r, { look: true })).offer.rest]);

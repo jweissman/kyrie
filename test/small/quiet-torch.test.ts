@@ -14,7 +14,7 @@ const green = (unlit: boolean) => `
   Goal false.`;
 const hour = async (unlit: boolean, afresh: boolean) => {
   QuietWatches.afresh = afresh;
-  const t = await Tiny.start(green(unlit));
+  const t = await Tiny.start(green(unlit), { horizon: ['services'] });
   await t.perform('light_item(t__party_1__torch)');
   const store = CreatureStore.prototype as unknown as { acquire: (ids: string[]) => unknown };
   const acquire = store.acquire;

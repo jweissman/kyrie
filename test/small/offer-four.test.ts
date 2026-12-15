@@ -24,7 +24,7 @@ const yard = `
   Company party "You" of 1 at yard.`;
 describe('the scene\'s offer', () => {
   it('is what has a reason, every other kept, the terminal leading with the same', async () => {
-    const t = await Tiny.start(yard), offer = t.glance.offer!;
+    const t = await Tiny.start(yard, { horizon: ['probing', 'services'] }), offer = t.glance.offer!;
     // Only the well has a reason here (the place's own act), and the ways are the glance's own (Glance.ways); the dog
     // and the carter have none.
     expect(offer.primary.map(o => o.choice)).toEqual(['t__well#look', ...t.glance.ways]);
@@ -52,7 +52,7 @@ describe('the scene\'s offer', () => {
   // Where there is less, what there is, and nothing made up; one wait among the four while there is anything else to
   // do, its other lengths the Wait lens's ("Wait" beside "Wait an hour" was one choice told twice: M22's review).
   it('offers what there is where there is less, nothing made up, and one wait beside the rest', async () => {
-    const t = await Tiny.start(`Place loft "the loft" is room at 0, 0. Company party "You" of 1 at loft.`);
+    const t = await Tiny.start(`Place loft "the loft" is room at 0, 0. Company party "You" of 1 at loft.`, { horizon: ['probing', 'services'] });
     const offer = t.glance.offer!, legal = PlayerView.choices(t.campaign).length;
     expect(offer.primary.length).toBeGreaterThan(0);
     expect(offer.primary.length).toBeLessThanOrEqual(Math.min(4, legal));
