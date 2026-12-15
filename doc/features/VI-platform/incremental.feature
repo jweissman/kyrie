@@ -784,5 +784,8 @@ Feature: Incremental computation
       { result, projection, receipt }; no semantics moved merely to shorten the method; direct Campaign.execute* callers
       ratcheted to it; every client reading the projection it returns. With OR-8671's typed result, so that Session
       coordinates and Campaign alone assembles what a command meant | asks/2026-12-17-architecture-review-4.md
-    Status: open (17 Dec)
+    Status: open (17 Dec; 19 Dec: the act taken against the legal actions by CommandCoordinator, sent
+      by the runner (coord-1219) and the page's host (tell-1219, CommandCoordinator.given), neither finding it again
+      through a frame: test/small/command-as-act. Left: the transaction itself, the execute* callers ratcheted, every
+      client reading the projection returned)
     When: M22-beta, Instruments

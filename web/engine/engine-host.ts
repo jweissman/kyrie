@@ -3,11 +3,11 @@ import { CompanyPortraits } from '../../src/paintings/company-portraits';
 import { PlaySession } from '../../src/session/play-session';
 import { SessionAttention } from '../../src/session/session-attention';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
+import { CommandCoordinator } from '../../src/session/command-coordinator';
 import { ActionFeedbackView, type ActionFeedback } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import { Undertakings } from '../../src/presentation/undertakings';
-import { ScreenModel } from '../../src/ui/screen-model';
-import { CombatModel } from '../../src/ui/combat-model';
+import { ScreenModel } from '../../src/ui/screen-model'; import { CombatModel } from '../../src/ui/combat-model';
 import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FoeIntents } from '../../src/foe-intents';
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
 import type { Command } from '../../src/model'; import { PlayTranscript } from './transcript';
@@ -16,10 +16,9 @@ import { Creation } from './creation'; import { EngineRepeat } from './engine-re
 import { EngineCreation, type CreationState } from './engine-creation';
 import type { CreationChoice } from '../../src/creation/creation-flow'; import { Foregone } from '../../src/ui/foregone';
 import { EngineStarts, type Starting } from './engine-starts';
-import { EngineForesight } from './engine-foresight';
 import { EngineTakeUp } from './engine-take-up'; import { ScreenViews } from '../../src/presentation/screen-views';
 import { FirstChoice } from '../../src/creation/first-choice';
-import { Frontier } from '../../src/world/frontier';
+import { Frontier } from '../../src/world/frontier'; import { EngineForesight } from './engine-foresight';
 import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
 import { Scenarios } from '../scenarios'; import { EngineUnderway } from './engine-underway';
 import type { Entry, Frame, Leaf, Message, Request } from '../../src/creation/protocol';
@@ -220,7 +219,9 @@ export class EngineHost {
     this.fought = undefined; this.began = campaign.history.length; this.pressing = Foregone.is(this.screen, command);
     this.doing = context.way ? context.said : PlayerFrame.of(campaign).row(command)?.choice.name;
     try {
-      const event = await session.perform(command, this.controlling(game), context.way);
+      // The row's grounded act sent with its id, as the runner's (OR-8696); a journey's leg the act of the way taken.
+      const event = await session.perform(command, this.controlling(game),
+        context.way ?? CommandCoordinator.given(campaign, command));
       if (game !== this.game) { throw new Error('That game is no longer under way.'); }
       const after = PlayerView.seen(campaign, !!context.way), moved = before.location?.id !== after.location?.id;
       const feedback = ActionFeedbackView.read(campaign, event, before, after);

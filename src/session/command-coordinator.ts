@@ -22,6 +22,11 @@ export class CommandCoordinator {
     if (offered.some(a => a.id === command)) { return command; }
     return PlayerView.resolve(campaign, command);
   }
+  // The act a client's row for the command carries, as a client that holds the frame sends it (the page's host).
+  static given(campaign: Campaign, command: string): { act: string } | undefined {
+    const act = PlayerFrame.of(campaign).row(command)?.action.id;
+    return act === undefined ? undefined : { act };
+  }
   static done(campaign: Campaign, result: CampaignEvent, receipt: Receipt | undefined): Commanded {
     return { result, receipt, projection: PlayerFrame.of.bind(PlayerFrame, campaign) };
   }
