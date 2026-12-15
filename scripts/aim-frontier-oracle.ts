@@ -39,13 +39,14 @@ export class AimFrontierOracle {
     if (name === 'demand') { return this.rowsDemand(c, screen, at); }
     // The rows' reading had also been DoableJourneys.across over the afforded rows (gone with the switch).
     if (name === 'mapless') { return this.across(c, screen, at.lead) ? 'mapless' : undefined; }
-    return at.help?.who;
+    // As the glance had passed it: the page's help reading, where a row of the candidates leads to it.
+    return at.cands.some(x => x.whys.includes('help')) ? AimAside.reading(c, screen).help?.who : undefined;
   }
   static world(name: string, c: Campaign, screen: Screen, at: Both): string | undefined {
     if (name === 'guard') { return this.worldGuard(c, screen, at); }
     if (name === 'demand') { return this.worldDemand(c, at); }
     if (name === 'mapless') { return AimAside.across(c, at.stand, at.lead) ? 'mapless' : undefined; }
-    return AimAside.help(c, at.stand)?.who;
+    return AimAside.help(c, at.stand, true)?.who;
   }
   private static gilded(screen: Screen, at: Both): Screen['exits'][number] | undefined {
     const gold = at.acts.find(a => a.continues), way = gold && at.cands.find(x => x.choice === gold.choice)?.exit;

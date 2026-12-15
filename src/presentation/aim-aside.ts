@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex, ModuleWriter } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { AimLeading, type AimLead } from './aim-lead';
@@ -15,6 +15,7 @@ import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Stakes } from './stakes';
+import { Itineraries } from './itinerary';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
@@ -155,11 +156,22 @@ export class AimAside {
       ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? said ?? id);
     return KnownWays.unmapped(campaign, stand.here, [...next, ...AimLeading.route(campaign, stand)?.next ?? []]);
   }
-  // Help to be had for the aim followed (Outmatched.needed), where a known way reaches them.
-  static help(campaign: Campaign, stand: Stand): { who: string; at: string } | undefined {
-    const help = Outmatched.needed(campaign, stand.here).help;
-    return help && (help.at === stand.here || KnownWays.first(campaign, stand.here, id => id === help.at))
-      ? help : undefined;
+  // Help to be had for the aim followed (Outmatched.needed), where a known way reaches them. Or, near (the lead's
+  // ruling on OR-8741, 19 December), help at hand as the rows draw it: its fight beyond the company, or a keeper met
+  // barring its way with someone who would go along (reading), here, one way from here (the first place of the known
+  // way theirs, or holding them), or at a known journey's end (Itineraries.destinations: travel to the taproom).
+  static help(campaign: Campaign, stand: Stand, near = false): { who: string; at: string } | undefined {
+    const here = stand.here, needed = Outmatched.needed(campaign, here).help;
+    if (!near) {
+      return needed && (needed.at === here || KnownWays.first(campaign, here, id => id === needed.at))
+        ? needed : undefined;
+    }
+    const help = needed ?? (this.of(campaign, { place: { id: here } }, false) && Outmatched.helper(campaign));
+    if (!help || help.at === here) { return help || undefined; }
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const first = KnownWays.first(campaign, here, id => id === help.at);
+    const step = !!first && Spatial.ancestry(byId, help.at).some(e => e.id === first);
+    return step || Itineraries.destinations(campaign).some(d => d.id === help.at) ? help : undefined;
   }
   // The aim's place shut to the company from here (Shut), unread, or a keeper beyond the company there: not where
   // the bar itself is the step, or the means.
