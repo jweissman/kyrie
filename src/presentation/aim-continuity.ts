@@ -10,7 +10,7 @@ import { Itineraries } from './itinerary';
 import { Undertakings } from './undertakings';
 import { Stakes } from './stakes';
 import { CompanyLight } from './company-light';
-import { AimLeading, type AimLead } from './aim-lead'; import type { Promoted } from './glance-types';
+import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from './aim-aside'; import type { Promoted } from './glance-types';
 import { KnownWays } from './known-ways';
 import { AimAdvances } from './aim-advances';
 import { Outmatched } from './outmatched';
@@ -93,8 +93,8 @@ export class AimContinuity {
     // at the aim's place itself, from further off than the way in: no step either (see Shut; OR-171).
     // Or nothing of the site the aim goes to left open to the company (AimLeading.rest): no way into it, nor further
     // in, is its step, and what else there is to do leads, or the way out toward the town (OR-2430).
-    const going = !gold || !!back || !!gold.command?.startsWith('travel:');
-    const shut = this.shut(campaign, screen, lead) ?? (going ? this.spent(campaign, screen, lead) : undefined);
+    const going = !gold || !!back || !!gold.command?.startsWith('travel:'), stand = AimLeading.stand(campaign, screen);
+    const shut = AimAside.shut(campaign, stand, lead) ?? (going ? AimAside.spent(campaign, stand, lead) : undefined);
     if (shut) {
       return { acts: this.besides(campaign, { acts, cands }), continuance: { kind: 'frontier', said: shut, need: true } };
     }
@@ -215,7 +215,7 @@ export class AimContinuity {
   // never gold, and never among the four (OR-7280; OR-7112 had said it and kept it plain, a row no client drew, which
   // the walkers walked). Where an act here earns the map (MapEarned: the surveyor's, a library's), that is the step,
   // gold; else what stands is said.
-  static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
+  static readonly unmapped = AimAside.unmapped;
   // Whether the aim's next step lies across the hex with no map carried (KnownWays.across): someone it names (the
   // debt's innkeeper) where the company knows them to be (CompanyRecall.whereabouts), else where the aim's words say
   // they are found (CompanySenses.toldAt), never the world's truth; or where its author says it is gone to by
@@ -336,29 +336,6 @@ export class AimContinuity {
     const w = campaign.world;
     return campaign.readout.partyIds.length <= 1
       && !(w.relates('travelsWith') && w.related('travelsWith').some(f => f.args[1] === me));
-  }
-  private static shut(campaign: Campaign, screen: Screen, lead: AimLead): string | undefined {
-    if (['barred', 'means', 'placed', 'route'].includes(lead.source) || !lead.next[0]) { return undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId, next = lead.next[0];
-    // Where the company knows the one it names to be, never where they went unseen (OR-880).
-    const to = CompanyRecall.whereabouts(campaign, screen, next);
-    const def = Undertakings.followed(campaign), unread = to && def ? Unread.at(campaign, to, def) : undefined;
-    if (unread) { return Unread.said(campaign, unread); }
-    if (!to || to === screen.place.id) { return undefined; }
-    const keeper = Guarded.beyond(campaign, to);
-    const shut = !keeper ? this.shutFrom(campaign, screen.place.id, to) : undefined;
-    return keeper ? Guarded.said(byId.get(to)?.name ?? to, keeper) : shut && Shut.said(campaign, shut);
-  }
-  // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
-  // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
-  // author's route).
-  private static spent(campaign: Campaign, screen: Screen, lead: AimLead): string | undefined {
-    if (!['toward', 'deeper'].includes(lead.source) || !lead.next[0]) { return undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, lead.next[0]);
-    if (!site || !AimLeading.goneInto(campaign, site) || AimLeading.rest(campaign, screen.place.id, site)) {
-      return undefined;
-    }
-    return AimLeading.spent(byId.get(site)?.name ?? site);
   }
   // Whether the aim's place is closed to the company from here, for now (a keeper beyond it, a way shut, what it
   // waits on there not to be read): what the first quarter's walker reads as the need says.
