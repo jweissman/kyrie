@@ -69,10 +69,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
     const step = page.locator('[data-choice="drove__owain#talk"] >> visible=true').first();
     expect(await step.innerText()).toMatch(/Ask Owain how many head came down/);
     expect(await page.locator('[data-choice="follow:drove__held_aim"]').count()).toBe(0);
+    // The talk the four lead with asks its led question in the one press (OR-1451), as Low Water's walk reads it.
     const talk = await act('drove__owain#talk');
-    const question = talk.choices.find(c => /^Ask how many head came down/.test(c.label));
-    expect([talk.mode, question?.id]).toEqual(['talk', expect.any(String)]);
-    expect((await act(question!.id)).aims?.find(a => a.followed)?.id).toBe('drove__held_rhyne');
+    expect(talk.mode).toBe('talk');
+    expect(talk.aims?.find(a => a.followed)?.id).toBe('drove__held_rhyne');
     await d.away();
     await act('exit:drove__pens');
     await act('exit:drove__rhyne');

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Channel } from '../web/reader/channel';
 
 // A game in which the company carries a thing of the adventure's own kind, taken up again after the page is
 // reloaded, its engine fresh. Found by the follow-up independent review: saves from the singing halls would not
@@ -19,11 +20,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a kept game with a thing of its own
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
   it('is taken up again after a reload', async () => {
+    const query = '?campaign=test/fixtures/probes/local-kind/probe.campaign.json';
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, pointer: false, query: '?campaign=test/fixtures/probes/local-kind/probe.campaign.json' });
+      { site, pointer: false, query });
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.do('ox', 'Take');
-    await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.summary'), null, { timeout: 30000 });
+    // Kept under the world's own name, as a page opened on a campaign of its own keeps its games (Channel.world).
+    const summary = `${Channel.named('kyrie.mono.v1', '/', query)}.summary`;
+    await page.waitForFunction(key => !!localStorage.getItem(key), summary, { timeout: 30000 });
     await page.waitForTimeout(500);
     await page.reload();
     await driver.click('[data-action="continue"]');

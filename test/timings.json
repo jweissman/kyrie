@@ -1057,6 +1057,7 @@
     "test/small/laboratory-retreat.test.ts": 1950,
     "test/small/laboratory.test.ts": 1082,
     "test/small/lenses.test.ts": 2178,
+    "test/small/lens-act-armed.test.ts": 1060,
     "test/small/light-left.test.ts": 802,
     "test/small/likeness-pip.test.ts": 223,
     "test/small/likenesses.test.ts": 716,

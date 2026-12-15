@@ -349,8 +349,10 @@ export class MonoDriver {
       state = await this.inspect(); index = state.choices.findIndex(test);
     }
     // A row of the engine's question the menu's own list does not hold (an act the four draw from inside the thing it
-    // is about, once looked at): pressed where it is drawn, by its id.
-    const asked = index < 0 ? [...state.asked ?? [], ...await this.within()].find(test) : undefined;
+    // is about, once looked at): pressed where it is drawn, by its id. What the page draws first: a thing's one act is
+    // the place question's row under the thing's id (OR-2080), drawn by the act's own id where the four lead with it
+    // (the ox's Take, OR-8715), so the question's row is pressed only where nothing drawn is it.
+    const asked = index < 0 ? [...await this.within(), ...state.asked ?? []].find(test) : undefined;
     if (asked) {
       await this.pressAsked(asked.id);
       if (await this.asks(`.intentions [data-choice="${asked.id.replace(/["\\]/g, '\\$&')}"] >> visible=true >> nth=0`,
