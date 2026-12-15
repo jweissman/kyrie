@@ -4,7 +4,7 @@ import { KnownWays } from './known-ways';
 import { VisitedPlaces } from './visited-places';
 import { Means } from './means';
 import type { AimLead } from './aim-lead';
-import type { Screen } from './screen-types';
+import type { Stand } from './stand';
 import { Shut } from './shut';
 import { Waits } from './waits';
 import { CompanyRecall } from './company-recall';
@@ -39,10 +39,10 @@ export class AimMeans {
   // The aim's place shut to the company (Shut) and a thing it wants to be had in the world: whoever tells where it is,
   // or the thing where it lies, is the step (OR-172: Orla Pennick, who knows where the old press key hangs, once the
   // cellar's rats are seen to; the need had named only a crowbar's seller).
-  static unshut(campaign: Campaign, screen: Screen, def: Objective, named: Set<string>): AimLead | undefined {
+  static unshut(campaign: Campaign, stand: Stand, def: Objective, named: Set<string>): AimLead | undefined {
     // Where the company knows what it names to be (OR-881).
     for (const id of named) {
-      const place = CompanyRecall.where(campaign, id), here = screen.place.id;
+      const place = CompanyRecall.where(campaign, id), here = stand.here;
       if (!place || place === here || !Shut.barring(campaign)) { continue; }
       const ways = this.ways(campaign, here, place), found = Shut.of(campaign, here, ways)?.found;
       if (found) { return { aim: def.id, source: 'means', next: [found.waits ?? found.teller ?? found.item] }; }

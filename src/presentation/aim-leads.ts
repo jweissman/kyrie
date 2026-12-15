@@ -94,8 +94,8 @@ export class AimLeads {
     const def = Undertakings.followed(campaign), to = def && Stakes.target(campaign, def)?.actionAt;
     // Nor the place a site the aim names a room of is gone into by, from outside it (AimLeading.mouth): the stair under
     // the fallen stones, been down, toward the embalmers' room below it.
-    const by = new Set(to && been.has(to) ? [] : AimLeading.route(campaign, screen)?.next ?? []);
-    const mouth = AimLeading.mouth(campaign, screen, named);
+    const stand = AimLeading.stand(campaign, screen), mouth = AimLeading.mouth(campaign, stand, named);
+    const by = new Set(to && been.has(to) ? [] : AimLeading.route(campaign, stand)?.next ?? []);
     if (mouth) { by.add(mouth); }
     const inside = Itineraries.enclosed(campaign, here);
     return new Set([...named].filter(id => id !== here && been.has(id) && !by.has(id)
@@ -123,7 +123,7 @@ export class AimLeads {
   // Where the aim's lead was found further in (hidden, taught, come to, or what bars the way there: US-07's AimLead),
   // it is.
   static within(campaign: Campaign, screen: Screen, named: Set<string>): boolean {
-    if (['hidden', 'taught', 'beyond', 'barred'].includes(AimLeading.of(campaign, screen)?.source ?? '')) { return true; }
+    if (['hidden', 'taught', 'beyond', 'barred'].includes(AimLeading.at(campaign, screen)?.source ?? '')) { return true; }
     const byId = EntityIndex.of(campaign.module.entities).byId, w = campaign.world, here = screen.place.id;
     const sites = new Set([here, ...screen.exits.map(e => e.destination.id)]
       .flatMap(id => this.site(byId, id) ?? []));

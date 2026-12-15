@@ -62,7 +62,7 @@ export class GoldContinuity {
       // A lapse: gold taken, an aim still followed, and no gold after it.
       // A frontier said (what bars the way, that nothing here bears on the aim) is the contract's fourth outcome.
       if (!this.gold(next) && !next.end && next.aims?.some(a => a.followed) && next.going?.kind !== 'frontier') {
-        const c = journey.session.campaign, lead = AimLeading.of(c, ScreenModel.build(c));
+        const c = journey.session.campaign, lead = AimLeading.at(c, ScreenModel.build(c));
         lapses.push({ world: spec, turn: t, took: `${g.id} (${g.label})`, at: next.at ?? '?',
           aim: next.aims?.find(a => a.followed)?.text, lead: lead ? `${lead.source} → ${lead.next.join(', ')}` : 'none' });
       }

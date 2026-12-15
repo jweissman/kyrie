@@ -17,7 +17,7 @@ import { CompanyRecall } from './company-recall';
 export class AimAside {
   // What bars the followed aim's way, said as a need; none where nothing does, or where help is to be had.
   static of(campaign: Campaign, screen: Screen, help: boolean): { said: string; room: string } | undefined {
-    const lead = AimLeading.of(campaign, screen), next = lead?.next[0], party = campaign.playerActor;
+    const lead = AimLeading.at(campaign, screen), next = lead?.next[0], party = campaign.playerActor;
     const o = Undertakings.followed(campaign);
     if (help || !party || !next || !o) { return undefined; }
     // What the aim waits on to be found or learned here is not beyond the keeper (Neblalac's hall: the pillar's marks
