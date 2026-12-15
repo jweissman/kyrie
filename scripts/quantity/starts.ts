@@ -8,6 +8,7 @@ import { SettlementArchetypes } from '../../src/world/settlement-archetypes';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { WorldDrawings } from '../../src/world/world-drawings';
 import { WorldGrid } from '../../src/world/world-grid';
+import type { Region } from '../../src/world/region-writer';
 import places from '../../data/generation/tables/places.json';
 import library from '../../data/openings/library.json';
 import { Creation } from '../../web/engine/creation';
@@ -35,11 +36,11 @@ import type { Reading } from './measures';
 // The drawn reading (drawn) is the first of these alone, without a world written: cheap enough for every push.
 export interface Start {
   seed: string; terrain: string; archetype?: string; opening?: string; origin?: string; town?: string;
-  basics: { bed: boolean; trader: boolean; healer: boolean }; unusual: string[];
+  basics: { bed: boolean; trader: boolean; healer: boolean }; unusual: string[]; sites: string[];
   dungeon?: { name: string; minutes: number; held: number }; inHex: boolean;
   situations: string[]; placed: string[]; ms: number;
 }
-export interface Drawn { seed: string; terrain: string; archetype?: string; opening?: string }
+export interface Drawn { seed: string; terrain: string; archetype?: string; opening?: string; encounters: string[] }
 export class QuantityStarts {
   static readonly starts = 100;
   // Two hexes' walk, in minutes (a hex an hour's walk by road: Terrain).
@@ -71,7 +72,10 @@ export class QuantityStarts {
     const { terrain, ancestry } = WorldGrid.land(seed, [0, 0]), opening = StockOpenings.chosen(seed);
     const archetype = ReferenceSettlement.country(seed, [0, 0], terrain, ancestry)
       ? (SettlementArchetypes.of(terrain) ?? SettlementArchetypes.woods).id : undefined;
-    return { seed, terrain, ...archetype ? { archetype } : {}, ...opening ? { opening } : {} };
+    // The town's encounters drawn from the repertoire, one of each kind (uneasy.kyrt; OR-8754).
+    const encounters = archetype ? ReferenceSettlement.encounters({ world: seed } as Region)
+      .filter(x => x.group !== x.option).map(x => x.option) : [];
+    return { seed, terrain, ...archetype ? { archetype } : {}, ...opening ? { opening } : {}, encounters };
   }
   static async run(n = this.starts): Promise<Start[]> {
     const out: Start[] = [];
@@ -99,6 +103,7 @@ export class QuantityStarts {
     return { seed, terrain: region.terrain, ...archetype ? { archetype } : {},
       ...at.opening ? { opening: at.opening } : {}, ...r.origin ? { origin: r.origin } : {},
       ...town ? { town: town.name } : {}, basics, unusual: this.unusual(rooms, town?.id ?? '', at.opening),
+      sites: this.sites(rooms, town?.id ?? '', at.opening),
       ...dungeon ? { dungeon } : {}, inHex: !!dungeon && dungeon.minutes <= this.hex,
       situations: this.situations(c, at.opening), placed: [...new Set(placements.map(p => p.scenario))].sort(),
       ms: Math.round(performance.now() - t) };
@@ -113,13 +118,22 @@ export class QuantityStarts {
   // situation staged in it holds. Not the wild beside it, the deep under it or the opening's rooms: a room's name once
   // for each thing staged (a situation's rooms are one site).
   private static unusual(rooms: Entity[], town: string, opening?: string): string[] {
+    return [...this.unusualByKind(rooms, town, opening).values()].sort();
+  }
+  // The same sites by kind, as one start's town is compared with another's: a room of the town by its id within the
+  // town (ant_upstairs, wk_shop), whatever the town is called; a situation's by its installation.
+  private static sites(rooms: Entity[], town: string, opening?: string): string[] {
+    return [...this.unusualByKind(rooms, town, opening).keys()].map(k => k.startsWith(`${town}_`)
+      ? k.slice(town.length + 1) : k).sort();
+  }
+  private static unusualByKind(rooms: Entity[], town: string, opening?: string): Map<string, string> {
     const plain = new RegExp(`^${town}_(green|shop|taproom|shrine|approach|room|wood|ud|${opening ?? '-'})(_|$)`);
     const seen = new Map<string, string>();
     for (const e of rooms.filter(e => e.space!.kind !== 'site' && e.space!.kind !== 'level' && !plain.test(e.id))) {
       const key = e.id.includes('__') && !e.id.startsWith('region__') ? e.id.split('__')[0]! : e.id;
       if (!seen.has(key)) { seen.set(key, e.name); }
     }
-    return [...seen.values()].sort();
+    return seen;
   }
   // The first dungeon from the town's heart: the nearest site with two levels held, each with a boss and a cache.
   private static dungeon(c: Campaign, heart: string): Start['dungeon'] {
@@ -153,6 +167,15 @@ export class QuantityStarts {
     return { value: Math.round(100 * (xs.length - out.length) / xs.length), note: `${xs.length - out.length} of `
       + `${xs.length}${out.length ? `; ${what}: ${out.slice(0, 4).map(s => s.seed).join(', ')}` : ''}` };
   }
+  // The unusual sites found across the starts, each by its kind (sites), and how often each: the repertoire a town is
+  // drawn from, as the census meets it (OR-8754); or, drawn before any world is written, the encounters drawn.
+  static sitesMet(xs: (Start | Drawn)[] | undefined): Reading {
+    if (!xs?.length) { return { value: null, note: 'not read' }; }
+    const n = new Map<string, number>();
+    for (const s of xs.flatMap(x => 'sites' in x ? x.sites : x.encounters)) { n.set(s, (n.get(s) ?? 0) + 1); }
+    return { value: n.size, note: [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+      .map(([k, v]) => `${k} ${v}`).join(', ') };
+  }
   static situationsMet(xs: Start[] | undefined): Reading {
     if (!xs?.length) { return { value: null, note: 'not read' }; }
     const n = new Map<string, number>();
@@ -176,6 +199,7 @@ export class QuantityStarts {
       `- a dungeon in the hex: ${this.share(xs, s => s.inHex, 'none').note}`,
       `- a town's basics: ${this.share(xs, s => Object.values(s.basics).every(Boolean), 'without').note}`,
       `- an unusual site: ${this.share(xs, s => s.unusual.length > 0, 'without').note}`,
+      `- unusual sites, by kind: ${this.sitesMet(xs).value} (${this.sitesMet(xs).note})`,
       `- situations and kits begun with: ${this.situationsMet(xs).value} (${this.situationsMet(xs).note})`];
   }
   private static row(s: Start): string {
@@ -192,7 +216,8 @@ if (import.meta.main) {
     ?? QuantityStarts.starts);
   if (args.includes('--drawn')) {
     const xs = QuantityStarts.seeds(n).map(s => QuantityStarts.drawn(s));
-    console.log(JSON.stringify({ terrains: QuantityStarts.terrainsMet(xs), openings: QuantityStarts.openingsMet(xs) }));
+    console.log(JSON.stringify({ terrains: QuantityStarts.terrainsMet(xs), openings: QuantityStarts.openingsMet(xs),
+      encounters: QuantityStarts.sitesMet(xs) }));
   } else {
     console.log(QuantityStarts.said(await QuantityStarts.run(n)).join('\n'));
   }

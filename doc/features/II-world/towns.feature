@@ -119,18 +119,30 @@ Feature: Towns and their frames
     In: World › The Wizard of the Wicks
     Test: is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury
 
-  @OR-8754 @P2 @requirement
-  Scenario: The first town's unusual sites drawn from a repertoire, not the same three in every start
-    Wanted: "The town you start in should have basics and at least some unusual sites" (the owner, 19 December). The
-      census of starts (scripts/quantity/starts.ts, OR-8735) finds every start's first town with the same unusual
-      rooms: the antler tavern's room, the fading hero's wolf hollow, the Wizard of the Wicks' shop and the surveyor's
-      loft (uneasy.kyrt, Surveyors), whatever the seed; only the room that grows differs, by the country. Each town
-      should draw two or three of a larger repertoire (batch 2 written: OR-7888, OR-7889, OR-7890), keyed by the town,
-      so that two starts differ in what is found in their town
-    Status: open (19 Dec)
-    How: uneasy.kyrt's encounters as a drawn repertoire (a Draw keyed by the town, as FirstDeep draws its art), the
-      specs that walk an encounter on a named seed moved to one that draws it; the census's unusual sites read by kind
-    When: M22-beta, World
+  Scenario: The first town's unusual sites drawn from a repertoire, one of each kind by the world's seed (OR-8754)
+    Spec: test/small/town-encounters-drawn.test.ts
+    In: the first town's encounters, drawn
+    Test: writes one of each kind for a town, by its world, from a repertoire of more than one each
+
+  Scenario: A drawn room of the house: the lodger's trunk, asked after, forced and left open
+    Spec: test/small/town-encounters-drawn.test.ts
+    In: the first town's encounters, drawn
+    Test: the lodger's trunk: the boots at the stair, asked after, the room upstairs, the trunk forced and left open
+
+  Scenario: A drawn trouble in the wild: the stray goat, found at the old fold and coaxed home
+    Spec: test/small/town-encounters-drawn.test.ts
+    In: the first town's encounters, drawn
+    Test: the stray goat: asked after on the green, found at the fold, coaxed home, and paid for in cheese
+
+  Scenario: A drawn door off the green: the stopped clock, finished and hung over the shrine's door
+    Spec: test/small/town-encounters-drawn.test.ts
+    In: the first town's encounters, drawn
+    Test: the stopped clock: heard across the green, its wheel worked out, and hung over the shrine's door
+
+  Scenario: A hundred starts draw every encounter of the repertoire, no kind the same in every start
+    Spec: test/small/start-census.test.ts
+    In: a hundred starts, drawn
+    Test: draws the town's encounters from the repertoire, never fewer kinds met
 
   @OR-7888 @P3 @requirement
   Scenario: The microscope cure: a party shrunk to fight a sickness inside a body

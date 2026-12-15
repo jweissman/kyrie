@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ModuleWriter } from 'kyr-lang';
+import { KyrTemplates } from '../../src/world/kyr-template';
+import { Tiny } from '../support/tiny';
+
+// The first town's encounters drawn from a repertoire (OR-8754; data/generation/town/uneasy.kyrt): beside the owner's
+// three of 6 December, one more of each kind (a room of the house, a trouble in the wild beside the town, a door off
+// the green), each found by what is seen or heard in the town and a question put to the right person, each ending in
+// a change the world keeps. Played here on a town of three rooms and the edge of its wild, the template's own lines
+// filled as the reference settlement fills them, not a world.
+const root = join(import.meta.dir, '../..');
+const template = KyrTemplates.parse(readFileSync(join(root, 'data/generation/town/uneasy.kyrt'), 'utf8'));
+const town = `
+Place town "Ashby" is settlement at 0, 0.
+Place town_green "the green" is room within town at 1, 1 outdoors.
+Place town_taproom "Hob's house" is room within town at 1, 0 indoors.
+Passage town_inn_door "Hob's door" is door between town_green and town_taproom.
+Place town_wood "the old woods above Ashby" is site within town at 0, 4.
+Place town_wood_edge "the edge of the old woods" is room within town_wood at 1, 2 outdoors.
+Passage town_wood_path "the path out of the town" is path between town_green and town_wood_edge taking 15 minutes.
+Person town_innkeeper "Hob" at town_taproom { Role "the keeper of the house". Peaceable. Pronouns he. }
+Company party "You" of 1 at town_green.
+Initially Set quantity(party, rations) to 0. Initially Set quantity(party, gold) to 0.`;
+const values = { t: 'town', s: 'town', innkeeper: 'Hob', town: 'Ashby', wild: 'the old woods' };
+const option = (name: string) => KyrTemplates.fill(template.sections.find(s => s.option === name)!.lines, values);
+const start = (name: string) => Tiny.start([town, ...option(name)].join('\n'), { seed: `drawn:${name}`, horizon: ['probing', 'inhabitants', 'belongings'] });
+const call = (rel: string, ...args: string[]) => ModuleWriter.call(rel, ...args);
+// What a player may do here, by its command's beginning (go(party,t__town_inn_door,…), t__town_gt_ask(…)).
+const act = async (t: Tiny, begins: string) => {
+  const o = t.campaign.offered().find(x => x.id.startsWith(begins));
+  expect([begins, !!o]).toEqual([begins, true]);
+  return t.perform(o!.id);
+};
+// A check may fail and be tried again, as a player tries it again.
+const until = async (t: Tiny, begins: string, done: () => boolean) => {
+  for (let i = 0; i < 12 && !done(); i++) { await act(t, begins); }
+  expect(done()).toBe(true);
+};
+describe('the first town\'s encounters, drawn', () => {
+  it('writes one of each kind for a town, by its world, from a repertoire of more than one each', () => {
+    const kinds = new Map<string, string[]>();
+    for (const s of template.sections.filter(x => x.group !== x.option)) {
+      kinds.set(s.group, [...kinds.get(s.group) ?? [], s.option]);
+    }
+    expect(Object.fromEntries(kinds)).toEqual({ house: ['antlers', 'lodger'], wild: ['hero', 'goat'],
+      door: ['wicks', 'clock'] });
+    const drawn = KyrTemplates.choose(template, 'ashby:uneasy').map(s => s.group);
+    expect(drawn).toEqual(['ring', 'house', 'wild', 'door']);
+  });
+  it('the lodger\'s trunk: the boots at the stair, asked after, the room upstairs, the trunk forced and left open', async () => {
+    const t = await start('lodger');
+    await act(t, 'go(party,t__town_inn_door');
+    expect(t.world.test(call('knows', 'party', 't__town_lg_boots'))).toBe(true);
+    await act(t, 'talk_to(party,t__town_innkeeper');
+    await act(t, 't__town_lg_ask(');
+    expect(t.world.test(call('knows', 'party', 't__town_lg_told'))).toBe(true);
+    await act(t, 'go(party,t__town_lg_stair');
+    expect(t.where()).toBe('t__town_lg_room');
+    await until(t, 't__town_lg_force(', () => t.world.test(call('state', 't__town_lg_trunk', 't__rifled')));
+    expect(t.world.number(call('quantity', 'party', 'gold'))).toBe(9);
+    expect(t.world.test(call('knows', 'party', 't__town_lg_book'))).toBe(true);
+  }, 30000);
+  it('the stray goat: asked after on the green, found at the fold, coaxed home, and paid for in cheese', async () => {
+    const t = await start('goat');
+    await act(t, 'wait(party');
+    expect(t.world.test(call('knows', 'party', 't__town_gt_lost'))).toBe(true);
+    await act(t, 'talk_to(party,t__town_gt_nell');
+    await act(t, 't__town_gt_ask(');
+    await act(t, 'go(party,t__town_wood_path');
+    await act(t, 'go(party,t__town_gt_fold_way');
+    expect(t.where()).toBe('t__town_gt_fold');
+    await until(t, 't__town_gt_coax(', () => t.world.test(call('state', 't__town_gt_goat', 't__fetched')));
+    expect(t.world.one('at', 't__town_gt_goat')).toBe('t__town_green');
+    await act(t, 'go(party,t__town_gt_fold_way');
+    await act(t, 'go(party,t__town_wood_path');
+    await act(t, 'talk_to(party,t__town_gt_nell');
+    await act(t, 't__town_gt_thanks(');
+    expect(t.world.number(call('quantity', 'party', 'rations'))).toBe(3);
+  }, 30000);
+  it('the stopped clock: heard across the green, its wheel worked out, and hung over the shrine\'s door', async () => {
+    const t = await start('clock');
+    await act(t, 'wait(party');
+    expect(t.world.test(call('knows', 'party', 't__town_ck_heard'))).toBe(true);
+    await act(t, 'go(party,t__town_ck_door');
+    await act(t, 'talk_to(party,t__town_ck_ada');
+    await act(t, 't__town_ck_ask(');
+    await until(t, 't__town_ck_count(', () => t.world.test(call('state', 't__town_ck_clock', 't__hung')));
+    expect(t.world.one('at', 't__town_ck_clock')).toBe('t__town_green');
+    expect(t.world.number(call('quantity', 'party', 'gold'))).toBe(8);
+  }, 30000);
+});
