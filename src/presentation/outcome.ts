@@ -2,8 +2,9 @@ import { type Call, type Change, type Module, type Operator, type Predicate, Wor
   KeptReading, type Kept, WorldMemo } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 
-// What an act would teach, carried to a later world of its line (see Outcome.carried).
-type Carried = Kept<readonly string[]> & { sight: string; shape: string };
+// What an act would teach, carried to a later world of its line (see Outcome.carried), with what the company was
+// asked it could foresee and its answers.
+type Carried = Kept<readonly string[]> & { foreseen: readonly (readonly [Call, boolean])[]; shape: string };
 
 // What the company would know after an act that it does not know now (OR-206; BRIEF §5A: one Outcome per drawn row,
 // the first slice of it, knowledge): read once from the act itself, by the cheap step (outcome-cost-study.md), never
@@ -42,38 +43,56 @@ export class Outcome {
     // Only what the company would be told it knows: a fact with words (one without is a mark an author keeps, the
     // brother knelt by the cart: CompanyKnowledge).
     const byId = EntityIndex.of(module.entities).byId;
-    const read = this.told.bind(this, world, action, { actor, company, byId });
+    const read = this.telling.bind(this, world, action, { actor, byId });
     // Off (the screen's oracle), worked out afresh at every ask, neither kept for the world nor carried.
-    if (!this.carrying) { return read(); }
-    const sight = company.sight;
-    return this.kept.of(world, key, () => sight === undefined ? read() : this.carried(world, key, sight, read));
+    if (!this.carrying) { return read(company); }
+    return this.kept.of(world, key, () => !company.carried ? read(company)
+      : this.carried(world, key, company, read));
   }
   // What an act would teach as the company foresees it, carried from one world of its line to the next while nothing it
   // read has been written (see KeptReading: the world as it stands and as the act would leave it, both of one line)
-  // and the company sees and has been where it saw and had been (sight): about fifty acts a turn were read again for
-  // every world, though an act writes what few of them read (OR-864). The last `lately` are kept, a turn's acts and
-  // more (each holds what of the world it picked: 512 had kept some 48 KB a turn more on the golden walk).
+  // and the company could foresee what it was asked it could, and could not what it could not (foreseen): about fifty
+  // acts a turn were read again for every world, though an act writes what few of them read (OR-864). Kept by the
+  // answers, not by all the company sees and has been (its sight, which every arrival changes: three in ten carried
+  // readings of the golden walk were let go so, though most acts wake no teaching and ask nothing of it: OR-8596).
+  // The last `lately` are kept, several turns' acts: at 64, 1,546 of the golden walk's 2,453 askings found none
+  // carried, though only 625 acts were asked of; at 256, 754 (each holds what of the world it picked: 512 had kept
+  // some 48 KB a turn more on the golden walk).
   // Kept by the module carried in, and let go with it: one map of the process, keyed by the act's text alone, had held
   // the last life's module and the facts it picked past that life's letting go (OR-1740: 50 MB of a world framed once).
   static carrying = true;
-  static readonly lately = 64;
+  static readonly lately = 256;
   private static readonly carriedBy = new WeakMap<Module, Map<string, Carried>>();
-  private static carried(world: World, key: string, sight: string, read: () => readonly string[]): readonly string[] {
+  private static carried(world: World, key: string, company: Foreseeing,
+    read: (foreseeing: Foreseeing) => readonly string[]): readonly string[] {
     const m = world.module, shape = `${m.entities.length}.${m.rules?.length ?? 0}.${m.observations?.length ?? 0}`;
     const carried = this.carriedBy.get(m) ?? new Map<string, Carried>();
     this.carriedBy.set(m, carried);
     const was = carried.get(key);
     carried.delete(key);
-    if (was && was.sight === sight && was.shape === shape && KeptReading.holds(world, was)) {
+    if (was && was.shape === shape && was.foreseen.every(([c, could]) => company.foresees(c) === could)
+      && KeptReading.holds(world, was)) {
       carried.set(key, was);
       return was.value;
     }
-    const now = KeptReading.read(world, read);
+    const foreseen: (readonly [Call, boolean])[] = [];
+    const asked = { actor: company.actor, foresees: this.answered.bind(this, company, foreseen) };
+    const now = KeptReading.read(world, read.bind(null, asked));
     if (now.kept) {
-      carried.set(key, { ...now.kept, sight, shape });
+      carried.set(key, { ...now.kept, foreseen, shape });
       if (carried.size > this.lately) { carried.delete(carried.keys().next().value!); }
     }
     return now.value;
+  }
+  // What the company answered, asked what it could foresee, noted in order (see carried).
+  private static answered(company: Foreseeing, answers: (readonly [Call, boolean])[], call: Call): boolean {
+    const could = company.foresees(call);
+    answers.push([call, could]);
+    return could;
+  }
+  private static telling(world: World, action: Operator, at: { actor: string; byId: ReadonlyMap<string,
+    { name?: string }> }, company: Foreseeing): readonly string[] {
+    return this.told(world, action, { ...at, company });
   }
   private static told(world: World, action: Operator, at: { actor: string; company: Foreseeing;
     byId: ReadonlyMap<string, { name?: string }> }): readonly string[] {
@@ -149,6 +168,6 @@ export class Outcome {
 }
 interface Teacher { when: Predicate; fact: string; place?: string }
 // Who would learn, and what of a condition it could tell (see Knowing).
-// sight: what the company sees and has been, said in words, by which what it would learn is carried from one world to
-// the next (see Outcome.carried); none, never carried.
-export interface Foreseeing { actor: string; foresees(call: Call): boolean; readonly sight?: string }
+// carried: what it would learn is carried from one world to the next, by what it was asked it could foresee (see
+// Outcome.carried); unset, never carried.
+export interface Foreseeing { actor: string; foresees(call: Call): boolean; readonly carried?: boolean }
