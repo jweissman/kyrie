@@ -18,6 +18,9 @@ class Occasion {
   static async start(place: string) {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     GeneratedWorld.put(journey.session, place);
+    // The tinker kits may wait (KitManifest.lazy, OR-7850): put down in the town, the company has them taken up as a
+    // session takes up what it stands near between frames.
+    await journey.session.takeUp();
     return { journey, r: new Runner(journey.session), c: journey.session.campaign };
   }
   static text(s: Said): string { return s.scene.lines.join(' ').replace(/[‘’]/g, "'"); }
