@@ -26,4 +26,13 @@ describe('the room in the barley', () => {
     expect(journey.measure(`${grows}__grown`, glass)).toBe(2);
     expect(knows('grew_second')).toBe(true);
   }, 60000);
+  // The coast's first town stages it too, out past the foot of the headland (woods.kyrt's coastbase), its field the
+  // frost country's (the trampled snow), never the barley of the woods' town.
+  it('on a coast seed, lies past the foot of the headland in the trampled snow', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'coast2', '--as', 'human/warrior/Wenna',
+      '--opening', 'none']));
+    const c = journey.session.campaign;
+    expect(c.installations.map(i => i.id)).toContain(grows);
+    expect(c.module.entities.find(e => e.id === `${grows}__field`)?.name).toBe('the trampled snow');
+  }, 60000);
 });

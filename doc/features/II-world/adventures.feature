@@ -1081,6 +1081,11 @@ Feature: Adventures and their endings
     In: the room in the barley
     Test: on s0, grows between the company's visits, and each return sees it grown
 
+  Scenario: The room that grows staged by the coast's first town too, its field the frost country's
+    Spec: test/features/world/the-room-in-the-barley.pin.test.ts
+    In: the room in the barley
+    Test: on a coast seed, lies past the foot of the headland in the trampled snow
+
   @OR-7401 @P2 @requirement
   Scenario: The adventures census's curious company eats from its pack and buys what a province sells for its way
     Wanted: The vanilla census never buys or eats: Muster's life starved at Day 6 13:46, about 18 h before
