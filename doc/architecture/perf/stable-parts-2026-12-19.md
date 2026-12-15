@@ -71,5 +71,30 @@ twice each, interleaved: 29.3/25.7 and 28.6/24.3 ms on main, 29.2/26.7 and 28.0/
 runs' own spread. Its ceiling was 2 ms a turn and part of its work was kept already (AimAdvances.wanted); not kept.
 So a node pays only where its ceiling is well above the turn's noise (about 1 ms here): none of the frame's parts is.
 
+## The world's questions, counted (the query layer)
+
+A command on the golden walk asks the world about 12,000 questions (test, related, one, measure, outermost), about
+24 ms in all, some 2 µs each; 56% repeat one asked already of the same world (a world is never changed once made:
+World.apply forks). A cache in the world tried (World.test kept for a finished world by the predicate and its
+bindings, its reads noted again on a hit; the gold and the record byte for byte the same) and taken back: it caught 480
+questions a turn of 6,500 (the repeats are the same question built anew each time it is asked, ModuleWriter.call per
+ask, so the predicate is a new object), a miss cost 5 µs for the reads taken with it, and the still turn did not move.
+A key by the question's words would cost what the question does.
+
+So the lever is fewer questions, at the callers that ask the most, each the same as the last turn mostly:
+
+| asker | questions a turn | ms a turn |
+|---|---|---|
+| Outcome (what an act would teach, the world after it asked: outcome.ts:94) | 1,344 | 3.6 |
+| ActionTime.passage (a way's minutes, two questions each) | 1,340 | 2.1 |
+| Masked | 772 | 1.0 |
+| Guarded, KnownCountry, Presence.at, Nearby.within | 1,600 together | 3.4 |
+| the rules' holds and the schemas' asks (rule-holds, schema-asks, operators) | 770 | 3.2 |
+
+ActionTime.passage kept for each world by the passage, measured: 711 asks a turn, 259 misses, 1.6-1.9 ms to 0.8-0.9.
+Each such cut is about a millisecond; together they come to perhaps a tenth of the still turn. The still turn's budget
+is not reached by caching anywhere in the frame or the world; what is left is fewer passes (one reading a turn where
+several parts ask the same of the world) and the legal actions' join delta.
+
 Method: the census script, kept beside this note's evidence in the lead's scratch (stable-parts.ts, ONLY= for a light
 wrap); to be made an instrument (scripts/performance) if the first nodes are built.
