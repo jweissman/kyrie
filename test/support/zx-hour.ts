@@ -177,7 +177,7 @@ export class ZxHour {
     await this.look('the store');
     await this.find(/^Talk to/);
     await this.look('the keeper talked to');
-    await this.take(/^Trade$/);
+    await this.find(/^Trade$/);
     await this.look('the trade');
     const bought = await this.find(/^Torch$|^Candle$|^Chalk$/);
     await this.look('a ware bought');
