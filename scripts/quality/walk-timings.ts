@@ -214,7 +214,15 @@ export class WalkTimings {
     const spent = journeys.flatMap(t => t.legSpent);
     return { leg: { value: this.tenth(this.at(legs, 0.5)), note: `over ${legs.length} legs of ${journeys.length} `
       + `journeys, target 5; a leg's mean by its receipts: ${this.where(spent)}` },
-      leg95: { value: this.tenth(this.at(legs, 0.95)), note: `the slowest ${this.tenth(legs.at(-1) ?? 0)} ms` } };
+      leg95: { value: this.tenth(this.at(legs, 0.95)), note: `the slowest ${this.tenth(legs.at(-1) ?? 0)} ms; the four `
+        + `slowest, each with what its expansion took: ${this.slowest(journeys)}` } };
+  }
+  // The slowest legs, each with its receipts' expansion (what is taken up as the company nears it is a leg's own).
+  private static slowest(journeys: Turn[]): string {
+    const each = journeys.flatMap(t => t.legs.map((ms, i) => ({ ms,
+      expand: (t.legSpent[i] ?? []).reduce((a, x) => a + (x.expand ?? 0), 0) })));
+    return each.sort((a, b) => b.ms - a.ms).slice(0, 4)
+      .map(l => `${this.tenth(l.ms)} (${this.tenth(l.expand)})`).join(', ');
   }
   // The page's legs: a new life on kite told of every town, set out on its first journeys from where the map offers,
   // each EngineHost leg timed whole (a fight on the way pressed through by the company's tactics, as the page can).
