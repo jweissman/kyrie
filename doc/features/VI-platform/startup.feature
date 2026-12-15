@@ -490,6 +490,20 @@ Feature: Start-up and loading
       frame but added 485 warm and 1221 cold to the first act in a client with no frames between (a projection per
       placement taken up), and moved the record's order (a placement taken up is appended to the world), so not landed.
       Next: take-up in the world's order, one projection per take-up, a placement due by its first hook's hour
+    Note: lazy activation's fourth batch (19 Dec, takeup-1219; design-lazy-activation.md, 5 and 6): a placement taken
+      up joins where the world installed whole holds it (JoinOrder, World.placed: its installation, declarations,
+      people, creatures, facts and measures after what the world held at its slot), and placements taken up together
+      are projected and settled once. The record after every command: the golden walk whole and the lazy placements'
+      fixture byte for byte as before; the golden walk's life loses every order difference of its take-ups, and with
+      its five near placements held at the start and taken up before its first command it is byte for byte the same
+      life. Their take-up between frames 552 ms warm (807 before placing read by identity). A game opened again keeps no
+      slots, so a world made ahead differs from the world drawn from its first take-up (test/start-snapshot-world red):
+      not landable until slots are kept with a game. Holding every offered
+      placement through the first frame was tried again (takeup-soon-1219): the quality job's start 4240 ms (main's
+      nightlies 5161, 5497) and startRatio 1073 (1500, 1374; the baseline 1363), but fourteen specs red where the world
+      is read before the first command (a first frame on the placement's green, the first hour's bands, the page and
+      the terminal no longer alike, a world made ahead opened again without slots), so not landed. Next: slots kept
+      with a game; a placement held through the first frame only where nothing before the first command reads it
     Note: measured by its six stages (9 Dec, coldstart-1209: start-stages.ts --kept, five runs, p50, local): to the
       first frame 1911 ms; the country restored 146, its drawing taken up 329, who comes installed 870 (its modules
       loaded and compiled 350, everyone projected 185, its people placed 107, its rules settled 92, their creatures 88,

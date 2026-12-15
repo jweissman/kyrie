@@ -171,13 +171,64 @@ against one). The record was the same over all 65 entries modulo order, never by
 appended to the world, so the first command's changes listed `withheld(arcology__bronze_ring_set_mirror)` after the
 adit's seam, not before it. Not landed.
 
+## Built (19 December, takeup-1219)
+
+5. **Take-up in the world's order.** Each module held back keeps its slot as the world is assembled (JoinOrder: the
+   module, definition, world and creatures as they stood where it would have been installed, and its rank in the
+   installation's order). Taken up, what it brings is set after what the world held at its slot and holds still, and
+   after what was placed before it from an earlier slot, not after everything: its installation, entities,
+   relations, rules, acts, observations, kinds, actors, creatures, facts and measures (World.placed, WorldPlacing);
+   and what it declares that a module after its slot brought first (the wand a part's cache holds, which the den
+   declares: the world whole had it where the den joined). The names the world held stand where they stood after a
+   catch-up (the clock wound back to catch a placement up had moved the watch after every name written since). Where
+   the last module of all is held back, everyone is projected and settled after the loop, as after what would have
+   come before it. A game opened again keeps no slots, and takes up after everything, as before (the next step below):
+   so a world made ahead, taken up in a new process, now differs from the world drawn from the first take-up on (the
+   golden walk from line 33: test/start-snapshot-world, red on CI 49615449030). Not landable until slots are kept.
+6. **One projection per take-up.** Placements taken up together are installed in the world's order and projected and
+   settled once, as the last is in, then each caught up (each had projected everyone again).
+
+   The oracle (every command's `campaign.history`, one line a command, before and after): the golden walk whole and the
+   lazy placements' fixture lazy and eager byte for byte as before. The golden walk's life moved toward the walk
+   installed whole: every order difference of its take-ups (s5 at 34, s4 at 200: the order of `resolution.world` in
+   15 commands) is gone; what remains is where a far placement is caught up (the cell key the master tinker's catalog
+   brings, the tinkers' people at their greens, the order of what a catch-up wrote: one command). And the five near
+   placements held at the start and taken up before its first command, between frames or within it (tried below),
+   give that life's record byte for byte, all 65 commands.
+
+   Its cost (one process, warm, the five near placements taken up at once between frames): 552 ms, of which the
+   installs 256 (load 156, prepare and populate 100), one projection 51, the rules settled 39, what is perceived 29,
+   placing them 81 (the lists 38, the world 34). Read by identity where a join appends, by key only where a part set
+   its own among its host's (the first cut read every list by key: placing 295 ms, the take-up 807).
+
+**Tried again and taken back (takeup-soon-1219): every offered placement held through the first frame.** Those nearer
+than two hexes held too (`soon`), taken up between frames where the page's host takes up what is due, or before the
+first command where nothing took them up between (PlaySession, no step of its own). The golden walk's record was its
+life's byte for byte, its first frame and the frames of its first twenty lines the walk installed whole's, s0's first
+frame and first watch its eager life's. The start fell on CI (the quality job on 037256b8b: to the first frame 4240 ms,
+main's nightlies 5161 and 5497; startRatio 1073, main's 1500 and 1374, the baseline 1363; the first act answered 4408,
+main's 5299 and 5654); locally, interleaved six a side on a loaded machine, to the first frame 4758 -> 4449 ms warm and
+8802 -> 7368 cold, the take-up between frames 836 warm and 1923 cold, the first act after it 286 -> 363 warm and
+304 -> 347 cold (without a take-up between, 1084 and 2032). But the world before the first command lacks them, and
+much reads it there: the lazy fixture's drover, on the green the company begins on, missing from its first frame; the
+notice by Gatesend's well and Hesper Lowe at the old pump likewise; the weir mage's bands of the first hour reckoned
+without the drowned crew, and the fights that cost; the page and the terminal no longer alike (the page's take-up a
+step of its own, the terminal's within its first command: travel as an engine question, the browser and the terminal
+from one checkpoint); and a world made ahead or a country kept on disk, opened again with them held and no slots
+(Set out now on a world made ahead, a life begun into a country kept; its first act 465 -> 1720 ms locally). Fourteen
+specs red on CI 49608200192. Not landed. What it needs: a placement held through the first frame only where nothing
+before the first command reads it (none of its places where the company begins or seen from there, no band of its in
+the first hour's reckoning), the take-up a step in every client alike, and slots kept with a game.
+
 ## The next deferrals, in order
 
-1. Take-up in the world's order: a placement taken up joined where the world installed whole holds it (or the record's
-   changes read in a canonical order), so that holding a placement the first command already touches moves no byte of
-   the record. The precondition for anything in the first hex.
-2. One projection per take-up, however many placements it takes up (today each placement's last install projects
-   everyone): the cost the first act paid above.
+1. Slots kept with a game: a game opened again takes up what it holds after everything, as before 5, so that its
+   record's order differs from the life never kept (and a world made ahead, or a country kept on disk, is such a game);
+   by what each list and each relation held at the slot, not by the objects.
+2. A placement held through the first frame only where nothing before the first command reads it: none of its places
+   where the company begins or seen from there, and none of its bands in the first hour's reckoning; its take-up a
+   step in every client alike (the page's between frames, the terminal's and the runner's before the first command),
+   and kept with a game (1). The fall it would bring is measured above.
 3. A placement due by the hour its first hook may fire (the howe by day 2, the arcology by day 3), declared by its
    scenario beside `lazy` and checked by the oracle, taken up between frames as it nears that hour.
 4. The drawing of the country (825 ms warm: the kits placed and placing 430 of it) is the other dominant stage; it is
