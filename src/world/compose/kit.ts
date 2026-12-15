@@ -40,6 +40,9 @@ export interface KitManifest {
   // levied on a road has nothing to carry out of it. A link declined is not asked of it; one neither made nor
   // declined is a finding (the cold review's REV-01).
   declines?: Record<string, string>;
+  // Whether a placement of it may wait until the company nears it, as a scenario's may (PendingPlacements: held back
+  // where all it binds lies two hexes or more from the start and nothing installed imports it; OR-7850).
+  lazy?: boolean;
 }
 export interface Kit { path: string; manifest: KitManifest; tables: Record<string, DeemValue> }
 

@@ -36,6 +36,15 @@ export class PendingPlacements {
   // Taken up between frames while the company is this near (see due), and parsed ahead from a hex further.
   static readonly taking = 2;
   static readonly ahead = 3;
+  // What a world's manifest offers to hold back: its scenarios' placements (the manifest's own `lazy`) and its kits'
+  // that say they may wait (Realised.lazy, OR-7850: none marked yet, see design-lazy-activation.md), in the
+  // world's order, by where each placement's first module stands among its modules.
+  static offered(manifest: { modules: readonly BundleRequest[]; lazy?: readonly LazyUnit[];
+    composition?: { lazy?: readonly LazyUnit[] } }): LazyUnit[] {
+    const at = new Map(manifest.modules.map((r, i) => [r.id, i]));
+    return [...manifest.lazy ?? [], ...manifest.composition?.lazy ?? []]
+      .map(u => ({ u, i: at.get(u.modules[0]!) ?? -1 })).sort((a, b) => a.i - b.i).map(x => x.u);
+  }
   // The units of the manifest held back from a world being assembled, its first module (the country) installed.
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { source: BundleSource; path: string; start?: string }): Promise<PendingPlacement[]> {
