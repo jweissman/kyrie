@@ -16,8 +16,9 @@ export interface LazyUnit { id: string; modules: string[]; files?: string[]; wor
 // so its people are named as they would have been), the places of the world it binds (its sites, its towns' rooms,
 // the carriers of its word) by entity id, and the generated files it is read from, kept with the game so that a game
 // opened again can take it up.
+// soon: one that lies nearer than `apart`, held only through the first frame (see soon).
 export interface PendingPlacement {
-  id: string; requests: BundleRequest[]; places: string[]; files?: Record<string, string>;
+  id: string; requests: BundleRequest[]; places: string[]; files?: Record<string, string>; soon?: true;
 }
 
 // The world's placements held back until first neared (lazy-provinces.md; SP-02): an s0 life began with fifteen stories
@@ -49,8 +50,9 @@ export class PendingPlacements {
   // The units of the manifest held back from a world being assembled, its first module (the country) installed.
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { source: BundleSource; path: string; start?: string }): Promise<PendingPlacement[]> {
-    const held = this.fit(campaign, units, modules, { start: at.start });
-    return Promise.all(held.map(async ({ unit, requests, places }) => ({ id: unit.id, places,
+    const held = this.fit(campaign, units, modules, { start: at.start, apart: 0 });
+    return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
+      ...far < this.apart ? { soon: true as const } : {},
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
       ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
         const path = at.source.resolve(f, at.path);
@@ -153,6 +155,11 @@ export class PendingPlacements {
   }
   // What a world holds back, and what it has taken up and when.
   static held(campaign: Campaign): readonly PendingPlacement[] { return campaign.tickState.current.held ?? []; }
+  // Those held only through the first frame (OR-7850): every placement offered to wait that lies nearer than `apart`,
+  // held so that the first frame pays for none of them, and taken up between frames, as the page's host takes up what
+  // is due (EngineTakeUp), or before the first command where nothing was taken up between (PlaySession): in either,
+  // in the world's order and as the world installed whole had them at its start (JoinOrder), nothing caught up.
+  static soon(campaign: Campaign): string[] { return this.held(campaign).filter(p => p.soon).map(p => p.id); }
   static neared(campaign: Campaign): readonly { id: string; at: number }[] {
     return campaign.tickState.current.neared ?? [];
   }

@@ -54,18 +54,16 @@ export class JoinOrder {
       definition: JoinOrder.definition };
     const out: KeptJoinOrder = { slots: [...this.slots].map(([id, slot]) => KeptJoins.slot(id, slot, is, keys)),
       ranks: [], entries: [], listed: [] };
-    let listed: Map<unknown, number>[] | undefined;
+    let listed: Map<unknown, number> | undefined;
     // What was placed after every slot still held is never read again (see earlier).
     const top = Math.max(...[...this.slots.values()].map(s => s.rank));
     for (const [k, rank] of this.ranks) {
       if (rank >= top) { continue; }
       if (typeof k === 'string') { out.ranks.push([k, rank]); continue; }
-      listed ??= (['initial', 'semantic'] as const).map(list => new Map(KeptJoins.read(now.module, list)
-        .map((x, i) => [x, i])));
-      const entry = WorldSlots.entryOf(now.world, k as object), at = listed.findIndex(l => l.has(k));
-      if (entry) { out.entries.push([entry, rank]); } else if (at >= 0) {
-        out.listed.push([['initial', 'semantic'][at]!, listed[at]!.get(k)!, rank]);
-      }
+      // An initial fact by its place (a semantic record is never kept: see KeptJoins).
+      listed ??= new Map(KeptJoins.read(now.module, 'initial').map((x, i) => [x, i]));
+      const entry = WorldSlots.entryOf(now.world, k as object), at = listed.get(k);
+      if (entry) { out.entries.push([entry, rank]); } else if (at !== undefined) { out.listed.push(['initial', at, rank]); }
     }
     return out;
   }

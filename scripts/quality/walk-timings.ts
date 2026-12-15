@@ -37,7 +37,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 // the world started and its first frame told, then every turn timed whole and by its parts. One walk serves them all,
 // so that the gate's times cost one start (on a runner, about seven seconds of the job's minutes).
 //   start:      a new life begun and its first frame told (PlayTool.start, then the runner's first account of it)
-//   first:      the start, and the first act answered
+//   first:      the start, and the first act answered (what the world held through the first frame taken up between,
+//               as the page's host takes it up while the player reads: PendingPlacements.soon)
 //   ahead:      the same start taken up from its world made ahead (StartSnapshots, OR-2710: kept as the walk began,
 //               then taken up in a new process, as a player's is) and its first frame told; aheadFirst, its first act
 //   turn:       the median turn, every turn of the walk
@@ -77,6 +78,11 @@ export class WalkTimings {
     this.session = journey.session;
     r.said(); this.reading = 0;
     const begun = performance.now() - t0 - ahead.ms, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
+    // What the world held only through the first frame, taken up between frames as the page's host takes it up while
+    // the player reads (EngineTakeUp, PlaySession.takeUp; OR-7850), counted with the reading, not with a turn.
+    const between = performance.now();
+    await journey.session.takeUp();
+    this.reading += performance.now() - between;
     this.timing(journey.session.campaign);
     const step = this.stepping();
     depths.take(journey.session.told?.question);

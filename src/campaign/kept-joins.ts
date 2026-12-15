@@ -1,4 +1,5 @@
-import { WorldSlots, type KeptEntry, type KeptSlot, type Module, type World, type WorldNamed } from 'kyr-lang';
+import { WorldSlots, type KeptEntry, type KeptSlot, type Module, type SlotReads, type World,
+  type WorldNamed } from 'kyr-lang';
 import type { CampaignDefinition } from './definition';
 
 // A list as a slot held it, kept with a game: runs of the places ([from, to)) among the list as it stands of the
@@ -13,12 +14,15 @@ export interface KeptJoinOrder { slots: KeptSlotOf[]; ranks: [string, number][];
   listed: [string, number, number][] }
 // A slot as JoinOrder holds it: its module's and its definition's lists, its world, its creatures' ids, its rank.
 // Its world: the world itself, or as a game kept it, found again in the world opened when it is taken up (WorldSlots).
+// reads: what was read of it as it was last kept (see list, WorldSlots.kept), once for each list and name as it stands.
 export interface SlotHeld { module: Module; definition: CampaignDefinition; world: World | WorldNamed | KeptWorld;
-  creatures: readonly string[]; rank: number }
+  creatures: readonly string[]; rank: number; reads?: { lists: Map<readonly unknown[], [readonly unknown[], KeptList]>;
+    names: SlotReads } }
 // What a campaign is as it is kept or opened again, read as JoinOrder reads it.
 interface Now { module: Module; definition: CampaignDefinition; world: World; creatures: readonly string[] }
 type Keys = Record<string, readonly string[]>;
 interface KeptWorld { kept: KeptSlot; in: World }
+interface Reads { reads: Map<readonly unknown[], [readonly unknown[], KeptList]> }
 
 // JoinOrder's slots kept with a game and found again in the game opened (OR-7850): every list and every relation as
 // it was at the slot, by what it holds still among the game's own, so that a game opened again, a world made ahead
@@ -28,9 +32,11 @@ export class KeptJoins {
   static slot(id: string, slot: SlotHeld, now: Now, keys: { module: Keys; definition: Keys }): KeptSlotOf {
     const catalog = Object.fromEntries((['items', 'species', 'peoples', 'callings'] as const).map(family =>
       [family, Object.keys(slot.module.catalog?.[family] ?? {})]));
-    return { id, rank: slot.rank, module: this.lists(keys.module, slot.module, now.module),
-      definition: this.lists(keys.definition, slot.definition, now.definition), catalog,
-      creatures: this.list(slot.creatures, now.creatures, []), world: WorldSlots.kept(this.world(slot), now.world) };
+    const reads = slot.reads ??= { lists: new Map(), names: new Map() }, lists = { reads: reads.lists };
+    return { id, rank: slot.rank, module: this.lists(keys.module, slot.module, now.module, lists),
+      definition: this.lists(keys.definition, slot.definition, now.definition, lists), catalog,
+      creatures: this.list(slot.creatures, now.creatures, [], lists),
+      world: WorldSlots.kept(this.world(slot), now.world, reads.names) };
   }
   // A slot found again in a game opened (its world read when it is taken up: the game's world as it was opened).
   static held(kept: KeptSlotOf, now: Now, keys: { module: Keys; definition: Keys }): SlotHeld {
@@ -47,9 +53,10 @@ export class KeptJoins {
     if ('kept' in w) { slot.world = WorldSlots.found(w.kept, w.in); }
     return slot.world as World | WorldNamed;
   }
-  private static lists(of: Keys, was: object, is: object): Record<string, KeptList> {
-    return Object.fromEntries(Object.keys(of).map(list =>
-      [list, this.list(this.read(was, list), this.read(is, list), of[list]!)]));
+  // Not its semantic records, which no game keeps (SemanticRecords.unwritten): a game opened has none to find.
+  private static lists(of: Keys, was: object, is: object, at: Reads): Record<string, KeptList> {
+    return Object.fromEntries(Object.keys(of).filter(list => list !== 'semantic').map(list =>
+      [list, this.list(this.read(was, list), this.read(is, list), of[list]!, at)]));
   }
   private static founds(of: Keys, from: Record<string, KeptList>, is: object): Record<string, unknown[]> {
     return Object.fromEntries(Object.keys(of).map(list => [list, this.found(from[list] ?? [], this.read(is, list))]));
@@ -59,20 +66,19 @@ export class KeptJoins {
   }
   // Read in step with the list as it stands while they are the same (a list a join appends to), the rest by identity;
   // once for each list as a slot held it and as it stands (kept again after every act, its lists not written between).
-  private static readonly listed = new WeakMap<readonly unknown[], WeakMap<readonly unknown[], KeptList>>();
-  private static list(slot: readonly unknown[], now: readonly unknown[], fields: readonly string[]): KeptList {
-    const known = this.listed.get(now)?.get(slot);
-    if (known) { return known; }
+  private static list(slot: readonly unknown[], now: readonly unknown[], fields: readonly string[], at: Reads)
+    : KeptList {
+    const known = at.reads.get(slot);
+    if (known?.[0] === now) { return known[1]; }
     const out: KeptList = [];
-    let at: Map<unknown, number> | undefined;
+    let index: Map<unknown, number> | undefined;
     for (const [n, x] of slot.entries()) {
-      const i = now[n] === x ? n : (at ??= new Map(now.map((y, j) => [y, j]))).get(x), last = out.at(-1);
+      const i = now[n] === x ? n : (index ??= new Map(now.map((y, j) => [y, j]))).get(x), last = out.at(-1);
       if (i === undefined) { out.push({ x: this.named(x, fields) }); } else if (Array.isArray(last) && last[1] === i) {
         last[1]++;
       } else { out.push([i, i + 1]); }
     }
-    if (!this.listed.has(now)) { this.listed.set(now, new WeakMap()); }
-    this.listed.get(now)!.set(slot, out); return out;
+    at.reads.set(slot, [now, out]); return out;
   }
   // What names an entry no longer held: its key's fields (see JoinOrder.key), itself if it is a word.
   private static named(x: unknown, fields: readonly string[]): unknown {
