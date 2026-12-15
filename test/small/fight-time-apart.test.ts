@@ -5,7 +5,8 @@ import type { PlaySession } from '../../src/session/play-session';
 import type { Frame } from '../../src/creation/protocol';
 
 // An act's engine time leaves out the player's own time choosing in a fight (OR-8731: the crystal ball's attack on
-// Captain Morrow said 6,365 ms of engine where the engine's own was 64; the rest was the player choosing).
+// Captain Morrow said 6,365 ms of engine where the engine's own was 64; the rest was the player choosing). The player
+// thinks a second a turn, so the bound holds on CI's slower runners (288 ms of engine there, 19 December).
 describe('an act\'s engine time, with a fight in it', () => {
   it('leaves out the time the fight waited on the player', async () => {
     const t = await Tiny.start(`
@@ -20,7 +21,7 @@ describe('an act\'s engine time, with a fight in it', () => {
     for (let i = 0; i < 400; i++) {
       if (turn()) {
         const t0 = performance.now();
-        await new Promise(r => setTimeout(r, 120));
+        await new Promise(r => setTimeout(r, 1000));
         thought += performance.now() - t0;
         await host.handle({ kind: 'fight', through: true });
       }
@@ -29,7 +30,7 @@ describe('an act\'s engine time, with a fight in it', () => {
     }
     const answered = await acting as Frame | null;
     const engine = (answered ?? posts.at(-1))?.timing?.engine ?? Number.NaN;
-    expect(thought).toBeGreaterThan(100);
+    expect(thought).toBeGreaterThan(900);
     expect(engine).toBeLessThan(thought);
   }, 30000);
 });
