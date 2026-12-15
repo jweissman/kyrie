@@ -1,12 +1,14 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo, Earned } from 'kyr-lang';
+import { type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo, Earned, ModuleWriter }
+  from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
 import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
-import type { WayInfo } from './passage-model';
+import { type WayInfo, PassageModel } from './passage-model';
+import type { Stand } from './stand';
 import type { Chart, Screen } from './screen-types';
 
 // One leg of a journey: by what way, from where to where, and how long it takes.
@@ -299,5 +301,47 @@ export class KnownWays {
     const roads = new Set(Object.values(m.charts ?? {}).flatMap(c => Object.keys(c.roads ?? {})));
     this.roadsOf.set(m, roads);
     return roads;
+  }
+  // Where the company stands and the ways on from it, as the world has it (OR-8712: the aim's lead reads it, never the
+  // page's rows). A way is barred where every way the company knows there is blocked, guarded or wants what it has not
+  // got, and what bars it is the world's bar (bar). A snare's way is crossed at a risk, whatever the company carries to
+  // make it safe (the lead's ruling of 19 December: the rows had called it barred where one way of making it safe
+  // wanted gear). In the order the page lists its exits (Passages.exits): the open first, the nearest kind, by name.
+  private static readonly stood = new WorldMemo<Stand>();
+  static stand(campaign: Campaign, here: string): Stand {
+    const actor = campaign.playerActor ?? 'party', w = campaign.world;
+    return this.stood.of(w, `${actor}|${here}`, () => {
+      const entities = ObservationText.presented(w), shut = new Map<string, boolean>();
+      for (const way of new PassageModel(w, actor, entities).ways(here)) {
+        shut.set(way.to, (shut.get(way.to) ?? true) && ['blocked', 'guarded', 'needs'].includes(way.status));
+      }
+      const passages = new Passages(entities, w, actor), order = KnownWays.order;
+      return { here, ways: [...shut].map(([to, barred]) => {
+        const bars = barred ? this.bar(campaign, here, to) : undefined;
+        return { to, barred, ...bars ? { bars } : {}, rank: order.indexOf(passages.transition(here, to)),
+          name: entities.get(to)?.name ?? to };
+      }).sort((a, b) => Number(a.barred) - Number(b.barred) || a.rank - b.rank || a.name.localeCompare(b.name))
+        .map(({ to, barred, bars }) => ({ to, barred, ...bars ? { bars } : {} })) };
+    });
+  }
+  private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];
+  // What stands on the way from one place to the next and bars it now (the speaking door, sealed).
+  static bar(campaign: Campaign, from: string, to: string): string | undefined {
+    const w = campaign.world, ways = new Set(w.related('connects').filter(l => l.args[1] === from && l.args[2] === to)
+      .map(l => l.args[0]!));
+    const on = w.relates('on') ? w.related('on').filter(r => ways.has(r.args[1]!)).map(r => r.args[0]!) : [];
+    const blocks = w.relates('blocksWhen') ? w.related('blocksWhen') : [];
+    return on.find(t => blocks.some(b => b.args[0] === t && w.test(ModuleWriter.call('state', t, b.args[1]!))))
+      ?? [...ways].map(way => this.works(campaign, way)).find(Boolean);
+  }
+  // A way that opens only while a thing is so (Passage … opening when state(gear, turning), its rule <way>__opens),
+  // still shut: what it turns on bars it (AT-14: the barrow's winch had barred the stair, and the lead knew no bar; as
+  // GlanceLines.works reads a way's works).
+  private static works(campaign: Campaign, way: string): string | undefined {
+    const rule = (campaign.module.rules ?? []).find(r => r.id === `${way}__opens`);
+    if (!rule || !campaign.world.test(ModuleWriter.call('unopened', way))) { return undefined; }
+    const gears: string[] = [];
+    ModuleWriter.conditionCalls(rule.when, c => { if (c.name === 'state') { gears.push(c.args[0]!); } return c; });
+    return gears[0];
   }
 }

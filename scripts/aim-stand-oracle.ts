@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // The oracle of OR-8712's first step: the aim's lead read from where the company stands as the world has it
-// (world: KnownWays' status, by PassageModel, and AimLeading.bar) against the lead read from the page's exits
-// (AimLeading.stand), at every reading of the lead the page makes on
+// (KnownWays.stand, the lead's since 19 December) against the lead read as it was from the page's exits (rows, kept
+// here), at every reading of the lead the page makes on
 // the warrior's golden walk and the first quarter hour's walks, for the aim followed and every aim held. Each
 // disagreement is printed with the ways the two readings part on; the count is what the switch waits on.
 //   bun scripts/aim-stand-oracle.ts [--callings warrior,monk]
@@ -9,9 +9,9 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
-import { Earned, ObservationText } from 'kyr-lang';
-import { PassageModel } from '../src/presentation/passage-model';
-import { Passages } from '../src/presentation/passages';
+import { Earned } from 'kyr-lang';
+import { KnownWays } from '../src/presentation/known-ways';
+import type { ExitRow, Screen } from '../src/presentation/screen-types';
 import type { Stand } from '../src/presentation/stand';
 import { AimLeading } from '../src/presentation/aim-lead';
 import { Undertakings } from '../src/presentation/undertakings';
@@ -27,33 +27,30 @@ export class AimStandOracle {
   static watch(): void {
     AimLeading.stand = this.reading.bind(this, AimLeading.stand.bind(AimLeading));
   }
-  private static reading(page: typeof AimLeading.stand, campaign: Campaign, screen: Parameters<typeof page>[1]): Stand {
-    const stand = page(campaign, screen);
-    if (this.busy) { return stand; }
+  private static reading(world: typeof AimLeading.stand, campaign: Campaign, screen: { place: { id: string } }): Stand {
+    const stand = world(campaign, screen);
+    if (this.busy || !('exits' in screen)) { return stand; }
     this.busy = true;
-    try { this.compare(campaign, stand); } finally { this.busy = false; }
+    try { this.compare(campaign, this.rows(campaign, screen as Screen), stand); } finally { this.busy = false; }
     return stand;
   }
-  // The candidate: where the company stands as the world has it. A way is barred where every way the company knows
-  // there is blocked, guarded or wants what it has not got (a hazard is crossed at a risk), what bars it the world's
-  // bar; in the order the page lists its exits (Passages.exits): the open first, the nearest kind of way, by name.
-  static world(c: Campaign, here: string): Stand {
-    const actor = c.playerActor ?? 'party', w = c.world, entities = ObservationText.presented(w);
-    const shut = new Map<string, boolean>();
-    for (const way of new PassageModel(w, actor, entities).ways(here)) {
-      shut.set(way.to, (shut.get(way.to) ?? true) && ['blocked', 'guarded', 'needs'].includes(way.status));
-    }
-    const passages = new Passages(entities, w, actor), order = this.order;
-    const ways = [...shut].map(([to, barred]) => {
-      const bars = barred ? AimLeading.bar(c, here, to) : undefined;
-      return { to, barred, ...bars ? { bars } : {}, rank: order.indexOf(passages.transition(here, to)),
-        name: entities.get(to)?.name ?? to };
-    }).sort((a, b) => Number(a.barred) - Number(b.barred) || a.rank - b.rank || a.name.localeCompare(b.name));
-    return { here, ways: ways.map(({ to, barred, bars }) => ({ to, barred, ...bars ? { bars } : {} })) };
+  // As the page's exits had it: a way barred where no act at it moves the company and something there is wanting, and
+  // what bars it the world's bar, else what the acts at it are done to. A snare's way with one way of making it safe
+  // wanting gear was barred so: the lead's ruling of 19 December crosses it at a risk, and the specs re-pinned on it
+  // (the barrow's passage to the chamber) read apart here.
+  static rows(c: Campaign, screen: Pick<Screen, 'place' | 'exits'>): Stand {
+    const here = screen.place.id;
+    return { here, ways: screen.exits.map(e => {
+      const barred = !e.acts.some(a => a.moves && !a.disabled) && (!!e.blocked || e.acts.some(a => a.disabled));
+      const bars = barred ? KnownWays.bar(c, here, e.destination.id) ?? this.done(e.acts)[0] : undefined;
+      return { to: e.destination.id, barred, ...bars ? { bars } : {} };
+    }) };
   }
-  private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];
-  private static compare(c: Campaign, page: Stand): void {
-    const current = c.tickState.current, kept = current.following, world = this.world(c, page.here);
+  private static done(acts: ExitRow['acts']): string[] {
+    return [...new Set(acts.flatMap(a => [...a.targets ?? [], ...this.done(a.children ?? [])]))];
+  }
+  private static compare(c: Campaign, page: Stand, world: Stand): void {
+    const current = c.tickState.current, kept = current.following;
     try {
       for (const o of Undertakings.held(c)) {
         const key = `${c.history.length}|${page.here}|${o.id}|${JSON.stringify(page)}`;

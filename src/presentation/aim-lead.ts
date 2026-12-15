@@ -1,7 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Entity, type Objective, EntityIndex, Spatial, ModuleWriter, WorldMemo } from 'kyr-lang';
+import { type Entity, type Objective, EntityIndex, Spatial, WorldMemo } from 'kyr-lang';
 import type { Stand } from './stand';
-import type { ExitRow, Screen } from './screen-types';
 import { Stakes } from './stakes';
 import type { ResolvedTarget } from './objective-target';
 import { AimAdvances } from './aim-advances';
@@ -42,20 +41,12 @@ export class AimLeading {
   // toward what the aim names (in the drain, its letters unfound, the way to the undercroft had been gold, and there
   // the way back to the drain: the first quarter hour's census, 19 November).
   // The page's: at where its screen stands (stand).
-  static at(campaign: Campaign, screen: Pick<Screen, 'place' | 'exits'>): AimLead | undefined {
+  static at(campaign: Campaign, screen: { place: { id: string } }): AimLead | undefined {
     return this.of(campaign, this.stand(campaign, screen));
   }
-  // Where the page's screen stands, from its exits: a way barred where no act at it moves the company and something
-  // there is wanting, and what bars it the world's bar, else what the acts at it are done to. Read from the world's
-  // ways instead (scripts/aim-stand-oracle.ts), the lead agreed at 1259 of 1261 readings; the two apart are a snare's
-  // way with one way of making it safe wanting gear, which the rows call barred and the world crosses at a risk.
-  static stand(campaign: Campaign, screen: Pick<Screen, 'place' | 'exits'>): Stand {
-    const here = screen.place.id;
-    return { here, ways: screen.exits.map(e => {
-      const barred = !e.acts.some(a => a.moves && !a.disabled) && (!!e.blocked || e.acts.some(a => a.disabled));
-      const bars = barred ? this.bar(campaign, here, e.destination.id) ?? this.done(e.acts)[0] : undefined;
-      return { to: e.destination.id, barred, ...bars ? { bars } : {} };
-    }) };
+  // Where the page's screen stands: as the world has it (KnownWays.stand, OR-8712), never read from its rows.
+  static stand(campaign: Campaign, screen: { place: { id: string } }): Stand {
+    return KnownWays.stand(campaign, screen.place.id);
   }
   static lies(campaign: Campaign, stand: Stand): boolean {
     const lead = this.of(campaign, stand);
@@ -272,29 +263,6 @@ export class AimLeading {
     const line = Spatial.ancestry(byId, id), site = line.find(e => e.space?.kind === 'site')?.id;
     const under = byId.get(id)?.space?.shelter === 'underground' ? line[1]?.id : undefined;
     return site ?? (under && `${under}:under`);
-  }
-  // What stands on the way from one place to the next and bars it now (the speaking door, sealed).
-  static bar(campaign: Campaign, from: string, to: string): string | undefined {
-    const w = campaign.world, ways = new Set(w.related('connects').filter(l => l.args[1] === from && l.args[2] === to)
-      .map(l => l.args[0]!));
-    const on = w.relates('on') ? w.related('on').filter(r => ways.has(r.args[1]!)).map(r => r.args[0]!) : [];
-    const blocks = w.relates('blocksWhen') ? w.related('blocksWhen') : [];
-    return on.find(t => blocks.some(b => b.args[0] === t && w.test(ModuleWriter.call('state', t, b.args[1]!))))
-      ?? [...ways].map(way => this.works(campaign, way)).find(Boolean);
-  }
-  // A way that opens only while a thing is so (Passage … opening when state(gear, turning), its rule <way>__opens),
-  // still shut: what it turns on bars it (AT-14: the barrow's winch had barred the stair, and the lead knew no bar; as
-  // GlanceLines.works reads a way's works).
-  private static works(campaign: Campaign, way: string): string | undefined {
-    const rule = (campaign.module.rules ?? []).find(r => r.id === `${way}__opens`);
-    if (!rule || !campaign.world.test(ModuleWriter.call('unopened', way))) { return undefined; }
-    const gears: string[] = [];
-    ModuleWriter.conditionCalls(rule.when, c => { if (c.name === 'state') { gears.push(c.args[0]!); } return c; });
-    return gears[0];
-  }
-  // Else what the acts at a way are done to (the speaking door, under "Look at the speaking door").
-  private static done(acts: ExitRow['acts']): string[] {
-    return [...new Set(acts.flatMap(a => [...a.targets ?? [], ...this.done(a.children ?? [])]))];
   }
   // The places on the quickest way from one place to another (the first first), or none: by the ways the company
   // knows (KnownWays), with those something bars (what bars the first is the step), never through a room it has not
