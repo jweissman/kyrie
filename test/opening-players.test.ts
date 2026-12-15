@@ -252,3 +252,55 @@ describe("the oubliette's knot", () => {
     expect(h.glanced.glance.acts.find(a => a.continues)?.label).toMatch(/^Tell Morrow he has no right to the mill/);
   }, 60000);
 });
+
+// The oubliette's cold plays mended (open-1219's three blind bots on the runner, doc/architecture/mission-22/beta/cold/
+// results/2026-12-19-*-knot), each where a life the bots played met it, a woodcraft-poor thief's: what is said of noon
+// holds by the world's clock (OR-8803); the match, sheltered, within reach (OR-8804); the rats heard before the act
+// that brings them, and a life they beat told how it mends, and mended (OR-8805).
+const thief = async (): Promise<Journey> =>
+  (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Nest', '--opening', 'oubliette']))).journey;
+const hp = (j: Journey) => j.screen().party.map(m => [m.hp, m.maxHp]);
+describe("the oubliette's cold plays", () => {
+  it('says noon as to come only before it, and the hanging as done after it (OR-8803)', async () => {
+    const j = await thief(), seen = () => j.screen().observed.map(o => o.text).join(' ');
+    expect(seen()).toMatch(/hangs my father from our own wheel at noon/);
+    await j.play('Wait an hour', 'Wait an hour', 'Wait an hour', 'Wait an hour');
+    await j.play('Wait an hour');
+    expect(j.holds('dead', 'oubliette__miller')).toBe(true);
+    // What is said in the dark after it reads it as done.
+    expect(seen()).not.toMatch(/noon/);
+    expect(seen()).toMatch(/hanged/);
+  }, 60000);
+  it('puts the first match within reach of a woodcraft-poor life with its back to the draught (OR-8804)', async () => {
+    const j = await thief(), strike = () => j.choices().find(c => c.label.startsWith('Strike a match'))?.label ?? '';
+    expect(strike()).toMatch(/beyond you|unlikely/);
+    await j.play('Turn your back to the draught');
+    expect(strike()).toMatch(/an even chance|likely|sure/);
+    expect(strike()).not.toMatch(/unlikely/);
+  }, 60000);
+  it('lets the rats be heard before the pickup that brings them, and tells a life they beat how it mends (OR-8805)',
+    async () => {
+      const j = await thief(), broken: string[] = [];
+      await played(j, [...lit, 'Bank the fire', ['Take Kell as he steps off the ladder', 'pass'],
+        'To the wheel-race cellar'], broken);
+      expect(at(j, 'oubliette__rats')).not.toBe('region__s1_oubliette_cellar');
+      expect(j.latest).toMatch(/squeal/);
+      await played(j, ['@take_item(oubliette__held_2,region__member_party_1)'], broken);
+      // Met hurt, as the gold-ignorer met them (7 to 1 in three misses): at one hit point, the rats' first bite fells it.
+      type Lease = { creatures: { state: { hp: number } }[]; commit(c: unknown): void; release(): void };
+      const lease = (j.campaign as unknown as { creatures: { acquire(ids: string[]): Lease } }).creatures
+        .acquire([j.campaign.state.partyIds[0]!]);
+      try { lease.creatures[0]!.state.hp = 1; lease.commit(lease.creatures); } finally { lease.release(); }
+      const yielded = () => j.holds('yielded', 'party', 'oubliette__rats');
+      for (let n = 0; n < 12 && !yielded() && j.offers('Attack'); n++) { await j.play('Attack'); }
+      expect(yielded()).toBe(true);
+      expect(hp(j)[0]![0]).toBeLessThan(hp(j)[0]![1]!);
+      expect(j.latest).toMatch(/straw/);
+      // The pit's straw a bed: lain up on (the rest broken while Aled is taken up to the wheel and hanged), the life
+      // comes up whole.
+      await played(j, ['To the oubliette'], broken);
+      for (let n = 0; n < 3 && hp(j)[0]![0]! < hp(j)[0]![1]!; n++) { await played(j, ['Rest six hours'], broken); }
+      expect(hp(j)[0]![0]).toBe(hp(j)[0]![1]!);
+      expect(broken).toEqual([]);
+    }, 60000);
+});

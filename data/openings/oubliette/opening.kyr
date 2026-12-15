@@ -32,5 +32,8 @@ Module oubliette "The mill at the ford" {
     Assert travelsWith(wenna, party). }
   Rule wenna_comes when travelsWith(wenna, party) and at(wenna, pit) { Retract at(wenna, pit). }
   Rule miller_comes when travelsWith(miller, party) and at(miller, cellar) { Retract at(miller, cellar). }
+  // The pit's dry straw a bed once the grate is open over it (OR-8805, a cold play: beaten by the race rats, a life had
+  // stood at one hit point in the cellar with nowhere to lie up): a rest there mends, at the hours it costs.
+  Rule pit_bed when grateForced(party) and not restful(pit) { Assert restful(pit). }
   Goal false.
 }

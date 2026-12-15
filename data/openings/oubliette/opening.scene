@@ -152,6 +152,7 @@ the heap is not yet gathered: not pileGathered(you, cellar)
 the cellar is safe to search: clear(you) or not at(rats, cellar)
 the bell-rope comes next: freed(you) or companyFull(you)
 the rats are in the cellar: at(rats, cellar)
+the rats are still in the race: not at(rats, cellar) and not clear(you)
 the rats are alive: not dead(rats)
 Morrow is not routed: not routed(captain)
 Morrow is alive: not dead(captain)
@@ -244,10 +245,12 @@ o_wenna: Wenna is under the race-grating. Lever it up with the iron bar.; when y
 o_miller: Aled Hale is roped to his own wheel-shaft. Cut him loose.; when the rats are dealt with and your gear is back and Wenna is out of the pit and Aled is still bound and Aled is roped in the cellar and Morrow holds the mill and you are in the mill and the company has room; toward Aled
 o_rats: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.; when the rats are in the cellar and you are in the mill and not the rats are dealt with and the rats are alive and not the rats are routed; toward the cellar
 o_bell: The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.; when the rats are dealt with and your gear is back and the bell-rope comes next and not the bell-rope is cut and Morrow holds the mill and you are in the mill; toward the alarm-bell rope
-o_yard: Captain Morrow keeps the mill yard. Stop him before noon.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill; toward the yard
+o_yard: Captain Morrow keeps the mill yard. Stop him before noon.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill and it is before noon; toward the yard
+o_yard_late: Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill and it is noon; toward the yard
 o_parley: Captain Morrow holds the mill yard by no right. Talk him off it.; when you have seen the yard and Morrow is in the yard and you are in the mill and the talk is untried and you have grounds against Morrow and the bell-rope is cut; toward the yard
 o_morrow: Captain Morrow stands in the mill yard, under the noose on the wheel. Trick him or beat him.; when you have seen the yard and Morrow holds the mill and you are in the mill and the talk is spent and Morrow is not routed and Morrow is alive; toward the yard
-o_slip: Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.; when you have seen the yard and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed; toward the cellar
+o_slip: Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.; when you have seen the yard and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and it is before noon; toward the cellar
+o_slip_late: Morrow is too much for you. Slip out by the wheel-slot to the ford.; when you have seen the yard and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and it is noon; toward the cellar
 ---
 ## Places
 THE PIT: The oubliette
@@ -325,13 +328,15 @@ SCENE THE PIT, DARK at pit when the pit is dark
 [when no match is struck yet and your reason is the brothers' letter] WENNA (in the dark). You came over the ford at dusk with a sealed letter. Morrow saw the seal and took you for the lord's clerk, come to count our tolls.
 [when no match is struck yet and your reason is the dead man's map] WENNA (in the dark). They found a dead man's map on you at the ford, with a cross on it. Morrow thinks you came for our silver.
 [when no match is struck yet and your reason is your sister] WENNA (in the dark). You were at Father's table, asking after your sister, when Morrow's riders came in. Bad luck, stranger.
-[when no match is struck yet] WENNA (through the bars). Morrow hangs my father from our own wheel at noon. I've a flint, and all my tinder's wet. You're lying on the only dry straw down here. Have you a light?
+[when no match is struck yet and it is before noon] WENNA (through the bars). Morrow hangs my father from our own wheel at noon. I've a flint, and all my tinder's wet. You're lying on the only dry straw down here. Have you a light?
+[when no match is struck yet and Aled is on the rope] WENNA (through the bars). They're taking Father up to the wheel. I've a flint, and all my tinder's wet. You're lying on the only dry straw down here. Have you a light?
+[when no match is struck yet and Aled is dead] WENNA (through the bars, low). They've hanged Father. I've a flint, and all my tinder's wet. You're lying on the only dry straw down here. Have you a light?
 [as felt] [when no match is struck yet] *Three dry matches in your boot. Overhead, boots on the boards: Kell, sitting on the grate.*
 [as felt] [when two matches are left] *Pitch dark. Two matches left.*
 [as felt] [when one match is left] *Pitch dark. One match left.*
 * Turn your back to the draught [when you have a match left and you face the draught; 1 minute; press hold; about: The cold falls straight down from the grate. A body can stand in its way, and hide a flame from the man above.]
     *You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now, and the grate sees only your back.*
-    (your back is to the draught) (the draught against 16) -> again
+    (your back is to the draught) (the draught against 12) -> again
 * Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way; press long on the last; about: A sulphur match, dry in its oilcloth. The draught from the grate wants it out.]
     success: *The straw takes. Across the pit, behind a grille in a low drain-arch, a young woman stands to her waist in black water.* -> the pit, lit
     failure: *The match flares blue, and the draught snuffs it.* -> again
@@ -353,8 +358,10 @@ SCENE THE PIT, DARK at pit when the pit is dark
 ---
 SCENE THE PIT, LIT at pit when the pit is lit
 [teaches the threat] *A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.*
-* when you can see and Morrow has yet to hear you and you face the draught:
+* when you can see and Morrow has yet to hear you and you face the draught and it is before noon:
     MORROW (through the grate). Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon. (Morrow has heard you) (Kell is listening)
+* when you can see and Morrow has yet to hear you and you face the draught and it is noon:
+    MORROW (through the grate). Light down there? Hear me, miller's girl! Tell your new friend where it's hid, or you go up on the wheel beside him. (Morrow has heard you) (Kell is listening)
 * when the pit is lit and Wenna is in the pit and you have yet to hear Wenna's plan and you are not caged: [teaches plan]
     WENNA (through the bars). Father leaded this grille in himself. Get yourself out, then get me out. Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone. He has the key.
     WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.
@@ -371,9 +378,9 @@ SCENE THE PIT, LIT at pit when the pit is lit
     failure: *Kell twists away and goes up the ladder like a cat, shouting.* (Kell got away) -> back
         KELL (above). Captain! They're loose in the hole!
         *The ladder goes up after him. The bolt slams home.*
-        MORROW (through the grate). Clever. Then stay down there till noon.
+        MORROW (through the grate). Clever. Then stay down there and rot.
         *Boots go off across the boards, and the grate is left unwatched.*
-* Climb to the grate and wrench at its rusted bar [when Kell got away and the grate still holds and you are not caged; brawn against the grate 16, or 12 when you have the straw rope; 10 minutes; cost: Wet stone up to the grate. A fall is a bruise, and the hour runs on toward noon.]
+* Climb to the grate and wrench at its rusted bar [when Kell got away and the grate still holds and you are not caged; brawn against the grate 16, or 12 when you have the straw rope; 10 minutes; cost: Wet stone up to the grate. A fall is a bruise, and the hour runs on.]
     success: *The rusted bar comes out of the stone. You lift the grate on your shoulders and roll out onto the cellar boards.* (the grate is forced) -> back
     failure: *Your fingers slip on the wet stone. You drop back into the straw, and the bar is looser for it.* (the grate easier by 2) -> again
 ---
@@ -384,7 +391,7 @@ SCENE wenna-talk with wenna
 WENNA (CONT'D). Wenna Hale. The miller's daughter. I spat in Morrow's face, so he threw me in the wet pen to cool off.
 > [id wenna_silver] [once] [when you know Morrow's threat] Ask Wenna about the toll-silver
 WENNA (CONT'D). The mill takes the ford toll by charter. When the last lord died, Father stopped paying his share. Forty years of ford tolls under the wheel-pit floor.
-WENNA. So at noon he hangs, the stubborn fool.
+WENNA. And Father won't tell Morrow where, the stubborn fool.
 (you know where the silver lies)
 > [id wenna_out] [once] [when you have yet to see the cellar] Ask Wenna how to get out
 WENNA (CONT'D). It's the toll-pit. The grate's bolted from above, and Kell sits on it with the key. Nobody climbs out while he's up there. Kell has to come down to us.
@@ -398,17 +405,23 @@ SCENE THE CELLAR at cellar
 [when your gear lies in the heap] *Your gear lies in a heap by the wheel-shaft, where Morrow's men threw it.*
 [when Wenna is in the pit] *At the race-edge, an iron grating shuts the wet pen's drain. Wenna's fingers grip it from below.*
 [when the bar is still on the shaft] *An iron bar hangs on a hook on the wheel-shaft.*
+[when Aled is dead] *Cut ropes lie round the wheel-shaft, where Aled Hale was bound.*
+[when the rats are still in the race] *Something squeals down in the race, under the floor.*
 * when the rats are dealt with and you are in the cellar and Wenna is with you:
     WENNA. Good. Now that bell-rope, before one of them up there leans on it.
-* when you are in the cellar and the rats are dealt with and Aled is still bound and Wenna is with you:
+* when you are in the cellar and the rats are dealt with and Aled is still bound and Aled is roped in the cellar and Wenna is with you:
     ALED. Wenna? Wenna, girl, is that you?
     *A man roped to the wheel-shaft lifts his swollen face.*
+* when you yielded to the rats and you are in the cellar and Wenna is in the pit and Aled is still alive:
+    WENNA (through the grating). They had the better of you. Lie up on the dry straw in the pit till you're whole, if Father can wait that long.
+* when you yielded to the rats and you are in the cellar and Wenna is in the pit and Aled is dead:
+    WENNA (through the grating). They had the better of you. Lie up on the dry straw in the pit till you're whole.
 * Take the iron bar off the wheel-shaft [when the rats are dealt with and the bar is still on the shaft; 1 minute; about: Aled's millwright's bar, as long as your arm.]
     *The bar is cold and heavy, long enough to lever with.* (you have the iron bar) -> back
 * Lever up the race-grating, and pull Wenna out [when you have the iron bar and Wenna is in the pit and you are without Wenna and the company has room; 10 minutes]
     *The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor.* (Wenna joins you) -> back
     WENNA. Took you long enough.
-* when you are in the cellar and the rats are dealt with and Aled is still bound and you are without Wenna:
+* when you are in the cellar and the rats are dealt with and Aled is still bound and Aled is roped in the cellar and you are without Wenna:
     ALED. Who's there? If you're Morrow's, get it over with.
     *A man roped to the wheel-shaft lifts his swollen face.*
 * Cut Aled Hale loose from the wheel-shaft [speaker Aled; when Aled is roped in the cellar and Aled is still bound and the company has room; 2 minutes]
@@ -430,7 +443,7 @@ SCENE THE CELLAR at cellar
 * Lift the wheel-pit flags and dig [when you know where the silver lies and the rats are dealt with and the silver is still under the floor and Morrow holds the mill; 20 minutes; about: The lord's share of forty years of tolls lies under the wheel-pit floor.]
     *Under the flags, a sack of black pennies, forty years of them. It takes both arms to lift.*
     (you carry the toll-silver) -> back
-* Slip out through the wheel-slot to the ford [when your gear is back and Morrow holds the mill and the wheel-slot is untried; stealth against the slip 13; 10 minutes; cost: Morrow stands at the wheel overhead. Seen, you are pitched into the ford. Either way, Aled hangs at noon.]
+* Slip out through the wheel-slot to the ford [when your gear is back and Morrow holds the mill and the wheel-slot is untried; stealth against the slip 13; 10 minutes; cost: Morrow stands at the wheel overhead. Seen, you are pitched into the ford. Either way, Aled is left to Morrow's noose.]
     success: *Out on the paddles, down into the race. Over your head Morrow whistles at his noose. The ford takes you to the road below the mill.* (you are on the road below the mill) -> back
     failure: *A paddle groans under you. Morrow looks down into the race.* (you are pitched into the ford) -> back
         MORROW. Rats in my wheel!
@@ -520,6 +533,8 @@ SCENE AS THE DAY GOES ON
     *Aled cuts the noose down from the wheel and stays by his mill.* (Aled stays at his mill)
 * when Morrow is gone and Wenna is with you:
     WENNA. They rode for {town}. I'm coming. I want to see where they stop.
+* when Aled is dead and you are in the mill and you are not caged and you are out of the yard and Morrow holds the mill: [teaches hanged]
+    *Overhead, the wheel creaks once under a weight, and the riders laugh.*
 * when Aled is dead and you are caged and the grate is still bolted: [teaches hanged]
     *Overhead, the yard goes quiet. The wheel creaks once under a weight, and the riders laugh.*
 * when Aled is dead and Wenna is with you and you are out of the mill and you slipped out: [teaches hanged]
@@ -530,7 +545,7 @@ SCENE AS THE DAY GOES ON
 ---
 EVENT thrown_out when you yielded in the yard and Morrow holds the mill and you are in the yard and you are still on your feet and you are not caged
 *Morrow's men drag you back down the steps and drop you through the grate. The bolt shoots home over your head.*
-MORROW (CONT'D). Back in your hole. You can listen to him swing at noon.
+MORROW (CONT'D). Back in your hole. You can listen to him swing.
 (you are dropped back in the pit)
 ---
 EVENT dragged_back when you are caged and Aled is with you
