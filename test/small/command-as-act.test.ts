@@ -7,6 +7,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerView } from '../../src/presentation/player-view';
 import { CommandCoordinator } from '../../src/session/command-coordinator';
+import { EngineHost } from '../../web/engine/engine-host';
 
 // OR-8696 with OR-8695 (maturity-order-2026-12-19.md, step 2): a client may send the grounded act its row carries
 // (row.action.id), the row's id kept as the command's key; the coordinator takes it against the legal actions
@@ -63,5 +64,16 @@ describe('a command given as its act (OR-8696)', () => {
     expect(CommandCoordinator.act(s.campaign, 'wait')).toBe(act);
     expect(CommandCoordinator.act(s.campaign, 'wait', 'wait(nobody)')).toBe(act);
     expect(() => CommandCoordinator.act(s.campaign, 'ring')).toThrow();
+  });
+  it('is sent by the page\'s host as its row\'s act, never found again through the frame', async () => {
+    const s = await begun(), act = PlayerFrame.of(s.campaign).row('wait')!.action.id, host = new EngineHost(() => undefined);
+    (host as unknown as { session: PlaySession }).session = s;
+    const resolve = PlayerView.resolve.bind(PlayerView);
+    let found = 0;
+    PlayerView.resolve = (c, command) => { found++; return resolve(c, command); };
+    try { await host.handle({ kind: 'perform', command: 'wait' }); } finally { PlayerView.resolve = resolve; }
+    expect(found).toBe(0);
+    expect(s.campaign.history.at(-1)!.action).toBe(act);
+    expect(s.transcript.steps.map(t => t.command)).toEqual(['wait']);
   });
 });
