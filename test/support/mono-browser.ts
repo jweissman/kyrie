@@ -22,6 +22,16 @@ export class MonoBrowser {
     await page.reload();
     return { page, errors, driver: new MonoDriver(page, options.pointer) };
   }
+  // A life set out as a spec scripts it (kyrieMono.begin, as a kept walk is played again): one with no birth sign
+  // meets on its way in what the country alone draws (Origins.meeting), never what a life made at creation draws by
+  // who it is, so its first scene stands still when names or the making change (OR-8722: a1's kin's default life,
+  // renamed, met the pedlar and the robbers where the specs had met the wagoner and his cart).
+  static async scripted(page: Page, seed: string, origin: string, classId = 'warrior') {
+    await page.waitForFunction(() => 'kyrieMono' in window, null, { timeout: 120000 });
+    await page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed, origin,
+      party: [{ name: 'Wenna', raceId: 'human', classId }] })})`);
+    await page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
+  }
   // The address with the painted page asked for, where it asks for no rendering: the Spectrum is the default (the
   // owner, 29 November), and these specs test the painted dress.
   static dressed(query: string): string {

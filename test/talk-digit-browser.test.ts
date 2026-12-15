@@ -68,10 +68,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a digit in a conversation, in the b
       await context.addInitScript(`(${Digits.script.toString()})()`);
       const page = await context.newPage(), errors: string[] = [];
       page.on('pageerror', e => errors.push(String(e)));
-      await page.goto(`file://${join(site, 'mono.html')}?world=a1&origin=kin&render=painted`);
-      await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
-      await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+      await page.goto(`file://${join(site, 'mono.html')}?world=a1&render=painted`);
+      // A scripted life, which meets the wagoner on the causeway (MonoBrowser.scripted).
+      await MonoBrowser.scripted(page, 'a1', 'kin');
       await Digits.idle(page);
       await page.click('[data-act$="#talk"]');
       await page.waitForSelector('[data-mode="talk"] .talk [data-number]', { timeout: 60000 });

@@ -30,10 +30,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the menu while an act is taken', ()
 
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`stands still at ${size.width}×${size.height}`, async () => {
-      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1&origin=kin' });
-      await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
-      await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }); await d.settle(); await d.enter();
+      const { page, errors, driver: d } = await MonoBrowser.page(browser, size, { site, query: '?world=a1' });
+      // A scripted life, which meets the wagoner and his cart on the causeway (MonoBrowser.scripted).
+      await MonoBrowser.scripted(page, 'a1', 'kin'); await d.settle(); await d.enter();
       await page.waitForTimeout(800);
       // An act done where the company stands: the wagoner's cart looked at (it neither talks nor goes anywhere; its
       // wheel is the cart's own act, drawn once the cart is looked at).
