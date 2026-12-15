@@ -182,7 +182,8 @@ export class WorldAssembler {
     const own = WorldGrid.seed(seed, ...at);
     // Where it lies is known before it is named: the first country is named in Common (CommonNames.first).
     const d = { ...WorldGrid.land(seed, at, drawn), at };
-    const laid = this.lay(d, own, { world: seed, taken, clear: ReferenceSettlement.country(seed, at, d.terrain) });
+    const clear = ReferenceSettlement.country(seed, at, d.terrain, d.ancestry);
+    const laid = this.lay(d, own, { world: seed, taken, clear });
     const region = { ...StrategicAtlas.named(PlaceNames.render(RegionPeoples.settle(laid, RandomStreams.key(own, 'world')))),
       at, beyond: WorldGrid.beyond(seed, at) };
     // Every country knows what authored country lies beyond it, where one does.

@@ -663,15 +663,15 @@
 --- marshbase
   Place {t}_wood "the fen beyond {town}" is site within {t} at 0, 4.
   Place {t}_wood_edge "the end of the causeway" is room within {t}_wood at 1, 2 outdoors.
-  Place {t}_wood_ride "the old causeway" is room within {t}_wood at 1, 1 outdoors.
+  Place {t}_wood_ride "the causeway" is room within {t}_wood at 1, 1 outdoors.
   Place {t}_wood_burners "the reed-cutters' staithe" is room within {t}_wood at 2, 1 outdoors.
   Place {t}_wood_wallow "the black mere in the reeds" is room within {t}_wood at 0, 1 outdoors.
   Passage {t}_wood_path "the boardwalk out of the town" is path between {t}_green and {t}_wood_edge taking 15 minutes.
-  Passage {t}_wood_into "the old causeway into the fen" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
+  Passage {t}_wood_into "the causeway into the fen" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
   Passage {t}_wood_burnway "the cut through the reeds to the staithe" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
   Passage {t}_wood_runs "the reed-runs out to the mere" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
-  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "The boards end at a bank of black peat. An old causeway of laid stones goes on out into the reeds, a foot above the water.".
+  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "The boards end at a bank of black peat. A causeway of laid stones goes on out into the reeds, a foot above the water.".
   Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The fen is one flat dark. Water talks among the reeds, and the causeway is lost a pace out without a light.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The causeway runs straight out through reeds higher than your head. Here and there a stone is gone, and the water shows under it.".
   Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "On the causeway the dark is complete. A heavy fish rolls in the water close by. The reeds hiss.".
@@ -702,7 +702,7 @@
     Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the bench above it, and a closed eye.".
   }
   Item {t}_wood_herbs "a bunch of bog-myrtle" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
-  Discovery {t}_wood_wort "Bog-myrtle grows along the old causeway where the stones are sunk." {
+  Discovery {t}_wood_wort "Bog-myrtle grows along the causeway where the stones are sunk." {
     Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it. You pick what you can carry.".
   }
   // The beast of the fen: it fights for its mere, and another comes in a season later.
@@ -715,7 +715,7 @@
   Entity {t}_wood_seen: fact "Beyond the last staithe at {town} the fen goes out flat to an island of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last staithe the reeds go out flat to the sky. Far out, an island stands up with grey stones along its back." teaches {t}_wood_seen.
   Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the fen" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'{advice},' says {{dealer}}. 'Bring back bog-myrtle: there's a price for it here. Stay out of the reed-runs to the mere. A pike took a dog off the bank there last summer, no small dog either.'".
+    Says "'{advice},' says {{dealer}}. 'Bring back bog-myrtle: there's a price for it here. Mind the reed-runs to the mere: a pike took a dog there last summer.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   Relation {t}_wood_met(group). Relation {t}_wood_shown(group).
@@ -724,7 +724,7 @@
     On discuss { Assert {t}_wood_met(actor). }
   }
   Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'Bog-myrtle, then,' says {{dealer}}. 'It grows along the old causeway, where the stones have sunk. Bring it here for a price.'".
+    Says "'Bog-myrtle, then,' says {{dealer}}. 'It grows along the causeway, where the stones have sunk. Bring it here for a price.'".
     On discuss { Assert knows(actor, {t}_wood_wort). }
   }
   Topic {t}_wood_why_stones with {dealer} "Say you are going out to the old stones" answering {t}_wood_why when true {
@@ -738,7 +738,7 @@
     Resolve check(actor, deception, dc_fair).
     On success { Assert knows(actor, {t}_wood_tracks). }
     On failure { Assert knows(actor, {t}_wood_stones_known). }
-    Result "'Then keep out of the reed-runs,' says {{dealer}}. 'There's a pike in the black mere off the causeway. Where the feathers float, that's its water.'".
+    Result "'Then mind the reed-runs,' says {{dealer}}. 'There's a pike in the black mere off the causeway. Where the feathers float, that's its water.'".
     Otherwise "'Passing through,' says {{dealer}}, and laughs. 'Nobody passes through a fen. You've the stones in your face. {slope} Ask at the shrine before you go.'".
   }
   Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
@@ -755,7 +755,7 @@
     Otherwise "You call it sweet willow. 'Bog-myrtle,' says {{dealer}}. 'I can teach you the fen's signs. Five coin.'".
   }
   Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
-    Says "'Bog-myrtle, against the midges and the fever,' says {{dealer}}. 'I could teach you the fen's signs. Five coin.'".
+    Says "'Bog-myrtle, against the fen fever,' says {{dealer}}. 'I could teach you the fen's signs. Five coin.'".
   }
   Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read the fen" {
     Speaker {dealer}.
@@ -822,16 +822,16 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
-// The way out to the stones, drawn for each world (FirstDeep.approach): along the old causeway, by boat from the
+// The way out to the stones, drawn for each world (FirstDeep.approach): along the causeway, by boat from the
 // reed-cutters' staithe, or along the dyke from the end of the causeway. The staithe's way is the open water, a punt
 // poled across it, which the fen floods past poling but for the day's light; the reed-runs from the staithe always
 // open beside it; the gold leads by the runs.
 --- marshapproach causeway
->> lie: at the far end of the old causeway
->> advice: Go out to the end of the boards and along the old causeway
+>> lie: at the far end of the causeway
+>> advice: Go out to the end of the boards and along the causeway
 >> keep: stay on the causeway
 >> slope: The causeway runs straight out to the island.
->> route: the boardwalk, then the old causeway out to the island
+>> route: the boardwalk, then the causeway out to the island
 >> from: burners
 >> topx: 2
 >> topy: 0
@@ -839,7 +839,7 @@
   Passage {t}_wood_beeches "the reed-runs up from the staithe" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the causeway out to the island" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Where the causeway ends, an island stands up out of the reeds, grey stones in a broken row along its back." teaches {t}_wood_stones_known.
-  Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the old causeway.".
+  Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the causeway.".
   Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
@@ -847,7 +847,7 @@
 >> lie: across the water from the reed-cutters' staithe
 >> advice: Go out along the causeway and over to the reed-cutters' staithe
 >> keep: go as far as the reed-cutters' staithe
->> slope: The reed-runs go round to them from the staithe; by day a punt across the open water is quicker.
+>> slope: The reed-runs go round to them from the staithe. By daylight a punt is quicker.
 >> route: the causeway to the reed-cutters' staithe, then the runs round to the island
 >> from: ride
 >> topx: 1
@@ -862,18 +862,18 @@
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_burnway). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_beeches).
 --- marshapproach dyke
->> lie: at the end of the old dyke
->> advice: Go along the old dyke from the end of the boards
+>> lie: at the end of the dyke
+>> advice: Go along the dyke from the end of the boards
 >> keep: take the dyke
 >> slope: It goes straight out to them, above the reeds.
->> route: the old dyke, straight out from the end of the boards
+>> route: the dyke, straight out from the end of the boards
 >> from: ride
 >> topx: 1
 >> topy: 0
   Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood at 0, 2 outdoors.
-  Passage {t}_wood_hollow "the old dyke out into the fen" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
-  Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "An old dyke goes off along the edge of the reeds, grassed over. Far along it an island stands up, grey stones broken along its back." teaches {t}_wood_stones_known.
-  Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the old dyke.".
+  Passage {t}_wood_hollow "the dyke out into the fen" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
+  Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A dyke goes off along the edge of the reeds, grassed over. Far along it an island stands up, grey stones broken along its back." teaches {t}_wood_stones_known.
+  Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the dyke.".
   Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_hollow).
 // The deep's second door: its vent's head in the fen, as in the woods (woods.kyrt's `top`).

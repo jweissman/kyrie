@@ -45,6 +45,9 @@ export interface SettlementArchetype {
   god?: { deity: string; domain: string };
   // What made the town (Foundings), where the archetype says (a fishing town).
   founding?: 'fishing';
+  // The peoples whose own country of its terrain it is not written for: a lizardfolk marsh is that people's home, begun
+  // in at home (FreshSeeds.home), never the reference game's human first town.
+  unless?: string[];
 }
 export class SettlementArchetypes {
   // The wilds beside the first towns, every archetype's (data/generation/town/woods.kyrt).
@@ -83,7 +86,7 @@ export class SettlementArchetypes {
       awe: 'The steps come out on a ledge over a sea-cave that could hold the whole of {town}. Its walls go down past your light, and far down the sea moves in the dark, rising and falling.',
     } };
   static readonly marsh: SettlementArchetype = {
-    id: 'marsh', terrains: ['marsh'], template: SettlementArchetypes.wilds, prefix: 'marsh',
+    id: 'marsh', terrains: ['marsh'], template: SettlementArchetypes.wilds, prefix: 'marsh', unless: ['lizardfolk'],
     approaches: ['causeway', 'staithe', 'dyke'],
     words: {
       wild: 'the fen', witness: 'A reed-cutter',
@@ -105,6 +108,11 @@ export class SettlementArchetypes {
   static readonly terrains = new Set(this.all.flatMap(a => a.terrains));
   static of(terrain: string): SettlementArchetype | undefined {
     return this.all.find(a => a.terrains.includes(terrain));
+  }
+  // Whether a first town is written for a country of this terrain and people.
+  static written(terrain: string, ancestry?: string): boolean {
+    const a = this.of(terrain);
+    return !!a && !(ancestry && a.unless?.includes(ancestry));
   }
   // A deep purpose as it is told beside an archetype's town: its own words over the woods' (the purpose's `coast`, its
   // name, its stair, its rooms' and the ledge's scenes, and the words of its second door), as made where it has none.

@@ -1,6 +1,5 @@
 import { WorldGrid } from './world-grid';
 import { ReferenceSettlement } from './reference-settlement';
-import { StrategicAtlas } from './strategic-atlas';
 
 // The seed a new life's world is drawn from, where none is named (the owner's playtest, 25 November: "it takes way too
 // long to start up a new world; and once you do it's all very sweaty and unclear how to get to the dungeon"): drawn
@@ -27,9 +26,9 @@ export class FreshSeeds {
   static home(seed: string, people: string): boolean {
     return !this.referenced(seed) && WorldGrid.land(seed, [0, 0]).ancestry === people;
   }
-  // Whether a world's first country is of a terrain the reference game is written for.
+  // Whether a world's first country is of a terrain, and a people, the reference game is written for.
   static referenced(seed: string): boolean {
-    return !StrategicAtlas.keepsFirstTown(seed)
-      && ReferenceSettlement.terrains.has(WorldGrid.land(seed, [0, 0]).terrain);
+    const land = WorldGrid.land(seed, [0, 0]);
+    return ReferenceSettlement.country(seed, [0, 0], land.terrain, land.ancestry);
   }
 }
