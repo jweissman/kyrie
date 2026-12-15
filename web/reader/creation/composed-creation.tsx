@@ -277,13 +277,15 @@ export class ComposedCreation {
       onConsider={consider} {...read ? { onRead: read } : {}} {...press && (!learn || o.id === learn) ? { press } : {}}
       onChoose={id => choose(id)} />);
     // A list is one of the four, its options set close together in it (creation's one dense menu: a people's names);
-    // the row that learns a hand stands under it, the step's one way on.
+    // the row that learns a hand stands over it, the step's one way on, in view however long the list (the owner's
+    // play, 15 December, OR-8660: under a cleric's twenty prayers at 1366 by 650 it stood below the fold, and the only
+    // rows in view were the spells and Set out now, which skips the rest of the making).
     return (
       <div className={`composed-rows${shown.length > 7 && !list ? ' many' : ''}`} role="menu"
         {...committed ? { 'aria-busy': true, 'data-committed': committed } : {}} {...picked ? { 'data-many': true } : {}}>
+        {list && learn && rows.at(-1)}
         {list ? <div className="composed-list" data-list>{learn ? rows.slice(0, -1) : rows}</div>
           : rows}
-        {list && learn && rows.at(-1)}
         {rest}
         {after}
       </div>

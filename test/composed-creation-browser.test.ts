@@ -124,4 +124,24 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation, composed', () => {
     expect(errors).toEqual([]);
     await page.close();
   }, 200000);
+  // The row that learns the hand stands over the list, whole in view however long the list (the owner's play, 15
+  // December, OR-8660: under a cleric's twenty prayers at a laptop's 1366 by 650 it stood below the fold, and the rows
+  // in view were the prayers and Set out now, which skips the rest of the making, the name among it).
+  it.each([[1366, 650], [390, 844]] as const)('at %ix%i: a cleric\'s Learn these three is in view over the prayers', async (w, h) => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: w, height: h }, { site, query: '?world=kite' });
+    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
+    await Shape.take(page, 'calling', 'cleric');
+    for (let n = 0; n < 4 && await Shape.at(page) !== 'learn'; n++) {
+      await Shape.held(page, '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0');
+    }
+    expect(await Shape.at(page)).toBe('learn');
+    // Seen where it stands: the row itself at its middle, under nothing and cut by no scroller.
+    const seen = await page.locator('[data-option="learned"]').evaluate(e => {
+      const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return r.bottom <= innerHeight && document.elementFromPoint(x, y)?.closest('[data-option]') === e;
+    });
+    expect(seen).toBe(true);
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 200000);
 });
