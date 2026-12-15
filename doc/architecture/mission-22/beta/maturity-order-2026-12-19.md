@@ -44,3 +44,15 @@ perf/spikes-2026-12-15.md ("The still turn's asks counted").
 - The language's lifts gamma needs are fewer than feared: questions, checks, situations (with incidents) and
   generation are authored; a people and a calling now are (OR-8713). What is left: abilities in the effect language
   (37 of 426), typed template placeholders (OR-8707), creation's pages reading a world's own peoples (OR-8732).
+
+## Step 5, first measured (19 December, lazy-1219: the design in design-lazy-activation.md)
+
+The start by stage (Iscoed, warm, local): asking where it begins 131 ms, the country drawn 825, the world composed 1,819
+(the 34 installs after the country 1,044), the first frame 289; cold (CI keeps no parse store) 6.6 s, parsing 1.5 s of
+it. The first hour never reaches the arcology, the den, the raiders, the toll, the five tinkers or the word modules.
+Deferring the five far kits through PendingPlacements (held 2+ hexes away, taken up when neared, shown or imported,
+caught up through the watches it waited) saved about 0.2 s warm and 0.7 s cold, with the same rows and words, but a
+face changed when they were taken up (OR-8741): paintings are the one identity that depends on activation order. So:
+OR-8741 first, then the far kits marked lazy, the raiders' far tellers held, the howe's and the arcology's first-town
+hooks split from their sites (authoring), and the country's drawing served by a country made ahead.
+
