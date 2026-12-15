@@ -64,9 +64,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     const page = await context.newPage(), errors: string[] = [];
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(`file://${join(site, 'mono.html')}?world=kite&render=painted`);
-    await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
+    // A scripted life (MonoBrowser.scripted): kite's life made at creation comes from its approach, drawn by who it is
+    // (OR-8740's re-roll, names-1219), so the first talk and its leave are a scripted life's, which stand still.
+    await MonoBrowser.scripted(page, 'kite');
     if (await page.locator('[data-action="put-away-map"]').count()) {
       await page.click('[data-action="put-away-map"]'); await Sent.idle(page);
     }
