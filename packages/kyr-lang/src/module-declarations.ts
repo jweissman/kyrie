@@ -135,7 +135,7 @@ export class ModuleDeclarations {
         if (action.speaker && !topic) { ModuleDeclarations.spoken(action, action.speaker); }
         module.actions.push(action, ...again); break;
       }
-      case 'localkind': case 'localspecies': case 'localpeople': break;
+      case 'localkind': case 'localspecies': case 'localpeople': case 'localcalling': break;
       default:
         if (singleton.has(field)) { throw new Error(`Duplicate module field ${field}`); }
         singleton.add(field);

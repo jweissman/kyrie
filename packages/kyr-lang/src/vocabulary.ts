@@ -17,6 +17,7 @@ export interface Vocabulary {
   item(module: string, spec: LocalKindSpec, capabilities: ReadonlySet<string>): KindMade;
   species(module: string, spec: LocalSpeciesSpec): SpeciesMade;
   people(module: string, spec: LocalPeopleSpec): PeopleMade;
+  calling(module: string, spec: LocalCallingSpec): CallingMade;
   install(catalog: KindsMade | undefined): void;
   // What a name stands for now, to be compared later: the same for as long as it means the same, '' for a name that
   // is no kind yet; none for one of the setting's own, which means the same whatever a module declares.
@@ -40,13 +41,21 @@ export interface LocalPeopleSpec {
   id: string; name: string; playable?: boolean; homeland?: string; nameGroup?: string; description?: string;
   qualities: Record<string, number>; grants: string[]; teaches: string[]; callings: string[]; never: string[];
 }
+// A module's own calling (OR-8713): the one it is like, and what is its own, as the perk's words say it (Raise, Teach;
+// At level n Teach), each name the setting's to check and its record the setting's to make.
+export interface LocalCallingSpec {
+  id: string; name: string; like: string; playable?: boolean; description?: string;
+  qualities: Record<string, number>; teaches: string[]; levels: { level: number; teaches: string[] }[];
+}
 // What the setting made of a module's own kinds, kept with the module: the language reads only what each is called and
 // what a thing weighs; the rest of what each is, is the setting's (src/canon/local-catalog.ts).
 export interface KindMade { name: string; mass?: number }
 export interface SpeciesMade { name: string }
 export interface PeopleMade { name: string }
+export interface CallingMade { name: string }
 export interface KindsMade {
   items?: Record<string, KindMade>; species?: Record<string, SpeciesMade>; peoples?: Record<string, PeopleMade>;
+  callings?: Record<string, CallingMade>;
 }
 // What a reading asked of the vocabulary that a module may give: references to kind definitions, each the kind's
 // identity and its content's (its signature then): what the reading is good for, wherever each stands for the same
@@ -140,10 +149,11 @@ export class VocabularyContext {
     this.asked(spec.like); return this.vocabulary.species(module, spec);
   }
   people(module: string, spec: LocalPeopleSpec): PeopleMade { return this.vocabulary.people(module, spec); }
+  calling(module: string, spec: LocalCallingSpec): CallingMade { return this.vocabulary.calling(module, spec); }
   // A module's own kinds become local to this compilation and no other reader.
   install(catalog: KindsMade | undefined): void {
     for (const id of [...Object.keys(catalog?.items ?? {}), ...Object.keys(catalog?.species ?? {}),
-      ...Object.keys(catalog?.peoples ?? {})]) {
+      ...Object.keys(catalog?.peoples ?? {}), ...Object.keys(catalog?.callings ?? {})]) {
       for (const r of this.open) { r.own.add(id); r.reads.delete(id); }
     }
     this.vocabulary.install(catalog);
@@ -159,7 +169,8 @@ export class VocabularyContext {
     for (const r of this.open) { if (!r.own.has(name) && !r.reads.has(name)) { r.reads.set(name, signature); } }
   }
   apart(reads: KindReads, own: KindsMade | undefined): KindReads {
-    return own ? reads.filter(([kind]) => !own.items?.[kind] && !own.species?.[kind] && !own.peoples?.[kind]) : reads;
+    return own ? reads.filter(([kind]) => !own.items?.[kind] && !own.species?.[kind] && !own.peoples?.[kind]
+      && !own.callings?.[kind]) : reads;
   }
   holds(reads: KindReads): boolean {
     return reads.every(([name, signature]) => (this.vocabulary.signature(name) ?? '') === signature);

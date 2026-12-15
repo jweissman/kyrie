@@ -1181,7 +1181,20 @@ checked as the module loads (OR-8713; test/small/people-in-kyr, and the Tethys f
   People android "Android" playable described "A made body round a trained mind." {
     Raise intelligence, constitution by 1. Lower charisma by 1.
     Grant humanoid, tough.
-    Take up warrior, commoner.
+    Take up warrior, commoner, engineer.
+  }
+```
+
+A calling of the module's own is a `Calling`, made `like` one the catalog has (its hit die, arms, armour and slots
+that one's) and given in the same words what is its own: the qualities it raises and lowers, the techniques it is
+taught (`Teach`), and those it learns at a level (`At level 2 Teach …`). Declare it before a people that takes it up.
+Every rule that reads a calling (a company's choices, a life's making, a level gained, spells) reads the campaign's own
+(test/small/calling-in-kyr):
+
+```text
+  Calling engineer "Engineer" like commoner playable described "Keeps the station's machines alive." {
+    Raise intelligence by 1.
+    At level 2 Teach take_high_ground.
   }
 ```
 

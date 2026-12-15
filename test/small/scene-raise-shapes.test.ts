@@ -16,6 +16,7 @@ const names = SceneNames.of([]);
 function setting(known: { kind?: string; ability?: string }): Vocabulary {
   const none = () => { throw new Error('no kinds of a module here'); };
   return { id: 'test', fork() { return this; }, fingerprint: () => '', item: none, species: none, people: none,
+    calling: none,
     install: () => undefined,
     signature: () => undefined, kind: (id: string) => id === known.kind ? { name: id } : undefined,
     ability: (id: string) => id === known.ability ? { name: id } : undefined };

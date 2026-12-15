@@ -1,6 +1,6 @@
 import type * as ohm from 'ohm-js';
 import { ModuleParser } from './module-parser';
-import { type KindsMade, type LocalKindSpec, type LocalPeopleSpec, type LocalSpeciesSpec,
+import { type KindsMade, type LocalCallingSpec, type LocalKindSpec, type LocalPeopleSpec, type LocalSpeciesSpec,
   type VocabularyContext } from './vocabulary';
 import type { Entity, Module } from './module';
 
@@ -13,6 +13,7 @@ type Field = { field: string; value: unknown };
 //   Kind day_tonic "a day tonic" is consumable worth 3 using "Heal (2d4) health to ally.".
 //   Species hall_dog "the hall dog" like cave_hound tame living in hall.
 //   People android "Android" playable { Raise intelligence by 1. Grant humanoid. Take up commoner. }
+//   Calling engineer "Engineer" like commoner playable { Raise intelligence by 1. At level 2 Teach second_wind. }
 // Read before anything else the module declares, so its items and people may be of them wherever they are written.
 export class CatalogParser {
   static LocalKind(_k: Node, id: Node, name: Node, body: Node): Field {
@@ -70,6 +71,26 @@ export class CatalogParser {
     }
     return spec;
   }
+  // A calling of its own (OR-8713): the one it is like and its head, then each statement of its body.
+  static LocalCalling(_c: Node, id: Node, name: Node, body: Node): Field {
+    return { field: 'localcalling', value: { id: id.sourceString, name: ModuleParser.ast(name) as string,
+      ...ModuleParser.ast(body) as object } as LocalCallingSpec };
+  }
+  static CallingBody(like: Node, heads: Node, parts: Node) {
+    const spec: Omit<LocalCallingSpec, 'id' | 'name'> = { like: like.children[1]!.sourceString, qualities: {},
+      teaches: [], levels: [] };
+    for (const h of heads.children) { Object.assign(spec, ModuleParser.ast(h)); }
+    for (const part of parts.children[1]!.children) {
+      const alt = part.children[0]!, kind = alt.ctorName.replace('CallingPart_', ''), list = CatalogParser.ids(alt);
+      if (kind === 'quality') {
+        const by = Number(alt.children[3]!.sourceString) * (alt.children[0]!.sourceString === 'Lower' ? -1 : 1);
+        for (const q of list) { spec.qualities[q] = (spec.qualities[q] ?? 0) + by; }
+      } else if (kind === 'at') {
+        spec.levels.push({ level: Number(alt.children[2]!.sourceString), teaches: list });
+      } else { spec.teaches.push(...list); }
+    }
+    return spec;
+  }
   static Playable(_p: Node) { return { playable: true }; }
   static From(_f: Node, id: Node) { return { homeland: id.sourceString }; }
   static Named(_n: Node, _a: Node, id: Node) { return { nameGroup: id.sourceString }; }
@@ -89,10 +110,14 @@ export class CatalogParser {
     LocalPeople: CatalogParser.LocalPeople, PeopleBody: CatalogParser.PeopleBody,
     PeopleHead_playable: CatalogParser.Playable, PeopleHead_from: CatalogParser.From,
     PeopleHead_named: CatalogParser.Named, PeopleHead_described: CatalogParser.Described,
+    LocalCalling: CatalogParser.LocalCalling, CallingBody: CatalogParser.CallingBody,
+    CallingHead_playable: CatalogParser.Playable, CallingHead_described: CatalogParser.Described,
   };
-  // Whether a declaration's field is one of the module's own kinds (a Kind, a Species, a People), declared before the
-  // rest.
-  static own(field: string): boolean { return ['localkind', 'localspecies', 'localpeople'].includes(field); }
+  // Whether a declaration's field is one of the module's own kinds (a Kind, a Species, a People, a Calling), declared
+  // before the rest.
+  static own(field: string): boolean {
+    return ['localkind', 'localspecies', 'localpeople', 'localcalling'].includes(field);
+  }
   // The module's own kinds, made and joined to the catalogs, from the declarations that make them.
   static declare(context: VocabularyContext, module: Module, fields: Field[],
     located: (i: number, run: () => void) => void) {
@@ -110,9 +135,12 @@ export class CatalogParser {
       } else if (field === 'localpeople') {
         const spec = value as LocalPeopleSpec;
         (catalog.peoples ??= {})[spec.id] = context.people(module.id, spec);
+      } else if (field === 'localcalling') {
+        const spec = value as LocalCallingSpec;
+        (catalog.callings ??= {})[spec.id] = context.calling(module.id, spec);
       }
     }));
-    if (!catalog.items && !catalog.species && !catalog.peoples) { return; }
+    if (!catalog.items && !catalog.species && !catalog.peoples && !catalog.callings) { return; }
     context.install(catalog);
     module.catalog = catalog;
     // A kind declared here is a kind of thing in this world whether or not any of it is placed yet; what it weighs

@@ -1,6 +1,7 @@
 import { Canon } from './canon';
-import type { Ancestry, Homeland, ItemKind, Species } from '../rules/catalog-schema';
-import { parseAbility, type KindsMade, type LocalKindSpec, type LocalPeopleSpec, type LocalSpeciesSpec } from 'kyr-lang';
+import type { Ancestry, CharacterClass, Homeland, ItemKind, Species } from '../rules/catalog-schema';
+import { parseAbility, type KindsMade, type LocalCallingSpec, type LocalKindSpec, type LocalPeopleSpec,
+  type LocalSpeciesSpec } from 'kyr-lang';
 import { CatalogFields } from './catalog-fields';
 import { ActorValues } from '../rules/actor-values';
 import { FantasyVerbs } from './fantasy-verbs';
@@ -12,14 +13,17 @@ export class LocalKinds {
   private readonly items: Record<string, ItemKind & { mass?: number }>;
   private readonly species: Record<string, Species>;
   private readonly peoples: Record<string, Ancestry>;
+  private readonly callings: Record<string, CharacterClass>;
 
   constructor(items: Record<string, ItemKind & { mass?: number }> = {},
-    species: Record<string, Species> = {}, peoples: Record<string, Ancestry> = {}) {
+    species: Record<string, Species> = {}, peoples: Record<string, Ancestry> = {},
+    callings: Record<string, CharacterClass> = {}) {
     this.items = { ...items };
     this.species = { ...species };
     this.peoples = { ...peoples };
+    this.callings = { ...callings };
   }
-  fork(): LocalKinds { return new LocalKinds(this.items, this.species, this.peoples); }
+  fork(): LocalKinds { return new LocalKinds(this.items, this.species, this.peoples, this.callings); }
   kind(id: string): ItemKind | undefined {
     const name = Canon.resolve('items', id);
     return this.items[name] ?? Canon.item(name);
@@ -71,7 +75,7 @@ export class LocalKinds {
     LocalKinds.known(spec, 'quality', Object.keys(spec.qualities), q => (ActorValues.attributes as string[]).includes(q));
     LocalKinds.known(spec, 'trait', [...spec.grants, ...spec.never], t => Object.hasOwn(Canon.traits, t));
     LocalKinds.known(spec, 'ability', spec.teaches, a => Object.hasOwn(Canon.abilities, Canon.resolve('abilities', a)));
-    LocalKinds.known(spec, 'calling', spec.callings, c => Object.hasOwn(Canon.classes, Canon.resolve('classes', c)));
+    LocalKinds.known(spec, 'calling', spec.callings, c => this.isCalling(c));
     LocalKinds.known(spec, 'homeland', spec.homeland ? [spec.homeland] : [],
       h => CatalogFields.homelands.includes(h as Homeland));
     return { name: spec.name, description: spec.description ?? spec.name, nameGroup: spec.nameGroup ?? 'hero',
@@ -82,9 +86,40 @@ export class LocalKinds {
       ...spec.teaches.length ? { techniques: [...spec.teaches] } : {},
       source: { kyr: true, notes: `Declared by the module ${module}.` } };
   }
-  private static known(spec: LocalPeopleSpec, what: string, ids: string[], known: (id: string) => boolean) {
+  private static known(spec: LocalPeopleSpec | LocalCallingSpec, what: string, ids: string[],
+    known: (id: string) => boolean) {
     const unknown = ids.find(id => !known(id));
-    if (unknown) { throw new Error(`People ${spec.id}: ${unknown} is no ${what}`); }
+    if (unknown) { throw new Error(`${'like' in spec ? 'Calling' : 'People'} ${spec.id}: ${unknown} is no ${what}`); }
+  }
+  // A calling the catalog has, or one a module declared before (a people may take up its module's own).
+  private isCalling(id: string): boolean {
+    return Object.hasOwn(this.callings, id) || Object.hasOwn(Canon.classes, Canon.resolve('classes', id));
+  }
+  // What a calling is not given by the one it is like: the encyclopedia's words of it, and whether it is playable.
+  private static readonly unlike = ['life', 'defined', 'becomes', 'regard', 'gather', 'paid', 'practice', 'playable'];
+  // A calling of the module's own (OR-8713), made from the one it is like: its hit die, arms, armour and slots that
+  // one's, its qualities and techniques laid over, its encyclopedia's prose not inherited. Kept as it is made, so a
+  // people declared after it in the module may take it up.
+  calling(module: string, spec: LocalCallingSpec): CharacterClass {
+    const like = this.callings[spec.like] ?? Canon.classes[Canon.resolve('classes', spec.like)];
+    if (!like) { throw new Error(`Calling ${spec.id} is like ${spec.like}, which is no calling`); }
+    if (Object.hasOwn(Canon.classes, spec.id)) {
+      throw new Error(`The calling ${spec.id} is already in the catalog; give yours another name, or make it like ${spec.id}`);
+    }
+    LocalKinds.known(spec, 'quality', Object.keys(spec.qualities), q => (ActorValues.attributes as string[]).includes(q));
+    const taught = [...spec.teaches, ...spec.levels.flatMap(l => l.teaches)];
+    LocalKinds.known(spec, 'ability', taught, a => Object.hasOwn(Canon.abilities, Canon.resolve('abilities', a)));
+    const made = Object.fromEntries(Object.entries(like).filter(([k]) => !LocalKinds.unlike.includes(k)));
+    const attributes = { ...like.attributes };
+    for (const [q, by] of Object.entries(spec.qualities)) {
+      attributes[q as keyof typeof attributes] = (attributes[q as keyof typeof attributes] ?? 0) + by;
+    }
+    const features = [...like.features ?? [], ...spec.levels.map(l => ({ level: l.level, abilities: [...l.teaches] }))];
+    const calling = { ...made, name: spec.name, description: spec.description ?? spec.name, attributes,
+      abilities: [...new Set([...like.abilities, ...spec.teaches])], ...features.length ? { features } : {},
+      ...spec.playable ? { playable: true } : {}, source: { kyr: true, notes: `Declared by the module ${module}.` } } as CharacterClass;
+    this.callings[spec.id] = Object.freeze(calling);
+    return calling;
   }
   install(made: LocalCatalog | KindsMade | undefined, allowShadow = true): void {
     const catalog = made as LocalCatalog | undefined;
@@ -116,6 +151,14 @@ export class LocalKinds {
       }
       if (!prior || ModuleKinds.differs(prior, people)) { this.peoples[id] = Object.freeze(people); }
     }
+    for (const [id, calling] of Object.entries(catalog?.callings ?? {})) {
+      if (Canon.classes[id]) { throw new Error(`The calling ${id} is already in the catalog; give yours another name`); }
+      const prior = this.callings[id];
+      if (prior && ModuleKinds.differs(prior, calling) && !allowShadow) {
+        throw new Error(`The calling ${id} is declared differently by two modules`);
+      }
+      if (!prior || ModuleKinds.differs(prior, calling)) { this.callings[id] = Object.freeze(calling); }
+    }
   }
   signature(name: string): string | undefined {
     const item = this.items[name], species = this.species[name];
@@ -125,7 +168,8 @@ export class LocalKinds {
   }
   fingerprint(): string {
     return JSON.stringify({ items: Object.keys(this.items).sort(), species: Object.keys(this.species).sort(),
-      ...Object.keys(this.peoples).length ? { peoples: Object.keys(this.peoples).sort() } : {} });
+      ...Object.keys(this.peoples).length ? { peoples: Object.keys(this.peoples).sort() } : {},
+      ...Object.keys(this.callings).length ? { callings: Object.keys(this.callings).sort() } : {} });
   }
   local(id: string): boolean { return Object.hasOwn(this.items, id); }
 }

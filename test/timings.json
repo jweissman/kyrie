@@ -1250,6 +1250,7 @@
     "test/small/boundary-allotment.test.ts": 758,
     "test/small/boundary-leaks.test.ts": 953,
     "test/small/boundary-tethys.test.ts": 1075,
+    "test/small/calling-in-kyr.test.ts": 700,
     "test/small/calling-kits.test.ts": 243,
     "test/small/canonical-names.test.ts": 636,
     "test/small/capstones.test.ts": 2325,
