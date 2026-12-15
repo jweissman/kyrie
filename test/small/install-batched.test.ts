@@ -16,20 +16,39 @@ import type { ModuleInstallations } from '../../src/campaign/module-installation
 // installed one by one, each projected and settled as it came: fact for fact, in the same order, the same digest.
 // The fells with the outlaws' hold and folk joined (the fragment of kite's two crossings, whose whole-world spec
 // was retired on 16 December for this one).
-const fixture = 'test/fixtures/fells/campaign.json';
+// Each count is the campaign's own (a projection of its world's module, a settling of it): a spec run before in the
+// same process leaves work behind it, a start made ready or a placement taken up a moment after its last frame
+// (EngineStarts.readying, EngineTakeUp.at), which, under load, came as these were installing and was counted with
+// them (twice on 18 December, 4 for 2 and 3 for 1). Another life's install is kept under way beside them, for that.
+const fixture = 'test/fixtures/fells/campaign.json', outlawed = 'test/fixtures/fells/outlaws.campaign.json';
 async function joined(batched: boolean) {
   const fells = await PlaySession.start(fixture, 'install-batched', NodeBundleSource.shared);
-  const outlaws = await ModuleBundle.campaign('test/fixtures/fells/outlaws.campaign.json', NodeBundleSource.shared,
-    Content.vocabulary(), 'install-batched');
-  const c = fells.campaign, projected = spyOn(CreatureFacts, 'project'), settled = spyOn(CampaignTick, 'settle');
+  const outlaws = await ModuleBundle.campaign(outlawed, NodeBundleSource.shared, Content.vocabulary(), 'install-batched');
+  const c = fells.campaign, mine = { projections: 0, settles: 0 };
+  const project = CreatureFacts.project.bind(CreatureFacts), settle = CampaignTick.settle.bind(CampaignTick);
+  const projected = spyOn(CreatureFacts, 'project').mockImplementation((world, ...rest) => {
+    if (world.module === c.module) { mine.projections++; }
+    return project(world, ...rest);
+  });
+  const settled = spyOn(CampaignTick, 'settle').mockImplementation(host => {
+    if (host === c) { mine.settles++; }
+    settle(host);
+  });
   try {
     const ids = ['fellHold', 'fellFolk'];
     for (const [i, id] of ids.entries()) {
       await c.install(outlaws.modules.find(m => m.id === id)!, NodeBundleSource.shared, false,
         !batched || i === ids.length - 1);
     }
-    return { c, projections: projected.mock.calls.length, settles: settled.mock.calls.length };
+    return { c, ...mine };
   } finally { projected.mockRestore(); settled.mockRestore(); }
+}
+// Another life joining the outlaws' hold meanwhile, as a spec before had left a start under way.
+async function beside() {
+  const other = await PlaySession.start(fixture, 'install-batched-beside', NodeBundleSource.shared);
+  const outlaws = await ModuleBundle.campaign(outlawed, NodeBundleSource.shared, Content.vocabulary(),
+    'install-batched-beside');
+  await other.campaign.install(outlaws.modules.find(m => m.id === 'fellHold')!, NodeBundleSource.shared);
 }
 describe('modules joined as one batch', () => {
   it('populates only an installed instance', () => {
@@ -37,7 +56,8 @@ describe('modules joined as one batch', () => {
     expectTypeOf<CampaignInstance>().not.toMatchTypeOf<InstalledInstance>();
   });
   it('project and settle once, coming to the world installed one by one comes to', async () => {
-    const one = await joined(false), batch = await joined(true);
+    const meanwhile = beside(), one = await joined(false), batch = await joined(true);
+    await meanwhile;
     expect(one.projections).toBe(2);
     expect(one.settles).toBe(2);
     expect(batch.projections).toBe(1);
