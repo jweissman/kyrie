@@ -935,3 +935,38 @@ Feature: Openings
     Spec: test/start-census.test.ts
     In: a start of each terrain, begun
     Test: has a town with its basics and an unusual site, a dungeon in the hex, an opening and situations
+
+  Scenario: says why the company is held, and leads first to the talk: Hob talked off the horse goes home
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: says why the company is held, and leads first to the talk: Hob talked off the horse goes home
+
+  Scenario: is tricked where the talk fails: Hob over the ridge, the horse heaved off by a roll each failure eases
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: is tricked where the talk fails: Hob over the ridge, the horse heaved off by a roll each failure eases
+
+  Scenario: bought off with the farm's crock: Hob goes down the lane with it
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: bought off with the farm's crock: Hob goes down the lane with it
+
+  Scenario: met in the yard by the creep, past the dog in its mouth, and fought: Hob sworn to tell the provost
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: met in the yard by the creep, past the dog in its mouth, and fought: Hob sworn to tell the provost
+
+  Scenario: lost to in the yard: Hob takes the drummer back over the ridge
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: lost to in the yard: Hob takes the drummer back over the ridge
+
+  Scenario: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+    Spec: test/features/world/the-hole-opening.pin.test.ts
+    In: the hole, opened in the reference country
+    Test: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+
+  Scenario: begins a life in it where it is drawn, and is talked out of by its own words
+    Spec: test/features/world/the-hole-opening.pin.test.ts
+    In: the hole, opened in the reference country
+    Test: begins a life in it where it is drawn, and is talked out of by its own words
