@@ -13,6 +13,7 @@ import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
@@ -106,20 +107,55 @@ export class AimAside {
   static stands(campaign: Campaign, stand: Stand): string | undefined {
     const lead = AimLeading.of(campaign, stand), at = { place: { id: stand.here } }, next = lead?.next[0];
     if (!lead || !next) { return undefined; }
-    const help = Outmatched.needed(campaign, stand.here).help;
-    if (help && (help.at === stand.here || KnownWays.first(campaign, stand.here, id => id === help.at))) {
-      return undefined;
-    }
-    const to = CompanyRecall.where(campaign, next), first = to && KnownWays.first(campaign, stand.here,
-      id => id === to, { able: true }), keeper = first && first !== to ? Guarded.beyond(campaign, first) : undefined;
+    if (this.help(campaign, stand)) { return undefined; }
+    const to = CompanyRecall.where(campaign, next), guard = this.guarded(campaign, stand, lead);
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
-      ?? (keeper ? Guarded.said(byId.get(first!)?.name ?? first!, keeper) : undefined)
+      ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper) : undefined)
       ?? (across ? AimAside.unmapped : undefined);
   }
   static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
+  // The first place of the known way on to the lead's step, or a place a way from here where the company knows what
+  // the aim names to be (the dead of the crypt's job, in the ossuary past the crypt, the lead's step the yard's
+  // locked door), where a keeper met there is beyond the company (Guarded): that place, its keeper by name, and whether
+  // it is the step's own place. A place passed through on the way is kept so only within a site or below ground,
+  // where to go in is to meet its keeper (the charnel passage's old rat, between the ossuary and the undercroft); open
+  // ground is walked across past those who warn there (the bailiff's men on a town's green, on the golden walk's way
+  // back to Holgar's).
+  static guarded(campaign: Campaign, stand: Stand, lead: AimLead):
+    { room: string; keeper: string; step: boolean } | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here, o = Undertakings.followed(campaign);
+    const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
+    const named = new Set([...o ? Undertakings.names(campaign, o) : []]
+      .flatMap(id => CompanyRecall.where(campaign, id) ?? []));
+    const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true });
+    const near = [...named].filter(id => id !== here && KnownWays.first(campaign, here, x => x === id) === id);
+    for (const room of [first, ...near]) {
+      const keeper = room && Guarded.beyond(campaign, room), space = room ? byId.get(room)?.space : undefined;
+      const at = !!room && (step.has(room) || named.has(room));
+      if (keeper && (at || !!SiteOutsides.siteOf(byId, room!) || space?.shelter === 'underground' || !!space?.depth)) {
+        return { room: room!, keeper, step: at };
+      }
+    }
+    return undefined;
+  }
+  // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped): someone it names where the
+  // company knows them to be, else where the aim's words say they are found (CompanySenses.toldAt), or where its
+  // author says it is gone to by (AimLeading.route).
+  static across(campaign: Campaign, stand: Stand, lead: AimLead): boolean {
+    const aim = Undertakings.held(campaign).find(o => o.id === lead.aim);
+    const next = lead.next.map(id => CompanyRecall.where(campaign, id)
+      ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? id);
+    return KnownWays.unmapped(campaign, stand.here, [...next, ...AimLeading.route(campaign, stand)?.next ?? []]);
+  }
+  // Help to be had for the aim followed (Outmatched.needed), where a known way reaches them.
+  static help(campaign: Campaign, stand: Stand): { who: string; at: string } | undefined {
+    const help = Outmatched.needed(campaign, stand.here).help;
+    return help && (help.at === stand.here || KnownWays.first(campaign, stand.here, id => id === help.at))
+      ? help : undefined;
+  }
   // The aim's place shut to the company from here (Shut), unread, or a keeper beyond the company there: not where
   // the bar itself is the step, or the means.
   static shut(campaign: Campaign, stand: Stand, lead: AimLead): string | undefined {

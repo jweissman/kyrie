@@ -78,22 +78,22 @@ export class AimContinuity {
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     const eligible = cands.filter(c => !c.barred && !c.held && (Promotion.eligible(c, at.s) || (dawn && c.kind === 'wait')));
     const gold = acts.find(a => a.continues), way = gold && cands.find(c => c.choice === gold.choice)?.exit;
-    const back = way ? screen.exits.find(e => e.id === way) : undefined;
-    // The way back in to a keeper met there, that the company reckons beyond it: no step of the aim's, and said (see
-    // Guarded; the vault's stair had been gold and back again forty times on the first quarter hour's walk).
-    const guard = back && Guarded.beyond(campaign, back.destination.id);
-    // Nor led at all: the page leads into no fight that could end the one who plays (OR-412); unless it is the only
-    // way on from here, which is led plain, never gold (OR-411: a lone warrior at Windtower's well-chamber, its one
-    // way out past the lookouts, had been led nothing at all).
-    if (gold && back && guard) {
-      return { acts: this.guarded(acts, gold, { cands, exit: back.id, screen }),
-        continuance: { kind: 'frontier', said: Guarded.said(back.way ?? back.name, guard), need: true } };
+    const back = way ? screen.exits.find(e => e.id === way) : undefined, stand = AimLeading.stand(campaign, screen);
+    // The way on into a keeper met there, that the company reckons beyond it, as the world has it (AimAside.guarded):
+    // no step of the aim's, and said (the vault's stair had been gold and back again forty times on the first quarter
+    // hour's walk). Nor led at all: the page leads into no fight that could end the one who plays (OR-412); unless it
+    // is the only way on from here, which is led plain, never gold (OR-411: a lone warrior at Windtower's
+    // well-chamber, its one way out past the lookouts, had been led nothing at all). The keeper at the step's own
+    // place, the gold elsewhere, is said with what else shuts it (below).
+    const guard = AimAside.guarded(campaign, stand, lead), into = back?.destination.id === guard?.room;
+    if (guard && (into || !guard.step)) {
+      return this.kept(campaign, { ...at, screen, guard, gold, back: into ? back : undefined });
     }
     // What shuts the company out of the aim's place, met and with nothing to open it, or a keeper beyond the company
     // at the aim's place itself, from further off than the way in: no step either (see Shut; OR-171).
     // Or nothing of the site the aim goes to left open to the company (AimLeading.rest): no way into it, nor further
     // in, is its step, and what else there is to do leads, or the way out toward the town (OR-2430).
-    const going = !gold || !!back || !!gold.command?.startsWith('travel:'), stand = AimLeading.stand(campaign, screen);
+    const going = !gold || !!back || !!gold.command?.startsWith('travel:');
     const shut = AimAside.shut(campaign, stand, lead) ?? (going ? AimAside.spent(campaign, stand, lead) : undefined);
     if (shut) {
       return { acts: this.besides(campaign, { acts, cands }), continuance: { kind: 'frontier', said: shut, need: true } };
@@ -147,6 +147,17 @@ export class AimContinuity {
     // stair up barred and dark, the gold had gone to the crypt and back nine times, nothing marked).
     const bare = acts.length > 0 && acts.every(a => a.why === 'way'), said = this.frontier(campaign, lead, tried);
     return { acts: bare ? this.townward(campaign, at) : acts, continuance: { kind: 'frontier', said } };
+  }
+  // A keeper beyond the company on the aim's way (AimAside.guarded): the gold into it taken off (guarded), else what
+  // leads besides the aim; said by the way into it where that is the gold, else by its place.
+  private static kept(campaign: Campaign, at: Led & { screen: Screen; guard: { room: string; keeper: string };
+    gold?: Promoted; back?: Screen['exits'][number] }): { acts: Promoted[]; continuance: Continuance } {
+    const { screen, guard, gold, back } = at;
+    const name = EntityIndex.of(campaign.module.entities).byId.get(guard.room)?.name;
+    const acts = gold && back ? this.guarded(at.acts, gold, { cands: at.cands, exit: back.id, screen })
+      : this.besides(campaign, at);
+    return { acts, continuance: { kind: 'frontier',
+      said: Guarded.said(back ? back.way ?? back.name : name ?? guard.room, guard.keeper), need: true } };
   }
   // Where the aim's place is shut to the company from here (Shut): not where the bar itself is the step, or the means.
   // The four without the way into a keeper beyond the company; where that leaves nothing, the way back the company came
