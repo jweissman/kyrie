@@ -124,7 +124,7 @@
   "empty-words.indeterminate": {"direction":"min","value":241},
   "empty-words.similes": {"direction":"min","value":71},
   "empty-words.stock": {"direction":"min","value":9},
-  "frame-census": {"direction":"min","value":13},
+  "frame-census": {"direction":"min","value":12},
   "generated-kyr.campaign": {"direction":"min","value":1},
   "generated-kyr.kyr-lang": {"direction":"min","value":42},
   "generated-kyr.session": {"direction":"min","value":0},
