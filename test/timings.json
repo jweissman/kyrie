@@ -1274,6 +1274,7 @@
     "test/small/act-told-parity.test.ts": 1033,
     "test/small/act-watch.test.ts": 1504,
     "test/small/act-with.test.ts": 686,
+    "test/small/acts-carried.test.ts": 780,
     "test/small/adventure-bound.test.ts": 1658,
     "test/small/adventure-census.test.ts": 940,
     "test/small/adventure-help.test.ts": 481,

@@ -13,7 +13,8 @@ export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' 
 // further choices (who carries the torch, which goods to buy). A disabled choice says why it cannot be done.
 export interface Choice {
   id: string; label: string; tone: Tone;
-  command?: string; children?: Choice[];
+  // act: the grounded act its row carries (row.action.id), which a client sends with the command (OR-8750).
+  command?: string; act?: string; children?: Choice[];
   note?: string; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
   roused?: string;
   // What it is called standing alone, out of its group (see Act.alone); what it is said as apart from the words
@@ -216,7 +217,7 @@ export class ChoiceList {
     // pit) is said, so a choice never pretends to lead somewhere it does not.
     const only = e.acts.length === 1 && !e.acts[0]!.children && this.moves(e.acts[0]!) ? e.acts[0]! : undefined;
     if (only) {
-      return [{ id, label, tone: 'way', ...(only.command ? { command: only.command } : {}),
+      return [{ id, label, tone: 'way', ...(only.command ? { command: only.command } : {}), ...only.act ? { act: only.act } : {},
         ...(only.does ? { does: only.does } : {}), ...(only.targets ? { targets: only.targets } : {}),
         ...(only.moves ? { moves: true } : {}), about: only.about ?? about,
         ...(note ? { note } : {}), ...(only.minutes ? { minutes: only.minutes } : {}),
@@ -312,7 +313,8 @@ export class ChoiceList {
     const odds = a.reckoned ? a.reckoned.failed ? 'a fight if it fails' : this.chances[a.reckoned.danger] : '';
     const note = a.disabled ? '' : [priced, span, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
-    return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...(note ? { note } : {}),
+    return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
+      ...(note ? { note } : {}),
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
       ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),

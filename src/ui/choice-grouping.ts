@@ -250,7 +250,7 @@ export class ChoiceGrouping {
     const does = row.action.schema ?? row.action.id;
     const targets = Object.entries(row.action.bindings ?? {}).filter(([k]) => !['actor', 'site'].includes(k))
       .map(([, v]) => v);
-    return { ...row.wanting ? { disabled: row.wanting } : { command: row.choice.id }, does,
+    return { ...row.wanting ? { disabled: row.wanting } : { command: row.choice.id, act: row.action.id }, does,
       ...targets.length ? { targets } : {},
       ...row.action.movement || ChoiceGrouping.rules[does]?.moves ? { moves: true } : {},
       ...teaches?.(row.action) ? { teaches: true } : {}, ...sways?.(row.action) ? { sways: true } : {} };
@@ -420,8 +420,8 @@ export class ChoiceGrouping {
     }
     if (node.command) {
       const moved: Act = { key: `${node.key}/0`, label: node.label, command: node.command, minutes: node.minutes,
-        ...(node.about ? { about: node.about } : {}) };
-      delete node.command; delete node.minutes; delete node.about; node.children = [moved];
+        ...(node.about ? { about: node.about } : {}), ...node.act ? { act: node.act } : {} };
+      delete node.command; delete node.act; delete node.minutes; delete node.about; node.children = [moved];
     }
     this.insert(node.children ??= [], rest, leaf);
   }

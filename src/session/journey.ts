@@ -6,7 +6,8 @@ import type { CreatureGenerationContext } from '../content';
 import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
 import { ScreenModel } from '../ui/screen-model';
 import type { Screen } from '../presentation/screen-types';
-import { ChoiceList, type Choice } from '../presentation/choice-list';
+import { ChoiceList } from '../presentation/choice-list';
+import { JourneyChoices } from './journey-choices';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { Narrator } from '../presentation/narrator';
 import { Narration } from '../presentation/narration';
@@ -22,7 +23,7 @@ import { Itineraries } from '../presentation/itinerary';
 // A choice that cannot be undone says so (grave): the page asks before it does it, and a journey says it was asked.
 // A row laid out of a group since a step was written to it (PB-29) is found by the path it had there too (was: "Look at
 // the third tread › Prod it with the pole"), read from its id, whose keys are that path (as ChoiceIds.bare reads them).
-export interface Offered { label: string; full: string; command: string; grave?: string; was?: string }
+export interface Offered { label: string; full: string; command: string; act?: string; grave?: string; was?: string }
 // One step taken: what was asked, the choice it took, what came back (told: the event's perceptions and response, the
 // action's Result and what rules said, as the module wrote them), and what the page told of it (page: the narrator's
 // lines, set as a book is, its quotes curled). JOURNEY_TRACE=1 prints each step as the page told it.
@@ -82,13 +83,13 @@ export class Journey {
   choices(): Offered[] {
     const screen = this.screen(), out: Offered[] = [];
     for (const section of ChoiceList.explore(screen)) {
-      for (const c of Journey.leaves(section.choices)) { out.push({ ...c, full: `${section.title}: ${c.label}` }); }
+      for (const c of JourneyChoices.leaves(section.choices)) { out.push({ ...c, full: `${section.title}: ${c.label}` }); }
     }
     for (const section of ChoiceList.pack(screen)) {
-      for (const c of Journey.leaves(section.choices, 'Pack › ')) { out.push({ ...c, full: c.label }); }
+      for (const c of JourneyChoices.leaves(section.choices, 'Pack › ')) { out.push({ ...c, full: c.label }); }
     }
     for (const item of screen.items) {
-      for (const c of Journey.acts(item.acts, `${item.name}: `)) { out.push({ ...c, full: c.label }); }
+      for (const c of JourneyChoices.acts(item.acts, `${item.name}: `)) { out.push({ ...c, full: c.label }); }
     }
     return out;
   }
@@ -193,7 +194,7 @@ export class Journey {
     if (step.startsWith('>')) { return this.go(step.slice(1)); }
     if (step.startsWith('map:')) { return this.setOut(step.slice(4)); }
     const c = this.find(step) ? this.chosen(step) : await Itineraries.byQuarter(this, step) ?? this.chosen(step);
-    return this.perform(c.command, c.label, c.grave);
+    return this.offer(c);
   }
   private async optional(step: string): Promise<string> {
     try { return await this.step(step); } catch (error) {
@@ -226,11 +227,15 @@ export class Journey {
   // company's own tactics would: authors had read engagement.ts to drive the session by hand (register M19-186).
   async fight(step: string, how: CombatController = PlaySession.auto): Promise<string> {
     const c = this.chosen(step);
-    return this.perform(c.command, c.label, c.grave, how);
+    return this.offer(c, how);
   }
   async perform(command: string, label = command, grave?: string, how?: CombatController): Promise<string> {
-    const before = PlayerView.observe(this.campaign);
-    return this.paged(before, await this.session.leg(command, how), { label, command, grave });
+    return this.offer({ command, label, ...grave ? { grave } : {} }, how);
+  }
+  // A choice offered, done with the act its row carries (OR-8750), so the session need not find it again.
+  async offer(c: Pick<Offered, 'command' | 'label' | 'act' | 'grave'>, how?: CombatController): Promise<string> {
+    const before = PlayerView.observe(this.campaign), { command, label, grave } = c;
+    return this.paged(before, await this.session.leg(command, how, c.act), { label, command, grave });
   }
   // What the page told of a command done, from what the company perceived before it.
   private paged(before: PlayerSnapshot, event: CampaignEvent, { command, label, grave }: Omit<Offered, 'full'>) {
@@ -370,7 +375,7 @@ export class Journey {
       const c = pick ?? this.find('^Wait an hour') ?? this.choices().find(x => x.command === 'wait');
       if (!c) { throw Journey.unoffered(`Nothing to wait by at watch ${this.watch()}`); }
       hour = /^Wait an hour/.test(c.label) ? c : undefined;
-      told += await this.perform(c.command, c.label);
+      told += await this.offer({ command: c.command, label: c.label, act: c.act });
     }
     return told;
   }
@@ -497,23 +502,12 @@ export class Journey {
     for (let tries = 0; tries < 12 && this.campaign.running; tries++) {
       const here = this.at(this.campaign.playerActor ?? 'party'), c = this.offers(pattern) ? this.chosen(pattern) : undefined;
       if (c) {
-        const told = await this.perform(c.command, c.label);
+        const told = await this.offer({ command: c.command, label: c.label, act: c.act });
         const way = /^(go|travel)\b/.test(c.command);
         if (!way || this.at(this.campaign.playerActor ?? 'party') !== here) { return told; }
       }
       await this.step('^Wait a while');
     }
     throw Journey.unoffered(`Never got through /${pattern}/`);
-  }
-  private static leaves(list: Choice[], trail = ''): Omit<Offered, 'full'>[] {
-    return list.flatMap(c => c.children ? this.leaves(c.children, `${trail}${c.label} › `)
-      : c.command ? [{ label: trail + c.label, command: c.command, ...c.grave ? { grave: c.grave } : {},
-        ...c.id.split('/').length > 2 ? { was: c.id.replace(/(^|\/)\d+:/g, '$1').split('/').slice(1).join(' › ') } : {} }]
-        : []);
-  }
-  private static acts(acts: { label: string; command?: string; children?: { label: string; command?: string }[] }[],
-    trail: string): { label: string; command: string }[] {
-    return acts.flatMap(a => a.children ? this.acts(a.children, `${trail}${a.label} › `)
-      : a.command ? [{ label: trail + a.label, command: a.command }] : []);
   }
 }

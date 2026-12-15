@@ -16,7 +16,8 @@ export type Transition = 'walk' | 'enter' | 'leave' | 'ascend' | 'descend' | 'le
 export type Passage = 'open' | 'guarded' | 'hazard' | 'climb' | 'hidden' | 'door';
 
 export interface Act {
-  key: string; label: string; command?: string; minutes?: number; risk?: boolean; children?: Act[];
+  // act: the grounded act its row carries, sent with the command (OR-8750).
+  key: string; label: string; command?: string; act?: string; minutes?: number; risk?: boolean; children?: Act[];
   // That the company's light will give out before it is done, in words (see LightLeft): no trap, nor any danger.
   gutters?: string;
   // That those who go about where the company is may find it before it is done, in words (see Wandering).
