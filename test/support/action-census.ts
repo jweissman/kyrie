@@ -28,6 +28,12 @@ export class ActionCensus {
       + "menu's does (OR-1801)"],
     ['.creation-book .book-out', "the page's way back to the cards, a gesture of the instrument, as Escape is "
       + '(OR-1801)'],
+    ['.wheel-emblem[data-control="emblem"]', "a calling's emblem on the making's wheel, the instrument drawn from the menu's own "
+      + 'rows (the owner, 2 December: an instrument per creation page): a press reads it, a hold takes it as its row does'],
+    ['.draw-card[data-control="draw-card"]', "a card of the making's draw (CardDraw, OR-8188): a press turns it over or reads "
+      + "it, a hold takes it as its row does; the menu's rows choose as before"],
+    ['.game-mark', "the way out of play, the engine's quiet mark in the frame's corner on every page of play and the making "
+      + '(OpeningPages.mark, OR-4480: the owner, 29 November, night: "resorted to hard-refresh"), never one of the four'],
     ['.stages-rail [data-control="stage"]', "a stage of the making done, a press back to it (5e6639580, the owner's "
       + 'phases), as Back is: the engine goes back, the page chooses nothing'],
   ];
@@ -53,7 +59,10 @@ export class ActionCensus {
   // Rows of the menu not of the one height (the owner, 16 November night: "the heights of the items can't vary from
   // page to page"); a card (ancestry, calling) and a likeness's tile are compositions of their own.
   // The calling's and the cards' figures are cards of their own (the owner's figures: 5e6639580, 2ddea91b6).
-  static readonly shaped = '.card, .figure-card, .person, .creature, .lens-tile, details.how > summary';
+  // The title's hero rack (OR-8688; the owner, 17 December: "a 'heroic' version of the menu action item rack that's
+  // extra large and centered") is the one rack of its own height.
+  static readonly shaped = '.card, .figure-card, .person, .creature, .lens-tile, details.how > summary, '
+    + '.title-menu.hero .way-in';
   static uneven(page: Page, surface: string): Promise<Pressable[]> {
     return page.evaluate(({ surface, shaped }) => {
       const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--choice-h')) || 46;
