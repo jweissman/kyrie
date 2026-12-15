@@ -5,6 +5,7 @@ import { QuantityBestiary } from './bestiary';
 import { QuantityLadder } from './ladder';
 import type { Trip } from './expeditions';
 import { QuantityPainted } from './painted';
+import { QuantityStarts } from './starts';
 import { QuantityDays } from './days';
 import { QuantityEarnings } from './earnings';
 
@@ -215,6 +216,19 @@ export class Reckon {
   }
   // The economy's ladder (QuantityLadder): its rungs held, the expeditions to each, a rung bought out.
   static unpainted(r: Readings): Reading { return QuantityPainted.reckon(r.painted); }
+  // A hundred starts sampled (QuantityStarts, OR-8735).
+  static terrains(r: Readings): Reading {
+    return r.starts ? QuantityStarts.terrainsMet(r.starts) : { value: null, note: 'not read' };
+  }
+  static openings(r: Readings): Reading {
+    return r.starts ? QuantityStarts.openingsMet(r.starts) : { value: null, note: 'not read' };
+  }
+  static inhex(r: Readings): Reading { return QuantityStarts.share(r.starts, s => s.inHex, 'none in the hex'); }
+  static basics(r: Readings): Reading {
+    return QuantityStarts.share(r.starts, s => Object.values(s.basics).every(Boolean), 'without');
+  }
+  static unusual(r: Readings): Reading { return QuantityStarts.share(r.starts, s => s.unusual.length > 0, 'without'); }
+  static staged(r: Readings): Reading { return QuantityStarts.situationsMet(r.starts); }
   static rungs(r: Readings): Reading { return QuantityLadder.rungsHeld(r.ladder); }
   static rung1(r: Readings): Reading { return QuantityLadder.rung(r.ladder, 1); }
   static rung2(r: Readings): Reading { return QuantityLadder.rung(r.ladder, 2); }

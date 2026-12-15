@@ -8,9 +8,10 @@
 // dungeon, and what authored content no world reaches. Each composes the instruments that already read it
 // (doc/architecture/quantity.md).
 //   bun scripts/quantity/quantity.ts [--update | --rebase]
-//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings,economy,texts]
-//     [--seeds iscoed,a1,thorn] [--lives 100]
+//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings,economy,texts,starts]
+//     [--seeds iscoed,a1,thorn] [--lives 100] [--starts 100]
 // --lives: how many of the named worlds the paintings group begins a life in (QuantityPainted.lives by default).
+// --starts: how many new lives the starts group begins and samples (QuantityStarts.starts by default).
 // Bands are written by hand in baseline.json, each with its reason in measures.ts. --update writes a ratchet where it
 // has moved the right way (or has no baseline yet), so the ratchet holds the gain; --rebase writes every ratchet as
 // read, for when a change is meant to move one the wrong way (say why in the commit).
@@ -27,6 +28,7 @@ import { QuantityCallings } from './callings';
 import { QuantityLeads } from './leads';
 import { QuantityPainted } from './painted';
 import { QuantityOrigins } from './origins';
+import { QuantityStarts } from './starts';
 import { QuantityEarnings } from './earnings';
 import { Reckon } from './reckon';
 import { CorpusWorks } from '../../src/cli/corpus-works';
@@ -35,7 +37,7 @@ import { QuantityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
 type Group = 'walks' | 'delve' | 'expeditions' | 'callings' | 'leads' | 'origins' | 'countries' | 'stranded'
-  | 'paintings' | 'economy' | 'texts';
+  | 'paintings' | 'economy' | 'texts' | 'starts';
 export interface Baseline {
   bands: Record<string, { floor?: number; ceiling?: number }>; ratchets: Record<string, number>;
 }
@@ -48,7 +50,7 @@ export class Quantity {
     if (at < 0) { return undefined; }
     return args[at]!.includes('=') ? args[at]!.split('=')[1] : args[at + 1];
   }
-  static async gather(seeds: string[], groups: Group[], lives?: number): Promise<Readings> {
+  static async gather(seeds: string[], groups: Group[], lives?: number, starts?: number): Promise<Readings> {
     const r: Readings = { gold: [], countries: [] };
     if (groups.includes('walks')) {
       r.golden = await QuantityWalks.golden();
@@ -81,6 +83,7 @@ export class Quantity {
     }
     if (groups.includes('economy')) { r.earnings = await QuantityEarnings.run(); console.error('economy'); }
     if (groups.includes('paintings')) { r.painted = await QuantityPainted.run(lives); console.error('paintings'); }
+    if (groups.includes('starts')) { r.starts = await QuantityStarts.run(starts); QuantityStarts.keep(r.starts); }
     return r;
   }
   // Whether a reading holds: a band, every value read within it (each seed's or walk's); a ratchet, against its
@@ -143,7 +146,9 @@ export class Quantity {
     const groups = (this.option(args, 'only')?.split(',') ?? ['walks', 'delve', 'expeditions', 'callings', 'leads', 'origins',
       'countries', 'stranded', 'paintings', 'texts']) as Group[];
     const seeds = this.option(args, 'seeds')?.split(',') ?? this.seeds, lives = this.option(args, 'lives');
-    const readings = await this.gather(seeds, groups, lives ? Number(lives) : undefined), base = this.baseline(), rebase = args.includes('--rebase');
+    const starts = this.option(args, 'starts');
+    const readings = await this.gather(seeds, groups, lives ? Number(lives) : undefined,
+      starts ? Number(starts) : undefined), base = this.baseline(), rebase = args.includes('--rebase');
     const rows = QuantityMeasures.all.map(m => {
       const read = Reckon[m.read](readings);
       return { m, read, ok: this.holds(m, read, base), held: this.held(m, base) };

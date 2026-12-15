@@ -344,6 +344,42 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "paintings-readings-${{ github.run_attempt }}", path: kyrie/quantity-paintings.json, if-no-files-found: ignore }
+  # A hundred starts rolled and sampled (scripts/quantity/starts.ts, OR-8735; the owner, 19 December): a hundred new
+  # lives begun as the page begins them, each read for its terrain, its opening, its town's basics and unusual sites,
+  # a dungeon in its hex and the situations it begins with; the census as a table in the summary, the gate's numbers
+  # under it (QUANTITY_STARTS keeps the table too). Its own job: a hundred starts take about ten minutes.
+  starts:
+    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' starts ') }}
+    name: "2 · quantity, a hundred starts sampled"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun run quantity -- --only starts --starts 100
+        env: { QUANTITY_READINGS: quantity-starts.json, QUANTITY_STARTS: starts.md }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: "starts-readings-${{ github.run_attempt }}"
+          path: |
+            kyrie/quantity-starts.json
+            kyrie/starts.md
+          if-no-files-found: ignore
   # The world gate's economy (scripts/quantity/earnings.ts, OR-7354): a life begun on each of the page's four seeds in
   # every origin (the warrior) and as each of the core's other callings (the wanderer), three careful expeditions each,
   # its purse read at every return: the first pays, the second buys what the first could not, the debt payable from
@@ -543,7 +579,7 @@ jobs:
   funnel:
     name: the funnel
     if: always()
-    needs: [suite, quality, quantity, paintings, earnings, kyr-lint, play, long, browser, tour]
+    needs: [suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
@@ -551,6 +587,6 @@ jobs:
       - name: Read the stages
         env: { NEEDS: "${{ toJSON(needs) }}" }
         run: |
-          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
+          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
           bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | .key')
           test -z "$bad" || { echo "red at: $bad"; exit 1; }

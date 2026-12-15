@@ -7,6 +7,7 @@ import type { Ladder } from './ladder';
 import type { Painted } from './painted';
 import type { Found } from './origins';
 import type { Earned } from './earnings';
+import type { Start } from './starts';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
@@ -23,7 +24,9 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   callings?: Record<string, Trip[]>;
   takes?: { id: string; take: number }[]; painted?: Painted[];
   // Each life's purse over its first three expeditions, on the page's seeds (QuantityEarnings).
-  earnings?: Earned[] }
+  earnings?: Earned[];
+  // A hundred new lives begun as the page begins them, and what each begins in (QuantityStarts, OR-8735).
+  starts?: Start[] }
 // A number as read: one for the measure, and where it is read per seed or walk, each (a band holds each).
 export interface Reading { value: number | null; each?: Record<string, number>; note: string }
 // band: held between a floor and a ceiling (either may be open); up, down: a ratchet that may only rise, or only
@@ -37,7 +40,8 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'stranded' | 'bestiary' | 'delved' | 'renewed' | 'prepared' | 'routine' | 'answered' | 'kept'
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
-  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words';
+  | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words'
+  | 'terrains' | 'openings' | 'inhex' | 'basics' | 'unusual' | 'staged';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -259,6 +263,25 @@ export class QuantityMeasures {
       kind: 'report', why: 'the interest of choices (the owner, 1 December: "how many new words a player sees as time '
         + 'goes on"): the rows\' labels and the narration, each press\'s words not shown before, hour by hour (an hour '
         + 'sixty presses); the curve said, a report first', read: 'novelty' },
+    // A hundred starts rolled and sampled (the owner, 19 December; OR-8735; scripts/quantity/starts.ts).
+    { id: 'terrains', label: '12. Terrains a new life begins in, of the first country\'s four', kind: 'up',
+      why: '"you should have starts in every terrain" (the owner, 19 December): a terrain is begun in once a first town '
+        + 'is written for it (SettlementArchetypes); may only rise', read: 'terrains' },
+    { id: 'openings', label: '12. Openings a new life begins in, of the library\'s', kind: 'up',
+      why: '"once we have more openings you should hit every opening type" (the owner, 19 December); may only rise',
+      read: 'openings' },
+    { id: 'inhex', label: '12. Starts with the first dungeon in the town\'s hex (%)', kind: 'band', floor: 100,
+      why: '"There\'s a dungeon in your hex" (the owner, 19 December; AGENTS.md: in its hex, or within two): two '
+        + 'levels held, its way in within two hours\' walk of the town\'s heart, every start', read: 'inhex' },
+    { id: 'basics', label: '12. Starts whose town has a bed, a trader and a healer (%)', kind: 'band', floor: 100,
+      why: '"The town you start in should have basics" (the owner, 19 December): the house, the store and the shrine, '
+        + 'every start', read: 'basics' },
+    { id: 'unusual', label: '12. Starts whose town has an unusual site (%)', kind: 'band', floor: 100,
+      why: '"and at least some unusual sites" (the owner, 19 December): a room of the town beyond its basics, every '
+        + 'start', read: 'unusual' },
+    { id: 'staged', label: '12. Situations and kits a new life begins with, across the starts', kind: 'up',
+      why: 'situations come from a varied repertoire (AGENTS.md; OR-310, OR-311): the stories installed with a new '
+        + 'life, near enough to be begun with it; may only rise', read: 'staged' },
     { id: 'identity', label: 'Consequential people with a name (%)', kind: 'report',
       why: 'OR-304, OR-281: unbaselined at first', read: 'identity' }];
 }

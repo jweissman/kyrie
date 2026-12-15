@@ -813,12 +813,17 @@ Feature: Openings
     Status: open (19 Dec)
     When: M22-beta, World
 
-  @OR-8735 @P1 @requirement
-  Scenario: A hundred starts rolled and sampled: every terrain, every opening, a town worth its name, a dungeon in the hex
-    Wanted: "we roll 100 random starting environments and sample them; you should have starts in every terrain. Once we
-      have more openings you should hit every opening type. The town you start in should have basics and at least some
-      unusual sites. There's a dungeon in your hex." A census over 100 seeded starts: terrains met, openings met, each
-      start's town with its basics (a bed, a trader, a healer) and an unusual site, a dungeon in the first hex; held as a
-      ratchet, and the playtest's way to vary what is played | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
-    Status: open (19 Dec)
-    When: M22-beta, World
+  Scenario: A hundred starts drawn, each the reference game's, in every terrain a first town is written for (OR-8735)
+    Spec: test/small/start-census.test.ts
+    In: a hundred starts, drawn
+    Test: begins in the reference game every time, in every terrain a first town is written for
+
+  Scenario: The terrains and openings a hundred starts begin in, held by a ratchet that only rises (OR-8735)
+    Spec: test/small/start-census.test.ts
+    In: a hundred starts, drawn
+    Test: holds the terrains and openings begun in, never fewer
+
+  Scenario: A start of each terrain: a town's basics, an unusual site, a dungeon in the hex, situations (OR-8735)
+    Spec: test/start-census.test.ts
+    In: a start of each terrain, begun
+    Test: has a town with its basics and an unusual site, a dungeon in the hex, an opening and situations
