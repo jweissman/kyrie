@@ -79,16 +79,17 @@ describe('the screen, as kept or afresh', () => {
   }, 400000);
   it('is the same at every hour of a wait in Ombra', async () => {
     const o = await Ombra.start(undefined, 'a', Ombra.one('bard', undefined, 'human', 'Lyra'));
-    const proto = Journey.prototype as unknown as { perform: Journey['perform'] }, perform = proto.perform;
+    // Every command a journey does goes through Journey.offer (a choice with its act, OR-8750; perform among them).
+    const proto = Journey.prototype as unknown as { offer: Journey['offer'] }, offer = proto.offer;
     let hours = 0;
-    proto.perform = async function (this: Journey, ...a: Parameters<Journey['perform']>) {
-      const told = await perform.apply(this, a);
+    proto.offer = async function (this: Journey, ...a: Parameters<Journey['offer']>) {
+      const told = await offer.apply(this, a);
       same(this.campaign); hours++;
       return told;
     };
     try {
       await o.play('^To the Customs Steps', '>ombra__umbrella_row', '=!day 3 14:10', "Take the Judge's stool");
-    } finally { proto.perform = perform; }
+    } finally { proto.offer = offer; }
     expect(hours).toBeGreaterThan(40);
   }, 400000);
 });
