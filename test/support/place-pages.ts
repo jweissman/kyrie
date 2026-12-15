@@ -1,4 +1,5 @@
 import type { Page } from 'playwright-core';
+import { Rail } from './rail';
 
 // The place at rest is one menu (OR-1490): its four, then the rest of the scene's rows a page at a time, turned on by
 // the question's control (the place's question: PlaceQuestion; doc/design/four-controls.md); the way back the last of
@@ -36,9 +37,11 @@ export class PlacePages {
   }
   // At the end of the place's pages, the person lens's own (OR-8198).
   private static async yours(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
-    const self = page.locator(`${PlacePages.self}:not(.pressed)`);
-    if (!await self.count()) { return false; }
-    await self.click(); await settle();
+    // A lens, gathered with the others behind the diamond where two or more are offered (OR-8296): taken up first, as a
+    // player does (Rail.click), never pressed unseen.
+    const self = `${PlacePages.self}:not(.pressed)`;
+    if (!await page.locator(self).count()) { return false; }
+    await Rail.click(page, self); await settle();
     for (let turns = 0; turns < 4; turns++) {
       if (await page.locator(find).count()) { return true; }
       const more = page.locator(PlacePages.more);
