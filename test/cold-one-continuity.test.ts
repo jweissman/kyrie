@@ -62,12 +62,13 @@ describe('the first cold play\'s continuity', () => {
     expect(j.latest).toMatch(/says Gek/);
     expect(j.latest).not.toMatch(/\bThey\b|\btheir\b/);
   }, 120000);
-  it('notes Dreg as telling of Black Howe only in his own words (OR-254)', async () => {
+  // Re-pinned on purpose: OR-8722's rename in the library's Common (Black Howe is Black Mound).
+  it('notes Dreg as telling of Black Mound only in his own words (OR-254)', async () => {
     const j = await life();
     j.assert('knows', 'party', 'howe__ridge_told');
     await j.play('>region__s4_taproom');
     // The mound is told apart by its side of the country and its land, not by a town (OR-812).
-    expect(j.latest).toMatch(/Dreg has a name for the (?:[a-z-]+ern )?grassed mound\b[^.:]* you heard of: Black Howe/);
+    expect(j.latest).toMatch(/Dreg has a name for the (?:[a-z-]+ern )?grassed mound\b[^.:]* you heard of: Black Mound/);
     const howe = PlayerView.observe(j.campaign).knowledge.find(k => k.id === 'region__w13_named');
     expect([howe?.source, howe?.from?.split(',')[0]]).toEqual(['heard', 'Dreg']);
   }, 120000);

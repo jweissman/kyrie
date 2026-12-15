@@ -42,8 +42,9 @@ class Engagement {
 describe('Conflict › An engagement answered', () => {
   it('in a1\'s corn-store runs, the rats warning: only the answers to them, and the map put away', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1', '--as', 'human/warrior/Aud']));
-    for (const step of ['To the landing at Lowmouth', 'Read the notice', 'To Mik\'s salt-house', 'Talk to Mik',
-      'Ask Mik about the rats', 'Take your leave', 'To the landing at Lowmouth', 'To the old corn-store',
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
+    for (const step of ['To the landing at Riverview', 'Read the notice', 'To Mik\'s salt-house', 'Talk to Mik',
+      'Ask Mik about the rats', 'Take your leave', 'To the landing at Riverview', 'To the old corn-store',
       'a torch: Light', 'Down to the corn-store cellar', 'To the rat-runs']) { await j.step(step); }
     Engagement.answer(j.session, 'region__s1_u_rats');
     // Answered (the rats beaten), the company carries on as before: its waits, its search, its aims again.

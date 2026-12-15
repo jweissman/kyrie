@@ -114,7 +114,8 @@ describe('rivals for a deep site\'s prize', () => {
     await s.leg('wait');
     expect([Rivals.test(s, 'won', Rivals.id), Rivals.test(s, 'keeps', 'region__w9_head', 'region__w9_heart'),
       Rivals.test(s, 'region__w9_raised')]).toEqual([true, true, true]);
-    expect(Rivals.seen(s)).toContain('The heart of the vein lies in Highburgh now, under a cloth');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Highburgh is Brookvillage).
+    expect(Rivals.seen(s)).toContain('The heart of the vein lies in Brookvillage now, under a cloth');
   }, 60000);
   it('take the prize from the company for what their head said, and say what becomes of it', async () => {
     const s = await Rivals.start();
@@ -130,7 +131,7 @@ describe('rivals for a deep site\'s prize', () => {
   it('are the heirs of whatever kingdom came after the makers: in b2, the warlords\' castellan at their fort', async () => {
     const s = await Rivals.start('b2'), head = s.campaign.module.entities.find(e => e.id === 'region__w8_head')!;
     expect([head.name, s.campaign.world.one('at', head.id)])
-      .toEqual(['the castellan, who holds Broadmeet for the house of Aergodríce', 'region__s1_green']);
-    expect(s.campaign.module.entities.find(e => e.id === 'region__s1')!.name).toBe('Broadmeet');
+      .toEqual(['the castellan, who holds Glenhold for the house of Aergodríce', 'region__s1_green']);
+    expect(s.campaign.module.entities.find(e => e.id === 'region__s1')!.name).toBe('Glenhold');
   }, 60000);
 });

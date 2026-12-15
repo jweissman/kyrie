@@ -46,7 +46,8 @@ describe('the map\'s rows', () => {
     const r = new Runner(journey.session);
     r.said();
     const c = r.session.campaign, rows = MapRows.of(r.leaf!.glance!, Itineraries.charted(c, ScreenModel.build(c)));
-    expect([rows[0]?.row.label, rows[0]?.close]).toEqual(['Enter Millholm', true]);
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Millholm is Fenkeep).
+    expect([rows[0]?.row.label, rows[0]?.close]).toEqual(['Enter Fenkeep', true]);
     const first = rows.findIndex(x => x.row.does?.startsWith('travel:')), step = rows.findIndex(x => x.row.does?.startsWith('go(')
       && !x.close);
     expect(step < 0 || first < step).toBe(true);

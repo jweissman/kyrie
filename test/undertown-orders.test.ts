@@ -12,20 +12,21 @@ describe('a first-town job done out of order', () => {
     const gold = () => j.campaign.world.number(ModuleWriter.call('quantity', j.campaign.playerActor!, 'gold'));
     // The notice read first: the job is asked after only by one who has heard of it (OR-370); read, it has told the
     // company what the matter is with each who gives a job on it (OR-423), so Mik is asked about the rats at once.
-    for (const step of ['To the landing at Lowmouth', 'Read the notice on the well-post', 'To Ulf\'s chandlery',
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
+    for (const step of ['To the landing at Riverview', 'Read the notice on the well-post', 'To Ulf\'s chandlery',
       'Buy › A twist of ratsbane',
       'Buy › An oil firebomb',
-      'To the landing at Lowmouth', 'To Mik\'s salt-house', 'Ask Mik about the rats', 'To the landing at Lowmouth',
+      'To the landing at Riverview', 'To Mik\'s salt-house', 'Ask Mik about the rats', 'To the landing at Riverview',
       'To the old corn-store', 'Down to the corn-store cellar', 'a candle: Light', 'Lay ratsbane', 'Up to the old corn-store',
       'Wait until dark', 'Wait an hour', 'Wait an hour', 'Wait an hour']) { await j.step(step); }
     const before = gold();
-    for (const step of ['To the landing at Lowmouth', 'To Mik\'s salt-house', 'Talk to Mik', 'Tell Mik the rats',
+    for (const step of ['To the landing at Riverview', 'To Mik\'s salt-house', 'Talk to Mik', 'Tell Mik the rats',
       'Take your leave']) { await j.step(step); }
     expect(gold()).toBe(before + 6);
-    for (const step of ['To the landing at Lowmouth', 'To the old corn-store', 'Down to the corn-store cellar',
+    for (const step of ['To the landing at Riverview', 'To the old corn-store', 'Down to the corn-store cellar',
       '?a candle: Light', 'To the rat-runs', 'Throw an oil firebomb into the nest', 'To the corn-store cellar',
       'Up to the old corn-store',
-      'To the landing at Lowmouth', 'To Mik\'s salt-house', 'Talk to Mik']) { await j.step(step); }
+      'To the landing at Riverview', 'To Mik\'s salt-house', 'Talk to Mik']) { await j.step(step); }
     expect(j.offers('Tell Mik the rats\' nest in the drain is cleared')).toBe(true);
     await j.step('Tell Mik the rats\' nest in the drain is cleared');
     expect(gold()).toBe(before + 10);

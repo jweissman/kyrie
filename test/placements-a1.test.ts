@@ -22,8 +22,9 @@ describe('the first fights of a1, as placed', () => {
     const j = await PlayTool.start(PlayTool.parse(['--world', 'kahitude', '--as', 'human/warrior/Wat']))
       .then(s => s.journey);
     // The notice read first: a job is asked after only by one who has heard of it (OR-370).
-    for (const step of ['To the landing at Thornhaven', 'Read the notice', 'Into the Stormy Horn', 'Ask .* about the old quarry',
-      'To the landing at Thornhaven', 'To the old quarry pit', '^Down to the quarry adit$', 'a candle: Light']) {
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Thornhaven is Brookwatch).
+    for (const step of ['To the landing at Brookwatch', 'Read the notice', 'Into the Stormy Horn', 'Ask .* about the old quarry',
+      'To the landing at Brookwatch', 'To the old quarry pit', '^Down to the quarry adit$', 'a candle: Light']) {
       await j.step(step);
     }
     expect(j.latest).toMatch(/Things hang in the web across the cutting ahead/);

@@ -17,7 +17,8 @@ class Wood {
   static async start() {
     const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared, { scenarios: 0, towns: 0, framework: null,
       origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
-    const zone = w.report.region.atlas!.zones.find(z => z.naming.name === 'Oakhurst')!;
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhurst is Oakwood, Lowmouth is Riverview).
+    const zone = w.report.region.atlas!.zones.find(z => z.naming.name === 'Oakwood')!;
     return { w, zone, s: await PlaySession.start(w.path, 'a1', w.source) };
   }
   static ways(s: PlaySession): string[] {
@@ -36,7 +37,7 @@ describe('wild country', () => {
     expect(marks.length).toBeGreaterThanOrEqual(3);
     expect(new Set(marks.map(l => l.cell)).size).toBe(marks.length);
     expect(new Set(marks.map(l => l.name)).size).toBe(marks.length);
-    expect(marks.map(l => l.name)).toContain('the edge of Oakhurst by Lowmouth');
+    expect(marks.map(l => l.name)).toContain('the edge of Oakwood by Riverview');
   }, 60000);
   it('is come to at its edge from where the edge is said to be, though no road or settlement is beside it', async () => {
     const reached = (lines: string[], zone: string, from = '\\S+') =>
@@ -49,7 +50,7 @@ describe('wild country', () => {
       if (seed !== 'wren') { continue; }
       // In wren the foot of Ironedge by Selanof is two hours up from Selanof, with no road by it.
       const zone = region.atlas!.zones.find(z => z.naming.name === 'Ironedge')!;
-      const selanof = region.settlements.find(s => s.name === 'Selanof')!;
+      const selanof = region.settlements.find(s => s.name === 'Grassview')!;
       expect(reached(lines, zone.id, `${selanof.id}_green`)).toBe(true);
     }
   }, 120000);
@@ -77,18 +78,18 @@ describe('wild country', () => {
     const { s } = await Wood.start();
     GeneratedWorld.put(s, 'z3_edge');
     await s.leg('wait');
-    await Wood.take(s, /to the charcoal-burners' clearing in Oakhurst$/);
-    await Wood.take(s, /to the old bank( in Oakhurst)?$/);
+    await Wood.take(s, /to the charcoal-burners' clearing in Oakwood$/);
+    await Wood.take(s, /to the old bank( in Oakwood)?$/);
     expect(s.campaign.world.one('at', 'party')).toBe('region__z3_deep');
     // Where a trail runs there is no striking out across instead.
-    expect(Wood.ways(s).some(n => /^Strike out across Oakhurst toward the charcoal/.test(n))).toBe(false);
+    expect(Wood.ways(s).some(n => /^Strike out across Oakwood toward the charcoal/.test(n))).toBe(false);
     // Across, at least once, without a path: either there, or lost and casting about until a path is found.
     for (let tries = 0; tries < 30 && s.campaign.world.one('at', 'party') !== 'region__z3_lost'; tries++) {
       const here = s.campaign.world.one('at', 'party');
-      await Wood.take(s, here === 'region__z3_deep' ? /^Strike out across Oakhurst toward the edge/ : /^Strike out across Oakhurst toward the old bank/);
+      await Wood.take(s, here === 'region__z3_deep' ? /^Strike out across Oakwood toward the edge/ : /^Strike out across Oakwood toward the old bank/);
     }
     expect(s.campaign.world.one('at', 'party')).toBe('region__z3_lost');
-    expect(ScreenModel.build(s.campaign).place.name).toBe('somewhere in Oakhurst');
+    expect(ScreenModel.build(s.campaign).place.name).toBe('somewhere in Oakwood');
     // Lost, the ways back to a path are ways to go, offered as such.
     const go = Intentions.book(ScreenModel.build(s.campaign)).find(x => x.title === 'Go');
     expect(go?.choices.map(c => c.label)).toContain('Cast about for a path you know');

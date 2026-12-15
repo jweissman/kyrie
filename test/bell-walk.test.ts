@@ -38,7 +38,8 @@ describe('the bell the hobs took, walked in from the bridge-foot', () => {
 
     // The hold is in the country its approach is in, and its way out is to the place the aims name.
     await j.play('^Call to the hobs for a parley', '>raidersHold__mouth');
-    expect(j.screen().path.map(p => p.name)).toContain('Lonecrag');
+    // Re-pinned on purpose: OR-8722's rename in the library's Common (Lonecrag is Lonelyhill, Brockfield is Grassland).
+    expect(j.screen().path.map(p => p.name)).toContain('Lonelyhill');
     expect(j.offers('Out to Joygate')).toBe(true);
     await j.play('>raidersHold__cache', '^Wenna: light a torch', '^a chapel handbell: Take');
     expect(Walk.told(j)).toContain('THIEVES!');
@@ -55,11 +56,11 @@ describe('the bell the hobs took, walked in from the bridge-foot', () => {
     expect(j.offers('Ring the bell')).toBe(false);
     await j.step('^Untie the shepherd');
     // He says who he is and where home is, and the aim names him (OR-304: his name drawn for the world).
-    const boy = /'I'm ([\w ]+), the shepherd's, from Brockfield\./.exec(Walk.told(j))?.[1];
+    const boy = /'I'm ([\w ]+), the shepherd's, from Grassland\./.exec(Walk.told(j))?.[1];
     expect(boy).toBeDefined();
     expect(Walk.aims(j))
-      .toContain(`${boy}, the shepherd's son you untied in the hobs' pens, wants taking home to Brockfield.`);
-    expect(Walk.aims(j)).toContain('The bell the hobs took belongs back in its frame over the well at Brightbridge.');
+      .toContain(`${boy}, the shepherd's son you untied in the hobs' pens, wants taking home to Grassland.`);
+    expect(Walk.aims(j)).toContain('The bell the hobs took belongs back in its frame over the well at Brookfast.');
     await j.play('^Ask \\w+ to come with you', '>raidersHold__mouth', '>w1');
 
     await Walk.setOut(j, 'region__s2_green');
