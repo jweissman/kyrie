@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { Campaign } from '../src/campaign/campaign';
+import { CommandResult } from '../src/campaign/command-result';
 import { RuleWords } from '../src/narrative/rule-words';
 import { Telling } from '../src/narrative/telling';
 import { Pursuit } from '../src/session/pursuit';
@@ -25,7 +25,7 @@ const phases: Phase[] = [
   { name: 'the telling', target: Telling, key: 'tell' },
   { name: 'the undertakings', target: Pursuit, key: 'after' },
   { name: 'the transcript\'s digest', target: Digest, key: 'of' },
-  { name: 'the words marked told', target: Campaign.prototype, key: 'told' },
+  { name: 'the words marked told', target: CommandResult.prototype, key: 'tell' },
 ];
 const restore: (() => void)[] = [];
 afterEach(() => { while (restore.length) { restore.pop()!(); } });
