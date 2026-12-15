@@ -234,3 +234,14 @@ Feature: The Atlas: marks and their witnesses
       day-flow | the owner, 15 December (asks/2026-12-15-atlas-attributes.md)
     Status: open (15 Dec)
     When: after M22-beta
+
+  @OR-8752 @P1 @requirement
+  Scenario: The gold followed end to end holds one of four at every turn, the same in every client
+    Wanted: OR-8094's acceptance as a walk: the owner's kind of route followed through every frontier, asserting at
+      every turn exactly one of a witnessed gold step, a grave but led step, a stated frontier, or an aim completed
+      and its aftermath; no two places pointing back at one another without the world changing; and the same Stand
+      giving the same gold in the page's engine, the terminal and the runner. The deep loop's hanging cause
+      (gold-to-help, OR-8741's record) found on its own first | asks/2026-12-19-architecture-reframe.md ("Close gold
+      continuity as a world-derived contract")
+    Status: open (19 Dec)
+    When: M22-beta, Game
