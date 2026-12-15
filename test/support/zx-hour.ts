@@ -179,7 +179,9 @@ export class ZxHour {
     await this.look('the keeper talked to');
     await this.find(/^Trade$/);
     await this.look('the trade');
-    const bought = await this.find(/^Torch$|^Candle$|^Chalk$/);
+    // A ware by its act's own words, as every client says it ("A torch", "A candle — 1 coin": TradeQuestion.ware); the
+    // bare names had matched none of Levan's rows (OR-8748: bought false at every size).
+    const bought = await this.find(/^(?:an? |a stick of )?(?:torch|candle|chalk)\b/i);
     await this.look('a ware bought');
     const sold = await this.find(/^Sell a (torch|candle|ten-foot pole)/);
     await this.look('a thing sold');
