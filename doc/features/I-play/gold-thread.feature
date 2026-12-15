@@ -423,3 +423,8 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep
     Test: lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones
+
+  Scenario: leads the Spectrum's walk to the stair under the fallen stones, and to a fight below it
+    Spec: test/features/world/gold-to-the-deep.pin.test.ts
+    In: World › Gold to the deep
+    Test: leads the Spectrum's walk to the stair under the fallen stones, and to a fight below it
