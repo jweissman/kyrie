@@ -6,6 +6,7 @@ import { FeatureCoverage } from '../features/coverage';
 import { ColdPlay } from './cold-play';
 import { Hypotheses, type Judged } from './hypotheses';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
+import { RepositoryReading, type HealthReading } from './reading';
 import { HealthTrees } from './trees';
 import { HealthRead, type Snapshot } from './read';
 import { HealthScoreModel, type HealthScore, type Move } from './score';
@@ -131,7 +132,9 @@ export class HealthReport {
     }
     return out;
   }
-  static render(snapshot: Snapshot, previous: Snapshot[]): string[] {
+  // read: what it reads of the repository beyond the snapshot (HealthReading), the repository's own unless given.
+  static render(snapshot: Snapshot, previous: Snapshot[],
+    read: HealthReading = new RepositoryReading(HealthRead.root)): string[] {
     const s = snapshot.components, out = [...MissionExit.said().slice(0, 1),
       `P0 release blockers: ${s.p0.length ? s.p0.join(', ') : 'none'}`,
       `Project health: ${this.headline(snapshot)}`,
@@ -167,9 +170,8 @@ export class HealthReport {
       ...Object.entries(snapshot.sources).map(([path, sha]) => `  ${path}: ${sha}`),
       `  measured checkout: ${snapshot.sha}`,
       `World start (charged, the rest of performance aside): ${HealthScoreModel.said(s.start)}, from ${s.start.source}`,
-      ...this.performance(PerformanceSynthesis.rows(HealthRead.root)),
-      ...HealthPace.said(HealthPace.read(HealthRead.root, snapshot.date)),
-      ...this.hypotheses(Hypotheses.judged(HealthRead.root)),
+      ...this.performance(read.performance()), ...HealthPace.said(read.pace(snapshot.date)),
+      ...this.hypotheses(read.hypotheses()),
     ];
     return out;
   }

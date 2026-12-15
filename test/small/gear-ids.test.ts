@@ -10,7 +10,9 @@ import { PlayerView } from '../../src/presentation/player-view';
 // Every piece of a creature's gear has an id Kyr can read (OR-4703, P0, found by guard-1130's escape walkers: a fallen
 // small foe's bow, shortbow/small, could not be taken; "Invalid predicate", its id keeping the composed kind's slash).
 // The class: every kind of the catalog, and every kind its variations compose (one of each axis at most, as a kind
-// takes them), gives a gear id that parses as Kyr, and no two kinds give the same one.
+// takes them), gives a gear id that parses as Kyr, and no two kinds give the same one. Each of the 22,712 ids is read
+// by Kyr's own rule for a name (the grammar's ident), and every fiftieth in a predicate whole (OR-8706: a predicate
+// parsed for each had been 1.7 of the file's 2.8 seconds warm).
 const kinds = (): string[] => {
   const out: string[] = [];
   for (const base of CanonRuntime.itemIds()) {
@@ -27,9 +29,10 @@ describe('the gear a creature carries', () => {
   it('has an id Kyr can read, for every kind the catalog and its variations make, and no two the same', () => {
     const all = kinds(), unread: string[] = [], ids = new Map<string, string>();
     expect(all.some(k => k.includes('/'))).toBe(true);
-    for (const kind of all) {
+    for (const [n, kind] of all.entries()) {
       const id = Overlays.gearId('region__s1_ud_adit_race_head_dwellers_person', kind);
-      try { ModuleParser.predicate(`itemKind(${id}, x)`); } catch { unread.push(`${kind}: ${id}`); }
+      if (ModuleParser.grammar.match(id, 'ident').failed()) { unread.push(`${kind}: ${id}`); }
+      if (n % 50 === 0) { try { ModuleParser.predicate(`itemKind(${id}, x)`); } catch { unread.push(`${kind}: ${id}`); } }
       if (ids.has(id) && ids.get(id) !== kind) { unread.push(`${kind} and ${ids.get(id)}: ${id}`); }
       ids.set(id, kind);
     }

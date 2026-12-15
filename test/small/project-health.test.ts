@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { HealthScoreModel, type HealthInput } from '../../scripts/health/score';
 import { HealthReport } from '../../scripts/health/report';
 import { HealthRead } from '../../scripts/health/read';
+import { HealthPace } from '../../scripts/health/pace';
 import type { ColdRound } from '../../scripts/health/cold-play';
 
 const round = (date: string, session: string, total: number): ColdRound => ({
@@ -207,7 +208,9 @@ describe('project health, an aspect asked nothing', () => {
     const sources = Object.fromEntries(['scripts/health/cold-play.ts', 'doc/architecture/feature-map.json',
       'doc/architecture/feature-census.json', 'doc/architecture/open-register.md', 'doc/architecture/register-kinds.json',
       'doc/architecture/mission-22/planning.json'].map(path => [path, 'b'.repeat(40)]));
-    const text = HealthReport.render({ ...old, sources }, []).join('\n');
+    // Its words alone: nothing read of the repository beyond the snapshot (HealthReading).
+    const unread = { performance: () => [], pace: (d: string) => HealthPace.of([], d), hypotheses: () => [] };
+    const text = HealthReport.render({ ...old, sources }, [], unread).join('\n');
     expect(text).toContain('Feature health: no reading, nothing asked of any aspect');
     expect(text).toContain('1 Aspect 1: nothing asked');
   });
