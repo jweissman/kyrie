@@ -39,3 +39,19 @@ identities, a client sends one back, and the row's id stays what it is for, a ke
 transcripts. The positional fallback (ChoiceIds) then serves only old transcripts, and can be retired with them. This
 is language gate 2's remainder (the offered row carrying the identity, OR-2324) and property 3's last authority, and it
 needs no new representation: the projection already holds it.
+
+## The language lifts gamma needs, read (18 December; r4 §9's list)
+
+| An ordinary creative operation (r4 §9) | In Kyr today | Evidence |
+|---|---|---|
+| A capability, its conditions, costs and effects | **partly** | Perks are authored in Mercy (`Perk far_seeing … { Teach insight. Raise will saves by 1. }`); of 426 abilities, 37 are written in the Kyr effect language (`Heal 1 health to ally.`), the 340 generated from Orsino only typed JSON |
+| A people or a calling | **no form** | ancestries and callings are the catalog's JSON alone; a module may declare a kind of thing (`Kind`) or a species `like` another, not a kind of person: the boundary's one pinned leak (L1, test/small/boundary-leaks) and the first thing Tethys and gamma's constitutional variation need |
+| A historically intelligible situation; a character, relationship or undertaking | yes | situations and kits, the scene dialect, `Person`, objectives and milestones, promises |
+| A question, answer, challenge and consequence | yes | `Topic … when … once`, `answering`, `Action` with `Resolve check(…)`, `On success`; the authoring exercise (authoring-exercise-2026-12-18.md): 15 lines, no native change |
+| A generated creature, object or place | yes | Deem templates (`.kyrt`), variations, `Species … like` |
+| A higher-level process kept whole | partly | Occasions, Promises and Routes survive as declarations; the structural ply (r4 §8) is not yet authored |
+| The mechanics explained to a person | generated | MechanicsText from the typed effects, for every ability, whichever way it was written |
+
+The lift that unblocks the most: a people and a calling declared in Kyr (OR-8713), on the Perk's pattern (a
+declaration of what is granted and taught, read by creation and the rules), which closes L1, lets Tethys make its own
+company, and puts gamma's ancestries, callings and Arcana in the language.
