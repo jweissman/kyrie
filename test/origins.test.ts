@@ -53,6 +53,8 @@ class Opening {
   }
 }
 
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Lowmouth is
+// Riverview).
 describe('an origin', () => {
   it('is offered only where the country holds what it needs', async () => {
     const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared);
@@ -133,8 +135,9 @@ describe('an origin', () => {
   }, 90000);
   it('begins with one person, on the way in, told who they are and why they came', async () => {
     const s = await Opening.start('kin'), screen = ScreenModel.build(s.campaign);
-    // Of the family come home to, and called as it is (PA-03): Wenna of the Holts.
-    expect(screen.party.map(m => m.name)).toEqual(['Wenna Holt']);
+    // Of the family come home to, and called as it is (PA-03): Wenna of the Haywards (the Holts until OR-8722 renamed
+    // a1's first town, the kin drawn by the town's name: OR-8740's known reroll).
+    expect(screen.party.map(m => m.name)).toEqual(['Wenna Hayward']);
     expect(screen.place.name).toMatch(/^the causeway into /);
     expect(Narrator.leaf(s.campaign, screen).situation.join(' ')).toContain('Your father went out on the road with the cart');
   }, 60000);
@@ -224,7 +227,7 @@ describe('an origin', () => {
     const s = await Opening.start('debt');
     // Whom an aim sends the company to is said with the room they keep (4bcc957a), so the creditor is the salter at
     // the salt-house.
-    expect(ScreenModel.build(s.campaign).objectives.join(' ')).toContain("50 coin by market day, owed to Mik, salter at Lowmouth");
+    expect(ScreenModel.build(s.campaign).objectives.join(' ')).toContain("50 coin by market day, owed to Mik, salter at Riverview");
     // Waited out by the page's own waits until it is called in, ten days on: a wait until dark or light is cut short by
     // what the town is told (the players' going, WM-09, is said there now), so the waits are counted to the day, not
     // to thirty of them.

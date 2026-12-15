@@ -99,7 +99,8 @@ describe('the player\'s frame, in words', () => {
     expect(Worded.said('Ask Tibb Holt to join the company')).toBe(true);
     expect([' ', '—', ''].map(w => Worded.said(w))).toEqual([false, false, false]);
   });
-  // The owner's case: the brother of the kin's road (a1), asked what he means to do and then to join the company.
+  // The owner's case: the brother of the kin's road (a1), asked what he means to do and then to join the company. (He
+  // was Tibb Holt until OR-8722 renamed a1's first town: his kin are drawn by the town's name, OR-8740's known reroll.)
   it('says asking the brother to join, wherever it is drawn, and every row about it, as he is recruited', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'a1', '--origin', 'kin', '--as',
       'human/warrior/Wenna']));
@@ -118,11 +119,11 @@ describe('the player\'s frame, in words', () => {
     const frame = Glanced.of(session).frame();
     const talk = QuestionMenu.drawn(MenuTree.framed(frame, { kind: 'talk', with: 'drover__son', page: 0, trading: false }), 'here', []);
     const join = talk.choices.find(c => c.command === 'recruit(drover__son)')!;
-    expect(join.alone || join.label).toBe('Ask Tibb Holt to join the company');
+    expect(join.alone || join.label).toBe('Ask Everard Hayward to join the company');
     const html = renderToStaticMarkup(createElement(Stage.View, { app: app(session, { kind: 'person', id: 'drover__son' }) }));
-    expect(html).toContain('Ask Tibb Holt to join the company');
+    expect(html).toContain('Ask Everard Hayward to join the company');
     said(await runner.ask(JSON.stringify({ act: 'recruit(drover__son)' })));
-    expect(Glanced.of(session).screen.party.map(m => m.name)).toContain('Tibb Holt');
+    expect(Glanced.of(session).screen.party.map(m => m.name)).toContain('Everard Hayward');
     expect(unworded(session)).toEqual([]);
   }, 240000);
   it('has words for every act at every turn of the golden route\'s opening (iscoed)', async () => {

@@ -19,8 +19,10 @@ const set = async (origin?: string) => {
 describe('a life set out from Play', () => {
   it('comes for the reason the address names, and for its own where the country holds no such reason', async () => {
     expect(await set('kin')).toBe('region__s2_approach');
-    // kite's own life comes for its debt, from the shop (the drawn reason: CreationFlow.circumstance).
-    expect(await set('nowhere')).toBe('region__s1_shop');
+    // kite's own life comes for the reason drawn for it (CreationFlow.circumstance), from the approach: for its debt,
+    // from the shop, until OR-8722 named the country in Common (Acornweald is Acornwood), the draw keyed by the
+    // country's title (a name, not a stable identity: OR-8740's kind), re-pinned on purpose.
+    expect(await set('nowhere')).toBe('region__s1_approach');
   }, 60000);
   // The brothers' errand at the bridge-foot, as the page plays it, headless (OR-8415: frame-browser's 1440 and 390
   // cases had looked for "Ask what he means to do" among the rows after turning to him, where turning asks it). Turned
