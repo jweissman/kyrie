@@ -278,11 +278,11 @@
   }
 //
 // ---- The stray goat (wild): Nell's goat has gone out into the wild beside the town after a bell, and Nell asks at
-// every door on the green. Found on the wall of an old fold, where a bell hangs on the gatepost and rings with no wind,
+// every door in the town. Found on the wall of an old fold, where a bell hangs on the gatepost and rings with no wind,
 // the goat is coaxed down and goes home, and Nell pays in cheese.
 --- wild goat
   Relation {t}_gt_asked(group).
-  Entity {t}_gt_lost: fact "Nell's goat has strayed out into {wild}, and Nell is asking after her on the green.".
+  Entity {t}_gt_lost: fact "Nell's goat has strayed out into {wild}, and Nell is asking after her at every door.".
   Entity {t}_gt_way: fact "Nell's goat went out after a bell, toward the old fold in {wild}.".
   Person {t}_gt_nell "Nell" at {t}_green {
     Role "a girl of ten with a crook taller than she is". Ancestry human. Level 1. Peaceable. Manner cheerful. Pronouns she.
@@ -300,7 +300,7 @@
   Observe {t}_gt_bell at {t}_gt_fold as ambience by sound when true "The bell on the gatepost rings once. There is no wind.".
   Thing {t}_gt_goat "Nell's goat" at {t}_gt_fold {
     State astray "A brown goat with one horn stands on top of the fold wall, staring at the bell. She will not come down.".
-    State fetched "Nell's goat stands on the thatch of a low house by the green, eating it.".
+    State fetched "Nell's goat stands on a low roof by the way, eating the thatch.".
   }
   Action {t}_gt_coax(actor: group, site: place) "Coax Nell's goat down off the wall" {
     Requires able(actor) and at(actor, site) and at({t}_gt_goat, site) and state({t}_gt_goat, astray).
@@ -315,20 +315,20 @@
     On discuss { Increase quantity(actor, rations) by 3. }
   }
 //
-// ---- The stopped clock (door): across the green a shuttered shop ticks. The clockmaker died in the winter, and his
+// ---- The stopped clock (door): across the way a shuttered shop ticks. The clockmaker died in the winter, and his
 // apprentice works on behind the shutters to finish his last clock, promised to the shrine. A wheel short, its teeth
 // are worked out with her, and the clock goes up over the shrine's door, where the town keeps it.
 --- door clock
   Relation {t}_ck_asked(group).
-  Entity {t}_ck_heard: fact "A shuttered shop across the green ticks, though it has been shut since the winter.".
-  Observe {t}_ck_ticking at {t}_green as sign by sound when not state({t}_ck_clock, hung) "Across the green a shuttered shop is ticking." teaches {t}_ck_heard.
+  Entity {t}_ck_heard: fact "A shuttered shop across the way ticks, though it has been shut since the winter.".
+  Observe {t}_ck_ticking at {t}_green as sign by sound when not state({t}_ck_clock, hung) "Across the way a shuttered shop is ticking." teaches {t}_ck_heard.
   Place {t}_ck_shop "the clockmaker's shuttered shop" is room within {t} at 0, 0 indoors.
   Passage {t}_ck_door "the shuttered door" is door between {t}_green and {t}_ck_shop hidden until {t}_ck_heard.
   Observe {t}_ck_shop_scene at {t}_ck_shop as fixture when true "Clocks cover every wall, all stopped but one. On the bench a great clock lies open, its wheels in rows on a cloth.".
   Person {t}_ck_ada "Ada Tench" at {t}_ck_shop {
     Role "the dead clockmaker's apprentice, sixteen, with oil to her elbows". Ancestry human. Level 1. Peaceable. Manner proud. Pronouns she.
     Greets "'Shut that! The draught gets in the springs,' says Ada Tench.".
-    Greets "'Hear it?' says Ada Tench, pointing across the green. 'Every hour, to the minute.'" when state({t}_ck_clock, hung).
+    Greets "'Hear it?' says Ada Tench, and points out of the door. 'Every hour, to the minute.'" when state({t}_ck_clock, hung).
   }
   Thing {t}_ck_clock "the clockmaker's last clock" at {t}_ck_shop {
     State unfinished "The great clock lies open on the bench. One of its rows of wheels is short a wheel.".
