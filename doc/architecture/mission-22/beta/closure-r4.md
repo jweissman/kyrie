@@ -70,6 +70,17 @@ not speed, and the still turn's fall is the dependency nodes' (step 6).
 
 Beside it, the World stream: OR-8698's read-only triage, and the oubliette made exemplary.
 
+## The world gate's six reds (read 18 December from 25 nightlies; the band never widened)
+
+| Measure | Row | Bears on the exit | Next |
+|---|---|---|---|
+| Moves with nothing worth going to, first hour (3, ≤ 1) | OR-2017 | yes: s0's first hour | bisect 2b0312f7c..291a15a07 and mend the way on (blank-1218) |
+| The fifth expedition's coin (18, ≥ 26) | OR-2824, OR-2823 | yes: the reference question | World: the barrow's later trips pay |
+| Kinds of answer below (5, ≥ 6) | OR-8103 | yes: the five expeditions | add a kind to the first level; OR-7390 not reverted |
+| Rounds of a swarm fight (a1 11, ≤ 3) | OR-7114 | no: breadth | replay over fight seeds; the measure's upper median of two fights is unsound |
+| First-town aims handed out (31%, ≤ 14) | OR-2016, OR-370 | no: breadth, and s0 unread | World, editorial; hold the handed count too |
+| Combats a game day off the loop (2.47, 1–2) | OR-7128, OR-6124 | no: breadth | lengthen the walks until the band is decidable |
+
 ## Directional, not this exit's
 
 - Microsecond warm transactions, autonomous parties, armies and cheap speculation (r4 §11): measured apart (a
