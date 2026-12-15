@@ -128,5 +128,27 @@ Feature: Choices that change what follows
       resolved when …. Turn … when …. Done when …. }` (packages/kyr-lang/src/situations.ts), a semantic record the lint
       and tools read, progress held by the ordinary declarations' own conditions (the adit opening is written so). The
       oubliette declares no Situation: writing it so is OR-8733's first step
-    Status: open (19 Dec)
+    Spec: test/small/opening-scene.test.ts
+    In: an opening in scene form
+    Test: lowers the oubliette's stakes, talk, facts, flags, aims and clock from the script alone
+    Status: closed (19 Dec, knot-1219): no new mechanism. The oubliette's ## Stakes lower to its Situation (mill_held),
+      its incidents interlocking, each held by the acts' own conditions: the grate forced before the cellar, the race
+      rats before the means (Aled's iron bar, an incident of its own), the means before Wenna, Morrow (the core,
+      resolved when talked round, outwitted, paid or fought) before the ford road. The lowering pinned in
+      test/small/opening-scene (the grate's and the means' incidents, the core's four resolutions); the interlock played
+      in test/features/world/the-oubliette-knot.pin (no bar before the rats, no Wenna before the bar). What the script
+      cannot say, an incident that waits on another, is OR-8776 · before: open (19 Dec)
     When: M22-beta, Instruments
+
+  @OR-8776 @P3 @direction
+  Scenario: A situation's incident that waits on another, said where it is declared
+    Wanted: Kyr's Situation names its incidents and its core, but not their order: the oubliette's knot (OR-8733) holds
+      "the means before Wenna, the grate before the cellar" only in the acts' own conditions, so the semantic record, the
+      lint and a tool cannot show which incident is open now and which waits. A form such as `Incident wenna … after
+      means resolved when …` (and in the script, `wenna will: …; after means; …`), lowered to nothing the runtime runs,
+      its phases said over the facts (open only once what it waits on is resolved), and the lint refusing an order that
+      cannot be met | split from OR-8734 by knot-1219, 19 December
+    Status: open (19 Dec)
+    How: packages/kyr-lang/src/situations.ts and scene-stakes.ts; the oubliette its first user
+    When: M22-beta, Instruments
+

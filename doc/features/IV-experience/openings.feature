@@ -228,12 +228,12 @@ Feature: Openings
   Scenario: Captain Morrow a warrior again in the oubliette, beaten with the knots tied (OR-7729)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
+    Test: leads every step by gold on pufopude, the ruse missed and the grate climbed to, the talk refused, to a warrior Morrow beaten and the release
 
   Scenario: The forecast before the oubliette's yard reads beatable with the knots tied (OR-7763)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
+    Test: leads every step by gold on s0, Kell taken off the ladder, to Morrow talked round and the release
 
   Scenario: The forecast before the oubliette's yard reads grave and asks with the knots untied (OR-7763)
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -297,7 +297,7 @@ Feature: Openings
   Scenario: A talk, a recruitment and a fight, in that order, within nine acts of the first (OR-7912)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: comes to a talk, a recruitment and a fight within eleven acts, in that order
+    Test: comes to a talk, a fight and a recruitment within twelve acts, in that order
 
   Scenario: Speech in an event is its speaker's, and the light teaches the presses (OR-7920)
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -458,10 +458,10 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: lights the pit by three matches against the draught, and Wenna's flint when all three fail
 
-  Scenario: comes to a talk, a recruitment and a fight within eight acts, in that order
+  Scenario: comes to a talk, the first fight below, then Wenna freed by what it found there (OR-8733)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: comes to a talk, a recruitment and a fight within eleven acts, in that order
+    Test: comes to a talk, a fight and a recruitment within twelve acts, in that order
 
   Scenario: throws the company's gear in a heap in the cellar, to be taken back there in one act
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -471,12 +471,12 @@ Feature: Openings
   Scenario: leads every step by gold on s0, the knots tied, to a warrior Morrow beaten and the release
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
+    Test: leads every step by gold on s0, Kell taken off the ladder, to Morrow talked round and the release
 
   Scenario: leads every step by gold on pufopude, the knots tied, to a warrior Morrow beaten and the release
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
+    Test: leads every step by gold on pufopude, the ruse missed and the grate climbed to, the talk refused, to a warrior Morrow beaten and the release
 
   Scenario: reads the yard grave before it with the knots untied
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -585,20 +585,20 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: sees the pit by a mage's Light, no match struck, and Wenna says so
 
-  Scenario: meets a pin that rings: Kell listens, the grille holds, looser
-    Spec: test/features/world/the-contested-opening.pin.test.ts
-    In: the contested opening, the oubliette under the mill
-    Test: meets a pin that rings: Kell listens, the grille holds, looser
+  Scenario: climbs out where Kell gets away, the grate wrenched open by a roll that each failure eases (OR-8733)
+    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    In: the oubliette's knot
+    Test: climbs out where Kell gets away, the grate wrenched open by a roll that each failure eases
 
   Scenario: takes Kell off the ladder by Wenna's plan, and the grate stands open
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: takes Kell off the ladder by Wenna’s plan, and the grate stands open
 
-  Scenario: misses Kell, and crawls out under the race-grating with Wenna into the cellar
+  Scenario: misses Kell, and climbs to the grate and wrenches it open into the cellar
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: misses Kell, and crawls out under the race-grating with Wenna into the cellar
+    Test: misses Kell, and climbs to the grate and wrenches it open into the cellar
 
   Scenario: meets a failed slip: Morrow sees, and the company is pitched into the ford
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -668,20 +668,20 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: lights the pit by three matches against the draught, and Wenna's flint when all three fail
 
-  Scenario: comes to a talk, a recruitment and a fight within eleven acts, in that order
+  Scenario: comes to a talk, a fight and a recruitment within twelve acts, in that order
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: comes to a talk, a recruitment and a fight within eleven acts, in that order
+    Test: comes to a talk, a fight and a recruitment within twelve acts, in that order
 
-  Scenario: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
+  Scenario: leads every step by gold on s0, Kell taken off the ladder, to Morrow talked round and the release
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on s0, Kell taken off the ladder, to a warrior Morrow beaten and the release
+    Test: leads every step by gold on s0, Kell taken off the ladder, to Morrow talked round and the release
 
-  Scenario: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
+  Scenario: leads every step by gold on pufopude, the ruse missed and the grate climbed to, the talk refused, to a warrior Morrow beaten and the release
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: leads every step by gold on pufopude, the ruse missed and the race crawled, to Morrow beaten and the release
+    Test: leads every step by gold on pufopude, the ruse missed and the grate climbed to, the talk refused, to a warrior Morrow beaten and the release
 
   Scenario: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -799,19 +799,55 @@ Feature: Openings
 
   @OR-8733 @P1 @requirement
   Scenario: The oubliette's knot: three ways to resolve it, none of them only killing Morrow
-    Wanted: "there should be at least three things to do to resolve the situation. Just killing a captain of the guard --
-      who is apparently lawfully imprisoning you (?) -- cannot be the only or golden path here. You need to be able to
-      negotiate. Maybe the first combat just comes from wandering the dungeon to find something to free Wenna. There
-      should be contested actions here, and a complex knot to untie." The beats nailed down before variation: why the
-      company is held (lawful or not, said), Morrow negotiated with, outwitted or fought (each with its consequence), the
-      first fight met below while looking for the means to free Wenna, contested acts; proved by three cold-play bots
-      each resolving it a different way. With OR-8721, OR-8730 | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
-      The lead's plan (19 Dec): the oubliette declared as a Situation in Kyr's existing form (OR-8734), its core
-      incidents interlocking (Wenna freed needs the means found below; the way out needs Morrow resolved), Morrow a core
-      incident resolved when negotiated, outwitted or fought, each written as ordinary acts with their consequence on the
-      factions (OR-8692's pattern of a world change); the bout's telling mended first (OR-8730)
-    Status: open (19 Dec)
+    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    In: the oubliette's knot
+    Test: is talked round: Morrow rides off whole, the lord's share left for the reeve
+    Status: closed (19 Dec, knot-1219): the oubliette's ## Stakes interlock (OR-8734): the grate forced (Wenna's ruse
+      on Kell, or the grate climbed to by brawn, each failure loosening it) before the cellar; the race rats, the first
+      fight, met with Wenna still behind the leaded grille, before Aled's iron bar; the bar before Wenna, levered out from
+      under the race-grating; Morrow before the ford road. Why the company is held is said: Kell threw it down "on a
+      sell-sword's word", and Wenna says Morrow calls himself captain and no lord sent him (a fact known, lawless).
+      Morrow is resolved four ways, each a contested act or a fight, each a world change: talked round (persuasion, the
+      charter or his lawlessness its grounds; likely with Morrow alone, the bell-rope cut, and then the gold's step): he
+      rides off, the lord's share kept for the reeve; outwitted (deception, easier with Wenna): penned in his own
+      toll-pit, the ladder drawn up; the silver given; or fought: his band sworn to remember the company (feud). A failed
+      talk or trick is met (Morrow hears no more of it) and the other ways stand. Proved headlessly on s0, each path
+      played by its words through the ordinary interface, the gold's contract held at every turn (GoldRounds.breach):
+      the-oubliette-knot.pin (six cases, the gold-led walk among them); the-contested-opening.pin's gold walks re-pinned
+      (s0 talked round, pufopude refused and beaten); the rats a bout (a lone thief had died to them). The cold-play
+      bots' three ways are OR-8777's · before: open (19 Dec)
     When: M22-beta, World
+
+  Scenario: The oubliette's Morrow outwitted, penned in his own toll-pit (OR-8733)
+    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    In: the oubliette's knot
+    Test: is outwitted: Morrow penned in his own toll-pit, the ladder drawn up after him
+
+  Scenario: The oubliette's Morrow fought where talk fails, his band sworn to remember the company (OR-8733)
+    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    In: the oubliette's knot
+    Test: is fought where talk and the trick fail: Morrow beaten, his band sworn to remember the company
+
+  Scenario: The oubliette's first fight met below, looking for the means to free Wenna (OR-8733)
+    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    In: the oubliette's knot
+    Test: meets its first fight below, looking for the means to free Wenna, and frees her only by it
+
+  Scenario: The oubliette led by its gold to the yard, the talk in gold beside the trick and the fight (OR-8733)
+    Spec: test/features/world/the-oubliette-knot.pin.test.ts
+    In: the oubliette's knot
+    Test: is led by its gold from the dark to the yard, where the three ways stand together
+
+  @OR-8777 @P2 @requirement
+  Scenario: The oubliette's knot resolved three ways by three cold-play bots on the page
+    Wanted: OR-8733's last clause, split from it when it closed on its headless proof: three cold-play agents of stated
+      kinds, blind on the rendered page, each resolving Morrow a different way (talked round, outwitted, fought), their
+      reports read for whether each way was found and understood; never reported as human acceptance | the owner, 19
+      December (asks/2026-12-19-opening-variation-economy.md), split by knot-1219
+    Status: open (19 Dec)
+    How: with the cold-play bots refreshed (OR-8738)
+    When: M22-beta, World
+
 
   Scenario: A hundred starts drawn, each the reference game's, in every terrain a first town is written for (OR-8735)
     Spec: test/small/start-census.test.ts
