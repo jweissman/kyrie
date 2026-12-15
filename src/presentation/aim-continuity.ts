@@ -44,8 +44,7 @@ export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; sa
 
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat.
-type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; help?: { who: string; at: string }; aside?: string;
-  out?: Set<string> };
+type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string> };
 
 export class AimContinuity {
   static readonly grave = ['grave', 'fight', 'trap', 'one-way'];
@@ -207,7 +206,8 @@ export class AimContinuity {
     const map = AimAside.across(campaign, AimLeading.stand(campaign, screen), at.lead) ? MapEarned.here(campaign, cands)
       : undefined;
     // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
-    return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at) ?? this.early(campaign, at)
+    return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at)
+      ?? this.early(campaign, screen, at)
       ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map))
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
       // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
@@ -271,10 +271,13 @@ export class AimContinuity {
     }
     return { acts: rest, continuance: { kind: 'frontier', said: met.said, need: true } };
   }
-  // Help to be had leads first (Outmatched); else, set aside while a keeper met bars its way (AimAside): no step,
-  // and the need says why.
-  private static early(campaign: Campaign, at: Led): { acts: Promoted[]; continuance: Continuance } | undefined {
-    if (at.help) { return this.helped(campaign, at, at.help.who); }
+  // Help at hand leads first, as the world has it (AimAside.help, the lead's ruling on OR-8741: Outmatched, or a
+  // keeper met with someone to go along, a way from here or at a known journey's end); else, set aside while a keeper
+  // met bars its way (AimAside): no step, and the need says why.
+  private static early(campaign: Campaign, screen: Screen, at: Led):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
+    const help = AimAside.help(campaign, AimLeading.stand(campaign, screen), true);
+    if (help) { return this.helped(campaign, at, help.who); }
     if (!at.aside) { return undefined; }
     // What leads for its own sake stays; with nothing but the bare ways on, the way toward the nearest town, where the
     // notice or the next true lead is (the coordinator's call on OR-411: not to and fro outside; see besides).

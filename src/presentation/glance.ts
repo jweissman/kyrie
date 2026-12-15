@@ -66,7 +66,9 @@ export class Glance {
       LedAgain.hold(campaign, here, Stranded.hold(campaign, screen, DoableJourneys.drawn(screen, afforded))), s,
       c => Promotion.pick(Charge.acts(LedUnchosen.led4(c), screen, Charge.stands(arrival, campaign)), s)[0]?.choice));
     // At the opening the four are the charge's (see Charge); the place's lenses and ways hold the rest as ever.
-    const helped = !!reading.help && cands.some(x => x.whys.includes('help'));
+    // Help at hand for the aim followed, as the world has it (AimAside.help, OR-8741), never by whether a row leads
+    // to it.
+    const helped = !!AimAside.help(campaign, AimLeading.stand(campaign, screen), true);
     const aside = AimAside.of(campaign, screen, helped), out = Threshold.leaving(campaign, screen, reading.named);
     const led = Charge.acts(aside ? cands.map(c => AimAside.strip(c, screen, aside.room)) : cands, screen,
       Charge.stands(arrival, campaign));
@@ -74,7 +76,7 @@ export class Glance {
     // not led, but is still the aim's way where it is one.
     const leadable = LedUnchosen.led4(led);
     const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
-      cands: led.filter(c => !c.held), s, ...helped ? { help: reading.help } : {},
+      cands: led.filter(c => !c.held), s,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
     // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
     // And hurt in a town with still nothing led: a rest here, or the way out it came by (HurtRest).
