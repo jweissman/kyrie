@@ -55,6 +55,12 @@ export class Guarded {
     return Guarded.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
       && Guarded.asks(DangerSense.there(campaign, g)));
   }
+  // Whether any there would fall on the company, however the fight would go: dwellers not peaceable that do not let
+  // it be (the goblins at the adit's crossing, a fight that should be won). What the aim's lead weighs before an act
+  // done in place there (AimLeading.weighed).
+  static fallOn(campaign: Campaign, place: string): boolean {
+    return Guarded.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g));
+  }
   // A fight asked before it is begun, as Marks.asks reads one at a way's door: one that could be lost, or end the one
   // who plays.
   private static asks(r: { danger: string; mortal?: boolean } | undefined): boolean {

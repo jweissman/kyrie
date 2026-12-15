@@ -3,6 +3,7 @@ import { EngineHost } from '../../../web/engine/engine-host';
 import { MenuModel } from '../../../src/frame/menu-model';
 import type { Frame } from '../../../src/creation/protocol';
 import { GoldFollower } from '../../support/gold-follower';
+import { Walked } from '../../support/walked';
 import { Attest } from '../../../src/presentation/attest';
 import { Undertakings } from '../../../src/presentation/undertakings';
 import { ModuleWriter } from 'kyr-lang';
@@ -158,7 +159,8 @@ describe('World › One thread of gold to the help', () => {
       const pick = gold ?? leave;
       if (!pick?.command) { break; }
       deep.push(pick.command);
-      await go(pick.command);
+      // A fight met is fought through (Walked.fought), so that one the gold led into fails here, not at the timeout.
+      f = await Walked.fought(host, pick.command);
     }
     expect(deep.filter(x => x.startsWith('risk('))).toEqual([]);
     expect(deep).toEqual(expect.arrayContaining([
