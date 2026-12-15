@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { OpeningPages } from '../../../src/creation/opening-pages';
 import { BookPages } from '../../../src/creation/book-pages';
-import { Books } from '../../../src/presentation/books';
+import { Books, type BookData } from '../../../src/presentation/books';
 import { TitlePage } from '../../../web/reader/title-page';
 import { BookPage } from '../../../web/reader/book-page';
 import { PageActs } from '../../../web/reader/page-acts';
@@ -14,6 +14,7 @@ import { CatalogContext } from '../../../src/item-catalog';
 import { Handbooks } from '../../../src/handbook/handbooks';
 import { Encyclopedia } from '../../../src/handbook/encyclopedia';
 import { EncyclopediaHtml } from '../../../src/handbook/encyclopedia-html';
+import { EncyclopediaData } from '../../../src/handbook/encyclopedia-data';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The encyclopedia, brought back subtly
@@ -26,9 +27,9 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 // unearned until a library.
 const catalog = Creation.catalog();
 const settings = (render: 'painted' | 'spectrum') => ({ size: 'usual', rolls: 'shown', render }) as const;
-const app = (book: string, render: 'painted' | 'spectrum' = 'painted') => {
+const app = (book: string, render: 'painted' | 'spectrum' = 'painted', bookData?: BookData) => {
   const did: string[] = [];
-  return { did, state: { phase: 'book', book, catalog, options: settings(render) },
+  return { did, state: { phase: 'book', book, catalog, options: settings(render), bookData },
     props: { query: new URLSearchParams() }, setState: (p: { phase?: string; book?: string }) => {
       did.push([p.phase, p.book].filter(Boolean).join(' '));
     }, opening: { kept: () => undefined, way: () => undefined, title: () => { did.push('title'); } } } as unknown as
@@ -118,6 +119,28 @@ describe('Interface › The encyclopedia, brought back subtly', () => {
     expect(elf.leaf!.entry.scores).toBeDefined();
     const html = renderToStaticMarkup(createElement(BookPage.View, { app: app('peoples:elf') }));
     expect(html).toContain('data-region="gives"');
+  });
+  it('opens Wonders and each wonder in the frame, drawn by both clients', () => {
+    const handbooks = new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon);
+    const encyclopedia = new Encyclopedia(handbooks, []);
+    const bookData = new EncyclopediaData(encyclopedia).data();
+    const referee = BookPages.page('book:referee', { catalog, book: bookData }, settings('painted'), true);
+    expect(referee.rows.find(r => r.id === 'wonders')!.act).toEqual({ kind: 'book', at: 'chapter:wonders' });
+
+    const list = BookPages.page('chapter:wonders', { catalog, book: bookData }, settings('painted'), true);
+    expect(list.ask).toBe('Wonders');
+    const first = list.rows.find(r => r.act.kind === 'book' && r.act.at.startsWith('section:'))!;
+    const section = BookPages.page((first.act as { kind: 'book'; at: string }).at,
+      { catalog, book: bookData }, settings('painted'), true);
+    const wonder = section.rows.find(r => r.act.kind === 'book' && r.act.at.startsWith('entry:wonder-'))!;
+    const at = (wonder.act as { kind: 'book'; at: string }).at;
+    const leaf = BookPages.page(at, { catalog, book: bookData }, settings('painted'), true);
+    const words = leaf.leaf?.entry.text ?? [];
+    expect([leaf.ask, words.length]).toEqual([wonder.label, expect.any(Number)]);
+    expect(words.length).toBeGreaterThan(0);
+    expect(renderToStaticMarkup(createElement(BookPage.View, { app: app(at, 'painted', bookData) })))
+      .toContain('data-region="leaf"');
+    expect(ZxPages.book(app(at, 'spectrum', bookData)).lines.length).toBeGreaterThan(0);
   });
   it('gives each calling its page a page deep in the frame, drawn by both clients', () => {
     const list = BookPages.page('callings', { catalog }, settings('painted'));
