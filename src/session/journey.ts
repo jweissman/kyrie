@@ -239,10 +239,11 @@ export class Journey {
   }
   // What the page told of a command done, from what the company perceived before it.
   private paged(before: PlayerSnapshot, event: CampaignEvent, { command, label, grave }: Omit<Offered, 'full'>) {
+    if (this.unpaged) { return this.told(event, { label, command, grave }); }
     const moved = before.location?.id !== this.at(this.campaign.playerActor ?? 'party');
     const leaf = Narrator.leaf(this.campaign, this.screen(),
       { event, feedback: ActionFeedbackView.read(this.campaign, event, before), said: label, moved });
-    const told = ' ' + [...(event.perceptions ?? []).map(p => p.text), event.response ?? ''].join(' ');
+    const told = JourneyChoices.told(event);
     // What the page says: the way there, a chapter opened, then as the stage sets it: coming somewhere, the place
     // and what has changed in it and then what happened there; staying, what happened (see Narration.placeFirst).
     const lines = leaf.exchange?.lines ?? [], opening = lines.filter(l => l.kind === 'opening').map(l => l.text);
@@ -257,6 +258,13 @@ export class Journey {
     if (Config.current.journeyTrace) { console.log(`[${label}] ${page}`); }
     this.contests(event);
     return told;
+  }
+  // A journey whose pages no one reads (a fragment's: Tiny, unless its spec reads them) keeps what was told as its
+  // page, as an hour untold does, and draws no narrator's leaf for it (OR-8706: a fourth of a fragment's step).
+  unpaged = false;
+  private told(event: CampaignEvent, { command, label, grave }: Omit<Offered, 'full'>): string {
+    const told = JourneyChoices.told(event); this.contests(event);
+    this.taken.push({ label, command, told, page: told.trim(), event, ...grave ? { grave } : {} }); return told;
   }
   // Each pair is warned of once in a run, however many of its journeys come to it (a file of Hessel's journeys came
   // to the Last Dance over the Morning After four times); each journey keeps every one it came to.

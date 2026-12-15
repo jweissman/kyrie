@@ -30,7 +30,7 @@ const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 1, b
 
 describe('the key acts of a place, with no lens earned', () => {
   it('stand on the one menu\'s pages, the ways among the four', async () => {
-    const t = await Tiny.start(lane, { party, horizon: ['probing'] });
+    const t = await Tiny.start(lane, { pages: true, party, horizon: ['probing'] });
     expect(t.screen.surfaces).toEqual([]);
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
@@ -44,14 +44,14 @@ describe('the key acts of a place, with no lens earned', () => {
     expect(acts).toEqual(expect.arrayContaining(['Lead the horse while he heaves', 'Lift the hatch', 'Bar the hatch']));
   });
   it('draws a thing that holds one act as that act, in its words, on the page', async () => {
-    const t = await Tiny.start(lane, { party, horizon: ['probing'] });
+    const t = await Tiny.start(lane, { pages: true, party, horizon: ['probing'] });
     const app = { state: { frame: { leaf: t.leaf, screen: t.screen } } } as unknown as ReaderApp;
     const four = GlanceStage.offered(app)!.map(a => a.label);
     expect(four).toContain('Lead the horse while he heaves');
     expect(four).not.toContain('the cart');
   });
   it('asks a thing that holds one act as that act, by its words and command, and the terminal lists it so', async () => {
-    const t = await Tiny.start(lane, { party, horizon: ['probing'] });
+    const t = await Tiny.start(lane, { pages: true, party, horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const four = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     const cart = four.rows.slice(0, four.promoted).find(r => r.id === 't__cart#look')!;

@@ -12,7 +12,7 @@ describe('a remark of one who has joined', () => {
         Person ida "Ida" at yard { Ancestry human. Class warrior. Peaceable.
           Remarks at lane "'I was born in this lane,' says Ida.". }
         Initially Assert willing(ida, party). Initially Set hire(ida) to 0. }`;
-    const j = Journey.of((await Tiny.start(kyr, { seed: 'rj', horizon: [] })).session);
+    const j = Journey.of((await Tiny.start(kyr, { pages: true, seed: 'rj', horizon: [] })).session);
     await j.play('Ask Ida to join', '>p__lane');
     expect(j.taken.at(-1)!.page).toContain('I was born in this lane');
   }, 60000);

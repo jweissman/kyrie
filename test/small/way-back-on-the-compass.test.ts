@@ -38,7 +38,7 @@ const menu = (html: string) => /<ol[^>]*class="led[^"]*"[\s\S]*?<\/ol>/.exec(htm
 
 describe('the way back and the person lens', () => {
   it('the way back the fourth row, never on the rail; the person lens on the rail from the first page', async () => {
-    const t = await Tiny.start(yard, { horizon: ['probing'] });
+    const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = asked(framed, 0), self = first.page.own!;
     // The first page: the four and the next page, nothing to go back to; the person lens given.
@@ -78,7 +78,7 @@ describe('the way back and the person lens', () => {
     expect(PlaceQuestion.turns(second)?.back).toBe('focus:page:0');
   });
   it('is the way the company came into a site, on the first page', async () => {
-    const t = await Tiny.start(yard, { horizon: ['probing'] });
+    const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const way = framed.screen.exits.find(e => e.destination.id.endsWith('kitchen'))!;
     const came = { ...framed, leaf: { ...framed.leaf, glance: { ...framed.leaf.glance!, back: way.id } } } as Frame;

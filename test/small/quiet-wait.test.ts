@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['care'], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { pages: true, horizon: ['care'], ...options });
 
 // A wait told only as it ends (==, see Journey; LC-04): the same world as a wait told hour by hour, step for step, and
 // the same told, with only the hours between left unnarrated. The specs that wait days in a drawn country and read

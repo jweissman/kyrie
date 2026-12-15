@@ -57,7 +57,7 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
       Observe notice at yard when true "A notice is nailed to the well-post: the water is bad." teaches poisoned.
       Observe bell at yard when rang(party) "A boy runs off toward the reeve's house." teaches warned.
       Action ring(actor: group) "Ring the bell" { Requires able(actor) and at(actor, yard) and not rang(actor).
-        On success { Assert rang(actor). } Result "The bell clangs.". }`, { horizon: [] });
+        On success { Assert rang(actor). } Result "The bell clangs.". }`, { pages: true, horizon: [] });
     expect(t.screen.observed.map(o => o.text).join(' ')).toContain('A notice is nailed');
     await t.play('Ring the bell');
     const page = t.journey.latest;

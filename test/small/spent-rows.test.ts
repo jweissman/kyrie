@@ -45,7 +45,7 @@ const read = (t: Awaited<ReturnType<typeof Tiny.start>>) => {
 };
 describe('Spent: done here with nothing new to give', () => {
   it('is grey and never in the four, fresh again once the place changes or five world days pass', async () => {
-    const t = await Tiny.start(loft, { party, horizon: ['probing'] });
+    const t = await Tiny.start(loft, { pages: true, party, horizon: ['probing'] });
     expect(read(t).spent).toEqual([]);
     await t.journey.step('Rummage through the old straw');
     let now = read(t);
@@ -75,7 +75,7 @@ describe('Spent: done here with nothing new to give', () => {
       'attack(party,t__rat)', 'travel:t__yard']) { expect(Spent.rests(c)).toBe(false); }
   });
   it('is never the followed aim\'s own step: its gold stays continuous to its destination', async () => {
-    const t = await Tiny.start(loft, { party, horizon: ['probing'] });
+    const t = await Tiny.start(loft, { pages: true, party, horizon: ['probing'] });
     await t.journey.step('Rummage through the old straw');
     const c = { choice: 'rummage', label: 'Rummage', command: rummage, kind: 'act', whys: ['toward'], order: 0,
       marks: [] } as Candidate, screen = { elapsed: t.journey.campaign.history.at(-1)!.elapsed };
@@ -84,7 +84,7 @@ describe('Spent: done here with nothing new to give', () => {
   });
   it('is drawn grey by every client: the runner says it, the terminal greys it or says so, the page and the Spectrum '
     + 'dim its words in a neutral ink', async () => {
-    const t = await Tiny.start(loft, { party, horizon: ['probing'] });
+    const t = await Tiny.start(loft, { pages: true, party, horizon: ['probing'] });
     await t.journey.step('Rummage through the old straw');
     const r = new Runner(t.journey.session), said = r.said('look');
     const rows = RunnerOffer.flat([...said.offer.primary, ...said.offer.rest]);

@@ -9,7 +9,7 @@ import { Tiny } from './support/tiny';
 describe('a place come to', () => {
   it('is told before what happens in it, and a thing changed there after what changed it', async () => {
     const j = (await Tiny.start(readFileSync('test/fixtures/probes/arrival-order/site.kyr', 'utf8'),
-      { horizon: ['probing'], seed: 'k', party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] })).journey;
+      { pages: true, horizon: ['probing'], seed: 'k', party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] })).journey;
     await j.play('>arrival__hollow');
     expect(j.taken.at(-1)!.page).toBe('Under the brow it is dry. At the back there are handprints in the wax.'
       + ' Ivo kneels by the handprints and puts his hand over one.'

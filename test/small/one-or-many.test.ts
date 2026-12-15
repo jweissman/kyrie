@@ -3,7 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Voice } from '../../src/narrative/voice';
 
 // Each probe on the kernel and the packages it reads (OR-407).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
+const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { pages: true, horizon: ['inhabitants'], ...options });
 
 // What is said is said by whoever is there, one or many: a lone grave-robber spoken to had been told in a band's
 // words, "'We want no trouble,' one of him says" (round 12, B: T24-19). How many speak is part of the moment (number),

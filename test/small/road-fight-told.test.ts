@@ -35,7 +35,7 @@ const road = `
 const ending = /break and run over the field|blood in your mouth/;
 // The road begun, in the page's own host, and the stand failed: the fight begun, its frames as the page has them.
 const stood = async (opening: boolean) => {
-  const t = await Tiny.start(road, { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }],
+  const t = await Tiny.start(road, { pages: true, party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }],
     horizon: ['inhabitants'] });
   const fights: Frame[] = [];
   const host = new EngineGuard((m: Message) => { if (m.kind === 'frame' && m.frame.combat) { fights.push(m.frame); } });
