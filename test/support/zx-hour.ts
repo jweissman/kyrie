@@ -91,10 +91,16 @@ export class ZxHour {
     }
     return false;
   }
-  // A row by its words, turning the pages of the list (More…) until it is found.
+  // A row by its words, turning the pages of the list (More…) until it is found or the list comes round to a page
+  // already read (OR-8748: eight turns had never come round Levan's counter, thirteen pages, from the third, where a
+  // ware is bought, to the first, where the company's things are sold: sold false at every size).
   async find(re: RegExp): Promise<boolean> {
-    for (let i = 0; i < 8; i++) {
+    const read = new Set<string>();
+    for (let i = 0; i < 40; i++) {
       if (await this.take(re, 5)) { return true; }
+      const page = (await this.rows()).map(r => r.text).join('|');
+      if (read.has(page)) { return false; }
+      read.add(page);
       if (!await this.take(/^More…|^Something else…|^Back to the first/)) { return false; }
     }
     return false;

@@ -62,6 +62,15 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
       actions: { left: 18, top: 2, width: 20, height: 11 }, log: { left: 1, top: 15, width: 37, height: 7 } });
     expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 8 },
       actions: { left: 0, top: 10, width: 17, height: 13 }, log: { left: 0, top: 24, width: 17, height: 13 } });
+    // A laptop's short windows, 1366 by 650 and 1536 by 730 (nineteen and twenty-one rows): the actions their least,
+    // ten cells, the log a cell nearer them, and still a cell above the console's line (OR-8748: nine had cut the
+    // keys).
+    for (const [w, h] of [[1366, 650], [1536, 730]] as const) {
+      const g = ZxGrids.of(w, h, 1), at = ZxGrids.field(g);
+      expect(at.actions.height).toBe(ZxGrids.actions);
+      expect(at.log.top).toBe(at.actions.top + at.actions.height + 1);
+      expect(at.log.top + at.log.height).toBe(g.rows - 2);
+    }
     const html = Fight.html();
     expect(Fight.regions(html)).toEqual(['foes left:32px;top:64px;width:448px;height:352px',
       'actions left:576px;top:64px;width:640px;height:352px', 'log left:32px;top:480px;width:1184px;height:224px']);
