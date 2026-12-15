@@ -33,6 +33,16 @@ describe('a fight\'s end, told from its event (OR-5203)', () => {
     expect(Narration.once(lines).map(l => l.text)).toEqual(['Wenna hits the wolf.', 'Wenna hits the wolf.',
       'The fight is won.']);
   });
+  // Of several fights in one command, each fight's end is its own (bout), though their words are alike (OR-8701).
+  it('keeps each of several fights\' ends, by its end, and says each once', () => {
+    const won = (bout: number) => ({ text: 'The fight is won.', kind: 'fight', concluded: true as const, bout });
+    const lines = [won(0), { text: 'The thane comes at you.', kind: 'fight' }, won(1), won(1)];
+    expect(Narration.once(lines).map(l => l.text)).toEqual(['The fight is won.', 'The thane comes at you.',
+      'The fight is won.']);
+    expect(Narration.tidy([won(0), { text: 'The thane falls.', kind: 'fight' }, won(1),
+      { ...won(1), text: 'The fight is won. Wenna is down.', down: ['Wenna'] }])).toEqual(['The fight is won.',
+      'The thane falls.', 'The fight is won.', 'Wenna is down.']);
+  });
 });
 // Someone said down after their fall says it twice (OR-5203's second family): known by the fall's event (fell) and the
 // company's state after the fight (ActionFeedback.downed, a line's down), never by "falls." and "is down." matched.

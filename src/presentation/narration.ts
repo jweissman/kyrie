@@ -43,9 +43,10 @@ export class Narration {
   // one dropped for another's words, so the blow that felled is told (the end is said once all the same).
   // A line said twice is said once; so is a line said again in other articles, an act's own telling and its light's
   // beginning ("Odo lights your torch." and "Odo lights a torch.": one torch lit, OR-8400). A fight's blows are each
-  // their own.
+  // their own. How a fight ended is said once for each fight, by its end (bout): the second of two fights won in one
+  // command ends "The fight is won." too (OR-8701).
   static once<L extends { text: string; kind: string } & Typed>(lines: L[]): L[] {
-    const keys = lines.map(l => Narration.gist(l.text));
+    const keys = lines.map(l => `${Narration.gist(l.text)}${l.concluded && l.bout !== undefined ? `#${l.bout}` : ''}`);
     return lines.filter((l, i) => (l.kind === 'fight' && !l.concluded) || keys.indexOf(keys[i]!) === i);
   }
   private static gist(text: string): string {
@@ -74,10 +75,11 @@ export class Narration {
     // chronicle's alone: the owner, 7 November). own: each line still as it was made, its words only set so.
     let clean: Owned[] = lines.map(l => this.retold(l));
     // How the fight ended is said once, by the fight's first line of its end; a later one says only who it left down
-    // (down), never matched by its words.
-    const end = clean.findIndex(l => l.concluded);
-    clean = clean.map((l, i) => i <= end || !l.concluded || !l.down?.length ? l
-      : this.other(this.downed(l.down), { down: l.down })).filter((l, i) => i <= end || !l.concluded || l.down?.length);
+    // (down), never matched by its words. Of several fights in one command, each fight's, by its end (bout: OR-8701).
+    const ends = new Map<number | undefined, number>();
+    clean.forEach((l, i) => { if (l.concluded && !ends.has(l.bout)) { ends.set(l.bout, i); } });
+    clean = clean.flatMap((l, i) => !l.concluded || ends.get(l.bout) === i ? [l]
+      : l.down?.length ? [this.other(this.downed(l.down), { down: l.down })] : []);
     // "Wenna is down" after "Wenna falls" says it twice: who fell, by the fall's event (fell), and who is down after
     // the fight, by the company's state (down), never by the words of either.
     const fell = new Set(clean.flatMap(l => l.fell ? [l.fell] : []));
@@ -138,7 +140,7 @@ export class Narration {
   private static made(l: Owned): Tidied {
     const out = { ...l };
     delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt; delete out.retold;
-    delete out.ours; delete out.undiced; delete out.bare;
+    delete out.ours; delete out.undiced; delete out.bare; delete out.bout;
     return out;
   }
   private static none(this: void): boolean { return false; }

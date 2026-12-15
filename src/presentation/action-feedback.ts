@@ -28,6 +28,9 @@ type Observed = NonNullable<Campaign['module']['observations']>[number];
 // Taught: what an act taught as it was seen; credit, whose knowledge made it out (FeedbackSights.credit).
 export type FeedbackLine = Tidied & { rolled?: true; item?: string }; type Told = { text: string; turning?: true };
 type Taught = { id: string; text: string; credit?: true };
+// How a fight's lines are made: who is named how, whether it is a fight, and, of a command of several fights, their
+// ends in order, each fight's end known by its own (OR-8701).
+type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean; ends?: CampaignEvent['combat'] };
 export interface ActionFeedback {
   // immediate: what happened at once, each line with what it is as it was made (FeedbackLine).
   attempt: string; result: string; resources: string[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
@@ -40,6 +43,9 @@ export interface ActionFeedback {
   // Whether the result is how a fight ended, which is told after its blows; and who of the company it left down, said
   // in it (LineMoments: down).
   ended?: boolean; downed?: string[];
+  // Of a command of several fights (OR-8700), which the result ends: the last, its end's place among the command's
+  // ends (Typed: bout), so that it is said once with that fight's own end and not taken for another's (OR-8701).
+  bout?: number;
   // Of the immediate, what lasting conditions ran out while it was done (a torch guttering out in the middle of a
   // search): told as what happened, not as a blow of a fight it fell beside (round 7: "the torch died silently").
   lapsed?: string[];
@@ -259,7 +265,8 @@ export class ActionFeedbackView {
     // Set upon in the midst of something done with no fight of its own (a firebomb thrown through a crack), what came
     // of it is told before the fight, not lost (two cold players learned the brood was burned only from the reward).
     const split = event.prelude?.fought ?? 0, onset = event.prelude?.response;
-    const at = { names, fight: event.combat.some(e => e.type === 'initiative') };
+    const ends = event.combat.filter(e => e.type === 'end');
+    const at = { names, fight: event.combat.some(e => e.type === 'initiative'), ...ends.length > 1 ? { ends } : {} };
     if (!event.prelude) { return this.blows(event.combat, before, at); }
     // And the roll of what was done, before what came of it: a warning-off failed into a fight told no roll (CL-10).
     const rolled = event.combat.slice(0, split).filter(e => e.type === 'check').map(e => this.line(e, at));
@@ -271,15 +278,14 @@ export class ActionFeedbackView {
   }
   // A line of what happened made from its event (dice: whether a blow's are said), with what it is and gained; a roll
   // made outside a fight (a check; a save where the act was no fight) is marked as one.
-  private static line(e: CampaignEvent['combat'][number], at: { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean },
-    dice = true): FeedbackLine {
+  private static line(e: CampaignEvent['combat'][number], at: At, dice = true): FeedbackLine {
     const text = CombatPresenter.format(e, at.names, dice);
     return { text, ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
       ...e.type === 'gain' && e.item ? { item: e.item } : {},
+      ...e.type === 'end' && at.ends ? { bout: at.ends.indexOf(e) } : {},
       ...e.type === 'check' || (e.type === 'save' && !at.fight) ? { rolled: true as const } : {} };
   }
-  private static blows(events: CampaignEvent['combat'], before: PlayerSnapshot,
-    at: { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean }): FeedbackLine[] {
+  private static blows(events: CampaignEvent['combat'], before: PlayerSnapshot, at: At): FeedbackLine[] {
     // Without who moved first nor a blow's dice: a flight had been told "Initiative: the third wolf 14, … The third
     // wolf misses Wynn (rolled 5, needed 14)" (the laboratory's matrix: 33 arrivals past six sentences, all retreats).
     const told = events.filter(e => e.type !== 'action' && e.type !== 'initiative'
@@ -291,8 +297,7 @@ export class ActionFeedbackView {
   // A place's law felt watch after watch (the Fire's heat, the Positive's mending) is told once for whoever felt it,
   // in all (a change in the telling, not the rules): an hour in the Fire had told "Ama takes 1 fire damage" six times
   // over.
-  private static laws(events: CampaignEvent['combat'], at: { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean }):
-    FeedbackLine[] {
+  private static laws(events: CampaignEvent['combat'], at: At): FeedbackLine[] {
     const lines: FeedbackLine[] = [], names = at.names;
     for (let i = 0; i < events.length; i++) {
       const e = events[i]!, run = [e];
@@ -346,9 +351,15 @@ export class ActionFeedbackView {
     const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
     return fallen.length ? { downed: fallen.map(p => p.name) } : {};
   }
-  // How a fight ended, and who in the company fell in it.
+  // Of several fights in one command, the last's place among its ends (see bout).
+  private static bout(event: CampaignEvent): { bout?: number } {
+    const ends = event.combat.filter(e => e.type === 'end').length;
+    return ends > 1 ? { bout: ends - 1 } : {};
+  }
+  // How a fight ended, and who in the company fell in it: of several in one command, the last (OR-8701: a first fight
+  // won had said so of a command whose next was lost).
   private static ended(event: CampaignEvent, before: PlayerSnapshot, after: PlayerSnapshot): string | undefined {
-    const ended = event.combat.find(e => e.type === 'end');
+    const ended = event.combat.findLast(e => e.type === 'end');
     if (ended?.type !== 'end') { return undefined; }
     const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
     return `${ended.outcome === 'fighters' ? 'The fight is won.' : ended.outcome === 'escaped' ? ended.fled?.team === 'goblins'
@@ -449,7 +460,7 @@ export class ActionFeedbackView {
         && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}` }))],
       ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
-      ...!response && battleResult ? { ended: true, ...this.downed(event, before, after) } : {},
+      ...!response && battleResult ? { ended: true, ...this.downed(event, before, after), ...this.bout(event) } : {},
       ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
       // Not the world's words held back as told lately (see RuleWords).

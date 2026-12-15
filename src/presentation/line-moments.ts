@@ -31,6 +31,10 @@ export type Reach = 'near' | 'off' | 'far' | 'glass';
 export interface Typed {
   ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; ours?: true;
   down?: string[];
+  // bout: of a command of several fights (OR-8700), which one an end's line ends, its end's place among the command's
+  // ends; given only where there are several, so that each fight's end is its own, never one fight's said for all
+  // because their words are alike (OR-8701).
+  bout?: number;
   // got: one thing got, who and the thing in its line's words (CombatPresenter.got): said already, not said again.
   got?: { who: string; what: string };
   // from: the kind of event the line was made from (a blow, a fall, the end); turning: a turning point of a fight, told

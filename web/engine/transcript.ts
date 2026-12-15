@@ -34,9 +34,12 @@ export class PlayTranscript {
       ...f.immediate.map(l => ({ ...l, text: l.text.replace(/^You witness: /, '') }))
         .filter(l => !/^[^:]+: set down /.test(l.text)),
       // The fight's end as told, with who of the company it left down (LineMoments: down; OR-5203).
-      ...last.map(text => ({ text, concluded: true as const, ...f.downed ? { down: f.downed } : {} })),
+      // Of several fights, the last's (bout): each fight's end is its own, though its words are another's (OR-8701).
+      ...last.map(text => ({ text, concluded: true as const, ...f.downed ? { down: f.downed } : {},
+        ...f.bout === undefined ? {} : { bout: f.bout } })),
       ...(c.moved ? [] : f.observations).map(PlayTranscript.as), ...f.events.map(PlayTranscript.as)];
-    const told = Narration.tidy(lines.filter((l, i) => l.text && lines.findIndex(o => o.text === l.text) === i),
+    const told = Narration.tidy(lines.filter((l, i) => l.text
+      && lines.findIndex(o => o.text === l.text && o.bout === l.bout) === i),
       fight ? event.combat.filter(e => e.type === 'action').length : 0);
     const said = told.join(' '), echo = c.named || c.said.includes(' › ') ? f.attempt : c.said;
     const notes = [...f.resources.map(r => Narrator.resource(r)),
