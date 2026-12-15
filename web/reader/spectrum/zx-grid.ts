@@ -103,8 +103,10 @@ export class ZxGrids {
         actions: { left: 0, top: 1 + foes + 1, width: cols, height: actions },
         log: { left: 0, top: logTop, width: cols, height: Math.max(3, rows - 1 - logTop) } };
     }
-    // Rows 2 to rows - 3 for the regions, two between the top two and the log; the log about three tenths of it.
-    const log = Math.max(5, Math.round(rows * 0.3)), top = Math.max(5, rows - 6 - log);
+    // Rows 2 to rows - 3 for the regions, two between the top two and the log; the log about three tenths of it, but
+    // the actions at least nine cells, four rows, the line that says the lit one and the keys on two lines (OR-8748: at
+    // 1366 by 650 they had seven, and the keys' line stood under the region's foot on every page of the fight).
+    const top = Math.max(9, rows - 6 - Math.max(5, Math.round(rows * 0.3))), log = Math.max(4, rows - 6 - top);
     // The actions in the menu's own column (ZxGrids.column), the foes in what is left of the width.
     const actions = ZxGrids.column(grid), foes = cols - 5 - actions;
     return { foes: { left: 1, top: 2, width: foes, height: top },

@@ -31,7 +31,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a row\'s second look at a touch', (
     await page.touchscreen.tap(200, 20); await page.waitForTimeout(200);
     const marks = page.locator('ol.led .row-more:visible');
     expect(await marks.count()).toBeGreaterThan(0);
-    const taken = async () => (await d.inspect()).log.length, before = await taken();
+    // Whether anything was taken: what the engine's frame says of the game (its last entries, the aims and which is
+    // followed, where the company is), never the log's length alone: the frame carries its last five entries, and the
+    // first row of a1's first place (Resolve to search…, an aim taken up) writes none (OR-8747).
+    const taken = async () => { const s = await d.inspect(); return JSON.stringify([s.log, s.aims, s.place, s.mode]); };
+    const before = await taken();
     await marks.first().tap(); await page.waitForTimeout(200);
     const look = page.locator('.second-look');
     expect(await look.count()).toBe(1);
@@ -44,7 +48,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a row\'s second look at a touch', (
     expect(await look.count()).toBe(0);
     expect(await taken()).toBe(before);
     await page.locator('ol.led > li:has(.row-more) > .choice-row').first().tap(); await d.settle();
-    expect(await taken()).toBeGreaterThan(before);
+    expect(await taken()).not.toBe(before);
     expect(errors).toEqual([]);
     await page.close();
   }, 240000);

@@ -685,8 +685,10 @@
   .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) { --rail-room: 224px; }
   .shell.scene-full:has(.scene-rail > button:nth-of-type(5)) { --rail-room: 276px; }
 }
-/* On a phone, four marks or more leave the head too narrow beside them (at 390 "Lowmouth" ran out of a box 110 px
-   wide, its hour over the painting below AA): the head the page's width, under the rail. */
+/* On a phone, three marks or more leave the head too narrow beside them (at 390 "Lowmouth" ran out of a box 110 px
+   wide beside four, its hour over the painting below AA; beside three the head kept 140 px, the weir's gate-yard 254
+   px tall in it, and the telling and the rows under it lost the height: OR-7984): the head the page's width, under
+   the rail. */
 @media (max-width: 599px) {
-  .shell.scene-full:has(.scene-rail > button:nth-of-type(4)) { --rail-room: 0px; --rail-under: 74px; }
+  .shell.scene-full:has(.scene-rail > button:nth-of-type(3)) { --rail-room: 0px; --rail-under: 74px; }
 }

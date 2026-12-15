@@ -155,7 +155,10 @@
 :root [data-theme="folio"] .book-page:has(.character) { max-width: 78rem; padding-top: clamp(10px, 2vh, 18px); }
 :root [data-theme="folio"] .character { display: block; padding-bottom: 0; }
 /* The company by their faces, across the top: a likeness each, the one shown ringed in ink. */
-:root [data-theme="folio"] .character > .members.roster { position: static; display: flex; flex-wrap: wrap; gap: 10px; max-width: 100%;
+/* Its box the faces' own (width: fit-content): a block flex had stretched it the page's whole width, a band across the
+   head where the faces take a corner of it (OR-8746). */
+:root [data-theme="folio"] .character > .members.roster { position: static; display: flex; flex-wrap: wrap; gap: 10px;
+  width: fit-content; max-width: 100%;
   margin: 0 0 12px; padding: 0; border: 0; background: none; backdrop-filter: none; }
 :root [data-theme="folio"] .character .members.roster > .act { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center;
   gap: 6px; width: 56px; }

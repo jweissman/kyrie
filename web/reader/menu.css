@@ -207,7 +207,8 @@ ol.led > li { list-style: none; min-width: 0; }
 ol.led > li.asked-heading { margin: 10px 0 0; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
   color: var(--dim); }
 ol.led > li.asked-heading:first-child { margin-top: 0; }
-ol.led > li.question-controls { display: flex; justify-content: space-between; gap: var(--row-gap); margin-top: 2px; }
+/* The one distance above them too (OR-505): a margin of their own had stood Ways › 10 px under the fourth row (OR-8745). */
+ol.led > li.question-controls { display: flex; justify-content: space-between; gap: var(--row-gap); margin-top: 0; }
 ol.led > li.question-controls > * { flex: 0 1 auto; min-width: 0; }
 ol.led > li.question-controls > [data-choice="place:more"] { margin-left: auto; }
 ol.led > li.question-controls > [data-choice="place:back"] { order: -1; }

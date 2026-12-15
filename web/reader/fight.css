@@ -674,8 +674,8 @@
    in its own column, and this is not drawn. */
 .fight .turn .fresh { display: none; }
 @media (max-width: 899px), (orientation: portrait) {
-  .fight .turn .fresh { display: block; order: -1; flex: 1 1 100%; margin: 0 0 2px; padding: 6px 0 0; }
-  .fight .turn .fresh p { margin: 0 0 4px; font: 400 15px/1.4 var(--told); color: var(--ivory); }
+  .fight .turn .fresh { display: block; order: -1; flex: 1 1 100%; margin: 0 0 2px; padding: 0; }
+  .fight .turn .fresh p { margin: 4px 0 0; font: 400 15px/1.4 var(--told); color: var(--ivory); }
   .fight .turn .fresh .after { font: 500 13.5px/1.45 var(--do); color: var(--dim); }
   .fight .turn .fresh .aftermath { margin: 6px 0 0; padding: 6px 0 0; font-size: 13.5px; }
   /* Told once (OR-8004): what Fresh says is not drawn again in the log, which on a phone may stand in view beside it
@@ -697,12 +697,16 @@
   :root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; row-gap: 6px; }
 }
 @media (max-width: 899px), (orientation: portrait) {
+  /* Its 100 px (OR-8306: the hand's three rows at 390) given to the newest line whole, three lines of it (OR-8749: under
+     the region's own 12 px, Fresh's 6 and its last line's margin, a blow's three lines had 55 px, its head cut, a
+     scroll away): 4 px at its head, and the lines' margins between them, none after the last. */
   .fight > .slot > .turn, :root .fight.layout-field > .slot > .turn { box-sizing: border-box; height: 100px;
+    padding-top: 4px;
     flex: none; flex-flow: column nowrap; justify-content: flex-end; align-items: stretch; overflow: hidden; }
   /* The newest lines scroll within the turn's fixed region, the newest at its foot (Scrolled.useEnd), what came before
      them under a fade at its head, as the wide log fades: the rows under it never move. */
   .fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 36px); }
+  .fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }
 }
 @media (max-width: 600px) {
   .fight .hand-detail, .fight .hand-detail:not(:has(.aiming, .whom)) { display: grid; min-height: 40px; }

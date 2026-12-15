@@ -162,7 +162,7 @@ export class ZxScreen {
       {busy ? <p className="zx-busy" role="status">{parts.busy}</p> : parts.lines.map((l, i) =>
         <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>
           {l.sure && <span className="sure-mark zx-sure" role="img" aria-label="sure" />}{l.text}</p>)}
-      {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} phone={grid.phone} />}
+      {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} grid={grid} />}
       {parts.body}
     </div>;
   }
@@ -215,14 +215,25 @@ export class ZxScreen {
   // desk its name whole and a bar of eight; on a phone its short name where the engine gives one (a quality's STR,
   // DEX) and a bar of four, so that the longest name, its bar and the longest word and score fit a phone's narrowest
   // line (fifteen cells, at one or two device pixels to one).
-  static named(g: ZxGauge, phone: boolean): string { return phone && g.short ? g.short : g.name; }
+  static named(g: ZxGauge, short: boolean): string { return short && g.short ? g.short : g.name; }
   static bar(phone: boolean): number { return phone ? 4 : 8; }
+  // Whether the names are said short, with a bar of four: on a phone, and at a desk where the columns the lines share
+  // (the longest name, the bar, the longest value, a character apart) run past the box's line (two characters a cell,
+  // less one each side): at 1024 by 768 and 820 by 1180 the box is sixteen and eighteen cells, and CONSTITUTION, its
+  // bar and the longest value ("−2 LANGUOROUS") had cut the names (OR-8748).
+  static short(gauges: readonly ZxGauge[], grid: ZxGrid): boolean {
+    if (grid.phone) { return true; }
+    const longest = (of: (g: ZxGauge) => string) => Math.max(0, ...gauges.map(g => of(g).length));
+    const bar = gauges.some(g => g.bar !== undefined) ? ZxScreen.bar(false) + 1 : 0;
+    return longest(g => g.name) + bar + 1 + longest(g => g.value) > ZxGrids.column(grid) * 2 - 2;
+  }
   // Names and bars in columns: a fighter's hurt, a quality's score.
-  private static Gauges({ gauges, phone }: { gauges: ZxGauge[]; phone: boolean }) {
+  private static Gauges({ gauges, grid }: { gauges: ZxGauge[]; grid: ZxGrid }) {
+    const short = ZxScreen.short(gauges, grid);
     return <div className="zx-gauges" data-region="gauges">{gauges.map(g => <p key={g.id}
       className={`zx-gauge${g.kind ? ` zx-g-${g.kind}` : ''}`} data-gauge={g.id}>
-      <span className="zx-gauge-name">{ZxScreen.named(g, phone)}</span>
-      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(phone))}</span>}
+      <span className="zx-gauge-name">{ZxScreen.named(g, short)}</span>
+      {g.bar !== undefined && <span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(g.bar, ZxScreen.bar(short))}</span>}
       <span className="zx-gauge-value">{g.value}</span></p>)}</div>;
   }
   // The diamond: one character cell at the bottom right, its ink the first colour of what the folded lenses hold as

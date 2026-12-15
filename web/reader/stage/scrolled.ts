@@ -81,7 +81,11 @@ export class Scrolled {
   private static end(el: HTMLElement, state: { read: boolean }) {
     const last = [...el.querySelectorAll('p')].filter(p => p.offsetParent !== null).at(-1);
     const style = getComputedStyle(el);
-    const need = last ? last.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) : 0;
+    // The paragraph's own margins counted (OR-7984: without its foot's, the weir's first goal at 390 stood 1 px above
+    // the column it had been made tall enough for).
+    const own = last ? getComputedStyle(last) : undefined;
+    const need = last && own ? last.offsetHeight + parseFloat(own.marginTop) + parseFloat(own.marginBottom)
+      + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) : 0;
     el.style.setProperty('--newest', `${Math.ceil(need)}px`);
     if (!state.read && el.scrollHeight > el.clientHeight + 1 && !el.querySelector('.happened')) {
       el.scrollTop = el.scrollHeight;
