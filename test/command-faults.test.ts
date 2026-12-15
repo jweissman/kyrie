@@ -4,7 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Campaign } from '../src/campaign/campaign';
 import { RuleWords } from '../src/narrative/rule-words';
 import { Telling } from '../src/narrative/telling';
-import { Undertakings } from '../src/presentation/undertakings';
+import { Pursuit } from '../src/session/pursuit';
 import { Digest } from '../src/session/digest';
 import { CampaignTick } from '../src/campaign/campaign-tick';
 import { Consequences } from '../src/campaign/consequences';
@@ -23,7 +23,7 @@ type Phase = { name: string; target: object; key: string };
 const phases: Phase[] = [
   { name: 'the rules\' words', target: RuleWords, key: 'tell' },
   { name: 'the telling', target: Telling, key: 'tell' },
-  { name: 'the undertakings', target: Undertakings, key: 'after' },
+  { name: 'the undertakings', target: Pursuit, key: 'after' },
   { name: 'the transcript\'s digest', target: Digest, key: 'of' },
   { name: 'the words marked told', target: Campaign.prototype, key: 'told' },
 ];

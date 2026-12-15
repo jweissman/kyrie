@@ -25,6 +25,7 @@ import { Telling } from '../src/narrative/telling';
 import { Glance } from '../src/presentation/glance';
 import { Itineraries } from '../src/presentation/itinerary';
 import { Travel } from '../src/session/travel';
+import { Pursuit } from '../src/session/pursuit';
 
 type Part = string;
 interface Frame { part: Part; began: number; within: number }
@@ -89,7 +90,7 @@ export class TurnAttribution {
     this.wrap(c, 'executeAsync', 'act');
     this.wrap(c, 'offered', 'legal');
     this.wrap(RuleWords, 'tell', 'tell'); this.wrap(Telling, 'tell', 'tell');
-    this.wrap(Undertakings, 'after', 'aims'); this.wrap(Undertakings, 'resume', 'aims');
+    this.wrap(Pursuit, 'after', 'aims'); this.wrap(Pursuit, 'resume', 'aims');
     this.wrap(Undertakings, 'held', 'aims');
     this.wrap(Digest, 'of', 'digest');
     this.wrap(OpenCommand.prototype, 'receipt', 'receipt');

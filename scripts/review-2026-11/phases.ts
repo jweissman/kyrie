@@ -33,8 +33,8 @@ import { WatchLoop } from '../../src/campaign/watch-loop';
 import { CampaignTick } from '../../src/campaign/campaign-tick';
 import { Perceptions } from '../../src/campaign/perceptions';
 import { Telling } from '../../src/narrative/telling';
-import { Undertakings } from '../../src/presentation/undertakings';
 import { Digest } from '../../src/session/digest';
+import { Pursuit } from '../../src/session/pursuit';
 
 interface Row { n: number; ms: number; depth: number; bytes: number; each: number[] }
 type Fn = (...a: unknown[]) => unknown;
@@ -117,7 +117,7 @@ wrap(WatchLoop, 'pass', 'WatchLoop.pass (the world\'s turn)');
 wrap(CampaignTick, 'settle', 'CampaignTick.settle');
 wrap(Perceptions, 'settle', 'Perceptions.settle');
 wrap(Telling, 'tell', 'Telling.tell');
-wrap(Undertakings, 'after', 'Undertakings.after');
+wrap(Pursuit, 'after', 'Pursuit.after');
 wrap(Digest, 'of', 'Digest.of (transcript digest)');
 wrap(PlaySession.prototype, 'perform', 'PlaySession.perform');
 
