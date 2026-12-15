@@ -153,6 +153,12 @@ export class KnownWays {
     return !!screen.region?.land?.tracts && !Earned.has(screen.surfaces, 'the_map')
       && Passages.leaves(campaign.module, screen.place.id, next);
   }
+  // The same from where the company stands, read from the world (AimAside.stands): no map of the land carried, and a
+  // way to those places leaving the hex.
+  static unmapped(campaign: Campaign, here: string, next: readonly string[]): boolean {
+    return !Earned.has(Earned.of(campaign.world, campaign.playerActor), 'the_map')
+      && Passages.leaves(campaign.module, here, next);
+  }
   // The first place on that way.
   static first(campaign: Campaign, from: string, to: (id: string) => boolean, over: Over = {}): string | undefined {
     return this.way(campaign, from, to, over)?.legs[0]?.to;
