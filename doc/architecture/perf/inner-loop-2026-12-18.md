@@ -73,3 +73,22 @@ DangerSense; the others not named by the run). Taken back. The 17 ms against 3 i
 read, but test/small's specs mostly read the page they play; the floor to cut is in the engine's projection itself
 (OR-8695, OR-8596), not in when the harness asks for it.
 
+
+## The layers measured apart (r4 §11; s0's golden walk at its start: 11,893 entities, 1,339 rules, 14 acts on offer)
+
+| Layer | Cost |
+|---|---|
+| a fact asked (`world.test`) | 0.39 µs |
+| a relation read whole (`world.related`) | 0.05 µs |
+| a warm transaction: one fact asserted (`world.apply`) | 5.2 µs |
+| the legal actions, the screen, what is perceived, each kept | 2–4 µs |
+| **after one fact nothing on offer reads is changed:** the legal actions | 1.7 ms |
+| … what the company perceives | 3.1 ms |
+| … the screen | 8.8 ms |
+
+The kernel is already at r4 §11's microsecond scale: a query and a warm transaction cost microseconds in a world of
+twelve thousand entities. What costs milliseconds is recomputation that follows no dependency: every reading is kept
+by the world's identity (CampaignReading), so any change, however unrelated, makes the legal actions, perceiving and
+the screen be worked out whole again. That is exactly OR-8596's case (dependency nodes): a reading that knows what it
+read is kept across a change to anything else, and the unrelated change above would cost microseconds. It is also why
+a still turn costs about 90 ms locally when its own act costs a few: the turn's change invalidates everything.
