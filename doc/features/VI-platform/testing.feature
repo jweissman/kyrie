@@ -618,3 +618,11 @@ Feature: Testing instruments
       the owner, 16 December
     Status: open (16 Dec)
     When: M22-beta, Instruments
+
+  @OR-8738 @P1 @requirement
+  Scenario: The cold-play bots refreshed, and their scores the acceptance
+    Wanted: "don't gate on human play, just try to close the register and maximize scores with cold play bots (it seems
+      like these might need refreshing)". The cold-play rounds run again on the current page (the reference loop's
+      rubric), the agents' kinds refreshed, their scores held by the exit's condition 7 and reported each night they run | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+    Status: open (19 Dec)
+    When: M22-beta, Instruments

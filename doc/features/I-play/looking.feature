@@ -105,3 +105,11 @@ Feature: Looking, searching and reading a place
     Status: open (7 Dec)
     How: a tool relation between a profession's work and its things, read by Knowing.use before the weapon kind
     When: M22-beta, Game
+
+  @OR-8736 @P1 @requirement
+  Scenario: Explore… worked out
+    Wanted: "It would be really nice to work out the 'Explore...' action" (the resting scene's discreet Go… / Explore…,
+      AGENTS.md): what exploring a place does (a table rolled per action point, what is found, what it costs), one row of
+      the four, the same in every client | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+    Status: open (19 Dec)
+    When: M22-beta, Game

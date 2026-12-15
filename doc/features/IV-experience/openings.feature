@@ -796,3 +796,25 @@ Feature: Openings
     Status: open (13 Dec)
     How: OR-8530 to OR-8533, then a cold play of each ending
     When: M22-beta, Game
+
+  @OR-8733 @P1 @requirement
+  Scenario: The oubliette's knot: three ways to resolve it, none of them only killing Morrow
+    Wanted: "there should be at least three things to do to resolve the situation. Just killing a captain of the guard --
+      who is apparently lawfully imprisoning you (?) -- cannot be the only or golden path here. You need to be able to
+      negotiate. Maybe the first combat just comes from wandering the dungeon to find something to free Wenna. There
+      should be contested actions here, and a complex knot to untie." The beats nailed down before variation: why the
+      company is held (lawful or not, said), Morrow negotiated with, outwitted or fought (each with its consequence), the
+      first fight met below while looking for the means to free Wenna, contested acts; proved by three cold-play bots
+      each resolving it a different way. With OR-8721, OR-8730 | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+    Status: open (19 Dec)
+    When: M22-beta, World
+
+  @OR-8735 @P1 @requirement
+  Scenario: A hundred starts rolled and sampled: every terrain, every opening, a town worth its name, a dungeon in the hex
+    Wanted: "we roll 100 random starting environments and sample them; you should have starts in every terrain. Once we
+      have more openings you should hit every opening type. The town you start in should have basics and at least some
+      unusual sites. There's a dungeon in your hex." A census over 100 seeded starts: terrains met, openings met, each
+      start's town with its basics (a bed, a trader, a healer) and an unusual site, a dungeon in the first hex; held as a
+      ratchet, and the playtest's way to vary what is played | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+    Status: open (19 Dec)
+    When: M22-beta, World

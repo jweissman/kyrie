@@ -118,3 +118,11 @@ Feature: Choices that change what follows
       each forecloses | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
     Status: open (18 Dec)
     When: M22-beta, World
+
+  @OR-8734 @P2 @direction
+  Scenario: A situation as interlocking incidents, each to resolve before it goes on
+    Wanted: "It might help to think about a Situation being several interlocking Incidents that each require resolution
+      before it can progress." Kyr's Incident (resolved when …) composed into a situation whose next stage waits on its
+      incidents; the oubliette the first written so | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+    Status: open (19 Dec)
+    When: M22-beta, Instruments

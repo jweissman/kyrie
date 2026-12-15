@@ -171,3 +171,11 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       15 December (asks/2026-12-15-standings-tethys-economy.md)
     Status: open (15 Dec)
     When: M22-beta, Game
+
+  @OR-8737 @P2 @requirement
+  Scenario: The simplified economy's tabletop resources, a first slice
+    Wanted: "I'd love to see progress on the simplified economy with tabletop-style resources" (OR-8617: a few loops that
+      gate the story, designed on paper and proved on a tabletop first; the five colours as a hypothesis). A first slice:
+      the resources and their loops written down as a tabletop sheet, then played by the bots over five expeditions | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
+    Status: open (19 Dec)
+    When: M22-beta, World
