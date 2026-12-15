@@ -794,3 +794,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart
     Test: heads the fight with the engine's head, its sword a cell of the machine's graphics, and no red (OR-7457)
+
+  Scenario: says each quality short at a desk whose box is too narrow for the names whole
+    Spec: test/features/interface/spectrum-statbox.pin.test.ts
+    In: Interface › The Spectrum's statbox says every name whole
+    Test: says each quality short at a desk whose box is too narrow for the names whole
