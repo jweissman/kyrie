@@ -49,18 +49,48 @@ export class Sittings {
   // Painted country by country, a country drawn later beyond the march, sharing the world's outermost place with the
   // first, had been painted before a ship's crew held long before it, and changed their faces (Aggie Nunn, when the
   // Wapshotts' fourth act came in): whoever the world holds later is painted after everyone it held before.
+  // A placement that may wait (PendingPlacements.waits) is painted after everyone else, by its id, from what they
+  // leave, apart from every other that may wait: so that whether and when it is taken up changes no face but its
+  // own people's, the world installed whole and one that takes it up late alike. The traveller recruited in the first
+  // taproom had changed face when the tinkers far off were taken up (OR-8742).
   private static sitting(campaign: Campaign): Map<string, string | undefined> {
     const chosen = new Map<string, string | undefined>(), given = new Map<string, string>();
     const creatures = new Map(campaign.readout.creatures.map(c => [c.id, c]));
-    const countries = this.countries(campaign, creatures), of = new Map<string, number>(), taken: Set<string>[] = [];
+    const late = this.late(campaign), countries = this.countries(campaign, creatures), of = new Map<string, number>();
+    const taken: Set<string>[] = [];
     countries.forEach((people, n) => {
-      taken.push(new Set(people.flatMap(id => this.own(campaign, id) ?? [])));
+      taken.push(new Set(people.flatMap(id => late.has(this.module(id)) ? [] : this.own(campaign, id) ?? [])));
       for (const id of people) { of.set(id, n); }
     });
     const all = campaign.module.entities.map(e => e.id).filter(x => of.has(x));
+    const eager = all.filter(id => !late.has(this.module(id)));
     const placed = new Set(all.filter(id => this.portrayed(campaign, id, creatures)
       || Likeness.placed(this.asked(campaign, id, creatures))));
-    const ids = this.order(all, id => placed.has(id)), sole = this.sole(campaign, all, creatures);
+    const ids = this.order(eager, id => placed.has(id)), sole = this.sole(campaign, eager, creatures);
+    this.paint(campaign, ids, { chosen, given, taken, of, placed, creatures, sole });
+    // Those that may wait, each placement from what the rest left, apart from one another.
+    const left = taken.map(t => new Set(t)), kept = new Map(given), units = new Map<string, string[]>();
+    for (const id of all.filter(x => late.has(this.module(x)))) {
+      const unit = late.get(this.module(id))!;
+      units.set(unit, [...units.get(unit) ?? [], id]);
+    }
+    for (const unit of [...units.keys()].sort()) {
+      const own = left.map(t => new Set([...t, ...units.get(unit)!.flatMap(id => this.own(campaign, id) ?? [])]));
+      this.paint(campaign, this.order(units.get(unit)!, id => placed.has(id)),
+        { chosen, given: new Map(kept), taken: own, of, placed, creatures, sole });
+    }
+    return chosen;
+  }
+  // The module someone is of, by their id (tinker2Apprentice__tomos), and the placements that may wait by module.
+  private static module(id: string): string { return id.slice(0, Math.max(0, id.indexOf('__'))); }
+  private static late(campaign: Campaign): Map<string, string> {
+    return new Map((campaign.tickState.current.waits ?? []).flatMap(u => u.modules.map(m => [m, u.id] as const)));
+  }
+  // Each in turn given the best left that fits their country, apart from what was given before them elsewhere.
+  private static paint(campaign: Campaign, ids: readonly string[], at: { chosen: Map<string, string | undefined>;
+    given: Map<string, string>; taken: Set<string>[]; of: Map<string, number>; placed: Set<string>;
+    creatures: Map<string, Creature>; sole: Map<string, string> }) {
+    const { chosen, given, taken, of, placed, creatures, sole } = at;
     for (const id of ids) {
       const n = of.get(id)!, held = new Set([...given].filter(([, c]) => c !== String(n)).map(([p]) => p));
       // A country drawn beyond the march gives its own people none the world holds already: where none is left,
@@ -72,7 +102,6 @@ export class Sittings {
       chosen.set(id, painting);
       if (painting) { taken[n]!.add(painting); if (!given.has(painting)) { given.set(painting, String(n)); } }
     }
-    return chosen;
   }
   // The order the world's people are painted in: the order the world holds them, but a life's own cast first (its
   // origin's people: the pedlar robbed on the road in, the boy in the bracken, the wagoner), met in its first steps
