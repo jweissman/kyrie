@@ -50,7 +50,7 @@ export class CreatureFacts {
     'water', 'stage', 'trade', 'court', 'margins'];
   // Every relation or measure a projection writes or reads besides the creatures (see Projection).
   static readonly reads = [...CreatureFacts.written, 'carried', 'capacity', 'peaceable', 'state', 'warning', 'onslaught',
-    'flinch', 'granted', 'library'];
+    'flinch', 'granted', 'library', 'joinedAs'];
   // partly: the player's company where only where it has come is read again (see Projection): the surfaces it earns
   // there, where it has moved, and what it can do and who brings it, where its ground is other (its environment); of
   // all its facts nothing else reads where it stands. Its changes are those the whole would make, in their order.
