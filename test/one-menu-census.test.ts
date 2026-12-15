@@ -70,7 +70,9 @@ describe('every resting page of the census walks', () => {
       expect(pages.length).toBeGreaterThan(turns.length / 4);
       // Since OR-8098 the pages are four rows at most, a page for each kind, turned by the frame's own controls: pages
       // per place held by a ratchet that only falls (the lead's ceiling is six; a town's hub of twenty-odd ways is what
-      // holds it above: before OR-1495 Something else… had turned through 10.2, 6.9 and 8.8).
+      // holds it above: before OR-1495 Something else… had turned through 10.2, 6.9 and 8.8). Raised on purpose on 19
+      // December by OR-8724 (doc/design/menu-items.md rule 3, "Back is the fourth"): every page after the four holds
+      // three acts and Back, so the same rows take a third more pages (gold 7.7 to 9, mage 6 to 7, warrior 7.5 to 9.2).
       const ceiling = (kept as Record<string, { value: number } | undefined>)[`menu-pages.${w.name}`]?.value ?? 6;
       expect(Number(mean(paged.map(p => p.of)))).toBeLessThanOrEqual(ceiling);
       console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
