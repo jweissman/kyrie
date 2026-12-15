@@ -277,32 +277,32 @@
     Otherwise "The lid groans and holds.".
   }
 //
-// ---- The stray goat (wild): Nell's goat has gone out into the wild beside the town after a bell, and Nell asks at
+// ---- The stray goat (wild): Elspie's goat has gone out into the wild beside the town after a bell, and Elspie asks at
 // every door in the town. Found on the wall of an old fold, where a bell hangs on the gatepost and rings with no wind,
-// the goat is coaxed down and goes home, and Nell pays in cheese.
+// the goat is coaxed down and goes home, and Elspie pays in cheese.
 --- wild goat
   Relation {t}_gt_asked(group).
-  Entity {t}_gt_lost: fact "Nell's goat has strayed out into {wild}, and Nell is asking after her at every door.".
-  Entity {t}_gt_way: fact "Nell's goat went out after a bell, toward the old fold in {wild}.".
-  Person {t}_gt_nell "Nell" at {t}_green {
+  Entity {t}_gt_lost: fact "Elspie's goat has strayed out into {wild}, and Elspie is asking after her at every door.".
+  Entity {t}_gt_way: fact "Elspie's goat went out after a bell, toward the old fold in {wild}.".
+  Person {t}_gt_nell "Elspie" at {t}_green {
     Role "a girl of ten with a crook taller than she is". Ancestry human. Level 1. Peaceable. Manner cheerful. Pronouns she.
-    Greets "'Have you seen my goat?' says Nell. 'She's brown, with one horn.'".
-    Greets "'She's on the thatch again,' says Nell. 'Isn't she wonderful?'" when state({t}_gt_goat, fetched).
+    Greets "'Have you seen my goat?' says Elspie. 'She's brown, with one horn.'".
+    Greets "'She's on the thatch again,' says Elspie. 'Isn't she wonderful?'" when state({t}_gt_goat, fetched).
   }
   Observe {t}_gt_asking at {t}_green as sign when not dark() and not state({t}_gt_goat, fetched) "A girl with a crook goes from door to door, asking after a goat." teaches {t}_gt_lost.
-  Topic {t}_gt_ask with {t}_gt_nell "Ask Nell where her goat went" when knows(actor, {t}_gt_lost) once {
-    Says "'After the bell at the fold!' says Nell. 'Bring her back, and you'll have cheese.'".
+  Topic {t}_gt_ask with {t}_gt_nell "Ask Elspie where her goat went" when knows(actor, {t}_gt_lost) once {
+    Says "'After the bell at the fold!' says Elspie. 'Bring her back, and you'll have cheese.'".
     On discuss { Assert {t}_gt_asked(actor). Assert knows(actor, {t}_gt_way). }
   }
   Place {t}_gt_fold "the old fold" is room within {t}_wood at 1, 3 outdoors.
   Passage {t}_gt_fold_way "the path out to the old fold" is path between {t}_wood_edge and {t}_gt_fold taking 20 minutes hidden until {t}_gt_way.
   Observe {t}_gt_fold_scene at {t}_gt_fold as fixture when true "A ring of tumbled wall stands on a rise, nettles inside it. A sheep-bell hangs from the gatepost, green with age.".
   Observe {t}_gt_bell at {t}_gt_fold as ambience by sound when true "The bell on the gatepost rings once. There is no wind.".
-  Thing {t}_gt_goat "Nell's goat" at {t}_gt_fold {
+  Thing {t}_gt_goat "Elspie's goat" at {t}_gt_fold {
     State astray "A brown goat with one horn stands on top of the fold wall, staring at the bell. She will not come down.".
-    State fetched "Nell's goat stands on a low roof by the way, eating the thatch.".
+    State fetched "Elspie's goat stands on a low roof by the way, eating the thatch.".
   }
-  Action {t}_gt_coax(actor: group, site: place) "Coax Nell's goat down off the wall" {
+  Action {t}_gt_coax(actor: group, site: place) "Coax Elspie's goat down off the wall" {
     Requires able(actor) and at(actor, site) and at({t}_gt_goat, site) and state({t}_gt_goat, astray).
     Time 30 minutes.
     Resolve check(actor, woodcraft, dc_fair).
@@ -310,8 +310,8 @@
     Result "A handful of grass and a low voice, and at last the goat steps down. She trots off toward {town} without looking back.".
     Otherwise "The goat looks at you, then at the bell, and stays exactly where she is.".
   }
-  Topic {t}_gt_thanks with {t}_gt_nell "Tell Nell her goat is home" when state({t}_gt_goat, fetched) and {t}_gt_asked(actor) once {
-    Says "'She walked in by herself!' says Nell, and fills your arms with three rounds of cheese.".
+  Topic {t}_gt_thanks with {t}_gt_nell "Tell Elspie her goat is home" when state({t}_gt_goat, fetched) and {t}_gt_asked(actor) once {
+    Says "'She walked in by herself!' says Elspie, and fills your arms with three rounds of cheese.".
     On discuss { Increase quantity(actor, rations) by 3. }
   }
 //
