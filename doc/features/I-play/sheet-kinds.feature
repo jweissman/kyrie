@@ -181,3 +181,23 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       worn. It found that nothing worn can be taken off (OR-8578). Left: the noble's and the mystic's body plans
       (OR-8541), the lookbook specimen played live, drag and drop
     When: M22-beta, Game
+
+  @OR-8728 @P1 @requirement
+  Scenario: The character page rebuilt around the build
+    Wanted: "The character page desperately needs a focused reconstruction based on the notion of your 'build' and
+      clearly/cleanly differentiating what makes different kinds of fighters distinct from each other. It's all splayed
+      over two pages and candidly a mess right now." Information architecture and a story told by the data's flow; the
+      main sheet the build (a large hero image to the left of the profile to be tried), inventory a sheet of its own,
+      spells and abilities another; less a web app, more a game; any difference the engine makes about a character shown
+      on the sheet. Not before the core experience is great, but a great sheet is part of it (r4 §15) | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+    Status: open (18 Dec)
+    When: M22-beta, Game
+
+  @OR-8729 @P2 @requirement
+  Scenario: Everything on the sheet matters in the world, in tens of situations, ratcheted
+    Wanted: "anything in the character sheet should be impactful in the world: there should be at least tens of
+      scenarios where a given skill or ability is relevant (this is maybe a very sharp constraint that we could
+      ratchet?)". A census of each skill's and ability's uses in the world's acts, checks and situations, every one on
+      the sheet held to a floor that only rises | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+    Status: open (18 Dec)
+    When: M22-beta, World

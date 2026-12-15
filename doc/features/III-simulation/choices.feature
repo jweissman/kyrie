@@ -108,3 +108,13 @@ Feature: Choices that change what follows
       UNT-215, UNT-241
     Status: open (1 Dec, register-1201, split from WM-07): as WM-07 said it (checked in code 17 Nov, round 5)
     When: later, lead
+
+  @OR-8723 @P2 @direction
+  Scenario: Choices as dilemmas: two or three ways that cost each other
+    Wanted: "Decisions in general don't feel like di- or trilemmas; they're all just slight variations. It doesn't feel
+      like a real choice is available. Some of this may be deeper simulationism; but some of it is just writing, too."
+      A choice offered where it matters holds two or three ways that each give up something the others keep (a friend,
+      coin, time, a way closed), said so before it is made; measured by a census of the first hour's choices by what
+      each forecloses | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+    Status: open (18 Dec)
+    When: M22-beta, World

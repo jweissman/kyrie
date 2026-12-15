@@ -520,3 +520,13 @@ Feature: The title and Play
     Wanted: "The new hero title needs some work. Even 'large' menu action items should not have different typefaces or styling (if they're always small caps in the game it should be the same here). The title is underwhelming somehow": the rack's styling mended the same day (the rows' one face and small caps, only larger); what would make the title land is a design question, its composition, scale and motion within the rulings (no light behind it) | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
     Status: open (17 Dec)
     When: M22-beta, Game
+
+  @OR-8725 @P2 @requirement
+  Scenario: The title as a product identity, its sigil each world's own
+    Wanted: "The title still needs some significant design thinking to bring it together. I'm not sure the title needs to
+      be so large; or at least we could consider some artful treatment of the text to make it feel more like a product
+      identity. In general it would be nice to only show the 'Westernesse' prism-mage for Westernesse itself, not Tethys
+      (or eventually Cosmopolite)". The name's treatment designed as an identity (looked at by contact sheet), and the
+      prism-mage shown only for Westernesse, each world its own sigil or none | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
+    Status: open (18 Dec)
+    When: M22-beta, Game

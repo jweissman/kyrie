@@ -662,7 +662,7 @@ Feature: Fights that cost
   @OR-8543 @P1 @defect
   Scenario: A bed and a place to rest can be found, and a safehouse set up
     Wanted: It is impossible to find a bed or a place to rest, much less to set up a safehouse. Acceptance: in the reference town a bed to be had (the inn's, paid), a place to rest outdoors (a camp, its risk), and a way to make a place one's own (the home of the basic fantasy: OR-7792), each found from the scene's menu | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
-    Status: open (13 Dec)
+    Status: open (13 Dec; again the owner, 18 December, night: "it's impossible to find: healing, rest, a hostel, never mind find a safe-house you can develop ... this is the whole point of the game really, it should be quite central")
     How: the reference town's inn and the camp offered where they are; the home's first form
     When: M22-beta, Game
 
