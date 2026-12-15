@@ -261,7 +261,7 @@ export class AimContinuity {
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
     const met = AimDemand.of(campaign, { lead: at.lead, acts: at.acts, cands,
-      acting: this.acting(campaign, screen, at.lead, cands) });
+      acting: this.acting(campaign, screen, at.lead, cands), stand: AimLeading.stand(campaign, screen) });
     if (!met) { return undefined; }
     const step = 'step' in met ? met.step.choice : met.on;
     const rest = at.acts.filter(a => a.choice !== step).map(a => this.plain(a));
