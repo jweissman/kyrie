@@ -2316,6 +2316,7 @@
     "test/small/store-unchanged.test.ts": 891,
     "test/small/story-ends-after.test.ts": 1487,
     "test/small/studio-mark-dark.test.ts": 336,
+    "test/small/scene-raise-ids.test.ts": 795,
     "test/small/succession-witnesses.test.ts": 3385,
     "test/small/suggest.test.ts": 1418,
     "test/small/surfaces-earned.test.ts": 3609,
