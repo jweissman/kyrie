@@ -798,9 +798,35 @@ Feature: Incremental computation
       { result, projection, receipt }; no semantics moved merely to shorten the method; direct Campaign.execute* callers
       ratcheted to it; every client reading the projection it returns. With OR-8671's typed result, so that Session
       coordinates and Campaign alone assembles what a command meant | asks/2026-12-17-architecture-review-4.md
-    Status: open (17 Dec; 19 Dec: the act taken against the legal actions by CommandCoordinator, sent
-      by the runner (coord-1219) and the page's host (tell-1219, CommandCoordinator.given), neither finding it again
-      through a frame: test/small/command-as-act; the act in the world run by the session's transaction alone, no client or
-      layer calling Campaign.execute* around it (test/small/one-transaction). Left: the transaction moved into the
-      coordinator, every client reading the projection returned)
+    Status: closed (19 Dec, halve-1219; test/small/commanded, test/small/one-transaction, test/small/one-coordinator,
+      test/small/command-as-act): the transaction is CommandCoordinator.transact, with the session's state as its
+      explicit collaborators (Hands: attention, the player's choice in a fight, what comes after, the transcript's
+      length). It returns one Commanded, final before anyone sees it: its result, receipt, step, and the frame after it
+      worked out once (CommandProjection). The session keeps the step and receipt; rollback is unchanged
+      (test/command-faults, test/command-atomicity); the record after every command is byte for byte the same over the
+      golden walk and the lazy placements' walks (194 records). The act is taken against the legal actions, sent by
+      the runner (coord-1219) and the page's host (tell-1219), neither finding it again through a frame. Every client
+      reading the Commanded it is given is OR-8750's
+    When: M22-beta, Instruments
+
+  @OR-8750 @P2 @requirement
+  Scenario: A command's act carried by every client, the old transcripts' resolution an adapter of their own
+    Wanted: the page, the terminal and the runner send every command with its grounded act ({ key, act }); finding a
+      row's id again through the frame (PlayerView.resolve and ChoiceIds' positional fallback) kept only as an explicit
+      compatibility adapter for the kept transcripts, which no new command reaches, held by a census of the clients
+      that send a key without its act; and every client reading the Commanded it is given (PlaySession.command: its
+      result, receipt and projection) in place of a frame of its own asked after (OR-8696's remainder) |
+      asks/2026-12-19-architecture-reframe.md ("Sending the grounded act is correct")
+    Status: open (19 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8751 @P2 @requirement
+  Scenario: The aim's Stand the one reading of what stands in its way, AimContinuity a small policy over it
+    Wanted: Stand (src/presentation/stand.ts) the authoritative read of the aim followed: its next step, what
+      obstructs it, the help at hand, whether a map is needed and its state, read from the world; AimContinuity and
+      AimAside reduced to choosing and marking the offered row that witnesses Stand.next, or telling Stand's
+      obstruction, with no topology, knowledge, guard or help reasoning of their own; nothing of the aim written by
+      it | asks/2026-12-19-architecture-reframe.md ("Gold continuity is moving upstream correctly"), after OR-8712 and
+      OR-8741
+    Status: open (19 Dec)
     When: M22-beta, Instruments

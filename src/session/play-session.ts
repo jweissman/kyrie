@@ -8,9 +8,6 @@ import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Tactics } from '../tactics';
 import { PlayerView } from '../presentation/player-view';
-import { Telling, type Voiced } from '../narrative/telling';
-import { Barks } from '../narrative/barks'; import { RuleWords } from '../narrative/rule-words';
-import { CombatTelling } from '../ui/combat-telling';
 import type { Memorial } from '../memorial';
 import { Crossing } from '../campaign/crossing';
 import { Travel, type Journeyed } from './travel';
@@ -29,10 +26,9 @@ import type { Told as Opened } from '../presentation/prologue';
 import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
 import { Pursuit } from './pursuit';
-import { CommandCoordinator, type Given, type Commanded } from './command-coordinator';
+import { CommandCoordinator, type Given, type Commanded, type Hands, type TranscriptStep } from './command-coordinator';
 
-// digest: what the game was after it (see Digest).
-export interface TranscriptStep { command: string; combat?: Command[]; digest?: string }
+export type { TranscriptStep } from './command-coordinator';
 export interface Transcript {
   version: 1; party?: CreatureGenerationContext[]; scenario: string; seed: string;
   steps: TranscriptStep[]; complete: boolean;
@@ -291,7 +287,7 @@ export class PlaySession {
   // projection after it, read only when asked (OR-8696).
   async command(given: Given, controller = PlaySession.auto): Promise<Commanded> {
     const result = await this.leg(given.key, controller, given.act);
-    return CommandCoordinator.done(this.campaign, result, this.receipts.at(-1));
+    return CommandCoordinator.done(this.campaign, result, this.receipts.at(-1), this.steps.at(-1));
   }
   // id: the act the command is of, where the one who asks has it already (a journey's leg, its way's row: OR-1361); or
   // { act }, the act a client sent with the row's id as the command's key (CommandCoordinator), done as any command.
@@ -317,65 +313,23 @@ export class PlaySession {
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
-    const began = performance.now(), { id: act, aims, asked } = Costs.time('resolve', () => this.resolving(command, id));
-    const ahead = this.attending.ahead(this.campaign, act);
-    // Open from resolved to committed: no save, no frame meanwhile.
-    this.campaign.command = act;
+    const began = performance.now(), resolved = Costs.time('resolve', () => this.resolving(command, id));
     const open = this.last = new OpenCommand(command, performance.now() - began);
-    const combat: Command[] = [], barked: Voiced[] = [], fights: Battle[] = [];
     try {
-      const event = await open.timed('execute', () => this.campaign.executeAsync(act, async battle => {
-        // What fighters said in the fights before is not said again in this one (see Barks).
-        battle.heard(Barks.before([...this.campaign.history.flatMap(e => e.voiced ?? []), ...barked]));
-        while (!battle.state.outcome) {
-          const actor = battle.state.combatants.find(f => f.id === battle.state.actor)!;
-          const legal = battle.legalCommands();
-          const player = battle.playerControls(actor.id);
-          const chosen = player ? await this.asked(controller, battle) : battle.chosen();
-          if (!legal.some(c => c.actor === chosen.actor && c.ability === chosen.ability
-            && c.target === chosen.target)) {
-            throw new Error('Illegal combat command');
-          }
-          if (player) { combat.push({ ...chosen }); }
-          battle.step(chosen);
-        }
-        barked.push(...CombatTelling.barks(battle.events, battle.state)); fights.push(battle);
-      }));
-      open.reach('executed');
-      // Everything that comes of the command after the world's own act is one with it: what comes after (the country
-      // beyond drawn and installed), what the company is told of it, its undertakings, its step in the transcript and
-      // the words marked told. If any of them fails, the campaign is put back as it was before the command and its
-      // step taken out, and nothing of it is kept (Mission 15's independent audit, F3; MT-24, the architectural
-      // review's Finding C: after the telling, a failure had kept the world's change without its step).
-      const kept = this.steps.length;
-      let voiced: Voiced[], words: ReturnType<typeof RuleWords.tell>;
-      try {
-        if (this.expander) { await open.timed('expand', () => Costs.timed('expand', () => this.expander!.expand(this.campaign))); }
-        this.recorded(event);
-        open.reach('expanded');
-        // What the company is told of it, in the voice tables' words, kept with the command so it is not said again.
-        ({ words, voiced } = open.time('narrate', () => Costs.time('tell', () => {
-          const words = RuleWords.tell(this.campaign, event);
-          return { words, voiced: [...barked, ...words.told, ...Telling.tell(this.campaign, event)] };
-        })));
-        open.reach('told');
-        open.time('settle', () => Costs.time('aims', () => Pursuit.after(this.campaign, aims, asked)));
-        open.reach('settled');
-        const digest = open.time('checkpoint', () => Costs.time('digest', () => Digest.of(this.campaign)));
-        this.steps.push({ command, ...combat.length ? { combat } : {}, digest });
-        if (voiced.length || words.unsaid.length) { this.campaign.result?.tell(voiced, words.unsaid); }
-      } catch (error) { this.steps.length = kept; this.campaign.undo(); throw error; }
-      this.attending.after(this.campaign, { command, event, ahead, fought: fights.length > 0 });
-      if (voiced.length || words.unsaid.length) { event.voiced = voiced; }
-      if (words.unsaid.length) { event.unsaid = words.unsaid; }
-      this.receipts.push(open.receipt(this.steps.length, event.result, event.act));
+      const done = await CommandCoordinator.transact(this.campaign, open, resolved, this.hands(controller));
+      this.steps.push(done.step!); this.receipts.push(done.receipt!);
       // The act answered, which a hand's next command is weighed against (RepeatGuard); a journey's leg is none.
       if (typeof id !== 'string') { this.repeats.answered(command); }
-      return event;
+      return done.result;
     } catch (error) {
       this.receipts.push(open.receipt(this.steps.length, 'undone'));
       throw error;
     } finally { this.campaign.closeCommand(); this.resumed(); }
+  }
+  // What of the session the command's transaction works with (CommandCoordinator's Hands).
+  private hands(controller: CombatController): Hands {
+    return { attending: this.attending, fight: this.asked.bind(this, controller), steps: this.steps.length,
+      ...this.expander ? { expander: this.expander } : {} };
   }
   private replaying = false;
   // The command's action, and the aims held before it; the step of the aim to follow, done, takes the aim up first
@@ -388,12 +342,6 @@ export class PlaySession {
     if (takes) { this.follow(takes); }
     return { id, aims: Undertakings.held(this.campaign).map(o => o.id),
       ...action?.topic ? { asked: action.schema ?? action.id } : {} };
-  }
-  // What a placement taken up after the command said in its watch is kept with its result (PendingPlacements.heard),
-  // and told with it.
-  private recorded(event: CampaignEvent) {
-    const heard = this.campaign.result?.perceptions;
-    if ((heard?.length ?? 0) > (event.perceptions?.length ?? 0)) { event.perceptions = structuredClone(heard); }
   }
   // What the world held back that the company has come within reach of, taken up between frames, while the player
   // reads (OR-6680): a step of the session's own (take-up:<ids>), kept in the transcript with its digest as follow:'s
