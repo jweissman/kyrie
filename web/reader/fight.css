@@ -555,8 +555,10 @@
        under the fade and "Let Roger fight" out of view); held, so that the rows never move. */
     --tell-h: clamp(4.5rem, calc(var(--frame-h) - var(--safe-b) - 37.5rem), 20rem);
     grid-template-rows: auto auto auto var(--tell-h) auto minmax(0, 1fr);
-    /* The column as wide as the telling under the cards reads at (a measure, not a card's width). */
-    grid-template-columns: minmax(0, calc(var(--safe-l) + max(var(--card-w), min(34vw, 34rem)) + 12px))
+    /* The field's column as wide as its cards: the telling no longer stands under them (it is the menu column's, over
+       the rows, since OR-8024), and the measure it had been read at left the field a track 128 to 144 px wider than
+       its cards, the company's block running past the foes' (OR-8672, the contact sheet at 1280 and 1920). */
+    grid-template-columns: minmax(0, calc(var(--safe-l) + var(--card-w) + 12px))
       minmax(calc(var(--menu-rows) + var(--menu-edge)), 1fr); }
   /* Ended, the hand is one row (the way on): the telling takes the room the hand's five had, so that the last blows
      and how it ended stand in view together (the owner's playtest, 13 December, OR-8422). */
@@ -614,6 +616,9 @@
   :root .fight.layout-field .foes { gap: 4px; }
   :root .fight.layout-field .foes .fighter { padding-top: 4px; padding-bottom: 4px; }
   :root .fight.layout-field .foes .fighter .hp { margin: 2px 0 1px; }
+  /* Six in the larger type closer still: the sixth's intent had stood 3 px under the window's foot at 1366 by 650
+     (test/fight-fit-browser, OR-8672). */
+  :root[data-size="larger"] .fight.layout-field .foes:has(> .fighter:nth-child(6)) { gap: 1px; }
 }
 @media (max-width: 600px) {
   .fight.layout-field .beat .reckoning { font-size: 15px; }
