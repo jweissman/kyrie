@@ -820,9 +820,11 @@ Feature: Incremental computation
     Status: open (19 Dec; census the same day, in-process, every command's resolution counted: the golden walk's
       runner sends every act, 0 of 84 found through the frame; a player who follows the page's lead (HonestPlayer, a1,
       80 steps) sends the row's id, 174 of 180 and 120 of 122 found through the frame, twice a command. Resolved once
-      in PlaySession.leg, the same walks find 87 and 60, the record byte for byte the same. The rest is the screen's
-      choices, which journeys and the headless players read, carrying the act their row has (Journey.choices reads
-      ChoiceList over the screen, whose choices hold only the row's command))
+      in PlaySession.leg, the same walks find 87 and 60, the record byte for byte the same. The screen's choices now
+      carry their row's act and a journey sends it (test/small/acts-carried). Left: the glance's acts carrying it, for
+      the headless players that follow the page's lead (HonestPlayer); the page sending it from its rows rather than its
+      host finding it in the frame (CommandCoordinator.given); the old transcripts' resolution named as their adapter;
+      and every client reading the Commanded it is given)
     When: M22-beta, Instruments
 
   @OR-8751 @P2 @requirement
