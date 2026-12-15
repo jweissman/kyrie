@@ -165,6 +165,8 @@ import kept from '../../ratchets.json';
 // OR-8713).
 // +1: what the company perceives, assembled part by part, held to the whole by its oracle, on the kernel
 // (perceive-1219, OR-8596).
+// +1: a command's result open until it closes, what is heard after its act kept by its hand, on the kernel
+// (tell-1219, OR-8739).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

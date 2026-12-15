@@ -36,6 +36,23 @@ export class CommandResult {
   // The part written to the record: before the fight that falls on the company is drawn, whose draws and receipt
   // count the record as it stands, and at the command's end.
   write() { if (this.entry) { this.log.push(structuredClone(this.entry)); this.entry = undefined; } }
-  // The command's result, as the record keeps it.
-  written(): CampaignEvent { this.write(); return structuredClone(this.log.at(-1)!); }
+  // The command's result, as the record keeps it; its last part held open until the command closes
+  // (Campaign.closeCommand), for what comes of the command after the world's act to be kept with it by this hand alone
+  // (OR-8739): what the placements taken up after it said (heard), and what the company was told of it (tell).
+  written(): CampaignEvent { this.write(); this.last = this.log.at(-1); return structuredClone(this.last!); }
+  private last?: CampaignEvent;
+  // What was perceived of it, as the record keeps it.
+  get perceptions(): CampaignEvent['perceptions'] { return this.last?.perceptions; }
+  // What placements taken up after it said in its watch, after the words of rules (ruled) and before what was seen.
+  heard(said: NonNullable<CampaignEvent['perceptions']>, ruled: (id: string) => boolean) {
+    if (!said.length || !this.last) { return; }
+    const seen = this.last.perceptions ?? [], at = seen.findIndex(x => !ruled(x.id.split('@')[0]!));
+    const cut = at < 0 ? seen.length : at;
+    this.last.perceptions = [...seen.slice(0, cut), ...said, ...seen.slice(cut)];
+  }
+  // What the company was told of it, kept with it so that it is not said again; and what the world said that was held
+  // back as told lately (see RuleWords).
+  tell(voiced: NonNullable<CampaignEvent['voiced']>, unsaid: string[] = []) {
+    if (this.last) { Object.assign(this.last, { voiced }, unsaid.length ? { unsaid } : {}); }
+  }
 }

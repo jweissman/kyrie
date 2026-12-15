@@ -213,10 +213,9 @@ export class Campaign implements WatchHost {
   get installed(): string[] { return (this.definition?.installations ?? []).map(m => m.id); }
   get fighters(): Fighter[] { return this.current.partyIds.map(id => CombatProjection.fighter(this.catalog, this.creatures.get(id), 'fighters')); }
   get events() { return structuredClone(this.log); }
-  // What the company was told of the last command, kept with it (see Telling): what it has heard is not said again.
-  // And what the world said that was held back as told lately (see RuleWords).
-  told(voiced: NonNullable<CampaignEvent['voiced']>, unsaid: string[] = []) {
-    Object.assign(this.log.at(-1) ?? {}, { voiced }, unsaid.length ? { unsaid } : {}); }
+  // The result of the command a session has open, until it closes: what comes after the act is kept by its hand.
+  get result(): CommandResult | undefined { return this.opened; } private opened?: CommandResult;
+  private open(result: CommandResult) { if (this.command) { this.opened = result; } return result.written(); }
   // The world as last committed (see CommittedWorld): its facts are written into the state only when it is read whole.
   private committed = new CommittedWorld();
   private commit(world: World) { this.committed.commit(this.current, this.module, world); }
@@ -272,7 +271,7 @@ export class Campaign implements WatchHost {
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
           result.write(); battle = this.encounterBattle(a.id, true); play(battle);
           result.fought(Engagement.after(this, result, this.complete(a, this.checkpoint(), battle), a)); }
-        return result.written();
+        return this.open(result);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
   executeAsync(id: string, play: (battle: Battle) => Promise<void>, via: ExecutionContext = {}) {
@@ -286,7 +285,7 @@ export class Campaign implements WatchHost {
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
           result.write(); battle = this.encounterBattle(a.id, true); await play(battle);
           result.fought(Engagement.after(this, result, this.complete(a, this.checkpoint(), battle), a)); }
-        return result.written();
+        return this.open(result);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
   // Made when first asked for: a campaign forked or restored is made without its fields (see fork).
@@ -312,7 +311,7 @@ export class Campaign implements WatchHost {
   mark() { if (this.executing || this.command) { throw new Error('Mark only between campaign commands'); } return this.checkpoint(); }
   // The command's world made the campaign's for good, at the session's end, its receipt written (MT-24's third step):
   // until then it is undone whole (undo), after it never.
-  closeCommand() { this.command = undefined; this.begun = undefined; this.fighting = false; }
+  closeCommand() { this.command = undefined; this.opened = undefined; this.begun = undefined; this.fighting = false; }
   // A command that throws commits nothing: combat damage taken before the error is discarded with it.
   private rollback(battle: Battle | undefined, checkpoint: ReturnType<Campaign['checkpoint']>) {
     battle?.close();
