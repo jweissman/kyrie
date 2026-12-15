@@ -37,9 +37,9 @@ export class ZxWalk {
   static readonly ways = [/stair under|down to the stair/i, /fallen stones/i, /old ride/i, /old woods/i];
   // A row that takes the company somewhere (a way, never Yourself, a wait or a page of its own).
   static way(text: string): boolean { return /^(To|Out to|Down|Up|Into|Back to|Across)\b/i.test(text); }
-  // From the first scene to the stair: the stair's way where it is offered, else the way the page leads with (its gold:
-  // the life's reason leads every life to the deep, as the gold-follower walks it), else the way that reads nearest the
-  // barrow (its aim taken up as a player would), else leave a talk, else a way not yet taken from here (the town's
+  // From the first scene to the stair: the stair's way where it is offered, else the way that reads nearest the barrow,
+  // else the way the page leads with (its gold: the life's reason leads every life to the deep, as the gold-follower
+  // walks it; its aim taken up as a player would), else leave a talk, else a way not yet taken from here (the town's
   // heart first), else the ways' own page, else back. A fresh country's first place is anyone's (the road in, a store:
   // since every new life began in the oubliette, a walk with no stock opening drawn begins in a country never seen,
   // OR-8672), so the walk finds the deep from wherever it stands, each row from each place tried once (the walk had
@@ -65,9 +65,8 @@ export class ZxWalk {
   static pick<R extends Pick<ZxWalkRow, 'text' | 'gold'>>(rows: R[], place: string, template: string | null,
     tried: Set<string>): R {
     const fresh = (r: R) => !tried.has(`${place}|${r.text}`);
-    const pick = rows.find(r => ZxWalk.ways[0]!.test(r.text) && fresh(r))
+    const pick = ZxWalk.ways.map(w => rows.find(r => w.test(r.text) && fresh(r))).find(Boolean)
       ?? rows.find(r => r.gold && fresh(r))
-      ?? ZxWalk.ways.map(w => rows.find(r => w.test(r.text) && fresh(r))).find(Boolean)
       ?? rows.find(r => template === 'talk' && /leave/i.test(r.text))
       ?? rows.find(r => ZxWalk.way(r.text) && /market|road into|green|square/i.test(r.text) && fresh(r))
       ?? rows.find(r => ZxWalk.way(r.text) && fresh(r))
