@@ -103,16 +103,22 @@ export class ZxGrids {
         actions: { left: 0, top: 1 + foes + 1, width: cols, height: actions },
         log: { left: 0, top: logTop, width: cols, height: Math.max(3, rows - 1 - logTop) } };
     }
-    // Rows 2 to rows - 3 for the regions, two between the top two and the log; the log about three tenths of it, but
-    // the actions at least nine cells, four rows, the line that says the lit one and the keys on two lines (OR-8748: at
-    // 1366 by 650 they had seven, and the keys' line stood under the region's foot on every page of the fight).
-    const top = Math.max(9, rows - 6 - Math.max(5, Math.round(rows * 0.3))), log = Math.max(4, rows - 6 - top);
+    // Rows 2 to rows - 3 for the regions, two between the top two and the log (one on a short screen); the log about
+    // three tenths of it, but the actions at least ZxGrids.actions cells.
+    const gap = rows < 22 ? 1 : 2;
+    const top = Math.max(ZxGrids.actions, rows - 4 - gap - Math.max(5, Math.round(rows * 0.3)));
+    const log = Math.max(4, rows - 4 - gap - top);
     // The actions in the menu's own column (ZxGrids.column), the foes in what is left of the width.
     const actions = ZxGrids.column(grid), foes = cols - 5 - actions;
     return { foes: { left: 1, top: 2, width: foes, height: top },
       actions: { left: cols - 1 - actions, top: 2, width: actions, height: top },
-      log: { left: 1, top: 2 + top + 2, width: cols - 2, height: log } };
+      log: { left: 1, top: 2 + top + gap, width: cols - 2, height: log } };
   }
+  // The fight's actions' least height in cells: whose turn, four rows and More…, the line that says the lit one (two
+  // lines) and the keys on two, a line apart, in half a cell's padding: sixteen lines of the face, eight cells and a
+  // fraction, and a row's second line spare (OR-8748: at 1366 by 650 and 1536 by 730 nine had held them to the pixel
+  // but for the turn's line, and the keys' line stood under the region's foot on every page of the fight).
+  static readonly actions = 10;
   // The painting's grid: a cell more each side than the screen's, drawn a cell out past its edges, so that it reaches
   // the window's (the bleed: no border); and a region of the screen's cells as the bleed's.
   static bleed(grid: ZxGrid): ZxGrid { return { ...grid, cols: grid.cols + 2, rows: grid.rows + 2 }; }
