@@ -61,6 +61,9 @@ export class EngineHost {
   // the first of a game taken up again: it opens on what the company was about; and how long the last command took the
   // engine, before the screen was built and told.
   private apart = false; private resumed = false; private spent = 0; private waited = 0;
+  // How long a fight under way waited on the player's own choices, left out of the act's engine time (OR-8731: an
+  // attack's 6.4 s on the crystal ball was the player choosing; the engine's own was 64 ms).
+  private choosing = 0;
   private turn?: { battle: Battle; resolve: (c: Command) => void };
   // The last fight the company chose in, held on its page once it has ended, until the player goes on.
   protected fought?: Battle; protected game = 0; private busy?: number;
@@ -214,6 +217,7 @@ export class EngineHost {
   private async act(command: string, context: { said: string; move: boolean; named: boolean; way?: string }) {
     const session = this.session!, game = this.game;
     const campaign = session.campaign, before = PlayerView.seen(campaign, !!context.way), started = performance.now();
+    this.choosing = 0;
     // Pressing on is for the fight it was pressed in: carried on, the next two fights at the hobs' hold, their chief's
     // among them, were fought out with no page at all (Mission 20's fourth round, F 144, 147).
     // A foregone fight (easily won) is one act: begun pressing, fought through unless it turns (see Foregone).
@@ -235,7 +239,7 @@ export class EngineHost {
       this.last = { label: said || this.doing || command, command };
       return after;
     } finally {
-      if (game === this.game) { this.turn = undefined; this.opening = []; this.spent = performance.now() - started; }
+      if (game === this.game) { this.turn = undefined; this.opening = []; this.spent = performance.now() - started - this.choosing; }
     }
   }
   // One command at a time in a game: another, while one is under way, is not done, and leaves that one as it was (a
@@ -358,7 +362,9 @@ export class EngineHost {
     const pressed = this.pressed.next(battle, this.pressing, this.session && BandNames.of(this.session.campaign));
     if (pressed.command) { resolve(pressed.command); return; }
     this.pressing = false;
-    this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
+    const since = performance.now();
+    this.turn = { battle, resolve: (c: Command) => { this.choosing += performance.now() - since; resolve(c); } };
+    this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
     this.underway.turned();
     // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it moved.
     DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame() }); }, () => this.turn?.battle === battle);
