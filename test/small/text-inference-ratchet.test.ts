@@ -102,7 +102,9 @@ describe('the page\'s reads of words', () => {
     for (const gone of ['gains (\\d+) experience', 'each gain|gains', 'static keyed(', 'moments.get(',
       // Nor a condensed fight's dice cut out of its words, experience known by its sentence, or who gained it split
       // out of the words that said them together (OR-5203: CombatPresenter.undiced and .experience).
-      'd20 |rolled', 'experience${gained.what}', "split(/, | and /)"]) {
+      'd20 |rolled', 'experience${gained.what}', "split(/, | and /)",
+      // Nor harm on the way in known by "takes N damage" in a line's words: by the line's damage event (harm).
+      'static readonly harm', 'this.harm.test(']) {
       expect(read).not.toContain(gone);
     }
   });

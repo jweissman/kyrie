@@ -91,4 +91,15 @@ describe('narration typed from its events', () => {
     expect(Narration.tidy([line('b'), line('w'), line('r')]))
       .toEqual(['Bran and Sons, Wenna and the rat each gain 10 experience.']);
   });
+  // Hurt on the way in is told before the place, known by the line's damage event (harm), never by "takes N damage"
+  // in its words; a line that says the words without the event harms no one (OR-5203's last of the narrator's).
+  it('knows harm on the way in by its event, not its words', () => {
+    const blade = { type: 'damage', turn: 0, actor: 'r', target: 'w', amount: 4, detail: 'slashing' } as unknown as CombatEvent;
+    const made: Tidied = { text: CombatPresenter.format(blade, state), kind: 'event', ...LineMoments.moment(blade, state) };
+    const [told] = Narration.tidied([made as Tidied & { kind: string }], false);
+    expect(told).toMatchObject({ harm: true });
+    expect(Narration.placeFirst(true, [told!])).toBe(false);
+    const said: Tidied & { kind: string } = { text: 'Wenna takes 4 slashing damage, she says, every winter.', kind: 'speech' };
+    expect(Narration.placeFirst(true, Narration.tidied([said], false))).toBe(true);
+  });
 });

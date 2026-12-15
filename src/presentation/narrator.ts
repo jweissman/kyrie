@@ -37,6 +37,8 @@ export interface ExchangeLine extends Typed {
   // never said in the flow (the owner, 29 November), kept here for what reads the moment (a level's news).
   // The consequences of the act it tells (ToldConsequences, OR-8131), for the census to hold none untold.
   update?: true; consequences?: import('../campaign/act-consequences').ActConsequence[];
+  // Harm done, the line made from a damage event (Narration.made), so that hurt on the way in is told first.
+  harm?: true;
 }
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).

@@ -12,7 +12,8 @@ import type { BattleState, CombatEvent } from '../model';
 // said once (shared) by what they gained, never by the line's words (OR-5203).
 export interface Gained { who: string; amount: string; what: string }
 // A line as it is tidied: its words, what kind of line it is, what it is (Typed) and what it gained, as it was made.
-export type Tidied = { text: string; kind?: string; gained?: Gained } & Typed;
+// harm: the line tells harm done (made from a damage event), handed on past the tidying where hurt is not.
+export type Tidied = { text: string; kind?: string; gained?: Gained; harm?: true } & Typed;
 // Turning the lines a command produced into what a player reads: sentences start with a capital, one fight is told
 // by its turning points rather than every blow, and what everyone gained is said once.
 export class Narration {
@@ -60,13 +61,13 @@ export class Narration {
     const gained = CombatPresenter.experience(e, who);
     return gained ? { gained } : {};
   }
-  // Hurt on the way in (a trap's blade), what happened comes before the place, whose telling says what it left (play
-  // 9 read "The hidden switch has gone off, and is spent." before "A scything blade swings through the air.").
-  static readonly harm = /\btakes? \d+ [a-z]+ damage\b/;
   // Coming somewhere, the place is told first and then what happened in it, as the stage sets it; the journeys had
   // told a rule's remark on the handprints before the place that showed them (Half the Hive's friction 16, HTH-16).
-  static placeFirst(moved: boolean | undefined, lines: { text: string }[]): boolean {
-    return !!moved && !lines.some(l => this.harm.test(l.text));
+  // Hurt on the way in (a trap's blade), what happened comes before the place, whose telling says what it left (play
+  // 9 read "The hidden switch has gone off, and is spent." before "A scything blade swings through the air."): known
+  // by a line made from a damage event (harm), never by "takes N damage" in its words (OR-5203).
+  static placeFirst(moved: boolean | undefined, lines: readonly { harm?: true }[]): boolean {
+    return !!moved && !lines.some(l => l.harm);
   }
   // A fight is told by its turning points; what is kept besides (kept: what a rule said as it ended) is kept whole.
   private static told(lines: Tidied[], blows = 0, kept: (l: Tidied) => boolean = Narration.none): Tidied[] {
@@ -136,7 +137,7 @@ export class Narration {
   private static other(text: string, also: Partial<Tidied> = {}): Owned { return { kind: 'event', text, ...also }; }
   // What a line was to its fight's condensing (from, turning, hit, hurt) is the tidying's alone, not handed on.
   private static made(l: Owned): Tidied {
-    const out = { ...l };
+    const out = { ...l, ...l.hurt ? { harm: true as const } : {} };
     delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt; delete out.retold;
     delete out.ours; delete out.undiced; delete out.bare;
     return out;
