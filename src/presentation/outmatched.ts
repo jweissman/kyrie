@@ -63,9 +63,12 @@ export class Outmatched {
   // Whoever would go along, and where, while the aim followed leads into a fight the company reckons beyond it alone:
   // the place then leads with the help as it leads with the aim (OR-64; see Affordances' help).
   static reading(campaign: Campaign, screen: Screen): { help?: { who: string; at: string } } {
-    const followed = screen.aims?.find(a => a.followed);
-    const o = followed && (campaign.module.objectives ?? []).find(x => x.id === followed.id);
-    const help = o && (this.band(campaign, o) || this.culmination(campaign, o) || this.spent(campaign, screen))
+    return screen.aims?.some(a => a.followed) ? this.needed(campaign, screen.place.id) : {};
+  }
+  // The same of the aim followed from where the company stands, read from the world alone (AimAside.stands).
+  static needed(campaign: Campaign, here: string): { help?: { who: string; at: string } } {
+    const o = Undertakings.followed(campaign);
+    const help = o && (this.band(campaign, o) || this.culmination(campaign, o) || this.spent(campaign, here))
       ? this.helper(campaign) : undefined;
     return help ? { help } : {};
   }
@@ -87,12 +90,12 @@ export class Outmatched {
   // the help (OR-7363: at the cisterns' doorway, the gate-hall's band beyond a lone warrior, the need had been said
   // for eleven acts with nothing gold, Alma waiting at the stair behind). Taken out once for going round with the
   // stair while the vent was read apart (OR-7353), and back since one fact opens the vent from either side.
-  private static spent(campaign: Campaign, screen: Screen): boolean {
+  private static spent(campaign: Campaign, here: string): boolean {
     if (campaign.readout.partyIds.length > 1) { return false; }
-    const lead = AimLeading.at(campaign, screen), next = lead?.next[0];
+    const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
     if (!lead || !next || !['toward', 'deeper', 'here'].includes(lead.source)) { return false; }
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, next);
-    return !!site && AimLeading.goneInto(campaign, site) && !AimLeading.rest(campaign, screen.place.id, site);
+    return !!site && AimLeading.goneInto(campaign, site) && !AimLeading.rest(campaign, here, site);
   }
   // Who to take along, and where, said as a need ("ask Arlen, at the taproom of the Laughing Flame, to go with you"):
   // where the company knows them to be (OR-881).
