@@ -356,7 +356,7 @@ SCENE THE PIT, LIT at pit when the pit is lit
 * when you can see and Morrow has yet to hear you and you face the draught:
     MORROW (through the grate). Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon. (Morrow has heard you) (Kell is listening)
 * when the pit is lit and Wenna is in the pit and you have yet to hear Wenna's plan and you are not caged: [teaches plan]
-    WENNA (through the bars). Father leaded this grille in himself. Get out first, then get me out. Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone. He has the key.
+    WENNA (through the bars). Father leaded this grille in himself. Get yourself out, then get me out. Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone. He has the key.
     WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.
 * Bank the fire under the straw, and wait in the dark at the ladder's foot [when you know Wenna's plan and the grate still holds and the ruse is untried and the fire is not banked; 5 minutes]
     *You heap wet straw over the fire until only a red eye shows under it.*
@@ -459,16 +459,16 @@ SCENE THE YARD at yard
     *Six riders tumble out of the barn, belts in their hands.*
 * Tell Morrow he has no right to the mill [when Morrow is in the yard and Morrow is still to reckon with and the talk is untried and you have grounds against Morrow; persuasion against temper 16, or 7 when the bell-rope is cut; 5 minutes; cost: Talked round, he rides off whole. Fail, and he has heard enough.]
     success: *Morrow hears you out, his axe on his shoulder.* (Morrow rides off talked round) (the lord's share is kept for the reeve) -> back
-        MORROW. The lord's share, is it? And the lord's men after me down every road, for a sack of pennies.
+        MORROW. The lord's share, is it? And the lord's men on my heels for ever, for a sack of pennies.
         *He spits. His band saddles, and they splash away over the ford.*
     failure: *Morrow laughs in your face.* (Morrow would not hear you) -> back
-        MORROW. Right? Here's my right.
+        MORROW. Law? Here's my law.
 * Tell Morrow the silver lies in the toll-pit [when Morrow is in the yard and Morrow is still to reckon with and the trick is untried and the grate is forced; deception against greed 15, or 11 when Wenna is with you; 5 minutes; cost: He goes down for it, and you draw the ladder up after him. Seen through, he will hear no more.]
     success: *Morrow takes a lantern and goes down the ford-keepers' ladder. You draw the ladder up after him.* (Morrow is penned in the toll-pit) -> back
         MORROW (from the pit). Hale! Hale, you dog!
         *Without their captain, his riders saddle and splash away over the ford.*
     failure: *Morrow looks from you to the cellar steps.* (Morrow saw through you) -> back
-        MORROW. Down my own hole? You first.
+        MORROW. Down my own hole? After you.
 * Give Morrow the toll-silver [speaker Morrow; when Morrow is in the yard and you carry the toll-silver and Morrow is unbeaten and Morrow is unpaid; 5 minutes; cost: Forty years of the Hales' tolls, given to the man who would hang Aled for them.]
     *Morrow weighs the sack and laughs.*
     MORROW. Forty years of pennies. The mill's yours.

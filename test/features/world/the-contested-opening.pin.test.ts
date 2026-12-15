@@ -30,7 +30,7 @@ const fought = async (host: EngineHost, command: string): Promise<Frame> => {
 // is won by rescue from below (OR-8733: the race rats fought, the first fight, and Aled's iron bar under the
 // race-grating); and an untied knot (the alarm-bell rope) puts the band in the yard beside the captain, where a cut
 // one leaves him alone. Whole drawn lives, about thirty seconds: CI's suite and the night's. The knot's three
-// resolutions of Morrow are the-oubliette-knot.pin's.
+// resolutions of Morrow are test/opening-players' (the oubliette's knot).
 const begin = async (world: string): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', world, '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;
 const morrow = (c: Campaign) => DangerSense.there(c, 'oubliette__captain')!;
