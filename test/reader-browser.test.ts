@@ -30,11 +30,14 @@ class Reading {
       return changes;
     });
   }
-  // Whether the first foe is seen whole above the hand of cards, without scrolling.
+  // Whether the first foe is seen whole above the hand of cards, without scrolling: inside the field's box and the
+  // window (on a wide screen the sides are the grid's own, display: contents, and have no box: OR-8672, FightFit).
   static whole(page: Page) {
     return page.evaluate(() => {
-      const sides = document.querySelector('.fight .sides')!.getBoundingClientRect();
-      return document.querySelector('.foes .fighter')!.getBoundingClientRect().bottom <= sides.bottom;
+      const field = [...document.querySelectorAll('.fight .field, .fight .sides')].map(e => e.getBoundingClientRect())
+        .find(r => r.height > 0)!;
+      return document.querySelector('.foes .fighter')!.getBoundingClientRect().bottom
+        <= Math.min(field.bottom, innerHeight) + 0.5;
     });
   }
   static async fight(d: MonoDriver) {
@@ -141,8 +144,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     // A reload carries on where the company stands.
     const [place, clock] = [(await d.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')];
+    // A campaign named in the address takes up its own kept game at once (OR-8618); else Continue.
     await page.reload();
-    await d.click('[data-action="continue"]');
+    await page.waitForSelector('[data-action="continue"], [data-mode="explore"]', { timeout: 60000 });
+    if (await page.locator('[data-action="continue"]').count()) { await d.click('[data-action="continue"]'); }
     await page.waitForSelector('[data-mode="explore"]');
     expect([(await d.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')]).toEqual([place, clock]);
     // Taken up again, the hour is news, and said (the doctrine: said where it is news, not under every act).

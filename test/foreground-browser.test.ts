@@ -20,8 +20,9 @@ class Foreground {
     return page.evaluate(() => {
       // The likenesses of who is here are the way of attending to someone (a focus; the talk it opens replaces the
       // foreground), not acts of the foreground: they are counted apart, as is Something else…, which turns the menu's
-      // page under the four in the same list and does nothing (PlaceQuestion's place:more, OR-1490).
-      const acts = [...document.querySelectorAll('[data-act]')]
+      // page under the four in the same list and does nothing (PlaceQuestion's place:more, OR-1490). Nor are the rail's
+      // marks (Yourself, the diamond), the frame's own on every page and never one of the four (OR-8624, OR-8098).
+      const acts = [...document.querySelectorAll('[data-act]:not(.rail-mark)')]
         .filter(e => (e as HTMLElement).offsetParent !== null && !e.closest('.portraits, details:not([open])')
           && !/^(place:more|focus:page:)/.test(e.getAttribute('data-act') ?? ''));
       const words = acts.map(e => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 60));

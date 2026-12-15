@@ -65,7 +65,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the portraits as drawn', () => {
     await page.waitForSelector('.board-you .you-plate.faced img', { timeout: 30000 });
     expect(await Measure.plate(page)).toEqual({ fits: true, transform: 'none', top: '0px' });
     await d.enter();
-    await Measure.act(d, '^To the head of the Stair', '^Talk to Isaura', 'waiting for you', 'join the company');
+    // Her "waiting for you" is asked as she is turned to, the led talk's one press (OR-1451).
+    await Measure.act(d, '^To the head of the Stair', '^Talk to Isaura', 'join the company');
     await d.away();
     await d.talk();
     const row = await Measure.row(page);

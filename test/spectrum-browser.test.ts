@@ -1,12 +1,13 @@
 /// <reference lib="dom" />
 // The Spectrum, played (OR-2222; the owner, 29 November: "even a rough version of the zx spectrum client up and
 // playable? Ideally just a rendering option in the main kyrie player"): the first minutes of a new life in the
-// Spectrum's dress, from the title through the opening to the stair under the fallen stones (no stock opening drawn:
-// every new life in the reference game now begins in the oubliette, the owner, 6 December; this walk is the dress's), the first dungeon's way
-// in, at a desk's size by the keys (the dress chosen in Options, as a player chooses it) and at a phone's by touch (the
-// dress asked by the address, ?render=spectrum). At every step the page is one of the Spectrum's templates and
-// nothing of the painted page's; each painting is filtered (the canvas drawn, its time kept); nothing throws. The walk
-// follows what a player would: the aim taken up, its gold, else the way that reads as the barrow's, else on. The page
+// Spectrum's dress, from the title through the opening to the stair under the fallen stones, the first dungeon's way
+// in (no stock opening drawn: every new life in the reference game now begins in the oubliette, the owner, 6 December;
+// a fresh country each life, its first place the road in or a store, the walk finding the stones from either,
+// OR-8672), at a desk's size by the keys (the dress chosen in Options, as a player chooses it) and at a phone's by
+// touch (the dress asked by the address, ?render=spectrum). At every step the page is one of the Spectrum's templates
+// and nothing of the painted page's; each painting is filtered (the canvas drawn, its time kept); nothing throws. The
+// walk follows what a player would: the way that reads as the barrow's, else a way not yet taken (ZxWalk). The page
 // is opened from files, as every browser spec opens it, so Chromium is let read them as one origin (the canvas's
 // pixels), but once, as a player opening it from disk does, with no flag (OR-2417). Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';

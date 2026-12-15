@@ -56,7 +56,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a riddle on a way', () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1440, height: 900 },
       { site, pointer: true, query: '?campaign=test/fixtures/probes/riddle-door/probe.campaign.json&stock=none' });
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    const acts = () => page.evaluate(() => [...document.querySelectorAll('[data-act]')]
+    // The place's acts, never the rail's marks (Yourself, the diamond: the frame's own on every page, OR-8624).
+    const acts = () => page.evaluate(() => [...document.querySelectorAll('[data-act]:not(.rail-mark)')]
       .filter(e => (e as HTMLElement).offsetParent !== null).map(e => e.getAttribute('data-act')!));
     const before = await acts(), told = (await driver.inspect()).log.length;
     // The surroundings: whatever the place leads with before the door is attended to (since AT-01 the four hold only

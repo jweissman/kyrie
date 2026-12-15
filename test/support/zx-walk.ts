@@ -3,7 +3,7 @@ import type { Page } from 'playwright-core';
 
 // The Spectrum walked as a player walks it (test/spectrum-browser, scripts/spectrum-sheets): a row taken by its number
 // on the keys or by a tap; the opening read through; and from the first scene to the stair under the fallen stones,
-// the aim taken up, then its gold, else the way that reads nearest the barrow, else leave a talk, else on.
+// the way that reads nearest the barrow, else leave a talk, else a way not yet taken (toTheStair).
 export interface ZxWalkRow { n: number; text: string; gold: boolean }
 export class ZxWalk {
   constructor(readonly page: Page, readonly touch: boolean) {}
@@ -25,38 +25,41 @@ export class ZxWalk {
   // answer, until the first scene.
   async opening(each?: (i: number) => Promise<void>) {
     for (let i = 0; i < 16; i++) {
-      await this.page.waitForSelector('.zx[data-template="scene"], .zx[data-template="page"] .zx-row', { timeout: 120000 });
-      if (await this.page.locator('.zx[data-template="scene"]').count()) { return; }
+      // A meeting on the road stood up to may come to blows: the fight is play's, as the first scene is.
+      await this.page.waitForSelector('.zx:is([data-template="scene"], [data-template="fight"]), .zx[data-template="page"] .zx-row',
+        { timeout: 120000 });
+      if (await this.page.locator('.zx:is([data-template="scene"], [data-template="fight"])').count()) { return; }
       await each?.(i);
       await this.page.waitForTimeout(1600);
       if (await this.page.locator('.zx[data-template="page"] .zx-row').count()) { await this.take(1); }
     }
   }
   static readonly ways = [/stair under|down to the stair/i, /fallen stones/i, /old ride/i, /old woods/i];
-  // From the first scene to the stair: the aim taken up (the brothers' errand), then its gold, else the way that reads
-  // nearest the barrow, else leave a talk; else the next page of the question, its own before the Spectrum's.
+  // A row that takes the company somewhere (a way, never Yourself, a wait or a page of its own).
+  static way(text: string): boolean { return /^(To|Out to|Down|Up|Into|Back to|Across)\b/i.test(text); }
+  // From the first scene to the stair: the stair's way where it is offered, else the way that reads nearest the barrow
+  // (its aim taken up as a player would), else leave a talk, else a way not yet taken from here (the town's heart
+  // first), else the ways' own page, else back. A fresh country's first place is anyone's (the road in, a store: since
+  // every new life began in the oubliette, a walk with no stock opening drawn begins in a country never seen, OR-8672),
+  // so the walk finds the stones from wherever it stands, each way from each place tried once.
   // each: called as each page is come to (a contact sheet's picture of it).
   async toTheStair(each?: (i: number, template: string) => Promise<void>): Promise<string[]> {
-    const seen: string[] = [];
-    // backing: turning back to the first page (Back, until there is none), as the question comes round no more.
-    let taken = false, backing = false;
-    for (let i = 0; i < 24; i++) {
+    const seen: string[] = [], tried = new Set<string>();
+    for (let i = 0; i < 32; i++) {
       await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
       const place = await this.place(), rows = await this.rows(), template = await this.template();
       seen.push(template ?? '');
       await each?.(i, template ?? '');
       if (/stair/i.test(place)) { return seen; }
-      const aim: ZxWalkRow | undefined = taken ? undefined : rows.find(r => /old writing/i.test(r.text));
-      taken ||= !!aim;
-      const back = rows.find(r => /^Back$/.test(r.text));
-      backing &&= !!back;
-      const lead = aim ?? rows.find(r => r.gold) ?? ZxWalk.ways.map(w => rows.find(r => w.test(r.text))).find(Boolean)
-        ?? rows.find(r => template === 'talk' && /leave/i.test(r.text));
-      // The question's own pages before the Spectrum's: on by Something else…, and at the last of them back to the
-      // first by Back (doc/design/four-controls.md), never into a kind's own pages (a fold of the company's own).
-      const more: ZxWalkRow | undefined = backing ? undefined : rows.find(r => /Something else/.test(r.text));
-      const pick: ZxWalkRow = lead ?? more ?? back ?? rows.at(-1)!;
-      backing = !lead && pick === back;
+      const fresh = (r: ZxWalkRow) => !tried.has(`${place}|${r.text}`);
+      const pick: ZxWalkRow = ZxWalk.ways.map(w => rows.find(r => w.test(r.text) && fresh(r))).find(Boolean)
+        ?? rows.find(r => template === 'talk' && /leave/i.test(r.text))
+        ?? rows.find(r => ZxWalk.way(r.text) && /market|road into|green|square/i.test(r.text) && fresh(r))
+        ?? rows.find(r => ZxWalk.way(r.text) && fresh(r))
+        ?? rows.find(r => /^Ways/.test(r.text) && fresh(r))
+        ?? rows.find(r => /^(The way back|Back)$/.test(r.text))
+        ?? rows[0]!;
+      tried.add(`${place}|${pick.text}`);
       await this.take(pick.n);
       await this.page.waitForTimeout(900);
     }
