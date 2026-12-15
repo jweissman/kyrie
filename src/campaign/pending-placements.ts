@@ -48,7 +48,27 @@ export class PendingPlacements {
   // The units of the manifest held back from a world being assembled, its first module (the country) installed.
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { source: BundleSource; path: string; start?: string }): Promise<PendingPlacement[]> {
-    const start = at.start ?? campaign.world.one('at', 'party') ?? '';
+    const held = this.fit(campaign, units, modules, at.start);
+    return Promise.all(held.map(async ({ unit, requests, places }) => ({ id: unit.id, places,
+      requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
+      ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
+        const path = at.source.resolve(f, at.path);
+        return [this.kept(path, at.source), await at.source.read(path)] as const;
+      }))) } : {} })));
+  }
+  // Those that may wait, the world's first module (the country) installed, whether this life holds them back or not:
+  // kept with the game (the state's `waits`), so that what is painted of them is the same in a world installed whole
+  // and in one that takes them up late (Sittings; OR-8742).
+  static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[], start?: string) {
+    const waits = this.fit(campaign, units, modules, start).map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
+    if (waits.length) { campaign.tickState.current.waits = waits; }
+  }
+  static waits(campaign: Campaign): readonly { id: string; modules: string[] }[] {
+    return campaign.tickState.current.waits ?? [];
+  }
+  // Each unit whose places all lie `apart` hexes or more from where the company begins, and that nothing else imports.
+  private static fit(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[], at?: string) {
+    const start = at ?? campaign.world.one('at', 'party') ?? '';
     const byId = new Map(modules.map(r => [r.id, r]));
     let held = units.flatMap(u => {
       const requests = u.modules.flatMap(id => byId.get(id) ?? []);
@@ -66,12 +86,7 @@ export class PendingPlacements {
       if (kept.length === held.length) { break; }
       held = kept;
     }
-    return Promise.all(held.map(async ({ unit, requests, places }) => ({ id: unit.id, places,
-      requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
-      ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
-        const path = at.source.resolve(f, at.path);
-        return [this.kept(path, at.source), await at.source.read(path)] as const;
-      }))) } : {} })));
+    return held;
   }
   // After each command: those the company now stands near, or has had a place of shown it (see revealed), taken up;
   // what they say in the watch they are taken up in is told with the command (see heard).
