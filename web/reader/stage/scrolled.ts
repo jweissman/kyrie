@@ -79,18 +79,23 @@ export class Scrolled {
     for (const kind of Scrolled.reads) { el.removeEventListener(kind, reading); }
   }
   private static end(el: HTMLElement, state: { read: boolean }) {
+    Scrolled.newest(el);
+    if (!state.read && el.scrollHeight > el.clientHeight + 1 && !el.querySelector('.happened')) {
+      el.scrollTop = el.scrollHeight;
+    }
+    Scrolled.mark(el);
+  }
+  // How tall the column must stand to show the last paragraph told whole, written on it (--newest) and returned.
+  static newest(el: HTMLElement): number {
     const last = [...el.querySelectorAll('p')].filter(p => p.offsetParent !== null).at(-1);
     const style = getComputedStyle(el);
     // The paragraph's own margins counted (OR-7984: without its foot's, the weir's first goal at 390 stood 1 px above
     // the column it had been made tall enough for).
     const own = last ? getComputedStyle(last) : undefined;
-    const need = last && own ? last.offsetHeight + parseFloat(own.marginTop) + parseFloat(own.marginBottom)
-      + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) : 0;
-    el.style.setProperty('--newest', `${Math.ceil(need)}px`);
-    if (!state.read && el.scrollHeight > el.clientHeight + 1 && !el.querySelector('.happened')) {
-      el.scrollTop = el.scrollHeight;
-    }
-    Scrolled.mark(el);
+    const need = Math.ceil(last && own ? last.offsetHeight + parseFloat(own.marginTop) + parseFloat(own.marginBottom)
+      + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) : 0);
+    el.style.setProperty('--newest', `${need}px`);
+    return need;
   }
   // A column whose part must be seen whole (a fight's company, each face with its card): the foot of that part is
   // written on it (--held), for the stage to keep it at least so tall, so that what is under it gives way first and

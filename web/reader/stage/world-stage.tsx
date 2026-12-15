@@ -32,6 +32,7 @@ import { Told } from './told';
 import { Look } from '../look';
 import { Folded } from './folded-rail';
 import { SkySense } from './sky-sense';
+import { HeadYield } from './head-yield';
 
 // Where the company is, as a world it moves through (the owner, 4 November, evening; spatial-play.md). Across the
 // stage the place bar (where, how deep, the hour); under it the surface and, beside it, the focus.
@@ -57,10 +58,11 @@ export class WorldStage {
     // Mission 21's compositions (see Look): one panel holding the place's name, its telling, its menu and its tools
     // (veil, plate); lenses that never open a page (attend).
     const resting = !overworld && !!frame.leaf.glance, panel = resting && Look.is('veil', 'plate');
-    const bar = useRef<HTMLElement>(null);
+    const bar = useRef<HTMLElement>(null), page = useRef<HTMLElement>(null);
     Scrolled.useTall(bar, '--bar-h');
+    HeadYield.use(page, frame);
     return (
-      <article className={`world-page scale-${overworld ? 'board' : 'scene'} kind-${PlaceStage.kind(screen)}`
+      <article ref={page} className={`world-page scale-${overworld ? 'board' : 'scene'} kind-${PlaceStage.kind(screen)}`
         + `${screen.dark ? ' dark' : ''}${up ? ` raised-${up}` : ''}`
         + `${stopped ? ' interrupted' : ''}${threat ? ' threatened' : ''}${!overworld && SceneRail.talking(app) ? ' talking' : ''}`
         + `${resting && Folded.open(app) ? ' lenses-up' : ''}`}
