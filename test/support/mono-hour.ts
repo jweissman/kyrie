@@ -53,9 +53,12 @@ export class MonoHour {
       const ground: string[] = [];
       const scene = document.querySelector('.shell.scene-full .world-page.scale-scene');
       if (scene) {
-        for (const sel of ['.world-body > .focus', '.world-bar .title-block']) {
+        // The telling's own column, not the panel: since the rows were freed (OR-8196, the owner, 11 December) the
+        // panel is no box, its rows each on a faint ground of their own, and the words told stand on the solid ground;
+        // a column with nothing told has none (OR-8420).
+        for (const sel of ['.world-body > .focus .told-col', '.world-bar .title-block']) {
           const e = scene.querySelector(sel);
-          if (!e) { continue; }
+          if (!e || !(e as HTMLElement).innerText.trim()) { continue; }
           const s = getComputedStyle(e), alpha = /rgba\([^)]*,\s*([\d.]+)\)/.exec(s.backgroundColor)?.[1];
           if (alpha !== undefined || s.backgroundColor === 'transparent') { ground.push(`${sel}: ${s.backgroundColor}`); }
           if (s.backdropFilter !== 'none') { ground.push(`${sel}: ${s.backdropFilter}`); }

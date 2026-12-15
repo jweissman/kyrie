@@ -15,11 +15,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a game kept in the browser', () => 
   beforeAll(async () => { site = await mkdtemp(join(tmpdir(), 'kyrie-k-')); await SiteBuild.site(site, {}); browser = await MonoBrowser.launch(); }, 300000);
   afterAll(async () => { await browser?.close(); });
   it('is kept as it goes, the world apart, and taken up again after a reload', async () => {
-    const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false, query: '?world=a1&origin=kin' });
+    const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false, query: '?world=a1&origin=kin&stock=none' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await page.locator('[data-choice="exit:region__s2_green"], [data-pick="exit:region__s2_green"]').first().click(); await driver.settle();
+    // A step anywhere in the town (no stock opening drawn, so the life begins in it, OR-8672: the oubliette's dark had
+    // no way to the green): the place it leads to is the one kept.
+    await driver.pick(c => c.id.startsWith('exit:'), 'a way on'); await driver.settle();
     await page.waitForTimeout(4000);
     const before = (await driver.inspect()).place?.id;
     const unkept = await page.locator('[data-id="unkept"]').count();

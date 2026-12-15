@@ -110,13 +110,14 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
       states.aiming = await seen(page);
       // A blow struck at the first: on a wide screen the log stands at its newest, the latest line of the telling in
       // its view (it had stayed at round 1, the last blows and the fight's end under its fold: OR-7161).
-      await page.locator('.fight .hand-menu .choice-row').first().click();
-      await page.waitForSelector('.fight .beat .told.latest', { timeout: 30000 });
-      await d.settle(); await page.waitForTimeout(600);
       // On a phone the log is under the foes, a scroll away: the newest lines stand between the foes and whose turn
-      // instead (FightStage.Fresh, OR-7160). Either way the latest line is read without scrolling.
-      expect(await inView(page, width >= 900 ? '.fight .beat .told.latest' : '.fight .turn .fresh .told.latest'))
-        .toBe(true);
+      // instead (FightStage.Fresh, OR-7160), the log's copy of them not drawn (OR-8004). Either way the latest line is
+      // read without scrolling.
+      const latest = width >= 900 ? '.fight .beat .told.latest' : '.fight .turn .fresh .told.latest';
+      await page.locator('.fight .hand-menu .choice-row').first().click();
+      await page.waitForSelector(latest, { timeout: 30000 });
+      await d.settle(); await page.waitForTimeout(600);
+      expect(await inView(page, latest)).toBe(true);
       states.blow = await seen(page);
       // Let the fight go on to its end: how it ended and what it cost in view before the way on (OR-7160 at 390,
       // OR-7161 at 1280).

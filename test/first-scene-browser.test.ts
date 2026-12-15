@@ -115,8 +115,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way into the first scene', () =
       // The opening: one painting behind it, from its first page to its last, never put down once up; and where none
       // is told, nothing painted before the first scene (OR-8021: a forest had risen behind an origin's words the life
       // was never told, and gone to the oubliette's dark).
+      // An opening told over the dark (the oubliette's first lines, StockOpenings.told) paints nothing before the
+      // first scene; one with a painting paints that one alone (OR-8672: since every new life began in the oubliette,
+      // 6 December, its told pages had been read as one painting missing).
       expect(new Set(opening.map(x => x.plate)).size).toBe(opening.length ? 1 : 0);
-      expect(Passage.plates(before).length).toBe(opening.length ? 1 : 0);
+      expect(Passage.plates(before)).toEqual(Passage.plates(opening));
+      expect(Passage.plates(before).length).toBeLessThanOrEqual(1);
       expect(opening.some(x => x.was)).toBe(false);
       expect(Passage.fell(before.map(x => x.up))).toBe(false);
       // The first scene: on its own painting from its first frame, which stays, with no dissolve over it.

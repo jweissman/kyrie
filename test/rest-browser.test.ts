@@ -60,7 +60,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at rest, and the pack', () 
     await d.click(`${carter} .portrait`);
     expect(await page.locator('.talk .speaker .n').innerText()).toBe('The wagoner');
     expect(await page.locator('.dialogue .leave .act').evaluate(e => getComputedStyle(e).borderTopStyle)).toBe('solid');
-    await d.click(".replies .act >> text=/Hear the wagoner['’]s thanks/");
+    // The talk the wagoner is turned to by asks its led question in the one press (OR-1451): the thanks heard as the
+    // talk opens, else asked here; either way the debt is settled (below).
+    const thanks = ".replies .act >> text=/Hear the wagoner['’]s thanks/";
+    if (await page.locator(thanks).count()) { await d.click(thanks); }
     await d.away();
     expect(await Rest.count(page, `${carter}.owed`)).toBe(0);
     // The one way on, among the four the engine offers (Glance.offer) or as itself.
