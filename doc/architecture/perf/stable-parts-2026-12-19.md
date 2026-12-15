@@ -98,3 +98,60 @@ several parts ask the same of the world) and the legal actions' join delta.
 
 Method: the census script, kept beside this note's evidence in the lead's scratch (stable-parts.ts, ONLY= for a light
 wrap); to be made an instrument (scripts/performance) if the first nodes are built.
+
+## Fewer questions at the top askers, built (19 December, asks-1219)
+
+Counted by scripts/performance/world-askers.ts (every test, related, relatedTo, one and number asked of a World,
+outermost, put down to the first frame of src/ that asked it; STILL=1 for the still turns alone), and held by
+scripts/performance/asks-oracle.ts (the record after every command of the golden walk and the lazy placements' walks,
+eager and lazy, and the glance's continuance and gold over five walks by the page's lead, 589 lines in all): every
+line byte for byte main's. Kept, each a reading kept by what it read or a question read once for many:
+
+| asker | questions a still turn, before | after | how |
+|---|---|---|---|
+| Outcome (what an act would teach) | 1,151 | 641 | carried by what the company was asked it could foresee and its answers, not by its whole sight (which every arrival changes); its window 64 -> 256 acts (at 64, 1,546 of 2,453 askings of the walk found none carried, 625 acts asked of; at 256, 754) |
+| Masked.unnamed (names not yet known) | 551 | 13 | kept for each world and carried on while what it read stands (WorldMemo across) |
+| KnownCountry's parts (ways and places told of) | 413 | 50 | the same: its parts' memo carried across worlds |
+| Guarded (bands and keepers at a place) | 604 | under 12 | who stands at the place read once (at(?, place)); where each band is asked only of those there |
+| Presence.at and Nearby.within | 941 | under 12 | what stands at the place and what is inside an open container there read once for every candidate (Nearby.opened) |
+
+The still turn's questions 8,929 -> 5,795 (golden walk, 50 still turns). The still turn, interleaved with main on the
+same machine (three helpers sharing it, so each still turn's quickest of five walks is read beside the whole):
+
+| run (load) | main: all p50 / p95, quickest mean | branch |
+|---|---|---|
+| 1 (load 10.7, 7.8) | 97.3 / 206.5, 74.9 | 72.8 / 142.3, 63.4 |
+| 2 (3.3) | 78.8 / 146.9, 65.7 | 71.5 / 142.5, 61.8 |
+| 3 (2.2) | 70.5 / 139.5, 62.4 | 70.1 / 129.7, 60.1 |
+| 4 (1.6) | 72.7 / 144.7, 63.3 | 70.6 / 137.5, 59.7 |
+
+Quiet, the still turn's quickest 62.4-63.3 -> 59.7-60.1 ms (about 3 ms, 5%) and its p95 139.5-144.7 -> 129.7-137.5;
+every run the branch below main. The legal actions (Campaign#offered) unmoved: 7.40 / 8.10 ms on main, 7.39 / 7.42.
+
+Taken back: ActionTime.passage kept for each world and carried (WorldMemo across): its questions 796 -> 225 a still
+turn, and its own time did not fall (1.41 ms on main, 1.56 with it, at the same load): a kept reading's lookup, noting
+what it read, costs what two measures read do. The callers asking most (KnownWays.search, a way's minutes for every
+edge of each search not kept) would need the minutes carried on the graph, not the question kept.
+
+## The legal actions' join delta, a spike (19 December, asks-1219; not landed)
+
+A schema's grounding not held brought up to the world by the facts written since rather than grounded again
+(GroundingDelta, beside KeptGroundings.take): where every name written of what it picked is a relation its precondition
+asks only as positive facts at the top of its conjunction, each among those that bind (Operators.required), and nowhere
+else (not under a not or an or, not in a query it asks, not in what its effects guard or count), a fact taken away drops
+the acts it bound, and a fact added is unified with each such atom and pushed through the rest of the precondition from
+the binding it gives (Operators.bindings from that binding, each tested whole, its effects admitted); merged in the
+grounding's order (declined where two would stand at the same place in it). The kept reading is the old one's reads
+with the delta's own. Held by ReadsOracle (every grounding pushed through also grounded afresh and compared: 75,581 over
+the golden walk, none differing).
+
+Measured over the golden walk: 2,315 groundings not held were offered to it; 1,063 pushed through (132.7 ms over the
+walk, 0.125 ms each), 1,252 declined (21.3 ms to decline: the company's own at, a name read whole, a relation asked
+under a not or through a query); the regroundings left 2,325 (366.5 ms, 0.158 ms each). A push costs nearly what a
+regrounding does: the fact added is joined through the other conditions, and each binding it gives tested whole, which
+is the grounding's own work, for a binding narrowed by one fact; and the regroundings were cheap already. The legal
+actions a still turn 7.39 / 7.42 ms without it, 8.09 / 8.74 with it, at the same loads: slower, so taken back.
+What might pay instead is less to wake, not a cheaper join: the still regroundings to the same operators read at(·,
+here) and ownedItem(·, member) by their second argument, so that anyone arriving or anything changing hands wakes them
+whatever it is; a fact added whose first argument no binding of the schema could take (by its type, Operators.fits)
+could be passed over before any join. Not tried.
