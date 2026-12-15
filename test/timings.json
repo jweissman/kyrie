@@ -1600,6 +1600,7 @@
     "test/small/gold-at-the-bar.test.ts": 5130,
     "test/small/gold-at-the-place.test.ts": 1043,
     "test/small/gold-care.test.ts": 3849,
+    "test/small/gold-contract.test.ts": 560,
     "test/small/gold-doors.test.ts": 1143,
     "test/small/gold-fight.test.ts": 1057,
     "test/small/gold-follows-the-job.test.ts": 1780,

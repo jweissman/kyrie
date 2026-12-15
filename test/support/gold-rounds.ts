@@ -2,6 +2,11 @@ import { EngineHost } from '../../web/engine/engine-host';
 import type { CreationChoice } from '../../src/creation/creation-flow';
 import { HonestPlayer } from './honest-player';
 import { LedAgain } from '../../src/presentation/led-again';
+import { Undertakings } from '../../src/presentation/undertakings';
+import type { Glance } from '../../src/presentation/glance-types';
+import type { Screen } from '../../src/presentation/screen-types';
+import { AimCare } from '../../src/presentation/aim-care';
+import type { Campaign } from '../../src/campaign/campaign';
 
 // The gold followed over many lives (OR-2430): twenty lives on s0 made as creation makes them (test/small/opening-
 // drawn's sample: presenting, standing and calling by turns), each followed by the page's leads alone (HonestPlayer)
@@ -9,7 +14,9 @@ import { LedAgain } from '../../src/presentation/led-again';
 // back and forth more than twice with nothing happened between (LedAgain's mark), or the page leading with nothing and
 // saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
 // installed: the modules the life's world holds at its end (an adventure entered is installed: Frontier.province).
-export interface Rounds { life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[] }
+// breaches: each turn where the gold broke its contract (see breach).
+export interface Rounds {
+  life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[]; breaches: string[] }
 export interface Life { seed: string; standing: string; calling: string }
 export class GoldRounds {
   static readonly seed = 's0';
@@ -36,8 +43,11 @@ export class GoldRounds {
     const { host, life } = await this.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const places: string[] = [], marks: number[] = [];
     let stopped: string | undefined;
+    const breaches: string[] = [];
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
+      const broke = this.breach(c, h.glanced.glance, h.glanced.screen);
+      if (broke) { breaches.push(`move ${n} at ${places.at(-1)}: ${broke}`); }
       try {
         // Nothing led, with no frontier said (what stands, what is needed): a silent stop, never a truthful one.
         if (!(await h.step())) {
@@ -47,7 +57,24 @@ export class GoldRounds {
       } catch (e) { stopped = (e as Error).message; break; }
     }
     return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
-      installed: c.installations.map(i => i.id) };
+      installed: c.installations.map(i => i.id), breaches };
+  }
+  // The gold's contract at a turn (OR-8752; the owner's reframe of 19 December): with an aim followed, exactly one of
+  // a witnessed gold step (step, gilded: its row drawn, and the one gold), a grave but led step (led: its row drawn,
+  // and no gold), or a stated frontier (said); with none followed, none, but where one of the company is down, whose
+  // care is gold aim or none (AimContinuity.unaimed, the lead's ruling of 2 December), or an aim is held, whose light
+  // in the dark is (AimKindle, OR-8551). What breaks it, else nothing.
+  static breach(c: Campaign, g: Glance, screen: Screen): string | undefined {
+    const k = g.continuance, followed = Undertakings.followed(c), gold = g.acts.filter(a => a.continues);
+    const drawn = k && 'witness' in k && g.acts.some(a => a.choice === k.witness);
+    const owed = Undertakings.held(c).length > 0 || AimCare.down(c, screen).length > 0;
+    if (!followed) { return k && !owed ? `no aim followed nor held, yet ${k.kind}` : undefined; }
+    if (!k) { return `${followed.id} followed, and no step, lead nor frontier`; }
+    if (k.kind === 'frontier') { return k.said?.trim() ? undefined : 'a frontier that says nothing'; }
+    if (!drawn) { return `${k.kind} by ${k.witness}, which is not drawn`; }
+    if (k.kind === 'led') { return gold.length ? `led by ${k.witness}, yet ${gold.length} gold` : undefined; }
+    return gold.length === 1 && gold[0]!.choice === k.witness ? undefined
+      : `${k.kind} by ${k.witness}, gold ${gold.map(a => a.choice).join(', ') || 'none'}`;
   }
   // Each pair of places the company went back and forth between more than twice running, the story unmoved: led
   // from one to the other, and back three times over (once round is the page's own allowance: LedAgain, CompanyRecall
