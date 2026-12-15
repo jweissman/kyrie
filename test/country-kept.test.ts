@@ -11,6 +11,7 @@ import { CountryCache } from '../src/campaign/country-cache';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
+import { PendingPlacements } from '../src/campaign/pending-placements';
 import { Digest } from '../src/session/digest';
 import { Composition } from '../src/world/compose/composition';
 import { WorldAssembler } from '../src/world/world-assembler';
@@ -30,7 +31,7 @@ async function life(seed: string, name: string, countries?: CountryCache) {
   const files = Object.fromEntries([...(w.source as unknown as { files: Map<string, string> }).files]
     .sort(([a], [b]) => a.localeCompare(b)));
   return { files, digest: Digest.of(s.campaign), checkpoint: JSON.stringify(s.checkpoint()), path: w.path,
-    source: w.source };
+    source: w.source, held: PendingPlacements.held(s.campaign).flatMap(p => p.requests.map(r => r.id)) };
 }
 describe('a country kept for the lives after it', () => {
   it('is taken up only by the starts that kept it, and the life it begins is the one begun whole', async () => {
@@ -50,7 +51,9 @@ describe('a country kept for the lives after it', () => {
       const kits = Composition.of(await ModuleBundle.campaign(whole.path, whole.source, Content.vocabulary(), 'wren'))!
         .placements.flatMap(p => p.modules.map(m => m.id));
       expect([kits.length > 0, taken.filter(id => kits.includes(id))]).toEqual([true, []]);
-      expect(kits.every(id => made.includes(id))).toBe(true);
+      // Each installed, or held back until the company nears it (a kit that may wait: KitManifest.lazy, OR-7850).
+      expect([kits.filter(id => !made.includes(id) && !whole.held.includes(id)), whole.held.length > 0])
+        .toEqual([[], true]);
       expect(made.includes('region')).toBe(true);
       // Its files, and the kits placed against them, taken up as they were kept for Wenna, whose company was the same
       // (RegionWriter.written, RegionHeld): placed again only for the life begun whole.
