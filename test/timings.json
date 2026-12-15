@@ -2398,6 +2398,8 @@
     "test/worth-saving-for.test.ts": 95000,
     "test/wrongboat-2.test.ts": 39412,
     "test/wrongboat.test.ts": 39289,
-    "test/small/update-typed.test.ts": 620
+    "test/small/update-typed.test.ts": 620,
+    "test/small/start-census.test.ts": 990,
+    "test/start-census.test.ts": 9170
   }
 }

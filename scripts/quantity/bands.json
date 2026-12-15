@@ -110,6 +110,15 @@
   "purse": {
    "floor": 26,
    "ceiling": 250
+  },
+  "inhex": {
+   "floor": 100
+  },
+  "basics": {
+   "floor": 100
+  },
+  "unusual": {
+   "floor": 100
   }
  }
 }
