@@ -2,6 +2,8 @@ import { SingleModule } from '../../src/campaign/single-module';
 import type { BundleSource } from '../../src/campaign/bundle-source';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { Itineraries } from '../../src/presentation/itinerary';
 import type { CreatureGenerationContext } from '../../src/content';
 import { type LandChart, Earned } from 'kyr-lang';
 import type { CalendarStart } from '../../src/campaign/calendar';
@@ -10,8 +12,6 @@ import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { Narrator, type Leaf } from '../../src/presentation/narrator';
 import type { Glance } from '../../src/presentation/glance-types';
 import { Pursuit } from '../../src/session/pursuit';
-import { ScreenModel } from '../../src/ui/screen-model';
-import { Itineraries } from '../../src/presentation/itinerary';
 import type { Tally } from '../../src/costs';
 import { CostScope } from './cost-scope';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -97,7 +97,7 @@ export class Tiny {
         return this.look();
       });
     }
-    return this.within(async () => { await this.journey.play(...steps); return this.look(); });
+    return this.within(async () => { await this.journey.play(...steps); return this.look(true); });
   }
   // A command by its id, as the page sends it, told as the page tells it.
   async perform(command: string): Promise<this> {
@@ -110,8 +110,11 @@ export class Tiny {
       said: command, moved });
     return this;
   }
-  look(): this {
-    this.screen = Itineraries.charted(this.campaign, ScreenModel.build(this.campaign));
+  // drawn: the screen the journey has just drawn for where the company stands, after its steps (Journey.screen,
+  // charted as this is), not drawn again (OR-8706: a tiny world's step had drawn it twice); else drawn afresh, as after
+  // an aim followed, which moves neither the world nor the record the journey keeps its screen by.
+  look(drawn = false): this {
+    this.screen = drawn ? this.journey.screen() : Itineraries.charted(this.campaign, ScreenModel.build(this.campaign));
     this.leaf = Narrator.leaf(this.campaign, this.screen);
     return this;
   }
