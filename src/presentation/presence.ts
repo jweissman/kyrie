@@ -5,6 +5,8 @@ import type { Campaign } from '../campaign/campaign';
 import { Nearby } from '../campaign/nearby';
 
 type Observations = ReturnType<typeof KyrObservations.read>;
+// What stands at a place, and what is inside an open container there (see Presence.there).
+interface There { at: ReadonlySet<string>; opened: ReadonlySet<string> }
 // Where the company stands, as it perceives it: who it is, the place (none where it is nowhere, or not in a place),
 // whether it perceives anything, and whether it is too dark there to see.
 export interface Standing { actor: string; world: World; location?: Entity; perceiving: boolean; dark: boolean }
@@ -40,26 +42,31 @@ export class Presence {
         .flatMap(c => (c.state.inventory ?? []).map(i => i.id))]);
     const near = ids.some(id => !own.has(id)) && location && s.perceiving ? this.nearby(s.world, location.id)
       : undefined;
+    const there = near ? this.there(s.world, location!.id) : undefined;
     return new Set(ids.filter(id => own.has(id) || (near?.has(id) && byId.has(id)
-      && this.at(campaign, byId.get(id)!, { actor, here: location!.id, dark: s.dark }))));
+      && this.at(campaign, byId.get(id)!, { actor, here: location!.id, dark: s.dark, there }))));
   }
   // Whoever and whatever is here to be looked at more closely, in the module's order: not every entity there is.
   static here(campaign: Campaign, actor: string, here: string, dark: boolean): Entity[] {
-    const at = { actor, here, dark, discovery: Discovery.supported(campaign.module) };
+    const at = { actor, here, dark, discovery: Discovery.supported(campaign.module),
+      there: this.there(campaign.world, here) };
     return EntityIndex.of(campaign.module.entities).ordered(this.nearby(campaign.world, here))
       .filter(e => this.at(campaign, e, at));
   }
   // Whether one of those who could be here is: where it is asked before whether it is noticed, which asks the
   // world's query of each, every door and every thing inside something of the world among them (some 500 a turn).
-  private static at(campaign: Campaign, e: Entity, { actor, here, dark, discovery }: { actor: string; here: string;
-    dark: boolean; discovery?: boolean }): boolean {
+  // What stands at the place, and what is inside what is open there, read once for all of them (there), not asked of
+  // each and of what each is inside (OR-8596: some 940 questions a still turn of the golden walk).
+  private static at(campaign: Campaign, e: Entity, { actor, here, dark, discovery, there }: { actor: string;
+    here: string; dark: boolean; discovery?: boolean; there?: There }): boolean {
     const world = campaign.world;
     return e.id !== actor
       && e.type !== 'place' && (!dark || e.type === 'group')
-      && (this.test(world, 'at', e.id, here) || (world.relates('mounted') && this.test(world, 'mounted', e.id, here))
+      && ((there ? there.at.has(e.id) : this.test(world, 'at', e.id, here))
+        || (world.relates('mounted') && this.test(world, 'mounted', e.id, here))
         || (e.type === 'door' && this.test(world, 'doorHere', e.id, here))
         || (e.type === 'group' && this.guarding(world, e.id, here))
-        || Nearby.within(world, e.id, here))
+        || (there ? there.opened.has(e.id) : Nearby.within(world, e.id, here)))
       && KyrObservations.noticed(world, e.id, actor)
       && (e.type !== 'source' || !(discovery ?? Discovery.supported(campaign.module))
         || (this.test(world, 'noticeable', e.id) && !this.spoken(world, e.id)));
@@ -75,6 +82,14 @@ export class Presence {
     for (const name of ['guards', 'inside']) { for (const r of world.related(name)) { near.add(r.args[0]!); } }
     for (const e of EntityIndex.of(world.module.entities).typed('door')) { near.add(e.id); }
     return near;
+  }
+  // Whatever stands at a place (at(?, here)), as asking at(thing, here) of each would find it, and whatever is inside
+  // an open container of those (Nearby.opened, as Nearby.within finds it); nothing read ahead (each asked) where the
+  // world has no at or a query answers it.
+  private static there(world: World, place: string): There | undefined {
+    if (!world.relates('at') || QueryIndex.of(world.module, 'at')) { return undefined; }
+    const at = new Set(world.relatedTo('at', place).map(r => r.args[0]!));
+    return { at, opened: Nearby.opened(world, at) };
   }
   // Someone who stands across a way out of here, barring it, is met from this side of it.
   private static guarding(world: World, id: string, here: string): boolean {

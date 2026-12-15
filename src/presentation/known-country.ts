@@ -20,8 +20,10 @@ export class KnownCountry {
   // Each part read once for its world and company, with what it read, noted again in any reading under way wherever
   // it is used again (WorldMemo): kept bare, a part read first outside a keeper (the screen asked the places told of
   // before the chart) was read by that keeper as nothing, and the region drawn before a place was told of held after
-  // (OR-8596).
-  private static readonly parts = new WorldMemo<unknown>();
+  // (OR-8596). Carried on to the next world of the line while what each read stands: the ways told and the places
+  // told of had been read again for every world, each fact that tells one asked whether the company knows it (some
+  // 400 questions a still turn of the golden walk).
+  private static readonly parts = new WorldMemo<unknown>(true);
   private keep<T>(part: string, read: () => T): T {
     return KnownCountry.parts.of(this.world, `${this.actor}\u0000${part}`, read) as T;
   }
