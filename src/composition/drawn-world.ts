@@ -32,7 +32,7 @@ export class DrawnWorld {
       WorldAssembler.assemble(seed, source, { ...this.options(drawn), ...kept }));
     const session = await Stopwatch.in(watch, 'Composing the world', () =>
       PlaySession.start(world.path, seed, world.source,
-        { ...drawn.origin ? {} : { party: drawn.party }, ...drawn.lazy ? { lazy: true } : {}, ...kept }));
+        { ...drawn.origin ? {} : { party: drawn.party }, ...drawn.lazy ? { lazy: drawn.lazy } : {}, ...kept }));
     return { world, session: await Stopwatch.in(watch, 'Readying the borders', () =>
       session.drawnFor(drawn).extend(new Frontier(seed, source, this.options(drawn)))) };
   }

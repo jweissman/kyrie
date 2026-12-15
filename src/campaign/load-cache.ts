@@ -6,8 +6,9 @@ import type { CountryCache } from './country-cache';
 // so that one that yields lets its host hear what has been asked meanwhile.
 export interface Assembly {
   party?: CreatureGenerationContext[]; step?: (done: number, of: number) => void | Promise<void>;
-  // The placements its manifest offers held back until first neared (see PendingPlacements): the life's choice.
-  lazy?: boolean;
+  // The placements its manifest offers held back until first neared (see PendingPlacements): the life's choice; and
+  // 'frame', those nearer held through the first frame too (PendingPlacements.soon).
+  lazy?: boolean | 'frame';
   // The countries its player's starts are kept in (CountryCache): a start given none is made whole.
   countries?: CountryCache;
 }

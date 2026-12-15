@@ -33,8 +33,8 @@ const waits = Array<string>(64).fill('wait_hour(party)');
 const walk = [...waits, 'go(party,home__green_road,home__green,home__road)', 'wait_hour(party)',
   'go(party,home__road_far,home__road,home__far_green)', 'wait_hour(party)'];
 class Lazily {
-  static async start(lazy: boolean): Promise<PlaySession> {
-    const s = await PlaySession.start(`${root}/world.campaign.json`, seed, source, lazy ? { lazy: true } : {});
+  static async start(lazy: boolean | 'frame'): Promise<PlaySession> {
+    const s = await PlaySession.start(`${root}/world.campaign.json`, seed, source, lazy ? { lazy } : {});
     return this.extended(s);
   }
   static extended(s: PlaySession): PlaySession {
@@ -79,6 +79,20 @@ describe('a placement held back until it is neared', () => {
   // Taken up, its modules joined to the world: the world's rules held idle before are held across the join where
   // nothing they read was written (RuleWakes.joined, OR-127), not asked afresh as each settles; the full computation
   // the oracle, every rule passed over solved afresh behind (ReadsOracle), from the walk's first step to its last.
+  // Held through the first frame too (Assembly.lazy 'frame', as the page begins a life: OR-7850), the drover on the
+  // green the company begins on is taken up before the first frame, which reads him (PendingPlacements.framed): the
+  // same first frame and the same walk as the world installed whole, the far ones held as ever.
+  it('is taken up before the first frame where that frame reads it, held through it as near', async () => {
+    const eager = await Lazily.start(false), framed = await Lazily.start('frame');
+    expect(LazyProof.pending(framed.campaign)).toEqual(held);
+    expect(PendingPlacements.soon(framed.campaign)).toEqual([]);
+    expect(PendingPlacements.neared(framed.campaign)).toEqual([{ id: 'drover', at: 0 }]);
+    expect(LazyProof.seen(framed)).toEqual(LazyProof.seen(eager));
+    for (const command of walk.slice(-4)) {
+      const a = await eager.perform(command), b = await framed.perform(command);
+      expect([command, LazyProof.seen(framed, b)]).toEqual([command, LazyProof.seen(eager, a)]);
+    }
+  }, 30000);
   it('holds the rules idle before it across its join, each held to the full computation', async () => {
     const lazy = await Lazily.start(true), descends = spyOn(RuleWakes, 'descends');
     try {

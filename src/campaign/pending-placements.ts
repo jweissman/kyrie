@@ -48,9 +48,11 @@ export class PendingPlacements {
       .map(u => ({ u, i: at.get(u.modules[0]!) ?? -1 })).sort((a, b) => a.i - b.i).map(x => x.u);
   }
   // The units of the manifest held back from a world being assembled, its first module (the country) installed.
+  // frame: those nearer held too, through the first frame (see soon), where the life asks it (Assembly.lazy 'frame').
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
-    at: { source: BundleSource; path: string; start?: string }): Promise<PendingPlacement[]> {
-    const held = this.fit(campaign, units, modules, { start: at.start, apart: 0 });
+    at: { source: BundleSource; path: string; start?: string; frame?: boolean }): Promise<PendingPlacement[]> {
+    const held = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} });
+    if (held.some(h => h.far < this.apart)) { this.assembled = at.source; }
     return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
       ...far < this.apart ? { soon: true as const } : {},
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
@@ -160,6 +162,19 @@ export class PendingPlacements {
   // is due (EngineTakeUp), or before the first command where nothing was taken up between (PlaySession): in either,
   // in the world's order and as the world installed whole had them at its start (JoinOrder), nothing caught up.
   static soon(campaign: Campaign): string[] { return this.held(campaign).filter(p => p.soon).map(p => p.id); }
+  // Where what is held through the first frame is read from where its session is given no other (a game resumed from a
+  // checkpoint in the process that drew it, with no frontier of its own: the source the world was drawn from).
+  static assembled?: BundleSource;
+  // Those the first frame reads taken up before it is told (OR-7850): any of whose places is where the company begins,
+  // or where a way offered there goes (the frame's rows and their marks read what stands there), in the world's order
+  // and as the world installed whole had them at its start; the rest wait for the frames after.
+  static async framed(campaign: Campaign, source: BundleSource): Promise<void> {
+    const soon = this.held(campaign).filter(p => p.soon);
+    if (!soon.length) { return; }
+    const here = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '';
+    const read = new Set([here, ...campaign.offered().flatMap(a => Crossing.whither(a) ?? [])]);
+    await this.take(campaign, soon.filter(p => p.places.some(x => read.has(x))), source);
+  }
   static neared(campaign: Campaign): readonly { id: string; at: number }[] {
     return campaign.tickState.current.neared ?? [];
   }

@@ -186,8 +186,9 @@ export class EngineStarts {
     if (asked) { this.said('Placing its people'); }
     const drawn = performance.now();
     // An origin makes the protagonist what it says (their background, what they carry): the world's telling of them.
-    // A drawn country's far placements are held back until neared or shown, as every client begins (OR-1822).
-    const lazy = r.campaign === Creation.generated;
+    // A drawn country's far placements are held back until neared or shown, as every client begins (OR-1822), and
+    // those nearer through the first frame, taken up between frames (PendingPlacements.soon, OR-7850).
+    const lazy = r.campaign === Creation.generated ? 'frame' as const : undefined;
     const session = await PlaySession.start(origin.path, r.seed, origin.source,
       { ...r.origin ? {} : { party: r.party }, ...lazy ? { lazy } : {}, step: this.step.bind(this, key, asked),
         countries: this.countries });

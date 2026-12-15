@@ -35,11 +35,12 @@ export class CountryCache {
   private file(key: string): string { return `${this.store!.content}-country-${TextHash.of(key)}`; }
   // Where who comes begins in a manifest's modules: its first part installed under another (ModuleExtension).
   static boundary(modules: readonly BundleRequest[]): number { return modules.findIndex(r => r.under); }
-  static key(manifest: CampaignManifest, modules: readonly BundleRequest[], at: { seed: string; lazy?: boolean;
+  static key(manifest: CampaignManifest, modules: readonly BundleRequest[], at: { seed: string; lazy?: boolean | 'frame';
     installation: string }): string | undefined {
     const at0 = this.boundary(modules);
     if (!manifest.country || at0 < 0) { return undefined; }
-    return JSON.stringify([manifest.country, at.seed, !!at.lazy, at.installation, manifest.names ?? [], manifest.start,
+    const lazy = at.lazy === 'frame' ? 'frame' : !!at.lazy;
+    return JSON.stringify([manifest.country, at.seed, lazy, at.installation, manifest.names ?? [], manifest.start,
       PendingPlacements.offered(manifest), manifest.calendar, manifest.night, manifest.canon, manifest.currency,
       modules.slice(0, at0)]);
   }

@@ -94,4 +94,16 @@ describe('the golden walk held back and whole', () => {
         .toEqual([id, LazyProof.owned(whole.session.campaign, modules(id))]);
     }
   }, 300000);
+  // What is near held through the first frame too (OR-7850), as the page begins a life: its first frame reads none of
+  // it, and it is taken up by the session's own step before the first command (the page's between frames), in the
+  // world's order; the walk the same life, its record byte for byte, every face one.
+  it('holds what is near through the first frame, and is the same life', async () => {
+    const lazy = await WalkedFaces.of(false), framed = await WalkedFaces.of('frame');
+    const near = ['factors', 'den', 'arcology', 'boundhowe', 'tinker4'];
+    expect(framed.held).toEqual(expect.arrayContaining([...near, ...lazy.held]));
+    expect(framed.session.transcript.steps[0]!.command).toBe(`take-up:${near.join(',')}`);
+    expect(framed.faces).toEqual(lazy.faces);
+    framed.steps.forEach((step, i) => expect([i, step]).toEqual([i, lazy.steps[i]]));
+    expect(JSON.stringify(framed.session.campaign.history)).toBe(JSON.stringify(lazy.session.campaign.history));
+  }, 300000);
 });

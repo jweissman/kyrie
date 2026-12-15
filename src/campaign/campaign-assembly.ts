@@ -80,7 +80,10 @@ export class CampaignAssembly {
       Costs.time('joined', () => ModuleInstallations.check(campaign!.module, campaign!.world));
       Costs.time('settle', () => { this.begin(campaign!); campaign!.refreshProjection(); });
     });
-    CanonInstall.named(campaign!, manifest); return campaign!;
+    CanonInstall.named(campaign!, manifest);
+    // What it holds through the first frame that the first frame reads, taken up before it (PendingPlacements.framed).
+    if (at.lazy === 'frame') { await campaign!.within(() => PendingPlacements.framed(campaign!, source)); }
+    return campaign!;
   }
   // The last installed, when everyone is projected and settled: where the last of all is held back, none.
   private static last(modules: readonly BundleRequest[], held: ReadonlySet<string>): number {
@@ -105,11 +108,11 @@ export class CampaignAssembly {
     try { ModuleInstallations.check(country.module, country.world); } catch { /* checked whole when the last is in */ }
   }
   // What a country holds back until the company nears it, held by where the company begins (see PendingPlacements).
-  private static hold(campaign: Campaign, at: { lazy?: boolean; manifest: CampaignManifest;
+  private static hold(campaign: Campaign, at: { lazy?: boolean | 'frame'; manifest: CampaignManifest;
     modules: BundleRequest[]; source: BundleSource; path: string }) {
     const lazy = at.lazy ? PendingPlacements.offered(at.manifest) : [];
     return lazy.length ? PendingPlacements.hold(campaign, lazy, at.modules, { source: at.source, path: at.path,
-      start: at.manifest.start }) : Promise.resolve([]);
+      start: at.manifest.start, frame: at.lazy === 'frame' }) : Promise.resolve([]);
   }
   // The campaign made of the canon and its first module, and what that stages after it.
   private static async country(request: BundleRequest, at: { seed: string; source: BundleSource;

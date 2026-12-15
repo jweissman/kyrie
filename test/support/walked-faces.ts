@@ -7,16 +7,17 @@ import { GoldenWalk } from './golden-walk';
 import { LazyProof } from './lazy-proof';
 import type { PlaySession } from '../../src/session/play-session';
 
-// The golden walk played held back or installed whole (--whole): its faces person by person (OR-8742), and what the
-// company could know step by step (OR-7850).
+// The golden walk played held back or installed whole (--whole), or with what is near held through the first frame
+// too (--frame, as the page begins a life): its faces person by person (OR-8742), and what the company could know step
+// by step (OR-7850).
 export class WalkedFaces {
   // Each person's faces in the order the walk showed them (one, where nothing changed it), by the portraits drawn
   // beside their id in what the runner told and the question the session asked; and, step by step, what the company
   // could know (LazyProof.seen) and what it was told, but the world's changes listed for agents (`changed`: a fact
   // written far off is listed where its placement is caught up, not where the world installed whole wrote it).
-  static async of(whole: boolean): Promise<{ faces: Record<string, string[]>; waits: string[]; held: string[];
-    steps: unknown[]; session: PlaySession }> {
-    const o = PlayTool.parse([...GoldenWalk.args(), ...whole ? ['--whole'] : []]);
+  static async of(whole: boolean | 'frame'): Promise<{ faces: Record<string, string[]>; waits: string[];
+    held: string[]; steps: unknown[]; session: PlaySession }> {
+    const o = PlayTool.parse([...GoldenWalk.args(), ...whole === 'frame' ? ['--frame'] : whole ? ['--whole'] : []]);
     const { journey } = await PlayTool.start({ ...o, earned: false }), session = journey.session;
     Earned.grant(session.campaign);
     const r = new Runner(session), faces: Record<string, string[]> = {}, steps: unknown[] = [];

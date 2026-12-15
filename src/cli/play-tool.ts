@@ -48,7 +48,7 @@ export class PlayTool {
       const a = args[i]!;
       const flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people|standing)$/.exec(a);
       if (flag) { flags.set(flag[1]!, [...flags.get(flag[1]!) ?? [], args[++i] ?? '']); }
-      else if (['--choices', '--profile', '--earned', '--strict-atlas', '--whole'].includes(a)) { flags.set(a.slice(2), ['yes']); }
+      else if (['--choices', '--profile', '--earned', '--strict-atlas', '--whole', '--frame'].includes(a)) { flags.set(a.slice(2), ['yes']); }
       else { rest.push(a); }
     }
     const world = flags.get('world')?.[0], into = flags.get('in')?.[0];
@@ -59,7 +59,7 @@ export class PlayTool {
       opening: flags.get('opening')?.[0], people: flags.get('people')?.[0], standing: flags.get('standing')?.[0],
       seed: flags.get('seed')?.[0] ?? 'journey', file: flags.get('steps')?.[0], probes: flags.get('probe') ?? [],
       choices: flags.has('choices'), keep: flags.get('keep')?.[0], profile: flags.has('profile'), earned: flags.has('earned'),
-      strict: flags.has('strict-atlas'), whole: flags.has('whole'),
+      strict: flags.has('strict-atlas'), whole: flags.has('whole'), frame: flags.has('frame'),
       roll: (['pass', 'fail'] as const).find(r => r === flags.get('roll')?.[0]) };
   }
   // The game the options name (a campaign, or a generated world drawn for one protagonist), and the steps that lead
@@ -108,11 +108,12 @@ export class PlayTool {
     // Its far placements held back until neared or shown, as every client begins a life (PendingPlacements, OR-1822):
     // kept in its transcript as Drawn.lazy, so that a replay draws it so again, and one kept before draws it whole.
     // --whole: the world installed whole, for an instrument that reads the world's truth rather than plays a life (the
-    // world gate's census of every band a country holds; the reads census's per-turn work).
+    // world gate's census of every band a country holds; the reads census's per-turn work). --frame: those nearer held
+    // through the first frame too, as the page begins a life (PendingPlacements.soon; the quality gate's start).
     const origin = o.origin ?? await Stopwatch.in(watch, 'Asking where it begins',
       () => PlayTool.given(o.world!, made ?? one, !!made));
     const drawn = { party: [made ?? one], origin,
-      ...o.chain ? { chain: o.chain } : {}, ...opening ? { opening } : {}, ...o.whole ? {} : { lazy: true } };
+      ...o.chain ? { chain: o.chain } : {}, ...opening ? { opening } : {}, ...o.whole ? {} : { lazy: o.frame ? 'frame' as const : true } };
     const { session, world } = await DrawnWorld.drawn(o.world, drawn, NodeBundleSource.shared,
       { watch, countries: PlayTool.countries });
     // An origin whose premise this world has not placed is not offered (creation leaves its card out: Origins.choices),

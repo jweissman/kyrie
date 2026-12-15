@@ -36,7 +36,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 // The experience gate's times, read from one replay of the warrior's golden walk through the runner (scripts/quality):
 // the world started and its first frame told, then every turn timed whole and by its parts. One walk serves them all,
 // so that the gate's times cost one start (on a runner, about seven seconds of the job's minutes).
-//   start:      a new life begun and its first frame told (PlayTool.start, then the runner's first account of it)
+//   start:      a new life begun as the page begins one (what is near held through the first frame: PlayTool's
+//               --frame) and its first frame told (PlayTool.start, then the runner's first account of it)
 //   first:      the start, and the first act answered (what the world held through the first frame taken up between,
 //               as the page's host takes it up while the player reads: PendingPlacements.soon)
 //   ahead:      the same start taken up from its world made ahead (StartSnapshots, OR-2710: kept as the walk began,
@@ -71,7 +72,8 @@ export class WalkTimings {
   static async played(): Promise<Record<Walked, Reading>> {
     const t0 = performance.now(), o = PlayTool.parse(GoldenWalk.args());
     // Its world made ahead as it began, before --earned (which is done after a start), the keeping not counted.
-    const mark = Costs.mark(), { journey } = await PlayTool.start({ ...o, earned: false }), costs = Costs.since(mark);
+    const mark = Costs.mark(), { journey } = await PlayTool.start({ ...o, earned: false, frame: true });
+    const costs = Costs.since(mark);
     const ahead = await this.madeAhead(o, journey.session);
     Earned.grant(journey.session.campaign);
     const r = new Runner(journey.session);
