@@ -232,7 +232,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
     expect(await page.textContent('.ident .game')).toBe('SEVEN LAMPS');
     await page.touchscreen.tap(30, 30);
     await page.waitForSelector('.ident', { state: 'detached', timeout: 5000 });
-    expect([await page.textContent('.title-menu .mark'), await page.title()]).toEqual(['SEVEN LAMPS', 'Seven Lamps']);
+    // The title's name in lower case with its stop, heroic (the owner, 17 December, OR-8688).
+    expect([await page.textContent('.title-menu .mark'), await page.title()]).toEqual(['seven lamps.', 'Seven Lamps']);
     const mark = await Stage.mark(page);
     expect(mark.left >= 0 && mark.right <= mark.width).toBe(true);
     await page.emulateMedia({ reducedMotion: 'reduce' });

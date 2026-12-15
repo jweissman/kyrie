@@ -72,7 +72,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
   // painting another origin and the canvas may not read its pixels: the painting is drawn in black and white all the
   // same (ZxUnread), every pixel of the screen's canvas the ink or the paper, never as painted (the row had said the
   // fallback stood at 256×192; it stood at the screen's size, as painted, and stands there now filtered). The first
-  // scene's moment (a clear day in a town) is the machine's white ink.
+  // scene's moment (a clear day in a town) is one of the machine's inks on its paper.
   it('draws the first scene\'s painting in black and white when opened from its files with no flag', async () => {
     const plain = await MonoBrowser.launch([]);
     try {
@@ -102,7 +102,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
         for (let i = 0; i < d.length; i += 4) { seen.add(`${d[i]},${d[i + 1]},${d[i + 2]}`); }
         return [...seen];
       }, shot);
-      expect(colours.sort()).toEqual(['0,0,0', '215,215,215']);
+      // The paper and one ink of the machine's: the terrain's (the owner, 1 December: the Spectrum's ink by the
+      // country's terrain, so a town on the grass is drawn in green; a fresh country each life, OR-8672).
+      expect(colours.length).toBe(2);
+      expect(colours).toContain('0,0,0');
+      expect(colours.every(c => /^(0|215),(0|215),(0|215)$/.test(c))).toBe(true);
       expect(errors).toEqual([]);
       await reader.close();
       await page.close();
