@@ -21,7 +21,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from './action-time'; import { Engagement } from './engagement';
+import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { OwnInstallation } from './own-installation';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -39,8 +39,9 @@ export class Campaign implements WatchHost {
   // without its step). Set and closed by the session (PlaySession.perform); see closeCommand. fighting: a fight of it
   // waits on the player, whose page is drawn where the fight is (the one frame made mid-command: ScreenModel.build).
   private observations: Record<string, number> = {}; private executing = false; command?: string; fighting = false;
-  // The rules it is played under (OR-520): the installation in scope when it was made or restored; it acts within them.
-  readonly installation: InstalledDomain = Installed.current(); vocabulary: VocabularyContext;
+  // The rules it is played under (OR-520), made or restored within them: its modules' callings laid over (OR-8713).
+  private held = OwnInstallation.hold(Installed.current()); vocabulary: VocabularyContext;
+  get installation(): InstalledDomain { return OwnInstallation.held(this.held, this.compiled.catalog); }
   within<T>(run: () => T): T { return Installed.within(this.installation, run); }
   // A campaign owns its composed instance. Restore copies and validates a save unless ownership is handed over or
   // trusted.
@@ -95,23 +96,22 @@ export class Campaign implements WatchHost {
     return this.loads.take(source, { key: JSON.stringify([path, seed, at.party, Installed.current().id, at.lazy]),
       installation: Installed.current().id, once: !!at.countries }, () => CampaignAssembly.assemble({ path, seed,
         source, at: { ...at, party: at.party && structuredClone(at.party) }, vocabulary: Content.vocabulary() }),
-      (l, kept) => kept ? l.fork() : l);
+      (l, kept) => kept ? l.within(() => l.fork()) : l);
   }
   // Compiled records and the immutable world are shared; arrays, mutable state and the campaign's context are copied.
   // The projection is forked so a copy does not rebuild every actor's unchanged facts (OR-91).
   private fork(): Campaign {
     this.keepFacts();
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
-    const vocabulary = this.vocabulary.fork();
     const compiled = JoinedCheck.copied(this.compiled, arrays(this.compiled)), current = structuredClone(this.current);
     const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld();
     const projection = this.projection.forked(world, this.creatures,
       { world: committed.share(current, compiled, world), store: creatures });
     Object.assign(copy, {
-      compiled, vocabulary, definition: this.definition && arrays(this.definition), current, creatures,
+      compiled, definition: this.definition && arrays(this.definition), current, creatures,
       log: structuredClone(this.log), encounter: this.encounter, observations: structuredClone(this.observations),
-      executing: false, installation: Installed.current(), committed, grounding: new CampaignGrounding(),
-      projection, grounds: this.grounds });
+      executing: false, held: OwnInstallation.hold(this.held.base), committed, grounding: new CampaignGrounding(),
+      projection, grounds: this.grounds, vocabulary: this.vocabulary.fork() });
     return copy;
   }
 
@@ -188,9 +188,9 @@ export class Campaign implements WatchHost {
   }
   static restore(saved: CampaignSave, handed: Omit<Restored, 'save'> = {}): Campaign {
     KeptShape.save(saved);
-    return new Campaign(saved.state.seed,
-      { module: saved.module, world: saved.state.world, budget: saved.state.deadline }, Content.vocabulary(),
-      { restored: { save: saved, ...handed } });
+    return Installed.within(OwnInstallation.of(Installed.current(), saved.module.catalog), () => new Campaign(
+      saved.state.seed, { module: saved.module, world: saved.state.world, budget: saved.state.deadline },
+      Content.vocabulary(), { restored: { save: saved, ...handed } }));
   }
   get state(): CampaignState {
     this.keepFacts();

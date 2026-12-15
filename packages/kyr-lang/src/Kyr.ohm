@@ -4,7 +4,7 @@
 // it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
 Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | LocalPeople | Relation | Measure | Query | Verb | Entity | Initial | Goal | Settle | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
+  Declaration = Kind | LocalKind | LocalSpecies | LocalPeople | LocalCalling | Relation | Measure | Query | Verb | Entity | Initial | Goal | Settle | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -391,6 +391,18 @@ Kyr <: KyrEffect {
              | "Take" "up" NonemptyListOf<ident, ","> "." -- take
              | "Never" NonemptyListOf<ident, ","> "." -- never
   PeopleDirection = "Raise" | "Lower"
+  // A calling of the module's own (OR-8713): made like one the catalog has (its hit die, arms, armour and slots), and
+  // given in a perk's words what is its own (its qualities, the techniques it is taught, those it learns at a level):
+  //   Calling engineer "Engineer" like commoner playable { Raise intelligence by 1. At level 2 Teach second_wind. }
+  LocalCalling = "Calling" ident string CallingBody
+  CallingBody = CallingLike CallingHead* CallingParts
+  CallingLike = "like" ident
+  CallingParts = "{" CallingPart* "}"
+  CallingHead = "playable" -- playable
+              | "described" string -- described
+  CallingPart = PeopleDirection NonemptyListOf<ident, ","> "by" integer "." -- quality
+              | "Teach" NonemptyListOf<ident, ","> "." -- teach
+              | "At" "level" integer "Teach" NonemptyListOf<ident, ","> "." -- at
   // A relation or measure its schema keeps private: bookkeeping, never a change the player is told (OR-8131).
   Relation = "Relation" ident "(" ListOf<RelationParameter, ","> ")" exclusive? kept? "."
   RelationParameter = Parameter | ident

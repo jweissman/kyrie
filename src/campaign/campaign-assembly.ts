@@ -9,6 +9,7 @@ import { CountryCache } from './country-cache';
 import { Costs } from '../costs';
 import { Installed } from '../ports/installed';
 import { ModuleInstallations } from './module-installations';
+import { OwnInstallation } from './own-installation';
 import { PendingPlacements } from './pending-placements';
 import { StoryCasts } from './story-casts';
 import { CampaignTick } from './campaign-tick';
@@ -67,9 +68,11 @@ export class CampaignAssembly {
     // Settled when the last is in: everyone's facts projected once (as the last is taken in, before its rules settle;
     // here again only what settling changed), and the joined whole checked. Then begun: its rules fired once, before
     // anyone acts (begin), and what they changed projected (timed with the settling).
-    Costs.time('settle', () => campaign!.refreshProjection());
-    Costs.time('joined', () => ModuleInstallations.check(campaign!.module, campaign!.world));
-    Costs.time('settle', () => { this.begin(campaign!); campaign!.refreshProjection(); });
+    campaign!.within(() => {
+      Costs.time('settle', () => campaign!.refreshProjection());
+      Costs.time('joined', () => ModuleInstallations.check(campaign!.module, campaign!.world));
+      Costs.time('settle', () => { this.begin(campaign!); campaign!.refreshProjection(); });
+    });
     CanonInstall.named(campaign!, manifest); return campaign!;
   }
   // A game begun, its rules fired once before anyone acts, as a watch fires them: a module begins in the world its
@@ -106,10 +109,15 @@ export class CampaignAssembly {
     const chosen = { party: at.party, canonless: manifest.canon === false };
     const draft = await ModuleBundle.load(request, { seed, installed: canon?.campaign.installations,
       party: at.party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names }, source);
-    const first = CampaignAssembly.joined(canon, draft, chosen);
-    // The names its world holds, for what it installs after (see StoryCasts).
-    if (names.length) { first.campaign!.names = names; }
-    const campaign = new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
+    // Its company chosen, and the campaign made, within the installation it runs within: its modules' callings laid
+    // over the process's (OwnInstallation).
+    const campaign = Installed.within(OwnInstallation.of(Installed.current(), canon?.module.catalog,
+      draft.instance.module.catalog), () => {
+      const first = CampaignAssembly.joined(canon, draft, chosen);
+      // The names its world holds, for what it installs after (see StoryCasts).
+      if (names.length) { first.campaign!.names = names; }
+      return new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
+    });
     // What the first stages, after it (StagedSituations), joined as the rest are.
     for (const staged of draft.staged ?? []) { await campaign.install(staged, source, false, at.last); }
     return campaign;

@@ -25,11 +25,12 @@ describe('the setting/framework boundary, as it leaks', () => {
     expect(t.campaign.readout.creatures.find(c => c.name === 'Unit Seven')).toMatchObject({ raceId: 'android',
       traits: expect.arrayContaining(['humanoid', 'tough']) });
   });
-  // L1's remainder: a calling of its own (Calling engineer …) a module may not yet declare (the design's "A calling").
-  it.failing('lets a campaign of its own make a company of its own callings', async () => {
+  // And of a calling its module declares (OR-8713: the fixture's Calling engineer, like a commoner, read through the
+  // installation the campaign runs within).
+  it('lets a campaign of its own make a company of its own callings', async () => {
     const t = await start(kyr,
       { own: true, party: [{ name: 'Unit Seven', raceId: 'android', classId: 'engineer' }] });
-    expect(t.campaign.readout.creatures.find(c => c.name === 'Unit Seven')).toBeDefined();
+    expect(t.campaign.readout.creatures.find(c => c.name === 'Unit Seven')).toMatchObject({ classId: 'engineer' });
   });
   // L2, repaired: a company came with its calling's kit, a warrior stepping off a shuttle with a battleaxe, a torch,
   // a candle and a pole; a member outfitted by the campaign alone ("outfit": "own") carries its gear and no more.

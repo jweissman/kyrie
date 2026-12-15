@@ -53,14 +53,64 @@ it.
 
 ## A calling: the same form, a wider join
 
-`Calling engineer "Engineer" like commoner { Raise intelligence by 1. Teach repair. }` lowers the same way, to a
-`CharacterClass` made from the one it is `like` (a calling's record is wide: its hit die, arms, armour, slots; `like`
-keeps the declaration short). Its join is wider: `Callings.of` is read at 43 sites in 20 files, most with no catalog in
-hand (Spellcasting, Overlays, Advancement, TraitGrants). Two ways, the second preferred: thread the catalog to each; or
-let a campaign's installation be the process's with its module's peoples and callings laid over (`Installed` already
-scopes a campaign's operations to `campaign.installation`; an overlay made at assembly, keyed by the module's catalog so
-the caches keyed by installation still hold). That overlay is the next slice; it would also retire the catalog route's
-three readers above in favour of the ports.
+```
+Calling engineer "Engineer" like commoner playable described "Keeps the station's machines alive." {
+  Raise intelligence by 1.
+  Teach take_high_ground.
+  At level 2 Teach dig_in.
+}
+```
+
+It lowers the same way (LocalKinds.calling), to a `CharacterClass` made from the one it is `like`: a calling's record
+is wide (its hit die, arms, armour, proficiencies, slots, spellcasting), and `like` keeps the declaration short. Its
+own: `Raise`/`Lower` laid over the qualities it is like; `Teach` added to its techniques; `At level n Teach` a feature
+at that level, after those it is like. `playable` and `described` are its own, never inherited; nor is the
+encyclopedia's prose of the one it is like. A people may `Take up` a calling its module declared before it.
+
+### Its join: the campaign's own installation (chosen over the catalog in hand)
+
+`Callings.of` is read at 43 sites in 20 files, most with no catalog in hand (Spellcasting, Overlays, Advancement,
+TraitGrants, creation's chassis, the company's choices). Two ways:
+
+- (b) the catalog in hand, as the people slice did: thread the campaign's catalog to each of the 43, and to their
+  callers. Every new reader must remember to; one that forgets reads the process's callings and silently misses the
+  campaign's.
+- (a) **chosen:** a campaign runs within an installation of its own, the process's with its modules' callings laid over
+  (src/campaign/own-installation.ts). `Callings` is a port, so every reader of it reads the campaign's own with no change
+  to any of them. A campaign already acts within `campaign.installation` (OR-520): its constructor, its commands, its
+  frames (ScreenModel.build), its installs. What changed is only which installation that is, and four places that ran
+  outside it now run within it: the company's choices at assembly (CampaignAssembly.country), the
+  constructor's making of the company, the assembly's settling, and a kept country's fork.
+
+Campaign isolation holds by construction. Nothing is written into the process's installation: the overlay is a new
+frozen object, `{ ...base, id, callings }`. It is made once for a base and the callings laid over it (by their records
+as written, in the caches' registry: memo-census gains nothing), and held by the campaign for its catalog, so a
+campaign asks again for nothing but a comparison, its forks and restores run within the same object, and what is kept by
+the installation (a WeakMap over it) is kept for it as for any other. Every
+part but its callings is the base's own object, so the caches kept by a part (HarmTriggers by the creatures domain,
+composed things by the catalog domain) hold across both. A campaign with no callings of its own runs within the
+process's installation itself, as before: nothing is made, and the lookup is one property read. Two catalogs
+declaring the same calling differently are each read within their own (test/small/calling-in-kyr).
+test/small/installed-alternating and harm-triggers-installed stay green; day3's installed-caches finds no new
+process-wide Map.
+
+The start's cost, measured (a Tiny start of the Tethys fixture, own, horizon belongings; twelve starts a process, the
+first cold, the median of the last ten warm). On a quiet machine: before, warm median 57-64 ms (three processes); after,
+the fixture declaring its engineer, 50-53 ms with a warrior, 45-49 ms with an engineer. Interleaved with the base
+branch under a load of 11: base 105-120 ms, after 91-94 ms with a warrior, 86-107 ms with an engineer. No slower within
+the noise. About 75 lines of the change are the join; the rest is the form.
+
+What it leaves:
+
+- A calling declared by a module installed after the first is read from when that module is in; a company chosen in
+  that same module cannot yet take it up (its choices are checked within the installation it was installed in). The
+  company is the first module's in every world so far.
+- Creation's pages (the cards before a life begins) are drawn from the setting's catalog before any module is read;
+  a module's own callings and peoples are not offered there yet. A campaign of its own takes them by its company's
+  choices, as the Tethys fixture does.
+- The people slice's three catalog readers (CatalogContext.ancestry) stay; moving them onto the ports means laying the
+  campaign's peoples over the creatures domain as well, which would make its object the campaign's (separating the
+  caches kept by it, HarmTriggers among them, per campaign with peoples). The next slice, measured.
 
 ## The catalog's own peoples in Kyr
 

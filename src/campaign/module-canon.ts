@@ -52,10 +52,12 @@ export class ModuleCanon {
       const items = Object.assign({}, ...modules.map(module => module.catalog?.items ?? {}));
       const species = Object.assign({}, ...modules.map(module => module.catalog?.species ?? {}));
       const peoples = Object.assign({}, ...modules.map(module => module.catalog?.peoples ?? {}));
+      const callings = Object.assign({}, ...modules.map(module => module.catalog?.callings ?? {}));
       const catalog = {
         ...Object.keys(items).length ? { items } : {},
         ...Object.keys(species).length ? { species } : {},
         ...Object.keys(peoples).length ? { peoples } : {},
+        ...Object.keys(callings).length ? { callings } : {},
       };
       canon = { ids: new Set(manifest.globals ?? []), entities: new Map(entities.map(e => [e.id, e])),
         ...Object.keys(catalog).length ? { catalog } : {} };

@@ -1,5 +1,5 @@
-import { VocabularyContext, type KindsMade, type LocalKindSpec, type LocalPeopleSpec, type LocalSpeciesSpec,
-  type Vocabulary,
+import { VocabularyContext, type KindsMade, type LocalCallingSpec, type LocalKindSpec, type LocalPeopleSpec,
+  type LocalSpeciesSpec, type Vocabulary,
   MercyMacros } from 'kyr-lang';
 import { LocalKinds } from './local-catalog';
 import type { LocalCatalog } from '../rules/module-kinds';
@@ -34,6 +34,9 @@ export class CanonVocabulary implements Vocabulary {
   }
   people(module: string, spec: LocalPeopleSpec): NonNullable<LocalCatalog['peoples']>[string] {
     return this.local.people(module, spec);
+  }
+  calling(module: string, spec: LocalCallingSpec): NonNullable<LocalCatalog['callings']>[string] {
+    return this.local.calling(module, spec);
   }
   install(catalog: KindsMade | undefined): void { this.local.install(catalog); }
   signature(name: string): string | undefined { return this.local.signature(name); }
