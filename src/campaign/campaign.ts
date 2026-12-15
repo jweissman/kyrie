@@ -21,7 +21,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { OwnInstallation } from './own-installation';
+import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { OwnInstallation } from './own-installation';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -263,11 +263,11 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { play(battle); }
-        let event = this.complete(action, checkpoint, battle), met = 0;
-        for (let assault = Engagement.assault(this); assault; assault = Engagement.next(this, battle, ++met)) {
-          battle = this.encounterBattle(assault.id, true); play(battle);
-          event = Engagement.after(this, event, this.complete(assault, this.checkpoint(), battle), assault); }
-        return structuredClone(this.log.at(-1) ?? event);
+        const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
+        for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
+          result.write(); battle = this.encounterBattle(a.id, true); play(battle);
+          result.fought(Engagement.after(this, result, this.complete(a, this.checkpoint(), battle), a)); }
+        return result.written();
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
   executeAsync(id: string, play: (battle: Battle) => Promise<void>, via: ExecutionContext = {}) {
@@ -277,11 +277,11 @@ export class Campaign implements WatchHost {
       try {
         battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
         if (battle) { await play(battle); }
-        let event = this.complete(action, checkpoint, battle), met = 0;
-        for (let assault = Engagement.assault(this); assault; assault = Engagement.next(this, battle, ++met)) {
-          battle = this.encounterBattle(assault.id, true); await play(battle);
-          event = Engagement.after(this, event, this.complete(assault, this.checkpoint(), battle), assault); }
-        return structuredClone(this.log.at(-1) ?? event);
+        const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
+        for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
+          result.write(); battle = this.encounterBattle(a.id, true); await play(battle);
+          result.fought(Engagement.after(this, result, this.complete(a, this.checkpoint(), battle), a)); }
+        return result.written();
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
   // Made when first asked for: a campaign forked or restored is made without its fields (see fork).
@@ -355,22 +355,20 @@ export class Campaign implements WatchHost {
     const after = this.world;
     if (action.resolve) { this.encounter++; }
     this.updateOutcome();
-    const event: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, ...ActConsequences.words(action, success) }),
+    const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, ...ActConsequences.words(action, success) }),
       changes: CampaignTick.diff(before, after), combat: combat.filter(e => e.visibility !== 'private'),
       ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
-    if (causal) {
-      event.resolution = CommandResolutions.receipt(action,
-        { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },
-        { creatures: this.creatures.live, world: this.world, elapsed: this.current.elapsed },
-        { events: combat, success, sequence: this.log.length });
-    }
+    const resolution = causal ? CommandResolutions.receipt(action,
+      { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },
+      { creatures: this.creatures.live, world: this.world, elapsed: this.current.elapsed },
+      { events: combat, success, sequence: this.log.length }) : undefined;
     const seen = Perceptions.settle(this, { before, after, happenings });
-    event.changes.push(...seen.noted); ActConsequences.perceived(event, seen.perceptions, this.module);
     // What the rules did in answer to what was learned (CampaignTick.answer): someone sent home, a milestone (OR-8577).
-    if (seen.answered) { event.combat.push(...this.resolutions(combat, false)); this.updateOutcome(); }
-    this.log.push(event);
-    return structuredClone(event);
+    const answered = seen.answered ? this.resolutions(combat, false) : [];
+    if (seen.answered) { this.updateOutcome(); }
+    // The act's part, made whole once; the record is written by the command's result (see execute).
+    return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {} }, this.module);
   }
   // A fight won is worth the foes it defeated, not one that got away (the architecture review's A15); what the
   // command resolves (other than a fight or a rest) happens now.
