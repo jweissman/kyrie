@@ -1,5 +1,6 @@
 import { FirstSpells } from './first-spells';
 import { Callings } from '../ports/callings';
+import { Installed } from '../ports/installed';
 import { Traits } from '../ports/traits';
 import { CharacterFacts } from '../rules/character-facts';
 import { Abilities } from '../ports/abilities';
@@ -22,10 +23,15 @@ type Row = NonNullable<CreationEntry['groups']>[number]['rows'][number];
 // people's gifts by birth, a calling's first abilities), then what comes later. The fuller words are the
 // encyclopedia's. Each is written once: steps() is asked at every press, and a choice answers in milliseconds.
 export class CreationEntries {
-  private static made = new Map<string, CreationEntry | undefined>();
+  // Kept for each installation (OR-8702, campaign isolation): an entry is made of the installation's own ancestry,
+  // calling or trade and its facts, so two campaigns in one process each have their own.
+  private static made = new WeakMap<object, Map<string, CreationEntry | undefined>>();
   private static once(key: string, make: () => CreationEntry | undefined): CreationEntry | undefined {
-    if (!CreationEntries.made.has(key)) { CreationEntries.made.set(key, make()); }
-    return CreationEntries.made.get(key);
+    const installed = Installed.current();
+    let made = CreationEntries.made.get(installed);
+    if (!made) { made = new Map(); CreationEntries.made.set(installed, made); }
+    if (!made.has(key)) { made.set(key, make()); }
+    return made.get(key);
   }
   // The six qualities as a stat line, in the reference's order (Str −1 · Dex +2 · …), those unchanged left out.
   static stats(q: Record<string, number>): string {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { HarmTriggers } from '../../src/rules/harm-triggers';
 import { CatalogContext } from '../../src/item-catalog';
 import { AbilityRows } from '../../src/ui/ability-rows';
+import { CreationEntries } from '../../src/creation/creation-entries';
 import { Installed, type InstalledDomain } from '../../src/ports/installed';
 import type { Condition } from '../../src/rules/catalog-schema';
 
@@ -10,7 +11,8 @@ import type { Condition } from '../../src/rules/catalog-schema';
 // the whole process, by whichever installation asked first: a campaign whose rules define frostbite on cold harm gave
 // it to the next campaign's cold blows, or withheld it from its own if another had asked first. So had a composed
 // thing (a base and what varies it), kept by its id for the process whatever the installation's catalog made of it;
-// and so had a member's ability rows, kept by the abilities' ids whatever the installation said each did.
+// and so had a member's ability rows, kept by the abilities' ids whatever the installation said each did; and a
+// creation card's entry, kept by its id whatever the installation's trade was.
 const frostbite = { name: 'frostbite', description: 'A made-up bite of the cold.', lifetime: 'persistent', modifiers: {},
   trigger: 'cold' } as unknown as Condition;
 const domain = (id: string, bitten: boolean): InstalledDomain => {
@@ -53,6 +55,13 @@ describe('the conditions a kind of harm sets off', () => {
     const first = Installed.within(base, name);
     expect(Installed.within(other, name)).toBe('Another Name');
     expect(Installed.within(base, name)).toBe(first);
+  });
+  it('make each installation\'s own creation cards, asked alternately in one process', () => {
+    const trade = (gear: string) => ({ id: 'tester', name: 'Tester', gear: [gear], qualities: {}, coin: 0 }) as never;
+    const other = { ...Installed.current(), id: 'other' } as InstalledDomain;
+    const carries = (gear: string) => CreationEntries.trade(trade(gear)).facts.find(([k]) => k === 'Carries')?.[1];
+    expect(Installed.within(Installed.current(), () => carries('a lantern'))).toBe('A lantern');
+    expect(Installed.within(other, () => carries('a rope'))).toBe('A rope');
   });
 });
 
