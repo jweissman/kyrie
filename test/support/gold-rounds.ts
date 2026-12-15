@@ -16,7 +16,9 @@ import type { Campaign } from '../../src/campaign/campaign';
 // breaches: each turn where the gold broke its contract (see breach).
 export interface Rounds {
   life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[]; breaches: string[] }
-export interface Life { seed: string; standing: string; calling: string }
+// opening: the stock opening asked for, where a life the owner played began in one its seed no longer draws (owner10's
+// oubliette, since the hole is drawn beside it: OR-7913).
+export interface Life { seed: string; standing: string; calling: string; opening?: string }
 export class GoldRounds {
   static readonly seed = 's0';
   static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
@@ -26,7 +28,7 @@ export class GoldRounds {
     const host = new EngineHost(() => undefined), choose = (step: CreationChoice, value: string) =>
       host.handle({ kind: 'creation', step, value });
     const n = typeof i === 'number' ? i : 0, given = typeof i === 'number' ? undefined : i;
-    await host.handle({ kind: 'world', seed: given?.seed ?? this.seed });
+    await host.handle({ kind: 'world', seed: given?.seed ?? this.seed, ...given?.opening ? { opening: given.opening } : {} });
     await host.handle({ kind: 'creation' });
     const presenting = ['she', 'he', 'they'][n % 3]!, standing = given?.standing ?? this.standings[n % this.standings.length]!;
     await choose('presenting', presenting);
