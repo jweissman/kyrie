@@ -1,6 +1,9 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
+import { EntityIndex } from 'kyr-lang';
 import { Threshold } from './threshold';
+import { AimLeading } from './aim-lead';
+import { SiteOutsides } from './site-outsides';
 import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
 
@@ -25,7 +28,7 @@ export class LeadsOn {
     const exits = screen.exits.filter(e => !e.crosses && !e.blocked), around = screen.around ?? [];
     // A way about the place not yet taken is worth a look already (Affordances: unvisited).
     if (exits.some(e => e.local && !been.has(e.destination.id)) || around.some(d => !been.has(d.id))) { return {}; }
-    const on = at.ways(campaign, screen.place.id), unseen = on.at(-1);
+    const on = this.ways(campaign, screen, at), unseen = on.at(-1);
     if (!unseen || on.length < 2) { return {}; }
     // By the name the company knows it by (the map's), else its own: a way to it is known, and named so.
     const name = screen.map.find(p => p.id === unseen)?.name
@@ -44,5 +47,15 @@ export class LeadsOn {
     // past the gate-hall's eels a hurt mage had fled, and up again, round and round).
     const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p));
     return choice && !held ? { on: new Map([[choice, said]]) } : {};
+  }
+  // The places on the way on, the first first. In a site whose way on is the way toward the rest of it (Glance.inward's
+  // `~`), on toward that rest (AimLeading.rest), not the nearest place unseen: the south recess of the barrow under
+  // Oakhythe, its robbers' captain reckoned beyond the company, was the nearest from every room about it, and the way
+  // on was held for it from each, so that nothing was marked there but the gold (OR-2017).
+  private static ways(campaign: Campaign, screen: Screen,
+    at: { ways: (c: Campaign, from: string) => string[]; inward: Set<string> }): string[] {
+    const here = screen.place.id, site = [...at.inward].some(id => id[0] === '~')
+      ? SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here) : undefined;
+    return site ? AimLeading.restWay(campaign, here, site) ?? [] : at.ways(campaign, here);
   }
 }
