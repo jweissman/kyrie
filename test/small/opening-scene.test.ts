@@ -26,8 +26,14 @@ describe('an opening in scene form', () => {
     const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette'), source = DeclaredLines.text(o.source);
     const kyr = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
     expect(source).toContain('Situation mill_held "The mill at the ford" at pit {');
-    expect(source).toContain('Core captain "Captain Morrow in the mill yard" of captain resolved when (beaten(party)) '
-      + 'or (paid(party)).');
+    // Morrow resolved four ways (OR-8733): talked round, outwitted, paid or fought.
+    expect(source).toContain('Core captain "Captain Morrow in the mill yard, talked round, outwitted, paid or fought" of '
+      + 'captain resolved when (beaten(party) or paid(party) or talked(party) or penned(party)).');
+    // Its incidents interlock (OR-8734): the grate forced before the cellar, the means found past the rats before Wenna.
+    expect(source).toContain('Incident grate "the grate bolted over the toll-pit, with Kell\'s key in it" of kell resolved '
+      + 'when (grateForced(party)).');
+    expect(source).toContain('Incident means "Aled\'s iron bar on the wheel-shaft, past the rats" of party resolved when '
+      + '(barTaken(party)).');
     expect(source).toMatch(/Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when .* once \{/);
     expect(source).toContain('Entity charter: fact "The mill at the ford keeps the ford toll by an old charter.');
     // And its flags (front matter's flags:, declared by the glossary, private), its aims (## Aims) and its clock (the

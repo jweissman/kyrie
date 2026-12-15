@@ -40,7 +40,8 @@ describe('the opening, played cold', () => {
 // generic parleys (inhabitants.kyr: ask them to let you by, warn them off, say you are after the same thing) had been
 // offered there, and one that succeeded made Morrow tolerate the company while the ford road stayed shut "while Morrow
 // holds the yard", with nothing to do. The opening says the band already spoken to (spokenTo, opening.kyr), so no
-// parley is offered; the yard is fought for, or left by the wheel-slot. Played as the gold leads, from the pit.
+// parley is offered; the yard is the opening's own to resolve (OR-8733: talked round by the charter, outwitted into the
+// toll-pit, paid, or fought), or left by the wheel-slot. Played as the gold leads, from the pit.
 class Yard {
   static readonly parley = /^(talk_round|face_down|pass_off)\(/;
   static rows(s: Said): Said['offer']['primary'] { return [...s.offer.primary, ...s.offer.rest]; }
@@ -62,7 +63,10 @@ class Yard {
     const said = await runner.ask(line);
     return 'error' in said ? undefined : said;
   }
-  static readonly kept = { fight: 12, companion: 6, open: 17 };
+  // 19 December (OR-8733): the first fight comes sooner, the rats met below (12 to 10), and the first companion later
+  // (6 to 8: Wenna is freed from below by the bar found past the rats, and the gold asks Aled along first), within the
+  // owner's ten.
+  static readonly kept = { fight: 10, companion: 8, open: 17 };
   static readonly promised = { fight: 5, companion: 10, open: 20 };
   static async promises(as: string): Promise<{ fight?: number; companion?: number; open?: number }> {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', '7', '--as', as,
@@ -95,7 +99,7 @@ describe('the oubliette\'s yard', () => {
 // acts, a companion within 10, the open world within 20"): acts from the oubliette's first page, the gold followed, to
 // the first fight, to the first companion, and out into the open country. Each held at what it is (13 December: the
 // fight at 12, the companion at 6, the open world at 17), so that each only falls; the fight is not yet within its
-// promise (OR-8428).
+// promise (OR-8428). Re-pinned 19 December for the knot (OR-8733): the fight at 10, the companion at 8.
 describe('the oubliette\'s promises', () => {
   it('come to a fight, a companion and the open country in no more acts than kept', async () => {
     const at = await Yard.promises('human/fighter/Odo');

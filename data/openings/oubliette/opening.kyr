@@ -1,16 +1,18 @@
 Module oubliette "The mill at the ford" {
   Entity party: group "You".
   // The contested opening (doc/design/direction-2026-12-06-contested.md; its teleplay, doc/design/teleplays/
-  // oubliette.md): a light made first; the captain's threat heard through the grate; Wenna won over, against her will;
-  // the pit climbed; the race rats fought; two knots (the alarm-bell rope, the bound miller), each of which changes who
-  // stands in the yard at the end; the captain fought; the toll-chest paid out; the ford road down into {town}.
+  // oubliette.md): a light made first; the captain's threat heard through the grate; the grate forced by Wenna's ruse
+  // or climbed to; the race rats fought, the first fight, between the company and the iron bar that frees Wenna from
+  // under the race-grating (OR-8733); two knots (the alarm-bell rope, the bound miller), each of which changes who
+  // stands in the yard at the end; the captain resolved; the toll-chest paid out; the ford road down into {town}.
   // Its premise as facts the world holds (OR-8022; doc/design/proposal-2026-12-08-openings.md §2): the charter the mill
   // keeps the ford toll by, and the lord's share Aled kept under the wheel-pit floor these forty years; the pit the
   // ford-keepers' toll-pit; Morrow a sell-sword whose band of six rode all night for the silver, so that it sleeps in
   // the barn; the mill his (holds); noon the hour he hangs Aled, on the world's clock (hangsAt). Why the life is in the
-  // pit is its origin's (why.kyrt, {why} below). Three ways out, each kept by the world: Morrow beaten; the silver dug
-  // up and given him; the wheel-slot slipped through, at the cost of Aled hanged at noon, the mill Morrow's and
-  // Wenna's grudge.
+  // pit is its origin's (why.kyrt, {why} below). Morrow is resolved four ways, each kept by the world (OR-8733): talked
+  // round (he rides off, the lord's share left for the reeve); outwitted (penned in his own toll-pit); the silver dug
+  // up and given him; or fought (his band sworn to remember the company). Or the wheel-slot slipped through, at the
+  // cost of Aled hanged at noon, the mill Morrow's and Wenna's grudge.
   // The opening is written in opening.scene, in the script dialect (OR-8097): its premise and facts, its flags, its
   // stakes, its aims, its talk, its clock and its pages. What is kept here is what the dialect cannot say yet: the
   // world's first facts, the hour of noon, the reckonings the pages read, two observations and the rules that bring
