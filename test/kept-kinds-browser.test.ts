@@ -29,9 +29,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a kept game with a thing of its own
     const summary = `${Channel.named('kyrie.mono.v1', '/', query)}.summary`;
     await page.waitForFunction(key => !!localStorage.getItem(key), summary, { timeout: 30000 });
     await page.waitForTimeout(500);
+    // A campaign named in the address takes up its own kept game at once (OR-8618, OR-8716): no Continue asked.
     await page.reload();
-    await driver.click('[data-action="continue"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
+    expect(await page.locator('[data-action="continue"]').count()).toBe(0);
     expect((await driver.inspect()).error).toBe('');
     expect(errors).toEqual([]);
     await page.close();
