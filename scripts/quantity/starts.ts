@@ -68,8 +68,8 @@ export class QuantityStarts {
   // What a seed's start is drawn as, before any world is written: its first country's terrain, the town's archetype
   // and the opening chosen for a new life there.
   static drawn(seed: string): Drawn {
-    const terrain = WorldGrid.land(seed, [0, 0]).terrain, opening = StockOpenings.chosen(seed);
-    const archetype = ReferenceSettlement.country(seed, [0, 0], terrain)
+    const { terrain, ancestry } = WorldGrid.land(seed, [0, 0]), opening = StockOpenings.chosen(seed);
+    const archetype = ReferenceSettlement.country(seed, [0, 0], terrain, ancestry)
       ? (SettlementArchetypes.of(terrain) ?? SettlementArchetypes.woods).id : undefined;
     return { seed, terrain, ...archetype ? { archetype } : {}, ...opening ? { opening } : {} };
   }

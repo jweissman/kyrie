@@ -41,13 +41,14 @@ export class ReferenceSettlement {
   // Whether a settlement is the reference game's: the first town of the first country of a world, of a terrain done.
   static is(region: Region, s: Settlement): boolean {
     const at = (region as Region & { at?: [number, number] }).at;
-    return !!at && at[0] === 0 && at[1] === 0 && region.settlements[0] === s && this.terrains.has(region.terrain)
-      && !StrategicAtlas.keepsFirstTown(region.world);
+    return !!at && at[0] === 0 && at[1] === 0 && region.settlements[0] === s
+      && SettlementArchetypes.written(region.terrain, region.ancestry) && !StrategicAtlas.keepsFirstTown(region.world);
   }
   // Whether a world's country, at its place on the world's grid and of its terrain, has the reference game's first
   // town: as is() asks of a region once it is drawn.
-  static country(world: string, at: [number, number], terrain: string): boolean {
-    return at[0] === 0 && at[1] === 0 && this.terrains.has(terrain) && !StrategicAtlas.keepsFirstTown(world);
+  static country(world: string, at: [number, number], terrain: string, ancestry?: string): boolean {
+    return at[0] === 0 && at[1] === 0 && SettlementArchetypes.written(terrain, ancestry)
+      && !StrategicAtlas.keepsFirstTown(world);
   }
   // What lies within two hexes of the reference game's town (Atlas.clear), as facts a kit reads (quiet(?place)): the
   // town and its heart, the rooms of the roads and of the wild country there, so that no raiders' hold, toll or price
