@@ -392,7 +392,7 @@
    {
     "id": "OR-7850",
     "owner": "The lead (performance): fewer modules installed up front by the lazy hold (perf/spikes-2026-12-15.md)",
-    "accept": "kept-country start stages (restore, drawing, company install, joined check, settle, first frame) measured in CI; then the dominant stage cut; first frame under 1 s"
+    "accept": "kept-country start stages (restore, drawing, company install, joined check, settle, first frame) measured in CI; then the dominant stage deferred; the start's fall measured on CI (startRatio from 1363) and the next target set from it; under 1 s the direction (the owner, 18 Dec)"
    },
    {
     "id": "OR-7614",

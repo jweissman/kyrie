@@ -461,6 +461,11 @@ Feature: Start-up and loading
       it begins 138 ms, the country's drawing and writing taken up 390, composed 1059: the country restored and
       copied about 115, the company's part installed about 340, the last kit and settling about 220, the joined check
       130; the first frame told 274); the target is under 1 s | split from OR-7774, 9 December (snap-1209)
+      Amended by the owner's ruling of 18 December (asks/2026-12-18-performance-direction.md): under 1 s stays the
+      target, a direction and a forcing function, not this row's close; accepted when the dominant stage is deferred
+      (what the one hex does not yet need, installed when it is), the start's fall measured on an equivalent workload
+      (the quality gate's startRatio on CI, 1363 at the open) and the next target set from it. Exit condition 3 reads
+      this row
     Status: open (8 Dec, kept-1214: where it stands by stage, start-stages --countries, three runs a side, p50, main
       and the branch alternated at load 4.9-5.2: to the first frame 2411/2452 -> 1941/1929 ms). Done: the drawing kept
       beside the country (asking where it begins 156-161 -> 6-7); its kits' placing kept beside it (RegionHeld, the
