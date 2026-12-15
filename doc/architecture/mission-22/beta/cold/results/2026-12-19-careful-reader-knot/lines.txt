@@ -1,0 +1,86 @@
+{"act":"oubliette__wenna#talk"}
+{"act":"company/0:Feel through the straw"}
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Strike a match, three left · unlikely"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:page:1"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Strike a match, two left · unlikely"}
+{"act":"company/0:Strike a match, one left · unlikely"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Search here"}
+{"act":"prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"company/0:Gather up what lies here, for Ifor"}
+{"act":"talk_to(oubliette__miller)"}
+{"act":"focus:place"}
+{"act":"oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft"}
+{"act":"oubliette__rats/0:Attack"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:flee:region__party_1"}
+{"look":true}
+{"act":"mend:region__party_1"}
+{"act":"company/0:Wait an hour"}
+{"look":true}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"exit:region__s1_oubliette_yard"}
+{"act":"oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · unlikely · one try"}
+{"act":"company/0:Wait an hour"}
+{"act":"company/0:Wait until dark"}
+{"look":true}
+{"act":"company/0:Wait until first light"}
+{"look":true}
+{"act":"travel:region__s1_taproom"}
+{"act":"travel:region__s1_shrine"}
+{"act":"company/0:Rest six hours"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"take_leave(region__s1_priest)"}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:trade:on"}
+{"act":"focus:page:1"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A torch — 1 coin"}
+{"act":"focus:trade:off"}
+{"act":"take_leave(region__s1_merchant)"}
+{"follow":"origin__work_woods"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_traveller#talk"}
+{"act":"region__s1_traveller#talk"}
+{"look":true}
+{"act":"travel:region__s1_oubliette_yard"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"oubliette__rats/0:Attack"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"exit:region__s1_oubliette_pit"}
+{"act":"oubliette__captain/0:Attack"}
+{"act":"fight:smite:oubliette__captain_person"}
+{"act":"fight:cleave:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"act":"fight:cleave:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"look":true}

@@ -1,0 +1,1602 @@
+== turn 0 arrive | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, morning
+  > It is pitch dark. Without a light you can see nothing.
+  > ‘Wake up,’ says Wenna, a fierce whisper, off to your left, low to the stone. ‘Wake up! You fell hard. Kell threw you down himself, on a sell-sword’s word.’ ‘You paid a penny to sleep in our loft, and broke Kell’s nose when Morrow’s riders came in at midnight,’ says Wenna, in the dark. ‘You picked a bad ford to cross, stranger.’ ‘Morrow hangs my father from our own wheel at noon,’ says Wenna, through the bars. ‘I’ve a flint, and all my tinder’s wet. You’re lying on the only dry straw down here. Have you a light?’
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 1 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > ‘It’s the toll-pit. The grate’s bolted from above, and Kell sits on it with the key. Nobody climbs out while he’s up there.’
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  P focus:on | Ask Wenna Hale to go on []  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 2 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 3 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now, and the grate sees only your back.
+  [led] ["oubliette__strike_a_match_three_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, three left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, three left · unlikely | Strike a match, three left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 4 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Again. Slower. Let it take before you breathe.’
+  > Pitch dark. Two matches left.
+  [led] ["oubliette__strike_a_match_two_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, two left · unlikely | Strike a match, two left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 5 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale nods once, and works on until you speak.
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 5 inspect | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 8:07 a.m.
+  > It is pitch dark. Without a light you can see nothing.
+  > Pitch dark. Two matches left.
+  > In the dark you can hear Wenna Hale close by.
+  > Following: Pitch dark, and three matches. Make a light.
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P oubliette__wenna#talk | Ask Wenna again how to get out []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:2 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 6 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > ‘As I said,’ says Wenna Hale, and tells it you again.
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 7 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale has gone back to work before you have turned round.
+  [led] ["oubliette__strike_a_match_two_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, two left · unlikely | Strike a match, two left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 8 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Careful. That’s two.’
+  > Pitch dark. One match left.
+  [led] ["oubliette__strike_a_match_one_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, one left · unlikely | Strike a match, one left · unlikely ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 9 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Here. Reach through the bars.’
+  > A flint and steel comes into your hand, warm from her bodice. Steel rings on flint, close to the straw, and the straw takes.
+  > ‘There. Now I can see your face.’
+  > ‘Father leaded this grille in himself. Get yourself out, then get me out. Kell wants the silver more than Morrow does. If I tell him I’ll show him where it’s hid, he’ll come down for it alone. He has the key.’
+  > ‘Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.’
+  > A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.
+  > Following: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 10 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > ‘You,’ says Wenna Hale, neither pleased nor otherwise.
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P oubliette__wenna#talk | Ask Wenna about the toll-silver ['knowledge']  
+  P oubliette__wenna/0:Talk/0:Ask Wenna about Morrow | Ask Wenna about Morrow ['knowledge']  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 11 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > ‘A sell-sword who calls himself captain. No lord sent him. His six rode till dawn from the upper ford for our silver.’
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P focus:on | Ask Wenna Hale to go on []  
+  P oubliette__wenna#talk | Ask Wenna about the toll-silver ['knowledge']  
+  P oubliette__wenna/0:Talk/0:Ask Wenna who she is | Ask Wenna who she is []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 12 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > ‘The mill takes the ford toll by charter. When the last lord died, Father stopped paying his share. Forty years of ford tolls under the wheel-pit floor.’
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P focus:on | Ask Wenna Hale to go on []  
+  P oubliette__wenna#talk | Ask Wenna who she is []  
+  P oubliette__wenna/0:Talk/0:Ask Wenna again about the toll-silver | Ask Wenna again about the toll-silver []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 13 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale has gone back to work before you have turned round.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 14 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > With care, a little at a time, you search the oubliette under the mill. Nothing is hidden here but what you can already see.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil | Have Ifor prepare Smite Evil in place of Heat Drain, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   220
+  (+0 hidden routine rests)
+== turn 15 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > You spend an hour over Smite Evil.
+  > Ifor: Smite Evil is ready.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   700
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  (+0 hidden routine rests)
+== turn 16 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > You heap wet straw over the fire until only a red eye shows under it. ‘Kell! Kell, I’ll show you where Father hid it. You alone. Not him.’ ‘Me alone? And the stranger?’ ‘Hasn’t stirred since you threw him. Dead, or near it.’ A key in a lock. A bolt drawn back. The ford-keepers’ ladder comes down, and a lantern after it.
+  > Following: Kell's lantern comes down the ladder. Take him as he steps off it.
+  [led] ["oubliette__take_kell_as_he_steps_off_the_ladder"]
+  [going] {"kind": "step", "act": "company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_kell', "Kell's lantern comes down the ladder. Take him as he steps off it.")]
+  P company/0:Take Kell as he steps off the ladder · an even chance · one try | Take Kell as he steps off the ladder · an even chance · one try ['undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  (+0 hidden routine rests)
+== turn 17 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale nods once, and works on until you speak.
+  [going] {"kind": "step", "act": "company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_kell', "Kell's lantern comes down the ladder. Take him as he steps off it.")]
+  P oubliette__wenna#talk | Ask Wenna who she is []  
+  P oubliette__wenna/0:Talk/0:Ask Wenna again about the toll-silver | Ask Wenna again about the toll-silver []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 18 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale has gone back to work before you have turned round.
+  [led] ["oubliette__take_kell_as_he_steps_off_the_ladder"]
+  [going] {"kind": "step", "act": "company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_kell', "Kell's lantern comes down the ladder. Take him as he steps off it.")]
+  P company/0:Take Kell as he steps off the ladder · an even chance · one try | Take Kell as he steps off the ladder · an even chance · one try ['undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  (+0 hidden routine rests)
+== turn 19 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Kell twists away and goes up the ladder like a cat, shouting. ‘Captain! They’re loose in the hole!’ The ladder goes up after him. The bolt slams home. ‘Clever. Then stay down there till noon.’ Boots go off across the boards, and the grate is left unwatched.
+  > Following: Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.
+  [led] ["oubliette__climb_to_the_grate_and_wrench_at_its_rusted_bar"]
+  [going] {"kind": "step", "act": "company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_climb', 'Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.')]
+  P company/0:Climb to the grate and wrench at its rusted bar · an even chance | Climb to the grate and wrench at its rusted bar · an even chance ['undertaking']  10
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  (+0 hidden routine rests)
+== turn 20 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Your fingers slip on the wet stone. You drop back into the straw, and the bar is looser for it.
+  [led] ["oubliette__climb_to_the_grate_and_wrench_at_its_rusted_bar"]
+  [going] {"kind": "step", "act": "company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_climb', 'Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.')]
+  P company/0:Climb to the grate and wrench at its rusted bar · an even chance | Climb to the grate and wrench at its rusted bar · an even chance ['undertaking']  10
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   680
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   140
+  (+0 hidden routine rests)
+== turn 21 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > The rusted bar comes out of the stone. You lift the grate on your shoulders and roll out onto the cellar boards.
+  > Following: Up the ford-keepers' ladder, through the grate.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'exploration', 'companionship']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   670
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   130
+  (+0 hidden routine rests)
+== turn 22 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > ‘You,’ says Wenna Hale, neither pleased nor otherwise.
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P oubliette__wenna#talk | Ask Wenna who she is []  
+  P oubliette__wenna/0:Talk/0:Ask Wenna again about the toll-silver | Ask Wenna again about the toll-silver []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 23 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > ‘Wenna Hale. The miller’s daughter. I spat in Morrow’s face, so he threw me in the wet pen to cool off.’
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 24 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale has gone back to work before you have turned round.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'exploration', 'companionship']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   670
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   130
+  (+0 hidden routine rests)
+== turn 25 arrive | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > the wheel-race cellar
+  > Black water runs under the floor. Grey daylight falls through the wheel-slot.
+  > Your gear lies in a heap by the wheel-shaft, where Morrow’s men threw it.
+  > You see your studded leather armor, your holy symbol and your candle.
+  > Following: Your gear lies in a heap by the wheel-shaft. Take it back.
+  > Need: Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  [led] ["oubliette__cut_aled_hale_loose_from_the_wheel_shaft", "take_pile(region__member_party_1)"]
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.')]
+  P oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft | Cut Aled Hale loose from the wheel-shaft ['undertaking', 'companionship']  2
+  P company/0:Gather up what lies here, for Ifor | Gather up what lies here, for Ifor ['exploration']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here   20
+  R oubliette__held_1#look | Collect your light mace for Ifor   
+  R oubliette__held_2#look | Collect your studded leather armor for Ifor   
+  R oubliette__held_3#look | Collect your holy symbol for Ifor   
+  R oubliette__held_4#look | Collect your candle for Ifor   
+  R talk_to(oubliette__miller) | Talk to Aled Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   670
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   130
+  (+1 hidden routine rests)
+== turn 26 outcome | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > You gather up what lies here.
+  > You gather your light mace, your studded leather armor, your holy symbol and your candle.
+  > Following: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.
+  [led] ["oubliette__cut_aled_hale_loose_from_the_wheel_shaft"]
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft | Cut Aled Hale loose from the wheel-shaft ['undertaking', 'companionship']  2
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P company/0:Slip out through the wheel-slot to the ford · unlikely · one try | Slip out through the wheel-slot to the ford · unlikely · one try ['exploration'] ['warned'] 10
+  R company/0:Search here | Search here  ['warned'] 20
+  R talk_to(oubliette__miller) | Talk to Aled Hale   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 670
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 130
+  (+2 hidden routine rests)
+== turn 27 outcome | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > Two rats the size of cats come up out of the race, squealing.
+  > Aled Hale nods to you, and says nothing until you do.
+  > The race rats are watching you. In a few minutes they will be on you.
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "frontier", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P focus:place | Take your leave []  
+  (+0 hidden routine rests)
+== turn 27 inspect | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 2}
+  > the wheel-race cellar · 30 Haysel, 9:59 a.m.
+  > Black water runs under the floor. Grey daylight falls through the wheel-slot. A bell-rope runs up through the vault. At the race-edge, an iron grating shuts the wet pen’s drain. Wenna’s fingers grip it from below. An iron bar hangs on a hook on the wheel-shaft.
+  > The ford-keepers’ bell-rope, rung when a toll-dodger ran. It runs up to the bell over the yard gate. One pull wakes the barn.
+  > The rats are between you and the rope.
+  > Aled Hale, the miller at the ford, roped to his own wheel-shaft, is here. The race rats, the rats of the millrace, fat on the mill’s grain, are here.
+  > Following: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.
+  > Need: Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  > Provisions: Food for 2 days.
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "frontier", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill [] ['warned'] 2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+1 hidden routine rests)
+== turn None None | at None | None
+  [error] "not offered: oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft"
+  aims: []
+  (+0 hidden routine rests)
+== turn 28 fight | at None | None
+  > You fall on the race rats.
+  > Rat 1 and Rat 2 scurry at Ifor together, teeth first.
+  > Ifor 9/9 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Ifor fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person | Aquatic Bolt at Rat 1 ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person_2 | Aquatic Bolt at Rat 2 ['danger']  
+  R fight:cure_minor:region__party_1 | Cure Minor Wounds at Ifor ['danger']  
+  R fight:gloom:region__party_1 | Gloom ['danger']  
+  R fight:heat_drain:oubliette__rats_person | Heat Drain at Rat 1 ['danger']  
+  R fight:heat_drain:oubliette__rats_person_2 | Heat Drain at Rat 2 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person | Shadow Mote at Rat 1 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person_2 | Shadow Mote at Rat 2 ['danger']  
+  R fight:smite:oubliette__rats_person | Smite Evil at Rat 1 ['danger']  
+  R fight:smite:oubliette__rats_person_2 | Smite Evil at Rat 2 ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 29 fight | at None | None
+  > Ifor strikes at Rat 1 and misses.
+  > Rat 2's gnawing bite misses Ifor.
+  > Rat 1's gnawing bite catches Ifor, for 2.
+  > Rat 1 and Rat 2 scurry at Ifor together, teeth first.
+  > Ifor 7/9 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Ifor fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person | Aquatic Bolt at Rat 1 ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person_2 | Aquatic Bolt at Rat 2 ['danger']  
+  R fight:cure_minor:region__party_1 | Cure Minor Wounds at Ifor ['danger']  
+  R fight:gloom:region__party_1 | Gloom ['danger']  
+  R fight:heat_drain:oubliette__rats_person | Heat Drain at Rat 1 ['danger']  
+  R fight:heat_drain:oubliette__rats_person_2 | Heat Drain at Rat 2 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person | Shadow Mote at Rat 1 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person_2 | Shadow Mote at Rat 2 ['danger']  
+  R fight:smite:oubliette__rats_person | Smite Evil at Rat 1 ['danger']  
+  R fight:smite:oubliette__rats_person_2 | Smite Evil at Rat 2 ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 30 fight | at None | None
+  > Ifor strikes at Rat 1 and misses. Ifor bleeds, for 2. Ifor's wound festers.
+  > Rat 2's gnawing bite misses Ifor.
+  > Rat 1's gnawing bite misses Ifor.
+  > Rat 2's gnawing bite catches Ifor, for 3. Ifor winces, and still looks round to see who else is hurt.
+  > Rat 1's gnawing bite misses Ifor.
+  > Ifor 2/9 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Ifor fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person | Aquatic Bolt at Rat 1 ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person_2 | Aquatic Bolt at Rat 2 ['danger']  
+  R fight:cure_minor:region__party_1 | Cure Minor Wounds at Ifor ['danger']  
+  R fight:gloom:region__party_1 | Gloom ['danger']  
+  R fight:heat_drain:oubliette__rats_person | Heat Drain at Rat 1 ['danger']  
+  R fight:heat_drain:oubliette__rats_person_2 | Heat Drain at Rat 2 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person | Shadow Mote at Rat 1 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person_2 | Shadow Mote at Rat 2 ['danger']  
+  R fight:smite:oubliette__rats_person | Smite Evil at Rat 1 ['danger']  
+  R fight:smite:oubliette__rats_person_2 | Smite Evil at Rat 2 ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 31 arrive | at region__s1_oubliette_pit | Ifor, human cleric, 2 of 9 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill
+  > A bottle-shaped pit of wet stone and old straw.
+  > Ifor uses Flee. Ifor gets away.
+  > You are clear of the fight.
+  > The rats come at your ankles, all together.
+  > Need: Ifor: 2 of 9 · Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [need] ["Ifor: 2 of 9", "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "exit:region__s1_oubliette_cellar", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'companionship']  2
+  P mend:region__party_1 | Tend Ifor: cast Cure Minor Wounds []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   660
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   120
+  R company/0:Take your leave | Take your leave of Aled Hale   
+  (+2 hidden routine rests)
+== turn 31 inspect | at region__s1_oubliette_pit | Ifor, human cleric, 2 of 9 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 10:09 a.m.
+  > A bottle-shaped pit of wet stone and old straw.
+  > Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.
+  > Following: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.
+  > Need: Ifor: 2 of 9 · Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  > Provisions: Food for 2 days.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [need] ["Ifor: 2 of 9", "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "exit:region__s1_oubliette_cellar", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'companionship']  2
+  P mend:region__party_1 | Tend Ifor: cast Cure Minor Wounds []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   660
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   120
+  R company/0:Take your leave | Take your leave of Aled Hale   
+  (+2 hidden routine rests)
+== turn 32 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 2}
+  > Ifor uses Cure Minor Wounds on Ifor.
+  > Ifor recovers 1 HP (3 HP).
+  > Need: Ifor: 3 of 9, tended · Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [need] ["Ifor: 3 of 9, tended", "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "exit:region__s1_oubliette_cellar", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'companionship']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   650
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   110
+  (+2 hidden routine rests)
+== turn 33 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 2}
+  > An hour passes.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [need] ["Ifor: 3 of 9, tended", "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "exit:region__s1_oubliette_cellar", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'companionship']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  (+2 hidden routine rests)
+== turn 33 inspect | at region__s1_oubliette_pit | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 11:11 a.m.
+  > A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.
+  > Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.
+  > Following: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.
+  > Need: Ifor: 3 of 9, tended · Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  > Provisions: Food for 2 days.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [need] ["Ifor: 3 of 9, tended", "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "exit:region__s1_oubliette_cellar", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'companionship']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  (+2 hidden routine rests)
+== turn 34 arrive | at region__s1_oubliette_cellar | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 2}
+  > the wheel-race cellar
+  > Grey daylight falls through the wheel-slot.
+  > The race rats are here, each a brown rat of the barns.
+  > They are watching you. In 7 minutes they will be on you.
+  [need] ["Ifor: 3 of 9, tended", "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "frontier", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  R oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+1 hidden routine rests)
+== turn 35 arrive | at region__s1_oubliette_yard | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 2}
+  > the mill yard at the ford above Streamhold · windy
+  > Full daylight. The wheel stands still over the ford.
+  > Captain Morrow is here.
+  > Captain Morrow turns from the wheel, his axe already out.
+  > Six riders tumble out of the barn, belts in their hands.
+  [led] ["go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_cellar)"]
+  [need] ["Ifor: 3 of 9, tended", "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "exit:region__s1_oubliette_cellar", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.'), ('oubliette__o_morrow', 'Captain Morrow stands in the mill yard, under the noose on the wheel. Trick him or beat him.'), ('oubliette__o_slip', 'Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.')]
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['undertaking', 'companionship']  2
+  P oubliette__captain/0:Tell Morrow he has no right to the mill · unlikely · one try | Tell Morrow he has no right to the mill · unlikely · one try ['danger', 'knowledge'] ['warned'] 5
+  P oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · unlikely · one try | Tell Morrow the silver lies in the toll-pit · unlikely · one try ['danger', 'knowledge'] ['warned'] 5
+  R oubliette__captain/0:Attack | Attack Captain Morrow ['danger'] ['fight'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+1 hidden routine rests)
+== turn 36 outcome | at region__s1_oubliette_yard | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 2}
+  > Morrow takes a lantern and goes down the ford-keepers’ ladder. You draw the ladder up after him. ‘Hale! Hale, you dog!’ Without their captain, his riders saddle and splash away over the ford.
+  > Under the boards, Morrow shouts himself hoarse.
+  > The wheel turns again over the ford.
+  > An aim: Go to Finnan's house and ask after the work in Streamhold that others will not do · follow 1
+  > Need: Ifor: 3 of 9, tended
+  [need] ["Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do."), ('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_approach | To the road into Streamhold ['exploration']  20
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['companionship']  2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   580
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   40
+  (+3 hidden routine rests)
+== turn 37 outcome | at region__s1_oubliette_yard | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 2}
+  > 30 Haysel, afternoon
+  > An hour passes.
+  [need] ["Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do."), ('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_approach | To the road into Streamhold ['exploration']  20
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['companionship']  2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   520
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   340
+  (+3 hidden routine rests)
+== turn 38 outcome | at region__s1_oubliette_yard | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 1}
+  > 30 Haysel, night
+  > The wind gets up as the light goes. It is dark.
+  > You give up 1 ration (1 left).
+  > Sky: An old crescent moon.
+  > Provisions: Food for 1 day.
+  [need] ["Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do."), ('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P travel:region__s1_green | To the landing at Streamhold ['exploration'] ['night'] 30
+  P exit:region__s1_approach | To the road into Streamhold [] ['night'] 20
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['companionship']  2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until first light | Wait until first light   540
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   540
+  R company/0:Lie back and watch the sky | Lie back and watch the sky   30
+  (+2 hidden routine rests)
+== turn 38 inspect | at region__s1_oubliette_yard | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 1}
+  > the mill yard at the ford above Streamhold · 30 Haysel, 9:00 p.m. · windy
+  > The wheel turns again over the ford.
+  > An aim: Go to Finnan's house and ask after the work in Streamhold that others will not do · follow 1
+  > Need: Ifor: 3 of 9, tended
+  > Sky: An old crescent moon.
+  > Provisions: Food for 1 day.
+  [need] ["Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do."), ('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P travel:region__s1_green | To the landing at Streamhold ['exploration'] ['night'] 30
+  P exit:region__s1_approach | To the road into Streamhold [] ['night'] 20
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['companionship']  2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until first light | Wait until first light   540
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   540
+  R company/0:Lie back and watch the sky | Lie back and watch the sky   30
+  (+2 hidden routine rests)
+== turn 39 outcome | at region__s1_oubliette_yard | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 1}
+  > 1 Harvest, morning
+  > The wind keeps on through the last of the night, and the morning comes up hard and bright.
+  > It is a long time since you slept. You are weary, and will fight the worse for it until you sleep.
+  > Need: Weary · Ifor: 3 of 9, tended
+  > Provisions: Food for 1 day.
+  [need] ["Weary", "Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do."), ('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_approach | To the road into Streamhold ['exploration']  20
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['companionship']  2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   900
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   360
+  (+3 hidden routine rests)
+== turn 39 inspect | at region__s1_oubliette_yard | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 1}
+  > the mill yard at the ford above Streamhold · 1 Harvest, 6:00 a.m. · windy
+  > The wheel turns again over the ford.
+  > An aim: Go to Finnan's house and ask after the work in Streamhold that others will not do · follow 1
+  > Need: Weary · Ifor: 3 of 9, tended
+  > Sky: Daylight.
+  > Provisions: Food for 1 day.
+  [need] ["Weary", "Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do."), ('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_approach | To the road into Streamhold ['exploration']  20
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['companionship']  2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   900
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   360
+  (+3 hidden routine rests)
+== turn 40 arrive | at region__s1_taproom | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 1}
+  > Finnan's house
+  > A fire in the middle of the floor, and the smoke going up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door.
+  > ‘Thea there is looking for work,’ says Finnan. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > The children of Streamhold play at Garrick Thorne killing the Blackwater wolf. He is the town’s hero. Wax runs out under a narrow door off the green, white and warm. Boats put in at Streamhold because the Mosspool is shallow and foul everywhere else along this shore. What boats bring in, carts take away. The oldest house in Streamhold is the Haywards’. The old woods come down to the last field above Streamhold.
+  > Provisions: Food for 1 day.
+  [need] ["Weary", "Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_innkeeper#talk | Ask Finnan about the old woods ['exploration', 'knowledge']  
+  P travel:region__s1_shrine | To the shrine of Lugh ['exploration']  2
+  P region__s1_traveller#talk | Thea: whether she would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   870
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   330
+  (+4 hidden routine rests)
+== turn 41 arrive | at region__s1_shrine | Ifor, human cleric, 3 of 9 | purse {'coin': 12, 'rations': 1}
+  > the shrine of Lugh
+  > A painted wall under a deep eave, kept out of the weather: the painted wall of Lugh, the Long-Armed. Offerings of timber lie before it.
+  [need] ["Weary", "Ifor: 3 of 9, tended"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P follow:origin__work_woods | Resolve to ask Finnan []  
+  P travel:region__s1_shop | To Levan's store ['exploration']  2
+  P region__s1_priest#talk | Talk to Samwise — take a pallet by the shrine's fire, and a bowl of what is in the pot []  
+  P company/0:Rest six hours | Rest six hours []  360
+  R region__s1_altar#look | Leave an offering, and ask the god's favour for Ifor · 4 coin   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   870
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   330
+  (+5 hidden routine rests)
+== turn 42 outcome | at region__s1_shrine | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 1}
+  > 1 Harvest, afternoon
+  > You eat, bind your hurts and sleep for six hours.
+  > Ifor recovers 6 HP (9 HP).
+  > You lose tended.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P follow:origin__work_woods | Resolve to ask Finnan []  
+  P travel:region__s1_shop | To Levan's store ['exploration']  2
+  P region__s1_priest#talk | Talk to Samwise []  
+  R region__s1_altar#look | Leave an offering, and ask the god's favour for Ifor · 4 coin   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   510
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   330
+  R company/0:Rest six hours | Rest six hours   360
+  (+5 hidden routine rests)
+== turn 43 outcome | at region__s1_shrine | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > ‘A new face,’ says Samwise. ‘What brings you?’
+  > Provisions: No food.
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_priest#talk | Ask Samwise what the matter is in Streamhold []  
+  P take_leave(region__s1_priest) | Take your leave of Samwise []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 44 outcome | at region__s1_shrine | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > ‘Births and burials,’ says Samwise. ‘Now and then a sprain from the woods.’
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_priest#talk | Ask Samwise what the shrine is short of ['knowledge']  
+  P take_leave(region__s1_priest) | Take your leave of Samwise []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 45 outcome | at region__s1_shrine | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > ‘It is a fine shrine, if you like rain on your head,’ says Samwise. ‘The bell went under the stones with the last keeper, who never came up.’
+  > ‘Have you eaten?’ says Samwise. ‘You have come a long way.’
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_priest#talk | Give Samwise 5 coin for the shrine []  
+  P region__s1_priest/0:Talk/0:Pay Samwise 10 coin to have the thatch mended | Pay Samwise 10 coin to have the thatch mended []  
+  P take_leave(region__s1_priest) | Take your leave of Samwise []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 46 outcome | at region__s1_shrine | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > ‘Come back and tell me how it goes!’ calls Samwise after you.
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P follow:origin__work_woods | Resolve to ask Finnan []  
+  P travel:region__s1_shop | To Levan's store ['exploration']  2
+  R region__s1_altar#look | Leave an offering, and ask the god's favour for Ifor · 4 coin   
+  R region__s1_priest#talk | Talk to Samwise   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   510
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   330
+  R company/0:Try to rest, with nothing to eat | Try to rest, with nothing to eat   1
+  (+5 hidden routine rests)
+== turn 47 arrive | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > Levan's store
+  > A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P follow:origin__work_woods | Resolve to ask Finnan []  
+  P travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  P region__s1_merchant#talk | Talk to Levan []  
+  P exit:region__s1_green | To the landing at Streamhold []  1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   510
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   330
+  (+5 hidden routine rests)
+== turn 48 outcome | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > Levan takes in your road dust. ‘What do you need?’
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_merchant#talk | Ask Levan what the matter is in Streamhold []  
+  P focus:trade:on | Trade []  
+  P take_leave(region__s1_merchant) | Take your leave of Levan []  
+  (+0 hidden routine rests)
+== turn 48 inspect | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > Levan's store · 1 Harvest, 12:35 p.m. · windy
+  > A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Levan, a keeper of the store at Streamhold, who sells what the woods ask for and buys what comes out of them, is here.
+  > An aim: Ask Finnan · follow 1
+  > Sky: Daylight.
+  > Provisions: No food.
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_merchant/0:Sell your light mace — 2 coin | Sell your light mace to Levan [] ['grave'] 
+  P region__s1_merchant/0:Sell your studded leather armor — 15 coin | Sell your studded leather armor to Levan [] ['grave'] 
+  P region__s1_merchant/0:Sell your holy symbol — 2 coin | Sell your holy symbol to Levan []  
+  P focus:page:1 | More… []  
+  P focus:trade:off | Back []  
+  (+0 hidden routine rests)
+== turn 48 inspect | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 12, 'rations': 0}
+  > Levan's store · 1 Harvest, 12:35 p.m. · windy
+  > A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Levan, a keeper of the store at Streamhold, who sells what the woods ask for and buys what comes out of them, is here.
+  > An aim: Ask Finnan · follow 1
+  > Sky: Daylight.
+  > Provisions: No food.
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_merchant/0:Sell your candle — 1 coin | Sell your candle to Levan []  
+  P region__s1_merchant/0:Buy/0:A ration — 2 coin | Buy one ration from Levan · 2 coin []  
+  P region__s1_merchant/0:Buy/0:A torch — 1 coin | Buy a torch for Ifor · 1 coin []  
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+  (+0 hidden routine rests)
+== turn 49 outcome | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 10, 'rations': 1}
+  > Levan counts the coins and hands over a ration.
+  > You gain 1 ration; you give up 2 coin (10 left).
+  > Provisions: Food for 1 day.
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_merchant/0:Sell your candle — 1 coin | Sell your candle to Levan []  
+  P region__s1_merchant/0:Buy/0:A ration — 2 coin | Buy one ration from Levan · 2 coin []  
+  P region__s1_merchant/0:Buy/0:A torch — 1 coin | Buy a torch for Ifor · 1 coin []  
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+  (+0 hidden routine rests)
+== turn 50 outcome | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 8, 'rations': 2}
+  > Levan counts the coins and hands over a ration.
+  > You gain 1 ration; you give up 2 coin (8 left).
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_merchant/0:Sell your candle — 1 coin | Sell your candle to Levan []  
+  P region__s1_merchant/0:Buy/0:A ration — 2 coin | Buy one ration from Levan · 2 coin []  
+  P region__s1_merchant/0:Buy/0:A torch — 1 coin | Buy a torch for Ifor · 1 coin []  
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+  (+0 hidden routine rests)
+== turn 51 outcome | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 7, 'rations': 2}
+  > Levan is paid, and you take a torch.
+  > You give up 1 coin (7 left).
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_merchant/0:Sell your holy symbol — 2 coin | Sell your holy symbol to Levan []  
+  P region__s1_merchant/0:Sell your candle — 1 coin | Sell your candle to Levan []  
+  P region__s1_merchant/0:Buy/0:A ration — 2 coin | Buy one ration from Levan · 2 coin []  
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+  (+0 hidden routine rests)
+== turn 51 inspect | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 7, 'rations': 2}
+  > Levan's store · 1 Harvest, 12:44 p.m. · windy
+  > A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Levan, a keeper of the store at Streamhold, who sells what the woods ask for and buys what comes out of them, is here.
+  > An aim: Ask Finnan · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_merchant/0:Talk/0:Ask Levan what the matter is in Streamhold | Ask Levan what the matter is in Streamhold []  
+  P focus:trade:on | Trade []  
+  P take_leave(region__s1_merchant) | Take your leave of Levan []  
+  (+0 hidden routine rests)
+== turn 52 outcome | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 7, 'rations': 2}
+  > ‘Look after yourself,’ says Levan. ‘I mean it.’
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P follow:origin__work_woods | Resolve to ask Finnan []  
+  P travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  P exit:region__s1_green | To the landing at Streamhold []  1
+  R region__s1_merchant#talk | Talk to Levan   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   500
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   320
+  (+5 hidden routine rests)
+== turn 52 inspect | at region__s1_shop | Ifor, human cleric, 9 of 9 | purse {'coin': 7, 'rations': 2}
+  > Levan's store · 1 Harvest, 12:44 p.m. · windy
+  > A long low room under the eaves, sacks and coils of rope along one wall and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Levan, a keeper of the store at Streamhold, who sells what the woods ask for and buys what comes out of them, is here.
+  > Following: Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [led] ["travel:region__s1_taproom"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [going] {"kind": "step", "act": "travel:region__s1_taproom"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P travel:region__s1_taproom | To Finnan's house ['undertaking']  2
+  P travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  P exit:region__s1_green | To the landing at Streamhold []  1
+  P travel:region__s1_wood_edge | To the edge of the old woods ['exploration']  21
+  R region__s1_merchant#talk | Talk to Levan   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   500
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   320
+  (+3 hidden routine rests)
+== turn 53 arrive | at region__s1_taproom | Ifor, human cleric, 9 of 9 | purse {'coin': 7, 'rations': 2}
+  > Finnan's house
+  > A fire in the middle of the floor, and the smoke going up through the thatch.
+  [led] ["region__s1_wood_asked"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [going] {"kind": "step", "act": "region__s1_innkeeper#talk"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('origin__work_woods', 'Ask Finnan, woodwright at Streamhold, about the old woods: what pays in Streamhold comes out of them.')]
+  P region__s1_innkeeper#talk | Ask Finnan about the old woods ['undertaking', 'knowledge']  
+  P region__s1_traveller#talk | Thea: whether she would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  P region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   500
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   320
+  (+6 hidden routine rests)
+== turn 54 outcome | at region__s1_taproom | Ifor, human cleric, 9 of 9 | purse {'coin': 7, 'rations': 2}
+  > ‘Go up by the field path and stay on the ride,’ says Finnan. ‘Bring back woundwort: there’s a price for it here. Keep out of the holly, where a boar has had two dogs this year.’
+  > Finnan looks at your boots before your face.
+  > ‘You’re not from here. What brings you up to the old woods?’
+  > An aim: The old stones lie up the ride · follow 1
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [next] {"text": "The old stones lie up the ride, under the beeches.", "follow": "region__s1_wood_go"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P region__s1_innkeeper#talk | Say you are going up to the old stones ['exploration', 'knowledge']  
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_traveller#talk | Thea: whether she would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Talk/0:Say you have come for herbs | Say you have come for herbs ['exploration', 'knowledge']  
+  R region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Say you are only passing through · an even chance · one try | Say you are only passing through · an even chance · one try ['knowledge']  1
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Ifor to read the woods | Pay Finnan 5 coin to teach Ifor to read the woods ['exploration']  60
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   500
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   320
+  (+7 hidden routine rests)
+== turn 55 outcome | at region__s1_taproom | Ifor, human cleric, 9 of 9 | purse {'coin': 7, 'rations': 2}
+  > ‘My company was paid off at midsummer. I have my kit, a bad knee and no reason to be anywhere. If you are going anywhere, I would come along.’
+  > Thea would join the company: a human warrior of level 1, asking 6 coin. Can defend, guard, taunt, steel yourself, cleave, prepare charge, charge, set spear, second wind, sweeping strike.
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:6"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P region__s1_innkeeper#talk | Say you are going up to the old stones ['exploration']  
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_traveller#talk | Ask Thea to join the company ['companionship', 'knowledge']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  P focus:on | Ask Thea to go on []  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Talk/0:Say you have come for herbs | Say you have come for herbs ['exploration', 'knowledge']  
+  R region__s1_ant_oswy#talk | Talk to Oswy Hart ['knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Say you are only passing through · an even chance · one try | Say you are only passing through · an even chance · one try ['knowledge']  1
+  R region__s1_innkeeper/0:Pay Finnan 5 coin to teach Ifor to read the woods | Pay Finnan 5 coin to teach Ifor to read the woods ['exploration']  60
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   500
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   320
+  (+7 hidden routine rests)
+== turn 56 outcome | at region__s1_taproom | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > Thea weighs the coin, and nods. ‘For that, I’ll go as far as you like.’
+  > You give up 6 coin (1 left); Thea joins you.
+  [company] ["Thea, human warrior, 15 of 15"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P region__s1_innkeeper#talk | Say you are going up to the old stones ['exploration']  
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  P region__s1_ant_oswy#talk | Oswy Hart: the antlers ['knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Talk/0:Say you have come for herbs | Say you have come for herbs ['exploration', 'knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Say you are only passing through · an even chance · one try | Say you are only passing through · an even chance · one try ['knowledge']  1
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   490
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   310
+  (+7 hidden routine rests)
+== turn 56 inspect | at region__s1_taproom | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > Finnan's house · 1 Harvest, 12:51 p.m. · windy
+  > A fire in the middle of the floor, and the smoke going up through the thatch. Bunches of herbs hang from the rafters, and skins are stretched on frames by the door. Whoever comes out of the woods comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench. Antlers hang on every wall here: sconces made of them, hooks made of them, a chandelier of them over the fire. A board on the wall is ruled into six depths, one under another, the lower ones bare of chalk. Above it Gervase Gosling and Jennet Gosling are cut and struck through: hands the barrow under the beeches kept.
+  > A map of the country is pinned up by the door, drawn in a careful hand.
+  > At the window table an old woman lays out patience with cards as soft as cloth. She cheats, slowly and with great care.
+  > The tally-board hangs by the door, chalked with the Company’s work.
+  > Finnan, a woodwright at Streamhold, who trades in what the woods give and hears what is seen in them, is here. Oswy Hart, a big, soft-spoken hunter who brings the house its venison, is here. Garrick Thorne, a grey, broad old man with a famous sword he no longer draws, is here. So are Morwen Ashlock and Juliana Pendle.
+  > An aim: The old stones lie up the ride · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [company] ["Thea, human warrior, 15 of 15"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P region__s1_innkeeper#talk | Say you are going up to the old stones ['exploration']  
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  P region__s1_ant_oswy#talk | Oswy Hart: the antlers ['knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Talk/0:Say you have come for herbs | Say you have come for herbs ['exploration', 'knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Say you are only passing through · an even chance · one try | Say you are only passing through · an even chance · one try ['knowledge']  1
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R exit:region__s1_green | To the landing at Streamhold   1
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   490
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   310
+  (+7 hidden routine rests)
+== turn 57 arrive | at region__s1_oubliette_yard | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > the mill yard at the ford above Streamhold
+  > The wheel turns again over the ford.
+  [company] ["Thea, human warrior, 15 of 15"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.'), ('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P travel:region__s1_wood_edge | To the edge of the old woods ['exploration']  50
+  P exit:region__s1_approach | To the road into Streamhold []  20
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar ['companionship']  2
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   460
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   280
+  (+9 hidden routine rests)
+== turn 58 arrive | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > the wheel-race cellar
+  > A bell-rope runs up through the vault.
+  > The race rats are here, each a brown rat of the barns.
+  > They are watching you. In 6 minutes they will be on you.
+  [company] ["Thea, human warrior, 15 of 15"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.'), ('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold []  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+3 hidden routine rests)
+== turn 59 fight | at None | None
+  > You fall on the race rats.
+  > Rat 1 and Rat 2 scurry at Thea together, teeth first.
+  > Ifor 9/9 · Thea 15/15 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Ifor fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person | Aquatic Bolt at Rat 1 ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person_2 | Aquatic Bolt at Rat 2 ['danger']  
+  R fight:cure_minor:region__party_1 | Cure Minor Wounds at Ifor ['danger']  
+  R fight:cure_minor:region__s1_traveller_person | Cure Minor Wounds at Thea ['danger']  
+  R fight:gloom:region__party_1 | Gloom ['danger']  
+  R fight:heat_drain:oubliette__rats_person | Heat Drain at Rat 1 ['danger']  
+  R fight:heat_drain:oubliette__rats_person_2 | Heat Drain at Rat 2 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person | Shadow Mote at Rat 1 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person_2 | Shadow Mote at Rat 2 ['danger']  
+  R fight:smite:oubliette__rats_person | Smite Evil at Rat 1 ['danger']  
+  R fight:smite:oubliette__rats_person_2 | Smite Evil at Rat 2 ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 60 fight | at None | None
+  > Ifor hits Rat 1 with the light mace, for 6. It falls. Ifor stands over what is left a moment, breathing hard, and does not look pleased.
+  > Rat 2 darts at Thea's ankles, teeth first.
+  > Ifor 9/9 · Thea 15/15 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:region__s1_traveller_person | Flee []  
+  P fight:auto | Let Thea fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:region__s1_traveller_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_traveller_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_traveller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__rats_person_2 | Sweeping Strike at Rat 2 ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:region__s1_traveller_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_traveller_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_traveller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Ifor ['danger']  
+  R fight:guard:region__s1_traveller_person | Guard at Thea ['danger']  
+  (+0 hidden routine rests)
+== turn 61 fight | at None | None
+  > Thea strikes at Rat 2 and misses.
+  > Rat 2's gnawing bite catches Thea, for 2. Thea does not bleed from it.
+  > Rat 2 darts at Thea's ankles, teeth first.
+  > Ifor 9/9 · Thea 13/15 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Ifor fight this turn []  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:aqua_bolt:oubliette__rats_person_2 | Aquatic Bolt at Rat 2 ['danger']  
+  R fight:cure_minor:region__party_1 | Cure Minor Wounds at Ifor ['danger']  
+  R fight:cure_minor:region__s1_traveller_person | Cure Minor Wounds at Thea ['danger']  
+  R fight:gloom:region__party_1 | Gloom ['danger']  
+  R fight:heat_drain:oubliette__rats_person_2 | Heat Drain at Rat 2 ['danger']  
+  R fight:shadow_mote:oubliette__rats_person_2 | Shadow Mote at Rat 2 ['danger']  
+  R fight:smite:oubliette__rats_person_2 | Smite Evil at Rat 2 ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 62 outcome | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > Ifor hits Rat 2 with the light mace, for 7. It falls. Rat 1 is beaten, and yields. It is beaten, and yields.
+  > The fight is won.
+  > The rats slide back into the race and are gone.
+  > ‘Who’s there? If you’re Morrow’s, get it over with.’
+  > A man roped to the wheel-shaft lifts his swollen face.
+  [company] ["Thea, human warrior, 13 of 15"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft | Cut Aled Hale loose from the wheel-shaft ['companionship']  2
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  R company/0:Search here | Search here   20
+  R company/0:Take the iron bar off the wheel-shaft | Take the iron bar off the wheel-shaft ['exploration']  1
+  R talk_to(oubliette__miller) | Talk to Aled Hale   
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R mend:region__s1_traveller_person | Tend Thea: cast Cure Minor Wounds, by Ifor   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   450
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   270
+  (+3 hidden routine rests)
+== turn 63 outcome | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > The ropes fall. Aled takes his threshing-flail off its hook.
+  > ‘Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they’re all on us. Then I’ll stand with you.’
+  > Aled cuts the noose down from the wheel and stays by his mill.
+  [company] ["Thea, human warrior, 13 of 15"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here   20
+  R company/0:Take the iron bar off the wheel-shaft | Take the iron bar off the wheel-shaft ['exploration']  1
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R mend:region__s1_traveller_person | Tend Thea: cast Cure Minor Wounds, by Ifor   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   450
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   270
+  (+3 hidden routine rests)
+== turn 64 outcome | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > The bar is cold and heavy, long enough to lever with.
+  [company] ["Thea, human warrior, 13 of 15"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P company/0:Lever up the race-grating, and pull Wenna out | Lever up the race-grating, and pull Wenna out ['exploration']  10
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here   20
+  R oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R mend:region__s1_traveller_person | Tend Thea: cast Cure Minor Wounds, by Ifor   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   450
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   270
+  (+3 hidden routine rests)
+== turn 65 outcome | at region__s1_oubliette_cellar | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor. ‘Took you long enough.’
+  > ‘Good. Now that bell-rope, before one of them up there leans on it.’
+  > ‘A real blade. Maybe you’re some use after all.’
+  > ‘They rode for Streamhold. I’m coming. I want to see where they stop.’
+  [company] ["Thea, human warrior, 13 of 15", "Wenna Hale, human warrior, 12 of 12"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here   20
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R mend:region__s1_traveller_person | Tend Thea: cast Cure Minor Wounds, by Ifor   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   440
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   260
+  (+3 hidden routine rests)
+== turn 66 arrive | at region__s1_oubliette_pit | Ifor, human cleric, 9 of 9 | purse {'coin': 1, 'rations': 2}
+  > the oubliette under the mill
+  > A bottle-shaped pit of wet stone and old straw.
+  > Captain Morrow is here.
+  > Captain Morrow will give you a few minutes, no more.
+  [company] ["Thea, human warrior, 13 of 15", "Wenna Hale, human warrior, 12 of 12"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P oubliette__captain/0:Attack | Attack Captain Morrow ['danger'] ['fight'] 10
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar [] ['warned'] 2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+3 hidden routine rests)
+== turn 67 fight | at None | None
+  > You fall on Captain Morrow.
+  > Captain Morrow swings low at Ifor's legs. That could bring Ifor down.
+  > Ifor 9/9 · Thea 13/15 · Wenna Hale 12/12 | against you: Captain Morrow 20/20
+  aims: []
+  P fight:melee:oubliette__captain_person | Melee Attack at Captain Morrow ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Ifor fight this turn []  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:aqua_bolt:oubliette__captain_person | Aquatic Bolt at Captain Morrow ['danger']  
+  R fight:cure_minor:region__party_1 | Cure Minor Wounds at Ifor ['danger']  
+  R fight:cure_minor:region__s1_traveller_person | Cure Minor Wounds at Thea ['danger']  
+  R fight:cure_minor:oubliette__wenna_person | Cure Minor Wounds at Wenna Hale ['danger']  
+  R fight:gloom:region__party_1 | Gloom ['danger']  
+  R fight:heat_drain:oubliette__captain_person | Heat Drain at Captain Morrow ['danger']  
+  R fight:shadow_mote:oubliette__captain_person | Shadow Mote at Captain Morrow ['danger']  
+  R fight:smite:oubliette__captain_person | Smite Evil at Captain Morrow ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 68 fight | at None | None
+  > Ifor uses Smite Evil on Captain Morrow. Captain Morrow takes 3 radiant damage. Captain Morrow cannot see.
+  > Captain Morrow swings low at Ifor's legs. That could bring Ifor down.
+  > Ifor 9/9 · Thea 13/15 · Wenna Hale 12/12 | against you: Captain Morrow 17/20
+  aims: []
+  P fight:melee:oubliette__captain_person | Melee Attack at Captain Morrow ['danger']  
+  P fight:flee:region__s1_traveller_person | Flee []  
+  P fight:auto | Let Thea fight this turn []  
+  R fight:cleave:oubliette__captain_person | Cleave at Captain Morrow ['danger']  
+  R fight:defend:region__s1_traveller_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_traveller_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_traveller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__captain_person | Sweeping Strike at Captain Morrow ['danger']  
+  R fight:taunt:oubliette__captain_person | Taunt at Captain Morrow ['danger']  
+  R fight:vigor_up:region__s1_traveller_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_traveller_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_traveller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Ifor ['danger']  
+  R fight:guard:region__s1_traveller_person | Guard at Thea ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 69 fight | at None | None
+  > Thea uses Cleave on Captain Morrow, and misses.
+  > Captain Morrow swings low at Ifor's legs. That could bring Ifor down.
+  > Ifor 9/9 · Thea 13/15 · Wenna Hale 12/12 | against you: Captain Morrow 17/20
+  aims: []
+  P fight:melee:oubliette__captain_person | Melee Attack at Captain Morrow ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:cleave:oubliette__captain_person | Cleave at Captain Morrow ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__captain_person | Sweeping Strike at Captain Morrow ['danger']  
+  R fight:taunt:oubliette__captain_person | Taunt at Captain Morrow ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Ifor ['danger']  
+  R fight:guard:region__s1_traveller_person | Guard at Thea ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 70 fight | at None | None
+  > Wenna Hale hits Captain Morrow with the battleaxe, for 1. The blow does not tear Captain Morrow's armour.
+  > Captain Morrow uses Sweeping Strike on Ifor, and it lands, for 9. Ifor falls.
+  > Captain Morrow uses Cleave on Wenna Hale, and misses.
+  > Ifor 0/9 · Thea 13/15 · Wenna Hale 12/12 | against you: Captain Morrow 16/20
+  aims: []
+  P fight:melee:oubliette__captain_person | Melee Attack at Captain Morrow ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:cleave:oubliette__captain_person | Cleave at Captain Morrow ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__captain_person | Sweeping Strike at Captain Morrow ['danger']  
+  R fight:taunt:oubliette__captain_person | Taunt at Captain Morrow ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__wenna_person | Take the high ground ['danger']  
+  R fight:guard:region__s1_traveller_person | Guard at Thea ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 71 fight | at None | None
+  > Wenna Hale uses Cleave on Captain Morrow, and it lands, for 5. The blow does not tear Captain Morrow's armour.
+  > Ifor 0/9 · Thea 13/15 · Wenna Hale 12/12 | against you: Captain Morrow 11/20
+  aims: []
+  P fight:melee:oubliette__captain_person | Melee Attack at Captain Morrow ['danger']  
+  P fight:flee:region__s1_traveller_person | Flee []  
+  P fight:auto | Let Thea fight this turn []  
+  R fight:defend:region__s1_traveller_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_traveller_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_traveller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__captain_person | Sweeping Strike at Captain Morrow ['danger']  
+  R fight:taunt:oubliette__captain_person | Taunt at Captain Morrow ['danger']  
+  R fight:vigor_up:region__s1_traveller_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_traveller_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_traveller_person | Take the high ground ['danger']  
+  R fight:guard:region__s1_traveller_person | Guard at Thea ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 72 fight | at None | None
+  > Thea hits Captain Morrow with the battleaxe, for 6. Captain Morrow's armour is torn open.
+  > Captain Morrow steps back to catch their breath.
+  > Ifor 0/9 · Thea 13/15 · Wenna Hale 12/12 | against you: Captain Morrow 5/20
+  aims: []
+  P fight:melee:oubliette__captain_person | Melee Attack at Captain Morrow ['danger']  
+  P fight:flee:region__s1_traveller_person | Flee []  
+  P fight:auto | Let Thea fight this turn []  
+  R fight:defend:region__s1_traveller_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_traveller_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_traveller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__captain_person | Sweeping Strike at Captain Morrow ['danger']  
+  R fight:taunt:oubliette__captain_person | Taunt at Captain Morrow ['danger']  
+  R fight:vigor_up:region__s1_traveller_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_traveller_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_traveller_person | Take the high ground ['danger']  
+  R fight:guard:region__s1_traveller_person | Guard at Thea ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  (+0 hidden routine rests)
+== turn 73 outcome | at region__s1_oubliette_pit | Ifor, human cleric, 1 of 9 | purse {'coin': 1, 'rations': 2}
+  > Thea hits Captain Morrow with the battleaxe, for 6. Captain Morrow falls. Ifor comes round, with 1 HP. Captain Morrow is beaten, and yields. Thea chuckles: ‘That was fun!’
+  > The fight is won.
+  > Morrow throws down his axe.
+  > ‘Enough! Enough. Take your mill.’
+  > Need: Ifor: 1 of 9
+  [company] ["Thea, human warrior, 13 of 15", "Wenna Hale, human warrior, 12 of 12"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [need] ["Ifor: 1 of 9"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['exploration']  2
+  P mend:region__party_1 | Tend Ifor: cast Cure Minor Wounds []  2
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R mend:region__s1_traveller_person | Tend Thea: cast Cure Minor Wounds, by Ifor   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   430
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   250
+  (+4 hidden routine rests)
+== turn 73 inspect | at region__s1_oubliette_pit | Ifor, human cleric, 1 of 9 | purse {'coin': 1, 'rations': 2}
+  > the oubliette under the mill · 1 Harvest, 1:59 p.m.
+  > A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.
+  > Captain Morrow, a sell-sword captain who rode all night for the toll-silver, in a red coat gone brown with road dirt, is here.
+  > An aim: The old stones lie up the ride · follow 1
+  > Need: Ifor: 1 of 9
+  > Provisions: Food for 2 days.
+  [company] ["Thea, human warrior, 13 of 15", "Wenna Hale, human warrior, 12 of 12"]
+  [bonds] ["Samwise, incorruptible: acquainted"]
+  [need] ["Ifor: 1 of 9"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie up the ride, under the beeches. Nobody in Streamhold goes there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['exploration']  2
+  P mend:region__party_1 | Tend Ifor: cast Cure Minor Wounds []  2
+  R region__s1_traveller#talk | Talk to Thea ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Aquatic Bolt | Have Ifor prepare Aquatic Bolt in place of Smite Evil, in a first-level slot   
+  R prepare:region__party_1/0:Prepare spells/0:In place of Smite Evil (first-level slot)/0:Heat Drain | Have Ifor prepare Heat Drain in place of Smite Evil, in a first-level slot   
+  R mend:region__s1_traveller_person | Tend Thea: cast Cure Minor Wounds, by Ifor   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   430
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   250
+  (+4 hidden routine rests)

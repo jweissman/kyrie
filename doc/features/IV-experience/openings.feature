@@ -910,8 +910,14 @@ Feature: Openings
       kinds, blind on the rendered page, each resolving Morrow a different way (talked round, outwitted, fought), their
       reports read for whether each way was found and understood; never reported as human acceptance | the owner, 19
       December (asks/2026-12-19-opening-variation-economy.md), split by knot-1219
-    Status: open (19 Dec)
-    How: with the cold-play bots refreshed (OR-8738)
+    Status: open (19 Dec): the page's half unmet (CI holds no agent to play it). Headless first (open-1219, on the
+      runner at 5e1e56b2d, s0, the oubliette; results/2026-12-19-*-knot, judged on the reference loop's version 2): the
+      impatient presser talked Morrow round (judged 39), the careful reader outwitted him into the toll-pit (judged 45,
+      capped at 50 by OR-8802's line, mended), the gold-ignorer dug the silver and never reached the yard (judged 36,
+      held at 1 HP after a cellar fight it had not chosen: OR-8805). No bot fought Morrow as its way out (the careful
+      reader fought him after penning him). Never human acceptance
+    How: with the cold-play bots refreshed (OR-8738): scripts/cold-play.sh on the page where it can run, or the
+      runner; scripts/cold-play/judge.sh for the score
     When: M22-beta, World
 
 

@@ -625,4 +625,8 @@ Feature: Testing instruments
       like these might need refreshing)". The cold-play rounds run again on the current page (the reference loop's
       rubric), the agents' kinds refreshed, their scores held by the exit's condition 7 and reported each night they run | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md)
     Status: open (19 Dec)
+    How: refreshed so far (open-1219): the runner's prompt to version 2 (the player scores nothing), the kit's file
+      rules (a log had never been written: "Edit(/var/…)" is read from the project's root; "//" is absolute), and a
+      judge of its own (scripts/cold-play/judge.sh). Three rounds on the runner judged 45, 39 and 36 (OR-8777). Left:
+      the page's rounds, the round records (doc/cold-play/rounds) and the nightly report
     When: M22-beta, Instruments

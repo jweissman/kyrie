@@ -413,8 +413,12 @@ SCENE THE CELLAR at cellar
     *A man roped to the wheel-shaft lifts his swollen face.*
 * Cut Aled Hale loose from the wheel-shaft [speaker Aled; when Aled is roped in the cellar and Aled is still bound and the company has room; 2 minutes]
     *The ropes fall. Aled takes his threshing-flail off its hook.*
-    ALED. Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they're all on us. Then I'll stand with you.
+    ALED. I'll stand with you.
     (Aled is free) (Aled joins you) -> back
+// What he says of the yard, only while it is so (a cold play, open-1219: cut loose after Morrow was penned and his
+// riders gone, he had still said they slept in the barn).
+* when Aled is with you and Morrow holds the mill and Morrow is in the yard and the bell can ring:
+    ALED. Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they're all on us.
 * when Aled is free and Aled is with you and Aled has yet to tell of the silver: [teaches the charter]
     ALED. Forty years of the lord's share under that floor. The charter gave the mill the toll, and no lord has come for his share since.
 * when Aled is free and Aled is with you and your reason is your sister:

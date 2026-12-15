@@ -46,6 +46,18 @@ describe('an opening in scene form', () => {
   });
   // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is
   // written in Kyr; a calling after an ancestry, and a kind alone, as before.
+  // What Aled says of the yard is said only while it is so (OR-8802, a cold play: cut loose after Morrow was penned and
+  // his riders gone, he had still said they slept in the barn and Morrow stood alone in the yard).
+  it('has Aled tell of the sleeping riders only while Morrow holds the yard and the bell can ring', async () => {
+    const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette'), source = DeclaredLines.text(o.source);
+    const cut = /Action cut_aled_hale_loose[^]*?\n {2}\}/.exec(source)?.[0] ?? '';
+    expect(cut).toContain('I\'ll stand with you');
+    expect(cut).not.toContain('asleep in my barn');
+    const told = source.split('\n').find(l => l.includes('Six riders asleep in my barn')) ?? '';
+    expect(told).toMatch(/holds\(captain, yard\)/);
+    expect(told).toMatch(/at\(captain, yard\)/);
+    expect(told).toMatch(/state\(bellrope, taut\)/);
+  });
   it('reads a breed before its kind in a cast entry', async () => {
     const path = 'data/openings/oubliette/opening.scene', text = readFileSync(path, 'utf8');
     const bred = text.replace('two rats of the first level', 'two midden rats of the first level');
