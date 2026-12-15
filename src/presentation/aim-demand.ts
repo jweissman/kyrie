@@ -5,6 +5,9 @@ import type { Promoted } from './glance-types';
 import { PlayerFrame, type FrameRow } from './player-frame';
 import { Knowing } from './knowing';
 import type { AimLead } from './aim-lead';
+import type { Stand } from './stand';
+import { CompanyRecall } from './company-recall';
+import { KnownWays } from './known-ways';
 
 // A demand on the aim's way (OR-5903): someone here who does not let the company be, and could be fought (a band
 // holding a road, as the page reckons a threat: ArrivalAttention), and an act offered here that would have them let
@@ -19,22 +22,35 @@ import type { AimLead } from './aim-lead';
 // never running the bar.
 export class AimDemand {
   // acting: the offered acts that act on the lead's step (AimContinuity.acting), where none is gold yet. The step,
-  // or, where nothing here would meet the demand, what is said and the way on that is no step.
-  static of(campaign: Campaign, at: { lead: AimLead; acts: Promoted[]; cands: Candidate[]; acting: Candidate[] }):
-    { step: Candidate } | { said: string; on: string } | undefined {
-    const { lead, acts, cands } = at, on = this.going(acts, cands, at.acting);
-    if (!on) { return undefined; }
+  // or, where nothing here would meet the demand, what is said and the way on that is no step. Whether a demand holds
+  // the aim is the world's (stands); which row meets it, or is the way on it holds, the glance's.
+  static of(campaign: Campaign, at: { lead: AimLead; acts: Promoted[]; cands: Candidate[]; acting: Candidate[];
+    stand: Stand }): { step: Candidate } | { said: string; on: string } | undefined {
+    const { acts, cands } = at, held = this.stands(campaign, at.stand, at.lead);
+    const on = this.going(acts, cands, at.acting);
+    if (!held || !on) { return undefined; }
     const frame = PlayerFrame.of(campaign);
-    // Only those whose standing some act of the world's changes: a beast on the road makes no demand.
-    const keepers = this.keepers(campaign, frame).filter(g => !lead.next.includes(g) && this.demands(campaign, g));
-    if (!keepers.length) { return undefined; }
-    const meets = cands.filter(c => !c.held && this.meets(frame.row(c.command ?? c.choice), keepers));
+    const meets = cands.filter(c => !c.held && this.meets(frame.row(c.command ?? c.choice), held.keepers));
     const sure = meets.filter(c => !c.barred).toSorted((a, b) => this.chance(frame, a) - this.chance(frame, b))[0];
     if (sure) { return { step: sure }; }
-    // Nothing here would meet it: the bar said, and the way on past it no step (never led into the fight).
+    return held.said ? { said: held.said, on: on.choice } : undefined;
+  }
+  // Whether a demand holds the aim where the company stands, as the world has it (the lead's ruling on OR-8741, 19
+  // December: the lead's step is the aim's way): someone here who could be fought and does not let the company be,
+  // whose standing some act of the world's changes, and the lead's step leaving this place, by a known way not back
+  // the way the company came. Where the step is here (the drain, where what the aim waits on is taught), nothing holds
+  // it. said: where no act the company can take now would meet it.
+  static stands(campaign: Campaign, stand: Stand, lead: AimLead): { keepers: string[]; said?: string } | undefined {
+    const frame = PlayerFrame.of(campaign), here = stand.here;
+    const keepers = this.keepers(campaign, frame).filter(g => !lead.next.includes(g) && this.demands(campaign, g));
+    const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
+    if (!keepers.length || step.has(here)) { return undefined; }
+    const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true });
+    if (first && first === CompanyRecall.of(campaign).came) { return undefined; }
+    if (frame.rows.some(r => this.meets(r, keepers))) { return { keepers }; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const who = (byId.get(keepers[0]!)?.name ?? keepers[0]!).split(', ')[0];
-    return { said: `The way on is held by ${who}, and nothing here would let you past now.`, on: on.choice };
+    return { keepers, said: `The way on is held by ${who}, and nothing here would let you past now.` };
   }
   // The aim's way on from here, as the glance leads it: a way or a journey gold, not back the way the company came.
   private static going(acts: Promoted[], cands: Candidate[], acting: Candidate[]): { choice: string } | undefined {
