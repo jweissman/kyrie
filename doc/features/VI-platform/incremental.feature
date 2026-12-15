@@ -835,5 +835,12 @@ Feature: Incremental computation
       obstruction, with no topology, knowledge, guard or help reasoning of their own; nothing of the aim written by
       it | asks/2026-12-19-architecture-reframe.md ("Gold continuity is moving upstream correctly"), after OR-8712 and
       OR-8741
-    Status: open (19 Dec)
+    Status: open (19 Dec; first step the same day: AimStand (src/presentation/aim-stand.ts) gathers the world's
+      readings of the aim where the company stands, a keeper beyond, its place shut, its site spent, a demand, its
+      step across the hex, what lies here, help at hand, each read by AimAside when first asked and once a glance;
+      AimContinuity reads them from it, never asking AimAside, AimDemand or AimLeading again (the help and the step
+      across had each been read twice a glance), and AimDemand.of takes the demand as read. The glance's continuance
+      and gold byte for byte the same over five page-lead walks (a1 twice, thorn, d4, kite: 399 glances, 234 frontiers,
+      112 steps, 24 gilded). Left: the light, the deeper site and the frontier's words, which AimContinuity still
+      reads from the screen; AimAside's own topology; and the Stand read by the session and every client alike)
     When: M22-beta, Instruments

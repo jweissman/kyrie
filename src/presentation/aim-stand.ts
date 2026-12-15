@@ -1,0 +1,32 @@
+import type { AimLead } from './aim-lead';
+import type { Stand } from './stand';
+
+// What stands in the aim's way, by kind: a keeper met beyond the company on its way (guard), its place shut to the
+// company (shut) or its site spent (spent), someone here who does not let the company be (demand), its step across the
+// hex with no map (across), what it waits on lying here to be found (lies), and help at hand (help).
+export interface Standing {
+  guard: { room: string; keeper: string; step?: boolean } | undefined; shut: string | undefined;
+  spent: string | undefined; demand: { keepers: string[]; said?: string } | undefined; across: boolean; lies: boolean;
+  help: { who: string; at: string } | undefined;
+}
+// The aim followed as the world has it where the company stands (OR-8751; the owner's reframe of 19 December: "make
+// Stand the authoritative read model and AimContinuity a much smaller projection policy"): its lead, and what stands
+// in its way, each read from the world by AimAside (standing), never from the page's rows; read once a glance, each
+// when first asked. AimContinuity chooses and marks the row that witnesses the lead's next step, or says what stands,
+// from these.
+export class AimStand {
+  private readonly kept = new Map<keyof Standing, unknown>();
+  constructor(readonly stand: Stand, readonly lead: AimLead,
+    private readonly reads: (kind: keyof Standing, stand: Stand, lead: AimLead) => Standing[keyof Standing]) {}
+  get guard(): Standing['guard'] { return this.read('guard'); }
+  get shut(): Standing['shut'] { return this.read('shut'); }
+  get spent(): Standing['spent'] { return this.read('spent'); }
+  get demand(): Standing['demand'] { return this.read('demand'); }
+  get across(): boolean { return this.read('across'); }
+  get lies(): boolean { return this.read('lies'); }
+  get help(): Standing['help'] { return this.read('help'); }
+  private read<K extends keyof Standing>(kind: K): Standing[K] {
+    if (!this.kept.has(kind)) { this.kept.set(kind, this.reads(kind, this.stand, this.lead)); }
+    return this.kept.get(kind) as Standing[K];
+  }
+}

@@ -26,6 +26,7 @@ import { AimStandoff } from './aim-standoff';
 import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { AimKindle } from './aim-kindle';
+import type { AimStand } from './aim-stand';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
 // because the route planner and local opportunity projection interpret an objective differently"). Gold had been an
@@ -61,7 +62,8 @@ export class AimContinuity {
     // take along is led, and said (OR-412: thorn's lone warrior had been led down to the she-bear and the keeper).
     // A demand met is the step; one nothing here meets is said only where no keeper beyond nor shut place says more
     // (the weir route's drain: the centipede there, the old buck rat beyond it, is Guarded's to say).
-    const led = { ...at, lead }, demand = this.demand(campaign, screen, led);
+    const world = AimAside.standing(campaign, screen, lead), led = { ...at, lead, world };
+    const demand = this.demand(campaign, screen, led);
     const early = this.first(campaign, screen, led, demand); if (early) { return early; }
     // A way gold by the glance's reading is the step only where it goes on the lead's way, when it goes back to a
     // place already been to (AT-14: from the back-stone the gold had led back to the chamber the lead had come from,
@@ -74,14 +76,14 @@ export class AimContinuity {
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     const eligible = cands.filter(c => !c.barred && !c.held && (Promotion.eligible(c, at.s) || (dawn && c.kind === 'wait')));
     const gold = acts.find(a => a.continues), way = gold && cands.find(c => c.choice === gold.choice)?.exit;
-    const back = way ? screen.exits.find(e => e.id === way) : undefined, stand = AimLeading.stand(campaign, screen);
+    const back = way ? screen.exits.find(e => e.id === way) : undefined;
     // The way on into a keeper met there, that the company reckons beyond it, as the world has it (AimAside.guarded):
     // no step of the aim's, and said (the vault's stair had been gold and back again forty times on the first quarter
     // hour's walk). Nor led at all: the page leads into no fight that could end the one who plays (OR-412); unless it
     // is the only way on from here, which is led plain, never gold (OR-411: a lone warrior at Windtower's
     // well-chamber, its one way out past the lookouts, had been led nothing at all). The keeper at the step's own
     // place, the gold elsewhere, is said with what else shuts it (below).
-    const guard = AimAside.guarded(campaign, stand, lead), into = back?.destination.id === guard?.room;
+    const guard = world.guard, into = back?.destination.id === guard?.room;
     if (guard && (into || !guard.step)) {
       return this.kept(campaign, { ...at, screen, guard, gold, back: into ? back : undefined });
     }
@@ -90,7 +92,7 @@ export class AimContinuity {
     // Or nothing of the site the aim goes to left open to the company (AimLeading.rest): no way into it, nor further
     // in, is its step, and what else there is to do leads, or the way out toward the town (OR-2430).
     const going = !gold || !!back || !!gold.command?.startsWith('travel:');
-    const shut = AimAside.shut(campaign, stand, lead) ?? (going ? AimAside.spent(campaign, stand, lead) : undefined);
+    const shut = world.shut ?? (going ? world.spent : undefined);
     if (shut) {
       return { acts: this.besides(campaign, { acts, cands }), continuance: { kind: 'frontier', said: shut, need: true } };
     }
@@ -98,7 +100,7 @@ export class AimContinuity {
     // Where what the aim waits on lies here to be found or learned (AimLeading.lies), no way out is its step: in the
     // ossuary, the lettered flag's ring to be found there, the way on into the crypt had been gold, and in the crypt
     // nothing, and the way back (OR-168).
-    if (gold && back && AimLeading.lies(campaign, AimLeading.stand(campaign, screen))) {
+    if (gold && back && world.lies) {
       return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) });
     }
     // Nor a risk taken at a snare (OR-7768: the pump-room's enchanted object, Orm going first, had been the step).
@@ -116,8 +118,7 @@ export class AimContinuity {
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
     // Nothing here acts on it, its next step across the hex, the map's, which no client draws without one (OR-7280).
     // Decided by the lead's step, never by a row the aims pass by (the lead's ruling on OR-8741, 19 December).
-    const across = AimAside.across(campaign, stand, lead);
-    if (!safe && across) { return this.mapless(campaign, screen, acts, cands); }
+    if (!safe && world.across) { return this.mapless(campaign, screen, acts, cands); }
     if (safe) {
       const gilded = Promotion.gild(safe), rest = acts.filter(a => a.choice !== safe.choice);
       const kept = Promotion.continued([gilded, ...rest].slice(0, Promotion.all));
@@ -195,7 +196,7 @@ export class AimContinuity {
   }
   // Before all else: a threat standing the company off (AimStandoff), one of it down (AimCare), help, the way toward
   // a light, or a demand met.
-  private static first(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead },
+  private static first(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead; world: AimStand },
     demand: ReturnType<typeof AimContinuity.demand>): { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
     const stand = AimStandoff.of(screen, { acts: at.acts, cands, grave: this.grave,
@@ -203,11 +204,10 @@ export class AimContinuity {
     const bed = at.s.down ? this.bed(campaign, screen, cands) : undefined;
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
     // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
-    const map = AimAside.across(campaign, AimLeading.stand(campaign, screen), at.lead) ? MapEarned.here(campaign, cands)
-      : undefined;
+    const map = at.world.across ? MapEarned.here(campaign, cands) : undefined;
     // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
     return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at)
-      ?? this.early(campaign, screen, at)
+      ?? this.early(campaign, at)
       ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map))
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
       // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
@@ -257,11 +257,11 @@ export class AimContinuity {
     return CompanyBed.way(campaign, screen, cands) ?? this.homeward(campaign, cands);
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
-  private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead }):
+  private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held);
-    const met = AimDemand.of(campaign, { lead: at.lead, acts: at.acts, cands,
-      acting: this.acting(campaign, screen, at.lead, cands), stand: AimLeading.stand(campaign, screen) });
+    const met = AimDemand.of(campaign, { acts: at.acts, cands, acting: this.acting(campaign, screen, at.lead, cands),
+      held: at.world.demand });
     if (!met) { return undefined; }
     const step = 'step' in met ? met.step.choice : met.on;
     const rest = at.acts.filter(a => a.choice !== step).map(a => this.plain(a));
@@ -274,9 +274,9 @@ export class AimContinuity {
   // Help at hand leads first, as the world has it (AimAside.help, the lead's ruling on OR-8741: Outmatched, or a
   // keeper met with someone to go along, a way from here or at a known journey's end); else, set aside while a keeper
   // met bars its way (AimAside): no step, and the need says why.
-  private static early(campaign: Campaign, screen: Screen, at: Led):
+  private static early(campaign: Campaign, at: Led & { world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
-    const help = AimAside.help(campaign, AimLeading.stand(campaign, screen), true);
+    const help = at.world.help;
     if (help) { return this.helped(campaign, at, help.who); }
     if (!at.aside) { return undefined; }
     // What leads for its own sake stays; with nothing but the bare ways on, the way toward the nearest town, where the

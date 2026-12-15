@@ -24,9 +24,10 @@ export class AimDemand {
   // acting: the offered acts that act on the lead's step (AimContinuity.acting), where none is gold yet. The step,
   // or, where nothing here would meet the demand, what is said and the way on that is no step. Whether a demand holds
   // the aim is the world's (stands); which row meets it, or is the way on it holds, the glance's.
-  static of(campaign: Campaign, at: { lead: AimLead; acts: Promoted[]; cands: Candidate[]; acting: Candidate[];
-    stand: Stand }): { step: Candidate } | { said: string; on: string } | undefined {
-    const { acts, cands } = at, held = this.stands(campaign, at.stand, at.lead);
+  // held: whether a demand holds the aim here, the world's (stands, as AimStand reads it).
+  static of(campaign: Campaign, at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[];
+    held: ReturnType<typeof AimDemand.stands> }): { step: Candidate } | { said: string; on: string } | undefined {
+    const { acts, cands, held } = at;
     const on = this.going(acts, cands, at.acting);
     if (!held || !on) { return undefined; }
     const frame = PlayerFrame.of(campaign);

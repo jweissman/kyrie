@@ -17,6 +17,8 @@ import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Stakes } from './stakes';
 import { Itineraries } from './itinerary';
+import { AimDemand } from './aim-demand';
+import { AimStand, type Standing } from './aim-stand';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
@@ -118,6 +120,22 @@ export class AimAside {
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
       ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper) : undefined)
       ?? (across ? AimAside.unmapped : undefined);
+  }
+  // The aim's Stand where the company stands (AimStand, OR-8751), each of its readings this class's, made when asked.
+  static standing(campaign: Campaign, screen: { place: { id: string } }, lead: AimLead): AimStand {
+    return new AimStand(AimLeading.stand(campaign, screen), lead, AimAside.standingOf.bind(AimAside, campaign));
+  }
+  private static standingOf(campaign: Campaign, kind: keyof Standing, stand: Stand, lead: AimLead):
+    Standing[keyof Standing] {
+    switch (kind) {
+      case 'guard': return this.guarded(campaign, stand, lead);
+      case 'shut': return this.shut(campaign, stand, lead);
+      case 'spent': return this.spent(campaign, stand, lead);
+      case 'demand': return AimDemand.stands(campaign, stand, lead);
+      case 'across': return this.across(campaign, stand, lead);
+      case 'lies': return AimLeading.lies(campaign, stand);
+      default: return this.help(campaign, stand, true);
+    }
   }
   static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
   // The first place of the known way on to the lead's step, or a place a way from here where the company knows what
