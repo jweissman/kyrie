@@ -1830,6 +1830,7 @@
     "test/small/opening-passage.test.ts": 343,
     "test/small/opening-question.test.ts": 1509,
     "test/small/opening-scene.test.ts": 724,
+    "test/small/opening-told-once.test.ts": 365,
     "test/small/operator-tables.test.ts": 2297,
     "test/small/opportunity-support.test.ts": 1314,
     "test/small/options-rows.test.ts": 42,

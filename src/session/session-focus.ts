@@ -59,12 +59,18 @@ export class SessionFocus {
     return undefined;
   }
   // A new game's opening told apart, its first page up (OR-2412): the host's, as it tells it; told again (a frame
-  // told twice), the page it is at stays.
+  // told twice), the page it is at stays, and once gone on from it is not put up again (OR-8569: every surface earned,
+  // or any frame asked again before the first act, had put the whole opening back up over the first place).
   open(told: Opened): void {
-    const f = this.now.focus;
-    if (f.kind === 'opening' && f.told.title === told.title && f.told.beats.join() === told.beats.join()) { return; }
+    const f = this.now.focus, key = `${told.title}\n${told.beats.join('\n')}`;
+    const up = f.kind === 'opening' && f.told.title === told.title && f.told.beats.join() === told.beats.join();
+    const again = this.opened === key;
+    this.opened = key;
+    if (up || again) { return; }
     this.now = { focus: { kind: 'opening', told, page: 0 } };
   }
+  // The opening told apart and gone on from (see open).
+  private opened?: string;
   // The grave act chosen once, or nothing armed (see PlaySession.arm).
   arm(command: string | undefined): void {
     const focus = Focusing.unarmed(this.now.focus);
