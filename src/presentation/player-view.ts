@@ -4,7 +4,7 @@ import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
 import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
   EntityIndex, KyrObservations, WorldReads } from 'kyr-lang';
-import { PartyCapabilities } from '../rules/party-capabilities';
+import type { Creature } from '../creature';
 import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
@@ -21,6 +21,7 @@ import { ChoiceIds } from './choice-ids';
 import { PlayerFrame, type FrameRows } from './player-frame';
 import { PlayerRevision, type SessionHolder } from './player-revision';
 import { Presence } from './presence';
+import { PerceivedParts } from './perceived-parts';
 
 export interface SpatialScene {
   ancestry: { id: string; name: string; kind: string }[];
@@ -200,10 +201,6 @@ export class PlayerView {
     if (PlayerRevision.of(campaign).offered.some(a => a.id === command)) { return command; }
     throw Crossing.withheld(campaign, command) ?? new Error(`Unavailable command: ${command}`);
   }
-  // The entities a relation holds between the actor and, in the module's order.
-  private static about(world: World, relation: string, actor: string, entities: Entity[]): Entity[] {
-    return EntityIndex.of(entities).ordered(world.related(relation, actor).map(r => r.args[1]!));
-  }
   private static lasting(statuses: { id: string; remaining: number; clock?: string }[]):
     { lasting?: Record<string, number> } {
     const timed = statuses.filter(s => s.clock === 'world-time' && s.remaining > 0);
@@ -216,7 +213,11 @@ export class PlayerView {
   // on no more, and is kept with it: read again from the whole log, by the command's feedback and again for the page,
   // every act (OR-91).
   static observe(campaign: Campaign): PlayerSnapshot {
-    return this.kept(campaign).snapshot ??= Costs.time('observe', () => Frozen.deep(this.perceive(campaign)));
+    return this.kept(campaign).snapshot ??= Costs.time('observe', () => {
+      const parts = this.perceive(campaign);
+      if (PerceivedParts.oracle) { PerceivedParts.whole(parts, () => this.perceive(campaign)); }
+      return Frozen.deep(parts);
+    });
   }
   // Kept by what it is read from (the world, the log, the installation, the creatures and who the company is), not by
   // the revision, which asks for every act on offer: a journey's leg reads it for what it saw on the way, and builds no
@@ -250,8 +251,11 @@ export class PlayerView {
   private static kept(campaign: Campaign): Observed { return PlayerRevision.of(campaign).reading('observed', () => ({})); }
   private static perceive(campaign: Campaign, narrow?: ReturnType<typeof PlayerView.only>): PlayerSnapshot {
     const actor = this.actor(campaign), world = campaign.world, labels = this.labels(campaign);
-    const entities = campaign.module.entities, read = campaign.readout;
-    const state = { elapsed: read.elapsed, creatures: read.creatures, partyIds: read.partyIds };
+    // The clock and who the company is read by themselves, and its members' records by theirs (ReadoutReads), each
+    // part kept by what it read (PerceivedParts, OR-8596): readout read everything.
+    const elapsed = campaign.elapsed, minutes = campaign.minutes, ids = campaign.partyIds;
+    const party = ReadoutReads.creatures(campaign).filter(c => ids.includes(c.id)), entities = campaign.module.entities;
+    const from = PerceivedParts.records(campaign.catalog, campaign.installations.length, ids, party);
     const standing = Presence.stand(campaign, actor), { location, perceiving, dark } = standing;
     // A contested opening's aim is held in its dark too: its first step is the light (ContestedOpening).
     const aiming = perceiving || ContestedOpening.holds(campaign);
@@ -260,36 +264,20 @@ export class PlayerView {
       [{ name: campaign.module.name, description: campaign.module.description }];
     // The frame's rows, the one row set of this revision (PlayerFrame), not a copy of its own.
     const publicChoices = narrow ?? PlayerFrame.of(campaign).rows;
-    return { actor, title: campaign.module.name, situations, elapsed: state.elapsed, running: campaign.running,
-      ...read.minutes ? { minutes: read.minutes } : {},
+    return { actor, title: campaign.module.name, situations, elapsed, running: campaign.running,
+      ...minutes ? { minutes } : {},
       ...(location ? { location: { id: location.id, name: ObservationText.label(world, location.id),
         ...(location.space ? { kind: location.space.kind } : {}) } } : {}),
       ...(location?.space ? { spatial: this.spatial(campaign, actor, location, publicChoices) } : {}),
-      observations: Presence.sensed(standing),
+      observations: PerceivedParts.sensed(standing),
       // Whoever could be here, in the module's order: not every entity there is.
       present: perceiving && location && !narrow ? this.present(campaign, actor, location.id, dark) : [],
-      items: state.creatures.filter(c => state.partyIds.includes(c.id)).flatMap(c =>
-        (c.state.inventory ?? []).map(i => {
-        const d = campaign.catalog.get(i.definition);
-        return { id: i.id, name: d.name, description: d.description, owner: c.name, equipped: !!i.equipped,
-          ...(d.slot ? { slot: d.slot } : {}), effects: [d.use ?? d.description] };
-      })),
-      party: this.members(campaign),
-      resources: world.measured('quantity').filter(m => m.call.args[0] === actor)
-        .map(m => ({ id: m.call.args[1]!, name: labels.get(m.call.args[1]!) ?? m.call.args[1]!, amount: m.value })),
-      holdings: world.measuresOf(actor).map(m => ({
-        text: m.call.args.length > 1 ? `${m.call.name}: ${this.rest(m.call, labels)}` : m.call.name, value: m.value })),
-      facts: world.of(actor).filter(r => !this.ownHidden.includes(r.name))
-        .map(r => r.args.length > 1 ? `${r.name}: ${this.rest(r, labels)}` : r.name).sort(),
+      party: PerceivedParts.members(world, from, () => this.members(campaign, party)),
+      ...PerceivedParts.carried(world, { actor, entities, catalog: campaign.catalog, from }, party),
+      ...this.owned(campaign, actor, labels),
       knowledge: CompanyKnowledge.of(campaign, actor, labels),
-      assumptions: this.about(world, 'assumesFalse', actor, entities)
-        .map(e => ({ id: e.id, text: ObservationText.render(e.name, world) })),
       deadlines: campaign.installations.filter(m => m.deadline !== undefined).flatMap(m => m.pressures.map(id => ({
-        situation: m.name, pressure: labels.get(id) ?? id, at: m.deadline!, passed: state.elapsed >= m.deadline! }))),
-      capabilities: this.about(world, 'capable', actor, entities).map(e => ({ name: e.name,
-        providers: PartyCapabilities.providers(campaign.catalog, e.id,
-          state.creatures.filter(c => state.partyIds.includes(c.id)))
-          .map(c => `${c.name} (${c.raceId} ${c.classId})`) })),
+        situation: m.name, pressure: labels.get(id) ?? id, at: m.deadline!, passed: elapsed >= m.deadline! }))),
       choices: publicChoices.map(c => c.choice), followed: aiming ? Undertakings.followed(campaign)?.id : undefined,
       // The aims held by the one test every client counts by (Undertakings.held), each in its words.
       ...(campaign.module.objectives?.length ? { objectives: aiming ? Undertakings.held(campaign)
@@ -297,12 +285,30 @@ export class PlayerView {
         .toSorted((a, b) => PlayerView.own(a.id) - PlayerView.own(b.id)) : [] } : {}),
       map: CompanyMap.of(campaign, actor, publicChoices.filter(c => c.choice.category === 'travel').map(c => c.action)) };
   }
+  // What the company holds and is, by the world's measures and facts of it, each said by the names it labels by. Not
+  // kept: it changes nearly every turn (where it arrived and lingered, the clock's measures, the ways it took: read so
+  // over the golden walk, 19 December).
+  private static owned(campaign: Campaign, actor: string, labels: Map<string, string>):
+    Pick<PlayerSnapshot, 'resources' | 'holdings' | 'facts' | 'assumptions'> {
+    const world = campaign.world;
+    return {
+      resources: world.measured('quantity').filter(m => m.call.args[0] === actor)
+        .map(m => ({ id: m.call.args[1]!, name: labels.get(m.call.args[1]!) ?? m.call.args[1]!, amount: m.value })),
+      holdings: world.measuresOf(actor).map(m => ({
+        text: m.call.args.length > 1 ? `${m.call.name}: ${this.rest(m.call, labels)}` : m.call.name, value: m.value })),
+      facts: world.of(actor).filter(r => !this.ownHidden.includes(r.name))
+        .map(r => r.args.length > 1 ? `${r.name}: ${this.rest(r, labels)}` : r.name).sort(),
+      assumptions: PerceivedParts.about(world, 'assumesFalse', actor, campaign.module.entities)
+        .map(e => ({ id: e.id, text: ObservationText.render(e.name, world) })) };
+  }
+  private static rest(call: Call, labels: Map<string, string>): string {
+    return call.args.slice(1).map(id => labels.get(id) ?? id).join(', ');
+  }
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
   private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }
   // The company as the page shows it: each member's standing, spells, conditions, abilities and qualities.
-  private static members(campaign: Campaign): PlayerSnapshot['party'] {
-    const creatures = campaign.readout.creatures;
+  private static members(campaign: Campaign, creatures: readonly Creature[]): PlayerSnapshot['party'] {
     return campaign.fighters.map(f => ({ id: f.id, name: f.name, raceId: f.raceId, classId: f.classId, level: f.level,
       backgroundId: creatures.find(c => c.id === f.id)?.backgroundId,
       hp: f.hp, maxHp: f.maxHp, mana: f.mana, maxMana: f.maxMana, gold: f.gold, experience: f.experience,
@@ -345,9 +351,6 @@ export class PlayerView {
     const movement = action?.movement;
     return { ancestry, exits, ...(movement ? { enteredFrom: { id: movement.origin,
       name: entities.get(movement.origin)?.name ?? movement.origin, mode: movement.mode } } : {}) };
-  }
-  private static rest(call: Call, labels: Map<string, string>): string {
-    return call.args.slice(1).map(id => labels.get(id) ?? id).join(', ');
   }
   private static entity(campaign: Campaign, world: World, e: Entity): PresentEntity {
     if (e.type === 'group') {

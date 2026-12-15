@@ -202,6 +202,11 @@ export class Campaign implements WatchHost {
   }
   // Access exposes mutable state outside World; enclosing world-read computations cannot be kept.
   get readout() { WorldReads.all(); return { ...this.current, creatures: this.creatures.live }; }
+  // The clock and who the company is, each read by itself (readout reads everything: OR-8596). None is a world's
+  // name: a reading kept by the world's reads that asks one is kept by it too (in its key, or KeptParts' from).
+  get elapsed(): number { return this.current.elapsed; }
+  get minutes(): number | undefined { return this.current.minutes; }
+  get partyIds(): readonly string[] { return this.current.partyIds; }
   get readWorld() { return KeptReading.memo.bind(KeptReading, this.world); }
   // The log, the action schemas and the company as it would fight, likewise without copies. Never change them.
   get history() { return this.log; } get schemaList() { return this.definition?.schemas ?? []; }
