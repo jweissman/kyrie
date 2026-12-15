@@ -113,11 +113,12 @@ What the corpus holds, by terrain, written by `bin/kyrie suggest-paintings`:
 | desert | 35 (30 filed) | 4 | 5 | **0** | 10 | 11 | 5 | town |
 | frost | 12 | 3 | **0** | 2 | 1 | 5 | 1 | overview |
 | jungle | 13 (13 filed) | 2 | 3 | **0** | 1 | 4 | 3 | town |
-| marsh | 4 | **0** | **0** | 1 | **0** | 3 | **0** | shelter, overview, city, wonder |
-| moon | 10 (10 filed) | 4 | 1 | **0** | 1 | 2 | 2 | town |
+| marsh | 4 (1 filed) | **0** | **0** | 1 | **0** | 3 | **0** | shelter, overview, city, wonder |
+| moon | 19 (19 filed) | 9 | 1 | **0** | 1 | 4 | 4 | town |
 | mountain | 21 (4 filed) | 10 | 1 | **0** | **0** | 8 | 2 | town, city |
 | plains | 13 | 4 | **0** | **0** | **0** | 9 | **0** | overview, town, city, wonder |
 | sky | 5 (5 filed) | **0** | 1 | **0** | 2 | 1 | 1 | shelter, town |
+| starship | 10 (10 filed) | 10 | **0** | **0** | **0** | **0** | **0** | overview, town, city, wild, wonder |
 | temperate | 170 | 94 | 4 | 16 | 14 | 37 | 5 | — |
 | tropics | 9 | 1 | **0** | 2 | **0** | 4 | 2 | overview, city |
 | tundra | 19 (19 filed) | 2 | 1 | 1 | 2 | 11 | 2 | — |

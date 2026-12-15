@@ -117,10 +117,6 @@
    "path": "assets/bg/boat-sheds.png",
    "sha1": "e557472cf28e95814cad58a42906a7e0b4c677c2"
   },
-  "scene-bog": {
-   "path": "assets/bg/bog.png",
-   "sha1": "45a11e6c56c7599e72854994ea85c3e0b840c444"
-  },
   "scene-bridge": {
    "path": "assets/bg/bridge.png",
    "sha1": "c70461b34b6b7ef590a8db3482145bf45ebf03ce"
@@ -1531,9 +1527,24 @@
    "sha1": "066d3054625c4b165aa15402b75c3f7ce873d71b",
    "terrain": "jungle"
   },
+  "scene-bog": {
+   "path": "assets/bg/terrain/marsh/bog.png",
+   "sha1": "45a11e6c56c7599e72854994ea85c3e0b840c444",
+   "terrain": "marsh"
+  },
+  "scene-moon-academy": {
+   "path": "assets/bg/terrain/moon/academy.png",
+   "sha1": "8b5a358f12eb84d4828a7044cefa8a751c3032f6",
+   "terrain": "moon"
+  },
   "scene-moon-basin": {
    "path": "assets/bg/terrain/moon/basin.png",
    "sha1": "8554b37df7b32f49239849ac0cfe93967eb0eb16",
+   "terrain": "moon"
+  },
+  "scene-moon-campfire": {
+   "path": "assets/bg/terrain/moon/campfire.png",
+   "sha1": "451610eac2fe602d3ecb56c2ddbdb6f5f39f2514",
    "terrain": "moon"
   },
   "scene-moon-cenotaph": {
@@ -1544,6 +1555,11 @@
   "scene-moon-city": {
    "path": "assets/bg/terrain/moon/city.png",
    "sha1": "3300955ef4698c7c0e764f3c2baaa16f1e3d4210",
+   "terrain": "moon"
+  },
+  "scene-moon-deepworks": {
+   "path": "assets/bg/terrain/moon/deepworks.png",
+   "sha1": "92e202f78afdc590e0ffa2d85431de972cebd11a",
    "terrain": "moon"
   },
   "scene-moon-garden": {
@@ -1571,14 +1587,44 @@
    "sha1": "0c43c900aa66f8f134220c33303ab7a5c6dce753",
    "terrain": "moon"
   },
+  "scene-moon-pool": {
+   "path": "assets/bg/terrain/moon/pool.png",
+   "sha1": "9b6042d4f0c3699d511059bf015b893192f4d994",
+   "terrain": "moon"
+  },
+  "scene-moon-promenade": {
+   "path": "assets/bg/terrain/moon/promenade.png",
+   "sha1": "0e6e4455920b9080eca6658b19fe71e08cea3ded",
+   "terrain": "moon"
+  },
+  "scene-moon-quarters": {
+   "path": "assets/bg/terrain/moon/quarters.png",
+   "sha1": "7febc91d8569530296e3022ac67c3236f354ec44",
+   "terrain": "moon"
+  },
   "scene-moon-regolith": {
    "path": "assets/bg/terrain/moon/regolith.png",
    "sha1": "3be2622d79feaf1c743040d83348b54fdd541688",
    "terrain": "moon"
   },
+  "scene-moon-ruins": {
+   "path": "assets/bg/terrain/moon/ruins.png",
+   "sha1": "6947171591c2ad2700e36c548b234473899cc3ef",
+   "terrain": "moon"
+  },
+  "scene-moon-salon": {
+   "path": "assets/bg/terrain/moon/salon.png",
+   "sha1": "daec1094a696e3f6ae369be86cdd42aff8448b45",
+   "terrain": "moon"
+  },
   "scene-moon-shrine": {
    "path": "assets/bg/terrain/moon/shrine.png",
    "sha1": "042750121d34b91dac03952ab1d92cebd7b611c3",
+   "terrain": "moon"
+  },
+  "scene-moon-temple": {
+   "path": "assets/bg/terrain/moon/temple.png",
+   "sha1": "d2cb665fc65467ff6b7ed579b83c5e92a534b8a0",
    "terrain": "moon"
   },
   "scene-moon-tribunal": {
@@ -1630,6 +1676,56 @@
    "path": "assets/bg/terrain/sky/temple.png",
    "sha1": "0c617fef1e8b3a751d97c0c97868104f70dfd821",
    "terrain": "sky"
+  },
+  "scene-starship-academy": {
+   "path": "assets/bg/terrain/starship/academy.png",
+   "sha1": "2c091302ed4108acef90bd5a7d149717b0f7f179",
+   "terrain": "starship"
+  },
+  "scene-starship-arcade": {
+   "path": "assets/bg/terrain/starship/arcade.png",
+   "sha1": "91c987b13d4d9b714a19faab1d7ce7a71b4fbcb9",
+   "terrain": "starship"
+  },
+  "scene-starship-bridge": {
+   "path": "assets/bg/terrain/starship/bridge.png",
+   "sha1": "04a856bb0c0d2ad463f16ac243647f28134aba6f",
+   "terrain": "starship"
+  },
+  "scene-starship-command-deck": {
+   "path": "assets/bg/terrain/starship/command-deck.png",
+   "sha1": "e350e5c2111b7108bfba43bafc59161be5041ac9",
+   "terrain": "starship"
+  },
+  "scene-starship-garden": {
+   "path": "assets/bg/terrain/starship/garden.png",
+   "sha1": "86468d3ba1845b7776005e8c42c4ed7df12de6ef",
+   "terrain": "starship"
+  },
+  "scene-starship-harbor": {
+   "path": "assets/bg/terrain/starship/harbor.png",
+   "sha1": "a3499a2e379240aa978b0f9f4ae54fdc46328809",
+   "terrain": "starship"
+  },
+  "scene-starship-lounge": {
+   "path": "assets/bg/terrain/starship/lounge.png",
+   "sha1": "b9941b081f07eabaf17c8c760e2110fe1b43f28c",
+   "terrain": "starship"
+  },
+  "scene-starship-quarters": {
+   "path": "assets/bg/terrain/starship/quarters.png",
+   "sha1": "351dc55b76eead77429aec3ae56ce5bd1899105e",
+   "terrain": "starship"
+  },
+  "scene-starship-shrine": {
+   "path": "assets/bg/terrain/starship/shrine.png",
+   "sha1": "a080a97a0dafba75fccbdb4e0eebd54570a6fd32",
+   "terrain": "starship"
+  },
+  "scene-starship-study": {
+   "path": "assets/bg/terrain/starship/study.png",
+   "sha1": "eb2c59d955891f54272a96613b8d85468247aa98",
+   "terrain": "starship"
   },
   "scene-tundra-approach": {
    "path": "assets/bg/terrain/tundra/approach.png",
