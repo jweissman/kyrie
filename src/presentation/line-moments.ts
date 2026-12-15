@@ -47,11 +47,35 @@ export interface Typed {
   // undiced: the line as a fight condensed to its turning points says it, from its event (CombatPresenter.undiced):
   // made, its words as made with its dice, and to, without them; never cut out of its words (OR-5203).
   undiced?: { made: string; to: string };
+  // update: an engine update, the log's and the Book's, never the flow's (ScreenEconomy): a level reached or a count
+  // gained, experience among them (CombatPresenter.update), or a note said as it is noted (RuleWords.noting); set where
+  // the line is made, never known by its words (OR-5203).
+  update?: true;
+  // parted: a line made of sentences of which some are an update (a fight's exchange told with the harm it did apart
+  // from the blow: CombatTelling), as it was made: made, its words; told, what the flow says of it; logged, the
+  // update's own sentences. Parted by these (ScreenEconomy.parted), never by its sentences read again (OR-6306).
+  parted?: { made: string; told: string; logged: string };
+  // names: the things its words name as its author wrote them (the act's own telling: ActConsequences.said), so that a
+  // thing got that it names is said already, never matched in its words (OR-5203).
+  names?: readonly string[];
+  // used: of a condition begun by using up a thing (a torch lit: Items.consume), the thing, so that the act's own words
+  // that name it tell its beginning already (OR-8400), never by the two lines' words compared (OR-5203).
+  used?: string;
 }
 export class LineMoments {
   // How far off, in words.
   static readonly reaches: Record<Reach, string> = { near: 'not far off', off: 'some way off', far: 'a long way off',
     glass: 'far off, through the glass' };
+  // What each event a thing's use brought about was brought about by: the thing an act used (its source: a torch lit),
+  // for the events after it until the next act (Typed: used).
+  static used(events: readonly CombatEvent[]): Map<CombatEvent, string> {
+    const out = new Map<CombatEvent, string>();
+    let thing: string | undefined;
+    for (const e of events) {
+      if (e.type === 'action') { thing = e.source?.kind === 'item' ? e.source.id : undefined; } else if (thing) { out.set(e, thing); }
+    }
+    return out;
+  }
   // What a line is said to be, alone (a line made with one carries it on: see Narration.tidied).
   static carried(l: Typed): Typed {
     return { ...l.roll ? { roll: l.roll } : {}, ...l.ended ? { ended: l.ended } : {},
@@ -77,7 +101,8 @@ export class LineMoments {
   static moment(e: CombatEvent, state: BattleState): Typed {
     const to = CombatPresenter.retold(e, state), bare = CombatPresenter.undiced(e, state);
     const made = to === undefined && bare === undefined ? undefined : CombatPresenter.format(e, state);
-    return { ...this.made(e, state), ...this.fought(e, state), ...to !== undefined && made !== to
+    return { ...this.made(e, state), ...this.fought(e, state),
+      ...CombatPresenter.update(e) ? { update: true as const } : {}, ...to !== undefined && made !== to
       ? { retold: { made: made!, to } } : {}, ...bare !== undefined ? { undiced: { made: made!, to: bare } } : {} };
   }
   // What the line is to a fight's telling, by its event: see Typed.

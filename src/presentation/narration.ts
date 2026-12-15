@@ -3,7 +3,6 @@
 // by its turning points rather than every blow, and what everyone gained is said once.
 import type { Typed } from './line-moments';
 import { CombatPresenter } from './combat-presenter';
-import { ScreenEconomy } from './screen-economy';
 import { Words } from './words';
 import type { BattleState, CombatEvent } from '../model';
 
@@ -12,8 +11,9 @@ import type { BattleState, CombatEvent } from '../model';
 // said once (shared) by what they gained, never by the line's words (OR-5203).
 export interface Gained { who: string; amount: string; what: string }
 // A line as it is tidied: its words, what kind of line it is, what it is (Typed) and what it gained, as it was made.
-// harm: the line tells harm done (made from a damage event), handed on past the tidying where hurt is not.
-export type Tidied = { text: string; kind?: string; gained?: Gained; harm?: true } & Typed;
+// harm: the line tells harm done (made from a damage event), handed on past the tidying where hurt is not; item: of a
+// thing got, the thing (its event's: OR-8131).
+export type Tidied = { text: string; kind?: string; gained?: Gained; harm?: true; item?: string } & Typed;
 // Turning the lines a command produced into what a player reads: sentences start with a capital, one fight is told
 // by its turning points rather than every blow, and what everyone gained is said once.
 export class Narration {
@@ -42,16 +42,16 @@ export class Narration {
   // The words alone, tidied (a fight's page, the story's entry, which give no kinds): see told.
   // Each line once; but a fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never
   // one dropped for another's words, so the blow that felled is told (the end is said once all the same).
-  // A line said twice is said once; so is a line said again in other articles, an act's own telling and its light's
-  // beginning ("Odo lights your torch." and "Odo lights a torch.": one torch lit, OR-8400). A fight's blows are each
-  // their own. How a fight ended is said once for each fight, by its end (bout): the second of two fights won in one
-  // command ends "The fight is won." too (OR-8701).
+  // A line said twice is said once, by its words the same. And a condition begun by using up a thing (used) that
+  // another line names (names: the act's own telling) is told by that line already: an act's own telling and its
+  // light's beginning ("Odo lights your torch." and "Odo lights a torch.": one torch lit, OR-8400), by what each is,
+  // never by their words compared in other articles (OR-5203). A fight's blows are each their own. How a fight ended
+  // is said once for each fight, by its end (bout): the second of two fights won in one command ends "The fight is
+  // won." too (OR-8701).
   static once<L extends { text: string; kind: string } & Typed>(lines: L[]): L[] {
-    const keys = lines.map(l => `${Narration.gist(l.text)}${l.concluded && l.bout !== undefined ? `#${l.bout}` : ''}`);
-    return lines.filter((l, i) => (l.kind === 'fight' && !l.concluded) || keys.indexOf(keys[i]!) === i);
-  }
-  private static gist(text: string): string {
-    return text.toLowerCase().replace(/\b(your|a|an|the|his|her|their|its)\s+/g, '').replace(/\s+/g, ' ').trim();
+    const keys = lines.map(l => `${l.text}${l.concluded && l.bout !== undefined ? `#${l.bout}` : ''}`);
+    return lines.filter((l, i) => ((l.kind === 'fight' && !l.concluded) || keys.indexOf(keys[i]!) === i)
+      && !(l.used && lines.some(o => o !== l && o.names?.includes(l.used!))));
   }
   static tidy(lines: Tidied[], blows = 0): string[] { return this.told(lines, blows).map(l => l.text); }
   // Experience gained, as its event says it and its line tells it (CombatPresenter.experience), never by the line's
@@ -88,13 +88,13 @@ export class Narration {
     clean = this.shared(clean);
     // "Elen takes the silver from the chest." or "Nera hands Torch to Elen." says it already: "Elen gains 1 Torch." (or
     // "Elen takes the silver.") adds nothing.
-    // The thing got is the line's own (got, from its event: OR-5203), never parsed from its words.
+    // The thing got is the line's own (got, and its thing: item, from its event), said already by a line that names
+    // it (names: the act's own telling, by the things its author's words refer to), never matched in either's words
+    // (OR-5203). Not by an engine update, which leaves the flow for the log: the act is the flow's (the owner, 29
+    // November).
     clean = clean.filter(l => {
-      const m = l.got;
-      // Not by an engine update ("Odile gains 15 experience: found an antique compass."), which leaves the flow for the
-      // log: the act is the flow's (the owner, 29 November).
-      return !m || !clean.some(o => o.text !== l.text && !ScreenEconomy.update(o.text) && o.text.includes(m.who)
-        && o.text.includes(m.what));
+      const thing = l.got && l.item;
+      return !thing || !clean.some(o => o !== l && !o.update && o.names?.includes(thing));
     });
     // A fight was told blow by blow as it happened; afterwards only how it turned out is told again, and the blow
     // that felled each of the company who fell, struck as the fight's own page closed (OR-8564: a foe's felling blow
@@ -137,11 +137,12 @@ export class Narration {
   }
   // A line made of others, or tidied into other words: an event, and nothing else of what it was.
   private static other(text: string, also: Partial<Tidied> = {}): Owned { return { kind: 'event', text, ...also }; }
-  // What a line was to its fight's condensing (from, turning, hit, hurt) is the tidying's alone, not handed on.
+  // What a line was to its fight's condensing (from, turning, hit, hurt), and what its words name or its condition was
+  // begun by (names, used), are the tidying's alone, not handed on.
   private static made(l: Owned): Tidied {
     const out = { ...l, ...l.hurt ? { harm: true as const } : {} };
     delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt; delete out.retold;
-    delete out.ours; delete out.undiced; delete out.bare; delete out.bout;
+    delete out.ours; delete out.undiced; delete out.bare; delete out.bout; delete out.names; delete out.used;
     return out;
   }
   private static none(this: void): boolean { return false; }
@@ -171,7 +172,7 @@ export class Narration {
         names = [...names, m.who.replace(/^(The|A|An) /, w => w.toLowerCase())];
         const was = out.at(-1)!.ended, who = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
         out[out.length - 1] = this.other(`${who} each gain ${m.amount} experience${m.what}.`,
-          { gained: { ...m, who }, ...was && line.ended ? { ended: { ...was, who, gain: 'each gain' } } : {} });
+          { gained: { ...m, who }, update: true, ...was && line.ended ? { ended: { ...was, who, gain: 'each gain' } } : {} });
       } else { out.push(line); names = m ? [m.who] : []; }
     }
     return out;

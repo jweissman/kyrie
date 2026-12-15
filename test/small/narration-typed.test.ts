@@ -91,6 +91,20 @@ describe('narration typed from its events', () => {
     expect(Narration.tidy([line('b'), line('w'), line('r')]))
       .toEqual(['Bran and Sons, Wenna and the rat each gain 10 experience.']);
   });
+  // A thing got said already by the act's own words, which name it as their author wrote them (names: the act's
+  // Result's "{buyer} takes {ware}"), known by the thing (item), never by the who and the what matched in the act's
+  // words (OR-5203); a line that only says the words, naming nothing, says nothing already.
+  it('drops a thing got that the act\'s own words name, by the thing, not the words', () => {
+    const got = { type: 'gain', turn: 0, actor: 'w', target: 'w', amount: 1, detail: 'a coil of rope', item: 'rope_1' } as
+      unknown as CombatEvent;
+    const line: Tidied & { kind: string } = { ...made(got), kind: 'event', item: 'rope_1' };
+    expect(line.text).toBe('Wenna takes a coil of rope.');
+    const paid = (names?: string[]) => ({ text: 'Holgar is paid, and Wenna takes a coil of rope.', kind: 'telling',
+      ...names ? { names } : {} });
+    expect(Narration.tidy([paid(['holgar', 'w', 'rope_1']), line])).toEqual([paid().text]);
+    expect(Narration.tidy([paid(['holgar', 'w', 'rope_2']), line])).toEqual([paid().text, line.text]);
+    expect(Narration.tidy([paid(), line])).toEqual([paid().text, line.text]);
+  });
   // Hurt on the way in is told before the place, known by the line's damage event (harm), never by "takes N damage"
   // in its words; a line that says the words without the event harms no one (OR-5203's last of the narrator's).
   it('knows harm on the way in by its event, not its words', () => {

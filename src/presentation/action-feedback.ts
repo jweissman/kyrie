@@ -26,11 +26,16 @@ type Observed = NonNullable<Campaign['module']['observations']>[number];
 // item: of a thing taken (a gain's), its entity, so that the telling can fold several into one (ToldConsequences).
 // Told: a line of a fight's own telling, as a client gives it (CombatTelling's Telling), and whether it turned it.
 // Taught: what an act taught as it was seen; credit, whose knowledge made it out (FeedbackSights.credit).
-export type FeedbackLine = Tidied & { rolled?: true; item?: string }; type Told = { text: string; turning?: true };
+// parted: of a line of the fight's own telling told with the harm it did apart from the blow, what the flow says and
+// what the log keeps (CombatTelling: Typed's parted).
+export type FeedbackLine = Tidied & { rolled?: true };
+type Told = { text: string; turning?: true; parted?: { told: string; logged: string } };
 type Taught = { id: string; text: string; credit?: true };
 // How a fight's lines are made: who is named how, whether it is a fight, and, of a command of several fights, their
 // ends in order, each fight's end known by its own (OR-8701).
-type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean; ends?: CampaignEvent['combat'] };
+// used: of each event a thing's use brought about (an act whose source is a thing: a torch lit), the thing.
+type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean; ends?: CampaignEvent['combat'];
+  used?: ReadonlyMap<CampaignEvent['combat'][number], string> };
 export interface ActionFeedback {
   // immediate: what happened at once, each line with what it is as it was made (FeedbackLine).
   attempt: string; result: string; resources: string[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
@@ -283,9 +288,11 @@ export class ActionFeedbackView {
     return { text, ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
       ...e.type === 'gain' && e.item ? { item: e.item } : {},
       ...e.type === 'end' && at.ends ? { bout: at.ends.indexOf(e) } : {},
+      ...e.type === 'status' && at.used?.get(e) ? { used: at.used.get(e)! } : {},
       ...e.type === 'check' || (e.type === 'save' && !at.fight) ? { rolled: true as const } : {} };
   }
-  private static blows(events: CampaignEvent['combat'], before: PlayerSnapshot, at: At): FeedbackLine[] {
+  private static blows(events: CampaignEvent['combat'], before: PlayerSnapshot, was: At): FeedbackLine[] {
+    const at = { ...was, used: LineMoments.used(events) };
     // Without who moved first nor a blow's dice: a flight had been told "Initiative: the third wolf 14, … The third
     // wolf misses Wynn (rolled 5, needed 14)" (the laboratory's matrix: 33 arrivals past six sentences, all retreats).
     const told = events.filter(e => e.type !== 'action' && e.type !== 'initiative'
@@ -398,7 +405,8 @@ export class ActionFeedbackView {
   // where its events were one (Telling: turning).
   private static made(feedback: ActionFeedback, t: Told): FeedbackLine {
     return feedback.immediate.find(l => l.text === t.text)
-      ?? { text: t.text, from: 'action' as const, ...t.turning ? { turning: true as const } : {} };
+      ?? { text: t.text, from: 'action' as const, ...t.turning ? { turning: true as const } : {},
+        ...t.parted ? { parted: { made: t.text, ...t.parted } } : {} };
   }
   // A fight told after it names a band's members by the band (see BandNames), not by their numbers in it: drawn only
   // where something of a fight is told (every creature the world holds had been drawn as a fighter for each act).

@@ -19,8 +19,11 @@ import { ItemNames } from 'kyr-lang';
 // heavy blow taken felt, by every client that draws one, from the engine's events and never from the words).
 // turning: a turning point of the fight among its events (LineMoments.turning), or one struck down: what a fight told
 // after it keeps of its exchanges (Narration), by its events, never its words (OR-5203).
+// parted: where some of what came of it is an engine update (harm told apart from the blow, a level, a count gained),
+// what the flow says of it (told) and the update's own sentences (logged), as they were made (OR-6306, OR-5203).
 export interface Telling { text: string; detail: string; round: number; actor?: string; cause?: string; effect?: string;
-  bark?: string; struck?: { id: string; amount: number; hp: number }[]; missed?: string[]; turning?: true }
+  bark?: string; struck?: { id: string; amount: number; hp: number }[]; missed?: string[]; turning?: true;
+  parted?: { told: string; logged: string } }
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
 interface Blow { attack: Extract<CombatEvent, { type: 'attack' }>; damage?: Harm }
@@ -93,10 +96,12 @@ export class CombatTelling {
     // Its target, where it is another than the actor (one fleeing is no "it").
     const target = acted && first.command.target !== first.command.actor ? first.command.target : undefined;
     const after = acted ? told.after(rest, dealt) : told.after(group, new Set());
-    const effect = CombatTelling.joined(told.pronouned([...after, ...told.guards(group)], target, cause));
-    const sentences = [cause, effect, ...bark ? [bark] : []];
-    // Two conditions that come to the same thing ("cannot act") are said once.
-    return { text: [...new Set(sentences.filter(Boolean))].join(' '),
+    const effects = told.pronouned([...after.map(a => a.text), ...told.guards(group)], target, cause);
+    const effect = CombatTelling.joined(effects);
+    // What of it is an engine update, by the events its sentences were made from (logged), never by their words.
+    const logged = CombatTelling.joined(effects.filter((_, i) => after[i]?.logged));
+    return { text: CombatTelling.said(cause, effect, bark), ...logged ? { parted: { told: CombatTelling.said(cause,
+      CombatTelling.joined(effects.filter((_, i) => !after[i]?.logged)), bark), logged } } : {},
       ...cause ? { cause } : {}, ...effect ? { effect } : {}, ...bark ? { bark } : {},
       // Each sentence begun as one ("The fourth bat misses Ralf", not "the fourth bat misses Ralf").
       // How it fell is the dice, not the blow again: the last blow of the rats' fight was told, then told again
@@ -106,6 +111,10 @@ export class CombatTelling {
         .map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`).join(' '),
       round, ...first?.type === 'action' ? { actor: first.command.actor } : {}, ...CombatTelling.struck(group),
       ...CombatTelling.missed(group), ...CombatTelling.turned(group) ? { turning: true as const } : {} };
+  }
+  // An exchange's sentences as one: two conditions that come to the same thing ("cannot act") are said once.
+  private static said(cause: string, effect: string, bark?: string): string {
+    return [...new Set([cause, effect, ...bark ? [bark] : []].filter(Boolean))].join(' ');
   }
   // Whom an exchange's attacks missed (an attack roll failed, evaded or turned), for a client's sound of it.
   private static missed(group: CombatEvent[]): Pick<Telling, 'missed'> {
@@ -250,10 +259,22 @@ export class CombatTelling {
     return events.filter((e): e is Harm => e.type === 'damage' || e.type === 'heal')
       .flatMap(e => DefenseTelling.said(e, this.name(e.target)));
   }
-  // What followed: harm and healing not already told, conditions taken or shaken off, who fell or got away.
-  private after(events: CombatEvent[], dealt: ReadonlySet<CombatEvent>): string[] {
-    return events.filter(e => !dealt.has(e) && !this.unsaid.has(e) && e.type !== 'intercept').map(e => this.consequence(e))
-      .filter((s): s is string => !!s);
+  // What followed: harm and healing not already told, conditions taken or shaken off, who fell or got away; and
+  // whether each is an engine update (logged).
+  private after(events: CombatEvent[], dealt: ReadonlySet<CombatEvent>): { text: string; logged: boolean }[] {
+    return events.filter(e => !dealt.has(e) && !this.unsaid.has(e) && e.type !== 'intercept')
+      .flatMap(e => {
+        const text = this.consequence(e);
+        return text ? [{ text, logged: CombatTelling.logged(e) }] : [];
+      });
+  }
+  // Whether what came of an event is the log's and not the flow's (ScreenEconomy): harm told by its kind, apart from
+  // the blow that dealt it ("Rat 2 takes 8 slashing damage.": the fight's page and log tell each blow; the flow tells
+  // who struck and who fell, OR-6306), or a gain the log keeps (a level, a count: CombatPresenter.update). By the
+  // event, as consequence says it, never by the sentence's words (OR-5203).
+  private static logged(e: CombatEvent): boolean {
+    return e.type === 'damage' ? !!e.amount && e.modifiers?.resistance !== 1 && !!e.damageType
+      && !['bleed', 'physical', 'true'].includes(e.damageType) : CombatPresenter.update(e);
   }
   // Each attack of an act, and the harm it did: the first damage to its target after it, before the next attack.
   private static blows(events: CombatEvent[]): Blow[] {

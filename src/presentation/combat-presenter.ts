@@ -51,11 +51,26 @@ export class CombatPresenter {
   // catalogue names ("Lantern": "Ilse gains 1 Lantern" beside "a lantern" in the same turn, S3-0, GR-10), else a count.
   private static gained(event: { detail?: string; amount?: number }, target: string): string {
     const what = event.detail ?? '';
-    if (event.amount === undefined) { return `${target}: ${what}.`; }
-    if (what.startsWith('level ')) { return `${target} reaches ${what} (+${event.amount} HP).`; }
-    if (this.taken(event)) { return `${target} takes ${what}.`; }
-    if (event.amount === 1 && /^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return `${target} takes ${Words.article(what.toLowerCase())}.`; }
-    return `${target} gains ${event.amount} ${this.counted(event)}.`;
+    switch (this.gotten(event)) {
+      case 'none': return `${target}: ${what}.`;
+      case 'level': return `${target} reaches ${what} (+${event.amount} HP).`;
+      case 'taken': return `${target} takes ${what}.`;
+      case 'one': return `${target} takes ${Words.article(what.toLowerCase())}.`;
+      default: return `${target} gains ${event.amount} ${this.counted(event)}.`;
+    }
+  }
+  // What a gain's line says it is (see gained): nothing counted, a level, a thing taken by its name's article or owner,
+  // one of a kind the catalogue names, or a count.
+  private static gotten(event: { detail?: string; amount?: number }): 'none' | 'level' | 'taken' | 'one' | 'count' {
+    const what = event.detail ?? '';
+    return event.amount === undefined ? 'none' : what.startsWith('level ') ? 'level' : this.taken(event) ? 'taken'
+      : event.amount === 1 && /^[A-Z][a-z]+( [a-z]+)*$/.test(what) ? 'one' : 'count';
+  }
+  // Whether an event's line is an engine update (ScreenEconomy: the log's and the Book's, never the flow's): a level
+  // reached, or a count gained, experience among them; never a thing taken into the hands. Known by the event, never by
+  // the line's words ("gains 10 experience", "reaches level 3": OR-5203).
+  static update(event: CombatEvent): boolean {
+    return event.type === 'gain' && ['level', 'count'].includes(this.gotten(event));
   }
   // One thing taken into the hands, by its name's article or owner ("the deeds of the held", "Davy's red coat").
   private static taken(event: { detail?: string; amount?: number }): boolean {

@@ -4,7 +4,7 @@ import { FictionalTime } from '../campaign/fictional-time';
 import type { Voiced } from './telling';
 import type { Module } from 'kyr-lang';
 
-type Line = { text: string; kind: 'event' | 'change' };
+type Line = { text: string; kind: 'event' | 'change'; update?: true };
 
 // What the world's rules say where the company hears them, against the record of what has been told: a rule's words
 // told are kept (CampaignEvent.voiced, kind rule), and the same words of the same rule are not told again within a few
@@ -29,14 +29,23 @@ export class RuleWords {
     return { told, unsaid };
   }
   // The rules whose words teach something (an event that teaches: a wonder met), by id.
-  static teaching(campaign: Campaign): Set<string> {
-    const module = campaign.module, kept = this.taught.get(module);
+  static teaching(campaign: Campaign): Set<string> { return this.taught(campaign.module).teaching; }
+  // Of them, those whose words are the very note they teach and which write nothing (a level's way through known:
+  // DeepKnown, "You know this level now…"), by id: said, they are a note taken, the log's and the Book's and never the
+  // flow's (ScreenEconomy). Known by the rule's declaration (its words are the fact's own, and it writes nothing),
+  // never by its words read (OR-5203).
+  static noting(module: Module): Set<string> { return this.taught(module).noting; }
+  private static taught(module: Module): { teaching: Set<string>; noting: Set<string> } {
+    const kept = this.teachers.get(module);
     if (kept) { return kept; }
-    const made = new Set((module.rules ?? []).filter(r => r.teaches && r.say).map(r => r.id));
-    this.taught.set(module, made);
+    const rules = (module.rules ?? []).filter(r => r.teaches && r.say);
+    const facts = new Map(module.entities.map(e => [e.id, e.name]));
+    const made = { teaching: new Set(rules.map(r => r.id)),
+      noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!) === r.say).map(r => r.id)) };
+    this.teachers.set(module, made);
     return made;
   }
-  private static readonly taught = new WeakMap<object, Set<string>>();
+  private static readonly teachers = new WeakMap<object, { teaching: Set<string>; noting: Set<string> }>();
   // The rules whose words come with what the company has changing (its coin, its rations: quantity), by id: what came
   // to the purse is said with it, never held back for room (OR-696, cold play 3: six coin picked up where rats warned,
   // the purse 6 → 12 with no line).
@@ -76,12 +85,16 @@ export class RuleWords {
     return out;
   }
   // What was told, as event lines: the questions put, and the rest; what came to the purse with the world's words is a
-  // change among the rest, said whatever the room (OR-696).
+  // change among the rest, said whatever the room (OR-696); and the words of a rule that notes (noting) an update.
   static parted(module: Module, perceived: readonly { id: string; text: string }[] | undefined, all: string[],
     told: { besides?: string; paid?: readonly string[] } = {}): [Line[], Line[]] {
     const asked = RuleWords.askers(module, perceived), said = all.filter(t => t !== told.besides);
-    const paid = new Set(told.paid ?? []);
-    return [said.filter(t => asked.has(t)).map(text => ({ text, kind: 'event' })),
-      said.filter(t => !asked.has(t)).map(text => ({ text, kind: paid.has(text) ? 'change' : 'event' }))];
+    const paid = new Set(told.paid ?? []), noting = RuleWords.noting(module);
+    const noted = new Set((perceived ?? []).filter(p => noting.has(p.id.split('@')[0]!)).map(p => p.text));
+    return [said.filter(t => asked.has(t)).map(text => RuleWords.line(text, 'event', noted)),
+      said.filter(t => !asked.has(t)).map(text => RuleWords.line(text, paid.has(text) ? 'change' : 'event', noted))];
+  }
+  private static line(text: string, kind: Line['kind'], noted: ReadonlySet<string>): Line {
+    return { text, kind, ...noted.has(text) ? { update: true } : {} };
   }
 }

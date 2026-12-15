@@ -66,7 +66,8 @@ describe('a fall told once (OR-5203)', () => {
   });
 });
 // A thing got said already (OR-5203's third family): the gain's line carries who got what, in its words, from its event
-// (LineMoments: got), never parsed out of "gains 1" or "takes"; said already in another line, it is not said again.
+// (LineMoments: got), never parsed out of "gains 1" or "takes"; said already in another line that names the thing (the
+// act's own words: names), it is not said again, never by either's words (test/small/narration-typed).
 describe('a thing got told once (OR-5203)', () => {
   const elen = { combatants: [{ id: 'e', name: 'Elen' }], turn: 1, actor: '', outcome: null } as unknown as BattleState;
   const gain = (detail: string, amount = 1) => ({ type: 'gain', target: 'e', detail, amount, turn: 1 }) as unknown as
@@ -76,8 +77,8 @@ describe('a thing got told once (OR-5203)', () => {
       .toEqual([{ who: 'Elen', what: 'the silver' }, { who: 'Elen', what: 'a torch' }, undefined, undefined]);
   });
   it('is not said again after a line that says it, and a line in the same words but no gain is kept', () => {
-    expect(Narration.tidy([{ text: 'Elen lifts the silver out of the chest.', kind: 'event' },
-      { text: 'Elen takes the silver.', kind: 'event', got: { who: 'Elen', what: 'the silver' } }]))
+    expect(Narration.tidy([{ text: 'Elen lifts the silver out of the chest.', kind: 'telling', names: ['e', 'silver'] },
+      { text: 'Elen takes the silver.', kind: 'event', got: { who: 'Elen', what: 'the silver' }, item: 'silver' }]))
       .toEqual(['Elen lifts the silver out of the chest.']);
     expect(Narration.tidy([{ text: 'Elen lifts the silver out of the chest.', kind: 'event' },
       { text: 'Elen takes the silver.', kind: 'event' }]))
