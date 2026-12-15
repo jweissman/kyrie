@@ -49,8 +49,10 @@ export class Glanced {
   static of(s: PlaySession) { return new Glanced(s); }
   get campaign() { return this.s.campaign; }
   get glance(): View { return this.leaf.glance!; }
+  // Sent with the act its choice carries where the page drew it (OR-8750), as the page sends a row's.
   async perform(command: string): Promise<View> {
-    const c = this.s.campaign, before = PlayerView.observe(c), event = await this.s.leg(command);
+    const act = this.choices().find(x => x.command === command)?.act;
+    const c = this.s.campaign, before = PlayerView.observe(c), event = await this.s.leg(command, undefined, act);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     this.screen = ScreenModel.build(c);
     this.told = { event, feedback: ActionFeedbackView.read(c, event, before), said: command, moved };
@@ -92,13 +94,13 @@ export class Glanced {
     return [...m.choices.map(c => c.id), ...m.overland ?? []];
   }
   // Every command a player can reach from here: the place and everything opened under it, the pack, each member.
-  reachable(): Set<string> {
+  reachable(): Set<string> { return new Set(this.choices().flatMap(c => c.command ? [c.command] : [])); }
+  private choices() {
     const screen = this.screen, scene = SceneModel.build(screen);
     const all = [...scene.subjects, ...scene.still ?? []].flatMap(s => s.choices);
     const pack = ChoiceList.pack(screen).flatMap(s => s.choices);
     const members = screen.party.flatMap(m => CharacterSheet.character(screen, m.id).flatMap(s => s.choices));
-    return new Set(Attending.all([...all, ...scene.near, ...scene.far, ...scene.you, ...pack, ...members])
-      .flatMap(c => c.command ? [c.command] : []));
+    return Attending.all([...all, ...scene.near, ...scene.far, ...scene.you, ...pack, ...members]);
   }
   legal(): string[] { return PlayerView.choices(this.s.campaign).map(r => r.choice.id); }
   // How long the glance takes to work out where the company stands, at its quickest of several.

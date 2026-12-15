@@ -56,7 +56,8 @@ export class HonestPlayer {
       await this.perform(pick.command);
     } else if (lead.command?.startsWith('travel:')) {
       Walked.drawn(g.screen, lead.command);
-      const done = await Travel.go({ campaign: this.s.campaign, perform: (c: string) => this.s.leg(c) },
+      const done = await Travel.go({ campaign: this.s.campaign,
+        perform: (c: string, _said: string, act: string) => this.s.leg(c, undefined, act) },
         lead.command.slice('travel:'.length));
       this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
       // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way).
