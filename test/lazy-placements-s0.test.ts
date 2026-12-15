@@ -5,6 +5,7 @@ import { Creation } from '../web/engine/creation';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { PlaySession } from '../src/session/play-session';
 import { LazyProof } from './support/lazy-proof';
+import { WalkedFaces } from './support/walked-faces';
 
 // s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none of
 // the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
@@ -53,4 +54,21 @@ describe('s0, its far placements held back', () => {
     }
     expect(PendingPlacements.held(lazy.campaign).map(p => p.id)).toEqual(held);
   }, 600000);
+});
+
+// Every face the golden walk shows is the same whether its far placements are held back and taken up late or the
+// world is installed whole, and no one's face changes on the way (OR-8742: the traveller recruited in the first
+// taproom had changed face when the tinkers far off were taken up, Sittings painting the placed people a placement
+// brought before every unplaced one met earlier). A placement that may wait is painted after everyone else, from what
+// they leave (PendingPlacements.mayWait, the state's `waits`). Two walks of the golden walk, Iscoed's (kept in this
+// file, beside s0's, so that no new file starts a whole world): CI's, not the push lane's.
+describe('the golden walk\'s faces', () => {
+  it('are the same held back or installed whole, each one face all the way', async () => {
+    const lazy = await WalkedFaces.of(false), whole = await WalkedFaces.of(true);
+    expect(lazy.waits).toEqual(whole.waits);
+    expect(lazy.waits).toEqual(expect.arrayContaining(['unquiettower', 'den2']));
+    expect(Object.keys(lazy.faces).length).toBeGreaterThan(40);
+    expect(Object.entries(lazy.faces).filter(([, f]) => f.length > 1)).toEqual([]);
+    expect(lazy.faces).toEqual(whole.faces);
+  }, 240000);
 });

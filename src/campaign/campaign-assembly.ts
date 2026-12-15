@@ -57,6 +57,7 @@ export class CampaignAssembly {
         continue;
       }
       campaign = await this.country(request, { seed, source, vocabulary, manifest, names, party, last: i === last });
+      PendingPlacements.mayWait(campaign, PendingPlacements.offered(manifest), modules, manifest.start);
       // What it may hold back until the company nears it, held back, the country being in (see PendingPlacements).
       if (at.lazy && PendingPlacements.offered(manifest).length) {
         const pending = await this.hold(campaign, holding);
