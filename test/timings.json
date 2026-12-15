@@ -1292,6 +1292,7 @@
     "test/small/aim-target-lint.test.ts": 650,
     "test/small/alchemist.test.ts": 714,
     "test/small/alone-echo.test.ts": 846,
+    "test/small/alone-set.test.ts": 400,
     "test/small/ambush-marked.test.ts": 688,
     "test/small/answer-length.test.ts": 296,
     "test/small/answers-again.test.ts": 1604,
@@ -2138,6 +2139,7 @@
     "test/small/undertown-inhabited.test.ts": 27,
     "test/small/undrawn-never-offered.test.ts": 2000,
     "test/small/unpaid-lint.test.ts": 877,
+    "test/small/update-typed.test.ts": 620,
     "test/small/vault-told.test.ts": 1399,
     "test/small/venturing-surveys.test.ts": 2827,
     "test/small/vocabulary-port.test.ts": 377,
@@ -2397,7 +2399,6 @@
     "test/world.test.ts": 216,
     "test/worth-saving-for.test.ts": 95000,
     "test/wrongboat-2.test.ts": 39412,
-    "test/wrongboat.test.ts": 39289,
-    "test/small/update-typed.test.ts": 620
+    "test/wrongboat.test.ts": 39289
   }
 }

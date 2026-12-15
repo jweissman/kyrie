@@ -19,7 +19,9 @@ import { join } from 'node:path';
 // sale by Wares.buying, a wait and a bed by SceneModel (waits, lodges); and a save's quality by Bearing's fields. 6
 // once a swap of prepared spells was set by what it puts out (Choice.instead), an act at a way or in a group said
 // apart from the words joined before it (Choice.apart), a game taken up again told in the engine's line (its recap's
-// line), and the blow no longer matched against an "Attack…" no rule names (OR-5201, page-1215).
+// line), and the blow no longer matched against an "Attack…" no rule names (OR-5201, page-1215). 5 once what a group's
+// act is called standing alone was the engine's alone (Choice.alone), not guessed from a pronoun in its label (OR-5201,
+// page-1219: test/small/alone-set).
 // Lower these as each moves into a field the engine sets; what is left of the words includes a few that only set type
 // (a sentence's first, a stop added), which may stay.
 const field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line|stage|progress|told'
@@ -47,7 +49,7 @@ class Census {
 describe('the page\'s reads of words', () => {
   it('are no more than they were', () => {
     const { words: w, ids: d } = Census.of();
-    expect(w.length).toBeLessThanOrEqual(6);
+    expect(w.length).toBeLessThanOrEqual(5);
     expect(d.length).toBeLessThanOrEqual(1);
     expect(w.length + d.length).toBeGreaterThan(0);
   });
