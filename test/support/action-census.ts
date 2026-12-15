@@ -177,7 +177,12 @@ export class ActionCensus {
     await MonoDriver.enter(page, '[data-option="set-out"]');
     await page.waitForSelector('[data-mode="prologue"], [data-mode="explore"]', { timeout: 120000 });
     for (let i = 0; i < 6 && await page.locator('[data-mode="prologue"]').count(); i++) {
-      await page.waitForTimeout(2400); await at(`opening:${await page.getAttribute('.prologue-page', 'data-beat')}`);
+      // Its beat read where a page of it stands; a prologue drawn between pages (the wait while the world is made) is
+      // read all the same, as opening:-, never waited on to the walk's limit (action-census.ts:171 and :25, at times).
+      await page.waitForTimeout(2400);
+      const beat = await page.locator('.prologue-page').first().getAttribute('data-beat', { timeout: 3000 })
+        .catch(() => '-');
+      await at(`opening:${beat}`);
       if (await page.locator('[data-action="answer"]').count()) { await page.keyboard.press('1'); continue; }
       if (await page.locator('.prologue-page .go-on').count()) { await MonoDriver.enter(page, '.prologue-page .go-on'); }
     }
