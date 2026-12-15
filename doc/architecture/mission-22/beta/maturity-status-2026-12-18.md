@@ -24,3 +24,18 @@ wrong-way edges and zero folder cycles; these properties are about meaning, whic
 - Property 6 now holds by construction: the guard refuses the class, not only the four found.
 - Property 1 is cheapest to deepen and pays the inner loop directly: each language proof moved from a Westernesse
   adventure to a fragment in kyr-lang's own tests is a spec that needs no world (OR-8703, OR-8706).
+
+## A command's identity, read (18 December, for OR-8696)
+
+Over the golden walk's first sixty lines, 2,658 offered rows: **97.7% carry an id that is not their act's**. The row's id
+is an abbreviation of the grounded act, its actor and context bindings dropped (`put_item(<the longsword>)` for
+`put_item(party, <the longsword>, <the member>, <the place>)`; `wait` for `wait(party)`), and the session turns it back
+into the act through the presented frame (PlayerView.resolve: the frame's rows, then a row's place among its siblings
+as an older build kept it, then the act's own id as the last resort). Every row already carries the grounded act and
+its bound identity (`{installation, declaration}`, OR-7968).
+
+So the participation contract can take the act itself: the coordinator (OR-8696) offers the grounded acts with their
+identities, a client sends one back, and the row's id stays what it is for, a key for the page and the kept
+transcripts. The positional fallback (ChoiceIds) then serves only old transcripts, and can be retired with them. This
+is language gate 2's remainder (the offered row carrying the identity, OR-2324) and property 3's last authority, and it
+needs no new representation: the projection already holds it.
