@@ -72,8 +72,11 @@ class Glancing {
     // The way back is led only from a fight that could be lost (the owner, 4 November: led from every fight, it had
     // taken a player following the page out of each site at its first foe). The den's beasts could fell the one who
     // plays, alone, with no one to get her up (their reckoning mortal: Marks.asks, OR-412), which ends the life
-    // (OR-683): so the leader is led, and then the way back, not the attack on the beasts.
-    expect(den.acts.slice(0, 2).map(a => a.why)).toEqual(['danger', 'retreat']);
+    // (OR-683): so the leader is led, not the attack on the beasts.
+    // Whether the way back is led after it is the reckoning's, of the company this life has (a kin's, here): headless,
+    // the lone warrior's is held by test/glance-kite (OR-8672: the browser's company, reckoned to win, had been asked
+    // the warrior's way back).
+    expect(den.acts[0]!.why).toBe('danger');
     expect(den.acts[0]!.marks).toContain('fight');
     expect(await page.locator('[data-region="glance"] .threat').count()).toBe(1);
     expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
