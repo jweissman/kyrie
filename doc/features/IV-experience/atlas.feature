@@ -243,5 +243,11 @@ Feature: The Atlas: marks and their witnesses
       giving the same gold in the page's engine, the terminal and the runner. The deep loop's hanging cause
       (gold-to-help, OR-8741's record) found on its own first | asks/2026-12-19-architecture-reframe.md ("Close gold
       continuity as a world-derived contract")
-    Status: open (19 Dec)
+    Status: open (19 Dec; first part the same day, page-1219: the contract read at every turn by GoldRounds.breach,
+      with an aim followed exactly one of a witnessed gold step (its row drawn, the one gold), a grave but led step (its
+      row drawn, no gold) or a stated frontier; with none followed, none, but a held aim's light in the dark
+      (AimKindle) and the care of one of the company down (AimContinuity.unaimed), each found by the reader on a walk
+      and ruled deliberate; test/gold-rounds' twenty lives and owner10 hold it, test/small/gold-contract shows the
+      reader sees each breach. Over five page-lead walks (399 glances) none broke it. Left: the owner's route through
+      every frontier kind, and the same Stand giving the same gold in the page, the terminal and the runner)
     When: M22-beta, Game

@@ -7,7 +7,8 @@ describe('the gold over twenty lives, the second ten', () => {
     const found: string[] = [];
     for (let i = 10; i < 20; i++) {
       const r = await GoldRounds.walk(i, 80);
-      found.push(...r.rounds.map(x => `${r.life}: ${x}`), ...r.stopped ? [`${r.life}: ${r.stopped}`] : []);
+      found.push(...r.rounds.map(x => `${r.life}: ${x}`), ...r.stopped ? [`${r.life}: ${r.stopped}`] : [],
+        ...r.breaches.map(x => `${r.life}: ${x}`));
     }
     expect(found).toEqual([]);
   }, 900000);

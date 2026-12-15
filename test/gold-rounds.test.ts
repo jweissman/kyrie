@@ -6,14 +6,16 @@ import { GoldRounds } from './support/gold-rounds';
 // alone for eighty moves: no two places between which the company is led back and forth more than twice with nothing
 // happened between, and never a page that leads nothing without saying what stands (a frontier). A census held at
 // zero: each lead reads one target from every place, or a frontier the page names (AimLeading.rest, Guarded.dreaded,
-// AimLeading.ahead). The first ten lives here, the second ten in test/gold-rounds-b.test.ts: one test of twenty had
+// AimLeading.ahead). And at every turn the gold keeps its contract (GoldRounds.breach, OR-8752).
+// The first ten lives here, the second ten in test/gold-rounds-b.test.ts: one test of twenty had
 // taken eight and a half minutes, the last shard of every run waiting on it (12 December). CI's suite and the night's.
 describe('the gold over twenty lives, the first ten', () => {
   it('never goes round between two places, nor stops without a word', async () => {
     const found: string[] = [];
     for (let i = 0; i < 10; i++) {
       const r = await GoldRounds.walk(i, 80);
-      found.push(...r.rounds.map(x => `${r.life}: ${x}`), ...r.stopped ? [`${r.life}: ${r.stopped}`] : []);
+      found.push(...r.rounds.map(x => `${r.life}: ${x}`), ...r.stopped ? [`${r.life}: ${r.stopped}`] : [],
+        ...r.breaches.map(x => `${r.life}: ${x}`));
     }
     expect(found).toEqual([]);
   }, 900000);
@@ -29,7 +31,7 @@ describe('the gold on seed owner10, a commoner ranger from the oubliette', () =>
   it('leads on for 160 moves, round nowhere and silent nowhere', async () => {
     const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: 'ranger' }, 160);
     expect(r.places[0]).toBe('region__s1_oubliette_pit');
-    expect([r.stopped, r.rounds]).toEqual([undefined, []]);
+    expect([r.stopped, r.rounds, r.breaches]).toEqual([undefined, [], []]);
     expect(r.places.length).toBeGreaterThan(142);
   }, 240000);
 });
