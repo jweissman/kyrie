@@ -1,10 +1,11 @@
 #!/usr/bin/env bun
 // The Atlas provenance and epistemology census (the owner's commission, 28 November;
 // doc/history/reviews/atlas-epistemology-census-2026-11-28.md): a life begun as "A new life, at once" begins one on s0
-// (the reference game's first town, Oakhythe, and the old woods above it), played by a fixed sequence a careful player
-// makes, the page's own host driving it as the page does. At every step, every row of the one menu drawn with an
-// Atlas indicator, every likeness and the folded lenses' diamond, each traced through its claim and aspect, its
-// witness (Attest), the act or fact in the world it stands for, the company's knowledge of it and its source
+// (the reference game's first town, Streamhold, Oakhythe before OR-8722's Common names, and the old woods above it),
+// played by a fixed sequence a careful player makes, the page's own host driving it as the page does. At every step,
+// every row of the one menu drawn with an Atlas indicator, every likeness and the folded lenses' diamond, each traced
+// through its claim and aspect, its witness (Attest), the act or fact in the world it stands for, the company's
+// knowledge of it and its source
 // (Grounds), the signal's class, and the words the interface is entitled to; and every claim the engine could make
 // and the company has no grounds for (Glance.unjustified), with why.
 //   bun scripts/atlas-census.ts [--strict] [--more step...]
@@ -45,12 +46,12 @@ export class AtlasCensus {
   // Re-premised 13 December (talk-1213, OR-2324): a talk the four lead for a word says it as it opens, at one press
   // (Samwise's letter, the map by Finnan's door, whether Thea would come along), no step of its own.
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask what the matter is',
-    'Take your leave', 'Take up this aim', 'To the landing at Oakhythe', "To Finnan's house",
+    'Take your leave', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
     'Talk to Finnan', 'Say you are going up to the old stones',
     'Ask what the old folk say', 'Ask what the matter is',
     'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask Thea to join',
-    'Take your leave', 'To the landing at Oakhythe', "To Levan's store", 'To the landing at Oakhythe',
-    'Into the old woods above Oakhythe',
+    'Take your leave', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',
+    'Into the old woods above Streamhold',
     'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
   static async walk(mode: GroundsMode, steps = this.steps, origin = 'order'): Promise<Walked> {
     const was = Grounds.mode;

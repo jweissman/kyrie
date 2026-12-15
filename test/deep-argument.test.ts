@@ -23,7 +23,7 @@ class Shrine {
     const s = await PlaySession.start(w.path, 'wren', w.source);
     await this.walk(s, [/^Take the road to the bailey/, /^Take the door of the Wooden Wolf/,
       /^Ask Fargrim what the matter is/, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
-      /^Take the shrine porch in Highburgh/]);
+      /^Take the shrine porch in Brookvillage/]);
     // The wall seen, from the room above it, as asking after it needs (OR-1680: the walled stair is asked of by one
     // who has stood at it, never on the place's name alone).
     const ask = s.campaign.module.actions.find(a => a.topic && /_wall$/.test(a.id))!;
@@ -55,6 +55,8 @@ class Shrine {
   static readonly priest = 'region__s1_priest';
 }
 
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Highburgh is
+// Brookvillage).
 describe('the walled stair, argued at the shrine', () => {
   it('tells the dice of a check apart from what came of it, so that a reader may leave them untold', async () => {
     const s = await Shrine.start(), c = PlayerView.choices(s.campaign).find(x => /^Watch Baern/.test(x.choice.name))!;

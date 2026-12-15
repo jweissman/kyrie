@@ -38,6 +38,8 @@ class Fellowship {
   }
 }
 
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Mistshaw is
+// Valerun).
 describe('a fellow traveller', () => {
   it('is talked to anywhere the company is, of home and of what their calling taught them', async () => {
     const { s } = await Fellowship.start();
@@ -45,7 +47,7 @@ describe('a fellow traveller', () => {
     GeneratedWorld.put(s, 's1_green');
     await s.leg('wait');
     expect(ScreenModel.build(s.campaign).people.find(p => p.companion)?.name).toBe('Cyril, pedlar');
-    expect((await Fellowship.take(s, /^Ask Cyril about home$/)).response).toContain('Mistshaw. My cousin');
+    expect((await Fellowship.take(s, /^Ask Cyril about home$/)).response).toContain('Valerun. My cousin');
     const news = await Fellowship.take(s, /^Ask Cyril for the news$/);
     expect(news.response).toContain('Folk go quiet when it comes up');
     expect(s.campaign.world.related('knows').some(r => r.args[0] === 'party' && /^region__w\d+_named$/.test(r.args[1]!))).toBe(true);

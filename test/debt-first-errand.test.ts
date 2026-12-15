@@ -11,6 +11,8 @@ const debtor = async () => Journey.of(Glanced.following(await DrawnWorld.start('
 // The landing at Thornhaven, the debt's way to the inn: the page had led with Stoneking's mound beside it, "further
 // in", where the mummy that kills a newcomer waits; the inn no longer told of deep halls, but the town led there. A
 // site's ground is not "further in" from a town's street (Glance.inward).
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Thornhaven is
+// Brookwatch).
 describe('the landing, on the way to the inn', () => {
   // From Tuck's yard, before any way to the inn is known, the aim's way is the heart of the quarter the inn is in: it
   // had been led only as somewhere not yet been (Glance.toward).
@@ -18,7 +20,7 @@ describe('the landing, on the way to the inn', () => {
     const j = await debtor();
     await j.play('Tell Tuck');
     const first = Glanced.of(j.session).glance.acts[0];
-    expect([first?.label, first?.why]).toEqual(['To the landing at Thornhaven', 'toward']);
+    expect([first?.label, first?.why]).toEqual(['To the landing at Brookwatch', 'toward']);
   }, 120000);
   it('does not lead out to the king-barrow', async () => {
     const j = await debtor();

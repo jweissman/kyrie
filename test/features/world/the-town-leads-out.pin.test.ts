@@ -9,6 +9,8 @@ import { TwoExpeditions } from '../../support/two-expeditions';
 // company a map of the district, and its aim is the way in, which a gold-follower is led to, where the Lull is
 // installed (Frontier.province). Before the first return the green shows nothing of it. The trust contracts hold at
 // every turn (MarkTruth, TrustCensus). About eighteen seconds, CI's suite.
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
+// Streamhold).
 describe('World › The town leads out', () => {
   it('after the first return, a sign on the green is asked of one person, and its aim leads a life into the province',
     async () => {
@@ -18,7 +20,7 @@ describe('World › The town leads out', () => {
       expect(w.steps.filter(x => /handcart|Lull/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
       w.trip = 'lead';
       await w.to('green');
-      expect(w.said()).toMatch(/A pedlar[’']s handcart stands on the landing at Oakhythe/);
+      expect(w.said()).toMatch(/A pedlar[’']s handcart stands on the landing at Streamhold/);
       await w.to('taproom');
       await w.act('^Ask Finnan about the unravelled cloth');
       const told = w.steps.at(-1)!.told.join(' ');

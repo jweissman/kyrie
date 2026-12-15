@@ -38,7 +38,7 @@ class Expedition {
     'Collect a lump of star-iron', 'Lay a hand on the shifting wall',
     'Collect a string of star-iron beads for Wenna', 'drift to the shaft head', 'drift to the old stope',
     'gap behind the rubble to the air shaft', 'iron rungs', 'track to the foot',
-    'to the foot of Ironedge by Highburgh$', 'path up onto Ironedge to the bailey', "Ulfgar's door",
+    'to the foot of Ironedge by Brookvillage$', 'path up onto Ironedge to the bailey', "Ulfgar's door",
     'Sell a lump of star-iron', 'Sell a lump of star-iron', 'Sell a lump of star-iron',
     'Sell a string of star-iron beads', 'Sell a string of star-iron beads', 'Sell a large heart-cut tanzanite',
     "Ulfgar's door", 'door of the Wooden Wolf', 'Take a bed and supper'];
@@ -63,6 +63,8 @@ class Expedition {
   }
 }
 
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Highburgh is
+// Brookvillage, here and in the wren record).
 describe('a first expedition, played through', () => {
   it('comes home with what it carried up, sold, and its companion standing: and replays to the same world', async () => {
     const s = await Expedition.start(), fight = Expedition.steps.indexOf('Attack the goblins') + 1;

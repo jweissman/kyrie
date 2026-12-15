@@ -35,6 +35,8 @@ class High {
   }
 }
 
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Newmeet is
+// Glenwatch).
 describe('somewhere high', () => {
   // A hex or two about where it stands, and no further (the owner, 26 November, OR-1253): each sighting not far off or
   // some way off, none at the edge of sight, and each known from then on.
@@ -55,8 +57,8 @@ describe('somewhere high', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
     const s = await PlaySession.start(w.path, 'kite', w.source);
     await GeneratedWorld.travel(s, 's1_shrine');
-    const { lines, situation } = await High.page(s, 'Climb the tower and look out over Newmeet');
-    expect(lines[0]).toStartWith('From the top of the tower you see Newmeet');
+    const { lines, situation } = await High.page(s, 'Climb the tower and look out over Glenwatch');
+    expect(lines[0]).toStartWith('From the top of the tower you see Glenwatch');
     expect(lines.filter(l => /^To the /.test(l)).every(l => !/, far off|through the glass/.test(l))).toBe(true);
     expect(lines.at(-1)).toBe('The way down is the stair you came up.');
     expect(situation.some(p => /^To the /.test(p))).toBe(false);
@@ -69,9 +71,9 @@ describe('somewhere high', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
     const s = await PlaySession.start(w.path, 'kite', w.source), c = s.campaign;
     await GeneratedWorld.travel(s, 's1_shrine');
-    await High.page(s, 'Climb the tower and look out over Newmeet');
+    await High.page(s, 'Climb the tower and look out over Glenwatch');
     expect(ScreenModel.build(c).knowledge.map(k => k.text)).toContain('The way to Palelake: to the edge of Birchwood by'
-      + ' Newmeet, and on to the old bank, where the track to it starts, beside the track to a toll-house by the water.');
+      + ' Glenwatch, and on to the old bank, where the track to it starts, beside the track to a toll-house by the water.');
     await GeneratedWorld.travel(s, 'z1_heart');
     expect(ScreenModel.build(c).exits.filter(e => e.destination.id === 'region__w3').map(e => e.destination.name))
       .toEqual(['Palelake']);

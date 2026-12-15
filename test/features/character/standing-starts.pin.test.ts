@@ -14,7 +14,7 @@ class Start {
   static async of(standing: string) {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
       '--opening', 'none', '--standing', standing]));
-    await journey.step('To the landing at Oakhythe');
+    await journey.step('To the landing at Streamhold');
     const c = journey.session.campaign, w = c.world, n = (name: string, ...args: string[]) =>
       w.number(ModuleWriter.call(name, ...args));
     const f = c.fighters[0]!;
@@ -24,6 +24,8 @@ class Start {
       armour: f.equipment.armorAc, known: n('standingWith', 'region__s1_priest', 'party'), aims };
   }
 }
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
+// Streamhold).
 describe('Character › Each standing\'s start', () => {
   it('sets out each of the four with its own purse, kit, name and clock', async () => {
     const [commoner, hero, aristocrat, prince] = await Promise.all(['commoner', 'hero', 'aristocrat', 'prince']

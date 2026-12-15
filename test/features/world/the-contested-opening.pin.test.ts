@@ -90,6 +90,8 @@ const opened = async (world: string): Promise<void> => {
   expect((j.screen().aims ?? []).every(a => a.id.startsWith('oubliette__'))).toBe(true);
 };
 
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
+// Streamhold).
 describe('the contested opening, the oubliette under the mill', () => {
   it('on s0: the threat in the dark, light first, and Wenna won by rescue', () => opened('s0'), 60000);
   it('on fresh1: the threat in the dark, light first, and Wenna won by rescue', () => opened('fresh1'), 60000);
@@ -250,7 +252,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const n = (x: string) => j.campaign.world.number(ModuleWriter.call(P(x), 'party'));
     await armed(j);
     await j.play('Cut Aled Hale loose from the wheel-shaft', 'Cut the bell-rope', 'Up to the mill yard', 'Attack',
-      'To the road into Oakhythe', ...['green', 'wood_edge', 'wood_ride', 'wood_stones'].map(x => `>${P(x)}`),
+      'To the road into Streamhold', ...['green', 'wood_edge', 'wood_ride', 'wood_stones'].map(x => `>${P(x)}`),
       '?Wait an hour', `>${P('ud')}`, `>${P('taproom')}`, 'Talk to Finnan', 'Ask Finnan for the loft, by the week',
       'Ask Finnan to sell you the loft outright');
     expect(j.holds(P('home'), 'party')).toBe(true);

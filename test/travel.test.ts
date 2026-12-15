@@ -13,6 +13,8 @@ import { Hours } from '../src/frame/hours';
 // The way into adventure (Mission 16's Gate B): the first country's towns tell of the authored country beyond it,
 // the notice is up where travellers are kept, and once it is known the way there is known too, over the country's
 // roads; going there is one choice, made leg by leg as the page would make it.
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (the Swanwater is
+// the Swanswater).
 describe('the way into Merrowdale', () => {
   // The map draws the towns the country's roads go to, and a town drawn there is somewhere to set out for: the map had
   // said "You know no way there yet" of a town at the end of a road it drew (Mission 17); and so are the march-stones
@@ -82,7 +84,7 @@ describe('the way into Merrowdale', () => {
     const s = await PlaySession.start(w.path, 'f1', w.source), c = s.campaign;
     await GeneratedWorld.travel(s, 's1_s4_way');
     const bridge = PlayerView.choices(c).find(x => x.choice.id.includes('region__road_s1_s4_on'))!;
-    expect(bridge.choice.name).toStartWith('Take the bridge over the Swanwater');
+    expect(bridge.choice.name).toStartWith('Take the bridge over the Swanswater');
     const land = ((await s.leg(bridge.choice.id)).voiced ?? []).filter(v => v.kind === 'journey-land');
     expect(land.map(v => v.id)).toEqual([expect.stringMatching(/^journey-land\.river\.bridge\./)]);
   }, 120000);

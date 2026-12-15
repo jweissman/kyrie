@@ -26,6 +26,8 @@ class Thorn {
   static seen(s: PlaySession) { return PlayerView.observe(s.campaign).observations.map(o => o.text).join(' '); }
 }
 
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Merscstede is
+// Swampland, Misthythe Riverview, Mistshaw Valerun).
 describe('as the company would tell it', () => {
   it('calls the widow on her step what the page calls her', async () => {
     // Where her town is drawn (the green of whichever town the price on the raiders is placed in).
@@ -38,8 +40,8 @@ describe('as the company would tell it', () => {
     const s = await Thorn.start();
     Thorn.put(s, 's1_taproom');
     // (Whoever the traveller is drawn as: the town's people are many, and the names drawn shift with them.)
-    expect(Thorn.names(s).some(n => /^Ask \w+ for news of Merscstede$/.test(n))).toBe(true);
-    expect(Thorn.names(s).some(n => /^Ask \w+ for news of Misthythe$/.test(n))).toBe(false);
+    expect(Thorn.names(s).some(n => /^Ask \w+ for news of Swampland$/.test(n))).toBe(true);
+    expect(Thorn.names(s).some(n => /^Ask \w+ for news of Riverview$/.test(n))).toBe(false);
     // Eight in the morning is not the night: he is making ready for the road, at the inn, where he is.
     expect(Thorn.seen(s)).toMatch(/\w+ the drover is at the window, counting the cattle in the pens before the road/);
     expect(Thorn.seen(s)).not.toContain('penned for the night');
@@ -101,8 +103,8 @@ describe('as the company would tell it', () => {
     const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'a1', w.source);
-    const news = s.campaign.module.actions.find(a => a.name === 'Ask Lambert for news of Mistshaw');
-    expect(JSON.stringify(news)).toContain('Mistshaw');
+    const news = s.campaign.module.actions.find(a => a.name === 'Ask Lambert for news of Valerun');
+    expect(JSON.stringify(news)).toContain('Valerun');
   }, 60000);
   // And dice are bought as dice (cov7's ironmongery sold "a dice").
   it('says heather, comfrey, wine and dice as they are said, and a dandelion as one', () => {

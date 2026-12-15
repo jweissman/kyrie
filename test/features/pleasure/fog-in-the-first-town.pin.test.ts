@@ -15,6 +15,8 @@ import { ModuleWriter } from 'kyr-lang';
 // and Morwen Ashlock deals there (ReferenceSettlement.table). Sat down to, the hand is the whole frame, the engine
 // saying the table as it stands for every client to draw. A whole world: CI's suite, away from the push lane.
 const rows = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]).map(o => o.label);
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
+// Streamhold).
 describe('Pleasure › Fog in the first town', () => {
   it('is dealt at the fire in the house where the woods\' finds are sold, through the four', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
@@ -43,8 +45,8 @@ describe('Pleasure › Fog in the first town', () => {
     expect(first.rows.slice(0, 4).every(x => /_cards_(straight|watch|cheat|lay)\(/.test(x.command ?? ''))).toBe(true);
     expect(EngagedRows.idle(frame)).toEqual([]);
     const later = MenuTree.question(frame, { kind: 'place', page: 1 }).place!;
-    expect(later.rows.map(x => x.label)).toContain('To the landing at Oakhythe');
-    s = await RunnerFind.act(r, s, /^To the landing at Oakhythe/);
+    expect(later.rows.map(x => x.label)).toContain('To the landing at Streamhold');
+    s = await RunnerFind.act(r, s, /^To the landing at Streamhold/);
     expect(ScreenModel.build(c).engaged).toBeUndefined();
     expect(ScreenModel.build(c).place.id).toBe('region__s1_green');
   }, 120000);

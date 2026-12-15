@@ -6,23 +6,25 @@ import { PlayTool } from '../src/cli/play-tool';
 // dead under the churchyard a cleric says the rite of rest over them, and a mage reads in the chalk ring what the
 // raiser's book left out and tells him so; at the quarry a ranger reads in the web what the boy saw. Each is the
 // town template's (data/generation/town/undertown.kyrt), so every generated town has them.
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Thornhaven is
+// Brookwatch, Lowmouth Riverview).
 describe('a calling\'s own way in the first town', () => {
   const start = (calling: string) => PlayTool.start(PlayTool.parse(['--world', 'a1', '--as', `human/${calling}/Wat`]))
     .then(s => s.journey);
   const spiders = (calling: string) => PlayTool.start(PlayTool.parse(['--world', 'kahitude', '--as',
     `human/${calling}/Wat`])).then(s => s.journey);
   // The notice on the well-post read first: a job is asked after only by one who has heard of it (OR-370).
-  const crypt = ['To the landing at Lowmouth', 'Read the notice on the well-post', 'To the shrine of Nodens', 'Ask Eogan about the noises',
-    'To the landing at Lowmouth', 'To the churchyard', 'Down to the crypt', 'a candle: Light', 'To the ossuary'];
+  const crypt = ['To the landing at Riverview', 'Read the notice on the well-post', 'To the shrine of Nodens', 'Ask Eogan about the noises',
+    'To the landing at Riverview', 'To the churchyard', 'Down to the crypt', 'a candle: Light', 'To the ossuary'];
   it('lets a thief pick the corn-store, and a warrior wrench it, unasked', async () => {
     const thief = await start('thief');
     // The corn-store off the market street, its quarter (ways follow topology, OR-8098).
-    await thief.step('To the landing at Lowmouth');
+    await thief.step('To the landing at Riverview');
     await thief.step('To the market street');
     expect(await thief.step('pick the corn-store padlock')).toMatch(/hangs open on its hasp/);
     expect(thief.takes('To the old corn-store')).toBe(true);
     const warrior = await start('warrior');
-    await warrior.step('To the landing at Lowmouth');
+    await warrior.step('To the landing at Riverview');
     await warrior.step('To the market street');
     expect(warrior.offers('pick the corn-store padlock')).toBe(false);
     // Torn out, not opened: the hasp hangs by one bolt, and the store's owner will know (Mission 20).
@@ -38,12 +40,12 @@ describe('a calling\'s own way in the first town', () => {
     expect(mage.latest).toMatch(/[Tt]he warding line/);
     await mage.step('To the ossuary');
     expect(mage.offers('Say the rite of rest')).toBe(false);
-    expect(await mage.step('his ring lacks its warding line')).toMatch(/out of Lowmouth before morning/);
+    expect(await mage.step('his ring lacks its warding line')).toMatch(/out of Riverview before morning/);
   }, 120000);
   // The spiders in kahitude's quarry (a1's has the she-bear since the pit's second cause).
   it('lets a ranger read in the web at the quarry what is laying at the back', async () => {
-    const adit = ['To the landing at Thornhaven', 'Read the notice on the well-post', 'Into the Stormy Horn', 'Ask .* about the old quarry',
-      'To the landing at Thornhaven', 'To the old quarry pit', '^Down to the quarry adit$', 'a candle: Light'];
+    const adit = ['To the landing at Brookwatch', 'Read the notice on the well-post', 'Into the Stormy Horn', 'Ask .* about the old quarry',
+      'To the landing at Brookwatch', 'To the old quarry pit', '^Down to the quarry adit$', 'a candle: Light'];
     const ranger = await spiders('ranger'), warrior = await spiders('warrior');
     for (const step of adit) { await ranger.step(step); await warrior.step(step); }
     expect(ranger.latest).toMatch(/[Ss]omething big at the back is laying/);
@@ -54,8 +56,8 @@ describe('a calling\'s own way in the first town', () => {
   // was reckoned "deadly" against both).
   it('lets a lone mage do the rats and the spiders by what the chandler sells', async () => {
     const mage = await start('mage'), j = mage;
-    for (const step of ['To the landing at Lowmouth', 'Read the notice on the well-post', 'To Ulf\'s chandlery', 'Buy › A twist of ratsbane', 'Buy › An oil firebomb',
-      'To the landing at Lowmouth', 'To Mik\'s salt-house', 'Ask Mik about the rats', 'To the landing at Lowmouth',
+    for (const step of ['To the landing at Riverview', 'Read the notice on the well-post', 'To Ulf\'s chandlery', 'Buy › A twist of ratsbane', 'Buy › An oil firebomb',
+      'To the landing at Riverview', 'To Mik\'s salt-house', 'Ask Mik about the rats', 'To the landing at Riverview',
       'To the old corn-store', 'Down to the corn-store cellar', 'a candle: Light', 'Lay ratsbane',
       'Up to the old corn-store', 'Wait until dark', 'Wait an hour', 'Wait an hour', 'Wait an hour']) {
       await j.step(step);
@@ -63,8 +65,8 @@ describe('a calling\'s own way in the first town', () => {
     expect([j.holds('able', 'region__s1_u_rats'), j.holds('region__s1_u_done', 'region__s1_u_rats_job')]).toEqual([false, true]);
     // And the spiders, in a quarry that has them.
     const k = await spiders('mage');
-    for (const step of ['To the landing at Thornhaven', 'Read the notice on the well-post', 'To Annis\'s chandlery', 'Buy › An oil firebomb',
-      'To the landing at Thornhaven', 'Into the Stormy Horn', 'Ask .* about the old quarry', 'To the landing at Thornhaven',
+    for (const step of ['To the landing at Brookwatch', 'Read the notice on the well-post', 'To Annis\'s chandlery', 'Buy › An oil firebomb',
+      'To the landing at Brookwatch', 'Into the Stormy Horn', 'Ask .* about the old quarry', 'To the landing at Brookwatch',
       'To the old quarry pit', '^Down to the quarry adit$', '?a candle: Light', 'Throw an oil firebomb', 'Wait a while']) {
       await k.step(step);
     }

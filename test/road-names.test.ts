@@ -13,6 +13,8 @@ import { ModuleWriter } from 'kyr-lang';
 // each of them, by the settlement it lies nearer, or by both their ends: none keeps the bare name beside another's
 // told apart (in ash two fords of the Murkbrōc, in fen two bridges over the Aravanahar, in oak two roads through one
 // wood).
+// OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Brightbridge is
+// Brookfast, Redholm Swampstead).
 describe('roads that share a name', () => {
   it('are each told apart, none left bare beside another', async () => {
     for (const seed of ['ash', 'fen', 'oak']) {
@@ -42,8 +44,8 @@ describe('roads that share a name', () => {
     expect(RegionRoads.names(road, w.report.region).way).toBe('the road through Birchwood');
     const off = ways('region__s2_s3_way').filter(l => l.startsWith('To the woods of Birchwood'));
     expect(off).toHaveLength(7);
-    expect(off).toContain('To the woods of Birchwood by the road, half an hour out of Brightbridge');
-    expect(off).toContain('To the woods of Birchwood by the road, two and a half hours out of Redholm');
+    expect(off).toContain('To the woods of Birchwood by the road, half an hour out of Brookfast');
+    expect(off).toContain('To the woods of Birchwood by the road, two and a half hours out of Swampstead');
     const from = [...new Set(c.world.related('connects').map(r => r.args[1]!))];
     const alike = from.flatMap(place => {
       const labels = ways(place);
