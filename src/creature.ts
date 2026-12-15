@@ -106,7 +106,7 @@ export class CreatureSchema {
     }
     CreatureSchema.marks(creature);
     if (catalog.isBody(creature.raceId) ? creature.classId !== undefined
-      : !Bodies.isPerson(creature.raceId) || typeof creature.classId !== 'string' || !Callings.of(creature.classId)) {
+      : !(Bodies.isPerson(creature.raceId) || catalog.ancestry(creature.raceId)) || typeof creature.classId !== 'string' || !Callings.of(creature.classId)) {
       throw new Error(`${creature.id}: a person has an ancestry and a class; a species creature has no class`);
     }
     const values = [creature.base.level, creature.base.maxHp, creature.base.maxMana, creature.base.speed,

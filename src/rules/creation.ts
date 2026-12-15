@@ -42,7 +42,7 @@ export class Creation {
         ...st.hitPoints ? { hitPoints: st.hitPoints } : {}, ...st.growth ? { growth: st.growth } : {},
         ...st.hitDice ? { hitDice: st.hitDice } : {} };
     }
-    const a = CharacterFacts.given.ancestries()[raceId], c = this.classOf(classId);
+    const a = catalog.ancestry(raceId) ?? CharacterFacts.given.ancestries()[raceId], c = this.classOf(classId);
     if (!a || !c) { throw new Error(`A person needs an ancestry and a class: ${raceId}/${classId ?? '-'}`); }
     const attributes: Partial<Record<Attribute, number>> = { ...a.attributes };
     for (const [k, v] of Object.entries(c.attributes)) {

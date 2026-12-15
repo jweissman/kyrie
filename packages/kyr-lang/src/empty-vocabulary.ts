@@ -1,4 +1,5 @@
-import type { KindMade, KindsMade, LocalKindSpec, LocalSpeciesSpec, SpeciesMade, Vocabulary } from './vocabulary';
+import type { KindMade, KindsMade, LocalKindSpec, LocalPeopleSpec, LocalSpeciesSpec, PeopleMade, SpeciesMade,
+  Vocabulary } from './vocabulary';
 
 export class EmptyVocabulary implements Vocabulary {
   readonly id = 'none';
@@ -10,6 +11,9 @@ export class EmptyVocabulary implements Vocabulary {
   }
   species(_module: string, spec: LocalSpeciesSpec): SpeciesMade {
     throw new Error(`Species ${spec.id}: no vocabulary context was supplied`);
+  }
+  people(_module: string, spec: LocalPeopleSpec): PeopleMade {
+    throw new Error(`People ${spec.id}: no vocabulary context was supplied`);
   }
   install(catalog: KindsMade | undefined): void {
     if (catalog) { throw new Error('Cannot install local kinds without a vocabulary context'); }

@@ -13,6 +13,7 @@ import { ModuleWriter } from 'kyr-lang';
 interface ItemCatalogReader {
   has(id: string): boolean;
   itemId(id: string): string;
+  readonly playablePeoples: string[];
 }
 
 // The companions chosen at character creation, checked and written into the first module's company.
@@ -23,11 +24,12 @@ export class CompanyChoices {
   // an author learned neither which ancestry nor which could be). A campaign of a setting of its own (no canon) may
   // make its company of any of the catalog's callings, one of no adventuring calling among them: a plot-holder at an
   // allotment society's meeting is a commoner, not a warrior (BX-01's L1, its first half).
-  static refused(c: CreatureGenerationContext, own = false): string | undefined {
+  // A campaign's own peoples (its modules' People, OR-8713) are playable in it beside the catalog's.
+  static refused(c: CreatureGenerationContext, own = false, peoples: string[] = []): string | undefined {
     // A life of a standing that takes its own calling (the aristocrat's noble, born to it) takes it.
     const born = Object.entries(Callings.table()).filter(([, k]) => !!c.standing && k.standing === c.standing);
     const callings = own ? Object.keys(Callings.table()) : [...Content.playableClasses, ...born.map(([id]) => id)];
-    return this.one(c, 'ancestry', c.raceId!, Content.playableRaces)
+    return this.one(c, 'ancestry', c.raceId!, [...Content.playableRaces, ...peoples])
       ?? this.one(c, 'calling', Creation.classId(c.classId!), callings)
       ?? (c.backgroundId ? this.one(c, 'background', c.backgroundId, Object.keys(CharacterFacts.given.backgrounds())) : undefined)
       ?? (c.perk !== undefined ? this.one(c, 'perk', c.perk,
@@ -62,7 +64,7 @@ export class CompanyChoices {
       if (!context.name?.trim() || context.name.length > 40 || !context.raceId || !context.classId) {
         throw new Error('Choose a name, playable ancestry and class for every companion');
       }
-      const refused = CompanyChoices.refused(context, own);
+      const refused = CompanyChoices.refused(context, own, catalog.playablePeoples);
       if (refused) { throw new Error(refused); }
       // An experienced company (a preset of old hands) may begin above first level, and with gear from the catalog.
       const level = context.level;

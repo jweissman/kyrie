@@ -1,6 +1,8 @@
 import { Canon } from './canon';
-import type { ItemKind, Species } from '../rules/catalog-schema';
-import { parseAbility, type KindsMade, type LocalKindSpec, type LocalSpeciesSpec } from 'kyr-lang';
+import type { Ancestry, Homeland, ItemKind, Species } from '../rules/catalog-schema';
+import { parseAbility, type KindsMade, type LocalKindSpec, type LocalPeopleSpec, type LocalSpeciesSpec } from 'kyr-lang';
+import { CatalogFields } from './catalog-fields';
+import { ActorValues } from '../rules/actor-values';
 import { FantasyVerbs } from './fantasy-verbs';
 import { ModuleKinds, type LocalCatalog } from '../rules/module-kinds';
 
@@ -9,13 +11,15 @@ export class LocalKinds {
     'treasure', 'document'];
   private readonly items: Record<string, ItemKind & { mass?: number }>;
   private readonly species: Record<string, Species>;
+  private readonly peoples: Record<string, Ancestry>;
 
   constructor(items: Record<string, ItemKind & { mass?: number }> = {},
-    species: Record<string, Species> = {}) {
+    species: Record<string, Species> = {}, peoples: Record<string, Ancestry> = {}) {
     this.items = { ...items };
     this.species = { ...species };
+    this.peoples = { ...peoples };
   }
-  fork(): LocalKinds { return new LocalKinds(this.items, this.species); }
+  fork(): LocalKinds { return new LocalKinds(this.items, this.species, this.peoples); }
   kind(id: string): ItemKind | undefined {
     const name = Canon.resolve('items', id);
     return this.items[name] ?? Canon.item(name);
@@ -62,6 +66,26 @@ export class LocalKinds {
       ...spec.habitats ? { habitats: spec.habitats } : {},
       source: { kyr: true, notes: `Declared by the module ${module}.` } };
   }
+  // A people of the module's own (OR-8713), made the shape ancestries.json gives, each name it uses the catalog's.
+  people(module: string, spec: LocalPeopleSpec): Ancestry {
+    LocalKinds.known(spec, 'quality', Object.keys(spec.qualities), q => (ActorValues.attributes as string[]).includes(q));
+    LocalKinds.known(spec, 'trait', [...spec.grants, ...spec.never], t => Object.hasOwn(Canon.traits, t));
+    LocalKinds.known(spec, 'ability', spec.teaches, a => Object.hasOwn(Canon.abilities, Canon.resolve('abilities', a)));
+    LocalKinds.known(spec, 'calling', spec.callings, c => Object.hasOwn(Canon.classes, Canon.resolve('classes', c)));
+    LocalKinds.known(spec, 'homeland', spec.homeland ? [spec.homeland] : [],
+      h => CatalogFields.homelands.includes(h as Homeland));
+    return { name: spec.name, description: spec.description ?? spec.name, nameGroup: spec.nameGroup ?? 'hero',
+      classes: [...spec.callings], ...spec.playable ? { playable: true } : {},
+      ...spec.homeland ? { homeland: spec.homeland as Homeland } : {},
+      attributes: { ...spec.qualities }, traits: [...spec.grants],
+      ...spec.never.length ? { forbiddenTraits: [...spec.never] } : {},
+      ...spec.teaches.length ? { techniques: [...spec.teaches] } : {},
+      source: { kyr: true, notes: `Declared by the module ${module}.` } };
+  }
+  private static known(spec: LocalPeopleSpec, what: string, ids: string[], known: (id: string) => boolean) {
+    const unknown = ids.find(id => !known(id));
+    if (unknown) { throw new Error(`People ${spec.id}: ${unknown} is no ${what}`); }
+  }
   install(made: LocalCatalog | KindsMade | undefined, allowShadow = true): void {
     const catalog = made as LocalCatalog | undefined;
     for (const [id, item] of Object.entries(catalog?.items ?? {})) {
@@ -84,6 +108,14 @@ export class LocalKinds {
       }
       if (!prior || ModuleKinds.differs(prior, species)) { this.species[id] = Object.freeze(species); }
     }
+    for (const [id, people] of Object.entries(catalog?.peoples ?? {})) {
+      const prior = this.peoples[id] ?? Canon.ancestries[id];
+      if (prior && !this.peoples[id]) { throw new Error(`The people ${id} is already in the catalog; give yours another name`); }
+      if (prior && ModuleKinds.differs(prior, people) && !allowShadow) {
+        throw new Error(`The people ${id} is declared differently by two modules`);
+      }
+      if (!prior || ModuleKinds.differs(prior, people)) { this.peoples[id] = Object.freeze(people); }
+    }
   }
   signature(name: string): string | undefined {
     const item = this.items[name], species = this.species[name];
@@ -92,7 +124,8 @@ export class LocalKinds {
       + `${species ? JSON.stringify(species, (_key, value) => _key === 'source' ? undefined : value) : ''}`;
   }
   fingerprint(): string {
-    return JSON.stringify({ items: Object.keys(this.items).sort(), species: Object.keys(this.species).sort() });
+    return JSON.stringify({ items: Object.keys(this.items).sort(), species: Object.keys(this.species).sort(),
+      ...Object.keys(this.peoples).length ? { peoples: Object.keys(this.peoples).sort() } : {} });
   }
   local(id: string): boolean { return Object.hasOwn(this.items, id); }
 }

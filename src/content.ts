@@ -79,7 +79,7 @@ export class Content {
   static get classes(): Record<string, { name: string; playable?: boolean }> { return Callings.table(); }
   // A people or a kind of creature by its id, as the catalogs have it now (an adventure's own species among them).
   static race(catalog: ItemCatalog, id: string): { name: string; classes?: string[]; playable?: boolean } | undefined {
-    return Creatures.ancestry(id) ?? (catalog.isBody(id) ? catalog.creature(id) : undefined);
+    return catalog.ancestry(id) ?? (catalog.isBody(id) ? catalog.creature(id) : undefined);
   }
   static get playableClasses(): string[] {
     return Object.entries(Callings.table()).filter(([, c]) => c.playable).map(([id]) => id);
@@ -222,7 +222,7 @@ export class Content {
       context.population ? { population: context.population } : {}).raceId as string, CreatureVariants.borne(context));
     const species = catalog.isBody(raceId);
     if (species && context.classId !== undefined) { throw new Error(`${id}: ${Creation.a(raceId)} is a species and takes no class`); }
-    const ancestry = Creatures.ancestry(raceId);
+    const ancestry = catalog.ancestry(raceId);
     const classId = species ? undefined : Creation.classId(context.classId
       ?? stream('class').pick(ancestry!.classes.filter(c => Callings.of(c)?.adventuring !== false
         && Callings.of(c)?.drawn !== false)));

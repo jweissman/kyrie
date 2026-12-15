@@ -98,7 +98,7 @@ export class ModuleMade {
   }
   // The module's own kinds of thing and of creature, each where it is declared.
   private static kinds(fields: Field[], starts: number[]) {
-    return fields.flatMap(({ field, value }, i) => field === 'localkind' || field === 'localspecies'
+    return fields.flatMap(({ field, value }, i) => CatalogParser.own(field)
       ? [{ name: (value as { id: string }).id, span: { field, at: starts[i]! } }] : []);
   }
   // The fields the catalog is declared from: the text's, with the kinds made as values among them where their lines
@@ -110,7 +110,7 @@ export class ModuleMade {
     }
     const all = [...fields.map((f, i) => ({ f, at: starts[i]!, i })),
       ...values.map(v => ({ f: v.field as Field, at: v.at, i: undefined }))].sort((a, b) => a.at - b.at);
-    const spans = all.flatMap(({ f, at, i }) => f.field === 'localkind' || f.field === 'localspecies'
+    const spans = all.flatMap(({ f, at, i }) => CatalogParser.own(f.field)
       ? [{ name: (f.value as { id: string }).id, span: { field: f.field, at,
         ...i === undefined ? { generator: values.find(v => v.at === at && v.field === f)!.generator } : {} } }] : []);
     // (The capabilities its values name, read with them: CatalogParser.declare.)

@@ -1171,6 +1171,20 @@ offered in every room):
   Discovery bill_read "The playbill says the Strong Woman will lift a horse tonight.".
 ```
 
+A people of the module's own, a kind of person a life may be made of, is a `People`, its body in a perk's words: the
+qualities it raises and lowers, the traits it is born with (`Grant`), the techniques it is born knowing (`Teach`), the
+callings it may take up and the ways shut to it (`Never`). `playable` lets a company of the campaign be made of it;
+`from` names its homeland and `named as` its names' group (the hero's, unsaid). Each name it uses is the catalog's,
+checked as the module loads (OR-8713; test/small/people-in-kyr, and the Tethys fixture's androids):
+
+```text
+  People android "Android" playable described "A made body round a trained mind." {
+    Raise intelligence, constitution by 1. Lower charisma by 1.
+    Grant humanoid, tough.
+    Take up warrior, commoner.
+  }
+```
+
 ### Asleep, awake, and who sees
 
 A condition laid on someone outside a fight for hours (`Apply asleep to ally for 1 hour`) takes, and wears off with

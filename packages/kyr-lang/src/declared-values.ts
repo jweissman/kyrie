@@ -23,7 +23,7 @@ export class DeclaredValues {
   // A kind of the module's own (`Kind …`, `Species …`) made as a value: declared with the text's own kinds, before
   // anything else the module declares (ModuleMade, CatalogParser.declare), never where its line was (OR-8067).
   static kind(d: Declared): boolean {
-    return 'field' in d && (d.field.field === 'localkind' || d.field.field === 'localspecies');
+    return 'field' in d && ['localkind', 'localspecies', 'localpeople'].includes(d.field.field);
   }
   // The module's own kinds made as values, each with where its line was and who made it, a copy each.
   static kinds(): { field: DeclaredField; at: number; generator: string }[] {

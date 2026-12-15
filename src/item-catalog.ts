@@ -2,7 +2,8 @@ import { Bestiary } from './ports/bestiary';
 import { CatalogPort, type CatalogDomain, type RuntimeItem } from './ports/catalog';
 import { Materials } from './ports/materials';
 import { Bodies } from './ports/bodies';
-import type { HookKey, Hooks, ItemKind, Species, Statistics } from './rules/catalog-schema';
+import type { Ancestry, HookKey, Hooks, ItemKind, Species, Statistics } from './rules/catalog-schema';
+import { Creatures } from './ports/creatures';
 import type { Defense } from './rules/defenses';
 import { StatExpressions } from './rules/stat-expressions';
 import { parseAbility, type ArenaAbility, type Effect, type KindsMade } from 'kyr-lang';
@@ -64,12 +65,13 @@ export class CatalogContext {
     if (!kinds) { return this.canon; }
     const items = (kinds as { items?: Record<string, ItemKind> } | undefined)?.items;
     const species = (kinds as { species?: Record<string, Species> } | undefined)?.species;
-    if ((!items || !Object.keys(items).length) && (!species || !Object.keys(species).length)) { return this.canon; }
+    const peoples = (kinds as { peoples?: Record<string, Ancestry> } | undefined)?.peoples;
+    if (![items, species, peoples].some(f => f && Object.keys(f).length)) { return this.canon; }
     let catalog = this.made.get(kinds);
     if (!catalog) {
       catalog = new CatalogContext(
         Object.fromEntries(Object.entries(items ?? {}).map(([id, i]) => [id, this.runtime(i)])),
-        species ?? {}, items ?? {});
+        species ?? {}, items ?? {}, peoples ?? {});
       this.made.set(kinds, catalog);
     }
     return catalog;
@@ -78,11 +80,12 @@ export class CatalogContext {
   // it gives another meaning (its installation's own once installed: ModuleNamespace), as the module is assembled.
   static among(kinds: KindsMade | undefined, ...own: (KindsMade | undefined)[]): CatalogContext {
     const given = [kinds, ...own].filter((k): k is KindsMade =>
-      !!(k?.items && Object.keys(k.items).length || k?.species && Object.keys(k.species).length));
+      [k?.items, k?.species, k?.peoples].some(f => f && Object.keys(f).length));
     if (given.length < 2) { return this.of(given[0]); }
     return this.of({
       items: Object.assign({}, ...given.map(k => k.items ?? {})) as KindsMade['items'],
       species: Object.assign({}, ...given.map(k => k.species ?? {})) as KindsMade['species'],
+      peoples: Object.assign({}, ...given.map(k => k.peoples ?? {})) as KindsMade['peoples'],
     });
   }
   // Each kind lowered once, whichever catalogs hold it.
@@ -114,10 +117,13 @@ export class CatalogContext {
   private readonly itemKinds: Readonly<Record<string, ItemKind>>;
   private readonly resolvedSpecies = new Map<string, Species>();
   private readonly bodyStatistics = new WeakMap<Species, BodyStatistics>();
+  // The campaign's own peoples (a module's People, OR-8713), beside the installation's.
+  private readonly peoples: Readonly<Record<string, Ancestry>>;
   private constructor(own: Record<string, ItemDefinition>, species: Record<string, Species>,
-    itemKinds: Record<string, ItemKind> = {}) {
+    itemKinds: Record<string, ItemKind> = {}, peoples: Record<string, Ancestry> = {}) {
     this.own = CatalogContext.frozen(own);
     this.species = CatalogContext.frozen(species);
+    this.peoples = CatalogContext.frozen(peoples);
     this.itemIds = Object.freeze([...new Set([...Object.keys(CatalogContext.base), ...Object.keys(own)])]);
     this.definitionIds = Object.freeze([...new Set([...CatalogPort.domain.itemIds(), ...Object.keys(itemKinds)])]);
     this.itemKinds = CatalogContext.frozen(itemKinds);
@@ -158,6 +164,11 @@ export class CatalogContext {
   get definitions(): readonly string[] { return this.definitionIds; }
   // The campaign's own kinds, by id.
   get local(): readonly string[] { return Object.keys(this.own); }
+  // A people by its id: the campaign's own, else the installation's; and the campaign's own a life may be begun as.
+  ancestry(id: string): Ancestry | undefined {
+    return Object.hasOwn(this.peoples, id) ? this.peoples[id] : Creatures.ancestry(id);
+  }
+  get playablePeoples(): string[] { return Object.keys(this.peoples).filter(id => this.peoples[id]!.playable); }
   localSpecies(id: string): Species | undefined { return this.species[CatalogPort.domain.resolve('species', id)]; }
   isSpecies(id: string): boolean {
     const [base, ...variations] = CatalogPort.domain.resolve('species', id).split('/');

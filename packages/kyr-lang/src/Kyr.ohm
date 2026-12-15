@@ -4,7 +4,7 @@
 // it on KyrCore, whose names, literals, Deem slots and typed parameters it reads with; KyrQuick follows it.
 Kyr <: KyrEffect {
   Module = "Module" ident string "{" Declaration* "}"
-  Declaration = Kind | LocalKind | LocalSpecies | Relation | Measure | Query | Verb | Entity | Initial | Goal | Settle | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
+  Declaration = Kind | LocalKind | LocalSpecies | LocalPeople | Relation | Measure | Query | Verb | Entity | Initial | Goal | Settle | Action | Budget | Description | Observation | WorldRule | Pursuit | Route | Information | Person | Topic | Place | Exit | Passage | Thing | Event | Objective | Ending | Chapter | Promise | Occasion | Riddle | Situation | Stage | Use | During | Milestone | Company | ItemDecl | HazardDecl | Spec | Opening
   Place = "Place" ident string "is" ident PlaceParent? PlaceGrid? PlaceShelter? PlaceDepth? PlaceAlias? "."
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
@@ -375,6 +375,22 @@ Kyr <: KyrEffect {
               | "temperament" ident -- temperament
               | "described" string -- described
               | "living" "in" NonemptyListOf<ident, ","> -- living
+  // A people of the module's own (OR-8713; doc/architecture/mission-22/beta/design-people-in-kyr.md): a kind of person
+  // a life may be made of, its body in a perk's words, each what a life of it is given (its qualities, the traits it
+  // is born with, the techniques it knows, the callings it may take up, the ways shut to it):
+  //   People android "Android" playable { Raise intelligence by 1. Grant humanoid. Take up commoner. }
+  LocalPeople = "People" ident string PeopleBody
+  PeopleBody = PeopleHead* "{" PeoplePart* "}"
+  PeopleHead = "playable" -- playable
+             | "from" ident -- from
+             | "named" "as" ident -- named
+             | "described" string -- described
+  PeoplePart = PeopleDirection NonemptyListOf<ident, ","> "by" integer "." -- quality
+             | "Grant" NonemptyListOf<ident, ","> "." -- grant
+             | "Teach" NonemptyListOf<ident, ","> "." -- teach
+             | "Take" "up" NonemptyListOf<ident, ","> "." -- take
+             | "Never" NonemptyListOf<ident, ","> "." -- never
+  PeopleDirection = "Raise" | "Lower"
   // A relation or measure its schema keeps private: bookkeeping, never a change the player is told (OR-8131).
   Relation = "Relation" ident "(" ListOf<RelationParameter, ","> ")" exclusive? kept? "."
   RelationParameter = Parameter | ident
