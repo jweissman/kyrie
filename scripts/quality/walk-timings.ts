@@ -81,9 +81,9 @@ export class WalkTimings {
     r.said(); this.reading = 0;
     const begun = performance.now() - t0 - ahead.ms, turns: Turn[] = [], held: number[] = [], depths = new RowDepths();
     // What the world held only through the first frame, taken up between frames as the page's host takes it up while
-    // the player reads (EngineTakeUp, PlaySession.takeUp; OR-7850), counted with the reading, not with a turn.
+    // the player reads (EngineTakeUp, PlaySession.soon; OR-7850), counted with the reading, not with a turn.
     const between = performance.now();
-    await journey.session.takeUp();
+    await journey.session.soon();
     this.reading += performance.now() - between;
     this.timing(journey.session.campaign);
     const step = this.stepping();
@@ -178,7 +178,8 @@ export class WalkTimings {
     try {
       const t = StartSnapshotPlan.spawned('golden', ['--dir', dir, '--first']), at = t.take + t.frame;
       return { ahead: { value: at, note: `taken up ${t.take} ms, the first frame ${t.frame}` },
-        aheadFirst: { value: at + t.first!, note: `the start ${at} ms, the first line ${t.first}` } };
+        aheadFirst: { value: at + t.first!, note: `the start ${at} ms, the first line ${t.first} (taken up between `
+          + `frames before it ${t.between ?? 0})` } };
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }
   private static turned(turns: Turn[]): Pick<Record<Walked, Reading>, 'turn' | 'still' | 'still95'> {

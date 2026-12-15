@@ -35,9 +35,6 @@ export class StartSnapshots {
   static async keep(ask: unknown, session: PlaySession, store = this.store): Promise<string | undefined> {
     if (!store?.write) { return undefined; }
     const key = this.key(ask, store.content);
-    // What its world holds through the first frame taken up first, as the maker's work, not the player's: its first
-    // frame reads none of it (PendingPlacements.framed), and its first act pays for none (OR-7850).
-    await session.soon();
     const kept: Snapshot = { version: this.version, ask: JSON.stringify(ask), checkpoint: session.checkpoint(true) };
     await store.write(key, JSON.stringify(kept));
     return key;

@@ -116,11 +116,11 @@ export class EngineHost {
       // With the story so far, so that a game opened from the file has its Story page (the review's A24).
       // A save file says which build made it (COR-06: it had carried no stamp): it is checked as it is opened, as
       // any file brought in is, and one too old to open says whose it was.
-      case 'checkpoint': await this.working;
+      case 'checkpoint': await this.working; await this.up.settled();
         return this.session ? JSON.stringify({ build: BuildStamp.current, checkpoint: this.session.checkpoint(true),
           log: this.log, ...this.bound ? { bound: this.bound } : {} }) : null;
       // Every surface earned (the oracle's; a spec's earned stage, OR-1245), and the frame drawn again with them.
-      case 'story': return this.log; case 'receipts': return this.session?.receipts ?? []; case 'earn': Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
+      case 'story': return this.log; case 'receipts': return this.session?.receipts ?? []; case 'earn': await this.up.settled(); Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
     }
   }
   // A choice in the making of a life, and the start it now asks for made ready meanwhile (see EngineStarts.readying).

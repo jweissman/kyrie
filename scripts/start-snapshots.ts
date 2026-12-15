@@ -13,7 +13,7 @@ import { StartSnapshots } from '../src/session/start-snapshots';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 
-export interface Taken { take: number; frame: number; first?: number }
+export interface Taken { take: number; frame: number; between?: number; first?: number }
 
 export class StartSnapshotPlan {
   // Each start made ahead, by name: the arguments `kyrie play` is given for it (--earned and the like are done after
@@ -45,10 +45,14 @@ export class StartSnapshotPlan {
     const t0 = performance.now(), { journey } = await PlayTool.start(PlayTool.parse(this.starts[name]!));
     const t1 = performance.now(), r = new Runner(journey.session);
     r.said();
+    // What it holds through the first frame (kept as made, PendingPlacements.soon) taken up between frames, as the
+    // page's host takes it up while the player reads, timed apart.
     const t2 = performance.now();
+    if (first) { await journey.session.soon(); }
+    const t3 = performance.now();
     if (first) { await AsMeant.ask(r, GoldenWalk.lines()[0]!); }
     return { take: Math.round(t1 - t0), frame: Math.round(t2 - t1),
-      ...first ? { first: Math.round(performance.now() - t2) } : {} };
+      ...first ? { between: Math.round(t3 - t2), first: Math.round(performance.now() - t3) } : {} };
   }
   // One start taken up in a process of its own, as a player's new process takes it.
   static spawned(name: string, args: string[]): Taken {

@@ -315,9 +315,9 @@ export class PlaySession {
     } catch { return false; }
   }
   private async performing(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent> {
+    if (!PlaySession.taking(command)) { await this.soon(); }
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
-    await this.soon();
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
     const began = performance.now(), resolved = Costs.time('resolve', () => this.resolving(command, id));
     const open = this.last = new OpenCommand(command, performance.now() - began);
@@ -359,11 +359,11 @@ export class PlaySession {
   // host's walks and journeys, the way bound for.
   // stop: asked as it goes; where it says so, it is given up and the world put back as it was (see EngineTakeUp).
   async takeUp(toward: readonly string[] = [], stop?: () => boolean): Promise<boolean> {
-    if (this.busy || !this.taker || !this.expander?.due && !this.held()) { return false; }
-    const goes = this.campaign.offered().flatMap(a => Crossing.whither(a) ?? []);
     // What the world held through the first frame goes first, alone (see soon); then what is due.
-    const due = this.held() ? PendingPlacements.soon(this.campaign)
-      : this.expander!.due!(this.campaign, [...goes, ...toward]);
+    if (this.held() && !this.busy) { await this.soon(); PlayerView.observe(this.campaign); return true; }
+    if (this.busy || !this.expander?.takeUp || !this.expander.due) { return false; }
+    const goes = this.campaign.offered().flatMap(a => Crossing.whither(a) ?? []);
+    const due = this.expander.due(this.campaign, [...goes, ...toward]);
     if (!due.length) { return false; }
     this.stopping = stop;
     try { await this.perform(`take-up:${due.join(',')}`); } finally { this.stopping = undefined; }
@@ -379,9 +379,15 @@ export class PlaySession {
   // client alike: between frames where the page's host takes it up (EngineTakeUp, takeUp), else before the first step
   // asked of it (the terminal, the runner, a hand pressing at once), the same step, so that every client's transcript
   // and world are the same and a replay takes it where it was taken.
+  // Once, whoever asks first (a command pressed while the page takes it up waits for it); never within a command.
   async soon(): Promise<void> {
-    if (this.held()) { await this.takingUp(`take-up:${PendingPlacements.soon(this.campaign).join(',')}`); }
+    if (this.soonTaken) { return this.soonTaken; }
+    if (this.busy || !this.held()) { return; }
+    const taking = this.soonTaken = this.takingUp(`take-up:${PendingPlacements.soon(this.campaign).join(',')}`)
+      .then(() => undefined).finally(() => { if (this.soonTaken === taking) { this.soonTaken = undefined; } });
+    return taking;
   }
+  private soonTaken?: Promise<void>;
   // How what is held back is taken up: the session's frontier's, or where it has none (a game resumed from a
   // checkpoint), from where its world was drawn in this process (PendingPlacements.assembled).
   private get taker(): Expander['takeUp'] {

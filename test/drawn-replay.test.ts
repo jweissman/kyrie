@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
-import type { PlaySession } from '../src/session/play-session';
+import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 
 // A game played in a generated world, replayed in the terminal from its transcript. Found by an architecture
@@ -29,10 +29,12 @@ class Played {
 describe('a game in a generated world', () => {
   it('is replayed in the terminal from its transcript, to the same game', async () => {
     const session = await Played.game(), transcript = session.transcript;
-    // Its far placements held back, as every client begins a life (OR-1822): the replay draws it so again.
+    // Its far placements held back, as every client begins a life (OR-1822), and those near through the first frame,
+    // as the page begins one (OR-7850): the replay draws it so again.
     expect(transcript.drawn).toEqual({ party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }],
-      origin: 'wanderer', lazy: true });
-    expect(transcript.steps.length).toBe(3);
+      origin: 'wanderer', lazy: 'frame' });
+    // Its three commands, and what the world held through the first frame taken up by a step of its own before them.
+    expect(transcript.steps.filter(x => !PlaySession.taking(x.command)).length).toBe(3);
     expect(session.canonical()).not.toContain(process.cwd());
     const dir = mkdtempSync(join(tmpdir(), 'kyrie-replay-')), file = join(dir, 'a1.transcript.json');
     try {

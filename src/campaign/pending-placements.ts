@@ -63,9 +63,13 @@ export class PendingPlacements {
   }
   // Those that may wait, the world's first module (the country) installed, whether this life holds them back or not:
   // kept with the game (the state's `waits`), so that what is painted of them is the same in a world installed whole
-  // and in one that takes them up late (Sittings; OR-8742). Not a word held apart, which has no one to paint.
-  static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[], start?: string) {
-    const waits = this.fit(campaign, units, modules, { start }).filter(h => !h.unit.word)
+  // and in one that takes them up late (Sittings; OR-8742). Not a word held apart, which has no one to paint. Those
+  // nearer too where the life holds them through the first frame (frame): their people painted after everyone else,
+  // so that no face the first frame shows changes as they are taken up, nor in a world made ahead with them taken up.
+  static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
+    at: { start?: string; frame?: boolean }) {
+    const waits = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} })
+      .filter(h => !h.unit.word)
       .map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }

@@ -3,6 +3,7 @@ import { EngineHost } from '../web/engine/engine-host';
 import type { Message } from '../src/creation/protocol';
 import { Undertakings } from '../src/presentation/undertakings';
 import { EngineTakeUp } from '../web/engine/engine-take-up';
+import { PlaySession } from '../src/session/play-session';
 
 // The game kept at a receipt (MT-24, command-receipt.md's second step): the page's host keeps a game once for each
 // command committed (its receipt written), and once as it begins, never again for a message that commits nothing (a
@@ -38,7 +39,9 @@ describe('a game kept by the page\'s host', () => {
     expect(Kept.saved.length).toBe(1);
     for (let i = 0; i < 3; i++) { await host.handle({ kind: 'perform', command: 'wait' }); await Kept.settle(i + 2); }
     expect(Kept.saved.length).toBe(4);
-    expect(host.played!.receipts.length).toBe(3);
+    // The commands' receipts: what the world held through the first frame is taken up by a step of the session's own
+    // (PlaySession.soon), not a command's.
+    expect(host.played!.receipts.filter(r => !PlaySession.taking(r.id)).length).toBe(3);
     // An aim followed, kept once (two keeps had been asked for it, and both had kept it).
     const aim = Undertakings.held(host.played!.campaign)[0]!;
     await host.handle({ kind: 'perform', command: `follow:${aim.id}` }); await Kept.settle(5);

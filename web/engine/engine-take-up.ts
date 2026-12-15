@@ -54,9 +54,19 @@ export class EngineTakeUp {
   preparing?: Promise<void>;
   prepare(frontier: Frontier | undefined, session: PlaySession | undefined, toward: (string | undefined)[]): void {
     if (!frontier || !session || this.preparing) { return; }
+    // What the world held through the first frame taken up first (soon): the country beyond is drawn from the world
+    // as it will stand (its names, its paintings, what it holds back), not as it stood at the start.
     const charged = session.charging('background');
-    this.preparing = frontier.prepare(session.campaign, toward).catch(() => undefined)
+    this.preparing = this.soon(session).then(() => frontier.prepare(session.campaign, toward)).catch(() => undefined)
       .finally(() => { this.preparing = undefined; charged(); });
+  }
+  // What the world held through the first frame (PlaySession.soon), taken up at once after it, as what is being taken
+  // up: a command pressed, a keep or a grant waits for it (settled), and it is never given up for one.
+  soon(session: PlaySession): Promise<boolean> {
+    if (this.taking) { return this.taking; }
+    const taking: Promise<boolean> = this.taking = session.soon().then(() => true, () => false)
+      .finally(() => { if (this.taking === taking) { this.taking = undefined; } });
+    return taking;
   }
   // Settled: whatever is being taken up, taken up.
   settled(): Promise<unknown> { return this.taking ?? Promise.resolve(); }
