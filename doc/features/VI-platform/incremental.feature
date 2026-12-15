@@ -765,6 +765,16 @@ Feature: Incremental computation
       the leaf's 55, spread over ten parts none above 4 ms; worth building only the cheap ones (ChoiceGrouping.place 91%
       the same, AimAdvances.of, SkillReading.read, Succession.next: about 8 ms), and the still turn's fall is the work
       that changes made cheaper (a self-time profile of the screen and the leaf) and the legal actions' join delta
+      Fewer questions at the top askers (19 Dec, asks-1219: scripts/performance/world-askers.ts counts them,
+      asks-oracle.ts holds the record and the glance's continuance and gold byte for byte main's, 589 lines): Outcome
+      carried by the company's answers to what it was asked it could foresee, not its whole sight; Masked.unnamed and
+      KnownCountry's parts carried across worlds by what they read; who stands at a place read once by Guarded and
+      Presence (Nearby.opened). The questions a still turn 8,929 -> 5,795; the still turn's quickest of five walks
+      62.4-63.3 -> 59.7-60.1 ms, p95 139.5-144.7 -> 129.7-137.5, interleaved with main four times, every run below it.
+      Taken back: ActionTime.passage kept (796 -> 225 questions, no time saved); the join delta (GroundingDelta, a
+      written fact pushed through the precondition's other conditions: 1,063 of 2,315 groundings not held pushed
+      through, none differing under ReadsOracle, at 0.125 ms each against a regrounding's 0.158, so the legal actions
+      7.4 -> 8.1-8.7 ms a still turn: slower). perf/stable-parts-2026-12-19.md, the last two sections
     Status: open (14 Dec)
     When: M22-beta, Instruments
 

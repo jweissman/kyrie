@@ -9,7 +9,8 @@ import { GoldenWalk } from '../../test/support/golden-walk';
 // turns untimed as the quality walk's: the median and p95 of WALKS walks (default 3), each its own start. PARTS names
 // static methods to time too (or an instance's, `<Class>#<method>`), each whole where it is outermost: its mean a
 // still turn, and its calls a still turn (nested ones counted too). Run a base and a branch interleaved, on the same
-// machine, and read the parts, which a loaded machine moves less than the whole.
+// machine, and read the parts, which a loaded machine moves less than the whole; and each still turn's quickest of
+// the walks (the walk is the same each time, turn for turn), which a machine shared with other runs moves least.
 //   [WALKS=n] [PARTS=<file>:<Class>:<static method>|<file>:<Class>#<method>[,…]] bun scripts/performance/still-turns.ts
 type Fn = (...a: unknown[]) => unknown;
 interface Part { ms: number; open: number; calls: number }
@@ -62,15 +63,18 @@ class StillTurns {
   private stepped(step: Fn, ...a: unknown[]): unknown { this.legs++; return step.apply(Travel, a); }
   static async main(): Promise<number> {
     const s = new StillTurns(), t = Travel as unknown as Record<'step', Fn>, step = t.step, all: number[] = [];
+    let least: number[] = [];
     for (const spec of (process.env.PARTS ?? '').split(',').filter(Boolean)) { await s.wrap(spec); }
     t.step = s.stepped.bind(s, step);
     for (let w = 0; w < Number(process.env.WALKS ?? 3); w++) {
       const still = await s.walk();
       console.log(`walk ${w}: ${still.length} still turns, ${s.said(still)} ms`);
       all.push(...still);
+      least = w ? least.map((m, i) => Math.min(m, still[i] ?? m)) : still;
     }
     t.step = step;
     console.log(`all: ${s.said(all)} mean ${(all.reduce((a, b) => a + b, 0) / all.length).toFixed(1)} ms`);
+    console.log(`quickest: ${s.said(least)} mean ${(least.reduce((a, b) => a + b, 0) / least.length).toFixed(1)} ms`);
     for (const [k, p] of s.parts) { console.log(`${k}: ${(p.ms / s.still).toFixed(2)} ms, ${(p.calls / s.still).toFixed(1)} calls a still turn`); }
     return 0;
   }
