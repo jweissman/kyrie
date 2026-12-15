@@ -30,6 +30,7 @@ import type { Told as Opened } from '../presentation/prologue';
 import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
 import { Pursuit } from './pursuit';
+import { CommandCoordinator, type Given, type Commanded } from './command-coordinator';
 
 // digest: what the game was after it (see Digest).
 export interface TranscriptStep { command: string; combat?: Command[]; digest?: string }
@@ -57,6 +58,9 @@ export interface SessionCheckpoint {
   version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation;
   said?: [number, Said][] }
 
+// The act a command is of where the one who asks has it: a journey's leg's way (OR-1361), or the act a client sent
+// with the row's id as its key (CommandCoordinator, OR-8696).
+type Known = string | { act: string };
 // The game between commands, as a host marks it before an act it will tell (see PlaySession.mark).
 export interface SessionMark {
   campaign: ReturnType<Campaign['mark']>; steps: number; receipts: number; focus: ReturnType<SessionFocus['mark']>;
@@ -245,7 +249,8 @@ export class PlaySession {
   // from the map, a leg of a journey there (Campaign.travelling), and anything else is done as it is. The page's own
   // path is perform, which has no such leave (the architecture review §7.3: this had said it was never a player's).
   // A journey (travel:place), as the page sets out on one from the map: leg by leg (Travel.go), its last told.
-  async leg(command: string, controller: CombatController = PlaySession.auto): Promise<CampaignEvent> {
+  // act: the grounded act the command's row carries, where the client sends it (see CommandCoordinator).
+  async leg(command: string, controller: CombatController = PlaySession.auto, act?: string): Promise<CampaignEvent> {
     if (command.startsWith('travel:')) {
       // Each leg's fight is the player's, as on the page: the terminal's journeys had fought it for them (Wynn struck
       // at Tenebraetumulo's door with no choice put: M21's playability investigation).
@@ -262,9 +267,9 @@ export class PlaySession {
     if (command.startsWith('follow:') || Focusing.is(command) || PlaySession.taking(command)) {
       return this.perform(command, controller);
     }
-    const to = this.whither(command);
-    return to ? this.campaign.crossing.travelling(to, () => this.perform(command, controller))
-      : this.perform(command, controller);
+    const to = this.whither(command, act), given = act === undefined ? undefined : { act };
+    return to ? this.campaign.crossing.travelling(to, () => this.perform(command, controller, given))
+      : this.perform(command, controller, given);
   }
   // Whether the company can wait: the wait's rows alone, not the whole frame (PlayerView.only).
   private static readonly waits: ReadonlySet<string> = new Set(['wait']);
@@ -274,19 +279,27 @@ export class PlaySession {
   }
   // Where an offered command goes, if it goes anywhere; and, for a driver of the page's engine, where it goes if that
   // is into another hex, which the page sets out on as a journey (a travel request), never as the command itself.
-  whither(command: string): string | undefined {
-    const id = PlayerView.resolve(this.campaign, command), action = this.campaign.offered().find(a => a.id === id);
+  whither(command: string, act?: string): string | undefined {
+    const id = CommandCoordinator.act(this.campaign, command, act);
+    const action = this.campaign.offered().find(a => a.id === id);
     return action && Crossing.whither(action);
   }
   crosses(command: string): string | undefined {
     const to = this.whither(command), from = this.campaign.world.one('at', this.campaign.playerActor ?? 'party');
     return to && from && HexBoundary.crosses(this.campaign.module, from, to) ? to : undefined;
   }
-  // id: the act the command is of, where the one who asks has it already (a journey's leg, its way's row: OR-1361).
+  // A command as a client gives it, its key and the act (see Given), done and returned with its receipt and the
+  // projection after it, read only when asked (OR-8696).
+  async command(given: Given, controller = PlaySession.auto): Promise<Commanded> {
+    const result = await this.leg(given.key, controller, given.act);
+    return CommandCoordinator.done(this.campaign, result, this.receipts.at(-1));
+  }
+  // id: the act the command is of, where the one who asks has it already (a journey's leg, its way's row: OR-1361); or
+  // { act }, the act a client sent with the row's id as the command's key (CommandCoordinator), done as any command.
   // One of the four titled by a word within someone's talk (FourAsks, OR-2324): the talk opened, then the word said in
   // it, each a step of its own, at one press; a replay plays its steps as they were kept, saying nothing after.
-  async perform(command: string, controller = PlaySession.auto, id?: string): Promise<CampaignEvent> {
-    const then = id === undefined && !this.replaying ? this.attending.then(command) : undefined;
+  async perform(command: string, controller = PlaySession.auto, id?: Known): Promise<CampaignEvent> {
+    const then = typeof id !== 'string' && !this.replaying ? this.attending.then(command) : undefined;
     const event = await this.performing(command, controller, id);
     if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return event; }
     this.attending.greet((event.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
@@ -297,11 +310,11 @@ export class PlaySession {
   // done within the talk (Levan's talk, led for buying the bell the shrine-keeper was owed, had sold it as it opened).
   private says(command: string): boolean {
     try {
-      const id = PlayerView.resolve(this.campaign, command), op = this.campaign.offered().find(o => o.id === id);
+      const id = CommandCoordinator.act(this.campaign, command), op = this.campaign.offered().find(o => o.id === id);
       return !!op && (!!op.topic || !!op.speaker || op.schema === 'recruit');
     } catch { return false; }
   }
-  private async performing(command: string, controller: CombatController, id?: string): Promise<CampaignEvent> {
+  private async performing(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent> {
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
@@ -358,7 +371,7 @@ export class PlaySession {
       if (words.unsaid.length) { event.unsaid = words.unsaid; }
       this.receipts.push(open.receipt(this.steps.length, event.result, event.act));
       // The act answered, which a hand's next command is weighed against (RepeatGuard); a journey's leg is none.
-      if (id === undefined) { this.repeats.answered(command); }
+      if (typeof id !== 'string') { this.repeats.answered(command); }
       return event;
     } catch (error) {
       this.receipts.push(open.receipt(this.steps.length, 'undone'));
@@ -370,8 +383,8 @@ export class PlaySession {
   // (one row, one act: HeldLead, OR-466).
   // asked: the question put to someone (a topic), by its schema, whose job arisen is taken up (Undertakings.after,
   // OR-7985).
-  private resolving(command: string, known?: string): { id: string; aims: string[]; asked?: string } {
-    const id = known ?? PlayerView.resolve(this.campaign, command), action = this.campaign.operator(id);
+  private resolving(command: string, known?: Known): { id: string; aims: string[]; asked?: string } {
+    const id = typeof known === 'string' ? known : CommandCoordinator.act(this.campaign, command, known?.act), action = this.campaign.operator(id);
     const takes = HeldLead.taken(this.campaign, command, action);
     if (takes) { this.follow(takes); }
     return { id, aims: Undertakings.held(this.campaign).map(o => o.id),
