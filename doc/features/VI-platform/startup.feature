@@ -779,3 +779,26 @@ Feature: Start-up and loading
       the readings a turn asks for (about 280 a still turn), held by the experience gate as a count that only falls
     When: M22-beta, Instruments
 
+  @OR-8705 @P2 @direction
+  Scenario: A warm process for verification: the start paid once a process
+    Wanted: "we could spin up a play server so that cost is absorbed once per process anyway. Maybe that's creating two
+      problems (how/when do you invalidate/reset things?)". Specs and the author's checks asked of a warm process that
+      holds the parsed and compiled modules once; first answered: what is shared, what a case resets, how a changed
+      file invalidates (campaign isolation held, OR-8702's kind of leak impossible). With the warm session of OR-8697 |
+      the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
+    Status: open (18 Dec)
+    When: M22-beta, Instruments
+
+  @OR-8706 @P1 @requirement
+  Scenario: The fast gates honest, and the inner loop one programme
+    Wanted: "making sure the quick tests and fast gates aren't just advertising ... ordering and hierachizing and
+      strategically cheapening tests ... we desperately need to move the lever back so that Kyr isn't the bottleneck --
+      these need to be small number of milleseconds tests ... we need to bring all those efforts together and solve
+      this, since it feels like it blocks the rapid experimentation that will actually break us out of beta". First:
+      what check:fast and test:small actually prove and cost, measured (wall time, specs, what each starts, what a
+      change can break that they cannot see); then the tests tiered by what they start (Kyr alone, a fragment, a
+      world, a walk), each tier's cost held by a ratchet, the slow specs made cheaper at the lowest tier that proves
+      their claim; perf, deferred generation (OR-7850) and the packages (OR-8703, OR-8704) brought to it together.
+      OR-7494 raised to it | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
+    Status: open (18 Dec)
+    When: M22-beta, Instruments

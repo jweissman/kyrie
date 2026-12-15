@@ -430,6 +430,11 @@
     "id": "OR-8432",
     "owner": "The lead (performance), with the presenter graph (OR-8596)",
     "accept": "a journey leg of the golden walk under 5 ms median (walk-timings, the quality gate's leg on CI), kept traces and the corpus oracle unchanged, its baseline lowered only after a measured fall"
+   },
+   {
+    "id": "OR-8706",
+    "owner": "The lead (Instruments), the owner's urgent ask of 18 December: the inner loop one programme",
+    "accept": "what check:fast and test:small prove and cost, measured; the tests tiered by what they start, each tier's cost held by a ratchet; the slow specs made cheaper at the lowest tier that proves their claim"
    }
   ],
   "urgent": []

@@ -21,3 +21,14 @@ Feature: Shared rules and mechanisms over one-off scripts
     Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Rule Generalization vs.
       Special-Case Exceptions: "General mechanisms over one-off scripts"
     Note: crosses V forms
+
+  @OR-8704 @P2 @requirement
+  Scenario: kyr-rules: a ruleset judged over Kyr alone, its cases verified in milliseconds
+    Wanted: "a completely upstream kyr-rules module that just only imports kyr and judges consequences, can import a
+      settings ruleset and run quick verifications over it extremely cheaply". A rule's case (a state, an act, the
+      consequences it must have) run against a setting's ruleset with no runtime, campaign, catalog of the world or
+      player; the corpus of rule cases counted and held to milliseconds a case. With OR-407's remainder (the tiny-world
+      specs still on the whole of the shared rules and the canon) | the owner, 18 December
+      (asks/2026-12-18-packages-and-inner-loop.md)
+    Status: open (18 Dec)
+    When: M22-beta, Instruments

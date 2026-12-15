@@ -70,6 +70,13 @@ not speed, and the still turn's fall is the dependency nodes' (step 6).
 
 Beside it, the World stream: OR-8698's read-only triage, and the oubliette made exemplary.
 
+**Across the order, urgent (the owner, 18 December; asks/2026-12-18-packages-and-inner-loop.md): the inner loop**
+(OR-8706, raising OR-7494). Rapid experimentation is what breaks out of beta, and it waits on verification measured
+in milliseconds: the fast gates made honest about what they prove and cost, the tests tiered by what they start, and
+perf, deferred generation (OR-7850), the packages (OR-8703) and kyr-rules (OR-8704) brought to it as one programme. A
+warm verification process (OR-8705) is contemplated once its reset is answered. It serves condition 5 (authorial
+leverage) and the readiness r4 §18 asks of gamma.
+
 ## The world gate's six reds (read 18 December from 25 nightlies; the band never widened)
 
 | Measure | Row | Bears on the exit | Next |

@@ -1302,3 +1302,13 @@ Feature: Architecture and layers
       Tethys's books wholly unlike Westernesse's | the owner, 17 December (asks/2026-12-17-cleanse-title.md)
     Status: open (17 Dec)
     When: M22-beta, Instruments
+
+  @OR-8703 @P2 @requirement
+  Scenario: The packages separated for what it buys: each layer's tests co-located and cheap at its level
+    Wanted: "formally separating packages for kyr-interpreter, kyr-runtime, kyr-player and so on would have additional
+      benefits. We could cheapen tests and co-locate them at the appropriate level" (no folders moved for their own
+      sake). Each package's specs import that package and those beneath it alone, start nothing above it, and run only
+      when it or what it depends on changes; the share of specs that start a world falls. OR-8583 and OR-8593 are its
+      first steps | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
+    Status: open (18 Dec)
+    When: M22-beta, Instruments
