@@ -10,8 +10,9 @@ import { MonoBrowser } from './support/mono-browser';
 // The title's foreground is geometrically exact (the owner, 15 November: buttons of one width and alignment, concise
 // labels, the saved game's description apart from the rows), measured in boxes, with and without a saved game, on a
 // desk, on an iPad both ways up and on a phone: its rows the same box either way (OR-160). A page as any other
-// (OR-382, the owner's ruling of 24 November): its name small over its rows (OR-501: no hero), in the frame's column at
-// the right on a wide screen, centred upright or narrow, about the screen's middle line. Its rows are
+// (OR-382, the owner's ruling of 24 November), differing by its hints alone: since the owner's of 17 December its name
+// heroic, across the middle over its rows, the ways in a large rack centred at every size (OR-8688; it had been small
+// at the right of a wide screen, OR-501), about the screen's middle line. Its rows are
 // the engine's core four (OR-1072): Continue where a game is kept, New Game, Options and Quit. Opt in with
 // KYRIE_BROWSER=1.
 interface Box { x: number; y: number; width: number; height: number }
@@ -36,7 +37,6 @@ class Title {
     await page.keyboard.press('Shift'); await page.waitForTimeout(1500);
   }
   static check(t: Awaited<ReturnType<typeof Title.boxes>>, count: number) {
-    const wide = t.view.w >= 900 && t.view.w > t.view.h;
     expect(t.rows).toHaveLength(count);
     expect(t.whys).toBe(0);
     expect(t.texts.every(x => x.length <= 18)).toBe(true);
@@ -45,16 +45,14 @@ class Title {
       expect(Math.abs(r.x - first.x)).toBeLessThan(0.6);
       expect(Math.abs(r.width - first.width)).toBeLessThan(0.6);
       expect(Math.abs(r.height - first.height)).toBeLessThan(0.6);
-      if (!wide) { expect(Math.abs(r.x + r.width / 2 - centre)).toBeLessThan(1); }
+      expect(Math.abs(r.x + r.width / 2 - centre)).toBeLessThan(1);
     }
     const gaps = t.rows.slice(1).map((r, i) => r.y - (t.rows[i]!.y + t.rows[i]!.height));
     if (gaps.length) { expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(0.6); }
-    // The name small, over the rows and at their left edge; on a wide screen at the hard right of it.
-    // The tower glyph beside the name (OR-529) stands a little taller than its letters: 24 px, still small.
-    expect(t.mark.height).toBeLessThanOrEqual(26);
+    // The name heroic, no small mark (24 px had been its cap): over the rows, about the screen's middle as they are.
+    expect(t.mark.height).toBeGreaterThan(36);
     expect(t.mark.y + t.mark.height).toBeLessThanOrEqual(first.y);
-    expect(Math.abs(t.mark.x - first.x)).toBeLessThan(0.6);
-    if (wide) { expect(first.x).toBeGreaterThan(t.view.w / 2); }
+    expect(Math.abs(t.mark.x + t.mark.width / 2 - centre)).toBeLessThan(2);
     // The name and the ways in are one composition about the screen's middle.
     const top = t.mark.y, bottom = t.menu.y + t.menu.height;
     expect(Math.abs((top + bottom) / 2 - t.view.h / 2)).toBeLessThan(t.view.h * 0.12);

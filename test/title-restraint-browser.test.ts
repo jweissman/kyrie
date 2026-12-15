@@ -10,8 +10,11 @@ import { MonoBrowser } from './support/mono-browser';
 // restraint, elegance and compositional balance … It may benefit from a purely graphic emblem or sigil at the top";
 // OR-7192): its ways in within a size budget (a touch's height and no more, their words the name's own small type and
 // a little more, a narrow column), the sigil at the column's head over the name, at its left edge, and the whole a
-// composition about the window's middle. Opt in with KYRIE_BROWSER=1.
-describe.skipIf(!process.env.KYRIE_BROWSER)('the title, restrained', () => {
+// composition about the window's middle. Since the owner's of 17 December the title is heroic (OR-8688, superseding the
+// restraint of 2 December for it): the name huge across the middle, the sigil above it, the ways in a large rack
+// centred under it; what is held of the restraint is the composition, a touch's height at least, and the sigil
+// small at the head (OR-8672). Opt in with KYRIE_BROWSER=1.
+describe.skipIf(!process.env.KYRIE_BROWSER)('the title, heroic and composed', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-title-restraint-'));
@@ -20,7 +23,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title, restrained', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   for (const [w, h] of [[1280, 800], [1366, 650], [390, 844]] as const) {
-    it(`keeps its ways in within the budget at ${w}×${h}, under its sigil`, async () => {
+    it(`keeps its ways in a centred rack at ${w}×${h}, under its name and sigil`, async () => {
       const { page, errors } = await MonoBrowser.page(browser, { width: w, height: h }, { site, query: '' });
       await page.waitForSelector('.title-menu .way-in', { timeout: 120000 });
       await page.waitForTimeout(800);
@@ -35,15 +38,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title, restrained', () => {
       });
       // A touch's height and no more; its words no larger than the name's type and a little; a narrow column.
       expect(t.row.h).toBeGreaterThanOrEqual(40);
-      expect(t.row.h).toBeLessThanOrEqual(46);
-      expect(t.size).toBeLessThanOrEqual(14);
-      // The frame's own column, as every page's (menu-placement holds it shared, OR-7130); on a phone the safe zone's
-      // width (OR-380). The restraint is the rows' height and type above, not a narrower column.
-      expect(t.row.w).toBeLessThanOrEqual(t.view.w >= 900 ? 500 : t.view.w * 0.8 + 1);
-      // The sigil at the column's head: over the name, at the rows' left edge, small.
+      // The rack centred under the name, inside the window.
+      expect(Math.abs(t.row.x + t.row.w / 2 - t.view.w / 2)).toBeLessThan(1);
+      expect(t.row.w).toBeLessThanOrEqual(t.view.w);
+      // The sigil at the head: over the name, centred over it, small.
       expect(t.sigil).toBeDefined();
       expect(t.sigil!.y + t.sigil!.h).toBeLessThanOrEqual(t.mark.y);
-      expect(Math.abs(t.sigil!.x - t.row.x)).toBeLessThan(1);
+      expect(Math.abs(t.sigil!.x + t.sigil!.w / 2 - t.view.w / 2)).toBeLessThan(2);
       expect(t.sigil!.h).toBeLessThanOrEqual(48);
       // One composition about the window's middle, from the sigil to the last way in.
       const top = t.sigil!.y, bottom = t.menu.y + t.menu.h;
