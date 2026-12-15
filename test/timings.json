@@ -2084,6 +2084,7 @@
     "test/small/milestone-earned.test.ts": 433,
     "test/small/harm-triggers-installed.test.ts": 413,
     "test/small/installed-caches.test.ts": 369,
+    "test/small/kyr-lint-help.test.ts": 391,
     "test/small/presentation-writes-nothing.test.ts": 355,
     "test/small/mission-exit.test.ts": 785,
     "test/small/module-extension.test.ts": 2241,

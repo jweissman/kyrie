@@ -216,7 +216,12 @@ export class KyrLint {
     }
     return results;
   }
+  static readonly usage = ['kyrie lint [<file>...] [--errors] [--verbose]   the files named, or the whole repository',
+    'kyrie lint --world <seed>...                     generated worlds drawn from their seeds',
+    'kyrie lint --inventory | --exports               what the corpus declares; every module\'s exports and roles'].join('\n');
   static async main(args: string[]): Promise<number> {
+    // Its usage, and nothing run (OR-8708: --help had begun the whole repository's lint).
+    if (args.includes('--help') || args.includes('-h')) { console.log(KyrLint.usage); return 0; }
     if (args.includes('--inventory')) { console.log(this.inventory().join('\n')); return 0; }
     // Every module's exports and the role each plays (see ExportRoles).
     if (args.includes('--exports')) { return ExportRoles.main(args); }
