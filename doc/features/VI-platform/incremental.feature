@@ -746,6 +746,20 @@ Feature: Incremental computation
       after an unrelated change 4.9 -> 3.1 ms; the still turn did not move. Not kept, as read: what the company holds
       and is (its facts and measures change nearly every turn), the names (presented again for each world by whoever
       asks first), and who is present at a place (Presence.here, held 4 of 36 asks: every move of anyone near writes at)
+      Delta and binding counted before building (19 Dec, delta-1219: scripts/performance/present-wakes.ts,
+      grounding-wakes.ts), and not built: reads already keep their bound pattern (WorldReads' picks: a fact's first
+      argument, its second, or its key) and a change wakes only those whose pattern its delta touches (KeptReading.holds),
+      so a read finer than the relation is what the world has. Who is present, 53 asks on the golden walk: 17 held, 20
+      the first for their place, 16 worked out again, each by a write that matched its pattern (something arriving at or
+      leaving here, the able, dead or known of someone here): none a finer pattern would hold. The legal actions, 5,797
+      groundings taken: 2,598 held, 1,044 the first, 2,155 grounded again, 1,819 of them to the same operators; of the
+      2,155, 1,530 after the company moved (its own at(party, ·) written: the binding changed, about 70% of the
+      regrounding's time), 625 with it still, of which the clock and knows woke 27 (about 1%): the clock-like facts are
+      read by key and held by their picks already. What would pay is not finer invalidation: the groundings after a
+      move (a schema's grounding keyed by the company's place held only 350 of the 1,530, the place visited before),
+      and the 541 still regroundings to the same operators (at(·, here) and ownedItem(·, member) touched, 23%), which
+      only a join-level delta (the written tuple pushed through the schema's other conditions) would hold. Still turn
+      untouched: 81.2 ms p50 (one walk), Presence.here 1.41 ms and the legal actions 8.68 ms a still turn (1.8 asks)
     Status: open (14 Dec)
     When: M22-beta, Instruments
 
