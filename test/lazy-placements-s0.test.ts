@@ -40,7 +40,7 @@ describe('s0, its far placements held back', () => {
     const eager = await LazyS0.start(false), lazy = await LazyS0.start(true);
     const held = PendingPlacements.held(lazy.campaign).map(p => p.id);
     expect(held).toEqual(['factors', 'players', 'broodhollow', 'unquiettower', 'disputation', 'arcology', 'boundhowe',
-      'silentlord', 'fellowship', 'walking']);
+      'silentlord', 'fellowship', 'walking', 'raidersWord1Teller1', 'raidersWord1Teller2']);
     expect(lazy.campaign.installed.filter(id => LazyProof.pending(lazy.campaign).includes(id))).toEqual([]);
     for (const p of PendingPlacements.held(lazy.campaign)) {
       expect([p.id, PendingPlacements.unfit(eager.campaign, p.requests.map(r => r.id))]).toEqual([p.id, []]);
@@ -66,15 +66,19 @@ describe('s0, its far placements held back', () => {
 // 21 hexes off) are held back from the golden walk's life, each fit to wait in the world installed whole; the walk is
 // the same to the company step by step, its rows, its words and its faces; and each taken up on the way (at s5 and
 // s4) holds, at the walk's end, what the world installed whole holds of it, caught up through the watches it waited.
+// So do the two who tell of the raiders' hold in the inns of s5 and s4 (14 and 19 hexes off), each held apart from the
+// hold and its folk (a placement's word apart from its body, Placement.tellers): they hold no one, so are not among
+// those that may wait for the paintings, and each is its one module.
 describe('the golden walk held back and whole', () => {
   it('is the same to the company, every face one, each placement taken up what it would have been', async () => {
     const lazy = await WalkedFaces.of(false), whole = await WalkedFaces.of(true);
-    const kits = ['toll', 'tinker5', 'tinker1', 'tinker2', 'tinker3'];
+    const kits = ['toll', 'tinker5', 'tinker1', 'tinker2', 'tinker3'], tellers = ['raidersWord1Teller1', 'raidersWord1Teller2'];
     expect(lazy.waits).toEqual(whole.waits);
     expect(lazy.waits).toEqual(expect.arrayContaining(['unquiettower', 'den2', ...kits]));
-    expect(lazy.held).toEqual(expect.arrayContaining(kits));
+    expect(lazy.held).toEqual(expect.arrayContaining([...kits, ...tellers]));
     expect(whole.held).toEqual([]);
-    const modules = (id: string) => PendingPlacements.waits(whole.session.campaign).find(w => w.id === id)!.modules;
+    const modules = (id: string) => PendingPlacements.waits(whole.session.campaign).find(w => w.id === id)?.modules
+      ?? (tellers.includes(id) ? [id] : []);
     for (const id of lazy.held) {
       expect([id, PendingPlacements.unfit(whole.session.campaign, modules(id))]).toEqual([id, []]);
     }
@@ -84,7 +88,7 @@ describe('the golden walk held back and whole', () => {
     lazy.steps.forEach((step, i) => expect([i, step]).toEqual([i, whole.steps[i]]));
     const still = new Set(PendingPlacements.held(lazy.session.campaign).map(p => p.id));
     const taken = lazy.held.filter(id => !still.has(id));
-    expect(taken).toEqual(expect.arrayContaining(['toll', 'tinker2', 'tinker3']));
+    expect(taken).toEqual(expect.arrayContaining(['toll', 'tinker2', 'tinker3', ...tellers]));
     for (const id of taken) {
       expect([id, LazyProof.owned(lazy.session.campaign, modules(id))])
         .toEqual([id, LazyProof.owned(whole.session.campaign, modules(id))]);

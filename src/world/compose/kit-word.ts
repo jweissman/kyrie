@@ -49,6 +49,8 @@ export class KitWord {
       .flatMap(s => this.ledger.solve(ModuleParser.predicate('keeper(?keeper, ?square)'), { '?square': s })
         .map(b => ({ keeper: b['?keeper']!, square: s })));
   }
+  // Whether a request is one who tells of a placement (a teller's word, heard only in their own inn).
+  tells(request: BundleRequest): boolean { return request.bundle === this.path(KitWord.teller); }
   private one(text: string, bindings: Record<string, string>, variable: string): string | undefined {
     return this.ledger.solve(ModuleParser.predicate(text), bindings)[0]?.[variable];
   }

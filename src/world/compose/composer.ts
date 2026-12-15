@@ -22,6 +22,9 @@ export interface Placement {
   told?: { place: string; says: string };
   // Whether its kit lets it wait until the company nears it (KitManifest.lazy).
   lazy?: true;
+  // Those who tell of it (its word's tellers, KitWord), each of which may wait apart from it until the company nears
+  // them: they hold no one and nothing of theirs is read but in their own inn (OR-7850).
+  tellers?: string[];
 }
 
 // Places kits into a world being assembled. For each request: bind the slots to committed places, let Deem propose
@@ -56,13 +59,16 @@ export class Composer {
     this.establish(kit, { step, id: request.id, bindings, choices, entities });
     const modules = kit.manifest.modules.filter(m => Composer.chosen(m.when, choices))
       .map(m => this.request(m, { kit, request, bindings: named, choices }));
-    modules.push(...this.hooks(kit, { id: request.id, bindings: named, choices }));
+    const word = this.hooks(kit, { id: request.id, bindings: named, choices });
+    modules.push(...word);
+    const tellers = word.filter(m => this.word.tells(m)).map(m => m.id);
     for (const m of modules) { this.trace.add({ step, kind: 'module', id: m.id, bundle: m.bundle }); }
     const says = kit.manifest.told?.find(t => Composer.chosen(t.when, choices))?.says;
     const place = named[kit.manifest.claims?.[0] ?? ''];
     return { kit: kit.manifest.id, id: request.id, bindings: named, choices, entities, modules,
       ...kit.manifest.declines ? { declines: kit.manifest.declines } : {},
-      ...says && place ? { told: { place, says } } : {}, ...kit.manifest.lazy ? { lazy: true as const } : {} };
+      ...says && place ? { told: { place, says } } : {}, ...kit.manifest.lazy ? { lazy: true as const } : {},
+      ...tellers.length ? { tellers } : {} };
   }
   // Deem's proposal for each dimension in turn. A proposal that implies more (a chapel the hobs robbed) is accepted
   // only if what it implies can be bound now; those bindings join the placement's.

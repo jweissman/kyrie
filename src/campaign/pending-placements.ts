@@ -10,7 +10,8 @@ import { EntityIndex, Spatial } from 'kyr-lang';
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
 // may wait: see unfit): the placement's modules and the word of it, in the world's order, and the files the world
 // generated for them.
-export interface LazyUnit { id: string; modules: string[]; files?: string[] }
+// word: it holds no one, only what someone of the world tells of a placement (a teller's word held apart from it).
+export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true }
 // A placement the world holds back until the company nears it: its requests as the world drew them apart (StoryCasts:
 // so its people are named as they would have been), the places of the world it binds (its sites, its towns' rooms,
 // the carriers of its word) by entity id, and the generated files it is read from, kept with the game so that a game
@@ -37,7 +38,7 @@ export class PendingPlacements {
   static readonly taking = 2;
   static readonly ahead = 3;
   // What a world's manifest offers to hold back: its scenarios' placements (the manifest's own `lazy`) and its kits'
-  // that say they may wait (Realised.lazy, OR-7850: none marked yet, see design-lazy-activation.md), in the
+  // that say they may wait, and those who tell of the rest (Realised.lazy, OR-7850; design-lazy-activation.md), in the
   // world's order, by where each placement's first module stands among its modules.
   static offered(manifest: { modules: readonly BundleRequest[]; lazy?: readonly LazyUnit[];
     composition?: { lazy?: readonly LazyUnit[] } }): LazyUnit[] {
@@ -58,9 +59,10 @@ export class PendingPlacements {
   }
   // Those that may wait, the world's first module (the country) installed, whether this life holds them back or not:
   // kept with the game (the state's `waits`), so that what is painted of them is the same in a world installed whole
-  // and in one that takes them up late (Sittings; OR-8742).
+  // and in one that takes them up late (Sittings; OR-8742). Not a word held apart, which has no one to paint.
   static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[], start?: string) {
-    const waits = this.fit(campaign, units, modules, start).map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
+    const waits = this.fit(campaign, units, modules, start).filter(h => !h.unit.word)
+      .map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }
   static waits(campaign: Campaign): readonly { id: string; modules: string[] }[] {
