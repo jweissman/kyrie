@@ -159,6 +159,8 @@ import kept from '../../ratchets.json';
 // probing (pins-1214).
 // +1: who comes at the company as something is done told once, on the inhabitants and belongings (prose-1218).
 // +1: a room seen again by a light lit again, recalled, on the belongings (prose-1218, OR-8570).
+// +1: a band that comes at the company as it fights another, met in the same command, on the inhabitants and
+// belongings (assault-1218, OR-8700).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

@@ -3,6 +3,7 @@ import { ModuleWriter, type Change, type Operator } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import type { Moment } from '../model';
 import { CampaignTick, type TickHost } from './campaign-tick';
+import type { Battle } from '../arena';
 
 export interface EngagementHost extends TickHost {
   operator(id: string): Operator | undefined;
@@ -68,9 +69,18 @@ export class Engagement {
     const here = host.world.one('at', player);
     return host.operator(`attack(${player},${foe},${here})`);
   }
+  // Another band come at the company while it fought, met in the same command where it stands, as the first was, not
+  // told and dropped (OR-8700: the banshees down the passage as the corpse-lights' fight ended, left standing as the
+  // company walked on); not where the company ran from its fight, or fell in it. Four at most in one command, a bound
+  // a world that spends each assault never reaches. met: how many it has met.
+  static next(host: EngagementHost, battle: Battle, met: number): Operator | undefined {
+    const held = battle.state.outcome === 'fighters'
+      || battle.events.some(e => e.type === 'end' && e.fled?.team === 'goblins');
+    return held && met < 4 ? this.assault(host) : undefined;
+  }
   // The assault is over: it no longer stands, and a company that ran from it goes back the way it came.
-  static after(host: EngagementHost, first: CampaignEvent, fight: CampaignEvent, foe: string): CampaignEvent {
-    const player = host.playerActor!, world = host.world;
+  static after(host: EngagementHost, first: CampaignEvent, fight: CampaignEvent, assault: Operator): CampaignEvent {
+    const player = host.playerActor!, world = host.world, foe = assault.bindings!.opponent!;
     const changes: Change[] = [{ kind: 'retract', call: ModuleWriter.call('assails', foe, player) }];
     const ran = this.ran(fight);
     const here = world.one('at', player);
@@ -85,15 +95,32 @@ export class Engagement {
     // What came of the first is told too (the cage wound up), but not who came at the company: that is told between,
     // as the last words of the first's response, after what was done ("Wenna Hale lights a torch. The corpse-lights
     // come at you."), and had been told again after the fight was won, the one compared with the whole response.
-    const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && !first.response?.includes(p.text));
+    // Met after another fight, who came at the company is told between the two, with their coming (see onset).
+    const came = (first.prelude ? first.perceptions ?? [] : [])
+      .filter(p => p.kind === 'event' && this.coming(p.id, foe));
+    const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && !first.response?.includes(p.text)
+      && !came.includes(p));
     const told: CampaignEvent = { ...fight, combat: [...first.combat, ...fight.combat],
       perceptions: [...before, ...fight.perceptions ?? []],
       changes: [...fight.changes, ...CampaignTick.diff(world, after)],
-      prelude: { action: first.action, fought: first.combat.length,
-        ...(first.response ? { response: first.response } : {}),
+      prelude: first.prelude ? this.onset(first.prelude, first, came)
+        : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
         ...(first.perceptions?.length ? { perceptions: first.perceptions } : {}) }, ...(back ? { fledTo: back } : {}) };
     host.amend(told);
     return told;
+  }
+  // A fight met after another in one command: what was done before the first is still the prelude, and who came at the
+  // company after it is told between the two fights, where the combat parts (see ActionFeedbackView.fights).
+  // ("Coming along the passage toward you: the banshees." had been told after the banshees fell).
+  private static onset(prelude: NonNullable<CampaignEvent['prelude']>, fought: CampaignEvent,
+    came: { text: string }[]) {
+    return { ...prelude, onsets: [...prelude.onsets ?? [], { fought: fought.combat.length,
+      told: [...came.map(p => p.text), ...fought.response ? [fought.response] : []] }] };
+  }
+  // Its coming as it is told: come into the room (Arrivals), or along the passage from the rooms of its level (the
+  // deep's wanderers, `{id}_wanders`).
+  private static coming(perceived: string, foe: string): boolean {
+    return [`${foe}__arrives`, `${foe}_wanders`].includes(perceived.split('@')[0]!);
   }
   private static withdraw(host: EngagementHost) {
     const event = host.history.at(-1), player = host.playerActor, world = host.world;

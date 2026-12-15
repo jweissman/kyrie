@@ -89,7 +89,9 @@ export interface CampaignEvent {
   perceptions?: { id: string; text: string; kind: 'observation' | 'discovery' | 'event'; rivals?: string[] }[];
   // A fight the company was drawn into: what it had been doing when it was fallen on, and where it ran to, if it ran.
   // What the company did before it was set upon, and how many of the combat's events were that first fight's.
-  prelude?: { action: string; response?: string; perceptions?: CampaignEvent['perceptions']; fought?: number };
+  // And each fight met after the first in the same command (OR-8700): where its combat begins, what is told before it.
+  prelude?: { action: string; response?: string; perceptions?: CampaignEvent['perceptions']; fought?: number;
+    onsets?: { fought: number; told: string[] }[] };
   fledTo?: string;
   // What the company was told of what happened, in the voice tables' words (see Telling), and what fighters said in
   // its fights (kind bark: see Barks): which line, of what.
