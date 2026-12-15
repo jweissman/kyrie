@@ -1,5 +1,5 @@
 Module hole "The morning of the army" {
-  Description "A life that begins in the dark, the morning an army appeared on the hills above {town}: you went to ground in the farm's old hiding-hole under the orchard as it came over, a drummer run from it beside you. The creep the farm's dog knew runs from the hole up into the yard, and the army's road goes on over the ridge.".
+  Description "A life that begins in the dark, the morning an army appeared on the hills above {town}: you went to ground in the farm's old hiding-hole under the orchard as it came over, a drummer run from it beside you. A dead horse pins the hurdle, and a straggler of the drummer's company sits on it, to sell him to the army's provost.".
   Entity party: group "You".
   // The reference country's binding of the hole (data/situations/hole, OR-2310): the hole is the opening's own room
   // under a farm's orchard on the hill above the town; the farm it opens on was burned as the army went over, and the

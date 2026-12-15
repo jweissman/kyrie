@@ -565,7 +565,7 @@
   "quantity.handed": {"direction":"min","value":14},
   "quantity.mouth": {"direction":"min","value":15},
   "quantity.nowhere": {"direction":"min","value":20},
-  "quantity.openings": {"direction":"max","value":1},
+  "quantity.openings": {"direction":"max","value":2},
   "quantity.recurrence": {"direction":"min","value":0},
   "quantity.routine": {"direction":"min","value":76},
   "quantity.sites": {"direction":"max","value":8},

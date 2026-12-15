@@ -114,15 +114,15 @@ Feature: Openings
     In: the hole, staged
     Test: begins in the dark: one sentence heard, nothing drawn it cannot perceive, a light let in
 
-  Scenario: goes out by the creep, and closes the chain: a fight that pays and marks, the head back, the old roads
+  Scenario: goes out by the creep past the dog, and closes the chain: a fight that pays, the head back, the roads
     Spec: test/features/world/the-hole.pin.test.ts
     In: the hole, staged
-    Test: goes out by the creep, and closes the chain: a fight that pays and marks, the head back, the old roads
+    Test: goes out by the creep past the dog, and closes the chain: a fight that pays, the head back, the roads
 
-  Scenario: leads a mage past the straggler by the drummer, who knows him, where the fight could fell her
+  Scenario: offers a mage the drummer's word beside the bout with Hob
     Spec: test/features/world/the-hole.pin.test.ts
     In: the hole, staged
-    Test: leads a mage past the straggler by the drummer, who knows him, where the fight could fell her
+    Test: offers a mage the drummer's word beside the bout with Hob
 
   Scenario: talked round, the straggler gives up the tassel and where the head went, without the coins
     Spec: test/features/world/the-hole.pin.test.ts
@@ -133,6 +133,41 @@ Feature: Openings
     Spec: test/features/world/the-hole.pin.test.ts
     In: the hole, staged
     Test: draws its army, its crock and where the roads run by the country, the same for the same staging
+
+  Scenario: The hole's knot: why the company is held said, Hob talked off the horse first by the gold (OR-7913)
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: says why the company is held, and leads first to the talk: Hob talked off the horse goes home
+
+  Scenario: The hole's Hob tricked over the ridge, the horse heaved off by a roll each failure eases (OR-7913)
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: is tricked where the talk fails: Hob over the ridge, the horse heaved off by a roll each failure eases
+
+  Scenario: The hole's Hob bought off with the farm's crock (OR-7913)
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: bought off with the farm's crock: Hob goes down the lane with it
+
+  Scenario: The hole's first fight met at the creep's mouth, and Hob fought in the yard (OR-7913)
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: met in the yard by the creep, past the dog in its mouth, and fought: Hob sworn to tell the provost
+
+  Scenario: The hole's Hob, winning, takes the drummer back to the army (OR-7913)
+    Spec: test/features/world/the-hole.pin.test.ts
+    In: the hole's knot
+    Test: lost to in the yard: Hob takes the drummer back over the ridge
+
+  Scenario: The hole drawn beside the oubliette for a new life, s0 keeping the oubliette (OR-7913)
+    Spec: test/features/world/the-hole-opening.pin.test.ts
+    In: the hole, opened in the reference country
+    Test: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+
+  Scenario: The hole begun where it is drawn, talked out of by its own words (OR-7913)
+    Spec: test/features/world/the-hole-opening.pin.test.ts
+    In: the hole, opened in the reference country
+    Test: begins a life in it where it is drawn, and is talked out of by its own words
 
   Scenario: climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count
     Spec: test/features/world/the-ravine.pin.test.ts
@@ -322,8 +357,39 @@ Feature: Openings
   Scenario: A second constrained opening in the reference game's draw
     Wanted: The villa or the glade (doc/design/teleplays/) written as an opening and drawn beside the oubliette, so
       that lives begin in more than one constrained situation | the owner, 6 December (open-1210)
-    Status: open (6 Dec, open-1210)
-    How: data/openings/<id>, its pin beside the oubliette's, StockOpenings.drawable
+    Spec: test/features/world/the-hole-opening.pin.test.ts
+    In: the hole, opened in the reference country
+    Test: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+    Status: closed (19 Dec, open-1219): the hole (the morning of the army), its knot brought to the oubliette's
+      standard (OR-8733), drawn beside it for every new life in the reference game (StockOpenings.drawable: the hole, the
+      oubliette; s0 keeps the oubliette). Why the company is held is a fact said at the hurdle: a dead horse on it, and
+      Hob of the drummer's own company sitting on the horse to sell him to the army's provost. Hob resolved four ways,
+      each a contested act or a price, each a world change: talked off the horse (persuasion, easier with the drummer;
+      the gold's first step): he goes home down the lane; tricked (deception, the drummer beating the provost's call): he
+      runs over the ridge, the horse left on the hurdle and heaved off by brawn, each failure easing it; bought off with
+      the farm's crock: he goes with it; or met in the yard by the creep and fought, a bout: sworn to tell the provost,
+      or, winning, he takes the drummer. The first fight, the army's dog, stands in the creep's mouth, met looking for
+      the way out. Proved headlessly, each path played by its words, GoldRounds.breach read after every move: the
+      hole's knot (test/features/world/the-hole.pin, five cases on a fragment), and a life begun where it is drawn
+      (subotegi) talked out of it (the-hole-opening.pin). The census's openings 1 to 2 of 5. Not drawn: the undercroft
+      (a confinement with no one holding the company, one way out and no talk), the ravine (staged only where the
+      arcology stands, Iscoed) and the adit (Iscoed's own, its prose the fen's; one way past the badger, no talk);
+      each wants its knot written first (OR-8801). The villa and the glade stay teleplays · before: open (6 Dec,
+      open-1210)
+
+  @OR-8801 @P1 @requirement
+  Scenario: Every opening in the library brought to the knot's standard and drawn for a new life
+    Wanted: "Once we have more openings you should hit every opening type": the undercroft, the ravine and the adit,
+      each with someone or something holding the company said as a fact, at least three ways out (one by talk),
+      contested acts, the first fight met looking for the means out and each resolution a world change, proved
+      headlessly as the hole's and the oubliette's are; then drawn, and the census's openings ratchet raised to each.
+      The undercroft wants a keeper of the shut way (it is a confinement with one way out and no talk); the ravine is
+      staged only where the arcology stands (Iscoed), so it wants a staging in the reference country first; the adit is
+      Iscoed's own, its prose the fen's | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md), split by
+      open-1219 from OR-7913
+    Status: open (19 Dec)
+    How: the hole's knot as the pattern (data/situations/hole: a holder on the way out, a dc_ eased by a companion, a
+      failure met, the means guarded by the first fight); StockOpenings.drawable; scripts/quantity/baseline.json
     When: M22-beta, World
 
   @OR-7915 @P1 @requirement

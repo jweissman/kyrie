@@ -24,9 +24,10 @@ export class SheetOpenings {
     ['light', 'A torch lit: the dog, the crock, the names, the hurdle and the standard'],
     ['aim', 'The hole\'s aim taken up: keep together, get out'],
     ['drummer', 'The drummer asked along, in his talk'],
-    ['search', 'The hole searched: the creep behind the roots'],
-    ['farm', 'Up by the creep into the burned farm: the straggler at the ashes'],
-    ['fought', 'The straggler fought: coins, and the standard\'s tassel'],
+    ['search', 'The hole searched: the creep behind the roots, the army\'s dog in its mouth'],
+    ['dog', 'The dog fought, the first fight: the creep clear'],
+    ['farm', 'Up by the creep into the burned farm: Hob on the dead horse'],
+    ['fought', 'Hob fought, a bout: coins, the standard\'s tassel, and his oath to tell the provost'],
     ['head', 'The army\'s road, and the standard\'s bronze head in the ruts'],
     ['back', 'Back by the farm and the creep to the hole, the head carried'],
     ['standard', 'The head set: the standard raised, wayfinding, where the army goes']] };
@@ -132,6 +133,7 @@ export class SheetOpenings {
       case 'drummer': return this.join('drummer#talk');
       case 'salvager': return this.join('salvager#talk');
       case 'search': return d.choose('Search');
+      case 'dog': return this.fight(/dog\/0:Attack/);
       case 'farm': return d.choose('Up to the burned farm');
       case 'gallery': return d.choose('To the engine gallery');
       case 'fought': return this.fight(/(straggler|tender)\/0:Attack/);
