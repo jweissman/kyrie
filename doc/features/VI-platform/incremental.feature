@@ -760,6 +760,11 @@ Feature: Incremental computation
       and the 541 still regroundings to the same operators (at(·, here) and ownedItem(·, member) touched, 23%), which
       only a join-level delta (the written tuple pushed through the schema's other conditions) would hold. Still turn
       untouched: 81.2 ms p50 (one walk), Presence.here 1.41 ms and the legal actions 8.68 ms a still turn (1.8 asks)
+      Read for what repeats (19 Dec, perf/stable-parts-2026-12-19.md): the screen, the leaf and the glance differ every
+      turn; of the act's path, a perfect key on every repeating part could skip about 14 ms a turn of the screen's and
+      the leaf's 55, spread over ten parts none above 4 ms; worth building only the cheap ones (ChoiceGrouping.place 91%
+      the same, AimAdvances.of, SkillReading.read, Succession.next: about 8 ms), and the still turn's fall is the work
+      that changes made cheaper (a self-time profile of the screen and the leaf) and the legal actions' join delta
     Status: open (14 Dec)
     When: M22-beta, Instruments
 
