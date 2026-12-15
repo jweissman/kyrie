@@ -91,7 +91,7 @@ const cases: Case[] = [
       'Use Nan’s tide-table to cross below Wyle’s board',
       'Keep Sergeant Wyle from closing the causeway']],
   ['windfall', 'windfall', 'windfall', 'sluice_house', 'road', 'holding(actor, wf_sack)',
-    '5f23267b0d041635', [
+    '6408a6cde90cbddc', [
       'Turn the stone beneath the sluice-house lintel',
       'Offer the blank coin as the old tide-gate toll',
       'Show the company’s place on the Ash board',
@@ -179,6 +179,10 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 10 December (told2-1216, OR-8131): skeel's, tailrace's, wetdrusilla's and windfall's moved by one sentence
 // on their local way alone, what the act gave up told after its words ("You no longer carry a sack of windfalls."):
 // played again with that sentence withheld, each comes to its old digest byte for byte.
+// Re-pinned 18 December (day-1218, OR-8577: a milestone the rules achieve in answer to what an act taught is rewarded
+// with that act): windfall's moved by one sentence on one path alone, compared path by path against main: "Tester gains
+// 60 experience: learned the orchard is the sea-bank." now told with the wait that taught it, not a move later beside
+// the stone turned; every other path, and every other way in, byte for byte as before.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
