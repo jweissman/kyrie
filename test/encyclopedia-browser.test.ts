@@ -65,7 +65,29 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       expect(new URL(page.url()).hash).toBe('#wonder-celestial-observatory');
       expect(await page.locator('main article').count()).toBeGreaterThan(1);
     } finally { await page.close(); }
-  });
+  }, 30000);
+
+  it('opens a table entry from play and from search, and keeps its column labels', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const landing = `file://${join(site, 'encyclopedia', 'index.html')}`;
+    try {
+      await page.goto(`${landing}?id=item-battleaxe`);
+      await page.waitForURL('**/arms.html?entry=item-battleaxe');
+      expect(await page.locator('main h1').innerText()).toBe('Battleaxe');
+      expect(await page.locator('main dl dt').count()).toBeGreaterThan(0);
+      expect(await page.locator('main dl dt').count()).toBe(await page.locator('main dl dd').count());
+      await page.goto(landing);
+      const search = page.getByRole('searchbox', { name: 'Look something up' });
+      await search.fill('zzzxq');
+      expect(await page.getByRole('status').innerText()).toBe('No entries match.');
+      await search.fill('battleaxe');
+      expect(await page.getByRole('status').isVisible()).toBe(false);
+      const first = page.locator('#found a').first();
+      expect(await first.innerText()).toBe('Battleaxe');
+      await first.click();
+      expect(new URL(page.url()).searchParams.get('entry')).toBe('item-battleaxe');
+    } finally { await page.close(); }
+  }, 30000);
 
   it.each([[820, 1180], [1180, 820]] as const)('at %ix%i reads, and holds to the screen', async (width, height) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors: string[] = [];

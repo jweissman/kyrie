@@ -3,6 +3,7 @@ import type { Chapter } from './encyclopedia';
 import { EncyclopediaParts, type Part } from './encyclopedia-parts';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { HandbookHtml } from './render-html';
+import { EncyclopediaWords } from './encyclopedia-words';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
 import { Emblems } from '../presentation/emblems';
 
@@ -70,7 +71,7 @@ export class EncyclopediaContents {
   static li(s: Section): string {
     const members = [...(s.entries ?? []).map(e => [e.id, e.title] as const),
       ...(s.table?.ids ?? []).map((id, i) => [id, s.table!.rows[i]![0] ?? id] as const)];
-    const listed = members.map(([id, t]) => `<li class="member"><a href="#${HandbookHtml.anchor(id)}">${
+    const listed = members.map(([id, t]) => `<li class="member"><a href="${EncyclopediaWords.leaf(id)}">${
       this.esc(t)}</a></li>`).join('');
     const folded = members.length ? `<details${members.length <= 12 ? ' open' : ''}><summary>${members.length} ${
       members.length === 1 ? 'entry' : 'entries'}</summary><ol class="members">${listed}</ol></details>` : '';
