@@ -1,5 +1,8 @@
 import type { Campaign } from '../campaign/campaign';
 import { Undertakings } from '../presentation/undertakings';
+import { AimAside } from '../presentation/aim-aside';
+import { AimLeading } from '../presentation/aim-lead';
+import { Knowing } from '../presentation/knowing';
 
 // The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
 // command into its next part or a job taken up, and gone back to once the command that set it aside has ended. Moved
@@ -63,17 +66,29 @@ export class Pursuit {
     }
   }
   // Back to the aim last set aside, once the command that ended the one chosen over it has ended, where that aim has a
-  // step now (open, read from the frame: AimOpen in src/ui, which builds the screen, so the session passes it); one the
-  // page would say is beyond the company is passed over (the first quarter hour's gold walks: the Hall's seal, set
-  // aside at the landing for the oak because it was beyond the company there, had been taken up again at once, and the
-  // walk led away from the Hall).
-  static resume(campaign: Campaign, open: (id: string) => boolean) {
+  // step now; one beyond the company where it stands is passed over (the first quarter hour's gold walks: the Hall's
+  // seal, set aside at the landing for the oak because it was beyond the company there, had been taken up again at
+  // once, and the walk led away from the Hall). Read from the world (AimAside.stands, OR-8712), never by building the
+  // page; and never held aside for the company's own state (dark, someone down, weary), which is what to do first.
+  static resume(campaign: Campaign) {
     const current = campaign.tickState.current, aside = current.resume;
     if (!aside) { return; }
     delete current.resume;
     if (current.following) { return; }
     const held = new Set(Undertakings.held(campaign).map(o => o.id)), back = aside.filter(a => held.has(a));
-    const on = [...back].reverse().find(a => open(a)), rest = back.filter(a => a !== on);
+    const on = [...back].reverse().find(a => this.open(campaign, a)), rest = back.filter(a => a !== on);
     if (on) { current.following = { id: on, chosen: true, ...rest.length ? { aside: rest } : {} }; }
+  }
+  // Whether an aim, were it followed now, stands open to the company where it stands: read with it followed for the
+  // reading only, and put back as it was (nothing is followed while resume reads).
+  private static open(campaign: Campaign, id: string): boolean {
+    const current = campaign.tickState.current, kept = current.following, here = Knowing.here(campaign);
+    if (!here) { return true; }
+    current.following = { id, chosen: true };
+    try {
+      return !AimAside.stands(campaign, AimLeading.stand(campaign, { place: { id: here } }));
+    } finally {
+      if (kept) { current.following = kept; } else { delete current.following; }
+    }
   }
 }
