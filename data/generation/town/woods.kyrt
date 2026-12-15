@@ -516,6 +516,15 @@
 // The way out to the stones, drawn for each world (FirstDeep.approach): up the cliff path, round by the salt-boilers'
 // cove, or up the gully from the strand. The cove's way is the strand under the cliff, tide-bound (the sea covers it
 // but for the day's low water), with the goat-track up from the cove always open beside it; the gold leads by the goat-track.
+  // Out past the foot of the headland, the room of glass the woods' town has below its woods (data/situations/
+  // growing-room, OR-5950): its field drawn by the country (the trampled snow of the frost country), found on coming up
+  // from below, grown on each return; {dealer} pays for a true drawing of it.
+  Stage {t}_grows "the room in the field" of growing-room at {t}_wood_edge {
+    Given terrain "frost".
+    wood bound to {t}_wood.
+    deep bound to {w}.
+    buyer bound to {dealer}.
+  }
 --- coastapproach cliff
 >> lie: along the cliff path
 >> advice: Go out along the strand and up the cliff path
