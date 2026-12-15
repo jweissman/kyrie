@@ -5,6 +5,8 @@ import { Walked } from '../../support/walked';
 import type { Frame } from '../../../src/creation/protocol';
 import { QuantityExpeditions } from '../../../scripts/quantity/expeditions';
 import type { Choice } from '../../../src/presentation/choice-list';
+import { ZxHour } from '../../support/zx-hour';
+import { ZxWalk } from '../../support/zx-walk';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the deep (the owner's play of 28
 // November, afternoon, the third time that day: "I still feel like I'm wandering and can't find a dungeon"; OR-2036,
@@ -34,6 +36,39 @@ describe('World › Gold to the deep', () => {
       .toEqual([]);
     expect(breaches).toEqual([]);
   }, 300000);
+  // The Spectrum's walk to the stair and down to the first fight (ZxWalk.pick, ZxWalk.below), taken headless over the
+  // engine's own rows in the life the first hour walks the town in (ZxHour.life): the lower rung of
+  // test/spectrum-hour-browser's census and test/spectrum-browser's stair (OR-8748). The hour had walked a life come
+  // for kin, set down on the road into Riverkeep, a hex from the deep its gold never leads to, and wandered the town's
+  // ways for its 32 steps without meeting a fight; led by the page's gold, the reference life comes to the stair under
+  // the fallen stones and fights below it.
+  it('leads the Spectrum\'s walk to the stair under the fallen stones, and to a fight below it', async () => {
+    const host = new EngineHost(() => undefined);
+    let f = await host.handle({ kind: 'begin', ...ZxHour.life } as never) as Frame;
+    const c = () => host.played!.campaign, tried = new Set<string>(), walked: string[] = [];
+    // The rows as the Spectrum draws them from the engine's: each with its words, its gold and the command it takes.
+    const rows = (f: Frame) => GoldFollower.rows(f).flatMap(x => {
+      const command = x.row.command ?? x.row.children?.find(r => r.command)?.command;
+      return command ? [{ text: x.row.label, gold: x.tone === 'gold', command }] : [];
+    });
+    let stair: number | undefined;
+    for (let i = 0; i < 32 && stair === undefined; i++) {
+      if (ZxWalk.stair(f.screen.place.name)) { stair = i; break; }
+      const pick = ZxWalk.pick(rows(f), f.screen.place.name, f.question?.talk ? 'talk' : 'scene', tried);
+      walked.push(`${f.screen.place.name}: ${pick.text}`);
+      f = await Walked.fought(host, pick.command);
+    }
+    expect({ stair: stair !== undefined, walked: stair === undefined ? walked : [] })
+      .toEqual({ stair: true, walked: [] });
+    let fought = false;
+    for (let i = 0; i < 20 && !fought && c().running; i++) {
+      const from = c().history.length;
+      f = await Walked.fought(host, ZxWalk.below(rows(f), false).command);
+      fought = c().history.slice(from).some(e => e.combat.some(x => x.type === 'initiative'));
+    }
+    expect(fought).toBe(true);
+    expect(c().running).toBe(true);
+  }, 60000);
 });
 
 // The coast's first town (settlement archetypes, OR-7590), walked over a pool of coast seeds, never one world pinned:
