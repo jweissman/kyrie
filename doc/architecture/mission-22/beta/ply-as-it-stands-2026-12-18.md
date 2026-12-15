@@ -38,3 +38,20 @@ and assemble the result once at the receipt: the order unchanged, every kept tra
 amendments gone. Then a rule may name its phase, and a phase an act does not need is skipped by data, which is where
 "a rule package should not require continual evaluation merely because it is installed" begins. This is OR-8671's
 first slice and OR-8696's coordinator's inside, not a new workstream.
+
+## The builder's shape, read from the amendments (19 December)
+
+Each late phase writes into a result already made, in its own way:
+- **Perceptions.settle** pushes the changes the rules answered with onto `event.changes` and sets `perceptions`; since
+  OR-8577 the session also pushes a milestone's experience onto `event.combat`.
+- **Engagement.after** (since OR-8700, once for each assault met) does not amend: it makes a new event by merging two
+  complete ones (the act's and the assault's), splicing their combat and their perceptions and choosing which of the
+  first's perceptions are told between the fights; the log's last entry is replaced (`amend`).
+- **PlaySession.performing** sets `voiced` and `unsaid` after the telling, and the campaign is told them (`told`).
+
+So the result is already, in substance, **composed of sub-results**: an act's own, each fight's (the act's, each
+assault's), what was perceived after, and the telling. The builder is that composition made the type: `CommandResult
+{ act, fights: FightResult[], perceived, consequences, telling, receipt }`, each phase returning its part, the event
+assembled once at the receipt (and the log written once), the merge in Engagement.after becoming a fight appended to
+`fights` with its onset. The kept traces' digests and the event's serialized form are the oracle: byte for byte, then
+the three writers deleted.
