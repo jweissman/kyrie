@@ -63,3 +63,13 @@ not construct what no one reads). And a world's start is the install, not the gr
    world and an act the same tier is seconds, and it becomes the quick gate that plays.
 4. **The warm process** (OR-8705): pays the cold half-second once for every check an author asks, once its reset and
    invalidation are answered; kyr-rules (OR-8704) and the packages (OR-8703) make the cheap tiers larger.
+
+## Tried and taken back: the page built only when read (18 December)
+
+Tiny's page made lazy after a played step (built when a spec reads `screen` or `leaf`). test:small, eager and lazy
+interleaved on the same tree, two runs each: eager 213 and 289 s, lazy 335 and 267 s, so no gain shows through the
+machine's noise, and five specs fail lazy (one read the fight's standing, which the scene's drawing foresees,
+DangerSense; the others not named by the run). Taken back. The 17 ms against 3 is real for a step a spec does not
+read, but test/small's specs mostly read the page they play; the floor to cut is in the engine's projection itself
+(OR-8695, OR-8596), not in when the harness asks for it.
+
