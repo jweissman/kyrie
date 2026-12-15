@@ -173,7 +173,9 @@ export class GlanceStage {
     if (lens) { return <GlanceStage.Lens app={app} draw={draw} lens={lens} />; }
     const asked = app.state.frame?.question?.place;
     // The engine's four where it offers them, drawn whole; else the glance's own foreground.
-    const four = Foreground.fit(GlanceStage.offered(app) ?? GlanceStage.foreground(app, acts), 0);
+    // As many as the question leads with: the fourth place may be the way back's (OR-8724).
+    const fit = Foreground.fit(GlanceStage.offered(app) ?? GlanceStage.foreground(app, acts), 0);
+    const four = asked ? fit.slice(0, asked.promoted) : fit;
     const controls = asked?.controls ?? [];
     if (asked && asked.page.at > 0) {
       return <GlanceStage.Paged app={app} draw={draw} rows={asked.rows} controls={controls} />;

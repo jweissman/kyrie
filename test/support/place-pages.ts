@@ -1,13 +1,13 @@
 import type { Page } from 'playwright-core';
 
 // The place at rest is one menu (OR-1490): its four, then the rest of the scene's rows a page at a time, turned on by
-// the question's control (the place's question: PlaceQuestion; doc/design/four-controls.md); the way back is the rail's
-// back icon beside the compass and the company's own rows the person lens's page, both out of the four (OR-8198).
+// the question's control (the place's question: PlaceQuestion; doc/design/four-controls.md); the way back the last of
+// the rows (OR-8724) and the company's own rows the person lens's page, on the rail (OR-8198).
 // A spec looks for a row there as a player does, back to the first page, then turning the pages on; true once the
 // selector has something on it, false where no page holds it.
 export class PlacePages {
   static readonly more = '[data-choice="place:more"]';
-  // The way back as it turns a page (OR-8198): the rail's back icon (on the first page inside a site the way the
+  // The way back as it turns a page: the last of the rows (OR-8724; on the first page inside a site the way the
   // company came, place:came, an act that moves it, never pressed in seeking).
   static readonly back = '[data-choice="place:back"]';
   static readonly backable = PlacePages.back;

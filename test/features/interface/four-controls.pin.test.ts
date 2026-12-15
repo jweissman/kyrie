@@ -37,22 +37,22 @@ describe('Interface › The question\'s controls', () => {
     const first = page(0).question!.place!, second = page(1).question!.place!;
     expect([first.rows.length, first.promoted]).toEqual([4, 4]);
     // Four, always (OR-8098): the next page named by the kind it begins (the yard's ways both among the four, its
-    // people first: "People ›"), never a row; neither Back nor Yourself beside it (OR-8198).
+    // people first: "People ›"), never a row; neither Back (nowhere to go back to) nor Yourself beside it (OR-8198).
     expect(first.controls.map(c => [c.label, c.command ?? c.disabled])).toEqual([
       [expect.stringMatching(/^(People|Things) ›$/), 'focus:page:1']]);
     expect(second.rows.length).toBeLessThanOrEqual(4);
     expect(second.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
     expect(second.back?.command).toBe('focus:page:0');
-    // The page: the acts as rows, the control on the menu's last line, by the engine's id; no Back in the menu.
+    // The page: the acts as rows, the control on the menu's last line, by the engine's id; Back the last of the rows,
+    // the fourth at most (OR-8724: re-pinned, the way back off the rail and in the menu again).
     const html = MenuCensus.html(page(0));
     expect(html).toMatch(/<li class="question-controls"[^>]*>(?:(?!<\/li>)[\s\S])*data-choice="place:more"/);
-    expect(MenuCensus.html(page(1)))
-      .not.toMatch(/<ol[^>]*class="led[^"]*"(?:(?!<\/ol>)[\s\S])*data-choice="place:back"/);
-    // The terminal: see more as next, the way back as back; the Spectrum: the acts, the control, then the way back and
-    // the person lens at their foot.
+    expect(MenuCensus.html(page(1))).toMatch(/<ol[^>]*class="led[^"]*"(?:(?!<\/ol>)[\s\S])*data-choice="place:back"/);
+    expect(second.rows.at(-1)?.id).toBe(PlaceQuestion.back);
+    // The terminal: see more as next, the way back as back; the Spectrum: the acts (the way back the last of them),
+    // the control, then the person lens at their foot.
     const said = TerminalPlace.offered(second, new Map(), { all: [], shown: [] });
     expect(said?.back?.command).toBe('focus:page:0');
-    expect(PlaceQuestion.drawn(second).slice(second.rows.length)).toEqual([...second.controls, second.back!,
-      second.self!]);
+    expect(PlaceQuestion.drawn(second).slice(second.rows.length)).toEqual([...second.controls, second.self!]);
   });
 });

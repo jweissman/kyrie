@@ -20,6 +20,16 @@ export class SheetRail {
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
+    // A page after the four (OR-8724): Back the last of its rows, the rail without it; then back to the four by it.
+    await cam.step('page-turned', 'A page after the four: Back the fourth row, none on the rail', async () => {
+      await page.locator('[data-question="controls"] button').first().click(); await d.settle();
+    });
+    await page.locator('ol.led [data-choice="place:back"]').first().click(); await d.settle();
+    // Yourself pressed (the person lens's page): its one glyph lit, its rows, Back to the four.
+    await cam.step('yourself', 'Yourself pressed: the person lens\'s page, its glyph on', async () => {
+      await page.locator('.scene-rail [data-choice="place:self"]').first().click(); await d.settle();
+    });
+    await page.locator('.scene-rail [data-choice="place:self"]').first().click(); await d.settle();
     await cam.step('compass', 'The compass taken up: the ways within the hex', () => SheetRail.compass(page, d));
     await page.keyboard.press('Escape'); await d.settle();
     await cam.step('climb', 'The shrine\'s tower climbed: what is seen, told as words', async () => {

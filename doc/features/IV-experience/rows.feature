@@ -777,10 +777,10 @@ Feature: Rows, lenses and the frame
     In: Interface › The question's controls
     Test: holds four acts on the first page, see more apart, drawn in one place by every client
 
-  Scenario: stand out of the four: the way back on the compass, the person lens from the first page
+  Scenario: the way back the fourth row, never on the rail; the person lens on the rail from the first page
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: stand out of the four: the way back on the compass, the person lens from the first page
+    Test: the way back the fourth row, never on the rail; the person lens on the rail from the first page
 
   Scenario: is the way the company came into a site, on the first page
     Spec: test/small/way-back-on-the-compass.test.ts
@@ -932,15 +932,15 @@ Feature: Rows, lenses and the frame
   Scenario: Back and Yourself out of the four: a way back on the compass, the person lens from the start
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: stand out of the four: the way back on the compass, the person lens from the first page
+    Test: the way back the fourth row, never on the rail; the person lens on the rail from the first page
     Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md)
-    Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client
+    Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client; its first half taken back by OR-8724 (19 Dec: the owner, 18 December, "There should be no 'back' icon in the rail"): the way back the last of the rows again, the person lens kept, by a glyph of its own
 
   @OR-8296 @P1 @requirement
   Scenario: The rail as one list: lenses in the fold, the diamond back, one highlight
     Spec: test/small/rail-marks.test.ts
     In: the rail as one list
-    Test: lists the way back, the lenses with the person lens among them, then the tools, and gathers them
+    Test: lists the lenses with the person lens among them, then the tools, and gathers them; never the way back
     Wanted: The rail drawn from the engine's one list (each mark a lens, a tool or a way, on or lit), the way back and the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on. Acceptance: the geometry census at zero on the rail, a contact sheet at 1280, 820 and 390 looked at | the owner, 12 December (asks/2026-12-12-rail-and-composition.md; doc/design/frame-leverage-2026-12-12.md)
     Status: closed (13 Dec, frame-1223 and frame-1224): the rail drawn from the engine's one list (RailMarks: each mark a way, a lens or a tool, on or lit by its leaves), the way back and the person lens in it, every mark drawn by one component (SceneRail.Drawn), the terminal's keys and the runner's turn listing the same marks; the person lens one of the lenses, in the fold; the diamond whenever two lenses or more are offered (RailMarks.gathered; test/small/folded-rail); a mark on shown by its lit ground alone, the underline bar gone; no ground behind a mark not on (the hover's and the keys' ground gone, the keys' focus a ring). Acceptance: the geometry census at zero on the rail (the whole run of 13 December at 1280, 820 and 390: no breach names the rail, the making's edge clear of its column and the unfolded strip under the rail upright), the contact sheets at 1280, 820 and 390 looked at page by page. The Spectrum's diamond still read by Rail.drawn is OR-8302
     When: M22-beta, Game

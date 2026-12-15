@@ -41,27 +41,26 @@ export interface PlaceAsked {
   groups?: Group[];
   // An opener's focus asked in place of the four, said above its rows (the speaking door's riddle: OR-1301).
   says?: string;
-  // The way back (OR-8198; the owner, 11 December: "Back can become an icon on a nav-path that takes you back, so you
-  // could find it from the compass"): the page before, out of a focus asked in place of the four, or on the first page
-  // the way the company came into a site (Glance.back). Offered on the compass, by its back icon and in its Go… lens,
-  // never among the rows nor beside them; none where there is nowhere to go back to.
+  // The way back: the page before, out of a focus asked in place of the four, or on the first page the way the company
+  // came into a site (Glance.back); none where there is nowhere to go back to. The fourth of the rows, their last
+  // (doc/design/menu-items.md rule 3; OR-8724, the owner, 18 December: "There should be no 'back' icon in the rail"),
+  // never on the rail; said here too for the clients that type it (the terminal's back, the runner's page.back).
   back?: Choice;
   // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"): the company's own
   // acts (its page, its waits, a thing it carries used) on a page of their own, out of the four's frame and never
   // turned to by the pages' next, given from the first page of a life. on: that page is the one shown, and the lens
-  // turns back to the four. emblem: the leader's own, which the rail draws it by.
+  // turns back to the four. The rail draws it by one glyph of its own, always the same (PlaceQuestion.glyph, OR-8724).
   self?: PersonLens;
 }
-export interface PersonLens extends Choice { on: boolean; emblem: string }
+export interface PersonLens extends Choice { on: boolean }
 // A row of another page of the question, as a client lists it: by its id, its words and its command.
 export interface Elsewhere { id: string; label: string; command: string }
 // A page of the question: its rows, the pages see more and Back turn to (none where there is none), and see more's
 // words.
 interface Page { rows: Choice[]; label: string; groups?: Group[] }
 // How a question's pages are turned (PlaceQuestion.pager): the page shown, how many of the first page lead, where Back
-// goes from the first page (out of a focus; else the way the company came), how many pages next turns through, and
-// the person lens's emblem.
-interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number; emblem?: string }
+// goes from the first page (out of a focus; else the way the company came), how many pages next turns through.
+interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number }
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceQuestion.standing).
@@ -80,6 +79,9 @@ export class PlaceQuestion {
   // The way back that is a way (the way the company came, Glance.back), apart from a page turned back.
   static readonly wayCame = 'place:came';
   static readonly room = 4;
+  // The person lens's glyph (OR-8724; the owner, 18 December: "'yourself' should _not_ be a changing icon based on
+  // player class"): a hand mirror of its own, never the leader's calling emblem nor the talk lens's hooded head.
+  static readonly glyph = 'yourself';
   static readonly yourself: Choice = { id: 'view:company', label: 'Your character', tone: 'company',
     command: 'view:company' };
   // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
@@ -98,7 +100,7 @@ export class PlaceQuestion {
     const all = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
     const rows = [...all.filter(c => c.grave || c.risk), ...all.filter(c => !c.grave && !c.risk)];
     // Four at a time like any page, Back from the first of them to the four (focus:place).
-    const asked = this.pager(menu, this.chunk(rows).map(r => ({ rows: r, label: '' })),
+    const asked = this.pager(menu, this.chunk(rows, this.room - 1).map(r => ({ rows: r, label: '' })),
       { page, promoted: 0, out: 'focus:place' });
     return this.greyed(frame, { ...asked, page: { ...asked.page, at: asked.page.at + 1, of: asked.page.of + 1 },
       says: this.unsaid(frame, opener.focus!) });
@@ -156,7 +158,10 @@ export class PlaceQuestion {
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
     const offered = offer.primary.map(o => this.alone(frame, menu, this.chosen(all, o), o));
     const led = new Set(offered.flatMap(c => [c.id, c.command ?? '']));
-    const four = offered.slice(0, this.room - reserved), bumped = offered.slice(this.room - reserved);
+    // The way the company came takes the fourth place (OR-8724), but where the four lead with that way themselves.
+    const came = this.came(frame, menu), room = this.room - reserved
+      - (came && !offered.slice(0, this.room - reserved).some(c => c.command === came.command) ? 1 : 0);
+    const four = offered.slice(0, room), bumped = offered.slice(room);
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
     const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
@@ -166,10 +171,11 @@ export class PlaceQuestion {
     // next.
     const rest = [...bumped, ...kept.filter(c => this.kind(c) !== 'yours')];
     const mine = this.flat(frame, menu, kept.filter(c => this.kind(c) === 'yours'));
-    const selves = this.chunk(mine.rows).map(r => ({ rows: r, label: '', groups: [{ label: 'Yourself', at: 0 }] }));
-    const at = { page, promoted: four.length, came: this.came(frame, menu), emblem: this.emblem(frame) };
+    const selves = this.chunk(mine.rows, this.room - 1)
+      .map(r => ({ rows: r, label: '', groups: [{ label: 'Yourself', at: 0 }] }));
+    const at = { page, promoted: four.length, ...came ? { came } : {} };
     // All of it on one page where it fits there.
-    if (four.length + rest.length <= this.room - reserved) {
+    if (four.length + rest.length <= room) {
       return this.pager(menu, [{ rows: [...four, ...rest], label: '' }, ...selves], { ...at, chain: 1 });
     }
     return this.turned(frame, menu, { four, rest, bumped, selves }, at);
@@ -181,10 +187,6 @@ export class PlaceQuestion {
     const way = id ? [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))]
       .find(c => c.id === id && !!c.command && !c.disabled) : undefined;
     return way && { id: this.wayCame, label: 'The way back', tone: 'way', command: way.command!, note: way.label };
-  }
-  // The leader's emblem, the person lens's mark: their calling's where they have one, else anyone's hooded head.
-  private static emblem(frame: Pick<Frame, 'screen'>): string {
-    return frame.screen.party?.[0]?.emblems?.at(-1) ?? 'someone';
   }
   // The walks to the town's places further than a step (MenuModel.around), which are not this place's ways: the whole
   // town had stood in every place's ways, the shrine and the taproom one press from the hilltop (OR-7989; the phone's
@@ -220,16 +222,19 @@ export class PlaceQuestion {
     // more than four paging within itself), each under its heading, the next page named by its kind where it begins.
     const kinds = groups.map((g, i) => ({ g, rows: rows.slice(g.at, groups[i + 1]?.at ?? rows.length) }));
     const before = rows.slice(0, groups[0]?.at ?? rows.length);
-    const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(before).map(r => ({ rows: r, label: '' })),
-      ...kinds.flatMap(k => this.chunk(k.rows).map((r, i) => ({ rows: r, label: i ? '' : this.short(k.g.label),
+    // Each page after the four keeps its fourth place for the way back (OR-8724).
+    const per = this.room - 1;
+    const pages: Page[] = [{ rows: at.four, label: '' }, ...this.chunk(before, per).map(r => ({ rows: r, label: '' })),
+      ...kinds.flatMap(k => this.chunk(k.rows, per).map((r, i) => ({ rows: r, label: i ? '' : this.short(k.g.label),
         groups: [{ label: k.g.label, at: 0 }] })))];
     return this.pager(menu, [...pages, ...at.selves], { ...paging, chain: pages.length });
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
-  // four. Next page while there is one in its run (the place's pages, or the person lens's own). Back is the way back
-  // (OR-8198), offered on the compass, never beside the rows: to the page before, out of the person lens's pages or a
-  // focus asked in place of the four (out), or from the first page the way the company came (came). chain: how many
+  // four. Next page while there is one in its run (the place's pages, or the person lens's own). Back is the way back,
+  // the last of the rows (OR-8724; doc/design/menu-items.md rule 3: "Back is the fourth"), never on the rail: to the
+  // page before, out of the person lens's pages or a focus asked in place of the four (out), or from the first page the
+  // way the company came (came), where no row already goes that way. chain: how many
   // pages lead, turned by next; those after them are the person lens's. Next and the person lens marked with the fold
   // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
   // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
@@ -238,14 +243,15 @@ export class PlaceQuestion {
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
     const marks = this.marks(menu, shown.rows), end = mine ? pages.length - 1 : chain - 1;
     const to = mine ? `focus:page:${n === chain ? 0 : n - 1}` : n ? `focus:page:${n - 1}` : out;
-    const back: Choice | undefined = to ? { id: this.back, label: 'The way back', tone: 'way', command: to }
+    const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
     const controls: Choice[] = n < end ? [{ id: this.more, label: pages[n + 1]!.label ? `${pages[n + 1]!.label} ›`
       : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` }] : [];
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself',
-      tone: 'company', command: `focus:page:${mine ? 0 : chain}`, on: mine, emblem: at.emblem ?? 'someone' }
+      tone: 'company', command: `focus:page:${mine ? 0 : chain}`, on: mine }
       : undefined;
-    return { rows: shown.rows, promoted: n ? 0 : promoted,
+    const rows = back && !shown.rows.some(r => r.command === back.command) ? [...shown.rows, back] : shown.rows;
+    return { rows, promoted: n ? 0 : promoted,
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
       ...self ? { self } : {},
@@ -265,9 +271,8 @@ export class PlaceQuestion {
     const open = groups.filter(g => g.at < from).at(-1);
     return open && !on.some(g => g.at === 0) ? [{ label: open.label, at: 0 }, ...on] : on;
   }
-  private static chunk<T>(xs: T[]): T[][] {
-    return Array.from({ length: Math.ceil(xs.length / this.room) },
-      (_, i) => xs.slice(i * this.room, (i + 1) * this.room));
+  private static chunk<T>(xs: T[], per: number = this.room): T[][] {
+    return Array.from({ length: Math.ceil(xs.length / per) }, (_, i) => xs.slice(i * per, (i + 1) * per));
   }
 
   // The fold of what these pages hold.
@@ -410,22 +415,21 @@ export class PlaceQuestion {
   // under all.
   static paged(place: PlaceAsked): { id: string; label: string; command: string; aspects: string[]; note?: string;
     spent?: true }[] {
-    return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') ? [] : [{
+    return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === place.back?.id ? [] : [{
       id: r.id, label: r.label, command: r.command, aspects: this.aspects(place, r.id),
       ...r.note ? { note: r.note } : {}, ...r.spent ? { spent: r.spent } : {} }]);
   }
-  // The rows and then the controls, as a client that lists everything in one column draws them (the Spectrum).
-  // And the way back and the person lens after them (OR-8198), as such a client lists them.
+  // The rows (the way back the last of them, OR-8724) and then the controls, as a client that lists everything in one
+  // column draws them (the Spectrum); and the person lens after them (OR-8198), as such a client lists it.
   static drawn(place: PlaceAsked): Choice[] {
-    return [...place.rows, ...place.controls, ...place.back ? [place.back] : [], ...place.self ? [place.self] : []];
+    return [...place.rows, ...place.controls, ...place.self ? [place.self] : []];
   }
   // See more, the page turned on: its command and words, as every client offers it apart from the rows (the terminal's
   // next, the runner's page.next), none where no page is after this one.
   static next(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
     return this.control(place, this.more);
   }
-  // Back, the page turned back (the terminal's back, the runner's page.back), none on the first page.
-  // The way back (PlaceAsked.back, OR-8198): the compass's, never among the controls.
+  // The way back (PlaceAsked.back), the last of the rows (OR-8724): the terminal's back, the runner's page.back.
   static previous(place: PlaceAsked): { command: string; label: string; at: number; of: number } | undefined {
     const b = place.back;
     return b?.command ? { command: b.command, label: b.label, at: place.page.at, of: place.page.of } : undefined;
