@@ -88,7 +88,7 @@ export class QuantityStarts {
     const t = performance.now(), creation = new Creation(), made = new EngineCreation();
     const starts = new EngineStarts(creation, () => undefined), setting = await creation.generate(seed);
     made.begun(setting, { campaign: Creation.generated, seed });
-    const r = made.rolled(), at = EngineStarts.at(r), session = await starts.made(r);
+    const r = made.rolled(), at = EngineStarts.at(r) ?? {}, session = await starts.made(r);
     const { region, placements } = await WorldDrawings.of(seed, Scenarios.source(), {});
     const c = session.campaign, first = region.settlements[0];
     const town = first ? c.module.entities.find(e => e.id === `region__${first.id}`) : undefined;
