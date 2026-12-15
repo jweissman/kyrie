@@ -28,7 +28,7 @@ export class GoldRounds {
     const host = new EngineHost(() => undefined), choose = (step: CreationChoice, value: string) =>
       host.handle({ kind: 'creation', step, value });
     const n = typeof i === 'number' ? i : 0, given = typeof i === 'number' ? undefined : i;
-    await host.handle({ kind: 'world', seed: given?.seed ?? this.seed, ...given?.opening ? { opening: given.opening } : {} });
+    await host.handle({ kind: 'world', seed: given?.seed ?? this.seed });
     await host.handle({ kind: 'creation' });
     const presenting = ['she', 'he', 'they'][n % 3]!, standing = given?.standing ?? this.standings[n % this.standings.length]!;
     await choose('presenting', presenting);
@@ -36,7 +36,7 @@ export class GoldRounds {
     // A house's heir takes its one calling, not asked.
     const calling = standing === 'aristocrat' ? '' : given?.calling ?? this.callings[n % this.callings.length]!;
     if (calling) { await choose('calling', calling); }
-    await host.handle({ kind: 'set-out' });
+    await host.handle({ kind: 'set-out', ...given?.opening ? { opening: given.opening } : {} });
     return { host, life: `${given?.seed ?? n}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
   }
   // One life followed for so many moves: the i-th of the sample, or one given (a seed the owner played: OR-8094).
