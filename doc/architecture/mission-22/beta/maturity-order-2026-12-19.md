@@ -56,3 +56,32 @@ face changed when they were taken up (OR-8742): paintings are the one identity t
 OR-8742 first, then the far kits marked lazy, the raiders' far tellers held, the howe's and the arcology's first-town
 hooks split from their sites (authoring), and the country's drawing served by a country made ahead.
 
+
+## Where the order stands, the morning of 19 December
+
+1. **Done** (OR-8671's first slice, result-1219; OR-8739, tell-1219): the result is assembled from its parts and held
+   open on the campaign until the command closes (Campaign.result); what comes after the act (the placements' words
+   heard, the telling) is kept by its hand alone, the record byte for byte. Its entry stays in the record from the act
+   on: KnownWays, Itinerary and Overland key their readings by the record's length and are read within the command, so
+   holding the entry out until the receipt would have handed them the reading before the act. Left: a command's fights
+   kept as one entry, which waits on their draws keyed by stable identity, not the record's length (OR-8743, the
+   standing ruling on random draws).
+2. **Mostly done** (coord-1219, tell-1219): the runner and the page's host send the row's grounded act and the session
+   takes it against the legal actions, never walking a frame for it (test/small/command-as-act); the act in the world
+   is run by the session's transaction alone (test/small/one-transaction). Left: the transaction moved into the
+   coordinator, every client reading the projection returned. The kept transcripts' ChoiceIds fallback stays while the
+   cold captures, immutable, are replayed by their rows' ids.
+3. **Done** (OR-8712, lead-1219): the aim's lead read from the world's Stand; its four frontier exits still read from
+   the rows are OR-8741 (frontier-1219).
+4. **Its premise refuted, its lever renamed** (delta-1219: scripts/performance/present-wakes.ts, grounding-wakes.ts).
+   Reads already wake by the bound pattern (WorldReads' picks: at(?, here), knows(party, x) by key), so finer read
+   patterns hold nothing more: of who is present's 16 readings worked out again on the golden walk, 0 were woken by a
+   write a finer pattern would miss; the clock and knowledge woke 27 of 2,155 regroundings (1%). What costs is the
+   company's own move: 1,530 regroundings came after it (about 70% of the time), the binding itself changed, most to
+   the same result (often empty). The lever is the join, not the invalidation: a written tuple pushed through the
+   schema's other conditions (semi-naive evaluation per schema), and a regrounding cut off at its first empty part. Its
+   ceiling, measured: regrounding to the same operators is 329 of the legal actions' 752 ms over the walk's 181 asks
+   (about 1.8 ms an ask), so it alone does not bring the decision under 15 ms; the decision's largest share, by its
+   receipts, is the projection after the act (project and glance), which step 2's "the projection read only when
+   asked" reaches.
+5. **Started** (OR-7850, lazy-1219): the far kits lazy (OR-8742 first); its batch is being mended (day6's three reds).
