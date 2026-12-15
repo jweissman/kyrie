@@ -504,6 +504,21 @@ Feature: Start-up and loading
       is read before the first command (a first frame on the placement's green, the first hour's bands, the page and
       the terminal no longer alike, a world made ahead opened again without slots), so not landed. Next: slots kept
       with a game; a placement held through the first frame only where nothing before the first command reads it
+    Note: lazy activation's fifth batch (19 Dec, takeup-1219; design-lazy-activation.md, 7 and 8): a game keeps where
+      what it holds back joins (the save's joins: KeptJoins, WorldSlots), so a world made ahead, a country kept on disk
+      or a game kept in the page takes it up where the game never kept would (the golden walk drawn and taken up from
+      its world made ahead, all 58 lines the same digests). What is near is held through the first frame where a life
+      asks it (Assembly.lazy 'frame': the page's lives and the terminal's; PlayTool's --frame, the quality gate's
+      start): those the first frame reads taken up before it (PendingPlacements.framed), the rest by the session's own
+      step, take-up:<ids>, in every client alike (PlaySession.soon: the page's host at once after the first frame, any
+      other client before its first step), their people painted after everyone else; the golden walk so is the same
+      life, its record byte for byte. The quality job's start 4386 and 5319 ms (main's nightlies 5161, 5497), its
+      startRatio 1102 and 1139 (main's 1500, 1374; the baseline 1363), the first act 4485 and 5542 (5299, 5654); a world
+      made ahead 385-411 to its first frame and 613-666 to its first act, as before. Locally, six a side interleaved,
+      to the first frame 3263 -> 3036 ms warm and 6382 -> 5489 cold, the take-up between frames 595 and 1275. Its p95
+      journey leg read 202 and 232 ms on CI against main's 62 and 110 (the baseline 91; locally the same as main's, by
+      the walk's legs): not yet explained. Remains: a far placement's catch-up written where the world whole wrote it
+      (the golden walk's command 59), and the instruments' lives held so too
     Note: measured by its six stages (9 Dec, coldstart-1209: start-stages.ts --kept, five runs, p50, local): to the
       first frame 1911 ms; the country restored 146, its drawing taken up 329, who comes installed 870 (its modules
       loaded and compiled 350, everyone projected 185, its people placed 107, its rules settled 92, their creatures 88,

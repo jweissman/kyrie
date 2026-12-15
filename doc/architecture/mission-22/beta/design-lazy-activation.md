@@ -220,15 +220,60 @@ specs red on CI 49608200192. Not landed. What it needs: a placement held through
 before the first command reads it (none of its places where the company begins or seen from there, no band of its in
 the first hour's reckoning), the take-up a step in every client alike, and slots kept with a game.
 
+## Built (19 December, takeup-1219, the fifth batch)
+
+7. **Slots kept with a game.** JoinOrder's slots are kept with the save (`joins`, KeptJoins), each list and each
+   name of the world by what it held at the slot and holds still: runs of places among the game's own entries
+   (WorldSlots: read in step while the two are the same), an entry no longer held by its key's fields, and the ranks
+   of what was placed before by key (an entry of the world by its name and key, an initial fact by its place; a
+   semantic record never, since no game keeps one). Opened again, each slot is found among the game's own entries, so
+   a world made ahead taken up in a new process, a country kept on disk or a game kept in the page takes up what it
+   holds back where the game never kept would: the golden walk drawn and taken up from its world made ahead answer all
+   58 lines with the same digests (test/start-snapshot-world's walk, red before), and a game kept, opened and kept
+   again is the same save (test/country-lives, test/save-restore-loop). A slot taken up is let go, and a game keeps
+   nothing once it holds none. Its cost: about 80 KB of the golden walk's 12.7 MB world made ahead; a save 1.5 to 10
+   ms more (5 on the mean; the first, 45), what was read of a slot held with the slot until its lists and names move.
+8. **What is near held through the first frame, where a life asks it** (`Assembly.lazy` 'frame': the page's lives,
+   and the terminal's, which begin through the page's host; PlayTool's `--frame`, the quality gate's start). Every
+   placement offered to wait that lies nearer than two hexes is held too (PendingPlacements.soon), and its people are
+   painted after everyone else, as a far placement's are (mayWait), so that no face changes as it is taken up. Those
+   the first frame reads (any of whose places is where the company begins, or where a way offered there goes) are taken
+   up before it, at the end of the world's assembly (PendingPlacements.framed: the lazy fixture's drover on the green
+   the company begins on); the rest by the session's own step, `take-up:<ids>`, taken once whoever asks first and never
+   within a command (PlaySession.soon): by the page's host at once after the first frame, as what is being taken up
+   (EngineTakeUp.soon: a command, a keep or a grant waits for it, and the country beyond a journey's march-stone is
+   drawn only after it), else before the first step asked of the session, whatever the client (the terminal, the
+   runner, a hand pressing at once, or a game resumed from a checkpoint with no frontier of its own, which takes them
+   up from where its world was drawn in this process: PendingPlacements.assembled). Every client's transcript and
+   world are the same. A world made ahead keeps them as made, with its slots, and is taken up between frames after its
+   first frame. Lives begun without asking it (the specs', the instruments' and the world gate's PlayTool starts) hold
+   as before: the first hour's bands, a first frame on a placement's green and the like are read of a world whole near
+   its start, as ever.
+
+   The oracle: the golden walk with `--frame` holds the factors, the den, the arcology, the howe and the fourth tinker
+   through its first frame (none is read by it: the company begins in the adit), takes them up by its first step, and
+   is the same life: its first frame and first twenty lines' frames, its faces, and the record after every command
+   byte for byte the walk held back as before (test/lazy-placements-s0). The golden walk whole and lazy and the lazy
+   placements' fixture lazy and eager are byte for byte as before; the golden walk lazy still differs from the walk
+   installed whole in one command's order (59, `wait_for_dark`: the risen at the tower's hall and the household at the
+   howe's gallery, where a far placement's catch-up writes after what the world wrote since the watch it caught up).
+
+   The start (out/oracle/stages.ts, a process a start, interleaved with main, six a side, p50): to the first frame
+   3263 -> 3036 ms warm and 6382 -> 5489 cold; taken up between frames 595 warm and 1275 cold; the first act after it
+   224 -> 225 warm and 209 -> 231 cold (without a take-up between, 784 and 1759, five a side). On CI, the quality job
+   (49630612344, 49635204768): to the first frame 4386 and 5319 ms (main's nightlies 5161 and 5497), startRatio 1102
+   and 1139 (main's 1500 and 1374, the baseline 1363), the first act 4485 and 5542 (5299, 5654); a world made ahead to
+   its first frame 385 and 411, its first act 613 and 666 (main's 388 and 347, 603 and 561), what it holds through
+   the first frame taken up between (717). Its p95 journey leg read 202 and 232 against main's 62 and 110 (the
+   baseline 91), where the walk's legs locally are main's (p95 266-346 against 280-343): not yet explained.
+
 ## The next deferrals, in order
 
-1. Slots kept with a game: a game opened again takes up what it holds after everything, as before 5, so that its
-   record's order differs from the life never kept (and a world made ahead, or a country kept on disk, is such a game);
-   by what each list and each relation held at the slot, not by the objects.
-2. A placement held through the first frame only where nothing before the first command reads it: none of its places
-   where the company begins or seen from there, and none of its bands in the first hour's reckoning; its take-up a
-   step in every client alike (the page's between frames, the terminal's and the runner's before the first command),
-   and kept with a game (1). The fall it would bring is measured above.
+1. A far placement's catch-up written where the world installed whole wrote it (the order of command 59 above): what
+   its rules write at a watch set before what the world wrote after that watch, which asks each entry's last write.
+2. What is near held through the first frame in the lives the instruments begin too (PlayTool's default), once the
+   instruments that read the first hour's world (FirstHourBands, the world gate) read it as played: after the
+   session's step.
 3. A placement due by the hour its first hook may fire (the howe by day 2, the arcology by day 3), declared by its
    scenario beside `lazy` and checked by the oracle, taken up between frames as it nears that hour.
 4. The drawing of the country (825 ms warm: the kits placed and placing 430 of it) is the other dominant stage; it is
