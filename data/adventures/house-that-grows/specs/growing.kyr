@@ -38,7 +38,7 @@ Module hhg_growing_specs "The Room That Grows, staged" {
 
   Spec drawing_outgrown "a true drawing sells once, and the room outgrows it" seed s1 in "field.campaign.json" {
     Play "To the edge of the old woods", "Down to the stair under the stones", "Up to the edge of the old woods".
-    Play "To the green", "Ask Nell about the glass room in the barley".
+    Play "To the green", "Ask Nell about the glass room in the field".
     Play "To the edge of the old woods", "To the flattened barley", "Into the glass room by the small door".
     Play "Draw the glass room as it stands", "Out to the flattened barley", "To the edge of the old woods", "To the green".
     Mark quantity(party, gold).
