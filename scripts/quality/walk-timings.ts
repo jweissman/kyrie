@@ -2,6 +2,7 @@ import { heapStats } from 'bun:jsc';
 import type { Campaign } from '../../src/campaign/campaign';
 import { Costs } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';
+import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { Runner } from '../../src/cli/runner';
 import { Travel } from '../../src/session/travel';
 import { AsMeant } from '../../test/support/as-meant';
@@ -46,8 +47,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //   still:      a turn that sets out on no journey (no leg taken in it), median and p95: the owner's budget is 30 ms
 //   decision:   the engine's act and what the company may do after it, on a turn of one act, median and p95: 15 ms
 //   leg:        one leg of a journey, whole (Travel.step: the frame read, the way taken, whether to stop), median and
-//               p95: 5 ms (BRIEF.md §4); what was within reach before it set out taken up between frames, as the
-//               page's host takes it up (between)
+//               p95: 5 ms (BRIEF.md §4); what was within reach before it set out taken up between frames, and what
+//               the next frame reads of it worked out, as the page's host does (between, EngineTakeUp.read)
 //   page:       one leg of a journey as the page's host takes it (EngineHost.leg: the way taken, told by its receipt
 //               where it can be, else its frame built), median and p95, over the first journeys of a warrior on kite
 //               told of every town (as test/journey-receipt sets out): the runner's leg above is not the page's
@@ -85,6 +86,7 @@ export class WalkTimings {
     // the player reads (EngineTakeUp, PlaySession.soon; OR-7850), counted with the reading, not with a turn.
     const between = performance.now();
     await journey.session.soon();
+    EngineTakeUp.read(journey.session);
     this.reading += performance.now() - between;
     this.timing(journey.session.campaign);
     const step = this.stepping();
@@ -121,7 +123,7 @@ export class WalkTimings {
   // three slowest of them, 175 to 487 ms each on CI, on main as on the branch).
   private static async between(r: Runner): Promise<void> {
     const t = performance.now();
-    await r.session.takeUp();
+    if (await r.session.takeUp()) { EngineTakeUp.read(r.session); }
     this.reading += performance.now() - t;
   }
   private static session?: PlaySession;

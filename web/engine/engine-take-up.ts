@@ -3,6 +3,8 @@ import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/presentation/screen-types';
 import { AttentionReads } from '../../src/presentation/attention-reads';
+import { Narrator } from '../../src/presentation/narrator';
+import { ScreenModel } from '../../src/ui/screen-model';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
 // player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
@@ -45,8 +47,16 @@ export class EngineTakeUp {
       ...[...screen?.around ?? [], ...screen?.destinations ?? [], ...screen?.roads ?? []].map(d => d.id)];
     this.yielding = false;
     const taking = this.taking = session.takeUp(ids.filter((x): x is string => !!x), () => this.yielding)
+      .then(took => { if (took && !this.yielding) { EngineTakeUp.read(session); } return took; })
       .catch(() => false).finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
+  }
+  // What the next frame reads of what was taken up, worked out while the player still reads (where the company is,
+  // and its glance): the turn after a take-up had paid it cold (OR-7850: a still turn's glance 350 to 530 ms in the
+  // quality walk, the leg's whole expansion when it was taken up within a journey's leg).
+  static read(session: PlaySession): void {
+    const c = session.campaign;
+    try { AttentionReads.ready(c); Narrator.leaf(c, ScreenModel.build(c)); } catch { /* the next frame says it */ }
   }
   // The country beyond a march-stone a step away, drawn and parsed while the player reads (see Frontier.prepare); one
   // at a time, and what goes wrong is left for the crossing itself to say. And the one beyond where a journey is bound,
@@ -64,8 +74,10 @@ export class EngineTakeUp {
   // up: a command pressed, a keep or a grant waits for it (settled), and it is never given up for one.
   soon(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
-    const taking: Promise<boolean> = this.taking = session.soon().then(() => true, () => false)
-      .finally(() => { if (this.taking === taking) { this.taking = undefined; } });
+    const charged = session.charging('background');
+    const taking: Promise<boolean> = this.taking = session.soon()
+      .then(() => { EngineTakeUp.read(session); return true; }, () => false)
+      .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
   // Settled: whatever is being taken up, taken up.
