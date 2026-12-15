@@ -136,14 +136,18 @@ export class CatalogContext {
     return Object.hasOwn(this.own, id) ? this.own[id] : Object.hasOwn(CatalogContext.base,
       id) ? CatalogContext.base[id] : id.includes('/') ? CatalogContext.composed(id) : undefined;
   }
-  // A base and what varies it (dagger/great/ironglass: see ItemOverlays), lowered once.
-  private static readonly composedItems = new Map<string, ItemDefinition | undefined>();
+  // A base and what varies it (dagger/great/ironglass: see ItemOverlays), lowered once for each installation's catalog
+  // (kept by the installation's catalog, so that two campaigns in one process each compose their own).
+  private static readonly composedItems = new WeakMap<object, Map<string, ItemDefinition | undefined>>();
   private static composed(id: string): ItemDefinition | undefined {
-    if (!this.composedItems.has(id)) {
-      const made = CatalogPort.domain.item(id);
-      this.composedItems.set(id, made ? this.frozen(CatalogPort.domain.lowered(made)) : undefined);
+    const domain = CatalogPort.domain;
+    let kept = this.composedItems.get(domain);
+    if (!kept) { kept = new Map(); this.composedItems.set(domain, kept); }
+    if (!kept.has(id)) {
+      const made = domain.item(id);
+      kept.set(id, made ? this.frozen(domain.lowered(made)) : undefined);
     }
-    return this.composedItems.get(id);
+    return kept.get(id);
   }
   definition(id: string): ItemKind | undefined {
     return this.itemKinds[id] ?? CatalogPort.domain.item(id);

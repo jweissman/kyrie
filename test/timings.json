@@ -2082,6 +2082,7 @@
     "test/small/mercy-ontology.test.ts": 417,
     "test/small/milestones-seen.test.ts": 317,
     "test/small/milestone-earned.test.ts": 433,
+    "test/small/harm-triggers-installed.test.ts": 518,
     "test/small/mission-exit.test.ts": 785,
     "test/small/module-extension.test.ts": 2241,
     "test/small/morale-shaken.test.ts": 2698,

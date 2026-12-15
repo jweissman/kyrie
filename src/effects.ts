@@ -7,6 +7,7 @@ import { Lesson, type Effect } from 'kyr-lang';
 import { LevelDrain } from './rules/level-drain'; import { Flames } from './rules/flames';
 import { Summoning } from './summoning';
 import { Content } from './content';
+import { HarmTriggers } from './rules/harm-triggers';
 import { Bodies } from './ports/bodies';
 import { Perks } from './rules/perks';
 import type { Condition, HookKey } from './rules/catalog-schema';
@@ -221,7 +222,7 @@ export class Effects {
     // Aliases ("stunned" for stun) name the same condition; each triggered condition is saved against once. Outside a
     // fight none that lasts a fight begins: a night's cold chills, and does not encase a kneeling penitent in ice
     // until the next fight ends (A Winter in Carth's friction 4: a bard who knelt a night on the Steps froze, died).
-    for (const [id, status] of (wounded ? Effects.triggered(type) : [])
+    for (const [id, status] of (wounded ? HarmTriggers.of(type) : [])
       // Only a blow that wounds (Orsino's damage of the kind): a bite for nothing had left its target bleeding (R9-06).
       .filter(([id, c]) => !context.applies?.has(id) && !(context.field && c.lifetime === 'encounter'))) {
       if (target.hp === 0) { continue; }
@@ -235,14 +236,6 @@ export class Effects {
     }
     const actor = context.actor;
     if (actor && actor.id !== target.id && target.hp > 0) { context.hook?.(target, 'onAttacked', actor, context); }
-  }
-  // The conditions a kind of harm triggers, by their own names, in order: found once a kind, not at every blow.
-  private static readonly triggers = new Map<string, [string, Condition][]>();
-  private static triggered(type: string): [string, Condition][] {
-    let found = Effects.triggers.get(type);
-    if (!found) { found = Object.entries(Content.statuses).filter(([id, c]) => c.trigger === type
-      && Conditions.resolve(id) === id); Effects.triggers.set(type, found); }
-    return found;
   }
   // World-time conditions tick with the clock: their turn-end effects happen and their remaining time runs down,
   // all but those held for now (a lantern that is not wanted).
