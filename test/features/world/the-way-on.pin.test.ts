@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
+import { Guarded } from '../../../src/presentation/guarded';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The way on (the owner's playtest of 27
 // November: "pointless wandering"; OR-1502). Where every way from where the company stands goes somewhere it has been
@@ -65,5 +66,27 @@ describe('World › The way on', () => {
     // The gallery entered, the hold has nothing unseen: the way back is the way out of it (OR-411), not on.
     await t.play('>t__hall', '>t__gallery', '>t__hall', '>t__recess');
     expect(t.glance.acts.find(a => a.choice === back.choice)?.why).toBe('out');
+  });
+  // The hold again, with a vault beyond the gallery, and a den off the hall, nearer, whose dwellers the company
+  // reckons beyond it.
+  const held = hold.replace('Company party', `Place vault "the vault" is room within hold at 3, 0 indoors.
+    Passage low "the low way" is doorway between gallery and vault.
+    Place den "the den" is room within hold at 0, 1 indoors.
+    Passage gap "the gap" is doorway between hall and den.
+    Person brutes "the brutes of the den" at den { Role "brutes". Species ogre. Numbers 4. Level 6.
+      Temperament savage. Lair den. }
+    Company party`);
+  // OR-2017: in the barrow under Oakhythe the way on had led toward the nearest room not yet seen, the south recess,
+  // whose captain the company reckoned beyond it, and was held for it (OR-2430), so that nothing was marked in the
+  // recesses and the robbers' camp but the gold. In a site the way on leads on toward the rest of it (AimLeading.rest),
+  // which goes to no room so held.
+  it('marks the way back out of a dead-end recess toward the rest of the site, past a nearer den it dreads', async () => {
+    const t = await Tiny.start(held, { horizon: ['inhabitants', 'canon'],
+      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
+    await t.play('>t__hall', '>t__gallery', '>t__hall', '>t__recess');
+    expect(Guarded.dreaded(t.campaign, 't__den')).toBe(true);
+    const back = rows(t).find(o => o.choice.endsWith('t__hall'))!;
+    expect(marked(t)).toEqual([back.label]);
+    expect(t.glance.acts.find(a => a.choice === back.choice)?.note).toBe('on toward the vault');
   });
 });

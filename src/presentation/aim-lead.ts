@@ -107,6 +107,10 @@ export class AimLeading {
   // stones into the barrow, from its forecourt out again.
   // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
   static rest(campaign: Campaign, here: string, site: string): string | undefined {
+    return this.restWay(campaign, here, site)?.[0];
+  }
+  // The places on that way, the room last: what the way on says it leads on to (LeadsOn, OR-2017).
+  static restWay(campaign: Campaign, here: string, site: string): string[] | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
     // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
@@ -118,7 +122,7 @@ export class AimLeading {
       const room = way?.legs.at(-1)?.to;
       if (!way || !room) { return undefined; }
       if (!Guarded.dreaded(campaign, room) && !way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
-        return way.legs[0]!.to;
+        return way.legs.map(l => l.to);
       }
       shunned.add(room);
     }
