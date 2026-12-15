@@ -40,8 +40,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
   for (const [width, height] of [[1280, 800], [820, 1180], [390, 844]] as const) {
     it(`with a painting at ${width}`, async () => {
       const { page, driver, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1' });
-      await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]'); await driver.settle();
+      // A scripted life, which meets the carter on the causeway (MonoBrowser.scripted: a life made at creation meets
+      // what is drawn by who it is: since names-1219, the pedlar).
+      await MonoBrowser.scripted(page, 'a1', 'kin'); await driver.settle();
       // The carter on the causeway, painted now (everyone met is, by calling and people: 054da1117): the painting
       // holds no words, the name heads the exchange in its own column.
       await page.locator('ol.led [data-choice$="#talk"]').first().click(); await driver.settle();
