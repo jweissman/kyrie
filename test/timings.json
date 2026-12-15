@@ -14,6 +14,7 @@
     "test/small/bout-comes-round.test.ts": 435,
     "test/small/command-result-open.test.ts": 700,
     "test/small/one-transaction.test.ts": 615,
+    "test/small/reload-at-address.test.ts": 779,
     "test/small/quality-start-ratio.test.ts": 519,
     "test/small/trace-kept-steps.test.ts": 398,
     "test/small/look-closely-says.test.ts": 710,
