@@ -183,7 +183,7 @@ export class Glance {
   private static aimed(campaign: Campaign, screen: Screen, r: Reading,
     { continuance, helped }: { continuance?: View['continuance']; helped: boolean }):
     Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
-    const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.of(campaign, screen);
+    const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.at(campaign, screen);
     const following = helped ? [] : [...new Set(this.going({ screen, r, byId }, r.named, 'toward'))];
     const aimed = [...new Set([...following, ...this.going({ screen, r, byId }, r.held, 'held')])];
     return { aimed, ...following.length ? { following } : {}, ...lead ? { lead } : {},

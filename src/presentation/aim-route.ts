@@ -17,16 +17,16 @@ export class AimRoute {
   // and nothing lit back out of the crypt between it and the ossuary the dead are in.
   // Where what the aim waits on lies here to be found or learned, here is all it names (AimLeading.lies).
   static routed(campaign: Campaign, screen: Screen, aimed: Set<string>): Set<string> {
-    if (AimLeading.lies(campaign, screen)) { return new Set([screen.place.id]); }
+    if (AimLeading.lies(campaign, AimLeading.stand(campaign, screen))) { return new Set([screen.place.id]); }
     // The way in shut for want of something, whoever sells it, where they are: the aim's, and nothing else it names.
-    const lead = AimLeading.of(campaign, screen);
+    const lead = AimLeading.at(campaign, screen);
     if (lead?.source === 'means') {
       aimed = new Set(lead.next.flatMap(id => [id, CompanyRecall.whereabouts(campaign, screen, id) ?? id]));
     }
-    const by = AimLeading.route(campaign, screen)?.next ?? [];
+    const by = AimLeading.route(campaign, AimLeading.stand(campaign, screen))?.next ?? [];
     // Out of an enclosed place toward what it names, or where its author says it is gone to by (the courier's town).
     const toward = by.length ? new Set([...aimed, ...by]) : aimed, out = this.outward(campaign, screen, toward);
-    const mouth = AimLeading.mouth(campaign, screen, toward);
+    const mouth = AimLeading.mouth(campaign, AimLeading.stand(campaign, screen), toward);
     return out || mouth ? new Set([...toward, ...out ? [out] : [], ...mouth ? [mouth] : []]) : toward;
   }
   // From an enclosed place, where what the aim names lies outside it, the first place outside on the way there: no

@@ -10,8 +10,7 @@ import { Itineraries } from './itinerary';
 import { Undertakings } from './undertakings';
 import { Stakes } from './stakes';
 import { CompanyLight } from './company-light';
-import { AimLeading, type AimLead } from './aim-lead';
-import type { Promoted } from './glance-types';
+import { AimLeading, type AimLead } from './aim-lead'; import type { Promoted } from './glance-types';
 import { KnownWays } from './known-ways';
 import { AimAdvances } from './aim-advances';
 import { Outmatched } from './outmatched';
@@ -60,7 +59,7 @@ export class AimContinuity {
     return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, at);
   }
   private static aimed(campaign: Campaign, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
-    const { acts, cands } = at, lead = AimLeading.of(campaign, screen);
+    const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
     if (!Undertakings.followed(campaign) || !lead) { return this.unaimed(campaign, screen, at) ?? { acts }; }
     // Where the aim's fight would end the one who goes alone (Outmatched's help), the aim's way is no step: someone to
     // take along is led, and said (OR-412: thorn's lone warrior had been led down to the she-bear and the keeper).
@@ -103,7 +102,7 @@ export class AimContinuity {
     // Where what the aim waits on lies here to be found or learned (AimLeading.lies), no way out is its step: in the
     // ossuary, the lettered flag's ring to be found there, the way on into the crypt had been gold, and in the crypt
     // nothing, and the way back (OR-168).
-    if (gold && back && AimLeading.lies(campaign, screen)) {
+    if (gold && back && AimLeading.lies(campaign, AimLeading.stand(campaign, screen))) {
       return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) });
     }
     // Nor a risk taken at a snare (OR-7768: the pump-room's enchanted object, Orm going first, had been the step).
@@ -222,10 +221,10 @@ export class AimContinuity {
   // they are found (CompanySenses.toldAt), never the world's truth; or where its author says it is gone to by
   // (AimLeading.route: the debt's inn, in the town the life began in).
   private static across(campaign: Campaign, screen: Screen, lead: AimLead): boolean {
-    const aim = Undertakings.held(campaign).find(o => o.id === lead.aim);
+    const aim = Undertakings.held(campaign).find(o => o.id === lead.aim), stand = AimLeading.stand(campaign, screen);
     const next = lead.next.map(id => CompanyRecall.whereabouts(campaign, screen, id)
       ?? (aim && CompanySenses.toldAt(campaign, aim, id)) ?? id);
-    return KnownWays.across(campaign, screen, [...next, ...AimLeading.route(campaign, screen)?.next ?? []]);
+    return KnownWays.across(campaign, screen, [...next, ...AimLeading.route(campaign, stand)?.next ?? []]);
   }
   private static mapless(campaign: Campaign, screen: Screen, acts: Promoted[], cands: Candidate[]):
     { acts: Promoted[]; continuance: Continuance } {
@@ -516,7 +515,7 @@ export class AimContinuity {
     // frontier saying nothing here bore on the aim).
     const about = lead.source === 'here' && def ? [...Stakes.read(campaign, def)].filter(id => !byId.get(id)?.space) : [];
     // Where what it waits on lies here to be found, the search of here acts on it (the drain's letters).
-    const search = AimLeading.lies(campaign, screen);
+    const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
     const step = new Set([...lead.next, ...about,
       ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id) ?? [])]);
     // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words).

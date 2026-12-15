@@ -126,7 +126,7 @@ export class FirstQuarter {
       : /^go\(/.test(id) ? AutoPlayer.destination(id) : undefined;
     if (!to) { return false; }
     if (Guarded.beyond(c, to)) { return true; }
-    const lead = AimLeading.of(c, ScreenModel.build(c)), aim = lead?.next[0], here = c.world.one('at', 'party') ?? '';
+    const lead = AimLeading.at(c, ScreenModel.build(c)), aim = lead?.next[0], here = c.world.one('at', 'party') ?? '';
     const byId = EntityIndex.of(c.module.entities).byId;
     const place = aim && (byId.get(aim)?.space ? aim : c.world.one('at', aim));
     if (!place || !AimContinuity.closed(c, here, place)) { return false; }
@@ -137,7 +137,7 @@ export class FirstQuarter {
   // What the aim followed is led by where the company stands, and what is gold (--lead N, from act N).
   static lead(s: PlaySession): string {
     const c = s.campaign, screen = ScreenModel.build(c), g = Narrator.leaf(c, screen).glance;
-    return `  lead ${JSON.stringify(AimLeading.of(c, screen))} gold ${JSON.stringify(g?.acts.filter(a => a.continues)
+    return `  lead ${JSON.stringify(AimLeading.at(c, screen))} gold ${JSON.stringify(g?.acts.filter(a => a.continues)
       .map(a => [a.choice, a.why]))}`;
   }
   // The aim a player would take up first: the nearest of those held, where what it is toward or by is reached soonest
