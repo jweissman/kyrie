@@ -50,12 +50,19 @@ describe('a placement held back until it is neared', () => {
     expect(lazy.campaign.installed.filter(id => held.includes(id))).toEqual([]);
     expect(PendingPlacements.unfit(eager.campaign, held)).toEqual([]);
     expect(LazyProof.seen(lazy)).toEqual(LazyProof.seen(eager));
+    // Held back, they put nothing into the world: no one acting, no rule, nothing the company could know, no row.
+    const nothing = { actors: [], rules: [], entities: [], facts: [], measures: [], rows: [] };
+    expect(LazyProof.contributed(lazy.campaign, held)).toEqual(nothing);
+    expect(LazyProof.contributed(eager.campaign, held)).not.toEqual(nothing);
     const pending: string[][] = [];
     for (const command of walk) {
       const a = await eager.perform(command), b = await lazy.perform(command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
       pending.push(LazyProof.pending(lazy.campaign));
-      if (pending.at(-1)!.length) { continue; }
+      if (pending.at(-1)!.length) {
+        expect([command, LazyProof.contributed(lazy.campaign, pending.at(-1)!)]).toEqual([command, nothing]);
+        continue;
+      }
       expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
     }
     // Held back until the company came in to Farholm green, and taken up there, the watch recorded.

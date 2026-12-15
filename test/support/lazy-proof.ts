@@ -28,6 +28,16 @@ export class LazyProof {
         .map(({ call: m, value }) => `${m.name}(${m.args.join(', ')}) = ${value}`).sort(),
       creatures: c.readout.creatures.filter(x => mine(x.id)).map(x => JSON.stringify(x)).sort() };
   }
+  // What modules held back put into the world meanwhile: none of their people acting, none of their rules, nothing
+  // of theirs (an entity, a fact, a measure: what the company could know of them, its grounds) and no row offered that
+  // names it (the owner's reframe of 19 December: a pending module contributes nothing until it is activated).
+  static contributed(c: Campaign, modules: readonly string[]) {
+    const prefixes = modules.map(id => `${id}__`), mine = (x: string) => prefixes.some(p => x.includes(p));
+    const { entities, facts, measures } = this.owned(c, modules);
+    return { actors: c.actors.filter(a => mine(a.id)).map(a => a.id), rules: (c.module.rules ?? [])
+      .filter(r => mine(r.id)).map(r => r.id), entities, facts, measures,
+      rows: c.offered().filter(o => mine(JSON.stringify(o))).map(o => o.id) };
+  }
   // Every module held back, by id.
   static pending(c: Campaign): string[] { return PendingPlacements.held(c).flatMap(p => p.requests.map(r => r.id)); }
 }
