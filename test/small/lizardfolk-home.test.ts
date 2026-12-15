@@ -40,16 +40,16 @@ describe('a lizardfolk at home, named in Vyrmál', () => {
     const given = new Set(Object.values(folk.given).flatMap(o => Object.values(o).flat()).map(n => n.toLowerCase()));
     expect(chained.filter(n => given.has(n.toLowerCase()) || compounds.includes(n))).toEqual([]);
   });
-  // A world's first country is called in plain Common, its first town too (the owner, 6 December: OR-7704); the
-  // lizardfolk's other settlements there are named in Vyrmál.
-  it('finds a world whose first country is a lizardfolk marsh, its towns but the first in Vyrmál', () => {
+  // A world's first country is called in plain Common, its first town too (the owner, 6 December: OR-7704), and
+  // every place in it, the lizardfolk's own settlements too (the owner, 18 December: OR-8722); its lizardfolk
+  // people keep their names in Vyrmál.
+  it('finds a world whose first country is a lizardfolk marsh, its towns in Common, its people in Vyrmál', () => {
     expect([home.ancestry, home.terrain]).toEqual(['lizardfolk', 'marsh']);
     expect(ReferenceSettlement.of(home)).toBeUndefined();
     expect((home as { tongue?: string }).tongue).toBeUndefined();
-    expect(home.settlements[0]!.tongue).toBeUndefined();
-    const own = home.settlements.slice(1).filter(s => s.folk === 'lizardfolk');
+    expect(home.settlements.filter(s => s.tongue)).toEqual([]);
+    const own = home.settlements.filter(s => s.folk === 'lizardfolk');
     expect(own.length).toBeGreaterThan(0);
-    expect(own.every(s => s.tongue === 'Vyrmál')).toBe(true);
     // Its lizardfolk innkeepers are named in Vyrmál.
     expect(own.filter(s => s.people?.innkeeper === 'lizardfolk')
       .every(s => TongueNames.people('lizardfolk')!.includes(s.innkeeper))).toBe(true);

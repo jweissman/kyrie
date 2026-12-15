@@ -24,7 +24,7 @@ describe('the reference game\'s settlement', () => {
   it('is the first town of a forest country, and only of one', () => {
     const s0 = WorldAssembler.region('s0', [0, 0]), iscoed = WorldAssembler.region('iscoed', [0, 0]);
     expect([s0.terrain, ReferenceSettlement.of(s0)?.name, iscoed.terrain, ReferenceSettlement.of(iscoed)])
-      .toEqual(['forest', 'Oakhythe', 'marsh', undefined]);
+      .toEqual(['forest', 'Streamhold', 'marsh', undefined]); // Oakhythe, renamed in the library's Common (OR-8722)
     expect(ReferenceSettlement.is({ ...s0, at: [0, 1] } as typeof s0, s0.settlements[0]!)).toBe(false);
     // A forest world the specs walk by name keeps the first town they were written against (OR-645).
     const kite = WorldAssembler.region('kite', [0, 0]);
@@ -90,7 +90,7 @@ describe('the reference game\'s settlement', () => {
     expect(deep).toContain('the barrow under the beeches');
     // Named as it is seen, never "the old dead" as a place (OR-2760).
     expect(text).not.toMatch(/the old dead under|"the old dead"|(Into|Set out for|at) the old dead\b/);
-    expect(deep.match(/under Oakhythe|the town was built|smelling of the town|town's cellars/g)).toBeNull();
+    expect(deep.match(/under Streamhold|the town was built|smelling of the town|town's cellars/g)).toBeNull();
   });
   it('has its shrine-keeper say what each depth below the first wants, once the company has been above it (OR-644)', () => {
     const { t, text } = written('s0');

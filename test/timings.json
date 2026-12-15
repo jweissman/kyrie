@@ -37,6 +37,7 @@
     "test/small/boundary-lines.test.ts": 419,
     "test/small/check-alike.test.ts": 453,
     "test/small/figments.test.ts": 829,
+    "test/small/first-hex-common.test.ts": 1489,
     "test/small/inventory-alone.test.ts": 1940,
     "test/small/fight-outcome.test.ts": 376,
     "test/small/checks-kept.test.ts": 545,
