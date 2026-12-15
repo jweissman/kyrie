@@ -50,6 +50,23 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
+  it.each([1280, 390])('opens one wonder at %ipx and returns to its place in the chapter', async width => {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      await page.goto(`file://${join(site, 'encyclopedia', 'wonders.html')}`);
+      const article = page.locator('#wonder-celestial-observatory');
+      const name = await article.locator('h3').innerText();
+      await article.getByRole('link', { name: `Read ${name}` }).click();
+      expect(await page.locator('main h1').innerText()).toBe(name);
+      expect(await page.locator('main article').count()).toBe(1);
+      expect(await page.getByRole('navigation', { name: 'Chapters' }).count()).toBe(1);
+      await Book.shot(page, `${width}-wonder-entry`);
+      await page.getByRole('link', { name: 'Back to Wonders' }).click();
+      expect(new URL(page.url()).hash).toBe('#wonder-celestial-observatory');
+      expect(await page.locator('main article').count()).toBeGreaterThan(1);
+    } finally { await page.close(); }
+  });
+
   it.each([[820, 1180], [1180, 820]] as const)('at %ix%i reads, and holds to the screen', async (width, height) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));

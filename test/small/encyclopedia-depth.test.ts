@@ -55,6 +55,12 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
     expect(entries('gods').filter(page => !page.text?.join('').trim()).map(page => page.id)).toEqual([]);
     expect(entry('plane:imbar').text?.join(' ')).toMatch(/world under the sky/i);
   });
+  it('links each article in Wonders to its own reading view', () => {
+    const chapter = book.chapters.find(c => c.id === 'wonders')!;
+    const markup = new EncyclopediaHtml(book).chapter(chapter);
+    const links = [...markup.matchAll(/class="entry-link"><a href="\?entry=([^"]+)"/g)].map(match => match[1]);
+    expect(links).toEqual(entries('wonders').map(e => e.id.replace(/[^a-zA-Z0-9]+/g, '-')));
+  });
   // "What does 'In Play' mean? Everything is 'In Play'" (the owner, 15 December, OR-8608): no heading, lede or line of
   // the books says it; each section is named for what it holds.
   it('never says "in play"', () => {
