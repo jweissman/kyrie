@@ -55,3 +55,14 @@ needs no new representation: the projection already holds it.
 The lift that unblocks the most: a people and a calling declared in Kyr (OR-8713), on the Perk's pattern (a
 declaration of what is granted and taught, read by creation and the rules), which closes L1, lets Tethys make its own
 company, and puts gamma's ancestries, callings and Arcana in the language.
+
+## Why the resume reads the page (18 December, night; OR-8712)
+
+A reader of whether a set-aside aim stands open, built without the screen, agreed with the page's verdict 22 times in
+28 and disagreed 6, each settled only by the page's rows. The cause is deeper than the resume: **the aim's lead
+itself** (AimLeading.lead, where the gold points) reads the screen's exits, which are the presented rows grouped, and
+the aim's frontier is the union of about ten exits ordered behind ones that read the candidate rows. So the golden
+path, which the session follows and the page gilds, is derived from presentation. The design on OR-8712 (a lead read
+from a Stand of the world, the verdict apart from which row is gilded) is the same seam as OR-8094's gold, and it is
+where property 3's third authority, after the command and the aim followed, comes out of the page.
+
