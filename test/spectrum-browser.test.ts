@@ -1,7 +1,8 @@
 /// <reference lib="dom" />
 // The Spectrum, played (OR-2222; the owner, 29 November: "even a rough version of the zx spectrum client up and
 // playable? Ideally just a rendering option in the main kyrie player"): the first minutes of a new life in the
-// Spectrum's dress, from the title through the opening to the stair under the fallen stones, the first dungeon's way
+// Spectrum's dress, from the title through the opening to the stair under the fallen stones (no stock opening drawn:
+// every new life in the reference game now begins in the oubliette, the owner, 6 December; this walk is the dress's), the first dungeon's way
 // in, at a desk's size by the keys (the dress chosen in Options, as a player chooses it) and at a phone's by touch (the
 // dress asked by the address, ?render=spectrum). At every step the page is one of the Spectrum's templates and
 // nothing of the painted page's; each painting is filtered (the canvas drawn, its time kept); nothing throws. The walk
@@ -24,7 +25,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
   it('is chosen in Options, and played by the keys from the title to the barrow\'s stair, at 1280 by 800', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?opening&origin=kin' });
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?opening&origin=kin&stock=none' });
     const walk = new ZxWalk(page, false);
     await page.waitForSelector('[data-action="options"]', { timeout: 120000 });
     await page.click('[data-action="options"]');
@@ -51,7 +52,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
   }, 300000);
   it('is asked by the address, and played by touch to the barrow\'s stair, at 390 by 844', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 390, height: 844 },
-      { site, query: '?render=spectrum&opening&origin=kin', pointer: true });
+      { site, query: '?render=spectrum&opening&origin=kin&stock=none', pointer: true });
     const walk = new ZxWalk(page, true);
     await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
     await walk.take(1);
@@ -75,7 +76,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     const plain = await MonoBrowser.launch([]);
     try {
       const { page, errors } = await MonoBrowser.page(plain, { width: 1280, height: 800 },
-        { site, query: '?render=spectrum&opening&origin=kin' });
+        { site, query: '?render=spectrum&opening&origin=kin&stock=none' });
       const walk = new ZxWalk(page, false);
       await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
       await walk.take(1);
@@ -111,7 +112,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
   // pressed: OR-2550). Each row of each page of the first minutes hovered in turn, every row's box the same after.
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`moves no row when one is hovered, from the title to the barrow's stair, at ${size.width} by ${size.height}`, async () => {
-      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=spectrum&opening&origin=kin' });
+      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=spectrum&opening&origin=kin&stock=none' });
       const walk = new ZxWalk(page, false), moved: string[] = [];
       const look = async (where: string) => { moved.push(...(await walk.steady()).map(r => `${where}: ${r}`)); };
       await page.waitForSelector('.zx [data-row="begin"]', { timeout: 120000 });
@@ -132,7 +133,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
   }
   // The painted page, the same check: its title, how a new game begins and the first scene.
   it('moves nothing on the painted page when a control is hovered, at 1280 by 800', async () => {
-    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?opening&origin=kin' });
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '?opening&origin=kin&stock=none' });
     const walk = new ZxWalk(page, false), moved: string[] = [], buttons = '#page button:visible, .shell button:visible';
     const look = async (where: string) => { moved.push(...(await walk.steady(buttons)).map(r => `${where}: ${r}`)); };
     await page.waitForSelector('[data-action="options"]', { timeout: 120000 });
