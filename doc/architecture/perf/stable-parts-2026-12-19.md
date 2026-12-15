@@ -62,5 +62,14 @@ present and where; the fights in the frame keyed by their sides (FightHelp, Dang
 the turn's cost is many small passes, which a shared reading per turn (one pass where five read the same) lowers more
 than any one memo.
 
+## The first node tried, and taken back
+
+AimAdvances.of kept for the revision by the aim and the rows asked of (CampaignReading.derived), the cheapest of the
+nodes above: the gold and the record byte for byte the same (398 glances over five page-lead walks; every command's
+record over the golden walk and the lazy placements' walks), and the screen and the leaf timed before and after,
+twice each, interleaved: 29.3/25.7 and 28.6/24.3 ms on main, 29.2/26.7 and 28.0/23.9 with the node, within the
+runs' own spread. Its ceiling was 2 ms a turn and part of its work was kept already (AimAdvances.wanted); not kept.
+So a node pays only where its ceiling is well above the turn's noise (about 1 ms here): none of the frame's parts is.
+
 Method: the census script, kept beside this note's evidence in the lead's scratch (stable-parts.ts, ONLY= for a light
 wrap); to be made an instrument (scripts/performance) if the first nodes are built.
