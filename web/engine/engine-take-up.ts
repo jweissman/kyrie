@@ -5,6 +5,7 @@ import type { Screen } from '../../src/presentation/screen-types';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
+import type { DangerAhead } from './danger-ahead';
 
 // What the world held back that the company has come within reach of, taken up between frames (OR-6680), while the
 // player reads: once the game is kept after a frame, and the player has been reading for a moment (grace: a hand
@@ -23,10 +24,11 @@ export class EngineTakeUp {
     return { expand, due: f.due.bind(f), takeUp: f.takeUp.bind(f) };
   }
   static grace = 400;
-  private asked = 0;
+  private asked = 0; private timer?: ReturnType<typeof setTimeout>;
   at(session: PlaySession): void {
     const asked = ++this.asked;
-    setTimeout(() => {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
       if (asked !== this.asked || this.taking) { return; }
       this.ready(session);
       void this.run(session).then(took => { if (took) { this.again(); } });
@@ -85,4 +87,11 @@ export class EngineTakeUp {
   // A command pressed: what is being taken up is given up at its next module and put back (the command that then
   // comes near takes it up as before), so that no press waits on more than one module's install.
   yieldTo(): Promise<unknown> { this.asked++; this.yielding = !!this.taking; return this.settled(); }
+  // Let go (EngineHost.letGo): nothing more armed while the player reads (taken up, prepared, its danger reckoned)
+  // until the host is asked again (still), and what is under way finished.
+  still = false;
+  async letGo(danger: DangerAhead): Promise<void> {
+    this.still = true; clearTimeout(this.timer); this.asked++; danger.stop();
+    await this.settled(); await danger.done; await this.preparing;
+  }
 }

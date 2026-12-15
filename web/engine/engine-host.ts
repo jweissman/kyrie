@@ -71,6 +71,13 @@ export class EngineHost {
   // Idle at last: nothing more begun, and what was under way finished (a country drawn ahead, and the start it asks:
   // see EngineForesight.settled, EngineStarts.settled).
   async idle(): Promise<void> { for (const s of [this.up, this.foresight, this.starts]) { await s.settled(); } }
+  // Let go, as a spec ends (test/support/hosts-let-go, OR-8790): the work a host arms while the player reads (a start
+  // made ready a moment after a choice, a take-up 400 ms after a frame, the danger reckoned ahead) given up, nothing
+  // more armed until it is asked again, and what is under way finished, so that none of it comes due in the next spec
+  // of a shared process and is counted there (OR-8771). live: the hosts asked anything since they were last let go,
+  // where a harness keeps them.
+  static live?: Set<EngineHost>;
+  async letGo(): Promise<void> { await this.up.letGo(this.danger); await this.idle(); }
   // The command under way, if any, which a checkpoint waits for.
   private working: Promise<unknown> = Promise.resolve(); private readonly underway = new EngineUnderway();
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
@@ -80,6 +87,7 @@ export class EngineHost {
   // The game begun, for a client in the same process (the terminal) that plays it on the same session.
   get played(): PlaySession | undefined { return this.session; } warm() { this.starts.warmRules(); }
   async handle(request: Request): Promise<unknown> {
+    EngineHost.live?.add(this); this.up.still = false;
     // What a developer needs to reproduce what the player sees (the oracle, OR-1151): asked, it changes nothing, not
     // even the danger reckoned ahead is let go for it.
     if (request.kind === 'about') { return Oracle.of(BuildStamp.about, this.session, this.screen, this.last); }
@@ -187,8 +195,7 @@ export class EngineHost {
     return way ? { said: way.label, move: true, named: false } : { said: '', move: false, named: true };
   }
   private async perform(command: string, context = this.said(command)): Promise<Frame> {
-    const session = this.session;
-    if (!session) { throw new Error('No game is under way'); }
+    const session = this.session; if (!session) { throw new Error('No game is under way'); }
     // An aim chosen to follow is the session's command like any other, no event of the world, but told in a line: the
     // first act of play had told nothing, the rows only reshuffling and one turning gold (M22's second review, OR-41).
     // Told on the frame alone, not as an act's telling: what the page leads with is the terminal's and the runner's
@@ -204,8 +211,7 @@ export class EngineHost {
     // A command of the focus (turning to someone, a page of the talk, the wares): the session's, no world act, so the
     // frame last told is told again with its question asked anew (EngineAside).
     if (EngineAside.focus(command)) { return await this.aside.again(session, command, this.keeping) ?? this.settled(); }
-    await this.act(command, context);
-    return this.settled();
+    await this.act(command, context); return this.settled();
   }
   // The command done and kept as told, its frame not yet built: what the company perceives after it.
   // A journey's leg (way: the act of the way taken) is read as its receipt tells it (PlayerView.glimpse: OR-1361), its
@@ -247,8 +253,7 @@ export class EngineHost {
     const game = this.busy = this.game, asked = performance.now();
     const done = this.up.yieldTo().then(() => { this.waited = performance.now() - asked; return run(); })
       .finally(() => { if (this.busy === game) { this.busy = undefined; } });
-    this.working = done.catch(() => undefined);
-    return done;
+    this.working = done.catch(() => undefined); return done;
   }
   // The game left for another: a fight of its that waits on the player is fought on by the game's tactics, so that its
   // command can end, and whatever it then does is written nowhere. The game begun or opened now.
@@ -275,8 +280,7 @@ export class EngineHost {
   // changed (after the father's cart was found, the page led on to Mistshaw "where you set out for").
   private bound?: string; private boundFor?: string; private travelling = false;
   private async travel(destination: string): Promise<Frame> {
-    const session = this.session;
-    if (!session) { throw new Error('No game is under way'); }
+    const session = this.session; if (!session) { throw new Error('No game is under way'); }
     const trail: Trail = { legs: [] };
     this.bound = destination;
     this.boundFor = Undertakings.aimedAt(session.campaign, destination);
@@ -328,8 +332,7 @@ export class EngineHost {
   }
   // Where the journey ends, after a leg told by its receipt: that leg's frame, built as it would have been then.
   private ended(trail: Trail) {
-    const passed = trail.passed;
-    if (!passed) { return; }
+    const passed = trail.passed; if (!passed) { return; }
     this.country = passed.country; this.resumed = passed.recap;
     this.framed(trail, this.settled(), trail.legs.length - 1);
   }
@@ -373,8 +376,7 @@ export class EngineHost {
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.
   private fight(choice?: string) {
-    const turn = this.turn;
-    if (!turn) { return; }
+    const turn = this.turn; if (!turn) { return; }
     const [ability, target] = (choice ?? '').split('>'), battle = turn.battle, legal = battle.legalCommands();
     const chosen = choice ? legal.find(c => c.actor === battle.state.actor && c.ability === ability
       && (!target || c.target === target)) : Tactics.choose(battle.state, battle.plain(legal));
@@ -445,7 +447,10 @@ export class EngineHost {
   readonly danger = new DangerAhead(); private sought?: string;
   private readonly up = new EngineTakeUp(() => ({ toward: [this.bound, this.sought], screen: this.screen }),
     () => this.saving());
-  private rest() { const s = this.session; if (s && !this.busy) { this.ahead(); this.danger.start(s); this.up.at(s); } }
+  private rest() {
+    const s = this.up.still ? undefined : this.session;
+    if (s && !this.busy) { this.ahead(); this.danger.start(s); this.up.at(s); }
+  }
   private readonly worlds = new WorldKeying();
   private readonly unkept = new KeepFailure(m => this.post(m), () => this.saving());
   private ahead() { this.up.prepare(this.frontier, this.session, [this.bound, this.sought]); }

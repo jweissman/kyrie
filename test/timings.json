@@ -2407,6 +2407,7 @@
     "test/wrongboat.test.ts": 39289,
     "test/small/start-census.test.ts": 990,
     "test/start-census.test.ts": 19800,
-    "test/small/town-encounters-drawn.test.ts": 3570
+    "test/small/town-encounters-drawn.test.ts": 3570,
+    "test/small/host-let-go.test.ts": 2620
   }
 }
