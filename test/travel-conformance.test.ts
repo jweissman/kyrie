@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
+import { EngineTakeUp } from '../web/engine/engine-take-up';
 import { Creation } from '../web/engine/creation';
 import type { Frame } from '../src/creation/protocol';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
@@ -46,6 +47,12 @@ const offered = (s: PlaySession, at: Awaited<ReturnType<typeof leafAfter>>) =>
     .foreground(s, at.leaf.glance, at.screen, { travel: at.leaf.travel }).all.filter(c => c.journey).map(c => c.id);
 
 describe('travel as an engine question', () => {
+  // What the world holds back within reach is taken up while the player reads (EngineTakeUp), whenever the page's
+  // reading comes round (in a spec worker, as soon as the terminal's step waits on its files: what the world held
+  // through the first frame, OR-7850): put off here, so that both clients grow by their commands alone.
+  const grace = EngineTakeUp.grace;
+  beforeAll(() => { EngineTakeUp.grace = 1e9; });
+  afterAll(() => { EngineTakeUp.grace = grace; });
   it('asks page and terminal the same, sets out by the same command, and comes to the same frame', async () => {
     const { host, terminal } = await start();
     // Come down into the town first, by the same command: on the road down into it, the wanderer's map holds the town

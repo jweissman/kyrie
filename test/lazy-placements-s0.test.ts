@@ -70,8 +70,11 @@ describe('s0, its far placements held back', () => {
 // hold and its folk (a placement's word apart from its body, Placement.tellers): they hold no one, so are not among
 // those that may wait for the paintings, and each is its one module.
 describe('the golden walk held back and whole', () => {
+  // The walk held back, walked once for both.
+  let held: ReturnType<typeof WalkedFaces.of> | undefined;
+  const heldBack = () => held ??= WalkedFaces.of(false);
   it('is the same to the company, every face one, each placement taken up what it would have been', async () => {
-    const lazy = await WalkedFaces.of(false), whole = await WalkedFaces.of(true);
+    const lazy = await heldBack(), whole = await WalkedFaces.of(true);
     const kits = ['toll', 'tinker5', 'tinker1', 'tinker2', 'tinker3'], tellers = ['raidersWord1Teller1', 'raidersWord1Teller2'];
     expect(lazy.waits).toEqual(whole.waits);
     expect(lazy.waits).toEqual(expect.arrayContaining(['unquiettower', 'den2', ...kits]));
@@ -96,14 +99,19 @@ describe('the golden walk held back and whole', () => {
   }, 300000);
   // What is near held through the first frame too (OR-7850), as the page begins a life: its first frame reads none of
   // it, and it is taken up by the session's own step before the first command (the page's between frames), in the
-  // world's order; the walk the same life, its record byte for byte, every face one.
+  // world's order; the walk the same life, what the company could know at every step and its record byte for byte.
+  // Its people are painted after everyone else, as a far placement's (PendingPlacements.mayWait), so the faces are
+  // its own, and no one's changes on the way.
   it('holds what is near through the first frame, and is the same life', async () => {
-    const lazy = await WalkedFaces.of(false), framed = await WalkedFaces.of('frame');
+    const lazy = await heldBack(), framed = await WalkedFaces.of('frame');
     const near = ['factors', 'den', 'arcology', 'boundhowe', 'tinker4'];
     expect(framed.held).toEqual(expect.arrayContaining([...near, ...lazy.held]));
     expect(framed.session.transcript.steps[0]!.command).toBe(`take-up:${near.join(',')}`);
-    expect(framed.faces).toEqual(lazy.faces);
-    framed.steps.forEach((step, i) => expect([i, step]).toEqual([i, lazy.steps[i]]));
+    expect(Object.keys(framed.faces).sort()).toEqual(Object.keys(lazy.faces).sort());
+    expect(Object.entries(framed.faces).filter(([, f]) => f.length > 1)).toEqual([]);
+    const known = (steps: unknown[]): unknown[][] => steps.map(s => [(s as unknown[])[0], (s as unknown[])[2]]);
+    const was = known(lazy.steps);
+    known(framed.steps).forEach((step, i) => expect([i, ...step]).toEqual([i, ...was[i] ?? []]));
     expect(JSON.stringify(framed.session.campaign.history)).toBe(JSON.stringify(lazy.session.campaign.history));
   }, 300000);
 });
