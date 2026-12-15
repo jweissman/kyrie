@@ -109,7 +109,7 @@ export class AimContinuity {
     if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }
     // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
-    if (lead.source === 'deeper') { return this.inward(campaign, screen, { acts, eligible, lead, cands }); }
+    if (lead.source === 'deeper') { return this.inward(campaign, screen, { acts, eligible, lead, cands, world }); }
     // Never a way into the dark with nothing to see by (CompanyLight): said, the need beside it saying why.
     const unlit = CompanyLight.of(campaign, screen).dark, to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const reached = this.acting(campaign, screen, lead, eligible);
@@ -128,7 +128,8 @@ export class AimContinuity {
     if (grave) {
       return { acts, continuance: { kind: 'led', witness: grave.choice, said: `${grave.label}: your aim's way, at a risk.` } };
     }
-    const within = this.within(campaign, screen, { acts, eligible, lead, cands }); if (within) { return within; }
+    const within = world.within ? this.inward(campaign, screen, { acts, eligible, lead, cands, world }) : undefined;
+    if (within?.continuance.kind === 'gilded') { return within; }
     // The step just tried here and not come off, where nothing led it again (a fresh try at the aim's step is led, and
     // gold: CompanyRecall.missed, OR-241): never said to be nothing that bears on the aim (cold play 5's 10, CL-33:
     // failed at the windlass, the frontier had said nothing here bore on the aim; the next try shut the gate).
@@ -396,9 +397,9 @@ export class AimContinuity {
   // been exploration alone, PL-23, the debt's gold walked into an empty spy-crack: the frontier still says that nothing
   // within is known to hold it).
   private static inward(campaign: Campaign, screen: Screen,
-    at: { acts: Promoted[]; eligible: Candidate[]; lead: AimLead; cands: Candidate[] }):
+    at: { acts: Promoted[]; eligible: Candidate[]; lead: AimLead; cands: Candidate[]; world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } {
-    const said = this.deeper(campaign, screen), unlit = CompanyLight.of(campaign, screen).dark;
+    const said = at.world.deeper, unlit = CompanyLight.of(campaign, screen).dark;
     const to = new Map(screen.exits.map(e => [e.id, e])), next = at.lead.next[0];
     const into = at.eligible.filter(c => !!c.exit && c.kind === 'way' && !to.get(c.exit)?.visited
       && c.whys.includes('deeper') && !unlit?.has(to.get(c.exit)?.destination.id ?? '')
@@ -425,16 +426,6 @@ export class AimContinuity {
       .sort((a, b) => Number(on.to.get(b.exit!)?.destination.id === at.lead.next[0])
         - Number(on.to.get(a.exit!)?.destination.id === at.lead.next[0]))[0];
   }
-  // In the site the aim names whole, nothing here bearing on it: on into what is not yet seen of it (OR-7351: the
-  // portal stone up, the stair down from the back-stone had been plain, "nothing here bears on your aim").
-  private static within(campaign: Campaign, screen: Screen, at: Parameters<typeof AimContinuity.inward>[2]):
-    ReturnType<typeof AimContinuity.inward> | undefined {
-    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, screen.place.id);
-    const def = Undertakings.followed(campaign);
-    if (at.lead.source !== 'here' || !site || !def || !Undertakings.names(campaign, def).has(site)) { return undefined; }
-    const led = this.inward(campaign, screen, at);
-    return led.continuance.kind === 'gilded' ? led : undefined;
-  }
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the
   // passage on toward the recesses not yet seen).
@@ -458,12 +449,6 @@ export class AimContinuity {
     if (first === undefined || (first === recall.came && !only)) { return undefined; }
     return eligible.find(c => c.kind === 'way' && !!c.exit && to.get(c.exit)?.destination.id === first
       && !c.marks.some(m => this.grave.includes(m.kind)));
-  }
-  private static deeper(campaign: Campaign, screen: Screen): string {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const site = [screen.place.id, ...screen.exits.map(e => e.destination.id)]
-      .flatMap(id => Spatial.ancestry(byId, id)).find(e => e.space?.kind === 'site');
-    return `Nothing here is known to hold what your aim waits on: ${site?.name ?? 'this place'} is still to be explored.`;
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // Whether a way goes toward where what the aim waits on lies hidden, is to be learned or is to be come to, which the

@@ -8,6 +8,9 @@ export interface Standing {
   guard: { room: string; keeper: string; step?: boolean } | undefined; shut: string | undefined;
   spent: string | undefined; demand: { keepers: string[]; said?: string } | undefined; across: boolean; lies: boolean;
   help: { who: string; at: string } | undefined;
+  // within: the company is in the site the aim followed names whole, its lead's step here (on into what is not yet
+  // seen of it); deeper: what is said where nothing here is known to hold what the aim waits on, the site named.
+  within: boolean; deeper: string;
 }
 // The aim followed as the world has it where the company stands (OR-8751; the owner's reframe of 19 December: "make
 // Stand the authoritative read model and AimContinuity a much smaller projection policy"): its lead, and what stands
@@ -25,6 +28,8 @@ export class AimStand {
   get across(): boolean { return this.read('across'); }
   get lies(): boolean { return this.read('lies'); }
   get help(): Standing['help'] { return this.read('help'); }
+  get within(): boolean { return this.read('within'); }
+  get deeper(): string { return this.read('deeper'); }
   private read<K extends keyof Standing>(kind: K): Standing[K] {
     if (!this.kept.has(kind)) { this.kept.set(kind, this.reads(kind, this.stand, this.lead)); }
     return this.kept.get(kind) as Standing[K];

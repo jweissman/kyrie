@@ -121,6 +121,19 @@ export class AimAside {
       ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper) : undefined)
       ?? (across ? AimAside.unmapped : undefined);
   }
+  // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351).
+  private static within(campaign: Campaign, stand: Stand, lead: AimLead): boolean {
+    const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, stand.here);
+    const def = Undertakings.followed(campaign);
+    return lead.source === 'here' && !!site && !!def && Undertakings.names(campaign, def).has(site);
+  }
+  // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into.
+  private static deeper(campaign: Campaign, stand: Stand): string {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
+      .find(e => e.space?.kind === 'site');
+    return `Nothing here is known to hold what your aim waits on: ${site?.name ?? 'this place'} is still to be explored.`;
+  }
   // The aim's Stand where the company stands (AimStand, OR-8751), each of its readings this class's, made when asked.
   static standing(campaign: Campaign, screen: { place: { id: string } }, lead: AimLead): AimStand {
     return new AimStand(AimLeading.stand(campaign, screen), lead, AimAside.standingOf.bind(AimAside, campaign));
@@ -134,6 +147,8 @@ export class AimAside {
       case 'demand': return AimDemand.stands(campaign, stand, lead);
       case 'across': return this.across(campaign, stand, lead);
       case 'lies': return AimLeading.lies(campaign, stand);
+      case 'within': return this.within(campaign, stand, lead);
+      case 'deeper': return this.deeper(campaign, stand);
       default: return this.help(campaign, stand, true);
     }
   }
