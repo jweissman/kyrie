@@ -21,7 +21,7 @@ const town = `
 
 describe('a lens\'s rows', () => {
   it('are each said in words, a journey the map holds among them', async () => {
-    const t = await Tiny.start(town);
+    const t = await Tiny.start(town, { horizon: [] });
     await t.play('To the lane', 'To the green', 'To the inn', 'To the green');
     const places = t.glance.lenses.places, acts = [...places.promoted, ...places.rest];
     expect(acts.some(a => a.choice.startsWith('travel:'))).toBe(true);

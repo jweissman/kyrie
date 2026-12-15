@@ -37,7 +37,7 @@ const gold = (t: Tiny) => t.gold.map(a => a.label);
 describe('the gold toward someone the aim names', () => {
   it('leads to where the company last saw them, not to where they went unseen', async () => {
     // Been to the mill first, so that a plan to it is the company's to make; then Glen seen at his forge.
-    const t = await Tiny.start(towns('mill'));
+    const t = await Tiny.start(towns('mill'), { horizon: [] });
     t.follow('find');
     await t.play('To Millholm market', 'Into the Plough by the front', 'Out to the Plough\'s yard', 'To Brightford green',
       'To Glen\'s forge');
@@ -48,7 +48,7 @@ describe('the gold toward someone the aim names', () => {
   }, 60000);
   it('leads out toward no town where the company has never seen them', async () => {
     // Brightford been to, Glen never seen: his forge there is not where the company knows him to be.
-    const t = await Tiny.start(towns('bf_green'));
+    const t = await Tiny.start(towns('bf_green'), { horizon: [] });
     t.follow('find');
     await t.play('To the Plough', 'Into the Plough by the back');
     expect(t.where('glen')).toBe('t__forge');
@@ -88,7 +88,7 @@ const reedlands = `
 
 describe('the way out toward a place', () => {
   it('is a journey the map sets out for, never one to a town it does not draw', async () => {
-    const t = await Tiny.start(reedlands), loft = new Set(['t__loft']);
+    const t = await Tiny.start(reedlands, { horizon: [] }), loft = new Set(['t__loft']);
     expect(t.screen.region?.areas.map(a => a.id)).not.toContain('t__calder');
     expect(AimRoute.routed(t.campaign, t.screen, loft)).toEqual(loft);
     await t.perform('t__ask_east');

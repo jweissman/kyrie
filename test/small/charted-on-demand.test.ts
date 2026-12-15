@@ -76,7 +76,7 @@ const scene = (rows: ReturnType<typeof Doable.of>) => Doable.flat(rows).filter(r
 const aimed = `${fen}
   Relation looked(entity). Objective mound when not looked(barrow) toward barrow "Look into the long mound.".`;
 const out = async (world: string) => {
-  const t = await Tiny.start(world, { chart, earned: true }), c = t.campaign;
+  const t = await Tiny.start(world, { horizon: [], chart, earned: true }), c = t.campaign;
   await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
   return { c, t };
 };
@@ -120,7 +120,7 @@ describe('the map\'s journeys, planned on demand', () => {
       // No map earned: the frame (Itineraries.framed, the page's host's and the terminal's) lays the leads the menu
       // offers, and neither the roads nor the places only the map reaches, which no row shows; route planning had
       // been 13% of every frame. The map asked for (charted) is laid whole all the same, and travel plans for itself.
-      const t = await Tiny.start(fen, { chart }), c = t.campaign;
+      const t = await Tiny.start(fen, { horizon: [], chart }), c = t.campaign;
       await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
       const s = ScreenModel.build(c);
       const { out: framed, n } = counted('mapped', () => Itineraries.framed(c, s));
@@ -135,7 +135,7 @@ describe('the map\'s journeys, planned on demand', () => {
       expect([...charted.destinations!, ...charted.roads!, ...charted.mapped!].map(d => d.id))
         .toEqual(expect.arrayContaining(['t__barrow']));
       // And earned, the frame is the map's chart.
-      const e = await Tiny.start(fen, { chart, earned: true });
+      const e = await Tiny.start(fen, { horizon: [], chart, earned: true });
       await e.session.leg(PlayerView.choices(e.campaign).find(r => r.choice.id.includes('green_out'))!.choice.id);
       const es = ScreenModel.build(e.campaign);
       expect(Itineraries.framed(e.campaign, es)).toBe(Itineraries.charted(e.campaign, es));
@@ -146,7 +146,7 @@ describe('the map\'s journeys, planned on demand', () => {
     // are planned: the plans a frame lays are counted.
     const t = await Tiny.start(`${fen}
       Entity yard_heard: fact "a tanyard behind the lane". Initially Assert established(yard_heard).
-      Initially Assert leadsTo(yard_heard, yard). Initially Assert knows(party, yard_heard).`, { chart }), c = t.campaign;
+      Initially Assert leadsTo(yard_heard, yard). Initially Assert knows(party, yard_heard).`, { horizon: [], chart }), c = t.campaign;
     await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
     const s = ScreenModel.build(c);
     const { out: framed, planned } = plans(() => Itineraries.framed(c, s));
@@ -163,7 +163,7 @@ describe('the map\'s journeys, planned on demand', () => {
     expect(c.world.one('at', 'party')).toBe('t__mouth');
   });
   it('walk about the town by its own ways, as a search across the open country walks it', async () => {
-    const t = await Tiny.start(fen, { chart, earned: true }), c = t.campaign;
+    const t = await Tiny.start(fen, { horizon: [], chart, earned: true }), c = t.campaign;
     // Down the lane and back to the green: the yard gate known, the tanyard a walk of two ways from the green.
     const go = (to: string) => t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes(to))!.choice.id);
     await go('green_lane'); await go('green_lane');

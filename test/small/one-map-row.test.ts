@@ -31,7 +31,7 @@ const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: 
 const maps = (rows: Row[]) => Doable.flat(rows).filter(r => /^view:map(:|$)/.test(r.does ?? ''));
 const rows = async (aim?: string, earned = true) => {
   // On the earned stage (OR-1245): the map is hidden until it is earned.
-  const t = await Tiny.start(fen, { chart, earned }), c = t.campaign;
+  const t = await Tiny.start(fen, { horizon: [], chart, earned }), c = t.campaign;
   await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
   if (aim) { await t.session.leg(`follow:${aim}`); }
   const s = ScreenModel.build(c);

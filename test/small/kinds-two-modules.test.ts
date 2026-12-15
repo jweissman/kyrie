@@ -23,7 +23,7 @@ const worth = (t: Tiny, id: string) => t.world.number({ kind: 'call', name: 'wor
 
 describe('two modules of one campaign, one kind\'s name', () => {
   it('installs the later beside the first, each item of its own module\'s kind', async () => {
-    const t = await Tiny.start(first, { seed: 'kinds-two' });
+    const t = await Tiny.start(first, { horizon: ['belongings'], seed: 'kinds-two' });
     await t.campaign.install({ id: 'wages', bundle: 'kinds-two/module.json' }, source);
     const [a, b] = [kind(t, 't__purse'), kind(t, 'wages__wages_purse')];
     expect([a, b]).toEqual(['purse_kind', 'wages__purse_kind']);
@@ -32,7 +32,7 @@ describe('two modules of one campaign, one kind\'s name', () => {
     expect([worth(t, a!), worth(t, b!)]).toEqual([0, 30]);
   });
   it('reads the later ahead and puts it aside, the campaign\'s own kind its own again', async () => {
-    const t = await Tiny.start(first, { seed: 'kinds-two-ahead' });
+    const t = await Tiny.start(first, { horizon: ['belongings'], seed: 'kinds-two-ahead' });
     await ModuleBundle.prepare(t.campaign.vocabulary, source.resolve('kinds-two/module.json'), source);
     expect(t.campaign.catalog.find('purse_kind')?.name).toBe('a purse for the creditor');
   });
@@ -40,9 +40,9 @@ describe('two modules of one campaign, one kind\'s name', () => {
 
 describe('two campaigns of one process, one kind\'s name', () => {
   it('begins the second after the first, and the first plays on with its own', async () => {
-    const a = await Tiny.start(first, { seed: 'kinds-two-a' });
+    const a = await Tiny.start(first, { horizon: ['belongings'], seed: 'kinds-two-a' });
     const b = await Tiny.start(second.replace('Module wages', 'Module b').replace('at 1, 0 outdoors.',
-      'at 0, 0 outdoors. Company party "You" of 1 at mill.'), { seed: 'kinds-two-b' });
+      'at 0, 0 outdoors. Company party "You" of 1 at mill.'), { horizon: ['belongings'], seed: 'kinds-two-b' });
     expect(b.campaign.catalog.find('purse_kind')?.name).toBe('a purse of wages');
     await a.play('Wait a while');
     expect(a.campaign.catalog.find('purse_kind')?.name).toBe('a purse for the creditor');

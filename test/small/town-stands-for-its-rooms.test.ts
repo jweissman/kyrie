@@ -27,7 +27,7 @@ const reedlands = `
 
 describe('a town on the map', () => {
   it('stands for its rooms: none is a sign of its own, and a journey bound for one is bound for the town', async () => {
-    const t = await Tiny.start(reedlands), region = t.screen.region!;
+    const t = await Tiny.start(reedlands, { horizon: [] }), region = t.screen.region!;
     expect(region.land!.marks.map(m => m.id)).toContain('t__wagons');
     for (const drawn of [BoardField.land(region).marks, HexLand.draw(region).marks]) {
       const ids = drawn.map(m => m.id);

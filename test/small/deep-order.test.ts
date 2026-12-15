@@ -33,7 +33,7 @@ const id = 'crypt_order';
 const n = (t: Tiny) => t.world.number(ModuleWriter.call(`t__${id}_n`, `t__${id}`));
 const open = (t: Tiny) => t.world.test(ModuleWriter.call('state', `t__${id}`, 't__open'));
 const presses = (t: Tiny) => t.journey.choices().filter(c => /^Press the boss/.test(c.label)).map(c => c.label);
-const start = (classId: string) => Tiny.start(world, { party: [{ name: 'Wynn', raceId: 'human', classId }] });
+const start = (classId: string) => Tiny.start(world, { horizon: ['belongings', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId }] });
 describe('an order chest in a deep site', () => {
   it('stands in place of the riddle, with three marks as three flat acts', async () => {
     expect(content[0]!.riddle).toBeUndefined();

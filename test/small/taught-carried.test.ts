@@ -28,7 +28,7 @@ const afresh = (f: () => boolean): boolean => {
 };
 describe('what an act would teach, carried', () => {
   it('teaches what the company does not know, until it knows it another way', async () => {
-    const t = await Tiny.start(yard, { party });
+    const t = await Tiny.start(yard, { horizon: [], party });
     expect(taught(t.campaign, /road/)).toBe(true);
     t.journey.assert('knows', 'party', 'road'); t.campaign.refreshProjection();
     expect(afresh(() => taught(t.campaign, /road/))).toBe(false);
@@ -36,7 +36,7 @@ describe('what an act would teach, carried', () => {
   });
   it('is carried across a world that writes nothing it read, and is the same afresh', async () => {
     const t = await Tiny.start(`${yard}
-      Entity hay: fact "The hay is in.".`, { party });
+      Entity hay: fact "The hay is in.".`, { horizon: [], party });
     expect(taught(t.campaign, /road/)).toBe(true);
     t.journey.assert('knows', 'party', 'hay'); t.campaign.refreshProjection();
     expect(taught(t.campaign, /road/)).toBe(true);

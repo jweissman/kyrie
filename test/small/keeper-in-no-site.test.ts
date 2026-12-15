@@ -27,7 +27,7 @@ const gate = (keeper: string, toward: string) => `
 const party = [{ name: 'Ilse', raceId: 'elf' as const, classId: 'mage' as const }];
 describe('an aim whose room in no site a keeper met bars', () => {
   it('is set aside from anywhere, and the need says why', async () => {
-    const t = await Tiny.start(gate('conger', 'well'), { party });
+    const t = await Tiny.start(gate('conger', 'well'), { horizon: ['inhabitants'], party });
     t.follow('pawl');
     expect(t.gold).toEqual([]);
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier', need: true,
@@ -39,7 +39,7 @@ describe('an aim whose room in no site a keeper met bars', () => {
     expect(t.glance.continuance?.kind).toBe('frontier');
   });
   it('is not set aside for a keeper it is itself about', async () => {
-    const t = await Tiny.start(gate('conger', 'conger'), { party });
+    const t = await Tiny.start(gate('conger', 'conger'), { horizon: ['inhabitants'], party });
     t.follow('pawl');
     expect(String((t.glance.continuance as { said?: string } | undefined)?.said ?? '')).not.toMatch(/^Your aim waits/);
   });

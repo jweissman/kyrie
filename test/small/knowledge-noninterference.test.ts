@@ -17,7 +17,7 @@ const yard = `
 // The frame as drawn: what any client is given to draw, the page's screen and leaf and the terminal's turn, with
 // nothing of the order it was built in.
 const frame = (t: Tiny) => JSON.stringify([t.look().screen, t.leaf, new Runner(t.session).said('arrive')]);
-const pair = (a: string, b: string) => Promise.all([Tiny.start(a, { party }), Tiny.start(b, { party })]);
+const pair = (a: string, b: string) => Promise.all([Tiny.start(a, { horizon: ['probing'], party }), Tiny.start(b, { horizon: ['probing'], party })]);
 
 describe('two worlds the company cannot tell apart', () => {
   it('a hidden person: someone beyond a door not yet opened, and someone there unseen', async () => {

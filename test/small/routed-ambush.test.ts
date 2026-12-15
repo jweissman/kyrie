@@ -27,7 +27,7 @@ const world = `
 ${lines}
   Goal false.`;
 const go = async () => {
-  const t = await Tiny.start(world, { party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+  const t = await Tiny.start(world, { horizon: ['inhabitants'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
   const traveller = { campaign: t.campaign, perform: (command: string) => t.session.leg(command) };
   // The way walked once, out and back, before anything had come to lie in wait there.
   for (const leg of ['go(t__steps,t__hall)', 'go(t__arch,t__lair)', 'go(t__gallery,t__far)', 'go(t__gallery,t__lair)',

@@ -17,7 +17,7 @@ const fen = `
 
 describe('the weather', () => {
   it('is told under the sky, and not under the ground', async () => {
-    const t = await Tiny.start(fen);
+    const t = await Tiny.start(fen, { horizon: [] });
     expect(t.screen.weather).toBe('sunny');
     t.journey.put('party', 't__adit');
     expect(t.look().screen.weather).toBeUndefined();

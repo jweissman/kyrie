@@ -23,7 +23,7 @@ const phase = (t: Tiny) => WhyProcess.phase(t.journey, (t.campaign.module.semant
   .find(r => r.kind === 'situation')!)?.id;
 describe('a Situation of Incidents', () => {
   it('is a record of its incidents, its turn and its end, and no rule the runtime runs', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: [] });
     const r = t.campaign.module.semantic!.find(x => x.kind === 'situation')!;
     expect([r.name, r.words, r.phases.map(p => p.id)]).toEqual(['leaving', 'Leaving the yard',
       ['done', 'turned', 'gate', 'dog', 'before']]);
@@ -32,7 +32,7 @@ describe('a Situation of Incidents', () => {
     expect(Situations.lint(t.campaign.module)).toEqual([]);
   });
   it('is in the phase its facts say: the core open, then turned, then done', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: [] });
     expect(phase(t)).toBe('gate');
     await t.play('Hush the dog');
     expect(phase(t)).toBe('gate');
@@ -45,7 +45,7 @@ describe('a Situation of Incidents', () => {
     const bare = yard.replace('    Turn "the latch lifts" when open(gate).\n', '').replace('Core gate', 'Incident gate')
       .replace('resolved when quiet(dog)', 'resolved when asleep(dog)').replace('Relation quiet(entity).',
         'Relation quiet(entity). Relation asleep(entity).');
-    const t = await Tiny.start(bare);
+    const t = await Tiny.start(bare, { horizon: [] });
     expect(Situations.lint(t.campaign.module)).toEqual(['Situation leaving has no Turn: say where something significant'
       + ' changes.', 'Situation leaving has no Core: say what must be resolved before it is done.',
     'Situation leaving\'s incident leaving_dog can never be resolved: nothing makes asleep hold.']);

@@ -16,7 +16,7 @@ const errand = `
 
 describe('the first goal', () => {
   it('is said on the first page though nothing is followed yet', async () => {
-    const t = await Tiny.start(errand);
+    const t = await Tiny.start(errand, { horizon: [] });
     expect(Undertakings.followed(t.campaign)).toBeUndefined();
     expect(t.glance.goal).toBe('Carry the letter to your mother\'s sister.');
   });

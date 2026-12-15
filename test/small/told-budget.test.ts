@@ -29,7 +29,7 @@ describe('what a turn tells', () => {
     expect([ToldLines.more(lines), ToldLines.more(lines.slice(0, 1))]).toEqual([true, false]);
   });
   it('tells something done where the company stands alone, the place held', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: ['probing'] });
     const placed = [...t.leaf.glanced!.situation, ...t.leaf.glanced!.presence];
     expect([placed.length > 0, t.leaf.glanced?.stayed]).toEqual([true, undefined]);
     await t.perform('change_thing(t__pump_primed)');

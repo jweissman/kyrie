@@ -20,7 +20,7 @@ const well = `
   Ending opened "The sealed door" when false "The door opens.".`;
 describe('a rule that reads nothing', () => {
   it('is idle for good, and the walk beside it goes on to its ending', async () => {
-    const t = await Tiny.start(well), reach = await new Curious(t.journey).play(20);
+    const t = await Tiny.start(well, { horizon: [] }), reach = await new Curious(t.journey).play(20);
     expect(reach.error).toBeUndefined();
     expect(reach.topicsOffered.has('t__mary_well')).toBe(true);
     expect(t.world.test({ kind: 'call', name: 'reached', args: ['t__found'] })).toBe(true);

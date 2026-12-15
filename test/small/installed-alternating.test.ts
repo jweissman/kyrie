@@ -47,7 +47,7 @@ class Asked {
     this.log.length = 0; await step(); return [...new Set(this.log)];
   }
 }
-const begin = (domain: InstalledDomain) => Installed.during(domain, () => Tiny.start(shop, { seed: domain.id }));
+const begin = (domain: InstalledDomain) => Installed.during(domain, () => Tiny.start(shop, { horizon: ['belongings'], seed: domain.id }));
 const steps = ['Wait a while', 'Wait an hour', 'Wait a while'];
 const alone = async (domain: InstalledDomain): Promise<string> => {
   const t = await begin(domain);

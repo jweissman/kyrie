@@ -34,7 +34,7 @@ const led = (t: Tiny) => !!heave(t);
 const gold = (t: Tiny) => t.gold.some(a => a.continues && heaving(a.command ?? a.for));
 describe('a try failed', () => {
   it('at the aim\'s step, stays led and gold, at once and after a wait', async () => {
-    const t = await Tiny.start(yard, { seed: 'f5', party });
+    const t = await Tiny.start(yard, { horizon: [], seed: 'f5', party });
     t.follow('cart');
     expect([led(t), gold(t)]).toEqual([true, true]);
     await t.perform('t__heave(party,t__yard)');
@@ -51,7 +51,7 @@ describe('a try failed', () => {
   // over, "It was not made to be lifted", and never looked for the ring that opens it): failed twice as the company
   // stands, the step is done until the company is more than it was, and then a fresh try is the step again.
   it('at the aim\'s step, is led for one fresh try, and again once someone joins', async () => {
-    const t = await Tiny.start(yard, { seed: 'f5', party });
+    const t = await Tiny.start(yard, { horizon: [], seed: 'f5', party });
     for (const n of [1, 2]) {
       await t.perform('t__heave(party,t__yard)');
       expect([n, t.campaign.history.at(-1)!.result]).toEqual([n, 'failure']);
@@ -63,7 +63,7 @@ describe('a try failed', () => {
     expect([led(t), gold(t)]).toEqual([true, true]);
   });
   it('at no aim\'s step, is not led with again, until someone joins to make it again', async () => {
-    const t = await Tiny.start(yard, { seed: 'f5', party });
+    const t = await Tiny.start(yard, { horizon: [], seed: 'f5', party });
     expect(led(t)).toBe(true);
     await t.perform('t__heave(party,t__yard)');
     expect(t.campaign.history.at(-1)!.result).toBe('failure');

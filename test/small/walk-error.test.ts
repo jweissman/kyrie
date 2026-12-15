@@ -18,7 +18,7 @@ const rules = CampaignTick.rules.bind(CampaignTick);
 describe('an engine exception in a walk', () => {
   afterEach(() => { CampaignTick.rules = rules; });
   it('is said as an error, with the step and act it came on, not as how the walk ended', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: [] });
     let n = 0;
     CampaignTick.rules = (...a: Parameters<typeof rules>) => {
       if (++n > 1) { throw new TypeError("undefined is not an object (evaluating 'byName.size')"); }

@@ -50,7 +50,7 @@ describe('a question led with', () => {
         Says "'Burned in the spring,' he says. 'Nobody knows who lit it.'".
         On discuss { Assert knows(actor, mill_burned). }
       }
-      Goal false.`);
+      Goal false.`, { horizon: [] });
     const row = Doable.of(t.glance, t.screen).find(r => r.id === t.glance.acts
       .find(a => a.subject === 't__carter')?.choice)!;
     expect(row.for).toBe('t__ask_mill');
@@ -75,7 +75,7 @@ describe('a question led with', () => {
       Topic ask_gosse with gosse "Ask Gosse what has happened" when true once {
         Says "'Ask the river,' he says.". On discuss { Assert knows(actor, woods_old). }
       }
-      Goal false.`);
+      Goal false.`, { horizon: [] });
     const called = (who: string) => Doable.of(t.glance, t.screen).find(r => r.id === `t__${who}#talk`)?.called;
     expect(called('gosse')).toBe('Absalom Gosse: what has happened');
     expect(called('finnan')).toBe('Talk to Finnan — ask about the old woods');

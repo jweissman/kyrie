@@ -18,7 +18,7 @@ const hour = (t: Tiny) => {
 
 describe('the hour, as the voice tables have it, on a green', () => {
   it('is night above ground at night, and no hour below it', async () => {
-    const t = await Tiny.start(green);
+    const t = await Tiny.start(green, { horizon: [] });
     expect(hour(t)).toEqual(['day', 'outdoors']);
     await t.perform('wait_for_dark');
     expect(hour(t)).toEqual(['night', 'outdoors']);

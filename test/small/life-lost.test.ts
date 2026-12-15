@@ -20,7 +20,7 @@ const two = (cleric: boolean) => [{ name: 'Brokk', raceId: 'dwarf' as const, cla
     : { name: 'Warren', raceId: 'human' as const, classId: 'warrior' as const }];
 // Brokk down (senseless) or dead; Aud, where she comes, with Raise Dead prepared.
 const fallen = async (o: { slain?: boolean; cleric?: boolean; seed?: string }) => {
-  const t = await Tiny.start(glade, { party: two(!!o.cleric), ...o.seed ? { seed: o.seed } : {} });
+  const t = await Tiny.start(glade, { horizon: ['care'], party: two(!!o.cleric), ...o.seed ? { seed: o.seed } : {} });
   const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
   const ids = t.campaign.readout.partyIds, lease = store.acquire([...ids]);
   try {

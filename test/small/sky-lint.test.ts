@@ -15,7 +15,7 @@ const workings = `
 
 describe('the sky, under the ground', () => {
   it('is advice to look at in kyrie lint, and nothing above ground', async () => {
-    const lint = new CampaignLint('tiny', (await Tiny.start(workings)).session);
+    const lint = new CampaignLint('tiny', (await Tiny.start(workings, { horizon: ['probing'] })).session);
     lint.skies();
     expect(lint.findings.map(f => `${f.level} ${f.check} ${f.message.split(' tells')[0]}`))
       .toEqual(['advice sky t__adit_scene']);
@@ -30,7 +30,7 @@ describe('the sky, under the ground', () => {
       Observe warm at green when state(sky, weather_fair) "The sun is warm on the wall.".
       Observe wet at green as weather when state(sky, weather_rainy) "It is raining.".
       Goal false.`;
-    const lint = new CampaignLint('tiny', (await Tiny.start(green)).session);
+    const lint = new CampaignLint('tiny', (await Tiny.start(green, { horizon: ['probing'] })).session);
     lint.weathers();
     expect(lint.findings.map(f => `${f.level} ${f.check} ${f.message.split(' tells')[0]}`))
       .toEqual(['advice weather t__dog__lying']);

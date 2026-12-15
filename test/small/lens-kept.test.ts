@@ -43,7 +43,7 @@ const drawn = (t: Tiny, state: Record<string, unknown>, lens: Lens) => {
 };
 describe('a lens opened', () => {
   it('keeps what will not wait and the aim\'s step in sight above it', async () => {
-    const t = await Tiny.start(adit, { party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(adit, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
     t.follow('out');
     const four = t.glance.offer!.primary;
     expect(four.find(o => o.continues)?.choice).toBe('t__prop#look');

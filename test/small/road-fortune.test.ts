@@ -17,7 +17,7 @@ const lane = `
   Rule chance when at(party, road) and dice(clock) <= 50 and not chanced(road) { Assert chanced(road). }
   Goal false.`;
 const walk = async (seed: string, wait: string) => {
-  const t = await Tiny.start(lane, { seed });
+  const t = await Tiny.start(lane, { horizon: [], seed });
   await t.play(wait, 'To the road');
   return { day: t.world.number({ kind: 'call', name: 'day', args: ['clock'] }),
     fated: t.world.related('t__fated').length > 0, chanced: t.world.related('t__chanced').length > 0 };

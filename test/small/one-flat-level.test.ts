@@ -28,7 +28,7 @@ const frame = (t: Tiny): Frame => MenuTree.framed({ title: '', screen: Itinerari
 const nested = (t: Tiny) => frame(t).question!.resting!.choices.filter(c => c.children?.length).map(c => c.id);
 describe('the resting scene\'s rows', () => {
   it('are one flat level wherever the walk goes', async () => {
-    const t = await Tiny.start(yard);
+    const t = await Tiny.start(yard, { horizon: ['probing'] });
     expect(frame(t).question!.resting!.choices.some(c => /ring/.test(c.id))).toBe(true);
     expect(nested(t)).toEqual([]);
     const heave = frame(t).question!.resting!.choices.find(c => /Heave the slab/.test(c.label));

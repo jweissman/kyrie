@@ -26,7 +26,7 @@ const vale = `
 
 describe('a journey set upon on the way', () => {
   it('stops where the band falls on it, and says it was set upon', async () => {
-    const t = await Tiny.start(vale, { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(vale, { horizon: ['inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
     // Down the vale on foot first, so that its ways are known (a journey plans over the ways known: Itineraries); the
     // band is watching once the company has come to the near end.
     await t.perform('go(t__second,t__mid)');

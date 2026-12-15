@@ -49,7 +49,7 @@ const check = (t: Tiny) => {
 };
 describe('the ways of one choice', () => {
   it('are led side by side, before the talk beside them, during it and after', async () => {
-    const t = await Tiny.start(gate);
+    const t = await Tiny.start(gate, { horizon: ['probing'] });
     expect(check(t)).toEqual({ four: true, page: true, lenses: true, led: 2 });
     await t.perform('talk_to(t__ifan)');
     expect(check(t)).toMatchObject({ four: true, page: true, lenses: true });

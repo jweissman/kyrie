@@ -48,7 +48,7 @@ describe("the other side's intents", () => {
   // The runner (the cold players' client) tells them with the turn, and hands a press on back when the king's blow
   // could kill: the barrow-king against a warrior alone.
   it('are told by the runner with the turn, and stop a press on', async () => {
-    const t = await Tiny.start(hall, { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(hall, { horizon: ['inhabitants'], party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
     const r = new Runner(t.session), offer = r.said().offer;
     const attack = RunnerOffer.flat([...offer.primary, ...offer.rest]).find(o => o.type === 'fight')!;
     const first = said(await r.ask(JSON.stringify({ act: attack.id })));

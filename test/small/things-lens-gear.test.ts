@@ -12,7 +12,7 @@ const yard = `
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 describe('the company\'s own gear', () => {
   it('is said through the things lens and the pack', async () => {
-    const t = await Tiny.start(yard, { party: [{ name: 'Wat', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(yard, { horizon: [], party: [{ name: 'Wat', raceId: 'human', classId: 'warrior' }] });
     const r = new Runner(t.session), worn = t.screen.items.filter(i => i.stow === 'worn').map(i => i.name);
     expect(worn.length).toBeGreaterThan(0);
     for (const lens of ['things', 'pack']) {

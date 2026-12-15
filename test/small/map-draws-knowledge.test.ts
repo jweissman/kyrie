@@ -47,7 +47,7 @@ const calder = ['t__calder', 't__quay'];
 
 describe('a fresh life\'s map', () => {
   it('holds no place the company has not been to, seen the way to, or been told of', async () => {
-    const t = await Tiny.start(reedlands), region = t.screen.region!;
+    const t = await Tiny.start(reedlands, { horizon: [] }), region = t.screen.region!;
     // Ashby is where the road the company stands at comes to; Calder, two roads off, nobody has told of.
     expect(region.areas.map(a => a.id).sort()).toEqual(['t__ashby', 't__hythe']);
     expect(calder.filter(id => named(t.screen).has(id))).toEqual([]);
@@ -55,7 +55,7 @@ describe('a fresh life\'s map', () => {
     expect(region.land!.towns).toEqual({ t__hythe: 'visited', t__ashby: 'heard' });
   });
   it('comes to hold a place someone tells of: on the map, heard of, and somewhere to set out for', async () => {
-    const t = await Tiny.start(reedlands);
+    const t = await Tiny.start(reedlands, { horizon: [] });
     await t.perform('t__ask_east');
     const region = t.screen.region!;
     expect(region.areas.map(a => a.id)).toContain('t__calder');
@@ -65,7 +65,7 @@ describe('a fresh life\'s map', () => {
     expect(region.edges.map(e => [e.from, e.to].sort().join('–'))).toEqual(['t__ashby–t__hythe']);
   });
   it('draws what it walks: gone down the road, the next road and the town at its end are on it', async () => {
-    const t = await Tiny.start(reedlands);
+    const t = await Tiny.start(reedlands, { horizon: [] });
     await t.perform('travel:t__cross');
     expect(t.where()).toBe('t__cross');
     const region = t.screen.region!;

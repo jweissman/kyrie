@@ -39,7 +39,7 @@ const gold = (t: Tiny) => t.gold.map(a => a.label);
 
 describe('an aim written toward someone', () => {
   it('leads to where the company last saw them: never seen, nowhere; moved unseen, where they were', async () => {
-    const t = await Tiny.start(hamlet('Objective seek when true toward osric "Find {osric}.".'));
+    const t = await Tiny.start(hamlet('Objective seek when true toward osric "Find {osric}.".'), { horizon: ['belongings'] });
     t.follow('seek');
     const seek = t.campaign.module.objectives!.find(o => o.id === 't__seek')!;
     const known = (id: string) => CompanyRecall.whereabouts(t.campaign, t.screen, id);
@@ -63,7 +63,7 @@ describe('whoever would go along', () => {
   it('is someone the company knows where to find', async () => {
     const t = await Tiny.start(hamlet(`Person hob "Hob" at lane { Role "a hired hand". Ancestry human. Calling warrior.
       Peaceable. Pronouns he. }
-      Initially Assert willing(hob, party). Initially Set hire(hob) to 0.`));
+      Initially Assert willing(hob, party). Initially Set hire(hob) to 0.`), { horizon: ['belongings'] });
     // Willing, and never seen: the help to be had is no one the company could go to (before: Hob, at the lane).
     expect(Outmatched.help(t.campaign)).toBe('t__hob');
     expect(Outmatched.helper(t.campaign)).toBeUndefined();
@@ -75,7 +75,7 @@ describe('whoever would go along', () => {
 describe('who sells what the company wants', () => {
   it('sells it at the shop the company knows they keep, never where they stand unseen', async () => {
     // Mabel gone out to the lane unseen, as the company comes to Hythe: her shop is known by its sign, she is not.
-    const t = await Tiny.start(hamlet(), { party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] });
+    const t = await Tiny.start(hamlet(), { horizon: ['belongings'], party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] });
     t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__mabel', 't__shop') },
       { kind: 'assert', call: ModuleWriter.call('at', 't__mabel', 't__lane') }]));
     t.look();
@@ -87,7 +87,7 @@ describe('who sells what the company wants', () => {
   it('is no one in a town the company has never been in', async () => {
     const t = await Tiny.start(hamlet(`Place ashby "Ashby" is settlement.
       Place stall "the oil stall" is room within ashby at 6, 0 indoors.
-      Person orm "Orm" at stall { Role "an oilman". Ancestry human. Peaceable. Pronouns he. Sells rope for 1 coin from 2. }`));
+      Person orm "Orm" at stall { Role "an oilman". Ancestry human. Peaceable. Pronouns he. Sells rope for 1 coin from 2. }`), { horizon: ['belongings'] });
     expect(Means.sources(t.campaign, ['rope'])).toEqual([{ seller: 't__orm', kind: 'rope' }]);
   }, 60000);
 });
@@ -107,7 +107,7 @@ describe('an aim\'s words of a stranger', () => {
       Person kellen "Kellen" at shrine { Role "a priest". Ancestry human. Peaceable. Pronouns he. }
       Entity stilled: fact "The dead are still.".
       Objective tell when true "The dead are still. {kellen} will want to know.".
-      Goal false.`);
+      Goal false.`, { horizon: ['belongings'] });
     const tell = t.campaign.module.objectives!.find(o => o.id === 't__tell')!;
     // By name, his calling's first words and where he is found (OR-1690: never his whole description).
     expect(AimWords.render(t.world, tell)).toBe('The dead are still. Kellen, a priest at Ramrehes, will want to know.');

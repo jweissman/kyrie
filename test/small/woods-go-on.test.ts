@@ -28,7 +28,7 @@ const days = async (t: Tiny, n: number) => {
 };
 describe('the old woods', () => {
   it('grow their woundwort back on the ride some dawns after it is picked', async () => {
-    const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_wood_ride.\nGoal false.`);
+    const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_wood_ride.\nGoal false.`, { horizon: ['probing', 'inhabitants', 'belongings'] });
     await t.play('Search here', '^Take');
     expect(t.world.one('at', 't__n_wood_herbs2')).toBe('t__elsewhere');
     await days(t, 4);
@@ -39,7 +39,7 @@ describe('the old woods', () => {
     // A mage, who has no woodcraft to see the runs by in fair weather.
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
       Initially Assert knows(party, n_wood_door). Initially Assert knows(party, n_wood_stones_known).\nGoal false.`,
-    { party: [{ name: 'Ama', raceId: 'human', classId: 'mage' } as never] });
+    { horizon: ['probing', 'inhabitants', 'belongings'], party: [{ name: 'Ama', raceId: 'human', classId: 'mage' } as never] });
     await t.play('>t__n_wood_ride');
     const tracks = () => t.world.test(call('knows', 'party', 't__n_wood_tracks'));
     expect([tracks(), t.world.one('at', 't__n_wood_windfall_ring')]).toEqual([false, 't__elsewhere']);
@@ -54,7 +54,7 @@ describe('the old woods', () => {
   it('have a young boar in the old one\'s wallow some nights after it is killed', async () => {
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_wood_wallow.
       Initially Assert established(n_wood_tracks). Initially Assert knows(party, n_wood_tracks).\nGoal false.`,
-      { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 6 } as never] });
+      { horizon: ['probing', 'inhabitants', 'belongings'], party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 6 } as never] });
     await t.journey.fight('^Attack');
     await t.play('>t__n_wood_ride');
     await days(t, 6);

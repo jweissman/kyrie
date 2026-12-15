@@ -18,7 +18,7 @@ const kyr = `
 
 describe('a copy of a game', () => {
   it('is played on without changing the game, which goes on to the same world as one never copied', async () => {
-    const a = (await Tiny.start(kyr, { seed: 'copy' })).journey, b = (await Tiny.start(kyr, { seed: 'copy' })).journey;
+    const a = (await Tiny.start(kyr, { horizon: [], seed: 'copy' })).journey, b = (await Tiny.start(kyr, { horizon: [], seed: 'copy' })).journey;
     const before = Digest.of(a.campaign), copy = Journey.of(a.session.copy());
     await copy.play('Ask Ada about the road', 'To the barn');
     expect(copy.at('party')).toBe('t__barn');

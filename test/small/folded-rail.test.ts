@@ -23,17 +23,17 @@ const wenna = (more: { level?: number; perk?: string } = {}) => ({ name: 'Wenna'
 const keep = { view: 'company' as const, label: 'Your character' };
 describe('the rail', () => {
   it('is, in act I, the compass and the book, no lens had and no diamond drawn', async () => {
-    const first = await Tiny.start(yard, { party: [wenna()] });
+    const first = await Tiny.start(yard, { horizon: [], party: [wenna()] });
     expect(first.leaf.glance?.rail).toEqual({ fold: 'folded', lenses: [], keep, tools: ['compass', 'book'],
       diamond: [], unfolded: false, drawn: false });
   });
   it('holds a perk\'s lens early: a keen eye has the look lens and the search, folded', async () => {
-    const keen = await Tiny.start(yard, { party: [wenna({ perk: 'keen_eyed' })] });
+    const keen = await Tiny.start(yard, { horizon: [], party: [wenna({ perk: 'keen_eyed' })] });
     expect(keen.screen.surfaces).toEqual(['lens_look', 'lens_search']);
     expect(keen.leaf.glance?.rail).toMatchObject({ lenses: ['look', 'search'], diamond: [], unfolded: false });
   });
   it('holds every lens but the compass\'s once act I is over, folded into the diamond', async () => {
-    const later = await Tiny.start(yard, { party: [wenna({ level: 4 })] });
+    const later = await Tiny.start(yard, { horizon: [], party: [wenna({ level: 4 })] });
     expect(later.leaf.glance?.rail).toMatchObject({ lenses: ['talk', 'look', 'wait', 'search'],
       tools: ['compass', 'book'] });
     const rail = later.leaf.glance!.rail!;

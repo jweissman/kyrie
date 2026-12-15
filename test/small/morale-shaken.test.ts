@@ -74,7 +74,7 @@ describe("a band's morale", () => {
     }
   });
   it('is fought under by a band nothing waits on, and not by one whose fall is waited on or a savage one', async () => {
-    const t = await Tiny.start(band, { party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(band, { horizon: ['inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
     const terms = (g: string) => Environment.terms(t.world, `t__${g}`);
     expect(terms('cutters')).toEqual({ morale: true });
     expect(terms('brothers')).toBeUndefined();

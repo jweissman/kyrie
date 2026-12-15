@@ -13,7 +13,7 @@ const shop = `
 
 describe('an opener led with', () => {
   it('stands for its talk, or a question, never a purchase', async () => {
-    const t = await Tiny.start(shop);
+    const t = await Tiny.start(shop, { horizon: ['belongings'] });
     await t.perform('talk_to(t__mik)');
     const people = t.glance.lenses.people;
     const talk = [...people.promoted, ...people.rest].find(a => a.subject === 't__mik');
