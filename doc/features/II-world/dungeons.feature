@@ -443,17 +443,30 @@ Feature: Dungeons and sites
     In: the marsh's first town, over a pool of seeds
     Test: says none of the woods' or the headland's words in its own places
 
-  @OR-8753 @P2 @direction
-  Scenario: The mountain and the river have first towns of their own
-    Wanted: the archetypes after the woods, the coast and the marsh (SettlementArchetypes; OR-7591 closed for the marsh,
-      19 December, vary-1219): a mountain town (a pass-fort or a mining village, the deep its old workings) and a river
-      town (a ford and a mill, a weir's undercroft); each its two traders, its shrine, its wild beside it within the hex
-      and its deep's words (each purpose's own dress), proved over a pool of seeds. The census of a hundred starts
-      (scripts/quantity/starts.ts, OR-8735) reads three terrains of four: the mountain is the one never begun in
+  Scenario: The mountain has a first town of its own, the fell above it and the deep under its shoulder (OR-8753)
+    Spec: test/fresh-seeds.test.ts
+    In: the mountain's first town, over a pool of seeds
+    Test: shows its dungeon from the town, one way up the fell and down, within the town's hex
+
+  Scenario: The mountain's first town keeps its two traders and a shrine, and a dwarven mountain stays its people's own
+    Spec: test/fresh-seeds.test.ts
+    In: the mountain's first town, over a pool of seeds
+    Test: is the mountain archetype on every seed, its two traders and a shrine to rest at
+
+  Scenario: The mountain's first town says none of the woods', the headland's or the fen's words
+    Spec: test/fresh-seeds.test.ts
+    In: the mountain's first town, over a pool of seeds
+    Test: says none of the woods', the headland's or the fen's words in its own places
+
+  @OR-8766 @P2 @direction
+  Scenario: The river has a first town of its own
+    Wanted: the archetype after the woods, the coast, the marsh and the mountain (OR-8753 closed for the mountain,
+      19 December, vary2-1219): a river town (a ford and a mill, a weir's undercroft); its two traders, its shrine, its
+      wild beside it within the hex and its deep's words (each purpose's own dress), proved over a pool of seeds
     Status: open (19 Dec)
-    How: one more archetype entry and its template groups (woods.kyrt's `marsh` groups the latest pattern), its words
-      on each deep purpose; the river is a landmark of a country, not a terrain of the region table, so a river town is
-      an archetype chosen by the first town's site (on a river), which SettlementArchetypes.of cannot yet ask
+    How: the river is a landmark of a country, not a terrain of the region table, so a river town is an archetype
+      chosen by the first town's site (on a river), which SettlementArchetypes.of cannot yet ask: of(terrain) to take
+      the town's site, then woods.kyrt's `river` groups as the mountain's were written
     When: M22-beta, World
 
   @OR-8664 @P2 @requirement
