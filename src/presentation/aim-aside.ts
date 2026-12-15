@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
+import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { AimLeading, type AimLead } from './aim-lead';
@@ -161,6 +162,12 @@ export class AimAside {
   // barring its way with someone who would go along (reading), here, one way from here (the first place of the known
   // way theirs, or holding them), or at a known journey's end (Itineraries.destinations: travel to the taproom).
   static help(campaign: Campaign, stand: Stand, near = false): { who: string; at: string } | undefined {
+    // Read once for each of the player's revisions (PlayerRevision.reading), aim followed and place (the glance and
+    // AimContinuity both ask it: glance-kite).
+    const key = `aim help|${Undertakings.followed(campaign)?.id ?? ''}|${stand.here}|${near}`;
+    return PlayerRevision.of(campaign).reading(key, () => this.helping(campaign, stand, near));
+  }
+  private static helping(campaign: Campaign, stand: Stand, near: boolean): { who: string; at: string } | undefined {
     const here = stand.here, needed = Outmatched.needed(campaign, here).help;
     if (!near) {
       return needed && (needed.at === here || KnownWays.first(campaign, here, id => id === needed.at))
