@@ -70,18 +70,17 @@ export class Creation {
   }
   // Orsino's monster template: max(1, the line's hit points + statMod(con) + perLevel × level).
   static grown(growth: { base: number; perLevel: number }, level: number, constitution: number): number {
-    return Math.max(1, growth.base + Fighting.statMod(constitution) + growth.perLevel * level);
+    return Math.max(1, growth.base + Fighting.orsinoMod(constitution) + growth.perLevel * level);
   }
   static hitPoints(hitDie: number, level: number, constitution: number): number {
-    const mod = Fighting.statMod(constitution);
-    return level <= 1 ? Math.max(1, hitDie + Math.max(0, mod))
-      : Math.max(2, Math.round(hitDie + ((level - 1) * hitDie) / 2 + mod));
+    return level <= 1 ? Math.max(1, hitDie + Math.max(0, Fighting.statMod(constitution)))
+      : Math.max(2, Math.round(hitDie + ((level - 1) * hitDie) / 2 + Fighting.orsinoMod(constitution)));
   }
   // Combat.maxSpellSlotsForCombatant: 2 + level for everyone; a mage, cleric or bard adds a base and a multiple of the
   // positive modifier of intelligence, wisdom or charisma.
   static slots(classId: string | undefined, level: number, scores: Record<Attribute, number>): number {
     const s = this.classOf(classId)?.slots ?? { base: 0 };
-    const mod = s.attribute ? Math.max(0, Fighting.statMod(scores[s.attribute])) : 0;
+    const mod = s.attribute ? Math.max(0, Fighting.orsinoMod(scores[s.attribute])) : 0;
     return s.base + 2 + level + (s.multiplier ?? 0) * mod;
   }
   // What can be learned, prepared or granted: a playable ability (see CanonRuntime.playable).
