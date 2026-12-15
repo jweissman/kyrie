@@ -841,6 +841,9 @@ Feature: Incremental computation
       AimContinuity reads them from it, never asking AimAside, AimDemand or AimLeading again (the help and the step
       across had each been read twice a glance), and AimDemand.of takes the demand as read. The glance's continuance
       and gold byte for byte the same over five page-lead walks (a1 twice, thorn, d4, kite: 399 glances, 234 frontiers,
-      112 steps, 24 gilded). Left: the light, the deeper site and the frontier's words, which AimContinuity still
-      reads from the screen; AimAside's own topology; and the Stand read by the session and every client alike)
+      112 steps, 24 gilded). Second step (stand2-1219): whether the company is in the site the aim names (within) and
+      the words of a site still to be explored (deeper) read by AimStand from the world, AimContinuity's own readings
+      of them deleted; the gold the same over the same walks (399 glances) and the barrow's and the site's specs. Left:
+      the light, the way on through rooms been to (onward), what a way seeks (sought), which AimContinuity still reads
+      from the screen; AimAside's own topology; and the Stand read by the session and every client alike)
     When: M22-beta, Instruments
