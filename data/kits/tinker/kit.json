@@ -77,5 +77,6 @@
         "market": "?market"
       }
     }
-  ]
+  ],
+  "lazy": true
 }

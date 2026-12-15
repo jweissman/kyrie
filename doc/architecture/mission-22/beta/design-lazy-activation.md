@@ -46,7 +46,7 @@ where every place a placement binds lies two hexes or more from the start and no
 after the command that comes within a hex, between frames within two, or when an instrument shows its place; installed
 then as at the world's start, `begun: 0`, and caught up through the watches it waited; a game kept holds what it still
 holds back). What it lacked is a way for the composer's kits to say they may wait: only a scenario's manifest did.
-Built here, inert: `KitManifest.lazy`, carried by the composition as `Realised.lazy` (the runtime reads no placement
+Built on this branch: `KitManifest.lazy`, carried by the composition as `Realised.lazy` (the runtime reads no placement
 of the setting's), and `PendingPlacements.offered` merging it with the scenarios' units in the world's order, for the
 hold and for the country's cache key.
 
@@ -60,7 +60,7 @@ placement taken up is appended to the world, but its placed people still rank be
 lazy, the five far kits were held (the start fell; see below) and the walk was the same act for act, its rows and its
 words, except that the traveller recruited in the taproom (unplaced) was painted as the encyclopedist from line 27
 and became the medium at line 48, when the toll and two tinkers were taken up: the same person's face changed when a
-far placement woke. That is the stop rule's case, so nothing is marked lazy on the branch. It is also latent on main:
+far placement woke. That was the stop rule's case (OR-8742, built below before any kit was marked). It is also latent on main:
 any held scenario whose people are placed can reshuffle an unplaced person's painting when it is taken up (the tower
 and the second den happen to take nothing the traveller wanted).
 
@@ -92,7 +92,7 @@ modules import the site's exports, so neither can wait as written.
   country-wide would differ before its take-up. Not checked here beyond the walk (whose rows and words held); a spec
   should hold it once the toll is marked.
 
-## Measured (interleaved, the five far kits marked lazy; one process a start, four of each side, p50)
+## First measured (the five far kits marked, before OR-8742; a loaded machine; four of each side, p50)
 
 The machine was loaded (the warm start read 4.4 s, not 3.2), so read the differences:
 
@@ -104,11 +104,37 @@ The machine was loaded (the warm start read 4.4 s, not 3.2), so read the differe
 | Composing the world, cold | 3896 | 3501 | 395 |
 | Installs, cold | 2619 | 2330 | 289 |
 
+## Built (19 December, the same branch)
+
+1. **The paintings independent of activation (OR-8742).** Which placements may wait is read once, the country
+   installed, the same in a life that holds them back and in a world installed whole (PendingPlacements.mayWait, the
+   state's `waits`); Sittings paints their people after everyone else, from what the rest leave, each placement apart
+   from the others (two far placements may share a painting where it is the best fit for both: the price of no face
+   depending on which woke first). The golden walk's digest stayed main's byte for byte (only the tower and the
+   second den may wait there yet). OR-8742's acceptance is met by the spec below.
+2. **The tinker and toll-road kits marked lazy (OR-7850).** Held from the golden walk's life: the toll and tinkers 1,
+   2, 3 and 5; taken up on the way at s5 (line 34) and s4 (line 48); tinker 1 (21 hexes) still held at the end. Proved
+   beside s0's spec (test/lazy-placements-s0.test.ts, CI's suite: no new file starts a whole world), against Iscoed
+   installed whole: each held placement fit to wait (unfit: none); at every step the same rows, words, place, hour and
+   company (LazyProof.seen, and what the runner tells but the agents' `changed` list); every face one all the way and
+   the same as whole; each placement taken up holding at the end what the whole world holds of it (LazyProof.owned).
+   Against main, the golden walk moves in two places only: the traveller's face, once, for the whole walk (the medium
+   becomes the encyclopedist, as in the world installed whole), and line 37's `changed`, which no longer lists the
+   master tinker's shutting up shop 19 hexes off (written at her take-up, line 48).
+
+   The start, interleaved, four of each side, one process a start, a quiet machine (p50, every run of a side inside
+   the other's range):
+
+   | Reading | main | kits held | Fall |
+   |---|---|---|---|
+   | To the first frame, warm | 3078 | 2967 | 111 (3.6%) |
+   | Composing the world, warm | 1764 | 1658 | 106 |
+   | To the first frame, cold (CI's shape) | 5936 | 5672 | 264 (4.4%) |
+   | Composing the world, cold | 3191 | 2973 | 218 |
+   | Installs, cold | 2152 | 1978 | 174 |
+
 ## The next deferrals, in order
 
-1. The paintings made independent of activation (above): the precondition, a small change to Sittings' order.
-2. Mark the tinker and toll-road kits lazy: about 0.15 s warm, 0.4 s cold, and the walk's same play proved by
-   LazyProof (the company's rows, words and self at every step; each placement taken up equal to the eager world's).
 3. The raiders' far word (their tellers at s2 and s4, 14 and 19 hexes; no people): a placement's hook modules held
    apart from its body, about 55 ms cold.
 4. The howe and the arcology (about 0.3 s cold each, the two costliest after who comes): their first-town hooks split

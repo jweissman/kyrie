@@ -85,5 +85,6 @@
         "provider": "?provider"
       }
     }
-  ]
+  ],
+  "lazy": true
 }
