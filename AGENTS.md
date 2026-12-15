@@ -118,7 +118,9 @@ this help the player forget the interface and become interested in what happens 
 - **Performance:** routine headless transitions in microseconds to low milliseconds, not marginal gains on a wasteful
   baseline. Measure by layer (simulation, decision, frame, page).
   - Beta's targets: a decision under 15 ms median; a non-journey turn under 30 ms; a journey leg under 5 ms; an act
-    settled in the browser under 300 ms p95.
+    settled in the browser under 300 ms p95. They are a guiding direction and a forcing function, not the exit's bar
+    (the owner, 18 December; asks/2026-12-18-performance-direction.md): each measured and said unmet while it is, never
+    dropped, and first forcing deferred generation under compactification.
   - The fixes are incremental computation, not a language port.
 
 ## Testing

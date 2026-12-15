@@ -24,11 +24,15 @@ describe('the exit conditions', () => {
       expect(c.evidence.length).toBeGreaterThan(0);
     }
   });
-  it('says a budget over its target unmet, and the condition unproved while one is', () => {
-    const budgets = cs.find(c => c.n === 3)!;
-    const unmet = budgets.evidence.filter(e => /unmet \(/.test(e));
-    expect(budgets.evidence.every(e => / met \(|unmet \(/.test(e))).toBe(true);
-    if (unmet.length) { expect(budgets.proved).toBe(false); }
+  // The numbers a direction and a forcing function, not the bar (the owner, 18 December): each said met or unmet,
+  // never dropped; the condition proved by the start's fall by deferral (OR-7850), not by every number met.
+  it('says a budget over its target unmet, and proves the condition by the start\'s fall by deferral', () => {
+    const budgets = cs.find(c => c.n === 3)!, said = budgets.evidence.filter(e => !e.startsWith('the start\'s fall'));
+    expect(said.length).toBeGreaterThan(0);
+    expect(said.every(e => / met \(|unmet \(/.test(e))).toBe(true);
+    expect(budgets.evidence.some(e => e.startsWith(`the start's fall by deferral (${MissionExit.deferral})`))).toBe(true);
+    const deferral = budgets.criteria.find(c => c.name.startsWith('the start falls by deferral'))!;
+    if (!deferral.met) { expect(budgets.proved).toBe(false); }
   });
   it('waits on no person: a condition cold-verified and proved asks nothing more, and a play recorded is evidence', () => {
     const none: Condition = { ...cs[6]!, human: null, cold: true, proved: true };

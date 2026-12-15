@@ -26,13 +26,13 @@ belongs to, with its evidence, never as a gate of its own:
 - **Authorial readiness** (r4 §18) is condition 5's: one enrichment of a small existing scene by ordinary declarations,
   its cost measured (native changes, files, iteration time), recorded in exit.md's evidence.
 
-## Binding, and the one question for the owner
+## Performance: the owner's answer (18 December)
 
-**Asked at the open (r4 §2):** are BRIEF §4's numbers the exit's bar, or its direction with a bar set from what lazy
-activation measures? BRIEF §11.3 as written asks the budgets *measured, with any unmet target called unmet*; r4 §21
-asks them *met, or amended with the owner's acceptance*. Until the owner answers, the brief's reading holds: the
-numbers bind until amended, and measured difficulty alone is no ground to lower one. Any amendment proposed comes with
-its measured baseline, target, rationale and the workloads compared.
+**Answered at the open** (asks/2026-12-18-performance-direction.md): BRIEF §4's numbers are "a guiding direction;
+ideally a forcing function for things like deferred generation under the constraints of compactification", not lost.
+So condition 3 is proved by BRIEF §11.3 as written (every budget measured, median and p95, each unmet one said unmet)
+and by a measured fall of the start from deferral on an equivalent workload; the numbers stay every instrument's
+targets, their ratchets only falling.
 
 Evidence already against the inherited order (18 December, perf/spikes-2026-12-15.md, "The still turn's asks
 counted"): the still turn repeats no derived work; its cost is the work itself (screen 31 ms, leaf 23, legal actions

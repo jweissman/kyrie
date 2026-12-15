@@ -96,12 +96,23 @@ export class MissionExit {
   static budgets(): Condition {
     const ids = ['start', 'first', 'decision', 'still', 'leg', 'fresh-start', 'settled', 'play-first-act'];
     const rows = PerformanceSynthesis.rows(this.root).filter(r => ids.includes(r.id) && r.target !== null);
-    return { n: 3, name: 'Responsive play', implemented: rows.length > 0, proved: rows.length > 0 && rows.every(r => this.met(r)),
-      cold: null, human: null, evidence: rows.map(r => `${r.label}: ${PerformanceSynthesis.said(r)} against `
+    // BRIEF §4's numbers are a guiding direction and a forcing function, not the exit's bar (the owner, 18 December:
+    // asks/2026-12-18-performance-direction.md): each budget measured and said met or unmet, as §11.3 asks, and the
+    // start shown to fall by deferral under compactification (OR-7850 closed on its measured fall).
+    const measured = rows.length > 0 && rows.every(r => r.reading !== null);
+    const deferral = PlanningViews.rows().get(this.deferral), deferred = !!deferral && !PlanningViews.live(deferral);
+    return { n: 3, name: 'Responsive play', implemented: rows.length > 0, proved: measured && deferred,
+      cold: null, human: null, evidence: [...rows.map(r => `${r.label}: ${PerformanceSynthesis.said(r)} against `
         + `${PerformanceSynthesis.target(r)}, ${this.met(r) ? 'met' : `unmet (${r.status})`} (${r.source})`),
-      criteria: rows.map(r => this.criterion(r.label, PerformanceSynthesis.said(r), PerformanceSynthesis.target(r),
-        this.met(r))) };
+      `the start's fall by deferral (${this.deferral}): ${deferred ? 'closed' : 'open'}; the numbers a direction, `
+        + 'not the bar (the owner, 18 December)'],
+      criteria: [...rows.map(r => this.criterion(r.label, PerformanceSynthesis.said(r), PerformanceSynthesis.target(r),
+        this.met(r))), this.blocked(this.criterion('the start falls by deferral, measured on an equivalent workload',
+        deferred ? `${this.deferral} closed` : `${this.deferral} open`, `${this.deferral} closed`, deferred),
+      deferred ? [] : [this.deferral])] };
   }
+  // The lazy hold: what the one hex does not yet need, deferred (the forcing function the owner named).
+  static readonly deferral = 'OR-7850';
   static met(r: PerformanceRow): boolean { return r.status === 'met'; }
   // The departure comparison (the external review of the reference loop, 4 December; OR-2053): each return names a
   // causally linked change in the next departure's preparation, route, company, capability, danger or interpretation.
