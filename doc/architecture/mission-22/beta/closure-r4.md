@@ -26,6 +26,25 @@ belongs to, with its evidence, never as a gate of its own:
 - **Authorial readiness** (r4 §18) is condition 5's: one enrichment of a small existing scene by ordinary declarations,
   its cost measured (native changes, files, iteration time), recorded in exit.md's evidence.
 
+## Read again, the night of 18 to 19 December (the fourth batch's tree)
+
+Three of seven proved still (5, 6, 7). The slice's gate **21 of 233** (it was 17 of 223): closed OR-8131 (no change
+covered by the kernel's table alone, held by the census), OR-8570, OR-8700, OR-8701; found and declared, each from play
+or a read of the browser groups: OR-8715 (P0: a thing's act in the look lens does nothing on the page), OR-8716 (a
+reloaded game starts over), OR-8718, OR-8721 (the oubliette's premise), OR-8722 (the first hex's names outside the
+languages library's Common), OR-8730 (the bout with Morrow told and settled against itself).
+
+- **1. Defect gate:** nearer by four, further by six found; the P0 has a helper on it.
+- **2. Trust:** the browser groups now read whole (six shards, 45 minutes: one shard had timed out every night,
+  hiding about fourteen reds); 16 of main's browser reds green; the rest named with rows. Campaign isolation held by
+  construction (test/small/installed-caches).
+- **3. Responsive play:** the owner's ruling applied (the numbers a direction; proved by the start's fall by
+  deferral, OR-7850). The layers measured apart for the first time: the kernel already microseconds; an unrelated
+  change costs the legal actions, perceiving and the screen whole (OR-8596, a helper on its first family).
+- **4. Played quality:** the opening's knot and the bout are the work (OR-8733, OR-8730); the situation's form exists
+  (OR-8734 needs no mechanism).
+- **5, 6:** a people and a calling declared in Kyr (OR-8713 closed), the boundary's last pinned leak passing.
+
 ## Performance: the owner's answer (18 December)
 
 **Answered at the open** (asks/2026-12-18-performance-direction.md): BRIEF §4's numbers are "a guiding direction;
