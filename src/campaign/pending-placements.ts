@@ -5,6 +5,7 @@ import { ModuleBundle } from './module-bundle';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
+import { FictionalTime } from './fictional-time';
 import { EntityIndex, Spatial } from 'kyr-lang';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
@@ -13,14 +14,18 @@ import { EntityIndex, Spatial } from 'kyr-lang';
 // word: it holds no one, only what someone of the world tells of a placement (a teller's word held apart from it).
 // frame: it waits only through the first frame (see soon), never until neared: a first town's goings-on, which its
 // scenario keeps installed from the first command on wherever the company begins (ScenarioManifest.lazy 'frame').
-export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true }
+// due: the day its first hook in a first town may fire (ScenarioManifest.due): see PendingPlacement.due.
+export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true; due?: number }
 // A placement the world holds back until the company nears it: its requests as the world drew them apart (StoryCasts:
 // so its people are named as they would have been), the places of the world it binds (its sites, its towns' rooms,
 // the carriers of its word) by entity id, and the generated files it is read from, kept with the game so that a game
 // opened again can take it up.
 // soon: one that lies nearer than `apart`, held only through the first frame (see soon).
+// due: one that lies nearer, whose scenario says the day its first hook may fire (OR-9360, the owner's review of 21
+// December, item 5.4): held past the first act, and taken up between frames once that day nears or a place it binds is
+// where the company stands or where an act offered goes, else after the command that brings either (see timed).
 export interface PendingPlacement {
-  id: string; requests: BundleRequest[]; places: string[]; files?: Record<string, string>; soon?: true;
+  id: string; requests: BundleRequest[]; places: string[]; files?: Record<string, string>; soon?: true; due?: number;
 }
 
 // The world's placements held back until first neared (lazy-provinces.md; SP-02): an s0 life began with fifteen stories
@@ -56,7 +61,8 @@ export class PendingPlacements {
     const held = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} });
     if (held.some(h => this.isSoon(h))) { this.assembled = at.source; }
     return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
-      ...this.isSoon({ unit, far }) ? { soon: true as const } : {},
+      ...this.isSoon({ unit, far }) ? unit.due !== undefined && !unit.frame ? { due: unit.due } : { soon: true as const }
+        : {},
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
       ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
         const path = at.source.resolve(f, at.path);
@@ -111,7 +117,8 @@ export class PendingPlacements {
   // what they say in the watch they are taken up in is told with the command (see heard).
   static async nearing(campaign: Campaign, source: BundleSource): Promise<string[]> {
     const near = this.within(campaign, this.near), shown = this.revealed(campaign).filter(p => !near.includes(p));
-    const due = [...near, ...shown], said: Happening[] = [...this.aheadSaid.get(campaign) ?? []];
+    const timed = this.timed(campaign, [], 0).filter(p => !near.includes(p) && !shown.includes(p));
+    const due = [...near, ...shown, ...timed], said: Happening[] = [...this.aheadSaid.get(campaign) ?? []];
     this.aheadSaid.delete(campaign);
     said.push(...await this.take(campaign, due, source));
     this.heard(campaign, said);
@@ -129,10 +136,11 @@ export class PendingPlacements {
     const near = new Set(this.within(campaign, this.taking).map(p => p.id));
     for (const to of new Set(toward)) {
       for (const p of this.held(campaign)) {
-        const hexes = near.has(p.id) ? undefined : Crossing.hexes(campaign.module, to, p.places);
+        const hexes = near.has(p.id) || p.due !== undefined ? undefined : Crossing.hexes(campaign.module, to, p.places);
         if (hexes !== undefined && hexes <= this.near) { near.add(p.id); }
       }
     }
+    for (const p of this.timed(campaign, toward, this.dueAhead)) { near.add(p.id); }
     return this.held(campaign).filter(p => near.has(p.id)).map(p => p.id);
   }
   // These taken up, as nearing takes them up; what they say in the watch they are taken up in, for the next command to
@@ -181,7 +189,7 @@ export class PendingPlacements {
   // or where a way offered there goes (the frame's rows and their marks read what stands there), in the world's order
   // and as the world installed whole had them at its start; the rest wait for the frames after.
   static async framed(campaign: Campaign, source: BundleSource): Promise<void> {
-    const soon = this.held(campaign).filter(p => p.soon);
+    const soon = this.held(campaign).filter(p => p.soon || p.due !== undefined);
     if (!soon.length) { return; }
     const here = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '';
     const read = new Set([here, ...campaign.offered().flatMap(a => Crossing.whither(a) ?? [])]);
@@ -279,7 +287,26 @@ export class PendingPlacements {
   // Those held back whose places lie within so many hexes of where the company stands, in the world's order.
   private static within(campaign: Campaign, hexes: number): PendingPlacement[] {
     const held = this.held(campaign), here = campaign.world.one('at', 'party') ?? '';
-    return held.filter(p => (Crossing.hexes(campaign.module, here, p.places) ?? Infinity) <= hexes);
+    return held.filter(p => (p.due === undefined || hexes >= this.ahead)
+      && (Crossing.hexes(campaign.module, here, p.places) ?? Infinity) <= hexes);
+  }
+  // Those held to the day their first hook may fire (PendingPlacement.due), taken up now: the day is within `ahead`
+  // watches of the clock, or a place each binds (or where one it binds stands: the first town's innkeeper) is where the
+  // company stands or one of `toward` (where an act offered goes). Between frames six hours ahead (dueAhead); after a
+  // command, as it stands (nearing).
+  static readonly dueAhead = 36;
+  private static timed(campaign: Campaign, toward: readonly string[], ahead: number): PendingPlacement[] {
+    const held = this.held(campaign).filter(p => p.due !== undefined);
+    if (!held.length) { return []; }
+    const w = campaign.world, now = campaign.tickState.current.elapsed;
+    const company = new Set(['party', campaign.playerActor ?? 'party']);
+    const read = new Set([w.one('at', campaign.playerActor ?? 'party') ?? w.one('at', 'party') ?? '', ...toward]);
+    return held.filter(p => now + ahead >= this.begins(p.due!)
+      || p.places.some(x => !company.has(x) && (read.has(x) || read.has(w.one('at', x) ?? ''))));
+  }
+  // The watch the day begins at (FictionalTime: the clock's first watch is 8 a.m. on day 1).
+  private static begins(day: number): number {
+    return Math.max(0, ((day - 1) * 1440 - 8 * 60) / FictionalTime.minutesPerTick);
   }
   // The places of the world a placement's requests import, by entity id: what each import of an installed module
   // names (the country's rooms and sites), not one of its own.

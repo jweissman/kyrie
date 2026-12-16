@@ -56,6 +56,10 @@ export interface ScenarioManifest {
   // Whether its placement in a first country may wait until the company nears it (see PendingPlacements.unfit); or,
   // 'frame', only through the first frame, where the life asks it (a first town's goings-on: LazyUnit.frame).
   lazy?: boolean | 'frame';
+  // The day its first hook in a first town may fire (the howe's hiring-man on the green on day 2): where the life holds
+  // what is near through the first frame, it waits past the first act until that day nears or the company comes to a
+  // place it binds (PendingPlacement.due, OR-9360), never longer. Said only where it is so: the oracle holds the record.
+  due?: { day: number };
 }
 export interface Placement {
   scenario: string; instance: string; bindings: Record<string, string>; generated: string[];
@@ -250,7 +254,8 @@ export class WorldAssembler {
       const frame = entry.manifest.lazy === 'frame';
       if (entry.manifest.lazy && placement.rid === RegionWriter.id && (word || frame)) {
         at.lazy?.push({ id: placement.instance, modules: [...placement.modules, ...word ? [`word${i + 1}`] : []],
-          ...word ? { files: own } : {}, ...frame ? { frame: true as const } : {} });
+          ...word ? { files: own } : {}, ...frame ? { frame: true as const } : {},
+          ...entry.manifest.due && !frame ? { due: entry.manifest.due.day } : {} });
       }
     });
   }
