@@ -116,6 +116,9 @@ export interface DeepPurpose {
   // The habitats (data/catalog/habitats.json) whose creatures may also have come to live here: a room's dwellers are
   // either one of the groups written above or a party of them composed for the room's danger (see Parties).
   dwellerHabitats?: string[];
+  // Who has come in out of the country round it to live in its first level, and lead there, where it lies under a
+  // country it was not written for (DeepCountries: the first dungeon under a fen, the fells or the snow).
+  country?: import('./deep-country').DeepCountry;
   // Who comes in from outside to the way in once its first dwellers are dealt with (DeepTime's newcomers on the first
   // level): a pack of gnolls out of the hills, that dens where the old dwellers were.
   incomers?: DeepGroup[];

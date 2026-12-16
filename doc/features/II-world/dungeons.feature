@@ -417,6 +417,26 @@ Feature: Dungeons and sites
       doorway; filed OR-7363); longest gold-less stretch 10 → 12 (the barrow's robbers' camp, nine before)
 
 
+  Scenario: The first dungeon under a fen, the fells or the snow holds the country's own on its first level
+    Spec: test/small/deep-country.test.ts
+    In: the first dungeon's own country
+    Test: holds the country's bands and leaders on the first level, the level's other draws as they were
+
+  Scenario: The first dungeon in the woods is the woods' as written, and elsewhere the country's habitat below
+    Spec: test/small/deep-country.test.ts
+    In: the first dungeon's own country
+    Test: leaves the woods' deep as written, and dresses the fen's, the fells' and the snow's
+
+  Scenario: The first dungeon's country bands of kinds the canon has, no stronger than its own first level
+    Spec: test/small/deep-country.test.ts
+    In: the first dungeon's own country
+    Test: writes every band of a kind the canon has, no stronger than the deep's own first level
+
+  Scenario: The first dungeon's levels below draw the country's habitat's creatures, none of it in the woods
+    Spec: test/small/deep-country.test.ts
+    In: the first dungeon's own country
+    Test: draws the country's habitat's creatures below the first level, and nothing of it in the woods
+
   @OR-7590 @P1 @direction
   Scenario: The first town is one of several archetypes, chosen by the first country's terrain
     Spec: test/fresh-seeds.test.ts
@@ -476,4 +496,28 @@ Feature: Dungeons and sites
       differ in kind, not only in arrangement, read by the fifth-expedition walk (product-critical-path-2026-12-15.md)
       | the lead's spin-down review, 15 December (rows closed without the thing asked)
     Status: open (15 Dec)
+    When: M22-beta, World
+
+  @OR-8900 @P2 @requirement
+  Scenario: The first dungeon's first level holds a cache in every start
+    Wanted: the hundred starts' census (shapes2-1219, nightly 49720041340, the first dungeon's first two levels read
+      with their caches) found 17 of 100 first levels holding less than a cache (QuantityDungeon.cache, 25: a day's
+      rations and a light several times over), from 0 to 327, median 51; the first dungeon's two held levels are met
+      deeper (held 7 of 7 in most), so the level a new life meets first is often not one of them (AGENTS.md: "at least
+      two levels of serious resistance, each with a boss and a treasure cache"). The first level's treasure rolled so
+      that its rooms come to a cache, by the deep's own tables (DeepPacing.treasure, the purse), never placed
+      | shapes2-1219, 19 December (the census's caches)
+    Status: open (19 Dec)
+    How: a floor on the first level's rolled treasure (DeepPacing's purse by level), read by the census's caches
+    When: M22-beta, World
+
+  @OR-8901 @P3 @requirement
+  Scenario: The first dungeon's second level led by more than its kind's two
+    Wanted: the census's leaders of the first dungeon's second level are its deep's own two elites of that depth or a
+      band of its dwellers (15 kinds across the hundred starts: spirits 16, tide-callers 12, mud elementals 11); the
+      first level now draws the country's leaders beside the deep's (DeepCountries), the second none. A table of the
+      second level's leaders by the deep's kind and the country's, as the first level's, so that two starts differ in
+      who keeps the way down | shapes2-1219, 19 December
+    Status: open (19 Dec)
+    How: country.json's elites by depth, or the deep's elites of depth 1 widened by kind, read by the census's bosses
     When: M22-beta, World

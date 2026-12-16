@@ -1,3 +1,4 @@
+import { DeepCountries } from './deep/deep-country';
 import text from '../../data/generation/town/undertown.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
 import { ModuleSource } from './kyr-values';
@@ -155,8 +156,9 @@ export class RegionUndertown {
   // reference game's (the headland's, not the woods', for the coast: SettlementArchetypes.dress).
   static purpose(region: Region): DeepPurpose | undefined {
     const purpose = DeepPurposes.of(this.art(region));
-    return purpose && ReferenceSettlement.of(region)
-      ? SettlementArchetypes.dress(purpose, ReferenceSettlement.archetype(region)) : purpose;
+    // And under a country it was not written for, its first level holds the country's own (DeepCountries).
+    return purpose && ReferenceSettlement.of(region) ? DeepCountries.dress(SettlementArchetypes.dress(purpose,
+      ReferenceSettlement.archetype(region)), region.terrain) : purpose;
   }
   // The makers of what the town is built over (or the woods beside it are), as the country's history has them.
   static makers(region: Region): NonNullable<Region['history']>['makers'][number] {

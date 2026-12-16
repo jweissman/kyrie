@@ -1,0 +1,171 @@
+{
+  "about": "The first dungeon's own country (src/world/deep/deep-country.ts): who has come in out of the country round it to live in its first level, and who leads them there, by the country's terrain; and the habitats (data/catalog/habitats.json) whose creatures may have come down into the levels below, beside the deep's own. Each deep of the repertoire (deep.json, barrow.json, waterworks.json, singing.json) was written for the woods, its first level's dwellers and its leader its own; under a fen, the fells or the snow a room of the first level holds the country's instead, a band one time in three and the leader one time in two, drawn by the room. Each written no stronger than the deep's own first level holds (a leader of a challenge of a half or less, Challenge; a band no heavier than the barrow's three dead): the country's danger is of its kind, not more of it. The forest has none: the woods' deep is the woods' as written.",
+  "habitats": {
+    "marsh": [
+      "fen"
+    ],
+    "mountain": [
+      "fells"
+    ],
+    "frost": [
+      "snow"
+    ],
+    "hills": [
+      "heath"
+    ],
+    "desert": [
+      "desert"
+    ]
+  },
+  "dwellers": {
+    "marsh": [
+      {
+        "species": "frog",
+        "count": 4,
+        "label": "the fen frogs",
+        "role": "frogs as big as dogs, come in out of the fen to the wet stone",
+        "temperament": "wary"
+      },
+      {
+        "species": "eel",
+        "count": 3,
+        "label": "the eels",
+        "role": "eels that came up the drains and live in the standing water",
+        "temperament": "territorial"
+      },
+      {
+        "species": "snake",
+        "count": 3,
+        "label": "the water-snakes",
+        "role": "water-snakes out of the reeds, coiled where the floor is warm",
+        "temperament": "territorial"
+      }
+    ],
+    "mountain": [
+      {
+        "species": "wolf",
+        "count": 3,
+        "label": "the wolves",
+        "role": "a pack of wolves come down off the fells to den out of the wind",
+        "temperament": "territorial"
+      },
+      {
+        "species": "raven",
+        "count": 4,
+        "label": "the ravens",
+        "role": "ravens off the crags that roost in the roof",
+        "temperament": "wary"
+      },
+      {
+        "species": "goat",
+        "count": 3,
+        "label": "the wild goats",
+        "role": "wild goats sheltering from the weather, quick to butt",
+        "temperament": "wary"
+      }
+    ],
+    "frost": [
+      {
+        "species": "stoat",
+        "count": 4,
+        "label": "the white stoats",
+        "role": "stoats in their winter white, that hunt the passages",
+        "temperament": "wary"
+      },
+      {
+        "species": "wolf",
+        "count": 3,
+        "label": "the winter wolves",
+        "role": "wolves driven in out of the snow, thin and bold",
+        "temperament": "territorial"
+      }
+    ],
+    "hills": [
+      {
+        "species": "wolf",
+        "count": 3,
+        "label": "the wolves",
+        "role": "a pack of wolves off the moor, denning out of the wind",
+        "temperament": "territorial"
+      }
+    ],
+    "desert": [
+      {
+        "species": "lizard",
+        "count": 4,
+        "label": "the lizards",
+        "role": "lizards out of the sand, come in to the cool of the stone",
+        "temperament": "wary"
+      },
+      {
+        "species": "snake",
+        "count": 3,
+        "label": "the sand-snakes",
+        "role": "snakes out of the heat, coiled in the cool of the passage",
+        "temperament": "territorial"
+      }
+    ]
+  },
+  "elites": {
+    "marsh": [
+      {
+        "species": "boar",
+        "count": 1,
+        "label": "the old boar",
+        "role": "a boar out of the reeds that has made the place its wallow",
+        "temperament": "territorial"
+      },
+      {
+        "ancestry": "human",
+        "calling": "ranger",
+        "count": 1,
+        "label": "the fen-reiver",
+        "role": "the leader of reivers out of the fen, who keep their plunder here",
+        "temperament": "territorial"
+      }
+    ],
+    "mountain": [
+      {
+        "species": "wolf",
+        "count": 1,
+        "label": "the pack's leader",
+        "role": "the grey wolf who leads the pack down off the fells",
+        "temperament": "territorial"
+      },
+      {
+        "species": "ram",
+        "count": 1,
+        "label": "the old ram",
+        "role": "a ram off the crags, too old for the flock, that keeps the first hall as his own",
+        "temperament": "territorial"
+      }
+    ],
+    "frost": [
+      {
+        "species": "tiger",
+        "count": 1,
+        "label": "the snow tiger",
+        "role": "a white tiger that lairs in the first hall, out of the wind",
+        "temperament": "territorial"
+      }
+    ],
+    "hills": [
+      {
+        "species": "wolf",
+        "count": 1,
+        "label": "the pack's leader",
+        "role": "the grey wolf who leads the pack off the moor",
+        "temperament": "territorial"
+      }
+    ],
+    "desert": [
+      {
+        "species": "lion",
+        "count": 1,
+        "label": "the lion",
+        "role": "a lion that lies up in the first hall through the heat of the day",
+        "temperament": "territorial"
+      }
+    ]
+  }
+}

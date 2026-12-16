@@ -4,6 +4,7 @@ import { CreatureVariants } from '../../creature-variants';
 import { Parties } from '../parties';
 import { RegionMarvels, type Trap } from '../region-marvels';
 import type { DungeonTables } from '../../registry/orsino-world';
+import { DeepCountries } from './deep-country';
 import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import { Stones, type DeepStone } from './stones';
@@ -71,6 +72,8 @@ export class DeepPacing {
         if (!stood && !odds.challenging) { this.standing(groups); }
         content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index, i },
           !!odds.challenging, new Draw(`${room.id}:dwellers`));
+        // The first level under a country it was not written for: the country's own band, by the room (DeepCountries).
+        if (level.index === 0) { content.dwellers = DeepCountries.band(content.dwellers, purpose); }
         stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
         if (level.index > 0) { content.dwellers = this.composed(content.dwellers, purpose); }
       }
