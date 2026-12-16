@@ -41,6 +41,13 @@ export class SceneNames {
           { roles: m[2] && !named ? [m[2]] : [] });
       }
     }
+    // `bound: merchant (the store-keeper)`: someone of the world around the script, bound to it by its installation
+    // (an opening's binds), found by their role, and called by the name the world gives them ({merchant}, filled in
+    // as the world tells it), as the cast is (OR-9160: whom Morrow answers to).
+    for (const entry of SceneNames.list(f.front.bound ?? '')) {
+      const m = /^([\w-]+)\s*\(([^)]*)\)$/.exec(entry);
+      if (m) { this.add(this.cast, m[1]!, `{${m[1]!}}`, { roles: [m[2]!.trim()] }); }
+    }
     // `things: bellrope (the alarm-bell rope)`: what the script's things are called, as its cast is.
     for (const entry of SceneNames.list(f.front.things ?? '')) {
       const m = /^([\w-]+)\s*(?:\(([^)]*)\))?$/.exec(entry);
@@ -142,6 +149,8 @@ export class SceneNames {
   speaker(caps: string, byRole = true): { id: string; tag: string } | undefined {
     const who = SceneNames.find(this.cast, caps, byRole);
     if (!who) { return undefined; }
+    // One the world names (`bound:`): tagged by the name it gives them, filled in as it tells the line.
+    if (/^\{\w+\}$/.test(who.name)) { return { id: who.id, tag: who.name }; }
     const words = caps.toLowerCase().split(/\s+/), parts = who.name.split(/[\s,]+/);
     const own = words.map(w => parts.find(p => p.toLowerCase() === w));
     return { id: who.id, tag: own.every(Boolean) ? own.join(' ')

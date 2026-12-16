@@ -75,7 +75,7 @@ describe('an opening in scene form', () => {
       DeclaredLines.text((await SceneModules.lower([path], [t], NodeBundleSource.shared))[0]!)));
     expect(breed).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Variant midden\./);
     expect(plain).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Level 1\./);
-    expect(plain).toMatch(/Ancestry human\.\s+Calling warrior\.\s+Level 2\./);
+    expect(plain).toMatch(/Ancestry human\.\s+Calling warrior\.\s+Level 4\.\s+Carries chainmail\./);
   });
   it('is linted as the world fills it: its company, rooms and binds given, its gear\'s slots and reason filled', () => {
     expect(SceneLint.compiled(['data/openings/oubliette/opening.scene']).filter(f => f.level === 'error')).toEqual([]);

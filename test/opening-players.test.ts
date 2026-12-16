@@ -172,6 +172,10 @@ const yard = async (j: Journey, broken: string[], asked: string[] = []) => {
   expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
   expect(at(j, 'party')).toBe('region__s1_oubliette_yard');
 };
+// Whom Morrow answers to: the town's store-keeper, bound to the opening (OR-9160); turned, they will not deal with
+// the company.
+const backer = 'region__s1_merchant';
+const turned = (j: Journey) => j.holds('refusesService', backer, 'party');
 // Resolved: Morrow gone from the yard, the mill let go, the ford road open, and no aim of the opening's left.
 const resolved = (j: Journey) => {
   expect(j.holds('holds', 'oubliette__captain', 'region__s1_oubliette_yard')).toBe(false);
@@ -198,6 +202,8 @@ describe("the oubliette's knot", () => {
     expect([has(j, 'talked'), has(j, 'beaten'), has(j, 'penned')]).toEqual([true, false, false]);
     expect(at(j, 'oubliette__captain')).not.toBe('region__s1_oubliette_yard');
     expect(j.holds('knows', 'party', 'oubliette__reeve')).toBe(true);
+    // Talked round, he rides off whole: the loss is the law's, and whom he answers to still deals with the company.
+    expect([turned(j), j.holds('knows', 'party', 'oubliette__backer')]).toEqual([false, true]);
     resolved(j);
     expect(broken).toEqual([]);
   }, 60000);
@@ -208,6 +214,8 @@ describe("the oubliette's knot", () => {
     expect([has(j, 'penned'), has(j, 'talked'), has(j, 'beaten')]).toEqual([true, false, false]);
     expect(at(j, 'oubliette__captain')).toBe('region__s1_oubliette_pit');
     expect(has(j, 'caged', 'oubliette__captain')).toBe(true);
+    // His riders carry it to the one who paid for the ride (OR-9160).
+    expect([turned(j), j.holds('knows', 'party', 'oubliette__shut')]).toEqual([true, true]);
     resolved(j);
     expect(broken).toEqual([]);
   }, 60000);
@@ -221,6 +229,39 @@ describe("the oubliette's knot", () => {
     await fight(j, broken);
     expect(has(j, 'beaten')).toBe(true);
     expect(has(j, 'feud', 'oubliette__captain', 'party')).toBe(true);
+    resolved(j);
+    expect(broken).toEqual([]);
+    // Whom he answers to (OR-9160): the store-keeper of the town, who paid for the ride, will not deal with the
+    // company in the town until the loss is made good, at the store, at its price; then deals with it again.
+    expect([turned(j), j.holds('knows', 'party', 'oubliette__shut')]).toEqual([true, true]);
+    await j.play('To the road into', 'To the landing at');
+    await j.play(j.choices().find(c => /^To .*'s store$/.test(c.label))!.label);
+    const buys = () => j.choices().some(c => c.label.startsWith('Buy'));
+    expect(buys()).toBe(false);
+    await j.play("Pay for Morrow's ride");
+    expect([turned(j), buys()]).toEqual([false, true]);
+  }, 90000);
+  // Morrow is a real danger (OR-9160): a fourth-level sell-sword in mail, beyond a life that comes up to him alone;
+  // beaten, it is dropped back in the pit, and the gold had led it back down for help.
+  it('beats a life that faces Morrow alone, and drops it back in the pit', async () => {
+    const j = await begin(), broken: string[] = [];
+    await below(j, broken);
+    await played(j, ['Cut the bell-rope', 'Up to the mill yard'], broken);
+    expect(Glanced.of(j.session).glance.acts.find(a => a.continues)?.label).toMatch(/^Down to the wheel-race cellar/);
+    await fight(j, broken);
+    expect([has(j, 'beaten'), has(j, 'caged'), at(j, 'party')]).toEqual([false, true, 'region__s1_oubliette_pit']);
+    expect(turned(j)).toBe(false);
+  }, 60000);
+  // Paid with the toll-silver, Morrow rides off with it, and the one who paid for his ride has a third: the company
+  // stands the better with him (bonds.kyr's standingWith, a fact the world keeps).
+  it('is paid: Morrow rides off with the silver, and whom he answers to thinks the better of the company', async () => {
+    const j = await begin(), broken: string[] = [];
+    await below(j, broken);
+    await played(j, ['Take the iron bar off the wheel-shaft', 'Lever up the race-grating', 'Cut Aled Hale loose',
+      'Lift the wheel-pit flags and dig', 'Cut the bell-rope', 'Up to the mill yard', 'Give Morrow the toll-silver'],
+    broken);
+    expect(has(j, 'paid')).toBe(true);
+    expect([turned(j), j.campaign.world.number(ModuleWriter.call('standingWith', backer, 'party'))]).toEqual([false, 1]);
     resolved(j);
     expect(broken).toEqual([]);
   }, 60000);

@@ -221,16 +221,20 @@ describe('the contested opening, the oubliette under the mill', () => {
       'o_wenna', 'o_bell', 'o_yard', ...yard]);
     expect(labels).toContain('Tell Morrow he has no right to the mill · likely · one try');
     // The knots tied by gold alone (OR-7728): Wenna won by rescue, the bell-rope cut, Morrow talked round or beaten;
-    // the captain a warrior of the second level, as authored (OR-7729); the forecast before the yard reads him beatable
-    // (OR-7763).
+    // the captain a warrior of the fourth level in mail, a real danger (OR-9160), whose way round is the talk: the gold
+    // leads to it first, whatever the yard reads; and where it leads into the fight, the forecast before the yard read
+    // him beatable (OR-7763).
     const me = c().playerActor!;
     expect(w().test(ModuleWriter.call('travelsWith', 'oubliette__wenna', me))).toBe(true);
     const way = take === 'pass' ? 'oubliette__kellTaken' : 'oubliette__ruseFailed';
     expect(w().test(ModuleWriter.call(way, me))).toBe(true);
     expect(w().test(ModuleWriter.call('state', 'oubliette__bellrope', 'oubliette__cut'))).toBe(true);
     expect(w().test(ModuleWriter.call(take === 'pass' ? 'oubliette__talked' : 'oubliette__beaten', me))).toBe(true);
-    expect(forecast && Marks.asks(forecast)).toBe(false);
-    expect(['slight', 'fair', 'hard']).toContain(forecast!.danger);
+    expect(forecast).toBeDefined();
+    if (take === 'fail') {
+      expect(Marks.asks(forecast!)).toBe(false);
+      expect(['slight', 'fair', 'hard']).toContain(forecast!.danger);
+    }
     expect(f.screen.aims?.some(a => a.id.startsWith('oubliette__'))).toBeFalsy();
     expect(GoldFollower.rows(f).some(x => x.row.command?.startsWith('follow:'))).toBe(true);
   };
@@ -250,14 +254,16 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(Marks.asks(forecast)).toBe(true);
   }, 60000);
   // What the yard tells of the allies is what the life did (OR-7770): on s0, Wenna won and the bell-rope cut, Aled
-  // left bound, the yard is won, and no line has Aled open his chest or speak of Wenna, nor is its coin paid.
+  // left bound, the yard is won, and no line has Aled open his chest or speak of Wenna, nor is its coin paid. Won by
+  // the trick: Morrow, a fourth-level sell-sword in mail (OR-9160), beats a warrior and Wenna without Aled beside them.
   it('tells the yard won without Aled where the life left him bound', async () => {
     const j = await begin('s0');
     await armed(j);
     await j.play('Cut the bell-rope', 'Up to the mill yard');
     const gold = j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    await j.play('Attack');
-    expect([has(j, 'beaten'), has(j, 'freed')]).toEqual([true, false]);
+    j.roll('pass');
+    try { await j.play('Tell Morrow the silver lies in the toll-pit'); } finally { j.roll(); }
+    expect([has(j, 'penned'), has(j, 'freed')]).toEqual([true, false]);
     expect(j.latest).toContain('splash away over the ford');
     expect(j.latest).not.toMatch(/Aled|toll-chest|Half is yours/);
     expect(j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold);

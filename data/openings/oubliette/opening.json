@@ -5,5 +5,5 @@
     { "id": "cellar", "name": "the wheel-race cellar", "under": true },
     { "id": "yard", "name": "the mill yard at the ford above {town}" }
   ],
-  "start": "pit",
-  "binds": { "road": { "region": "{start}", "type": "place" } } }
+  "start": "pit", "rules": ["bonds"],
+  "binds": { "road": { "region": "{start}", "type": "place" }, "storekeeper": { "region": "{s}_merchant", "type": "group" } } }

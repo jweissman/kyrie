@@ -41,6 +41,9 @@ export interface OpeningManifest {
   rooms: { id: string; name: string; under?: boolean; unlit?: boolean;
     within?: { scenario: string; place: string; part?: string } }[];
   binds?: Record<string, { region?: string; module?: string; type: string }>;
+  // rules: the rule packages its module reads besides the world's (the oubliette's bonds: the standing of whom Morrow
+  // answers to with the company, OR-9160).
+  rules?: string[];
   exit?: { from: string; way: string; minutes: number };
   // told: its own first lines, told over the dark while the world is drawn (OR-8078): the observations of its source
   // the life first hears, by their ids, in their order; or, where its script names its pages in words (OR-8097), by
@@ -160,7 +163,7 @@ export class StockOpenings {
         way: this.town(m.exit.way, town), minutes: m.exit.minutes } } : {},
       ...binds.some(([, b]) => b.region) ? { bound: binds.flatMap(([, b]) => b.region
         ? [this.bound(b.region, at.region, s, at.start)] : []) } : {} };
-    at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'opening.kyr', rules: ['world'],
+    at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'opening.kyr', rules: ['world', ...m.rules ?? []],
       globals: ['party'], imports: ['party', ...names, ...binds.map(([n]) => n)],
       roles: Object.fromEntries([['party', { type: 'group' }], ...names.map(n => [n, { type: 'place' }]),
         ...binds.map(([n, b]) => [n, { type: b.type }])]) });
