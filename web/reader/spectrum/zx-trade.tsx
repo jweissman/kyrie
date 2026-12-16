@@ -8,9 +8,9 @@ import { ZxPlay } from './zx-play';
 import { ZxPainting } from './zx-painting';
 
 // Trade in the Spectrum's template of its own (the owner, 29 November: "Trade broke the ZX spectrum view pretty badly"):
-// the engine's trade question (TalkQuestion, trading; TradeQuestion, OR-2551: what they would buy of the company's,
-// what they would and cannot pay for, each ware, the rest of their services, More… and Back), a page of it at a time
-// as the engine pages it, every row as the engine gives it and taken as it is; each ware's row with its price at the
+// the engine's trade question (TalkQuestion, trading; TradeQuestion, OR-2551: one side of it at a time, buying first,
+// its entries the list the engine hints, then the turn to the other side and Back), the list turned by the screen's
+// frame four rows at a time, every row as the engine gives it and taken as it is; each ware's row with its price at the
 // right, how many are left under it, and quiet where the purse will not reach it (the purse said once, in the status
 // line); a sale's row with what it fetches; all read from the row's own price (Choice.priced), never from its words.
 // Over them, what was said last, and what the trader buys.
@@ -24,7 +24,9 @@ export class ZxTrade {
     const rows = t.rows.map(c => ZxTrade.row(ZxPlay.row(app, c, { marks: t.marks, depths }), c));
     const heard: ZxLine[] = t.lines.slice(-ZxTrade.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
       kind: l.kind }));
-    return { kind: 'trade', paged: true, id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
+    // A side of the trade the engine hints a list (TalkAsked.list, doc/design/menu-items.md rule 10) is longer than the
+    // Spectrum's screen holds: its frame turns it, as any list is turned there (ZxScreen.paged); else the rows as they are.
+    return { kind: 'trade', paged: !t.list, id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
       diamond: ZxPlay.head(app, frame).diamond, head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
       status: purse.uncounted ? 'PURSE NOT COUNTED' : `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
       ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
