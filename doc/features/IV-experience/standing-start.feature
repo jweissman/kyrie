@@ -66,6 +66,8 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
       authority, a principal's orders on their own clock, intelligence and intrigue), a king (office: orders that move
       companies, an envoy's acts), a Dark Lord (an advanced start or a transformation), each a combination of holdings,
       reach, obligations and clocks in data and Kyr, never an engine of its own | the owner, 19 and 29 November
+      Archaeology (21 Dec, F12): greater standing grants reach, not the simulation's private truth: a king or a vizier
+      decides on incomplete reports | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, F12).
     Status: open (29 Nov)
     How: one more entry in data/standing/standings.json and a module of its own each; first the two-faction spike (§5) that
       the king's and the vizier's orders need

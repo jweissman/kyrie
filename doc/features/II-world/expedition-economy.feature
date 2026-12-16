@@ -112,6 +112,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       settlements as networks of productive institutions; the demo one settlement, a daily budget, a safe house and a
       findable dungeon | the owner, 5 December (doc/design/direction-2026-12-05-five-colours.md, on dirs-1205); beside
       OR-1206
+      Archaeology (21 Dec, C14): a unit of the blue resource may pay for an exchange or stand for informational
+      capital, but never stands in for the specific proposition the character has learned | the owner's archaeology,
+      21 December (asks/2026-12-21-archaeology.md, C14).
     Status: open (7 Dec, register-1207)
     How: a design note mapping it to the engine first, then stages; held for the next sprint
     When: M23, Game

@@ -33,3 +33,14 @@ Feature: Another vantage on the same world: what a role sees, cares for and can 
       the engine's render hints; no literal zoom into an item yet | the owner, 7 December
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-9277 @P3 @requirement
+  Scenario: Two strangers and their enemy, one serial
+    Wanted: A radio serial follows a ferry-girl in Porthalen and a hedge-knight in the north, who do not know each
+      other, and the toll-captain who will eventually stand between them. Their episodes run apart for weeks and meet
+      because the world's causes join them: the captain's levy closes the ferry, and the knight is hired to break the
+      levy. Heard from the captain's side, his acts have their own logic, never only obstacles for the heroes | the
+      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, K04, K05)
+    How: a serial built from several lives' traces in one world (OR-8137's TV, OR-7724's radio), episodes chosen per
+      protagonist; one episode played from the antagonist's vantage, read for an independent logic
+    Status: open (21 Dec): recorded, not activated; in no slice or queue

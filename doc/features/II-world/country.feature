@@ -144,6 +144,9 @@ Feature: Countries and regions
     Wanted: The canon city is an oversized village: Dun Rìerdan is the `town` of a seed-drawn country (a1 a frost
       country of peat, kite a forest's, ember a mountain's), on the same five-settlement skeleton as any; its seven
       towers are identities nobody builds; no settlement is larger than a town
+      Archaeology (21 Dec, H12): the great city an order of play of its own: residency, citizenship, wards, guild
+      membership, palace access, patronage and institutional knowledge each a deeper entry into its society | the
+      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, H12).
     Status: open (17 Nov)
     How: the slice gives its country (Rìerdan) the atlas's population and institutions as facts; a city generator
       (wards, the towers built) is a later mission's, after CR-02
@@ -174,6 +177,9 @@ Feature: Countries and regions
       resources, professions combine to unlock others, and some unlock only at an area's scale of resources, so that a
       region's resources shape its social and technical development | the owner, 26 November
       (doc/design/direction-2026-11-26-transformations.md)
+      Archaeology (21 Dec, E04): the graph materially realisable: a handful of root professions and simple tools
+      first, each more complex tool letting a new industry appear, so that the graph is shown buildable, not only
+      logically connected | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, E04).
     Status: open (26 Nov)
     How: a direction, with the civilizational atlas (doc/design/direction-2026-11-24-civilization.md)
     When: M22-beta, World

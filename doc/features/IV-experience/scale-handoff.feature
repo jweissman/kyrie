@@ -19,6 +19,9 @@ Feature: Handing off between scene, journey, fight and aftermath, and back, with
     Wanted: Smooth handoff between modes or scales, upward: moving from small-scale personal action to broader
       movement, organisation or aftermath (a company set to work, a holding, a siege) and back, without falling off a
       cliff or starting over
+      Archaeology (21 Dec, A06): an aftermath is game state: a fight, an escape or a rescue leaves promises, enemies,
+      injuries, rumours, changed affiliations and later scenes, so coming back to town does not restore the first
+      equilibrium | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, A06).
     Status: open (29 Nov)
     How: the company-work and holdings scales (III company-work, holdings) entered and left from a scene, the thread
       kept

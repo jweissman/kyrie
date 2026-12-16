@@ -130,6 +130,9 @@ Feature: Towns and their frames
     Wanted: An office nobody holds, and institutions beyond one office (split from MT-10): a town with no reeve, no
       headman or no priest said by the lint; a guild or a council as an institution with members and seats, not a
       title on one person
+      Archaeology (21 Dec, F03): an institution as a distributed entity: branches, offices, a headquarters, members, a
+      treasury, aims and a history; the author declares its structure and world assembly supplies its places and
+      people | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, F03).
     Status: open (20 Nov)
     When: M23
 
@@ -194,6 +197,9 @@ Feature: Towns and their frames
       to fight a disease inside a body. A ruined arcology holds a Mathematical microscope: grants microvision; teaches
       sublime shrinking (shrink item with permanency, plus a contingency: on near-lethal damage within 2 rounds,
       teleport to free space at normal size); grants mass shrink person at will." | the owner, 6 December (batch 2)
+      Archaeology (21 Dec, G09): the microscope then a lasting instrument, a scale of the world opened, with practical
+      uses in scholarship, alchemy, medicine and the reading of old technology | the owner's archaeology, 21 December
+      (asks/2026-12-21-archaeology.md, G09).
     Status: open (6 Dec)
     How: a true Mathematical wonder in the arcology, the shrink rules built properly; a teleplay first
       (doc/design/teleplays), scene-scripted, found by asking the elder
@@ -212,6 +218,9 @@ Feature: Towns and their frames
   Scenario: The necromancers' black market of exhumed bodies
     Wanted: "A black market for necromancers selling illegally exhumed bodies for rituals." | the owner, 6 December
       (batch 2)
+      Archaeology (21 Dec, F04): the market rolled up: its peripheral dealings found first, its local members known,
+      the links between them uncovered and its leadership reached at last, partial knowledge of the network making
+      premature action risky | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, F04).
     Status: open (6 Dec)
     How: an undertown market found by investigation, its goods and its buyers real; a teleplay first
     When: M22-beta, World

@@ -24,6 +24,9 @@ Feature: Reputation and standing
       Dark Lord, each a different combination of capabilities, possessions, standing, office, authority, knowledge and
       reach, standing gained or lost through actual world events (taken up as a priority on 29 Nov: brief-standing, the
       standing builder)
+      Archaeology (21 Dec, D02): advancement by more roads than adventuring experience: wealth, education, service,
+      marriage, office, training, exploration and achievement each advance a life in its own way | the owner's
+      archaeology, 21 December (asks/2026-12-21-archaeology.md, D02).
     Status: open (29 Nov)
     Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md), §3 (kept whole; filed by the asks audit of 29 Nov)
     When: a direction kept whole

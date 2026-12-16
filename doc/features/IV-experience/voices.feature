@@ -51,6 +51,11 @@ Feature: Voices and dialogue
   Scenario: Westernesse on television: the radio script with portraits, fades and musical stabs
     Wanted: a /tv route playing the radio's track and cue sheet with the speakers' portraits, fades and musical
       stabs (Cosmopolite) | the owner, OR-7724's remainder
+      Archaeology (21 Dec, J11, K07, K09): staged without lying (portraits, backgrounds, voice direction, music and
+      cuts improve the telling, never fabricate a consequential act or hide a contradiction); voice, optional
+      subtitles and a durable transcript together; and episodes of extraordinary play (a great institution, another
+      plane, high magic, a historic event), not only the first expedition | the owner's archaeology, 21 December
+      (asks/2026-12-21-archaeology.md, J11, K07, K09).
     Status: open (5 Dec)
     When: M23, World
 

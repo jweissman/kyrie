@@ -27,6 +27,9 @@ Feature: Passage arranged between cities
       three (the SRD's +4 on Jump, Swim and Balance halved; Trait.checks, keyed by the obstacle as well as the skill),
       their Hold Breath taking a flooded passage others cannot (the breath capability, Grand Tour's, made the rules'),
       and water ways a swimmer crosses where others go round | lizardfolk-1129's brief, 29 November
+      Archaeology (21 Dec, G04): beyond obstacle ways, the physical qualities as world verbs out of combat: dexterity
+      balances, climbs, catches and handles the delicate; strength levers and lifts; constitution sustains exertion |
+      the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, G04).
     Status: open (29 Nov)
     How: acceptance: an obstacle relation on a passage in the rules (passages.kyr: asks(way, obstacle), its skill and
       difficulty, its hazard on failure), an act that crosses it by a check (Resolve check) and go refusing it, a

@@ -281,6 +281,10 @@ Feature: Generation and tables
       tested), and the owner's rubric re-scored at each milestone (28 November: expressiveness 3, type safety 2.5,
       performance 2, ecosystem 2, maintainability 2.5) | the owner, 28 November, evening
       (doc/design/direction-2026-11-28-kyr-product.md)
+      Archaeology (21 Dec, P12): the languages intelligible on their own: Kyr, Mercy, Deem and the script dialect each
+      with clear responsibilities, a stated semantic correspondence, tested documentation and diagnostic boundaries;
+      four mutually dependent textual formats are not yet four adequately isolated languages | the owner's
+      archaeology, 21 December (asks/2026-12-21-archaeology.md, P12).
     Status: open (28 Nov)
     How: a direction; its first slice the kyr-lang package and the grammars base first (OR-2156), then the reference
       interpreter differential-tested against Kyrie's runtime, the door and the manual. Advanced (29 Nov,

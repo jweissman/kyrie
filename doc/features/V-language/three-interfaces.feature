@@ -10,6 +10,9 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       source opens that line in the editor; on save the module is lowered again (OR-8072's cache), linted, and the
       session replays its commands to the same point; the ordinary languages and corpus, no separate model. The
       demonstration: add a question to a person, save, replay, ask it, in under a minute | the owner, 9 December (asks/2026-12-09-campaign-structure-2.md; doc/design/assessment-2026-12-09-campaign-structure.md, addendum)
+      Archaeology (21 Dec, P18): and later, generated variation editable: an author chooses among several
+      realisations, inspects their origins, alters particular features and keeps the result without making it
+      incompatible with later generation | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P18).
     Status: open (9 Dec)
 
   @OR-8697 @P3 @direction
@@ -21,3 +24,28 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       directories | the owner, 17 December (doc/architecture/mission-22/beta/asks/2026-12-17-reduction-and-kyr-cli.md)
     Status: open (17 Dec)
     When: M22-beta, Instruments
+
+  @OR-9278 @P3 @requirement
+  Scenario: Ask the author what Morrow would say
+    Wanted: In Studio, at the moment the company accuses Morrow of the miller's imprisonment, the engine has nothing
+      for him to say. Studio asks the person watching: what would he say here? Their answer is kept as a line with its
+      provenance, its conditions (Morrow, accused, his sister present) and its author, editable and reused whenever
+      the same situation arises, and never confused with what the engine generated | the owner's archaeology, 21
+      December (asks/2026-12-21-archaeology.md, K08, P17)
+    How: human contributions as authored responses with conditions and provenance, beyond OR-8136's minimal
+      edit-and-replay (V editable-generation)
+    Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-9279 @P3 @direction
+  Scenario: One decision-policy interface for every chooser
+    Wanted: Human selection, a companion's automation, an enemy's tactics, an adversary's strategy, a cold-play agent
+      and the balance simulation all choose over one model of legitimate decisions: the same offered acts, each
+      chooser constrained by its authority (what it may order) and its knowledge (what it can see), none reading the
+      simulation's private truth. A companion is never a puppet because it sees what Wenna sees; a king's advisor
+      chooses among the same kinds of act as the player, at another order of intervention | the owner's archaeology,
+      21 December (asks/2026-12-21-archaeology.md, P05)
+    How: recorded, not activated (doc/architecture/mission-22/beta/archaeology-reconciliation.md, P05): the existing
+      parts are the engine-owned question (TB-09), the autoplay and cold-play runners, OR-8489's automations,
+      OR-2159's author and actor, the yard's sparring and OR-8473's headless advance; their unifying purpose stated
+      here for the first time. No slice or queue row; the next mission decides when
+    Status: open (21 Dec): recorded, not activated; in no slice or queue

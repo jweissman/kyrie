@@ -27,6 +27,9 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     Wanted: heard… in 18 adventures, told… 15, asked… 11, spoke…, answered…, named… 7 each: private relations for who has heard
       what. Rewritten onto belief.kyr's heardOf, passesTo, overhearing and claims; each adventure's private copies and their
       rules deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md: "register the rule repetitions")
+      Archaeology (21 Dec, C01): a claim kept as a record: who asserted it, when, to whom, on what grounds, with what
+      confidence and how it bears on other claims; testimony never collapsed at once into established fact | the
+      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, C01).
     Status: open (10 Dec)
 
 

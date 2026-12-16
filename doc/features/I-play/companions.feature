@@ -117,6 +117,10 @@ Feature: Companions and hirelings
       reunite with the bond intact. Exists: `pet` (tame animals tolerate and greet), a ranger's companion.
       **Unknown:** an animal as a member that travels and stays where it is left; a `bonded` fact that outlasts
       separation. A tiny-world probe first
+      Archaeology (21 Dec, A01): the proof is a life, not a feature: the ranger and her animal companion played from
+      creation to a fifth expedition; beside the Befriender, the impoverished scholar and the wandering smith wanted
+      as vignettes of their own (the knight with a free company is the Commander, PV-04) | the owner's archaeology, 21
+      December (asks/2026-12-21-archaeology.md, A01).
     Status: open · progress (15 Nov)
     How: pinned, test/small/befriender (an animal as an escort, led, left and found again; the bond outlasts
       separation); open: an animal as a member of the company

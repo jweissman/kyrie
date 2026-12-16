@@ -3,3 +3,14 @@
 # scenario names the spec that proves it (Spec, In, Test); a wanted one says what we add and how
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Pleasures taken without becoming an undertaking or a sale
+
+  @OR-9273 @P3 @requirement
+  Scenario: An evening that asks nothing: an anthology of ten
+    Wanted: A song heard through the inn wall. A garden behind the shrine the keeper lets the company walk in. The
+      seal on the point at low tide. A feast where nobody wants anything. A beautiful clock in a merchant's house. Ten
+      scenes not organised around adventuring, acquisition, violence or obligation, each its own pleasure, none
+      starting an undertaking or paying a currency: the world worth inhabiting apart from its dangers | the owner's
+      archaeology, 21 December (asks/2026-12-21-archaeology.md, I01)
+    How: a gamma anthology commissioned as one piece of work, beside the Fun Friday pins (doc/design/fun-fridays.md;
+      test/features/pleasure), which already play some of these but are not yet bound to this capability
+    Status: open (21 Dec): recorded, not activated; in no slice or queue

@@ -58,6 +58,10 @@ Feature: Saving and loading
     Wanted: A play server once performance and memory are under control (it would trim the start and permit character
       accounts); productization (free to play, gems for cosmetics) hypothetical, wanting a services layer | the owner, 4
       December: held for M25 or later
+      Archaeology (21 Dec, P16): before accounts and services, a local play server as an experimental instrument: an
+      external agent given a bounded authoritative interface to creation, campaign loading, observation and action, so
+      that it can play, narrate or oppose another player without inventing world state | the owner's archaeology, 21
+      December (asks/2026-12-21-archaeology.md, P16).
     Status: open (7 Dec, register-1207)
     How: held
     When: M25
