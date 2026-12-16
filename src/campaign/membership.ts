@@ -10,6 +10,14 @@ interface Current { partyIds: string[]; inhabitants: Record<string, string[]>; e
 // moves their creatures into it, and their own group is left empty. Until anyone joins, the actors are the
 // definition's own, so nothing that caches on them is disturbed.
 export class Membership {
+  // The state as a command's checkpoint keeps it, apart from its world: copied, but for the lists of who is in each
+  // group, which are replaced whenever who is in it changes (as here), never changed where they lie, so only their
+  // record is copied. Copied whole, they were most of a checkpoint, some 0.26 ms an act (OR-9142).
+  static kept<T extends { inhabitants: Record<string, string[]>; world?: unknown }>(current: T): T {
+    const copy = structuredClone({ ...current, world: undefined, inhabitants: {} }) as T;
+    copy.inhabitants = { ...current.inhabitants };
+    return copy;
+  }
   static live(base: CampaignActor[], current: Current,
     cache?: LiveCache): { actors: CampaignActor[]; cache?: LiveCache } {
     const enlisted = current.enlisted ?? {};

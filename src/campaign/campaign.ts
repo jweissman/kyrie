@@ -298,10 +298,10 @@ export class Campaign implements WatchHost {
   // What a command undoes to if it throws, and what its receipt is told against: the world itself and the creature
   // store's records, which are replaced when they change and never changed where they lie, so neither is copied.
   // It holds the module and definition too, so that what came of a command after it (the country beyond it drew,
-  // installed) is undone with it (see undo).
+  // installed) is undone with it (see undo). Its lists of who is in each group shared (Membership.kept).
   private checkpoint() {
     return { creatures: this.creatures.with(this.catalog, []), world: this.world, compiled: this.compiled,
-      current: structuredClone({ ...this.current, world: undefined }), definition: this.definition,
+      current: Membership.kept({ ...this.current, world: undefined }), definition: this.definition,
       vocabulary: this.vocabulary.fork(), observations: structuredClone(this.observations),
       events: this.log.length, encounter: this.encounter };
   }

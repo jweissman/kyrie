@@ -927,3 +927,14 @@ Feature: Incremental computation
       1.2, draw_out 12.2 -> 2.4, use_item 7.1 -> 1.2; the most any rose, make_remedy, 1.8 -> 2.6). Held by an oracle beside play (each FactJoin.holds asked as
       World.test asks the facts too: 48,045 calls over asks-oracle's walks, none differing) and asks-oracle's 589
       lines byte for byte
+
+  @OR-9142
+  Scenario: A command's checkpoint copies the record of who is in each group, not each list in it
+    Spec: test/small/checkpoint-lists.test.ts
+    In: a command's checkpoint of who is in each group (OR-9142)
+    Test: shares the lists, which a hire replaces and never changes, and takes the company back to them
+    Sources: OR-8596 (act-1221): the checkpoint's structuredClone of the campaign's state was 2.4% of a golden-walk
+      decision, most of it the inhabitants (some 22 KB at the walk's sixtieth step, 0.26 ms of 0.27 to copy). Their
+      lists are replaced whenever who is in a group changes (Membership), never changed where they lie, so the
+      checkpoint copies the record and shares the lists. Held by asks-oracle's 589 lines byte for byte with every list
+      frozen at each of its walks' 692 checkpoints (none written in place)

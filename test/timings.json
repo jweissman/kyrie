@@ -1381,6 +1381,7 @@
     "test/small/check-once.test.ts": 952,
     "test/small/check-packs.test.ts": 2228,
     "test/small/checked-actions.test.ts": 143,
+    "test/small/checkpoint-lists.test.ts": 940,
     "test/small/checks-kept.test.ts": 545,
     "test/small/choice-ids.test.ts": 129,
     "test/small/choice-row-bare.test.ts": 5,
