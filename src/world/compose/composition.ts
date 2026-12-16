@@ -87,10 +87,15 @@ export class Composition {
   }
   // The placements whose kits let them wait, as the runtime holds them back (Realised.lazy; PendingPlacements); and of
   // every other, those who tell of it, each apart (a placement's word held apart from its body, OR-7850).
+  // One that waits only through the first frame waits so without those who tell of it, who wait each on its own.
   static waiting(placements: readonly Placement[]): Pick<Realised, 'lazy'> {
-    const lazy = placements.flatMap(p => p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id) }]
-      : (p.tellers ?? []).map(id => ({ id, modules: [id], word: true as const })));
+    const lazy = placements.flatMap(p => p.lazy === 'frame' ? [{ id: p.id, frame: true as const,
+      modules: p.modules.map(m => m.id).filter(id => !p.tellers?.includes(id)) }, ...this.tellers(p)]
+      : p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id) }] : this.tellers(p));
     return lazy.length ? { lazy } : {};
+  }
+  private static tellers(p: Placement): NonNullable<Realised['lazy']> {
+    return (p.tellers ?? []).map(id => ({ id, modules: [id], word: true as const }));
   }
   // The kits that name nothing of a part (the company's, installed into its country at Play: ModuleExtension), nor of
   // a kit that does, installed with the country, before its first part: a country made ahead holds them, and who comes

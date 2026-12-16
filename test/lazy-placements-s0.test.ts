@@ -101,10 +101,13 @@ describe('the golden walk held back and whole', () => {
   // it, and it is taken up by the session's own step before the first command (the page's between frames), in the
   // world's order; the walk the same life, what the company could know at every step and its record byte for byte.
   // Its people are painted after everyone else, as a far placement's (PendingPlacements.mayWait), so the faces are
-  // its own, and no one's changes on the way.
+  // its own, and no one's changes on the way. With them the first town's goings-on (the pans, the sea-gate, the
+  // evening, the shore) and the raiders' hold and the price on them, which wait only through the first frame
+  // (LazyUnit.frame), their tellers apart.
   it('holds what is near through the first frame, and is the same life', async () => {
     const lazy = await heldBack(), framed = await WalkedFaces.of('frame');
-    const near = ['factors', 'den', 'arcology', 'boundhowe', 'tinker4'];
+    const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'arcology',
+      'boundhowe', 'raiders', 'price', 'tinker4'];
     expect(framed.held).toEqual(expect.arrayContaining([...near, ...lazy.held]));
     expect(framed.session.transcript.steps[0]!.command).toBe(`take-up:${near.join(',')}`);
     expect(Object.keys(framed.faces).sort()).toEqual(Object.keys(lazy.faces).sort());

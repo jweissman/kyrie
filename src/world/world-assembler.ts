@@ -53,8 +53,9 @@ export interface ScenarioManifest {
   // A hook is a fact the scenario establishes (module.export) that people pass on through some channels; unless it
   // `opens: false`, hearing it reveals the way in.
   hooks?: { fact: string; topic: string; channels: Carrier['channel'][]; opens?: boolean }[];
-  // Whether its placement in a first country may wait until the company nears it (see PendingPlacements.unfit).
-  lazy?: boolean;
+  // Whether its placement in a first country may wait until the company nears it (see PendingPlacements.unfit); or,
+  // 'frame', only through the first frame, where the life asks it (a first town's goings-on: LazyUnit.frame).
+  lazy?: boolean | 'frame';
 }
 export interface Placement {
   scenario: string; instance: string; bindings: Record<string, string>; generated: string[];
@@ -245,9 +246,11 @@ export class WorldAssembler {
         modules.push({ id: `${this.prefix(placement.rid)}word${i + 1}`, bundle: own[0]!, imports: word.imports });
       }
       // A placement in the first country its scenario lets wait, with its word: held back until neared, where the
-      // life asks it to be (see PendingPlacements).
-      if (entry.manifest.lazy && placement.rid === RegionWriter.id && word) {
-        at.lazy?.push({ id: placement.instance, modules: [...placement.modules, `word${i + 1}`], files: own });
+      // life asks it to be (see PendingPlacements); or only through the first frame, word or none (LazyUnit.frame).
+      const frame = entry.manifest.lazy === 'frame';
+      if (entry.manifest.lazy && placement.rid === RegionWriter.id && (word || frame)) {
+        at.lazy?.push({ id: placement.instance, modules: [...placement.modules, ...word ? [`word${i + 1}`] : []],
+          ...word ? { files: own } : {}, ...frame ? { frame: true as const } : {} });
       }
     });
   }

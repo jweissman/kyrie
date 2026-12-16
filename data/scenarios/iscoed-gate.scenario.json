@@ -51,5 +51,6 @@
       ],
       "opens": false
     }
-  ]
+  ],
+  "lazy": "frame"
 }

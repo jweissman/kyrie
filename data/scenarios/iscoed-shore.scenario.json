@@ -20,5 +20,6 @@
         "green": "@town.green"
       }
     }
-  ]
+  ],
+  "lazy": "frame"
 }
