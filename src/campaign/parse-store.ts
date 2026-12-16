@@ -30,7 +30,7 @@ export class ParseStore implements ParseStorage {
     for (const file of this.sources.flatMap(d => this.files(join(root, d))).sort()) {
       hash.update(file).update(readFileSync(file));
     }
-    const store = resolve(root, 'node_modules/.cache/kyrie-parse'), version = hash.digest('hex');
+    const store = Config.current.parseDir ?? resolve(root, 'node_modules/.cache/kyrie-parse'), version = hash.digest('hex');
     const dir = join(store, version.slice(0, 16));
     mkdirSync(dir, { recursive: true });
     // A version opened is in use: its directory's time says so (see prune).

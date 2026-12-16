@@ -1,6 +1,7 @@
 import { Ratchets } from '../ratchet-ledger';
 import type { RatchetLedger } from '../ratchet-merge';
 import { AtomicFile } from '../../src/cli/atomic-file';
+import { QualityBands } from './bands';
 
 export class QualityBaseline {
   static read(): Record<'ci' | 'local', Record<string, number>> {
@@ -9,7 +10,7 @@ export class QualityBaseline {
   static improvements(environment: 'ci' | 'local', kept: Record<string, number | undefined>,
     readings: Record<string, number | null>): RatchetLedger {
     return Object.fromEntries(Object.entries(readings).flatMap(([key, value]) =>
-      value !== null && Number.isFinite(value)
+      value !== null && Number.isFinite(value) && !QualityBands.reported.has(key)
       && (kept[key] === undefined || value < kept[key]!)
       ? [[`quality.${environment}.${key}`, { direction: 'min', value }]] : []));
   }

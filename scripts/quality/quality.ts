@@ -5,7 +5,12 @@
 //   slice:     the supported slice's live P0/P1 defects (scripts/planning-instruments.ts)
 //   the walk's times, headless, in ms, from one replay of the warrior's golden walk (scripts/quality/walk-timings.ts):
 //     start      a new life begun and its first frame told; first, its first act answered besides (the browser's
-//                Play-to-act is the page's to measure; this is the engine's share of it)
+//                Play-to-act is the page's to measure; this is the engine's share of it). Read with the parses the
+//                page ships (ParsePack, made as the page's build makes it: scripts/quality/shipped-parses.ts), since
+//                19 December: read without them, on CI from nothing parsed, it had counted some three seconds of
+//                parsing that no player's start pays, and could not be moved by what the start does
+//     packless   the start with no pack and nothing parsed kept, and packlessFirst its first act, in a process of
+//                its own: reported beside the start, never a gate and never in the baseline (QualityBands.reported)
 //     turn       the median turn; still and still95, a turn that sets out on no journey, median and p95 (budget 30)
 //     decision   the engine's act and the legal actions after it, median, and decision95 its p95 (budget 15)
 //     leg        one leg of a journey whole, median, and leg95 its p95 (budget 5: BRIEF.md §4)

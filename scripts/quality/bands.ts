@@ -24,12 +24,15 @@ export class QualityBands {
     country: 1.75, compose: 1.75 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
-    'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings'] as const;
+    'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings',
+    'packless', 'packlessFirst'] as const;
   static readonly journeyed = ['legMove', 'legRules', 'legSchedule', 'legWorld', 'legDerived', 'headless', 'move',
     'commitment'] as const;
   // What each measure is, as the gate's table says it.
   static readonly labels = { slice: 'Supported slice P0/P1 defects',
     start: 'New life to first frame (headless ms)',
+    packless: 'New life to first frame, no parses shipped or kept (headless ms; reported, never a gate)',
+    packlessFirst: 'New life to first act, no parses shipped or kept (headless ms; reported, never a gate)',
     startRatio: 'New life to first frame, over the rehearsed fight read beside it (times)', first: 'New life to first act answered (headless ms)',
     ahead: 'New life to first frame, its world made ahead (headless ms)',
     aheadFirst: 'New life to first act, its world made ahead (headless ms)',
@@ -77,8 +80,11 @@ export class QualityBands {
   static readonly counted: ReadonlySet<string> = new Set<string>(['wide', 'readings']);
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => !this.counted.has(m)),
     ...this.journeyed, 'case', 'case80', 'fight', 'duel', 'ci']);
+  // Readings reported beside the gate and never held by it, nor kept in its baseline: the start with no parses shipped
+  // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why).
+  static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst']);
   static holds(m: string, value: number | null, base: number | undefined): boolean {
-    if (value === null || base === undefined) { return true; }
+    if (value === null || base === undefined || this.reported.has(m)) { return true; }
     return value <= this.band(m, base);
   }
   // The most a reading may be and hold.

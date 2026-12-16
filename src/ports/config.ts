@@ -8,6 +8,9 @@ export interface KyrieConfig {
   debug: boolean;
   // KYRIE_PARSE_STORE=0: nothing parsed is kept on disk (ParseStore.open).
   parseStore: boolean;
+  // KYRIE_PARSE_DIR: where it is kept, in place of the checkout's (node_modules/.cache/kyrie-parse): a process of its
+  // own starting from nothing parsed, as a new machine's or a first visit to the page (the experience gate's starts).
+  parseDir?: string;
   // JOURNEY_TRACE: each step of a journey printed as the page told it; JOURNEY_STRICT: a journey refuses a step its
   // rules would not let through (Journey.of).
   journeyTrace: boolean;
@@ -26,7 +29,8 @@ export class Config {
   static read(env: Record<string, string | undefined>): KyrieConfig {
     return { ...env.NODE_ENV ? { env: env.NODE_ENV } : {}, debug: !!env.KYRIE_DEBUG,
       parseStore: env.KYRIE_PARSE_STORE !== '0', journeyTrace: !!env.JOURNEY_TRACE, journeyStrict: !!env.JOURNEY_STRICT,
-      checkGates: env.KYRIE_CHECK_GATES === '1', ...env.GITHUB_SHA ? { commit: env.GITHUB_SHA } : {} };
+      checkGates: env.KYRIE_CHECK_GATES === '1', ...env.KYRIE_PARSE_DIR ? { parseDir: env.KYRIE_PARSE_DIR } : {},
+      ...env.GITHUB_SHA ? { commit: env.GITHUB_SHA } : {} };
   }
   static give(config: KyrieConfig): void { this.given = config; }
 }
