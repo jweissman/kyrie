@@ -1069,3 +1069,8 @@ Feature: Openings
     Spec: test/opening-players.test.ts
     In: World › Wenna's knowledge, paced
     Test: tells, at each step, only what the company has grounds to hear
+
+  Scenario: says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the contested opening, the oubliette under the mill
+    Test: says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter
