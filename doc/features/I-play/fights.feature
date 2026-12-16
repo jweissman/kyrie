@@ -53,6 +53,11 @@ Feature: Fights that cost
       fight-reading's replay, in the nightly lane (26 s)
     When: M22-beta, Game
 
+  Scenario: are two in every life, and each leaves something the world keeps beyond the experience it gave
+    Spec: test/first-fights.test.ts
+    In: the first fights of the reference loop
+    Test: are two in every life, and each leaves something the world keeps beyond the experience it gave
+
   Scenario: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
     Wanted: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Combat with outcomes, costs and
