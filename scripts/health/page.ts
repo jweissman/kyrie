@@ -16,6 +16,9 @@ export interface Reading {
   // Its own score out of 100, where the writer can give one better than its sentence's "N of M" (Speed: how near each
   // target the readings are, not how many are met, so that a reading halved toward its target shows).
   score?: number;
+  // The measures' numbers themselves, where a later reading takes them again (the experience gate's:
+  // PerformanceSynthesis reads them locally while fresh, before the kept band; OR-9223).
+  numbers?: Record<string, number>;
 }
 // One criterion of a gate (scripts/health/exit.ts's Criterion): its reading against its target, met (null where no
 // target is set) and the rows that block it.

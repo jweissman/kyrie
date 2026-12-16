@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { QualityBands } from '../quality/bands';
+import type { Reading } from './page';
 
 // The performance synthesis (the owner, 28 November: "maybe you could take a cycle through synthesizing our performance
 // numbers too"): every performance measure the project holds, each with its target, its reading and whence the reading
@@ -42,8 +43,20 @@ export class PerformanceSynthesis {
     return reading <= target ? 'met' : `${this.times(reading / target)}× the target`;
   }
   static times(x: number): string { return x >= 10 ? String(Math.round(x)) : x.toFixed(1); }
-  static rows(root: string, env = process.env): PerformanceRow[] {
-    const tonight = this.json(env.QUALITY_READINGS) as Record<string, number | null> | null;
+  // The health page's last reading of the gate's numbers (doc/architecture/health.json, written by the nightly), while
+  // it is fresh: what a local reading takes before the kept band (OR-9223: the band's start read 4.73 s where the
+  // nightly of 16 December had read 3.04 s). None where it is stale or keeps no numbers.
+  static readonly health = 'doc/architecture/health.json';
+  static night(root: string, now = Date.now()): { numbers: Record<string, number>; said: string } | null {
+    const r = (this.json(join(root, this.health)) as { readings?: Record<string, Reading> } | null)?.readings
+      ?.performance;
+    if (!r?.numbers || (now - Date.parse(r.at)) / 86_400_000 > r.fresh) { return null; }
+    const run = r.from.replace(/^experience gate, /, '');
+    return { numbers: r.numbers, said: `the experience gate on ${r.at.slice(0, 10)} (${run})` };
+  }
+  static rows(root: string, env = process.env, at = Date.now()): PerformanceRow[] {
+    const read = this.json(env.QUALITY_READINGS) as Record<string, number | null> | null;
+    const night = read ? null : this.night(root, at), tonight = read ?? night?.numbers ?? null;
     const base = (this.json(join(root, this.quality)) as Record<string, Record<string, number>> | null)?.ci ?? {};
     const gate = this.measures.flatMap(m => {
       const now = tonight?.[m.id], reading = typeof now === 'number' ? now : base[m.id] ?? null;
@@ -51,7 +64,8 @@ export class PerformanceSynthesis {
       const label = (QualityBands.labels as Record<string, string>)[m.id] ?? m.id, target = m.target ?? null;
       const gate = { m: m.id, base: base[m.id], tonight: typeof now === 'number' };
       return [{ id: m.id, label, target, unit: m.unit, reading, status: this.status(reading, target, gate),
-        source: typeof now === 'number' ? 'the experience gate tonight' : `${this.quality}, ci.${m.id}` }];
+        source: typeof now !== 'number' ? `${this.quality}, ci.${m.id}` : night ? night.said
+          : 'the experience gate tonight' }];
     });
     const kept = (this.json(join(root, this.kept)) as { readings?: Kept[] } | null)?.readings ?? [];
     return [...gate, ...kept.map(k => ({ id: k.id, label: k.label, target: k.target ?? null, unit: k.unit,

@@ -33,6 +33,16 @@ describe('the health meter\'s performance synthesis', () => {
       expect(PerformanceSynthesis.said(kept[2]!)).toBe('414 ms to 592 ms');
       const tonight = PerformanceSynthesis.rows(root, { QUALITY_READINGS: join(root, 'q.json') });
       expect([tonight[0]!.status, tonight[0]!.source]).toEqual(['met', 'the experience gate tonight']);
+      // A night's numbers kept on the health page are read locally while fresh, before the kept band (OR-9223: the
+      // band's start read 4.73 s where the nightly of 16 December had read 3.04 s); stale, the band again.
+      mkdirSync(join(root, 'doc/architecture'), { recursive: true });
+      writeFileSync(join(root, PerformanceSynthesis.health), JSON.stringify({ readings: { performance: { said: '',
+        at: '2026-12-16T08:39:08.913Z', from: 'experience gate, nightly run 1', fresh: 2,
+        numbers: { start: 3040 } } } }));
+      const night = PerformanceSynthesis.rows(root, {}, Date.parse('2026-12-17T00:00:00Z'));
+      expect([night[0]!.reading, night[0]!.source]).toEqual([3040, 'the experience gate on 2026-12-16 (nightly run 1)']);
+      expect(night[1]!.source).toBe(`${PerformanceSynthesis.quality}, ci.leg`);
+      expect(PerformanceSynthesis.rows(root, {}, Date.parse('2026-12-20T00:00:00Z'))[0]!.reading).toBe(5361);
     } finally {
       rmSync(root, { recursive: true });
     }
