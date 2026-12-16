@@ -248,7 +248,7 @@ export class PlaySession {
   // A journey (travel:place), as the page sets out on one from the map: leg by leg (Travel.go), its last told.
   // act: the grounded act the command's row carries, where the client sends it (see CommandCoordinator).
   async leg(command: string, controller: CombatController = PlaySession.auto, act?: string): Promise<CampaignEvent> {
-    if (!PlaySession.taking(command)) { await this.soon(); await this.dueFirst(); }
+    if (!PlaySession.taking(command)) { await this.soon(); }
     if (command.startsWith('travel:')) {
       // Each leg's fight is the player's, as on the page: the terminal's journeys had fought it for them (Wynn struck
       // at Tenebraetumulo's door with no choice put: M21's playability investigation).
@@ -323,6 +323,8 @@ export class PlaySession {
   private async performing(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent> {
     this.seal();
     if (!PlaySession.taking(command)) { await this.soon(); }
+    const due = PlaySession.taking(command) ? [] : this.dueNow(command);
+    if (due.length) { await this.takingUp(`take-up:${due.join(',')}`); }
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
@@ -399,14 +401,13 @@ export class PlaySession {
   }
   private soonTaken?: Promise<void>;
   // What the world holds to its day (PendingPlacement.due) that is due now, taken up by the session's own step before
-  // the next a player takes (leg: the terminal's, the runner's), as the page's host takes it up between frames
-  // (EngineTakeUp): they had taken it after the command that brought it, whose own record then lacked it (OR-9360).
-  // Never within a journey's legs (each performed, as the page performs its own), which draw nothing of it.
-  private async dueFirst(): Promise<void> {
-    if (this.busy || !this.taker || !PendingPlacements.holdsDue(this.campaign)) { return; }
-    const goes = this.campaign.offered().flatMap(a => Crossing.whither(a) ?? []);
-    const due = PendingPlacements.dueNow(this.campaign, goes);
-    if (due.length) { await this.takingUp(`take-up:${due.join(',')}`); }
+  // the next command, in every client alike, as the page's host takes it up between frames (EngineTakeUp): the
+  // terminal and the runner had taken it after the command that brought it, whose own record then lacked it (OR-9360).
+  // Never as a journey sets out or within its legs (Travel.journeying), which draw nothing of it.
+  private dueNow(command: string): string[] {
+    if (this.busy || !this.taker || command.startsWith('travel:') || Travel.journeying(this.campaign)
+      || !PendingPlacements.holdsDue(this.campaign)) { return []; }
+    return PendingPlacements.dueNow(this.campaign, this.campaign.offered().flatMap(a => Crossing.whither(a) ?? []));
   }
   // How what is held back is taken up: the session's frontier's, or where it has none (a game resumed from a
   // checkpoint), from where its world was drawn in this process (PendingPlacements.assembled).
