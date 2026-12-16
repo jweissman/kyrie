@@ -194,6 +194,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: world, origin: 'order', opening: 'oubliette',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const aims: string[] = [], labels: string[] = [], c = () => host.played!.campaign, w = () => c().world;
+    const under: [string, string][] = [];
     let forecast: ReturnType<typeof morrow> | undefined;
     for (let acts = 0; acts < 30; acts++) {
       const aim = f.screen.aims?.find(a => a.followed)?.id;
@@ -204,7 +205,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       const gilt = GoldFollower.rows(f).filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
       expect(gold?.command, `nothing gold at ${f.screen.place.name} under ${aim}`).toBeDefined();
-      labels.push(gold!.label);
+      labels.push(gold!.label); under.push([step, gold!.command!]);
       // The ambush by the outcome asked, the climb made; the rest as the die falls.
       c().forced = step === 'o_climb' ? 'pass' : step === 'o_kell' || step === 'o_parley' ? take : undefined;
       f = await fought(host, gold!.command!);
@@ -217,8 +218,13 @@ describe('the contested opening, the oubliette under the mill', () => {
     const out = take === 'pass' ? ['o_pit'] : ['o_climb', 'o_pit'];
     const yard = take === 'pass' ? ['o_parley'] : ['o_parley', 'o_morrow'];
     // Wenna asked how to get out once the pit is lit (OR-8721): her plan is hers to tell when asked.
+    // Aled cut loose under the aim that says so, o_miller, in its turn (OR-9180: on s0 the gold had led to him first
+    // under the aim to take the gear back, the help the yard's fight wants led under words that named something else).
     expect(aims, `${aims.join(' ')}`).toEqual(['o_dark', 'o_out', 'o_ruse', 'o_kell', ...out, 'o_gear', 'o_rats', 'o_bar',
-      'o_wenna', 'o_bell', 'o_yard', ...yard]);
+      'o_wenna', 'o_miller', 'o_bell', 'o_yard', ...yard]);
+    expect(under.filter(([, command]) => command === 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft'))
+      .toEqual([['o_miller', 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft']]);
+    expect(under.find(([aim]) => aim === 'o_gear')?.[1]).toMatch(/^take_pile\(/);
     expect(labels).toContain('Tell Morrow he has no right to the mill · likely · one try');
     // The knots tied by gold alone (OR-7728): Wenna won by rescue, the bell-rope cut, Morrow talked round or beaten;
     // the captain a warrior of the fourth level in mail, a real danger (OR-9160), whose way round is the talk: the gold
@@ -572,4 +578,25 @@ describe('the contested opening, the oubliette under the mill', () => {
       expect(j.latest).toContain('drop you through the grate');
       expect(j.choices().filter(c => /Morrow|captain/i.test(c.label) && /^Attack|^Fight/.test(c.label))).toEqual([]);
     }, 300000);
+});
+
+describe('the oubliette\'s yard, as told', () => {
+  // Each line of the yard said once as the company comes up into it (OR-9182: Morrow's "Cut loose, miller?" had been
+  // told twice, with the arrival's lines and again after the yard's description): Aled cut loose in his turn, the
+  // bell-rope cut; and cut loose first, alone, the bell left to ring.
+  it('tells each line of the yard once on arrival, Aled cut loose', async () => {
+    const once = (text: string) => {
+      const lines = [...text.matchAll(/‘[^’]*’|'[^']*'/g)].map(m => m[0]);
+      expect(lines.some(l => /Cut loose, miller/.test(l)), text).toBe(true);
+      expect(lines.filter((l, i) => lines.indexOf(l) !== i), text).toEqual([]);
+    };
+    const j = await begin('s0');
+    await armed(j);
+    await j.play('Cut Aled Hale loose', 'Cut the bell-rope', 'Up to the mill yard');
+    once(j.latest.split('\n').at(-1)!);
+    const k = await begin('s0');
+    await freed(k);
+    await k.play('To the wheel-race cellar', 'Cut Aled Hale loose', 'Up to the mill yard');
+    once(k.latest.split('\n').at(-1)!);
+  }, 60000);
 });

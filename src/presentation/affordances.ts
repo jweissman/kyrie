@@ -132,8 +132,7 @@ export class Affordances {
   private static subject(s: SceneSubject, screen: Screen, r: Reading): Candidate[] {
     // One who has joined is never talked to for the aim's sake; but what is done with them that the aim waits on is
     // its step (the oubliette's ruse: the fire banked, Wenna calling up to Kell, had been gold nowhere).
-    if (s.kind === 'companion') { return this.remains(s, r); }
-    if (s.state) { return this.remains(s, r); }
+    if (s.kind === 'companion' || s.state) { return this.remains(s, r); }
     if (SceneModel.threat(s)) { return this.threat(s, r, ThreatBearing.asked(s, screen)); }
     // Talking to them, or looking at it, is one choice; what is done about them stands beside it (see Attending).
     const opener = s.choices.find(c => !!c.opens);
@@ -142,10 +141,13 @@ export class Affordances {
     if (opener) { return [...this.choice(s, opener, screen, r), ...this.deeds(s, opener, r),
       ...this.remains({ ...s, choices: s.choices.filter(c => Attending.unspoken(c)) }, r)]; }
     // An animal, or a creature of no danger: its first gentle act, for what is new about it; or one who could join.
+    // And what the aim followed waits on, where that act is it (OR-9180: Aled roped to the wheel-shaft, the aim to cut
+    // him loose followed, his one deed had been led as a companion's only, and the gold gone to Wenna's talk).
     const joining = Leaves.joining(s.choices, r), gentle = joining ?? this.gentle(s.choices, r);
     if (!gentle) { return []; }
-    const whys: Why[] = [...r.signs.has(s.id) ? ['sign' as const] : [], ...r.life === s.id ? ['life' as const] : [],
-      ...this.about([gentle], r) ? ['about' as const] : [], ...this.ownWhy([gentle], r), ...this.joins(s.id, r, joining)];
+    const whys: Why[] = [...Leaves.advance(gentle, r), ...r.signs.has(s.id) ? ['sign' as const] : [],
+      ...r.life === s.id ? ['life' as const] : [], ...this.about([gentle], r) ? ['about' as const] : [],
+      ...this.ownWhy([gentle], r), ...this.joins(s.id, r, joining)];
     return [this.candidate(gentle, { subject: s.id, kind: 'act', whys, r })];
   }
   // An opener, or the ways of a choice within it led in its place (see Alternatives); an occasion engaged in, its own
