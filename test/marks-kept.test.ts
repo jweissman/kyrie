@@ -1,3 +1,4 @@
+import { Earned } from 'kyr-lang';
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -24,6 +25,9 @@ describe('a mark on the page', () => {
   it('tells one search for one place, with what is known of the place under it', async () => {
     const j = Journey.of(await DrawnWorld.start('kahitude', { origin: 'lost',
       party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
+    // On the earned stage: Silverford lies hexes off, and the work's own aim, what is known of it, is given only with
+    // a map (OR-8852).
+    Earned.grant(j.campaign);
     const aims = Glanced.of(j.session).screen.aims ?? [];
     const sister = aims.find(a => /sister/.test(a.text))!;
     expect(aims.filter(a => /Silverford/.test(a.text)).map(a => a.id)).toEqual([sister.id]);
