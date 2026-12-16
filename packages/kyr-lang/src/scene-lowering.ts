@@ -17,6 +17,7 @@ import { SceneCounters } from './scene-counters';
 import { SceneHeads } from './scene-heads';
 import { SceneCast } from './scene-cast';
 import { SceneSets } from './scene-sets';
+import { SceneSources } from './scene-sources';
 
 // The scene script lowered to World Kyr (OR-5630; doc/design/direction-2026-12-01-authoring.md): every .scene file of
 // a module read at once (its cast and sets are the module's), each lowered to a Module of World Kyr, page by page
@@ -74,6 +75,9 @@ export class SceneLowering {
       // `gear: …`: the company's gear taken from it at the start, laid where the opening's manifest holds it, by the
       // opening's own slot ({held}: StockOpenings.write).
       if (f.front.gear) { declared.set('held', '{held}'); }
+      // `company: You`: the company the script's you is, where the script stands alone (the oubliette, OR-8097): its
+      // module's party, as an opening's module is bound to it.
+      if (f.front.company) { declared.set('company', SceneValues.entity('party', 'group', f.front.company.trim())); }
       // `claims:` and `facts:`: what its people hold true, and what tells for or against it (belief.kyr).
       for (const d of SceneClaims.lower(f.front, names, f.file)) { declared.set(`claim_${declared.size}`, d); }
       // `flags:`: the facts the script keeps for itself, declared by the glossary that names them.
@@ -101,6 +105,8 @@ export class SceneLowering {
           if (SceneOptions.has(page)) { SceneOptions.lower(page, at); } else { ScenePages.lower(page, at); }
         }
       } finally { SceneHeads.glossary = undefined; }
+      // Where its sections' told lines were written, beside its pages' (SceneSources): a page's own stands.
+      for (const [id, o] of Object.entries(SceneSources.of(f, names))) { origins[id] ??= o; }
       const own = [...declared].filter(([k]) => !before.has(k)).map(([, v]) => v);
       const flags = i ? [] : [...open].map(p => SceneValues.relation(`${p}_open`, ['group']))
         .concat([...done].map(p => SceneValues.relation(`${p}_done`, ['group'])));

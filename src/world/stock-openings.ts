@@ -111,15 +111,28 @@ export class StockOpenings {
     return every.length >= n ? every.slice(0, n) : [undefined];
   }
   static async load(base: BundleSource, id: string): Promise<StockOpening> {
+    const { manifest, at } = await this.manifest(base, id);
+    return { manifest, source: await this.source(base, manifest.source, at),
+      ...manifest.after ? { after: await base.read(base.resolve(manifest.after, at)) } : {} };
+  }
+  // The opening's manifest by its id, and where it was read.
+  private static async manifest(base: BundleSource, id: string): Promise<{ manifest: OpeningManifest; at: string }> {
     const index = base.resolve(this.library);
     const list = JSON.parse(await base.read(index)) as { openings: string[] };
     for (const file of list.openings) {
       const at = base.resolve(file, index), manifest = JSON.parse(await base.read(at)) as OpeningManifest;
-      if (manifest.id !== id) { continue; }
-      return { manifest, source: await this.source(base, manifest.source, at),
-        ...manifest.after ? { after: await base.read(base.resolve(manifest.after, at)) } : {} };
+      if (manifest.id === id) { return { manifest, at }; }
     }
     throw new Error(`No opening ${id} (${this.library})`);
+  }
+  // Where each of its declarations was written, by its id as the opening's module installs it (`oubliette__pit_dark_1`:
+  // `opening.scene:336`): what each line a command's result tells under its id (the act, each perception) names as
+  // its source (the architecture review of 21 December, item 7). Its scripts' alone: a Kyr's declarations name none.
+  static async written(base: BundleSource, id: string): Promise<Record<string, string>> {
+    const { manifest, at } = await this.manifest(base, id);
+    const paths = (typeof manifest.source === 'string' ? [manifest.source] : manifest.source).map(f => base.resolve(f, at));
+    const origins = await SceneModules.origins(paths, base);
+    return Object.fromEntries(Object.entries(origins).map(([k, v]) => [`${id}__${k}`, v]));
   }
   // Its source as one module's Kyr: each file read (a scene script lowered), their bodies under the first's head.
   static async source(base: BundleSource, source: string | string[], at: string): Promise<string> {

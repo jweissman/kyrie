@@ -515,14 +515,14 @@ Feature: Openings
   Scenario: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign (OR-8022)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
+    Test: says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
       here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
 
   Scenario: writes each reference origin its own reason, a known fact said in the dark and read again later (OR-8022)
     Spec: test/small/mill-why.test.ts
     In: the mill's reason for coming
-    Test: writes each reference origin its own reason, a known fact said in the dark and read again later
+    Test: writes each reference origin its own reason, a known fact Wenna tells when asked and read again later
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
       here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
 
@@ -643,7 +643,7 @@ Feature: Openings
   Scenario: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
+    Test: says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter
 
   @OR-8078 @P2 @requirement
   Scenario: The wait while the world is drawn filled by the opening's own first lines
@@ -786,7 +786,7 @@ Feature: Openings
   Scenario: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
-    Test: says the life's own reason in the dark: the order's scribe came with the brothers' sealed letter
+    Test: says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter
 
   Scenario: takes Kell off the ladder by Wenna’s plan, and the grate stands open
     Spec: test/features/world/the-contested-opening.pin.test.ts
@@ -1064,3 +1064,8 @@ Feature: Openings
     Spec: test/features/world/the-ravine.pin.test.ts
     In: the ravine's knot
     Test: met at the top by the ladder, past the spider on its foot, and fought: Teague sworn to have the copper yet
+
+  Scenario: Wenna's knowledge paced: told when the company has grounds, each telling naming its script line (OR-8721)
+    Spec: test/opening-players.test.ts
+    In: World › Wenna's knowledge, paced
+    Test: tells, at each step, only what the company has grounds to hear

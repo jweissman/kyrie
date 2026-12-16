@@ -9,6 +9,9 @@ import { Glanced } from './support/glanced';
 import { GoldRounds } from './support/gold-rounds';
 import { HonestPlayer } from './support/honest-player';
 import { ModuleWriter } from 'kyr-lang';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { StockOpenings } from '../src/world/stock-openings';
+import { readFileSync } from 'node:fs';
 
 // The opening's successive revelations (OR-441) played by the cheap players of the acceptance ladder, out of the adit:
 // the gold-follower (the autoplay laboratory's gold temper, every step checked by its invariants), and a cold walk that
@@ -149,7 +152,8 @@ const played = async (j: Journey, steps: (string | [string, 'pass' | 'fail'])[],
 const fight = async (j: Journey, broken: string[]) => {
   for (let n = 0; n < 16 && j.offers('Attack'); n++) { await played(j, ['Attack'], broken); }
 };
-const lit: [string, 'pass'][] = [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass']];
+const lit: [string, 'pass'][] = [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
+  ['Ask Wenna how to get out', 'pass']];
 // Out of the pit by Wenna's ruse, the gear taken back, the rats fought: the first fight, with Wenna still below.
 const below = async (j: Journey, broken: string[], asked: string[] = []) => {
   await played(j, [...lit, ...asked, 'Bank the fire', ['Take Kell as he steps off the ladder', 'pass'],
@@ -263,7 +267,7 @@ const hp = (j: Journey) => j.screen().party.map(m => [m.hp, m.maxHp]);
 describe("the oubliette's cold plays", () => {
   it('says noon as to come only before it, and the hanging as done after it (OR-8803)', async () => {
     const j = await thief(), seen = () => j.screen().observed.map(o => o.text).join(' ');
-    expect(seen()).toMatch(/hangs my father from our own wheel at noon/);
+    expect(seen()).toMatch(/hangs my father at noon/);
     await j.play('Wait an hour', 'Wait an hour', 'Wait an hour', 'Wait an hour');
     await j.play('Wait an hour');
     expect(j.holds('dead', 'oubliette__miller')).toBe(true);
@@ -304,4 +308,105 @@ describe("the oubliette's cold plays", () => {
       expect(hp(j)[0]![0]).toBe(hp(j)[0]![1]!);
       expect(broken).toEqual([]);
     }, 60000);
+});
+
+// Feature pins: see test/features/choice/consequence.pin.test.ts. World › Wenna's knowledge, paced (OR-8721, the
+// owner's playtest of 18 December: "Wenna just gives you all this exposition at once; but it needs to be processed
+// more gradually than that"; the architecture review of 21 December, item 7). Every new life begins in the oubliette.
+// What Wenna says comes when the company has grounds to hear it, and each telling says why she says it now:
+// - woken, in the dark, she says what she needs (a light: her tinder is wet, and the life lies on the only dry straw)
+//   and why (Morrow hangs her father at noon), and nothing else;
+// - asked, she says who she is and why she is in the water, how the life came to be down here (its origin's reason, a
+//   fact it knows from the start), and where it is (the toll-pit, Kell on the grate with the key);
+// - seen (the pit lit), Morrow hears the light and says his threat through the grate himself;
+// - asked how to get out, once the pit is lit and she can see the one she is trusting, her plan (Kell, who wants the
+//   silver more than Morrow does, brought down the ladder by her word);
+// - the charter's silver and Morrow's band are hers to tell only once the threat is known.
+// The walk is the oubliette's own (begin: a warrior on s0), its lines read from what each act told. And each act
+// and each line it told, as the command's result keeps them by their ids, names the script line it was written at
+// (StockOpenings.written; item 7: "preserve source identity into the command result"), the words told found there.
+// What Wenna says on the screen as it stands (heard in the dark), or in the act just taken.
+const hers = (text: string): string[] => [...text.matchAll(/'[^']*'(?:,? says Wenna[^']*'[^']*')?/g)].map(m => m[0]);
+const knows = (j: Journey, fact: string) => j.holds('knows', 'party', `oubliette__${fact}`);
+const told = ['tollpit', 'plan', 'charter', 'band', 'lawless'];
+const known = (j: Journey) => told.filter(f => knows(j, f));
+const script = readFileSync('data/openings/oubliette/opening.scene', 'utf8').split('\n');
+const written = await StockOpenings.written(NodeBundleSource.shared, 'oubliette');
+// Each act played (sourced), then its result's act and every line it told of the opening's own: its source line
+// named, and the first words told written there or on the lines of its block under it.
+const sourced = async (j: Journey, ...acts: string[]): Promise<void> => {
+  for (const act of acts) {
+    await j.play(act);
+    const result = j.campaign.history.at(-1)!, id = result.action.split('(')[0]!;
+    // The opening's own (a shared rule's act, talk_to, is the rules' and named by them).
+    const lines = [{ id, text: '' }, ...(result.perceptions ?? []).filter(p => p.kind !== 'discovery')]
+      .filter(p => p.id.startsWith('oubliette__'));
+    for (const l of lines) {
+      const at = written[l.id.split('@')[0]!];
+      expect(at ?? `${act}: ${l.id} names no source line`).toMatch(/^opening\.scene:\d+$/);
+      const n = Number(at!.split(':')[1]), block = script.slice(n - 1, n + 4).join(' ');
+      const first = /[A-Za-z][\w’']*(?:\s+[\w’']+){0,2}/.exec(l.text.replace(/^'/, ''))?.[0] ?? '';
+      expect(block, `${l.id} at ${at}`).toContain(first);
+    }
+  }
+};
+
+describe("World › Wenna's knowledge, paced", () => {
+  it('tells, at each step, only what the company has grounds to hear', async () => {
+    const j = await begin();
+    // Woken, in the dark: her need and why, in two lines, and nothing she knows besides.
+    const dark = j.screen().observed.filter(o => /says Wenna/.test(o.text)).map(o => o.text);
+    expect(dark).toHaveLength(2);
+    expect(dark[0]).toMatch(/Wake up/);
+    expect(dark[1]).toMatch(/Morrow hangs my father at noon.*My tinder.s wet.*only dry straw.*Have you a light\?/);
+    expect(dark.join(' ')).not.toMatch(/loft|clerk|map|sister|toll-pit|Kell wants|charter|forty years/i);
+    expect(known(j)).toEqual([]);
+    // What she can be asked in the dark: who she is, how the life came here, where it is; never the way out, which
+    // waits on a light, nor the silver or Morrow, which wait on his threat.
+    expect(j.offers('Ask Wenna who she is')).toBe(true);
+    expect(j.offers('Ask Wenna how you came to be down here')).toBe(true);
+    expect(j.offers('Ask Wenna where you are')).toBe(true);
+    expect(j.offers('Ask Wenna how to get out')).toBe(false);
+    expect(j.offers('Ask Wenna about the toll-silver')).toBe(false);
+    expect(j.offers('Ask Wenna about Morrow')).toBe(false);
+
+    // Asked: why she is in the water.
+    await sourced(j, 'Ask Wenna who she is');
+    expect(j.latest).toMatch(/Morrow took our mill at midnight, and I spat in his face\. So he threw me in the wet/);
+    // Asked: the life's own reason, a fact it knew (the wanderer's: the loft).
+    expect(knows(j, 'why_default')).toBe(true);
+    await sourced(j, 'Ask Wenna how you came to be down here');
+    expect(j.latest).toMatch(/You paid a penny to sleep in our loft/);
+    // Asked: where it is, and who holds the key.
+    await sourced(j, 'Ask Wenna where you are');
+    expect(j.latest).toMatch(/The toll-pit under our mill\. The grate.s bolted from above, and Kell sits on it/);
+    expect(known(j)).toEqual(['tollpit']);
+
+    // Seen: the pit lit, Morrow hears it and says his threat himself; Wenna says only what the light asks of her.
+    await sourced(j, 'Strike a match, three left', 'Strike a match, two left', 'Strike a match, one left');
+    expect(j.holds('benighted', 'party')).toBe(false);
+    expect(j.latest).toMatch(/Hear me, miller.s girl!/);
+    expect(j.latest).not.toMatch(/Kell wants the silver/);
+    expect(knows(j, 'threat')).toBe(true);
+    expect(known(j)).toEqual(['tollpit']);
+    // Now the silver and Morrow can be asked of her, and the way out, the light being made.
+    for (const ask of ['Ask Wenna how to get out', 'Ask Wenna about the toll-silver', 'Ask Wenna about Morrow']) {
+      expect(j.offers(ask)).toBe(true);
+    }
+
+    // Asked how to get out: her plan, two lines, and the knowledge it is.
+    await sourced(j, 'Ask Wenna how to get out');
+    const plan = hers(j.latest).filter(l => /Kell|fire|ladder/.test(l));
+    expect(plan.length).toBeLessThanOrEqual(2);
+    expect(j.latest).toMatch(/Kell wants the silver more than Morrow does/);
+    expect(known(j)).toEqual(['tollpit', 'plan']);
+    expect(j.offers('Bank the fire under the straw')).toBe(true);
+    expect(j.offers('Ask Wenna how to get out')).toBe(false);
+
+    // Asked: the silver (the charter), then Morrow (his band, and his want of right).
+    await sourced(j, 'Talk to Wenna Hale', 'Ask Wenna about the toll-silver');
+    expect(known(j)).toEqual(['tollpit', 'plan', 'charter']);
+    await sourced(j, 'Ask Wenna about Morrow');
+    expect(known(j)).toEqual(['tollpit', 'plan', 'charter', 'band', 'lawless']);
+  }, 60000);
 });

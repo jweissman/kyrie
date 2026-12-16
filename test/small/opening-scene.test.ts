@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { SceneLint } from '../../src/cli/scene-lint';
@@ -24,7 +24,6 @@ describe('an opening in scene form', () => {
   // the front matter's facts its premise.
   it('lowers the oubliette\'s stakes, talk, facts, flags, aims and clock from the script alone', async () => {
     const o = await StockOpenings.load(NodeBundleSource.shared, 'oubliette'), source = DeclaredLines.text(o.source);
-    const kyr = readFileSync('data/openings/oubliette/opening.kyr', 'utf8');
     expect(source).toContain('Situation mill_held "The mill at the ford" at pit {');
     // Morrow resolved four ways (OR-8733): talked round, outwitted, paid or fought.
     expect(source).toContain('Core captain "Captain Morrow in the mill yard, talked round, outwitted, paid or fought" of '
@@ -38,11 +37,22 @@ describe('an opening in scene form', () => {
     expect(source).toMatch(/Topic wenna_silver with wenna "Ask Wenna about the toll-silver" when .* once \{/);
     expect(source).toContain('Entity charter: fact "The mill at the ford keeps the ford toll by an old charter.');
     // And its flags (front matter's flags:, declared by the glossary, private), its aims (## Aims) and its clock (the
-    // EVENTs at noon): none of them Kyr beside the script either.
+    // EVENTs at noon): none of them Kyr beside the script either; nor is anything else (OR-8097): the opening is its
+    // script alone, the company it is bound to its front matter's (company: You), noon twelve o'clock in
+    // the glossary's words, the reason known from the start a front-matter form (known:), whoever joins let go from
+    // where they stood by the act that joins them, and the pit's bed made by the day going on.
     expect(source).toContain('Relation grudge(group, group) private.');
     expect(source).toContain('Objective o_pit when (grateForced(party)) and (not been(party, cellar)) toward cellar ');
-    expect(source).toMatch(/Rule noon_hangs when .* \{ Slay miller\. Retract noosed\(miller\)\./);
-    expect(kyr).not.toMatch(/^\s*(Situation|Topic|Objective|Relation|Entity \w+: fact|Rule noon)\b/m);
+    expect(source).toMatch(new RegExp(String.raw`Rule noon_hangs when \(day\(clock\) > 1 or hour\(clock\) >= 12\) .* `
+      + String.raw`\{ Slay miller\. Retract noosed\(miller\)\.`));
+    expect(o.manifest.source).toBe('opening.scene');
+    expect(existsSync('data/openings/oubliette/opening.kyr')).toBe(false);
+    expect(source).toContain('Entity party: group "You".');
+    expect(source).toMatch(new RegExp(String.raw`Action lever_up_the_race_grating[^]*?On success `
+      + String.raw`\{ Assert travelsWith\(wenna, actor\)\. Retract at\(wenna, pit\)\. \}`));
+    expect(source).toMatch(new RegExp(String.raw`Rule \w+ when \(grateForced\(party\)\) and \(not restful\(pit\)\) `
+      + String.raw`\{ Assert restful\(pit\)\. \}`));
+    expect(source).not.toMatch(/hangsAt|noon\(\)|Goal /);
   });
   // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is
   // written in Kyr; a calling after an ancestry, and a kind alone, as before.

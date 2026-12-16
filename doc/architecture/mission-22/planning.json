@@ -296,7 +296,7 @@
    "OR-8570",
    "OR-8578",
    "OR-8574",
-   "OR-8575", "OR-8659", "OR-8660", "OR-8700", "OR-8701", "OR-8715", "OR-8716", "OR-8718", "OR-8721", "OR-8722", "OR-8726", "OR-8730", "OR-8731", "OR-8744", "OR-8770",
+   "OR-8575", "OR-8659", "OR-8660", "OR-8700", "OR-8701", "OR-8715", "OR-8716", "OR-8718", "OR-8721", "OR-9160", "OR-8722", "OR-8726", "OR-8730", "OR-8731", "OR-8744", "OR-8770",
    "OR-8823", "OR-8825", "OR-8827", "OR-8860", "OR-8923", "OR-8924", "OR-8980", "OR-8981"
   ],
   "outside": {
@@ -421,9 +421,9 @@
     "accept": "main's nightly green, or each spec still red named with its row and moved out of the gating jobs with why"
    },
    {
-    "id": "OR-8097",
-    "owner": "Language builder (OR-6503 closed 16 Dec; the dialect's fence allowlist next)",
-    "accept": "the whole oubliette in the script dialect, zero Kyr on any page, the fence allowlist falling, pins unchanged; read aloud"
+    "id": "OR-9160",
+    "owner": "World stream (variation builder; OR-8721's remainder, oubliette-1221)",
+    "accept": "Morrow a real danger with a way round him; confronting him changes the company's standing with whoever he answers to, a fact the world keeps; a cold round on the paced opening judged on its means"
    }
   ],
   "platform": [

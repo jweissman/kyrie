@@ -58,13 +58,13 @@ describe('the way from Set out now to the first scene', () => {
       expect(frame.screen.dark).toBe(true);
       expect(frame.question?.opening).toBeUndefined();
       // The first scene goes on after the line the wait told over the dark, never saying it again (OR-8078): Wenna's
-      // waking whisper once, on the wait; the scene's telling begins after it, with why the life is down here, said by
-      // her in the dark.
+      // waking whisper once, on the wait; the scene's telling begins after it, with what she needs, said by her through
+      // the bars in the dark (why the life is down here is hers to tell when asked, OR-8721).
       const said = JSON.stringify(frame.leaf), beats = page.state.setting?.origins?.[0]?.opening?.beats ?? [];
       expect(beats.length).toBe(1);
       expect(beats.filter(b => said.includes(Typography.curl(b).slice(0, 40)))).toEqual([]);
-      expect(said).toContain('says Wenna, in the dark');
-      expect(said).toContain('Morrow hangs my father from our own wheel at noon');
+      expect(said).toContain('says Wenna, through the bars');
+      expect(said).toContain('Morrow hangs my father at noon');
       // From the press to the first scene, no painting raised: dark to the dark. And what is told while the world is
       // made is the life's own opening, the mill at the ford, its first lines over the dark (OR-8078), no other.
       const set = page.seen.findIndex(x => x.phase === 'loading');
