@@ -85,6 +85,10 @@ export class EngineTakeUp {
       .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
+  // What the world held through the first frame, taken up now where nothing holds it off (EngineHost.saving).
+  first(session: PlaySession | undefined): Promise<unknown> {
+    return !this.still && session?.holding() ? this.soon(session) : Promise.resolve();
+  }
   // Settled: whatever is being taken up, taken up.
   settled(): Promise<unknown> { return this.taking ?? Promise.resolve(); }
   // A command pressed: what is being taken up is given up at its next module and put back (the command that then
