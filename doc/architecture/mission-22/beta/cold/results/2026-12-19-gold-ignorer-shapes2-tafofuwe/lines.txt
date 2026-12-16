@@ -1,0 +1,75 @@
+{"act":"company/0:Feel through the straw"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:on"}
+{"act":"company/0:Strike a match, three left · beyond you"}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Strike a match, two left · an even chance"}
+{"act":"company/0:Strike a match, one left · an even chance"}
+{"act":"company/0:Search here"}
+{"look":true}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"company/0:Take Kell as he steps off the ladder · likely · one try"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"company/0:Search here"}
+{"act":"oubliette__held_1#look"}
+{"act":"oubliette__held_3#look"}
+{"act":"oubliette__held_2#look"}
+{"act":"fight:dirty_trick:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"company/0:Lift the wheel-pit flags and dig"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"oubliette__bellrope#look"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"oubliette__held_4#look"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:place"}
+{"act":"company/0:Slip out through the wheel-slot to the ford · an even chance · one try"}
+{"look":true}
+{"act":"origin__pedlar/0:Stand up to the robbers · an even chance · one try"}
+{"act":"fight:melee:origin__robbers_person_2"}
+{"act":"company/0:Wait an hour"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_shrine"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"take_leave(region__s1_priest)"}
+{"act":"exit:region__s1_green"}
+{"act":"region__w8_head#talk"}
+{"act":"region__w8_head#talk"}
+{"act":"region__w8_head#talk"}
+{"act":"exit:region__s1_wk_shop"}
+{"act":"region__s1_wk_wizard#talk"}
+{"act":"region__s1_wk_wizard/0:Talk/0:Offer the Wizard of the Wicks a hand with the wax"}
+{"act":"region__s1_wk_wizard#talk"}
+{"act":"take_leave(region__s1_wk_wizard)"}
+{"act":"company/0:Search here"}
+{"act":"region__s1_wk_wizard/0:Stoke the stove under the wax"}
+{"act":"company/0:Scrape the soft wax off the boards · an even chance"}
+{"act":"company/0:Scrape the soft wax off the boards · an even chance"}
+{"act":"company/0:Scrape the soft wax off the boards · an even chance"}
+{"act":"region__s1_wk_wizard/0:Search the cabinets for the candle that grows the most · an even chance"}
+{"act":"region__s1_wk_wizard/0:Search the cabinets for the candle that grows the most · an even chance"}
+{"act":"slot_card(the_wick_given1,region__member_party_1,region__tier_abilities)"}
+{"act":"exit:region__s1_green"}
+{"act":"travel:regions1trial__lockup"}
+{"act":"regions1trial__accused#talk"}
+{"act":"regions1trial__evidence#look"}
+{"act":"exit:region__s1_green"}
+{"act":"regions1trial__accuser/0:Show Orabel her own cord on what was found · an even chance · one try"}
+{"act":"region__s1_gt_nell#talk"}
+{"act":"exit:region__s1_wood_edge"}
+{"act":"exit:region__s1_gt_fold"}
+{"act":"region__s1_gt_goat#look"}
+{"act":"travel:region__s1_green"}
+{"act":"region__s1_gt_nell#talk"}

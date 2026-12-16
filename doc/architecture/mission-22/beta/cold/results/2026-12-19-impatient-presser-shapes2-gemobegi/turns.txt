@@ -1,0 +1,2031 @@
+== turn 0 arrive | at region__s1_oubliette_pit | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, morning
+  > It is pitch dark. Without a light you can see nothing.
+  > ‘Wake up,’ says Wenna, a fierce whisper, off to your left, low to the stone. ‘Wake up! You fell hard. Kell threw you down himself, on a sell-sword’s word.’ ‘You paid a penny to sleep in our loft, and broke Kell’s nose when Morrow’s riders came in at midnight,’ says Wenna, in the dark. ‘You picked a bad ford to cross, stranger.’ ‘Morrow hangs my father from our own wheel at noon,’ says Wenna, through the bars. ‘I’ve a flint, and all my tinder’s wet. You’re lying on the only dry straw down here. Have you a light?’
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+== turn 1 outcome | at region__s1_oubliette_pit | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now, and the grate sees only your back.
+  [led] ["oubliette__strike_a_match_three_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, three left · unlikely"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, three left · unlikely | Strike a match, three left · unlikely ['knowledge', 'undertaking']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+== turn 2 outcome | at region__s1_oubliette_pit | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The straw takes. Across the pit, behind a grille in a low drain-arch, a young woman stands to her waist in black water.
+  > ‘Father leaded this grille in himself. Get yourself out, then get me out. Kell wants the silver more than Morrow does. If I tell him I’ll show him where it’s hid, he’ll come down for it alone. He has the key.’
+  > ‘Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.’
+  > A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.
+  > Following: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Ask Wenna about the toll-silver ['knowledge']  
+  R company/0:Search here | Search here   20
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+== turn 3 outcome | at region__s1_oubliette_pit | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > You heap wet straw over the fire until only a red eye shows under it. ‘Kell! Kell, I’ll show you where Father hid it. You alone. Not him.’ ‘Me alone? And the stranger?’ ‘Hasn’t stirred since you threw him. Dead, or near it.’ A key in a lock. A bolt drawn back. The ford-keepers’ ladder comes down, and a lantern after it.
+  > Following: Kell's lantern comes down the ladder. Take him as he steps off it.
+  [led] ["oubliette__take_kell_as_he_steps_off_the_ladder"]
+  [going] {"kind": "step", "act": "company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_kell', "Kell's lantern comes down the ladder. Take him as he steps off it.")]
+  P company/0:Take Kell as he steps off the ladder · an even chance · one try | Take Kell as he steps off the ladder · an even chance · one try ['undertaking']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Wenna Hale: the toll-silver ['knowledge']  
+  R company/0:Search here | Search here   20
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+== turn 4 outcome | at region__s1_oubliette_pit | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > Kell twists away and goes up the ladder like a cat, shouting. ‘Captain! They’re loose in the hole!’ The ladder goes up after him. The bolt slams home. ‘Clever. Then stay down there and rot.’ Boots go off across the boards, and the grate is left unwatched.
+  > Following: Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.
+  [led] ["oubliette__climb_to_the_grate_and_wrench_at_its_rusted_bar"]
+  [going] {"kind": "step", "act": "company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_climb', 'Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.')]
+  P company/0:Climb to the grate and wrench at its rusted bar · an even chance | Climb to the grate and wrench at its rusted bar · an even chance ['undertaking']  10
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Wenna Hale: the toll-silver ['knowledge']  
+  R company/0:Search here | Search here   20
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+== turn 5 outcome | at region__s1_oubliette_pit | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The rusted bar comes out of the stone. You lift the grate on your shoulders and roll out onto the cellar boards.
+  > Following: Up the ford-keepers' ladder, through the grate.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'exploration', 'companionship']  2
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Wenna Hale: the toll-silver ['knowledge']  
+  R company/0:Search here | Search here   20
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R company/0:Rest six hours | Rest six hours   360
+== turn 6 arrive | at region__s1_oubliette_cellar | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the wheel-race cellar
+  > Black water runs under the floor. Grey daylight falls through the wheel-slot.
+  > Your gear lies in a heap by the wheel-shaft, where Morrow’s men threw it.
+  > You see your ring mail, your torch and your ten-foot pole.
+  > Following: Your gear lies in a heap by the wheel-shaft. Take it back.
+  > Need: Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you.
+  [led] ["oubliette__cut_aled_hale_loose_from_the_wheel_shaft", "take_pile(region__member_party_1)"]
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.')]
+  P oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft | Cut Aled Hale loose from the wheel-shaft ['undertaking', 'companionship', 'knowledge']  2
+  P company/0:Gather up what lies here, for Brand | Gather up what lies here, for Brand ['exploration']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here   20
+  R oubliette__held_1#look | Collect your longsword for Brand   
+  R oubliette__held_2#look | Collect your ring mail for Brand   
+  R oubliette__held_3#look | Collect your torch for Brand   
+  R oubliette__held_4#look | Collect your ten-foot pole for Brand   
+  R oubliette__held_5#look | Collect your candle for Brand   
+  R talk_to(oubliette__miller) | Talk to Aled Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   220
+  R travel:region__s1_oubliette_yard | Out to the mill yard at the ford above Streamfield   2
+== turn 7 outcome | at region__s1_oubliette_cellar | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > You gather up what lies here.
+  > You gather your longsword, your ring mail, your torch, your ten-foot pole and your candle.
+  > Following: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.
+  [led] ["oubliette__cut_aled_hale_loose_from_the_wheel_shaft"]
+  [need] ["Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."]
+  [going] {"kind": "gilded", "act": "oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft", "said": "Your aim's fight is beyond you alone: ask Aled Hale, at the wheel-race cellar, to go with you."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft | Cut Aled Hale loose from the wheel-shaft ['undertaking', 'companionship', 'knowledge']  2
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration'] ['warned'] 10
+  R company/0:Search here | Search here  ['warned'] 20
+  R talk_to(oubliette__miller) | Talk to Aled Hale   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 220
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_oubliette_yard | Out to the mill yard at the ford above Streamfield   2
+== turn 8 outcome | at region__s1_oubliette_cellar | Brand, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > The ropes fall. Aled takes his threshing-flail off its hook.
+  > ‘I’ll stand with you.’
+  > Two rats the size of cats come up out of the race, squealing.
+  > ‘Six riders asleep in my barn, and Morrow alone in the yard. Cut that bell-rope, or they’re all on us.’
+  > ‘Forty years of the lord’s share under that floor. The charter gave the mill the toll, and no lord has come for his share since.’
+  > ‘Why not,’ says Aled Hale. ‘It’s not as if anything is keeping me here.’
+  > The race rats are watching you. In 6 minutes they will be on you.
+  [led] ["attack(oubliette__rats)"]
+  [company] ["Aled Hale, human warrior, 13 of 13"]
+  [going] {"kind": "step", "act": "oubliette__rats/0:Attack"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P oubliette__rats/0:Attack | Attack the race rats ['danger', 'undertaking'] ['fight'] 10
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__miller_person__torch) | Light a torch   
+  R light_item(oubliette__miller_person__candle) | Light a candle   
+== turn 9 fight | at None | None
+  > You fall on the race rats.
+  > Rat 1 and Rat 2 scurry at Brand together, teeth first.
+  > Brand 14/14 · Aled Hale 13/13 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:cleave:oubliette__rats_person | Cleave at Rat 1 ['danger']  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:oubliette__rats_person | Sweeping Strike at Rat 1 ['danger']  
+  R fight:sweep:oubliette__rats_person_2 | Sweeping Strike at Rat 2 ['danger']  
+  R fight:taunt:oubliette__rats_person | Taunt at Rat 1 ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+== turn 10 fight | at None | None
+  > Brand uses Sweeping Strike on Rat 1, and it lands, for 10. Rat 1 falls. Brand stands over what is left a moment, breathing hard, and does not look pleased.
+  > Rat 2's gnawing bite misses Brand.
+  > Brand 14/14 · Aled Hale 13/13 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:oubliette__miller_person | Flee []  
+  P fight:auto | Let Aled Hale fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:oubliette__miller_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__miller_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__miller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__rats_person_2 | Sweeping Strike at Rat 2 ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:oubliette__miller_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__miller_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__miller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+== turn 11 fight | at None | None
+  > Aled Hale strikes at Rat 2 and misses.
+  > Rat 2 darts at Brand's ankles, teeth first.
+  > Brand 14/14 · Aled Hale 13/13 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:oubliette__miller_person | Flee []  
+  P fight:auto | Let Aled Hale fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:oubliette__miller_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__miller_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__miller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__rats_person_2 | Sweeping Strike at Rat 2 ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:oubliette__miller_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__miller_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__miller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+== turn 12 fight | at None | None
+  > Aled Hale strikes at Rat 2 and misses.
+  > Rat 2's gnawing bite catches Brand, for 1.
+  > Brand 13/14 · Aled Hale 13/13 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+== turn 13 fight | at None | None
+  > Brand strikes at Rat 2 and misses. Brand bleeds, for 1. Brand's wound festers. Brand swears under their breath and sets their feet again.
+  > Rat 2 darts at Brand's ankles, teeth first.
+  > Brand 12/14 · Aled Hale 13/13 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:oubliette__miller_person | Flee []  
+  P fight:auto | Let Aled Hale fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:oubliette__miller_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__miller_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__miller_person | Second Wind ['danger']  
+  R fight:sweep:oubliette__rats_person_2 | Sweeping Strike at Rat 2 ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:oubliette__miller_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__miller_person | Wait ['danger']  
+  R fight:take_high_ground:oubliette__miller_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+== turn 14 fight | at None | None
+  > Aled Hale strikes at Rat 2 and misses.
+  > Rat 2's gnawing bite catches Brand, for 1.
+  > Brand 11/14 · Aled Hale 13/13 | against you: Rat 1 0/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:cleave:oubliette__rats_person_2 | Cleave at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:oubliette__rats_person_2 | Taunt at Rat 2 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__miller_person | Guard at Aled Hale ['danger']  
+== turn 15 outcome | at region__s1_oubliette_cellar | Brand, human warrior, 11 of 14 | purse {'coin': 12, 'rations': 2}
+  > Brand hits Rat 2 with the longsword, for 5. It falls. Rat 1 is beaten, and yields. It is beaten, and yields.
+  > The fight is won.
+  > The rats slide back into the race and are gone.
+  > Following: Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.
+  [led] ["oubliette__take_the_iron_bar_off_the_wheel_shaft"]
+  [company] ["Aled Hale, human warrior, 13 of 13"]
+  [going] {"kind": "step", "act": "company/0:Take the iron bar off the wheel-shaft"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_bar', "Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna."), ('oubliette__o_bell', "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.")]
+  P company/0:Take the iron bar off the wheel-shaft | Take the iron bar off the wheel-shaft ['undertaking']  1
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  R company/0:Search here | Search here   20
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__miller_person__torch) | Light a torch   
+  R light_item(oubliette__miller_person__candle) | Light a candle   
+  R travel:region__s1_oubliette_yard | Out to the mill yard at the ford above Streamfield   2
+== turn 16 outcome | at region__s1_oubliette_cellar | Brand, human warrior, 11 of 14 | purse {'coin': 12, 'rations': 2}
+  > The bar is cold and heavy, long enough to lever with.
+  > Following: Wenna is under the race-grating. Lever it up with the iron bar.
+  [led] ["oubliette__lever_up_the_race_grating_and_pull_wenna_out", "oubliette__slip_out_through_the_wheel_slot_to_the_ford"]
+  [company] ["Aled Hale, human warrior, 13 of 13"]
+  [going] {"kind": "step", "act": "company/0:Lever up the race-grating, and pull Wenna out"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_wenna', 'Wenna is under the race-grating. Lever it up with the iron bar.'), ('oubliette__o_bell', "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.")]
+  P company/0:Lever up the race-grating, and pull Wenna out | Lever up the race-grating, and pull Wenna out ['undertaking', 'exploration']  10
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  R company/0:Search here | Search here   20
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__miller_person__torch) | Light a torch   
+  R light_item(oubliette__miller_person__candle) | Light a candle   
+  R travel:region__s1_oubliette_yard | Out to the mill yard at the ford above Streamfield   2
+== turn 17 outcome | at region__s1_oubliette_cellar | Brand, human warrior, 11 of 14 | purse {'coin': 12, 'rations': 2}
+  > The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor. ‘Took you long enough.’
+  > ‘Good. Now that bell-rope, before one of them up there leans on it.’
+  > ‘A real blade. Maybe you’re some use after all.’
+  > Following: The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.
+  [led] ["change_thing(oubliette__bellrope_cut)", "oubliette__wenna_morrow"]
+  [company] ["Aled Hale, human warrior, 13 of 13", "Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "oubliette__bellrope#look"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_bell', "The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.")]
+  P oubliette__bellrope#look | Cut the bell-rope ['undertaking', 'exploration']  
+  P oubliette__wenna/0:Talk/0:Ask Wenna about Morrow | Ask Wenna about Morrow ['exploration']  
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  R company/0:Search here | Search here   20
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale ['exploration', 'knowledge']  
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   740
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   200
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R travel:region__s1_oubliette_yard | Out to the mill yard at the ford above Streamfield   2
+== turn 18 outcome | at region__s1_oubliette_cellar | Brand, human warrior, 11 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Now they can sleep till Michaelmas.’
+  > The bell-rope hangs cut, a yard above the floor.
+  > Following: Captain Morrow keeps the mill yard. Stop him before noon.
+  [led] ["oubliette__wenna_morrow", "go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_yard)"]
+  [company] ["Aled Hale, human warrior, 13 of 13", "Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_yard', 'Captain Morrow keeps the mill yard. Stop him before noon.')]
+  P oubliette__wenna/0:Talk/0:Ask Wenna about Morrow | Ask Wenna about Morrow ['undertaking']  
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamfield ['exploration']  2
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  P company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  R company/0:Search here | Search here   20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge', 'undertaking']  
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   740
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   200
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+== turn 19 outcome | at region__s1_oubliette_cellar | Brand, human warrior, 11 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘A sell-sword who calls himself captain. No lord sent him. His six rode till dawn from the upper ford for our silver.’
+  [led] ["go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_yard)"]
+  [company] ["Aled Hale, human warrior, 13 of 13", "Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_yard"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_yard', 'Captain Morrow keeps the mill yard. Stop him before noon.')]
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamfield ['undertaking', 'exploration']  2
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration']  10
+  P company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration']  20
+  P focus:on | Ask Wenna Hale to go on []  
+  R company/0:Search here | Search here   20
+  R oubliette__miller#talk | Ask Aled Hale to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_oubliette_pit | To the oubliette under the mill   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   740
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   200
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+== turn 20 arrive | at region__s1_oubliette_yard | Brand, human warrior, 11 of 14 | purse {'coin': 12, 'rations': 2}
+  > the mill yard at the ford above Streamfield · sunny
+  > Full daylight. The wheel stands still over the ford.
+  > Captain Morrow is here.
+  > Captain Morrow turns from the wheel, his axe already out.
+  > Captain Morrow will give you 10 minutes, no more.
+  > Following: Captain Morrow holds the mill yard by no right. Talk him off it.
+  [led] ["oubliette__tell_morrow_he_has_no_right_to_the_mill"]
+  [company] ["Aled Hale, human warrior, 13 of 13", "Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_parley', 'Captain Morrow holds the mill yard by no right. Talk him off it.'), ('oubliette__o_slip', 'Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.')]
+  P oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try | Tell Morrow he has no right to the mill · likely · one try ['danger', 'undertaking', 'knowledge']  5
+  P oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · an even chance · one try | Tell Morrow the silver lies in the toll-pit · an even chance · one try ['danger', 'knowledge']  5
+  P oubliette__captain/0:Attack | Attack Captain Morrow ['danger'] ['fight'] 10
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+== turn 21 outcome | at region__s1_oubliette_yard | Brand, human warrior, 11 of 14 | purse {'coin': 12, 'rations': 2}
+  > Morrow laughs in your face. ‘Law? Here’s my law.’
+  > Captain Morrow will give you a few minutes, no more.
+  > Following: Captain Morrow stands in the mill yard, under the noose on the wheel. Trick him or beat him.
+  [led] ["attack(oubliette__captain)"]
+  [company] ["Aled Hale, human warrior, 13 of 13", "Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "oubliette__captain/0:Attack"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_morrow', 'Captain Morrow stands in the mill yard, under the noose on the wheel. Trick him or beat him.'), ('oubliette__o_slip', 'Morrow is too much for you. Slip out by the wheel-slot to the ford, and Aled hangs at noon.')]
+  P oubliette__captain/0:Attack | Attack Captain Morrow ['danger', 'undertaking'] ['fight'] 10
+  P oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · an even chance · one try | Tell Morrow the silver lies in the toll-pit · an even chance · one try ['danger', 'knowledge'] ['warned'] 5
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+== turn 22 outcome | at region__s1_oubliette_yard | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > Morrow takes a lantern and goes down the ford-keepers’ ladder. You draw the ladder up after him. ‘Hale! Hale, you dog!’ Without their captain, his riders saddle and splash away over the ford.
+  > Under the boards, Morrow shouts himself hoarse.
+  > ‘Forty years of tolls, and the thief in my own toll-pit.’
+  > Aled lifts the wheel-pit flags and drags the sack out.
+  > ‘Half is yours.’
+  > Aled cuts the noose down from the wheel and stays by his mill.
+  > ‘They rode for Streamfield. I’m coming. I want to see where they stop.’
+  > You gain 30 coin.
+  > The wheel turns again over the ford.
+  > An aim: Go to Sabin's house and ask after the work in Streamfield that others will not do · follow 1
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [next] {"text": "Go to Sabin's house and ask after the work in Streamfield that others will not do.", "follow": "origin__work"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Sabin's house and ask after the work in Streamfield that others will not do.")]
+  P exit:region__s1_approach | To the road down into Streamfield ['exploration']  20
+  P follow:origin__work | Resolve to go to Sabin's house []  
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   720
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R travel:region__s1_green | To the bailey of Streamfield ['exploration']  30
+  R travel:region__s1_taproom | To Sabin's house ['exploration']  31
+== turn 22 inspect | at region__s1_oubliette_yard | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > the mill yard at the ford above Streamfield · 30 Haysel, 9:00 a.m. · sunny
+  > Aled Hale, the miller at the ford, roped to his own wheel-shaft, is here.
+  > Wenna Hale makes the deception check (d20 20 + charisma 1 = 21 against 11).
+  > Following: Go to Sabin's house and ask after the work in Streamfield that others will not do.
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [led] ["travel:region__s1_taproom"]
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "travel:region__s1_taproom"}
+  [next] {"text": "Work is heard of at Sabin's house", "act": "travel:region__s1_taproom", "label": "To Sabin's house"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Sabin's house and ask after the work in Streamfield that others will not do.")]
+  P travel:region__s1_taproom | To Sabin's house ['undertaking', 'exploration']  31
+  P exit:region__s1_approach | To the road down into Streamfield ['exploration']  20
+  P travel:region__s1_green | To the bailey of Streamfield ['exploration']  30
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   720
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+== turn 23 arrive | at region__s1_taproom | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > Sabin's house
+  > A fire of peat and heather in the middle of the floor, and the smoke going up through a gap in the slates. Fleeces are piled on the benches, and crooks lean by the door.
+  > ‘Ziven there is looking for work,’ says Sabin. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > You see the cards on the window table.
+  > The children of Streamfield play at Garrick Thorne killing the Blackwater wolf. He is the town’s hero. Wax runs out under a narrow door off the green, white and warm. A wall was built across the Mistpass at Streamfield long ago, and soldiers have been paid to stand on it ever since. The oldest house in Streamfield is the Marshs’. Above the last roofs of Streamfield the fell goes up to a shoulder of stones. Down at the crossing carters are shouting at somebody over a chain.
+  > Following: Ask Sabin, shepherd and wool-seller at Streamfield, about the fell: what pays in Streamfield comes out of them.
+  [led] ["region__s1_wood_asked"]
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "region__s1_innkeeper#talk"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('origin__work_woods', 'Ask Sabin, shepherd and wool-seller at Streamfield, about the fell: what pays in Streamfield comes out of them.')]
+  P region__s1_innkeeper#talk | Ask Sabin about the fell ['undertaking', 'knowledge']  
+  P region__s1_traveller#talk | Ziven: whether he would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  P region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the bailey of Streamfield   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  R travel:region__s1_shop | To Harbek's store ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Aengus ['exploration']  2
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+== turn 24 outcome | at region__s1_taproom | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > ‘Go up the gill from the head of the lane,’ says Sabin. ‘Bring back wild thyme: there’s a price for it here. Mind the trod under the crag: a bear took a ewe there last summer.’
+  > Sabin looks at your boots before your face.
+  > ‘You’re no shepherd. What brings you up the fell?’
+  > An aim: The old stones stand at the head of the gill · follow 1
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [next] {"text": "The old stones stand at the head of the gill, on the shoulder of the fell.", "follow": "region__s1_wood_go"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones stand at the head of the gill, on the shoulder of the fell. Nobody in Streamfield goes up there.')]
+  P region__s1_innkeeper#talk | Say you are going up to the old stones ['exploration', 'knowledge']  
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_traveller#talk | Ziven: whether he would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Talk/0:Say you have come for herbs | Say you have come for herbs ['exploration', 'knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Say you are only passing through · an even chance · one try | Say you are only passing through · an even chance · one try ['knowledge']  1
+  R region__s1_innkeeper/0:Pay Sabin 5 coin to teach Brand to read the fell | Pay Sabin 5 coin to teach Brand to read the fell ['exploration']  60
+  R region__s1_innkeeper/0:Pay Sabin 5 coin to teach Wenna Hale to read the fell | Pay Sabin 5 coin to teach Wenna Hale to read the fell ['exploration']  60
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the bailey of Streamfield   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  R travel:region__s1_shop | To Harbek's store ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Aengus ['exploration']  2
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell ['exploration']  61
+== turn 25 outcome | at region__s1_taproom | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > ‘Then take the gill,’ says Sabin. ‘It climbs straight up to them, beside the water. Ask at the shrine before you go: Salome knows what is under the stones.’
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones stand at the head of the gill, on the shoulder of the fell. Nobody in Streamfield goes up there.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_innkeeper#talk | Ask Sabin what the matter is in Streamfield ['exploration', 'knowledge']  
+  P region__s1_traveller#talk | Ziven: whether he would come along ['companionship']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Haggle with Sabin · an even chance · one try | Haggle with Sabin · an even chance · one try ['exploration', 'knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Sabin 5 coin to teach Brand to read the fell | Pay Sabin 5 coin to teach Brand to read the fell ['exploration']  60
+  R region__s1_innkeeper/0:Pay Sabin 5 coin to teach Wenna Hale to read the fell | Pay Sabin 5 coin to teach Wenna Hale to read the fell ['exploration']  60
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the bailey of Streamfield   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  R travel:region__s1_shop | To Harbek's store ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Aengus ['exploration']  2
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell ['exploration']  61
+== turn 25 inspect | at region__s1_taproom | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > Sabin's house · 30 Haysel, 9:31 a.m. · sunny
+  > A fire of peat and heather in the middle of the floor, and the smoke going up through a gap in the slates. Fleeces are piled on the benches, and crooks lean by the door. Whoever comes down off the fell comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench. A pair of boots stands at the stair-foot, grey with dust. Everyone here is grumbling about the toll on the road: food is dearer for it, and there is less of it. A board on the wall is ruled into six depths, one under another, the lower ones bare of chalk. Above it Gervase Fennick and Rohese Fennick are cut and struck through: hands the barrow under the fell kept.
+  > A map of the country is pinned up by the door, drawn in a careful hand.
+  > ‘Ziven there is looking for work,’ says Sabin. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > At the window table an old woman lays out patience with cards as soft as cloth. She cheats, slowly and with great care.
+  > The tally-board hangs by the door, chalked with the Company’s work.
+  > Sabin, a shepherd and wool-seller at Streamfield, who keeps sheep, sells fleeces, and hears what is seen up on the fell, is here. Garrick Thorne, a grey, broad old man with a famous sword he no longer draws, is here. Ziven, a scholar, is here. So are Morwen Ashlock and Olive Hale.
+  > Following: The old stones stand at the head of the gill, on the shoulder of the fell. Nobody in Streamfield goes up there.
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [led] ["travel:region__s1_wood_stones", "go(region__s1_inn_door,region__s1_green)"]
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "step", "act": "travel:region__s1_wood_stones"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones stand at the head of the gill, on the shoulder of the fell. Nobody in Streamfield goes up there.')]
+  P travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell ['undertaking', 'exploration']  61
+  P exit:region__s1_green | To the bailey of Streamfield ['exploration']  1
+  P region__s1_innkeeper#talk | Ask Sabin whose boots stand at the stair ['knowledge']  
+  P region__s1_traveller#talk | Ziven: whether he would come along ['companionship']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R region__s1_innkeeper/0:Haggle with Sabin · an even chance · one try | Haggle with Sabin · an even chance · one try ['exploration', 'knowledge']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Sabin 5 coin to teach Brand to read the fell | Pay Sabin 5 coin to teach Brand to read the fell ['exploration']  60
+  R region__s1_innkeeper/0:Pay Sabin 5 coin to teach Wenna Hale to read the fell | Pay Sabin 5 coin to teach Wenna Hale to read the fell ['exploration']  60
+  R region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  R travel:region__s1_shop | To Harbek's store ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Aengus ['exploration']  2
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+== turn 26 arrive | at region__s1_wood_stones | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > the fallen stones on the shoulder of the fell
+  > On the shoulder of the fell the turf rises to a long mound. Great grey stones lie fallen along it, set in a row once by Ferrummons.
+  > You see the humming stone.
+  > Following: Between two of the fallen stones on the shoulder of the fell a stair goes down into the dark. Take more light than seems sensible.
+  [led] ["go(region__s1_wood_down,region__s1_ud)", "go(region__s1_wood_slope,region__s1_wood_ride)"]
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [going] {"kind": "gilded", "act": "exit:region__s1_ud"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('region__s1_wood_below', 'Between two of the fallen stones on the shoulder of the fell a stair goes down into the dark. Take more light than seems sensible.')]
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['undertaking', 'companionship']  2
+  P exit:region__s1_wood_ride | To the drove-way ['exploration']  50
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P travel:region__s1_green | To the bailey of Streamfield []  60
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_wood_edge | To the head of the lane   40
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   630
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   90
+  R light_item(oubliette__held_3) | Light your torch   
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R travel:region__s1_shop | To Harbek's store ['exploration']  61
+  R travel:region__s1_taproom | To Sabin's house   61
+  R travel:region__s1_shrine | To the shrine of Aengus ['exploration']  61
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  61
+  R travel:region__s1_approach | To the road down into Streamfield   70
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   90
+== turn 27 arrive | at region__s1_ud | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > the stair under the fallen stones
+  > Your boot stops at the lip of a ledge. Far below, water drips into still water, slow as a clock.
+  > Need: Dark, a light to hand
+  > Provisions: Food for 2 days · Nothing lit · 2 torches, 2 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [need] ["Dark, a light to hand"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}]
+  aims: []
+  P light:oubliette__held_3 | Brand: light your torch []  
+  P light:oubliette__held_5 | Brand: light your candle []  
+  P light:oubliette__wenna_person__torch | Wenna Hale: light a torch []  
+  R region__s1_ud_waiting#talk | Talk to Gytha ['companionship']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_mouth | Into the barrow under the fell by the way in ['exploration']  2
+  R exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell   2
+  R light:oubliette__wenna_person__candle | Wenna Hale: light a candle   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   630
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   90
+  R travel:region__s1_green | Out to the bailey of Streamfield   62
+== turn 28 outcome | at region__s1_ud | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > Brand lights your torch.
+  > The steps come out on a ledge over a hall that could hold the whole of Streamfield. Its far wall is the bare rock of the fell, and cold air pours past you down into the dark.
+  > The stair ends at a door of dressed stone set in the fell’s rock, older than the turf over it. On the lintel, cut in the old script: FERRUMMONS.
+  > Nothing lives on the ledge. Frost lies white on the rock over the door in every season, and nothing grows in it.
+  > Marks run along the kerb-stones of the forecourt in the old script.
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_mouth | Into the barrow under the fell by the way in ['exploration']  2
+  P region__s1_ud_waiting#talk | Talk to Gytha ['companionship']  
+  P company/0:Search here | Search here ['knowledge']  20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 630
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 90
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   62
+== turn 29 outcome | at region__s1_ud | Brand, human warrior, 11 of 14 | purse {'coin': 42, 'rations': 2}
+  > ‘I got this far alone,’ says Gytha. ‘Not further. Take me down with you: 6 coin.’
+  > Gytha would join the company: a human warrior of level 1, asking 6 coin. Can defend, guard, taunt, steel yourself, cleave, prepare charge, charge, set spear, second wind, sweeping strike.
+  [company] ["Wenna Hale, human warrior, 18 of 18"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_mouth | Into the barrow under the fell by the way in ['exploration']  2
+  P region__s1_ud_waiting#talk | Ask Gytha to join the company ['companionship']  
+  P exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell []  2
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 630
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 90
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   62
+== turn 30 outcome | at region__s1_ud | Brand, human warrior, 11 of 14 | purse {'coin': 36, 'rations': 2}
+  > Gytha counts the coin twice, puts it away, and shoulders her pack. ‘Where are we going, then?’
+  > You give up 6 coin (36 left); Gytha joins you.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_mouth | Into the barrow under the fell by the way in ['exploration']  2
+  P exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 620
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 80
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   62
+== turn 31 arrive | at region__s1_ud_barrow_mouth | Brand, human warrior, 11 of 14 | purse {'coin': 36, 'rations': 2}
+  > the forecourt
+  > Standing stones make a court in the dark under the fell. It curves in to a low door under a lintel of one stone.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_robbers | To the robbers' camp ['exploration']  2
+  P exit:region__s1_ud_barrow_passage/0:Risk the humming thing — Wenna Hale goes first | To the long passage — risk the humming thing — Wenna Hale goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  P exit:region__s1_ud_barrow_passage/0:Look at the humming thing/0:Look closely | Look closely at the humming thing ['exploration']  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_passage/0:Look at the humming thing/0:Prod it with the pole | Prod the humming thing with the pole ['exploration']  2
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 620
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 80
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   64
+== turn 32 outcome | at region__s1_ud_barrow_mouth | Brand, human warrior, 11 of 14 | purse {'coin': 36, 'rations': 2}
+  > You look closely at the humming thing.
+  > The thing is set exactly where anyone going through must knock against it. Whatever is in it is waiting to be knocked over; a pole would do it as well as a passing hip.
+  > Need: Say the quieting words over it: needs lore
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [need] ["Say the quieting words over it: needs lore"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_passage/0:Knock it over with the pole, from well back | Knock it over with the pole, from well back ['exploration']  3
+  P exit:region__s1_ud_barrow_robbers | To the robbers' camp ['exploration']  2
+  P exit:region__s1_ud_barrow_passage/0:Risk the enchanted object — Wenna Hale goes first | To the long passage — risk the enchanted object — Wenna Hale goes first ['exploration', 'danger'] ['trap'] 2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_passage/0:Look at the enchanted object | Prod the enchanted object with the pole ['exploration']  2
+  R exit:region__s1_ud_barrow_passage/0:Lift it whole, slowly, and set it down out of the way | Lift it whole, slowly, and set it down out of the way ['exploration']  3
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 620
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 80
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   64
+== turn 33 outcome | at region__s1_ud_barrow_mouth | Brand, human warrior, 11 of 14 | purse {'coin': 36, 'rations': 2}
+  > It holds, then gives all at once, with a crack anyone near will hear.
+  > The enchanted object is made safe. Whoever goes by now goes by unharmed.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_passage | To the long passage ['exploration']  2
+  P exit:region__s1_ud_barrow_robbers | To the robbers' camp ['exploration']  2
+  P exit:region__s1_ud | Down to the stair under the fallen stones []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 620
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 80
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   64
+== turn 34 arrive | at region__s1_ud_barrow_passage | Brand, human warrior, 11 of 14 | purse {'coin': 36, 'rations': 2}
+  > the long passage
+  > A passage of upright slabs runs into the mound, roofed so low you go bent. The slabs are cut with spirals and lines like roads.
+  > You see the words cut on the passage stone.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_passage_after1_doc#look | Read the words on the passage stone ['exploration', 'knowledge']  
+  P company/0:Search here | Search here ['knowledge']  20
+  P exit:region__s1_ud_barrow_mouth | To the forecourt []  2
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_chamber | To the cross-chamber ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 620
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 80
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   66
+== turn 35 arrive | at region__s1_ud_barrow_chamber | Brand, human warrior, 11 of 14 | purse {'coin': 36, 'rations': 2}
+  > the cross-chamber
+  > The passage opens into a cross-shaped chamber, its roof stepped in to a single capstone. Stone basins of ash stand in the arms.
+  > The grave-robbers are here.
+  > You see scattered coins.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_passage | To the long passage []  2
+  P exit:region__s1_ud_barrow_recess/0:Go | To a side recess ['exploration', 'danger'] ['heard'] 2
+  P region__s1_ud_barrow_chamber_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here  ['warned'] 20
+  R face_down(region__s1_ud_barrow_chamber_dwellers) | Warn the grave-robbers off · an even chance · one try   
+  R pass_off(region__s1_ud_barrow_chamber_dwellers) | Tell the grave-robbers you are after the same thing · an even chance · one try   
+  R region__s1_ud_barrow_chamber_dwellers/0:Ask the grave-robbers to let you by · an even chance · one try | Ask the grave-robbers to let you by · an even chance · one try ['danger'] ['fight'] 3
+  R region__s1_ud_barrow_chamber_dwellers/0:Attack | Attack the grave-robbers ['danger'] ['fight'] 10
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_back_stone | To the back-stone ['exploration']  2
+  R exit:region__s1_ud_barrow_recess/0:Draw out what is in there, and wait for it here | Draw out what is in a side recess, and wait for it here ['exploration', 'danger'] ['fight', 'heard'] 5
+  R exit:region__s1_ud_barrow_recess2 | To the north recess ['exploration']  2
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused', 'warned'] 610
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'warned'] 70
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   68
+== turn 36 fight | at None | None
+  > You fall on the grave-robbers.
+  > Human 1, Human 2 and Human 3 spread out round Brand, to come at once. Together they could bring Brand down.
+  > Brand 11/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Human 1 12/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Gytha fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person | Sweeping Strike at Human 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 37 fight | at None | None
+  > Gytha uses Guard on Brand. Until their guard acts again, blows aimed at Brand meet the guard instead.
+  > Human 1, Human 2 and Human 3 spread out round Brand, to come at once. Together they could bring Brand down.
+  > Brand 11/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Human 1 12/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person | Sweeping Strike at Human 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 38 fight | at None | None
+  > Brand uses Sweeping Strike on Human 1, and misses.
+  > Gytha steps in front of Brand. Human 2 shoots Gytha with the dart, for 7. 'That,' says Gytha through their teeth, 'is going to hurt in the morning.'
+  > Gytha steps in front of Brand. Human 1 hits Gytha with the dagger, for 4.
+  > Gytha steps in front of Brand. Human 3 shoots Gytha with the dart, for 4. Gytha falls.
+  > Brand 11/14 · Wenna Hale 18/18 · Gytha 0/13 | against you: Human 1 12/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person | Sweeping Strike at Human 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+== turn 39 fight | at None | None
+  > Wenna Hale uses Sweeping Strike on Human 1, and misses.
+  > Human 1 strikes at Brand and misses.
+  > Human 2 and Human 3 all draw on Brand.
+  > Brand 11/14 · Wenna Hale 18/18 · Gytha 0/13 | against you: Human 1 12/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+== turn 40 fight | at None | None
+  > Wenna Hale uses Cleave on Human 1, and it lands, for 8. The blow does not tear Human 1's armour.
+  > Human 3 shoots at Brand and misses.
+  > Human 2 lands a telling blow on Brand with the dart, for 6. Brand does not bleed from it.
+  > Brand 5/14 · Wenna Hale 18/18 · Gytha 0/13 | against you: Human 1 4/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+== turn 41 fight | at None | None
+  > Brand strikes at Human 1 and misses. Brand is no longer guarded.
+  > Human 1 hits Wenna Hale with the dagger, for 5.
+  > Human 2 shoots Wenna Hale with the dart, for 6. Wenna Hale straightens from the blow, hurt and hiding it.
+  > Human 3 shoots at Wenna Hale and misses.
+  > Your blows barely bite them, and they keep most of their strength: you could fall back.
+  > Brand 5/14 · Wenna Hale 7/18 · Gytha 0/13 | against you: Human 1 4/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+== turn 42 fight | at None | None
+  > Brand uses Flee. Brand tries to get away, and cannot.
+  > Brand 5/14 · Wenna Hale 7/18 · Gytha 0/13 | against you: Human 1 4/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+== turn 43 arrive | at region__s1_ud_barrow_passage | Brand, human warrior, 5 of 14 | purse {'coin': 36, 'rations': 2}
+  > the long passage
+  > A passage of upright slabs runs into the mound, roofed so low you go bent.
+  > Wenna Hale uses Flee. Wenna Hale gets away.
+  > You are clear of the fight. Gytha is down.
+  > Need: Brand: 5 of 14 · Wenna Hale: 7 of 18 · Gytha: down
+  [led] ["bind_wounds(region__member_s1_ud_waiting_person)"]
+  [company] ["Wenna Hale, human warrior, 7 of 18", "Gytha, human warrior, 0 of 13"]
+  [need] ["Brand: 5 of 14", "Wenna Hale: 7 of 18", "Gytha: down"]
+  [going] {"kind": "gilded", "act": "mend:region__s1_ud_waiting_person", "said": "Gytha is down: the wounds bound before anything else."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P mend:region__s1_ud_waiting_person | Tend Gytha: bind the wounds []  10
+  P region__s1_ud_barrow_passage_after1_doc#look | Read the words on the passage stone ['exploration', 'knowledge']  
+  P exit:region__s1_ud_barrow_chamber | To the cross-chamber []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Ask Gytha to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_mouth | To the forecourt ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 60
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,region__member_party_1) | Take a battleaxe from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a battleaxe from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,region__member_party_1) | Take scale mail from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take scale mail from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a torch from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a ten-foot pole from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a candle from Gytha for Wenna Hale   
+  R travel:region__s1_green | Out to the bailey of Streamfield   66
+== turn 44 outcome | at region__s1_ud_barrow_passage | Brand, human warrior, 5 of 14 | purse {'coin': 36, 'rations': 2}
+  > Gytha’s wounds are bound. At the next rest Gytha will come round.
+  [led] ["go(region__s1_ud_barrow_mouth__s1_ud_barrow_passage,region__s1_ud_barrow_mouth)"]
+  [company] ["Wenna Hale, human warrior, 7 of 18", "Gytha, human warrior, 0 of 13"]
+  [need] ["Brand: 5 of 14", "Wenna Hale: 7 of 18", "Gytha: down"]
+  [going] {"kind": "gilded", "act": "exit:region__s1_ud_barrow_mouth", "said": "Gytha is down, and nothing here mends them: carried to a healer, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_mouth | To the forecourt ['exploration']  2
+  P region__s1_ud_barrow_passage_after1_doc#look | Read the words on the passage stone ['exploration', 'knowledge']  
+  P exit:region__s1_ud_barrow_chamber | To the cross-chamber []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Ask Gytha to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 50
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,region__member_party_1) | Take a battleaxe from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a battleaxe from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,region__member_party_1) | Take scale mail from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take scale mail from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a torch from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a ten-foot pole from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a candle from Gytha for Wenna Hale   
+  R travel:region__s1_green | Out to the bailey of Streamfield   66
+== turn 45 arrive | at region__s1_ud_barrow_mouth | Brand, human warrior, 5 of 14 | purse {'coin': 36, 'rations': 2}
+  > the forecourt
+  > Standing stones make a court in the dark under the fell.
+  [led] ["go(region__s1_ud_in,region__s1_ud)"]
+  [company] ["Wenna Hale, human warrior, 7 of 18", "Gytha, human warrior, 0 of 13"]
+  [need] ["Brand: 5 of 14", "Wenna Hale: 7 of 18", "Gytha: down"]
+  [going] {"kind": "gilded", "act": "exit:region__s1_ud", "said": "Gytha is down, and nothing here mends them: carried to a healer, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud | Down to the stair under the fallen stones []  2
+  P exit:region__s1_ud_barrow_robbers | To the robbers' camp []  2
+  P exit:region__s1_ud_barrow_passage | To the long passage []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Ask Gytha to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,region__member_party_1) | Take a battleaxe from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a battleaxe from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,region__member_party_1) | Take scale mail from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take scale mail from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a torch from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a ten-foot pole from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a candle from Gytha for Wenna Hale   
+  R travel:region__s1_green | Out to the bailey of Streamfield   64
+== turn 46 arrive | at region__s1_ud | Brand, human warrior, 5 of 14 | purse {'coin': 36, 'rations': 2}
+  > the stair under the fallen stones
+  > The stair ends at a door of dressed stone set in the fell’s rock, older than the turf over it.
+  [led] ["go(region__s1_wood_down,region__s1_wood_stones)"]
+  [company] ["Wenna Hale, human warrior, 7 of 18", "Gytha, human warrior, 0 of 13"]
+  [need] ["Brand: 5 of 14", "Wenna Hale: 7 of 18", "Gytha: down"]
+  [going] {"kind": "gilded", "act": "exit:region__s1_wood_stones", "said": "Gytha is down, and nothing here mends them: carried to a healer, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell []  2
+  P exit:region__s1_ud_barrow_mouth | Into the barrow under the fell by the way in []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Ask Gytha to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 50
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,region__member_party_1) | Take a battleaxe from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a battleaxe from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,region__member_party_1) | Take scale mail from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take scale mail from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a torch from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a ten-foot pole from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a candle from Gytha for Wenna Hale   
+  R travel:region__s1_green | Out to the bailey of Streamfield   62
+== turn 47 arrive | at region__s1_wood_stones | Brand, human warrior, 5 of 14 | purse {'coin': 36, 'rations': 2}
+  > the fallen stones on the shoulder of the fell
+  > On the shoulder of the fell the turf rises to a long mound.
+  [led] ["travel:region__s1_shrine"]
+  [company] ["Wenna Hale, human warrior, 7 of 18", "Gytha, human warrior, 0 of 13"]
+  [need] ["Brand: 5 of 14", "Wenna Hale: 7 of 18", "Gytha: down"]
+  [going] {"kind": "gilded", "act": "travel:region__s1_shrine", "said": "Gytha is down, and nothing here mends them: carried to a healer, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P travel:region__s1_shrine | To the shrine of Aengus ['exploration']  61
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P exit:region__s1_wood_ride | To the drove-way ['exploration']  50
+  P travel:region__s1_green | To the bailey of Streamfield []  60
+  R region__s1_ud_waiting#talk | Ask Gytha to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_wood_edge | To the head of the lane   40
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(oubliette__held_5) | Light your candle   
+  R light_item(oubliette__wenna_person__torch) | Light a torch   
+  R light_item(oubliette__wenna_person__candle) | Light a candle   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,region__member_party_1) | Take a battleaxe from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a battleaxe from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,region__member_party_1) | Take scale mail from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take scale mail from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a torch from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a ten-foot pole from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a candle from Gytha for Wenna Hale   
+  R travel:region__s1_shop | To Harbek's store ['exploration']  61
+  R travel:region__s1_taproom | To Sabin's house   61
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  61
+  R travel:region__s1_approach | To the road down into Streamfield   70
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   90
+== turn 48 arrive | at region__s1_shrine | Brand, human warrior, 5 of 14 | purse {'coin': 36, 'rations': 1}
+  > the shrine of Aengus · 30 Haysel, afternoon
+  > A long stone under a roof of shingles: the altar of Aengus, the Young Son. Offerings of tin lie before it.
+  > A room of glass lies in the scree it fell on, down the last field.
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [led] ["rest(region__s1_shrine)"]
+  [company] ["Wenna Hale, human warrior, 7 of 18", "Gytha, human warrior, 0 of 13"]
+  [need] ["Brand: 5 of 14", "Wenna Hale: 7 of 18", "Gytha: down"]
+  [going] {"kind": "gilded", "act": "company/0:Rest six hours", "said": "Gytha: wounds bound. At a rest, Gytha will come round."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P company/0:Rest six hours | Rest six hours []  360
+  P region__s1_priest#talk | Take a pallet by the shrine's fire, and a bowl of what is in the pot from Salome · 1 coin []  
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Brand · 4 coin | Leave an offering, and ask the god's favour for Brand · 4 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Wenna Hale · 4 coin | Leave an offering, and ask the god's favour for Wenna Hale · 4 coin   
+  R region__s1_ud_waiting#talk | Ask Gytha to stay here   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the bailey of Streamfield   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   530
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   350
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,region__member_party_1) | Take a battleaxe from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__battleaxe,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a battleaxe from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,region__member_party_1) | Take scale mail from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__scale,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take scale mail from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a torch from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a ten-foot pole from Gytha for Wenna Hale   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Gytha for Brand   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,oubliette__member_wenna_person) | Take a candle from Gytha for Wenna Hale   
+  R travel:region__s1_shop | To Harbek's store ['exploration']  2
+  R travel:region__s1_taproom | To Sabin's house   2
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:regions1toll__crossing | To the crossing ['exploration']  11
+  R travel:region__s1_wood_edge | To the head of the lane   21
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell   61
+== turn 49 outcome | at region__s1_shrine | Brand, human warrior, 14 of 14 | purse {'coin': 36, 'rations': 1}
+  > 30 Haysel, evening
+  > You eat, bind your hurts and sleep for six hours.
+  > Brand recovers 9 HP (14 HP).
+  > Wenna Hale recovers 11 HP (18 HP).
+  > Gytha comes round, with 1 HP.
+  > Need: Gytha: 1 of 13
+  > Sky: An old crescent moon.
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 1 of 13"]
+  [need] ["Gytha: 1 of 13"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P travel:region__s1_shop | To Harbek's store ['exploration']  2
+  P travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  P region__s1_priest#talk | Take a pallet by the shrine's fire, and a bowl of what is in the pot from Salome · 1 coin []  
+  P exit:region__s1_green | To the bailey of Streamfield []  1
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Brand · 4 coin | Leave an offering, and ask the god's favour for Brand · 4 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Gytha · 4 coin | Leave an offering, and ask the god's favour for Gytha · 4 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Wenna Hale · 4 coin | Leave an offering, and ask the god's favour for Wenna Hale · 4 coin   
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   170
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   170
+  R company/0:Rest six hours | Rest six hours   360
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_taproom | To Sabin's house   2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:regions1toll__crossing | To the crossing ['exploration']  11
+  R travel:region__s1_wood_edge | To the head of the lane   21
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell   101
+== turn 50 outcome | at region__s1_shrine | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > 1 Harvest, morning
+  > You eat what is put in front of you, and sleep long, under a roof.
+  > Gytha recovers 12 HP (13 HP).
+  > You give up 1 coin (35 left).
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P travel:region__s1_shop | To Harbek's store ['exploration']  2
+  P travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  P region__s1_priest#talk | Talk to Salome []  
+  P exit:region__s1_green | To the bailey of Streamfield []  1
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Brand · 4 coin | Leave an offering, and ask the god's favour for Brand · 4 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Gytha · 4 coin | Leave an offering, and ask the god's favour for Gytha · 4 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Wenna Hale · 4 coin | Leave an offering, and ask the god's favour for Wenna Hale · 4 coin   
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   840
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   300
+  R company/0:Rest six hours | Rest six hours   360
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R travel:region__s1_taproom | To Sabin's house   2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:regions1toll__crossing | To the crossing ['exploration']  11
+  R travel:region__s1_wood_edge | To the head of the lane   21
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell   61
+== turn 51 outcome | at region__s1_shrine | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > ‘A stranger!’ says Salome. ‘Sit. Ask.’
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_priest#talk | Ask Salome what the matter is in Streamfield []  
+  P region__s1_priest/0:Talk/0:Ask Salome what lies past the passage-grave | Ask Salome what lies past the passage-grave []  
+  P take_leave(region__s1_priest) | Take your leave of Salome []  
+  P focus:page:1 | Something else… []  
+== turn 52 outcome | at region__s1_shrine | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > ‘Past the passage-grave it is worse,’ says Salome. ‘The ways down there are written on. A word on a wall is read by whoever passes it.’
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P focus:on | Ask Salome to go on []  
+  P region__s1_priest#talk | Ask Salome what the matter is in Streamfield []  
+  P region__s1_priest/0:Talk/0:Ask Salome again what lies past the passage-grave | Ask Salome again what lies past the passage-grave []  
+  P take_leave(region__s1_priest) | Take your leave of Salome []  
+  P focus:page:1 | Something else… []  
+== turn 53 outcome | at region__s1_shrine | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > ‘Births and falls,’ says Salome. ‘The fell takes its tithe in broken legs.’
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_priest#talk | Ask Salome what the shrine is short of ['knowledge']  
+  P region__s1_priest/0:Talk/0:Ask Salome again what lies past the passage-grave | Ask Salome again what lies past the passage-grave []  
+  P take_leave(region__s1_priest) | Take your leave of Salome []  
+  P focus:page:1 | Something else… []  
+== turn 54 outcome | at region__s1_shrine | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > ‘The thatch lets the rain in, and the lamp has no oil,’ says Salome. ‘The bell went down under the stones with the keeper before me. It never came up.’
+  > ‘Have you eaten?’ says Salome. ‘You have come a long way.’
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_priest#talk | Give Salome 5 coin for the shrine []  
+  P region__s1_priest/0:Talk/0:Pay Salome 10 coin to have the thatch mended | Pay Salome 10 coin to have the thatch mended []  
+  P take_leave(region__s1_priest) | Take your leave of Salome []  
+  P focus:page:1 | Something else… []  
+== turn 55 outcome | at region__s1_shrine | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > ‘Come back and tell me how it goes!’ calls Salome after you.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P travel:region__s1_shop | To Harbek's store ['exploration']  2
+  P travel:regions1toll__crossing | To the crossing ['exploration']  11
+  P travel:region__s1_taproom | To Sabin's house []  2
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Brand · 4 coin | Leave an offering, and ask the god's favour for Brand · 4 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Gytha · 4 coin | Leave an offering, and ask the god's favour for Gytha · 4 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Wenna Hale · 4 coin | Leave an offering, and ask the god's favour for Wenna Hale · 4 coin   
+  R region__s1_priest#talk | Talk to Salome   
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_green | To the bailey of Streamfield   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   840
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   300
+  R company/0:Rest six hours | Rest six hours   360
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:region__s1_wood_edge | To the head of the lane   21
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell   61
+== turn 56 arrive | at region__s1_shop | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > Harbek's store
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  P travel:regions1toll__crossing | To the crossing ['exploration']  11
+  P region__s1_merchant#talk | Talk to Harbek []  
+  P exit:region__s1_green | To the bailey of Streamfield []  1
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   830
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   290
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R travel:region__s1_taproom | To Sabin's house   2
+  R travel:region__s1_shrine | To the shrine of Aengus   2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:region__s1_wood_edge | To the head of the lane   21
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell   61
+== turn 57 outcome | at region__s1_shop | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > Harbek speaks gently. ‘What do you need?’
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_merchant#talk | Ask Harbek what the matter is in Streamfield []  
+  P region__s1_merchant/0:Talk/0:Tell Harbek of the stair under the fallen stones | Tell Harbek of the stair under the fallen stones []  
+  P focus:trade:on | Trade []  
+  P take_leave(region__s1_merchant) | Take your leave of Harbek []  
+== turn 57 inspect | at region__s1_shop | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > Harbek's store · 1 Harvest, 7:10 a.m. · sunny
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Harbek, a keeper of the store at Streamfield, who sells what the fell asks for and buys what comes down off it, is here.
+  > Sky: Daylight.
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_merchant/0:Sell a battleaxe — 2 coin | Sell a battleaxe to Harbek [] ['grave'] 
+  P region__s1_merchant/0:Sell scale mail — 20 coin | Sell scale mail to Harbek [] ['grave'] 
+  P region__s1_merchant/0:Sell a torch — 1 coin | Sell a torch to Harbek []  
+  P focus:page:1 | More… []  
+  P focus:trade:off | Back []  
+== turn 57 inspect | at region__s1_shop | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > Harbek's store · 1 Harvest, 7:10 a.m. · sunny
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Harbek, a keeper of the store at Streamfield, who sells what the fell asks for and buys what comes down off it, is here.
+  > Sky: Daylight.
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_merchant/0:Sell a ten-foot pole — 1 coin | Sell a ten-foot pole to Harbek []  
+  P region__s1_merchant/0:Sell a candle — 1 coin | Sell a candle to Harbek []  
+  P region__s1_merchant/0:Sell your longsword — 7 coin | Sell your longsword to Harbek [] ['grave'] 
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+== turn 57 inspect | at region__s1_shop | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > Harbek's store · 1 Harvest, 7:10 a.m. · sunny
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Harbek, a keeper of the store at Streamfield, who sells what the fell asks for and buys what comes down off it, is here.
+  > Sky: Daylight.
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_merchant#talk | Ask Harbek what the matter is in Streamfield []  
+  P region__s1_merchant/0:Talk/0:Tell Harbek of the stair under the fallen stones | Tell Harbek of the stair under the fallen stones []  
+  P focus:trade:on | Trade []  
+  P take_leave(region__s1_merchant) | Take your leave of Harbek []  
+== turn 58 outcome | at region__s1_shop | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > ‘Look after yourself,’ says Harbek. ‘I mean it.’
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  2
+  P travel:regions1toll__crossing | To the crossing ['exploration']  11
+  P region__s1_merchant#talk | Talk to Harbek []  
+  P exit:region__s1_green | To the bailey of Streamfield []  1
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   830
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   290
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R travel:region__s1_taproom | To Sabin's house   2
+  R travel:region__s1_shrine | To the shrine of Aengus   2
+  R travel:region__s1_approach | To the road down into Streamfield   11
+  R travel:region__s1_wood_edge | To the head of the lane   21
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   31
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell   61
+== turn 59 arrive | at region__s1_wood_stones | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > the fallen stones on the shoulder of the fell
+  > Great grey stones lie fallen along it, set in a row once by Ferrummons.
+  > The glass room has grown a room at its back.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_wood_ride | To the drove-way ['exploration']  50
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P exit:region__s1_wood_edge | To the head of the lane []  40
+  P travel:region__s1_green | To the bailey of Streamfield []  60
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_shop | To Harbek's store   61
+  R travel:region__s1_taproom | To Sabin's house   61
+  R travel:region__s1_shrine | To the shrine of Aengus   61
+  R travel:region__s1_wk_shop | To the Wizard of the Wicks' shop ['exploration']  61
+  R travel:region__s1_approach | To the road down into Streamfield   70
+  R travel:regions1toll__crossing | To the crossing ['exploration']  70
+  R travel:region__s1_oubliette_yard | To the mill yard at the ford above Streamfield   90
+== turn 60 arrive | at region__s1_ud | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > the stair under the fallen stones
+  > The stair ends at a door of dressed stone set in the fell’s rock, older than the turf over it.
+  > Provisions: Food for 1 day · Brand's torch, 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_mouth | Into the barrow under the fell by the way in ['exploration']  2
+  P exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 230
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   62
+== turn 61 arrive | at region__s1_ud_barrow_mouth | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > the forecourt
+  > Water drips from the roof of it, slow and cold.
+  > The dead of the mound are here: zombies. Each is a decaying body with vacant eyes and stiff movements.
+  > Coming along the passage toward you: the dead of the mound.
+  > Provisions: Food for 1 day · Brand's torch, put out with 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_recess_dwellers/0:Attack | Attack the dead of the mound ['danger'] ['fight'] 10
+  P exit:region__s1_ud_barrow_robbers | To the robbers' camp ['exploration']  2
+  P exit:region__s1_ud_barrow_passage | To the long passage []  2
+  R company/0:Search here | Search here  ['warned'] 20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 230
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   64
+== turn 62 arrive | at region__s1_ud_barrow_passage | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > the long passage
+  > A passage of upright slabs runs into the mound, roofed so low you go bent.
+  > The dead of the mound are here: zombies. Each is a decaying body with vacant eyes and stiff movements.
+  > Coming along the passage toward you: the dead of the mound.
+  > Provisions: Food for 1 day · Brand's torch, 20 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_recess_dwellers/0:Attack | Attack the dead of the mound ['danger'] ['fight'] 10
+  P region__s1_ud_barrow_passage_after1_doc#look | Read the words on the passage stone ['exploration', 'knowledge']  
+  P exit:region__s1_ud_barrow_mouth | To the forecourt ['exploration']  2
+  R company/0:Search here | Search here  ['warned'] 20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_chamber | To the cross-chamber   2
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'warned'] 770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'warned'] 230
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   66
+== turn 63 fight | at None | None
+  > You fall on the dead of the mound.
+  > Zombie 3's claws miss Wenna Hale.
+  > Zombie 1 and Zombie 2 fan out round Wenna Hale, claws out.
+  > Brand 14/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Zombie 1 6/6 · Zombie 2 6/6 · Zombie 3 6/6
+  aims: []
+  P fight:melee:region__s1_ud_barrow_recess_dwellers_person | Melee Attack at Zombie 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Gytha fight this turn []  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_2 | Melee Attack at Zombie 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_3 | Melee Attack at Zombie 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person | Cleave at Zombie 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_2 | Cleave at Zombie 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_3 | Cleave at Zombie 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person | Sweeping Strike at Zombie 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_2 | Sweeping Strike at Zombie 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_3 | Sweeping Strike at Zombie 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person | Taunt at Zombie 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_2 | Taunt at Zombie 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_3 | Taunt at Zombie 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 64 fight | at None | None
+  > Gytha uses Sweeping Strike on Zombie 1, and it lands, for 8. Zombie 1 falls.
+  > Zombie 2 shambles at Wenna Hale, clutching.
+  > Brand 14/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Zombie 1 0/6 · Zombie 2 6/6 · Zombie 3 6/6
+  aims: []
+  P fight:melee:region__s1_ud_barrow_recess_dwellers_person_2 | Melee Attack at Zombie 2 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_3 | Melee Attack at Zombie 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_2 | Cleave at Zombie 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_3 | Cleave at Zombie 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_2 | Sweeping Strike at Zombie 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_3 | Sweeping Strike at Zombie 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_2 | Taunt at Zombie 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_3 | Taunt at Zombie 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 65 fight | at None | None
+  > Wenna Hale uses Sweeping Strike on Zombie 2, and it lands, for 6. Zombie 2 falls.
+  > Brand 14/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Zombie 1 0/6 · Zombie 2 0/6 · Zombie 3 6/6
+  aims: []
+  P fight:melee:region__s1_ud_barrow_recess_dwellers_person_3 | Melee Attack at Zombie 3 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_3 | Cleave at Zombie 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_3 | Sweeping Strike at Zombie 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_3 | Taunt at Zombie 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 66 outcome | at region__s1_ud_barrow_passage | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > Brand hits Zombie 3 with the longsword, for 6. It falls.
+  > The fight is won.
+  > Provisions: Food for 1 day · Brand's torch, 10 minutes left · 2 torches, 3 candles to spare.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P region__s1_ud_barrow_passage_after1_doc#look | Read the words on the passage stone ['exploration', 'knowledge']  
+  P exit:region__s1_ud_barrow_mouth | To the forecourt ['exploration']  2
+  P exit:region__s1_ud_barrow_chamber | To the cross-chamber []  2
+  R company/0:Search here | Search here  ['gutters'] 20
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 220
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   66
+== turn 67 arrive | at region__s1_ud_barrow_chamber | Brand, human warrior, 14 of 14 | purse {'coin': 35, 'rations': 1}
+  > the cross-chamber
+  > Stone basins of ash stand in the arms.
+  > The grave-robbers are here.
+  [company] ["Wenna Hale, human warrior, 18 of 18", "Gytha, human warrior, 13 of 13"]
+  [bonds] ["Salome, sunny: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: []
+  P exit:region__s1_ud_barrow_passage | To the long passage []  2
+  P exit:region__s1_ud_barrow_recess | To a side recess ['exploration']  2
+  P region__s1_ud_barrow_chamber_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here  ['gutters', 'warned'] 20
+  R face_down(region__s1_ud_barrow_chamber_dwellers) | Warn the grave-robbers off · an even chance · one try   
+  R pass_off(region__s1_ud_barrow_chamber_dwellers) | Tell the grave-robbers you are after the same thing · an even chance · one try   
+  R region__s1_ud_barrow_chamber_dwellers/0:Ask the grave-robbers to let you by · an even chance · one try | Ask the grave-robbers to let you by · an even chance · one try ['danger'] ['fight'] 3
+  R region__s1_ud_barrow_chamber_dwellers/0:Attack | Attack the grave-robbers ['danger'] ['fight'] 10
+  R region__s1_ud_waiting#talk | Talk to Gytha ['knowledge']  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_ud_barrow_back_stone | To the back-stone ['exploration']  2
+  R exit:region__s1_ud_barrow_recess2 | To the north recess ['exploration']  2
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'warned'] 760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'warned'] 220
+  R company/0:Put out Brand's light for good | Put out Brand's light for good   1
+  R light_item(region__s1_ud_waiting_person__torch) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R light_item(oubliette__held_5) | Light your candle   
+  R travel:region__s1_green | Out to the bailey of Streamfield   68
+== turn 68 fight | at None | None
+  > You say you are after the same thing as the grave-robbers. The lie is seen through. The grave-robbers come at you!
+  > Human 1, Human 2 and Human 3 spread out round Brand, to come at once.
+  > Brand 14/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Human 1 4/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person | Sweeping Strike at Human 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 69 fight | at None | None
+  > Brand strikes at Human 1 and misses.
+  > Human 1, Human 2 and Human 3 spread out round Brand, to come at once.
+  > Brand 14/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Human 1 4/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person | Sweeping Strike at Human 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 70 fight | at None | None
+  > Wenna Hale uses Guard on Brand. Until their guard acts again, blows aimed at Brand meet the guard instead.
+  > Human 1, Human 2 and Human 3 spread out round Brand, to come at once.
+  > Brand 14/14 · Wenna Hale 18/18 · Gytha 13/13 | against you: Human 1 4/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Gytha fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person | Sweeping Strike at Human 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 71 fight | at None | None
+  > Gytha strikes at Human 1 and misses.
+  > Wenna Hale steps in front of Brand. Human 2 shoots at Wenna Hale and misses.
+  > Wenna Hale steps in front of Brand. Human 3 shoots Wenna Hale with the dart, for 3. Wenna Hale does not bleed from it.
+  > Wenna Hale steps in front of Brand. Human 1 strikes at Wenna Hale and misses.
+  > Wenna Hale steps in front of Brand. Human 2 shoots Wenna Hale with the dart, for 7. Wenna Hale does not bleed from it.
+  > Human 1 and Human 3 spread out round Brand, to come at once.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 4/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person | Melee Attack at Human 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person | Cleave at Human 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person | Sweeping Strike at Human 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person | Taunt at Human 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 72 fight | at None | None
+  > Brand hits Human 1 with the longsword, for 4. Human 1 falls. Brand looks away solemnly.
+  > Human 3 palms a dart to throw at Brand.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:region__s1_ud_waiting_person | Call on them to yield []  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Gytha fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 73 fight | at None | None
+  > Gytha calls on them to throw down their arms. They are not ready to give in.
+  > Wenna Hale steps in front of Brand. Human 3 shoots at Wenna Hale and misses. Brand is no longer guarded.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:oubliette__wenna_person | Call on them to yield []  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 74 fight | at None | None
+  > Wenna Hale uses Sweeping Strike on Human 2, and misses.
+  > Human 2 shoots at Brand and misses.
+  > Human 3 palms a dart to throw at Brand.
+  > Your blows barely bite them, and they keep most of their strength: you could fall back.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:region__party_1 | Call on them to yield []  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 75 fight | at None | None
+  > Brand strikes at Human 2 and misses.
+  > Human 3 palms a dart to throw at Brand.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 13/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:region__s1_ud_waiting_person | Call on them to yield []  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Gytha fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 76 fight | at None | None
+  > Gytha uses Sweeping Strike on Human 2, and it lands, for 6. The blow does not tear Human 2's armour. Human 2 turns the worst of it aside.
+  > Human 3 shoots at Brand and misses.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 7/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:oubliette__wenna_person | Call on them to yield []  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 77 fight | at None | None
+  > Wenna Hale strikes at Human 2 and misses.
+  > Human 2 and Human 3 all draw on Gytha.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 7/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:region__party_1 | Call on them to yield []  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Brand fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_2 | Sweeping Strike at Human 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_chamber_dwellers_person_3 | Sweeping Strike at Human 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 78 fight | at None | None
+  > Brand strikes at Human 2 and misses.
+  > Human 2 shoots at Gytha and misses.
+  > Human 3 palms a dart to throw at Gytha.
+  > Brand 14/14 · Wenna Hale 8/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 7/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:oubliette__wenna_person | Call on them to yield []  
+  P fight:flee:oubliette__wenna_person | Flee []  
+  P fight:auto | Let Wenna Hale fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:oubliette__wenna_person | Defend ['danger']  
+  R fight:prepare_charge:oubliette__wenna_person | Prepare Charge ['danger']  
+  R fight:second_wind:oubliette__wenna_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:oubliette__wenna_person | Steel Yourself ['danger']  
+  R fight:wait:oubliette__wenna_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  
+== turn 79 fight | at None | None
+  > Wenna Hale uses Second Wind. Wenna Hale recovers 5.
+  > Human 3 palms a dart to throw at Gytha.
+  > Brand 14/14 · Wenna Hale 13/18 · Gytha 13/13 | against you: Human 1 0/12 · Human 2 7/13 · Human 3 12/12
+  aims: []
+  P fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2 | Melee Attack at Human 2 ['danger']  
+  P fight:demand:region__s1_ud_waiting_person | Call on them to yield []  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Gytha fight this turn []  
+  R fight:melee:region__s1_ud_barrow_chamber_dwellers_person_3 | Melee Attack at Human 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2 | Cleave at Human 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_3 | Cleave at Human 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_2 | Taunt at Human 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_chamber_dwellers_person_3 | Taunt at Human 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Brand ['danger']  
+  R fight:guard:oubliette__wenna_person | Guard at Wenna Hale ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Gytha ['danger']  

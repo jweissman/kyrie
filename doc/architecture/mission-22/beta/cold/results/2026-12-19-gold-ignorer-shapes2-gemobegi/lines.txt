@@ -1,0 +1,85 @@
+{"act":"company/0:Feel through the straw"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:on"}
+{"look":true}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"company/0:Strike a match, three left · beyond you"}
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Strike a match, two left · an even chance"}
+{"act":"company/0:Search here"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"follow":"oubliette__o_ruse"}
+{"act":"focus:page:1"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"company/0:Take Kell as he steps off the ladder · likely · one try"}
+{"look":true}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"oubliette__held_4#look"}
+{"act":"company/0:Gather up what lies here, for Ebba"}
+{"act":"oubliette__rats/0:Attack"}
+{"act":"fight:flurry_of_blows:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"company/0:Lift the wheel-pit flags and dig"}
+{"look":true}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"oubliette__bellrope#look"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:place"}
+{"act":"company/0:Slip out through the wheel-slot to the ford · an even chance · one try"}
+{"look":true}
+{"act":"origin__pedlar#talk"}
+{"act":"exit:region__s1_oubliette_yard"}
+{"act":"oubliette__captain/0:Tell Morrow he has no right to the mill · an even chance · one try"}
+{"act":"oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · an even chance · one try"}
+{"act":"company/0:Rest six hours"}
+{"look":true}
+{"act":"company/0:Climb out past Kell"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_wk_shop"}
+{"act":"region__s1_wk_wizard#talk"}
+{"act":"region__s1_wk_wizard/0:Talk/0:Offer the Wizard of the Wicks a hand with the wax"}
+{"act":"region__s1_wk_wizard#talk"}
+{"act":"take_leave(region__s1_wk_wizard)"}
+{"act":"region__s1_wk_wizard/0:Stoke the stove under the wax"}
+{"act":"company/0:Scrape the soft wax off the boards · an even chance"}
+{"act":"company/0:Scrape the soft wax off the boards · an even chance"}
+{"act":"region__s1_wk_wizard#talk"}
+{"act":"region__s1_wk_wizard/0:Talk/0:Ask the Wizard of the Wicks about his name"}
+{"act":"take_leave(region__s1_wk_wizard)"}
+{"act":"company/0:Search here"}
+{"look":true}
+{"act":"travel:regions1toll__crossing"}
+{"act":"regions1toll__stone#look"}
+{"act":"regions1toll__carter#talk"}
+{"act":"regions1toll__chain#look"}
+{"act":"travel:region__s1_wood_edge"}
+{"act":"exit:region__s1_wood_ride"}
+{"act":"exit:region__s1_wood_burners"}
+{"act":"company/0:Search here"}
+{"act":"company/0:Gather up what lies here, for Ebba"}
+{"act":"company/0:Fill a quarryman's old lamp from a flask of lamp oil and light it"}
+{"act":"exit:region__s1_wood_ride"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"region__s1_wood_doorstone#look"}
+{"act":"exit:region__s1_ud"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"company/0:Search here"}
+{"act":"company/0:Gather up what lies here, for Ebba"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"region__s1_ud_barrow_recess_dwellers/0:Attack"}
+{"act":"fight:sweep:region__s1_ud_barrow_recess_dwellers_person"}
+{"act":"fight:roundhouse:region__party_1"}
+{"act":"fight:through"}
+{"act":"fight:flurry_of_blows:region__s1_ud_barrow_recess_dwellers_person_3"}
+{"act":"fight:melee:region__s1_ud_barrow_recess_dwellers_person_2"}
+{"act":"fight:through"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Look at the humming thing/0:Look closely"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Lift it whole, slowly, and set it down out of the way"}

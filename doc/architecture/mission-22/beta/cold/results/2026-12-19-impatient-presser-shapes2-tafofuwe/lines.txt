@@ -1,0 +1,63 @@
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Strike a match, three left · likely"}
+{"act":"company/0:Feel through the straw"}
+{"act":"company/0:Strike a match, two left · likely"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:on"}
+{"act":"focus:on"}
+{"act":"company/0:Strike a match, one left · likely"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"company/0:Take Kell as he steps off the ladder · likely · one try"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · likely"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · likely"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"company/0:Gather up what lies here, for Hob"}
+{"act":"oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft"}
+{"act":"oubliette__rats/0:Attack"}
+{"act":"fight:cleave:oubliette__rats_person"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"oubliette__bellrope#look"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"exit:region__s1_oubliette_yard"}
+{"act":"oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"act":"fight:auto"}
+{"act":"fight:hunters_mark:oubliette__captain_person"}
+{"act":"fight:cleave:oubliette__captain_person"}
+{"act":"fight:defend:region__party_1"}
+{"act":"fight:cleave:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"follow":"origin__work"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_traveller#talk"}
+{"act":"region__s1_traveller#talk"}
+{"act":"travel:region__s1_shrine"}
+{"act":"company/0:Rest six hours"}
+{"follow":"region__s1_wood_go"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:region__s1_traveller_person__torch"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"exit:region__s1_ud_gatehouse_mouth"}
+{"act":"exit:region__s1_ud_gatehouse_gate_hall"}
+{"act":"region__s1_ud_gatehouse_gate_hall_gem0#look"}
+{"act":"region__s1_ud_gatehouse_gate_hall_gem1#look"}
+{"act":"region__s1_ud_gatehouse_gate_hall_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"exit:region__s1_ud_gatehouse_still_room"}
+{"act":"region__s1_ud_gatehouse_still_room_coins#look"}
+{"act":"region__s1_ud_gatehouse_still_room_coins/0:Gather up the coins"}
+{"act":"region__s1_ud_gatehouse_still_room_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}

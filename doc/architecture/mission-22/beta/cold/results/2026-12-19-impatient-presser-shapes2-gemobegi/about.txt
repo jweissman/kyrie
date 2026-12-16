@@ -1,0 +1,2 @@
+world gemobegi, as human/warrior/Brand, at fe07be925 (origin/shapes2-1219), opening oubliette (the terminal runner, headless; the stock opening asked by name, --opening oubliette, the only one drawn)
+model claude-sonnet-5-5 (claude -p, tools held to send.sh, show.py and its own log and report); prompt scripts/cold-play/prompt.md, 80 moves; judged by scripts/cold-play/judge.sh on the reference loop's version 2, the same model, its tools held to the round's folder

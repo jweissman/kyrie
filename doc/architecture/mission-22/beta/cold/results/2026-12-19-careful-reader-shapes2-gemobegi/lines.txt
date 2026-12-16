@@ -1,0 +1,87 @@
+{"act":"oubliette__wenna#talk"}
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Feel through the straw"}
+{"act":"company/0:Strike a match, three left · an even chance"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Search here"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"company/0:Gather up what lies here, for Tamsin"}
+{"act":"oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft"}
+{"act":"oubliette__rats/0:Attack"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:cleave:oubliette__rats_person_2"}
+{"act":"fight:cure_minor:region__party_1"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"mend:region__party_1"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"oubliette__bellrope#look"}
+{"act":"company/0:Lift the wheel-pit flags and dig"}
+{"act":"exit:region__s1_oubliette_yard"}
+{"act":"oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try"}
+{"act":"fight:cleave:oubliette__captain_person"}
+{"act":"fight:cleave:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"act":"fight:sweep:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"act":"fight:sweep:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"act":"fight:melee:oubliette__captain_person"}
+{"follow":"origin__work"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"company/0:Wait an hour"}
+{"act":"travel:region__s1_shrine"}
+{"act":"company/0:Rest six hours"}
+{"act":"region__s1_priest#talk"}
+{"follow":"region__s1_wood_go"}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:trade:on"}
+{"act":"focus:page:1"}
+{"act":"focus:page:2"}
+{"act":"focus:page:3"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A torch — 1 coin"}
+{"act":"focus:trade:off"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"region__s1_wood_doorstone#look"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:region__s1_merchant_torch_1"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Look at the enchanted object/0:Look closely"}
+{"act":"exit:region__s1_ud_barrow_passage/0:Knock it over with the pole, from well back"}
+{"act":"exit:region__s1_ud_barrow_passage"}
+{"act":"region__s1_ud_barrow_passage_after1_doc#look"}
+{"act":"exit:region__s1_ud_barrow_chamber"}
+{"act":"face_down(region__s1_ud_barrow_chamber_dwellers)"}
+{"act":"fight:sweep:region__s1_ud_barrow_chamber_dwellers_person"}
+{"act":"fight:confuse:region__s1_ud_barrow_chamber_dwellers_person"}
+{"act":"fight:cleave:region__s1_ud_barrow_chamber_dwellers_person_2"}
+{"act":"fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2"}
+{"act":"fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2"}
+{"act":"fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2"}
+{"act":"fight:melee:region__s1_ud_barrow_chamber_dwellers_person_2"}
+{"act":"fight:guard:oubliette__wenna_person"}
+{"act":"fight:flee:oubliette__wenna_person"}
+{"act":"mend:region__party_1"}
+{"act":"mend:region__s1_ud_waiting_person"}
+{"act":"exit:region__s1_ud_barrow_mouth"}
+{"act":"exit:region__s1_ud"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"travel:region__s1_shrine"}
+{"act":"exit:region__s1_shrine"}
+{"act":"company/0:Rest six hours"}

@@ -1,0 +1,70 @@
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Strike a match, three left · likely"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"company/0:Gather up what lies here, for Cade"}
+{"act":"oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft"}
+{"act":"oubliette__rats/0:Attack"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:auto"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"oubliette__bellrope#look"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"exit:region__s1_oubliette_yard"}
+{"act":"oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try"}
+{"follow":"origin__work"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper/0:Talk/0:Say you have come for herbs"}
+{"follow":"region__s1_wood_go"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:oubliette__wenna_person__torch"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"exit:region__s1_ud_adit_mouth"}
+{"act":"exit:region__s1_ud_adit_adit"}
+{"act":"region__s1_ud_adit_adit_dwellers/0:Attack"}
+{"act":"fight:melee:region__s1_ud_adit_adit_dwellers_person"}
+{"act":"fight:melee:region__s1_ud_adit_adit_dwellers_person_2"}
+{"act":"region__s1_ud_adit_shaft_head_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:melee:region__s1_ud_adit_shaft_head_dwellers_person_2"}
+{"act":"fight:auto"}
+{"act":"fight:through"}
+{"act":"company/0:Gather up what lies here, for Cade"}
+{"act":"region__s1_ud_adit_adit_wonder_eternal_candle#look"}
+{"act":"exit:region__s1_ud_adit_crossing"}
+{"act":"region__s1_ud_adit_crossing_coins/0:Gather up the coins"}
+{"act":"region__s1_ud_adit_crossing_device/0:Attack"}
+{"act":"fight:melee:region__s1_ud_adit_crossing_device_person"}
+{"act":"fight:through"}
+{"act":"region__s1_ud_adit_crossing_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:melee:region__s1_ud_adit_crossing_dwellers_person_3"}
+{"act":"fight:melee:region__s1_ud_adit_crossing_dwellers_person_4"}
+{"act":"light:region__s1_ud_waiting_person__torch"}
+{"act":"exit:region__s1_ud_adit_winze_head"}
+{"act":"region__s1_ud_adit_winze_head_dwellers/0:Attack"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:melee:region__s1_ud_adit_winze_head_dwellers_person"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"exit:region__s1_ud_haulage_winze_foot"}
+{"act":"region__s1_ud_haulage_winze_foot_dwellers/0:Attack"}
+{"act":"fight:guard:region__s1_ud_waiting_person"}
+{"act":"fight:melee:region__s1_ud_haulage_winze_foot_dwellers_beside_person"}
+{"act":"fight:guard:region__s1_ud_waiting_person"}
+{"act":"fight:melee:region__s1_ud_haulage_winze_foot_dwellers_person"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:melee:region__s1_ud_haulage_winze_foot_dwellers_person"}

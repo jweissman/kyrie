@@ -1269,6 +1269,20 @@ Feature: Adventures and their endings
       undertaking mark), on coast2 with the block put back
     When: M22-beta, Game
 
+  @OR-8904 @P3 @requirement
+  Scenario: A first town's story-shape heard on a gold-follower's way through the town
+    Wanted: nine blind bots over three starts holding the trial (tafofuwe) and the toll (gemobegi, heduduha), all on
+      the oubliette (shapes2-1219): each gold-ignorer met its town's kit (Orabel shown her cord; the toll-post hauled
+      down, "the best moment of the game"; the grant read and the toll left as a reason to go back), and none of the
+      six who followed the gold took one up; four never heard its sign, told only on the green as they crossed it on
+      the way to the deep. Found, never handed out (AGENTS.md's first town), but found by more than one disposition:
+      its sign heard again on a return to the town, or told by the house among what it hears | shapes2-1219, 19
+      December (cold play)
+    Status: open (19 Dec)
+    How: the kit's sign heard from the town's rooms beside the green, or the house's trader telling it once the
+      company is back from the deep (TownReturn), never led by gold
+    When: M22-beta, World
+
   @OR-8755 @P2 @requirement
   Scenario: A situation staged in a drawn country draws its tables by that country, unasked
     Wanted: a Stage written into a generated region (woods.kyrt's room that grows) draws its tables by its manifest's
