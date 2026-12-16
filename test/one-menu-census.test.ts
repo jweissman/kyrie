@@ -16,8 +16,9 @@ import { TownCensus } from './support/town-census';
 // walks (the warrior's golden walk, which is the first hour, the cold mage's, eighty steps of the gold-follower), on a
 // life that has earned nothing, the page drawn whole (MenuCensus) holds exactly one menu, every row in it is the
 // engine's (its four, or the place's question: its pages and Something else…), none of the page's own, and at most four
-// of them promoted. And nothing earned on the rail where nothing is earned (OR-1491; the diamond, the compass and the
-// book are the character's own from the start, OR-1880; the mage, a scholar, has the journal), and every
+// of them promoted. Every lens out on the rail from the start, folded behind the diamond (the owner, 15 December,
+// OR-8629; the compass and the book the character's own from the start, OR-1880; the mage, a scholar, has the
+// journal), and every
 // act the lenses would have given within reach of the one menu (MenuCensus.unreached), and every row's words naming
 // what it is done to, none empty or ending unfinished (MenuCensus.unnamed, OR-8081); and no act the menu offers, on
 // any of its pages, leaves the hex the company stands in, the map's own rows apart (MenuCensus.crossing: OR-652, the
@@ -28,7 +29,7 @@ import { TownCensus } from './support/town-census';
 const met = new Map<string, number>(), crossings: string[] = [];
 describe('every resting page of the census walks', () => {
   for (const w of ContinuityCensus.walks) {
-    it(`${w.name}: one menu, the engine's rows, four promoted at most, no rail, the lenses' acts reached`, async () => {
+    it(`${w.name}: one menu, the engine's rows, four promoted at most, the lenses' acts reached`, async () => {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', w.as]));
       const s = journey.session, r = new Runner(s), honest = new HonestPlayer(s), wrong: string[] = [];
       const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
@@ -52,7 +53,7 @@ describe('every resting page of the census walks', () => {
         const crowded = MenuCensus.crowded(frame);
         const why = [c.menus !== 1 ? `${c.menus} menus (${c.holders.join(' ')})` : '',
           c.promoted > 4 ? `${c.promoted} promoted` : '', c.sources.opener ? `${c.sources.opener} rows of the page's own` : '',
-          c.rail && !screen.surfaces?.length ? 'a rail, nothing earned' : '', lost.length ? `out of reach: ${lost.join('; ')}` : '',
+          lost.length ? `out of reach: ${lost.join('; ')}` : '',
           unnamed.length ? `words naming nothing: ${unnamed.join('; ')}` : '',
           crowded.length ? `more than four, or a turning row: ${crowded.join('; ')}` : ''].filter(Boolean);
         crossings.push(...crossed.map(x => `${w.name} t${turn} ${screen.place.id}: ${x}`));

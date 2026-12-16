@@ -1202,7 +1202,12 @@ Feature: Rows, lenses and the frame
       level or find; the rail folded to its diamond, mostly transparent, unfolding into the whole rail when wanted and
       folding again when not, so the page stays quiet. Holds OR-8626 back for now: the owner needs the lenses in play
       to test them and to think with | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md)
-    Status: open (15 Dec)
+    Status: open (15 Dec; 19 Dec, lenses-1219: every lens out from the start (Surfaces.rail no longer reads a lens
+      earned), folded behind the diamond, which stands wherever two lenses or more are offered (OR-8296); the glance
+      worked out every lens's rows already, so nothing more is computed; the perk that gave a lens early (keen_eyed)
+      now changes nothing on the rail and wants an effect of its own; the specs that held the old reading rewritten:
+      folded-rail, character-within-reach, one-menu-census's rail breach. Closes on the contact sheets at 1280 and 390
+      and the census)
     When: M22-beta, Game
 
   @OR-8632 @P2 @direction
