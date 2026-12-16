@@ -34,7 +34,8 @@ export class Surfaces {
     offer?: Offer): Rail {
     // Every lens out from the start, folded behind the diamond (the owner, 15 December, OR-8629: "Every lens is out
     // from the start"), none earned by a perk or an act: what the rail holds is what the lenses would add.
-    const lenses = Surfaces.lenses.filter(l => l !== 'go');
+    // In the pitch dark none, as nothing else is drawn the company cannot perceive (OR-2321).
+    const lenses = screen.dark ? [] : Surfaces.lenses.filter(l => l !== 'go');
     const held = new Set(lenses.flatMap(l => Surfaces.added(lensed?.[Surfaces.drawn[l]], offer)));
     const diamond = Surfaces.lights.filter(a => held.has(a));
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
