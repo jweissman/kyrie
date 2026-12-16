@@ -10,11 +10,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The rail as the owner set it (27 November, late; OR-1880), refining the lenses folded at rest (OR-1084): the engine
-// says it of the resting scene, for every client (Glance.rail). The character's compass and book from the start; the
-// lenses had (a perk's early, all of them after act I) folded behind the diamond, which is lit by what they hold and
-// dim with nothing; and the lenses kept folded into it, lit or not, the player unfolding them at the diamond (the
-// owner's playtest, 13 December, OR-8423: unfolded whenever lit, it had never absorbed them). The diamond drawn only
-// with a lens had that adds a row to the menu (the owner's play of 28 November, OR-2108: Rail.drawn).
+// says it of the resting scene, for every client (Glance.rail). The character's compass and book from the start; every
+// lens out from the start (the owner, 15 December, OR-8629), none earned, folded behind the diamond, which is lit by
+// what they hold and dim with nothing; and the lenses kept folded into it, lit or not, the player unfolding them at the
+// diamond (the owner's playtest, 13 December, OR-8423: unfolded whenever lit, it had never absorbed them). The diamond
+// drawn only with a lens that adds a row to the menu (the owner's play of 28 November, OR-2108: Rail.drawn).
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Company party "You" of 1 at yard.`;
@@ -22,15 +22,15 @@ const wenna = (more: { level?: number; perk?: string } = {}) => ({ name: 'Wenna'
   level: 1, backgroundId: 'soldier', ...more });
 const keep = { view: 'company' as const, label: 'Your character' };
 describe('the rail', () => {
-  it('is, in act I, the compass and the book, no lens had and no diamond drawn', async () => {
+  it('is, in act I, the compass and the book, every lens folded, no diamond drawn where none adds a row', async () => {
     const first = await Tiny.start(yard, { horizon: [], party: [wenna()] });
-    expect(first.leaf.glance?.rail).toEqual({ fold: 'folded', lenses: [], keep, tools: ['compass', 'book'],
-      diamond: [], unfolded: false, drawn: false });
+    expect(first.leaf.glance?.rail).toEqual({ fold: 'folded', lenses: ['talk', 'look', 'wait', 'search'], keep,
+      tools: ['compass', 'book'], diamond: [], unfolded: false, drawn: false });
   });
-  it('holds a perk\'s lens early: a keen eye has the look lens and the search, folded', async () => {
+  it('is the same with a perk that once earned a lens early: every lens is out already', async () => {
     const keen = await Tiny.start(yard, { horizon: [], party: [wenna({ perk: 'keen_eyed' })] });
-    expect(keen.screen.surfaces).toEqual(['lens_look', 'lens_search']);
-    expect(keen.leaf.glance?.rail).toMatchObject({ lenses: ['look', 'search'], diamond: [], unfolded: false });
+    const plain = await Tiny.start(yard, { horizon: [], party: [wenna()] });
+    expect(keen.leaf.glance?.rail).toEqual(plain.leaf.glance?.rail);
   });
   it('holds every lens but the compass\'s once act I is over, folded into the diamond', async () => {
     const later = await Tiny.start(yard, { horizon: [], party: [wenna({ level: 4 })] });
@@ -46,9 +46,10 @@ describe('the rail', () => {
     const look = { choice: 'look:t__well', label: 'Look at the well', command: 'look(t__well)' };
     const things = (...aspects: Lensed['aspects']) => ({ ...lensed(...aspects), rest: [look] }) as Lensed;
     expect(Surfaces.rail(screen, { things: things('knowledge', 'exploration'), places: lensed('undertaking') }))
-      .toMatchObject({ lenses: ['look'], diamond: ['knowledge'], unfolded: false, drawn: true });
+      .toMatchObject({ lenses: ['talk', 'look', 'wait', 'search'], diamond: ['knowledge'], unfolded: false, drawn: true });
+    // The people's lens out as every lens is (OR-8629): what it holds lights the diamond too.
     expect(Surfaces.rail(screen, { things: things('exploration'), people: lensed('danger') }))
-      .toMatchObject({ diamond: [], unfolded: false, drawn: true });
+      .toMatchObject({ diamond: ['danger'], unfolded: false, drawn: true });
   });
   // The owner's play of 28 November (OR-2108): "We shouldn't even show the Diamond unless there are (a) lenses
   // available and (b) lenses that change/add an action to the list."
@@ -58,8 +59,6 @@ describe('the rail', () => {
     const screen = (surfaces: string[]) => ({ surfaces, party: [{ level: 1 }] }) as never;
     const four = (...choices: string[]) => ({ primary: choices.map(choice => ({ choice, label: choice, type: 'act',
       aspects: [], marks: [] })), rest: [] }) as never;
-    // No lens had: no diamond, whatever the scene holds.
-    expect(Surfaces.rail(screen([]), { things }, four()).drawn).toBe(false);
     // A lens had, its one act already among the four (by its id, or by its command): it changes nothing.
     expect(Surfaces.rail(screen(['lens_look']), { things }, four('look:t__well')).drawn).toBe(false);
     expect(Surfaces.rail(screen(['lens_look']), { things }, four('look(t__well)')).drawn).toBe(false);

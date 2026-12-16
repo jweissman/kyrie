@@ -32,7 +32,9 @@ export class Surfaces {
   // an action to the list"): a lens had, one of whose acts is not among the menu's four (offer: the glance's).
   static rail(screen: Pick<Screen, 'surfaces' | 'party' | 'dark'>, lensed?: Partial<Record<Lens, Lensed>>,
     offer?: Offer): Rail {
-    const lenses = Surfaces.lenses.filter(l => l !== 'go' && Surfaces.has(screen, `lens_${l}`));
+    // Every lens out from the start, folded behind the diamond (the owner, 15 December, OR-8629: "Every lens is out
+    // from the start"), none earned by a perk or an act: what the rail holds is what the lenses would add.
+    const lenses = Surfaces.lenses.filter(l => l !== 'go');
     const held = new Set(lenses.flatMap(l => Surfaces.added(lensed?.[Surfaces.drawn[l]], offer)));
     const diamond = Surfaces.lights.filter(a => held.has(a));
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
