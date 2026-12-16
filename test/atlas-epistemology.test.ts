@@ -17,9 +17,11 @@ describe('the Atlas\'s claims in the first act', () => {
     expect(w.traced.filter(t => !t.ground).map(t => `${t.step} ${t.row} ${t.aspect}`)).toEqual([]);
     expect(w.unjustified).toEqual([]);
     expect(w.traced.length).toBeGreaterThan(40);
-    // The compact opening keeps the world map unearned, and a life starts with nothing folded behind the diamond.
+    // The compact opening keeps the world map unearned; every lens out from the start (OR-8629), and every tone the
+    // diamond holds said with its ground (Rail.why, from the folded lenses' rows: Grounds.rail), none bare.
     expect(w.earned.filter(s => s === 'the_map')).toEqual([]);
-    expect(w.diamond.every(d => d.aspects.length === 0)).toBe(true);
+    expect(w.diamond.flatMap(d => d.aspects.filter(a => !d.why?.some(y => y.aspect === a && y.source))
+      .map(a => `${d.step} ${a}`))).toEqual([]);
     // OR-2036: from the aim followed (step 4, at the shrine), every step at a place has a row in its gold, toward the
     // stair, as far as the stair itself; in a talk, nothing need be.
     expect(w.gold.filter(g => g.step >= 4 && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
