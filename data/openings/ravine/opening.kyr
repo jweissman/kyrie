@@ -3,8 +3,9 @@ Module ravine "The day the ground gave way" {
   Entity party: group "You".
   // The reference country's binding of the ravine (data/situations/ravine, OR-2310): the cut, the engine gallery and
   // the lip of the cut are the opening's own rooms, on the hill above the town, the path from the lip going down into
-  // it. Where the arcology stands (Iscoed's Numbered House, data/situations/arcology) they lie in the land of the
-  // House's works; elsewhere in the town's hex, so that the ravine is drawn for a new life anywhere (OR-8801).
+  // it, in the town's hex wherever the life begins, so that the ravine is drawn for a new life anywhere (OR-8801).
+  // Not within the arcology's works even where it stands: a world's far placements are held back at its start, and
+  // the works' land is not yet written there (the nightly's hundred starts: "Unknown spatial parent w13_land").
   Place floor "The foot of the cut" is room.
   Place gallery "The engine gallery" is room.
   Place top "The lip of the cut" is room.

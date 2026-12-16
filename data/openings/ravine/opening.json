@@ -1,11 +1,8 @@
 { "id": "ravine", "title": "The day the ground gave way", "source": "opening.kyr",
   "rooms": [
-    { "id": "floor", "name": "the foot of the cut", "under": true, "unlit": true,
-      "within": { "scenario": "arcology", "place": "works", "part": "land" } },
-    { "id": "gallery", "name": "the engine gallery", "under": true,
-      "within": { "scenario": "arcology", "place": "works", "part": "land" } },
-    { "id": "top", "name": "the lip of the cut",
-      "within": { "scenario": "arcology", "place": "works", "part": "land" } }
+    { "id": "floor", "name": "the foot of the cut", "under": true, "unlit": true },
+    { "id": "gallery", "name": "the engine gallery", "under": true },
+    { "id": "top", "name": "the lip of the cut" }
   ],
   "start": "floor",
   "exit": { "from": "top", "way": "the path down into {town}", "minutes": 20 } }
