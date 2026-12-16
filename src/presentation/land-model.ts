@@ -270,7 +270,9 @@ export class LandModel {
       const cell = this.chart.places[e.id] ?? this.stands(e.id) ?? this.cell(e.id)
         ?? road?.[Math.floor(road.length / 2)];
       if (cell === undefined) { continue; }
-      rows.set(e.id, { id: e.id, name: e.name, cell, kind, visited: state === 'visited', here: false, state });
+      const sign = this.chart.signs?.[e.id], form = this.chart.forms?.[e.id];
+      rows.set(e.id, { id: e.id, name: e.name, cell, kind, visited: state === 'visited', here: false, state,
+        ...sign ? { sign } : {}, ...form ? { form } : {} });
     }
     return [...rows.values()];
   }

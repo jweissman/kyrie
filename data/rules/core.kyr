@@ -62,6 +62,10 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Kind landkind. Relation landform(place, landkind).
   Entity land_river: landkind "river". Entity land_lake: landkind "lake". Entity land_peak: landkind "peak".
   Entity land_pass: landkind "pass". Entity land_wood: landkind "wood".
+  // What a site is on the land, for the map's sign, where its author says (a tower, a barrow, a ford, a gate): never
+  // read from its name.
+  Entity land_tower: landkind "tower". Entity land_barrow: landkind "barrow". Entity land_shrine: landkind "shrine".
+  Entity land_grove: landkind "grove". Entity land_ford: landkind "ford". Entity land_gate: landkind "gate".
   Relation at(entity, place) exclusive.
   // A vessel's own decks (decks(hull, hull_site)): a place that is also a thing that is somewhere. Whoever is aboard is,
   // for the map, where she is (see ChartModel.afloat).

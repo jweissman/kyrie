@@ -38,6 +38,8 @@ describe('wild country', () => {
     expect(new Set(marks.map(l => l.cell)).size).toBe(marks.length);
     expect(new Set(marks.map(l => l.name)).size).toBe(marks.length);
     expect(marks.map(l => l.name)).toContain('the edge of Oakwood by Riverview');
+    // Its edges are ways in on the map by what they are, not by "the edge of" in their names (OR-5201).
+    expect(marks.find(l => l.name === 'the edge of Oakwood by Riverview')?.sign).toBe('way');
   }, 60000);
   it('is come to at its edge from where the edge is said to be, though no road or settlement is beside it', async () => {
     const reached = (lines: string[], zone: string, from = '\\S+') =>

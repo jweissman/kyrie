@@ -1,7 +1,7 @@
 Module ombry "When the Moths Are Late" {
   Place country "the Ombry country" is region within imbar.
   Place village "Ombry Steps" is settlement within country at 0, 0.
-  Place orchard "the thorn orchard" is site within country at 1, 0.
+  Place orchard "the thorn orchard" is site within country at 1, 0. Initially Assert landform(orchard, land_grove).
   Place scarp "the Lantern Scarp" is wilderness within country at 2, 0.
   Place inn "the Seventh Year" is building within village.
   Place glassworks "Lisk's glassworks" is building within village.

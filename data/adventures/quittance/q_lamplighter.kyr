@@ -46,7 +46,7 @@ Module quittance "Quittance" {
   Person nan "Nan Rudge" at round_furnace {
     Role "the stoker Rudge's daughter, aged eight". Ancestry human. Peaceable. Manner stoic. Pronouns she.
     Seen when knows(viewer, ll_nan_hid).
-    Greets "A very small voice, from above and behind the glass of the lamp, says, 'He can't light it if I'm in it. It's the rule.'".
+    Greets "A small voice, from above and behind the glass of the lamp, says, 'He can't light it if I'm in it. It's the rule.'".
     Greets again "'I'm not coming down,' says Nan Rudge.".
   }
   Person hune "Master Hune" at round_glaziers {

@@ -8,7 +8,7 @@ Module corrow "Let One Remember" {
   Place plateau "the Hesk plateau" is wilderness within corrow at 3, 2.
   Place keld "Keld" is settlement within corrow at 1, 2.
   Place stake "the Stake ruins" is settlement within corrow at 3, 3.
-  Place well "the Emptied Well" is site within corrow at 4, 3.
+  Place well "the Emptied Well" is site within corrow at 4, 3. Initially Assert landform(well, land_shrine).
   Place scarp "the Scarp road" is wilderness within corrow at 3, 4.
   Place wendhead "Wendhead" is settlement within corrow at 3, 5.
   Place wendmouth "Wendmouth" is settlement within corrow at 3, 6.

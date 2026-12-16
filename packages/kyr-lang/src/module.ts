@@ -244,6 +244,11 @@ export interface LandChart {
   // What each site is (a cave, a barrow, a ruin, a tower), as the generator made it: the map's sign for it, which it
   // had guessed from words in the place's name.
   kinds?: Record<string, string>;
+  // What each other place on it is, by where it stands, for the map's sign (a way into wild country, a grove, a tarn,
+  // a ford, a march-stone, the gate of a province): the world's word, never read from the place's name.
+  signs?: Record<string, string>;
+  // How a site of a plan with shapes stands (a round tower, a square, a half-fallen): its shape as generated.
+  forms?: Record<string, string>;
   // Where each river rises, above where it is a river: drawn on the map, nothing else (see Drainage.spring).
   springs?: number[][]; falls?: number[];
   // An authored region's: the cells of each of its stretches of country, settlements and sites (see AuthoredLand).

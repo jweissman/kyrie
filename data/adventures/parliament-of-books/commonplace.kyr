@@ -5,8 +5,8 @@ Module calamy "A Parliament of Books" {
   Place housebook_site "the Annery Housebook" is site within commonplace at 0, 1.
   Place orme_site "Mother Orme's garden" is site within commonplace at 2, 1.
   Place foxing "the Foxing" is wilderness within commonplace at 1, 2 elsewhere.
-  Place wellhead_site "the Wellhead" is site within commonplace at 1, 3.
-  Place vask_site "the Tower of Oddny Vask" is site within commonplace at 2, 2.
+  Place wellhead_site "the Wellhead" is site within commonplace at 1, 3. Initially Assert landform(wellhead_site, land_shrine).
+  Place vask_site "the Tower of Oddny Vask" is site within commonplace at 2, 2. Initially Assert landform(vask_site, land_tower).
   Place roll_site "the Roll" is site within commonplace at 0, 0.
   Place reading_room "the Reading Room of the Catalogue" is room within near_stacks at 0, 0.
   Place remainder_market "the Remainder Market" is room within near_stacks at 2, 0.

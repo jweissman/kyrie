@@ -10,6 +10,8 @@ import type { BoardDrawn } from './board-model';
 export interface BoardMark {
   id: string; name: string; cell: number; kind: string; visited: boolean; town?: boolean; state: Knowing;
   tone?: string; companion?: boolean;
+  // How a site of shapes stands, as the world made it (a square tower: LandChart.forms).
+  form?: string;
 }
 export type Dress = Record<string, { tone?: string; companion?: boolean }>;
 export interface BoardLand {

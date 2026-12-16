@@ -3,7 +3,7 @@ Module eelbell "The Eel Bell" {
   Place quillet "Quillet" is settlement within washes at 0, 0.
   Place weirs_land "the weirs" is wilderness within washes at 1, 0.
   Place ridge_land "the charcoal ridge" is wilderness within washes at 0, 1.
-  Place gate_site "the Warden's gate" is site within washes at 1, 1.
+  Place gate_site "the Warden's gate" is site within washes at 1, 1. Initially Assert landform(gate_site, land_gate).
   Place inn "the Two Weirs" is building within quillet.
   Place road "the sea-bank road" is room within quillet at 0, 0 outdoors.
   Place staithe "the staithe" is room within quillet at 1, 0 outdoors.

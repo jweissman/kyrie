@@ -25,7 +25,7 @@ export class BoardPlaces {
   constructor(private readonly scene: Scene, private readonly ground: BoardGround, private readonly look: BoardLook) {}
   place(m: BoardMark): Group {
     const g = new Group(), kind = m.kind;
-    if (kind === 'tower') { this.tower(g, /square/.test(m.name)); }
+    if (kind === 'tower') { this.tower(g, m.form === 'square'); }
     else if (kind === 'ruin') { this.ruin(g, m.cell); }
     else if (kind === 'cave') { this.cave(g, m.cell); }
     else if (kind === 'ford') { for (let k = 0; k < 7; k++) { g.add(this.put(new CylinderGeometry(0.022, 0.026, 0.03,

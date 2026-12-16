@@ -1792,6 +1792,7 @@
     "test/small/map-draws-knowledge.test.ts": 1505,
     "test/small/map-earned.test.ts": 2045,
     "test/small/map-sought.test.ts": 1186,
+    "test/small/map-signs.test.ts": 380,
     "test/small/map-ways.test.ts": 1510,
     "test/small/marvel-typed.test.ts": 714,
     "test/small/materials-belief-port.test.ts": 375,

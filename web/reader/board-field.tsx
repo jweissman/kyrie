@@ -51,7 +51,8 @@ export class BoardField {
     const towns = region.areas.filter(a => a.kind === 'settlement').map(a => ({ id: a.id, name: a.name,
       cell: a.y * W + a.x, kind: 'town', visited: a.visited, town: true, state: HexLand.town(land, a), ...dress[a.id] }));
     const marks = land.marks.filter(m => HexLand.alone(region, m.id)).map(m => ({ id: m.id, name: m.name,
-      cell: m.cell, visited: m.visited, kind: BoardField.kind(m), state: m.state, ...dress[m.id] }));
+      cell: m.cell, visited: m.visited, kind: BoardField.kind(m), state: m.state, ...m.form ? { form: m.form } : {},
+      ...dress[m.id] }));
     return { key: land.cover, width: W, height: land.height, cover: land.cover, rivers: land.rivers, roads: land.roads,
       known: land.known, here: land.here, marks: [...towns, ...marks], face,
       ...region.terrain ? { terrain: region.terrain } : {} };
@@ -60,10 +61,9 @@ export class BoardField {
   private static release(boards: { api: BoardApi; el: HTMLElement }[]): void {
     for (const b of boards) { b.api.dispose(); b.el.remove(); }
   }
-  // A place's kind, by its sign on the flat map; where a way goes into wild country, seen or been to, a cairn.
+  // A place's kind, by its sign on the flat map; the gate of a province, as a way into wild country, a cairn.
   static kind(m: Land['marks'][number]): string {
-    const found = m.state === 'seen' || m.state === 'visited';
-    const sign = found && /^the (edge|foot) of/i.test(m.name) ? 'way' : HexLand.sign(m);
+    const sign = HexLand.sign(m);
     return sign === 'gate' ? 'way' : sign;
   }
   // The land as the board is given it, and that land told whole as text: a new frame that leaves the land as it was

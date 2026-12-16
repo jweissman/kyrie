@@ -381,7 +381,10 @@ export interface RegionChart {
   // both by these, and work out nothing of their own about what is known.
   land?: { width: number; height: number; cover: string; rivers: number[][]; roads: Record<string, number[]>;
     known: number[]; here?: number;
-    marks: { id: string; name: string; cell: number; kind: string; visited: boolean; here: boolean; state: Knowing }[];
+    // sign: what the world says it is on the land, where its kind does not (a way into wild country, a grove, a ford:
+    // LandChart.signs); form: how a site of shapes stands (a square tower: LandChart.forms).
+    marks: { id: string; name: string; cell: number; kind: string; visited: boolean; here: boolean; state: Knowing;
+      sign?: string; form?: string }[];
     towns: Record<string, Knowing>;
     zones: { id: string; name: string; form?: string; cells: number[] }[];
     glosses: Record<string, string>;

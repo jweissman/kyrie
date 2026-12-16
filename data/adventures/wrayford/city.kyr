@@ -8,7 +8,7 @@ Module wrayford "The Third Night" {
   Initially Assert terrain(wray, hills).
   Place fells_edge "the fell road" is wilderness within wray at 1, 0.
   Place wrayford "Wrayford" is settlement within wray at 1, 1.
-  Place bridge "Wrayford Bridge" is site within wray at 1, 2.
+  Place bridge "Wrayford Bridge" is site within wray at 1, 2. Initially Assert landform(bridge, land_ford).
   Place overbridge "Overbridge" is settlement within wray at 1, 3.
   Place south_country "the south road" is wilderness within wray at 1, 4.
 

@@ -66,7 +66,7 @@ Module season "The Patient Star" {
   Person amaru "Amaru" at last_hour {
     Role "the ninth Dane of the Hour, in a robe gone colourless". Ancestry human. Peaceable. Pronouns he. Manner proud.
     Wants night_honey.
-    Objects "Amaru's eyes come round to his seal in your hands, over a long time. When his voice arrives it is very quiet. 'Put it back.'".
+    Objects "Amaru's eyes come round to his seal in your hands, over a long time. When his voice arrives it is quiet. 'Put it back.'".
   }
   Person kesset "Kesset" at last_hour {
     Role "the Dane's chamberlain, on a couch in the shadow". Ancestry human. Peaceable. Pronouns he. Manner stoic.

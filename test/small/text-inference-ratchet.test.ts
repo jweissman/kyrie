@@ -21,7 +21,8 @@ import { join } from 'node:path';
 // apart from the words joined before it (Choice.apart), a game taken up again told in the engine's line (its recap's
 // line), and the blow no longer matched against an "Attack…" no rule names (OR-5201, page-1215). 5 once what a group's
 // act is called standing alone was the engine's alone (Choice.alone), not guessed from a pronoun in its label (OR-5201,
-// page-1219: test/small/alone-set).
+// page-1219: test/small/alone-set). 0 once the map's signs were the world's: what each place is on the land
+// (LandChart.signs, forms), never guessed from its name (OR-5201, typed-1221).
 // Lower these as each moves into a field the engine sets; what is left of the words includes a few that only set type
 // (a sentence's first, a stop added), which may stay.
 const field = '(label|text|note|notes|said|name|title|about|alone|aside|says|words|response|line|stage|progress|told'
@@ -62,11 +63,18 @@ class Census {
 describe('the page\'s reads of words', () => {
   it('are no more than they were', () => {
     const { words: w, ids: d } = Census.of();
-    // Left (21 December): the map's signs read from a place's name (hex-land, board-field, board-places), wanting the
-    // world's kind of each place on the land (a town's approach, a way into wild country, a tower's shape).
-    expect(w.length).toBeLessThanOrEqual(3);
-    expect(d.length).toBe(0);
-    expect(w.length + d.length).toBeGreaterThan(0);
+    // None left (21 December): the map's signs are the world's (LandChart.signs and forms: a way into wild country,
+    // a landmark's kind, a march-stone, a province's gate, a tower's shape), no longer read from a place's name.
+    expect(w).toEqual([]);
+    expect(d).toEqual([]);
+  });
+  it('still sees a read of words, where one is only classified', () => {
+    // The census's own patterns catch the reads named as formatting, so that its zero is of the page and not of them.
+    const root = join(import.meta.dir, '../..');
+    for (const [file, read] of formatting) {
+      const line = readFileSync(join(root, file), 'utf8').split('\n').find(l => read.test(l)) ?? '';
+      expect([...words, ...ids].some(r => r.test(line))).toBe(true);
+    }
   });
   it('read no note, moment, roll, panorama or level from its words', () => {
     const root = join(import.meta.dir, '../..');

@@ -3,6 +3,7 @@
 @kind tower
 @ground peak fell heath
 @seen a round tower | a square tower | a half-fallen tower
+@forms round | square | fallen
 @names watch, tower, view, spire
 @danger 2
 @count 3
