@@ -346,3 +346,36 @@
     Result "'Forty-two!' says Ada Tench, and cuts the wheel from brass. Then the clock goes up over the shrine's door. She pays you eight coin of the shrine's.".
     Otherwise "The numbers will not come out even. 'Again tomorrow,' says Ada Tench.".
   }
+//
+// ---- The story-shapes a first town may hold, decomposed from the authored adventures into kits of the library
+// (data/situations) and staged by the town's own roles: a group of its own (shape), drawn apart from the
+// encounters above under a salt of its own (src/world/reference-settlement.ts: ReferenceSettlement.shapes, never
+// the ring's). {t} is the settlement's id (its green {t}_green, the
+// keeper of its store {t}_merchant), {terrain} the country's terrain, which each kit's tables draw by. One option of
+// the group is drawn for a town by its world's seed, by its own salt (ReferenceSettlement.shapeSalt), so that the
+// other encounters of the town are drawn as before; most towns draw none (quiet), the sparse first town
+// of the owner's ruling of 26 November, and the worlds the gates and the specs walk draw none, as the salt was chosen.
+// Each kit is a knot (OR-8733): interlocking incidents, three or more ways to resolve it, one of them by talk, each a
+// change the world keeps.
+--- shape quiet 4
+//
+// ---- A beast in the race (data/situations/stranded; from The Calf in the Tail-Race): a great beast wedged in the
+// town's mill-race, heard from the green; fed and floated out by the sluice, talked or bought free of the lord's
+// reeve, or given up to him.
+--- shape stranded 1
+  Stage {t}_stranded "the beast in the race" of stranded at {t}_green {
+    Given terrain "{terrain}".
+    town bound to {t}.
+    green bound to {t}_green.
+  }
+//
+// ---- A debt come due (data/situations/debt-due; from The Borrowed Bell): the last of those who lent the town a holy
+// thing in a hungry year has come for it; it is forgiven, bought out, paid once the keeper of the measures swears a
+// promise in its place, or given her bare and the market left to quarrel.
+--- shape debt 1
+  Stage {t}_debt "the debt come due" of debt-due at {t}_green {
+    Given terrain "{terrain}".
+    town bound to {t}.
+    green bound to {t}_green.
+    keeper bound to {t}_merchant.
+  }

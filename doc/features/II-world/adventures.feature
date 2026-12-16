@@ -1086,6 +1086,110 @@ Feature: Adventures and their endings
     In: the room in the barley
     Test: on a coast seed, lies past the foot of the headland in the trampled snow
 
+  Scenario: A beast in the race, decomposed from The Calf in the Tail-Race, floated out by the sluice once fed
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: is heard from the green, fed twice, and floated out by the sluice, which each failure loosens
+
+  Scenario: A beast in the race talked free of the lord's reeve, his men roping it out; failed, he hears no more
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: talked free of the reeve once he comes, his men rope it out; failed, he hears no more
+
+  Scenario: A beast in the race bought from the reeve, or given up to him for a finder's share
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: bought from the reeve for its worth, or given up to him for a finder's share
+
+  Scenario: A beast in the race left alone: unfed it dies, fed the reeve takes it
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: left alone, unfed it dies; fed and left, the reeve takes it
+
+  Scenario: A beast in the race draws its beast, fodder and people by the country
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: draws its beast, its fodder and its people by the country, the same for the same staging
+
+  Scenario: A debt come due, decomposed from The Borrowed Bell, forgiven by talk once the lenders' mark is read
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: talked round once the lenders' mark is read, she writes it off and the piece stays
+
+  Scenario: A debt come due paid with the piece once the keeper of the measures swears a promise in its place
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: refused, the keeper swears the measures in its place, and the piece is prised out and given her
+
+  Scenario: A debt come due bought out, or the piece given bare and the market left to quarrel
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: bought out for coin; or given the piece bare, and the market left to quarrel
+
+  Scenario: A debt come due left alone: the collector goes at the second dusk and the debt stands
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: left alone, she goes at the second dusk with nothing, and the debt stands
+
+  Scenario: A debt come due draws what was lent, by whom and where, by the country
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: draws what was lent, by whom and where, by the country, the same for the same staging
+
+  Scenario: A first town draws one story-shape or none, quiet in the worlds the gates and specs walk
+    Spec: test/small/town-shapes-drawn.test.ts
+    In: a first town's story-shapes, drawn
+    Test: draws one option for a town, quiet in most and in every walked world
+
+  Scenario: Each story-shape drawn among the census's hundred starts, in more than one terrain
+    Spec: test/small/town-shapes-drawn.test.ts
+    In: a first town's story-shapes, drawn
+    Test: draws each kit somewhere among the census's hundred, in more than one terrain, and most towns none
+
+  @OR-8860 @P3 @requirement
+  Scenario: A kit staged in a town casts its people from the town's own residents by calling
+    Wanted: a situation staged in a generated town (shapes.kyrt's beast in the race: a miller, her boy, the lord's
+      reeve) casts new townsfolk beside the town's own (Deem's townsfolkName, another()), where the town may already
+      hold a miller or a reeve among its residents (Communities.plan). A role bound by calling ("miller bound to the
+      town's resident of calling miller, else cast") would let a kit dropped into any town speak through the people
+      already there | shapes-1219, 19 December (decomposing tailrace and borrowedbell)
+    Status: open (19 Dec)
+    How: a role kind in a situation's manifest ("cast": { "calling": "miller" }) that StagedSituations resolves against
+      the installing region's residents before casting
+    When: M22-beta, World
+
+  @OR-8861 @P3 @requirement
+  Scenario: A town template's draw kept for the worlds the specs walk by a declared list, not a searched salt
+    Wanted: ReferenceSettlement's draws (uneasy.kyrt's encounters and its story-shapes) keep the worlds the
+      gates and specs walk at their written option only by a salt searched until each draws it: shapes:6323 keeps 37
+      named worlds quiet, and no salt among twenty million keeps all 238 seed-like names the specs use. A declared set
+      of walked worlds (as the atlas's kept) fixing a group's option, or the specs naming their towns' draws, would
+      let a repertoire grow without moving the worlds the suite proves things of | shapes-1219, 19 December
+    Status: open (19 Dec)
+    How: KyrTemplates.choose's fix given from a walked-worlds list (data/imbar/atlas.json's kept, by group)
+    When: M22-beta, Instruments
+
+  @OR-8862 @P3 @requirement
+  Scenario: A kit's Deem tables draw related labels together, as one row
+    Wanted: a kit's labels are drawn each from its own table by terrain (strandedBeast, strandedClaim), so that a
+      great pike may be claimed for "its hide and antlers" were the tables less careful: the beast and what the reeve
+      takes of it, the piece and where it was set, are one draw. A table whose row gives several labels (a record by
+      terrain) keeps a kit's words consistent as its tables grow | shapes-1219, 19 December
+    Status: open (19 Dec)
+    How: Deem's lookup over a record table (=lookup(strandedRow, #terrain).beast), or a labels group drawn once
+    When: M22-beta, Instruments
+
+  @OR-8863 @P3 @direction
+  Scenario: A situation's clock from when it is first met, said once in Kyr
+    Wanted: every kit staged in a world writes its own clock from the company's first coming (silent-bell, stranded,
+      debt-due: Relation begun(place). Measure begunAt(place). Rule … when at(party, …) and not begun(…) { … }, and
+      begunAt(x) + n in each deadline), since watch(clock) counts from the life's start, not the kit's. A Kyr idiom
+      ("Clock from at(party, race)" with "after 12 hours" in its conditions) would say it once and let the trace
+      name the kit's phases | shapes-1219, 19 December
+    Status: open (19 Dec)
+    How: a Situation's own "Begins when …" lowering to the begun/begunAt pair, its Incidents' deadlines relative to it
+    When: M22-beta, Instruments
+
   @OR-8755 @P2 @requirement
   Scenario: A situation staged in a drawn country draws its tables by that country, unasked
     Wanted: a Stage written into a generated region (woods.kyrt's room that grows) draws its tables by its manifest's
