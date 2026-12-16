@@ -8,6 +8,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { PlacePages } from './support/place-pages';
+import { Rail } from './support/rail';
 
 // Fair Weather as a player meets it in the browser, at a desk: the coast road, the town, the tide-board, and the dog on
 // the Strand. Keeps screenshots in doc/adventures/fair-weather/playtest when SKEEL_SHOTS is set. Opt in with
@@ -22,9 +23,10 @@ const act = async (d: MonoDriver, ...labels: string[]) => {
   }
 };
 const text = (page: Page) => page.evaluate(() => document.body.innerText);
-// What a place shows and what is a touch away: the glance, and each page of its one menu turned by Something else…
-// (OR-1490) round to the first. (Look about, L, had told the place whole past the scene's three sentences, OR-71; it is
-// gone with the one menu, OR-1492, and what it told is read nowhere now: OR-2820.)
+// What a place shows and what is a touch away: the glance, each page of its one menu turned on where it has any, and
+// with every lens out (no More… at rest: doc/design/menu-items.md rule 4) each lens looked through (OR-1490). (Look
+// about, L, had told the place whole past the scene's three sentences, OR-71; it is gone with the one menu, OR-1492,
+// and what it told is read nowhere now: OR-2820.)
 const whole = async (page: Page, d: MonoDriver) => {
   const seen = [await text(page)];
   for (let turns = 0; turns < 6 && await page.locator(PlacePages.more).count(); turns++) {
@@ -32,6 +34,13 @@ const whole = async (page: Page, d: MonoDriver) => {
     const now = await text(page);
     if (now === seen[0]) { break; }
     seen.push(now);
+  }
+  for (const lens of PlacePages.lenses) {
+    const mark = `.rail-mark.opens-${lens}`;
+    if (!await page.locator(mark).count()) { continue; }
+    await Rail.open(page, lens).catch(() => undefined); await d.settle();
+    seen.push(await text(page));
+    await Rail.click(page, mark).catch(() => undefined); await d.settle();
   }
   return seen.join('\n');
 };

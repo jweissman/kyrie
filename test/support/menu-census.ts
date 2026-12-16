@@ -91,6 +91,24 @@ export class MenuCensus {
       && !far.has(a.choice) && !MenuCensus.reached(ids, a))
       .map(a => `${a.choice} (${a.label})`))];
   }
+  // The other way about (doc/design/menu-items.md rule 4: the default view has no More…, the rest a lens away): each
+  // row of the place's question past its first page, the person lens's own apart (on the rail, OR-8198), that no lens
+  // reaches (by its act, or what its act is done to), nor a likeness on the painting (whoever is here, talked to by
+  // their face), nor the compass (a journey, the map's). None where the first page holds every row.
+  static unlensed(frame: Frame): string[] {
+    const first = frame.question?.place;
+    if (!first) { return []; }
+    const lenses = Object.values(frame.leaf.glance?.lenses ?? {});
+    const ids = new Set([...lenses.flatMap(l => [...l.promoted, ...l.rest, ...Object.values(l.leaves ?? {}).flat(),
+      ...l.kept ?? []]).flatMap(a => [a.choice, a.command ?? '', a.subject ?? '']),
+    ...frame.screen.people.map(p => p.id)]);
+    const chain = first.page.own ?? first.page.of;
+    return [...new Set(Array.from({ length: Math.max(0, chain - 1) }, (_, n) =>
+      MenuTree.question(frame, { kind: 'place', page: n + 1 }).place).flatMap(q => (q?.rows ?? [])
+      .filter(r => r.id !== q?.back?.id && !/^travel:/.test(r.command ?? '') && !ids.has(r.id)
+        && !ids.has(r.command ?? '') && !ids.has(/^(.+?)[#/]/.exec(r.id)?.[1] ?? ''))
+      .map(r => `${r.id} (${r.label})`)))];
+  }
   // Each selectable row of every page of the place's question whose words are empty or end unfinished, naming nothing
   // ("Make much of": OR-8081; AGENTS.md: every selectable row has a nonempty, intelligible label).
   static unnamed(frame: Frame): string[] {

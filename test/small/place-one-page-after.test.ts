@@ -52,9 +52,10 @@ describe('the rest past the four', () => {
     // The four are the engine's offer, in its order.
     const offer = t.glance.offer!.primary.slice(0, 4).map(o => o.command ?? o.choice);
     expect(first.rows.slice(0, first.promoted).map(r => r.command ?? r.id)).toEqual(offer);
-    expect(first.controls.map(c => c.command ?? '')).toEqual(['focus:page:1']);
-    // The rest three at a time and Back the fourth (OR-8098; OR-8724, the way back off the rail), the next page, no
-    // kind folded into pages of its own.
+    // No page turned on from the four (doc/design/menu-items.md rule 4: every lens out, the rest a lens away): the
+    // pages past them the lenses' own, the rest three at a time and Back the fourth (OR-8098; OR-8724, the way back
+    // off the rail), the next page, no kind folded into pages of its own.
+    expect(first.controls).toEqual([]);
     const all = Array.from({ length: first.page.of - 1 }, (_, i) => page(t, i + 1));
     expect(all.every(p => p.rows.length <= 4 && p.rows.at(-1)?.id === PlaceQuestion.back)).toBe(true);
     expect([after.back?.id, after.back?.command]).toEqual([PlaceQuestion.back, 'focus:page:0']);
