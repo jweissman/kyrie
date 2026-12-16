@@ -409,7 +409,8 @@ export class QuantityExpeditions {
   static readonly fled = { n: 0 };
   private static fight(b: Battle) {
     const legal = b.legalCommands(), flee = legal.find(c => c.ability === 'flee');
-    if (flee && QuantityCaution.flees(b.state.combatants, b.events)) { this.fled.n++; return flee; }
+    const steady = QuantityCaution.steady.bind(QuantityCaution, b);
+    if (flee && QuantityCaution.flees(b.state.combatants, b.events, steady)) { this.fled.n++; return flee; }
     return Tactics.choose(b.state, b.plain(legal));
   }
   // The options newly legal at a place since the company was last there (its commands, item ids aside).

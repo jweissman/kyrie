@@ -2,6 +2,7 @@ import { Journey } from '../../src/session/journey';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import type { PlaySession } from '../../src/session/play-session';
 import type { CombatEvent, Fighter } from '../../src/model';
+import type { Battle } from '../../src/battle';
 import { FightTurn } from '../../src/fight-turn';
 import { QuantityStaging } from './staging';
 
@@ -21,7 +22,7 @@ import { QuantityStaging } from './staging';
 // - One that does neither (a keeper at its post, a band that keeps to itself) is let be, as before: never fought.
 // - What is heard in a way is drawn out to be met at the threshold, before the way is gone into.
 // - A fight going badly is broken off: anyone down to a third, or anyone down to half while the foes keep more than
-//   half their strength.
+//   half their strength and the page no longer says it should be won with no one falling.
 // - One of the company fallen, the rest go home.
 export type Away = 'back' | 'leave' | 'home' | undefined;
 export class QuantityCaution {
@@ -101,12 +102,21 @@ export class QuantityCaution {
   // (Not by the page's reckoning of the fight as it stands alone, OR-1921: broken off only once it says the fight
   // could be lost, s4's first fight in the adit was fought on through fifteen rounds to Wenna's fall, and s7's dead
   // at the barrow's mouth felled her and ended the life; "you could fall" is said of nearly every fight once hurt.)
-  static flees(fighters: readonly Pick<Fighter, 'team' | 'hp' | 'maxHp'>[], events?: readonly CombatEvent[]): boolean {
+  // steady: whether the page's reckoning of the fight as it stands still says the company should win it with no one
+  // falling (slight or fair), asked only at half. A player reading the page fights on at half where it says so, and
+  // breaks off at a third whatever it says (OR-9060: s4's hound and two rats, reckoned fair and won 60 times in 60
+  // fought through, were run from by Old Tolley at ten of twenty one fight in four, and the fifth expedition walked
+  // known rooms to its last step).
+  static flees(fighters: readonly Pick<Fighter, 'team' | 'hp' | 'maxHp'>[], events?: readonly CombatEvent[],
+    steady?: () => boolean): boolean {
     const ours = fighters.filter(f => f.team === 'fighters' && f.hp > 0), foes = fighters.filter(f => f.team !== 'fighters');
     const strength = foes.reduce((t, f) => t + Math.max(0, f.hp), 0), whole = foes.reduce((t, f) => t + f.maxHp, 0);
-    return ours.some(f => f.hp < f.maxHp / 3) || (ours.some(f => f.hp <= f.maxHp / 2) && strength > whole / 2)
+    return ours.some(f => f.hp < f.maxHp / 3)
+      || (ours.some(f => f.hp <= f.maxHp / 2) && strength > whole / 2 && !steady?.())
       || (!!events && ours.some(f => f.hp < f.maxHp * 0.75) && !!FightTurn.grind(events, fighters as Fighter[]));
   }
+  // What the page says of a fight as it stands: one the company should win with no one falling.
+  static steady(b: Battle): boolean { return ['slight', 'fair'].includes(DangerSense.of(b).danger); }
   // Hurt below, the company tends itself with what it has before it turns back, as a player reading the page's "Tend
   // the company" does (OR-1890): the cure its cleric has ready, on whoever is worst hurt. The careful company had come
   // home from every fight below at three fifths with Cure Light Wounds unspent (s0's third: Thea at 13 of 22).

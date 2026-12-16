@@ -45,6 +45,14 @@ describe('the expeditions\' caution', () => {
     // The fallen are not who it flees for.
     expect(QuantityCaution.flees([f('fighters', 0, 14), f('fighters', 12, 12), f('goblins', 7, 7)])).toBe(false);
   });
+  it('fights on at half where the page still says the fight should be won, and breaks off at a third (OR-9060)', () => {
+    // s4's third: Old Tolley at ten of twenty against the swift hound and two rats, reckoned fair, unhurt themselves.
+    const half = [f('fighters', 18, 21), f('fighters', 10, 20), f('goblins', 7, 7), f('goblins', 2, 2), f('goblins', 2, 2)];
+    expect(QuantityCaution.flees(half, undefined, () => true)).toBe(false);
+    expect(QuantityCaution.flees(half, undefined, () => false)).toBe(true);
+    // At a third, broken off whatever the page says.
+    expect(QuantityCaution.flees([f('fighters', 6, 20), f('goblins', 7, 7)], undefined, () => true)).toBe(true);
+  });
   it('draws out what is heard in a room before going in, once (s7: the long passage\'s dead)', () => {
     const ids = ['go(p,passage)', 'draw_out(passage)', 'go(q,robbers)'];
     expect(QuantityCaution.ahead(ids, new Set(), 'go(p,passage)')).toBe('draw_out(passage)');
