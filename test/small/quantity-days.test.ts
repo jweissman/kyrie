@@ -56,6 +56,17 @@ describe('a life\'s days, read by the world gate', () => {
     expect(Quantity.holds(m, { ...daily, value: 4.5 }, Quantity.baseline())).toBe(false);
     expect(Reckon.daily({ gold: [], countries: [] }).value).toBeNull();
   });
+  it('reads combats a game day off the first dungeon, where the gold leads a new life: its time and fights below said', () => {
+    const below = (w: Walked, fights: number, hours: number): Walked => ({ ...w, grounds: { place: { minutes: 0,
+      fights: 0 }, road: { minutes: 0, fights: 0 }, expeditions: [], below: { minutes: hours * 60, fights } } });
+    const r: Readings = { gold: [below(walk('a1', 3, 12), 3, 2), walk('thorn', 2, 38)], countries: [] };
+    const daily = Reckon.daily(r);
+    expect(daily.value).toBe(1);
+    expect(daily.note).toContain('a1 0 in 10 h (0 a day), below 3 in 2 h');
+    expect(daily.note).toContain('thorn 2 in 38 h (1.26 a day)');
+    const m = QuantityMeasures.all.find(x => x.id === 'daily')!;
+    expect(Quantity.holds(m, daily, Quantity.baseline())).toBe(true);
+  });
   it('reads a swarm\'s rounds as each fight\'s median over its draws, not the one throw the delve fought (OR-7114)', () => {
     const delve = (seed: string, swarms: number[], beasts: number[]) => ({ name: `delver ${seed}`, seed, site: '',
       minutes: 60, fights: 2, levels: 1, rooms: 2, fell: false, rounds: beasts, beasts, swarms });

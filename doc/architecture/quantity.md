@@ -273,13 +273,17 @@ lethal, the place itself foreboding it. Three measures read it.
 
 The owner, 1 December: one or two combats a game day even off the core loop, exposure to the different Atlas
 colours, and the interest of choices (how many new words a player sees as time goes on). `scripts/quantity/days.ts`
-reads all three on each press of the census walks (the golden walk and the gold-follower on iscoed, a1 and thorn,
-none of them led along the reference game's core loop):
+reads all three on each press of the census walks (the golden walk and the gold-follower on iscoed, a1 and thorn;
+the gold-followers are led down into the first dungeon, the core loop's, in their first hours, and the combats a day
+are read off it):
 
 - **Combats a game day** (`daily`, band 1 to 2). The walks' fights over their game time, pooled: a fight is too rare
   an event to read a rate from one walk's few hours. Each walk's own rate is said beside it, and so is each
   five-expedition life's (the core loop), whose trips now keep their fights and game minutes. First reading, local:
-  2.18, out (OR-6124); the core loop 4.4 a day on s0 and s4.
+  2.18, out (OR-6124); the core loop 4.4 a day on s0 and s4. Read off the first dungeon since 21 December (OR-7128):
+  the page's gold leads every new life to its mouth (OR-1501), so the gold-followers are led along the core loop in
+  their first hours, and a1's and thorn's every fight was below the town (2.48 with them; 0.73 off it, the roads'
+  36 hours on thorn meeting none). Each walk's time and fights below are said beside it.
 - **Atlas colours** (`exposure`, a report). The rows of each press by colour, and the colour of the row taken: the act
   done is matched to the row that does it (its name, the row's arguments among the act's, a journey by any of its
   legs). The measure is the median walk's colours both offered and taken, of five; each colour's offers and takes

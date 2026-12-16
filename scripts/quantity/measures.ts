@@ -257,7 +257,9 @@ export class QuantityMeasures {
     { id: 'daily', label: '1. Combats a game day off the core loop, walked', kind: 'band', floor: 1, ceiling: 2,
       why: 'even off the Gladiator start and not led along the core loop, one or two combats a day of game time (the '
         + 'owner, 1 December): the census walks\' fights over their game time, pooled (a fight too rare to read a '
-        + 'rate from one walk\'s hours); each walk\'s, and the five-expedition lives\', said beside it', read: 'daily' },
+        + 'rate from one walk\'s hours), off the first dungeon, the core loop\'s own, where the page\'s gold now leads '
+        + 'every new life (OR-1501; OR-7128: a1\'s two hours below had read as 15 fights a day); each walk\'s, its time '
+        + 'below, and the five-expedition lives\', said beside it', read: 'daily' },
     { id: 'exposure', label: '5. Atlas colours both offered and taken, walked (median, of 5)', kind: 'report',
       why: 'a life meets every kind of opportunity and takes some of each (the owner, 1 December: "exposure to the '
         + 'different Atlas colours"); each colour\'s rows offered and taken said; a floor where one is clearly too low',
