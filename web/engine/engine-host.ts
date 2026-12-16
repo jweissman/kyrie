@@ -128,7 +128,9 @@ export class EngineHost {
         return this.session ? JSON.stringify({ build: BuildStamp.current, checkpoint: this.session.checkpoint(true),
           log: this.log, ...this.bound ? { bound: this.bound } : {} }) : null;
       // Every surface earned (the oracle's; a spec's earned stage, OR-1245), and the frame drawn again with them.
-      case 'story': return this.log; case 'receipts': return this.session?.receipts ?? []; case 'earn': await this.up.settled(); Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
+      // What was committed, once what is being taken up between frames is (a session's own step, as a checkpoint
+      // waits for it): read meanwhile, a take-up under way was counted with the next command (OR-8825).
+      case 'story': return this.log; case 'receipts': await this.up.settled(); return this.session?.receipts ?? []; case 'earn': await this.up.settled(); Earned.grant(this.session?.campaign); return this.session ? this.settled() : null;
     }
   }
   // A choice in the making of a life, and the start it now asks for made ready meanwhile (see EngineStarts.readying).
