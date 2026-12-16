@@ -80,6 +80,11 @@ describe('Interface › Trade in the Spectrum', () => {
     expect(pages.length).toBe(2);
     for (const page of pages) { expect(page.at(-1)).toBe(TradeQuestion.back); }
     expect(new Set(pages.flat()).size).toBe(Store.trading().sales.length + 1 + 6 + 2 + 1 + 2 + 2);
+    // Where the engine hints the side a list (rule 10), longer than the screen holds, the frame turns it.
+    const listed = Store.app();
+    const t = (listed.state.frame!.question!.talk as unknown as Record<string, unknown>);
+    t.list = TradeQuestion.rows(Store.trading(), { page: 0, who: 'Levan', purse: 12 }).list;
+    expect(ZxTrade.parts(listed).paged).toBe(false);
   });
   it('puts the purse in the status line, each ware\'s price at its right and a sale\'s takings, from the row\'s price', () => {
     const html = Store.html(0), rows = Store.every();

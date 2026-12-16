@@ -65,6 +65,10 @@ export class TalkStage {
     const more = row(q.trading ? TradeQuestion.more : TalkQuestion.more);
     const back = row(TalkQuestion.back);
     const backMark = back && Fold.mark(drawn(back), gilded), leaveMark = Fold.mark(drawn(talk.leave), gilded);
+    // The page turned (a talk's Something else…, a trade's other side), marked by the fold of what it turns to.
+    const turned = more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
+      onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
+      label={more.label} aside={more.note} /></li>;
     // Four acts in view (the owner's ruling 2): taking your leave always, and in the three rows before it any answer
     // owed, then what can be said and Trade, a page at a time; each row's key is its place, 1 to 4.
     // No × beside the menu: taking your leave is its last row, and Escape (the owner, 16 November night: every
@@ -104,17 +108,13 @@ export class TalkStage {
                   rule 3: Back is the fourth); in a talk the leave, then the page turned below the acts, which run 1 to 4
                   without a gap (M22's review: 1, 2, 3, the pager, 4). Each marked by the fold of what it turns to
                   (AT-07 §5 step 3): the other side of the trade, and the topics not in view. */}
-              {q.trading && more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
-                onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
-                label={more.label} aside={more.note} /></li>}
+              {q.trading && turned}
               {q.trading && back ? <li className={backMark?.tone ? 'marked' : undefined}><ChoiceRow.Button
                 data={{ action: 'trade-back' }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label="Back" />
               </li>
                 : <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={talk.leave} draw={draw}
                   number={a + q.shown.length + 1} {...ChoiceRow.mark(leaveMark)} label={talk.leave.label} /></li>}
-              {!q.trading && more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
-                onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
-                label={more.label} aside={more.note} /></li>}
+              {!q.trading && turned}
               {/* What a considered row says, in its reserved line at the foot (OR-2557). */}
               <SecondLook.Line app={app} />
             </ol>
