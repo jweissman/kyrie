@@ -85,7 +85,11 @@ export class MonoDriver {
       return `${h.dataset.choice}@${h.dataset.index ?? '-'}${h.offsetParent ? '' : ' (hidden)'}`;
     }));
     const mode = await page.locator('[data-mode]').first().getAttribute('data-mode').catch(() => '?');
-    return `Nothing drawn for ${selector} (mode ${mode}); drawn: ${drawn.join(' | ')}`;
+    // And the stage itself where nothing is drawn to be chosen: whether it waits on the engine, and what it shows.
+    const stage = await page.locator('.stage').first().evaluate(e => `${e.getAttribute('aria-busy') ? 'busy ' : ''}`
+      + `${(e.querySelector('.intentions') as HTMLElement | null)?.innerHTML.slice(0, 1600) ?? '(no intentions)'}`)
+      .catch(() => '(no stage)');
+    return `Nothing drawn for ${selector} (mode ${mode}); drawn: ${drawn.join(' | ')}; stage: ${stage}`;
   }
   // A phone is touched: a tap, which leaves no pointer hovering where it was, made as a finger would, once what it
   // is aimed at has been scrolled to the middle of the screen and has stopped moving.
@@ -307,6 +311,15 @@ export class MonoDriver {
       if (await this.asks(drawn, id)) { await this.click(drawn); }
       return 'page';
     }
+    // A thing whose few acts the four draw flat, each its own row in its own words (GlanceStage.flat: the pinch-bar the
+    // badger's scrapings turn up, its look among the choices and "Collect an old miner's pinch-bar" drawn in its place,
+    // OR-8924): its one act drawn is pressed where the thing's own row is not.
+    const flat = await this.flat(state, id);
+    if (flat) {
+      await this.click(flat);
+      if (await this.asks(flat, id)) { await this.click(flat); }
+      return 'page';
+    }
     try { await this.pick(c => c.id === id, id); return 'page'; } catch (e) {
       const command = MonoDriver.command(state, id);
       if (!command) { throw e; }
@@ -316,6 +329,17 @@ export class MonoDriver {
       await this.settle();
       return 'fallback';
     }
+  }
+  // The one row drawn flat for a thing's look not drawn itself (see act), or none.
+  private async flat(state: MonoInspection, id: string): Promise<string | undefined> {
+    const thing = /^(.+)#look$/.exec(id)?.[1], index = state.choices.findIndex(c => c.id === id);
+    if (!thing || index < 0) { return undefined; }
+    const at = `.intentions :is([data-action="choice"][data-index="${index}"], [data-choice="${id}"]) >> visible=true`;
+    if (await this.page.locator(at).count()) { return undefined; }
+    const kids = this.page.locator(`.intentions [data-action="choice"][data-choice^="${thing}/"] >> visible=true`);
+    if (await kids.count() !== 1) { return undefined; }
+    const kid = await kids.first().getAttribute('data-choice');
+    return kid ? `.intentions [data-action="choice"][data-choice="${kid}"] >> visible=true >> nth=0` : undefined;
   }
   static readonly map = 'view:map';
   // What the page would do for an id, where it can do it: the row's command, or the id itself where it is one.
