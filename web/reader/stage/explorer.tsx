@@ -24,7 +24,9 @@ export class Explorer {
   static lensing(app: ReaderApp) {
     const s = app.state, frame = s.frame;
     return { exploring: s.exploring, focused: s.focused, paged: s.paged,
-      asked: Object.keys(frame?.question?.lenses ?? {}), glanced: Object.keys(frame?.leaf.glance?.lenses ?? {}) };
+      asked: Object.keys(frame?.question?.lenses ?? {}), glanced: Object.keys(frame?.leaf.glance?.lenses ?? {}),
+      focus: frame?.question?.focus, place: !!frame?.question?.place, offer: !!frame?.leaf.glance?.offer,
+      bound: frame?.bound?.id, travel: frame?.travel?.to };
   }
   // Which of these holds a choice, so that the keys coming to it, or automation, open it there.
   static holder(app: ReaderApp, id: string): Part | undefined {
