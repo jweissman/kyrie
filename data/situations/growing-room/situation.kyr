@@ -60,7 +60,7 @@ Module growing_room "A room that grows" {
 
   // ── What is seen of it ────────────────────────────────────────────────────────────────────────────────────────
   Observe glass_far at edge as fixture when landed(glass_room) and not knows(party, glass_seen) "Down the last field, out in {field}, stands a room of green glass. It was not there when you went down." teaches glass_seen.
-  Observe glass_field at field as fixture when true "A room of green glass stands in {field}, warm to the hand. Through its small door are a bed and a chair.".
+  Observe glass_field at field as fixture when true "A room of green glass stands in {field}. Its panes are warm. Through its small door are a bed and a chair.".
   Observe glass_inside at glass_room as fixture when true "The walls are glass, green as a bottle. The field shows through them, blurred.".
   Observe first_far at edge as sign when grown(glass_room) >= 1 and not knows(party, grew_first) "Down the field, the glass room is bigger than it was." teaches grew_first.
   Observe first_near at field as sign when grown(glass_room) >= 1 and not knows(party, grew_first) "The glass room is bigger than it was. A wing of new panes stands at its back." teaches grew_first.

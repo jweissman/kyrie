@@ -41,13 +41,15 @@ export class ScreenEconomy {
   static clausesOf(lines: readonly string[]): number {
     return lines.flatMap(l => Sentences.split(l)).reduce((n, s) => n + this.clauses(s), 0);
   }
+  // A ring that sounds, never "a ring of green bronze", the thing worn (OR-9440: the census had heard the oak's ring
+  // taken from its roots, and sold).
   private static readonly lexicon: Record<Sense, RegExp> = {
     sight: new RegExp(String.raw`\b(see|sees|seen|saw|look|looks|looking|watch|watches|watching|light|lit|torch|`
       + String.raw`candle|lamp|glint|gleam|gleams|shine|shines|shining|glow|glows|bright|dim|shadow|shadows|`
       + String.raw`grey|gray|green|black|white|red|blue|gold|golden|pale|brown|painted|read|reads|written|`
       + String.raw`letters|marks|catches your light|in sight|visible|shows|show)\b`, 'i'),
     sound: new RegExp(String.raw`\b(hear|hears|heard|sound|sounds|hum|hums|humming|drip|drips|dripping|slap|`
-      + String.raw`scrape|scrapes|ring|rings|echo|echoes|whisper|whispers|call|calls|called|cry|cries|shout|shouts|`
+      + String.raw`scrape|scrapes|ring(?! of\b)|rings(?! of\b)|echo|echoes|whisper|whispers|call|calls|called|cry|cries|shout|shouts|`
       + String.raw`sing|sings|song|silence|silent|quiet|noise|creak|creaks|clatter|bell|says|said|ask|asks|hiss|`
       + String.raw`hisses|growl|growls|without a sound|hums to herself)\b`, 'i'),
     smell: /\b(smell|smells|smelt|reek|reeks|stink|stinks|scent|odour|odor|whiff|smoke-sweet|musty)\b/i,

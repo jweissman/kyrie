@@ -54,5 +54,8 @@ describe('the screen\'s economy', () => {
     expect(ScreenEconomy.senses('Far below, water drips into water.')).toEqual(['sound']);
     expect(ScreenEconomy.senses('‘Well?’')).toEqual(['sound']);
     expect(ScreenEconomy.senses('A cold draught, and the slap of water.')).toEqual(['sound', 'touch']);
+    // A ring worn is seen, not heard (OR-9440); a ring that sounds still is.
+    expect(ScreenEconomy.senses('Odo takes a ring of green bronze from the oak’s roots.')).toEqual(['sight']);
+    expect(ScreenEconomy.senses('A bell rings far off.')).toEqual(['sound']);
   });
 });
