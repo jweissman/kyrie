@@ -3,7 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter, type Change } from 'kyr-lang';
+import { Earned, ModuleWriter, type Change } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
 import { GeneratedWorld } from './support/generated';
@@ -16,7 +16,11 @@ class Oxen {
   static async start() {
     const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
-    return { w, s: await PlaySession.start(w.path, 'kite', w.source) };
+    const s = await PlaySession.start(w.path, 'kite', w.source);
+    // On the earned stage: its aim lies hexes off from the town, and an aim across the hex is given only with a
+    // map (OR-8852).
+    Earned.grant(s.campaign);
+    return { w, s };
   }
   static set(s: PlaySession, changes: Change[]) {
     const c = s.campaign as unknown as { world: { apply(c: Change[]): unknown }; commit(w: unknown): void };

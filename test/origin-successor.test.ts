@@ -4,7 +4,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter, type World } from 'kyr-lang';
+import { Earned, ModuleWriter, type World } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { RegionRumours } from '../src/world/region-rumours';
 
@@ -17,7 +17,11 @@ class Ended {
   static async start(origin: string) {
     const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared,
       { origin, party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
-    return { w, s: await PlaySession.start(w.path, 'a1', w.source) };
+    const s = await PlaySession.start(w.path, 'a1', w.source);
+    // On the earned stage: its aim lies hexes off from the town, and an aim across the hex is given only with a
+    // map (OR-8852).
+    Earned.grant(s.campaign);
+    return { w, s };
   }
   static async purse(s: PlaySession, gold: number) {
     const lease = (s.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(s.campaign.state.partyIds);

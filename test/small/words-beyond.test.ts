@@ -3,11 +3,11 @@ import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Undertakings } from '../../src/presentation/undertakings';
 
-// A word of a place across the hex is held while no map is carried (the lead's call on OR-8852, 19 December, under
-// compactification): a topic that would teach only such words is not offered, and no aim is given on such a word,
-// until a map is had or the company stands in its hex. A word of a place within the hex is said as ever. On pufopude a
-// commoner thief had been told to climb Cloudtower, a hex off, with no map to go by, and the gold stopped. Hythe on
-// its fen, the tower out on the heath beyond, the mere by the town.
+// A word of a place across the hex gives no aim while no map is carried (the lead's call on OR-8852, 19 December, under
+// compactification), until a map is had or the company stands in its hex; a word of a place within the hex gives its
+// aim as ever. The word is still said, as something told of the country (OR-8925 holds it too). On pufopude a commoner
+// thief had been told to climb Cloudtower, a hex off, with no map to go by, and the gold stopped. Hythe on its fen, the
+// tower out on the heath beyond, the mere by the town.
 const land = (at: string) => `
   Place region "the Reedlands" is region.
   Place t0 "the heath" is wilderness within region at 0, 0.
@@ -40,25 +40,22 @@ const aims = (t: Tiny) => Undertakings.held(t.campaign).map(o => o.id);
 const know = (t: Tiny, fact: string) => t.campaign.commitWorld(t.campaign.world.apply([{ kind: 'assert',
   call: { kind: 'call', name: 'knows', args: ['party', `t__${fact}`] } }]));
 describe('a word of a place across the hex, with no map', () => {
-  it('is not said, while a word of a place within the hex is', async () => {
-    const t = await start();
-    expect(asked(t)).not.toContain('t__tower_hook');
-    expect(asked(t)).toContain('t__mere_hook');
-  });
-  it('gives no aim where it is known all the same, while a word within the hex does', async () => {
+  it('gives no aim, while a word of a place within the hex does', async () => {
     const t = await start();
     know(t, 'tower_named'); know(t, 'mere_named');
     expect(aims(t)).toEqual(['t__mere_sought']);
   });
-  it('is said, and its aim given, once a map is had', async () => {
+  it('is still said, as something told of the country', async () => {
+    const t = await start();
+    expect(asked(t)).toEqual(expect.arrayContaining(['t__tower_hook', 't__mere_hook']));
+  });
+  it('gives its aim once a map is had', async () => {
     const t = await start('green', true);
-    expect(asked(t)).toContain('t__tower_hook');
     know(t, 'tower_named');
     expect(aims(t)).toContain('t__tower_sought');
   });
-  it('is said, and its aim given, where the company stands in its hex', async () => {
+  it('gives its aim where the company stands in its hex', async () => {
     const t = await start('tower');
-    expect(asked(t)).toContain('t__tower_hook');
     know(t, 'tower_named');
     expect(aims(t)).toContain('t__tower_sought');
   });

@@ -1,3 +1,4 @@
+import { Earned } from 'kyr-lang';
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { WorldAssembler } from '../src/world/world-assembler';
@@ -12,8 +13,14 @@ import { MapPlay } from './support/map-play';
 // eleven who want different things, and a feast with a clock. Every spec plays by the page's own labels; the places a
 // spec is put in (Placed.at) are named where it is, to skip the walk and never a mechanism.
 const k = (id: string) => `keep__${id}`;
-const start = async (calling = 'warrior', seed = 'kahitude', origin = 'debt') => Journey.of(await DrawnWorld.start(seed, { origin,
-  party: [{ name: 'Mira', raceId: 'human', classId: calling }] }, NodeBundleSource.shared));
+// On the earned stage: the keep lies hexes off from the town, and an aim across the hex is given only with a map
+// (OR-8852).
+const start = async (calling = 'warrior', seed = 'kahitude', origin = 'debt') => {
+  const j = Journey.of(await DrawnWorld.start(seed, { origin,
+    party: [{ name: 'Mira', raceId: 'human', classId: calling }] }, NodeBundleSource.shared));
+  Earned.grant(j.campaign);
+  return j;
+};
 const holds = (j: Journey, relation: string, ...args: string[]) => Placed.holds(j, `keep__${relation}`, ...args);
 const knows = (j: Journey, fact: string) => Placed.holds(j, 'knows', 'party', k(fact));
 const carries = (j: Journey, name: string) => j.choices().some(c => new RegExp(`^Pack › ${name}`, 'i').test(c.full));

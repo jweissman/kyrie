@@ -5,7 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { RegionGeography } from '../src/world/region-geography';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
-import { ModuleWriter } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 
 // A den heard of is a den of something, until the company has been there: play 10 was told "Something has made its
@@ -18,6 +18,9 @@ describe('a den in the wild, heard of', () => {
   it('is something\'s den in the aims until it has been seen', async () => {
     const world = await WorldAssembler.assemble('thorn', NodeBundleSource.shared, { region: { terrain: 'mountain' } });
     const s = await PlaySession.start(world.path, 'thorn', world.source);
+    // On the earned stage: its aim lies hexes off from the town, and an aim across the hex is given only with a
+    // map (OR-8852).
+    Earned.grant(s.campaign);
     const placement = world.report.placements.find(p => p.scenario === 'den')!, den = placement.bindings.den!;
     // The innkeeper asked of the place can be asked again, for the way, until the company has been there (WM-04).
     const taproom = s.campaign.world.one('at', `region__${carrier(world, den)}_innkeeper`)!.replace(/^region__/, '');
