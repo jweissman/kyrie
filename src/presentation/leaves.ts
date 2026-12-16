@@ -21,6 +21,10 @@ export class Leaves {
     const all = choices.filter(c => c.command && !c.disabled && r.willing?.has(c.command) && !r.done.has(c.command));
     return all.find(c => r.enlists?.has(c.command!)) ?? all.find(c => !c.risk) ?? all[0];
   }
+  // What the aim followed waits on, where it is this act and it is not done yet: the aim's step (Reading.advances).
+  static advance(c: Choice, r: Reading): Why[] {
+    return c.command && r.advances?.has(c.command) && !r.done.has(c.command) ? ['advance'] : [];
+  }
   // The place's own act, not done yet (not a topic: what is asked of someone is theirs).
   // An act writing of the company alone (watering the drove: watered(actor)), a care and no discovery: never worth a
   // look for it (opportunity-profile-held-drove, 19 November; the golden route's promises, thread-1130).

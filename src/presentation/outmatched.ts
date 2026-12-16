@@ -77,8 +77,13 @@ export class Outmatched {
   // yet met (OR-7728: the oubliette's chain, flint to yard, had led past Wenna and the bound miller, the help its yard
   // needed, to a captain lowered to a commoner so that one alone could beat him). Recruiting is then the step, as the
   // help is for a band the aim names.
+  // Only of an aim that goes into that fight, naming the band or where it stands (OR-9180: on s0, under the aim to
+  // take the gear back, the gold had led first to Aled cut loose, the aim shown and the act led at odds; the chain's
+  // own aim for him, o_miller, says it when it is his turn).
   static culmination(campaign: Campaign, o: Objective): string | undefined {
-    return SituationCores.open(campaign, o.id).find(id => id !== campaign.playerActor
+    const cores = SituationCores.open(campaign, o.id);
+    const facing = new Set(cores.length ? this.bands(campaign, o, false) : []);
+    return cores.find(id => id !== campaign.playerActor && facing.has(id)
       && !this.settled.has(DangerSense.there(campaign, id)?.danger ?? 'slight'));
   }
   // A culminating fight the company as it stands would settle: help is sought, where there is help to be had, until
