@@ -8,6 +8,7 @@ import { LazyProof } from './support/lazy-proof';
 import { Digest } from '../src/session/digest';
 import { ReadsOracle } from '../src/campaign/reads-oracle';
 import { RuleWakes } from '../src/campaign/rule-wakes';
+import { Costs } from '../src/costs';
 
 // A placement held back until the company nears it reaches, as it is first neared, the state the same world installed
 // whole has there (PendingPlacements; lazy-provinces.md's proof, on its cheapest rung). Lowmouth and Farholm, ten hexes
@@ -108,14 +109,22 @@ describe('a placement held back until it is neared', () => {
   // same digests; and played without the step (a transcript kept before, a runner), the same world comes of it.
   it('taken up between frames by a step of its own, is what the world whole holds, and replays so', async () => {
     const eager = await Lazily.start(false), lazy = await Lazily.start(true);
-    const taken: string[] = [];
+    const taken: string[] = [], projected: number[] = [];
     for (const command of walk) {
-      if (await lazy.takeUp()) { taken.push(lazy.transcript.steps.at(-1)!.command); }
+      const mark = Costs.mark();
+      if (await lazy.takeUp()) {
+        taken.push(lazy.transcript.steps.at(-1)!.command);
+        projected.push(Costs.since(mark).project?.n ?? 0);
+      }
       const a = await eager.perform(command), b = await lazy.perform(command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
     }
     expect(taken.length).toBeGreaterThan(0);
     expect(taken.every(t => t.startsWith('take-up:'))).toBe(true);
+    // Placements due at one boundary taken up as one batch, everyone projected once after it (OR-9362; the owner's
+    // review of 21 December, item 5.2 and 5.3), never once a placement.
+    expect(taken.some(t => t.split(',').length > 1)).toBe(true);
+    expect(projected).toEqual(taken.map(() => 1));
     expect(LazyProof.pending(lazy.campaign)).toEqual([]);
     expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
     // Replayed where the step stands, the same digests at every step.

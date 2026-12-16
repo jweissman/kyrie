@@ -11,6 +11,9 @@
 //   ... --kept: --countries, read as the kept-country start's six stages (OR-7850): the country restored, its drawing
 //   taken up, who comes installed (by its parts), the joined check, the settling and the first frame, and what is
 //   left of the start outside them
+//   ... --frame: begun as the page begins a life (what is near held through the first frame, PlayTool's --frame), and
+//   its first frame and first act read together (OR-9361): what was held taken up between them as a press at once
+//   waits for it (EngineTakeUp.soon), then the act; `to the first act, pressed at once` is the three together
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -24,6 +27,7 @@ import { Stopwatch } from '../../src/stopwatch';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 import { EngineHost } from '../../web/engine/engine-host';
+import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { TerminalAhead } from '../../src/cli/terminal-ahead';
 
 export type Stages = Record<string, number>;
@@ -51,22 +55,27 @@ export class StartStages {
       'kept: to the first frame': s['to the first frame'] ?? 0 };
   }
   // One start, its stages in ms.
-  static async once(countries?: string, as?: string): Promise<Stages> {
+  static async once(countries?: string, as?: string, frame = false): Promise<Stages> {
     if (countries) { PlayTool.countries = new CountryCache(StartSnapshotFiles.open(process.cwd(), countries)); }
     const o = PlayTool.parse(GoldenWalk.args(as)), watch = new Stopwatch(undefined, true);
     const t0 = performance.now(), mark = Costs.mark();
-    const { journey } = await PlayTool.start({ ...o, earned: false }, watch);
+    const { journey } = await PlayTool.start({ ...o, earned: false, frame }, watch);
     const started = performance.now() - t0, tally = Costs.since(mark), r = new Runner(journey.session);
     const t1 = performance.now();
     r.said();
     const framed = performance.now() - t1, t2 = performance.now();
+    await journey.session.soon();
+    if (frame) { EngineTakeUp.read(journey.session); }
+    const held = performance.now() - t2, t3 = performance.now();
     await AsMeant.ask(r, GoldenWalk.lines()[0]!);
-    const acted = performance.now() - t2, out: Stages = {};
+    const acted = performance.now() - t3, out: Stages = {};
     await PlayTool.countries?.written();
     for (const p of watch.phases) { out[`phase: ${p.label}`] = (out[`phase: ${p.label}`] ?? 0) + p.ms; }
     for (const s of this.tallied) { if (tally[s]) { out[`cost: ${s}`] = tally[s].ms; } }
     return { ...out, 'start (PlayTool.start)': started, 'first frame told': framed, 'first act answered': acted,
-      'to the first frame': started + framed, 'to the first act': started + framed + acted };
+      'to the first frame': started + framed, 'to the first act': started + framed + acted,
+      ...frame ? { 'taken up between frames': held, 'to the first act, pressed at once': started + framed + held + acted }
+        : {} };
   }
   // The terminal's title as a player meets it (TerminalPlay): New Game's seed asked, Set out now pressed at once, its
   // first frame told; from the worlds made ahead where they are (TerminalAhead).
@@ -105,13 +114,16 @@ export class StartStages {
 if (import.meta.main) {
   const a = process.argv.slice(2);
   if (a[0] === 'once' || a[0] === 'title') {
-    console.log(JSON.stringify(await (a[0] === 'once' ? StartStages.once(a[1], a[2]) : StartStages.title())));
+    const frame = a.includes('--frame'), rest = a.filter(x => x !== '--frame');
+    console.log(JSON.stringify(await (a[0] === 'once' ? StartStages.once(rest[1] || undefined, rest[2] || undefined, frame)
+      : StartStages.title())));
     process.exit(0);
   }
   const i = a.indexOf('--runs'), n = i >= 0 ? Number(a[i + 1]) : 5;
   const dir = a.includes('--countries') || a.includes('--kept') ? mkdtempSync(join(tmpdir(), 'kyrie-countries-')) : undefined;
   if (dir) { StartStages.runs(1, 'once', [dir, 'elf/ranger/Bera']); }
-  const all = a.includes('--title') ? StartStages.runs(n, 'title') : StartStages.runs(n, 'once', dir ? [dir] : []);
+  const all = a.includes('--title') ? StartStages.runs(n, 'title')
+    : StartStages.runs(n, 'once', [dir ?? '', ...a.includes('--frame') ? ['', '--frame'] : []]);
   const runs = a.includes('--kept') ? all.map(r => StartStages.kept(r)) : all;
   if (dir) { rmSync(dir, { recursive: true, force: true }); }
   console.log(a.includes('--json') ? JSON.stringify(runs) : `${'stage'.padEnd(44)} ${'p50'.padStart(6)} ${

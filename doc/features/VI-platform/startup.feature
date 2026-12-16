@@ -575,6 +575,61 @@ Feature: Start-up and loading
     How: the country's writings for who comes taken up whole beside it (RegionWriter, WorldStart, spread); the
       shared rules validated once per content (OR-5411); the country's actors projected as it is kept, its projection's
       inputs kept with it, so that the last install reads again only those a remedy helps
+    Note: the owner's order of 21 December (asks/2026-12-21-arch-review-and-hang.md, item 5), taken in turn (start-1221;
+      design-lazy-activation.md, 14 to 17): 1 to 3 stand built (JoinOrder; one take-up a boundary, projected once, now
+      held by test/lazy-placements, OR-9362); 7, the first frame and first act read together (OR-9361: the gate's
+      atOnce, start-stages --frame, fresh-start); 4 built and refuted by the record oracle (OR-9360: the howe and the
+      arcology held to their day, the first act pressed at once 3553 -> 3312 ms warm, interleaved quiet, but three
+      commands' records differ from the walk installed whole, so not landed: branch start-1221-due). Quiet, warm, as
+      the page begins a life (quickest of three interleaved): to the first frame 2494 ms, held through it 791, the
+      first act after it 258, the first act pressed at once 3553
+    When: M22-beta, Instruments
+
+  @OR-9360 @P2 @requirement
+  Scenario: A near placement waits past the first act to the day its first hook may fire, its record the same
+    Wanted: The owner's review of 21 December, item 5.4 (declared time-based activation for early hooks): a near
+      placement held through the first frame waits on past the first act until the day its first hook in the first
+      town may fire nears, or a place it binds is where the company stands or an offered act goes, and the life's
+      record is byte for byte the walk installed whole | start-1221, 21 Dec
+    Status: open (21 Dec, start-1221: built and refuted, not landed; branch start-1221-due, design-lazy-activation.md
+      15). The howe (day 2) and the arcology (day 3) declared (ScenarioManifest.due) and held so: taken up between
+      frames at the walk's line 14 (the green offered), the take-up before the first act 791 -> 566 ms and the first act
+      pressed at once 3553 -> 3312 (warm, quiet, quickest of three interleaved), the first frame the same. But three
+      commands' records differ from the walk installed whole, each a projection over what the held modules declare: the
+      arcology's mirror, far off, no longer withheld once the company's torch is lit (command 0), and the recruit Dai's
+      proficiency in every item kind of the world, the howe's eleven among them (commands 4 and 11). The world converges
+      once they are taken up (everyone projected); the record does not
+    How: first what is read of a held placement before it is taken up, made its own or none: proficient written for the
+      kinds a member owns (its one reader, belongings.kyr's equip_item, asks of no other: a subtraction that moves every
+      world's record once, its traces re-pinned with that reason), and the arcology's mirror's withholding read where
+      the company stands, not wherever its torch is lit; then the howe and the arcology declared due again, the oracle
+      (every command's record) byte for byte
+    When: M22-beta, Instruments
+
+  @OR-9361 @P1 @requirement
+  Scenario: The first frame and the first act are read together
+    Spec: test/small/start-together.test.ts
+    In: the first frame and the first act, read together
+    Test: charges the act pressed at once with what was held through the frame
+    Wanted: The owner's review of 21 December, item 5.7: "Measure first frame and first act together. A faster frame
+      followed by a slower first act is not a gain." The gate's first act left what the world held through the first
+      frame to the reading between (some 0.8 s warm), which a press at once waits for | start-1221, 21 Dec
+    Status: closed (21 Dec, start-1221): the experience gate reads atOnce beside start and first (the start, what was
+      held taken up, the first act: StartTogether), held from its first CI baseline, the health page against the first
+      act's 1.5 s; start-stages --frame and fresh-start read the first frame and the first act in one process. Warm,
+      quiet, locally: first frame 2494 ms, first 2752, atOnce 3553
+    When: M22-beta, Instruments
+
+  @OR-9362 @P1 @requirement
+  Scenario: Placements due at one boundary are taken up as one batch, projected once
+    Spec: test/lazy-placements.test.ts
+    In: a placement held back until it is neared
+    Test: taken up between frames by a step of its own, is what the world whole holds, and replays so
+    Wanted: The owner's review of 21 December, items 5.2 and 5.3 (batch all placements due at the same boundary;
+      project once after the batch), held by a spec: built on 19 December (takeup-1219), held by none | start-1221
+    Status: closed (21 Dec, start-1221): every take-up between frames in the lazy fixture projects everyone once
+      (Costs' project), one of them several placements at once; the golden walk's first take-up, twenty modules,
+      one projection
     When: M22-beta, Instruments
 
   @OR-8417 @P2 @requirement

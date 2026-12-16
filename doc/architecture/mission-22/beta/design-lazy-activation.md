@@ -380,6 +380,44 @@ frame, as before. (The heap kept a turn fails its band on main and the branch al
    the pack; the country's writing (510 ms warm) stays within the start while the kits' placing reads every line of
    it (Composition.region).
 
+## Taken in the owner's order (21 December, start-1221)
+
+The owner's review of 21 December (asks/2026-12-21-arch-review-and-hang.md, item 5): "1. Activate deferred placements
+in canonical world order. 2. Batch all placements due at the same boundary. 3. Project once after the batch. 4. Add
+declared time-based activation for early hooks. 5. Split local hooks from distant bodies where authorially honest.
+6. Reuse the prepared country in the browser worker. 7. Measure first frame and first act together."
+
+14. **1 to 3 stand built** (5 and 6 above: JoinOrder; a take-up's placements installed in the world's order and
+   everyone projected and settled once, after the last). Nothing held the batch to one projection; now
+   test/lazy-placements does (OR-9362): every take-up between frames in the fixture projects once (Costs' project),
+   one of them several placements together. The golden walk's first take-up is twenty modules and one projection.
+15. **4, built and refuted** (OR-9360; the branch start-1221-due, not to land). A scenario says the day its first hook
+   in a first town may fire (`ScenarioManifest.due`: the howe 2, the hiring-man on the green; the arcology 3, the
+   carters' tale), and where the life holds what is near through the first frame, that placement waits past the first
+   act (PendingPlacement.due): taken up between frames once the day is six hours off, or a place it binds is where the
+   company stands or where an offered act goes, else after the command that brings either. The golden walk's life takes
+   them up between frames before its line 14 (the green offered at the adit's mouth). Interleaved with main, three a
+   side, warm, the machine quiet (quickest): the first frame 2494 -> 2498 ms, the take-up before the first act 791 ->
+   566, the first act after it 258 -> 228, the first act pressed at once 3553 -> 3312. The record oracle (every
+   command's `campaign.history`, the walk as the page plays it, what is due taken up between turns) refutes it: three
+   commands differ from the walk installed whole, each a projection over what the held modules declare, not anything
+   their rules did. At command 0 the torch lit retracts `withheld(arcology__bronze_ring_set_mirror)` (a sight of the
+   arcology's, far off at its ruin, retracted as the company's torch is lit in the adit); at command 4 Dai joins
+   proficient in every item kind of the world, the howe's eleven among them (`howe_salt_kind` to `paykey_kind`, and
+   `holy_water`, which its priest gives), and at 11 leaves so. Taken up, everyone is projected and the world converges;
+   the record of the commands between does not. The howe alone differs at 4 and 11 only. So the precondition comes
+   first: what a held placement declares read by nothing before it is taken up (proficient written for the kinds a
+   member owns, its one reader being equip_item; the mirror's sight read where the company stands).
+16. **5 and 6 not begun here.** 5 is the precondition of 15 for the howe (its kinds are not a hook, and a module of
+   kinds alone would carry `holy_water` only by naming it, which is not authorially honest); 6 is the page's worker,
+   which this machine cannot measure (no browser runs locally).
+17. **7, built** (OR-9361). The gate's first act had left what the world held through the first frame to the reading
+   between (counted with the reading, not the turn), which a press at once waits for (EngineTakeUp.soon). The gate
+   now reads `atOnce` beside `start` and `first`: the start, that take-up and the first act (StartTogether; held from
+   its first CI baseline, and on the health page against the first act's 1.5 s). start-stages `--frame` reads the
+   same in a process a run, and fresh-start reads the first frame, the take-up (`--frame`) and the first row's act in
+   one process. Locally, warm, quiet: to the first frame 2494 ms, the first act read first 2752, pressed at once 3553.
+
 ## The next deferrals, in order
 
 1. A far placement's catch-up written where the world installed whole wrote it (the order of command 59 above): what

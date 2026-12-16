@@ -21,6 +21,7 @@ export class PerformanceSynthesis {
   // The gate's measures with BRIEF.md §4's targets (ms) where it states one; the owner's, for the start's.
   static readonly measures: { id: string; target?: number; unit: string }[] = [
     { id: 'start', target: 1000, unit: 'ms' }, { id: 'first', target: 1500, unit: 'ms' },
+    { id: 'atOnce', target: 1500, unit: 'ms' },
     { id: 'decision', target: 15, unit: 'ms' }, { id: 'decision95', unit: 'ms' },
     { id: 'still', target: 30, unit: 'ms' }, { id: 'still95', unit: 'ms' }, { id: 'turn', unit: 'ms' },
     { id: 'leg', target: 5, unit: 'ms' }, { id: 'leg95', unit: 'ms' },

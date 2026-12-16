@@ -14,18 +14,19 @@ export class QualityBands {
   // installations (three local runs, 5 December: 9-10 ms), twice, for a reading that small moves by a pause.
   // The start's stages beside them (OR-7711: country, the country drawn; compose, the campaign composed around it,
   // its installs within it) are the start's too, so its slack.
+  // The first act pressed at once (atOnce, OR-9361) is the start with the take-up and one act after it: the start's.
   // A start from a world made ahead (ahead, aheadFirst) is a new process's too: three local runs at load spread 1.53
   // (29 November: 482-738 ms to the frame, 826-1138 to the act), so the start's.
   // A journey's parts (OR-8443) are a leg's, so its slack; the microsecond readings (move, commitment) twice, a
   // median of thousands of runs that a collection moves.
   static readonly slack: Readonly<Record<string, number>> = { legMove: 2, legRules: 2, legSchedule: 2, legWorld: 2,
-    legDerived: 2, headless: 2, move: 2, commitment: 2, start: 1.75, ahead: 1.75, aheadFirst: 1.75, leg: 2,
-    still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
+    legDerived: 2, headless: 2, move: 2, commitment: 2, start: 1.75, atOnce: 1.75, ahead: 1.75, aheadFirst: 1.75,
+    leg: 2, still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
     country: 1.75, compose: 1.75 };
   static readonly slackOf = 1.5;
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
     'page', 'page95', 'heap', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings',
-    'packless', 'packlessFirst'] as const;
+    'packless', 'packlessFirst', 'atOnce'] as const;
   static readonly journeyed = ['legMove', 'legRules', 'legSchedule', 'legWorld', 'legDerived', 'headless', 'move',
     'commitment'] as const;
   // What each measure is, as the gate's table says it.
@@ -34,6 +35,7 @@ export class QualityBands {
     packless: 'New life to first frame, no parses shipped or kept (headless ms; reported, never a gate)',
     packlessFirst: 'New life to first act, no parses shipped or kept (headless ms; reported, never a gate)',
     startRatio: 'New life to first frame, over the rehearsed fight read beside it (times)', first: 'New life to first act answered (headless ms)',
+    atOnce: 'New life to first act pressed at once, what was held through the first frame taken up first (headless ms)',
     ahead: 'New life to first frame, its world made ahead (headless ms)',
     aheadFirst: 'New life to first act, its world made ahead (headless ms)',
     turn: 'Median turn, warrior walk (headless ms)', still: 'Median turn setting out on no journey (headless ms)',
