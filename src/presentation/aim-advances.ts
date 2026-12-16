@@ -6,6 +6,7 @@ import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
 import { CampaignReading } from './campaign-reading';
 import { ChoiceWording } from './choice-wording';
+import { Unread } from './unread';
 
 // Which of the acts offered now advance the aim followed (see Glance): what it waits on, made so or unmade by them.
 export class AimAdvances {
@@ -165,18 +166,30 @@ export class AimAdvances {
   // Where what the aim followed waits on to be known is seen, not yet known (the pillar whose marks tell the
   // Water-Wardens' history): somewhere in a site, it is known to lie within it (see AimLeads.within).
   static taughtAt(campaign: Campaign): string[] {
-    const def = Undertakings.followed(campaign), w = campaign.world;
-    if (!def) { return []; }
-    const facts = this.waits(campaign.module, def).filter(c => c.name === 'knows' && !c.args.at(-1)!.startsWith('?'))
-      .map(c => c.args.at(-1)!).filter(f => !w.test(ModuleWriter.call('knows', campaign.playerActor ?? 'party', f)));
+    const { places, teachers } = this.learned(campaign);
+    return [...places, ...teachers];
+  }
+  // Where one is who would teach what the aim followed waits on to be known, where it is seen only in what the company
+  // cannot read: the steward, who reads the grant in the press aloud, for a warrior without the lore (OR-8840).
+  static teachers(campaign: Campaign): string[] { return this.learned(campaign).teachers; }
+  private static learned(campaign: Campaign): { places: string[]; teachers: string[] } {
+    const def = Undertakings.followed(campaign);
+    if (!def) { return { places: [], teachers: [] }; }
+    const { w, facts } = this.unknown(campaign, def);
     // Seen by an observation, told by a rule where it is heard, or read in a writing that reveals it.
-    const seen = (campaign.module.observations ?? []).filter(o => o.teaches && facts.includes(o.teaches) && o.place)
-      .map(o => o.place!);
+    const shown = (campaign.module.observations ?? []).filter(o => o.teaches && facts.includes(o.teaches) && o.place);
     const heard = (campaign.module.rules ?? []).filter(r => r.teaches && facts.includes(r.teaches) && r.place)
       .map(r => r.place!);
     const read = w.relates('reveals') ? w.related('reveals').filter(r => facts.includes(r.args[1]!))
       .flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
-    return [...seen, ...heard, ...read];
+    return { places: [...shown.map(o => o.place!), ...heard, ...read],
+      teachers: Unread.teachers(campaign, { w, facts, shown }) };
+  }
+  // What the aim waits on to be known that the company does not know yet, and the world it is read in.
+  static unknown(campaign: Campaign, def: Objective): { w: Campaign['world']; facts: string[] } {
+    const w = campaign.world;
+    return { w, facts: this.waits(campaign.module, def).filter(c => c.name === 'knows' && !c.args.at(-1)!.startsWith('?'))
+      .map(c => c.args.at(-1)!).filter(f => !w.test(ModuleWriter.call('knows', campaign.playerActor ?? 'party', f))) };
   }
   // The calls a condition needs to hold, not under a "not".
   private static atoms(e: Predicate): Call[] {
