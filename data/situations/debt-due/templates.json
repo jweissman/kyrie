@@ -1,0 +1,32 @@
+{
+  "debt_due": {
+    "__no_id": true,
+    "terrain": "marsh",
+    "ancestry": "human",
+    "name": "A debt come due",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(debt_due_labels)",
+    "casting": "=gen(debt_due_casting)"
+  },
+  "debt_due_labels": {
+    "__no_id": true,
+    "piece": "=lookup(debtPiece, #terrain)",
+    "lender": "=lookup(debtLender, #terrain)",
+    "setting": "=lookup(debtSetting, #terrain)"
+  },
+  "debt_due_casting": {
+    "__no_id": true,
+    "collector": "=gen(debt_due_collector)"
+  },
+  "debt_due_collector": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:debt_due_collector')",
+    ">raceId": "=#ancestry"
+  }
+}

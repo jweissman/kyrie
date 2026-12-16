@@ -1,0 +1,154 @@
+Module stranded "A beast in the race" {
+  Description "A great beast has come down the water in the night and wedged itself in the mill-race below the town. The wheel is stopped, the miller wants it back, a child has taken to feeding the beast, and the lord's reeve is coming for it with knives. It is floated out with the sluice, talked or bought free of the reeve, or given up to him.".
+  Entity party: group "Your company".
+  // What the staging binds: the town it lies in and the green its bellowing is heard from.
+  Place town "the town" is settlement.
+  Place green "the green" is room.
+
+  // What the tables draw by the country: the beast, what it eats, what the lord's reeve wants of it, and its people.
+  Entity fodder: fact "hay".
+  Entity claim: fact "its hide and haunches".
+  Person miller "the miller" at race { Role "the miller, whose wheel has stood still two days". Peaceable. Pronouns she. }
+  Person child "the miller's boy" at race { Role "the miller's boy, who has taken to feeding the beast". Peaceable. Pronouns he. }
+  Person reeve "the reeve" nowhere {
+    Role "the lord's reeve, come for what the water brought". Peaceable. Pronouns he.
+    Arrives at race when reeveDue().
+  }
+
+  // The knot (the owner, 19 December, OR-8733; decomposed from The Calf in the Tail-Race, data/adventures/tailrace,
+  // doc/adventures/shapes-2026-11-28.md's Whale Out of Place): the beast is the core, resolved four ways, each a change
+  // the world keeps. Floated out by the sluice (fed first, or it will not swim; the sluice heaved up, a roll of brawn
+  // each failure eases): it goes downstream and the wheel turns. Talked free (persuasion, easier once the boy has been
+  // asked, whom the reeve will not cross): the reeve's men rope it out to the river. Bought free (its worth to the lord,
+  // in coin): the same. Given up to the reeve: it is cut up on the bank, the wheel turns, a share of it is the
+  // company's and the boy will not speak to it. Left alone, the reeve takes it the day after he comes; unfed, it dies.
+  Situation stuck "A beast in the race" at race {
+    Incident hunger "the beast, starving in the race" of beast resolved when fed(beast) >= 2 or not state(beast, wedged).
+    Incident sluice "the sluice the miller keeps down" of sluice resolved when state(sluice, raised) or not state(beast, wedged).
+    Incident reeve "the lord's reeve, come for it" of reeve resolved when reeveDone(party).
+    Core beast "the beast in the race: floated out, talked or bought free, or given up" of beast resolved when not state(beast, wedged).
+    Turn "the beast is out of the race" when not state(beast, wedged).
+    Done when not state(beast, wedged).
+  }
+
+  // ── The race, and what is in it ──────────────────────────────────────────────────────────────────────────────────
+  Place race "the mill-race" is room within town at 3, 1 outdoors.
+  Entity bellow: fact "Something big is thrashing in the race down at the mill, and the wheel there has stopped.".
+  Passage race_way "the lane down to the mill" is path between green and race taking 10 minutes hidden until bellow.
+  Observe bellow_heard at green as sign by sound when state(beast, wedged) "Down the lane, past the last houses, something big thrashes in the water, and the mill-wheel that should be turning is quiet." teaches bellow.
+  Observe race_scene at race as fixture when true "The race runs black under the mill, between walls of dressed stone. Above it the sluice-gate holds back the pond.".
+  Thing beast "the beast" at race {
+    State wedged "{beast} is wedged in the race below the wheel, the water piling white against it. It turns its head to watch you.".
+    State gone "The race runs clear, and the wheel goes round over it.".
+    State butchered "The race runs red under the wheel, and the reeve's men are at work on the bank.".
+    State drowned "{beast} lies still in the race. The water goes round it.".
+  }
+  Observe wheel_turns at green as sign by sound when not state(beast, wedged) and not state(beast, drowned) "Down the lane the mill-wheel is going round again, slow and even.".
+  Observe child_sulks at race of child when state(beast, butchered) "{child} sits on the race wall with his back to the bank and will not look round.".
+  Observe child_glad at race of child when stranded_freed(party) "{child} sits on the race wall, watching the water go out to the river.".
+
+  // ── The boy: he feeds it, and knows what it wants ─────────────────────────────────────────────────────────────────
+  Entity fed_known: fact "{beast} wants feeding twice before it has the strength to swim. {child} has been carrying it {fodder}.".
+  Topic child_ask with child "Ask {child} about {beast}" when state(beast, wedged) once {
+    Says "'It came down in the dark,' says {child}. 'It's starving. I've been bringing it {fodder}. Mother says the reeve will have it, but it's too weak to go anywhere.'".
+    On discuss { Assert knows(actor, fed_known). Assert childAsked(actor). }
+  }
+  Measure fed(entity). Measure fedAt(entity).
+  Relation childAsked(group).
+  Action feed_beast(actor: group, site: place) "Carry {fodder} down to {beast} with {child}" {
+    Requires able(actor) and at(actor, site) and at(actor, race) and state(beast, wedged) and knows(actor, fed_known)
+      and fed(beast) < 2 and (fed(beast) == 0 or watch(clock) >= fedAt(beast) + 6).
+    Time 1 hour.
+    On success { Increase fed(beast) by 1. Set fedAt(beast) to watch(clock). }
+    Result "You and {child} carry it down between you. {beast} eats all of it, and leans less on the wall.".
+  }
+
+  // ── The miller and the sluice: floated out ──────────────────────────────────────────────────────────────────────
+  Entity sluice_known: fact "Raised, the sluice floods the race, and a beast with strength in it would swim out to the river. The miller keeps it down while the beast is too weak to go.".
+  Topic miller_ask with miller "Ask {miller} about her wheel" when state(beast, wedged) once {
+    Says "'Two days stopped,' says {miller}. 'Raise the sluice and the race floods. It swims out, if it can swim. Starved as it is, it'll drown under my wheel, and then I'll never have it out.'".
+    On discuss { Assert knows(actor, sluice_known). }
+  }
+  Thing sluice "the sluice-gate" at race {
+    State down "The sluice-gate is down in its grooves, the pond black and high behind it.".
+    State raised "The sluice-gate is up, and the pond pours through it into the race.".
+  }
+  Entity dc_sluice: difficulty "against the sluice".
+  Initially Set toBeat(dc_sluice) to 15.
+  Action raise_sluice(actor: group, site: place) "Heave up the sluice-gate" {
+    Description "A gate swollen into its grooves. Each try works it looser.".
+    Requires able(actor) and at(actor, site) and at(actor, race) and state(sluice, down) and state(beast, wedged)
+      and knows(actor, sluice_known) and fed(beast) >= 2.
+    Time 20 minutes.
+    Resolve check(actor, brawn, dc_sluice).
+    On success { Retract state(sluice, down). Assert state(sluice, raised). }
+    On failure { Decrease toBeat(dc_sluice) by 2. }
+    Result "The gate comes up a foot, then all at once. The pond goes through it in a black sheet.".
+    Otherwise "The gate shifts in its grooves, and sticks. It is looser than it was.".
+  }
+  Rule floated when state(sluice, raised) and state(beast, wedged) says "The race fills from behind. {beast} lifts off the stone, rights itself in the flood and goes out down the race to the river. Over it, the wheel begins to turn." {
+    Retract state(beast, wedged). Assert state(beast, gone). Assert stranded_freed(party). Assert grateful(miller, party).
+    Assert grateful(child, party). }
+
+  // ── The reeve: talked, bought or let have it ────────────────────────────────────────────────────────────────────
+  Relation begun(place). Measure begunAt(place).
+  Rule stuck_begins when at(party, race) and not begun(race) { Assert begun(race). Set begunAt(race) to watch(clock). }
+  Query reeveDue() means begun(race) and watch(clock) >= begunAt(race) + 72 and state(beast, wedged).
+  Entity law_known: fact "What the water brings into the lord's mill is the lord's. The reeve takes {claim} for him.".
+  Event reeve_comes at race when at(reeve, race) and state(beast, wedged) and not knows(party, law_known) "Down the lane comes the lord's reeve with two men and a cart of knives. 'What the water brings is the lord's,' he says. 'I'll have {claim} by tomorrow.'" teaches law_known then { }
+  Relation reeveStayed(group). Relation reeveDeaf(group). Relation reeveLet(group).
+  Query reeveDone(a: group) means reeveStayed(a) or reeveLet(a) or not state(beast, wedged).
+  Entity dc_reeve: difficulty "against the reeve".
+  Initially Set toBeat(dc_reeve) to 15.
+  Rule dc_reeve_eased when childAsked(party) and toBeat(dc_reeve) > 11 { Set toBeat(dc_reeve) to 11. }
+  Action talk_reeve(actor: group, site: place) "Tell the reeve the lord gets nothing from a beast left to rot in his race" with reeve {
+    Description "Talked round, his men rope it out to the river. Fail, and he hears no more of it.".
+    Requires able(actor) and at(actor, site) and at(actor, race) and state(beast, wedged)
+      and knows(actor, law_known) and not reeveDeaf(actor) and not reeveLet(actor).
+    Time 10 minutes.
+    Resolve check(actor, persuasion, dc_reeve).
+    On success { Assert reeveStayed(actor). }
+    On failure { Assert reeveDeaf(actor). }
+    Result "The reeve looks at {child} on the wall, and at the stopped wheel. 'The lord wants his flour more than {claim},' he says, and sends his men for ropes.".
+    Otherwise "'The lord's is the lord's,' says the reeve, and turns his back.".
+  }
+  Action pay_reeve(actor: group, site: place) "Pay the reeve 6 coin for {beast}" with reeve {
+    Description "Its worth to the lord, and the reeve's men rope it out to the river.".
+    Requires able(actor) and at(actor, site) and at(actor, race) and state(beast, wedged)
+      and knows(actor, law_known) and not reeveLet(actor) and quantity(actor, gold) >= 6.
+    Time 5 minutes.
+    On success { Decrease quantity(actor, gold) by 6. Assert reeveStayed(actor). Assert stranded_bought(actor). }
+    Result "The reeve counts the coins twice and writes in his book. 'Bought from the lord,' he says. 'Yours to lose.' He sends his men for ropes.".
+  }
+  Rule roped_out when reeveStayed(party) and state(beast, wedged) says "The reeve's men get ropes round {beast} and a horse on the ropes, and haul it up out of the race and down the bank to the river. The wheel begins to turn." {
+    Retract state(beast, wedged). Assert state(beast, gone). Assert stranded_freed(party). Assert grateful(child, party).
+    Assert grateful(miller, party). Retract at(reeve, race). }
+  Action let_reeve(actor: group, site: place) "Tell the reeve he may have {beast}" with reeve {
+    Description "It is cut up on the bank. The wheel turns again, and a share of it is yours.".
+    Requires able(actor) and at(actor, site) and at(actor, race) and state(beast, wedged)
+      and knows(actor, law_known) and not reeveStayed(actor).
+    Time 5 minutes.
+    On success { Assert reeveLet(actor). Retract state(beast, wedged). Assert state(beast, butchered). Increase quantity(actor, gold) by 3. Assert grateful(miller, party). }
+    Result "The reeve nods to his men. 'A finder's share,' he says, and gives you three coin. {child} gets down off the wall and goes into the mill.".
+  }
+  // Left to him, he takes it the day after he comes; left unfed, it dies first.
+  Rule reeve_takes heard at race when at(reeve, race) and state(beast, wedged) and not reeveStayed(party) and watch(clock) >= begunAt(race) + 216 says "The reeve's men go down into the race with their knives." {
+    Retract state(beast, wedged). Assert state(beast, butchered). }
+  Rule starves heard at race when state(beast, wedged) and fed(beast) < 2 and begun(race) and watch(clock) >= begunAt(race) + 180 says "{beast} goes still in the race, and the water goes on round it." {
+    Retract state(beast, wedged). Assert state(beast, drowned). }
+
+  // ── What the world keeps ────────────────────────────────────────────────────────────────────────────────────────
+  Relation stranded_freed(group). Relation stranded_bought(group).
+  // The wheel turning again, the miller pays the company what the first day's grinding brings (a cold player had
+  // floated it out and been paid nothing: shapes-1219's impatient presser on suviduba).
+  Event miller_pays at race when stranded_freed(party) and at(miller, race) "{miller} comes down from the wheel-house with flour to her elbows and four coins. 'From the morning's grinding,' she says." then {
+    Increase quantity(party, gold) by 4. }
+  Milestone m_freed "got a beast out of a mill-race alive" worth 150 when stranded_freed(party).
+
+  // ── What the company is after ────────────────────────────────────────────────────────────────────────────────────
+  Objective stuck_see when knows(party, bellow) and not been(party, race) and state(beast, wedged) toward race "Something is thrashing in the race down at the mill. Go and see.".
+  Objective stuck_feed when knows(party, fed_known) and fed(beast) < 2 and state(beast, wedged) and not reeveStayed(party) toward beast "{beast} is too weak to swim. Feed it with {child}.".
+  Objective stuck_sluice when knows(party, sluice_known) and fed(beast) >= 2 and state(sluice, down) and state(beast, wedged) and not reeveStayed(party) toward sluice "{beast} can swim now. Raise the sluice and float it out.".
+  Objective stuck_reeve when at(reeve, race) and state(beast, wedged) and fed(beast) < 2 and not reeveDeaf(party) and not reeveStayed(party) toward reeve "The reeve has come for {beast}. Talk him out of it, or buy it from him.".
+  Goal stranded_freed(party).
+}

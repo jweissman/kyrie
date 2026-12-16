@@ -1,0 +1,90 @@
+{
+ "strandedBeast": {
+  "about": "A Beast in the Race's draws by the country's terrain (#terrain): the beast wedged in the race, what it eats, and what the lord's reeve takes of it.",
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "a young elk",
+    "a red stag"
+   ],
+   "marsh": [
+    "a sturgeon longer than a punt",
+    "a great pike"
+   ],
+   "hills": [
+    "a young bull",
+    "a red stag"
+   ],
+   "mountain": [
+    "a young aurochs",
+    "a stray yak"
+   ],
+   "frost": [
+    "a seal calf",
+    "a walrus calf"
+   ],
+   "desert": [
+    "a young camel",
+    "a stray oryx"
+   ]
+  }
+ },
+ "strandedFodder": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "hay",
+    "cut ivy"
+   ],
+   "marsh": [
+    "eels",
+    "dace from the pond"
+   ],
+   "hills": [
+    "hay",
+    "cut gorse"
+   ],
+   "mountain": [
+    "hay",
+    "cut heather"
+   ],
+   "frost": [
+    "herring",
+    "salt fish"
+   ],
+   "desert": [
+    "date-stones soaked soft",
+    "cut thorn"
+   ]
+  }
+ },
+ "strandedClaim": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "its hide and haunches",
+    "its hide and antlers"
+   ],
+   "marsh": [
+    "its roe and its skin",
+    "its flesh, salted"
+   ],
+   "hills": [
+    "its hide and haunches",
+    "its hide and antlers"
+   ],
+   "mountain": [
+    "its hide and horns",
+    "its hide and haunches"
+   ],
+   "frost": [
+    "its oil and pelt",
+    "its oil and tusks"
+   ],
+   "desert": [
+    "its hide and meat",
+    "its hide and horns"
+   ]
+  }
+ }
+}

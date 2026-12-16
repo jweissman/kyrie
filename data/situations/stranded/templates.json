@@ -1,0 +1,46 @@
+{
+  "stranded": {
+    "__no_id": true,
+    "terrain": "forest",
+    "ancestry": "human",
+    "name": "A beast in the race",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(stranded_labels)",
+    "casting": "=gen(stranded_casting)"
+  },
+  "stranded_labels": {
+    "__no_id": true,
+    "beast": "=lookup(strandedBeast, #terrain)",
+    "fodder": "=lookup(strandedFodder, #terrain)",
+    "claim": "=lookup(strandedClaim, #terrain)"
+  },
+  "stranded_casting": {
+    "__no_id": true,
+    "miller": "=gen(stranded_miller)",
+    "child": "=gen(stranded_child)",
+    "reeve": "=gen(stranded_reeve)"
+  },
+  "stranded_miller": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:stranded_miller')",
+    ">raceId": "=#ancestry"
+  },
+  "stranded_child": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:stranded_child')",
+    ">raceId": "=#ancestry"
+  },
+  "stranded_reeve": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:stranded_reeve')",
+    ">raceId": "=#ancestry"
+  }
+}
