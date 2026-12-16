@@ -292,8 +292,14 @@ export class PlaySession {
   // projection after it, read only when asked (OR-8696).
   async command(given: Given, controller = PlaySession.auto): Promise<Commanded> {
     const result = await this.leg(given.key, controller, given.act);
-    return CommandCoordinator.done(this.campaign, result, this.receipts.at(-1), this.steps.at(-1));
+    const done = CommandCoordinator.done(this.campaign, result, this.receipts.at(-1), this.steps.at(-1));
+    this.sealing = done.projection;
+    return done;
   }
+  // The frame after the command a client was last given, worked out before the campaign moves on where no one has
+  // asked for it yet, so that asked for later it is still that command's (the architecture review of 21 December).
+  private sealing?: () => unknown;
+  private seal(): void { const s = this.sealing; this.sealing = undefined; s?.(); }
   // id: the act the command is of, where the one who asks has it already (a journey's leg, its way's row: OR-1361); or
   // { act }, the act a client sent with the row's id as the command's key (CommandCoordinator), done as any command.
   // One of the four titled by a word within someone's talk (FourAsks, OR-2324): the talk opened, then the word said in
@@ -315,6 +321,7 @@ export class PlaySession {
     } catch { return false; }
   }
   private async performing(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent> {
+    this.seal();
     if (!PlaySession.taking(command)) { await this.soon(); }
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
@@ -383,6 +390,7 @@ export class PlaySession {
   // and world are the same and a replay takes it where it was taken.
   // Once, whoever asks first (a command pressed while the page takes it up waits for it); never within a command.
   async soon(): Promise<void> {
+    this.seal();
     if (this.soonTaken) { return this.soonTaken; }
     if (this.busy || !this.held()) { return; }
     const taking = this.soonTaken = this.takingUp(`take-up:${PendingPlacements.soon(this.campaign).join(',')}`)

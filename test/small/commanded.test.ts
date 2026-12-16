@@ -10,6 +10,8 @@ const world = `
   Company party "You" of 1 at yard.
   Action drive(actor: group) "Drive the beasts on" { Requires at(actor, yard). Time 1.
     On success { Set quantity(actor, gold) to 1. } Result "The beasts go in at a run.". }
+  Action spend(actor: group) "Spend the drover's coin" { Requires at(actor, yard) and quantity(actor, gold) >= 1. Time 1.
+    On success { Set quantity(actor, gold) to 0. } Result "The coin is gone.". }
   Goal false.`;
 describe('a command commanded', () => {
   it('returns its result, receipt, step and one projection', async () => {
@@ -35,5 +37,16 @@ describe('a command commanded', () => {
     expect(t.session.transcript.steps.length).toBe(steps);
     expect(JSON.stringify(t.campaign.history)).toBe(kept);
     expect(t.session.receipts.at(-1)?.outcome).toBe('undone');
+  });
+  // The architecture review of 21 December: a projection asked after a later command is still its own command's: the
+  // frame after A, though B has moved the campaign since (it had been worked out from the live campaign when first
+  // asked). Sealed before the next command where no one has asked for it.
+  it('keeps its own frame, though asked for only after the next command', async () => {
+    const t = await Tiny.start(world, { horizon: [] });
+    const act = (id: string) => t.campaign.offered().find(o => o.id.includes(id))!.id;
+    const a = await t.session.command({ key: act('drive'), act: act('drive') });
+    await t.session.command({ key: act('spend'), act: act('spend') });
+    expect(t.campaign.offered().some(o => o.id.includes('spend'))).toBe(false);
+    expect(a.projection().rows.some(r => r.choice.id.includes('spend'))).toBe(true);
   });
 });
