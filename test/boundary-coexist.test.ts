@@ -8,6 +8,7 @@ import type { Frame } from '../src/creation/protocol';
 import { Journey } from '../src/session/journey';
 import type { PlaySession } from '../src/session/play-session';
 import './support/hosts-let-go';
+import { Scenery } from '../src/ui/scenery';
 
 // BRIEF §5D's last proof: a non-Westernesse scenario coexists with a Westernesse campaign in one process. The allotment
 // society (test/fixtures/boundary/allotment.kyr, on the kernel alone) and a life in the reference country (s0), begun
@@ -92,5 +93,35 @@ describe('Tethys through the public lifecycle', () => {
     const back = await press(again, resumed, 'To Halcyon\'s docking ring');
     expect(back.screen.place.name).toBe('Halcyon\'s docking ring');
     expect(session(again).campaign.module.entities.map(e => e.id).filter(id => canon.test(id))).toEqual([]);
+  }, 60000);
+});
+
+// Tethys painted from its own setting, never against it (the owner, 21 December, OR-9209: "you move from the moon to
+// a placid lake with a dock or something. And the portraits for people are all the old masters"): a census over its
+// episode, every place stood in (the station's by its ways, Tethys IV's surface put to, the clamp on the shuttle being
+// the episode's own business). Each place's painting is of the moon set its author bound it to (the landing pad had
+// been the reed landing by day, the moon's black sky refused as a night; the laboratory nothing), and no one is met in
+// one of the canon's likenesses, an old master or a calling's portrait: where none fits, none, until the owner's own
+// are commissioned (OR-9380).
+describe('Tethys\'s paintings and portraits', () => {
+  it('are each of its own setting, or none: never the canon\'s country or its people', async () => {
+    const host = new EngineHost(() => undefined);
+    const setting = await host.handle({ kind: 'setting', campaign }) as { party: never[] };
+    await host.handle({ kind: 'begin', campaign, seed: 'halcyon', party: setting.party });
+    const j = Journey.of(session(host), false), seen: string[] = [], faces: string[] = [];
+    for (const place of ['dock', 'concourse', 'comet', 'ops', 'pad', 'airlock', 'lab']) {
+      j.put('party', `halcyon__${place}`);
+      const screen = j.screen();
+      seen.push(`${place}: ${Scenery.seen(screen)}`);
+      faces.push(...screen.people.flatMap(p => p.portrait ? [`${p.name}: ${p.portrait.src}`] : []),
+        ...screen.party.flatMap(m => [m.portrait?.src, m.face?.src, m.likeness?.src].filter(Boolean)
+          .map(src => `${m.name}: ${src}`)));
+    }
+    expect(seen.filter(s => !/: scene-moon-/.test(s))).toEqual([]);
+    expect(seen).toContain('pad: scene-moon-basin');
+    expect(faces).toEqual([]);
+    // Met there all the same, by name: the captain on the ring, the chief in operations.
+    j.put('party', 'halcyon__dock');
+    expect(j.screen().people.some(p => /Rook Malvane/.test(p.name))).toBe(true);
   }, 60000);
 });

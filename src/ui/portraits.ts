@@ -29,6 +29,16 @@ export class Portraits {
     const likeness = LikenessFrames.of({ ...portrait ? { portrait } : {}, ...face ? { face } : {} });
     return { ...portrait ? { portrait } : {}, ...likeness ? { likeness } : {} };
   }
+  // A member's likeness chosen at creation, and the portrait of their calling: none of the canon's for a setting of
+  // its own (OR-9209, as Sittings.painted: Tethys's company had been the old masters' aristocrat).
+  static own(campaign: Campaign, likeness: string | undefined): string | undefined {
+    return campaign.canonless ? undefined : likeness;
+  }
+  static face(campaign: Campaign, m: Parameters<ReturnType<typeof PresentationResources.companyPortraits>['member']>[0],
+    { pronoun, likeness }: { pronoun?: string; likeness?: string }, taken: Set<string>): Face | undefined {
+    return campaign.canonless ? undefined : PresentationResources.companyPortraits()
+      .member(m, { ...pronoun ? { pronoun } : {}, ...likeness ? { likeness } : {} }, taken);
+  }
   static met(campaign: Campaign, ref: string | undefined): string | undefined {
     const world = campaign.world, joined = ref && world.relates('joinedAs') ? world.one('joinedAs', ref) : undefined;
     const sittings = PresentationResources.sittings();

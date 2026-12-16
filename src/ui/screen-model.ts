@@ -368,12 +368,12 @@ export class ScreenModel {
       const klass = Content.classes[m.classId as keyof typeof Content.classes]?.name ?? m.classId;
       // Their likeness chosen at creation, else the painting they were met in (one of their own people's, for one not
       // of the folk the old masters painted: see Sittings), the same on their page as where they were met.
-      const own = campaign.readout.creatures.find(c => c.id === m.id)?.likeness, met = own ? undefined
-        : Portraits.met(campaign, ref), likeness = own ?? met;
+      const own = Portraits.own(campaign, campaign.readout.creatures.find(c => c.id === m.id)?.likeness);
+      const met = own ? undefined : Portraits.met(campaign, ref), likeness = own ?? met;
       const portraits = PresentationResources.companyPortraits(), likenesses = PresentationResources.likeness();
       const pronoun = ref ? portraits.said(campaign.world, ref) : undefined, trade = CharacterFacts.given.backgrounds()[m.backgroundId ?? ''];
       const background = trade && BackgroundCatalog.called(trade, pronoun);
-      const face = portraits.member(m, { ...pronoun ? { pronoun } : {}, ...likeness ? { likeness } : {} }, taken);
+      const face = Portraits.face(campaign, m, { pronoun, likeness }, taken);
       const emblems = [m.raceId, m.classId].filter((x): x is string => !!x && Emblems.has(x));
       return { id: m.id, ...(ref ? { ref } : {}), name: m.name, line: `${race} ${klass}`.toLowerCase(), emblems,
         ...Portraits.on(met || (own && likenesses.ids.has(own)) ? likenesses.portrait(likeness!) : undefined, face),
