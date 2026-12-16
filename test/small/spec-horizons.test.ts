@@ -174,6 +174,8 @@ import kept from '../../ratchets.json';
 // inhabitants (regress-1219, OR-8840, OR-8860).
 // +2: a beast in the race and a debt come due, kits decomposed from the adventures, on the probing (shapes-1219).
 // +2: a neighbour on trial and a toll on the crossing, two more kits so decomposed, on the probing (shapes2-1219).
+// +1: a lens of more than four by its question's pages, the terminal and the runner beside it, on the inhabitants
+// (four3-1219, OR-8960).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
