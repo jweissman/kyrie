@@ -97,7 +97,7 @@
       }
     },
     "callings": {
-      "about": "The callings: a sword, a staff and its light, a key, the sun, a lyre, a bow, the turning way, an open eye; a signet ring, the noble's (a house, not a calling).",
+      "about": "The callings: a sword, a staff and its light, a key, the sun, a lyre, a bow, the turning way, an open eye; a signet ring, the noble's (a house, not a calling); a staff and a lantern, the commoner's (a living, not a calling: OR-8850).",
       "paths": {
         "warrior": "M24 6v26M18 32h12M24 32v8M20 40h8M24 6l3 5v19M24 6l-3 5v19",
         "mage": "M18 45l8-28M28 3a6.5 6.5 0 1 0 .01 0zM23 18c-3-2-4-6.5-2.5-9.5M32 18.5c2.5-2 3.5-6 2-9.5M38 3.5l2.5-2M39.5 11h3.5M17 4.5L14.5 2M15 12h-3",
@@ -107,7 +107,8 @@
         "ranger": "M14 8c14 6 14 26 0 32M14 8v32M8 24h32M34 20l6 4-6 4",
         "monk": "M24 6a18 18 0 1 0 .01 0zM24 6a9 9 0 0 1 0 18 9 9 0 0 0 0 18M24 13v.5M24 34v.5",
         "mystic": "M6 24c8-10 28-10 36 0-8 10-28 10-36 0zM24 19a5 5 0 1 0 .01 0zM24 4v6M24 38v6",
-        "noble": "M24 21a10 10 0 1 0 .01 0zM24 25a6 6 0 1 0 .01 0zM18 13l2-6h8l2 6M20 7l4 4 4-4"
+        "noble": "M24 21a10 10 0 1 0 .01 0zM24 25a6 6 0 1 0 .01 0zM18 13l2-6h8l2 6M20 7l4 4 4-4",
+        "commoner": "M12 4v40M26 16h10l2 4v12a7 7 0 0 1-14 0V20zM31 10v6M28 10h6M26 28h12"
       },
       "text": {
         "warrior": "⚔",
@@ -118,7 +119,8 @@
         "bard": "♫",
         "ranger": "➶",
         "monk": "☯",
-        "noble": "♔"
+        "noble": "♔",
+        "commoner": "⚒"
       }
     },
     "schools": {

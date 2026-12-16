@@ -40,7 +40,8 @@ describe('Character › A standing chosen at the start', () => {
       ['Hero', 'Your calling\'s kit, a little coin, and the road.'],
       ['Aristocrat', 'Ten thousand coin, a known name, and a debt.'], ['Prince', 'A seat, a claim, and a rival.']]);
     // What each holds and owes, as the reference says it beside the card.
-    expect(s.cards[0]!.entry!.facts.map(([h]) => h)).toEqual(['Purse', 'Carries', 'Known to', 'Owes', 'Reaches', 'Rises']);
+    expect(s.cards[0]!.entry!.facts.map(([h]) => h)).toEqual(['Purse', 'Calling', 'Carries', 'Known to', 'Owes', 'Reaches',
+      'Rises']);
     expect(s.cards[2]!.entry!.facts).toContainEqual(['Owes',
       '100 coin to the house\'s creditor, called on the fifth day. Unmet, the house\'s name is lost']);
     // Unchosen, a hero: drawn, never shown as chosen.
@@ -52,8 +53,11 @@ describe('Character › A standing chosen at the start', () => {
     const e = made();
     e.choose('presenting', 'she'); e.choose('sign', 'sign_fox'); e.choose('standing', 'commoner');
     const s = e.state();
-    expect([s.at, s.member.standing, step(e).chosen]).toEqual(['calling', 'commoner', 'commoner']);
-    e.choose('calling', 'warrior');
+    // Only a hero takes a heroic calling (OR-8850; the owner, 19 December: "Only heroes should choose heroic classes"):
+    // the commoner's is the commoner's, its calling's step not asked, as the aristocrat's noble.
+    expect([s.at, s.member.standing, step(e).chosen, s.member.classId, s.steps.some(x => x.id === 'calling')])
+      .toEqual(['name', 'commoner', 'commoner', 'commoner', false]);
+    expect(e.starting().party[0]).toMatchObject({ standing: 'commoner', classId: 'commoner' });
     const after = e.state();
     expect(after.portrait.facts.filter(f => ['Standing', 'Carries'].includes(f.head)).map(f => [f.head, f.value]))
       .toEqual([['Standing', 'Commoner'], ['Carries', 'A knife']]);
@@ -79,6 +83,9 @@ describe('Character › A standing chosen at the start', () => {
     const hero = e.state(), calling = hero.steps.find(x => x.id === 'calling')!;
     expect(hero.member.classId).not.toBe('noble');
     expect(calling.cards.map(c => c.id).sort()).toEqual([...making.callings].sort());
+    // And a commoner chosen after, the commoner's own, never a heroic one (OR-8850).
+    e.choose('to', 'standing'); e.choose('standing', 'commoner');
+    expect([e.state().member.classId, e.state().steps.some(x => x.id === 'calling')]).toEqual(['commoner', false]);
   });
   it('is drawn by the mono page and by the Spectrum as every step is, its four rows and the way out', () => {
     const s = step(made()), offer = ComposedOptions.of(s);
