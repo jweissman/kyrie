@@ -35,6 +35,8 @@ export class ReadoutReads {
     name: 'readout readings', layer: 'runtime', scope: 'process', weigh: this.weighed, most: 8 });
   // A kept reading's weight: its names, stamps and parts, a few hundred bytes (its value is the frame's own).
   private static weighed(this: void): number { return 512; }
+  // The module the readings kept were read of.
+  private static of?: WeakRef<Module>;
   // The creatures by id, for the list of them last indexed (one list for a store's revision: CreatureStore.live).
   private static indexed?: { all: readonly Creature[]; by: Map<string, Creature> };
 
@@ -67,7 +69,12 @@ export class ReadoutReads {
   // been written (KeptReading.holds, and each part's stamp the same): the value kept, else read afresh.
   static memo<T>(campaign: Campaign, key: string, read: () => T): T {
     if (!this.keeping) { return read(); }
-    const module = campaign.world.module, had = this.kept.get(key);
+    const module = campaign.world.module;
+    // Read of another module now (an install, a placement taken up): every reading kept is let go, since none can hold
+    // again, and each held the module it was read of (the experience gate's walk had kept 47 MB more over its 57 turns,
+    // eight readings of old modules: OR-8821).
+    if (module !== this.of?.deref()) { this.kept.clear(); this.of = new WeakRef(module); }
+    const had = this.kept.get(key);
     const was = had?.module === module ? had.kept as ReadoutKept<T> : undefined;
     if (was && this.holds(campaign, was)) {
       this.counted.held++;
