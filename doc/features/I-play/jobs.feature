@@ -197,3 +197,13 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/second-expedition.test.ts
     In: the second expedition
     Test: keeps the town's news of who came in below from a company still in the deep
+
+  Scenario: tells the widow's price to one who has sat with her, not to a stranger in passing
+    Spec: test/features/world/first-town-aims-uncovered.pin.test.ts
+    In: World › First-town aims uncovered by investigation
+    Test: tells the widow's price to one who has sat with her, not to a stranger in passing
+
+  Scenario: asks the reeve of the sea-gate only on grounds read or seen
+    Spec: test/features/world/first-town-aims-uncovered.pin.test.ts
+    In: World › First-town aims uncovered by investigation
+    Test: asks the reeve of the sea-gate only on grounds read or seen
