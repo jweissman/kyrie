@@ -228,6 +228,9 @@
     State charted "The tally-board hangs by the door. Your way down to {fromname} is chalked on it, room by room.".
   }
   Initially Assert securedBy({t}_board, {fromroom}). Initially Assert secureWhen({t}_board, charted).
+  // What the keeper chalks at a return, each by the room its way down is made sure from: the board, the first level's,
+  // and each deeper level with a way on down (returndepth).
+  Relation {t}_chalks(entity, place). Initially Assert {t}_chalks({t}_board, {fromroom}).
   // Who went down and is not up: {lostname}, at the foot of {stair}, his leg broken.
   Person {lost} "{lostname}" at {foot} { Role "delver". Ancestry {folk}. Calling warrior. Level 2. Peaceable. Pronouns he. Uses go. Plans 14 steps. }
   // Led out only once he is found (the escort's row had been offered of him unmet: test/first-town-grounds).
@@ -241,7 +244,8 @@
 --- returnhail
   // Met, the way walked is chalked on the board (after the meeting, in the same pass), said by the board itself: the
   // meeting is the turn's one speech.
-  Rule {t}_charted when {t}_hail(party) and been(party, {fromroom}) and not state({t}_board, charted) { Assert state({t}_board, charted). }
+  // And at every return after, each level come back from with a way on down (OR-9342): the next goes down to it.
+  Rule {t}_charted when {t}_hail(party) and at(party, {house}) and {t}_chalks(?x, ?r) and been(party, ?r) and not state(?x, charted) { Assert state(?x, charted). }
   // The matter, once the company has been met: where {lostname} is, and what the Company stands.
   Rule {t}_stake_set when {t}_hail(party) and not {t}_stake(party) { Assert {t}_stake(party). Set {t}_stake_by(party) to watch(clock) + 432. Increase standingWith({keeper}, party) by 1. }
   Topic {t}_stands with {keeper} "Ask {{keeper}} what the Company will stand you" when {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
@@ -298,6 +302,13 @@
 // company has been met; she is taken on (people.kyr's recruit) only once the purse holds it, so that what the trips
 // bring home has somewhere to go that changes the next: a third below, and a healer. Until then she is away below, in
 // the workings off the first level ({beyond}). {vet} and {vetname}, {vethe} and {vethis}; {vetfee} her hire.
+// Each level from the second with a way on down (OR-9342: a later return changes the next departure; the owner's
+// archaeology of 21 December, A06): chalked on the board by the keeper's one rule (returnhail's charted) at the first
+// return after the company has been in {room}, the level itself the thing that makes it sure (passages.kyr's secured),
+// so the next expedition goes down to it in one act (Descents). {level} the level's id; {room} the room on it the way
+// on down goes from.
+--- returndepth
+  Initially Assert securedBy({level}, {room}). Initially Assert secureWhen({level}, charted). Initially Assert {t}_chalks({level}, {room}).
 --- returnveteran
   Person {vet} "{vetname}" at {beyond} { Role "the Company's old hand". Ancestry {folk}. Calling cleric. Level 4. Peaceable. Pronouns {vethe}. }
   Initially Set hire({vet}) to {vetfee}.

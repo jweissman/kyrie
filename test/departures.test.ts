@@ -13,8 +13,10 @@ import type { PlaySession } from '../src/session/play-session';
 // - standing: what the town's people hold of it (standing, gratitude, the Company's deeds and rank, a job done);
 // - danger: a band below it is forewarned of, or the bands able below; knowledge: a fact newly known.
 // Read 21 December: every return names one, the later ones thinly (s0's fourth and s4's fourth by danger and knowledge
-// alone: nothing in the town answers them); the board chalks the first level's stair head at the first return and
-// never again (OR-9342). About a minute and a half, two lives of five expeditions: CI's suite and the night's.
+// alone: nothing in the town answers them); the board chalked the first level's stair head at the first return and
+// never again. Now (OR-9342) each return from a level with a way on down that the board has not chalked is met by
+// its keeper's chalk, and the next departure goes down to it in one act. About a minute and a half, two lives of five
+// expeditions: CI's suite and the night's.
 interface Departure { secured: Set<string>; company: string[]; levels: string; facts: Set<string>; bands: number }
 interface Life { seed: string; trips: Trip[]; departures: Departure[]; told: string[] }
 const below = (s: PlaySession) => s.campaign.module.entities.filter(e => e.id.startsWith('region__s1_ud_')
@@ -64,6 +66,14 @@ describe('a return to the first town', () => {
         const kinds = differs(l.departures[k - 1]!, l.departures[k]!, l.trips[k]!, l.trips[k - 1]!);
         expect([l.seed, k, kinds.length > 0]).toEqual([l.seed, k, true]);
       }
+    }
+  });
+  it('from deeper than the board has chalked, sets the next out to it in one act', () => {
+    // A later departure has a place below made sure that the second (the first return's chalk) had not: on s0
+    // 0, 2, 2, 2, 2 before.
+    for (const l of lives) {
+      const routes = l.departures.map(d => d.secured.size);
+      expect([l.seed, Math.max(...routes) > (routes[1] ?? 0)]).toEqual([l.seed, true]);
     }
   });
 });
