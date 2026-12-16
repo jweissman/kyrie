@@ -606,6 +606,25 @@ Feature: Start-up and loading
       (every command's record) byte for byte
     When: M22-beta, Instruments
 
+  @OR-9363 @P1 @requirement
+  Scenario: What the page holds through the first frame costs a press at once less than it saves the frame
+    Wanted: Read together (OR-9361), holding what is near through the first frame is a slower first act for a press at
+      once: the first frame earlier by about half a second, the first act later by as much, since taking up the held
+      placements between frames costs nearly twice what installing them whole within the start did. The owner's review
+      of 21 December, item 5.7: "A faster frame followed by a slower first act is not a gain" | start-1221, 21 Dec
+    Status: open (21 Dec, start-1221, measured, quickest of three, a process a start, PlayTool's --frame against none).
+      The golden walk, warm: to the first frame 3010 -> 2473 ms, to the first act pressed at once 3168 -> 3684 (the
+      take-up 925-1104). s0 drawn fresh (fresh-start.ts, the census store): to the first frame 4633 -> 4074, the first
+      act 4829 -> 5190 (the take-up 922-969). Within the take-up, the twenty modules' installs 780-1350 against 600-770
+      within the start, JoinOrder's placing 170-250 (its lists 104-130, World.placed 50-100) and a second projection and
+      settling 90-110; the start saves less than the installs it holds (470-540)
+    How: the take-up made as cheap as the installs it holds: the join placed once a take-up, not once a module
+      (JoinOrder, WorldPlacing), the facts written since read from the fork's own writes rather than every name's
+      facts; then what a held placement costs at the start besides (its files read, its slot kept, its people
+      painted apart) measured by part. Until the take-up costs less than the frame saves, the gate's atOnce and the
+      health page say so
+    When: M22-beta, Instruments
+
   @OR-9361 @P1 @requirement
   Scenario: The first frame and the first act are read together
     Spec: test/small/start-together.test.ts

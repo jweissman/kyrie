@@ -418,6 +418,13 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    same in a process a run, and fresh-start reads the first frame, the take-up (`--frame`) and the first row's act in
    one process. Locally, warm, quiet: to the first frame 2494 ms, the first act read first 2752, pressed at once 3553.
 
+   Read so, what the page holds through the first frame is not yet a gain for a press at once (OR-9363). A process a
+   start, quickest of three, held (PlayTool's --frame) against none: the golden walk warm, to the first frame 3010 ->
+   2473 ms, to the first act pressed at once 3168 -> 3684; s0 drawn fresh (fresh-start.ts), the first frame 4633 ->
+   4074, the first act 4829 -> 5190. The take-up costs nearly twice what the same twenty installs cost within the start
+   (its placing by JoinOrder 170-250 ms, a second projection and settling 90-110, the installs one at a time), and the
+   start saves less than it holds. The next cut is the take-up's own cost, before any further deferral.
+
 ## The next deferrals, in order
 
 1. A far placement's catch-up written where the world installed whole wrote it (the order of command 59 above): what
