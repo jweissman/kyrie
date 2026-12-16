@@ -17,7 +17,8 @@ import type { JourneyReviewV1 } from '../src/cli/review-types';
 // was shown word for word, and leaves unknown what it does not know.
 const args = ['--world', 'iscoed', '--as', 'human/warrior/Wenna'];
 const cold = readFileSync('doc/architecture/mission-22/cold/cold-6-lines.txt', 'utf8').split('\n').filter(Boolean);
-const lines = ['{"follow":1}', ...cold.slice(0, 5), '{"look":true}', ...cold.slice(5, 14)];
+// The clerk's question asked again on the green, out of the scene it was put in: the line the runner refuses.
+const lines = ['{"follow":1}', ...cold.slice(0, 5), '{"look":true}', ...cold.slice(5, 14), '{"act":"drove__clerk_short_t"}'];
 const start = (a: string[]) => JourneyCapture.start(a);
 describe('a journey reviewed', () => {
   let review: JourneyReviewV1, plain: (Said | { error: string })[], digests: (string | undefined)[];
@@ -49,9 +50,10 @@ describe('a journey reviewed', () => {
       if (!offered && before.offer.some(o => /^(take_leave\(|focus:place$)/.test(o.id))) { continue; }
       expect([s.n, offered?.label]).toEqual([s.n, s.chosen!.label]);
     }
+    // The cold player's line, the clerk's question by its own id, taken: talk_to(drove__clerk) is spoken with the clerk
+    // by the act's own speaker (OR-5201; refused while TalkingWith read talk_to's second argument, which it has not).
+    expect(review.steps.filter(s => s.chosen?.command === 'drove__clerk_short_t').map(s => !!s.error)).toEqual([false, true]);
     const refused = review.steps.find(s => s.error)!;
-    // The cold player's next line, the clerk's question by its own id: asked already by the lead's (drove__clerk#talk,
-    // refused until the runner named Doable's rows: MT-18, AT-13).
     expect([refused.chosen?.command, refused.after, refused.chosen?.from])
       .toEqual(['drove__clerk_short_t', undefined, 'not in the scene before']);
     expect([refused.consequential, refused.delta.aims, refused.events])
