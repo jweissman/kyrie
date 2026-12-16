@@ -54,7 +54,7 @@ export class QualityBands {
     readings: 'Kept readings a still turn asks of the world, held or worked out (mean), warrior walk',
     begun: 'Heap after the start and first act, warrior walk (MB)',
     plateau: 'Heap after the last turn, warrior walk (MB)',
-    words: 'Words a first hour reads, warrior on the reference seed',
+    words: 'Words a first hour reads, warrior on the reference seed (reported, never a gate: the corpus holds the words, OR-9211)',
     answer: 'Sentences a talk\'s answer tells, first hour (mean)',
     crowded: 'Screens past four lines or ten clauses, four first hours',
     lines: 'Most lines on one screen, four first hours', clauses: 'Most clauses on one screen, four first hours',
@@ -81,8 +81,10 @@ export class QualityBands {
   static readonly timed: ReadonlySet<string> = new Set<string>([...this.walked.filter(m => !this.counted.has(m)),
     ...this.journeyed, 'case', 'case80', 'fight', 'duel', 'ci']);
   // Readings reported beside the gate and never held by it, nor kept in its baseline: the start with no parses shipped
-  // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why).
-  static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst']);
+  // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why); and the words a first hour reads,
+  // which no longer stop a change from adding to it (the owner, 21 December: "I'm not sure the ratchet should prevent
+  // us from adding first hour words"): the corpus's budget holds the words (OR-9211: scripts/corpus-words.ts).
+  static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst', 'words']);
   static holds(m: string, value: number | null, base: number | undefined): boolean {
     if (value === null || base === undefined || this.reported.has(m)) { return true; }
     return value <= this.band(m, base);
