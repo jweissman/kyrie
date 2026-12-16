@@ -32,10 +32,12 @@ class ClassPage {
     return { page, errors };
   }
   static at(page: Page) { return page.getAttribute('.creation', 'data-page'); }
+  // Past the standing by the hero's card, the first after the commoner's: a commoner takes no heroic calling and is
+  // asked none (OR-8850).
   static async to(page: Page, step: string) {
     for (let n = 0; n < 8 && await ClassPage.at(page) !== step; n++) {
       const was = await ClassPage.at(page);
-      await MonoDriver.enter(page, '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0');
+      await MonoDriver.enter(page, '[data-option]:not([data-option="more"]):not([data-option="commoner"]):not(:disabled) >> nth=0');
       await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, was,
         { timeout: 8000 });
     }

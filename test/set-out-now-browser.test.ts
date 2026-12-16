@@ -21,8 +21,10 @@ class Now {
   static at(page: Page) { return page.getAttribute('.creation', 'data-page'); }
   // The first row that can be taken pressed once as the engine asks it, and whether the page went on at it: a tap,
   // or where the engine holds the choice (OR-1975: a touch reads, a hold takes), one hold.
+  // Past the standing by the hero's card, the first after the commoner's: a commoner takes no heroic calling and is
+  // asked none (OR-8850).
   static async tap(page: Page): Promise<boolean> {
-    const was = await Now.at(page), row = '.composed-rows [data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
+    const was = await Now.at(page), row = '.composed-rows [data-option]:not([data-option="more"]):not([data-option="commoner"]):not(:disabled) >> nth=0';
     if (await page.locator(row).getAttribute('data-press') === 'hold') { await MonoDriver.hold(page, row); } else {
       await page.tap(row);
     }
