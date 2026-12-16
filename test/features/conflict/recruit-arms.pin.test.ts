@@ -54,7 +54,8 @@ describe('Conflict › A recruit\'s own arms', () => {
     const { t, weapon } = await joined();
     const r = new Runner(t.session);
     let s = await ask(r, { look: true });
-    for (const step of [/^(Talk to|Ask) Mabel/, /^Trade/]) {
+    // Her talk, its Trade, and the selling side of it (buying first: TradeQuestion, OR-8628).
+    for (const step of [/^(Talk to|Ask) Mabel/, /^Trade/, /^Sell…/]) {
       const o = all(s).find(x => step.test(x.label));
       if (o) { s = await ask(r, { act: o.id }); }
     }

@@ -5,25 +5,31 @@ import { PageCensus, type Page } from './page-census';
 
 // The census walks of OR-8098's census (doc/design/menu-items.md, "How it is held"), driven through the page's own
 // host (EngineHost) so that every frame is the one the page is sent, a fight's turns among them: four lives of the
-// census's worlds, each pressing what its question offers (a talk, a trade or a blow first, half the time, so that the
-// walks talk, trade and fight), and a walk to the general store at Porthalen that trades through its whole counter.
-// The picks are drawn from a stream keyed by the life (AGENTS.md: draws keyed by stable identity), so a walk is the
-// same walk every run. Every frame is counted (PageCensus.page), and every lens over each place at rest.
+// census's worlds and one begun in the undercroft, each pressing what its question offers (a blow first where one is
+// offered, most of the time, and a talk or a trade often, so that the walks fight, talk and trade), and a walk to the
+// general store at Porthalen that trades through its whole counter. The picks are drawn from a stream keyed by the
+// life (AGENTS.md: draws keyed by stable identity), so a walk is the same walk every run. Every frame is counted
+// (PageCensus.page), and every lens over each place at rest.
 type Sent = { kind: string; frame?: Frame };
 export interface Walked { name: string; pages: Page[]; frames: number }
 export class PageWalks {
   static readonly lives = [
     { name: 's0 warrior', seed: 's0', calling: 'warrior' }, { name: 's4 mage', seed: 's4', calling: 'mage' },
-    { name: 's7 thief', seed: 's7', calling: 'thief' }, { name: 'g1 ranger', seed: 'g1', calling: 'ranger' }];
+    { name: 's7 thief', seed: 's7', calling: 'thief' }, { name: 'g1 ranger', seed: 'g1', calling: 'ranger' },
+    // And a life begun in the undercroft, whose rats are a fight within a few presses (every new life begins in the
+    // oubliette, whose rats come only after the fire is banked and Kell taken).
+    { name: 's4 warrior, the undercroft', seed: 's4', calling: 'warrior', opening: 'undercroft' }];
   static readonly steps = 50;
   // A life of the census: made as the page makes one (a world, the calling, set out), then its question pressed.
-  static async life(l: { name: string; seed: string; calling: string }, steps = this.steps): Promise<Walked> {
+  static async life(l: { name: string; seed: string; calling: string; opening?: string }, steps = this.steps):
+    Promise<Walked> {
     const w = this.host();
     await w.host.handle({ kind: 'world', seed: l.seed } as never);
     await w.host.handle({ kind: 'creation' } as never);
     await w.host.handle({ kind: 'creation', step: 'presenting', value: 'she' } as never);
     await w.host.handle({ kind: 'creation', step: 'calling', value: l.calling } as never);
-    let frame = await w.host.handle({ kind: 'set-out' } as never) as Frame | undefined;
+    let frame = await w.host.handle({ kind: 'set-out', ...l.opening ? { opening: l.opening } : {} } as never) as
+      Frame | undefined;
     const pages: Page[] = [], draw = this.stream(l.name);
     for (let step = 0; step < steps && frame; step++) {
       this.count(pages, frame);
@@ -104,7 +110,7 @@ export class PageWalks {
     return MenuTree.framed(rest, frame.question?.focus ?? { kind: 'place' }) as Frame;
   }
   // What a walk presses: one of the question's rows (the opening's, the talk's, the place's), or now and then an act
-  // through a lens (the rest of the place, a lens away); a talk, a trade or a blow first, half the time.
+  // through a lens (the rest of the place, a lens away); a blow first most of the time, a talk or a trade often.
   private static pick(frame: Frame, draw: () => number): string | undefined {
     const q = frame.question, rows = (q?.opening?.rows ?? q?.talk?.rows ?? q?.place?.rows ?? [])
       .filter(r => r.command && !r.disabled && !/^view:/.test(r.command));
@@ -112,8 +118,9 @@ export class PageWalks {
       .filter(a => a.command && !('disabled' in a && a.disabled)).map(a => a.command!) : [];
     const all = [...rows.map(r => r.command!), ...draw() < 0.25 ? lensed : []];
     if (!all.length) { return undefined; }
-    const keen = all.filter(c => /^(talk_to|focus:trade|attack|fight|buy_)/.test(c) || /:Attack$/.test(c));
-    const from = keen.length && draw() < 0.5 ? keen : all;
+    const blows = all.filter(c => /^(attack|fight)/.test(c) || /:Attack$/.test(c));
+    const keen = all.filter(c => /^(talk_to|focus:trade|buy_)/.test(c));
+    const from = blows.length && draw() < 0.8 ? blows : keen.length && draw() < 0.4 ? keen : all;
     return from[Math.floor(draw() * from.length)];
   }
   private static stream(key: string): () => number {

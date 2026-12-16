@@ -3,7 +3,7 @@ import type { Choice } from '../presentation/choice-list';
 import type { Frame } from '../creation/protocol';
 import type { Offered } from '../presentation/offer';
 import type { LensAct, Lensed } from '../presentation/glance-types';
-import type { Leaf } from '../presentation/fold';
+import { Fold, type Leaf } from '../presentation/fold';
 import { Attending } from '../presentation/attending';
 import { Spent } from '../presentation/spent';
 import { Sentences } from '../presentation/sentences';
@@ -54,6 +54,10 @@ export interface PlaceAsked {
   // turned to by the pages' next, given from the first page of a life. on: that page is the one shown, and the lens
   // turns back to the four. The rail draws it by one glyph of its own, always the same (PlaceQuestion.glyph, OR-8724).
   self?: PersonLens;
+  // With every lens out and no page turned on from the four (doc/design/menu-items.md rule 4), the turn to the
+  // lenses' rest, the question's pages past the four by kind: never among the rows nor a control, drawn by a client
+  // with no lenses of its own (the Spectrum, at its rows' foot by the diamond's place, as it lists Yourself).
+  lens?: Choice;
 }
 export interface PersonLens extends Choice { on: boolean }
 // A row of another page of the question, as a client lists it: by its id, its words and its command.
@@ -165,28 +169,45 @@ export class PlaceQuestion {
     // The way the company came takes the fourth place (OR-8724), but where the four lead with that way themselves.
     const came = this.came(frame, menu), room = this.room - reserved
       - (came && !offered.slice(0, this.room - reserved).some(c => c.command === came.command) ? 1 : 0);
-    const four = offered.slice(0, room), bumped = offered.slice(room);
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
     const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
-    const kept = own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
+    const kept0 = own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
       && !far.has(c.command ?? c.id) && !this.gone(spent, c, own) && !this.idle(frame, menu, c, led));
+    // With every lens out (OR-8629; the diamond stands where two or more are offered, OR-8296), the four are all the
+    // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
+    // the rest a lens away; and the aim's next step stands among them (see gilt).
+    const lensed = Object.keys(frame.leaf.glance?.lenses ?? {}).length > 1;
+    const { four, bumped, kept, promoted } = this.gilt(menu, { four: offered.slice(0, room),
+      bumped: offered.slice(room), kept: kept0, promoted: Math.min(room, offered.length) }, lensed, room);
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
     // next.
     const rest = [...bumped, ...kept.filter(c => this.kind(c) !== 'yours')];
     const mine = this.flat(frame, menu, kept.filter(c => this.kind(c) === 'yours'));
     const selves = this.chunk(mine.rows, this.room - 1)
       .map(r => ({ rows: r, label: '', groups: [{ label: 'Yourself', at: 0 }] }));
-    // With every lens out (OR-8629; the diamond stands where two or more are offered, OR-8296), the four are all the
-    // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
-    // the rest a lens away.
-    const lensed = Object.keys(frame.leaf.glance?.lenses ?? {}).length > 1;
-    const at = { page, promoted: four.length, ...came ? { came } : {}, ...lensed ? { lensed } : {} };
+    const at = { page, promoted, ...came ? { came } : {}, ...lensed ? { lensed } : {} };
     // All of it on one page where it fits there.
     if (four.length + rest.length <= room) {
       return this.pager(menu, [{ rows: [...four, ...rest], label: '' }, ...selves], { ...at, chain: 1 });
     }
     return this.turned(frame, menu, { four, rest, bumped, selves }, at);
+  }
+  // The aim's next step among the four (rule 4: "the urgent first, then the aim's next step"): with the rest a lens
+  // away and no page turned on to it, a row of the rest that bears the aim's gold, where none of the four does, takes
+  // the last of the four's places, after the offer's own (the page draws the offer's, promoted, and then the
+  // question's rows after them), the one it displaces the rest's.
+  private static gilt(menu: MenuNode, at: { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number },
+    lensed: boolean, room: number): { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number } {
+    if (!lensed || room < 1 || at.four.some(c => this.golden(menu, c))) { return at; }
+    const g = [...at.bumped, ...at.kept.filter(c => this.kind(c) !== 'yours')].find(c => this.golden(menu, c));
+    if (!g) { return at; }
+    const keep = at.four.slice(0, room - 1);
+    return { four: [...keep, g], bumped: [...at.four.slice(keep.length), ...at.bumped.filter(c => c !== g)],
+      kept: at.kept.filter(c => c !== g), promoted: keep.length };
+  }
+  private static golden(menu: MenuNode, c: Choice): boolean {
+    return Fold.mark(this.marks(menu, [c])[c.id] ?? [], true)?.tone === 'gold';
   }
   // The way the company came into the site it is in (Glance.back), as the scene's row for it does it: the first
   // page's way back (OR-8198).
@@ -249,12 +270,14 @@ export class PlaceQuestion {
   private static pager(menu: MenuNode, pages: Page[], at: Paging): PlaceAsked {
     const { promoted, out, came } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
-    const marks = this.marks(menu, shown.rows), end = mine ? pages.length - 1 : at.lensed && !n ? 0 : chain - 1;
+    const marks = this.marks(menu, shown.rows), last = mine ? pages.length - 1 : chain - 1;
+    const end = at.lensed && !n && !mine ? 0 : last;
     const to = mine ? `focus:page:${n === chain ? 0 : n - 1}` : n ? `focus:page:${n - 1}` : out;
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
-    const controls: Choice[] = n < end ? [{ id: this.more, label: pages[n + 1]!.label ? `${pages[n + 1]!.label} ›`
-      : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` }] : [];
+    const turn: Choice | undefined = n < last ? { id: this.more, label: pages[n + 1]!.label
+      ? `${pages[n + 1]!.label} ›` : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` } : undefined;
+    const controls = turn && n < end ? [turn] : [], lens = turn && !controls.length ? turn : undefined;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself',
       tone: 'company', command: `focus:page:${mine ? 0 : chain}`, on: mine }
       : undefined;
@@ -262,8 +285,8 @@ export class PlaceQuestion {
     return { rows, promoted: n ? 0 : promoted,
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
-      ...self ? { self } : {},
-      marks: { ...marks, ...n < end ? { [this.more]: this.held(menu, marks, pages.slice(n + 1, end + 1)) } : {},
+      ...self ? { self } : {}, ...lens ? { lens } : {},
+      marks: { ...marks, ...turn ? { [this.more]: this.held(menu, marks, pages.slice(n + 1, last + 1)) } : {},
         ...back && !to ? { [back.id]: this.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
       others: this.elsewhere(pages, n) };
@@ -428,9 +451,10 @@ export class PlaceQuestion {
       ...r.note ? { note: r.note } : {}, ...r.spent ? { spent: r.spent } : {} }]);
   }
   // The rows (the way back the last of them, OR-8724) and then the controls, as a client that lists everything in one
-  // column draws them (the Spectrum); and the person lens after them (OR-8198), as such a client lists it.
+  // column draws them (the Spectrum); and the turn to the lenses' rest (PlaceAsked.lens) and the person lens after them
+  // (OR-8198), as such a client lists them.
   static drawn(place: PlaceAsked): Choice[] {
-    return [...place.rows, ...place.controls, ...place.self ? [place.self] : []];
+    return [...place.rows, ...place.controls, ...place.lens ? [place.lens] : [], ...place.self ? [place.self] : []];
   }
   // See more, the page turned on: its command and words, as every client offers it apart from the rows (the terminal's
   // next, the runner's page.next), none where no page is after this one.
