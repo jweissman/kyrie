@@ -9,6 +9,15 @@ Feature: A world of ships, engines, instruments and crews without Westernesse's 
     In: the Tethys expedition
     Test: is a world without Imbar: no plane, no city of the canon, its system in no plane
 
+  Scenario: The shipped Tethys through the public lifecycle, with no canon, no night and its own currency
+    Spec: test/boundary-coexist.test.ts
+    In: Tethys through the public lifecycle
+    Test: is begun, played, kept and taken up again as the same game, with no canon installed
+    Status: closed (21 Dec, exit-1221, OR-9220): the door's Tethys (data/campaigns/tethys.campaign.json) begun by the
+      engine host as the page begins it, a way pressed by its words, its receipts kept, its checkpoint taken up again
+      in another host as the same game and played on; no canon installed, no night to wait for on a sealed station,
+      its purse in credits (BRIEF.md §11.6)
+
   @OR-8616 @P1 @requirement
   Scenario: Tethys begins in medias res, an episode of raygun gothic
     Wanted: The episode opens aboard the company's own ship in flight, an idle talk broken by an alert on the radio,

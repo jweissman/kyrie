@@ -47,11 +47,11 @@ Module halcyon "Tethys: The Ship That Answered" {
     Says "'Thirty years dead, and last week she answered a hail. Every salvage crew in the system is fuelling.' He taps the clamp. 'Except you.'".
     On discuss { Assert knows(actor, gloriana_hail). }
   }
-  Action pay_clamp "Pay Malvane's berth fees, ten coin, to have the clamp taken off" at dock for 10 gold {
+  Action pay_clamp "Pay Malvane's berth fees, ten credits, to have the clamp taken off" at dock for 10 gold {
     Requires state(shuttle, clamped).
     Time 1.
     On success { Retract state(shuttle, clamped). Assert state(shuttle, free). }
-    Result "Malvane counts the coin twice, then has his crew unbolt the clamp. 'Pleasure,' he says, and means the opposite.".
+    Result "Malvane counts the credits twice, then has his crew unbolt the clamp. 'Pleasure,' he says, and means the opposite.".
   }
   Action cut_clamp(actor: group, site: place) "Cut the clamp's lock before Malvane's crew comes back" {
     Requires able(actor) and at(actor, site) and at(actor, dock) and state(shuttle, clamped).
