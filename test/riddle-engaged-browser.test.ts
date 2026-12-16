@@ -16,11 +16,11 @@ import type { MonoDriver } from './support/mono-driver';
 // OR-461 to OR-464), and Ivor paid off the prop with the pinch-bar it turned up (the knot, OR-8801).
 const outOfTheAdit = async (d: MonoDriver) => {
   for (const words of [/light a (torch|candle)/i, /^To the old gallery/, /^To the old drift$/, /^Attack$/,
-    /^Collect an old miner's pinch-bar/, /^Look at the fallen prop$/,
+    /^(?!Push).*old miner's pinch-bar/, /^Look at the fallen prop$/,
     /^Push the old pinch-bar out under the fallen prop/, /^Up to the old drift/,
     /^To the landing at Porthalen/]) {
-    const row = (await d.offered()).find(c => words.test(c.label));
-    expect([String(words), row?.id]).toEqual([String(words), expect.any(String)]);
+    const offered = await d.offered(), row = offered.find(c => words.test(c.label));
+    if (!row) { throw new Error(`${String(words)} is not offered: ${offered.map(c => c.label).join(' | ')}`); }
     await d.act(row!.id);
     if (String(words) === String(/^Attack$/)) { await d.fight(); }
   }
