@@ -73,6 +73,11 @@ The 13 left after step 1, by owner (the active queue, and the lead's stream map 
 Not yet on main and to be counted when they land: OR-9200 (P0, the hang at set-out, the lead) and OR-9201 (P1, a way
 down four levels, defects12-1221).
 
+Taken on exit2-1221 (21 December): OR-9020 closed (a riddle's words four a page with More… counted, the Spectrum's
+trade one list, the census over every page of a lens and level of a hand, a talk's leave by the lead's ruling; its
+browser spec's red is OR-8924's walk out of the adit) and OR-8669 (a thing of several acts asked in place of the four,
+in the one frame). The gate reads 12 live with them.
+
 The three unowned rows are the exit's orphans. OR-9020 and OR-8669 are one program (one question, one frame, one
 intention a press: review 2 and 7); OR-8125 is the largest single row on the gate (every adventure loaded to its
 hooks and places in the hex, held by test/aims-across-the-hex, 59 absent of 59) and wants its own stream or a ruling

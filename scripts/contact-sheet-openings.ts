@@ -30,6 +30,7 @@ export class SheetOpenings {
     ['fought', 'Hob fought, a bout: coins, the standard\'s tassel, and his oath to tell the provost'],
     ['head', 'The army\'s road, and the standard\'s bronze head in the ruts'],
     ['back', 'Back by the farm and the creep to the hole, the head carried'],
+    ['looked', 'The standard looked at, the head carried: its acts asked in place of the four, in the one frame'],
     ['standard', 'The head set: the standard raised, wayfinding, where the army goes']] };
   static readonly ravine: Opening = { id: 'ravine', begun: { campaign: 'world', seed: 'iscoed', origin: 'drove',
     opening: 'ravine', party: SheetOpenings.party }, steps: [
@@ -142,6 +143,9 @@ export class SheetOpenings {
       case 'head': await d.choose('To the army\'s road'); return this.within('ol.led [data-act] >> visible=true', 'Take');
       case 'governor': await d.choose('Up to the Landing'); return this.within('ol.led [data-act] >> visible=true', 'Take');
       case 'back': return this.back();
+      // Its look pressed alone (OR-8669): what it asks, in the resting scene's frame.
+      case 'looked': await MonoDriver.enter(this.page, '[data-act="holearmymorning__standard#look"] >> visible=true');
+        return this.d.settle();
       case 'standard': return this.within('[data-act="holearmymorning__standard#look"] >> visible=true', 'Set');
       case 'wheel': return this.within('[data-act="ravinegroundgave__wheel#look"] >> visible=true', 'Set');
       default: throw new Error(`no step ${name}`);
@@ -173,6 +177,9 @@ export class SheetOpenings {
   }
   // A thing's row pressed, and in its look, the act within it.
   async within(row: string, act: string): Promise<void> {
+    // Asked already (a look pressed alone, the step before), the act among what it asks.
+    if (/#look$/.test(row.match(/data-act="([^"]+)"/)?.[1] ?? '')
+      && (await this.d.inspect()).asked?.some(c => c.label.startsWith(act))) { return this.d.choose(act); }
     await MonoDriver.enter(this.page, row); await this.d.settle();
     const s = await this.d.inspect();
     if (s.mode === 'examine') { await this.d.choose(act); await this.d.away(); return; }
