@@ -519,6 +519,17 @@ Feature: Start-up and loading
       journey leg read 202 and 232 ms on CI against main's 62 and 110 (the baseline 91; locally the same as main's, by
       the walk's legs): not yet explained. Remains: a far placement's catch-up written where the world whole wrote it
       (the golden walk's command 59), and the instruments' lives held so too
+    Note: lazy activation's sixth batch (19 Dec, cold-1219; design-lazy-activation.md, 9 to 11): the cold start
+      measured by its parts (an empty parse store, as CI's): within the start an empty store's writes (some 3,200
+      files, and the checks' table whole sixteen times) and installs the first frame never reads. Cut: the store
+      written once writing rests or at exit (ChecksKept.rest, ParseStore.rest); the first town's goings-on and the
+      raiders' hold and price wait through the first frame only (LazyUnit.frame), so the golden walk's life installs 10
+      modules at its start, not 21; the terminal's play on a world named takes up a world made ahead. The record after
+      every command byte for byte main's (the golden walk lazy, whole and --frame, the lazy fixture), the first twenty
+      frames the same, LazyProof.contributed empty for what is held. The quality job, two pairs with main: to the first
+      frame 3678 and 4035 ms (main's 4616, 4957), startRatio 1013 and 982 (1181, 1203; the baseline 1363), the first
+      act 3788 and 4143 (4723, 5078). Remains: the country's own module (its writing and its install, about half the
+      cold start) is one module the first frame stands in, and cannot wait unsplit
     Note: measured by its six stages (9 Dec, coldstart-1209: start-stages.ts --kept, five runs, p50, local): to the
       first frame 1911 ms; the country restored 146, its drawing taken up 329, who comes installed 870 (its modules
       loaded and compiled 350, everyone projected 185, its people placed 107, its rules settled 92, their creatures 88,
