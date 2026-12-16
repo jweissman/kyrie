@@ -500,24 +500,32 @@ Feature: Dungeons and sites
 
   @OR-8900 @P2 @requirement
   Scenario: The first dungeon's first level holds a cache in every start
-    Wanted: the hundred starts' census (shapes2-1219, nightly 49720041340, the first dungeon's first two levels read
-      with their caches) found 17 of 100 first levels holding less than a cache (QuantityDungeon.cache, 25: a day's
-      rations and a light several times over), from 0 to 327, median 51; the first dungeon's two held levels are met
-      deeper (held 7 of 7 in most), so the level a new life meets first is often not one of them (AGENTS.md: "at least
-      two levels of serious resistance, each with a boss and a treasure cache"). The first level's treasure rolled so
-      that its rooms come to a cache, by the deep's own tables (DeepPacing.treasure, the purse), never placed
-      | shapes2-1219, 19 December (the census's caches)
-    Status: open (19 Dec)
-    How: a floor on the first level's rolled treasure (DeepPacing's purse by level), read by the census's caches
+    Spec: test/small/deep-guarded.test.ts
+    In: the first dungeon's bosses and their caches
+    Test: gives the strongest band of each of the first two levels a cache of its own, set down where it falls
+    Status: closed (19 Dec, vary8-1219): the strongest band drawn on each of a first dungeon's first two levels (the deep
+      under the woods and the one under the town) keeps a cache rolled on Deem's `carried` template, the hoard's first
+      tier (d0), with a stone besides (Orsino's gemstone), never placed. It is seen behind the band while it stands
+      (DeepGuarded, below.kyrt's `guarded`), set down where the band falls, and drawn by keys of its own. Over fourteen
+      of the census's seeds read whole (QuantityStarts.one), the first level's least was 16 (tapagado) and 24 (getenujo),
+      two of fourteen under a cache (25); after, the least is 31 and the median rises from about 55 to 100. The second
+      level's least goes from 79 to 129. The hundred starts' own reading is the night's census. The first find, the
+      census (shapes2-1219, nightly 49720041340): 17 of 100 first levels held less than a cache, from 0 to 327, median 51
     When: M22-beta, World
 
   @OR-8901 @P3 @requirement
   Scenario: The first dungeon's second level led by more than its kind's two
-    Wanted: the census's leaders of the first dungeon's second level are its deep's own two elites of that depth or a
-      band of its dwellers (15 kinds across the hundred starts: spirits 16, tide-callers 12, mud elementals 11); the
-      first level now draws the country's leaders beside the deep's (DeepCountries), the second none. A table of the
-      second level's leaders by the deep's kind and the country's, as the first level's, so that two starts differ in
-      who keeps the way down | shapes2-1219, 19 December
-    Status: open (19 Dec)
-    How: country.json's elites by depth, or the deep's elites of depth 1 widened by kind, read by the census's bosses
+    Spec: test/small/deep-country.test.ts
+    In: the first dungeon's own country
+    Test: holds the country's leaders on the second level, no heavier, the level's other draws as they were
+    Status: closed (19 Dec, vary8-1219): under a country it was not written for, a room of the second level held by one
+      of the deep's own leaders (as drawn, before any party of the canon's creatures is composed in its place) holds the
+      country's instead one time in two (country.json's `leaders`: the fen's old crocodile, fen-ghoul and great eels; the
+      fells' old pair, crag eagles and fell-hounds; the snow's tigers, winter pair and old tigress; the hills' and the
+      desert's). It is drawn by the room under keys of its own, is of the same bearing, and is no heavier than the leader
+      it stands for or the deep's strongest of that level. The level's traps, riddles, wonders and treasure are as they
+      were, and the forest's deep is as written. On the deep's plans over every kind and country, its strongest band's
+      kinds go from 22 to 31. The census's bosses (the world gate's twelfth group) are read by the night's census. The
+      first find, the census (shapes2-1219): the second level led by the deep's own two leaders of that depth, or a band
+      of its creatures (15 kinds across the hundred starts: spirits 16, tide-callers 12, mud elementals 11)
     When: M22-beta, World

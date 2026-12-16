@@ -75,7 +75,12 @@ export class DeepPacing {
         // The first level under a country it was not written for: the country's own band, by the room (DeepCountries).
         if (level.index === 0) { content.dwellers = DeepCountries.band(content.dwellers, purpose); }
         stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
-        if (level.index > 0) { content.dwellers = this.composed(content.dwellers, purpose); }
+        // Below the first level, a party of the canon's creatures in place of the deep's own; but a leader of the
+        // second level the country's own, one time in two, as the deep's leader drawn (DeepCountries.leader, OR-8901).
+        if (level.index > 0) {
+          const led = level.index === 1 ? DeepCountries.leader(content.dwellers, purpose) : content.dwellers;
+          content.dwellers = led !== content.dwellers ? led : this.composed(content.dwellers, purpose);
+        }
       }
       if (way && !way.between && draw.next() < odds.trap) { content.trap = this.trap(way, level.index, draw, laid); }
       if (draw.next() < odds.puzzle) { content.riddle = this.riddle(level.index, draw); }

@@ -1,5 +1,5 @@
 {
-  "about": "The first dungeon's own country (src/world/deep/deep-country.ts): who has come in out of the country round it to live in its first level, and who leads them there, by the country's terrain; and the habitats (data/catalog/habitats.json) whose creatures may have come down into the levels below, beside the deep's own. Each deep of the repertoire (deep.json, barrow.json, waterworks.json, singing.json) was written for the woods, its first level's dwellers and its leader its own; under a fen, the fells or the snow a room of the first level holds the country's instead, a band one time in three and the leader one time in two, drawn by the room. Each written no stronger than the deep's own first level holds (a leader of a challenge of a half or less, Challenge; a band no heavier than the barrow's three dead): the country's danger is of its kind, not more of it. The forest has none: the woods' deep is the woods' as written.",
+  "about": "The first dungeon's own country (src/world/deep/deep-country.ts): who has come in out of the country round it to live in its first level, and who leads them there, by the country's terrain; and the habitats (data/catalog/habitats.json) whose creatures may have come down into the levels below, beside the deep's own. Each deep of the repertoire (deep.json, barrow.json, waterworks.json, singing.json) was written for the woods, its first level's dwellers and its leader its own; under a fen, the fells or the snow a room of the first level holds the country's instead, a band one time in three and the leader one time in two, drawn by the room. Each written no stronger than the deep's own first level holds (a leader of a challenge of a half or less, Challenge; a band no heavier than the barrow's three dead): the country's danger is of its kind, not more of it. And who keeps the way down from its second level (`leaders`, OR-8901): a room of the second level held by one of the deep's own leaders holds the country's instead one time in two, drawn by the room, of the same bearing and no heavier than the leader it stands for. The forest has none: the woods' deep is the woods' as written.",
   "habitats": {
     "marsh": [
       "fen"
@@ -164,6 +164,116 @@
         "count": 1,
         "label": "the lion",
         "role": "a lion that lies up in the first hall through the heat of the day",
+        "temperament": "territorial"
+      }
+    ]
+  },
+  "leaders": {
+    "marsh": [
+      {
+        "species": "crocodile",
+        "count": 1,
+        "label": "the old crocodile",
+        "role": "a crocodile grown huge in the flooded hall at the foot of the stair",
+        "temperament": "territorial"
+      },
+      {
+        "species": "ghoul",
+        "count": 1,
+        "label": "the fen-ghoul",
+        "role": "a ghoul come in out of the drowned graves of the fen, that keeps the way down for its larder",
+        "temperament": "territorial"
+      },
+      {
+        "species": "eel",
+        "count": 2,
+        "label": "the great eels",
+        "role": "two eels as long as a boat, that lie in the black water at the foot of the stair",
+        "temperament": "territorial"
+      }
+    ],
+    "mountain": [
+      {
+        "species": "wolf",
+        "count": 2,
+        "label": "the old pair",
+        "role": "the old wolf and his mate, who den by the way down and let no other pack past",
+        "temperament": "territorial"
+      },
+      {
+        "species": "eagle",
+        "count": 2,
+        "label": "the crag eagles",
+        "role": "eagles off the peaks that nest in the shaft and stoop on climbers",
+        "temperament": "territorial"
+      },
+      {
+        "species": "hound",
+        "count": 2,
+        "label": "the fell-hounds",
+        "role": "shepherds' dogs gone wild on the fells, grown big and grey, that keep the lower hall",
+        "temperament": "territorial"
+      }
+    ],
+    "frost": [
+      {
+        "species": "tiger",
+        "count": 2,
+        "label": "the snow tigers",
+        "role": "a white tigress and her grown cub, that lair by the way down out of the cold",
+        "temperament": "territorial"
+      },
+      {
+        "species": "wolf",
+        "count": 2,
+        "label": "the winter pair",
+        "role": "the leaders of the winter pack, who keep the warm hall below for their own",
+        "temperament": "territorial"
+      },
+      {
+        "species": "tiger",
+        "count": 1,
+        "label": "the old tigress",
+        "role": "a white tigress grown too old to hunt the snow, that keeps the warm hall below",
+        "temperament": "territorial"
+      }
+    ],
+    "hills": [
+      {
+        "species": "wolf",
+        "count": 2,
+        "label": "the old pair",
+        "role": "the old wolf and his mate, who den by the way down and let no other pack past",
+        "temperament": "territorial"
+      },
+      {
+        "species": "boar",
+        "count": 1,
+        "label": "the great boar",
+        "role": "a boar off the moor, grey in the snout, that has taken the lower hall for his wallow",
+        "temperament": "territorial"
+      }
+    ],
+    "desert": [
+      {
+        "species": "lion",
+        "count": 2,
+        "label": "the lions",
+        "role": "a lion and his lioness, who lie up by the way down through the heat of the day",
+        "temperament": "territorial"
+      },
+      {
+        "species": "leopard",
+        "count": 1,
+        "label": "the leopard",
+        "role": "a leopard that hunts the lower halls, and drags what it kills to the stair",
+        "temperament": "territorial"
+      },
+      {
+        "species": "rhino",
+        "count": 1,
+        "label": "the old rhino",
+        "role": "a rhinoceros that came in for the cool and will not be moved from the lower hall",
         "temperament": "territorial"
       }
     ]
