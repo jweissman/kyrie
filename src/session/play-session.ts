@@ -305,10 +305,21 @@ export class PlaySession {
   // One of the four titled by a word within someone's talk (FourAsks, OR-2324): the talk opened, then the word said in
   // it, each a step of its own, at one press; a replay plays its steps as they were kept, saying nothing after.
   async perform(command: string, controller = PlaySession.auto, id?: Known): Promise<CampaignEvent> {
+    return (await this.enacting(command, controller, id)).result;
+  }
+  // The command done as perform does it, returned whole as its transaction made it (Commanded: the event, its receipt,
+  // its step and the projection after it), for a client that keeps it (the page's host: OR-9503's first step). A
+  // session's own command (an aim followed, the focus, a take-up) with the receipt and the step it keeps.
+  async enact(command: string, controller = PlaySession.auto, id?: Known): Promise<Commanded> {
+    const done = await this.enacting(command, controller, id);
+    this.sealing = done.projection;
+    return done;
+  }
+  private async enacting(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     const then = typeof id !== 'string' && !this.replaying ? this.attending.then(command) : undefined;
-    const event = await this.performing(command, controller, id);
-    if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return event; }
-    this.attending.greet((event.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
+    const done = await this.performing(command, controller, id);
+    if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return done; }
+    this.attending.greet((done.result.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
     return this.performing(then, controller);
   }
   // A word said to them, offered now: a question (Topic), something spoken (Speaker) or asking them to join the company
@@ -320,14 +331,14 @@ export class PlaySession {
       return !!op && (!!op.topic || !!op.speaker || op.schema === 'recruit');
     } catch { return false; }
   }
-  private async performing(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent> {
+  private async performing(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     this.seal();
     if (!PlaySession.taking(command)) { await this.soon(); }
     const due = PlaySession.taking(command) ? [] : this.dueNow(command);
     if (due.length) { await this.takingUp(`take-up:${due.join(',')}`); }
     if (this.busy) { throw new Error('A command is already in progress'); }
-    if (PlaySession.taking(command)) { return this.takingUp(command); }
-    if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
+    if (PlaySession.taking(command)) { return this.own(await this.takingUp(command)); }
+    if (command.startsWith('follow:') || Focusing.is(command)) { return this.own(this.aside(command)); }
     const began = performance.now(), resolved = Costs.time('resolve', () => this.resolving(command, id));
     const open = this.last = new OpenCommand(command, performance.now() - began);
     try {
@@ -335,11 +346,15 @@ export class PlaySession {
       this.steps.push(done.step!); this.receipts.push(done.receipt!);
       // The act answered, which a hand's next command is weighed against (RepeatGuard); a journey's leg is none.
       if (typeof id !== 'string') { this.repeats.answered(command); }
-      return done.result;
+      return done;
     } catch (error) {
       this.receipts.push(open.receipt(this.steps.length, 'undone'));
       throw error;
     } finally { this.campaign.closeCommand(); this.resumed(); }
+  }
+  // A session's own command whole, with the receipt and the step it kept.
+  private own(event: CampaignEvent): Commanded {
+    return CommandCoordinator.done(this.campaign, event, this.receipts.at(-1), this.steps.at(-1));
   }
   // What of the session the command's transaction works with (CommandCoordinator's Hands).
   private hands(controller: CombatController): Hands {
