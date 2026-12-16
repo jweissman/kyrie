@@ -22,8 +22,10 @@ describe('the speaking door, its safe tries spent', () => {
     // Before, the door's own safe tries are its gold (look, push, listen); after, nothing is.
     // (The door's tries by what they do, under the look at it that opens them (TB-12): once done by that look, worded
     // "look at the speaking door", they pushed. Opening it takes a turn of the walk's, no time.)
+    // Spent on every page of its question, not only off the first (OR-9020: its More… is a row of the page now,
+    // marked by the fold of what is ahead, the gold of a try still to come among it).
     const said = walk.turns.find(t => t.offer.primary.some(o => /^Press the word/.test(o.label))
-      && !t.offer.primary.flatMap(o => [o, ...o.opens ?? []])
+      && !RunnerOffer.flat([...t.offer.primary, ...t.offer.rest ?? []])
         .some(o => /^(push|listen|look_closely)\(region__w2_riddle\b/.test(RunnerOffer.act(o))))!;
     expect(said).toBeDefined();
     const words = said.offer.primary.filter(o => /^Press the word/.test(o.label));
