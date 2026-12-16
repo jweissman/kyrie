@@ -6,7 +6,8 @@ import { FourWords } from '../../src/frame/four-words';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import type { Frame } from '../../src/creation/protocol';
 import type { Promoted } from '../../src/presentation/glance-types';
-import { ReaderApp } from '../../web/reader/reader-app';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import { MenuModel } from '../../src/frame/menu-model';
 import { PageCensus } from '../support/page-census';
 
 // Focus stays in the one frame (the owner's play, 16 December, OR-8669: "Still seeing violations of 'one resting
@@ -35,10 +36,14 @@ describe('a thing of several acts, looked at', () => {
     const row = FourWords.taken({ glance: t.glance, screen: t.screen, menu }, look as unknown as Promoted)!;
     expect(row.command).toBe('focus:ask:t__cards#look');
     expect(row.children).toBeUndefined();
-    expect(ReaderApp.asks(row)).toBe(true);
+    expect(PlaceQuestion.asks(row)).toBe(true);
     // The place's question leads with the same row.
     const four = frame.question!.place!.rows.find(r => r.id === 't__cards#look')!;
     expect(four.command).toBe('focus:ask:t__cards#look');
+    // And the menu's own choice for it, as the keys press it by its id (the hole's standard on its contact sheet had
+    // been turned to the page's thing page this way), is done by that row.
+    const keyed = MenuModel.lead(menu, 't__cards#look')!;
+    expect(PlaceQuestion.askedBy(frame.question!.place, keyed)?.command).toBe('focus:ask:t__cards#look');
     await t.perform(row.command!);
     expect(t.session.focus).toEqual({ kind: 'place', asking: 't__cards#look' });
     const asked = framed(t.look()).question!.place!;

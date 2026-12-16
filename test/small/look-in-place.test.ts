@@ -3,7 +3,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { Doable } from '../../src/presentation/doable';
-import { ReaderApp, type AppState } from '../../web/reader/reader-app';
+import type { AppState, ReaderApp } from '../../web/reader/reader-app';
+import { PlaceQuestion } from '../../src/frame/place-question';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { Act } from '../../web/reader/stage/act';
 import { GlanceStage } from '../../web/reader/stage/glance';
@@ -65,6 +66,6 @@ describe('a thing\'s look among the four', () => {
       acts: [led(look.id)] }));
     expect(/data-act="t__tablet#look"/.test(html)).toBe(true);
     expect(html).not.toContain('aria-expanded');
-    expect(ReaderApp.asks(asked)).toBe(true);
+    expect(PlaceQuestion.asks(asked)).toBe(true);
   });
 });

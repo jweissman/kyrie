@@ -130,6 +130,12 @@ export class PlaceQuestion {
   // Whether a row asks a focus in place of the four (focus:ask: a riddle's words, a thing's acts), which a client
   // performs as the engine's, never a page of its own (the engine reads its own ids: OR-5200).
   static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }
+  // The row a client does for a choice of its menu: the choice where it asks a focus already, else the question's own
+  // row by the same id where that asks one (a thing's look drawn by the menu with no command, pressed by its keys:
+  // the hole's standard on its contact sheet, OR-8669); none where neither asks.
+  static askedBy(place: PlaceAsked | undefined, c: Choice): Choice | undefined {
+    return this.asks(c) ? c : place?.rows.find(r => r.id === c.id && this.asks(r));
+  }
   static looked(c: Choice): Choice {
     const row = { ...c, command: `focus:ask:${c.id}` };
     delete row.children;
