@@ -416,6 +416,16 @@ Feature: Openings
       failure met, the means guarded by the first fight); StockOpenings.drawable; scripts/quantity/baseline.json
     When: M22-beta, World
 
+  @OR-8861 @P2 @requirement
+  Scenario: The hole tells its own first lines over the dark while its world is made, as the oubliette does
+    Wanted: a new life drawn into the hole sees nothing while its world is made (its manifest names no told lines,
+      its first voice, the army over the hurdle, being its situation's, data/situations/hole's dark_heard); the
+      oubliette's first voice is told there (OR-8078) | regress-1219, from OR-8826 (test/opening-read-browser now asks
+      the oubliette)
+    Status: open (19 Dec, regress-1219)
+    How: StockOpenings.told reading an opening's staged situation's observations by id, its bindings said
+    When: M22-beta, World
+
   @OR-7915 @P1 @requirement
   Scenario: Obvious exploration points: each new place found or searched visibly rewards
     Wanted: "You should get very obvious points for exploration so it's clear just wandering is advantageous": a new
