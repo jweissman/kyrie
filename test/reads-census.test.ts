@@ -124,6 +124,8 @@ import kept from '../ratchets.json';
 // more (the ways into the place by the few who could come through them, not every way in the country), so a write
 // that touches none of it wakes none: groundings asked again 2,777 -> 2,590, nothing 2,331 -> 2,144 and settled unmet
 // 1,888 -> 1,701, the same 187 each, each settled unmet before and no longer asked at all; the rules the same.
+// Held 585 -> 584 (takeup-1221, OR-9360): the Numbered House's mirror is withheld only where the company stands at its
+// ring, so the company's torch lit in the adit no longer lets it far off (bronze_ring_set_mirror__allowed held 1 -> 0).
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
