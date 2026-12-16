@@ -996,3 +996,58 @@ Feature: Openings
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
     Test: begins a life in it where it is drawn, and is talked out of by its own words
+
+  Scenario: feeds the badger past, and talks Ivor off the prop, or pays him with the old bar where the words fail
+    Spec: test/features/world/under-the-fall.pin.test.ts
+    In: the knot under the fall
+    Test: feeds the badger past, and talks Ivor off the prop, or pays him with the old bar where the words fail
+
+  Scenario: begins a life in it where it is drawn for a new life in the reference game, and is talked out of it
+    Spec: test/features/world/under-the-fall.pin.test.ts
+    In: the knot under the fall
+    Test: begins a life in it where it is drawn for a new life in the reference game, and is talked out of it
+
+  Scenario: says why the company is held, and leads first to the talk: the keeper talked round lifts the beam
+    Spec: test/features/world/the-undercroft.pin.test.ts
+    In: the undercroft's knot
+    Test: says why the company is held, and leads first to the talk: the keeper talked round lifts the beam
+
+  Scenario: is answered with the office where the talk fails: the keeper lifts the beam and blesses the company
+    Spec: test/features/world/the-undercroft.pin.test.ts
+    In: the undercroft's knot
+    Test: is answered with the office where the talk fails: the keeper lifts the beam and blesses the company
+
+  Scenario: is left where both fail: out by the old way past the rat in its arch, the keeper come round to in the shrine
+    Spec: test/features/world/the-undercroft.pin.test.ts
+    In: the undercroft's knot
+    Test: is left where both fail: out by the old way past the rat in its arch, the keeper come round to in the shrine
+
+  Scenario: begins a life in it where it is drawn, and is talked out of it by its own words
+    Spec: test/features/world/the-undercroft-opening.pin.test.ts
+    In: the undercroft, opened in the reference country
+    Test: begins a life in it where it is drawn, and is talked out of it by its own words
+
+  Scenario: begins a life in the ravine where it is drawn, and is talked out of it by its own words
+    Spec: test/features/world/the-hole-opening.pin.test.ts
+    In: the hole, opened in the reference country
+    Test: begins a life in the ravine where it is drawn, and is talked out of it by its own words
+
+  Scenario: says why the company is held, and leads first to the talk: Teague talked down lets the rope down
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine's knot
+    Test: says why the company is held, and leads first to the talk: Teague talked down lets the rope down
+
+  Scenario: is tricked where the talk fails: Teague off the lip, the cut climbed by a roll each failure eases
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine's knot
+    Test: is tricked where the talk fails: Teague off the lip, the cut climbed by a roll each failure eases
+
+  Scenario: bought off with the purse from the scree: Teague goes with it
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine's knot
+    Test: bought off with the purse from the scree: Teague goes with it
+
+  Scenario: met at the top by the ladder, past the spider on its foot, and fought: Teague sworn to have the copper yet
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine's knot
+    Test: met at the top by the ladder, past the spider on its foot, and fought: Teague sworn to have the copper yet
