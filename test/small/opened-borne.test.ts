@@ -5,6 +5,7 @@ import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { Act } from '../../web/reader/stage/act';
+import { LensQuestion } from '../../src/frame/lens-question';
 import { PlaceStage } from '../../web/reader/stage/place-stage';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import { SceneModel } from '../../src/presentation/scene';
@@ -64,11 +65,13 @@ describe('a container\'s rows bear what it is drawn as', () => {
     const page = Page.of(t, { exploring: 'look' });
     const html = renderToStaticMarkup(createElement(GlanceStage.Lens, { app: page.app, draw: Act.draw(page.app),
       lens: 'things' }));
-    const drawn = tones(html), rows = Object.entries(drawn).filter(([k]) => k !== 'lens-page');
-    expect(drawn['lens-page']).toBeDefined();
+    // More… a row of the lens's question (LensQuestion, OR-8098 rule 6), by its id.
+    const more = LensQuestion.moreId('things');
+    const drawn = tones(html), rows = Object.entries(drawn).filter(([k]) => k !== more);
+    expect(drawn[more]).toBeDefined();
     // Four teach, three rows are in view, each blue (the reading gathered in it): the fourth is on the page More…
     // turns to, and More… is blue for it.
     expect(rows.map(([, v]) => v)).toEqual(['blue', 'blue', 'blue']);
-    expect(drawn['lens-page']).toBe('blue');
+    expect(drawn[more]).toBe('blue');
   });
 });

@@ -18,6 +18,8 @@ import { Paging } from './paging';
 // on the first page of each; focused: the things focused, outermost first; page: which page, of how many.
 export interface LensLevel {
   rows: Choice[]; focused: string[]; page: { at: number; of: number }; to: Record<string, string>;
+  // Where out of this focus goes (Leave it for now, or Escape): the page of the lens the thing focused stands on.
+  back?: string;
   // What the thing focused is (its subject), where one is.
   subject?: string;
 }
@@ -53,12 +55,13 @@ export class LensQuestion {
         page: { at: 0, of: 1 }, to: {} };
       return { levels };
     }
-    this.walk({ lens, drawn, named, part, kept, levels }, []);
+    this.walk({ lens, drawn, named, part, kept, levels }, [], undefined);
     return { levels };
   }
   // Each page of the lens focused so far, and of each thing on it gathered by focus, in turn.
   private static walk(at: { lens: Lens; drawn: Drawn; named: (s: string) => string;
-    part: ReturnType<typeof LensDrawn.part>; kept: Choice[]; levels: Record<string, LensLevel> }, focused: string[]) {
+    part: ReturnType<typeof LensDrawn.part>; kept: Choice[]; levels: Record<string, LensLevel> }, focused: string[],
+    back: string | undefined) {
     const { lens, drawn, kept, levels } = at;
     const view = LensFocus.of(drawn.all, focused, at.named, at.part);
     if (view.focused.length < focused.length || levels[this.key(focused, 0)] || focused.length > this.deepest) {
@@ -74,16 +77,22 @@ export class LensQuestion {
         to[id] = this.key([...focused, r.key], 0);
         return { id, label: r.name, tone: 'thing' as Tone };
       });
-      if (view.leave) { to[this.leaveId(lens)] = this.key(focused.slice(0, -1), 0); }
+      if (view.leave && back) { to[this.leaveId(lens)] = back; }
       if (paged.pages > 1) { to[this.moreId(lens)] = this.key(focused, (paged.at + 1) % paged.pages); }
       levels[this.key(focused, page)] = { focused, page: { at: paged.at, of: paged.pages }, to,
-        ...thing ? { subject: thing } : {},
+        ...thing ? { subject: thing } : {}, ...back ? { back } : {},
         rows: [...paged.at === 0 ? kept : [], ...rows,
-          ...view.leave ? [{ id: this.leaveId(lens), label: this.leave, tone: 'company' as Tone }] : [],
+          ...view.leave && back ? [{ id: this.leaveId(lens), label: this.leave, tone: 'company' as Tone }] : [],
           ...paged.pages > 1 ? [{ id: this.moreId(lens), label: this.more, tone: 'company' as Tone,
             note: `${paged.at + 1} of ${paged.pages}` }] : []] };
     }
-    for (const r of view.rows) { if (LensFocus.unit(r)) { this.walk(at, [...focused, r.key]); } }
+    // Each thing gathered, focused from the page it stands on, and back to that page.
+    for (const r of view.rows) {
+      if (!LensFocus.unit(r)) { continue; }
+      const on = Array.from({ length: pages }, (_, n) => n)
+        .find(n => Paging.of(view.rows, LensDrawn.per, n, { lead: kept.length }).shown.includes(r)) ?? 0;
+      this.walk(at, [...focused, r.key], this.key(focused, on));
+    }
   }
   // An act of the lens as a row of its question: by its choice, its words and its command.
   private static act(a: LensAct | Promoted, lens: Lens): Choice {

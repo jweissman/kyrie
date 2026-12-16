@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { Lens, LensAct, Lensed, Promoted } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
@@ -28,17 +27,12 @@ export class LensFocused {
   // pages to four under the tally-stick kept: test/lens-rows-valid).
   static View({ app, draw, lens, lensed, acts, kept = [] }: { app: ReaderApp; draw: Draw; lens: Lens; lensed: Lensed;
     acts: LensAct[]; kept?: Promoted[] }) {
-    const [page, turn] = useState(0);
     const asked = app.state.frame?.question?.lenses?.[lens];
-    const level = LensFocused.level(asked, app.state.focused ?? [], page);
+    const level = LensFocused.level(asked, app.state.focused ?? [], app.state.paged ?? 0);
     if (!asked || !level) { return null; }
     const gilded = Guidance.shown(app), held = new Set(kept.map(k => k.choice));
     const byId = new Map(acts.map(a => [a.choice, a] as const));
-    const go = (key: string) => {
-      const [focused, at] = JSON.parse(key) as [string[], number];
-      turn(at);
-      app.setState({ focused });
-    };
+    const go = (key: string) => LensFocused.go(app, key);
     const rows = level.rows.filter(r => !held.has(r.id));
     // Drawn within the lens, as its unfocused form draws them, so that the keys reach them as they reach its rows
     // (Explorer.key: a kept row lit by the arrows had done nothing on Enter, the Slip's way onto the Strand under Wait…).
@@ -52,15 +46,27 @@ export class LensFocused {
           {!to ? <GlanceStage.LensRow app={app} draw={draw} act={act ?? { choice: r.id, label: r.label,
             ...r.command ? { command: r.command } : {}, ...r.disabled ? { disabled: r.disabled } : {} }} lens={lens} />
             : r.id === LensQuestion.leaveId(lens) ? <ChoiceRow.Button className="leave-focus"
-              data={{ action: 'defocus' }} act={r.id} onClick={() => go(to)} plain="neutral" label={r.label} />
-            : r.id === LensQuestion.moreId(lens) ? <ChoiceRow.Button className="lens-page" act={r.id}
-              data={{ action: 'lens-page', page: String(level.page.at + 1), pages: String(level.page.of) }}
+              data={{ action: 'defocus', choice: r.id }} onClick={() => go(to)} plain="neutral" label={r.label} />
+            : r.id === LensQuestion.moreId(lens) ? <ChoiceRow.Button className="lens-page"
+              data={{ action: 'lens-page', choice: r.id, page: String(level.page.at + 1), pages: String(level.page.of) }}
               onClick={() => go(to)} {...ChoiceRow.mark(Fold.mark(LensFocused.ahead(app, lens, asked, level, held),
                 gilded))} label={r.label} aside={r.note ?? ''} />
             : <LensFocused.Unit row={r} gilded={gilded} focus={() => go(to)}
               leaves={LensFocused.under(app, lens, asked, to, held)} />}</li>;
       })}</ul>
     </div>;
+  }
+  // A page of the lens's question turned to (a thing focused, More…, Leave it for now): attention, no act.
+  static go(app: ReaderApp, key: string) {
+    const [focused, paged] = JSON.parse(key) as [string[], number];
+    app.setState({ focused, paged });
+  }
+  // Out of a focus, a level (Escape): to the page of the lens the thing focused stands on.
+  static out(app: ReaderApp) {
+    const lens = GlanceStage.lens(app), asked = lens ? app.state.frame?.question?.lenses?.[lens] : undefined;
+    const level = LensFocused.level(asked, app.state.focused ?? [], app.state.paged ?? 0);
+    if (level?.back) { LensFocused.go(app, level.back); return; }
+    app.setState({ focused: app.state.focused?.slice(0, -1), paged: undefined });
   }
   // The page of a lens's question shown: the things focused and the page turned to, else the first.
   static level(asked: LensAsked | undefined, focused: readonly string[], page: number): LensLevel | undefined {
@@ -113,7 +119,7 @@ export class LensFocused {
   // Its mark the fold of the acts it gathers (Fold): it cannot be lit by anything of its own.
   static Unit({ row, gilded, focus, leaves }: { row: Choice; gilded: boolean; focus: () => void; leaves: Leaf[] }) {
     const indicator = Fold.mark(leaves, gilded);
-    return <ChoiceRow.Button className="focus-row" data={{ action: 'focus', choice: row.id }} act={row.id}
+    return <ChoiceRow.Button className="focus-row" data={{ action: 'focus', choice: row.id }}
       onClick={() => focus()} {...ChoiceRow.mark(indicator)} label={Typography.curl(row.label)} />;
   }
 }
