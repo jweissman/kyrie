@@ -14,8 +14,10 @@ import type { MonoDriver } from './support/mono-driver';
 // own step's row; the Black Rhyne searched where the page draws Search; a walk about the town, held (the travel rows of
 // T8-T9 and T75); and Porthalen left by the map, its own row held. None of it by the page's automation.
 // A new life on Iscoed begins under the fall in the old adit (StockOpenings): out of it first, by a player's controls
-// as the rest is, a light made, the badger fought (it stands between the company and the prop), under the fallen
-// prop, and down to the green, where the drove road's walk begins. The adit's own incidents are
+// as the rest is, a light made, the badger fought (it stands between the company and the prop), the pinch-bar its
+// scrapings turn up pushed out to Ivor on the prop's far end (the knot, OR-8801: he holds it down until dealt with,
+// and the bar is the dealing no die decides), under the prop, and down to the green, where the drove road's walk
+// begins. The adit's own incidents are
 // test/features/world/under-the-fall.pin's.
 // The prop is lifted from its own drawer, opened by its likeness (pressing the likeness alone had left it down, and
 // the drift's mouth beyond it pressed with the drawer open: the driver's fallback).
@@ -29,7 +31,8 @@ const inTheDark = async (page: Page, d: MonoDriver) => {
 };
 const outOfTheAdit = async (d: MonoDriver) => {
   for (const words of [/light a (torch|candle)/i, /^To the old gallery/, /^To the old drift$/, /^Attack$/,
-    /^Look at the fallen prop$/, /^Heave the fallen prop up alone/, /^Up to the old drift/,
+    /^Collect an old miner's pinch-bar/, /^Look at the fallen prop$/,
+    /^Push the old pinch-bar out under the fallen prop/, /^Up to the old drift/,
     /^To the landing at Porthalen/]) {
     const row = (await d.offered()).find(c => words.test(c.label));
     expect([String(words), row?.id]).toEqual([String(words), expect.any(String)]);
