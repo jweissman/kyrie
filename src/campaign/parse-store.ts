@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { Config } from '../ports/config';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync, renameSync }
   from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { deserialize, serialize } from 'node:v8';
 import type { Module, ParseStorage } from 'kyr-lang';
 
@@ -26,9 +26,11 @@ export class ParseStore implements ParseStorage {
     if (!Config.current.parseStore || !existsSync(join(root, 'packages/kyr-lang/src/Kyr.ohm'))) {
       return undefined;
     }
+    // Each source by its path within the root, so that every worktree of the same sources reads the same edition (a
+    // worktree's seeded store, scripts/machine/cache-seed.sh, had been read by none: its paths were the gate's).
     const hash = createHash('sha1');
     for (const file of this.sources.flatMap(d => this.files(join(root, d))).sort()) {
-      hash.update(file).update(readFileSync(file));
+      hash.update(relative(root, file)).update(readFileSync(file));
     }
     const store = Config.current.parseDir ?? resolve(root, 'node_modules/.cache/kyrie-parse'), version = hash.digest('hex');
     const dir = join(store, version.slice(0, 16));
