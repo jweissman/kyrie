@@ -73,9 +73,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
 
   // The first page shown while the world is made is the opening's own first page, or none: the wanderer's had been its
   // arrival, and the opening's real first page (why you came) came over it once the world was made.
+  // In the oubliette, whose first voice is told over the dark: a new game's seed draws the hole beside it since
+  // 13fd9f9fe (OR-7913), which tells none (none: OR-8826, seen nothing half the nights).
   it('shows, while the world is made, the opening\'s own first page or none', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
-      { site, query: '?opening&origin=wanderer' });
+      { site, query: '?opening&origin=wanderer&stock=oubliette' });
     // A new game from the title, as a player begins one: its country drawn, the life made at once.
     await page.locator('button', { hasText: /New Game/ }).first().click();
     const told = page.evaluate(() => new Promise<string[]>(done => {
