@@ -77,6 +77,16 @@ export class MonoDriver {
     await this.page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): { pending: boolean } } })
       .kyrieMono.inspect().pending, null, { timeout: 60000 });
   }
+  // What the page draws to be chosen, where a selector found nothing: each choice by its id, place in the menu and
+  // whether it is seen, with the stage's mode.
+  static async missing(page: Page, selector: string): Promise<string> {
+    const drawn = await page.locator('[data-choice]').evaluateAll(es => es.map(e => {
+      const h = e as HTMLElement;
+      return `${h.dataset.choice}@${h.dataset.index ?? '-'}${h.offsetParent ? '' : ' (hidden)'}`;
+    }));
+    const mode = await page.locator('[data-mode]').first().getAttribute('data-mode').catch(() => '?');
+    return `Nothing drawn for ${selector} (mode ${mode}); drawn: ${drawn.join(' | ')}`;
+  }
   // A phone is touched: a tap, which leaves no pointer hovering where it was, made as a finger would, once what it
   // is aimed at has been scrolled to the middle of the screen and has stopped moving.
   async click(selector: string) {
@@ -91,6 +101,10 @@ export class MonoDriver {
     // A lens folded at rest behind its diamond (OR-1084) is taken up first, as a player takes it up (Rail).
     await Rail.earned(this.page, selector);
     if (await Rail.within(this.page, selector)) { await Rail.unfold(this.page, !!this.pointer); }
+    // Not drawn at all: said with what is drawn, so that a walk stopped tells why (OR-8924: the pinch-bar's row, among
+    // the choices, had been waited on for eight seconds and said nothing of the page).
+    const there = await this.page.locator(selector).first().waitFor({ state: 'attached' }).then(() => true, () => false);
+    if (!there) { throw new Error(await MonoDriver.missing(this.page, selector)); }
     const held = await this.page.locator(selector).first().getAttribute('data-press') === 'hold';
     if (this.pointer) {
       await this.page.locator(selector).first().evaluate(e => e.scrollIntoView({ block: 'center' }));
