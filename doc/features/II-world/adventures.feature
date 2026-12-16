@@ -1151,7 +1151,7 @@ Feature: Adventures and their endings
     In: a first town's story-shapes, drawn
     Test: draws each kit somewhere among the census's hundred, in more than one terrain, and most towns none
 
-  @OR-8860 @P3 @requirement
+  @OR-8870 @P3 @requirement
   Scenario: A kit staged in a town casts its people from the town's own residents by calling
     Wanted: a situation staged in a generated town (shapes.kyrt's beast in the race: a miller, her boy, the lord's
       reeve) casts new townsfolk beside the town's own (Deem's townsfolkName, another()), where the town may already
@@ -1163,7 +1163,7 @@ Feature: Adventures and their endings
       the installing region's residents before casting
     When: M22-beta, World
 
-  @OR-8861 @P3 @requirement
+  @OR-8871 @P3 @requirement
   Scenario: A town template's draw kept for the worlds the specs walk by a declared list, not a searched salt
     Wanted: ReferenceSettlement's draws (uneasy.kyrt's encounters and its story-shapes) keep the worlds the
       gates and specs walk at their written option only by a salt searched until each draws it: shapes:6323 keeps 37
@@ -1174,7 +1174,7 @@ Feature: Adventures and their endings
     How: KyrTemplates.choose's fix given from a walked-worlds list (data/imbar/atlas.json's kept, by group)
     When: M22-beta, Instruments
 
-  @OR-8862 @P3 @requirement
+  @OR-8872 @P3 @requirement
   Scenario: A kit's Deem tables draw related labels together, as one row
     Wanted: a kit's labels are drawn each from its own table by terrain (strandedBeast, strandedClaim), so that a
       great pike may be claimed for "its hide and antlers" were the tables less careful: the beast and what the reeve
@@ -1184,7 +1184,7 @@ Feature: Adventures and their endings
     How: Deem's lookup over a record table (=lookup(strandedRow, #terrain).beast), or a labels group drawn once
     When: M22-beta, Instruments
 
-  @OR-8863 @P3 @direction
+  @OR-8873 @P3 @direction
   Scenario: A situation's clock from when it is first met, said once in Kyr
     Wanted: every kit staged in a world writes its own clock from the company's first coming (silent-bell, stranded,
       debt-due: Relation begun(place). Measure begunAt(place). Rule … when at(party, …) and not begun(…) { … }, and
@@ -1195,7 +1195,7 @@ Feature: Adventures and their endings
     How: a Situation's own "Begins when …" lowering to the begun/begunAt pair, its Incidents' deadlines relative to it
     When: M22-beta, Instruments
 
-  @OR-8864 @P2 @defect
+  @OR-8874 @P2 @defect
   Scenario: A Situation staged in a town leaves the gold of a life's aim where it was
     Wanted: a kit declared with a Situation block (Incident, Core, Turn, Done: the knot's form, as the hole's) and
       staged in a generated first town moved the gold of a followed aim it has no part in: on coast2 (a debt come due

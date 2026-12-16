@@ -24,7 +24,7 @@ Module stranded "A beast in the race" {
   // company's and the boy will not speak to it. Left alone, the reeve takes it the day after he comes; unfed, it dies.
 
   // Written without a Situation block (Incident, Core, Done): declared in a town, one drew the gold of a life's aim
-  // for the deep to recruiting the town's traveller (coast2's walks, OR-8864).
+  // for the deep to recruiting the town's traveller (coast2's walks, OR-8874).
 
   // ── The race, and what is in it ──────────────────────────────────────────────────────────────────────────────────
   Place race "the mill-race" is room within town at 3, 1 outdoors.

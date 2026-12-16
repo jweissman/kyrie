@@ -22,7 +22,7 @@ Module debt_due "A debt come due" {
   // takes the money and goes, the piece stays. Prised out and given her with no promise sworn: the market's measures
   // go back to the quarrel they were before it. Left, she goes at the second dusk with nothing, and the debt stands.
   // Written without a Situation block (Incident, Core, Done): declared in a town, one drew the gold of a life's aim
-  // for the deep to recruiting the town's traveller (coast2's walks, OR-8864).
+  // for the deep to recruiting the town's traveller (coast2's walks, OR-8874).
 
   // ── What lies on the green, and why it matters ──────────────────────────────────────────────────────────────────
   Entity terms_known: fact "{collector} has come for {piece}, lent by {lender} in a hungry year and set in {setting}. While it lies there the town's measures are kept honest.".
