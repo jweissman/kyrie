@@ -25,6 +25,14 @@
     width: max-content; max-width: calc(100% + 2px); box-sizing: border-box; flex-wrap: wrap; justify-content: flex-end;
     border-radius: 22px; }
 }
+/* On a phone, where the place's head stands the page's width under the rail (--rail-under, rest.css), the lenses taken
+   up stand in one row under the rail (five marks, 260 px, inside the zone at 390) and the head under them, never the
+   strip over the head (OR-9600: at 390 it had stood in two rows over "The landing at Riverview"): the rail's 74 px,
+   the strip's 6 px off it and its 54 px. */
+@media (max-width: 599px) {
+  :root .shell.scene-full .scene-rail[data-fold="folded"].unfolded .lenses-fold { flex-wrap: nowrap; max-width: none; }
+  .shell.scene-full:has(.scene-rail[data-fold="folded"].unfolded) { --rail-room: 0px; --rail-under: 134px; }
+}
 @media (max-width: 600px) {
   :root .scene-rail .rail-gap { margin: 0 2px; }
   :root .scene-rail[data-fold="folded"] .rail-mark.lenses-mark .glint { inset: 9px; }

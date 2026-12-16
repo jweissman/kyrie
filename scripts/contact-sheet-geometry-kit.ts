@@ -15,7 +15,11 @@ export class GeometryKit {
     }
     return named ?? (behind ? 'background' : undefined);
   }
+  // Not shown besides: what a closed <details> holds past its summary, which the browser skips (content-visibility:
+  // hidden) while its boxes are still laid where it would stand open (OR-9601: the Bestiary's folded Beasts had read
+  // as "Bat" drawn over "Angel" under it).
   static shown(el: Element): boolean {
+    if (!el.checkVisibility()) { return false; }
     for (let e: Element | null = el; e; e = e.parentElement) {
       const s = getComputedStyle(e);
       if (s.visibility === 'hidden' || s.display === 'none' || Number(s.opacity) === 0) { return false; }

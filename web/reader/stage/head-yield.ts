@@ -16,8 +16,8 @@ export class HeadYield {
   static readonly steps = ['compact', 'least', 'lifted'] as const;
   // Between the head's foot and the telling's top, and between the head and what stands beside it.
   static readonly clear = 8;
-  // What may stand beside the head: the rail's marks and the game's mark in its corner.
-  static readonly beside = '.scene-rail, .game-mark';
+  // What may stand beside the head: the rail's marks, its lenses taken up, and the game's mark in its corner.
+  static readonly beside = '.scene-rail, .scene-rail.unfolded > .lenses-fold, .game-mark';
   static use(page: RefObject<HTMLElement | null>, key: unknown) {
     useLayoutEffect(() => {
       const el = page.current;
