@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Journeys over known ways
 
+  Scenario: A site and the ground of its name are one place to set out for, the one the map draws (OR-9212)
+    Spec: test/small/one-stonegate.test.ts
+    In: a site and the ground of its name
+    Test: are one place to set out for, the ground the map draws, and the journey goes there
+
   Scenario: the land is revealed as a journey crosses it, hex by hex, not after it
     Wanted: the land is revealed as a journey crosses it, hex by hex, not after it
     Toward: test/features/world/exploration.pin.test.ts (World › Non-linear traversal: it.todo)

@@ -166,8 +166,9 @@ export class Itineraries {
     // Nor is the place the company is inside (Sanhtusrecs, offered from its own long passage: the cold evaluation).
     const ways = world.related('connects');
     const lay = on.lay ?? this.plan.bind(this, campaign);
-    const plans = [...known].filter(id => id !== area?.id && (!on.only || on.only(id, ways))
-      && !this.inside(byId, { here, id, ways, entities }) && (told.includes(id) || this.worth(byId.get(id))))
+    const kept = [...known].filter(id => id !== area?.id && (!on.only || on.only(id, ways))
+      && !this.inside(byId, { here, id, ways, entities }) && (told.includes(id) || this.worth(byId.get(id))));
+    const plans = [...new Set(kept.map(id => this.door(byId, { id, ways, entities }) ?? id))]
       .flatMap(id => { const p = lay(id); return p && (p.legs.length > 1 || p.toward || p.beyond) ? [p] : []; });
     const toward = { ...Undertakings.aimed(campaign), told, visited };
     plans.sort((a, b) => this.rank(byId, toward, a.id) - this.rank(byId, toward, b.id) || a.minutes - b.minutes);
@@ -176,6 +177,18 @@ export class Itineraries {
     // into from it were "Aurumvigilia" and "The tower": play 8).
     return plans.filter(p => !plans.some(o => o !== p && (o.name === p.name && p.legs.some(l => l.to === o.id)
       || SiteScale.behind(entities, o.id, ways) === p.id)));
+  }
+  // The place outside a site's door that bears the site's name (the ground a site stands on, which the map marks:
+  // LandModel.ground), set out for in the site's place: one place on the map, one row, one way. On nuvabefu the map had
+  // ringed Stonegate, the ground in Darkwood, and "Set out for Stonegate" had gone on past it into the adit, the site
+  // of that name (OR-9212: "can match two POIs with the same name, and highlight one while navigating you to the
+  // other").
+  private static door(byId: Map<string, Entity>,
+    at: { id: string; ways: readonly Call[]; entities: readonly Entity[] }): string | undefined {
+    const site = byId.get(at.id);
+    if (site?.space?.kind !== 'site') { return undefined; }
+    return at.ways.map(w => w.args[1]!).find(d => byId.get(d)?.name === site.name
+      && SiteScale.behind(at.entities, d, at.ways) === at.id);
   }
   // The towns the roads the company knows go to, that it has not been to or been told of, and the march-stones and the
   // ways into provinces at their ends: the map draws them, and they can be set out for from it, and from the notes (the

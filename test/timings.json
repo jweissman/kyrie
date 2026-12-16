@@ -1836,6 +1836,7 @@
     "test/small/one-or-many.test.ts": 1331,
     "test/small/one-projection.test.ts": 3203,
     "test/small/one-question.test.ts": 2345,
+    "test/small/one-stonegate.test.ts": 900,
     "test/small/one-transaction.test.ts": 615,
     "test/small/one-way-finder.test.ts": 1596,
     "test/small/onset-once.test.ts": 1620,
