@@ -12,12 +12,17 @@ import type { DeepContent } from './deep-pacing';
 // - Warned off (face_down), with nowhere of its own to fall back to, it quits the place once the company has gone,
 //   and leaves what it had where it was.
 // - Fought, it is dead, as any band.
+// It comes out to the company the first time the company is in a room by its own, to see who is there (OR-9080):
+// kept in a room off the way through, the captain had been gone round by every careful company that heard him (s0,
+// five expeditions), so his words were never met; come out, it can be answered in the open, and left.
 // The way it dug is hidden until told, or found by searching where it starts.
 export interface Parley {
   // The topic's label and the band's answer; the way it tells of ([level, role] of the connector's upper room), what
   // knowing it says, and what the band lets slip to one it takes for its own; its place once it has quit, and the
   // band again after a night to think, lied to.
   ask: string; tells: string; way: [string, string]; found: string; slips: string; quit: string; known: string;
+  // How it comes out to the company the first time the company is in a room by its own.
+  comes: string;
   // What shows at the way onto its level once it has quit (OR-1449).
   sign?: string;
 }
@@ -50,7 +55,7 @@ export class DeepParley {
     const { b, room, p } = at, told = `${b}_told`, way = this.way(layout, p), say = this.say.bind(this, b);
     return [...way ? this.kyr('hidden', { told, found: p.found, a: way.a, way: way.id, name: way.name, kind: way.kind,
       to: way.b, minutes: String(way.minutes) }) : this.kyr('open', { told, found: p.found }),
-    ...this.kyr('band', { b, room, told, ask: say(p.ask), tells: say(p.tells), slips: say(p.slips), quit: say(p.quit),
-      known: say(p.known) })];
+    ...this.kyr('band', { b, room, told, ask: say(p.ask), tells: say(p.tells), slips: say(p.slips),
+      quit: say(p.quit), known: say(p.known), comes: say(p.comes) })];
   }
 }

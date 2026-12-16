@@ -49,6 +49,19 @@ describe('Conflict › A band answered more ways than one', () => {
     expect(t.leaf.exchange!.lines.map(l => l.text).join(' ')).toContain('The lie is seen through');
     expect(knows(t)).toBe(false);
   });
+  // OR-9080: kept in a room off the way through, the barrow's captain had been gone round by every careful company
+  // that heard him, and his words never met; he comes out to the company in the room by his, once, and goes back.
+  it('comes out to the company in the next room, once, to be answered there, and goes back to its den', async () => {
+    const t = await start('p1');
+    await t.perform('go(t__den_hall,t__hall)');
+    expect(t.where('t__cap')).toBe('t__hall');
+    expect(JSON.stringify(t.leaf)).toContain('A lantern comes out of the den');
+    expect(offered(t).some(c => c.command === 'talk_round(t__cap)')).toBe(true);
+    await t.perform('go(t__hall_bones,t__bones)');
+    expect(t.where('t__cap')).toBe('t__den');
+    await t.perform('go(t__hall_bones,t__hall)');
+    expect(t.where('t__cap')).toBe('t__den');
+  });
   it('warned off (seed p4), quits the den once the company has gone, and the den is found empty', async () => {
     const t = await start('p4');
     await t.perform('face_down(t__cap)');

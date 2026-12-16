@@ -38,6 +38,12 @@ Feature: Engagements and warnings
     In: Conflict › A band answered more ways than one
     Test: lied to badly (seed p0), falls on the company at once
 
+  @OR-9080
+  Scenario: comes out to the company in the next room, once, to be answered there, and goes back to its den
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: comes out to the company in the next room, once, to be answered there, and goes back to its den
+
   Scenario: warned off (seed p4), quits the den once the company has gone, and the den is found empty
     Spec: test/features/conflict/parley.pin.test.ts
     In: Conflict › A band answered more ways than one

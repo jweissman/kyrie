@@ -108,7 +108,8 @@
           "slips": "Taken for one of the gang, you hear its business: nobody breaks the king's door, and a tunnel behind the fallen bones in the ossuary comes up in his treasury.",
           "quit": "The recess is empty. The captain's fire is kicked out and the bedroll gone. Only a cut strap and the smell of smoke are left.",
           "sign": "No smoke comes down the passage now. The robbers' fire is out.",
-          "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
+          "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after.",
+          "comes": "A lantern comes out of the dark, and {band} behind it with his sword drawn, to see who is there."
         } }
     ] },
     { "depth": 1, "groups": [
