@@ -16,9 +16,8 @@ import { HonestPlayer } from './honest-player';
 // - town: the band on the tally-board's bounty, or a job of the board done.
 export type Trace = 'hurt' | 'spent' | 'won' | 'routed' | 'town';
 export interface Fight { at: number; foe: string; command: string; traces: Trace[]; told: string[];
-  // Each of the company's members' Second Winds in it, by who; and the hit points each entered it with and left it
-  // with, read from its blows and heals (the first sets what they came in with, the last what they went out with).
-  winds: Record<string, number>; entered: Record<string, number>; left: Record<string, number> }
+  // Each of the company's members' Second Winds in it, by who.
+  winds: Record<string, number> }
 export interface Walked { seed: string; player: 'gold' | 'careful'; fights: Fight[]; history: readonly CampaignEvent[] }
 export class FirstFights {
   static readonly as = 'human/warrior/Wenna';
@@ -67,31 +66,7 @@ export class FirstFights {
     if (e.changes.some(c => /^\+ \w+_(owed\(party\)|done\()/.test(c))) { traces.push('town'); }
     const told = [...(e.voiced ?? []).map(v => v.text), ...(e.perceptions ?? []).filter(p => p.kind !== 'observation')
       .map(p => p.text)];
-    return { at, foe, command: e.action, traces, told, winds, ...this.hp(e.combat, ours) };
-  }
-  private static hp(combat: CampaignEvent['combat'], ours: Set<string>) {
-    const entered: Record<string, number> = {}, left: Record<string, number> = {};
-    for (const c of combat) {
-      if ((c.type === 'damage' || c.type === 'heal') && ours.has(c.target)) {
-        entered[c.target] ??= c.type === 'damage' ? c.hp + c.amount : c.hp - c.amount;
-        left[c.target] = c.hp;
-      }
-    }
-    return { entered, left };
-  }
-  // Whether a rest came between two of a life's acts (whatever gives a Second Wind back).
-  static rested(history: readonly CampaignEvent[], from: number, to: number): boolean {
-    return history.slice(from + 1, to).some(e => this.rest.test(e.action));
-  }
-  // A blow of the first fight carried into the second and kept through it: one of the company who came out of the first
-  // hurt, with no rest between, enters the second with what the first left them, no more, and comes out of it no
-  // better (on s0, the gold-follower's warrior had come out of the first with 9 and healed herself to 12 in the second
-  // with four Second Winds).
-  static carried(w: Walked): string[] {
-    const [a, b] = w.fights;
-    if (!a || !b || this.rested(w.history, a.at, b.at)) { return []; }
-    return Object.keys(b.entered).filter(id => a.left[id] !== undefined && a.left[id]! < (a.entered[id] ?? 0)
-      && b.entered[id]! <= a.left[id]! && (b.left[id] ?? 0) <= a.left[id]!);
+    return { at, foe, command: e.action, traces, told, winds };
   }
   // A thing taken up where the fight was, within the next few acts: what lay in the band's lair, or what it left.
   private static won(history: readonly CampaignEvent[], at: number): boolean {

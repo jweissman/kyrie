@@ -2,7 +2,6 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from './tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { TownTally, type TallyTown as Town } from '../../src/world/town-tally';
-import { TownReturn } from '../../src/world/town-return';
 import type { DeepLayout } from '../../src/world/deep/deep-layout';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups) in a fragment: a town of
@@ -106,9 +105,9 @@ export class TallyTown {
       'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 432.'] : [], o.comers ? 'comers' : true);
   }
   // The second expedition with the Company's old hand and the Pendles' arcs (OR-7452): met already, with coin enough
-  // for her price (TownReturn.fee), and whatever the spec asserts of the world besides.
+  // for her price, and whatever the spec asserts of the world besides.
   static pendles(extra: string[] = []): Promise<Tiny> {
-    return Tiny.start(this.kyr(TallyTown.quiet, TownReturn.fee, ['Initially Assert oak_hail(party).',
+    return Tiny.start(this.kyr(TallyTown.quiet, 200, ['Initially Assert oak_hail(party).',
       'Initially Assert oak_stake(party).', 'Initially Set oak_stake_by(party) to 4320.', ...extra], 'veteran'),
     { horizon: [...this.horizon, 'people'], seed: 'tally',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });

@@ -26,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    'f31d6779be347709', [
+    'd05cb3c509059190', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -43,7 +43,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '850485e8ecfbd628', [
+    '335537009554f9e3', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -183,11 +183,6 @@ async function digest(c: Case): Promise<string> {
 // with that act): windfall's moved by one sentence on one path alone, compared path by path against main: "Tester gains
 // 60 experience: learned the orchard is the sea-bank." now told with the wait that taught it, not a move later beside
 // the stone turned; every other path, and every other way in, byte for byte as before.
-// Re-pinned 21 December (loop2-1221, OR-9341: the Second Wind the SRD 5.1's, once until a rest): two digests moved,
-// compared path by path against main. skerrow's fight path alone: lost as before, its scene, choices and errors the
-// same, the order its three fall in told otherwise (Bran, his one Second Wind spent, falls third, to a blow of 1, where
-// he fell second); the-dorothea's five road paths only by where Captain Dorr's "Attack" row stands among the rest, the
-// same rows as a set, his danger reckoned on one Second Wind. Every other path, and every other way in, as before.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

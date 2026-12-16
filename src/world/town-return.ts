@@ -42,10 +42,8 @@ export class TownReturn {
   }
   // Something worth saving for (OR-5443): the Company's old hand, at the fire from the first return, for her price.
   // 200, where it had been 150: since a beast strikes at the SRD's rate its bands are worth more, and the reference
-  // life's fourth trip brought home 158 (test/worth-saving-for). 400 since the Second Wind is the SRD 5.1's, once until
-  // a rest (OR-9341): the second level pays its band (the world gate's take2, 251 and up) by the reference life's third
-  // trip, 343 from the well of offerings, and she who has been to the far end of it asks more than one such trip.
-  static readonly fee = 400;
+  // life's fourth trip brought home 158 (test/worth-saving-for).
+  static readonly fee = 200;
   private static veteran(at: ReturnTown, values: Record<string, string>): string[] {
     const v = at.veteran;
     if (!v) { return []; }

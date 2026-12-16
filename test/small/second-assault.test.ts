@@ -85,14 +85,12 @@ describe('a command of several fights', () => {
   });
   it('tells two fights won each with its own end', async () => {
     const { said, ended, feedback } = await lit();
-    // Each in its own words, over whom it was won (FightEnd). The second with a wound kept since the Second Wind is the
-    // SRD 5.1's, once until a rest (OR-9341): spent on the barrow-king, it is not there to heal Ama whole after the
-    // thane, as it had been.
-    expect(ended).toEqual(['The fight is won over the barrow-king without a wound.', 'The fight is won over the barrow-thane.']);
-    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.indexOf('The fight is won over the barrow-thane.');
+    // Each in its own words, over whom it was won (FightEnd).
+    expect(ended).toEqual(['The fight is won over the barrow-king without a wound.', 'The fight is won over the barrow-thane without a wound.']);
+    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.indexOf('The fight is won over the barrow-thane without a wound.');
     expect(said.indexOf('The fight is won over the barrow-king without a wound.')).toBeLessThan(thane);
     expect(last).toBeGreaterThan(said.indexOf('The barrow-thane falls.'));
     expect(said.indexOf('The barrow-thane falls.')).toBeGreaterThan(thane);
-    expect(feedback.result).toBe('The fight is won over the barrow-thane.');
+    expect(feedback.result).toBe('The fight is won over the barrow-thane without a wound.');
   });
 });

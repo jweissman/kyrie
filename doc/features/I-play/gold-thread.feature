@@ -330,9 +330,9 @@ Feature: Aims and the gold thread
       chalked is met by the keeper's chalk, the level the thing that makes its room sure (passages.kyr's secured), by
       the board's one rule (notice.kyrt's charted, read over {t}_chalks: no rule more) and a level's facts
       (returndepth). s0's places made sure below at each departure 0, 2, 2, 2, 2 before, 0, 2, 3, 3, 4 after; s4's 0, 0,
-      1, 1, 1. No line more told (the repetition census held); the reads census, test/worth-saving-for (its flat ratchet
-      held with the old hand at 400 and the deep's wants, OR-9341) and fresh-seeds held. The kept trace wren-tower-
-      climbed re-pinned: four facts more move the world's key; it comes where it came
+      1, 1, 1. No line more told (the repetition census held); the reads census, test/worth-saving-for (the old hand at
+      200, the Second Wind as Orsino's: OR-9341 held back) and fresh-seeds held. The kept trace wren-tower- climbed re-
+      pinned: four facts more move the world's key; it comes where it came
     When: M22-beta, Game
 
   @OR-2131 @P2 @direction

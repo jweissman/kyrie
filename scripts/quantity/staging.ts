@@ -27,10 +27,10 @@ export class QuantityStaging {
   static readonly buys: readonly (readonly [string, string, number])[] = [['region__s1_taproom', 'minor_healing_potion', 1],
     ['region__s1_shop', 'torch', 2], ['region__s1_shop', 'rations', 1], ['region__s1_shop', 'bandages', 2],
     ['region__s1_shop', 'oil_firebomb', 1]];
-  // And once it has come back from the second level (the Company's tally, s1_deepest), what the deep there asks of a
-  // company whose warrior winds once until a rest (OR-9341): the house's greater draught and its cloak of protection
-  // out of its chest (worn at once), and a potion of healing off the store's dearer shelf, each the town's one. Bought
-  // once the old hand is with it: it saves for her first, and goes down to the second level with her.
+  // And once it has come back from the second level (the Company's tally, s1_deepest), what the deep there asks: the
+  // house's greater draught and its cloak of protection out of its chest (worn at once), and a potion of healing off
+  // the store's dearer shelf, each the town's one. Bought once the old hand is with it: it saves for her first, and
+  // goes down to the second level with her.
   static readonly deep: readonly (readonly [string, string, number])[] = [['region__s1_taproom', 'major_healing_potion', 1],
     ['region__s1_taproom', 'cloak_of_protection', 1], ['region__s1_shop', 'healing_potion', 1]];
   static async buy(s: PlaySession, d: Stager): Promise<void> {
