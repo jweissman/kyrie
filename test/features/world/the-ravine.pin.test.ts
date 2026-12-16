@@ -3,6 +3,8 @@ import { Tiny } from '../../support/tiny';
 import { Grounds } from '../../../src/presentation/grounds';
 import { Surfaces } from '../../../src/presentation/surfaces';
 import { Pursuit } from '../../../src/session/pursuit';
+import { ModuleWriter } from 'kyr-lang';
+import { GoldBreach } from '../../support/gold-breach';
 
 // The third opening (OR-2310; doc/design/direction-2026-11-28-openings.md): fallen into a ravine in the ruined
 // arcology, staged by a ruin's own Kyr with its roles bound (data/situations/ravine), on the kernel alone, every glance
@@ -82,12 +84,13 @@ ${given}  }
     take(t);
     await act('Ask Mab to join');
     expect(t.world.test({ kind: 'call', name: 'travelsWith', args: ['t__mab', 'party'] } as never)).toBe(true);
-    await act('Try the climb up the cut wall');
-    expect(t.journey.holds('state', id('cut'), id('tried'))).toBe(true);
     await act('Read the numbers painted on the cut wall');
+    // The ladder found, the spider sits on its foot: the first fight, met looking for the way out (OR-8801).
+    expect(t.gold.map(a => a.command)).toEqual([`attack(${id('spider')})`]);
+    for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await act('Attack'); }
     expect(t.gold.map(a => a.command)).toEqual([`go(${id('ladder')},t__gallery)`]);
     await act('To the engine gallery');
-    expect([t.where(), acts.length]).toEqual(['t__gallery', 5]);
+    expect(t.where()).toBe('t__gallery');
     const coin = t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] } as never);
     expect(t.gold.map(a => a.command)).toEqual([`attack(${id('tender')})`]);
     await act('Attack');
@@ -103,7 +106,7 @@ ${given}  }
     expect(t.journey.holds('state', id('wheel'), id('true_count'))).toBe(true);
     expect(t.world.test({ kind: 'call', name: 'capable', args: ['party', 'mathematics'] } as never)).toBe(true);
     expect(t.journey.holds('knows', 'party', id('count'))).toBe(true);
-    expect(acts.length).toBe(11);
+    expect(acts.length).toBeLessThanOrEqual(12);
   }, 10000);
 
   it('draws its water, its purse and what the count runs to by the country, the same for the same staging', async () => {
@@ -113,4 +116,108 @@ ${given}  }
     expect(['the meltwater', 'the ice-water']).toContain(name(frost, 'water')!);
     expect(['the Last Number', 'the Count of the Long Night']).toContain(name(frost, 'count')!);
   }, 10000);
+});
+
+// The ravine's knot (the owner, 19 December, OR-8801, to the oubliette's standard, OR-8733): why the company is held is
+// a fact said as the cut is tried (Teague, the salvager's partner, at the lip with the rope, for the House's copper);
+// Teague resolved four ways, each a contested act or a price, each a change the world keeps: talked down (he lets the
+// rope down and goes home), bought off with the purse from the scree (he goes with it), tricked off the lip (the rope
+// left at the top, the cut climbed by a roll each failure eases), or met at the top by the service ladder, past the
+// spider on its foot (the first fight, met looking for the way out), and fought (sworn to have the copper yet); won,
+// he takes it. At every move the gold keeps its contract (GoldBreach).
+describe("the ravine's knot", () => {
+  const ruin = `Module t "A ruin the ground gave way in" {
+  Place floor "the foot of the cut" is room at 0, 0 underground.
+  Place gallery "the engine gallery" is room at 0, 1 underground.
+  Place landing "the lip" is room at 0, 2 outdoors.
+  Initially Assert unlit(floor).
+  Company party "You" of 1 at floor.
+  Person mab "Mab" nowhere { Role "a salvager who fell with you". Pronouns she. Peaceable. Ancestry human. Calling thief. }
+  Stage fall "the day the ground gave way" of ravine at floor {
+    deep bound to gallery.
+    further bound to landing.
+    fellow bound to mab.
+  }
+}`;
+  const id = (local: string) => `tfall__${local}`;
+  const has = (t: Tiny, flag: string) => t.journey.holds(id(flag), 'party');
+  const knows = (t: Tiny, fact: string) => t.journey.holds('knows', 'party', id(fact));
+  const roped = (t: Tiny) => t.journey.holds('state', id('cut'), id('roped'));
+  const played = async (t: Tiny, broken: string[], ...steps: (string | [string, 'pass' | 'fail'])[]) => {
+    for (const step of steps) {
+      const [words, roll] = typeof step === 'string' ? [step, undefined] : step;
+      t.journey.roll(roll);
+      try { await t.play(words); } finally { t.journey.roll(); }
+      const b = GoldBreach.of(t.campaign, t.glance, t.screen);
+      if (b) { broken.push(`${words}: ${b}`); }
+    }
+  };
+  const fight = async (t: Tiny, broken: string[]) => {
+    for (let n = 0; n < 16 && t.journey.offers('Attack'); n++) { await played(t, broken, 'Attack'); }
+  };
+  // Lit, the salvager kept by you, the cut tried: Teague heard at the lip, and why the company is held known.
+  const held = async (broken: string[]) => {
+    const t = await Tiny.start(ruin, { horizon: [], seed: 'tiny' });
+    await played(t, broken, 'Feel through the scree for the lantern');
+    Pursuit.follow(t.campaign, id('fallen_out'));
+    t.look();
+    await played(t, broken, 'Ask Mab to join', 'Try the climb up the cut wall');
+    expect(knows(t, 'held')).toBe(true);
+    expect(t.where(id('teague'))).toBe('t__landing');
+    return t;
+  };
+
+  it('says why the company is held, and leads first to the talk: Teague talked down lets the rope down', async () => {
+    const broken: string[] = [], t = await held(broken);
+    expect(t.gold.map(a => a.command)).toEqual([`${id('talk_teague')}(party,t__floor)`]);
+    expect(t.journey.offers('Shout up to Teague')).toBe(true);
+    await played(t, broken, ['Tell Teague the copper', 'pass']);
+    expect([has(t, 'teagueTalked'), knows(t, 'teague_home'), roped(t)]).toEqual([true, true, true]);
+    expect(t.where(id('teague'))).toBeUndefined();
+    await played(t, broken, 'Up to the lip');
+    expect(t.where()).toBe('t__landing');
+    expect(broken).toEqual([]);
+  }, 10000);
+
+  it('is tricked where the talk fails: Teague off the lip, the cut climbed by a roll each failure eases', async () => {
+    const broken: string[] = [], t = await held(broken);
+    await played(t, broken, ['Tell Teague the copper', 'fail']);
+    expect([has(t, 'teagueDeaf'), t.journey.offers('Tell Teague the copper')]).toEqual([true, false]);
+    await played(t, broken, ['Shout up to Teague', 'pass']);
+    expect([has(t, 'teagueTricked'), knows(t, 'teague_fled'), roped(t)]).toEqual([true, true, false]);
+    const dc = () => t.world.number(ModuleWriter.call('toBeat', 'dc_cut'));
+    const before = dc();
+    await played(t, broken, ['Climb the rotten wall', 'fail']);
+    expect(dc()).toBeLessThan(before);
+    await played(t, broken, ['Climb the rotten wall', 'pass'], 'Up to the lip');
+    expect(t.where()).toBe('t__landing');
+    expect(broken).toEqual([]);
+  }, 10000);
+
+  it('bought off with the purse from the scree: Teague goes with it', async () => {
+    const broken: string[] = [], t = await held(broken);
+    await played(t, broken, 'Take', 'Throw the purse from the scree up to Teague');
+    expect([has(t, 'teaguePaid'), knows(t, 'teague_paid'), roped(t)]).toEqual([true, true, true]);
+    expect(t.campaign.world.one('at', id('purse'))).toBeUndefined();
+    expect(broken).toEqual([]);
+  }, 10000);
+
+  it('met at the top by the ladder, past the spider on its foot, and fought: Teague sworn to have the copper yet',
+    async () => {
+      const broken: string[] = [], t = await held(broken);
+      await played(t, broken, 'Read the numbers painted on the cut wall');
+      // The first fight is met looking for the way out: the spider sits on the ladder's foot, and it does not open.
+      expect(t.journey.offers('To the engine gallery')).toBe(false);
+      await fight(t, broken);
+      await played(t, broken, 'To the engine gallery');
+      expect(t.where()).toBe('t__gallery');
+      await fight(t, broken);
+      await played(t, broken, 'To the lip');
+      await fight(t, broken);
+      expect(t.journey.holds('routed', id('teague'))).toBe(true);
+      expect([t.journey.holds(id('sworn'), id('teague'), 'party'), knows(t, 'teague_sworn'), roped(t)])
+        .toEqual([true, true, true]);
+      expect(t.where(id('teague'))).toBeUndefined();
+      expect(broken).toEqual([]);
+    }, 10000);
 });

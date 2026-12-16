@@ -1,11 +1,11 @@
 ---
 id: adit
 title: Under the fall
-description: A life that begins in the dark: the roof of an old adit above {town} has come down behind you. Ahead are a frightened boy, a badger standing its ground in the old drift and a fallen prop across the way out.
+description: A life that begins in the dark: the roof of an old adit above {town} has come down behind you. Ahead are a frightened boy, a badger standing its ground in the old drift and a fallen prop across the way out, with a coal-thief sitting on its far end.
 ---
 // Darkness: the fall is black until the company makes a light, and the way on is not walked blind.
 SITUATION fall-dark at fall
-[id fall_dark] [if benighted] [as felt] *Black. Grit is still pattering down behind you where the roof came in. At first light, a mile above {town}, you heard a boy calling from the old adit by the drove road. You went in after the sound without a light, and the props gave behind you. Water drips somewhere ahead. The air moves a little on your face.*
+[id fall_dark] [if benighted] [as felt] *Black. Grit is still pattering down behind you where the roof came in. At first light, a mile above {town}, you heard a boy calling from the old adit by the road. You went in after the sound without a light, and the props gave behind you. Water drips somewhere ahead. The air moves a little on your face.*
 [id fall_lit] [unless benighted] *In the light the fall is a slope of broken shale and split timber, packed to the roof. The adit runs on ahead into the hill, low and wet.*
 [id voice] [when able(dai) and not travelsWith(dai, party) and not willing(dai, party)] [as sound] *From further in comes a boy's voice, cracked with fright: 'Who's there? Is it still coming down?'*
 ---
@@ -65,4 +65,4 @@ DOWN. A pit-prop has come down across the end of the old drift, one end wedged i
 RAISED. The fallen prop is wedged up on a lump of shale. There is room to get by under it.
 ---
 SITUATION mouth-out at mouth
-*The old drift comes out in a bank of bracken above the drove road. Rain is coming in off the fen. Below, {town} sits on its water, all salt-houses and masts.*
+*The old drift comes out in a bank of bracken above the road, cart-ruts black with coal-dust going off down the hill. Rain is coming in. Below lies {town}.*

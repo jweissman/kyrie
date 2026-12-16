@@ -3,6 +3,9 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter } from 'kyr-lang';
+import { StockOpenings } from '../../../src/world/stock-openings';
+import { Glanced } from '../../support/glanced';
+import { GoldRounds } from '../../support/gold-rounds';
 
 // The stock opening (BRIEF §3.1; the owner, 23 November): a new life begun in the dark of an old adit above Porthalen,
 // the roof come down behind it, ahead of the drove road's own beginning (data/openings/adit, chosen at creation:
@@ -82,7 +85,13 @@ describe('a new life begun under the fall in the old adit', () => {
     expect(holds('knows', 'party', 'adit__seam__wonder')).toBe(true);
     await step(/^Hold your light to the seam/);
     expect([holds('state', 'adit__seam', 'adit__kindled'), holds('unlit', 'region__s1_adit_drift')]).toEqual([true, false]);
-    await step(/^Lift the fallen prop with Dai/);
+    // Why the company is held (OR-8801): Ivor Lloyd on the prop's far end, for the cart Dai saw; Dai calls him off it.
+    expect(holds('knows', 'party', 'adit__held')).toBe(true);
+    expect(rows(s).some(x => /^Lift the fallen prop/.test(x.label))).toBe(false);
+    // What is done to the prop is the prop's own, offered under it.
+    s = await take(r, s, /^Look at the fallen prop/);
+    await step(/^Let Dai call Ivor off the fallen prop/);
+    expect([holds('state', 'adit__prop', 'adit__raised'), holds('knows', 'party', 'adit__ivor_hailed')]).toEqual([true, true]);
     await step(/^Up to the old drift's mouth/);
     // Out in the open: Dai goes home grateful; the way down is the drove road into the town.
     expect(holds('grateful', 'adit__dai', 'party')).toBe(true);
@@ -104,6 +113,10 @@ describe('a new life begun under the fall in the old adit', () => {
     expect(w().one('at', 'party')).toBe('region__s1_adit_gallery');
     s = await take(r, s, /^To the old drift/);
     s = await fight(r, s);
+    // Ivor heard on the prop in the dark, and tricked off it; the prop heaved blind.
+    journey.roll('pass');
+    try { s = await take(r, s, /^Shout that the reeve's men are on the road/); } finally { journey.roll(); }
+    expect(w().test(ModuleWriter.call('knows', 'party', 'adit__ivor_fled'))).toBe(true);
     s = await take(r, s, /^Feel along the fallen prop in the dark/);
     s = await take(r, s, /^Up to the old drift's mouth/);
     expect(w().one('at', 'party')).toBe('region__s1_adit_mouth');
@@ -143,6 +156,8 @@ describe('a new life begun under the fall in the old adit', () => {
         s = await take(r, s, words);
       }
       s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
+      journey.roll('pass');
+      try { s = await take(r, s, /^Shout that the reeve's men are on the road/); } finally { journey.roll(); }
       for (const words of [/^Heave the fallen prop up alone/, /^Up to the old drift's mouth/]) {
         s = await take(r, s, words);
       }
@@ -151,4 +166,69 @@ describe('a new life begun under the fall in the old adit', () => {
       expect([origin, town, facts.map(knows)]).toEqual([origin, town, facts.map(() => true)]);
     }
   }, 180000);
+});
+
+describe('the knot under the fall', () => {
+  // The knot (OR-8801, to the oubliette's standard): the badger got past two ways (fought, or fed the bread into its
+  // sett), the first fight met looking for the way out; Ivor Lloyd on the prop's far end, why the company is held, a
+  // fact said there; and Ivor resolved by words besides Dai's: talked round (he lifts the prop and goes home), or, the
+  // talk and the trick failed and met, paid with the old pinch-bar the badger's sett turned up.
+  it('feeds the badger past, and talks Ivor off the prop, or pays him with the old bar where the words fail', async () => {
+    for (const talked of [true, false]) {
+      const { journey, r } = await start(), w = () => journey.session.campaign.world;
+      const holds = (name: string, ...args: string[]) => w().test(ModuleWriter.call(name, ...args));
+      // What is done to the prop is offered under it, or as itself where it is the one thing to do there.
+      const prop = async (s: Said, words: RegExp) => rows(s).some(x => words.test(x.label)) ? await take(r, s, words)
+        : await take(r, await take(r, s, /^Look at the fallen prop/), words);
+      const rolled = async (s: Said, words: RegExp, roll: 'pass' | 'fail') => {
+        journey.roll(roll);
+        try { return await prop(s, words); } finally { journey.roll(); }
+      };
+      let s = r.said('look');
+      const down = [/light a torch/i, /^Collect your bread and cheese/, /^To the old gallery/, /^To the old drift/];
+      for (const words of down) {
+        s = await take(r, s, words);
+      }
+      s = await take(r, s, /^Throw your bread and cheese into the badger's sett/);
+      expect([holds('adit__fed', 'adit__badger'), holds('knows', 'party', 'adit__held')]).toEqual([true, true]);
+      if (talked) {
+        s = await rolled(s, /^Tell Ivor over the fallen prop/, 'pass');
+        expect(holds('knows', 'party', 'adit__ivor_home')).toBe(true);
+      } else {
+        s = await rolled(s, /^Tell Ivor over the fallen prop/, 'fail');
+        s = await rolled(s, /^Shout that the reeve's men are on the road/, 'fail');
+        expect(rows(s).some(x => /^Shout that the reeve|^Tell Ivor over/.test(x.label))).toBe(false);
+        s = await take(r, s, /^Collect an old miner's pinch-bar/);
+        s = await prop(s, /^Push the old pinch-bar out under the fallen prop/);
+        expect([holds('knows', 'party', 'adit__ivor_paid'), holds('ownedItem', 'adit__old_bar', 'region__member_party_1')])
+          .toEqual([true, false]);
+      }
+      expect(holds('state', 'adit__prop', 'adit__raised')).toBe(true);
+      s = await take(r, s, /^Up to the old drift's mouth/);
+      expect(w().one('at', 'party')).toBe('region__s1_adit_mouth');
+    }
+  }, 180000);
+  // A life on a census seed that draws the adit (hetujedo; OR-8801), in the reference game, not Iscoed: its prose the
+  // road's and the hill's, not the fen's; the badger fought by a light, why the company is held said at the prop, Ivor
+  // talked off it, and out at the drift's mouth; the gold's contract read at every move.
+  it('begins a life in it where it is drawn for a new life in the reference game, and is talked out of it', async () => {
+    expect(StockOpenings.chosen('hetujedo')).toBe('adit');
+    const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'hetujedo', '--as', 'human/warrior/Aud',
+      '--opening', 'adit']));
+    const broken: string[] = [];
+    const played = async (words: string, roll?: 'pass' | 'fail') => {
+      j.roll(roll);
+      try { await j.play(words); } finally { j.roll(); }
+      const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
+      if (b) { broken.push(`${words}: ${b}`); }
+    };
+    for (const step of ['light a torch', 'To the old gallery', 'To the old drift']) { await played(step); }
+    for (let n = 0; n < 16 && j.offers('Attack'); n++) { await played('Attack'); }
+    expect(j.holds('knows', 'party', 'adit__held')).toBe(true);
+    await played('Tell Ivor over the fallen prop', 'pass');
+    await played('Up to the');
+    expect(j.campaign.world.one('at', 'party')).toMatch(/_adit_mouth$/);
+    expect(j.latest).not.toMatch(/fen|salt-houses/);
+    expect(broken).toEqual([]);
+  }, 120000);
 });

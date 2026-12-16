@@ -316,13 +316,14 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(StockOpenings.drawable).not.toContain(undefined);
     expect(StockOpenings.chosen('iscoed')).toBe('adit');
     expect(StockOpenings.chosen('a1')).toBeUndefined();
-    // Every reference life on the pool is drawn into a constrained opening, the oubliette or the hole (OR-7913):
-    // none begins unconstrained, on the debt or another errand, and each is drawn somewhere among them.
+    // Every reference life on the pool is drawn into a constrained opening, each of the library's brought to the
+    // knot's standard (OR-7913, OR-8801): none begins unconstrained, on the debt or another errand, and each is drawn
+    // somewhere among them.
     const pool = Array.from({ length: 40 }, (_, i) => `fresh${i}`).filter(s => FreshSeeds.referenced(s));
     expect(pool.length).toBeGreaterThan(10);
     const drawn = pool.map(s => StockOpenings.chosen(s));
-    expect(drawn.every(o => o === 'oubliette' || o === 'hole')).toBe(true);
-    expect(new Set(drawn).size).toBe(2);
+    expect(drawn.every(o => !!o && StockOpenings.drawable.includes(o))).toBe(true);
+    expect(new Set(drawn).size).toBe(5);
   });
 });
 

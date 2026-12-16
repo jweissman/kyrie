@@ -286,7 +286,8 @@ describe("the oubliette's cold plays", () => {
       expect(at(j, 'oubliette__rats')).not.toBe('region__s1_oubliette_cellar');
       expect(j.latest).toMatch(/squeal/);
       await played(j, ['@take_item(oubliette__held_2,region__member_party_1)'], broken);
-      // Met hurt, as the gold-ignorer met them (7 to 1 in three misses): at one hit point, the rats' first bite fells it.
+      // Met hurt, as the gold-ignorer met them (7 to 1 in three misses): at one hit point, the rats' first bite fells
+      // it.
       type Lease = { creatures: { state: { hp: number } }[]; commit(c: unknown): void; release(): void };
       const lease = (j.campaign as unknown as { creatures: { acquire(ids: string[]): Lease } }).creatures
         .acquire([j.campaign.state.partyIds[0]!]);
