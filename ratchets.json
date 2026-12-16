@@ -276,7 +276,7 @@
   "knowledge-door.[\"src/presentation/skill-reading.ts\",\"world\"]": {"direction":"min","value":4},
   "knowledge-door.[\"src/presentation/skill-sources.ts\",\"facts\"]": {"direction":"min","value":4},
   "knowledge-door.[\"src/presentation/skill-sources.ts\",\"world\"]": {"direction":"min","value":1},
-  "knowledge-door.[\"src/presentation/spoken.ts\",\"world\"]": {"direction":"min","value":2},
+  "knowledge-door.[\"src/presentation/spoken.ts\",\"world\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/stakes.ts\",\"facts\"]": {"direction":"min","value":4},
   "knowledge-door.[\"src/presentation/stakes.ts\",\"world\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/succession.ts\",\"facts\"]": {"direction":"min","value":15},

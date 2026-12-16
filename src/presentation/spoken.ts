@@ -16,18 +16,20 @@ export class Spoken {
   }
   // What a conversation tells it learned: what the one spoken with told, not what the place taught as it was asked
   // (four facts of the green's notices and boats had come under Owain's answer); the rest is in the Book as ever.
-  static kept(campaign: Campaign, operator: Operator | undefined, told: { feedback: ActionFeedback }): ActionFeedback {
+  // Known by the facts its topic teaches (ActionFeedback.learned), never by their names matched against the words
+  // (OR-5201). A talk tells no lead somewhere to set out for: the words of one never began with a fact's name, so none
+  // had been told, the same on all 132 talks of the golden walk, cold play 6, four page-lead lives and the repetition
+  // census's walk.
+  static kept(_campaign: Campaign, operator: Operator | undefined, told: { feedback: ActionFeedback }): ActionFeedback {
     const feedback = told.feedback;
     if (!operator || !Spoken.talking(operator)) { return feedback; }
-    const taught = operator.success.flatMap(c => c.kind === 'assert' && c.call.name === 'knows' ? [c.call.args.at(-1)] : [])
-      .map(id => campaign.module.entities.find(e => e.id === id)?.name).filter((n): n is string => !!n)
-      .map(n => ObservationText.render(n, campaign.world));
-    const discoveries = feedback.discoveries.filter(t => Spoken.taught(taught, t));
+    const taught = new Set(operator.success.flatMap(c => c.kind === 'assert' && c.call.name === 'knows'
+      ? [c.call.args.at(-1)!] : []));
+    const discoveries = feedback.discoveries.filter((_, i) => taught.has(feedback.learned?.[i] ?? ''));
     // What came of turning to someone told as what they taught (its result is the discoveries said together): not the
     // place's, now held back.
     const whole = feedback.discoveries.length > 0 && feedback.result.startsWith(feedback.discoveries[0]!);
-    return { ...feedback, discoveries, leads: (feedback.leads ?? []).filter(t => Spoken.taught(taught, t)),
-      ...whole ? { result: discoveries.join(' ') } : {} };
+    return { ...feedback, discoveries, leads: [], ...whole ? { result: discoveries.join(' ') } : {} };
   }
   // A word said to someone that may not come off is told by its roll, then by what they say back (OR-850): the roll
   // had come after their answer, and after the next question they put.
@@ -39,9 +41,6 @@ export class Spoken {
   }
   // A conversation's act: a topic, or turning to someone to talk.
   static talking(operator: Operator | undefined): boolean { return !!operator?.topic || operator?.schema === 'talk_to'; }
-  private static taught(names: string[], t: string): boolean {
-    return names.some(n => t === n || t.startsWith(n) || n.startsWith(t));
-  }
   // Who said each of a topic's speeches: its speaker (the event's record), by the name the company knows them by.
   static by<L extends { kind: string; by?: string }>(lines: L[], campaign: Campaign,
     operator: Operator | undefined, speaker: string | undefined): L[] {

@@ -46,6 +46,8 @@ export interface ActionFeedback {
   // Of the observations, each one's part of a view from up high, where it is one (its observation's ObservationView,
   // or whose knowledge made it out), in step with them; given only where one is (OR-5204).
   viewed?: (SightPart | null)[];
+  // Of the discoveries, each one's fact, in step with them (Spoken.kept keeps a talk's by the facts its topic teaches).
+  learned?: string[];
   // Of the events, what came with the purse changing (RuleWords.paying): told as a change, never held for room.
   paid?: string[];
   // Whether the result is how a fight ended, which is told after its blows; and who of the company it left down, said
@@ -470,7 +472,7 @@ export class ActionFeedbackView {
       immediate: [...combat, ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
         && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}` }))],
       ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
-      ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
+      learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true, ...this.downed(event, before, after), ...this.bout(event) } : {},
       ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
