@@ -41,7 +41,14 @@ export class Travel {
   // of the place (toward one only heard of, to the edge of its country), and where what lies ahead is seen to be
   // otherwise than it was reckoned (water where open country was reckoned: see Overland), which stops it, saying so.
   // Laid again at every leg, the way had wandered between ways as quick, other than the way drawn (OR-35).
+  // The campaigns on a journey now, leg by leg (what is due is not taken up within one: PlaySession.dueFirst).
+  private static readonly going = new WeakSet<object>();
+  static journeying(campaign: object): boolean { return this.going.has(campaign); }
   static async go(t: Traveller, destination: string): Promise<Journeyed> {
+    this.going.add(t.campaign);
+    try { return await this.went(t, destination); } finally { this.going.delete(t.campaign); }
+  }
+  private static async went(t: Traveller, destination: string): Promise<Journeyed> {
     const done: Journeyed = { legs: [], arrived: false };
     let legs: Leg[] = [];
     for (let guard = 0; guard < 120; guard++) {
