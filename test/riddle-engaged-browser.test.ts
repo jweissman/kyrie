@@ -13,10 +13,11 @@ import type { MonoDriver } from './support/mono-driver';
 // take up ("Ask Owain how many head came down" had led it); answered, the green is the green again. Out of the adit
 // first, as the page walk goes (test/page-walk-browser), by the rows a player sees: the badger in the old drift
 // fought by the page's own fight, as it stands between the company and the fallen prop (under-the-fall.pin, since
-// OR-461 to OR-464).
+// OR-461 to OR-464), and Ivor paid off the prop with the pinch-bar it turned up (the knot, OR-8801).
 const outOfTheAdit = async (d: MonoDriver) => {
   for (const words of [/light a (torch|candle)/i, /^To the old gallery/, /^To the old drift$/, /^Attack$/,
-    /^Look at the fallen prop$/, /^Heave the fallen prop up alone/, /^Up to the old drift/,
+    /^Collect an old miner's pinch-bar/, /^Look at the fallen prop$/,
+    /^Push the old pinch-bar out under the fallen prop/, /^Up to the old drift/,
     /^To the landing at Porthalen/]) {
     const row = (await d.offered()).find(c => words.test(c.label));
     expect([String(words), row?.id]).toEqual([String(words), expect.any(String)]);
