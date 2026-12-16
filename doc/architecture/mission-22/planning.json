@@ -289,6 +289,7 @@
    "OR-8129",
    "OR-8131",
    "OR-8133",
+   "OR-9300",
    "OR-8669",
    "OR-8672",
    "OR-8148",
@@ -421,9 +422,9 @@
     "accept": "test/input-answered-browser FEEL p95 under 300 ms at 1280 and 390; first act, first way and ordinary tail measured apart"
    },
    {
-    "id": "OR-8133",
+    "id": "OR-9300",
     "owner": "Game stream (next revision): with OR-8098 (rows) and OR-8632 (focus no separate path)",
-    "accept": "the item focus page in the one frame; a pile in one press, its count told through the consequence pipeline"
+    "accept": "the item focus page in the one frame (OR-8133's remainder: its pile gathered in one press, closed 21 Dec)"
    },
    {
     "id": "OR-8669",

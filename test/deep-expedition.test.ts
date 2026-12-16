@@ -78,10 +78,11 @@ describe('a deep site, from the inn', () => {
       ScreenModel.build(s.campaign).clock)!.slice(1).map(Number);
     expect((h1! * 60 + m1!) - (h0! * 60 + m0!)).toBeGreaterThan(0);
     expect((h1! * 60 + m1!) - (h0! * 60 + m0!)).toBeLessThan(10);
-    // The scattered coin is only looked at; the wire across a way is looked at, or prodded from a pace off (the
-    // crossing's trap is a wire since the deep's draws were keyed by room, OR-1234).
+    // The scattered coin is gathered in one act, never tried (OR-8133); the wire across a way is looked at, or
+    // prodded from a pace off (the crossing's trap is a wire since the deep's draws were keyed by room, OR-1234).
     const names = Delve.names(s);
-    expect(names).toContain('Look closely at scattered coins');
+    expect(names).toContain('Gather up the coins');
+    expect(names).not.toContain('Look closely at scattered coins');
     const tried = /^(Prod|Pry at|Hold a flame to|Push and pull at|Listen at) scattered coins/;
     expect(names.filter(n => tried.test(n))).toEqual([]);
     // Called as it is seen until it is understood (CB-19's UNT-109).

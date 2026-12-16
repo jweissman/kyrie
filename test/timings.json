@@ -1392,6 +1392,7 @@
     "test/small/clock-routes.test.ts": 116,
     "test/small/closure-lint.test.ts": 156,
     "test/small/coin-told.test.ts": 2256,
+    "test/small/coins-gathered-at-once.test.ts": 830,
     "test/small/cold-one-heard.test.ts": 5374,
     "test/small/cold-page-lines.test.ts": 1031,
     "test/small/cold-play-health.test.ts": 292,

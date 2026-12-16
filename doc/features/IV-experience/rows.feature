@@ -1117,9 +1117,11 @@ Feature: Rows, lenses and the frame
 
   @OR-8542 @P1 @defect
   Scenario: Scattered coins are gathered in one act, in the scene
+    Spec: test/small/coins-gathered-at-once.test.ts
+    In: scattered coins
+    Test: are gathered in one act at the place, how much told by it
     Wanted: Collecting scattered coins is not a single action, and their taking goes to the item focus page, which is forbidden since it is not the resting scene. Acceptance: a heap or a scatter of coins gathered by one act from the scene's menu, its count told; no focus page for it | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)
-    Status: open (13 Dec)
-    How: with OR-8133: the scene's own act (take_pile) for coins, the focus page not drawn for them
+    Status: closed (21 Dec, defects13-coins-1221, with OR-8133): nothing more to see in the coins by looking closely (data/generation/deep/rooms.kyrt), so their one act is the place's row, no focus page; how much told at once ("Nine coin, all told, …"). test/small/coins-gathered-at-once fails before and passes after
     When: M22-beta, Game
 
   Scenario: One lens on at a time, the rail as the engine lists it saying which (OR-9216)

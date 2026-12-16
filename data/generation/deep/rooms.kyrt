@@ -41,15 +41,19 @@
     Result "The word sinks and comes back up. The casket breathes out, once, cold as a well in winter, and stays shut.".
   }
 --- coins
-  // Coin left lying in a room: {lying} and {gathered} a pair from hoards.json; {count} how much, in words.
+  // Coin left lying in a room: {lying} and {gathered} a pair from hoards.json; {count} how much, in words. Gathered in
+  // one press where it lies, and told how much (the owner, 9 December: "it shouldn't require five clicks just to pick up
+  // some coins? And again it doesn't really tell you how many you found"; OR-8133): nothing more to see in it by
+  // looking closely, so its one act is the place's row (OR-2080), never a look that opens a page of two.
   Thing {id} "scattered coins" at {room} {
     State lying "{lying}".
     State gathered "{gathered}".
     Change gather "Gather up the coins" from lying to gathered.
   }
+  Initially Assert tried({id}, looking).
   Relation {id}_counted().
   Rule {id}_counted heard near {id} when state({id}, gathered) and not {id}_counted() says "{count} coin, all told, most of it old and some of it good." {
-    Assert {id}_counted(). Assert tried({id}, looking). Increase quantity(party, gold) by {coin}. }
+    Assert {id}_counted(). Increase quantity(party, gold) by {coin}. }
 --- camp
   // An earlier party's camp, with what their notebook says of what is below ({scene}, {journal}: the site's purpose's).
   // What it says is told once, as it is read, and kept among what the company knows; the notebook lies open.
