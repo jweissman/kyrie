@@ -167,8 +167,10 @@ export class KyrieCli {
     // A life made through the engine's own requests (world, creation, set-out), as the page's worker answers them,
     // where someone is at the keyboard and has not said who (--as), or a blind player asks (--create): the start is
     // the page's own Begin, and the session played the one it began (the owner, 14 November: no second creator).
+    // Its world made ahead where one is (TerminalAhead: Set out now on a seed of the pool, as the title's), and its
+    // country kept where a life comes into one made before.
     const { input, ...played } = TerminalMode.play(all);
-    TerminalAhead.countries();
+    TerminalAhead.open(); TerminalAhead.countries();
     const create = !!options.world && !options.as && (!!process.stdin.isTTY || args.includes('--create'));
     if (create) {
       const host = new EngineHost(() => undefined);
