@@ -13,6 +13,7 @@ import { CompanyRecall } from './company-recall';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { ContestedLead } from './contested-lead';
 import { KeptParts } from './kept-parts';
+import { WordsBeyond } from '../campaign/words-beyond';
 
 // The aim the player follows (the owner's "a clearer currently selected quest"; Mission 19, journal and intentions):
 // one of the aims the company holds, by its id, kept with the game in its save, and the one every page's "your aim"
@@ -35,7 +36,12 @@ export class Undertakings {
     return [...this.holding.of(w, KeptParts.token(of), () => {
       // In a contested opening only its own aims, its drama (ContestedOpening): the origin's errand waits for the town.
       const own = ContestedOpening.installed(campaign)?.id;
-      return of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when));
+      // Nor an aim given on a word of a place across the hex while no map is carried (WordsBeyond, OR-8852): held
+      // until a map is had. Never the life's own errand, which leads to the map (AimContinuity.mapless).
+      const actor = campaign.playerActor;
+      const at = { module: campaign.module, world: w, ...actor ? { playerActor: actor } : {} };
+      return of.filter(o => (!own || o.id.startsWith(`${own}__`)) && w.test(o.when)
+        && (this.background(o) || !WordsBeyond.aim(at, o)));
     })];
   }
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.

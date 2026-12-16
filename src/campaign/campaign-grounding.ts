@@ -2,6 +2,7 @@ import { Operators } from './operators';
 import type { CampaignActor } from './definition';
 import type { Module, Operator, World } from 'kyr-lang';
 import { Crossing } from './crossing';
+import { WordsBeyond } from './words-beyond';
 
 // A campaign's actions grounded on demand: its operators, made again only when its module, its actions, its entities
 // or its controllers change; and the actions open to the player, worked out once for each world. A thing given the
@@ -20,7 +21,8 @@ export class CampaignGrounding {
     return operators;
   }
   // The player's: those it may take (all of them, or those its declaration names), less any act that is no way gone
-  // by and would put the company in another hex, which is never offered (see Crossing.carried: TR-20).
+  // by and would put the company in another hex, which is never offered (see Crossing.carried: TR-20), and any topic
+  // that would teach only words of places across the hex while no map is carried (WordsBeyond, OR-8852).
   // The player's action of this id, as offered would find it among all of them, its schema alone grounded where the
   // world's actions are not worked out already. Under the oracle (checking), held to the whole list.
   one(world: World, player: CampaignActor | undefined, operators: Operators, id: string): Operator | undefined {
@@ -31,7 +33,7 @@ export class CampaignGrounding {
     const at = { module: operators.module, world, ...player ? { playerActor: player.id } : {} };
     const action = operators.one(world, id, player?.id);
     const found = action && (!player || player.allActions || player.actions.includes(action.schema ?? action.id))
-      && !Crossing.carried(at, action) ? action : undefined;
+      && !Crossing.carried(at, action) && !WordsBeyond.told(at, action) ? action : undefined;
     if (CampaignGrounding.checking) { CampaignGrounding.check(this.offered(world, player, operators), id, found); }
     return found;
   }
@@ -63,6 +65,6 @@ export class CampaignGrounding {
   private open(world: World, player: CampaignActor | undefined, operators: Operators, actions: Operator[]): Operator[] {
     const at = { module: operators.module, world, ...player ? { playerActor: player.id } : {} };
     return actions.filter(action => !player || player.allActions || player.actions.includes(action.schema ?? action.id))
-      .filter(action => !Crossing.carried(at, action));
+      .filter(action => !Crossing.carried(at, action) && !WordsBeyond.told(at, action));
   }
 }

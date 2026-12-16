@@ -1,4 +1,5 @@
 import { Quartered } from './support/quartered';
+import { Earned } from 'kyr-lang';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { WorldAssembler } from '../src/world/world-assembler';
@@ -15,6 +16,8 @@ describe('the plan of a level', () => {
     const w = await WorldAssembler.assemble('wren', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'wren', w.source);
+    // On the earned stage: the mine is hexes off from the town, the map's way, and its word held without one (OR-8852).
+    Earned.grant(s.campaign);
     WrenRecord.clear(s);
     const record = readFileSync(new URL('./fixtures/descent/wren.choices', import.meta.url), 'utf8').split('\n');
     for (const step of record.slice(0, record.indexOf('cage in the shaft') + 1)) {

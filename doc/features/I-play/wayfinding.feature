@@ -149,6 +149,30 @@ Feature: Wayfinding and bearings
     In: a row no client draws
     Test: leads in gold to the map once the map is carried
 
+  @OR-8852 @P1 @defect
+  Scenario: is not said, while a word of a place within the hex is
+    Spec: test/small/words-beyond.test.ts
+    In: a word of a place across the hex, with no map
+    Test: is not said, while a word of a place within the hex is
+
+  @OR-8852 @P1 @defect
+  Scenario: gives no aim where it is known all the same, while a word within the hex does
+    Spec: test/small/words-beyond.test.ts
+    In: a word of a place across the hex, with no map
+    Test: gives no aim where it is known all the same, while a word within the hex does
+
+  @OR-8852 @P1 @defect
+  Scenario: is said, and its aim given, once a map is had
+    Spec: test/small/words-beyond.test.ts
+    In: a word of a place across the hex, with no map
+    Test: is said, and its aim given, once a map is had
+
+  @OR-8852 @P1 @defect
+  Scenario: is said, and its aim given, where the company stands in its hex
+    Spec: test/small/words-beyond.test.ts
+    In: a word of a place across the hex, with no map
+    Test: is said, and its aim given, where the company stands in its hex
+
   Scenario: leads a son come home to a map within the hex he began in, by drawn rows alone, then across it
     Spec: test/features/world/openings-in-the-hex.pin.test.ts
     In: World › Openings in the hex

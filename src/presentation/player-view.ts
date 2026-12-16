@@ -1,4 +1,5 @@
 import { ReadoutReads } from '../campaign/readout-reads';
+import { WordsBeyond } from '../campaign/words-beyond';
 import { Crossing } from '../campaign/crossing';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
@@ -130,7 +131,7 @@ export class PlayerView {
     const world = campaign.world, actor = campaign.playerActor;
     const at = { module: campaign.module, world, ...actor ? { playerActor: actor } : {} };
     return campaign.within(() => this.list(campaign, campaign.operators.applicable(world, actor, new Set(schemas))
-      .filter(action => !Crossing.carried(at, action))));
+      .filter(action => !Crossing.carried(at, action) && !WordsBeyond.told(at, action))));
   }
   // The rows of these schemas alone, as the frame holds them, grounded through the line the frame's are
   // (Campaign.offeredOf), so that the frame asked after shares their grounding (OR-5412). An ask only with every act
