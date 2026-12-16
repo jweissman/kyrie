@@ -44,9 +44,11 @@ export class GoldRounds {
     const { host, life } = await this.begun(i), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
     const places: string[] = [], marks: number[] = [];
     let stopped: string | undefined;
-    const breaches: string[] = [];
+    const breaches: string[] = [], frontiers: (string | undefined)[] = [];
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
+      const k = h.glanced.glance.continuance;
+      frontiers.push(k?.kind === 'frontier' ? k.said ?? '' : undefined);
       const broke = this.breach(c, h.glanced.glance, h.glanced.screen);
       if (broke) { breaches.push(`move ${n} at ${places.at(-1)}: ${broke}`); }
       try {
@@ -58,11 +60,24 @@ export class GoldRounds {
       } catch (e) { stopped = (e as Error).message; break; }
     }
     return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
-      installed: c.installations.map(i => i.id), breaches };
+      installed: c.installations.map(i => i.id), breaches: [...breaches, ...this.stalls(frontiers, marks)] };
   }
   // The gold's contract at a turn (GoldBreach: kept apart, so that a fragment's spec reads it without the worlds this
   // file begins).
   static breach(c: Campaign, g: Glance, screen: Screen): string | undefined { return GoldBreach.of(c, g, screen); }
+  // A stall, the contract's over turns (OR-8840): the same frontier said a long run of turns running while nothing
+  // done changed the story (LedAgain's mark), whatever the company was led or wandered meanwhile: two page-lead lives
+  // had stood 75 and 82 turns on "it wants lore", the steward who would read the grant never led. Each run, once.
+  static readonly stall = 20;
+  static stalls(frontiers: (string | undefined)[], marks: number[]): string[] {
+    const out: string[] = [];
+    for (let n = 0, run = 0; n < frontiers.length; n++) {
+      const said = frontiers[n], same = n > 0 && said === frontiers[n - 1] && marks[n] === marks[n - 1];
+      run = said === undefined ? 0 : same ? run + 1 : 1;
+      if (run === this.stall) { out.push(`move ${n}: a frontier stood ${this.stall} turns, the story unmoved: ${said}`); }
+    }
+    return out;
+  }
   // Each pair of places the company went back and forth between more than twice running, the story unmoved: led
   // from one to the other, and back three times over (once round is the page's own allowance: LedAgain, CompanyRecall
   // .idle; a weary commoner's journey to the barrow stopped at the stones, and the store she earns her living at led

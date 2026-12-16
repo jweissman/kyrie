@@ -29,4 +29,16 @@ describe('the gold\'s contract', () => {
     expect(breach({ ...g, acts: plain, continuance: { kind: 'led', witness } })).toBeUndefined();
     expect(breach({ ...g, continuance: { kind: 'frontier', said: ' ' } })).toMatch(/says nothing/);
   });
+  // And over turns (OR-8840): a frontier standing a long run while nothing done changes the story is a stall.
+  it('is broken by a frontier that stands a long run of turns, the story unmoved', () => {
+    const n = GoldRounds.stall, said = 'The road-grant: it wants lore, and the company has none of it.';
+    expect(GoldRounds.stalls(Array<string>(n).fill(said), Array<number>(n).fill(3))).toEqual([
+      `move ${n - 1}: a frontier stood ${n} turns, the story unmoved: ${said}`]);
+    // One short of it; the story moved within it; another frontier, or a step, between.
+    expect(GoldRounds.stalls(Array<string>(n - 1).fill(said), Array<number>(n - 1).fill(3))).toEqual([]);
+    expect(GoldRounds.stalls(Array<string>(n).fill(said), Array.from({ length: n }, (_, i) => i < n / 2 ? 3 : 4)))
+      .toEqual([]);
+    const broken = [...Array<string>(n / 2).fill(said), undefined, ...Array<string>(n / 2).fill(said)];
+    expect(GoldRounds.stalls(broken, Array<number>(n + 1).fill(3))).toEqual([]);
+  });
 });
