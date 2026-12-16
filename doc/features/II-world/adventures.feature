@@ -1101,6 +1101,11 @@ Feature: Adventures and their endings
     In: a beast in the race, staged
     Test: bought from the reeve for its worth, or given up to him for a finder's share
 
+  Scenario: A beast in the race drowned by the sluice raised before it is fed
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: the sluice raised before it is fed, it drowns in the flood
+
   Scenario: A beast in the race left alone: unfed it dies, fed the reeve takes it
     Spec: test/features/world/a-beast-in-the-race.pin.test.ts
     In: a beast in the race, staged
@@ -1189,6 +1194,20 @@ Feature: Adventures and their endings
     Status: open (19 Dec)
     How: a Situation's own "Begins when …" lowering to the begun/begunAt pair, its Incidents' deadlines relative to it
     When: M22-beta, Instruments
+
+  @OR-8864 @P2 @defect
+  Scenario: A Situation staged in a town leaves the gold of a life's aim where it was
+    Wanted: a kit declared with a Situation block (Incident, Core, Turn, Done: the knot's form, as the hole's) and
+      staged in a generated first town moved the gold of a followed aim it has no part in: on coast2 (a debt come due
+      drawn there) the wanderer's and the debtor's lives, following the aim for the stones, were led from Juniper's
+      house to recruiting the town's traveller (Talk to Abelard, marked undertaking) and stopped there, where without
+      the block they go to the fallen stones and down (test/features/world/gold-to-the-deep.pin, CI 49706115911 suite
+      4/16). The kits are written without the block meanwhile; a Situation's incidents should weigh only in its own
+      aims, never in another's step | shapes-1219, 19 December
+    Status: open (19 Dec)
+    How: read what of a staged Situation the gold's step for an aim weighs (Undertakings, the witness of the
+      undertaking mark), on coast2 with the block put back
+    When: M22-beta, Game
 
   @OR-8755 @P2 @requirement
   Scenario: A situation staged in a drawn country draws its tables by that country, unasked

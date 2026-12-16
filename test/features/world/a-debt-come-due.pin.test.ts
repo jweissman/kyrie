@@ -41,8 +41,6 @@ ${given}  }
   // The stranger asked, her aim followed: what was lent, by whom and where.
   const asked = async (broken: string[]) => {
     const t = await start();
-    Pursuit.follow(t.campaign, id('due_ask'));
-    t.look();
     await played(t, broken, `Ask ${name(t, 'collector')} what she has come for`);
     expect(t.journey.holds('knows', 'party', id('terms_known'))).toBe(true);
     // The aim the asking gives, followed: settle the debt.

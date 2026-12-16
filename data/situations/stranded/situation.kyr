@@ -22,14 +22,9 @@ Module stranded "A beast in the race" {
   // asked, whom the reeve will not cross): the reeve's men rope it out to the river. Bought free (its worth to the lord,
   // in coin): the same. Given up to the reeve: it is cut up on the bank, the wheel turns, a share of it is the
   // company's and the boy will not speak to it. Left alone, the reeve takes it the day after he comes; unfed, it dies.
-  Situation stuck "A beast in the race" at race {
-    Incident hunger "the beast, starving in the race" of beast resolved when fed(beast) >= 2 or not state(beast, wedged).
-    Incident sluice "the sluice the miller keeps down" of sluice resolved when state(sluice, raised) or not state(beast, wedged).
-    Incident reeve "the lord's reeve, come for it" of reeve resolved when reeveDone(party).
-    Core beast "the beast in the race: floated out, talked or bought free, or given up" of beast resolved when not state(beast, wedged).
-    Turn "the beast is out of the race" when not state(beast, wedged).
-    Done when not state(beast, wedged).
-  }
+
+  // Written without a Situation block (Incident, Core, Done): declared in a town, one drew the gold of a life's aim
+  // for the deep to recruiting the town's traveller (coast2's walks, OR-8864).
 
   // ── The race, and what is in it ──────────────────────────────────────────────────────────────────────────────────
   Place race "the mill-race" is room within town at 3, 1 outdoors.
@@ -78,7 +73,7 @@ Module stranded "A beast in the race" {
   Action raise_sluice(actor: group, site: place) "Heave up the sluice-gate" {
     Description "A gate swollen into its grooves. Each try works it looser.".
     Requires able(actor) and at(actor, site) and at(actor, race) and state(sluice, down) and state(beast, wedged)
-      and knows(actor, sluice_known) and fed(beast) >= 2.
+      and knows(actor, sluice_known).
     Time 20 minutes.
     Resolve check(actor, brawn, dc_sluice).
     On success { Retract state(sluice, down). Assert state(sluice, raised). }
@@ -86,7 +81,11 @@ Module stranded "A beast in the race" {
     Result "The gate comes up a foot, then all at once. The pond goes through it in a black sheet.".
     Otherwise "The gate shifts in its grooves, and sticks. It is looser than it was.".
   }
-  Rule floated when state(sluice, raised) and state(beast, wedged) says "The race fills from behind. {beast} lifts off the stone, rights itself in the flood and goes out down the race to the river. Over it, the wheel begins to turn." {
+  // Raised before it is fed, the flood comes and it is too weak to ride it (a gold-ignorer had known the sluice and
+  // found no act for it: shapes-1219's cold play on tafofuwe).
+  Rule flooded when state(sluice, raised) and state(beast, wedged) and fed(beast) < 2 says "The race fills from behind. {beast} heaves once against the water, too weak to rise with it, and goes under the wheel." {
+    Retract state(beast, wedged). Assert state(beast, drowned). }
+  Rule floated when state(sluice, raised) and state(beast, wedged) and fed(beast) >= 2 says "The race fills from behind. {beast} lifts off the stone, rights itself in the flood and goes out down the race to the river. Over it, the wheel begins to turn." {
     Retract state(beast, wedged). Assert state(beast, gone). Assert stranded_freed(party). Assert grateful(miller, party).
     Assert grateful(child, party). }
 
@@ -145,8 +144,8 @@ Module stranded "A beast in the race" {
     Increase quantity(party, gold) by 4. }
   Milestone m_freed "got a beast out of a mill-race alive" worth 150 when stranded_freed(party).
 
-  // ── What the company is after ────────────────────────────────────────────────────────────────────────────────────
-  Objective stuck_see when knows(party, bellow) and not been(party, race) and state(beast, wedged) toward race "Something is thrashing in the race down at the mill. Go and see.".
+  // ── What the company is after, once it has been down to the race (a town's trouble is found, never handed out:
+  // AGENTS.md's first town; none takes the lead from the deep before it is met) ───────────────────────────────────
   Objective stuck_feed when knows(party, fed_known) and fed(beast) < 2 and state(beast, wedged) and not reeveStayed(party) toward beast "{beast} is too weak to swim. Feed it with {child}.".
   Objective stuck_sluice when knows(party, sluice_known) and fed(beast) >= 2 and state(sluice, down) and state(beast, wedged) and not reeveStayed(party) toward sluice "{beast} can swim now. Raise the sluice and float it out.".
   Objective stuck_reeve when at(reeve, race) and state(beast, wedged) and fed(beast) < 2 and not reeveDeaf(party) and not reeveStayed(party) toward reeve "The reeve has come for {beast}. Talk him out of it, or buy it from him.".
