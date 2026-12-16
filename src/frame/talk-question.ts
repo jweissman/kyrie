@@ -126,10 +126,10 @@ export class TalkQuestion {
     const focused = TalkFocus.of(rest, { ...led ? { led } : {}, marked, ...heard ? { heard } : {}, asked,
       weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
-    // Asking them to go on stands over the page, as the leave does, taking no room of it: what is had of them on each
-    // page stays as it was while they finish.
+    // Asking them to go on stands over the page, as the leave does, and takes a row of its four.
     const on = focus.owed?.with === who ? SpeechOwed.row(focus.owed) : undefined;
-    const room = 3 - focused.answers.length;
+    // Three rows beside the leave, everything counted (doc/design/menu-items.md rule 2: owed speech takes a slot).
+    const room = 3 - focused.answers.length - (on ? 1 : 0);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
     // Trade leads only where there is something worth trading, or where what is had of them bears a colour (a
     // valuable they would buy: thread-1130); else what the company lacks and needs stands in its place, and the counter
@@ -198,17 +198,17 @@ export class TalkQuestion {
   }
   // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
   private static rested<T>(order: T[], room: number, page: number): { shown: T[]; at: number; pages: number } {
-    const per = Math.max(1, room), pages = 1 + Math.ceil(order.length / per), at = ((page % pages) + pages) % pages;
+    // A page of what can be asked again keeps a row for the turn on (Ask again…), the leave the fourth.
+    const per = Math.max(1, room - 1), pages = 1 + Math.ceil(order.length / per), at = ((page % pages) + pages) % pages;
     return { shown: at ? order.slice((at - 1) * per, at * per) : [], at, pages };
   }
-  // Talking: an answer owed, the page shown (Trade in its place among it), the next page, and taking leave last (the
-  // way back from a talk is the fourth: doc/design/menu-items.md rule 3).
+  // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page.
   private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {
     const next = q.page.of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${q.page.at + 1}`,
       label: [...salient, ...more].every(c => this.spent(q.asked, c)) ? 'Ask again…' : 'Something else…',
       note: `${q.page.at + 1} of ${q.page.of}` }] : [];
     return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
-      command: 'focus:trade:on' } : c), ...next, q.talk.leave];
+      command: 'focus:trade:on' } : c), q.talk.leave, ...next];
   }
   // What each thing to say bears, as the talk drawer marks it: itself, or what it opens; asked again, or put already
   // in this talk, nothing (see MenuTree.replies).
