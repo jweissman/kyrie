@@ -19,9 +19,12 @@ export class Companions {
     if (!actor || !world.relates('willing')) { return new Set(); }
     return this.seen.of(world, actor, () => {
       const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
-      return new Set([...world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!),
-        ...this.speakers(campaign).filter(o => this.askable(world, o, actor)).map(o => o.speaker!)]
-        .filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w)) && CompanySenses.affordable(campaign, w)));
+      // The willing at a price the company can pay; one whose answer is still to be asked, whatever their price now
+      // (the answer sets the terms: Juliana Pendle's, on the Company, sets hers to nothing).
+      const willing = world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!)
+        .filter(w => CompanySenses.affordable(campaign, w));
+      const asked = this.speakers(campaign).filter(o => this.askable(world, o, actor)).map(o => o.speaker!);
+      return new Set([...willing, ...asked].filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w))));
     });
   }
   // Whether such a topic could be asked now, were the company where they are: its author's condition, and not said
