@@ -322,7 +322,7 @@ export class PlaySession {
   }
   private async performing(command: string, controller: CombatController, id?: Known): Promise<CampaignEvent> {
     this.seal();
-    if (!PlaySession.taking(command)) { await this.soon(); await this.dueFirst(); }
+    if (!PlaySession.taking(command)) { await this.soon(); }
     if (this.busy) { throw new Error('A command is already in progress'); }
     if (PlaySession.taking(command)) { return this.takingUp(command); }
     if (command.startsWith('follow:') || Focusing.is(command)) { return this.aside(command); }
@@ -399,8 +399,9 @@ export class PlaySession {
   }
   private soonTaken?: Promise<void>;
   // What the world holds to its day (PendingPlacement.due) that is due now, taken up by the session's own step before
-  // the next, as the page's host takes it up between frames (EngineTakeUp): the terminal and the runner had taken it
-  // after the command that brought it, whose own record then lacked it (OR-9360).
+  // the next a player takes (leg: the terminal's, the runner's), as the page's host takes it up between frames
+  // (EngineTakeUp): they had taken it after the command that brought it, whose own record then lacked it (OR-9360).
+  // Never within a journey's legs (each performed, as the page performs its own), which draw nothing of it.
   private async dueFirst(): Promise<void> {
     if (this.busy || !this.taker || !PendingPlacements.holdsDue(this.campaign)) { return; }
     const goes = this.campaign.offered().flatMap(a => Crossing.whither(a) ?? []);
