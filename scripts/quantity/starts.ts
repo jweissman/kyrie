@@ -17,6 +17,7 @@ import { EngineStarts } from '../../web/engine/engine-starts';
 import { Scenarios } from '../../web/scenarios';
 import { NoviceCountry } from '../novice-country';
 import { QuantityDungeon } from './dungeon';
+import { RegionUndertown } from '../../src/world/region-undertown';
 import type { Reading } from './measures';
 
 // A hundred starts rolled and sampled (the owner, 19 December: "roll 100 random starting environments and sample them;
@@ -38,7 +39,8 @@ import type { Reading } from './measures';
 export interface Start {
   seed: string; terrain: string; archetype?: string; opening?: string; origin?: string; town?: string;
   basics: { bed: boolean; trader: boolean; healer: boolean }; unusual: string[]; sites: string[];
-  dungeon?: { name: string; minutes: number; held: number }; inHex: boolean;
+  dungeon?: { name: string; minutes: number; held: number; kind?: string; levels?: number; bosses?: string[];
+    caches?: number[] }; inHex: boolean;
   situations: string[]; placed: string[]; ms: number;
 }
 export interface Drawn { seed: string; terrain: string; archetype?: string; opening?: string; encounters: string[] }
@@ -103,7 +105,8 @@ export class QuantityStarts {
     const rooms = town ? this.rooms(c, town.id) : [];
     const basics = { bed: rooms.some(e => /_taproom$/.test(e.id)), trader: rooms.some(e => /_shop$/.test(e.id)),
       healer: rooms.some(e => /_shrine$/.test(e.id)) };
-    const dungeon = town ? this.dungeon(c, `${town.id}_green`) : undefined, { archetype } = this.drawn(seed);
+    const dungeon = town ? this.dungeon(c, `${town.id}_green`, RegionUndertown.art(region)) : undefined;
+    const { archetype } = this.drawn(seed);
     return { seed, terrain: region.terrain, ...archetype ? { archetype } : {},
       ...at.opening ? { opening: at.opening } : {}, ...r.origin ? { origin: r.origin } : {},
       ...town ? { town: town.name } : {}, basics, unusual: this.unusual(rooms, town?.id ?? '', at.opening),
@@ -139,11 +142,16 @@ export class QuantityStarts {
     }
     return seen;
   }
-  // The first dungeon from the town's heart: the nearest site with two levels held, each with a boss and a cache.
-  private static dungeon(c: Campaign, heart: string): Start['dungeon'] {
+  // The first dungeon from the town's heart: the nearest site with two levels held, each with a boss and a cache; and
+  // what it varies by (the owner, 19 December: "more variation in town/dungeon/monster design, more depth"): its kind
+  // (the deep's art: the first town's, RegionUndertown), how many levels it has, who leads each of its first two
+  // levels (the strongest band's kind, QuantityDungeon.boss) and what each of them holds to carry home.
+  private static dungeon(c: Campaign, heart: string, kind: string): Start['dungeon'] {
     const country = { ...NoviceCountry.read(c, c.world.one('at', c.playerActor!) ?? ''), start: heart };
     const d = QuantityDungeon.first(c, country);
-    return d ? { name: d.name, minutes: d.minutes, held: d.held } : undefined;
+    const first = d?.levels.slice(0, 2) ?? [];
+    return d ? { name: d.name, minutes: d.minutes, held: d.held, kind, levels: d.levels.length,
+      bosses: first.map(l => QuantityDungeon.kind(c, l.boss)), caches: first.map(l => l.cache) } : undefined;
   }
   // What the life begins with besides the world itself, its origin, its arrival and the opening it begins in, and
   // the word of mouth of stories placed further off: each situation, scenario or kit by its installation's name.
@@ -187,6 +195,39 @@ export class QuantityStarts {
     return { value: n.size, note: [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
       .map(([k, v]) => `${k} ${v}`).join(', ') };
   }
+  // The first dungeon's kinds, by the country's terrain (terrain: kind count, …).
+  static deepKinds(xs: Start[] | undefined): Reading {
+    if (!xs?.length) { return { value: null, note: 'not read' }; }
+    const n = new Map<string, number>();
+    for (const s of xs) { if (s.dungeon?.kind) { n.set(`${s.terrain} ${s.dungeon.kind}`, (n.get(`${s.terrain} ${s.dungeon.kind}`) ?? 0) + 1); } }
+    return { value: new Set(xs.flatMap(s => s.dungeon?.kind ? [s.dungeon.kind] : [])).size,
+      note: [...n].sort().map(([k, v]) => `${k} ${v}`).join(', ') };
+  }
+  // Who leads the first dungeon's first two levels, by kind, across the starts: how many kinds, and how often each.
+  static bosses(xs: Start[] | undefined): Reading {
+    if (!xs?.length) { return { value: null, note: 'not read' }; }
+    const n = new Map<string, number>();
+    for (const s of xs) {
+      (s.dungeon?.bosses ?? []).forEach((b, i) => { if (b) { n.set(`${i + 1}:${b}`, (n.get(`${i + 1}:${b}`) ?? 0) + 1); } });
+    }
+    const kinds = new Set([...n.keys()].map(k => k.slice(k.indexOf(':') + 1)));
+    return { value: kinds.size, note: [1, 2].map(l => `level ${l}: ${[...n].filter(([k]) => k.startsWith(`${l}:`))
+      .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, v]) => `${k.slice(2)} ${v}`).join(', ')}`)
+      .join('; ') };
+  }
+  // What the first dungeon's first two levels hold to carry home (QuantityDungeon's cache, at what a dealer pays):
+  // the least of either across the starts, and each level's median.
+  static caches(xs: Start[] | undefined): Reading {
+    const each = (xs ?? []).flatMap(s => s.dungeon?.caches?.length ? [s.dungeon.caches] : []);
+    if (!each.length) { return { value: null, note: 'not read' }; }
+    const mid = QuantityStarts.median, first = each.map(c => c[0] ?? 0);
+    const second = each.flatMap(c => c.length > 1 ? [c[1]!] : []);
+    return { value: Math.min(...first, ...second), note: `level 1 median ${mid(first)} (${Math.min(...first)} to `
+      + `${Math.max(...first)}), level 2 median ${mid(second)} (${Math.min(...second)} to ${Math.max(...second)})` };
+  }
+  private static median(this: void, v: number[]): number {
+    return [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)] ?? 0;
+  }
   // The census kept where it is read: the night's summary and the file QUANTITY_STARTS names.
   static keep(xs: Start[]): void {
     const table = `## A hundred starts sampled\n\n${this.said(xs).join('\n')}\n`;
@@ -204,13 +245,17 @@ export class QuantityStarts {
       `- a town's basics: ${this.share(xs, s => Object.values(s.basics).every(Boolean), 'without').note}`,
       `- an unusual site: ${this.share(xs, s => s.unusual.length > 0, 'without').note}`,
       `- unusual sites, by kind: ${this.sitesMet(xs).value} (${this.sitesMet(xs).note})`,
-      `- situations and kits begun with: ${this.situationsMet(xs).value} (${this.situationsMet(xs).note})`];
+      `- situations and kits begun with: ${this.situationsMet(xs).value} (${this.situationsMet(xs).note})`,
+      `- the first dungeon's kinds: ${this.deepKinds(xs).value} (${this.deepKinds(xs).note})`,
+      `- who leads its first two levels, by kind: ${this.bosses(xs).value} (${this.bosses(xs).note})`,
+      `- what its first two levels hold: least ${this.caches(xs).value} (${this.caches(xs).note})`];
   }
   private static row(s: Start): string {
     const d = s.dungeon;
     return `| ${s.seed} | ${s.terrain} | ${s.opening ?? '—'} | ${s.town ?? '—'} | `
       + `${['bed', 'trader', 'healer'].filter(k => s.basics[k as keyof Start['basics']]).join(', ')} | `
-      + `${s.unusual.join('; ')} | ${d ? `${d.name} (${d.minutes} min, ${d.held} held)` : '—'} | `
+      + `${s.unusual.join('; ')} | ${d ? `${d.name} (${d.kind ?? '?'}, ${d.minutes} min, ${d.held} held of `
+        + `${d.levels ?? '?'}; ${(d.bosses ?? []).join(', ')}; ${(d.caches ?? []).join(', ')})` : '—'} | `
       + `${s.situations.join('; ')} |`;
   }
 }

@@ -34,6 +34,13 @@ export class QuantityDungeon {
       || NoviceCountry.order(a.id, b.id));
   }
   static first(c: Campaign, country: Country): Dungeon | undefined { return this.all(c, country)[0]; }
+  // A band's kind, as its strongest member is: a creature's kind (raceId), or a people and calling (goblin/ranger).
+  static kind(c: Campaign, band?: string): string {
+    if (!band) { return ''; }
+    const members = c.readout.inhabitants[band] ?? [];
+    const lead = c.readout.creatures.filter(k => members.includes(k.id)).sort((a, b) => b.base.level - a.base.level)[0];
+    return lead ? [lead.raceId, lead.classId].filter(Boolean).join('/') : band;
+  }
   private static read(c: Campaign, at: { site: string; name: string; far: Map<string, number>;
     byId: ReturnType<typeof EntityIndex.of>['byId']; country: Country }): Dungeon {
     const { site, far, byId } = at, inside = QuantityDungeon.inside.bind(QuantityDungeon, byId);

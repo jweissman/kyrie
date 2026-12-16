@@ -41,7 +41,8 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'identity' | 'mouth' | 'strayed' | 'colours' | 'connected' | 'aimless' | 'rungs' | 'rung1' | 'rung2' | 'bought'
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
   | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words'
-  | 'terrains' | 'openings' | 'inhex' | 'basics' | 'unusual' | 'sites' | 'staged';
+  | 'terrains' | 'openings' | 'inhex' | 'basics' | 'unusual' | 'sites' | 'staged' | 'deepkinds' | 'bosses'
+  | 'caches';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -286,6 +287,16 @@ export class QuantityMeasures {
     { id: 'staged', label: '12. Situations and kits a new life begins with, across the starts', kind: 'up',
       why: 'situations come from a varied repertoire (AGENTS.md; OR-310, OR-311): the stories installed with a new '
         + 'life, near enough to be begun with it; may only rise', read: 'staged' },
+    { id: 'deepkinds', label: '12. Kinds of the first dungeon, across the starts (by terrain said)', kind: 'report',
+      why: '"more variation in town/dungeon/monster design" (the owner, 19 December): what lies under the first town\'s '
+        + 'wild, drawn from the deep repertoire (FirstDeep), said by the country\'s terrain', read: 'deepkinds' },
+    { id: 'bosses', label: '12. Kinds leading the first dungeon\'s first two levels, across the starts', kind: 'up',
+      why: 'each of the first dungeon\'s two levels of serious resistance has a boss (AGENTS.md\'s starting world), drawn '
+        + 'so that two starts differ in who leads (the first level\'s by the country: DeepCountries); may only rise',
+      read: 'bosses' },
+    { id: 'caches', label: '12. The least the first dungeon\'s first two levels hold to carry home, across the starts',
+      kind: 'report', why: 'each held level has a treasure cache (AGENTS.md), rolled on the deep\'s tables, never '
+        + 'placed: the least of any start\'s, each level\'s median and spread said', read: 'caches' },
     { id: 'identity', label: 'Consequential people with a name (%)', kind: 'report',
       why: 'OR-304, OR-281: unbaselined at first', read: 'identity' }];
 }

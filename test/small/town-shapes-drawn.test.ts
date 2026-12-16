@@ -5,9 +5,10 @@ import type { Region } from '../../src/world/region-writer';
 
 // The story-shapes a first town may hold (data/generation/town/uneasy.kyrt's shape group): kits decomposed from the
 // authored adventures (a beast in the race, from The Calf in the Tail-Race; a neighbour on trial, from A Winter in
-// Carth; a debt come due, from The Borrowed Bell; a toll on the crossing, from The Third Night), one or none drawn for a town by its world's seed under a salt of its own. Most towns draw none, the sparse first
-// town; the worlds the gates and the specs walk draw none, so that what they prove of their first towns holds; among
-// the census's hundred starts each kit is drawn somewhere, in more than one terrain. Each kit is played to every end on
+// Carth; a debt come due, from The Borrowed Bell; a toll on the crossing, from The Third Night), one or none drawn
+// for a town by its world's seed under a salt of its own. Most towns draw none, the sparse first town; the worlds the
+// gates and the specs walk draw none, so that what they prove of their first towns holds; among the census's hundred
+// starts each kit is drawn somewhere, in more than one terrain. Each kit is played to every end on
 // a fragment (test/features/world/a-beast-in-the-race.pin, a-neighbour-on-trial.pin, a-debt-come-due.pin,
 // a-toll-on-the-crossing.pin); staged here only by its draw. The trial and the toll were written in after the first
 // two at half of their shares each (uneasy.kyrt's quiet kept at two thirds), so that no town that drew none draws one.

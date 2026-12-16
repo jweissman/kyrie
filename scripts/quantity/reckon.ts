@@ -230,6 +230,9 @@ export class Reckon {
   static unusual(r: Readings): Reading { return QuantityStarts.share(r.starts, s => s.unusual.length > 0, 'without'); }
   static staged(r: Readings): Reading { return QuantityStarts.situationsMet(r.starts); }
   static sites(r: Readings): Reading { return QuantityStarts.sitesMet(r.starts); }
+  static deepkinds(r: Readings): Reading { return QuantityStarts.deepKinds(r.starts); }
+  static bosses(r: Readings): Reading { return QuantityStarts.bosses(r.starts); }
+  static caches(r: Readings): Reading { return QuantityStarts.caches(r.starts); }
   static rungs(r: Readings): Reading { return QuantityLadder.rungsHeld(r.ladder); }
   static rung1(r: Readings): Reading { return QuantityLadder.rung(r.ladder, 1); }
   static rung2(r: Readings): Reading { return QuantityLadder.rung(r.ladder, 2); }
