@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
+import { Doable } from '../../src/presentation/doable';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { FourWords } from '../../src/frame/four-words';
@@ -54,5 +55,18 @@ describe('a thing of several acts, looked at', () => {
     // An act done, the four again.
     await t.perform(asked.rows[0]!.command!);
     expect(t.session.focus).toEqual({ kind: 'place' });
+  }, 60000);
+  // The hole's standard in the page (its contact sheet, exit2-1221): the glance led its look with an act none of its
+  // rows does by that command (the bronze hand set with the head carried), and the four's row had fallen back to the
+  // look with no command, which the page turned to its own thing page.
+  it('is asked in place of the four where the act the glance leads with is none of its rows', async () => {
+    const t = await Tiny.start(table, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    const frame = framed(t), menu = QuestionMenu.drawn(frame, 'here', []);
+    const look = t.glance.offer!.primary.find(o => o.choice === 't__cards#look')! as unknown as Promoted;
+    const one = spyOn(Doable, 'one').mockReturnValue({ does: 'set_hand(party,t__cards,t__head)' } as never);
+    try {
+      expect(FourWords.taken({ glance: t.glance, screen: t.screen, menu }, look)!.command)
+        .toBe('focus:ask:t__cards#look');
+    } finally { one.mockRestore(); }
   }, 60000);
 });

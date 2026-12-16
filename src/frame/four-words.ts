@@ -59,11 +59,12 @@ export class FourWords {
       .find(k => k.id === c.id)?.children;
     if (c.focus || !kids?.length || !g || !screen) { return c; }
     const does = Doable.one(g, screen, c.id, a.command).does;
-    // A thing of several acts is asked in place of the four, in the one frame (OR-8669), never folded open under its
-    // row nor turned to a page of the client's own.
-    if (!does) { return PlaceQuestion.look.test(c.id) && !c.command ? PlaceQuestion.looked(c) : c; }
-    if (c.command === does) { return c; }
-    return Attending.all(kids).find(k => k.command === does && !k.children?.length) ?? c;
+    if (does && c.command === does) { return c; }
+    const kid = does ? Attending.all(kids).find(k => k.command === does && !k.children?.length) : undefined;
+    // A thing whose look is no one act of its own is asked in place of the four, in the one frame (OR-8669), never
+    // folded open under its row nor turned to a page of the client's own (the hole's standard: the act the glance
+    // led with, the bronze hand set by the head carried, is none of its rows' commands).
+    return kid ?? (PlaceQuestion.look.test(c.id) && !c.command ? PlaceQuestion.looked(c) : c);
   }
   // As the player would say it: "Make much of the grey dog", "Look at the fresh ruts".
   static title(at: FourAt, a: Promoted, c: Choice): string {

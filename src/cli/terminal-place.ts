@@ -31,7 +31,8 @@ export class TerminalPlace {
       // The first page's own rows past the turn's few (where all of the place's fit on it: OR-8198 put the person
       // lens's apart), then the other pages'.
       const few = new Set([...at.shown, ...owed].map(c => c.id));
-      const here = PlaceQuestion.paged(place).flatMap(r => few.has(r.command) ? []
+      // A row the turn shows already by its id (a thing's look, asked by focus:ask: OR-8669) is that row, not another.
+      const here = PlaceQuestion.paged(place).flatMap(r => few.has(r.command) || few.has(r.id) ? []
         : [byId.get(r.command) ?? { id: r.command, name: r.label, time: 0 } as Listed]);
       const rest = [...here, ...TerminalPlace.others(place, byId, [...at.shown, ...owed, ...here])];
       return (next || owed.length || back || self) && at.shown.length ? { all: at.all, first: [...at.shown, ...owed],
