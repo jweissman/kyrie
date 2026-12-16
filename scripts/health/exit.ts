@@ -5,6 +5,7 @@ import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { ColdPlay, type Judged } from './cold-play';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
+import { QualityBands } from '../quality/bands';
 import { AtomicFile } from '../../src/cli/atomic-file';
 import { HealthPageWriter } from './page-write';
 import type { Reading } from './page';
@@ -133,8 +134,12 @@ export class MissionExit {
       : `unmet (${r.status})`} (${r.source})${stale ? `; stale, measured more than ${this.stale} days ago` : ''}`;
   }
   static budgets(today: string): Condition {
-    const ids = ['start', 'first', 'decision', 'still', 'leg', 'fresh-start', 'settled', 'play-first-act'];
-    const all = PerformanceSynthesis.rows(this.root), rows = all.filter(r => ids.includes(r.id) && r.target !== null);
+    // The first act pressed at once read beside the first act (the owner's review of 21 December, item 5.7: "a faster
+    // frame followed by a slower first act is not a gain"), against the first act's target; said unread, and so the
+    // condition unmeasured, until the gate keeps a reading of it.
+    const ids = ['start', 'first', 'atOnce', 'decision', 'still', 'leg', 'fresh-start', 'settled', 'play-first-act'];
+    const all = this.unread(PerformanceSynthesis.rows(this.root), ['atOnce']);
+    const rows = all.filter(r => ids.includes(r.id) && r.target !== null);
     // §11.3's p95 beside each median: held by their ratchets, BRIEF.md §4 naming no target of their own.
     const tails = all.filter(r => ['decision95', 'still95', 'leg95'].includes(r.id));
     // BRIEF §4's numbers are a guiding direction and a forcing function, not the exit's bar (the owner, 18 December:
@@ -156,6 +161,18 @@ export class MissionExit {
       this.blocked(this.criterion('the start falls by deferral, measured on an equivalent workload',
         deferred ? `${this.deferral} closed` : `${this.deferral} open`, `${this.deferral} closed`, deferred),
       deferred ? [] : [this.deferral])] };
+  }
+  // The gate's measures with a target that no reading holds yet, each a row said unread beside those that are read.
+  static unread(rows: PerformanceRow[], ids: readonly string[]): PerformanceRow[] {
+    const order = PerformanceSynthesis.measures.map(m => m.id), out = [...rows];
+    for (const m of PerformanceSynthesis.measures.filter(x => ids.includes(x.id) && x.target !== undefined)) {
+      if (out.some(r => r.id === m.id)) { continue; }
+      const before = order.slice(0, order.indexOf(m.id)), at = out.findLastIndex(r => before.includes(r.id)) + 1;
+      out.splice(at, 0, { id: m.id, label: (QualityBands.labels as Record<string, string>)[m.id] ?? m.id,
+        target: m.target!, unit: m.unit, reading: null, status: 'no reading',
+        source: `not yet read (${PerformanceSynthesis.quality}, ci.${m.id})` });
+    }
+    return out;
   }
   // The lazy hold: what the one hex does not yet need, deferred (the forcing function the owner named).
   static readonly deferral = 'OR-7850';
