@@ -30,11 +30,7 @@ class Interior {
   count(selector: string) { return this.page.locator(selector).count(); }
   // Gone to by the places lens: the way there or the walk there, among its four or the rest unfolded.
   async to(place: string) {
-    const { page, d } = this;
-    if (!await page.locator('.glance .lens-places').count()) { await d.click('.rail-mark.opens-go'); }
-    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
-    await LensPages.seek(page, row);
-    await d.click(row);
+    await LensPages.way(this.page, s => this.d.click(s), place);
   }
   // Inside: the compass where the map was; the way out a row of the engine's offer like any other, its indicator at
   // its left (OR-188: it had been a row of the page's own, an arrow where the indicator stands); nothing across the
@@ -74,7 +70,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
 
   it('at 1280x800, its rail and column at 820x1180 too', async () => {
     const [width, height] = Interior.sizes[0];
-    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin' });
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin&earned' });
     const w = new Interior(page, d, `${width}x${height}`), steps: string[] = [];
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await d.click('[data-action="start"]');
@@ -162,8 +158,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     expect(await w.place()).toBe('region__s2_u_warren');
     expect(await w.sizes(() => w.inside())).toEqual(Interior.sizes.map(() => Interior.within));
     await w.shot('07-after-the-fight'); steps.push('after the fight');
-    // Out by the way out: walked, and the town again, where the map is back (folded with the lenses, once earned) and
-    // the compass still, the character's own from the start (OR-1880).
+    // Out by the way out: walked, and the town again, where the map is back (folded with the lenses, once earned: the
+    // walk is begun on the earned stage, ?earned, as a map found earns it; the lenses' marks stand from the start, so
+    // pressing one no longer earned it on the way) and the compass still, the character's own from the start (OR-1880).
     await d.click('.glance .choice-row:has-text("Out to") >> nth=0');
     expect(await w.sizes(async () => [(await w.inside()).compass, await w.count('.scene-rail [data-view="map"]')]))
       .toEqual(Interior.sizes.map(() => [1, 1]));

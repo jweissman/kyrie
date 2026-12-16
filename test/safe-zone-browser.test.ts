@@ -40,11 +40,8 @@ class Pages {
   async to(place: string) {
     const { page } = this;
     if (await page.locator('.act.opens-go').count()) { await page.click('.act.opens-go'); await this.d.settle(); return; }
-    await Rail.click(page, '.rail-mark.opens-go');
-    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
-    await LensPages.seek(page, row);
     // A journey is held to set out on (OR-111); the driver holds what is held.
-    await this.d.click(row);
+    await LensPages.way(page, s => this.d.click(s), place);
   }
 
 }

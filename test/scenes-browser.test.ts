@@ -47,11 +47,7 @@ class Scenes {
     return faults;
   }
   async to(place: string) {
-    const { page, d } = this;
-    if (!await page.locator('.glance .lens-places').count()) { await d.click('.rail-mark.opens-go'); }
-    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
-    await LensPages.seek(page, row);
-    await d.click(row);
+    await LensPages.way(this.page, s => this.d.click(s), place);
   }
 }
 

@@ -2,7 +2,6 @@ import type { Page } from 'playwright-core';
 import type { MonoDriver } from './mono-driver';
 import { LensPages } from './lens-pages';
 import { PlacePages } from './place-pages';
-import { Rail } from './rail';
 
 // Into a1's first fight on the page, as a player goes (test/fight-geometry-browser, scripts/performance/fight-press):
 // the salter's job, the corn-store, its cellar lit, the rat-runs, by the lenses. Begun on the earned stage (?earned).
@@ -14,11 +13,8 @@ export class RatsWalk {
     // The way there among the place's rows (its four, or a page after them: PlacePages), else by the places lens.
     const way = `.glance ol.led :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
     if (await PlacePages.seek(page, way, () => this.d.settle())) { await this.d.click(way); return; }
-    await Rail.click(page, '.rail-mark.opens-go');
-    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
-    await LensPages.seek(page, row);
     // A journey is held to set out on (OR-111); the driver holds what is held.
-    await this.d.click(row);
+    await LensPages.way(page, s => this.d.click(s), place);
   }
 
   // Into the rats' fight: the salter's job, the corn-store, its cellar lit, the rat-runs.

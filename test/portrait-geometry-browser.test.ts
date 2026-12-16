@@ -8,7 +8,6 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
-import { Rail } from './support/rail';
 import { Turned } from './support/turned';
 
 // Portraits are true circles (OR-504, the owner's playtest of 24 November): wherever a face is drawn small, its box is
@@ -35,10 +34,7 @@ class Faces {
   }
   // Gone to by the places lens, as the fight's geometry walks it.
   static async to(page: Page, d: MonoDriver, place: string) {
-    await Rail.click(page, '.opens-go');
-    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
-    await LensPages.seek(page, row);
-    await d.click(row);
+    await LensPages.way(page, s => d.click(s), place);
   }
   static wrong(faces: Face[]): string[] {
     return faces.filter(f => Math.abs(f.w - f.h) > 0.6 || !f.round || !f.cover)

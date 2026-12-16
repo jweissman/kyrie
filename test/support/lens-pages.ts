@@ -27,6 +27,33 @@ export class LensPages {
     }
     return false;
   }
+  // A way gone by the places lens, as a player goes it (CN-01): the lens turned on at its mark where it is not on
+  // already (a second press on the mark puts it away), out of any focus left standing to its first page, and its
+  // pages turned and its things focused until the way there is on show; then taken. Where the lens does not hold it,
+  // the error says what the lens holds (the browser lane had only timed out on the row, OR-8098).
+  static async way(page: Page, click: (selector: string) => Promise<void>, place: string): Promise<void> {
+    if (!await page.locator('.glance .lens-places').count()) { await click('.rail-mark.opens-go'); }
+    await LensPages.top(page);
+    const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
+    if (!await LensPages.seek(page, row)) {
+      throw new Error(`No way to ${place} in the places lens: ${await LensPages.said(page)}`);
+    }
+    await click(row);
+  }
+  // Out of every focus of the lens on show, to its first level.
+  static async top(page: Page): Promise<void> {
+    for (let n = 0; n < 4 && await page.locator('.glance .lens[data-focus]').count(); n++) { await LensPages.out(page); }
+  }
+  // What the lens on show holds, for an error: its focus, its page and its rows' acts.
+  static said(page: Page): Promise<string> {
+    return page.evaluate(() => {
+      const lens = document.querySelector<HTMLElement>('.glance .lens');
+      if (!lens) { return 'no lens on show'; }
+      const rows = [...lens.querySelectorAll<HTMLElement>('[data-act], [data-action]')]
+        .map(e => `${e.dataset.act ?? e.dataset.action ?? ''} "${(e.textContent ?? '').trim().slice(0, 40)}"`);
+      return `${lens.className} focus=${lens.dataset.focus ?? ''}: ${rows.join(' | ')}`;
+    });
+  }
   // Out of a focus, a level: its "Leave it for now", or the Escape key.
   static async out(page: Page): Promise<void> {
     const leave = page.locator('.glance .lens [data-action="defocus"]');
