@@ -1006,6 +1006,7 @@
     "test/owners-and-agents.test.ts": 1744,
     "test/oxen.test.ts": 15014,
     "test/pack-stacked.test.ts": 121,
+    "test/page-census.test.ts": 71560,
     "test/page-follower.test.ts": 44206,
     "test/page-paintings.test.ts": 78322,
     "test/painted-peoples.test.ts": 13442,
