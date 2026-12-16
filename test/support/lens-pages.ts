@@ -32,7 +32,10 @@ export class LensPages {
   // pages turned and its things focused until the way there is on show; then taken. Where the lens does not hold it,
   // the error says what the lens holds (the browser lane had only timed out on the row, OR-8098).
   static async way(page: Page, click: (selector: string) => Promise<void>, place: string): Promise<void> {
-    if (!await page.locator('.glance .lens-places').count()) { await click('.rail-mark.opens-go'); }
+    // Pressed again where the press found it on already and put it away (a journey's arrival can leave it so).
+    for (let n = 0; n < 2 && !await page.locator('.glance .lens-places').count(); n++) {
+      await click('.rail-mark.opens-go');
+    }
     await LensPages.top(page);
     const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
     if (!await LensPages.seek(page, row)) {
@@ -48,7 +51,10 @@ export class LensPages {
   static said(page: Page): Promise<string> {
     return page.evaluate(() => {
       const lens = document.querySelector<HTMLElement>('.glance .lens');
-      if (!lens) { return 'no lens on show'; }
+      const marks = [...document.querySelectorAll<HTMLElement>('.rail-mark.opens-go')]
+        .map(e => `${e.className}[${e.getAttribute('aria-expanded') ?? ''}${e.hasAttribute('disabled') ? ' disabled' : ''}]`);
+      const mode = document.querySelector<HTMLElement>('[data-mode]')?.dataset.mode ?? '';
+      if (!lens) { return `no lens on show (mode ${mode}; marks ${marks.join(', ')}; glance ${!!document.querySelector('.glance')})`; }
       const rows = [...lens.querySelectorAll<HTMLElement>('[data-act], [data-action]')]
         .map(e => `${e.dataset.act ?? e.dataset.action ?? ''} "${(e.textContent ?? '').trim().slice(0, 40)}"`);
       return `${lens.className} focus=${lens.dataset.focus ?? ''}: ${rows.join(' | ')}`;
