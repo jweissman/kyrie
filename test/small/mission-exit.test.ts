@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { MissionExit, type Condition } from '../../scripts/health/exit';
 import { readFileSync } from 'node:fs';
+import { ColdPlay, type Judged } from '../../scripts/health/cold-play';
+import { PlanningViews } from '../../scripts/planning-views';
 
 // M22-beta's exit conditions (BRIEF.md §11; scripts/health/exit.ts), read from the instruments that measure them:
 // all seven, in order, each told at the four levels §11 asks a closeout to keep apart; a budget over its target said
@@ -29,7 +31,9 @@ describe('the exit conditions', () => {
   it('says a budget over its target unmet, and proves the condition by the start\'s fall by deferral', () => {
     const budgets = cs.find(c => c.n === 3)!, said = budgets.evidence.filter(e => !e.startsWith('the start\'s fall'));
     expect(said.length).toBeGreaterThan(0);
-    expect(said.every(e => / met \(|unmet \(/.test(e))).toBe(true);
+    // Each budget with a target said met or unmet; each p95 beside it held by its ratchet (§11.3: "including p95").
+    expect(said.every(e => / met \(|unmet \(|its ratchet/.test(e))).toBe(true);
+    expect(said.some(e => e.startsWith('p95 '))).toBe(true);
     expect(budgets.evidence.some(e => e.startsWith(`the start's fall by deferral (${MissionExit.deferral})`))).toBe(true);
     const deferral = budgets.criteria.find(c => c.name.startsWith('the start falls by deferral'))!;
     if (!deferral.met) { expect(budgets.proved).toBe(false); }
@@ -48,5 +52,36 @@ describe('the exit conditions', () => {
     expect(said).toContain('1 of them P0/P1 defects or requirements: OR-1');
     expect(said).toContain('directions among them, told apart and not counted: OR-2');
     expect(played.criteria.find(c => c.name.startsWith('the owner'))!.blockers).toEqual(['OR-1']);
+  });
+  // The instruments read honestly (21 December): every cold round of the last three weeks on the latest rubric, not an
+  // older rubric's chosen three; a kept budget measured more than two weeks ago stale, never measured; and authorial
+  // leverage proved by a retained form that simplified real authored work, never by a form's existence alone.
+  it('counts every cold round of three weeks on the latest rubric, the rounds judge.sh judged among them', () => {
+    const r = (session: string, date: string, total: number, rubric: string): Judged =>
+      ({ date, kind: 'careful-reader', session, total, rubric, client: 'the page' });
+    const older = [r('a', '2026-12-01', 84, 'reference-loop v1'), r('b', '2026-12-02', 85, 'reference-loop v1'),
+      r('c', '2026-12-05', 80, 'reference-loop v1')];
+    expect(ColdPlay.latest(older, '2026-12-16').map(x => x.session)).toEqual(['a', 'b', 'c']);
+    expect(ColdPlay.latest([...older, r('d', '2026-12-19', 39, 'reference-loop v2')], '2026-12-16')
+      .map(x => x.session)).toEqual(['d']);
+    expect(ColdPlay.latest(older, '2026-12-30').map(x => x.session)).toEqual([]);
+    const judged = ColdPlay.judged('.').filter(x => x.rubric === 'reference-loop v2');
+    expect(judged.length).toBeGreaterThan(0);
+    expect(judged.every(x => x.total >= 0 && x.total <= 100 && x.kind.length > 0)).toBe(true);
+  });
+  it('says a kept budget measured more than two weeks ago stale', () => {
+    const row = { id: 'fresh-start', label: 'A fresh start', target: 1000, unit: 'ms', reading: 3870,
+      status: '4.0× the target', source: 'its run', date: '2026-11-28' };
+    expect(MissionExit.aged(row, '2026-12-16')).toBe(true);
+    expect(MissionExit.aged({ ...row, date: '2026-12-10' }, '2026-12-16')).toBe(false);
+    expect(MissionExit.aged({ ...row, date: undefined }, '2026-12-16')).toBe(false);
+  });
+  it('proves authorial leverage only once a retained form has simplified real authored work', () => {
+    const rows = [...PlanningViews.rows().values()], as = (state: string) => MissionExit.language(rows
+      .map(x => x.id === MissionExit.script ? { ...x, state } : x) as typeof rows);
+    const open = as('open'), closed = as('closed');
+    expect(open.proved).toBe(false);
+    expect(open.criteria.find(c => c.name.startsWith('a retained form'))!.blockers).toEqual([MissionExit.script]);
+    expect(closed.criteria.find(c => c.name.startsWith('a retained form'))!.met).toBe(true);
   });
 });

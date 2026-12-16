@@ -11,6 +11,11 @@ export interface ColdRound {
   total: number;
   evidence: string[];
 }
+// A round as the exit conditions read it (scripts/health/exit.ts): its date, kind and session, its total of 100, the
+// rubric it was judged on and the client it was played on. Both kinds of record give one: a round kept as JSON under
+// doc/cold-play/rounds, and a round judged by scripts/cold-play/judge.sh under the beta's cold results, whose judge.md
+// ends "TOTAL: n / 100" and whose about.txt says the rubric and the client.
+export interface Judged { date: string; kind: string; session: string; total: number; rubric: string; client: string }
 
 export class ColdPlay {
   static readonly directory = 'doc/cold-play/rounds';
@@ -85,4 +90,38 @@ export class ColdPlay {
   }
 
   static ready(rounds: ColdRound[]): boolean { return rounds.length === 3; }
+
+  static readonly judgedIn = 'doc/architecture/mission-22/beta/cold/results';
+  static readonly kinds = 'doc/architecture/mission-22/beta/cold/briefs';
+  // Every round judged to a total (the reference loop's version 2 onward, judge.sh), and every round kept as JSON, as
+  // one list, oldest first. A folder without a total (the earliest results, judged in prose) is not a round of this.
+  static judged(root: string): Judged[] {
+    const kept: Judged[] = this.read(root).map(r => ({ date: r.date, kind: r.kind, session: r.session,
+      total: r.total, rubric: `${r.rubric.id} v${r.rubric.version}`, client: 'kept in doc/cold-play/rounds' }));
+    const dir = join(root, this.judgedIn);
+    const kinds = existsSync(join(root, this.kinds)) ? readdirSync(join(root, this.kinds))
+      .map(f => f.replace(/\.md$/, '')).filter(k => k !== 'common' && k !== 'judge') : [];
+    const judged = existsSync(dir) ? readdirSync(dir).sort().flatMap(session => {
+      const judge = join(dir, session, 'judge.md'), about = join(dir, session, 'about.txt');
+      const total = existsSync(judge) ? /^TOTAL: (\d+(?:\.\d+)?) \/ 100\.?\s*$/m.exec(readFileSync(judge, 'utf8')) : null;
+      const said = existsSync(about) ? readFileSync(about, 'utf8') : '';
+      const version = /on the reference loop's version (\d+)/.exec(said)?.[1], date = session.slice(0, 10);
+      const kind = kinds.find(k => session.slice(11).startsWith(`${k}-`) || session.slice(11) === k);
+      if (!total || !version || !kind || !Number.isFinite(this.date(date))) { return []; }
+      return [{ date, kind, session, total: Number(total[1]), rubric: `reference-loop v${version}`,
+        client: /terminal runner/.test(said) ? 'the terminal runner, headless' : 'the page' }];
+    }) : [];
+    return [...kept, ...judged].sort((a, b) => a.date.localeCompare(b.date) || a.session.localeCompare(b.session));
+  }
+  // The rounds that count tonight for the exit: those of the last three weeks judged on the rubric of the latest of
+  // them (a later rubric is a harder one: version 2 was made because version 1 read 80 and 85 of a first hour the owner
+  // found "not fun to play yet", 29 November and 9 December), each and every one, not a chosen three. The repository's
+  // dates run ahead of the clock (a round named 19 December was kept on the 15th), so one dated ahead counts as
+  // today's.
+  static latest(rounds: Judged[], today: string): Judged[] {
+    const now = this.date(today);
+    if (!Number.isFinite(now)) { throw new Error(`Invalid date: ${today}`); }
+    const recent = rounds.filter(r => (now - this.date(r.date)) / this.day < 21), rubric = recent.at(-1)?.rubric;
+    return recent.filter(r => r.rubric === rubric);
+  }
 }
