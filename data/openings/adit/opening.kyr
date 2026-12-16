@@ -103,7 +103,7 @@ Module adit "Under the fall" {
     Result "The pipe glows twice. 'Nobody,' Ivor says. 'Nor the boy.' The prop comes up on his shoulder, a lump of shale kicked under it, and his cart goes off down the hill.".
     Otherwise "'That's what they all say,' says Ivor, and settles his weight on the prop.".
   }
-  Action hail_ivor(actor: group, site: place) "Let Dai call Ivor off the fallen prop" {
+  Action hail_ivor(actor: group, site: place) "Let Dai call Ivor off the prop" {
     Description "Dai's father cut coal beside Ivor for twenty years.".
     Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and ivorHeard(actor)
       and at(ivor, mouth) and travelsWith(dai, actor) and not ivorDone(actor).
@@ -113,7 +113,7 @@ Module adit "Under the fall" {
   }
   Entity dc_ivor_reeve: difficulty "against his wits".
   Initially Set toBeat(dc_ivor_reeve) to 14.
-  Action trick_ivor(actor: group, site: place) "Shout that the reeve's men are on the road" {
+  Action trick_ivor(actor: group, site: place) "Shout that the reeve's men come" {
     Description "Believed, he runs with his cart and leaves the prop down. Seen through, he will hear no more.".
     Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and ivorHeard(actor)
       and at(ivor, mouth) and not ivorDone(actor) and not ivorWise(actor).
