@@ -3,10 +3,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
-import { ColdPlay, type ColdRound } from './cold-play';
+import { ColdPlay, type Judged } from './cold-play';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
 import { RegisterKinds } from '../register-kinds';
 import { AtomicFile } from '../../src/cli/atomic-file';
+import { HealthPageWriter } from './page-write';
+import type { Reading } from './page';
 
 // M22-beta's exit conditions (doc/architecture/mission-22/beta/BRIEF.md §11), each read from the instruments that
 // already measure it, never kept by hand: the slice's gate (1); the parity and separation censuses, the Atlas census
@@ -42,16 +44,20 @@ export class MissionExit {
     const v = this.json(path)?.[field];
     return Array.isArray(v) ? v.length : typeof v === 'number' ? v : NaN;
   }
-  // The cold rounds that count tonight (the health meter's three, each within three weeks), and whether each is
-  // judged above 60 of 100.
-  static rounds(today: string): { all: ColdRound[]; counting: ColdRound[]; above: boolean } {
-    const all = ColdPlay.read(this.root), counting = ColdPlay.qualifying(all, today);
-    return { all, counting, above: ColdPlay.ready(counting) && counting.every(r => r.total > 60) };
+  // The cold rounds that count tonight (ColdPlay.latest: every round of the last three weeks on the latest rubric, the
+  // rounds judge.sh judged among them), and whether each is judged above 60 of 100. Until 21 December this read only
+  // doc/cold-play/rounds, whose newest was of 5 December on version 1, and so called conditions 4 and 7 cold-agent
+  // verified while 27 rounds judged on version 2 (19 December) read 29 to 48.
+  static rounds(today: string): { all: Judged[]; counting: Judged[]; above: boolean } {
+    const all = ColdPlay.judged(this.root), counting = ColdPlay.latest(all, today);
+    return { all, counting, above: counting.length >= 3 && counting.every(r => r.total > 60) };
   }
   static cold(today: string): string {
-    const { all, counting, above } = this.rounds(today);
-    return `cold rounds: ${all.length} kept, ${counting.length} counting (${counting.map(r => `${r.kind} ${r.total}`)
-      .join(', ') || 'none'}); ${above ? 'each above 60' : 'not three above 60'}`;
+    const { all, counting, above } = this.rounds(today), totals = counting.map(r => r.total).sort((a, b) => a - b);
+    const clients = [...new Set(counting.map(r => r.client))].join(', ');
+    return `cold rounds: ${all.length} kept, ${counting.length} counting${counting.length ? ` (${counting[0]!.rubric}`
+      + `, ${clients}: ${totals[0]} to ${totals.at(-1)}, the median ${totals[Math.floor(totals.length / 2)]})` : ''}; `
+      + `${above ? 'each above 60' : `${counting.filter(r => r.total > 60).length} above 60 of 100`}`;
   }
   static owners(rows: Row[]): Row[] {
     return rows.filter(r => PlanningViews.live(r) && /the owner'?s (play|playtest|evening play|reading)/i
@@ -72,42 +78,83 @@ export class MissionExit {
       criteria: [this.blocked(this.criterion('P0 and P1 defects live in the supported slice', `${open.length} `
         + `(${p0.length} P0) of ${members.length} declared`, '0', open.length === 0), open.map(r => r.id))] };
   }
+  // The Atlas census's strict pass: tonight's where the nightly gives it (ATLAS_READINGS), else the health page's last
+  // reading of it (doc/architecture/health.json, written by the nightly), while it is fresh. Until 21 December a local
+  // reading never saw the nightly's, and so said condition 2 unproved where the night had read it proved.
+  static atlas(now = Date.now()): { passed: boolean | null; said: string } {
+    if (process.env.ATLAS_READINGS && existsSync(process.env.ATLAS_READINGS)) {
+      const a = JSON.parse(readFileSync(process.env.ATLAS_READINGS, 'utf8')) as { passed: boolean };
+      return { passed: a.passed, said: a.passed ? 'passed tonight' : 'failed tonight' };
+    }
+    const kept = (this.json(this.health)?.readings as Record<string, Reading> | undefined)?.atlas;
+    if (!kept) { return { passed: null, said: 'not read (ATLAS_READINGS, the nightly\'s health job)' }; }
+    const fresh = (now - Date.parse(kept.at)) / 86_400_000 <= kept.fresh, day = kept.at.slice(0, 10);
+    const passed = kept.said.startsWith(HealthPageWriter.holds);
+    return fresh ? { passed, said: `${passed ? 'passed' : 'failed'} on ${day} (${kept.from})` }
+      : { passed: null, said: `not read since ${day} (${kept.from})` };
+  }
+  static readonly health = 'doc/architecture/health.json';
+  // The walks a condition rests on beside its censuses: the adversary among the cheap players, every turn within the
+  // invariants (BRIEF.md §11.2: "across representative and adversarial walks"), and the one transaction a command is.
+  static readonly walks = 'test/escape-walks.test.ts';
+  static readonly transaction = 'test/small/one-transaction.test.ts';
   static trust(): Condition {
     const focus = this.count(`${this.beta}/focus-parity-baseline.json`, 'apart');
     const kinds = (this.json(`${this.beta}/client-decisions.json`)?.kinds ?? {}) as Record<string, Record<string, number>>;
     const decisions = Object.values(kinds).reduce((n, k) => n + Object.values(k).reduce((a, b) => a + b, 0), 0);
-    const atlas = process.env.ATLAS_READINGS && existsSync(process.env.ATLAS_READINGS)
-      ? JSON.parse(readFileSync(process.env.ATLAS_READINGS, 'utf8')) as { passed: boolean } : null;
+    const atlas = this.atlas(), walks = this.has(this.walks), atomic = this.has(this.transaction);
     const traces = readdirSync(join(this.root, 'test/fixtures/traces'))
       .filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json')).length;
     return { n: 2, name: 'Trust and integrity', implemented: true, cold: null, human: null,
-      proved: focus === 0 && decisions === 0 && atlas?.passed === true && traces > 0,
+      proved: focus === 0 && decisions === 0 && atlas.passed === true && traces > 0 && walks && atomic,
       evidence: [`focus parity: ${focus} apart (${this.beta}/focus-parity-baseline.json; the target 0)`,
         `client decisions: ${decisions} (${this.beta}/client-decisions.json; the target 0)`,
-        `the Atlas census (scripts/atlas-census.ts --strict): ${atlas ? atlas.passed ? 'passed' : 'failed'
-          : 'not read tonight (ATLAS_READINGS, the nightly\'s health job)'}`,
-        `kept traces replayed: ${traces} (test/traces, CI's suite)`],
+        `the Atlas census (scripts/atlas-census.ts --strict): ${atlas.said}`,
+        `kept traces replayed: ${traces} (test/traces, CI's suite)`,
+        `the gold-follower, the wanderer and the adversary walked on from every escape's condition: ${walks
+          ? this.walks : 'no spec'} (CI's suite)`,
+        `one transaction a command: ${atomic ? this.transaction : 'no spec'}`],
       criteria: [this.criterion('focus parity, the clients apart', focus, '0', focus === 0),
         this.criterion('decisions a client makes for itself', decisions, '0', decisions === 0),
-        this.criterion('the Atlas census\'s strict pass', atlas ? atlas.passed ? 'passes' : 'fails' : 'not read here',
-          'passes', atlas?.passed === true),
-        this.criterion('kept traces replayed', traces, 'at least 1', traces > 0)] };
+        this.criterion('the Atlas census\'s strict pass', atlas.passed === null ? atlas.said : atlas.passed ? 'passes'
+          : 'fails', 'passes', atlas.passed === true),
+        this.criterion('kept traces replayed', traces, 'at least 1', traces > 0),
+        this.criterion('adversarial walks within the invariants', walks ? this.walks : 'no spec', 'its spec kept', walks),
+        this.criterion('a command one atomic transaction', atomic ? this.transaction : 'no spec', 'its spec kept',
+          atomic)] };
   }
-  static budgets(): Condition {
+  // A kept reading older than this is stale: said, and not counted as measured (§11.3 asks the budgets measured, not
+  // remembered: until 21 December a fresh start of 28 November and a browser's first act of 24 November stood as now).
+  static readonly stale = 14;
+  static aged(r: PerformanceRow, today: string): boolean {
+    return !!r.date && (Date.parse(today) - Date.parse(r.date)) / 86_400_000 > this.stale;
+  }
+  static budget(r: PerformanceRow, stale: boolean): string {
+    return `${r.label}: ${PerformanceSynthesis.said(r)} against ${PerformanceSynthesis.target(r)}, ${this.met(r) ? 'met'
+      : `unmet (${r.status})`} (${r.source})${stale ? `; stale, measured more than ${this.stale} days ago` : ''}`;
+  }
+  static budgets(today: string): Condition {
     const ids = ['start', 'first', 'decision', 'still', 'leg', 'fresh-start', 'settled', 'play-first-act'];
-    const rows = PerformanceSynthesis.rows(this.root).filter(r => ids.includes(r.id) && r.target !== null);
+    const all = PerformanceSynthesis.rows(this.root), rows = all.filter(r => ids.includes(r.id) && r.target !== null);
+    // §11.3's p95 beside each median: held by their ratchets, BRIEF.md §4 naming no target of their own.
+    const tails = all.filter(r => ['decision95', 'still95', 'leg95'].includes(r.id));
     // BRIEF §4's numbers are a guiding direction and a forcing function, not the exit's bar (the owner, 18 December:
     // asks/2026-12-18-performance-direction.md): each budget measured and said met or unmet, as §11.3 asks, and the
     // start shown to fall by deferral under compactification (OR-7850 closed on its measured fall).
-    const measured = rows.length > 0 && rows.every(r => r.reading !== null);
+    const old = rows.filter(r => this.aged(r, today)).map(r => r.id);
+    const measured = rows.length > 0 && rows.every(r => r.reading !== null) && !old.length;
     const deferral = PlanningViews.rows().get(this.deferral), deferred = !!deferral && !PlanningViews.live(deferral);
     return { n: 3, name: 'Responsive play', implemented: rows.length > 0, proved: measured && deferred,
-      cold: null, human: null, evidence: [...rows.map(r => `${r.label}: ${PerformanceSynthesis.said(r)} against `
-        + `${PerformanceSynthesis.target(r)}, ${this.met(r) ? 'met' : `unmet (${r.status})`} (${r.source})`),
+      cold: null, human: null, evidence: [...rows.map(r => this.budget(r, old.includes(r.id))), ...tails.map(r => `${r.label}: `
+        + `${PerformanceSynthesis.said(r)}, ${r.status} (${r.source})`),
       `the start's fall by deferral (${this.deferral}): ${deferred ? 'closed' : 'open'}; the numbers a direction, `
         + 'not the bar (the owner, 18 December)'],
-      criteria: [...rows.map(r => this.criterion(r.label, PerformanceSynthesis.said(r), PerformanceSynthesis.target(r),
-        this.met(r))), this.blocked(this.criterion('the start falls by deferral, measured on an equivalent workload',
+      criteria: [...rows.map(r => this.criterion(r.label, `${PerformanceSynthesis.said(r)}${old.includes(r.id)
+        ? ` (stale: ${r.date})` : ''}`, PerformanceSynthesis.target(r), this.met(r))),
+      ...tails.map(r => this.criterion(r.label, PerformanceSynthesis.said(r), 'its ratchet', null)),
+      this.criterion('every budget measured within two weeks', old.length ? `${old.length} stale: ${old.join(', ')}`
+        : 'all', 'all', !old.length),
+      this.blocked(this.criterion('the start falls by deferral, measured on an equivalent workload',
         deferred ? `${this.deferral} closed` : `${this.deferral} open`, `${this.deferral} closed`, deferred),
       deferred ? [] : [this.deferral])] };
   }
@@ -134,8 +181,8 @@ export class MissionExit {
       this.blocked(this.criterion('each return names a causally linked change in the next departure', compared
         ? `${this.departure} closed` : `${this.departure} open`, `${this.departure} closed`, compared),
       compared ? [] : [this.departure]),
-      this.criterion('cold rounds counting, each above 60 of 100', counting.map(r => Math.round(r.total)).join(', ')
-        || 'none', 'three, each above 60', above)],
+      this.criterion('cold rounds counting, each above 60 of 100', counting.length ? `${counting.length}, `
+        + `${counting.filter(r => r.total > 60).length} above 60` : 'none', 'at least three, each above 60', above)],
       cold: above, human: null,
       evidence: [`the reference loop walked (${loop}: trades, finds the way down, descends, retreats, recovers, `
         + 'sells and descends again)', this.cold(today),
@@ -144,22 +191,46 @@ export class MissionExit {
         + `not counted: ${directed.map(r => r.id).join(', ')}`] : [], `the departure comparison (${this.departure}): `
         + `${compared ? 'closed' : 'open'}`] };
   }
-  static language(): Condition {
+  // §11.5 is three claims (BRIEF.md §6, §7): one retained high-level process demonstrably simplifies real authored work
+  // (§6's proof: a hand-built riddle, conversation or undertaking replaced by a clearer authored form, its history and
+  // results kept; "a new grammar production alone is not acceptance"): the oubliette made its script alone, read aloud
+  // (OR-8097); sampling, inspecting and critiquing Deem's output practical (the workbench, its settlements study
+  // judged); and the corpus reviewed for what to prune and enrich. Until 21 December this read only that Mercy's forms
+  // and macros were used, a form's existence, and called the condition proved on it.
+  static readonly script = 'OR-8097';
+  static readonly workbench = ['test/small/deem-workbench.test.ts',
+    'doc/architecture/mission-22/beta/workbench/settlements/critique.md'];
+  static readonly review = 'doc/history/design/corpus-review-2026-11.md';
+  static language(rows: Row[]): Condition {
     const ledger = this.json('ratchets.json') ?? {};
     const writers: Record<string, number> = Object.fromEntries(Object.entries(ledger)
       .filter(([key]) => key.startsWith('kyr-writers.files.'))
       .map(([key, entry]) => [key.slice('kyr-writers.files.'.length), (entry as { value: number }).value] as const)
       .filter(([, value]) => value > 0));
     const written = Object.values(writers).reduce((a, b) => a + b, 0);
-    const forms = this.files('data', '.mercy'), uses = this.files('data', '.kyr')
+    const forms = this.files('data', '.mercy'), scenes = this.files('data', '.scene').length, uses = this.files('data', '.kyr')
       .reduce((n, f) => n + (readFileSync(join(this.root, f), 'utf8').match(/^\s*Use [a-z]/gm)?.length ?? 0), 0);
-    return { n: 5, name: 'Authorial leverage', implemented: forms.length > 0, proved: forms.length > 0 && uses > 0,
-      cold: null, human: null, evidence: [`Mercy's forms: ${forms.length} (${forms.join(', ')})`,
-        `macro uses in World Kyr: ${uses} (test/small/mercy-macros)`,
+    const script = rows.find(r => r.id === this.script), simplified = !!script && !PlanningViews.live(script);
+    const bench = this.workbench.every(f => this.has(f)), reviewed = this.has(this.review);
+    return { n: 5, name: 'Authorial leverage', implemented: forms.length > 0 && scenes > 0,
+      proved: forms.length > 0 && uses > 0 && simplified && bench && reviewed, cold: null, human: null,
+      evidence: [`Mercy's forms: ${forms.length} (${forms.join(', ')})`,
+        `macro uses in World Kyr: ${uses} (test/small/mercy-macros); scene scripts: ${scenes}`,
+        `a retained form simplifying real authored work, the oubliette its script alone (${this.script}): `
+          + `${simplified ? 'closed' : 'open'}`,
+        `Deem's output sampled, inspected and judged: ${bench ? this.workbench.join(', ') : 'not kept'}`,
+        `the corpus reviewed for what to prune and enrich: ${reviewed ? this.review : 'not kept'}`,
         `the engine's Kyr writers left: ${Object.keys(writers).length} files, ${written} declarations at most `
         + '(ratchets.json; the direction: none)'],
       criteria: [this.criterion('Mercy\'s forms', forms.length, 'at least 1', forms.length > 0),
         this.criterion('macro uses in World Kyr', uses, 'at least 1', uses > 0),
+        this.blocked(this.criterion('a retained form demonstrably simplifies real authored work', simplified
+          ? `${this.script} closed` : `${this.script} open`, `${this.script} closed`, simplified),
+        simplified ? [] : [this.script]),
+        this.criterion('Deem\'s output sampled, inspected and critiqued', bench ? 'the workbench and its study'
+          : 'not kept', 'kept', bench),
+        this.criterion('the corpus reviewed for pruning and enrichment', reviewed ? this.review : 'not kept', 'kept',
+          reviewed),
         this.criterion('declarations the engine still writes as Kyr', written, 'none (a direction, not this gate\'s)',
           null)] };
   }
@@ -167,32 +238,58 @@ export class MissionExit {
     return (readdirSync(join(this.root, dir), { recursive: true }) as string[]).filter(f => f.endsWith(ext))
       .map(f => `${dir}/${f}`).sort();
   }
+  // §11.6: the shipped non-Westernesse scenario through the shared public lifecycle (the engine host's own requests,
+  // begun, played, kept and taken up again), with no canon in it; the fixtures beside it on the fragment harness. Until
+  // 21 December this read the fixture's expedition (boundary-tethys, on the fragment harness, not the lifecycle) and
+  // counted the wrong-way edges as enumerated whatever their number.
+  static readonly lifecycle = 'test/boundary-coexist.test.ts';
   static platform(): Condition {
     const ledger = this.json('ratchets.json');
     const entries = Object.entries(ledger ?? {}).filter(([key]) => key.startsWith('layers.'));
     const edges = entries.length
       ? entries.reduce((sum, [, entry]) => sum + (entry as { value: number }).value, 0) : NaN;
     const tethys = 'test/small/boundary-tethys.test.ts', allot = 'test/small/boundary-allotment.test.ts';
-    return { n: 6, name: 'Portable platform', implemented: this.has(tethys), proved: this.has(tethys) && edges >= 0,
-      cold: null, human: null, evidence: [`a non-Westernesse scenario: ${[tethys, allot].filter(f => this.has(f))
-        .join(', ')} (the Tethys expedition without Imbar; the allotment society on the platform alone)`,
-      `the debt enumerated: ${edges} wrong-way layer edges (ratchets.json; the `
-        + 'target 0, unmet while any is left)'],
-      criteria: [this.criterion('a non-Westernesse scenario through the public lifecycle', this.has(tethys)
-        ? tethys : 'no spec', 'its spec kept', this.has(tethys)),
-      this.criterion('the remaining debt enumerated (wrong-way layer edges)', edges, 'counted', edges >= 0)] };
+    const leaks = 'test/small/boundary-leaks.test.ts', life = this.has(this.lifecycle);
+    const pinned = this.has(leaks) ? readFileSync(join(this.root, leaks), 'utf8').match(/\bit\.failing\(/g)?.length ?? 0
+      : NaN;
+    return { n: 6, name: 'Portable platform', implemented: this.has(tethys) || life,
+      proved: life && Number.isFinite(edges) && Number.isFinite(pinned), cold: null, human: null,
+      evidence: [`the shipped Tethys through the public lifecycle: ${life ? this.lifecycle : 'no spec'} (begun, played, `
+        + 'kept and taken up again by the engine host, no canon, no night, its own currency; CI\'s suite)',
+      `on the fragment harness: ${[tethys, allot].filter(f => this.has(f)).join(', ')} (the Tethys expedition `
+        + 'without Imbar; the allotment society on the platform alone)',
+      `the debt enumerated: ${edges} wrong-way layer edges (ratchets.json; the target 0, unmet while any is left); `
+        + `${pinned} leaks pinned failing (${leaks})`],
+      criteria: [this.criterion('a non-Westernesse scenario through the public lifecycle', life ? this.lifecycle
+        : 'no spec', 'its spec kept', life),
+      this.criterion('the remaining debt enumerated (wrong-way layer edges)', edges, 'counted', Number.isFinite(edges)),
+      this.criterion('the leaks still pinned failing', pinned, 'counted', Number.isFinite(pinned))] };
   }
-  static acceptance(today: string): Condition {
-    const { all, above } = this.rounds(today);
+  // What cold play found, filed (BRIEF.md §11.7: "objective discoveries turn into cheap tests"): the register's rows
+  // whose source is a cold round, closed (each on its proving spec) or live, and those live at P0 or P1.
+  static readonly coldly = /\bcold[- ](play|round|agent|reader)|cold-\d|\bcold plays?\b/i;
+  static found(rows: Row[]): { filed: number; closed: number; high: string[] } {
+    const filed = rows.filter(r => !r.wanted && this.coldly.test(r.what));
+    const live = filed.filter(r => PlanningViews.live(r));
+    return { filed: filed.length, closed: filed.length - live.length,
+      high: live.filter(r => PlanningViews.gate.includes(r.pri)).map(r => r.id) };
+  }
+  static acceptance(today: string, rows: Row[]): Condition {
+    const { all, above } = this.rounds(today), found = this.found(rows);
     return { n: 7, name: 'Independent acceptance', implemented: all.length > 0, proved: all.length >= 3, cold: above,
-      human: null, evidence: [this.cold(today)],
+      human: null, evidence: [this.cold(today), `what cold play found, filed: ${found.filed} rows, ${found.closed} `
+        + `closed on their specs, ${found.high.length} live at P0 or P1${found.high.length ? `: ${found.high.join(', ')}`
+        : ''}`],
       criteria: [this.criterion('blind cold rounds kept', all.length, 'at least 3', all.length >= 3),
-        this.criterion('the counting rounds each above 60 of 100', above ? 'yes' : 'no', 'three above 60', above)] };
+        this.criterion('the counting rounds each above 60 of 100', above ? 'yes' : 'no', 'at least three, each above 60',
+          above),
+        this.blocked(this.criterion('what cold play found at P0 or P1, still live', found.high.length,
+          '0 (a direction, not this gate\'s)', null), found.high)] };
   }
   static conditions(today = new Date().toISOString().slice(0, 10)): Condition[] {
     const human = (this.json(this.human) ?? {}) as Record<string, string>, rows = [...PlanningViews.rows().values()];
-    return [this.gate(), this.trust(), this.budgets(), this.played(today, rows), this.language(), this.platform(),
-      this.acceptance(today)].map(c => ({ ...c, human: human[String(c.n)] ?? null }));
+    return [this.gate(), this.trust(), this.budgets(today), this.played(today, rows), this.language(rows),
+      this.platform(), this.acceptance(today, rows)].map(c => ({ ...c, human: human[String(c.n)] ?? null }));
   }
   static level(c: Condition): string {
     return [c.implemented ? 'implemented' : 'not implemented', c.proved ? 'structurally proved'

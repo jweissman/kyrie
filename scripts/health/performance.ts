@@ -11,7 +11,9 @@ import { QualityBands } from '../quality/bands';
 export interface Kept { id: string; label: string; unit: string; low: number; high: number; target?: number;
   date: string; source: string }
 export interface PerformanceRow { id: string; label: string; target: number | null; unit: string;
-  reading: number | null; high?: number; status: string; source: string }
+  reading: number | null; high?: number; status: string; source: string;
+  // When a kept reading was made (scripts/performance/readings.json); none for the gate's, read tonight or its band.
+  date?: string }
 
 export class PerformanceSynthesis {
   static readonly kept = 'scripts/performance/readings.json';
@@ -54,7 +56,7 @@ export class PerformanceSynthesis {
     const kept = (this.json(join(root, this.kept)) as { readings?: Kept[] } | null)?.readings ?? [];
     return [...gate, ...kept.map(k => ({ id: k.id, label: k.label, target: k.target ?? null, unit: k.unit,
       reading: k.low, ...k.high !== k.low ? { high: k.high } : {}, status: this.status(k.high, k.target ?? null),
-      source: `${k.source}, ${k.date}` }))];
+      source: `${k.source}, ${k.date}`, date: k.date }))];
   }
   static amount(x: number, unit: string): string {
     return unit === 'ms' && x >= 1000 ? `${Math.round(x / 10) / 100} s` : `${x} ${unit}`;
