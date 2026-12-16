@@ -1,5 +1,5 @@
-import { ComputedRelations, EntityIndex, QueryIndex, QueryProposals, WorldReads, type Call, type Module, type Operator,
-  type Predicate, type Query, type Value, type World } from 'kyr-lang';
+import { ComputedRelations, EntityIndex, FactJoin, QueryIndex, QueryProposals, WorldReads, type Call, type Module,
+  type Operator, type Predicate, type Query, type Value, type World, type JoinedFacts } from 'kyr-lang';
 
 // What every act of a schema needs of the world, as it is asked: the parts of its precondition's top conjunction that
 // hold of any binding it grounds to, read from the compiled precondition (never declared): each part it asks of the
@@ -12,7 +12,8 @@ import { ComputedRelations, EntityIndex, QueryIndex, QueryProposals, WorldReads,
 // only of the actor and what the query proposes (able(opponent), distinct(actor, opponent), reaches(actor, opponent),
 // not peaceable(opponent)): where none holds of any, no act of the schema does (OR-1700).
 interface Proposing { query: Query; args: string[]; open: { name: string; type: string }[]; tests: Predicate[] }
-interface Asks { parts: Predicate[]; proposing: Proposing[] }
+// Each part with its facts, where it is facts alone (asked by FactJoin, in the order that costs least), else none.
+interface Asks { parts: Predicate[]; facts: (JoinedFacts | undefined)[]; proposing: Proposing[] }
 
 // Whether a schema's every need can be met in a world, asked before it is grounded: where one is not, it grounds to
 // nothing, and what was read to find so is all its grounding read (see KeptGroundings). A schema that needs the
@@ -30,8 +31,9 @@ export class SchemaAsks {
   static met(world: World, schema: Operator, actor?: string): boolean {
     const asks = this.of(world, schema, actor !== undefined);
     const bound: Record<string, string> = actor !== undefined ? { actor } : {};
-    for (const part of asks.parts) {
-      const asked = WorldReads.apart(() => world.test(part, bound));
+    for (let i = 0; i < asks.parts.length; i++) {
+      const part = asks.parts[i]!, facts = asks.facts[i];
+      const asked = WorldReads.apart(() => facts ? FactJoin.holds(world, facts, bound) : world.test(part, bound));
       if (!asked.value) { WorldReads.noted(asked); return false; }
     }
     for (const need of actor !== undefined ? asks.proposing : []) {
@@ -79,10 +81,13 @@ export class SchemaAsks {
     const sites = new Set(bound ? facts.filter(f => f.name === 'at' && f.args[0] === 'actor').map(f => f.args[1]!)
       : []);
     const here = facts.filter(f => f.args.some(a => sites.has(a)));
-    const others = facts.filter(f => !here.includes(f)), apart = this.joined(this.ordered(others));
-    const place = here.length ? this.joined(this.ordered([...here, ...others])) : undefined;
-    const parts = [this.joined(closed), apart, place].filter((p): p is Predicate => !!p);
-    return { parts, proposing: bound ? this.proposing(world, schema) : [] };
+    const others = facts.filter(f => !here.includes(f)), apart = this.ordered(others);
+    const place = here.length ? this.ordered([...here, ...others]) : [];
+    const asked: [Predicate | undefined, JoinedFacts | undefined][] = [[this.joined(closed), undefined],
+      [this.joined(apart), FactJoin.of(apart)], [this.joined(place), FactJoin.of(place)]];
+    const kept = asked.filter((a): a is [Predicate, JoinedFacts | undefined] => !!a[0]);
+    return { parts: kept.map(a => a[0]), facts: kept.map(a => a[1]),
+      proposing: bound ? this.proposing(world, schema) : [] };
   }
   // Each query the precondition asks of the actor and of parameters it alone would bind (reaches(actor, opponent)).
   private static proposing(world: World, schema: Operator): Proposing[] {

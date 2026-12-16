@@ -24,6 +24,7 @@ export * from './entity-index';
 export * from './goers';
 export * from './grammars';
 export * from './fact-lineage';
+export * from './fact-join';
 export * from './guards';
 export * from './item-names';
 export * from './kept-parses';

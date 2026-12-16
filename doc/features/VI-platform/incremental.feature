@@ -910,3 +910,20 @@ Feature: Incremental computation
       rules over the golden walk's 42 decisions 1.91 -> 1.35 ms a decision (temper_warns 0.63 -> 0.21). Held by an
       oracle beside play (each CampaignTick.found of such a rule solved without facing(?g) too, 977 calls over
       asks-oracle's walks, none differing in instances or order) and asks-oracle's 589 lines byte for byte
+
+  @OR-9141
+  Scenario: A schema's needs of stored facts are joined smallest first and parted by what they share
+    Spec: packages/kyr-lang/test/fact-join.test.ts
+    In: a conjunction of facts asked whether it holds (OR-9141)
+    Test: answers as World.test asking the facts in their order, over seeded worlds
+    Sources: OR-8596 (act-1221): after a move within the hex, 47 groundings a decision of the golden walk were asked
+      again (each had read at(party, ·), so the keyed filing that wakes a grounding only on what it read could not
+      spare it), 37 of them to find nothing again; SchemaAsks.met, the needs asked before grounding, was over half of
+      a grounding's time. Its parts of stored facts had been asked in the order written: draw_out went through every
+      way in the country (connects(?way, ?whence, site), the third argument the one bound) before asking for any of
+      the dozen who could be drawn out, buy_item through every pair of things where the company stands. FactJoin asks
+      them smallest first (counted of nothing, read as World.solve reads), parted by the ?variables they share. Every
+      party schema's needs asked of the walk's 55 decision worlds, quickest of five: 562 -> 520 ms (buy_item 14.8 ->
+      1.2, draw_out 12.2 -> 2.4, use_item 7.1 -> 1.2; the most any rose, make_remedy, 1.8 -> 2.6). Held by an oracle beside play (each FactJoin.holds asked as
+      World.test asks the facts too: 48,045 calls over asks-oracle's walks, none differing) and asks-oracle's 589
+      lines byte for byte

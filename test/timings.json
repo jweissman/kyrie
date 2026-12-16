@@ -32,6 +32,7 @@
     "data/adventures/winter-in-carth/specs": 14500,
     "packages/kyr-lang/test/adventure-specs.test.ts": 271,
     "packages/kyr-lang/test/ending-settles.test.ts": 504,
+    "packages/kyr-lang/test/fact-join.test.ts": 400,
     "packages/kyr-lang/test/fact-lineage.test.ts": 353,
     "packages/kyr-lang/test/forked-map.test.ts": 315,
     "packages/kyr-lang/test/kept-put-back.test.ts": 196,

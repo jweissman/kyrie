@@ -120,6 +120,10 @@ import kept from '../ratchets.json';
 // 4,023 -> 4,029, bisected to those eight on 17 December (OR-8679), the owner allowing the rise. And settled unmet
 // 1,993 -> 1,871, bisected to 0f7afdff2 (OR-8587): the coin a counter's wares want read only for its wares, the priced
 // acts no counter offers no longer grounded every turn, so not settled unmet either: work no longer asked at all.
+// act-1221 (OR-9141): a schema's needs of stored facts joined smallest first (FactJoin) read what they rest on and no
+// more (the ways into the place by the few who could come through them, not every way in the country), so a write
+// that touches none of it wakes none: groundings asked again 2,777 -> 2,590, nothing 2,331 -> 2,144 and settled unmet
+// 1,888 -> 1,701, the same 187 each, each settled unmet before and no longer asked at all; the rules the same.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
