@@ -282,12 +282,15 @@ export class Reckon {
       + `${c.dungeon?.forebode?.unsigned.length ? ` (${c.dungeon.forebode.unsigned.slice(0, 2).join(', ')})` : ''}`)
       .join(', '));
   }
-  // The median rounds of the delves' fights with a swarm of beasts, by seed, and of all their fights.
+  // The median rounds of the delves' fights with a swarm of beasts, by seed, each fight read as its own median over
+  // many keyed draws from where it began (QuantityDelver.swarm), not the one throw the delve fought (OR-7114: a1's
+  // rats, 11 rounds on the delve's draw, are 3 at their median); the rounds as fought, and of all fights, said.
   static swift(r: Readings): Reading {
-    const ds = (r.delved ?? []).filter(d => d.beasts?.length);
-    const each = this.each(ds, d => d.seed, d => this.median(d.beasts!));
-    return this.of(each, this.median(Object.values(each)), ds.map(d => `${d.seed} ${d.beasts!.length} fights, rounds `
-      + `${d.beasts!.join(' ')}; all fights ${this.median(d.rounds ?? [])}`).join('; '));
+    const ds = (r.delved ?? []).filter(d => d.swarms?.length);
+    const each = this.each(ds, d => d.seed, d => this.median(d.swarms!));
+    return this.of(each, this.median(Object.values(each)), ds.map(d => `${d.seed} ${d.swarms!.length} fights, rounds `
+      + `${d.swarms!.join(' ')} at their median (${(d.beasts ?? []).join(' ')} as fought); all fights `
+      + `${this.median(d.rounds ?? [])}`).join('; '));
   }
   // Of the five expeditions, those that came home hurt (turned back below three fifths) or not at all.
   static forced(r: Readings): Reading {

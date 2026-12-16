@@ -56,6 +56,16 @@ describe('a life\'s days, read by the world gate', () => {
     expect(Quantity.holds(m, { ...daily, value: 4.5 }, Quantity.baseline())).toBe(false);
     expect(Reckon.daily({ gold: [], countries: [] }).value).toBeNull();
   });
+  it('reads a swarm\'s rounds as each fight\'s median over its draws, not the one throw the delve fought (OR-7114)', () => {
+    const delve = (seed: string, swarms: number[], beasts: number[]) => ({ name: `delver ${seed}`, seed, site: '',
+      minutes: 60, fights: 2, levels: 1, rooms: 2, fell: false, rounds: beasts, beasts, swarms });
+    const swift = Reckon.swift({ gold: [], countries: [], delved: [delve('a1', [3, 3], [3, 11]),
+      delve('thorn', [2, 3], [2, 3])] });
+    expect(swift.value).toBe(3);
+    expect(swift.each).toEqual({ a1: 3, thorn: 3 });
+    expect(swift.note).toContain('a1 2 fights, rounds 3 3 at their median (3 11 as fought)');
+    expect(Reckon.swift({ gold: [], countries: [], delved: [delve('a1', [3, 4], [3, 11])] }).value).toBe(4);
+  });
   it('reads the Atlas\'s colours each walk was both offered and took, and each colour\'s offers and takes', () => {
     const r: Readings = { countries: [], gold: [
       walk('a1', 0, 1, lived({ presses: 9, offered: { gold: 4, blue: 9, violet: 1 }, taken: { gold: 3, blue: 1 } })),

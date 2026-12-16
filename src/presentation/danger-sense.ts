@@ -382,19 +382,7 @@ export class DangerSense {
   }
   // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
   private static fought(ours: Creature[], foes: Creature[], seed: string, place: Place): Trial {
-    // (The store copies what it is given.)
-    const { catalog, ...where } = place, store = this.store(ours, foes, catalog);
-    const battle = Battle.encounter(store, [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
-      ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))], { seed, maxTurns: FightOdds.turns, ...where,
-      rehearsed: true });
-    // Fought until nothing is left to do, which is when it has ended (its state read, never copied, a turn: view).
-    // The foes fight as they do in the fight itself, each by the blow it has shown it means (Battle.chosen): played by
-    // the company's tactics instead, two gnolls a warrior and her companion beat one time in two had been reckoned
-    // "you would likely beat them" (OR-4290, the second descent's trials).
-    const company = new Set(ours.map(c => c.id));
-    for (let legal = battle.legalCommands(); legal.length; legal = battle.legalCommands()) {
-      battle.step(company.has(battle.view.actor) ? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen());
-    }
+    const battle = this.foughtOut(ours, foes, seed, place);
     // Read as it ended, uncopied (view, record): each read a copy had been a tenth of a reckoning's fights.
     const bite = this.blows(battle, new Set(ours.map(c => c.id)), new Set(foes.map(f => f.id)));
     // The last foe running off is the company's fight won, not lost (three rats with a flee in them, beaten in play,
@@ -408,6 +396,32 @@ export class DangerSense {
       harmed: side.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
       hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
       ...this.held(battle.record, new Set(foes.map(f => f.id))), ...bite };
+  }
+  private static foughtOut(ours: Creature[], foes: Creature[], seed: string, place: Place): Battle {
+    // (The store copies what it is given.)
+    const { catalog, ...where } = place, store = this.store(ours, foes, catalog);
+    const battle = Battle.encounter(store, [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
+      ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))], { seed, maxTurns: FightOdds.turns, ...where,
+      rehearsed: true });
+    // Fought until nothing is left to do, which is when it has ended (its state read, never copied, a turn: view).
+    // The foes fight as they do in the fight itself, each by the blow it has shown it means (Battle.chosen): played by
+    // the company's tactics instead, two gnolls a warrior and her companion beat one time in two had been reckoned
+    // "you would likely beat them" (OR-4290, the second descent's trials).
+    const company = new Set(ours.map(c => c.id));
+    for (let legal = battle.legalCommands(); legal.length; legal = battle.legalCommands()) {
+      battle.step(company.has(battle.view.actor) ? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen());
+    }
+    return battle;
+  }
+  // The rounds a fight with a group would take, played out as the reckoning plays it (the same fighters as they stand,
+  // where the group is, both sides by the game's own tactics) over so many keyed draws, and who it is against: what
+  // the fight is, not one throw of it (the world gate's swarm reading, OR-7114). Nothing is kept or written back.
+  static rounds(campaign: Campaign, group: string, trials: number): { foes: Creature[]; rounds: number[] } | undefined {
+    const set = this.setup(campaign, group);
+    if (!set) { return undefined; }
+    const rounds = Array.from({ length: trials }, (_, n) => this.foughtOut(set.ours, set.foes,
+      `${set.key.seed}:rounds:${n}`, set.place).record.filter(e => e.type === 'initiative').length);
+    return { foes: set.foes, rounds };
   }
   // The store a reckoning's fights are fought from, made once for its fighters as they stand: a rehearsal writes
   // nothing back to it (Battle's rehearsed), so each of up to 192 fights had made the same one again. The same

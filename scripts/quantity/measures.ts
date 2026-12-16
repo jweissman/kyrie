@@ -102,7 +102,9 @@ export class QuantityMeasures {
       kind: 'band', ceiling: 3, why: 'small fights quick, so that big ones matter (OR-1855): a wary band of beasts '
         + 'loses heart at the first of it to fall; a bear, a pack of two, the dead are no swarm. Three rounds or fewer, '
         + 'each delve\'s median: the deep renewed meets a band\'s rout as its death, so that its bands may lose heart '
-        + '(OR-1864: from 6, 7 / 4 / 6, to 2, 2 / 3 / 2)', read: 'swift' },
+        + '(OR-1864: from 6, 7 / 4 / 6, to 2, 2 / 3 / 2). Each fight read as its median over many keyed draws from where it '
+        + 'began, not the delve\'s one throw of it, which had held the band on a tail (OR-7114: a1\'s rats, 11 rounds as '
+        + 'fought, are 3 at their median of 101)', read: 'swift' },
     { id: 'forced', label: '2. Expeditions of five forced back hurt, or lost (%)', kind: 'report',
       why: 'OSR-level difficulty with fair warning (the owner, 27 November): the deep should send a careful company '
         + 'home hurt some of the time, never kill it unwarned; said, a band once it has been read on CI', read: 'forced' },
