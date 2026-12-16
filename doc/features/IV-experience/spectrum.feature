@@ -452,7 +452,7 @@ Feature: The Spectrum: the player descaled, a rendering option
   Scenario: Both clients draw a trade's long counter as the same pages of the engine's
     Spec: test/small/trade-question.test.ts
     In: trade's question
-    Test: pages a long counter, More… and Back its own rows, every row reached once, Back last on every page
+    Test: lists a long counter as one item, buying first, the turn to selling and Back its own rows, Back last
     Status: closed (29 Nov, arch-1129): the trade paged by the engine (TradeQuestion, OR-2551), the painted page and the
       Spectrum drawing the same pages, its More… and Back the engine's rows; the painted page's scrolling counter, the
       one exception to the four, gone (§5). Its remainder, the painted page's trade, fight and character in pages of

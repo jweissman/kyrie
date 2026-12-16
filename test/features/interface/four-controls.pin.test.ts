@@ -51,8 +51,8 @@ describe('Interface › The question\'s controls', () => {
     expect(second.rows.length).toBeLessThanOrEqual(4);
     expect(second.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
     expect(second.back?.command).toBe('focus:page:0');
-    // A page past the four: Back the last of the rows, the fourth at most (OR-8724: the way back off the rail and in the
-    // menu).
+    // A page past the four: Back the last of the rows, the fourth at most (OR-8724: the way back off the rail and in
+    // the menu).
     expect(MenuCensus.html(page(1))).toMatch(/<ol[^>]*class="led[^"]*"(?:(?!<\/ol>)[\s\S])*data-choice="place:back"/);
     expect(second.rows.at(-1)?.id).toBe(PlaceQuestion.back);
     // The terminal: the way back as back; the Spectrum: the acts (the way back the last of them), the controls, then
