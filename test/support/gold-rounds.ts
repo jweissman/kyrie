@@ -17,9 +17,10 @@ import standings from '../../data/standing/standings.json';
 // back and forth more than twice with nothing happened between (LedAgain's mark), or the page leading with nothing and
 // saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
 // installed: the modules the life's world holds at its end (an adventure entered is installed: Frontier.province).
-// breaches: each turn where the gold broke its contract (see breach).
+// breaches: each turn where the gold broke its contract (see breach). ended: whether the life ended on the walk.
 export interface Rounds {
-  life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[]; breaches: string[] }
+  life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[]; breaches: string[];
+  ended: boolean }
 // opening: the stock opening asked for, where a life the owner played began in one its seed no longer draws (owner10's
 // oubliette, since the hole is drawn beside it: OR-7913).
 export interface Life { seed: string; standing: string; calling: string; opening?: string }
@@ -66,7 +67,8 @@ export class GoldRounds {
       } catch (e) { stopped = (e as Error).message; break; }
     }
     return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
-      installed: c.installations.map(i => i.id), breaches: [...breaches, ...this.stalls(frontiers, marks)] };
+      installed: c.installations.map(i => i.id), breaches: [...breaches, ...this.stalls(frontiers, marks)],
+      ended: !c.running };
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads

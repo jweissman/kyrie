@@ -26,6 +26,9 @@ export class Provocation {
   // a challenge taken up. OR-2662: the halls' restless dead, heard at the back-stone ("a breath let out, and out, and
   // never drawn in"), could not be drawn up the climb over the portal stone, so the way down to them was reckoned by
   // nothing, and a lone seer was led down into them and died.
+  // Or one that lies in wait and would spring on a company with no keen eyes to see it first (inhabitants.kyr's
+  // temper_springs): the pump-room's spiders, heard from the haulage way, fell on a commoner and ended her, the way in
+  // reckoned by nothing (OR-8981).
   static arrival(action: Operator, world: World | undefined): string | undefined {
     const b = action.bindings ?? {}, to = action.movement?.destination ?? b.destination, here = b.origin;
     if (!world?.relates('drawable') || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) {
@@ -33,7 +36,12 @@ export class Provocation {
     }
     return world.related('drawable').map(f => f.args[0]!).find(g => world.one('at', g) === to
       && this.heard(world, g, here) && !this.holds(world, 'routed', g)
-      && this.holds(world, 'temperament', g, 'temper_savage') && !(b.actor && this.holds(world, 'tolerates', g, b.actor)));
+      && this.falls(world, g, b.actor) && !(b.actor && this.holds(world, 'tolerates', g, b.actor)));
+  }
+  private static falls(world: World, band: string, actor?: string): boolean {
+    return this.holds(world, 'temperament', band, 'temper_savage') || (!!actor
+      && this.holds(world, 'temperament', band, 'temper_ambush') && !this.holds(world, 'capable', actor, 'perception')
+      && !this.holds(world, 'warned', band, actor));
   }
   // Whether the band's sound is told where the company stands (its heard observation there holds).
   private static heard(world: World, band: string, here: string): boolean {

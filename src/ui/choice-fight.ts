@@ -14,11 +14,12 @@ export class ChoiceFight {
   // And the band a way goes into that falls on whoever comes in, heard from here (arrival: Provocation.arrival), where
   // that fight could be lost or fell the one who plays: said as heard, as what is drawn out is (OR-2662).
   static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string },
-    reckon: (group: string) => Reckoned | undefined): Reckoned | undefined {
+    reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
     const { foe, failing, arrival } = at, drawn = (action.schema ?? action.id) === 'draw_out';
     const reckoned = foe ? reckon(foe) : undefined;
     if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.heard[reckoned.danger] } : reckoned; }
-    const met = arrival ? reckon(arrival) : undefined;
+    // As it falls on the company coming in, on the moment it gives (DangerSense.assault, OR-8981).
+    const met = arrival ? reckon(arrival, true) : undefined;
     if (met && ChoiceFight.asks(met)) { return { ...met, text: ChoiceFight.heard[met.danger] }; }
     const after = failing && reckon(failing.band);
     if (!after || !ChoiceFight.asks(after)) { return undefined; }

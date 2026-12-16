@@ -34,6 +34,11 @@ Feature: Aims and the gold thread
     In: an aim at a tower whose way in wants what the company has not got
     Test: leads to whoever sells it and on up to the top (pufopude)
 
+  Scenario: A commoner on seed owner10 is led into no fight that ends her, a way into a band that lies in wait reckoned as the assault it is (OR-8981)
+    Spec: test/gold-rounds.test.ts
+    In: the gold on seed owner10, a commoner from the oubliette
+    Test: leads her into no fight that ends her, for 160 moves
+
   Scenario: A ranger on seed owner10 (the owner's was a commoner ranger, before OR-8850) is led on for 160 moves, round nowhere and silent nowhere (OR-8094)
     Spec: test/gold-rounds.test.ts
     In: the gold on seed owner10, a ranger from the oubliette

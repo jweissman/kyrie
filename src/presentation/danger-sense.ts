@@ -54,7 +54,9 @@ export class DangerSense {
   static readonly trials = 6;
   // How a foe is kept from fighting back, by what keeps it so; anything else, from fighting back.
   private static readonly keeping: Record<string, string> = { prone: 'down', asleep: 'asleep' };
-  static reckon(campaign: Campaign, group: string): Reckoning | undefined {
+  // As the band would fall on the company coming in to it (assault), where it would.
+  static reckon(campaign: Campaign, group: string, assault = false): Reckoning | undefined {
+    if (assault) { return this.assault(campaign, group); }
     const set = this.setup(campaign, group);
     if (!set) { return undefined; }
     const reckoning = this.forecast(set), foreseen = this.scope.foreseen;
@@ -245,7 +247,7 @@ export class DangerSense {
   }
   // The fight played out: how often the company wins, and in a win, how many of it fall, how hurt it is, and who fell
   // most often.
-  private static play(set: Sides): Fight {
+  private static play(set: Sides, mortality = ReckonSample.mortality): Fight {
     const played: Trial[] = [], line = set.ours.length === 1 ? 0.75 : 0.6;
     // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
     // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
@@ -259,20 +261,20 @@ export class DangerSense {
       for (let trial = 0; trial < this.trials; trial++) {
         played.push(this.trial(set, played.length));
       }
-      if (ReckonSample.settled(played, line)) { break; }
+      if (ReckonSample.settled(played, line, mortality)) { break; }
     }
-    return this.sum(played, set.ours);
+    return this.sum(played, set.ours, mortality);
   }
   // What the fights played say: how often the company won them, and of those won, how it came out of them.
-  private static sum(played: readonly Trial[], ours: Creature[]): Fight {
+  private static sum(played: readonly Trial[], ours: Creature[], mortality: number): Fight {
     const won = played.filter(t => t.won), falls = new Map<string, number>();
     for (const id of won.flatMap(t => t.fell)) { falls.set(id, (falls.get(id) ?? 0) + 1); }
     const frail = [...falls].sort((a, b) => b[1] - a[1])[0]?.[0], held = this.heldBy(won);
     return { odds: won.length / played.length,
       fallen: won.length ? won.reduce((n, t) => n + t.fell.length, 0) / won.length : ours.length,
       hurt: won.length ? DangerSense.worse(won.map(t => t.hurt)) : 1, ...frail ? { frail } : {},
-      worst: Math.max(0, ...won.map(t => t.hurt)), harmed: won.some(t => t.harmed), mortal: ReckonSample.mortal(played),
-      sure: FightOdds.easy(won.length, played.length),
+      worst: Math.max(0, ...won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
+      mortal: ReckonSample.mortal(played, mortality), sure: FightOdds.easy(won.length, played.length),
       ...held ? { held } : {}, ...this.bite(played) };
   }
   // How hurt the company could come out of a fight it wins: as it does one time in four, not on average (two great
@@ -352,9 +354,9 @@ export class DangerSense {
   // joined would play it (of): the same key, so the fight joined reads it kept, and none other is changed by it. Where
   // the company comes otherwise than foreseen (hurt on the way, its light gone out), the fight joined has another key
   // and is reckoned there, as it would have been.
-  private static braced(campaign: Campaign, group: string, set: Sides): void {
+  private static braced(campaign: Campaign, group: string, set: Sides): Reckoning | undefined {
     const moment = Engagement.moment(campaign, group), braced = this.scope.braced;
-    if (!moment) { return; }
+    if (!moment) { return undefined; }
     let joined = braced.get(set.id, set.canon);
     if (!joined) {
       const { catalog, ...where } = set.place, store = new CreatureStore(catalog, [...set.ours, ...set.foes]);
@@ -364,7 +366,15 @@ export class DangerSense {
       joined = braced.set(set.id, set.canon, this.joining(battle));
     }
     const fight = joined;
-    this.kept(fight, () => this.judge(this.play(fight), fight.ours, fight.foes));
+    return this.kept(fight, () => this.judge(this.play(fight, ReckonSample.assault), fight.ours, fight.foes));
+  }
+  // How the fight a band falls on the company with as it comes into its room would go, opening on the moment it gives
+  // (braced): what a way into a band heard from here, that falls on whoever comes in, is reckoned by (ChoiceFight's
+  // arrival). Reckoned as though met at the door had read a commoner's way into the pump-room's spiders as a fight she
+  // should win, and they fell on her and ended her (OR-8981).
+  static assault(campaign: Campaign, group: string): Reckoning | undefined {
+    const set = this.setup(campaign, group);
+    return set && (this.braced(campaign, group, set) ?? this.forecast(set));
   }
   // Those the company could meet a step on (Beside.near): a band with a temper one way from here.
   static near(campaign: Campaign): string[] {

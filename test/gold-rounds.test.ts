@@ -28,7 +28,8 @@ describe('the gold over twenty lives, the first ten', () => {
 // twenty so as to start no world file more, it never stops without a frontier said, never leads round (HonestPlayer
 // throws), and never goes to and fro between two places.
 // Since OR-8850 a commoner takes no heroic calling, so the owner's commoner ranger is a hero ranger here; a commoner
-// on owner10, the commoner's own calling, is ended in the pump-room at 34 moves, led there by the gold (OR-8981). The
+// on owner10, the commoner's own calling, had been ended in the pump-room at 34 moves, led there by the gold (OR-8981,
+// held below). The
 // hero ranger's walk comes to a frontier said at 108 moves, the drowned stair's foot (the same before OR-8850's
 // change), so the old stop at 142 it was walked past is not this life's: what is held is the contract, never a
 // silent stop nor a round.
@@ -39,5 +40,19 @@ describe('the gold on seed owner10, a ranger from the oubliette', () => {
     expect(r.places[0]).toBe('region__s1_oubliette_pit');
     expect([r.stopped, r.rounds, r.breaches]).toEqual([undefined, [], []]);
     expect(r.places.length).toBeGreaterThan(100);
+  }, 240000);
+});
+// A commoner on owner10 (OR-8981): the commoner's own calling since OR-8850, four hit points and a knife, Wenna with
+// her. The gold had led her from the haulage way into the pump-room, whose spiders lie in wait and spring on a company
+// with no keen eyes, and they ended her at 34 moves: the way in was reckoned by nothing (a band that lies in wait was
+// not read as falling on whoever comes in), and as met at the door, not as sprung on her (one fight in sixty, where
+// sprung it is one in sixteen). Reckoned as the assault it is (DangerSense.assault, Provocation.arrival), the way in
+// is a fight that could end her, never gold: she lives the walk, and the gold keeps its contract.
+describe('the gold on seed owner10, a commoner from the oubliette', () => {
+  it('leads her into no fight that ends her, for 160 moves', async () => {
+    const r = await GoldRounds.walk({ seed: 'owner10', standing: 'commoner', calling: '', opening: 'oubliette' }, 160);
+    expect(r.places[0]).toBe('region__s1_oubliette_pit');
+    expect({ ended: r.ended, stopped: r.stopped, rounds: r.rounds, breaches: r.breaches })
+      .toEqual({ ended: false, stopped: undefined, rounds: [], breaches: [] });
   }, 240000);
 });

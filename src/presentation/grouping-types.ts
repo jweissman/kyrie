@@ -53,7 +53,7 @@ export interface GroupingContext {
   // The kinds of thing its campaign knows (see ItemCatalog): what a ware is beside what is worn.
   catalog: ItemCatalog;
   // How a fight with a group would go, for a choice that begins one (see DangerSense).
-  reckon?: (group: string) => NonNullable<Act['reckoned']> | undefined;
+  reckon?: (group: string, assault?: boolean) => NonNullable<Act['reckoned']> | undefined;
   // What an authored act that can hurt the company is done to (see ChoiceGrouping.hurts).
   struck?: Set<string>;
   // What someone of the company has on or in hand, by the item's id: sold, it is asked about first.
