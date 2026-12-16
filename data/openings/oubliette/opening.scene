@@ -375,10 +375,6 @@ SCENE THE PIT, LIT at pit when the pit is lit
     MORROW (through the grate). Light down there? Good! Hear me, miller's girl! Tell your new friend where it's hid, and your father lives past noon. (Morrow has heard you) (Kell is listening)
 * when you can see and Morrow has yet to hear you and you face the draught and it is noon:
     MORROW (through the grate). Light down there? Hear me, miller's girl! Tell your new friend where it's hid, or you go up on the wheel beside him. (Morrow has heard you) (Kell is listening)
-* Ask Wenna how to get out [once; when the pit is lit and Wenna is in the pit and you have yet to hear Wenna's plan and the grate still holds and you are not caged; 1 minute; about: She has watched Kell all night through the grille.]
-    WENNA (through the bars). Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone, with the key.
-    WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands. Get yourself out, then get me out.
-    (you know Wenna's plan) -> back
 * Bank the fire under the straw, and wait in the dark at the ladder's foot [when you know Wenna's plan and the grate still holds and the ruse is untried and the fire is not banked; 5 minutes]
     *You heap wet straw over the fire until only a red eye shows under it.*
     WENNA (calling up). Kell! Kell, I'll show you where Father hid it. You alone. Not him.
@@ -414,6 +410,10 @@ WENNA (CONT'D). You were at Father's table, asking after your sister, when Morro
 > [id wenna_where] [once] [when you have yet to see the cellar] Ask Wenna where you are
 WENNA (CONT'D). The toll-pit under our mill. The grate's bolted from above, and Kell sits on it with the key.
 (you know the pit is the toll-pit)
+> [id wenna_out] [once] [when the pit is lit and Wenna is in the pit and you have yet to hear Wenna's plan and the grate still holds and you are not caged] Ask Wenna how to get out
+WENNA (CONT'D). Kell wants the silver more than Morrow does. If I tell him I'll show him where it's hid, he'll come down for it alone, with the key.
+WENNA. Bury the fire under the straw, so he sees only me. Then stand where the ladder lands. Get yourself out, then get me out.
+(you know Wenna's plan)
 > [id wenna_silver] [once] [when you know Morrow's threat] Ask Wenna about the toll-silver
 WENNA (CONT'D). The mill takes the ford toll by charter. When the last lord died, Father stopped paying his share. Forty years of ford tolls under the wheel-pit floor.
 WENNA. And Father won't tell Morrow where, the stubborn fool.
