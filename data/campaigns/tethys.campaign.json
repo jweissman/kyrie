@@ -6,6 +6,8 @@
     "text": "The liner Gloriana went down with all hands thirty years ago. Last week she answered a hail. Every salvage crew in the system is fuelling, and Captain Rook Malvane has just bolted a clamp across your hatch."
   },
   "canon": false,
+  "night": "none",
+  "currency": "credit",
   "modules": [
     {
       "id": "halcyon",
