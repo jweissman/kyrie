@@ -82,19 +82,33 @@ Feature: Towns and their frames
     When: M22-beta, Instruments
 
   @OR-9001 @P2 @requirement
-  Scenario: A price on the raiders told to one who sits with its patron, never asked by a stranger in passing
+  Scenario: A price on the raiders told to one who sits with its patron, never to a stranger's question
     Spec: test/features/world/first-town-aims-uncovered.pin.test.ts
     In: World › First-town aims uncovered by investigation
     Test: tells the widow's price to one who has sat with her, not to a stranger in passing
-    Status: closed (20 Dec, vary9-1219): the bounty kit's two patrons offered their price to anyone who walked up ("Ask
+    Status: closed (20 Dec, vary9-1219): the bounty kit's two patrons gave their price to anyone who walked up ("Ask
       the woman in black what she is waiting for", "Ask the elders what they are whispering about", each `when
       true`), a job handed out by its row (the owner, 24 November: a first town's jobs uncovered by investigation, a
-      check among them). Now the widow's grief is read by one who sits a while with her on her step (insight, fair),
-      and the elders' talk overheard by one who draws water at the well's far side (stealth, fair); either read
-      wrong, they keep their counsel and may be tried again, and only then is the price asked. On Iscoed's
-      gold-follower walk the widow is sat with, read, and her price taken up as uncovered: the world gate's handed out
-      from 31% (4 of 13) to 14% (2 of 14) with OR-9000, Iscoed's keeper's count of the country and the reeve's
-      posted sea-gate the two still handed out (a public notice, and a question to the keeper of travellers)
+      check among them). Now the widow, asked, says only who she waits for; her price is told to one who, turned to
+      her, sits a while with her on her step and reads her right (insight, fair). The elders are overheard from the
+      well's far side (stealth, fair) before they can be asked. Read wrong, either keeps its counsel and may be tried
+      again. The sitting is offered within her talk, so the green's rows are as many as they were (the one-menu
+      census's pages per place held) and her talk is never empty (offer parity held)
+    When: M22-beta, World
+
+  @OR-9002 @P2 @requirement
+  Scenario: The reeve asked of the sea-gate only on grounds read or seen
+    Spec: test/features/world/first-town-aims-uncovered.pin.test.ts
+    In: World › First-town aims uncovered by investigation
+    Test: asks the reeve of the sea-gate only on grounds read or seen
+    Status: closed (20 Dec, vary9-1219): "Ask the reeve about the sea-gate at Gatesend" was offered to anyone who
+      spoke to her, a specific question about the world on no grounds the character had. Now it is asked by one who
+      has read her notice on the well-post (the lead, HP-01) or seen the sea run under the gatehouse from the
+      sea-bank, as the undertown's quarry job is asked after by one who has read the notice or seen the clawed gate
+      (OR-370). On the green her notice is seen, so play there is as it was (the golden walk asks her as before); met
+      elsewhere by one who has neither read nor seen, she is not asked of it. With OR-9000 and OR-9001 the world
+      gate's first-town aims handed out read 1 of 12 on the gold-followers' walks (8%), Iscoed's keeper's count of
+      the country the one still handed out (the nightly's reading said in OR-9000)
     When: M22-beta, World
 
   @OR-645 @P2 @requirement

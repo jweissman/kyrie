@@ -44,20 +44,39 @@ describe('World › First-town aims uncovered by investigation', () => {
     }
     expect(hasAim(j, 'career__dragon')).toBe(true);
   }, 300000);
-  // On Iscoed's green the widow's price is told to one who has sat with her on her step and read her grief, never
-  // asked of her by a stranger in passing (OR-9001); read wrong, she keeps her counsel, and may be sat with again.
+  // On Iscoed's green the widow's price is told to one who sits a while with her on her step and reads her right,
+  // never to a stranger's question (OR-9001): asked, she says only who she waits for.
   it('tells the widow\'s price to one who has sat with her, not to a stranger in passing', async () => {
     const s = await DrawnWorld.start('iscoed', { origin: 'drove',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
-    knows(s, 'retract', 'pricePatron__grief', s.campaign.world.one('at', 'pricePatron__widow')!);
-    expect(names(s)).toContainEqual(expect.stringMatching(/^Sit a while on the step with the woman in black/));
+    const price = () => s.campaign.world.test(ModuleWriter.call('knows', 'party', 'pricePatron__price'));
+    knows(s, 'retract', 'pricePatron__price', s.campaign.world.one('at', 'pricePatron__widow')!);
     await s.leg('talk_to(pricePatron__widow)');
-    expect(names(s).filter(n => /what she is waiting for/.test(n))).toEqual([]);
-    knows(s, 'assert', 'pricePatron__grief');
-    expect(names(s)).toContain('Ask the woman in black what she is waiting for');
-    await s.leg(PlayerView.choices(s.campaign).find(c => /what she is waiting for/.test(c.choice.name))!.choice.id);
-    expect(s.campaign.world.test(ModuleWriter.call('knows', 'party', 'pricePatron__price'))).toBe(true);
-    // Her price known, the step is not sat on again for it.
-    expect(names(s).filter(n => /^Sit a while on the step/.test(n))).toEqual([]);
+    expect(names(s)).toContainEqual(expect.stringMatching(/^Sit a while on the step with the woman in black/));
+    const asked = await s.leg(PlayerView.choices(s.campaign).find(c => /what she is waiting for/.test(c.choice.name))!
+      .choice.id);
+    expect([asked.response, price()]).toEqual([expect.stringContaining('For my boy'), false]);
+    const sat = await s.leg(PlayerView.choices(s.campaign).find(c => /^Sit a while on the step/.test(c.choice.name))!
+      .choice.id);
+    expect([sat.response, price()]).toEqual([expect.stringContaining('Dead or run'), true]);
+    // Her price known, the step is not sat on again for it, nor the question asked.
+    expect(names(s).filter(n => /^Sit a while on the step|what she is waiting for/.test(n))).toEqual([]);
+  }, 60000);
+  // The reeve is asked of the sea-gate at Gatesend by one who has read her notice or seen the sea run under the
+  // gatehouse, never by a stranger who has done neither (OR-9002): met off the green, where her notice is not seen.
+  it('asks the reeve of the sea-gate only on grounds read or seen', async () => {
+    const s = await DrawnWorld.start('iscoed', { origin: 'drove',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
+    const j = Journey.of(s);
+    Placed.move(j, 'gate__reeve', 'region__s1_taproom');
+    knows(s, 'retract', 'gate__gate_posted', 'region__s1_taproom');
+    Placed.at(j, 'region__s1_taproom');
+    await s.leg('talk_to(gate__reeve)');
+    expect(names(s).filter(n => /^Ask the reeve about the sea-gate/.test(n))).toEqual([]);
+    knows(s, 'assert', 'gate__gate_seen');
+    expect(names(s)).toContain('Ask the reeve about the sea-gate at Gatesend');
+    await s.leg('gate__reeve_gate');
+    expect([hasAim(j, 'gate__gate_aim'), s.campaign.world.test(ModuleWriter.call('knows', 'party', 'gate__gate_seen'))])
+      .toEqual([true, false]);
   }, 60000);
 });

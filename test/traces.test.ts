@@ -29,6 +29,9 @@ import { Traces, type Kept } from '../src/cli/traces';
 // Re-pinned again, 19 December (names-1219, OR-8722): the first country named in the languages library's Common
 // (Highburgh is Brookvillage, Bearhurst Bearswood, Wildholt Wildgrove); the told text is the kept one with those
 // three names mapped and nothing else, and it comes where it came.
+// Re-pinned again, 20 December (vary9-1219, OR-9001, OR-9002): a price on the raiders is told to one who sits with the
+// widow or overhears the elders, and the reeve is asked of the sea-gate on grounds read or seen, which moves the
+// world's key at the first step; the three steps meet none of them, and it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

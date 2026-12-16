@@ -105,10 +105,13 @@ describe('a kit that builds on another', () => {
       const at = source.resolve(`test/fixtures/fells/fells-${patron}.campaign.json`);
       const s = await PlaySession.start(at, 'fells', new OverlayBundleSource(source, { [at]: JSON.stringify(manifest) }));
       Compose.put(s, 'fells__ford_green');
-      await s.leg(Compose.legal(s).find(c => c.startsWith('pricePatron__offer'))!);
+      // The price come by: the widow sat with and read, or the elders overheard and asked (OR-9001).
+      const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+      c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party',
+        `pricePatron__${patron === 'widow' ? 'price' : 'whisper'}`) }]));
+      if (patron === 'elders') { await s.leg(Compose.legal(s).find(c => c.startsWith('pricePatron__offer'))!); }
       // The offer says where the raiders hold out, and puts it on the company's map: somewhere to set out for.
       expect(s.campaign.world.test(ModuleWriter.call('leadsTo', 'pricePatron__price', 'fells__knot_foot'))).toBe(true);
-      const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
       c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('routed', 'knotFolk__raiders') },
         { kind: 'assert', call: ModuleWriter.call('routed', 'knotFolk__gaffer') }]));
       await s.leg('wait');
