@@ -1,4 +1,4 @@
-import { Earned, type Module, type Objective, type Operator, type Predicate, type World } from 'kyr-lang';
+import { Earned, WorldMemo, type Module, type Objective, type Operator, type Predicate, type World } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
 
 interface At { module: Module; world: World; playerActor?: string }
@@ -13,7 +13,7 @@ interface At { module: Module; world: World; playerActor?: string }
 // to go by, and the gold had stopped there (the owner's play, asks/2026-12-19-play-night.md).
 // A world that keeps no earning (a fragment without the shared kernel) holds no word: every surface is had there.
 export class WordsBeyond {
-  private static readonly leading = new WeakMap<World, Map<string, string[]>>();
+  private static readonly leading = new WorldMemo<Map<string, string[]>>();
   // Whether a word is held now: it leads somewhere, everywhere it leads lies across the hex, and no map is carried.
   static held(at: At, fact: string): boolean {
     const places = this.places(at.world).get(fact);
@@ -46,15 +46,13 @@ export class WordsBeyond {
   }
   // What each word leads to, read once for a world.
   private static places(world: World): Map<string, string[]> {
-    let kept = this.leading.get(world);
-    if (!kept) {
-      kept = new Map();
+    return this.leading.of(world, 'leadsTo', () => {
+      const kept = new Map<string, string[]>();
       for (const l of world.relates('leadsTo') ? world.related('leadsTo') : []) {
         const [fact, place] = l.args;
         if (fact && place) { kept.set(fact, [...kept.get(fact) ?? [], place]); }
       }
-      this.leading.set(world, kept);
-    }
-    return kept;
+      return kept;
+    });
   }
 }
