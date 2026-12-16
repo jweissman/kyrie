@@ -37,6 +37,12 @@ export class DrawerTruth {
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;
     const html = renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk }));
     const rows = /<div class="answer">(.*)/s.exec(html)?.[1] ?? '';
-    return new Set([...rows.matchAll(/--tone-(\w+)/g)].map(m => m[1]!));
+    return new Set([...this.said(rows, menu.talk.leave.label).matchAll(/--tone-(\w+)/g)].map(m => m[1]!));
+  }
+  // The drawer's rows less the leave, a way out that bears the aim's step beyond the talk (OR-9501), as a way bears
+  // where it goes: what is said to them is theirs, the place's gold is not.
+  static said(rows: string, leave: string): string {
+    const label = renderToStaticMarkup(createElement('span', null, leave)).slice(6, -7);
+    return rows.replace(/<li[^>]*>(?:(?!<li).)*?<\/li>/gs, li => li.includes(label) ? '' : li);
   }
 }

@@ -65,7 +65,7 @@ export class MarkTruth {
       const html = renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk, at }));
       const answer = /<div class="answer">(.*)/s.exec(html)?.[1] ?? '';
       const [rows, more = ''] = answer.split('<li class="more-talk">');
-      out.push({ rows: this.tones(rows!), more: this.tones(more.split('</li>')[0]!) });
+      out.push({ rows: this.tones(DrawerTruth.said(rows!, menu.talk.leave.label)), more: this.tones(more.split('</li>')[0]!) });
       if (!more) { break; }
       const pages = Number(/(\d+) of (\d+)/.exec(more)?.[2] ?? 1);
       if (at + 1 >= pages) { break; }
