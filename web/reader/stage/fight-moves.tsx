@@ -22,11 +22,12 @@ export class FightMoves {
   // Every level of it the engine's (FightHand, OR-8098 rule 9): the hand's first rows, a kind opened and whom, each at
   // most four, its More… and Back counted; the page plays the level it is on (panel: the node a row turned to) and
   // composes none of them.
-  static View({ app, aiming, aim, panel, open }: { app: ReaderApp; aiming?: Aiming; aim: (a?: Aiming) => void;
-    panel?: string; open: (p?: string) => void }) {
+  // leafAt: the page of the level opened to begin on (the page census's, which draws every page of every level).
+  static View({ app, aiming, aim, panel, open, leafAt = 0 }: { app: ReaderApp; aiming?: Aiming;
+    aim: (a?: Aiming) => void; panel?: string; open: (p?: string) => void; leafAt?: number }) {
     const sections = app.menu.sections, hand = FightMoves.hand(app), [under, hover] = useState<Choice>();
     // The page of a level opened, held here so that aiming from it and putting the aim aside comes back to the same page.
-    const [leaf, turn] = useState(0), [whom, turnWhom] = useState(0);
+    const [leaf, turn] = useState(leafAt), [whom, turnWhom] = useState(0);
     const first = FightHand.page(hand, FightHand.top, 0), onward = sections.find(s => s.id === 'onward')?.choices[0];
     if (onward) {
       return <div className="hand ended"><div className="hand-menu" role="toolbar" aria-label="What you can do">

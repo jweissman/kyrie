@@ -7,6 +7,8 @@ import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 import { Stage } from '../../web/reader/stage/stage';
 import { RowWords } from '../../web/reader/stage/row-words';
 import { EndingPage } from '../../src/presentation/ending-page';
+import { FightHand } from '../../src/frame/fight-hand';
+import { FightMoves } from '../../web/reader/stage/fight-moves';
 
 // Every page a player meets counted by its menu action items (doc/design/menu-items.md, OR-8098's census): the page
 // drawn whole from the engine's frame as the page draws it (Stage.View, its stage chosen as the page chooses it), and
@@ -133,6 +135,37 @@ export class PageCensus {
     const ids = new Set(Object.values(frame.question?.lenses ?? {}).flatMap(l => Object.values(l.levels))
       .flatMap(l => l.rows).flatMap(r => [r.id, r.command ?? '']).filter(Boolean));
     return ids.has(i.id) || this.engine(frame, i);
+  }
+  // Every page of a lens's question over the place at rest (Question.lenses: each thing focused and each page turned,
+  // LensQuestion.key), as the page draws it at that focus and page (OR-9020: the census had drawn a lens's first page
+  // alone, every deeper page held only by test/small/lens-question).
+  static lensPages(frame: Frame, open: Partial<AppState>): Page[] {
+    const lens = open.exploring === 'go' ? 'places' : open.exploring === 'look' ? 'things'
+      : open.exploring === 'wait' ? 'time' : 'people';
+    const keys = Object.keys(frame.question?.lenses?.[lens]?.levels ?? {});
+    return (keys.length ? keys : [JSON.stringify([[], 0])]).map(key => {
+      const [focused, paged] = JSON.parse(key) as [string[], number];
+      return this.page(frame, { ...open, ...focused.length ? { focused } : {}, ...paged ? { paged } : {} }, 'lens');
+    });
+  }
+  // Every level of a fight's hand past its first rows and every page of each (Question.hand: FightHand, rule 9), the
+  // hand drawn as the page draws it at that level (FightMoves.View, its panel the level's node): its items counted
+  // against the hand's rows. The whole page is counted at the hand's first rows (PageCensus.page).
+  static handPages(frame: Frame): Page[] {
+    const levels = frame.question?.hand?.levels ?? {};
+    return Object.entries(levels).flatMap(([node, pages]) => pages.map((_, at) => [node, at] as const))
+      .filter(([node, at]) => node !== FightHand.top || at > 0).map(([node, at]) => {
+        const app = this.app(frame), strict = RowWords.strict;
+        RowWords.strict = false;
+        let html: string;
+        try {
+          html = renderToStaticMarkup(createElement(FightMoves.View, { app, aim: () => undefined, open: () => undefined,
+            ...node === FightHand.top ? {} : { panel: node }, leafAt: at }));
+        } finally { RowWords.strict = strict; }
+        const items = this.items(html), phantoms = items.filter(i => !this.engine(frame, i));
+        return { kind: 'fight' as const, items, over: Math.max(0, items.length - 4), phantoms, repeats: [],
+          list: false };
+      });
   }
   // Each lens over the place at rest, as the page opens it: the ways (go), what is at hand (look), the waits (wait),
   // and who is here (talking).

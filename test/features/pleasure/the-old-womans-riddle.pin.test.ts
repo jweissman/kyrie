@@ -52,6 +52,8 @@ describe('the old woman\'s riddle', () => {
     const frame = Glanced.of(session).frame(), first = MenuTree.question(frame, session.focus).place!;
     expect(first.rows.slice(0, 3).map(c => c.label).every(l => /^(Tell her it is|Say you do not know)/.test(l)))
       .toBe(true);
+    // Four items at most, nothing pressable beside them (OR-9020; doc/design/menu-items.md rules 2 and 4).
+    expect([first.rows.length <= 4, first.controls]).toEqual([true, []]);
     const drawn = Array.from({ length: first.page.of }, (_, page) => MenuTree.question(frame, { kind: 'place', page })
       .place!.rows).flat().filter(c => c.command && !/^(focus|view):/.test(c.command));
     expect(drawn.filter(c => !offered.has(c.command!)).map(c => c.label)).toEqual([]);

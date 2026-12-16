@@ -107,11 +107,25 @@ export class PlaceQuestion {
     // What it asks first (the riddle's words, each grave or a risk, together on the first page), then the tries on it.
     const all = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
     const rows = [...all.filter(c => c.grave || c.risk), ...all.filter(c => !c.grave && !c.risk)];
-    // Four at a time like any page, Back from the first of them to the four (focus:place).
-    const asked = this.pager(menu, this.chunk(rows, this.room - 1).map(r => ({ rows: r, label: '' })),
+    // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, More…
+    // where a page follows, and Back to the four (focus:place) or the page before, fourth. The turn is a row of the
+    // page, never a control beside it.
+    const asked = this.pager(menu, this.leaves(rows).map(r => ({ rows: r, label: '' })),
       { page, promoted: 0, out: 'focus:place' });
-    return this.greyed(frame, { ...asked, page: { ...asked.page, at: asked.page.at + 1, of: asked.page.of + 1 },
+    const turn = asked.controls.find(c => c.id === this.more), acts = asked.rows.filter(r => r !== asked.back);
+    const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
+      rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
+    return this.greyed(frame, { ...counted, page: { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 },
       says: this.unsaid(frame, opener.focus!) });
+  }
+  // The turn to a focus's next page, a row among its four (rule 2: More… counted).
+  static readonly further = 'More…';
+  // A focus's rows cut into pages of four with Back: three where the rest fit, else two and More….
+  private static leaves<T>(rows: T[]): T[][] {
+    const out: T[][] = [];
+    let rest = rows;
+    for (; rest.length > this.room - 1; rest = rest.slice(this.room - 2)) { out.push(rest.slice(0, this.room - 2)); }
+    return [...out, rest];
   }
   // What a focus reads out, less the sentences the scene has just told (the speaking door's "A door of one grey stone
   // fills the way in", said by the place and again at the head of its riddle): the riddle begins where the scene
