@@ -2,38 +2,46 @@ import type { Choice } from '../presentation/choice-list';
 import type { Counter } from '../presentation/trade-model';
 import { Words } from '../presentation/words';
 import type { Ware } from './wares';
-import { Paging } from './paging';
 
 // What is had of someone for coin, as every client draws it (OR-2551): the trade's rows in the order drawn, each with
-// what it costs or fetches as a field of its own (Choice.priced: never read again from its words), a page at a time,
-// Back last. What they would buy of the company's; what they would buy and cannot pay for today, shut; each thing on
-// their counter (a row for each of the company where it is bought for one of them, shut where nothing buys it); the
-// rest of their services (the one haggle over all their wares among them, OR-1852). A long counter is paged as the
-// place's question is, four at a time (the store at s0 has about forty rows: the painted page had scrolled them, the
-// one exception to the four, and the Spectrum had paged them seven at a time in its own frame), three a page and Back
-// (four acts), More… an engine row
-// (focus:page:<n>, the talk's page while trading) and Back from trading after it, never paged away.
+// what it costs or fetches as a field of its own (Choice.priced: never read again from its words). Buying and selling
+// apart, buying first (OR-8628): each a list the engine hints (doc/design/menu-items.md rule 10: "shopkeepers are an
+// obvious example"), one menu action item however long, its entries chosen within it, never paged three at a time
+// (Levan's counter had run to thirteen pages). Buying: each thing on their counter (a row for each of the company where
+// it is bought for one of them, shut where nothing buys it) and the rest of their services (the one haggle over all
+// their wares among them, OR-1852); selling: what they would buy of the company's, and what they would buy and cannot
+// pay for today, shut. Then the row that turns to the other side, where there is one (Sell… or Buy…, an engine row:
+// focus:page:<n>, the talk's page while trading), and Back from trading last (rule 3: Back is the fourth).
 // A row's price (Choice.priced): its coin, and in a trade how many are left, how it compares, dear, a sale's.
 export type Priced = NonNullable<Choice['priced']>;
 export interface Trading { sales: Choice[]; services: Choice[]; wares: Ware[]; short: NonNullable<Counter['short']> }
+// The list the page's rows hold (rule 10's hint): its id, its words, and the ids of its entries among the rows, which
+// every client draws together as one item.
+export interface Listed { id: string; label: string; rows: string[] }
 export class TradeQuestion {
   static readonly more = 'trade:more';
   static readonly back = 'talk:back';
-  // The wares of a page: three, so that with Back the page holds four acts, as everywhere (the owner, 29 November:
-  // "I'm sometimes seeing more than 4 options"; 1 December, the Spectrum: "five menu actions on one page, which
-  // violates the four": four wares and Back), More… the page turned apart from them, as the place's Something else… is.
-  static readonly room = 3;
-  // The page's rows, the page it is and how many there are, and what is on the other pages (what More… is marked by).
+  static readonly buying = 'trade:buying';
+  static readonly selling = 'trade:selling';
+  // The side shown (page: buying first, then selling, round), its entries a list, the turn to the other side and
+  // Back; and what is on the other side (what the turning row is marked by).
   // who: the trader's name, for what they cannot pay for; purse: the company's coin, against which a ware is dear.
   static rows(q: Trading, at: { page: number; who: string; purse: number }):
-    { rows: Choice[]; page: { at: number; of: number }; hidden: Choice[] } {
-    const all = [...q.sales.map(c => this.sale(c)), ...q.short.map(x => this.short(x, at.who)),
-      ...q.wares.flatMap(w => this.ware(w, at.purse)), ...q.services];
-    const paged = Paging.of(all, this.room, at.page, { apart: true });
-    const more: Choice[] = paged.pages > 1 ? [{ id: this.more, tone: 'person', command: `focus:page:${paged.at + 1}`,
-      label: paged.at + 1 < paged.pages ? 'More…' : 'Back to the first', note: `${paged.at + 1} of ${paged.pages}` }] : [];
-    return { rows: [...paged.shown, ...more, { id: this.back, label: 'Back', tone: 'person', command: 'focus:trade:off' }],
-      page: { at: paged.at, of: paged.pages }, hidden: all.filter(c => !paged.shown.includes(c)) };
+    { rows: Choice[]; page: { at: number; of: number }; hidden: Choice[]; list?: Listed } {
+    const sides = [
+      { id: this.buying, label: 'Their wares', turn: 'Buy…',
+        entries: [...q.wares.flatMap(w => this.ware(w, at.purse)), ...q.services] },
+      { id: this.selling, label: 'What they would buy of yours', turn: 'Sell…',
+        entries: [...q.sales.map(c => this.sale(c)), ...q.short.map(x => this.short(x, at.who))] }]
+      .filter(x => x.entries.length);
+    const back: Choice = { id: this.back, label: 'Back', tone: 'person', command: 'focus:trade:off' };
+    if (!sides.length) { return { rows: [back], page: { at: 0, of: 1 }, hidden: [] }; }
+    const n = ((at.page % sides.length) + sides.length) % sides.length, side = sides[n]!;
+    const other = sides.length > 1 ? sides[(n + 1) % sides.length]! : undefined;
+    const turn: Choice[] = other ? [{ id: this.more, tone: 'person', command: `focus:page:${(n + 1) % sides.length}`,
+      label: other.turn }] : [];
+    return { rows: [...side.entries, ...turn, back], page: { at: n, of: sides.length },
+      hidden: other?.entries ?? [], list: { id: side.id, label: side.label, rows: side.entries.map(c => c.id) } };
   }
   // A sale: what it fetches.
   private static sale(c: Choice): Choice {

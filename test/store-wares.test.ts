@@ -31,7 +31,7 @@ describe('the general store at Porthalen', () => {
     expect(talk).toBeDefined();
     said(await r.ask(act(talk.id)));
     // Under her Trade (the engine's question, OR-1451).
-    // Its long counter a page at a time (three wares and Back: TradeQuestion), turned to the backpack.
+    // Its long counter one list (buying first: TradeQuestion, doc/design/menu-items.md rule 10), the backpack on it.
     const within = said(await r.ask(act('focus:trade:on')));
     const found = await TalkWay.paged(r, within,
       o => RunnerOffer.act(o).startsWith('buy_item(') && /^Buy a backpack/.test(o.label));
