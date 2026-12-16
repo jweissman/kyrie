@@ -53,4 +53,13 @@ describe('a lens of more than four, by the terminal and the runner', () => {
     const reached = new Set([...o.first, ...o.rest ?? []].map(c => c.id));
     expect(['wat', 'ann', 'bob', 'cid', 'dee', 'eda'].every(p => [...reached].some(id => id.includes(p)))).toBe(true);
   });
+  // The lenses are the resting menu's, asked wherever the place is, whether or not its four are (OR-9021): at the
+  // corn-store, the four not asked, the page had drawn no lens (the safe zone, the spatial journey).
+  it('is asked at the place though its four are not', async () => {
+    const t = await start(), { screen, leaf } = pages(t);
+    const unoffered = { ...leaf, glance: { ...leaf.glance!, offer: undefined } };
+    const question = QuestionAsked.settle(t.session, { screen, leaf: unoffered });
+    expect([question.focus.kind, !!question.place, Object.keys(question.lenses ?? {}).includes('people')])
+      .toEqual(['place', false, true]);
+  });
 });

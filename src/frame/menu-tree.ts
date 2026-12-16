@@ -131,9 +131,12 @@ export class MenuTree {
     // What the scene tells, in order (OR-2413: SceneTold), for every client alike.
     const told = menu && !frame.combat
       ? { told: SceneTold.of({ ...frame, subjects: menu.scene.subjects }, asked.focus) } : {};
-    const lenses = place && menu ? menu.lenses ?? {} : {};
-    return place && menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(menu, [])), ...told,
-      ...Object.keys(lenses).length ? { lenses } : {} } : { ...asked, ...told };
+    // The lenses are the resting menu's (worked out with it), asked wherever the place is, whether or not its four are:
+    // the page draws a lens from the question alone, and at the corn-store, its four not asked, had drawn none.
+    const lenses = menu ? menu.lenses ?? {} : {}, lensed = Object.keys(lenses).length ? { lenses } : {};
+    return place && menu
+      ? { ...asked, place: RowDepths.placed(frame, place, this.opened(menu, [])), ...told, ...lensed }
+      : { ...asked, ...told, ...lensed };
   }
   static of(frame: Told): MenuNode {
     const raw = SceneModel.build(frame.screen), found = Attending.place(raw);
