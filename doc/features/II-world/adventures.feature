@@ -1272,8 +1272,8 @@ Feature: Adventures and their endings
   @OR-8904 @P3 @requirement
   Scenario: A first town's story-shape heard on a gold-follower's way through the town
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
-    In: four census starts, one for each kit, a life come over the hills followed by its gold to the house
-    Test: told at the house the gold leads to, and begun from there
+    In: World › Gold to the deep, past a first town's kit
+    Test: tells each kit at the house the gold leads to, and begins it there on four starts
     Status: closed (19 Dec, vary8-1219): each kit's sign is told at the board of the house as well as on the green (the
       house's keeper staged as the beast's, the trial's and the debt's `house`, the toll's trader the same: Trader 2,
       whose house the first aim and the return lead to), a line seen there while the trouble stands, and asked of her
