@@ -56,7 +56,7 @@ import { PlayCensus } from '../presentation/play-census'; import { FourWhys } fr
 export interface Offered { id: string; label: string; does?: string; aspects: string[]; type: ActType; minutes?: number;
   marks: string[]; bearing?: Bearing; opens?: Offered[]; says?: string; aside?: string; note?: string;
   // Done here with nothing new to give, for now (Spent, OR-6700): what the page draws grey.
-  spent?: true }
+  spent?: true; leaves?: true /* a site's way out added as a journey (Row.leaves), last of all (Leaving) */ }
 // What the runner says on each turn: how it was come to (arriving somewhere, what came of an act, or looked at on
 // purpose), the scene's lines as the terminal tells them, the four led with and the rest, the aim and what is needed.
 // scene.prose: of its lines, the narration alone (not the heading nor the aim and what is needed), as the scene

@@ -47,12 +47,17 @@ describe('what leaves', () => {
     const rows = Doable.of(t.glance, t.screen);
     expect(rows.some(x => Leaving.is(x, ways)) && trails(rows)).toBe(true);
   });
-  it('is known by what it does or is, never a row that only says "Leave"', () => {
-    const ways = new Set(['exit:t__lane']);
+  // Never by its words (OR-5201): a site's way out added as a journey by its mark (leaves), Back by its id; the same
+  // route offered by the scene in its own words is no way out of its own.
+  it('is known by what it does or is, never a row that only says "Leave", "Back" or "Out to"', () => {
+    const ways = Leaving.ways({ place: {}, exits: [{ id: 'exit:t__lane', transition: 'leave', destination: {} }] });
     expect([{ id: 'x#leave', label: 'Take your leave' }, { id: 'exit:t__lane', label: 'To the lane' },
-      { id: 'x#back', label: 'Back' }, { id: 'y', label: 'Out to the old quarry pit' }]
-      .every(x => Leaving.is(x, ways))).toBe(true);
-    expect(Leaving.is({ id: 'altar#look', label: 'Leave an offering' }, ways)).toBe(false);
+      { id: 'x#back', label: 'Back' }, { id: 'place:back', label: 'Back' },
+      { id: 'travel:t__pit', label: 'Out to the old quarry pit', leaves: true }].every(x => Leaving.is(x, ways)))
+      .toBe(true);
+    expect([{ id: 'altar#look', label: 'Leave an offering' }, { id: 'y', label: 'Out to the old quarry pit' },
+      { id: 'z', label: 'Back the bay horse' }, { id: 'travel:t__pit', label: 'To the old quarry pit' }]
+      .some(x => Leaving.is(x, ways))).toBe(false);
   });
 });
 describe('a trader\'s wares', () => {

@@ -45,7 +45,7 @@ export class Compass {
     if (offer.primary.some(o => this.is(o, command) || this.reaches(o, command))) { return offer; }
     if (!displace && offer.primary.length >= Offers.four) { return offer; }
     const row: Offered = offer.rest.find(o => this.is(o, command)) ?? { choice: command, command, label: `Out to ${Typography.plain(out.name)}`,
-      type: 'journey', aspects: [], marks: [], ...out.minutes ? { minutes: out.minutes } : {} };
+      type: 'journey', aspects: [], marks: [], leaves: true, ...out.minutes ? { minutes: out.minutes } : {} };
     const kept = offer.primary.slice(0, Offers.four - 1), moved = offer.primary.slice(Offers.four - 1);
     return { primary: [...kept, row], rest: [...moved, ...offer.rest.filter(o => !this.is(o, command))] };
   }

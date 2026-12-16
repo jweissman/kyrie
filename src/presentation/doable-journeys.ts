@@ -5,7 +5,7 @@ import { Typography } from './typography';
 import type { Row } from './doable';
 import { Surfaces } from './surfaces';
 
-interface Journey { command: string; label: string; minutes: number }
+interface Journey { command: string; label: string; minutes: number; leaves?: true }
 
 // Every journey that can be set out on from here, the engine's (MT-18): the ways about the town the scene's offer
 // holds, and the roads, the places further off and a site's way out, which the runner and the page had each made for
@@ -19,7 +19,8 @@ export class DoableJourneys {
   static more(flat: readonly Row[], screen: Screen, out?: Route): Journey[] {
     const had = new Set(flat.flatMap(r => r.does ? [r.does, ...this.reached(r.does)] : []));
     const leaving = out?.command && !out.barred && !had.has(out.command)
-      ? [{ command: out.command, label: `Out to ${Typography.plain(out.name)}`, minutes: out.minutes }] : [];
+      ? [{ command: out.command, label: `Out to ${Typography.plain(out.name)}`, minutes: out.minutes, leaves: true as const }]
+      : [];
     return [...leaving, ...JourneyFold.every(screen).filter(d => !had.has(`travel:${d.id}`))
       .map(d => ({ command: `travel:${d.id}`, label: `Set out for ${d.name}`, minutes: d.minutes }))];
   }

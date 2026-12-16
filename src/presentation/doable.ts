@@ -44,6 +44,8 @@ export interface Row {
   map?: true;
   // How long a journey the scene's offer left out takes (DoableJourneys), as its row says.
   minutes?: number;
+  // A site's way out added as a journey (DoableJourneys.more), last of all (Leaving).
+  leaves?: true;
   // What is done with a thing the company carries (setting it down, giving it across, putting it in), held in the pack
   // under that thing as the page draws it (ChoiceList.pack), not among the rest: a taproom's rest had stood with
   // twenty-two such rows once Carlin joined (CL-67).
@@ -151,13 +153,16 @@ export class Doable {
     const held = Object.entries(glance.lenses ?? {}).flatMap(([lens, l]) => Object.values(l.leaves ?? {}).flat()
       .filter(a => !had.has(a.choice) && !(a.command && had.has(a.command)) && parents.has(a.choice))
       .map(a => ({ ...a, lens: lens as Lens })));
+    const outs = new Set(listed.flatMap(o => o.leaves ? [o.choice] : []));
     const own = listed.map(o => this.inPack(this.row(o.choice, this.worded(o, commands), { ...at,
-      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command }), o, at));
+      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command }), o, at))
+      .map(r => outs.has(r.id) ? { ...r, leaves: true as const } : r);
     const offered = this.once(this.holders([...own, ...[...new Map(held.map(a => [a.choice, a])).values()]
       .map(a => this.row(a.choice, a.label, { ...at, lens: a.lens, led: false, command: a.command })),
       ...this.ledFor(glance, at, had)], at));
     const out = glance.compass?.out, journeys = DoableJourneys.more(this.flat(offered), screen, out)
-      .map(j => ({ ...this.row(j.command, j.label, { ...at, command: j.command }), minutes: j.minutes }));
+      .map(j => ({ ...this.row(j.command, j.label, { ...at, command: j.command }), minutes: j.minutes,
+        ...j.leaves ? { leaves: j.leaves } : {} }));
     // Engaged, only what answers the threat (OR-163: Engaged).
     // What leaves (taking leave, going out) last, within whatever holds it (Leaving: the owner's playtest, 25 Nov).
     const ways = Leaving.ways(screen), gold = Leaving.gold(glance);

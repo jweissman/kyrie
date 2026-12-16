@@ -23,6 +23,8 @@ export type ActType = 'talk' | 'fight' | 'act' | 'search' | 'go' | 'journey' | '
 export interface Offered {
   choice: string; command?: string; for?: string; label: string; type: ActType; aspects: Aspect[]; marks: Mark[];
   continues?: true; minutes?: number; bearing?: Bearing;
+  // A site's way out as the compass adds it (Compass.offered), last of all (Leaving), never known by "Out to".
+  leaves?: true;
   // Every reason it is worth doing, best first (Promoted.whys): what each aspect stands on (see Grounds).
   whys?: Why[];
   // Within an opener, the act each of its reasons is for (Promotion.inside), as the four's are: what it is drawn as is

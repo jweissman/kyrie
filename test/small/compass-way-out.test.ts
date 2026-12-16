@@ -18,7 +18,7 @@ describe('the way out, in the engine offer', () => {
     const got = Compass.offered(offer(2), out)!;
     expect(got.primary.map(o => o.choice)).toEqual(['a0', 'a1', 'travel:yard']);
     expect(got.primary[2]).toEqual({ choice: 'travel:yard', command: 'travel:yard', label: 'Out to the churchyard',
-      type: 'journey', aspects: [], marks: [], minutes: 4 });
+      type: 'journey', aspects: [], marks: [], leaves: true, minutes: 4 });
   });
   it('takes the last of four that are full, what it displaces the first of the rest', () => {
     const got = Compass.offered(offer(4, [act('r0')]), out)!;
