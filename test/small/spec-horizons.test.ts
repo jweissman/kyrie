@@ -177,6 +177,7 @@ import kept from '../../ratchets.json';
 // +1: a lens of more than four by its question's pages, the terminal and the runner beside it, on the inhabitants
 // (four3-1219, OR-8960).
 // +1: fewer questions at the decision's askers, the same answers, on the kernel (perf-1220, OR-9100 to OR-9102).
+// +1: a temperament's rules asked of whom the company faces, on inhabitants and canon (act-1221, OR-9140).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

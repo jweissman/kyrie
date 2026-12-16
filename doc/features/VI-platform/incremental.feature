@@ -897,3 +897,16 @@ Feature: Incremental computation
       the light, the way on through rooms been to (onward), what a way seeks (sought), which AimContinuity still reads
       from the screen; AimAside's own topology; and the Stand read by the session and every client alike)
     When: M22-beta, Instruments
+
+  @OR-9140
+  Scenario: A temperament's rules are asked of whom the company faces, not of every temperament in the country
+    Spec: test/small/temper-facing.test.ts
+    In: a temperament's rules asked of whom the company faces (OR-9140)
+    Test: bind ?g from those standing with a company before asking a temperament, and fire as before
+    Sources: OR-8596 (act-1221): the temper_* rules of data/rules/inhabitants.kyr asked faced() (whether anyone of a
+      temperament stands where a company does) and then temperament(?g, …) over the whole country, 143 facts for
+      temper_warns (its temperament open) whenever faced() held; facing(?g) and waylaying(?g) bind ?g from the company's
+      place first, each binding's variables in the same order, so every instance's id stands. The watch's temper_*
+      rules over the golden walk's 42 decisions 1.91 -> 1.35 ms a decision (temper_warns 0.63 -> 0.21). Held by an
+      oracle beside play (each CampaignTick.found of such a rule solved without facing(?g) too, 977 calls over
+      asks-oracle's walks, none differing in instances or order) and asks-oracle's 589 lines byte for byte
