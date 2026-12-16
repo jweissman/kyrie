@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { ObservationText, Endings } from 'kyr-lang';
+import { ObservationText, Endings, WorldChange } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import type { CombatEvent } from '../model';
 import { Content } from '../content';
@@ -125,9 +125,9 @@ export class Obituary {
   // Where the company was when it happened: where the last move up to then had taken it (it may have gone on since,
   // carrying whoever fell).
   private static scene(campaign: Campaign, event: CampaignEvent): string | undefined {
-    const moved = new RegExp(`^\\+ at\\(${campaign.playerActor ?? 'party'}, ([^)]+)\\)$`), history = campaign.history;
+    const who = campaign.playerActor ?? 'party', history = campaign.history;
     for (const e of history.slice(0, history.indexOf(event) + 1).reverse()) {
-      const at = e.changes.map(c => moved.exec(c)?.[1]).find(Boolean);
+      const at = WorldChange.of(e.changes, 'at').find(a => a.length === 2 && a[0] === who)?.[1];
       if (at) { return at; }
     }
     return undefined;

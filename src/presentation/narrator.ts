@@ -1,4 +1,5 @@
 import { ContestedOpening } from '../campaign/contested-opening';
+import { WorldChange } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
@@ -323,12 +324,13 @@ export class Narrator {
   }
   // Whether the company has just come out from under a roof (or the ground): where it was before the command.
   private static cameOut(campaign: Campaign, event: CampaignEvent): boolean {
-    const player = campaign.playerActor, left = event.changes.map(c => new RegExp(`^- at\\(${player}, (.+)\\)$`).exec(c)?.[1])
-      .find(Boolean);
+    const player = campaign.playerActor, left = WorldChange.of(event.changes, 'at', '-')
+      .find(a => a.length >= 2 && a[0] === player)?.slice(1).join(', ');
     return !left || PlaceShelter.of(campaign, left) !== 'outdoors';
   }
   private static skyTurned(event?: CampaignEvent): boolean {
-    return !!event?.changes.some(c => /state\([^,]*sky,/.test(c));
+    return !!event?.changes.some(c => { const s = c.includes('state(') ? WorldChange.read(c) : undefined;
+      return s?.name === 'state' && s.args.length >= 2 && s.args[0]!.endsWith('sky'); });
   }
   // Who and what is here: as they can be seen now, or simply who they are.
   // Whoever fell in the fight just told: told dead by it, not again as lying dead above its telling ("The rats lie

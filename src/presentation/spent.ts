@@ -1,4 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import { WorldChange } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { LedAgain } from './led-again';
@@ -94,9 +95,9 @@ export class Spent {
   // where the company stands, the attention paid it in passing, its body's hours (LedAgain.passing), the clock or the
   // world's own state (the dark).
   private static touched(change: string, here: string | undefined): string[] {
-    const m = /^[+-~]?\s*(\w+)\(([^)]*)\)/.exec(change);
-    if (!m || LedAgain.passing.has(m[1]!)) { return []; }
-    const args = m[2]!.split(',').map(a => a.trim()).filter(Boolean);
+    const c = WorldChange.read(change);
+    if (!c || LedAgain.passing.has(c.name)) { return []; }
+    const args = c.args.filter(Boolean);
     // The world's own hours and skies (dark(), the clock) are no change of the place's.
     if (!args.length || args.includes('clock')) { return []; }
     return [...here ? [here] : [], ...args];
