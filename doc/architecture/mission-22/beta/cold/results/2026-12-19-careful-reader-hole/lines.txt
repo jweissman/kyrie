@@ -1,0 +1,22 @@
+{"look":true}
+{"act":"company/0:Put your eye to the gap in the hurdle"}
+{"act":"holearmymorning__names#look"}
+{"act":"hole__drummer#talk"}
+{"act":"holearmymorning__crock#look"}
+{"act":"holearmymorning__standard#look"}
+{"act":"company/0:Search here"}
+{"act":"holearmymorning__dog/0:Attack"}
+{"act":"fight:melee:holearmymorning__dog_person"}
+{"act":"fight:through"}
+{"act":"exit:region__s1_hole_farm"}
+{"act":"holearmymorning__straggler/0:Let Lovel speak to the straggler"}
+{"act":"exit:region__s1_hole_road"}
+{"act":"holearmymorning__head#look"}
+{"act":"exit:region__s1_hole_farm"}
+{"act":"exit:region__s1_hole_hole"}
+{"act":"holearmymorning__standard#look"}
+{"follow":"origin__work"}
+{"act":"exit:region__s1_hole_farm"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper#talk"}

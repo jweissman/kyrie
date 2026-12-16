@@ -1,0 +1,41 @@
+{"act":"company/0:Put your eye to the gap in the hurdle"}
+{"act":"holearmymorning__names#look"}
+{"act":"holearmymorning__crock#look"}
+{"act":"hole__drummer#talk"}
+{"act":"holearmymorning__standard#look"}
+{"act":"company/0:Search here"}
+{"act":"holearmymorning__dog/0:Attack"}
+{"act":"fight:melee:holearmymorning__dog_person"}
+{"act":"fight:ranged:holearmymorning__dog_person"}
+{"act":"exit:region__s1_hole_farm"}
+{"act":"pass_off(holearmymorning__straggler)"}
+{"act":"fight:melee:holearmymorning__straggler_person"}
+{"act":"fight:ranged:holearmymorning__straggler_person"}
+{"act":"exit:region__s1_hole_road"}
+{"act":"holearmymorning__head#look"}
+{"act":"exit:region__s1_hole_farm"}
+{"act":"exit:region__s1_hole_hole"}
+{"act":"holearmymorning__standard#look"}
+{"act":"exit:region__s1_hole_farm"}
+{"act":"exit:region__s1_approach"}
+{"act":"origin__pedlar/0:Stand up to the robbers · an even chance · one try"}
+{"act":"fight:melee:origin__robbers_person"}
+{"act":"fight:ranged:origin__robbers_person"}
+{"act":"fight:ranged:origin__robbers_person"}
+{"act":"fight:melee:origin__robbers_person_2"}
+{"act":"fight:ranged:origin__robbers_person_2"}
+{"act":"fight:melee:origin__robbers_person_2"}
+{"act":"exit:region__s1_green"}
+{"act":"region__s1_th_wat#talk"}
+{"act":"region__s1_th_wat#talk"}
+{"act":"take_leave(region__s1_th_wat)"}
+{"act":"exit:region__s1_shrine"}
+{"act":"region__s1_altar/0:Leave an offering, and ask the god's favour for Nest · 2 coin"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__s1_priest#talk"}
+{"act":"take_leave(region__s1_priest)"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper/0:Talk/0:Say you have come for herbs"}

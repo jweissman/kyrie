@@ -10,7 +10,8 @@ Module adit "Under the fall" {
   // a fact said once the badger no longer stands between it and the prop (Ivor Lloyd, who cuts the lord's coal out of
   // the old drift by night, sits on the prop's far end to keep in the boy who saw his cart). Ivor is resolved four
   // ways, each a change the world keeps: talked round (persuasion, through the gap over the prop, light or none): he
-  // lifts the prop and goes home; hailed by Dai, whose father he owes (sure, with Dai along): he lifts it for the boy;
+  // lifts the prop and goes home; hailed by Dai, whose father he owes (sure, with Dai along, the one word then said
+  // over the prop, so that the prop's own row stays one): he lifts it for the boy;
   // tricked (deception: the reeve's men on the road): he runs with his cart, the prop left down for the company to lift;
   // or paid with the old pinch-bar the badger's scrapings turned up: he levers the prop up with it and goes off with
   // it. The badger in the drift, two ways past it (fought, or fed the bread into its sett), is the first fight, met
@@ -92,7 +93,7 @@ Module adit "Under the fall" {
   Action talk_ivor(actor: group, site: place) "Tell Ivor over the fallen prop that nobody will hear of his coal" {
     Description "Talked round, he lifts the prop and goes home. Fail, and he has heard enough.".
     Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
-      and at(ivor, mouth) and not ivorDone(actor) and not ivorDeaf(actor).
+      and at(ivor, mouth) and not ivorDone(actor) and not ivorDeaf(actor) and not travelsWith(dai, actor).
     Time 5 minutes.
     Resolve check(actor, persuasion, dc_ivor_fear).
     On success { Assert ivorTalked(actor). Assert state(prop, raised). Retract at(ivor, mouth). Assert knows(actor, ivor_home). }
@@ -124,7 +125,7 @@ Module adit "Under the fall" {
   Action pay_ivor(actor: group, site: place) "Push the old pinch-bar out under the fallen prop to Ivor" {
     Description "A good bar, and a coal-cutter's want.".
     Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
-      and at(ivor, mouth) and not ivorDone(actor) and holding(actor, crowbar).
+      and at(ivor, mouth) and not ivorDone(actor) and holding(actor, crowbar) and not travelsWith(dai, actor).
     Time 3 minutes.
     On success { Spend crowbar from actor. Assert ivorPaid(actor). Assert state(prop, raised). Retract at(ivor, mouth). Assert knows(actor, ivor_paid). }
     Result "A hand takes the bar. Its point goes in under the prop from outside, and the prop comes up groaning. Ivor goes off down the hill with his cart and the bar.".

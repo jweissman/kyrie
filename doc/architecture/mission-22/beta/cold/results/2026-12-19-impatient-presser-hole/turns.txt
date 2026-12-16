@@ -1,0 +1,1051 @@
+== turn 0 arrive | at region__s1_hole_hole | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > the hiding-hole under the orchard · 30 Haysel, morning
+  > Overhead the host out of the trees goes over the hurdle like thunder, earth sifting down at every hoof, and close by in the black Lovel holds his breath while a dog growls low in its throat.
+  > Need: Dark, a light to hand
+  > Provisions: Food for 2 days · Nothing lit · 1 torch, 1 candle to spare.
+  [led] ["light_item(region__party_1__torch)"]
+  [need] ["Dark, a light to hand"]
+  [going] {"kind": "gilded", "act": "light:region__party_1__torch", "said": "Your aim’s way goes on into the dark: light what you carry."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do.")]
+  P light:region__party_1__torch | Aud: light a torch ['undertaking']  
+  P light:region__party_1__candle | Aud: light a candle []  
+  P company/0:Put your eye to the gap in the hurdle | Put your eye to the gap in the hurdle ['exploration']  10
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 1 outcome | at region__s1_hole_hole | Aud, human warrior, 14 of 14 | purse {'coin': 12, 'rations': 2}
+  > You light a torch.
+  > The last of the army goes over while you hold the light low. When it is quiet you work the gap in the hurdle wider, and grey light comes down into the hole.
+  > The banner’s cloth is older than any army that could carry it: older than the kingdom, by its stitching, which is not of any arms you know.
+  > A hole as deep as a man is tall, cut square in the clay under the orchard, its roof held up by an oak post and a hurdle laid over it under turf.
+  > In a niche cut into the clay wall stands a brown crock stopped with wax, where the farm hid it.
+  > Names are cut into the oak post that holds the roof, one under another, with marks beside them.
+  > The hurdle you pulled over you is laid across the top of the hole, turf on it.
+  > The hurdle will not lift: a dead horse is down across it.
+  > Through the gap in the hurdle hangs the end of a banner, so old its dye has gone the colour of dust, its stitching catching the light.
+  > Lovel is crouched against the clay with a drum held to his chest, white in the grey light.
+  > Lovel would join the company: a human thief of level 1, asking nothing. Can defend, dodge, poison weapon, smoke screen, backstab, dirty trick.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_out', 'Lovel is down here with you. Keep together, and get out.')]
+  P holearmymorning__dog/0:Attack | Attack a dog ['danger'] ['fight'] 10
+  P follow:holearmymorning__hidden_out | Resolve to keep together []  
+  P hole__drummer#talk | Ask Lovel to join the company ['exploration', 'companionship']  
+  P holearmymorning__crock#look | Collect the farm's crock for Aud ['payoff']  
+  R company/0:Search here | Search here  ['warned'] 20
+  R holearmymorning__names#look | Read the names cut in the roof-post ['exploration', 'knowledge']  
+  R holearmymorning__hurdle#look | Put your shoulder to the hurdle ['exploration']  
+  R holearmymorning__standard#look | Draw the banner down into the hole ['exploration', 'wonder']  
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 240
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+1 hidden routine rests)
+== turn 2 fight | at None | None
+  > You fall on the dog.
+  > A dog goes for Aud, snarling.
+  > Aud 14/14 | against you: a dog 6/6
+  aims: []
+  P fight:melee:holearmymorning__dog_person | Melee Attack at a dog ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:cleave:holearmymorning__dog_person | Cleave at a dog ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:holearmymorning__dog_person | Sweeping Strike at a dog ['danger']  
+  R fight:taunt:holearmymorning__dog_person | Taunt at a dog ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  (+0 hidden routine rests)
+== turn 3 fight | at None | None
+  > Aud hits the dog with the battleaxe, for 5. The blow does not tear the dog's armour.
+  > The dog's bite catches Aud, for 8. Aud winces, and still looks round to see who else is hurt.
+  > A dog goes for Aud, snarling. That could bring Aud down.
+  > Aud 6/14 | against you: a dog 1/6
+  aims: []
+  P fight:melee:holearmymorning__dog_person | Melee Attack at a dog ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:cleave:holearmymorning__dog_person | Cleave at a dog ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:holearmymorning__dog_person | Sweeping Strike at a dog ['danger']  
+  R fight:taunt:holearmymorning__dog_person | Taunt at a dog ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  (+0 hidden routine rests)
+== turn 4 outcome | at region__s1_hole_hole | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > Aud hits the dog with the battleaxe, for 10. It falls. A dog is beaten, and yields.
+  > The fight is won.
+  > The dog breaks off and is gone into the roots at the back of the hole.
+  > Where the dog went, the roots at the back of the hole still swing: behind them a low creep runs off under the orchard, propped with old boards, and the smell of smoke comes along it.
+  > Need: Aud: 6 of 14
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_go', 'Go out by the creep, the way the dog came in.')]
+  P exit:region__s1_hole_farm | Up to the burned farm ['exploration']  10
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P hole__drummer#talk | Talk to Lovel — ask to join the company ['companionship']  
+  P holearmymorning__crock#look | Collect the farm's crock for Aud ['payoff']  
+  R company/0:Search here | Search here   20
+  R holearmymorning__names#look | Read the names cut in the roof-post ['exploration']  
+  R holearmymorning__hurdle#look | Put your shoulder to the hurdle ['exploration']  
+  R holearmymorning__standard#look | Draw the banner down into the hole ['exploration', 'wonder']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+1 hidden routine rests)
+== turn 5 outcome | at region__s1_hole_hole | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Stay by me,’ you say, and Lovel nods too many times. ‘I won’t go back to them,’ he says. ‘Not if they flog me for it.’
+  > Lovel joins you.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_go', 'Go out by the creep, the way the dog came in.')]
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P exit:region__s1_hole_farm | Up to the burned farm ['exploration']  10
+  P holearmymorning__crock#look | Collect the farm's crock for Aud ['payoff']  
+  P holearmymorning__standard#look | Draw the banner down into the hole ['wonder', 'exploration']  
+  R company/0:Search here | Search here   20
+  R holearmymorning__names#look | Read the names cut in the roof-post ['exploration']  
+  R holearmymorning__hurdle#look | Put your shoulder to the hurdle ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+1 hidden routine rests)
+== turn 6 outcome | at region__s1_hole_hole | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > Aud takes the farm’s crock.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_go', 'Go out by the creep, the way the dog came in.')]
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P exit:region__s1_hole_farm | Up to the burned farm ['exploration']  10
+  P holearmymorning__standard#look | Draw the banner down into the hole ['wonder', 'exploration']  
+  P holearmymorning__names#look | Read the names cut in the roof-post ['exploration']  
+  R company/0:Search here | Search here   20
+  R holearmymorning__hurdle#look | Put your shoulder to the hurdle ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+1 hidden routine rests)
+== turn 7 outcome | at region__s1_hole_hole | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > The army’s standard lies across the floor of the hole: a staff of black wood and a cloth so old the dye has gone, stitched with lines that are not any king’s arms. The staff’s head has been wrenched off; its socket is torn bright.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_go', 'Go out by the creep, the way the dog came in.')]
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P exit:region__s1_hole_farm | Up to the burned farm ['exploration']  10
+  P holearmymorning__names#look | Read the names cut in the roof-post ['exploration']  
+  P holearmymorning__hurdle#look | Put your shoulder to the hurdle ['exploration']  
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   220
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+1 hidden routine rests)
+== turn 8 outcome | at region__s1_hole_hole | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > Cut into the post, name under name, each with its year: the families who hid here when armies came, the oldest so worn the letters are another alphabet. At the foot, newer than all of them: WHEN THE HURDLE WILL NOT LIFT THE CREEP RUNS TO THE BYRE.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_go', 'Go out by the creep, the way the dog came in.')]
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P exit:region__s1_hole_farm | Up to the burned farm ['exploration']  10
+  P holearmymorning__hurdle#look | Put your shoulder to the hurdle ['exploration']  
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   760
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   220
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+1 hidden routine rests)
+== turn 9 arrive | at region__s1_hole_farm | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > the burned farm · rainy
+  > The farmhouse is a black shell, its roof gone, its smoke going straight up into a sky the army has left empty. The yard is trodden to mud by a thousand feet.
+  > A straggler is here.
+  > You see the dead horse.
+  > On the dead horse sits a soldier in a torn coat, a spear across his knees. He gets up, and does not put the spear down.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_farm', "Someone is going through what the fire left of the farm. Whatever was taken from the standard went with the army's stragglers.")]
+  P holearmymorning__straggler/0:Let Lovel speak to the straggler | Let Lovel speak to the straggler ['danger', 'knowledge']  3
+  P holearmymorning__straggler/0:Attack | Attack a straggler ['danger'] ['fight'] 10
+  P exit:region__s1_hole_hole | Down to the hiding-hole under the orchard [] ['warned'] 10
+  P exit:region__s1_approach | To the causeway into Valeborough ['exploration'] ['warned'] 20
+  R holearmymorning__horse#look | Drag the dead horse off the hurdle ['exploration']  
+  R talk_round(holearmymorning__straggler) | Ask a straggler to let you by · an even chance · one try   
+  R face_down(holearmymorning__straggler) | Warn a straggler off · an even chance · one try   
+  R pass_off(holearmymorning__straggler) | Tell a straggler you are after the same thing · an even chance · one try   
+  R exit:region__s1_hole_road | To the army's road over the ridge ['exploration'] ['warned'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+1 hidden routine rests)
+== turn 10 outcome | at region__s1_hole_farm | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > Lovel steps out in front of you with his hands open. ‘Hob,’ he says. ‘It’s me, from the drums. They’re with me.’ The straggler looks at the boy, and at you, and grounds the spear.
+  > The straggler spits, and digs in his sack, and holds out a tassel of old gold thread on a bronze pin. ‘Off the flag,’ he says. ‘The corporal wrenched its head off for the bronze and lost it when the horse went down. Up there, over the ridge, where the crow is.’ He shoulders his sack and goes off down the lane.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_head', "The standard's head went up the army's road: find it.")]
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P exit:region__s1_hole_road | To the army's road over the ridge ['exploration']  10
+  P holearmymorning__horse#look | Drag the dead horse off the hurdle ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_approach | To the causeway into Valeborough ['exploration']  20
+  R exit:region__s1_hole_hole | Down to the hiding-hole under the orchard   10
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+3 hidden routine rests)
+== turn 11 arrive | at region__s1_hole_road | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > the army's road over the ridge
+  > The army’s road goes over the ridge, trodden a hundred feet wide. What an army drops lies along it: a boot, a broken wheel, a drum-stick.
+  > You see the standard’s bronze head.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_head', "The standard's head went up the army's road: find it.")]
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P travel:region__s1_approach | To the causeway into Valeborough ['exploration']  30
+  P exit:region__s1_hole_farm | To the burned farm []  10
+  R holearmymorning__head#look | Collect the standard's bronze head for Aud   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   740
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   200
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+2 hidden routine rests)
+== turn 12 outcome | at region__s1_hole_road | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > Aud takes the standard’s bronze head.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:origin__work | Resolve to go to Selene's house []  
+  P travel:region__s1_approach | To the causeway into Valeborough ['exploration']  30
+  P exit:region__s1_hole_farm | To the burned farm []  10
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   740
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   200
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+2 hidden routine rests)
+== turn 12 inspect | at region__s1_hole_road | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > the army's road over the ridge · 30 Haysel, 8:47 a.m. · rainy
+  > The army’s road goes over the ridge, trodden a hundred feet wide. What an army drops lies along it: a boot, a broken wheel, a drum-stick.
+  > Following: Go to Selene's house and ask after the work in Valeborough that others will not do.
+  > Need: Aud: 6 of 14
+  > Sky: Daylight.
+  > Provisions: Food for 2 days · Aud's torch, put out with an hour left · 2 candles to spare.
+  [led] ["travel:region__s1_taproom", "go(holearmymorning__ruts,region__s1_hole_farm)"]
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [going] {"kind": "step", "act": "travel:region__s1_taproom"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Selene's house and ask after the work in Valeborough that others will not do."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P travel:region__s1_taproom | To Selene's house ['undertaking', 'exploration']  41
+  P exit:region__s1_hole_farm | To the burned farm ['exploration']  10
+  P travel:region__s1_approach | To the causeway into Valeborough ['exploration']  30
+  P travel:region__s1_green | To the landing at Valeborough ['exploration']  40
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   740
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   200
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+0 hidden routine rests)
+== turn 13 arrive | at region__s1_taproom | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > Selene's house
+  > A peat fire in the middle of the floor, and the smoke going up through the reed thatch. Eel-traps hang from the rafters, and bundles of cut reed stand by the door.
+  > ‘Kelp there is looking for work,’ says Selene. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > You see the cards on the window table.
+  > The children of Valeborough play at Garrick Thorne killing the Blackwater wolf. He is the town’s hero. Wax runs out under a narrow door off the green, white and warm. Valeborough is the one place on this shore where a boat lies safe in a blow, so everything that comes over the Palepool comes in here. The oldest house in Valeborough is the Underhills’. Beyond the last staithe at Valeborough the fen goes out flat to an island of stones.
+  > Following: Ask Selene, reed-cutter and eel-seller at Valeborough, about the fen: what pays in Valeborough comes out of them.
+  [led] ["region__s1_wood_asked"]
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [going] {"kind": "step", "act": "region__s1_innkeeper#talk"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('origin__work_woods', 'Ask Selene, reed-cutter and eel-seller at Valeborough, about the fen: what pays in Valeborough comes out of them.'), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P region__s1_innkeeper#talk | Ask Selene about the fen ['undertaking', 'knowledge', 'payoff']  
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  2
+  P region__s1_traveller#talk | Kelp: whether he would come along ['companionship', 'knowledge']  
+  P region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   700
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+5 hidden routine rests)
+== turn 14 outcome | at region__s1_taproom | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Go along the dyke from the end of the boards,’ says Selene. ‘Bring back bog-myrtle: there’s a price for it here. Mind the reed-runs to the mere: a pike took a dog there last summer.’
+  > Selene looks at your boots before your face.
+  > ‘You’re no reed-cutter. What brings you out to the fen?’
+  > An aim: The old stones lie at the end of the dyke · follow 1
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [next] {"text": "The old stones lie at the end of the dyke, on the island in the fen.", "follow": "region__s1_wood_go"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P region__s1_innkeeper#talk | Say you are going out to the old stones ['exploration', 'knowledge', 'payoff']  
+  P follow:region__s1_wood_go | Take up this aim []  
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  2
+  P region__s1_traveller#talk | Kelp: whether he would come along ['companionship', 'knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_innkeeper/0:Talk/0:Say you have come for herbs | Say you have come for herbs ['exploration', 'knowledge', 'payoff']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Say you are only passing through · an even chance · one try | Say you are only passing through · an even chance · one try ['knowledge']  1
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Aud to read the fen | Pay Selene 5 coin to teach Aud to read the fen ['exploration']  60
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Lovel to read the fen | Pay Selene 5 coin to teach Lovel to read the fen ['exploration']  60
+  R region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   700
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+6 hidden routine rests)
+== turn 15 outcome | at region__s1_taproom | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Then take the dyke,’ says Selene. ‘It goes straight out to them, above the reeds. Ask at the shrine before you go: Jessica knows what is under the stones.’
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_innkeeper#talk | Ask Selene what the matter is in Valeborough ['exploration', 'knowledge', 'payoff']  
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  2
+  P region__s1_traveller#talk | Kelp: whether he would come along ['companionship', 'knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_innkeeper/0:Haggle with Selene · an even chance · one try | Haggle with Selene · an even chance · one try ['exploration', 'knowledge', 'payoff']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Aud to read the fen | Pay Selene 5 coin to teach Aud to read the fen ['exploration']  60
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Lovel to read the fen | Pay Selene 5 coin to teach Lovel to read the fen ['exploration']  60
+  R region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   700
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+6 hidden routine rests)
+== turn 16 outcome | at region__s1_taproom | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Water, and the price of eels,’ says Selene. ‘What comes in off the fen comes through here.’
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('region__s1_job1_work_aim', 'Ask Selene what work is chalked on the board.'), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_innkeeper#talk | Ask Selene what work there is ['exploration', 'knowledge', 'payoff']  
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  2
+  P region__s1_traveller#talk | Kelp: whether he would come along ['companionship', 'knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_innkeeper/0:Haggle with Selene · an even chance · one try | Haggle with Selene · an even chance · one try ['exploration', 'knowledge', 'payoff']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Aud to read the fen | Pay Selene 5 coin to teach Aud to read the fen ['exploration']  60
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Lovel to read the fen | Pay Selene 5 coin to teach Lovel to read the fen ['exploration']  60
+  R region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   700
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+6 hidden routine rests)
+== turn 17 outcome | at region__s1_taproom | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘Amice Hale went down into the passage-grave and did not come up,’ says Selene. ‘Last chalked in the back-stone. Bring back the tally-stick: 11 coin.’
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  2
+  P region__s1_traveller#talk | Kelp: whether he would come along ['companionship', 'knowledge']  
+  P region__s1_innkeeper#talk | Ask Selene whose boots stand at the stair ['payoff', 'knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_innkeeper/0:Haggle with Selene · an even chance · one try | Haggle with Selene · an even chance · one try ['exploration', 'knowledge', 'payoff']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Aud to read the fen | Pay Selene 5 coin to teach Aud to read the fen ['exploration']  60
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Lovel to read the fen | Pay Selene 5 coin to teach Lovel to read the fen ['exploration']  60
+  R region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   700
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+6 hidden routine rests)
+== turn 18 outcome | at region__s1_taproom | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > ‘The lodger’s, gone under the stones since spring,’ says Selene. ‘Open his trunk, and half of it is yours.’
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P exit:region__s1_lg_room | To the lodger's room under the eaves ['exploration']  2
+  P follow:region__s1_wood_go | Take up this aim []  
+  P region__s1_traveller#talk | Kelp: whether he would come along ['companionship', 'knowledge']  
+  P region__s1_innkeeper#talk | Ask Selene who drew the map by the door ['payoff', 'knowledge']  
+  R region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_innkeeper/0:Haggle with Selene · an even chance · one try | Haggle with Selene · an even chance · one try ['exploration', 'knowledge', 'payoff']  
+  R region__s1_th_garrick#talk | Talk to Garrick Thorne   
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Aud to read the fen | Pay Selene 5 coin to teach Aud to read the fen ['exploration']  60
+  R region__s1_innkeeper/0:Pay Selene 5 coin to teach Lovel to read the fen | Pay Selene 5 coin to teach Lovel to read the fen ['exploration']  60
+  R region__s1_th_garrick/0:Watch Garrick Thorne's sword hand · an even chance | Watch Garrick Thorne's sword hand · an even chance ['knowledge']  10
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   700
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+7 hidden routine rests)
+== turn 19 arrive | at region__s1_lg_room | Aud, human warrior, 6 of 14 | purse {'coin': 12, 'rations': 2}
+  > the lodger's room under the eaves
+  > A cot and a candle-end on a saucer. A map of the fen is pinned over the bed, three crosses on it in ink.
+  > You see the lodger’s trunk.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  4
+  P region__s1_lg_trunk#look | Force the lodger's trunk · likely ['exploration', 'knowledge']  
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   690
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  R exit:region__s1_taproom | To Selene's house ['companionship']  2
+  (+7 hidden routine rests)
+== turn 20 outcome | at region__s1_lg_room | Aud, human warrior, 6 of 14 | purse {'coin': 21, 'rations': 2}
+  > The lock tears out of the wood. Under a cloak lie a lantern and eighteen coins, nine of them the keeper’s. At the bottom is a small book.
+  > Aud takes a lantern.
+  > You gain 9 coin.
+  > The lodger’s trunk stands open and empty, its lid against the wall.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  4
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   670
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   130
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  R exit:region__s1_taproom | To Selene's house ['companionship']  2
+  (+7 hidden routine rests)
+== turn 20 inspect | at region__s1_lg_room | Aud, human warrior, 6 of 14 | purse {'coin': 21, 'rations': 2}
+  > the lodger's room under the eaves · 30 Haysel, 9:50 a.m. · rainy
+  > A cot and a candle-end on a saucer. A map of the fen is pinned over the bed, three crosses on it in ink.
+  > Aud makes the brawn check (d20 17 + strength 3 + brawn 2 = 22 against 13).
+  > Following: The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.
+  > Need: Aud: 6 of 14
+  > Provisions: Food for 2 days · Aud's torch, put out with an hour left · 2 candles to spare · a lamp, and no oil for it.
+  [led] ["travel:region__s1_wood_stones", "go(region__s1_lg_stair,region__s1_taproom)"]
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [going] {"kind": "step", "act": "travel:region__s1_wood_stones"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones lie at the end of the dyke, on the island in the fen. Nobody in Valeborough goes out there.'), ('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P travel:region__s1_wood_stones | To the fallen stones on the island ['undertaking', 'exploration']  63
+  P travel:region__s1_shop | To Velana's store ['exploration']  4
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  4
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   670
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   130
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  R exit:region__s1_taproom | To Selene's house ['companionship']  2
+  (+5 hidden routine rests)
+== turn 21 arrive | at region__s1_wood_stones | Aud, human warrior, 6 of 14 | purse {'coin': 21, 'rations': 2}
+  > the fallen stones on the island
+  > On the island the turf rises to a long mound. Great grey stones lie fallen along it, set in a row once by Altusvisus.
+  > You see the humming stone.
+  > Following: Between two of the fallen stones on the island in the fen a stair goes down into the dark. Take more light than seems sensible.
+  [led] ["go(region__s1_wood_down,region__s1_ud)"]
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [going] {"kind": "step", "act": "exit:region__s1_ud"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('region__s1_wood_below', 'Between two of the fallen stones on the island in the fen a stair goes down into the dark. Take more light than seems sensible.'), ('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['undertaking', 'companionship']  2
+  P travel:region__s1_shrine | To the shrine of Belenus ['exploration']  61
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P travel:region__s1_green | To the landing at Valeborough []  60
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_wood_edge | To the end of the causeway   40
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   610
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   70
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+8 hidden routine rests)
+== turn 22 arrive | at region__s1_ud | Aud, human warrior, 6 of 14 | purse {'coin': 21, 'rations': 2}
+  > the stair under the fallen stones
+  > The stair ends at a door of dressed stone set in the island’s clay, older than the peat over it. On the lintel, cut in the old script: ALTUSVISUS.
+  > You see the marks on the kerb-stones.
+  > The steps come out on a ledge over a hall that could hold the whole of Valeborough. Black water fills it from wall to wall, still as glass, and your light lies on it and does not sink.
+  > An aim: Search the back-stone · follow 1
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [next] {"text": "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick.", "follow": "region__s1_job1_aim"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_job1_aim | Resolve to search the back-stone []  
+  P region__s1_ud_waiting#talk | Talk to Emmot ['companionship']  
+  P company/0:Search here | Search here ['knowledge']  20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_wood_stones | Up to the fallen stones on the island   2
+  R exit:region__s1_ud_barrow_mouth | Into the barrow on the island by the way in ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 610
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 70
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+2 hidden routine rests)
+== turn 23 outcome | at region__s1_ud | Aud, human warrior, 6 of 14 | purse {'coin': 21, 'rations': 2}
+  > ‘My brother went down at the turn of the year,’ says Emmot. ‘I will come for 6 coin. If we find him, we bring him up.’
+  > Emmot would join the company: a human warrior of level 1, asking 6 coin. Can defend, guard, taunt, steel yourself, cleave, prepare charge, charge, set spear, second wind, sweeping strike.
+  [company] ["Lovel, human thief, 8 of 8"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_job1_aim | Resolve to search the back-stone []  
+  P region__s1_ud_waiting#talk | Ask Emmot to join the company ['companionship']  
+  P exit:region__s1_wood_stones | Up to the fallen stones on the island []  2
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_ud_barrow_mouth | Into the barrow on the island by the way in ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 610
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 70
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+2 hidden routine rests)
+== turn 24 outcome | at region__s1_ud | Aud, human warrior, 6 of 14 | purse {'coin': 15, 'rations': 2}
+  > Emmot weighs the coin, and nods. ‘For that, I’ll go as far as you like.’
+  > You give up 6 coin (15 left); Emmot joins you.
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 13 of 13"]
+  [need] ["Aud: 6 of 14"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P follow:region__s1_job1_aim | Resolve to search the back-stone []  
+  P exit:region__s1_wood_stones | Up to the fallen stones on the island []  2
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_ud_waiting#talk | Talk to Emmot ['knowledge']  
+  R exit:region__s1_ud_barrow_mouth | Into the barrow on the island by the way in ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 60
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+3 hidden routine rests)
+== turn 24 inspect | at region__s1_ud | Aud, human warrior, 6 of 14 | purse {'coin': 15, 'rations': 2}
+  > the stair under the fallen stones · 30 Haysel, 11:00 a.m.
+  > The stair ends at a door of dressed stone set in the island’s clay, older than the peat over it. On the lintel, cut in the old script: ALTUSVISUS.
+  > Nothing lives on the ledge. A grey scum lies on the water by the door, and no reed grows in it.
+  > Marks run along the kerb-stones of the forecourt in the old script.
+  > Following: Search the back-stone, in the passage-grave, for Amice Hale's tally-stick.
+  > Need: Aud: 6 of 14
+  > Provisions: Food for 2 days · Aud's torch, 50 minutes left · 1 torch, 3 candles to spare · a lamp, and no oil for it.
+  [led] ["go(region__s1_ud_in,region__s1_ud_barrow_mouth)"]
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 13 of 13"]
+  [need] ["Aud: 6 of 14"]
+  [going] {"kind": "step", "act": "exit:region__s1_ud_barrow_mouth"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P exit:region__s1_ud_barrow_mouth | Into the barrow on the island by the way in ['undertaking', 'exploration']  2
+  P exit:region__s1_wood_stones | Up to the fallen stones on the island []  2
+  R company/0:Search here | Search here   20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_ud_waiting#talk | Talk to Emmot ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 60
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+3 hidden routine rests)
+== turn 25 arrive | at region__s1_ud_barrow_mouth | Aud, human warrior, 6 of 14 | purse {'coin': 15, 'rations': 2}
+  > the forecourt
+  > Standing stones make a court in the dark under the island. It curves in to a low door under a lintel of one stone.
+  > The ferocious dead of the mound are here: zombies. Each is a decaying body with vacant eyes and stiff movements.
+  > Coming along the passage toward you: the dead of the mound.
+  > Following: Search the back-stone, in the passage-grave, for Amice Hale's tally-stick.
+  > Need: Aud: 6 of 14 · Step the wire as you would a snare-line, high and slow: needs woodcraft
+  [led] ["change_thing(region__s1_ud_barrow_passage_snare_spring)"]
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 13 of 13"]
+  [need] ["Aud: 6 of 14", "Step the wire as you would a snare-line, high and slow: needs woodcraft"]
+  [going] {"kind": "step", "act": "exit:region__s1_ud_barrow_passage/0:Hook the wire with the pole and pull, from well back"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P exit:region__s1_ud_barrow_passage/0:Hook the wire with the pole and pull, from well back | Hook the wire with the pole and pull, from well back ['undertaking']  3
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['exploration']  2
+  P exit:region__s1_ud_barrow_passage/0:Pin the wire slack against the floor and step over it | Pin the wire slack against the floor and step over it ['exploration']  3
+  R company/0:Search here | Search here  ['warned'] 20
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R region__s1_ud_barrow_recess_dwellers/0:Attack | Attack the ferocious dead of the mound ['danger'] ['fight'] 10
+  R region__s1_ud_waiting#talk | Talk to Emmot ['knowledge']  
+  R exit:region__s1_ud_barrow_passage/0:Look at the tripwire/0:Look closely | Look closely at the tripwire ['exploration']  2
+  R exit:region__s1_ud_barrow_passage/0:Risk the tripwire — Aud goes first | To the long passage — risk the tripwire — Aud goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_barrow_passage/0:Risk the tripwire — Emmot goes first | To the long passage — risk the tripwire — Emmot goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_barrow_passage/0:Risk the tripwire — Lovel goes first | To the long passage — risk the tripwire — Lovel goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_barrow_passage/0:Look at the tripwire/0:Prod it with the pole | Prod the tripwire with the pole ['exploration']  2
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 600
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 60
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  (+3 hidden routine rests)
+== turn 26 fight | at None | None
+  > The ferocious dead of the mound come at you without a sound.
+  > The tripwire goes off at the pole's end: fear gas, spent on nothing.
+  > Zombie 1 shambles at Aud, clutching. That could bring Aud down.
+  > Zombie 2 shambles at Aud, clutching. That could bring Aud down.
+  > Zombie 3 shambles at Aud, clutching. That could bring Aud down.
+  > Aud 6/14 · Lovel 8/8 · Emmot 13/13 | against you: Zombie 1 6/6 · Zombie 2 6/6 · Zombie 3 7/7
+  aims: []
+  P fight:ranged:region__s1_ud_barrow_recess_dwellers_person | Ranged Attack at Zombie 1 ['danger']  
+  P fight:flee:hole__drummer_person | Flee []  
+  P fight:auto | Let Lovel fight this turn []  
+  R fight:ranged:region__s1_ud_barrow_recess_dwellers_person_2 | Ranged Attack at Zombie 2 ['danger']  
+  R fight:ranged:region__s1_ud_barrow_recess_dwellers_person_3 | Ranged Attack at Zombie 3 ['danger']  
+  R fight:defend:hole__drummer_person | Defend ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person | Dirty Trick at Zombie 1 ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person_2 | Dirty Trick at Zombie 2 ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person_3 | Dirty Trick at Zombie 3 ['danger']  
+  R fight:dodge:hole__drummer_person | Dodge ['danger']  
+  R fight:poison_weapon:hole__drummer_person | Poison Weapon ['danger']  
+  R fight:smoke_screen:hole__drummer_person | Smoke Screen ['danger']  
+  R fight:wait:hole__drummer_person | Wait ['danger']  
+  (+0 hidden routine rests)
+== turn 27 fight | at None | None
+  > Lovel shoots at Zombie 1 and misses.
+  > Zombie 1 shambles at Aud, clutching. That could bring Aud down.
+  > Zombie 2 shambles at Aud, clutching. That could bring Aud down.
+  > Zombie 3 shambles at Aud, clutching. That could bring Aud down.
+  > Aud 6/14 · Lovel 8/8 · Emmot 13/13 | against you: Zombie 1 6/6 · Zombie 2 6/6 · Zombie 3 7/7
+  aims: []
+  P fight:melee:region__s1_ud_barrow_recess_dwellers_person | Melee Attack at Zombie 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Aud fight this turn []  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_2 | Melee Attack at Zombie 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_3 | Melee Attack at Zombie 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person | Cleave at Zombie 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_2 | Cleave at Zombie 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_3 | Cleave at Zombie 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:prepare_charge:region__party_1 | Prepare Charge ['danger']  
+  R fight:second_wind:region__party_1 | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person | Sweeping Strike at Zombie 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_2 | Sweeping Strike at Zombie 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_3 | Sweeping Strike at Zombie 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person | Taunt at Zombie 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_2 | Taunt at Zombie 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_3 | Taunt at Zombie 3 ['danger']  
+  R fight:vigor_up:region__party_1 | Steel Yourself ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:hole__drummer_person | Guard at Lovel ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Emmot ['danger']  
+  (+0 hidden routine rests)
+== turn 28 fight | at None | None
+  > Aud uses Cleave on Zombie 1, and misses.
+  > Zombie 1 shambles at Aud, clutching. That could bring Aud down.
+  > Zombie 2 shambles at Aud, clutching. That could bring Aud down.
+  > Zombie 3 shambles at Aud, clutching. That could bring Aud down.
+  > Aud 6/14 · Lovel 8/8 · Emmot 13/13 | against you: Zombie 1 6/6 · Zombie 2 6/6 · Zombie 3 7/7
+  aims: []
+  P fight:melee:region__s1_ud_barrow_recess_dwellers_person | Melee Attack at Zombie 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Emmot fight this turn []  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_2 | Melee Attack at Zombie 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_3 | Melee Attack at Zombie 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person | Cleave at Zombie 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_2 | Cleave at Zombie 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_3 | Cleave at Zombie 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person | Sweeping Strike at Zombie 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_2 | Sweeping Strike at Zombie 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_3 | Sweeping Strike at Zombie 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person | Taunt at Zombie 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_2 | Taunt at Zombie 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_3 | Taunt at Zombie 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:region__party_1 | Guard at Aud ['danger']  
+  R fight:guard:hole__drummer_person | Guard at Lovel ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Emmot ['danger']  
+  (+0 hidden routine rests)
+== turn 29 fight | at None | None
+  > Emmot strikes at Zombie 1 and misses.
+  > Zombie 1's claws miss Aud.
+  > Zombie 3's claws catch Aud, for 5. The blow does not tear Aud's armour.
+  > Zombie 2's claws catch Aud, for 4. Aud falls.
+  > Zombie 1's claws catch Emmot, for 6. Emmot's armour is torn open.
+  > Zombie 2 shambles at Emmot, clutching. That could bring Emmot down.
+  > Zombie 3 shambles at Emmot, clutching. That could bring Emmot down.
+  > Aud 0/14 · Lovel 8/8 · Emmot 7/13 | against you: Zombie 1 6/6 · Zombie 2 6/6 · Zombie 3 7/7
+  aims: []
+  P fight:ranged:region__s1_ud_barrow_recess_dwellers_person | Ranged Attack at Zombie 1 ['danger']  
+  P fight:flee:hole__drummer_person | Flee []  
+  P fight:auto | Let Lovel fight this turn []  
+  R fight:ranged:region__s1_ud_barrow_recess_dwellers_person_2 | Ranged Attack at Zombie 2 ['danger']  
+  R fight:ranged:region__s1_ud_barrow_recess_dwellers_person_3 | Ranged Attack at Zombie 3 ['danger']  
+  R fight:defend:hole__drummer_person | Defend ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person | Dirty Trick at Zombie 1 ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person_2 | Dirty Trick at Zombie 2 ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person_3 | Dirty Trick at Zombie 3 ['danger']  
+  R fight:dodge:hole__drummer_person | Dodge ['danger']  
+  R fight:poison_weapon:hole__drummer_person | Poison Weapon ['danger']  
+  R fight:smoke_screen:hole__drummer_person | Smoke Screen ['danger']  
+  R fight:wait:hole__drummer_person | Wait ['danger']  
+  (+0 hidden routine rests)
+== turn 30 fight | at None | None
+  > Lovel uses Flee. Lovel tries to get away, and cannot.
+  > Zombie 2 shambles at Emmot, clutching. That could bring Emmot down.
+  > Zombie 3 shambles at Emmot, clutching. That could bring Emmot down.
+  > Aud 0/14 · Lovel 8/8 · Emmot 7/13 | against you: Zombie 1 6/6 · Zombie 2 6/6 · Zombie 3 7/7
+  aims: []
+  P fight:melee:region__s1_ud_barrow_recess_dwellers_person | Melee Attack at Zombie 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Emmot fight this turn []  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_2 | Melee Attack at Zombie 2 ['danger']  
+  R fight:melee:region__s1_ud_barrow_recess_dwellers_person_3 | Melee Attack at Zombie 3 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person | Cleave at Zombie 1 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_2 | Cleave at Zombie 2 ['danger']  
+  R fight:cleave:region__s1_ud_barrow_recess_dwellers_person_3 | Cleave at Zombie 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person | Sweeping Strike at Zombie 1 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_2 | Sweeping Strike at Zombie 2 ['danger']  
+  R fight:sweep:region__s1_ud_barrow_recess_dwellers_person_3 | Sweeping Strike at Zombie 3 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person | Taunt at Zombie 1 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_2 | Taunt at Zombie 2 ['danger']  
+  R fight:taunt:region__s1_ud_barrow_recess_dwellers_person_3 | Taunt at Zombie 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:guard:hole__drummer_person | Guard at Lovel ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Emmot ['danger']  
+  (+0 hidden routine rests)
+== turn 31 fight | at None | None
+  > Emmot uses Sweeping Strike on Zombie 1, and misses.
+  > Zombie 2's claws catch Emmot, for 6. 'That,' says Emmot through their teeth, 'is going to hurt in the morning.'
+  > Zombie 3's claws catch Emmot, for 7. Emmot falls.
+  > Zombie 3 shambles at Lovel, clutching. That could bring Lovel down.
+  > Zombie 1 and Zombie 2 fan out round Lovel, claws out. Together they could bring Lovel down.
+  > Aud 0/14 · Lovel 8/8 · Emmot 0/13 | against you: Zombie 1 6/6 · Zombie 2 6/6 · Zombie 3 7/7
+  aims: []
+  P fight:ranged:region__s1_ud_barrow_recess_dwellers_person | Ranged Attack at Zombie 1 ['danger']  
+  P fight:flee:hole__drummer_person | Flee []  
+  P fight:auto | Let Lovel fight this turn []  
+  R fight:ranged:region__s1_ud_barrow_recess_dwellers_person_2 | Ranged Attack at Zombie 2 ['danger']  
+  R fight:ranged:region__s1_ud_barrow_recess_dwellers_person_3 | Ranged Attack at Zombie 3 ['danger']  
+  R fight:defend:hole__drummer_person | Defend ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person | Dirty Trick at Zombie 1 ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person_2 | Dirty Trick at Zombie 2 ['danger']  
+  R fight:dirty_trick:region__s1_ud_barrow_recess_dwellers_person_3 | Dirty Trick at Zombie 3 ['danger']  
+  R fight:dodge:hole__drummer_person | Dodge ['danger']  
+  R fight:poison_weapon:hole__drummer_person | Poison Weapon ['danger']  
+  R fight:smoke_screen:hole__drummer_person | Smoke Screen ['danger']  
+  R fight:wait:hole__drummer_person | Wait ['danger']  
+  (+0 hidden routine rests)
+== turn 32 arrive | at region__s1_ud | Aud, human warrior, 0 of 14 | purse {'coin': 15, 'rations': 2}
+  > the stair under the fallen stones
+  > Your boot stops at the lip of a ledge. Far below, water drips into still water, slow as a clock.
+  > The ferocious dead of the mound come at you!
+  > Lovel uses Flee. Lovel gets away.
+  > Need: Dark, a light to hand · Aud: down · Emmot: down · Aud and Emmot are down, and nothing here mends them: carried to a healer, first.
+  [led] ["go(region__s1_wood_down,region__s1_wood_stones)"]
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 0 of 13"]
+  [need] ["Dark, a light to hand", "Aud: down", "Emmot: down", "Aud and Emmot are down, and nothing here mends them: carried to a healer, first."]
+  [going] {"kind": "gilded", "act": "exit:region__s1_wood_stones", "said": "Aud and Emmot are down, and nothing here mends them: carried to a healer, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}]
+  [amid] true
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P exit:region__s1_wood_stones | Up to the fallen stones on the island ['undertaking']  2
+  P light:hole__drummer_person__candle | Lovel: light a candle []  
+  P exit:region__s1_ud_barrow_mouth/0:Go | Into the barrow on the island by the way in ['danger'] ['heard'] 2
+  R region__s1_ud_waiting#talk | Ask Emmot to stay here   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_ud_barrow_mouth/0:Draw out what is in there, and wait for it here | Draw out what is in the forecourt, and wait for it here ['danger'] ['fight', 'heard'] 5
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Steal through the forecourt to the long passage · likely · one try | Steal through the forecourt to the long passage · likely · one try   5
+  R take_from(region__party_1__battleaxe,region__member_party_1,hole__member_drummer_person) | Take a battleaxe from Aud for Lovel   
+  R take_from(region__party_1__ring,region__member_party_1,hole__member_drummer_person) | Take ring mail from Aud for Lovel   
+  R take_from(region__party_1__pole,region__member_party_1,hole__member_drummer_person) | Take a ten-foot pole from Aud for Lovel   
+  R take_from(region__party_1__candle,region__member_party_1,hole__member_drummer_person) | Take a candle from Aud for Lovel   
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a longsword from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take ring mail from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a torch from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a ten-foot pole from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a candle from Emmot for Lovel   
+  R take_from(holearmymorning__crock,region__member_party_1,hole__member_drummer_person) | Take the farm's crock from Aud for Lovel   
+  R take_from(holearmymorning__head,region__member_party_1,hole__member_drummer_person) | Take the standard's bronze head from Aud for Lovel   
+  R take_from(lantern_given1,region__member_party_1,hole__member_drummer_person) | Take a lantern from Aud for Lovel   
+  (+1 hidden routine rests)
+== turn 33 arrive | at region__s1_wood_stones | Aud, human warrior, 0 of 14 | purse {'coin': 15, 'rations': 2}
+  > the fallen stones on the island
+  > On the island the turf rises to a long mound.
+  > Need: Aud: down · Emmot: down · Aud and Emmot are down: the wounds bound before anything else.
+  [led] ["bind_wounds(region__member_party_1)"]
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 0 of 13"]
+  [need] ["Aud: down", "Emmot: down", "Aud and Emmot are down: the wounds bound before anything else."]
+  [going] {"kind": "gilded", "act": "mend:region__party_1", "said": "Aud and Emmot are down: the wounds bound before anything else."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P mend:region__party_1 | Tend Aud: bind the wounds ['undertaking']  10
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P mend:region__s1_ud_waiting_person | Tend Emmot: bind the wounds []  10
+  P travel:region__s1_green | To the landing at Valeborough []  60
+  R region__s1_ud_waiting#talk | Ask Emmot to stay here   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_wood_edge | To the end of the causeway   40
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   590
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R take_from(region__party_1__battleaxe,region__member_party_1,hole__member_drummer_person) | Take a battleaxe from Aud for Lovel   
+  R take_from(region__party_1__ring,region__member_party_1,hole__member_drummer_person) | Take ring mail from Aud for Lovel   
+  R take_from(region__party_1__pole,region__member_party_1,hole__member_drummer_person) | Take a ten-foot pole from Aud for Lovel   
+  R take_from(region__party_1__candle,region__member_party_1,hole__member_drummer_person) | Take a candle from Aud for Lovel   
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a longsword from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take ring mail from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a torch from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a ten-foot pole from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a candle from Emmot for Lovel   
+  R take_from(holearmymorning__crock,region__member_party_1,hole__member_drummer_person) | Take the farm's crock from Aud for Lovel   
+  R take_from(holearmymorning__head,region__member_party_1,hole__member_drummer_person) | Take the standard's bronze head from Aud for Lovel   
+  R take_from(lantern_given1,region__member_party_1,hole__member_drummer_person) | Take a lantern from Aud for Lovel   
+  (+9 hidden routine rests)
+== turn 34 outcome | at region__s1_wood_stones | Aud, human warrior, 0 of 14 | purse {'coin': 15, 'rations': 2}
+  > Aud’s wounds are bound. At the next rest Aud will come round.
+  [led] ["bind_wounds(region__member_s1_ud_waiting_person)"]
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 0 of 13"]
+  [need] ["Aud: down", "Emmot: down", "Aud and Emmot are down: the wounds bound before anything else."]
+  [going] {"kind": "gilded", "act": "mend:region__s1_ud_waiting_person", "said": "Aud and Emmot are down: the wounds bound before anything else."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P mend:region__s1_ud_waiting_person | Tend Emmot: bind the wounds ['undertaking']  10
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P travel:region__s1_shrine | To the shrine of Belenus []  61
+  P travel:region__s1_green | To the landing at Valeborough []  60
+  R region__s1_ud_waiting#talk | Ask Emmot to stay here   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_wood_edge | To the end of the causeway   40
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   580
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   40
+  R take_from(region__party_1__battleaxe,region__member_party_1,hole__member_drummer_person) | Take a battleaxe from Aud for Lovel   
+  R take_from(region__party_1__ring,region__member_party_1,hole__member_drummer_person) | Take ring mail from Aud for Lovel   
+  R take_from(region__party_1__pole,region__member_party_1,hole__member_drummer_person) | Take a ten-foot pole from Aud for Lovel   
+  R take_from(region__party_1__candle,region__member_party_1,hole__member_drummer_person) | Take a candle from Aud for Lovel   
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a longsword from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take ring mail from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a torch from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a ten-foot pole from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a candle from Emmot for Lovel   
+  R take_from(holearmymorning__crock,region__member_party_1,hole__member_drummer_person) | Take the farm's crock from Aud for Lovel   
+  R take_from(holearmymorning__head,region__member_party_1,hole__member_drummer_person) | Take the standard's bronze head from Aud for Lovel   
+  R take_from(lantern_given1,region__member_party_1,hole__member_drummer_person) | Take a lantern from Aud for Lovel   
+  (+8 hidden routine rests)
+== turn 35 outcome | at region__s1_wood_stones | Aud, human warrior, 0 of 14 | purse {'coin': 15, 'rations': 2}
+  > The bleeding will not stop for long. Emmot needs a bed, or a healer.
+  > Need: Aud: down · Emmot: down · Aud and Emmot are down, and nothing here mends them: carried to a healer, first.
+  [led] ["travel:region__s1_shrine"]
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 0 of 13"]
+  [need] ["Aud: down", "Emmot: down", "Aud and Emmot are down, and nothing here mends them: carried to a healer, first."]
+  [going] {"kind": "gilded", "act": "travel:region__s1_shrine", "said": "Aud and Emmot are down, and nothing here mends them: carried to a healer, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P travel:region__s1_shrine | To the shrine of Belenus ['undertaking', 'exploration']  61
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P exit:region__s1_wood_edge | To the end of the causeway []  40
+  P travel:region__s1_green | To the landing at Valeborough []  60
+  R region__s1_ud_waiting#talk | Ask Emmot to stay here   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   570
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   30
+  R take_from(region__party_1__battleaxe,region__member_party_1,hole__member_drummer_person) | Take a battleaxe from Aud for Lovel   
+  R take_from(region__party_1__ring,region__member_party_1,hole__member_drummer_person) | Take ring mail from Aud for Lovel   
+  R take_from(region__party_1__pole,region__member_party_1,hole__member_drummer_person) | Take a ten-foot pole from Aud for Lovel   
+  R take_from(region__party_1__candle,region__member_party_1,hole__member_drummer_person) | Take a candle from Aud for Lovel   
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a longsword from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take ring mail from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a torch from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a ten-foot pole from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a candle from Emmot for Lovel   
+  R take_from(holearmymorning__crock,region__member_party_1,hole__member_drummer_person) | Take the farm's crock from Aud for Lovel   
+  R take_from(holearmymorning__head,region__member_party_1,hole__member_drummer_person) | Take the standard's bronze head from Aud for Lovel   
+  R take_from(lantern_given1,region__member_party_1,hole__member_drummer_person) | Take a lantern from Aud for Lovel   
+  (+8 hidden routine rests)
+== turn 36 arrive | at region__s1_shrine | Aud, human warrior, 0 of 14 | purse {'coin': 15, 'rations': 1}
+  > the shrine of Belenus · 30 Haysel, afternoon
+  > A figure of black wood, rubbed bright at the knees: the figure of Belenus, the Shining One. Offerings of slate lie before it.
+  > A room of glass lies in the flattened reeds, down the last field.
+  > Following: Search the back-stone, in the passage-grave, for Amice Hale's tally-stick.
+  > Need: Aud: down · Emmot: down · Aud and Emmot are down, and no way to a bed or a healer is known from here.
+  > Provisions: Food for 1 day · Aud's torch, put out with 50 minutes left · 1 torch, 3 candles to spare · a lamp, and no oil for it.
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 0 of 13"]
+  [need] ["Aud: down", "Emmot: down", "Aud and Emmot are down, and no way to a bed or a healer is known from here."]
+  [going] {"kind": "frontier", "said": "Aud and Emmot are down, and no way to a bed or a healer is known from here."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P region__s1_priest#talk | Take a pallet by the shrine's fire, and a bowl of what is in the pot from Jessica · 1 coin []  
+  P travel:region__s1_taproom | To Selene's house []  2
+  P company/0:Rest six hours | Rest six hours []  360
+  P travel:region__s1_shop | To Velana's store ['exploration']  2
+  R region__s1_altar#look | Leave an offering, and ask the god's favour for Lovel · 2 coin   
+  R region__s1_ud_waiting#talk | Ask Emmot to stay here   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   510
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   330
+  R take_from(region__party_1__battleaxe,region__member_party_1,hole__member_drummer_person) | Take a battleaxe from Aud for Lovel   
+  R take_from(region__party_1__ring,region__member_party_1,hole__member_drummer_person) | Take ring mail from Aud for Lovel   
+  R take_from(region__party_1__pole,region__member_party_1,hole__member_drummer_person) | Take a ten-foot pole from Aud for Lovel   
+  R take_from(region__party_1__candle,region__member_party_1,hole__member_drummer_person) | Take a candle from Aud for Lovel   
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a longsword from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take ring mail from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a torch from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a ten-foot pole from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a candle from Emmot for Lovel   
+  R take_from(holearmymorning__crock,region__member_party_1,hole__member_drummer_person) | Take the farm's crock from Aud for Lovel   
+  R take_from(holearmymorning__head,region__member_party_1,hole__member_drummer_person) | Take the standard's bronze head from Aud for Lovel   
+  R take_from(lantern_given1,region__member_party_1,hole__member_drummer_person) | Take a lantern from Aud for Lovel   
+  (+7 hidden routine rests)
+== turn 37 outcome | at region__s1_shrine | Aud, human warrior, 1 of 14 | purse {'coin': 14, 'rations': 1}
+  > 30 Haysel, evening
+  > You eat what is put in front of you, and sleep long, under a roof.
+  > Aud comes round, with 1 HP.
+  > Emmot does not come round, and will not: they have died where they fell.
+  > You give up 1 coin (14 left).
+  > Need: Aud: 1 of 14 · Emmot: down, dead · Emmot is down, and no way to a bed or a healer is known from here.
+  > Sky: An old crescent moon.
+  > Provisions: Food for 1 day · Aud's torch, put out with 50 minutes left · 1 torch, 3 candles to spare · a lamp, and no oil for it.
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 0 of 13"]
+  [need] ["Aud: 1 of 14", "Emmot: down, dead", "Emmot is down, and no way to a bed or a healer is known from here."]
+  [going] {"kind": "frontier", "said": "Emmot is down, and no way to a bed or a healer is known from here."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P region__s1_priest#talk | Take a pallet by the shrine's fire, and a bowl of what is in the pot from Jessica · 1 coin []  
+  P travel:region__s1_taproom | To Selene's house []  2
+  P company/0:Rest six hours | Rest six hours []  360
+  P travel:region__s1_shop | To Velana's store ['exploration']  2
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Aud · 2 coin | Leave an offering, and ask the god's favour for Aud · 2 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Lovel · 2 coin | Leave an offering, and ask the god's favour for Lovel · 2 coin   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   30
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   30
+  R company/0:Lay Emmot to rest | Lay Emmot to rest   60
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,region__member_party_1) | Take a longsword from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a longsword from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,region__member_party_1) | Take ring mail from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take ring mail from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a torch from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a ten-foot pole from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a candle from Emmot for Lovel   
+  (+8 hidden routine rests)
+== turn 38 outcome | at region__s1_shrine | Aud, human warrior, 14 of 14 | purse {'coin': 14, 'rations': 1}
+  > 1 Harvest, night
+  > You eat, bind your hurts and sleep for six hours.
+  > Aud recovers 13 HP (14 HP).
+  > Need: Emmot: down, dead · Emmot is down, and no way to a bed or a healer is known from here.
+  > Sky: A new moon.
+  > Provisions: Food for 1 day · Aud's torch, put out with 50 minutes left · 1 torch, 3 candles to spare · a lamp, and no oil for it.
+  [company] ["Lovel, human thief, 8 of 8", "Emmot, human warrior, 0 of 13"]
+  [need] ["Emmot: down, dead", "Emmot is down, and no way to a bed or a healer is known from here."]
+  [going] {"kind": "frontier", "said": "Emmot is down, and no way to a bed or a healer is known from here."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_job1_aim', "Search the back-stone, in the passage-grave, for Amice Hale's tally-stick."), ('holearmymorning__hidden_home', 'Bring the bronze hand back to the standard in the hole.')]
+  P region__s1_priest#talk | Take a pallet by the shrine's fire, and a bowl of what is in the pot from Jessica · 1 coin []  
+  P travel:region__s1_taproom | To Selene's house []  2
+  P company/0:Rest six hours | Rest six hours []  360
+  P travel:region__s1_shop | To Velana's store ['exploration']  2
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Aud · 2 coin | Leave an offering, and ask the god's favour for Aud · 2 coin   
+  R region__s1_altar/0:Leave an offering, and ask the god's favour for Lovel · 2 coin | Leave an offering, and ask the god's favour for Lovel · 2 coin   
+  R hole__drummer#talk | Ask Lovel to stay here   
+  R exit:region__s1_green | To the landing at Valeborough   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until first light | Wait until first light   210
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  R company/0:Lie back and watch the sky | Lie back and watch the sky   30
+  R company/0:Lay Emmot to rest | Lay Emmot to rest   60
+  R company/0:Put out Aud's light for good | Put out Aud's light for good   1
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,region__member_party_1) | Take a longsword from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__longsword,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a longsword from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,region__member_party_1) | Take ring mail from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__ring,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take ring mail from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,region__member_party_1) | Take a torch from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__torch,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a torch from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,region__member_party_1) | Take a ten-foot pole from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__pole,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a ten-foot pole from Emmot for Lovel   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,region__member_party_1) | Take a candle from Emmot for Aud   
+  R take_from(region__s1_ud_waiting_person__candle,region__member_s1_ud_waiting_person,hole__member_drummer_person) | Take a candle from Emmot for Lovel   
+  (+8 hidden routine rests)
