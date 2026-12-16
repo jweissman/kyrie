@@ -103,7 +103,8 @@ export class MenuCensus {
     return [...new Set(rows.filter(r => !r.words.trim() || MenuCensus.dangling.test(r.words.trim()))
       .map(r => `${r.id} ("${r.words}")`))];
   }
-  private static readonly dangling = /\b(of|a|an|the|some|with|to|for|from|on|in|at|into|about|by)$/i;
+  // Not a way named for its end ("Into the forecourt by the way in"), where in is no preposition left hanging.
+  private static readonly dangling = /(?<!\bway )\b(of|a|an|the|some|with|to|for|from|on|in|at|into|about|by)$/i;
   // Each page of the place's question that shows more than four selectable rows, or a row that turns or leaves the
   // page rather than doing something (a Back, a Leave, Something else, More: OR-8098, "we should _never_ show more than
   // four items, even including 'Back' or 'something else...'"), which are the frame's controls, never rows; the way
