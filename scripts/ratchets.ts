@@ -29,6 +29,7 @@ import { KyrCensus } from './kyr-modern/census';
 import { KyrWith } from './kyr-with';
 import { KyrPrice } from './kyr-price';
 import { GeneratedKyr } from './census/generated-kyr';
+import { ScriptKyr } from './census/script-kyr';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -62,6 +63,7 @@ if (import.meta.main) {
       ...Ratchets.falling('layers', RatchetEdges.measure(Ratchets.group('layers'), Layers.edges())),
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...Ratchets.falling('generated-kyr', GeneratedKyr.readBack()),
+      ...Ratchets.falling('script-kyr', ScriptKyr.census()),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },

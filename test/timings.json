@@ -2024,6 +2024,7 @@
     "test/small/scene-values.test.ts": 480,
     "test/small/screen-economy.test.ts": 348,
     "test/small/screen-once.test.ts": 1230,
+    "test/small/script-kyr.test.ts": 412,
     "test/small/search-told.test.ts": 624,
     "test/small/second-assault.test.ts": 2370,
     "test/small/second-expedition.test.ts": 4920,
