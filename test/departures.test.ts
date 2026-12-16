@@ -1,0 +1,69 @@
+import { beforeAll, describe, expect, it } from 'bun:test';
+import { QuantityExpeditions, type Trip } from '../scripts/quantity/expeditions';
+import type { PlaySession } from '../src/session/play-session';
+
+// A return changes the next departure (OR-2053; the seventh review, 28 November: "nothing tests that each expedition's
+// return changes the decision topology of the next departure, only that five expeditions happen"; the owner's
+// archaeology of 21 December, A06: "returning to town must not simply restore the original narrative equilibrium").
+// Five expeditions of the quantity gate's careful player on the reference seed s0 and on s4, each departure read as it
+// sets out (Watch.on): for every return, what of the next departure differs because of the trip before it, by kind,
+// read from the world's own record of the company and the town.
+// - route: a place below made sure (passages.kyr's secured), gone down to from the town in one act;
+// - company: who travels with it; capability: a level gained; preparation: what it set out carrying;
+// - standing: what the town's people hold of it (standing, gratitude, the Company's deeds and rank, a job done);
+// - danger: a band below it is forewarned of, or the bands able below; knowledge: a fact newly known.
+// Read 21 December: every return names one, the later ones thinly (s0's fourth and s4's fourth by danger and knowledge
+// alone: nothing in the town answers them); the board chalks the first level's stair head at the first return and
+// never again (OR-9342). About a minute and a half, two lives of five expeditions: CI's suite and the night's.
+interface Departure { secured: Set<string>; company: string[]; levels: string; facts: Set<string>; bands: number }
+interface Life { seed: string; trips: Trip[]; departures: Departure[]; told: string[] }
+const below = (s: PlaySession) => s.campaign.module.entities.filter(e => e.id.startsWith('region__s1_ud_')
+  && s.campaign.world.test({ kind: 'call', name: 'secured', args: [e.id] })).map(e => e.id);
+const facts = (s: PlaySession) => {
+  const w = s.campaign.world, out = new Set<string>();
+  for (const name of ['grateful', 'forewarned', 'knows', 'willing', 'onTheHouse']) {
+    for (const r of w.relates(name) ? w.related(name) : []) { out.add(`${name}(${r.args.join(',')})`); }
+  }
+  for (const name of ['standingWith', 'deedsFor', 'rankIn']) {
+    for (const m of w.measures(name) ? w.measured(name) : []) { out.add(`${name}(${m.call.args.join(',')})=${m.value}`); }
+  }
+  return out;
+};
+const depart = (s: PlaySession): Departure => {
+  const r = s.campaign.readout, us = r.partyIds.flatMap(x => r.creatures.filter(c => c.id === x));
+  return { secured: new Set(below(s)), company: us.map(c => c.name).sort(), levels: us.map(c => c.base.level).join(','),
+    facts: facts(s), bands: s.campaign.module.entities.filter(e => e.type === 'group' && e.id.startsWith('region__s1_ud_')
+      && s.campaign.world.test({ kind: 'call', name: 'able', args: [e.id] })).length };
+};
+// What differs at the next departure, by kind.
+const differs = (a: Departure, b: Departure, trip: Trip, last: Trip): string[] => {
+  const added = [...b.facts].filter(f => !a.facts.has(f));
+  return [...[...b.secured].some(p => !a.secured.has(p)) ? ['route'] : [],
+    ...a.company.join() !== b.company.join() ? ['company'] : [], ...a.levels !== b.levels ? ['capability'] : [],
+    ...trip.prepared.join() !== last.prepared.join() ? ['preparation'] : [],
+    ...added.some(f => /^(standingWith|grateful|deedsFor|rankIn|willing|onTheHouse)\(/.test(f)) ? ['standing'] : [],
+    ...added.some(f => f.startsWith('forewarned(')) || a.bands !== b.bands ? ['danger'] : [],
+    ...added.some(f => f.startsWith('knows(party,')) ? ['knowledge'] : []];
+};
+const lives: Life[] = [];
+beforeAll(async () => {
+  for (const seed of ['s0', 's4']) {
+    const departures: Departure[] = [];
+    const trips = await QuantityExpeditions.run(5, { grammar: true }, seed, {
+      start() { /* read at each departure */ }, on(s) { departures.push(depart(s)); return true; } });
+    const told = QuantityExpeditions.session!.campaign.history.flatMap(e => (e.perceptions ?? [])
+      .filter(p => p.kind === 'event').map(p => p.text));
+    lives.push({ seed, trips, departures, told });
+  }
+}, 600_000);
+describe('a return to the first town', () => {
+  it('changes the next departure, every one of four, and names how', () => {
+    for (const l of lives) {
+      expect([l.seed, l.trips.length]).toEqual([l.seed, 5]);
+      for (let k = 1; k < 5; k++) {
+        const kinds = differs(l.departures[k - 1]!, l.departures[k]!, l.trips[k]!, l.trips[k - 1]!);
+        expect([l.seed, k, kinds.length > 0]).toEqual([l.seed, k, true]);
+      }
+    }
+  });
+});
