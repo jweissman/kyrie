@@ -16,8 +16,9 @@ import { ParsePack } from '../../web/engine/parse-pack';
 // The start as the page ships it (the lead, 19 December; OR-7850). The page's build parses what every new world asks
 // (the shared rules, the kits and situations as written, their templates' shapes) and ships it beside the engine
 // (ParsePack, scripts/site-snapshots.ts), so that a player's first start reads it and never parses cold. The gate's
-// start had been read in a process with no pack and, on CI, nothing parsed kept: about three seconds of parsing that no
-// player pays, which a cut to what the start does could not move and a cut to the build could. Its reading was unsound
+// start had been read in a process with no pack and, on CI, nothing parsed kept: parsing that no player pays (a sixth
+// of the start: 4670 ms without, 4100 with, CI's quality job 49692412084), which a cut to what the start does could
+// not move and a cut to the build could; what it leaves parsed is the country's own module. Its reading was unsound
 // as a reading of the player's start (AGENTS.md: a measure is fixed where its reading is unsound), so the gate's start
 // and first act are read with the pack the page loads, made as the page's build makes it, asked after what the process
 // keeps itself (as the page asks it after what the browser keeps); and the start with no pack and nothing parsed kept
