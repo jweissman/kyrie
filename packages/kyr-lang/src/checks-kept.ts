@@ -7,14 +7,17 @@ import { TextHash } from './text-hash';
 // every life begins in a new worker, its country's 4,598 declarations checked whole there, about 100 ms of a kept
 // start. A check read back holds as one kept in the process does, where every lookup it made answers as it did, by the
 // same rule or a laxer one; its capabilities said by their content (they are another process's array). Read once in a
-// process, at its first miss; what is checked after it gathered, and written back once its turn of the loop ends.
+// process, at its first miss; what is checked after it gathered, and written back once checking rests (`rest` after the
+// last check added): written at the end of each turn of the loop, a cold start had written its growing table whole
+// sixteen times over, half a second of it (OR-7850).
 export interface Stored { joined: boolean; cap: string; noted: string[] }
 interface Written { notes: string[]; rows: [string, 0 | 1, string, number[]][] }
 export class ChecksKept {
   // Those read back and those checked since, one table, made at the first miss (never as the module loads).
   private static read?: Map<string, Stored>;
   private static changed = false;
-  private static pending = false;
+  private static pending?: ReturnType<typeof setTimeout>;
+  static readonly rest = 250;
   // The most kept: a world's declarations, a few thousand; a store over it is let go and begun again.
   static readonly most = 1 << 15;
   private static get key(): string | undefined {
@@ -32,7 +35,15 @@ export class ChecksKept {
     this.loaded().delete(content);
     this.loaded().set(content, stored);
     this.changed = true;
-    if (!this.pending) { this.pending = true; setTimeout(() => { ChecksKept.flush(); }, 0); }
+    this.last = performance.now();
+    this.pending ??= setTimeout(() => { ChecksKept.rested(); }, this.rest);
+  }
+  // When the last check was added; written back once none has been for `rest`, else waited for again.
+  private static last = 0;
+  private static rested(): void {
+    const quiet = performance.now() - this.last;
+    if (quiet >= this.rest) { this.flush(); return; }
+    this.pending = setTimeout(() => { ChecksKept.rested(); }, this.rest - quiet);
   }
   // What a check's capabilities are, by their content: the same for the same signatures in any process.
   // Kept for the last given: a pass gives every check the same array.
@@ -55,7 +66,7 @@ export class ChecksKept {
   }
   // The checks gathered since, written back with those read (the oldest let go past the most).
   static flush(): void {
-    this.pending = false;
+    clearTimeout(this.pending); this.pending = undefined;
     const key = this.key, store = ParseCache.store;
     if (!key || !store || !this.changed) { return; }
     const rows = [...this.loaded()].slice(-this.most), notes: string[] = [], index = new Map<string, number>();
@@ -71,5 +82,8 @@ export class ChecksKept {
     return i;
   }
   // Every check let go (a spec's).
-  static forget(): void { this.read = undefined; this.changed = false; this.lastCap = undefined; }
+  static forget(): void {
+    clearTimeout(this.pending); this.pending = undefined;
+    this.read = undefined; this.changed = false; this.lastCap = undefined;
+  }
 }
