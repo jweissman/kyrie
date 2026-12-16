@@ -1,0 +1,228 @@
+# The test monolith: the hundred slowest, and the first cut (OR-9510)
+
+The owner, 21 December (asks/2026-12-21-gamma-prep.md, the second message): "if we isolate/lower/cheapen tests to the
+appropriate layer (without making them vacuous), as well as pruning back full-world tests so they are very few and
+journey-oriented, we could save so much time. If there were clear kyr-runtime and kyr-player targets I think a lot of
+tests could move there. Adventure specific tests could be colocated there. We need to break apart the testing
+monolith somehow". The plan is gamma-prep.md's third step. This page is the census of the hundred slowest spec files,
+the targets proposed, and the first files lowered (loop-fast-1221, the maturity helper, 22 December).
+
+## What was measured (test/timings.json and scripts/world-starters.ts, main at 06114153c)
+
+- 2,446 timed spec files, 685 kept minutes. The 761 over ten seconds carry 643 of them (94%).
+- The hundred slowest carry 303 minutes (44%). Four of them are the adventures-played census, 50 minutes alone.
+- 700 spec files start a whole world (ratchets.json's world-starters), 694 after this branch: one lowered, and five
+  misread by the census (below).
+- By horizon (scripts/spec-horizons.ts), 2,567 files: none 760, horizon 460, rules 24, world 472, corpus 851.
+
+## Two findings that change how the counts read
+
+1. **The census counted comments.** WorldStarters reads which test/support helpers start a world, to a fixed point.
+   It read their comments too. HoweAlone's comment names the drawn country's `Howe.town`, so every spec on the howe's
+   own module counted as a whole world (bound-howe-week, bound-howe-week-levy), and so did the silent lord's alone
+   specs. Fixed on this branch; held by test/small/world-starters ("the howe's own module starts no world"), which
+   failed before. Five files were misread.
+2. **"W" is often a campaign path, not a world.** The census also counts any literal `'data/…campaign.json'`.
+   sallowfield, hessel, what-tessary-owes, the-lull-wander, let-one-remember, skerrow, patient-star, dorothea-mangrow,
+   calling-portability and the ombra files are W for that reason. They start their own adventure's campaign, not
+   Westernesse. Their cost is a different one: **each test starts the campaign afresh with `Journey.start` and replays
+   the same label prefix.** `Kept.start` with `Kept.play` (test/support/kept.ts) resumes a prefix played before from a
+   checkpoint, in about 0.2 s. Ombra already does this, but its distinct seeds per case and its seed searches defeat it.
+   This is the largest mechanical saving in the list, and it lowers minutes, not the world-starters count.
+
+## The ladder used here (AGENTS.md: the acceptance ladder; "pay only for the semantics under test")
+
+- **a: fragment.** A Kyr fragment or a tiny world on a declared horizon (Tiny.start), or a situation's own module on a
+  host of a few lines (Alone, HoweAlone, KeepAlone, SituationAlone), for a rule or a projection.
+- **b: one start.** One campaign or world started once in the file (Kept.drawn, Kept.of) and resumed for each case,
+  for a projection of a scene or a few scenes.
+- **c: prefixes kept.** A seeded headless journey whose cases share their prefixes (Kept.start and Kept.play), for an
+  adventure's flows.
+- **d: walk.** A world walk kept as is: one of the few journey walks, a census, or a differential oracle that only a
+  real walk proves.
+- **e: merge.** Folded into another walk over the same world, as more checkpoints on it.
+
+## The hundred slowest, by layer
+
+Kept seconds; W where the census says the file starts a whole world (before this branch). Difficulty is an estimate
+made from reading the file and its helpers (easy: mechanical; medium: a helper or an id map changes; hard: it needs the
+world, or the change is the runner's).
+
+### Runtime (campaign, rules, the engine's incremental execution): 9 files, 1,214 s
+
+| file | s | W | proves | rung | difficulty |
+|---|---|---|---|---|---|
+| rule-wakes-watches | 192 | W | rules woken by writes leave the world as a fresh pass would, at every watch | d, or e with rule-wakeups and quiet-watches: one dual-mode harness over the same walks | medium |
+| rule-wakeups | 164 | W | rules skipped when nothing they read was written fire as the fresh oracle does | e (as above) | medium |
+| quiet-watches | 160 | W | a watch computes only what a write could change, identical to computing it whole | e (as above) | medium |
+| generated-ir | 161 | W | declarations lowered to values give the same module and game as their Kyr text | d, with 8 seeds cut to 3 | easy |
+| lazy-placements-s0 | 132 | W | lazily held placements leave the life identical to the eager one | d: the world-level proof of laziness | hard |
+| ways-incremental | 108 | W | the cached known-ways search equals a fresh one on every turn | e into the census walk, or a property over a Tiny chart | medium |
+| deep-argument | 104 | W | the priest argued at stated odds; won, threatened or lied to, and the shrine shows it | b: **done** (Kept.of), the rule itself to a | easy |
+| calling-portability | 97 | W | calling-keyed voices fire under every installed module's name | a for the rule (CreatureFacts.callings), one drawn check kept | medium |
+| frontier | 96 | W | the world extends past its march-stones, drawn on arrival | d, a1 shared through Kept.of | medium |
+
+The three differential walks (rule-wakes-watches, rule-wakeups, quiet-watches) replay the same golden and autoplay
+walks on iscoed, each twice. One harness that plays each walk once afresh and once kept, and checks all three
+properties at every watch, would take 516 s to about 200.
+
+### Player (session, presentation, screen model, frame): 12 files, 1,523 s
+
+| file | s | W | proves | rung | difficulty |
+|---|---|---|---|---|---|
+| one-menu-census | 160 | W | every resting page shows one menu, at most four promoted, no crossing acts | e: one census walk with mark-truth-walk and marked-left | medium |
+| mark-truth-walk | 154 | W | no mark without its witness row in every drawer, page and focus, at every turn | e (as above) | medium |
+| marked-left | 150 | W | marked acts left out of a full four only fall (a ratchet) | e (as above) | medium |
+| first-goal | 132 | W | every origin's first goal is said once, kept in the log's opening, on the map | b: one start per origin is the floor | medium |
+| frame-words | 128 | W | every selectable action shows readable words wherever it is drawn | e into the golden walk's census; the recruit case to a | medium |
+| fight-held | 126 | W | a finished fight's page holds outcome, wounds and gain until the player goes on | a: a Tiny fight in the host's session | medium |
+| route-drawn | 125 | W | the route the map draws before setting out is the route taken | a: Tiny with a LandChart; at least one shared draw | medium |
+| origins | 123 | W | an origin makes the country know the protagonist (kin, debt, letter, feverwort) | b: one start per origin and seed, Kept.of | easy |
+| gold-thread | 117 | W | following the errand's gold never dead-ends or loops at one place | d, or e into the gold-follower census | hard |
+| opening-told | 107 | W | a new game's opening is told apart for every origin, kept across a resume | b: one start per origin | medium |
+| debt-first-errand | 105 | W | the debt's way leads to the inn and its errand; a thief slips by, a warrior does not | b: **done** (Kept.drawn) | easy |
+| engine-one-game | 96 | W | the worker refuses a command while a fight waits; a new game takes nothing of the old | a: a Tiny session in the host (the checkpoint-race pattern) | medium |
+| first-goal, origins and opening-told together | | | each begins every origin of the same seeds | e: one begin per origin shared by the three files | medium |
+
+The three page censuses (one-menu-census, mark-truth-walk, marked-left) play the same iscoed walks. One census walk
+that runs every page check at each turn would take 464 s to about 170, and is the shape the owner asked for: few walks,
+each with many checkpoints.
+
+### Setting (Westernesse: generation, standing scenarios, the economy, the corpus): 34 files, 7,834 s
+
+| file | s | W | proves | rung | difficulty |
+|---|---|---|---|---|---|
+| adventures-played-census-1 to 4 | 4 × 750 | | every adventure the first town leads to is entered and ended by a led life, held to a ratchet | d: the corpus census, night lane only | hard |
+| no-lead-round | 400 | W | the page's lead never sends a walk round one place a third time with nothing changed | d with 12 seeds cut to 4, or e into gold-rounds | easy |
+| gold-rounds-b | 309 | | the gold never goes round or stops silently (lives 10 to 19); the mapless and tower cases | d; the mapless cases to c on one shared pufopude | medium |
+| gold-rounds | 303 | | the gold never goes round (lives 0 to 9); owner10's two lives led safely | d (a gold walk); the owner10 pair on one Kept.drawn | medium |
+| adventures-entered | 254 | | the corpus entered by led lives on the reference seeds never falls | e into gold-rounds (the same GoldRounds.walk) | medium |
+| standing-modules-found | 242 | W | the House, the Howe and the Lord are told in the first town by day 3, reached by the map | d with 7 seeds cut to 3 | easy |
+| iscoed-cold-five | 210 | W | the cold play's lines on iscoed: the world answers what was found and done | c: one start per build, its prefixes resumed | easy |
+| walk-danger | 186 | W | the Walk's danger has a way round for every kind of company | a: SituationAlone with a four-town host | medium |
+| the-slack | 177 | W | the Slack's locks open to goods from other adventures | d: the assembled country is the point | hard |
+| silent-lord | 174 | W | the Lord placed in every country, cast from its folk, set right by talk | a for talk (KeepAlone), b (Kept.drawn) for the rest; placement stays d | easy |
+| the-contested-opening (pin) | 172 | W | the oubliette opening: dark, light first, Wenna by rescue, the noon hanging | b: one Kept start per world and build; its rules to a on the opening module | medium |
+| goings-on | 159 | W | drover, fever, quarrel, old coin: troubles found and acted on in a town | a: Alone with the going-on and a small host (test/small/drove-text-state does it); one placement case stays | easy |
+| road-names | 155 | W | roads sharing a name told apart; no two ways from one place read alike | a for the names (WorldDrawings.of, no assembly); b for the ways | easy |
+| bound-howe | 149 | W | the Howe placed in every country, reached, and its ridge, camp and fight | a for the seven rule cases (HoweAlone.at); placement and reach stay | easy |
+| walk-ends | 145 | W | each of the Walk's five endings reached, with its marks in four towns | a: SituationAlone with four towns | medium |
+| world-lint | 144 | W | generated worlds lint clean; a wonder that cannot be run gives nothing | d for the lints; a for the wonder | medium |
+| bound-howe-week-people | 135 | W | the camp's people, the first town's end, what each calling sees on the ridge | a: **done** (HoweAlone), the cleric's rite kept on a1 | medium |
+| exchange-responds | 124 | W | the Exchange's factor answers being asked with lasting acts | d, already shared per country | hard |
+| ring-responds | 123 | W | the ring answers each exposure with a lasting fact that survives a reload | b: one thorn start shared, as ring-hierarchy does | easy |
+| factors-handoff | 120 | W | authored bronze becomes the factor's lot and reaches Halm | d, one shared assembly | easy |
+| community | 118 | W | a settlement's people work, keep a day and animals; growth follows the land | b: one memoised start; growth to a | easy |
+| ring-hierarchy | 117 | W | the Deem-cast ring rolled up rank by rank across towns | d: the ring's journey walk | medium |
+| opening-players | 114 | W | the openings walked out by the gold-follower and cold players | c: begin and thief shared through Kept.of | easy |
+| ring-played | 112 | W | a player meets the ring: signposts, the wait, nerve answers | e into ring-hierarchy's kept stages | medium |
+| silent-lord-malice | 108 | W | the keep's wicket and the rider's tracks on the placed site | d, one draw with both callings | easy |
+| neighbours | 104 | W | the first town's generated people have lives, join and remember | b: **done** (Kept.drawn) | easy |
+| world-assembly | 100 | W | the assembler is deterministic, places scenarios once, carries Deem's draw | d, thorn memoised | medium |
+| troubles | 96 | W | small troubles have clues, and a wrong answer costs | b: **done** (Kept.drawn, the source read once) | easy |
+| roadstation | 95 | W | one posting-house a country: lore, ways in, strong-room, copyist | b, the four-seed placement kept d | easy |
+| worth-saving-for | 95 | W | the old hand's price saved for, bought, and changing the expeditions after | d: the economy journey | hard |
+| arcology | 94 | W | the Numbered House's mechanisms (lift, Roll, rooms) played by labels; placed in seven countries | a for the mechanisms (SituationAlone); the seven-seed placement stays d | medium |
+
+### Adventures: 45 files, 7,613 s (the Book of Faces alone 17 files, 2,825 s)
+
+| file | s | W | adventure | rung | difficulty |
+|---|---|---|---|---|---|
+| quittance/specs (the dialect) | 400 | | quittance | c: SpecPlay starts the city campaign for every spec; a kept start and prefix in SpecPlay speeds every adventure's specs at once | medium |
+| quittance-coldlamp, quittance-lamplighter | 129, 100 | | quittance | c: Kept.start and prefixes | easy |
+| ombra-local, -drip, -bard, -warrior, -gate, -cleric, -thief, -heronry, -maskers, -hill, -post, -post-2, -cisterns, -monk, -mage, -commoner, -chapel | 314, 265, 233, 190, 178, 171, 164, 160, 148, 146, 141, 131, 127, 122, 122, 119, 94 | some (a path) | book-of-faces | c: group the cases by seed and build; pin the seeds the thief and maskers search for (40 and 14 starts a case); forced rolls in place of seed loops; the 200 to 300-act random walks into one shared Ombra invariant walk | medium |
+| low-water-beyond, low-water | 285, 148 | | low-water | c: Kept.start in Bowl.start | easy |
+| sallowfield | 258 | W (a path) | sallowfield | c | easy |
+| circus-journeys, circus-act4, circus, circus-phase2 | 249, 205, 219, 172 | circus W | circus | e: circus-journeys into circus-act4 (one prefix); c: Kept.start in the host's start | easy |
+| let-one-remember | 222 | W (a path) | let-one-remember | c | easy |
+| hessel | 199 | W (a path) | hessel | c: Kept.start in Hessel.start | easy |
+| the-lull-wander, the-lull-placed, the-lull | 191, 125, 111 | W (a path) | the-lull | d for the wander (fewer steps on the push lane) and the one placed walk; c for the fixture | easy |
+| kings-players-acts, kings-players, repertory-2, gosses-company | 186, 112, 154, 105 | gosses W | gosses-company | c: already shared in part; KP.start to Kept.start | easy to medium |
+| muster-played, muster-played-2 | 183, 144 | | muster | c: Kept.start in the muster walks' start | easy |
+| what-tessary-owes | 167 | W (a path) | what-tessary-owes | c | easy |
+| the-third-night | 134 | W (a path) | wrayford | c; the one placed case stays | easy |
+| hollins | 133 | | hollins | c | easy |
+| skerrow | 129 | W (a path) | skerrow | c | easy |
+| patient-star-ends, patient-star | 124, 99 | patient-star W | patient-star | c | easy |
+| dorothea-mangrow | 105 | W (a path) | the-dorothea | c | easy |
+
+### What it comes to
+
+- **Rung a (a fragment or a situation alone):** about 16 files, chiefly the standing scenarios' rule cases (the howe,
+  the lord, the walk, the goings-on) and the player's single-scene projections (a held fight, the drawn route, the
+  worker's refusal). These are the ones that lower the world-starters count.
+- **Rung b (one start shared):** about 15 files, each now starting a world per case.
+- **Rung c (prefixes kept):** the adventure suites, 45 files and 127 minutes. Mechanical, and the largest
+  saving in minutes; it leaves them where they are (below).
+- **Rung d (kept as walks):** about 20 files: the corpus census, the gold rounds, the economy, the lazy and
+  incremental differentials, the assembled countries' cross-adventure cases. Several of them cut seeds.
+- **Rung e (merged):** three groups: the three differential walks, the three page censuses, and the gold walks with
+  adventures-entered. Together about 1,850 s, into perhaps 700.
+
+## Test targets by package (a proposal)
+
+packages/kyr-lang already has its tests (packages/kyr-lang/test, 21 files, in test:small's glob) and imports nothing
+above itself. kyrie-runtime and kyrie-player are not yet packages (platform-separation.md, step 5): their sources are
+src/campaign, src/rules, src/ports, src/kept and the engine's root files (runtime), and src/session, src/presentation,
+src/ui, src/frame, src/creation (player), as scripts/layers.ts reads them.
+
+- **Two folders now, before the packages:** `test/runtime/` and `test/player/`. A spec there imports only its own layer
+  and those beneath it, read by scripts/layers.ts's `Layers.of` over the spec's imports and its test/support helpers,
+  and held by a spec beside test/small/layers. A runtime spec may use Tiny and a fragment, never a setting module; a
+  player spec may use Alone and a page object over a fragment, never a drawn country. Each is a runner target:
+  `bun scripts/test-lane.ts runtime` and `player`.
+- **They move with the packages, once.** When kyrie-runtime and kyrie-player are extracted (platform-separation.md's
+  order), `test/runtime/` becomes `packages/kyrie-runtime/test/` in the same commit as the sources, and the same for
+  the player. Until then no spec is put under packages/ for a package that does not exist.
+- **What goes there first:** the lowered rule and projection cases of the table above (rung a), as they are lowered.
+  A spec that still starts a world stays in test/; the layer folder holds none, which is what makes it a target that
+  runs in seconds.
+- **Setting specs** stay in test/ until the setting is a module of its own (data/settings/westernesse, OR-8329), and
+  then go beside it.
+
+## Adventure specs colocated (and the setting/scenario move, OR-8329)
+
+Forty-one adventures already have `data/adventures/<id>/specs/`, in the adventure spec dialect (Spec … Play … Expect,
+packages/kyr-lang/test/adventure-specs), run by SpecPlay. The TypeScript specs of an adventure (the table above:
+hessel, skerrow, the ombra files and the rest) are still in test/.
+
+- **No file moves twice.** OR-8329 moves `data/adventures/<id>` to `data/scenarios/<id>` (data-layout.md: a path
+  alias first, then folder by folder). A TypeScript spec that moved into `data/adventures/<id>/specs/` now would move
+  again with its folder. So an adventure's TypeScript specs move **in the same commit as its folder's move**, into
+  `data/scenarios/<id>/specs/`, beside its dialect specs. Until then they are lowered where they are (rung c).
+- **Where expressible, into the dialect.** A case that plays labels and checks facts is the dialect's already; such a
+  case is rewritten there instead of moved (the quittance and hollins suites are mostly label walks). What the dialect
+  cannot say (a checkpoint compared, a random walk) stays TypeScript beside it.
+- **The runner reads them there.** SpecHorizons.specs, WorldStarters.specs and the lanes (test/lanes.json,
+  scripts/test-lane.ts) glob `test/**` and `packages/*/test/**`; each adds `data/scenarios/*/specs/**/*.test.ts` in
+  the first move's commit, and the timings keep their keys by path (a move moves its kept time in the same commit).
+- **SpecPlay keeps its starts.** The dialect's runner starts the campaign afresh for every spec (quittance's 213 specs,
+  400 s). A kept start and prefix in SpecPlay, keyed as Kept's are, speeds every adventure's dialect specs at once and
+  is the first thing to do before any move.
+
+## The first cut (this branch)
+
+| file | before (kept s) | after (s, measured here) | what changed | world-starter |
+|---|---|---|---|---|
+| bound-howe-week-people | 135 | 44 | the howe's own module on a host of a few lines (HoweAlone), as its siblings are; its places the host's first town; the cleric's rite kept on a1 in bound-howe (on the host the seal is kept as the company comes into the gallery, and the company is set out of it) | yes → no |
+| neighbours | 104 | 37 | kahitude drawn once a process for each calling (Kept.drawn), resumed for each case | still |
+| debt-first-errand | 105 | 52 | the same, once for the debtor and once for each calling | still |
+| troubles | 96 | 31 | the same, and the assembled country's text read once | still |
+| deep-argument | 104 | 90 | the shrine made once (Kept.of); the case that adds a way of arguing still makes its own, and the bane case still assembles four countries | still |
+| bound-howe | 149 | 171 | the cleric's rite case taken in (22 s) | still |
+
+Locally, on this machine, the four first files took 71, 80, 82 and 135 s before (main's), and 37, 52, 31 and 44 after.
+Every assertion is unchanged; the feature files cite these specs by path, and no test's name changed.
+
+Kept minutes: 692.5 s of these six files to 424.6 s. World-starters: 700 to 694 (the census fix above counts five; the
+howe's people one).
+
+## What comes next, in order
+
+1. **Kept prefixes in the adventure suites** (rung c), starting with SpecPlay, then hessel, sallowfield, low-water,
+   muster, what-tessary-owes and the ombra seed searches. Their 127 minutes of the 303 are where most of it is.
+2. **The three merges** (rung e): the differential walks, the page censuses, the gold walks. About 1,150 s.
+3. **The standing scenarios' rule cases to their own modules** (rung a): the howe's seven, the lord's talk, the walk's
+   danger and endings, the goings-on. These lower world-starters.
+4. **The two layer folders** and their lint, then the rule and projection cases into them as they are lowered.
+5. **Seeds cut where a walk is a fuzz** (generated-ir, no-lead-round, standing-modules-found), each with why.
