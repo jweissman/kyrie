@@ -6,20 +6,26 @@ import { DeepPacing } from '../../src/world/deep/deep-pacing';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 
 // Each of the first dungeon's two levels of serious resistance with a boss and a treasure cache (AGENTS.md's starting
-// world; OR-8900: the hundred starts' census found 17 of 100 first levels holding less than a cache). The strongest
-// band drawn on each of a deep's first two levels keeps a cache rolled on Deem's `carried` template, its first tier,
-// and a stone besides (DeepGuarded): a place within the level, what lies there, and the rule that sets it down where
-// the band falls. Never placed: drawn by keys of its own, the same for the same key. Proved on the deep's plans and
-// the lines they write, every deep of the repertoire, in the woods and under a fen; no world written.
+// world; OR-8900: the hundred starts' census found 17 of 100 first levels holding less than a cache). On each of a
+// deep's first two levels whose rolled stones come to less than a cache, the strongest band drawn there keeps the
+// stones that make it one at a dealer's and not much over, each Orsino's gemstone rolled on Deem's template
+// (DeepGuarded): a place within the level,
+// the stones there, and the rule that sets them down where the band falls. A level that holds a cache already is as it
+// was. Never placed: drawn by keys of its own, the same for the same key. Proved on the deep's plans and the lines they
+// write, every deep of the repertoire, in the woods and under a fen; no world written.
 const keys = Array.from({ length: 12 }, (_, n) => `guarded:${n}`);
 describe('the first dungeon\'s bosses and their caches', () => {
-  it('gives the strongest band of each of the first two levels a cache of its own, set down where it falls', () => {
+  it('gives the strongest band of a first or second level short of a cache the stones that make one', () => {
+    let written = 0;
     for (const art of DeepPurposes.order) {
       for (const purpose of [DeepPurposes.of(art)!, DeepCountries.dress(DeepPurposes.of(art)!, 'marsh')]) {
         for (const key of keys) {
           const layout = DeepLayouts.make(purpose, 'ud', key), plan = DeepPacing.plan(purpose, layout, key);
-          const lines = DeepGuarded.lines(layout, plan, { purpose, key }).join('\n');
-          expect(DeepGuarded.lines(layout, plan, { purpose, key }).join('\n')).toBe(lines);
+          // Each line as Kyr, a line of the IR by the Kyr it carries.
+          const lines = DeepGuarded.lines(layout, plan, { purpose, key }).map(l => /^[\0\s]*kyr-ir /.test(l)
+            ? (JSON.parse(l.replace(/^[\0\s]*kyr-ir /, '')) as { kyr: string }).kyr : l).join('\n');
+          const again = DeepGuarded.lines(layout, plan, { purpose, key });
+          expect(again).toEqual(DeepGuarded.lines(layout, plan, { purpose, key }));
           for (const level of layout.levels.slice(0, 2)) {
             const boss = DeepGuarded.boss(plan, level.index), held = plan.filter(c => c.room.level === level.index
               && c.dwellers);
@@ -27,11 +33,18 @@ describe('the first dungeon\'s bosses and their caches', () => {
             // The strongest of the level: none drawn there at a higher level.
             expect(held.every(c => c.dwellers!.level <= Math.max(boss.dwellers!.level, boss.dwellers!.beside?.level
               ?? 0))).toBe(true);
-            const id = boss.dwellers!.id, hoard = `${id}_hoard`;
+            const id = boss.dwellers!.id, hoard = `${id}_hoard`, own = DeepGuarded.worth(plan, level.index, purpose);
+            if (own >= DeepGuarded.cache) { expect(lines).not.toContain(`within ${level.id}.`); continue; }
             expect(lines).toContain(`Place ${hoard} "under the cache" is room within ${level.id}.`);
+            written++;
             expect(lines).toContain(`Observe ${id}_hoard_seen at ${boss.room.id} when able(${id})`);
-            // A stone at the least, and coin, under the cache while it stands; set down where it falls.
-            expect(lines).toMatch(new RegExp(`Item ${id}_stone0 [^\\n]* at ${hoard}\\b`));
+            // Stones that bring the level to a cache, under it while it stands; set down where it falls.
+            const kinds = [...lines.matchAll(new RegExp(`Item ${id}_stone\\d+ "[^"]*" is (\\w+) at ${hoard}\\.`, 'g'))]
+              .map(m => m[1]!);
+            const each = kinds.map(k => Number(new RegExp(`Kind ${k} "[^"]*" like \\w+ worth (\\d+)`).exec(lines)?.[1]
+              ?? 0)), worth = each.reduce((t, w) => t + DeepGuarded.pays(w), own);
+            expect([art, key, level.index, worth >= DeepGuarded.cache, worth <= DeepGuarded.cache + DeepGuarded.over])
+              .toEqual([art, key, level.index, true, true]);
             expect(lines).toContain(`Rule ${id}_drops heard near ${id} when dead(${id})`);
           }
           // Below the first two levels, none: their wardens lie on hoards of their own (DeepBelow).
@@ -39,5 +52,6 @@ describe('the first dungeon\'s bosses and their caches', () => {
         }
       }
     }
+    expect(written).toBeGreaterThan(0);
   });
 });
