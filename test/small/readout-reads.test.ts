@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { WorldReads } from 'kyr-lang';
+import { Caches, WorldReads } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { ReadoutReads } from '../../src/campaign/readout-reads';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -67,6 +67,19 @@ describe('the readout stamped', () => {
     const copy = (c as unknown as { fork(): Campaign }).fork();
     expect(read(copy)).toBe(read(c));
     expect(times).toBeGreaterThan(1);
+  });
+  // A reading of another module's world never holds, and each kept held the module it was read of: once a reading of
+  // another is asked (an install, a placement taken up), those kept are let go (OR-8821: eight readings of old modules
+  // had kept 47 MB over the experience gate's walk).
+  it('lets go every reading kept once another module is read', async () => {
+    const a = (await Tiny.start(yard, { horizon: ['inhabitants'] })).campaign;
+    const b = (await Tiny.start(yard, { horizon: ['inhabitants'] })).campaign;
+    const kept = () => Caches.report().find(r => r.name === 'readout readings')!.entries;
+    ReadoutReads.memo(a, 'one', () => reeve(a));
+    ReadoutReads.memo(a, 'two', () => reeve(a));
+    expect(kept()).toBe(2);
+    ReadoutReads.memo(b, 'one', () => reeve(b));
+    expect(kept()).toBe(1);
   });
   it('is read as everything by a reading that keeps no readout, as readout is', async () => {
     const t = await Tiny.start(yard, { horizon: ['inhabitants'] }), c = t.campaign, id = reeve(c);
