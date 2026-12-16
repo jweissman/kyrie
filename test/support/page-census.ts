@@ -6,6 +6,7 @@ import { Attending } from '../../src/presentation/attending';
 import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 import { Stage } from '../../web/reader/stage/stage';
 import { RowWords } from '../../web/reader/stage/row-words';
+import { EndingPage } from '../../src/presentation/ending-page';
 
 // Every page a player meets counted by its menu action items (doc/design/menu-items.md, OR-8098's census): the page
 // drawn whole from the engine's frame as the page draws it (Stage.View, its stage chosen as the page chooses it), and
@@ -54,7 +55,9 @@ export class PageCensus {
     for (const m of html.matchAll(/<button\b[^>]*>[\s\S]*?<\/button>|<(\/?)([a-zA-Z0-9]+)([^>]*?)(\/?)>/g)) {
       if (m[0].startsWith('<button')) {
         const attrs = /^<button\b([^>]*)>/.exec(m[0])![1]!, cls = /class="([^"]*)"/.exec(attrs)?.[1] ?? '';
-        if (/\b(act-glyph|rail-mark)\b/.test(cls) || /data-action="likeness/.test(attrs)) { continue; }
+        // Nor a fight's log, the fight's own book (FightStage.LogMark: it reads what happened and does nothing in the
+        // world), which the specification counts no menu action item ("a book").
+        if (/\b(act-glyph|rail-mark)\b/.test(cls) || /data-action="(likeness|fight-log)/.test(attrs)) { continue; }
         const id = /data-act="([^"]*)"/.exec(attrs)?.[1] ?? /data-choice="([^"]*)"/.exec(attrs)?.[1]
           ?? `(${/data-action="([^"]*)"/.exec(attrs)?.[1] ?? cls})`;
         const label = PageCensus.plain(PageCensus.unescape(m[0].replace(/<[^>]+>/g, ' ')));
@@ -84,8 +87,12 @@ export class PageCensus {
   static choices(frame: Frame): Choice[] {
     const q = frame.question;
     // A fight's kinds of move (its sections) are the engine's too, each a level of its question (rule 9).
-    return frame.combat ? [...Attending.all([...q?.fight?.choices ?? [], ...q?.fight?.sections.flatMap(s => s.choices)
-      ?? []]), ...(q?.fight?.sections ?? []).map(s => ({ id: s.id, label: s.title, tone: 'company' as const }))]
+    // The end of a life is the engine's page (EndingPage, OR-2416), its rows the engine's, whatever else is asked.
+    if (!frame.combat && !frame.screen.running) { return EndingPage.of(frame).rows.map(r => ({ id: r.id, label: r.label, tone: 'company' })); }
+    // A fight's hand is the engine's at every level (Question.hand: FightHand, rule 9), its kinds, More… and Back among
+    // its rows; whom each move is aimed at, within its move.
+    return frame.combat ? [...Attending.all([...q?.fight?.choices ?? [], ...Object.values(q?.hand?.levels ?? {})
+      .flatMap(ps => ps.flatMap(p => p.rows))])]
       : q?.opening ? q.opening.rows : q?.talk ? Attending.all(q.talk.rows)
         : [...q?.place?.rows ?? [], ...q?.place?.controls ?? []];
   }
@@ -120,11 +127,11 @@ export class PageCensus {
     return { kind, items, over: Math.max(0, items.length - 4), phantoms, repeats,
       list: items.some(i => i.list) };
   }
-  // An item of a lens drawn is the engine's where it is one of the lens's acts (Glance.lenses), or a row of the
-  // place's question it keeps (Lensed.kept).
+  // An item of a lens drawn is the engine's where it is a row of the lens's question (Question.lenses: LensQuestion,
+  // rule 6), on any of its pages, or a row of the place's question it keeps (Lensed.kept).
   private static lensed(frame: Frame, i: Item): boolean {
-    const g = frame.leaf.glance, ids = new Set(Object.values(g?.lenses ?? {}).flatMap(l => [...l.promoted, ...l.rest,
-      ...Object.values(l.leaves ?? {}).flat(), ...l.kept ?? []]).flatMap(a => [a.choice, a.command ?? '']));
+    const ids = new Set(Object.values(frame.question?.lenses ?? {}).flatMap(l => Object.values(l.levels))
+      .flatMap(l => l.rows).flatMap(r => [r.id, r.command ?? '']).filter(Boolean));
     return ids.has(i.id) || this.engine(frame, i);
   }
   // Each lens over the place at rest, as the page opens it: the ways (go), what is at hand (look), the waits (wait),

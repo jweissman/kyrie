@@ -7,6 +7,7 @@ import type { Fighter } from '../../src/model';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { FightMoves } from '../../web/reader/stage/fight-moves';
+import { FightHand } from '../../src/frame/fight-hand';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // What cannot be done now is in the hand, saying why (the completion plan, §2.4: a technique on cooldown had simply
@@ -40,11 +41,12 @@ describe('a fight\'s unavailable acts', () => {
       state: { keyed: false, cursor: 0, open: [] }, choose: () => undefined } as unknown as ReaderApp;
     // The kind opened in the hand's place, four at a time (ruling 2): drawn here with the cooling cleave on its page.
     const cleave = sections.flatMap(x => x.choices).find(x => x.id === 'unusable:cleave')!;
-    const abilities = sections.find(x => x.id === 'abilities')!, page = { ...abilities, choices: [abilities.choices[0]!, cleave] };
+    const abilities = sections.find(x => x.id === 'abilities')!;
+    const page = FightHand.of([{ ...abilities, choices: [abilities.choices[0]!, cleave] }]).levels.abilities![0]!;
     expect(renderToStaticMarkup(createElement(FightMoves.View, { app, aim: () => undefined, panel: 'abilities',
       open: () => undefined }))).toContain('data-action="panel-back"');
-    const html = renderToStaticMarkup(createElement(FightMoves.Kind, { section: page, take: () => undefined,
-      close: () => undefined, note: () => ({}), room: 4, said: null, page: 0, turn: () => undefined }));
+    const html = renderToStaticMarkup(createElement(FightMoves.Kind, { level: page, take: () => undefined,
+      go: () => undefined, more: () => undefined, note: () => ({}), room: 4, said: null }));
     expect(html).toMatch(/data-choice="unusable:cleave" data-disabled="true"[^>]*>[\s\S]*?again in \d turns?</);
     const aimed: unknown[] = [];
     FightMoves.take(app, cleave, a => { aimed.push(a); }, () => undefined);

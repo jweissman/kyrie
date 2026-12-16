@@ -24,6 +24,9 @@ import type { MenuMarks, Resting } from './menu-tree';
 import type { WayNode } from './place-ways';
 import type { ToldPart } from './scene-told';
 import type { ViewName } from '../presentation/screen-views';
+import type { Lens } from '../presentation/glance-types';
+import type { LensAsked } from './lens-question';
+import type { Hand } from './fight-hand';
 
 // The question asked from the focus, on every frame (OR-1451, engine-focus.md §4): the focus, and while it is a talk,
 // the talk's menu, worked out once here for every client (the page draws it, the terminal prints it, the runner offers
@@ -53,6 +56,11 @@ export interface Question {
   // The views of the screen its step draws (ScreenViews.drawing: a talk, the counters where it is held), laid on the
   // frame's screen as it is asked (QuestionAsked), for every client alike: the step's render hint (TB-09, OR-8587).
   views?: ViewName[];
+  // At the place at rest, each lens over it as the engine asks it (LensQuestion, OR-8098 rule 6): every page of it,
+  // each at most four rows, every one of them the engine's.
+  lenses?: Partial<Record<Lens, LensAsked>>;
+  // In a fight, its hand as the engine asks it (FightHand, OR-8098 rule 9): every level at most four rows.
+  hand?: Hand;
 }
 export interface Armed { command: string; said: string }
 // A conversation's question: whom, what has passed (its lines), and what can be said now, in the order it is drawn

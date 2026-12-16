@@ -75,7 +75,8 @@ export class PageWalks {
   static count(pages: Page[], frame: Frame) {
     const kind = PageCensus.kind(frame);
     pages.push(PageCensus.page(frame, {}, kind));
-    if (kind !== 'rest' || !frame.question?.place) { return; }
+    // The end of a life is drawn as its page whatever lens is open (Held.page, BookStage.Ending): no lens over it.
+    if (kind !== 'rest' || !frame.question?.place || !frame.screen.running) { return; }
     for (const lens of PageCensus.lenses) { pages.push(PageCensus.page(frame, lens, 'lens')); }
   }
   // A command pressed, every fight turn it brings on counted as the page is sent it and pressed through.

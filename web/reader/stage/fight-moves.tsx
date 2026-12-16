@@ -1,12 +1,11 @@
 import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import type { Choice, Section } from '../../../src/presentation/choice-list';
-import { ChoiceIds } from '../../../src/presentation/choice-ids';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
-import { Paging } from '../../../src/frame/paging';
+import { FightHand, type Hand, type HandPage } from '../../../src/frame/fight-hand';
 
 // What the one whose turn it is can do, as a few things to do and not every act the rules allow (the owner, 9
 // November: "something like eighteen action buttons"; Attack had opened a list of names). Across the foot: Attack, and
@@ -15,59 +14,66 @@ import { Paging } from '../../../src/frame/paging';
 // reach are lit on their own cards, with how likely it is, and the rest are not; one alone is struck at once.
 export interface Aiming { choice: Choice; targets: Map<string, Choice> }
 export class FightMoves {
-  static readonly kinds: [string, string][] = [['abilities', 'Abilities'], ['spells', 'Spells'], ['carried', 'Items'],
-    ['other', 'Other']];
+  static readonly kinds = FightHand.kinds;
   // One composition for the hand (CN-06, the owner, 14 November): the menu a column that never becomes a row, and
   // beside it a details region of the same height that holds what the moment needs: the kind opened, whom to choose,
   // or what the move under the hand does. Nothing is put into a row once drawn, and nothing changes the hand's size:
   // opening a kind, aiming and changing target change what the details region holds, never its box.
+  // Every level of it the engine's (FightHand, OR-8098 rule 9): the hand's first rows, a kind opened and whom, each at
+  // most four, its More… and Back counted; the page plays the level it is on (panel: the node a row turned to) and
+  // composes none of them.
   static View({ app, aiming, aim, panel, open }: { app: ReaderApp; aiming?: Aiming; aim: (a?: Aiming) => void;
     panel?: string; open: (p?: string) => void }) {
-    const sections = app.menu.sections, strike = sections.find(s => s.id === 'strike')?.choices ?? [];
-    const onward = sections.find(s => s.id === 'onward')?.choices[0], [under, hover] = useState<Choice>();
-    // The page of a kind opened, held here so that aiming from it and putting the aim aside comes back to the same page.
-    const [leaf, turn] = useState(0);
+    const sections = app.menu.sections, hand = FightMoves.hand(app), [under, hover] = useState<Choice>();
+    // The page of a level opened, held here so that aiming from it and putting the aim aside comes back to the same page.
+    const [leaf, turn] = useState(0), [whom, turnWhom] = useState(0);
+    const first = FightHand.page(hand, FightHand.top, 0), onward = sections.find(s => s.id === 'onward')?.choices[0];
     if (onward) {
       return <div className="hand ended"><div className="hand-menu" role="toolbar" aria-label="What you can do">
         <ChoiceRow.Act choice={onward} draw={Act.draw(app)} className="move main"
           label={Typography.curl(onward.alone || Words.shown(onward.label))} /></div></div>;
     }
-    const attack = strike[0], shown = FightMoves.section(sections, strike, panel);
-    const pace = sections.find(s => s.id === 'pace')?.choices ?? [];
-    // Words (a call to yield: ChoiceList's words), a row of the hand's own beside the blow, never in a kind.
-    // And the way out where the fight is reckoned grave or deadly (OR-1391), a row of the hand's own beside the blow.
-    const words = ['away', 'words'].flatMap(id => sections.find(s => s.id === id)?.choices ?? []);
-    const take = (c: Choice) => FightMoves.take(app, c, aim, open);
+    const take = (c: Choice) => { turnWhom(0); FightMoves.take(app, c, aim, open); };
     // The move under the hand said until the hand goes to another (the owner, 2 December, OR-7182: the note "should
     // not flicker in and out because the pointer briefly leaves an element"; src/presentation/attention's leave).
     const note = (c: Choice) => ({ onMouseEnter: () => hover(c), onFocus: () => hover(c) });
-    const kinds = FightMoves.kinds.filter(([id]) => FightMoves.section(sections, strike, id)?.choices.length);
     const said = <p className="hand-note">{under?.note ? Typography.curl(`${Words.shown(under.label)}: ${under.note}`) : ''}</p>;
     // Whom, asked in place of the hand's rows (the owner's playtest, 26 November, OR-1296: the targets had extended a
     // copy of the menu beneath it): the rows come back once one is chosen, or the aim put aside; a move aimed from a
     // kind opened comes back to that kind, at its page (OR-1561: Not now had dropped it for the hand's first rows).
-    const room = (attack ? 1 : 0) + words.length + kinds.length + pace.length;
+    const room = first?.rows.length ?? 1;
     if (aiming) {
-      return <div className="hand aiming"><FightMoves.Whom aiming={aiming} app={app} aim={aim} room={room} /></div>;
+      return <div className="hand aiming"><FightMoves.Whom aiming={aiming} app={app}
+        aim={a => { turnWhom(0); aim(a); }} room={room} page={whom} turn={turnWhom} /></div>;
     }
-    if (shown) {
-      return <div className="hand opened"><FightMoves.Kind key={shown.id} section={shown} take={take} note={note}
-        close={() => { turn(0); open(); }} room={room} said={said} page={leaf} turn={turn} /></div>;
+    const go = (node?: string) => { aim(); turn(0); open(node === FightHand.top ? undefined : node); };
+    const level = panel ? FightHand.page(hand, panel, leaf) : undefined;
+    if (panel && level) {
+      return <div className="hand opened"><FightMoves.Kind key={panel} level={level} take={take} note={note}
+        go={go} more={() => turn(leaf + 1)} room={room} said={said} /></div>;
     }
+    const strike = sections.find(s => s.id === 'strike')?.choices[0];
+    const words = new Set(['away', 'words'].flatMap(id => sections.find(s => s.id === id)?.choices ?? []).map(c => c.id));
     return <div className="hand">
       <div className="hand-menu" role="toolbar" aria-label="What you can do">
-        {attack && <ChoiceRow.Button className="move main"
-          data={{ action: 'attack', choice: attack.id }} act={attack.id} onClick={() => take(attack)} plain="blow"
-          label={FightMoves.attack(attack)} />}
-        {words.map(c => <ChoiceRow.Button key={c.id} className="move" data={{ action: 'words', choice: c.id }} act={c.id}
-          onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))} />)}
-        {kinds.map(([id, label]) =>
-          <ChoiceRow.Button key={id} className="move kind" data={{ action: 'panel', panel: id }}
-            onClick={() => { aim(); turn(0); open(id); }} label={label} />)}
-        {/* The fight's pace, the contract's own acts (ChoiceList.pace: fight:auto, and fight:through when as good as
-            won): rows of the one menu, quieter, at its foot. */}
-        {pace.map(c => <ChoiceRow.Act key={c.id} choice={c} draw={Act.draw(app)} className="move quiet-row"
-          label={Typography.curl(Words.shown(c.label))} {...c.id === 'fight:auto' ? { extra: <kbd className="row-key">T</kbd> } : {}} />)}
+        {(first?.rows ?? []).map(c => {
+          const to = first!.to[c.id];
+          if (to) { return <FightMoves.KindRow key={c.id} row={c} to={to} go={go} />; }
+          if (c.id === strike?.id) {
+            return <ChoiceRow.Button key={c.id} className="move main" data={{ action: 'attack', choice: c.id }} act={c.id}
+              onClick={() => take(c)} plain="blow" label={FightMoves.attack(c)} />;
+          }
+          // Words (a call to yield: ChoiceList's words), and the way out where the fight is reckoned grave or deadly
+          // (OR-1391), rows of the hand's own beside the blow, never in a kind.
+          if (words.has(c.id)) {
+            return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'words', choice: c.id }} act={c.id}
+              onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))} />;
+          }
+          // The fight's pace, the contract's own acts (ChoiceList.pace: fight:auto, and fight:through when as good as
+          // won): rows of the one menu, quieter, at its foot.
+          return <ChoiceRow.Act key={c.id} choice={c} draw={Act.draw(app)} className="move quiet-row"
+            label={Typography.curl(Words.shown(c.label))} {...c.id === 'fight:auto' ? { extra: <kbd className="row-key">T</kbd> } : {}} />;
+        })}
       </div>
       <div className="hand-detail" aria-live="polite">
         {/* What the move under the hand does, in the one place it is said: never inside its row. */}
@@ -75,18 +81,25 @@ export class FightMoves {
       </div>
     </div>;
   }
+  // The hand as the engine asks it (Question.hand), else as the engine works it out from the fight's sections.
+  static hand(app: ReaderApp): Hand {
+    return app.state.frame?.question?.hand ?? FightHand.of(app.menu.sections);
+  }
   // Whom to aim at, asked in place of the hand's rows (OR-1296; OR-116's targets beside the act had become a second
   // menu under the first): each the act's own target, with how likely it is, as well as the reticle on its card. The
   // hand's own composition, as a kind opened is: the targets in the menu's place, where the hand's rows stood, and the
   // question and Not now beside them in the details region (OR-1563: drawn as one block in the hand's first column, the
   // targets had stood at the page's left on a wide screen, away from the menu column the hand's rows stand in). room:
   // how many rows the hand has, which the targets' menu keeps a row's room for each of, so that the hand holds still
-  // (fight.css: not on a phone, where the question stands under them).
-  static Whom({ aiming, app, aim, room = 1 }: { aiming: Aiming; app: ReaderApp; aim: (a?: Aiming) => void; room?: number }) {
+  // (fight.css: not on a phone, where the question stands under them). At most four with Not now (rule 9): where
+  // there are more than three, two at a time and More… (FightHand.whom).
+  static Whom({ aiming, app, aim, room = 1, page = 0, turn }: { aiming: Aiming; app: ReaderApp; aim: (a?: Aiming) => void;
+    room?: number; page?: number; turn?: (page: number) => void }) {
+    const paged = FightHand.whom([...aiming.targets], page);
     return <>
       <div className="hand-menu whom" role="toolbar" aria-label="Whom"
         style={{ gridTemplateRows: `repeat(${room}, var(--choice-h))` }}>
-        {[...aiming.targets].map(([id, t]) => <ChoiceRow.Button key={id} className="move whom-row"
+        {paged.shown.map(([id, t]) => <ChoiceRow.Button key={id} className="move whom-row"
           data={{ action: 'whom', choice: t.id }} act={t.id} onClick={() => app.choose(t)}
           label={Typography.curl(Words.upper(FightMoves.whom(t)))} aside={Typography.curl(t.note?.split(' · ')[0] ?? '')} />)}
       </div>
@@ -94,6 +107,8 @@ export class FightMoves {
         {/* No question said over the targets (the owner's playtest, 5 December: "who do you strike?" is implicit from
             the structure of the form, and pushed the rows down): Not now alone, in the region kept for it. */}
         <div className="aiming" role="status" aria-label={`${Words.upper(FightMoves.verb(aiming.choice))}: whom?`}>
+          {paged.pages > 1 && <FightMoves.More row={{ id: FightHand.more, label: 'More…', tone: 'creature',
+            note: `${paged.at + 1} of ${paged.pages}` }} go={() => turn?.(paged.at + 1)} />}
           <FightMoves.Quiet action="unaim" go={() => aim()} label="Not now" />
         </div>
       </div>
@@ -101,39 +116,51 @@ export class FightMoves {
   }
   // A target's name, from its own label ("Strike the first rat" → "the first rat").
   private static whom(t: Choice): string { return t.alone || Words.shown(t.label); }
-  // A kind opened (the owner's ruling 2: attending replaces the foreground, more than four are paged, never unfolded):
-  // its moves in place of the hand's, in their order (what cannot be done now among them, saying why), as many at a
-  // time as the hand has rows, so that the hand holds still (CN-06); turning the page (no act) and Back are beside them,
-  // where aiming's Not now is, with what the move under the hand does.
-  static Kind({ section, take, note, close, room, said, page, turn }: { section: Section; take: (c: Choice) => void;
-    close: () => void; note: (c: Choice) => Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'onMouseEnter' | 'onMouseLeave' | 'onFocus'>;
-    room: number; said: ReactNode; page: number; turn: (page: number) => void }) {
-    const paged = Paging.of(FightMoves.flat(section.choices), Math.min(4, room), page, true);
+  // A kind opened (the owner's ruling 2: attending replaces the foreground, more than four are paged, never unfolded),
+  // or the hand's More…: the engine's page of it (FightHand), its moves in place of the hand's, in their order (what
+  // cannot be done now among them, saying why), and More… and Back beside them, where aiming's Not now is, with what
+  // the move under the hand does; at most four in all (rule 9). A kind within the hand's More… opens in its place.
+  static Kind({ level, take, note, go, more, room, said }: { level: HandPage; take: (c: Choice) => void;
+    go: (node?: string) => void; more: () => void;
+    note: (c: Choice) => Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'onMouseEnter' | 'onMouseLeave' | 'onFocus'>;
+    room: number; said: ReactNode }) {
+    const moves = level.rows.filter(c => c.id !== FightHand.more && c.id !== FightHand.back);
+    const turning = level.rows.find(c => c.id === FightHand.more), back = level.to[FightHand.back];
     return <>
       {/* A row's room for each of the hand's rows, as whom's (a kind of four moves had lifted the field and the rows under
           it by the fifth row's height as it opened: test/fight-geometry-browser). */}
-      <div className="hand-menu kind-menu" role="toolbar" aria-label={section.title}
-        style={{ gridTemplateRows: `repeat(${room}, var(--choice-h))` }}>
-        {paged.shown.map(c => <ChoiceRow.Button key={c.id} className={`move${c.disabled ? ' unusable' : ''}`}
-          data={{ action: 'move', choice: c.id, disabled: c.disabled ? 'true' : undefined }} act={c.disabled ? undefined : c.id}
-          onClick={() => take(c)} label={Typography.curl(Words.shown(c.label))} glyph={c.emblem}
-          {...c.disabled ? { aside: Typography.curl(c.disabled) } : {}} events={note(c)} />)}
+      <div className="hand-menu kind-menu" role="toolbar" aria-label={level.title}
+        style={{ gridTemplateRows: `repeat(${Math.max(room, moves.length)}, var(--choice-h))` }}>
+        {moves.map(c => level.to[c.id] ? <FightMoves.KindRow key={c.id} row={c} to={level.to[c.id]!} go={go} />
+          : <ChoiceRow.Button key={c.id} className={`move${c.disabled ? ' unusable' : ''}`}
+            data={{ action: 'move', choice: c.id, disabled: c.disabled ? 'true' : undefined }} act={c.disabled ? undefined : c.id}
+            onClick={() => take(c)} label={Typography.curl(Words.shown(c.label))} glyph={c.emblem}
+            {...c.disabled ? { aside: Typography.curl(c.disabled) } : {}} events={note(c)} />)}
       </div>
       <div className="hand-detail" aria-live="polite">
         <div className="aiming kind-ways">
-          {paged.pages > 1 && <ChoiceRow.Button className="move quiet" data={{ action: 'more-moves' }}
-            onClick={() => turn(paged.at + 1)} plain="neutral" label={`More ${section.title.toLowerCase()}…`}
-            aside={`${paged.at + 1} of ${paged.pages}`} />}
-          <FightMoves.Quiet action="panel-back" go={close} label="Back" />
+          {turning && <FightMoves.More row={turning} go={more} />}
+          <FightMoves.Quiet action="panel-back" act={FightHand.back} go={() => go(back)} label="Back" />
         </div>
         {said}
       </div>
     </>;
   }
+  // A row of the hand that opens a level of it (a kind of move, More…), the engine's (FightHand), in place of the rows.
+  static KindRow({ row, to, go }: { row: Choice; to: string; go: (node: string) => void }) {
+    return <ChoiceRow.Button className="move kind" data={{ action: 'panel', panel: to }} act={row.id}
+      onClick={() => go(to)} label={Typography.curl(row.label)} />;
+  }
+  // The next page of a level of the hand (a kind's moves, whom), the engine's More… (rule 9: counted among the four).
+  static More({ row, go }: { row: Choice; go: () => void }) {
+    return <ChoiceRow.Button className="move quiet" data={{ action: 'more-moves' }} act={row.id} onClick={go}
+      plain="neutral" label={row.label} aside={row.note ?? ''} />;
+  }
   // Out of aiming, or of a kind opened, a level at a time (Escape does the same): a row of the one menu, quiet beside
   // the moves (OR-05), never a button of the page's own (OR-94).
-  static Quiet({ action, go, label }: { action: string; go: () => void; label: string }) {
-    return <ChoiceRow.Button className="move quiet" data={{ action }} onClick={go} plain="neutral" label={label}
+  static Quiet({ action, go, label, act }: { action: string; go: () => void; label: string; act?: string }) {
+    return <ChoiceRow.Button className="move quiet" data={{ action }} {...act ? { act } : {}} onClick={go} plain="neutral"
+      label={label}
       extra={<kbd className="row-key">Esc</kbd>} />;
   }
   // The blow as the engine names it ("Shoot with the dart"), as the Spectrum's first row says it: "Attack" had said
@@ -143,17 +170,6 @@ export class FightMoves {
     return Words.shown(c.label).replace(/^Strike/, 'Attack') || 'Attack';
   }
   private static verb(c: Choice): string { return Words.shown(c.label).replace(/^Strike/, 'Attack').toLowerCase(); }
-  // A kind's choices; Other is the other ways of striking (a bow besides the blade) and the rest (defend, withdraw).
-  private static section(sections: Section[], strike: Choice[], id?: string): Section | undefined {
-    if (id !== 'other') { return sections.find(s => s.id === id); }
-    const rest = sections.find(s => s.id === 'other'), more = strike.slice(1);
-    return rest || more.length ? { id: 'other', title: 'Other', tone: 'ability', glyph: '·',
-      choices: [...more, ...rest?.choices ?? []] } : undefined;
-  }
-  // A fold of "other abilities" is opened in the panel, not a list in a list.
-  private static flat(choices: Choice[]): Choice[] {
-    return choices.flatMap(c => ChoiceIds.folded(c) ? c.children ?? [] : [c]);
-  }
   // Something to do: at once when it is done to nobody or to one alone, the kind it was chosen from put away; else
   // aimed on the field, the kind kept open beneath the aim, for Not now to come back to (OR-1561).
   // What cannot be done now (a spell with no slot left) is never aimed: it had opened "choose whom, on the field" with

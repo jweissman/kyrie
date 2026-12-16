@@ -6,54 +6,90 @@ import type { Draw } from './act';
 import { ChoiceRow } from './choice-row';
 import { Fold, type Leaf } from '../../../src/presentation/fold';
 import { GlanceStage } from './glance';
-import { LensFocus, type Unit } from './lens-focus';
+import { LensQuestion, type LensAsked, type LensLevel } from '../../../src/frame/lens-question';
+import type { Choice } from '../../../src/presentation/choice-list';
 import { Guidance } from '../guidance';
 import { PageFrame } from '../page-frame';
-import { Paging } from '../../../src/frame/paging';
 import { Attending } from '../../../src/presentation/attending';
 import { LensRows } from './lens-rows';
 
-// A lens whose acts do not fit its four, drawn by focus (see LensFocus): each thing with more than one act one row,
-// chosen to focus it; on it, a run of acts alike one row (a riddle's words, "Press the word…"); focused, the four are
-// its answers, and "Leave it for now" where there is room. What the thing focused reads out (the riddle cut across the
-// door: the engine's focus, Choice.focus, as the four's opener and the runner and the terminal read it) is said above
-// its rows, never among them: told only in the narrative beside them, it had not been seen (the owner, 18 November,
-// CL-34: "I don't see the questions"). Escape, or Leave it, goes back a level (see Explorer.key). Only where there are more than four does a pager
-// still turn them (the narrow exception: many things at hand, each one row).
+// A lens whose acts do not fit its four, drawn by focus: the engine's question of the lens (LensQuestion, OR-8098
+// rule 6), its pages each at most four rows, played as they are: each thing with more than one act one row, chosen to
+// focus it; on it, a run of acts alike one row (a riddle's words, "Press the word…"); focused, the four are its
+// answers, and "Leave it for now" where there is room; More… the fourth where there are more. The page turns to the
+// page a row says (LensLevel.to), and invents none of them (they had been the page's own: LensFocus and Paging here,
+// the census's lens phantoms). What the thing focused reads out (the riddle cut across the door: the engine's focus,
+// Choice.focus, as the four's opener and the runner and the terminal read it) is said above its rows, never among
+// them: told only in the narrative beside them, it had not been seen (the owner, 18 November, CL-34: "I don't see the
+// questions"). Escape, or Leave it, goes back a level (see Explorer.key).
 export class LensFocused {
-  // kept: what the scene led with, kept above the lens (Lensed.kept), in its places of the four on its first page and
-  // on no other, so that the lens's own rows keep their pages (the drove landing's ways by quarter had gone from three
+  // kept: what the scene led with, kept above the lens (Lensed.kept), in its places of the four on the first page and on
+  // no other, so that the lens's own rows keep their pages (the drove landing's ways by quarter had gone from three
   // pages to four under the tally-stick kept: test/lens-rows-valid).
   static View({ app, draw, lens, lensed, acts, kept = [] }: { app: ReaderApp; draw: Draw; lens: Lens; lensed: Lensed;
     acts: LensAct[]; kept?: Promoted[] }) {
     const [page, turn] = useState(0);
-    const view = LensFocus.of(acts, app.state.focused ?? [], s => GlanceStage.named(app, s), LensRows.part(app, lens));
-    // Paged, the row that turns the page is the fourth (never more than four in view).
-    const paged = Paging.of(view.rows, GlanceStage.per, page, { lead: kept.length }), rows = paged.shown;
-    const gilded = Guidance.shown(app);
-    const focus = (key?: string) => app.setState({ focused: key ? [...view.focused, key] : view.focused.slice(0, -1) });
+    const asked = app.state.frame?.question?.lenses?.[lens];
+    const level = LensFocused.level(asked, app.state.focused ?? [], page);
+    if (!asked || !level) { return null; }
+    const gilded = Guidance.shown(app), held = new Set(kept.map(k => k.choice));
+    const byId = new Map(acts.map(a => [a.choice, a] as const));
+    const go = (key: string) => {
+      const [focused, at] = JSON.parse(key) as [string[], number];
+      turn(at);
+      app.setState({ focused });
+    };
+    const rows = level.rows.filter(r => !held.has(r.id));
     // Drawn within the lens, as its unfocused form draws them, so that the keys reach them as they reach its rows
     // (Explorer.key: a kept row lit by the arrows had done nothing on Enter, the Slip's way onto the Strand under Wait…).
     return <div {...PageFrame.slot('menu')} className={`lens lens-${lens} lens-focus`} data-lens={lens}
-      data-focus={view.focused.at(-1)}>
-      {paged.at === 0 && kept.length > 0 && <GlanceStage.Acts app={app} draw={draw} acts={kept} />}
-      <LensFocused.Said app={app} lensed={lensed} acts={acts} focused={view.focused} />
-      <ul className="acts lens-rest">{rows.map(r => <li key={LensFocus.unit(r) ? r.key : r.choice}
-        {...LensFocus.unit(r) ? {} : { 'data-subject': r.subject }}>
-        {LensFocus.unit(r) ? <LensFocused.Unit unit={r} gilded={gilded} focus={focus}
-          leaves={LensFocused.leaves(app, lens, r)} />
-          : <GlanceStage.LensRow app={app} draw={draw} act={r} lens={lens} />}</li>)}
-        {view.leave && <li><ChoiceRow.Button className="leave-focus" data={{ action: 'defocus' }}
-          onClick={() => focus()} plain="neutral" label="Leave it for now" /></li>}
-        {/* Marked by the fold of the rows it turns to, the pages not in view (AT-07 §5 step 3, I5): what the lens's
-            mark holds from a later page is promised here, never only on the mark. */}
-        {paged.pages > 1 && <li><ChoiceRow.Button className="lens-page"
-          data={{ action: 'lens-page', page: String(paged.at + 1), pages: String(paged.pages) }}
-          onClick={() => turn(paged.at + 1)} {...ChoiceRow.mark(Fold.mark(view.rows.filter(r => !rows.includes(r))
-            .flatMap(r => LensFocused.leaves(app, lens, r)), gilded))} label="More…"
-          aside={`${paged.at + 1} of ${paged.pages}`} /></li>}
-      </ul>
+      data-focus={level.focused.at(-1)}>
+      {level.page.at === 0 && kept.length > 0 && <GlanceStage.Acts app={app} draw={draw} acts={kept} />}
+      <LensFocused.Said app={app} lensed={lensed} acts={acts} focused={level.focused} />
+      <ul className="acts lens-rest">{rows.map(r => {
+        const to = level.to[r.id], act = byId.get(r.id);
+        return <li key={r.id} {...act?.subject ? { 'data-subject': act.subject } : {}}>
+          {!to ? <GlanceStage.LensRow app={app} draw={draw} act={act ?? { choice: r.id, label: r.label,
+            ...r.command ? { command: r.command } : {}, ...r.disabled ? { disabled: r.disabled } : {} }} lens={lens} />
+            : r.id === LensQuestion.leaveId(lens) ? <ChoiceRow.Button className="leave-focus"
+              data={{ action: 'defocus' }} act={r.id} onClick={() => go(to)} plain="neutral" label={r.label} />
+            : r.id === LensQuestion.moreId(lens) ? <ChoiceRow.Button className="lens-page" act={r.id}
+              data={{ action: 'lens-page', page: String(level.page.at + 1), pages: String(level.page.of) }}
+              onClick={() => go(to)} {...ChoiceRow.mark(Fold.mark(LensFocused.ahead(app, lens, asked, level, held),
+                gilded))} label={r.label} aside={r.note ?? ''} />
+            : <LensFocused.Unit row={r} gilded={gilded} focus={() => go(to)}
+              leaves={LensFocused.under(app, lens, asked, to, held)} />}</li>;
+      })}</ul>
     </div>;
+  }
+  // The page of a lens's question shown: the things focused and the page turned to, else the first.
+  static level(asked: LensAsked | undefined, focused: readonly string[], page: number): LensLevel | undefined {
+    return asked?.levels[LensQuestion.key(focused, page)] ?? asked?.levels[LensQuestion.key(focused, 0)]
+      ?? LensQuestion.level(asked);
+  }
+  // The witnesses of every act on a lens's pages under a row that turns to them (a thing gathered by focus: every page
+  // focused on it and on what is gathered within it), the kept rows apart (no part of the lens's mark).
+  static under(app: ReaderApp, lens: Lens, asked: LensAsked, key: string, held: ReadonlySet<string>): Leaf[] {
+    const [focused] = JSON.parse(key) as [string[], number];
+    return LensFocused.acts(asked, l => focused.every((f, i) => l.focused[i] === f), held)
+      .flatMap(id => LensRows.leaves(app, lens, id));
+  }
+  // And those a More… turns to: the acts on the other pages of the same focus, and under every thing gathered on them
+  // (never those on this page, nor under a thing on it).
+  static ahead(app: ReaderApp, lens: Lens, asked: LensAsked, level: LensLevel, held: ReadonlySet<string>): Leaf[] {
+    const depth = level.focused.length, inner = (l: LensLevel) => level.focused.every((f, i) => l.focused[i] === f);
+    const here = new Set(Object.entries(level.to).filter(([id]) => id !== LensQuestion.leaveId(lens)
+      && id !== LensQuestion.moreId(lens)).map(([, k]) => (JSON.parse(k) as [string[]])[0][depth]));
+    const ahead = (l: LensLevel) => inner(l) && (l.focused.length === depth ? l.page.at !== level.page.at
+      : !here.has(l.focused[depth]!));
+    const shown = new Set(level.rows.map(r => r.id));
+    return LensFocused.acts(asked, ahead, held).filter(id => !shown.has(id))
+      .flatMap(id => LensRows.leaves(app, lens, id));
+  }
+  // The acts of the lens's pages that pass, each once, the kept rows apart.
+  private static acts(asked: LensAsked, keep: (l: LensLevel) => boolean, held: ReadonlySet<string>): string[] {
+    return [...new Set(Object.values(asked.levels).filter(keep)
+      .flatMap(l => l.rows.filter(r => !l.to[r.id] && !held.has(r.id)).map(r => r.id)))];
   }
   // What the thing focused reads out, above its rows: the focus of the opener its acts are under (the riddle cut
   // across the door), else what the lens says is seen of it.
@@ -66,10 +102,6 @@ export class LensFocused {
     return seen.length ? <div className="lens-seen focus-said" data-subject={thing}>
       {seen.map((p, i) => <p key={i} className="seen">{Typography.curl(p)}</p>)}</div> : null;
   }
-  // The witnesses a row of the lens bears: its own act's, or every act gathered in it.
-  static leaves(app: ReaderApp, lens: Lens, r: ReturnType<typeof LensFocus.of>['rows'][number]): Leaf[] {
-    return (LensFocus.unit(r) ? r.acts : [r]).flatMap(x => LensRows.leaves(app, lens, x.choice));
-  }
   // The engine's focus on the opener that holds these acts, where one does (Choice.focus).
   static focus(app: ReaderApp, ids: string[]): string | undefined {
     const within = new Set(ids), scene = app.menu.scene;
@@ -79,11 +111,9 @@ export class LensFocused {
   // A thing, or its alike acts, as one row: its words and an ellipsis, its mark the colour of what is in it.
   // Its mark, of the witnesses of the acts in it (Attest).
   // Its mark the fold of the acts it gathers (Fold): it cannot be lit by anything of its own.
-  static Unit({ unit, gilded, focus, leaves }: { unit: Unit; gilded: boolean; focus: (key: string) => void;
-    leaves: Leaf[] }) {
+  static Unit({ row, gilded, focus, leaves }: { row: Choice; gilded: boolean; focus: () => void; leaves: Leaf[] }) {
     const indicator = Fold.mark(leaves, gilded);
-    return <ChoiceRow.Button className="focus-row" data={{ action: 'focus', choice: unit.key }}
-      onClick={() => focus(unit.key)} {...ChoiceRow.mark(indicator)}
-      label={Typography.curl(unit.name)} />;
+    return <ChoiceRow.Button className="focus-row" data={{ action: 'focus', choice: row.id }} act={row.id}
+      onClick={() => focus()} {...ChoiceRow.mark(indicator)} label={Typography.curl(row.label)} />;
   }
 }

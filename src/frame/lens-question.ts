@@ -1,0 +1,100 @@
+import type { Lens, LensAct, Promoted } from '../presentation/glance-types';
+import type { Choice, Tone } from '../presentation/choice-list';
+import type { FourAt } from './four-words';
+import { LensDrawn, type Drawn } from './lens-drawn';
+import { LensFocus, type Row } from './lens-focus';
+import { Paging } from './paging';
+
+// A lens over the place at rest as the engine's question (OR-8098, doc/design/menu-items.md rule 6: "A lens filters
+// … Its page is still at most four … Where a lens holds more than four, its fourth is a counted More…"): every page a
+// lens can show, worked out once here for every client, each at most four rows, every row of it the engine's. It had
+// been the page's own (GlanceStage.Lens, LensFocused): a thing gathered by focus ("Yourself…"), its More… and its
+// "Leave it for now" were rows no question held (the census's lens phantoms, 189 on the census walks of 19 December).
+// A lens takes no time and changes no world (rule 6), so turning one of its pages is no command: a row that turns
+// (a thing gathered by focus, More…, Leave it for now) says which of the lens's pages it turns to (LensLevel.to), and
+// the client shows that page; every other row is an act, done by its command.
+// levels: each page of the lens, by its key (LensQuestion.key: the things focused, then the page), the first
+// LensQuestion.first; rows: its rows in the order drawn, the acts the resting scene keeps above it (Lensed.kept) first
+// on the first page of each; focused: the things focused, outermost first; page: which page, of how many.
+export interface LensLevel {
+  rows: Choice[]; focused: string[]; page: { at: number; of: number }; to: Record<string, string>;
+  // What the thing focused is (its subject), where one is.
+  subject?: string;
+}
+export interface LensAsked { levels: Record<string, LensLevel> }
+export class LensQuestion {
+  static readonly first = LensQuestion.key([], 0);
+  static readonly leave = 'Leave it for now';
+  static readonly more = 'More…';
+  // How deep a lens is focused at most: a thing, a run of its acts alike, and no further (LensFocus).
+  static readonly deepest = 3;
+  // A page of a lens by the things focused and its number.
+  static key(focused: readonly string[], page: number): string { return JSON.stringify([focused, page]); }
+  // The row ids of a lens's own turning rows.
+  static unitId(lens: Lens, key: string): string { return `lens:${lens}:focus:${key}`; }
+  static leaveId(lens: Lens): string { return `lens:${lens}:leave`; }
+  static moreId(lens: Lens): string { return `lens:${lens}:more`; }
+  // Every lens the glance gives, asked.
+  static all(at: FourAt): Partial<Record<Lens, LensAsked>> {
+    const lenses = at.glance?.lenses ?? {};
+    return Object.fromEntries(Object.keys(lenses).flatMap(l => {
+      const asked = this.of(at, l as Lens);
+      return asked ? [[l, asked]] : [];
+    }));
+  }
+  static of(at: FourAt, lens: Lens): LensAsked | undefined {
+    const lensed = at.glance?.lenses?.[lens];
+    if (!lensed) { return undefined; }
+    const drawn = LensDrawn.of(at, lens, lensed), levels: Record<string, LensLevel> = {};
+    const named = LensDrawn.named.bind(LensDrawn, at, lensed), part = LensDrawn.part(at, lens);
+    const kept = drawn.kept.map(p => this.act(p, lens));
+    if (!LensDrawn.focused(drawn)) {
+      levels[this.first] = { rows: [...kept, ...drawn.all.map(a => this.act(a, lens))], focused: [],
+        page: { at: 0, of: 1 }, to: {} };
+      return { levels };
+    }
+    this.walk({ lens, drawn, named, part, kept, levels }, []);
+    return { levels };
+  }
+  // Each page of the lens focused so far, and of each thing on it gathered by focus, in turn.
+  private static walk(at: { lens: Lens; drawn: Drawn; named: (s: string) => string;
+    part: ReturnType<typeof LensDrawn.part>; kept: Choice[]; levels: Record<string, LensLevel> }, focused: string[]) {
+    const { lens, drawn, kept, levels } = at;
+    const view = LensFocus.of(drawn.all, focused, at.named, at.part);
+    if (view.focused.length < focused.length || levels[this.key(focused, 0)] || focused.length > this.deepest) {
+      return;
+    }
+    const pages = Paging.of(view.rows, LensDrawn.per, 0, { lead: kept.length }).pages;
+    const thing = focused[0]?.startsWith('thing:') ? focused[0].slice('thing:'.length) : undefined;
+    for (let page = 0; page < pages; page++) {
+      const paged = Paging.of(view.rows, LensDrawn.per, page, { lead: kept.length }), to: Record<string, string> = {};
+      const rows = paged.shown.map(r => {
+        if (!LensFocus.unit(r)) { return this.act(r, lens); }
+        const id = this.unitId(lens, r.key);
+        to[id] = this.key([...focused, r.key], 0);
+        return { id, label: r.name, tone: 'thing' as Tone };
+      });
+      if (view.leave) { to[this.leaveId(lens)] = this.key(focused.slice(0, -1), 0); }
+      if (paged.pages > 1) { to[this.moreId(lens)] = this.key(focused, (paged.at + 1) % paged.pages); }
+      levels[this.key(focused, page)] = { focused, page: { at: paged.at, of: paged.pages }, to,
+        ...thing ? { subject: thing } : {},
+        rows: [...paged.at === 0 ? kept : [], ...rows,
+          ...view.leave ? [{ id: this.leaveId(lens), label: this.leave, tone: 'company' as Tone }] : [],
+          ...paged.pages > 1 ? [{ id: this.moreId(lens), label: this.more, tone: 'company' as Tone,
+            note: `${paged.at + 1} of ${paged.pages}` }] : []] };
+    }
+    for (const r of view.rows) { if (LensFocus.unit(r)) { this.walk(at, [...focused, r.key]); } }
+  }
+  // An act of the lens as a row of its question: by its choice, its words and its command.
+  private static act(a: LensAct | Promoted, lens: Lens): Choice {
+    const tone: Tone = lens === 'places' ? 'way' : lens === 'people' ? 'person' : lens === 'time' ? 'company' : 'thing';
+    return { id: a.choice, label: a.label, tone, ...a.command ? { command: a.command } : {},
+      ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {} };
+  }
+  // The rows a client lists of a lens's page, where it has one (the first where it is asked none or one not there).
+  static level(asked: LensAsked | undefined, key: string = this.first): LensLevel | undefined {
+    return asked?.levels[key] ?? asked?.levels[this.first];
+  }
+  // Of a row in a lens's rows (Row), as LensFocus gives them, the row of the question it is drawn as.
+  static rowId(lens: Lens, r: Row): string { return LensFocus.unit(r) ? this.unitId(lens, r.key) : r.choice; }
+}

@@ -5,6 +5,7 @@ import { createElement, isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { FightMoves, type Aiming } from '../../web/reader/stage/fight-moves';
 import type { Choice } from '../../src/presentation/choice-list';
+import { FightHand } from '../../src/frame/fight-hand';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // Whom to strike, asked in place of the hand's rows (the owner's playtest, 26 November, OR-1296: choosing a target had
@@ -94,12 +95,16 @@ describe('whom to strike', () => {
     expect(back).toContain('aria-label="Spells"');
     expect(back).toContain('data-choice="bolt"');
     expect(back).not.toContain('aria-label="What you can do"');
-    // The kind's page is the hand's to hold, so that it is the same page when it comes back.
-    const page = (n: number) => renderToStaticMarkup(createElement(FightMoves.Kind, { section: app.menu.sections[1]!,
-      take: () => undefined, note: () => ({}), close: () => undefined, room: 4, said: null, page: n,
-      turn: () => undefined }));
+    // The kind's page is the hand's to hold, so that it is the same page when it comes back; each page of it the
+    // engine's (FightHand, rule 9): six spells two at a time, More… and Back counted, four rows at most.
+    const hand = FightHand.of(app.menu.sections);
+    const page = (n: number) => renderToStaticMarkup(createElement(FightMoves.Kind, {
+      level: FightHand.page(hand, 'spells', n)!, take: () => undefined, note: () => ({}), go: () => undefined,
+      more: () => undefined, room: 4, said: null }));
+    expect(page(0)).toContain('data-choice="bolt"');
     expect(page(1)).not.toContain('data-choice="bolt"');
-    expect(page(1)).toContain('data-choice="sleep"');
+    expect(page(2)).toContain('data-choice="sleep"');
+    expect(hand.levels.spells!.every(p => p.rows.length <= 4)).toBe(true);
     // A move done at once, or at the one target there is, puts the kind away as it is done.
     expect(taken(spells[0]!).opened).toEqual([undefined]);
   });

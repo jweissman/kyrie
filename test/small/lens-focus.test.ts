@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { LensFocus, type Row } from '../../web/reader/stage/lens-focus';
+import { LensFocus, type Row } from '../../src/frame/lens-focus';
 import type { LensAct } from '../../src/presentation/glance-types';
 
 // A riddle is focused as an act, and then the four rows are its answers (the owner, 17 November): the speaking door's
