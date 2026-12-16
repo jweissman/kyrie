@@ -47,7 +47,7 @@ describe('the first town\'s encounters, drawn', () => {
     // The story-shapes (shape) are written here too, and drawn apart under a salt of their own
     // (ReferenceSettlement.shapes; test/small/town-shapes-drawn).
     expect(Object.fromEntries(kinds)).toEqual({ house: ['antlers', 'lodger'], wild: ['hero', 'goat'],
-      door: ['wicks', 'clock'], shape: ['quiet', 'stranded', 'debt'] });
+      door: ['wicks', 'clock'], shape: ['quiet', 'stranded', 'trial', 'debt', 'toll'] });
     const drawn = KyrTemplates.choose(template, 'ashby:uneasy').map(s => s.group);
     expect(drawn).toEqual(['ring', 'house', 'wild', 'door', 'shape']);
   });

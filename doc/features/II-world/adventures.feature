@@ -1141,6 +1141,66 @@ Feature: Adventures and their endings
     In: a debt come due, staged
     Test: draws what was lent, by whom and where, by the country, the same for the same staging
 
+  Scenario: A neighbour on trial, decomposed from A Winter in Carth, his accuser shamed out of it once her cord is read
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: the cord on what was found read, his neighbour is shamed out of the charge before the green
+
+  Scenario: A neighbour on trial spoken for before the justice, the shrine's keeper vouching; failed, he hears no more
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: the keeper vouching, spoken for before the justice and cleared; failed, the justice hears no more
+
+  Scenario: A neighbour on trial let go for his fine, his name in the justice's book
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: his fine paid to the justice, he is let go with his name in the book
+
+  Scenario: A neighbour on trial broken out of the lock-up before the justice comes, his house left empty
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: the bar forced before the justice comes, which each failure loosens, he goes and his house stands empty
+
+  Scenario: A neighbour on trial left alone: heard at first light and put out of the town
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: left alone, the justice hears it at first light and puts him out of the town
+
+  Scenario: A neighbour on trial draws the charge and where it was found by the country
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: draws the charge and where it was found by the country, its people the same for the same staging
+
+  Scenario: A toll on the crossing, decomposed from The Third Night, struck by talk once the town's old grant is read
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: the trader asked, the grant read on the mark-stone and shown, the toll-farmer takes his chain down
+
+  Scenario: A toll on the crossing paid off for the year
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: paid off for the year, the chain lies coiled and the carts come in
+
+  Scenario: A toll on the crossing ended by the post hauled down in the dark
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: the post hauled down in the dark, which each failure rocks looser; not by day
+
+  Scenario: A toll on the crossing kept for a share, the carriers turned back
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: kept for a share of it, the carriers turn back and the trader is left short
+
+  Scenario: A toll on the crossing left alone: the carriers turn back for good
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: left alone, the carriers turn back for good
+
+  Scenario: A toll on the crossing draws the crossing and its goods by the country
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: draws the crossing and its goods by the country, its people the same for the same staging
+
   Scenario: A first town draws one story-shape or none, quiet in the worlds the gates and specs walk
     Spec: test/small/town-shapes-drawn.test.ts
     In: a first town's story-shapes, drawn

@@ -1,0 +1,45 @@
+{
+  "trial": {
+    "__no_id": true,
+    "terrain": "forest",
+    "ancestry": "human",
+    "name": "A neighbour on trial",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(trial_labels)",
+    "casting": "=gen(trial_casting)"
+  },
+  "trial_labels": {
+    "__no_id": true,
+    "stolen": "=lookup(trialStolen, #terrain)",
+    "hidden": "=lookup(trialHidden, #terrain)"
+  },
+  "trial_casting": {
+    "__no_id": true,
+    "accused": "=gen(trial_accused)",
+    "accuser": "=gen(trial_accuser)",
+    "justice": "=gen(trial_justice)"
+  },
+  "trial_accused": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:trial_accused')",
+    ">raceId": "=#ancestry"
+  },
+  "trial_accuser": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:trial_accuser')",
+    ">raceId": "=#ancestry"
+  },
+  "trial_justice": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:trial_justice')",
+    ">raceId": "=#ancestry"
+  }
+}

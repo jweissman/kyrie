@@ -1,0 +1,61 @@
+{
+ "trialStolen": {
+  "about": "A Neighbour on Trial's draws by the country's terrain (#terrain): what the accused is charged with taking from the lord, and where what was left of it was found.",
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "a deer of the lord's chase",
+    "a hog from the lord's pannage"
+   ],
+   "marsh": [
+    "eels from the lord's weir",
+    "a swan of the lord's mere"
+   ],
+   "hills": [
+    "a ewe of the lord's flock",
+    "a hare from the lord's warren"
+   ],
+   "mountain": [
+    "a goat of the lord's herd",
+    "silver from the lord's adit"
+   ],
+   "frost": [
+    "oil from the lord's store",
+    "a seal from the lord's skerry"
+   ],
+   "desert": [
+    "water from the lord's cistern",
+    "dates from the lord's palms"
+   ]
+  }
+ },
+ "trialHidden": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "under his woodpile",
+    "in his cart-shed"
+   ],
+   "marsh": [
+    "under his punt",
+    "in his eel-shed"
+   ],
+   "hills": [
+    "under his woodpile",
+    "in his peat-stack"
+   ],
+   "mountain": [
+    "in his hay-loft",
+    "under his woodpile"
+   ],
+   "frost": [
+    "in his boat-shed",
+    "under his drying-rack"
+   ],
+   "desert": [
+    "in his cart-shed",
+    "under his water-jars"
+   ]
+  }
+ }
+}

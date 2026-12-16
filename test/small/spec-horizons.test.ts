@@ -172,6 +172,7 @@ import kept from '../../ratchets.json';
 // +2: a fact read by another than its thing, on the inhabitants and probing, and a known way on toward a site, on the
 // inhabitants (regress-1219, OR-8840, OR-8860).
 // +2: a beast in the race and a debt come due, kits decomposed from the adventures, on the probing (shapes-1219).
+// +2: a neighbour on trial and a toll on the crossing, two more kits so decomposed, on the probing (shapes2-1219).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

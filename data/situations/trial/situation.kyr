@@ -1,0 +1,151 @@
+Module trial "A neighbour on trial" {
+  Description "A man of the town is held in the lock-up for the lord's justice, who rides in to hear the charge: that he took what was the lord's. His neighbour swore it, and the thing was found by his door. He is cleared by talk, his neighbour shamed out of the charge, his fine paid, or the lock broken and he gone into the night; left, the justice hears it and puts him out of the town.".
+  Entity party: group "Your company".
+  // What the staging binds: the town, the green the lock-up stands behind, and the keeper of its shrine, who knows
+  // the accused.
+  Place town "the town" is settlement.
+  Place green "the green" is room.
+  Entity keeper: group "the keeper of the shrine".
+
+  // What the tables draw by the country: what he is charged with taking, where it was found; and the people.
+  Entity stolen: fact "a deer of the lord's chase".
+  Entity hidden: fact "under his woodpile".
+  Person accused "the accused" at lockup { Role "a carter of the town". Peaceable. Pronouns he. }
+  Person accuser "the accuser" at green { Role "the neighbour who swore a charge against {accused}". Peaceable. Pronouns she. }
+  Person justice "the justice" nowhere {
+    Role "the lord's justice, who rides the country hearing charges". Peaceable. Pronouns he.
+    Arrives at lockup when justiceDue().
+  }
+
+  // The knot (the owner, 19 December, OR-8733; decomposed from A Winter in Carth, data/adventures/winter-in-carth, the
+  // trial of doc/adventures/shapes-2026-11-28.md, and its official on a schedule): the charge is the core, resolved four
+  // ways, each a change the world keeps. His neighbour shamed out of it (once the cord on the evidence is read: she
+  // plaited it, and wanted his ground): she withdraws, and pays his costs. Spoken for before the justice (persuasion,
+  // easier once the keeper of the shrine has vouched for him or the cord is read): acquitted. His fine paid: let go,
+  // his name in the justice's book. The lock-up's bar forced while the justice is away (a roll of brawn each failure
+  // eases): he goes into the night with his family, and the town has an empty house. Left, the justice hears it the
+  // first light after he comes and puts him out of the town.
+  // Written without a Situation block (Incident, Core, Done), as the shape group's other kits (OR-8864).
+
+  // ── The lock-up, and who is in it ───────────────────────────────────────────────────────────────────────────────
+  Place lockup "the lock-up" is room within town at 0, 2 outdoors.
+  Entity cry: fact "Someone is shut in the lock-up behind the green, calling for water.".
+  Passage lockup_way "the path behind the green" is path between green and lockup taking 3 minutes hidden until cry.
+  Observe cry_heard at green as sign by sound when state(charge, pending) "Behind the green, through a barred window, a man is calling for water." teaches cry.
+  Observe lockup_scene at lockup as fixture when true "A stone hut with one barred window, its door held by an iron bar across it.".
+  Thing charge "the charge" at lockup {
+    State pending "{accused} sits on the straw inside, his face to the bars.".
+    State cleared "The lock-up's door stands open, and the straw has been swept out.".
+    State fined "The lock-up's door stands open. Chalked on it, in the justice's hand: FINED.".
+    State fled "The lock-up's bar lies in the grass, bent, and the door hangs open on the dark.".
+    State condemned "The lock-up's door stands open. {accused} has been put out of the town.".
+  }
+
+  // ── The accused: what he is held for ────────────────────────────────────────────────────────────────────────────
+  Entity charge_known: fact "{accuser} swore that {accused} took {stolen}, and what was left of it was found {hidden}. The lord's justice hears the charge when he rides in.".
+  Entity grudge_known: fact "{accuser} has wanted {accused}'s strip of ground beside her own since her husband died.".
+  Topic accused_ask with accused "Ask {accused} what he is held for" when state(charge, pending) once {
+    Says "'{stolen},' says {accused}. 'Found {hidden}, and I never put it there. {accuser} swore to it. She's wanted my strip of ground since her man died.'".
+    On discuss { Assert knows(actor, charge_known). Assert knows(actor, grudge_known). }
+  }
+  // What was found, kept by the door for the justice: the cord on it is hers.
+  Thing evidence "what was found" at lockup {
+    State kept "What was found {hidden} lies by the lock-up's door in a sack, for the justice to see.".
+    Tries looking.
+  }
+  Entity cord_known: fact "The cord tied round what was found is plaited three-ply, the way {accuser} plaits her washing-lines and nobody else in the town does.".
+  Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "Round the sack's neck is a cord plaited three-ply, an odd, careful way. You have seen it on a washing-line by the green." teaches cord_known.
+
+  // ── The accuser: shamed out of it ───────────────────────────────────────────────────────────────────────────────
+  Relation withdrawn(group). Relation accuserDeaf(group).
+  Entity dc_accuser: difficulty "against her pride".
+  Initially Set toBeat(dc_accuser) to 13.
+  Action shame_accuser(actor: group, site: place) "Show {accuser} her own cord on what was found" with accuser {
+    Description "Before the green, where her neighbours can hear. Fail, and she will not hear of it again.".
+    Requires able(actor) and at(actor, site) and at(actor, green) and state(charge, pending) and at(accuser, green)
+      and knows(actor, cord_known) and knows(actor, grudge_known) and not accuserDeaf(actor).
+    Time 10 minutes.
+    Resolve check(actor, persuasion, dc_accuser).
+    On success { Assert withdrawn(actor). }
+    On failure { Assert accuserDeaf(actor). }
+    Result "{accuser} looks at the cord, and at the faces round the well. 'I may have been mistook,' she says, and goes to the lock-up to have the bar drawn. She pays the costs out of her apron.".
+    Otherwise "'Anybody can plait a cord,' says {accuser}, loudly, and goes indoors.".
+  }
+  Rule withdrawn_freed when withdrawn(party) and state(charge, pending) says "The bar comes off the lock-up's door, and {accused} walks out blinking into the green." {
+    Retract state(charge, pending). Assert state(charge, cleared). Assert trial_cleared(party). Retract at(accused, lockup).
+    Assert at(accused, green). Assert grateful(accused, party). }
+
+  // ── The keeper of the shrine vouches for him ───────────────────────────────────────────────────────────────────
+  Relation vouched(entity).
+  Topic keeper_ask with keeper "Ask {keeper} to speak for {accused} before the justice" when knows(actor, charge_known) and state(charge, pending) and not vouched(keeper) once {
+    Says "'He has carried for this shrine since he was a boy, and never kept back a candle-end,' says {keeper}. 'I'll put my hand to that before any justice.'".
+    On discuss { Assert vouched(keeper). }
+  }
+
+  // ── The justice: spoken to, or paid ────────────────────────────────────────────────────────────────────────────
+  Relation begun(place). Measure begunAt(place).
+  Rule trial_begins when at(party, lockup) and not begun(lockup) { Assert begun(lockup). Set begunAt(lockup) to watch(clock). }
+  Query justiceDue() means begun(lockup) and watch(clock) >= begunAt(lockup) + 72 and state(charge, pending).
+  Entity hearing_known: fact "The lord's justice hears the charge against {accused} at first light. A fine of 7 coin, paid to him, lets a man go.".
+  Event justice_comes at lockup when at(justice, lockup) and state(charge, pending) and not knows(party, hearing_known) "The lord's justice rides up to the lock-up with a book under his arm, and looks through the bars. 'I hear it at first light,' he says. 'Seven coin of fine lets him go, if anybody has seven coin.'" teaches hearing_known then { }
+  Relation justiceDeaf(group).
+  Entity dc_justice: difficulty "against the justice".
+  Initially Set toBeat(dc_justice) to 16.
+  Rule dc_justice_vouched when vouched(keeper) and toBeat(dc_justice) > 12 { Set toBeat(dc_justice) to 12. }
+  Rule dc_justice_cord when knows(party, cord_known) and toBeat(dc_justice) > 10 { Set toBeat(dc_justice) to 10. }
+  Action speak_justice(actor: group, site: place) "Speak for {accused} before the justice" with justice {
+    Description "Cleared, he goes home. Fail, and the justice has heard all he means to hear from you.".
+    Requires able(actor) and at(actor, site) and at(actor, lockup) and at(justice, lockup) and state(charge, pending)
+      and knows(actor, hearing_known) and not justiceDeaf(actor).
+    Time 20 minutes.
+    Resolve check(actor, persuasion, dc_justice).
+    On success { Retract state(charge, pending). Assert state(charge, cleared). Assert trial_cleared(actor). }
+    On failure { Assert justiceDeaf(actor). }
+    Result "The justice writes a long while in his book. 'Not proven,' he says, 'and not to be brought again.' He has the bar drawn, and {accused} walks out.".
+    Otherwise "The justice hears you out, and writes nothing. 'At first light,' he says.".
+  }
+  Action pay_fine(actor: group, site: place) "Pay the justice 7 coin of fine for {accused}" with justice {
+    Description "He is let go, and his name stays in the justice's book.".
+    Requires able(actor) and at(actor, site) and at(actor, lockup) and at(justice, lockup) and state(charge, pending)
+      and knows(actor, hearing_known) and quantity(actor, gold) >= 7.
+    Time 5 minutes.
+    On success { Decrease quantity(actor, gold) by 7. Retract state(charge, pending). Assert state(charge, fined). Assert trial_paid(actor). }
+    Result "The justice counts the coins into a bag and writes in his book. 'Fined,' he says, and chalks it on the door. The bar comes off, and {accused} goes out without looking at you.".
+  }
+  Rule set_free when not state(charge, pending) and not state(charge, condemned) and not state(charge, fled) and at(accused, lockup) {
+    Retract at(accused, lockup). Assert at(accused, green). Assert grateful(accused, party). Retract at(justice, lockup). }
+
+  // ── The bar forced, while the justice is away ──────────────────────────────────────────────────────────────────
+  Entity dc_bar: difficulty "against the bar".
+  Initially Set toBeat(dc_bar) to 15.
+  Action force_bar(actor: group, site: place) "Wrench the bar off the lock-up's door" {
+    Description "An iron bar in rusted staples. Each try works it looser. He will not stay in the town after.".
+    Requires able(actor) and at(actor, site) and at(actor, lockup) and state(charge, pending) and not at(justice, lockup)
+      and knows(actor, charge_known).
+    Time 20 minutes.
+    Resolve check(actor, brawn, dc_bar).
+    On success { Retract state(charge, pending). Assert state(charge, fled). Retract at(accused, lockup). Assert trial_fled(actor). }
+    On failure { Decrease toBeat(dc_bar) by 2. }
+    Result "The staple comes out of the stone with a shriek. {accused} is past you before the bar hits the grass, and gone up the lane. By morning his house is empty, and his cart is gone from its shed.".
+    Otherwise "The bar bends in its staples, and holds. It is looser than it was.".
+  }
+
+  // ── Left: heard at first light, and he is put out of the town ──────────────────────────────────────────────────
+  Rule condemned heard at lockup when at(justice, lockup) and state(charge, pending) and watch(clock) >= begunAt(lockup) + 84
+    and hour(clock) >= 6 and hour(clock) < 10 says "At first light the justice reads the charge aloud at the lock-up's door, and the sentence: {accused} is put out of the town, and his strip of ground goes to the lord." {
+    Retract state(charge, pending). Assert state(charge, condemned). Retract at(accused, lockup). Retract at(justice, lockup).
+    Assert trial_lost(party). }
+
+  // ── What the world keeps ────────────────────────────────────────────────────────────────────────────────────────
+  Relation trial_cleared(group). Relation trial_paid(group). Relation trial_fled(group). Relation trial_lost(group).
+  Observe accused_home at green of accused when trial_cleared(party) or trial_paid(party) "{accused} is loading his cart by the well as if nothing had happened, and nods to you.".
+  Observe empty_house at green as fixture when trial_fled(party) or trial_lost(party) "A house by the green stands shut, its cart-shed empty.".
+  Observe accuser_shamed at green as fixture when withdrawn(party) "Nobody stands near {accuser}'s door to talk, as they used to.".
+  Milestone m_cleared "cleared a man of the town of a charge" worth 100 when trial_cleared(party).
+
+  // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────
+  Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence "{accused} says he never took {stolen}. Look at what was found.".
+  Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "The cord is {accuser}'s. Show it to her before the green.".
+  Objective trial_speak when at(justice, lockup) and state(charge, pending) and not justiceDeaf(party) toward justice "The justice has come. Speak for {accused}, or pay his fine.".
+  Goal trial_cleared(party).
+}

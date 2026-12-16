@@ -1,0 +1,38 @@
+{
+  "toll": {
+    "__no_id": true,
+    "terrain": "forest",
+    "ancestry": "human",
+    "name": "A toll on the crossing",
+    "creatures": [],
+    "actors": {
+      "order": []
+    },
+    "initial": [],
+    "outcomes": [],
+    "labels": "=gen(toll_labels)",
+    "casting": "=gen(toll_casting)"
+  },
+  "toll_labels": {
+    "__no_id": true,
+    "ford": "=lookup(tollWay, #terrain)",
+    "goods": "=lookup(tollGoods, #terrain)"
+  },
+  "toll_casting": {
+    "__no_id": true,
+    "tollman": "=gen(toll_tollman)",
+    "carter": "=gen(toll_carter)"
+  },
+  "toll_tollman": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'he:toll_tollman')",
+    ">raceId": "=#ancestry"
+  },
+  "toll_carter": {
+    "__no_id": true,
+    "_drawn": "=lookup(townsfolkName, #ancestry)",
+    ">name": "=another(#_drawn, defined('taken') ? #taken : nihil, #ancestry, 'she:toll_carter')",
+    ">raceId": "=#ancestry"
+  }
+}

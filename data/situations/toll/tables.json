@@ -1,0 +1,61 @@
+{
+ "tollWay": {
+  "about": "A Toll on the Crossing's draws by the country's terrain (#terrain): the crossing the toll-farmer has chained, and what the carriers bring over it.",
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "the ford below the town",
+    "the old plank bridge"
+   ],
+   "marsh": [
+    "the causeway",
+    "the ferry-hard"
+   ],
+   "hills": [
+    "the packhorse bridge",
+    "the ford below the town"
+   ],
+   "mountain": [
+    "the pass road",
+    "the rope bridge over the gorge"
+   ],
+   "frost": [
+    "the ice road over the firth",
+    "the stone bridge"
+   ],
+   "desert": [
+    "the well-road",
+    "the dry ford"
+   ]
+  }
+ },
+ "tollGoods": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "charcoal",
+    "cut timber"
+   ],
+   "marsh": [
+    "peat",
+    "salt eels"
+   ],
+   "hills": [
+    "wool",
+    "peat"
+   ],
+   "mountain": [
+    "slate",
+    "cheese"
+   ],
+   "frost": [
+    "salt fish",
+    "seal oil"
+   ],
+   "desert": [
+    "salt",
+    "dates"
+   ]
+  }
+ }
+}

@@ -351,13 +351,17 @@
 // (data/situations) and staged by the town's own roles: a group of its own (shape), drawn apart from the
 // encounters above under a salt of its own (src/world/reference-settlement.ts: ReferenceSettlement.shapes, never
 // the ring's). {t} is the settlement's id (its green {t}_green, the
-// keeper of its store {t}_merchant), {terrain} the country's terrain, which each kit's tables draw by. One option of
+// keeper of its store {t}_merchant, of its shrine {t}_priest, the trader in what the country gives {t}_innkeeper),
+// {terrain} the country's terrain, which each kit's tables draw by. One option of
 // the group is drawn for a town by its world's seed, by its own salt (ReferenceSettlement.shapeSalt), so that the
 // other encounters of the town are drawn as before; most towns draw none (quiet), the sparse first town
 // of the owner's ruling of 26 November, and the worlds the gates and the specs walk draw none, as the salt was chosen.
 // Each kit is a knot (OR-8733): interlocking incidents, three or more ways to resolve it, one of them by talk, each a
 // change the world keeps.
---- shape quiet 4
+--- shape quiet 8
+// (Two thirds of the weight, as when the group held two kits at quiet 4: a kit written in after the first two takes
+// half of an earlier kit's share, so that every town that drew none draws none still; the trial half the beast's, the
+// toll half the debt's.)
 //
 // ---- A beast in the race (data/situations/stranded; from The Calf in the Tail-Race): a great beast wedged in the
 // town's mill-race, heard from the green; fed and floated out by the sluice, talked or bought free of the lord's
@@ -369,6 +373,18 @@
     green bound to {t}_green.
   }
 //
+// ---- A neighbour on trial (data/situations/trial; from A Winter in Carth): a man of the town held in a lock-up
+// behind the green for the lord's justice, on his neighbour's oath; she is shamed out of it once her cord is read on
+// what was found, he is spoken for before the justice (the shrine's keeper vouching), his fine paid, or the bar forced
+// and he gone; left, the justice puts him out of the town.
+--- shape trial 1
+  Stage {t}_trial "the charge at the lock-up" of trial at {t}_green {
+    Given terrain "{terrain}".
+    town bound to {t}.
+    green bound to {t}_green.
+    keeper bound to {t}_priest.
+  }
+//
 // ---- A debt come due (data/situations/debt-due; from The Borrowed Bell): the last of those who lent the town a holy
 // thing in a hungry year has come for it; it is forgiven, bought out, paid once the keeper of the measures swears a
 // promise in its place, or given her bare and the market left to quarrel.
@@ -378,4 +394,16 @@
     town bound to {t}.
     green bound to {t}_green.
     keeper bound to {t}_merchant.
+  }
+//
+// ---- A toll on the crossing (data/situations/toll; from The Third Night): a toll-farmer with the lord's lease has
+// chained the road where it crosses out of the town, and the carriers who bring the country's goods to the store of
+// what the country gives turn back; struck by talk once the town's old grant is read on the mark-stone, paid off for
+// the year, the post hauled down in the dark, or kept for a share; left, the carriers turn back for good.
+--- shape toll 1
+  Stage {t}_toll "the chain on the crossing" of toll at {t}_green {
+    Given terrain "{terrain}".
+    town bound to {t}.
+    green bound to {t}_green.
+    trader bound to {t}_innkeeper.
   }

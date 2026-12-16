@@ -1,0 +1,130 @@
+Module toll "A toll on the crossing" {
+  Description "Since the spring a toll-farmer has had the lord's leave to chain the town's crossing and take a toll of every cart, and the carriers who bring the country's goods in have begun to turn back. The toll is struck by talk once the town's old grant is found, paid off for the year, the posts hauled down in the night, or kept, with a share of it.".
+  Entity party: group "Your company".
+  // What the staging binds: the town, the green the carters' shouting is heard from, and the trader whose carriers use
+  // the crossing.
+  Place town "the town" is settlement.
+  Place green "the green" is room.
+  Entity trader: group "the trader the carriers bring to".
+
+  // What the tables draw by the country: the crossing and what comes over it; and the people.
+  Entity ford: fact "the ford below the town".
+  Entity goods: fact "charcoal".
+  Person tollman "the toll-farmer" at crossing { Role "the toll-farmer, who has had the lord's lease of the crossing since the spring". Peaceable. Pronouns he. }
+  Person carter "the carter" at crossing { Role "a carrier turned back at the chain with her load". Peaceable. Pronouns she. }
+
+  // The knot (the owner, 19 December, OR-8733; decomposed from The Third Night, data/adventures/wrayford, the toll
+  // rising of doc/adventures/shapes-2026-11-28.md, its Bridge Company's board and its ancient privilege): the chain is
+  // the core, resolved four ways, each a change the world keeps. Struck by talk, once the town's old grant is read on
+  // the mark-stone by the crossing (the trader remembers it is there): the toll-farmer takes his chain down. Paid off for
+  // the year: the chain lies coiled and the carts come in. Hauled down in the night (a roll of brawn each failure
+  // eases): the carts come in and the toll-farmer goes to the lord to complain. Kept, collecting it for him for a share:
+  // the carriers turn back for good. Left, the carriers turn back for good the second day after the company comes.
+  // Written without a Situation block (Incident, Core, Done), as the shape group's other kits (OR-8864).
+
+  // ── The crossing, and the chain across it ───────────────────────────────────────────────────────────────────────
+  Place crossing "the crossing" is room within town at 3, 2 outdoors.
+  Entity shouting: fact "Down at the crossing carters are shouting at somebody over a chain.".
+  Passage crossing_way "the road down to the crossing" is path between green and crossing taking 10 minutes hidden until shouting.
+  Observe shouting_heard at green as sign by sound when state(chain, up) "Down the road, where it crosses out of the town, carters are shouting, and a chain clanks." teaches shouting.
+  Observe crossing_scene at crossing as fixture when state(chain, up) "The road comes down to {ford} between hedges. Carts stand in it, and their horses crop the verge.".
+  Observe crossing_clear at crossing as fixture when not state(chain, up) "The road comes down to {ford} between hedges, rutted deep by carts.".
+  Thing chain "the chain" at crossing {
+    State up "A chain hangs across {ford} between two new posts, and a board on one says: A CART, TWO COIN.".
+    State struck "The two posts stand at {ford} with no chain between them, and the board is gone.".
+    State paid "The chain lies coiled at the foot of its post, paid off for the year. Carts go over without stopping.".
+    State torn "One post lies in the ditch with the chain still bolted to it. Carts go round it.".
+    State kept "The chain hangs across {ford}, and nobody waits at it any more.".
+  }
+
+  // ── The carter: what the chain costs ───────────────────────────────────────────────────────────────────────────
+  Entity toll_known: fact "{tollman} has farmed the lord's toll on {ford} since the spring, two coin a cart. The carriers who bring {goods} to {trader} have begun to turn back.".
+  Topic carter_ask with carter "Ask {carter} why she is turned back" when state(chain, up) once {
+    Says "'Two coin a cart,' says {carter}, 'for {goods} that fetches three at {trader}'s. I'll go round by the hills another year, or not at all.'".
+    On discuss { Assert knows(actor, toll_known). }
+  }
+  // The trader remembers the grant, cut on a stone nobody reads.
+  Entity grant_hint: fact "{trader} says the town was granted free passage over {ford} long ago, and the grant was cut on a mark-stone at the crossing.".
+  Topic trader_ask with trader "Ask {trader} about the toll on {ford}" when knows(actor, toll_known) and state(chain, up) once {
+    Says "'There was never a toll on {ford} in my mother's day,' says {trader}. 'There's an old grant cut on a stone down there. Nobody's read it since.'".
+    On discuss { Assert knows(actor, grant_hint). }
+  }
+  Thing stone "the mark-stone" at crossing {
+    State standing "A mark-stone leans in the nettles by the new post, its letters filled with moss.".
+    Tries looking.
+  }
+  Entity grant_known: fact "Cut on the mark-stone at {ford}: free passage, for ever, to the men and carts of the town, by the lord's grant.".
+  Observe grant_read near stone when tried(stone, looking) and state(chain, up) "Under the moss the letters are deep and square: FREE PASSAGE FOR EVER TO THE MEN AND CARTS OF THE TOWN, BY GRANT OF THE LORD." teaches grant_known.
+
+  // ── The toll-farmer: shown the grant, paid, or helped ────────────────────────────────────────────────────────────
+  Relation tollDeaf(group).
+  Entity dc_tollman: difficulty "against the toll-farmer".
+  Initially Set toBeat(dc_tollman) to 13.
+  Action show_grant(actor: group, site: place) "Show {tollman} the grant on the mark-stone" with tollman {
+    Description "Read out before the carters, it is his lord's own word against him. Fail, and he hears no more of it.".
+    Requires able(actor) and at(actor, site) and at(actor, crossing) and at(tollman, crossing) and state(chain, up)
+      and knows(actor, grant_known) and not tollDeaf(actor).
+    Time 10 minutes.
+    Resolve check(actor, persuasion, dc_tollman).
+    On success { Retract state(chain, up). Assert state(chain, struck). Assert toll_struck(actor). }
+    On failure { Assert tollDeaf(actor). }
+    Result "{tollman} reads the stone with his finger, twice. Then he unbolts the chain and drops it in his cart, and pulls the board off the post. The carters cheer him down the road.".
+    Otherwise "'Moss and old letters,' says {tollman}. 'My lease is on parchment.'".
+  }
+  Action pay_toll(actor: group, site: place) "Pay {tollman} 8 coin for the town's carts this year" with tollman {
+    Description "He lets the chain down for the year, and the carts come in.".
+    Requires able(actor) and at(actor, site) and at(actor, crossing) and at(tollman, crossing) and state(chain, up)
+      and knows(actor, toll_known) and quantity(actor, gold) >= 8.
+    Time 5 minutes.
+    On success { Decrease quantity(actor, gold) by 8. Retract state(chain, up). Assert state(chain, paid). Assert toll_paid(actor). }
+    Result "{tollman} counts it and lets the chain down to the road. 'Paid to the spring,' he says. The first cart goes over it before he has finished saying it.".
+  }
+  Action keep_toll(actor: group, site: place) "Stand at the chain for {tollman}, for a share of the toll" with tollman {
+    Description "Two coin of every five. The carriers will not come back.".
+    Requires able(actor) and at(actor, site) and at(actor, crossing) and at(tollman, crossing) and state(chain, up)
+      and knows(actor, toll_known).
+    Time 1 hour.
+    On success { Retract state(chain, up). Assert state(chain, kept). Assert toll_kept(actor). Increase quantity(actor, gold) by 4. }
+    Result "You stand at the chain an hour. Two carts pay, and the rest turn back up the road. {tollman} gives you four coin. {carter} spits by your boot and goes.".
+  }
+  // ── The posts hauled down in the night ──────────────────────────────────────────────────────────────────────────
+  Entity dc_post: difficulty "against the post".
+  Initially Set toBeat(dc_post) to 15.
+  Action haul_post(actor: group, site: place) "Haul the toll-post down in the dark" {
+    Description "A new post in soft ground. Each try rocks it looser.".
+    Requires able(actor) and at(actor, site) and at(actor, crossing) and state(chain, up) and dark()
+      and knows(actor, toll_known).
+    Time 20 minutes.
+    Resolve check(actor, brawn, dc_post).
+    On success { Retract state(chain, up). Assert state(chain, torn). Assert toll_torn(actor). }
+    On failure { Decrease toBeat(dc_post) by 2. }
+    Result "The post leans, and leans, and goes over into the ditch with the chain after it. In the morning {tollman} looks at it a long while, and rides off to the lord.".
+    Otherwise "The post rocks in the wet ground, and stands. It is looser than it was.".
+  }
+  // Settled any way, the carters go on, and the toll-farmer goes with his chain where it is no longer his.
+  Rule carts_through when not state(chain, up) and at(carter, crossing) {
+    Retract at(carter, crossing). }
+  Rule tollman_goes when not state(chain, up) and not state(chain, kept) and at(tollman, crossing) {
+    Retract at(tollman, crossing). }
+
+  // ── Left: the carriers turn back for good ───────────────────────────────────────────────────────────────────────
+  Relation begun(place). Measure begunAt(place).
+  Rule toll_begins when at(party, crossing) and not begun(crossing) { Assert begun(crossing). Set begunAt(crossing) to watch(clock). }
+  Rule turned_back heard at crossing when begun(crossing) and state(chain, up) and watch(clock) >= begunAt(crossing) + 216 says "The last of the carts turns round in the road and goes back the way it came." {
+    Retract state(chain, up). Assert state(chain, kept). Assert toll_stands(party). }
+
+  // ── What the world keeps ────────────────────────────────────────────────────────────────────────────────────────
+  Relation toll_struck(group). Relation toll_paid(group). Relation toll_torn(group). Relation toll_kept(group).
+  Relation toll_stands(group).
+  Query tollOpen(a: group) means toll_struck(a) or toll_paid(a) or toll_torn(a).
+  Rule trader_glad when tollOpen(party) and not grateful(trader, party) { Assert grateful(trader, party). }
+  Observe carts_in at green as fixture when tollOpen(party) "A cart of {goods} stands at {trader}'s door, unloading.".
+  Observe carts_gone at green as fixture when toll_kept(party) or toll_stands(party) "Nothing has come in over {ford} for days, and {trader} has little of {goods} to sell.".
+  Milestone m_struck "struck an unlawful toll off a town's crossing" worth 100 when toll_struck(party).
+
+  // ── What the company is after, once it has been down to the crossing ────────────────────────────────────────────
+  Objective toll_read when knows(party, grant_hint) and not knows(party, grant_known) and state(chain, up) toward stone "{trader} says the town's old grant is cut on the mark-stone at {ford}. Read it.".
+  Objective toll_show when knows(party, grant_known) and state(chain, up) and not tollDeaf(party) toward tollman "The grant frees the town's carts. Show it to {tollman}.".
+  Objective toll_ask when knows(party, toll_known) and not knows(party, grant_hint) and state(chain, up) toward trader "The toll on {ford} is turning {trader}'s carriers back. Ask {trader} about it.".
+  Goal tollOpen(party).
+}
