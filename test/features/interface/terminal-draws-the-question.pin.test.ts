@@ -44,8 +44,10 @@ class Both {
         page.push([r.command!, drawn(Fold.mark(talk.marks[r.id] ?? [], true)), listedBy(r.command!)]);
       }
     }
+    // (The turn to the lenses' rest, PlaceAsked.lens, is the Spectrum's alone, which has no lenses: the page and the
+    // terminal have theirs.)
     for (const [i, r] of (place ? PlaceQuestion.drawn(place) : []).entries()) {
-      if (!r.command || r.command.startsWith('view:')) { continue; }
+      if (!r.command || r.command.startsWith('view:') || r === place!.lens) { continue; }
       // The four as the page draws them (GlanceStage.marked): gold only on the one that carries the aim on.
       const four = !place!.page.at && i < place!.promoted, act = glance.acts.find(a => a.choice === r.id);
       const command = four && act?.for ? act.for : r.command;

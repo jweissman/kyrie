@@ -189,7 +189,9 @@ export class ZxHour {
     // bare names had matched none of Levan's rows (OR-8748: bought false at every size).
     const bought = await this.find(/^(?:an? |a stick of )?(?:torch|candle|chalk)\b/i);
     await this.look('a ware bought');
-    const sold = await this.find(/^Sell a (torch|candle|ten-foot pole)/);
+    // Selling the other side of the trade (buying first, each side a list: TradeQuestion, OR-8628), turned to by Sell….
+    const sell = /^Sell a (torch|candle|ten-foot pole)/;
+    const sold = await this.find(sell) || (await this.find(/^Sell…$/) && await this.find(sell));
     await this.look('a thing sold');
     await this.find(/^Back$/);
     await this.take(ZxHour.leave);
