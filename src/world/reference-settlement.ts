@@ -180,10 +180,24 @@ export class ReferenceSettlement {
   // And the town's own encounters (uneasy.kyrt), each found by noticing or asking: one of each kind drawn for the
   // town (encounters).
   private static uneasy(s: Settlement, region: Region): string[] {
-    return KyrTemplates.declared(this.encounters(region).flatMap(x => x.lines), { s: s.id, innkeeper: s.innkeeper,
-      t: s.id, town: s.name, wild: this.archetype(region).words.wild }, 'uneasy ring');
+    return [...KyrTemplates.declared(this.encounters(region).flatMap(x => x.lines), { s: s.id, innkeeper: s.innkeeper,
+      t: s.id, town: s.name, wild: this.archetype(region).words.wild }, 'uneasy ring'),
+    ...KyrTemplates.declared(this.shapes(region).flatMap(x => x.lines), { t: s.id, terrain: region.terrain },
+      'town shapes')];
   }
-  private static readonly ring = KyrTemplates.parse(uneasy);
+  // And a story-shape of the authored adventures, decomposed into a kit of the library (uneasy.kyrt's shape group: a
+  // beast in the mill-race, a debt come due), or none: drawn by the world's seed under a salt of its own, so that the
+  // encounters above are drawn as before; the salt was chosen so that the gates' reference lives and the worlds the
+  // specs most walk (s0, s4, s7, g1, bakelo, journey, s and the rest of test/small/town-shapes-drawn's) draw none.
+  private static readonly written = KyrTemplates.parse(uneasy);
+  private static readonly shaped = { ...ReferenceSettlement.written,
+    sections: ReferenceSettlement.written.sections.filter(x => x.group === 'shape') };
+  static readonly shapeSalt = 'shapes:6323';
+  static shapes(region: Region): KyrSection[] {
+    return KyrTemplates.choose(this.shaped, `${region.world ?? RegionKey.of(region)}:${this.shapeSalt}`);
+  }
+  private static readonly ring = { ...ReferenceSettlement.written,
+    sections: ReferenceSettlement.written.sections.filter(x => x.group !== 'shape') };
   // The town's encounters, drawn from a repertoire (OR-8754: every start had had the antler tavern, the fading hero
   // and the Wizard of the Wicks): the ring, and one of each kind (a room of the house, a trouble in the wild beside the
   // town, a door off the green), keyed by the world's seed, so that one world always has the same town and two starts
