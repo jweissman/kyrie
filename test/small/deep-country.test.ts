@@ -71,4 +71,43 @@ describe('the first dungeon\'s own country', () => {
     expect([...below(DeepCountries.dress(purpose, 'marsh'))].some(s => fen.has(s))).toBe(true);
     expect([...below(DeepCountries.dress(purpose, 'forest'))].some(s => fen.has(s))).toBe(false);
   });
+  // Who keeps the way down (OR-8901): the second level's leaders had been the deep's own two of that depth, or a party
+  // of its creatures, in every start; under a country it holds the country's one time in two, each no heavier than
+  // the deep's strongest of that level and than the leader it stands for, the level's other draws as they were.
+  it('holds the country\'s leaders on the second level, no heavier, the level\'s other draws as they were', () => {
+    const second = (plan: ReturnType<typeof DeepPacing.plan>) => plan.filter(c => c.room.level === 1);
+    const most = Math.max(...DeepPurposes.order.flatMap(art => (DeepPurposes.of(art)!.elites ?? [])
+      .filter(r => r.depth === 1).flatMap(r => r.groups.map(DeepCountries.weight))));
+    for (const g of Object.values(DeepCountries.table.leaders).flat()) {
+      expect([kind(g), !!Canon.creature(g.species!), DeepCountries.weight(g) <= most]).toEqual([kind(g), true, true]);
+    }
+    const met = new Set<string>();
+    for (const art of DeepPurposes.order) {
+      for (const terrain of ['marsh', 'mountain', 'frost']) {
+        const purpose = DeepPurposes.of(art)!, dressed = DeepCountries.dress(purpose, terrain);
+        const leaders = new Set(DeepCountries.table.leaders[terrain]!.map(kind));
+        const was = plans(purpose).map(second), now = plans(dressed).map(second);
+        now.forEach((level, n) => {
+          const before = was[n]!, weight = (c: (typeof level)[number]) => DeepCountries.weight(c.dwellers!.group)
+            + (c.dwellers!.beside ? DeepCountries.weight(c.dwellers!.beside.group) : 0);
+          expect(level.map(c => [c.room.id, c.trap?.key, c.riddle, c.wonder, c.treasure, !!c.dwellers?.elite]))
+            .toEqual(before.map(c => [c.room.id, c.trap?.key, c.riddle, c.wonder, c.treasure, !!c.dwellers?.elite]));
+          level.forEach((c, i) => {
+            // A leader the country's in place of the deep's (one of its kind may come in by a party: Parties, whose
+            // parties below the first level the country's habitat also composes, so the room is weighed against the
+            // level's own strongest, not against the undressed room's).
+            const was = before[i]!.dwellers!;
+            if (!c.dwellers?.elite || !leaders.has(kind(c.dwellers.group)) || c.dwellers.beside
+              || kind(was.group) === kind(c.dwellers.group)) { return; }
+            met.add(`${terrain}:${kind(c.dwellers.group)}`);
+            expect(weight(c)).toBeLessThanOrEqual(most);
+          });
+        });
+      }
+    }
+    // Every country's leaders keep the way down somewhere, of more than one kind.
+    for (const terrain of ['marsh', 'mountain', 'frost']) {
+      expect([terrain, [...met].filter(m => m.startsWith(`${terrain}:`)).length > 1]).toEqual([terrain, true]);
+    }
+  });
 });

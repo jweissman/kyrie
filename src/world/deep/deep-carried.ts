@@ -27,23 +27,26 @@ export class DeepCarried {
     const known = this.kinds.has(kind) ? kind : 'any';
     return Stones.possessions(key, { kind: known, depth, deep: `d${Math.min(depth, this.deepest)}` }) as unknown as Carried;
   }
+  // stones: so many stones besides what the roll gives, each Orsino's gemstone of its own (a first dungeon's boss's
+  // cache, DeepGuarded).
   static lines(at: { id: string; beyond: string; purpose: DeepPurpose; key: string; kind: string; depth: number;
-    said?: string }): string[] {
-    const { id, beyond, key } = at, roll = this.roll(key, at.kind, at.depth), q = this.q, lines: string[] = [];
+    said?: string; stones?: number }): string[] {
+    const { id, beyond, key } = at, roll = this.roll(key, at.kind, at.depth), lines: string[] = [];
     const things: string[] = [];
     for (const [n, thing] of roll.things.entries()) {
       const kind = LootTables.unnamable.has(thing.key) ? undefined : thing.key, item = `${id}_carried${n}`;
       if (!kind) { continue; }
       if (Stones.kinds.has(kind)) {
-        const g = Stones.drawn(`${key}:${n}`, kind);
-        lines.push(ModuleSource.field({ field: 'localkind', value: { id: g.kind, name: g.name, base: { like: g.type },
-          worth: g.worth, description: g.text } }, `  Kind ${g.kind} ${q(g.name)} like ${g.type} worth ${g.worth} `
-          + `described ${q(g.text)}.`, { generator: 'deep-carried', construct: 'Kind' }),
-          ModuleSource.item(this.provenance, { id: item, name: g.name, kind: g.kind, place: beyond }));
+        lines.push(...this.stone(Stones.drawn(`${key}:${n}`, kind), item, beyond));
       } else {
         lines.push(ModuleSource.item(this.provenance, { id: item, name: DeepRooms.called(kind, at.purpose), kind,
           place: beyond }));
       }
+      things.push(item);
+    }
+    for (let n = 0; n < (at.stones ?? 0); n++) {
+      const item = `${id}_stone${n}`;
+      lines.push(...this.stone(Stones.drawn(`${key}:besides${n}`), item, beyond));
       things.push(item);
     }
     if (roll.coin > 0) {
@@ -53,6 +56,14 @@ export class DeepCarried {
     return things.length ? [...lines, ...this.dropped(at, things)] : lines;
   }
   static readonly said = 'What they had brought down with them lies where they fell.';
+  // A stone of its own, its kind declared beside it (Stones.drawn).
+  private static stone(g: ReturnType<typeof Stones.drawn>, item: string, beyond: string): string[] {
+    const q = this.q;
+    return [ModuleSource.field({ field: 'localkind', value: { id: g.kind, name: g.name, base: { like: g.type },
+      worth: g.worth, description: g.text } }, `  Kind ${g.kind} ${q(g.name)} like ${g.type} worth ${g.worth} `
+      + `described ${q(g.text)}.`, { generator: 'deep-carried', construct: 'Kind' }),
+    ModuleSource.item(this.provenance, { id: item, name: g.name, kind: g.kind, place: beyond })];
+  }
   // Set down where they fall, in whichever room they had moved into (data/generation/deep/carried.kyrt).
   private static dropped(at: { id: string; beyond: string; said?: string }, things: string[]): string[] {
     const { id, beyond } = at, moved = things.map(x => `Retract at(${x}, ${beyond}). Assert at(${x}, ?r).`).join(' ');
