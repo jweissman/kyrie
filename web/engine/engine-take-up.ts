@@ -64,8 +64,11 @@ export class EngineTakeUp {
   // at a time, and what goes wrong is left for the crossing itself to say. And the one beyond where a journey is bound,
   // or the map was last asked the way to, however far (OR-5060: toward).
   preparing?: Promise<void>;
+  // A world with no frontier of its own (a campaign named: a1) takes up what it held through the first frame at once
+  // after it all the same, never 400 ms on (at), where the first press had come first and paid for it (OR-8825).
   prepare(frontier: Frontier | undefined, session: PlaySession | undefined, toward: (string | undefined)[]): void {
-    if (!frontier || !session || this.preparing) { return; }
+    if (!session || this.preparing) { return; }
+    if (!frontier) { if (session.holding()) { void this.soon(session); } return; }
     // What the world held through the first frame taken up first (soon): the country beyond is drawn from the world
     // as it will stand (its names, its paintings, what it holds back), not as it stood at the start.
     const charged = session.charging('background');

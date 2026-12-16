@@ -373,8 +373,10 @@ export class PlaySession {
     return true;
   }
   static taking(command: string): boolean { return command.startsWith('take-up:'); }
-  // Whether the world holds anything through the first frame (PendingPlacements.soon) that this session can take up.
+  // Whether the world holds anything through the first frame (PendingPlacements.soon) that this session can take up;
+  // holding: and could take it up now, no command open.
   private held(): boolean { return !!this.taker && PendingPlacements.soon(this.campaign).length > 0; }
+  holding(): boolean { return !this.busy && this.held(); }
   // What the world held only through the first frame, taken up by the session's own step before any other, in every
   // client alike: between frames where the page's host takes it up (EngineTakeUp, takeUp), else before the first step
   // asked of it (the terminal, the runner, a hand pressing at once), the same step, so that every client's transcript
