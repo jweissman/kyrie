@@ -37,3 +37,12 @@ Verbatim:
 (It answered the lead's plan, gamma-prep.md, whose step 3 had the default setting install only the adventures that
 work. Withdrawn: every adventure stays installed. Pruning edits within each story, and the install's cost is the
 engine's to cut. The test monolith is OR-9510.)
+
+## The owner's third message, the same evening
+
+Verbatim:
+
+> I mean, I think the full guideline would be -- not only don't _exclude_ the adventures, but _include_ them into the world -- make them accessible. You could start an agent just on that if you like (compactification, hex map etc)
+
+(OR-8125, P1 in the slice since 9 December: every adventure placed in the reference hex with a findable entry. A
+helper was started on it that evening, reach-1221.)
