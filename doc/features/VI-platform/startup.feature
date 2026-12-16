@@ -623,6 +623,13 @@ Feature: Start-up and loading
       facts; then what a held placement costs at the start besides (its files read, its slot kept, its people
       painted apart) measured by part. Until the take-up costs less than the frame saves, the gate's atOnce and the
       health page say so
+    Note: cut in part (takeup-1221, design-lazy-activation.md 18 and 19; the record of every command byte for byte as
+      before, whole, lazy and held through the frame). A reordered list keeps its index (KeyedList.moved); what
+      JoinOrder reads kept from one placement to the next (JoinLookups); the facts a placement writes read from what was
+      written over the base its world shares (SharedFacts.written). Interleaved, warm, quickest of four: JoinOrder's
+      placing 160 -> 133 ms, prepare 85 -> 59, the take-up 881 -> 874, the first act pressed at once 3520 -> 3479 (the
+      walk whole 3139-3170). Still open: the placing writes every list and name a module touches afresh, twenty times a
+      take-up. The health page's condition 3 reads atOnce beside the first act, against its 1.5 s
     When: M22-beta, Instruments
 
   @OR-9361 @P1 @requirement

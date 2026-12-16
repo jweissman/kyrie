@@ -38,6 +38,10 @@ export class StartStages {
   static readonly tallied = ['install', 'compiled kept', 'parse', 'parse kept', 'creature', 'region', 'bind', 'kits',
     'world', 'drawing', 'placed', 'country', 'company', 'settle', 'joined', 'campaign', 'session', 'screen', 'leaf', 'menu', 'observe', 'rows',
     'prepare', 'populate', 'project', 'rules settled'] as const;
+  // The take-up between frames by its parts (OR-9363): its installs (their load, joined, placed in the world's order,
+  // populated), one projection and settling, the catch-up and the names placed.
+  static readonly taking = ['install', 'parse', 'parse kept', 'compiled kept', 'bind', 'prepare', 'populate', 'join',
+    'project', 'rules settled', 'caught up', 'names placed', 'expand', 'digest', 'screen', 'observe'] as const;
   // The kept-country start's stages, each from what one start tallied (OR-7850); who comes installed by its parts
   // (its modules loaded and compiled, their creatures made, joined to the world, placed, projected and settled).
   static cost(s: Stages, k: string): number { return s[`cost: ${k}`] ?? 0; }
@@ -63,15 +67,17 @@ export class StartStages {
     const started = performance.now() - t0, tally = Costs.since(mark), r = new Runner(journey.session);
     const t1 = performance.now();
     r.said();
-    const framed = performance.now() - t1, t2 = performance.now();
+    const framed = performance.now() - t1, t2 = performance.now(), taking = Costs.mark();
     await journey.session.soon();
     if (frame) { EngineTakeUp.read(journey.session); }
-    const held = performance.now() - t2, t3 = performance.now();
+    const held = performance.now() - t2, took = Costs.since(taking), t3 = performance.now();
     await AsMeant.ask(r, GoldenWalk.lines()[0]!);
     const acted = performance.now() - t3, out: Stages = {};
     await PlayTool.countries?.written();
     for (const p of watch.phases) { out[`phase: ${p.label}`] = (out[`phase: ${p.label}`] ?? 0) + p.ms; }
     for (const s of this.tallied) { if (tally[s]) { out[`cost: ${s}`] = tally[s].ms; } }
+    // What the take-up between frames cost by its parts (OR-9363).
+    for (const s of this.taking) { if (frame && took[s]) { out[`take-up: ${s}`] = took[s].ms; } }
     return { ...out, 'start (PlayTool.start)': started, 'first frame told': framed, 'first act answered': acted,
       'to the first frame': started + framed, 'to the first act': started + framed + acted,
       ...frame ? { 'taken up between frames': held, 'to the first act, pressed at once': started + framed + held + acted }

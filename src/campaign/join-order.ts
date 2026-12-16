@@ -6,6 +6,7 @@ import { JoinedCheck } from './joined-check';
 import { RuleWakes } from './rule-wakes';
 import { ModuleInstallations } from './module-installations';
 import { KeptJoins, type KeptJoinOrder, type SlotHeld } from './kept-joins';
+import { JoinLookups } from './join-lookups';
 
 // What a campaign is as a module joins it: its module, its definition, its world and its creatures.
 export interface Joined { module: Module; definition: CampaignDefinition; world: World; store: CreatureStore }
@@ -28,6 +29,8 @@ export class JoinOrder {
   private readonly slots = new Map<string, SlotHeld>();
   // What was placed by a module taken up, by the rank of its slot: entries of the world and of its lists.
   private readonly ranks = new Map<unknown, number>();
+  // What was read of the lists placed, for the next placement (see JoinLookups).
+  private readonly look = new JoinLookups();
   // The lists of the module and of its definition that a module's join adds to, each by what names an entry once: its
   // mark and its fields (none: the entry itself).
   private static readonly module: Record<string, readonly string[]> = { entities: ['e', 'id'],
@@ -114,7 +117,10 @@ export class JoinOrder {
     // Its module's line kept (what was checked and worked out of the one it joined is carried to it: JoinedCheck,
     // ModuleLine), and its world under it.
     const moved = placedModule !== now.module;
-    if (moved) { JoinedCheck.joined(placedModule, was.module); RuleWakes.joined(was.module, placedModule); }
+    if (moved) {
+      JoinedCheck.joined(placedModule, was.module); RuleWakes.joined(was.module, placedModule);
+      ModuleInstallations.reordered(now.module, placedModule);
+    }
     const placed = now.world.placed(was.world, KeptJoins.world(slot), this.placing(slot.rank));
     const world = moved ? placed.withModule(placedModule) : placed;
     const ids = JoinOrder.ids.bind(JoinOrder);
@@ -141,11 +147,14 @@ export class JoinOrder {
   }
   // What names an entry of a list once (see module, definition): an entry of a list of no keys (a creature's id, a
   // kind's family and id) itself.
-  private static key(list: string | undefined, x: unknown): unknown {
-    const keyed = list ? this.keys[list] : undefined;
+  private key(list: string | undefined, x: unknown): unknown {
+    const keyed = list ? JoinOrder.keys[list] : undefined;
     if (!keyed?.length) { return x; }
-    const [mark, ...fields] = keyed;
-    return fields.length ? `${mark}:${fields.map(f => (x as Record<string, string>)[f]).join(':')}` : `${mark}:${String(x)}`;
+    return this.look.key(list!, x, () => {
+      const [mark, ...fields] = keyed;
+      return fields.length ? `${mark}:${fields.map(f => (x as Record<string, string>)[f]).join(':')}`
+        : `${mark}:${String(x)}`;
+    });
   }
   // Its kinds of thing, each family's in the order the world whole would have declared them.
   private catalog(at: Rank & { own: Module }, [was, slot, now]: Module[]): Module['catalog'] {
@@ -169,14 +178,14 @@ export class JoinOrder {
       placed: this.placed.bind(this, rank), placedName: this.placedName.bind(this, rank) };
   }
   // Whether an entry of a list was placed by a module of a slot before this one's.
-  private before<T>(of: Lists<T>, rank: number, x: T): boolean { return this.earlier(rank, JoinOrder.key(of.list, x)); }
+  private before<T>(of: Lists<T>, rank: number, x: T): boolean { return this.earlier(rank, this.key(of.list, x)); }
   // A list with what is new since `was` (and what the module declares that came first after its slot) set after the
   // last of those it held at its slot (or placed before it), the rest after: a part's declarations, set among its
   // host's own (CompanyFirst), stand before it as in the world whole. Undefined where nothing moves.
   // A join appends (KeyedList.union): what it added stands after what it joined, and what was held at the slot stands
   // in it in its order, its last found by itself; where not, each is read by its key (keyed).
   private order<T>(list: readonly T[], of: Lists<T>, at: Rank): T[] | undefined {
-    const { was, slot } = of, key = JoinOrder.key.bind(JoinOrder, of.list);
+    const { was, slot } = of, key = this.key.bind(this, of.list);
     const last = slot.length ? list.lastIndexOf(slot.at(-1)!, was.length - 1) : -1;
     if (list.length < was.length || (was.length && list[was.length - 1] !== was.at(-1)) || (slot.length && last < 0)) {
       return this.keyed(list, of, at);
@@ -191,7 +200,9 @@ export class JoinOrder {
     for (const x of placed) { this.ranks.set(key(x), at.rank); }
     if (!firsts.length && from === was.length) { return undefined; }
     const moved = new Set(firsts), without = JoinOrder.without.bind(JoinOrder);
-    return [...without(list.slice(0, from), moved), ...placed, ...without(list.slice(from, was.length), moved)];
+    const out = [...without(list.slice(0, from), moved), ...placed, ...without(list.slice(from, was.length), moved)];
+    if (of.list) { this.look.placed(of.list, list, out, key); }
+    return out;
   }
   // In the order the module declares them, as the world whole took them in.
   private static declared<T>(xs: readonly T[], own: ReadonlyMap<unknown, number>, key: (x: T) => unknown): T[] {
@@ -202,20 +213,36 @@ export class JoinOrder {
   }
   // What the module declares that it would have brought first, one after its slot having brought it (see place).
   private firsts<T>(list: readonly T[], of: Lists<T>, by: Rank & { fresh: Set<unknown>; own: Map<unknown, number> }) {
-    const key = JoinOrder.key.bind(JoinOrder, of.list), { fresh, own, rank } = by;
-    if (![...own.keys()].some(k => !fresh.has(k))) { return []; }
+    const key = this.key.bind(this, of.list), { fresh, own, rank } = by;
+    const wanted = [...own.keys()].filter(k => !fresh.has(k));
+    if (!wanted.length) { return []; }
+    const name = of.list ?? '', slots = this.slotLists.bind(this, of), look = this.look;
     if (of.modules) {
-      const { now, slot } = of.modules, found = (of.own ?? []).filter(x => !fresh.has(key(x)))
-        .map(x => (x as { id: string }).id).filter(id => !ModuleInstallations.entity(slot, id))
-        .flatMap(id => ModuleInstallations.entity(now, id) ?? []);
+      const nf = (of.own ?? []).filter(x => !fresh.has(key(x)));
+      const there = look.holds(of.modules.slot.entities, { key: key as (x: unknown) => unknown, slots, keyed: true });
+      const nh = nf.filter(x => !there(x));
+      const { now } = of.modules, found = nh
+        .flatMap(x => ModuleInstallations.entity(now, (x as { id: string }).id) ?? []);
       return [...new Set(found as T[])].filter(x => !this.before(of, rank, x));
     }
-    const there = new Set(of.slot);
-    return list.slice(0, of.was.length).filter(x => own.has(key(x)) && !there.has(x) && !this.before(of, rank, x));
+    const xs = of.list ? look.among(name, list, of.was.length, { keys: wanted, key: key as (x: unknown) => unknown })
+      : undefined;
+    if (!xs) {
+      const there = new Set(of.slot);
+      return list.slice(0, of.was.length).filter(x => own.has(key(x)) && !there.has(x) && !this.before(of, rank, x));
+    }
+    const there = look.holds(of.slot, { key: key as (x: unknown) => unknown, slots });
+    return (xs as T[]).filter(x => !there(x) && !this.before(of, rank, x));
+  }
+  // The slots' lists of this one (what JoinLookups reads a slot's list by).
+  private slotLists<T>(of: Lists<T>): (readonly unknown[])[] {
+    const name = of.list!, definition = name in JoinOrder.definition;
+    return [...this.slots.values()].map(s => (definition ? s.definition : s.module) as unknown as
+      Record<string, readonly unknown[] | undefined>).map(l => l[name] ?? []);
   }
   // The same, each read by its key: a list a join set among what it had (a part's, ModuleExtension).
   private keyed<T>(list: readonly T[], of: Lists<T>, at: Rank): T[] | undefined {
-    const key = JoinOrder.key.bind(JoinOrder, of.list), had = new Set(of.was.map(key));
+    const key = this.key.bind(this, of.list), had = new Set(of.was.map(key));
     const there = new Set(of.slot.map(key)), own = new Map((of.own ?? []).map((x, i) => [key(x), i]));
     const moves = list.map(x => !had.has(key(x))
       || (own.has(key(x)) && !there.has(key(x)) && !this.before(of, at.rank, x)));

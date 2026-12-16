@@ -97,6 +97,13 @@ export class ModuleInstallations {
     queries: new KeyedList<Module['queries'][number]>(q => q.name),
     rules: new KeyedList<NonNullable<Module['rules']>[number]>(r => r.id),
     schemas: new KeyedList<Module['actions'][number]>(a => a.id) };
+  // A joined module's lists set in another order (JoinOrder), their indexes kept with them.
+  static reordered(from: Module, to: Module) {
+    const k = this.keyed;
+    k.entities.moved(from.entities, to.entities); k.relations.moved(from.relations, to.relations);
+    k.measures.moved(from.measures, to.measures); k.queries.moved(from.queries, to.queries);
+    k.rules.moved(from.rules ?? [], to.rules ?? []); k.schemas.moved(from.actions, to.actions);
+  }
   // The entity of the world (or the module joining it) with an id.
   static entity(module: Module, id: string) { return this.keyed.entities.index(module.entities).get(id); }
   // An installation brings its own entities (an import must match the type it names; only canonical ones may be

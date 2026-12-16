@@ -425,6 +425,36 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    (its placing by JoinOrder 170-250 ms, a second projection and settling 90-110, the installs one at a time), and the
    start saves less than it holds. The next cut is the take-up's own cost, before any further deferral.
 
+## The take-up's own cost (21 December, takeup-1221)
+
+18. **Measured by part first** (start-stages `--frame` now reads the take-up by its Costs: `take-up: install`,
+   `prepare`, `populate`, `join`, `project`, `rules settled`, `caught up`, `names placed`, `screen`; `join` is
+   JoinOrder.place, `caught up` and `names placed` PendingPlacements' own). Against what the same twenty modules cost
+   within the start (the eager start's stages less the held start's, interleaved): their loads alike (some 260 ms
+   either way, module by module), and populating alike; what the take-up pays beside them is JoinOrder's placing
+   (160-200 ms), the joins after a placement indexed afresh (prepare 85-100 against some 55), and the next frame read
+   between (the screen, what is perceived, the attention: some 150 ms, which the first act pays back in part: 120-170
+   against 165-185 whole; skipped, the act costs 280, measured, so it stays).
+19. **Cut.** A list a placement reorders keeps its index (KeyedList.moved: the next install's union and admission had
+   indexed the world's entities, rules and acts afresh, each placement); what JoinOrder reads of the lists it places is
+   kept from one placement to the next (JoinLookups: each entry's key made once; the entries a module declares that
+   stood before it found by key in an index caught up with what was appended, not by reading the list whole; a slot's
+   list read where the longest list it begins has each key, not made a set); the facts a placement writes read from
+   what was written over the base its world shares with the one before (SharedFacts.written: 4,900 keys of the 126,000
+   facts of the names a take-up touches), and those names read whole once, not through their iterator. The oracle
+   (out/oracle/record.ts: every command's `campaign.history` of the golden walk whole, lazy, `--frame` as the runner
+   takes it up and as the page does, between frames) is byte for byte as before in all four, and the lazy fixture's
+   spec holds. Each shortcut answers as the whole reading does, held over seeded draws (test/small/join-lookups,
+   test/small/keyed-list, packages/kyr-lang/test/shared-facts).
+
+   Interleaved with start-1221, a process a start, warm, quickest of four, the machine quiet: JoinOrder's placing
+   160 -> 133 ms, prepare 85 -> 59, the take-up's parts together 652 -> 595; the take-up between frames 881 -> 874, the
+   first act pressed at once 3520 -> 3479 (the walk whole, to its first act, 3139-3170). Not yet the installs' cost
+   within the start: what remains is the placing itself, which writes every list and every name a module touches
+   afresh (lists of 11,000 entities and 24,000 initial facts, names of 24,000 `at` facts), once a module, twenty times a
+   take-up. Placing once a take-up asks the installs after the first to read unplaced lists, and what they write
+   follows what they read (a recruit's proficiencies in the catalog's order, OR-9360): not tried here.
+
 ## The next deferrals, in order
 
 1. A far placement's catch-up written where the world installed whole wrote it (the order of command 59 above): what
