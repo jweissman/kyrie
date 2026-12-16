@@ -99,10 +99,13 @@ export class PageCensus {
   // What a row means to do (rule 5), as the census reads it: its act's operator, so that lighting a torch and a candle
   // are one intention; a way, a person talked with or asked to come, a page turned, each its own (the places lens
   // and the people lens hold them all, and two ways to two places are two things to do).
+  // A thing's own change (change_thing: reading a tablet, shouldering a trapdoor) is its own as well; lighting is one
+  // intention whatever is lit and by what (rule 5's own example: a candle, a torch or the Light spell).
   static intention(c: Pick<Choice, 'id' | 'command'>): string {
     const cmd = c.command ?? c.id, op = /^([a-z_:]+?)\(/.exec(cmd)?.[1];
-    return !op || /^(go|travel|talk_to|recruit|focus|view|follow)$/.test(op) || /^(exit|travel|focus|view):/.test(cmd)
-      ? cmd : op;
+    if (op && /^light_/.test(op)) { return 'light'; }
+    return !op || /^(go|travel|talk_to|recruit|focus|view|follow|change_thing)$/.test(op)
+      || /^(exit|travel|focus|view):/.test(cmd) ? cmd : op;
   }
   // A page counted: its items, those past four, its phantoms, its repeated intentions among the four at rest.
   static page(frame: Frame, patch: Partial<AppState> = {}, kind: Kind = this.kind(frame)): Page {

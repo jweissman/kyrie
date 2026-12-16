@@ -48,6 +48,19 @@ export class Offers {
   static readonly types: Record<Kind, ActType> = { talk: 'talk', attack: 'fight', act: 'act', search: 'search',
     way: 'go', step: 'go', travel: 'journey', light: 'light', wait: 'wait', rest: 'wait', camp: 'wait', eat: 'care',
     tend: 'care', study: 'study', other: 'other' };
+  // The four are four different things to do (doc/design/menu-items.md rule 5; the owner, 15 December: "there
+  // shouldn't be three 'light a torch' items unless there's really nothing else to do"): of the lights led, the first
+  // alone (the best means at hand, as the reasons rank it), the others the rest's, a lens away, wherever something
+  // other than lighting is to be done here (the dark stair had offered three ways to make light and no way in).
+  private static distinct(led: Offered[], live: Candidate[]): Offered[] {
+    const lit = led.filter(o => o.type === 'light');
+    if (lit.length < 2 || !live.some(c => this.types[c.kind] !== 'light')) { return led; }
+    return led.filter(o => o.type !== 'light' || o === lit[0]);
+  }
+  // A second wait or light where the four hold one already (see scene's fill).
+  private static again(type: ActType, types: Set<ActType>, waitsOnly: boolean): boolean {
+    return types.has(type) && ((type === 'wait' && !waitsOnly) || type === 'light');
+  }
   // out: at the followed aim's place, the ways that leave it (see AimBusiness): with a grave choice there, that choice
   // is promoted after what is urgent, and the way out, never gilded, after it.
   // screen: where the company stands; in a site or under the ground, each way is told by its bearing (frontier,
@@ -67,9 +80,9 @@ export class Offers {
     const piled = PileLead.of(acts.map(a => this.promoted(a, byChoice.get(a.choice))).map(o => leaves.has(o.choice)
       ? this.ungilded(o) : o), live, campaign, c => this.candidate(c)), promoted = piled.promoted;
     for (const h of piled.held) { held.add(h); }
-    const led = [...promoted.filter(o => !leaves.has(o.choice)), ...graves.map(c => this.candidate(c)),
+    const led = this.distinct([...promoted.filter(o => !leaves.has(o.choice)), ...graves.map(c => this.candidate(c)),
       ...promoted.filter(o => leaves.has(o.choice))]
-      .filter((o, i, all) => all.findIndex(x => x.choice === o.choice) === i);
+      .filter((o, i, all) => all.findIndex(x => x.choice === o.choice) === i), live);
     const shown = new Set(led.map(o => o.choice)), types = new Set(led.map(o => o.type));
     // Then the leading way, then the rest in the scene's order: each of a type the four do not yet hold.
     const order = [...ways.flatMap(w => byChoice.get(w) ?? []), ...[...live].sort((a, b) => a.order - b.order)];
@@ -92,8 +105,9 @@ export class Offers {
         // four at a keep's door had been "Have Cyril prepare Cure Light Wounds in place of Charm Person".
         const upkeep = type === 'other' && !c.whys.length;
         // A second wait beside the first is the same choice told twice ("Wait", "Wait an hour": M22's review), its
-        // lengths the Wait lens's; only where waiting is all there is to do are the waits the four.
-        const again = !distinct && type === 'wait' && types.has('wait') && !waitsOnly;
+        // lengths the Wait lens's; only where waiting is all there is to do are the waits the four. A second light
+        // likewise (rule 5, see distinct): fewer than four rather than lighting twice.
+        const again = !distinct && this.again(type, types, waitsOnly);
         // Nor, beside an act the place is led with, a way for no more than being untaken, as Promotion holds it: "To
         // the taproom of the Stone Horn" had filled the four at the customs-house, beside Bran's line to read, from
         // the third turn on (cold plays 2 and 3, CL-25).
