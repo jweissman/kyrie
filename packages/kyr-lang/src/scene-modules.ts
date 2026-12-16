@@ -38,6 +38,17 @@ export class SceneModules {
     scenes.forEach((s, j) => { out[s.i] = kyr[j]!; });
     return out;
   }
+  // Where each declaration a module's scripts lower to was written (SceneLowering's origins: a page's line, a choice's,
+  // a sighting's, a way's shut), by its id in the module: what a told line names as its source, `opening.scene:336`.
+  static async origins(paths: readonly string[], source: SceneReader): Promise<Record<string, string>> {
+    const texts = await Promise.all(paths.map(p => source.read(p))), linked = await this.linked(paths, texts, source);
+    const scenes = paths.flatMap((p, i) => this.is(p) ? [{ file: p, text: linked[i]! }] : []);
+    if (!scenes.length) { return {}; }
+    const own = paths.flatMap((p, i) => this.is(p) ? [] : [linked[i]!]);
+    const links = scenes.some(s => Wikilinks.has(s.text)) ? await this.links(source) : undefined;
+    const { origins } = SceneLowering.lower(scenes, await this.phrases(source), links, own);
+    return Object.fromEntries(Object.entries(origins).map(([id, o]) => [id, `${o.file.split('/').at(-1)}:${o.line}`]));
+  }
   // The module's Kyr with its wikilinks resolved (OR-7300); the names read only where a .kyr holds one.
   private static async linked(paths: readonly string[], texts: readonly string[],
     source: SceneReader): Promise<string[]> {

@@ -38,7 +38,20 @@ export class SceneClaims {
         out.push(SceneValues.initially(SceneValues.assert(m[1] === 'refutes' ? 'refutes' : 'supports', id, claim)));
       }
     }
+    // `known:` the facts the company knows from the start, each established (the oubliette's reason for coming,
+    // OR-8097:
+    // `known: why {reason}`, the opening's slot filled by the life's origin when it is written for it).
+    for (const entry of SceneNames.list(front.known ?? '')) {
+      const id = this.named(entry);
+      out.push([SceneValues.initially(SceneValues.assert('established', id)),
+        SceneValues.initially(SceneValues.assert('knows', 'party', id))].join('\n'));
+    }
     return out;
+  }
+  // A fact's name in words, a slot the opening fills kept as it stands (`why {reason}`: why_{reason}).
+  private static named(words: string): string {
+    return words.split(/(\{\w+\})/).filter(w => w.trim())
+      .map(w => /^\{\w+\}$/.test(w) ? w : SceneNames.ident(w)).join('_');
   }
   private static entry(entry: string, key: string, file: string): { id: string; said: string; rest: string } {
     const m = SceneNames.held.exec(entry);

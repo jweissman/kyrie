@@ -57,7 +57,8 @@ export class SheetOpenings {
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
   // The contested opening as rebuilt (doc/design/oubliette-situation-2026-12-12.md): its first clicks, the pit in the
   // dark and Wenna's whisper from the wet pen, three matches against the draught (the shelter a hold, the last a long
-  // press) and her flint, her plan through the bars, the ruse on Kell (or the grate climbed to where he gets away), the
+  // press) and her flint, her plan through the bars when she is asked, the ruse on Kell (or the grate climbed to where
+  // he gets away), the
   // cellar: the gear, the rats fought, Aled's iron bar and Wenna levered out from under the race-grating (OR-7911,
   // OR-7921, OR-8322, OR-8733).
   static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
@@ -67,7 +68,7 @@ export class SheetOpenings {
     ['match', 'The first match: the draught snuffs it, the rider and Morrow overhead'],
     ['second', 'The second match: Wenna in the dark; the last match held long (the long press)'],
     ['flint', 'The last match: Wenna\'s flint through the bars, and Morrow\'s threat through the grate'],
-    ['talk', 'Turned to Wenna, behind the drain-grille'],
+    ['out', 'Wenna asked how to get out: her plan through the bars (OR-8721)'],
     ['bank', 'The fire banked, Wenna calling up to Kell, the ladder coming down'],
     ['kell', 'Kell taken off the ladder (stealth), or missed and the grate climbed to'],
     ['cellar', 'Up to the wheel-race cellar: the heap, the iron bar, Wenna under the race-grating'],
@@ -114,6 +115,7 @@ export class SheetOpenings {
       case 'second': return d.choose('Strike a match, two left');
       case 'flint': return d.choose('Strike a match, one left');
       case 'straw': return d.choose('Feel through the straw');
+      case 'out': return d.choose('Ask Wenna how to get out');
       case 'bank': return d.choose('Bank the fire under the straw');
       case 'kell': return this.kell();
       case 'cellar': return d.choose('To the wheel-race cellar');

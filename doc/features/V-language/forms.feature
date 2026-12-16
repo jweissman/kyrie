@@ -1297,3 +1297,8 @@ Feature: Authoring forms and their lint
       where alone it is refused; a file refused both ways is no longer passed as proved) and the corpus digest
       written again for those files alone. The rest of the 541 left, each named in OR-6503's third note
     When: M22-beta, Instruments
+
+  Scenario: The oubliette is its script alone, no Kyr beside it (OR-8097)
+    Spec: test/small/opening-scene.test.ts
+    In: an opening in scene form
+    Test: lowers the oubliette's stakes, talk, facts, flags, aims and clock from the script alone
