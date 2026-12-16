@@ -21,6 +21,8 @@ import { Costs } from '../costs';
 import type { Focus, Conversation } from '../session/focus';
 import type { Campaign } from '../campaign/campaign';
 import { ScreenViews } from '../presentation/screen-views';
+import { LensQuestion, type LensAsked } from './lens-question';
+import { FightHand } from './fight-hand';
 
 // The resting scene's menu, as the frame holds it (OR-1071; the owner, 26 November: "we definitely need to move
 // everything to scanning one tree"): the engine works it out once a frame, and every client reads it, never building
@@ -39,12 +41,14 @@ export interface MenuNode {
   marks: MenuMarks;
   // The pack and each of the company's own page (SheetTree.books, OR-2062), kept with the screen they are of.
   books?: Books;
+  // Each lens over the place as the engine asks it (LensQuestion, OR-8098 rule 6), the question's (Question.lenses).
+  lenses?: Partial<Record<Lens, LensAsked>>;
 }
 // What a question is asked of: the frame's screen and its leaf, the journey held and the fight, if any.
 export type Told = Pick<Frame, 'screen' | 'leaf'> & Partial<Pick<Frame, 'bound' | 'combat' | 'travel'>>;
 // The resting scene's menu as the question holds it (Question.resting), less its marks, its ways and its books, which
 // the question holds apart.
-export type Resting = Omit<MenuNode, 'marks' | 'ways' | 'books'>;
+export type Resting = Omit<MenuNode, 'marks' | 'ways' | 'books' | 'lenses'>;
 // place: what the place leads with, each act by its leaves (PlaceMark, the rail's mark over the scene); local: the
 // same, less the journeys across the country (the map's way back to the scene); map: the aim's next step where it is a
 // journey across the country, the map's gold; led: each act led with (the glance's, a lens's, the offer's), by id;
@@ -103,13 +107,15 @@ export class MenuTree {
     // question by every client.
     const views = ScreenViews.drawing(focus);
     const question = { ...menu ? { ...focused, ...this.rested(menu) } : focused, ...views.length ? { views } : {} };
-    const asked = frame.combat ? { ...question, fight: SheetTree.fight(frame.combat) } : question;
+    const fight = frame.combat && SheetTree.fight(frame.combat);
+    const asked = fight ? { ...question, fight, hand: FightHand.of(fight.sections) } : question;
     // The grave act chosen once, where it is still offered (OR-2802).
     const armed = ArmedRow.of(focus.armed, asked);
     return armed ? { ...asked, armed } : asked;
   }
   private static rested(menu: MenuNode): Pick<Question, 'marks' | 'ways' | 'resting' | 'books'> {
-    const { marks, ways, books, ...resting } = menu;
+    const { marks, ways, books, ...kept } = menu, resting: Resting = { ...kept };
+    delete (resting as MenuNode).lenses;
     return { marks, ways, resting, ...books ? { books } : {} };
   }
   private static ofFocus(frame: Told, menu: MenuNode | undefined,
@@ -125,8 +131,9 @@ export class MenuTree {
     // What the scene tells, in order (OR-2413: SceneTold), for every client alike.
     const told = menu && !frame.combat
       ? { told: SceneTold.of({ ...frame, subjects: menu.scene.subjects }, asked.focus) } : {};
-    return place && menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(menu, [])), ...told }
-      : { ...asked, ...told };
+    const lenses = place && menu ? menu.lenses ?? {} : {};
+    return place && menu ? { ...asked, place: RowDepths.placed(frame, place, this.opened(menu, [])), ...told,
+      ...Object.keys(lenses).length ? { lenses } : {} } : { ...asked, ...told };
   }
   static of(frame: Told): MenuNode {
     const raw = SceneModel.build(frame.screen), found = Attending.place(raw);
@@ -140,6 +147,9 @@ export class MenuTree {
       ...full.sheets ? { sheets: full.sheets } : {}, books: SheetTree.books(frame.screen) };
     // Its ways over the menu as every client draws it (MenuTree.opened: nothing under anything at rest).
     node.ways = PlaceWays.of(frame, this.opened(node, []));
+    // Each lens over the place as its question (LensQuestion), worked out once with the menu it is of.
+    node.lenses = LensQuestion.all({ ...frame.leaf.glance ? { glance: frame.leaf.glance } : {}, screen: frame.screen,
+      menu: this.opened(node, []) });
     // Its marks from the rows as the scene holds them, an opener's the fold of its own rows (MenuTree.marks).
     return { ...node, marks: this.marks(frame, this.opened({ ...node, choices: full.choices, under: this.under(tops) },
       []), raw) };

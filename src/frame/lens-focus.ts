@@ -1,4 +1,4 @@
-import type { Aspect, LensAct } from '../../../src/presentation/glance-types';
+import type { Aspect, LensAct } from '../presentation/glance-types';
 
 // A thing in a lens, or a run of alike acts on it, gathered as one row that is focused (the owner, 17 November: a
 // riddle's words spread over pages; "focus on the riddle as an act, and then the four actions can just be the four
@@ -47,6 +47,9 @@ export class LensFocus {
     if (acts.length <= LensFocus.room) { return acts; }
     const by = new Map<string, LensAct[]>();
     for (const a of acts) { const k = LensFocus.stem(a.label); by.set(k, [...by.get(k) ?? [], a]); }
+    // All of one stem, they are the thing's acts as they are (paged): one row of them all, focused, had been the same
+    // row again, and again.
+    if (by.size === 1) { return acts; }
     return [...by].flatMap(([stem, of]): Row[] => of.length > 1 && stem
       ? [LensFocus.made(`${key}|${stem}`, `${stem}…`, of)] : of);
   }

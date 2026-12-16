@@ -12,7 +12,7 @@ import { QuestionMenu } from '../src/frame/question-menu';
 import { GlanceStage } from '../web/reader/stage/glance';
 import type { ReaderApp } from '../web/reader/reader-app';
 import { LensRows } from '../web/reader/stage/lens-rows';
-import { LensFocus } from '../web/reader/stage/lens-focus';
+import { LensFocus } from '../src/frame/lens-focus';
 import { LensFocused } from '../web/reader/stage/lens-focused';
 import type { Draw } from '../web/reader/stage/act';
 import { Glanced } from './support/glanced';

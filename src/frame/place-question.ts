@@ -435,7 +435,10 @@ export class PlaceQuestion {
     // (ArmedRow) and no client does it at one press (OR-8715: the statue's Break, pressed in the lens, armed again and
     // again, never said nor done).
     const { grave, risk, about, marks } = kid;
-    const thing = { ...c, label: kid.label, command: kid.command!, ...grave ? { grave } : {}, ...risk ? { risk } : {},
+    // In the engine's words for it standing alone (Doable's: "Collect a silver penny for Sibyl", as the page says it),
+    // never the act's bare word under its thing ("Take": the census's rest phantoms, OR-8098).
+    const thing = { ...c, label: row.called ?? row.label ?? kid.label, command: kid.command!,
+      ...grave ? { grave } : {}, ...risk ? { risk } : {},
       ...about ? { about } : {}, ...marks?.length ? { marks } : {} };
     delete thing.children;
     return thing;

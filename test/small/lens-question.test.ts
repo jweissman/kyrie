@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'bun:test';
+import { LensQuestion } from '../../src/frame/lens-question';
+import { FightHand } from '../../src/frame/fight-hand';
+import type { FourAt } from '../../src/frame/four-words';
+import type { LensAct, Lensed } from '../../src/presentation/glance-types';
+import type { Choice, Section } from '../../src/presentation/choice-list';
+
+// OR-8098's cheap twin of the page census (doc/design/menu-items.md, "How it is held"): a lens over the place at rest
+// and a fight's hand are the engine's questions, every page of each at most four rows, Back and More… counted, and
+// every row a player can press on them one of those rows (rules 6 and 9). The lens had been the page's own beyond its
+// four (LensFocused: a thing gathered by focus, its More… and "Leave it for now"), the hand the page's own at every
+// level (FightMoves: seven rows at most, a kind's four moves with More… and Back beside them).
+const act = (subject: string, n: number): LensAct => ({ choice: `${subject}/${n}`, label: `Do ${subject} ${n}`,
+  command: `do(${subject},${n})`, subject });
+const at = (lensed: Lensed): FourAt => ({ glance: { lenses: { things: lensed } } as unknown as FourAt['glance'],
+  menu: { choices: [], sections: [], scene: { subjects: [{ id: 'chest', name: 'the chest' }] } } as unknown as
+    FourAt['menu'] });
+describe('a lens\'s question', () => {
+  it('is one page of every act where they fit the four', () => {
+    const asked = LensQuestion.of(at({ promoted: [], rest: [act('chest', 1), act('chest', 2)], aspects: [] }),
+      'things')!;
+    expect(Object.keys(asked.levels)).toEqual([LensQuestion.first]);
+    expect(asked.levels[LensQuestion.first]!.rows.map(r => r.id)).toEqual(['chest/1', 'chest/2']);
+  });
+  it('is four at most on every page, a thing gathered by focus and More… among them, each turning to a page of it', () => {
+    const rest = [...[1, 2, 3, 4, 5, 6].map(n => act('chest', n)), ...[1, 2, 3, 4, 5].map(n => act(`stone${n}`, 1))];
+    const asked = LensQuestion.of(at({ promoted: [], rest, aspects: [] }), 'things')!;
+    const levels = Object.values(asked.levels);
+    expect(levels.every(l => l.rows.length <= 4)).toBe(true);
+    // Every row that turns names a page there is; every other row is an act, done by its command.
+    for (const l of levels) {
+      for (const r of l.rows) {
+        if (l.to[r.id]) { expect(asked.levels[l.to[r.id]!]).toBeDefined(); } else { expect(r.command).toBeTruthy(); }
+      }
+    }
+    // Every act of the lens reached on some page of it.
+    const reached = new Set(levels.flatMap(l => l.rows.map(r => r.id)));
+    expect(rest.filter(a => !reached.has(a.choice))).toEqual([]);
+    // The chest's six acts gathered as one row, focused to its own pages, Leave it or More… counted among them.
+    const first = asked.levels[LensQuestion.first]!;
+    const chest = first.rows.find(r => r.id === LensQuestion.unitId('things', 'thing:chest'));
+    expect(chest?.label).toBe('The chest…');
+    expect(first.rows.at(-1)?.id).toBe(LensQuestion.moreId('things'));
+    const focused = asked.levels[first.to[chest!.id]!]!;
+    expect(focused.focused).toEqual(['thing:chest']);
+    expect(focused.rows).toHaveLength(4);
+  });
+});
+const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
+const section = (id: string, choices: Choice[]): Section => ({ id, title: id, tone: 'ability', glyph: '', choices });
+describe('a fight\'s hand', () => {
+  it('is four at most on every level, More… the fourth where the hand holds more, Back counted', () => {
+    const sections = [section('strike', [move('strike'), move('shoot')]), section('away', [move('flee')]),
+      section('abilities', [1, 2, 3, 4, 5].map(n => move(`a${n}`))), section('spells', [move('bolt')]),
+      section('other', [move('defend'), move('wait')]), section('pace', [move('fight:auto')])];
+    const hand = FightHand.of(sections), pages = Object.values(hand.levels).flat();
+    expect(pages.every(p => p.rows.length <= 4)).toBe(true);
+    const top = hand.levels[FightHand.top]![0]!;
+    expect(top.rows.map(r => r.id)).toEqual(['strike', 'flee', FightHand.kindId('abilities'), FightHand.more]);
+    // More… holds the rest, and every kind opens on a level of its own whose Back goes where it came from.
+    expect(hand.levels[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('spells'),
+      FightHand.kindId('other'), 'fight:auto', FightHand.back]);
+    expect(hand.levels.other![0]!.rows.map(r => r.id)).toEqual(['shoot', 'defend', 'wait', FightHand.back]);
+    expect(hand.levels.other![0]!.to[FightHand.back]).toBe(FightHand.rest);
+    // Five abilities two at a time, More… and Back counted.
+    expect(hand.levels.abilities!.map(p => p.rows.length)).toEqual([4, 4, 3]);
+    // Every move of the hand reached on some level.
+    const reached = new Set(pages.flatMap(p => p.rows.map(r => r.id)));
+    expect(sections.flatMap(s => s.choices).filter(c => !reached.has(c.id))).toEqual([]);
+  });
+  it('is the blow, the kinds and the pace as they are where they fit', () => {
+    const hand = FightHand.of([section('strike', [move('strike')]), section('abilities', [move('a1')]),
+      section('pace', [move('fight:auto')])]);
+    expect(hand.levels[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', FightHand.kindId('abilities'),
+      'fight:auto']);
+    expect(FightHand.whom([1, 2, 3], 0).shown).toEqual([1, 2, 3]);
+    expect(FightHand.whom([1, 2, 3, 4, 5], 0).shown).toEqual([1, 2]);
+  });
+});

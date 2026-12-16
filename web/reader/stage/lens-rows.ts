@@ -1,13 +1,11 @@
-import type { Lens, LensAct, Lensed, Promoted } from '../../../src/presentation/glance-types';
+import type { Lens, LensAct, Lensed } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import type { Choice } from '../../../src/presentation/choice-list';
-import { ChoiceIds } from '../../../src/presentation/choice-ids';
-import type { Screen } from '../../../src/presentation/screen-types';
-import type { QuarterRow } from '../../../src/presentation/quarters';
-import { LensFocus, type Part } from './lens-focus';
+import { LensFocus, type Part } from '../../../src/frame/lens-focus';
 import type { Leaf } from '../../../src/presentation/fold';
-import { Selection } from './lens-selection';
-import { Doable } from '../../../src/presentation/doable';
+import { LensDrawn, type Drawn } from '../../../src/frame/lens-drawn';
+import type { FourAt } from '../../../src/frame/four-words';
+import { MenuTree } from '../../../src/frame/menu-tree';
 
 // What a lens draws, row by row, and the witnesses of the marks those rows bear: one selection, read by the lens as
 // it draws (GlanceStage.Lens) and by the rail's mark that opens it (SceneRail.go, SceneRail.look), so the mark can be
@@ -15,48 +13,28 @@ import { Doable } from '../../../src/presentation/doable';
 // the world map", neither gold; the mark had been made from the page's own list of ways, Wayfinder.ways, and the lens
 // drew the engine's).
 // kept: what the resting scene led with, kept above the lens (Lensed.kept), taking its places; never its mark's.
-export interface Drawn {
-  promoted: Promoted[]; opened: Promoted[]; flat: LensAct[]; all: (Promoted | LensAct)[];
-  inside: (a: LensAct) => LensAct[]; kept: Promoted[];
-}
+export type { Drawn };
 export type Named = (app: ReaderApp, id: string) => Choice | undefined;
 
 export class LensRows {
-  static readonly per = 4;
-  // The lens's rows. An opener among them (a thing's look, with no act of its own) is drawn as what it opens, its
-  // leaves, and what it opens that the lens gives already is not drawn twice (a door's words); an opener on a way whose
-  // every act the lens gives itself (the speaking door's look) is not drawn as well.
-  static of(app: ReaderApp, lens: Lens, lensed: Lensed, choice: Named): Drawn {
-    const sel = new Selection(app, lensed, lens === 'things' ? lensed.leaves ?? {} : {}, choice);
-    const promoted = lensed.promoted.filter(p => !sel.opens(p) && !sel.covered(p)).map(p => LensRows.worded(app, p));
-    const opened = lensed.promoted.filter(p => sel.opens(p) && sel.inside(p).length);
-    const rest = lensed.rest.flatMap(a => sel.opens(a) ? sel.inside(a) : sel.covered(a) ? [] : [a])
-      .map(a => LensRows.worded(app, a));
-    const flat = LensRows.grouped(rest).flatMap(g => g.acts);
-    const all = [...promoted, ...opened.flatMap(p => sel.inside(p)), ...flat];
-    return { promoted, opened, flat, all, inside: sel.inside.bind(sel), kept: lensed.kept ?? [] };
+  static readonly per = LensDrawn.per;
+  // The lens's rows, as the engine works them out for its question (LensDrawn: LensQuestion's own), over the resting
+  // menu with every opener open, as the question's is; choice is the page's own lookup of a row, kept for its callers.
+  static of(app: ReaderApp, lens: Lens, lensed: Lensed, _choice?: Named): Drawn {
+    return LensDrawn.of(LensRows.at(app), lens, lensed);
   }
-  // A look or a talk that holds one act is that act (Row.only), in its words, not the thing's or the person's name
-  // (MT-18, the parity measure's page words: "Talk to Reeve Annis Talfryn" for asking her about the sea-gate).
-  static worded<T extends LensAct>(app: ReaderApp, a: T): T {
-    const g = app.state.frame?.leaf.glance, screen = app.state.frame?.screen;
-    const one = g && screen && /#(look|talk)$/.test(a.choice) ? Doable.one(g, screen, a.choice, a.command) : undefined;
-    return one?.only ? { ...a, label: one.label } : a;
+  // What a lens is worked out over: the frame's glance and screen and the resting menu, every opener open.
+  static at(app: ReaderApp): FourAt {
+    const f = app.state.frame, resting = f?.question?.resting;
+    return { ...f?.leaf.glance ? { glance: f.leaf.glance } : {}, ...f?.screen ? { screen: f.screen } : {},
+      menu: resting ? MenuTree.opened(resting, []) : app.menu };
   }
   // Whether the lens is drawn by focus (more than four, or something focused already: see LensFocused).
   static focused(app: ReaderApp, drawn: Drawn): boolean {
     return drawn.all.length + drawn.kept.length > LensRows.per || !!app.state.focused?.length;
   }
   // A lens's rest by what it is done to (LensAct.subject): a thing's or someone's acts together under their name.
-  static grouped(rest: LensAct[]): { subject?: string; acts: LensAct[] }[] {
-    const out: { subject?: string; acts: LensAct[] }[] = [];
-    for (const a of rest) {
-      const prior = out.at(-1);
-      if (prior && a.subject && prior.subject === a.subject) { prior.acts.push(a); continue; }
-      out.push({ ...a.subject ? { subject: a.subject } : {}, acts: [a] });
-    }
-    return out;
-  }
+  static grouped(rest: LensAct[]): { subject?: string; acts: LensAct[] }[] { return LensDrawn.grouped(rest); }
   // The one witness a lens's row is drawn with, wherever it is drawn (among the four, as a rest row, inside a thing
   // gathered by focus) and whatever reads it (the rail's mark, the strip's tile): the glance's for its choice, its
   // gold only where it carries the aim on (the owner, 19 November: a gathered row gold, and nothing gold once it was
@@ -88,25 +66,6 @@ export class LensRows {
     return LensFocus.of(drawn.all, [], s => s, LensRows.part(app, lens)).rows.flatMap(r => LensFocus.unit(r)
       ? r.acts.flatMap(x => LensRows.leaves(app, lens, x.choice)) : LensRows.leaves(app, lens, r.choice));
   }
-  // The quarter of the town a way of the places lens goes into, where it is not the one the company is in: such ways,
-  // where they do not fit, are one row for the quarter, focused to its ways (AT-04's stopgap; the Wayfinder had set a
-  // town out by its quarters, and the lens that replaced it listed every way in the town one row each).
-  // The lens's ranked four stay rows of their own; the rest of the company's own quarter is one row too. The four are
-  // known by being the lens's promoted, not by a reason carried: a way of the rest carries one too (the churchyard
-  // off the drove landing, unvisited, had stood as a row of its own and turned the lens to a fourth page).
-  static part(app: ReaderApp, lens: Lens): Part | undefined {
-    const screen = app.state.frame?.screen, quarters = screen?.quarters ?? [];
-    const four = new Set(app.state.frame?.leaf.glance?.lenses?.[lens]?.promoted.map(p => p.choice) ?? []);
-    return lens === 'places' && screen && quarters.length ? LensRows.quarter.bind(null, screen, quarters, four)
-      : undefined;
-  }
-  // And a way out of the town into the country about it, or over into the next stretch of it: one row, beyond.
-  private static quarter(screen: Screen, quarters: QuarterRow[], four: Set<string>, a: LensAct): ReturnType<Part> {
-    if (four.has(a.choice)) { return undefined; }
-    const exit = screen.exits.find(e => ChoiceIds.under(a.choice, e.id));
-    const dest = exit?.destination.id ?? ChoiceIds.journey(a.choice);
-    const q = dest ? quarters.find(x => x.places.includes(dest)) : undefined;
-    if (q) { return { key: `quarter:${q.id}`, name: q.here ? `About ${q.name}` : q.name }; }
-    return !exit || exit.crosses || !exit.local ? { key: 'quarter:', name: 'Beyond the town' } : undefined;
-  }
+  // The part of the town a way of the places lens goes into, where its ways do not fit (LensDrawn.part).
+  static part(app: ReaderApp, lens: Lens): Part | undefined { return LensDrawn.part(LensRows.at(app), lens); }
 }
