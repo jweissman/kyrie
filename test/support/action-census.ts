@@ -171,7 +171,8 @@ export class ActionCensus {
       const step = await page.getAttribute('.creation', 'data-page');
       await at(`creation:${step}`);
       if (step === 'go') { break; }
-      await MonoDriver.enter(page, '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0');
+      // Past the standing by the hero's card: a commoner takes no heroic calling and is asked none (OR-8850).
+      await MonoDriver.enter(page, '[data-option]:not([data-option="more"]):not([data-option="commoner"]):not(:disabled) >> nth=0');
       await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, step);
     }
     await MonoDriver.enter(page, '[data-option="set-out"]');
