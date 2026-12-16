@@ -510,7 +510,8 @@ Feature: Dungeons and sites
       falls, and drawn by keys of its own. A level that holds a cache already is as it was, the reference country's
       deep among them (s0's first two levels, 49 and 307). The census on the branch's first version (nightly
       49741770386, one stone on every boss) left 6 of 100 first levels under a cache. Read whole on those six and on
-      tapagado and getenujo, every first level now holds 25 to 32. The night's census reads the hundred. A hoard of
+      tapagado and getenujo, every first level now holds 25 to 32, and the hundred starts' census on the branch
+      (nightly 49747971645) has every first level holding a cache, 25 to 327 (median 56). A hoard of
       Deem's `carried` template on every boss had piled the reference life's purse (571 against its ratchet's 315) and
       taken the first level past half the second (test/features/world/the-first-level-pays), so neither is used. The
       first find, the census (shapes2-1219, nightly 49720041340): 17 of 100 first levels held less than a cache, from 0
@@ -529,7 +530,9 @@ Feature: Dungeons and sites
       desert's). It is drawn by the room under keys of its own, is of the same bearing, and is no heavier than the leader
       it stands for or the deep's strongest of that level. The level's traps, riddles, wonders and treasure are as they
       were, and the forest's deep is as written. On the deep's plans over every kind and country, its strongest band's
-      kinds go from 22 to 31. The census's bosses (the world gate's twelfth group) are read by the night's census. The
+      kinds go from 22 to 31. The hundred starts' census on the branch (nightly 49747971645): the second level's leaders
+      of 18 kinds where they had been of 15 (the country's crocodile, crag eagles and wolves among them), the first two
+      levels' together 36 where the world gate's ratchet kept 34, raised to 36. The
       first find, the census (shapes2-1219): the second level led by the deep's own two leaders of that depth, or a band
       of its creatures (15 kinds across the hundred starts: spirits 16, tide-callers 12, mud elementals 11)
     When: M22-beta, World
