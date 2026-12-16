@@ -1421,6 +1421,7 @@
     "test/small/conversation-pressure.test.ts": 1532,
     "test/small/conversation-replies.test.ts": 2820,
     "test/small/corpus-counts.test.ts": 1199,
+    "test/small/corpus-words.test.ts": 2010,
     "test/small/cost-scope.test.ts": 279,
     "test/small/could-fall.test.ts": 132,
     "test/small/counting-glass.test.ts": 2616,
