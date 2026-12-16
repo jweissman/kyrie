@@ -25,7 +25,8 @@ class Shape {
   static at(page: import('playwright-core').Page) { return page.getAttribute('.creation', 'data-page'); }
   // On to a step, the first of each step before it held; there, the card turned to (More…) and held.
   static async take(page: import('playwright-core').Page, step: string, id: string) {
-    for (let n = 0; n < 8 && await Shape.at(page) !== step; n++) { await Shape.held(page, '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0'); }
+    // Past the standing by the hero's card: a commoner takes no heroic calling and is asked none (OR-8850).
+    for (let n = 0; n < 8 && await Shape.at(page) !== step; n++) { await Shape.held(page, '[data-option]:not([data-option="more"]):not([data-option="commoner"]):not(:disabled) >> nth=0'); }
     for (let n = 0; n < 4 && !await page.locator(`[data-option="${id}"]`).count(); n++) { await page.click('[data-option="more"]'); }
     await Shape.held(page, `[data-option="${id}"]`);
   }
@@ -67,7 +68,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation, composed', () => {
       // been squashed together, no mark, the aside run into the words, and no spec saw it).
       for (const r of await Shape.rows(page)) { expect(r).toMatchObject({ tall: true, marked: true, apart: true }); }
       expect(await page.locator('button:has-text("Details"), button:has-text("Continue")').count()).toBe(0);
-      await MonoDriver.enter(page, '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0');
+      await MonoDriver.enter(page, '[data-option]:not([data-option="more"]):not([data-option="commoner"]):not(:disabled) >> nth=0');
       await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, where, { timeout: 5000 });
     }
     expect(seen.length).toBeGreaterThan(4);
@@ -132,7 +133,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation, composed', () => {
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await Shape.take(page, 'calling', 'cleric');
     for (let n = 0; n < 4 && await Shape.at(page) !== 'learn'; n++) {
-      await Shape.held(page, '[data-option]:not([data-option="more"]):not(:disabled) >> nth=0');
+      await Shape.held(page, '[data-option]:not([data-option="more"]):not([data-option="commoner"]):not(:disabled) >> nth=0');
     }
     expect(await Shape.at(page)).toBe('learn');
     // Seen where it stands: the row itself at its middle, under nothing and cut by no scroller.
