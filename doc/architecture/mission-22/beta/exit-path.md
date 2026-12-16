@@ -9,12 +9,12 @@ headline fell with it.
 
 | | Before (the nightly of 16 Dec) | Now (exit-1221) | Why it moved |
 |---|---|---|---|
-| Headline | 4 of 7 proved; 4 and 7 cold-agent verified | 3 of 7 proved; none cold-agent verified | |
+| Headline | 4 of 7 proved; 4 and 7 cold-agent verified | 3 of 7 proved; none cold-agent verified (4 of 7 on exit2-1221, the oubliette landed) | |
 | 1. Defect gate | not proved: 15 P0/P1 live | not proved: 15 live of 248, 0 P0 | |
 | 2. Trust and integrity | proved on the night, not read locally | proved | the Atlas census read from the health page's last reading while fresh; the adversarial walks (test/escape-walks) and the one transaction (test/small/one-transaction) read as criteria |
 | 3. Responsive play | not proved | not proved | two kept budgets stale (28 Nov, 24 Nov); the p95s said beside the medians; OR-7850 open |
-| 4. Played quality | not proved; cold-agent verified | not proved; **not** cold-agent verified | the 27 rounds judged on the reference loop's version 2 (19 Dec: 29 to 48, the median 39) read; the three of version 1 (80 to 85) no longer count |
-| 5. Authorial leverage | proved | **not proved** | it had been proved by Mercy's forms existing; now by BRIEF.md §6's proof, a retained form that simplified real authored work: OR-8097, closed on oubliette-1221, not yet landed |
+| 4. Played quality | not proved; cold-agent verified | not proved; **not** cold-agent verified | the 27 rounds judged on the reference loop's version 2 (19 Dec: 29 to 48, the median 39) read; the three of version 1 (80 to 85) no longer count; its criteria by id (the lead's ruling): OR-8129, OR-2053, OR-8558, OR-8485 and the loop walked |
+| 5. Authorial leverage | proved | **not proved**; proved again once oubliette-1221 landed (dc37e2b18) | it had been proved by Mercy's forms existing; now by BRIEF.md §6's proof, a retained form that simplified real authored work: OR-8097, closed on oubliette-1221 |
 | 6. Portable platform | proved | proved | now by the shipped Tethys through the engine host's public lifecycle (test/boundary-coexist, CI's suite), which found two of Imbar's leaks in it (OR-9220, mended) |
 | 7. Independent acceptance | proved; cold-agent verified | proved; **not** cold-agent verified | as 4: 27 v2 rounds, none above 60 |
 
@@ -29,6 +29,9 @@ acceptance. The review's "4 of 7 understates structural progress" is right in sp
 ## The path, ordered by what closes most soonest
 
 ### Step 1. Land oubliette-1221 (closes 5; takes two rows off 1). Cost: a landing.
+
+Done: oubliette-1221 landed (dc37e2b18). exit.md regenerated on exit2-1221, rebased onto main, reads condition 5
+proved and 4 of 7; the defect gate reads 14 live, 0 P0 (OR-9160 since joined it).
 
 OR-8097 (the oubliette its script alone, read aloud, each told line naming its source line) and OR-8721 (Wenna's
 knowledge paced) are closed on oubliette-1221, which waits only to land. On landing, condition 5's last criterion is
@@ -73,13 +76,21 @@ that narrows it as the 14 December review did (three situations found on grounds
 
 ### Step 4. Played quality (closes 4). Cost: the product itself.
 
-Three criteria, each unmet:
-- the owner's reports open at P0 or P1: 22 (OR-310, OR-8373, OR-8728, OR-8692, OR-173, OR-8368, OR-8370, OR-8424,
-  OR-8426, OR-8427, OR-4570, OR-8428, OR-8429, OR-149, OR-8558, OR-8485, OR-8486, OR-8667, AX-04, OR-1071, OR-144,
-  OR-508). A cheap first move: triage them against main, since several date from 4 to 9 December and the slice has
-  moved under them (a row closed on its spec, or reclassified as a direction in register-kinds.json, with why);
-- OR-2053, a return that changes the next departure (review 8.3);
+Its criteria by id (the lead's ruling, 21 December; scripts/health/exit.ts, `MissionExit.loop`). §11.4 names the
+played loop: a complete character engages a person, gathers and uses supplies, confronts real danger, explores a
+significant dungeon and returns to a settlement that responds. The condition is held by those requirements and by the
+owner's reports that are defects of the loop as played, and by nothing else:
+- engage a person, gather and use supplies, explore a significant dungeon: the reference loop walked
+  (test/features/world/the-reference-loop.pin.test.ts), kept;
+- confront real danger: OR-8129, the first fights consequential (open, P1);
+- return to a settlement that responds: OR-2053, a return changes the next departure (open; review 8.3);
+- the owner's reports that are defects of the played row: OR-8558 (a row's title one line on every client) and
+  OR-8485 (every row one height), both open, P1;
 - cold rounds on the reference loop's version 2, at least three in three weeks, each above 60. Today 0 of 27.
+
+The owner's other reports open at P0 or P1 (24 on 21 December: OR-310, OR-8373, OR-149 and the rest, listed in
+exit.md) are directions for the product, told beside the condition and never hidden, not its criteria. Until this
+ruling all 22 of them counted, and the condition read as the whole wanted register.
 
 ### Step 5. Cold-agent verification of 7 (and 4). Cost: follows step 4.
 

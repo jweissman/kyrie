@@ -44,14 +44,25 @@ describe('the exit conditions', () => {
     expect(MissionExit.level({ ...none, human: 'the owner, 7 Dec' })).toContain('played by a person (the owner, 7 Dec)');
     expect(MissionExit.markdown(cs)).toContain('evidence, never a requirement');
   });
-  it('tells a direction the owner asked for apart from a defect, never counting it and never hiding it', () => {
-    const owner = (id: string, kind: 'defect' | 'direction') => ({ id, pri: 'P1', state: 'open', kind,
-      what: 'the owner\'s play, 8 December', status: 'open' }) as unknown as Parameters<typeof MissionExit.played>[1][number];
-    const played = MissionExit.played('2026-11-29', [owner('OR-1', 'defect'), owner('OR-2', 'direction')]);
-    const said = played.evidence.join('\n');
-    expect(said).toContain('1 of them P0/P1 defects or requirements: OR-1');
-    expect(said).toContain('directions among them, told apart and not counted: OR-2');
-    expect(played.criteria.find(c => c.name.startsWith('the owner'))!.blockers).toEqual(['OR-1']);
+  // §11.4's criteria by id (the lead's ruling, 21 December): the played loop's requirements (OR-8129, OR-2053) and the
+  // owner's reports that are its defects (OR-8558, OR-8485); every other report of the owner's told as a direction,
+  // never counted and never hidden. Until then every open P0/P1 the owner's play had filed held the condition.
+  it('holds played quality by its criteria by id, the owner\'s other reports told as directions', () => {
+    const row = (id: string, state: string) => ({ id, pri: 'P1', state, kind: 'defect',
+      what: 'the owner\'s play, 8 December', status: state }) as unknown as Parameters<typeof MissionExit.played>[1][number];
+    const ids = MissionExit.loop.map(c => c.id);
+    expect(ids).toEqual(['OR-8129', MissionExit.departure, 'OR-8558', 'OR-8485']);
+    const open = MissionExit.played('2026-11-29', [...ids.map(id => row(id, id === 'OR-8558' ? 'open' : 'closed')),
+      row('OR-1', 'open')]);
+    expect(open.proved).toBe(false);
+    expect(open.criteria.flatMap(c => c.blockers)).toEqual(['OR-8558']);
+    const said = open.evidence.join('\n');
+    expect(said).toContain('3 of 4 closed, open: OR-8558');
+    expect(said).toContain('directions and not this condition\'s criteria: 1 (OR-1)');
+    const closed = MissionExit.played('2026-11-29', [...ids.map(id => row(id, 'closed')), row('OR-1', 'open')]);
+    expect(closed.proved).toBe(closed.implemented);
+    // A criterion's row missing from the register is never met.
+    expect(MissionExit.played('2026-11-29', []).criteria.flatMap(c => c.blockers)).toEqual(ids);
   });
   // The instruments read honestly (21 December): every cold round of the last three weeks on the latest rubric, not an
   // older rubric's chosen three; a kept budget measured more than two weeks ago stale, never measured; and authorial

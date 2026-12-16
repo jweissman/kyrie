@@ -5,7 +5,6 @@ import { PlanningViews } from '../planning-views';
 import { RegisterTickets, type Row } from '../register-tickets';
 import { ColdPlay, type Judged } from './cold-play';
 import { PerformanceSynthesis, type PerformanceRow } from './performance';
-import { RegisterKinds } from '../register-kinds';
 import { AtomicFile } from '../../src/cli/atomic-file';
 import { HealthPageWriter } from './page-write';
 import type { Reading } from './page';
@@ -164,32 +163,42 @@ export class MissionExit {
   // The departure comparison (the external review of the reference loop, 4 December; OR-2053): each return names a
   // causally linked change in the next departure's preparation, route, company, capability, danger or interpretation.
   static readonly departure = 'OR-2053';
+  // §11.4's criteria by id (the lead's ruling, 21 December): the played loop's own requirements, as §11.4 names them,
+  // and the owner's reports that are defects of it. A complete character engages a person, gathers and uses supplies
+  // and explores a significant dungeon (the reference loop walked: it trades, finds the way down, descends, retreats,
+  // recovers, sells and descends again); confronts real danger (OR-8129: the first fights consequential); and returns
+  // to a settlement that responds (OR-2053: a return changes the next departure). The owner's reports among them are
+  // the defects a played row shows (OR-8558, OR-8485). Every other report of the owner's is a direction for the
+  // product, told and never hidden, not this condition's criterion: until 21 December all of them counted, 22 at P0 or
+  // P1, and the condition read as the whole wanted register.
+  static readonly loop: readonly { id: string; why: string }[] = [
+    { id: 'OR-8129', why: 'confront real danger: the first fights consequential' },
+    { id: this.departure, why: 'return to a settlement that responds: a return changes the next departure' },
+    { id: 'OR-8558', why: 'the owner\'s report, a defect of the played row: a row\'s title one line, on every client' },
+    { id: 'OR-8485', why: 'the owner\'s report, a defect of the played row: every row one height' }];
   static played(today: string, rows: Row[]): Condition {
-    const loop = 'test/features/world/the-reference-loop.pin.test.ts', owners = this.owners(rows);
-    // A direction the owner's play asked for (a design to make, not a failure seen) is told apart, never counted
-    // against the condition, and never hidden (the hand-over of 17 December; register-kinds.ts's three kinds).
-    const high = owners.filter(r => r.pri === 'P0' || r.pri === 'P1'), { counting, above } = this.rounds(today);
-    const directed = high.filter(r => (r.kind ?? RegisterKinds.kind(r.id)) === 'direction');
-    const pri = high.filter(r => !directed.includes(r));
-    const departure = rows.find(r => r.id === this.departure), compared = !!departure && !PlanningViews.live(departure);
-    return { n: 4, name: 'Played quality', implemented: this.has(loop),
-      proved: this.has(loop) && pri.length === 0 && compared,
-      criteria: [this.criterion('the reference loop walked', this.has(loop) ? loop : 'no spec', 'its spec kept',
-        this.has(loop)),
-      this.blocked(this.criterion('the owner\'s reports open at P0 or P1', pri.length, '0', pri.length === 0),
-        pri.map(r => r.id)),
-      this.blocked(this.criterion('each return names a causally linked change in the next departure', compared
-        ? `${this.departure} closed` : `${this.departure} open`, `${this.departure} closed`, compared),
-      compared ? [] : [this.departure]),
+    const loop = 'test/features/world/the-reference-loop.pin.test.ts', walked = this.has(loop), { counting, above } = this
+      .rounds(today);
+    const held = this.loop.map(c => ({ ...c, row: rows.find(r => r.id === c.id) }));
+    // A criterion's row met once it is closed on its spec; a row not in the register is never met.
+    const open = held.filter(c => !c.row || PlanningViews.live(c.row));
+    const ids = new Set(this.loop.map(c => c.id));
+    const others = this.owners(rows).filter(r => !ids.has(r.id) && (r.pri === 'P0' || r.pri === 'P1'));
+    return { n: 4, name: 'Played quality', implemented: walked, proved: walked && open.length === 0,
+      criteria: [this.criterion('engage a person, gather and use supplies, explore a significant dungeon: the '
+        + 'reference loop walked', walked ? loop : 'no spec', 'its spec kept', walked),
+      ...held.map(c => this.blocked(this.criterion(`${c.why} (${c.id})`, !c.row ? 'not in the register'
+        : PlanningViews.live(c.row) ? `${c.id} open` : `${c.id} closed`, `${c.id} closed`,
+      !!c.row && !PlanningViews.live(c.row)), !c.row || PlanningViews.live(c.row) ? [c.id] : [])),
       this.criterion('cold rounds counting, each above 60 of 100', counting.length ? `${counting.length}, `
         + `${counting.filter(r => r.total > 60).length} above 60` : 'none', 'at least three, each above 60', above)],
       cold: above, human: null,
       evidence: [`the reference loop walked (${loop}: trades, finds the way down, descends, retreats, recovers, `
         + 'sells and descends again)', this.cold(today),
-      `the owner's reports still open: ${owners.length}, ${pri.length} of them P0/P1 defects or requirements${pri.length
-        ? `: ${pri.map(r => r.id).join(', ')}` : ''}`, ...directed.length ? [`directions among them, told apart and `
-        + `not counted: ${directed.map(r => r.id).join(', ')}`] : [], `the departure comparison (${this.departure}): `
-        + `${compared ? 'closed' : 'open'}`] };
+      `§11.4's criteria by id (the lead's ruling, 21 December): ${held.length - open.length} of ${held.length} closed`
+        + `${open.length ? `, open: ${open.map(c => c.id).join(', ')}` : ''}`,
+      ...others.length ? [`the owner's other reports open at P0 or P1, directions and not this condition's criteria: `
+        + `${others.length} (${others.map(r => r.id).join(', ')})`] : []] };
   }
   // §11.5 is three claims (BRIEF.md §6, §7): one retained high-level process demonstrably simplifies real authored work
   // (§6's proof: a hand-built riddle, conversation or undertaking replaced by a clearer authored form, its history and
