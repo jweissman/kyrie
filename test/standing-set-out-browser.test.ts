@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { MonoDriver } from './support/mono-driver';
 
 // The owner, 21 December: "a hang after setting out ... the game becomes unresponsive at the very end of character
 // creation". Since OR-8850 a commoner is asked no calling, and the creation specs that tap the first card pass the
@@ -14,13 +15,16 @@ import { MonoBrowser } from './support/mono-browser';
 class Made {
   static readonly bound = 30000;
   static at(page: Page) { return page.getAttribute('.creation', 'data-page'); }
-  // The first card of the page, or at the standing the one asked for; on once the page has changed.
+  // The first card of the page, or at the standing the one asked for, pressed as the engine asks it (a hold where it
+  // holds the choice: the sign's card, OR-1975); on once the page has changed.
   static async next(page: Page, standing: string, calling?: string): Promise<boolean> {
     const was = await Made.at(page);
     const row = was === 'standing' ? `.composed-rows [data-option="${standing}"]`
       : was === 'calling' && calling ? `.composed-rows [data-option="${calling}"]`
         : '.composed-rows [data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
-    await page.click(row);
+    if (await page.locator(row).getAttribute('data-press') === 'hold') { await MonoDriver.hold(page, row); } else {
+      await page.click(row);
+    }
     return page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, was,
       { timeout: 4000 }).then(() => true, () => false);
   }
