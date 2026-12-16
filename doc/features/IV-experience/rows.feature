@@ -772,10 +772,10 @@ Feature: Rows, lenses and the frame
     How: a direction; a prototype behind the lookbook first, its contact sheets and its cost per frame measured
       before it reaches the page
 
-  Scenario: holds four acts on the first page, see more apart, drawn in one place by every client
+  Scenario: holds the four alone on the first page, no More…, the rest a lens away, alike in every client
     Spec: test/features/interface/four-controls.pin.test.ts
     In: Interface › The question's controls
-    Test: holds four acts on the first page, see more apart, drawn in one place by every client
+    Test: holds the four alone on the first page, no More…, the rest a lens away, alike in every client
 
   Scenario: the way back the fourth row, never on the rail; the person lens on the rail from the first page
     Spec: test/small/way-back-on-the-compass.test.ts

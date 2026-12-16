@@ -7,12 +7,12 @@ import { MenuCensus } from '../support/menu-census';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): the yard of test/small/offer-page,
 // its well, pail, bench, hatch, dog, carter, gate and door. The page at rest draws one menu, from one source (the
-// place's question): the engine's four, then Something else…, which turns to one flat page of the rest of the scene's
-// rows by kind (OR-7989); the company's own on the person lens's page (OR-8198); every row of the scene stands on one
-// of them, so nothing is out of reach, and nothing is drawn beside the menu. Something else… is the question's control,
-// never among its acts nor counted in the four (the owner's play, 4 December: five rows on the first page;
-// doc/design/four-controls.md); the way back is the compass's. test/one-menu-census holds the same over the census
-// walks.
+// place's question): the engine's four and nothing beside them (doc/design/menu-items.md rule 4, OR-8098: the default
+// view has no More…), every lens out (OR-8629) and the rest a lens away (MenuCensus.unlensed). The question still
+// holds the rest of the scene's rows by kind on its pages past the four (OR-7989), the lenses' own, which a client
+// given commands lists beside the four (PlaceQuestion.others); the company's own on the person lens's page (OR-8198),
+// turned to from the rail; every row of the scene stands on one of them, so nothing is out of reach, and nothing is
+// drawn beside the menu. test/one-menu-census and test/page-census hold the same over the census walks.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 0, 1 outdoors.
@@ -31,20 +31,22 @@ const yard = `
   Company party "You" of 1 at yard.`;
 
 describe('the place at rest', () => {
-  it('is one menu: the engine\'s four, then the rest four at a time, every row of the scene on a page', async () => {
+  it('is one menu: the engine\'s four alone, the rest a lens away, every row of the scene on a page', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['probing', 'inhabitants'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0), asked = first.question!.place!;
     expect(asked.promoted).toBe(4);
     expect(asked.rows).toHaveLength(4);
-    // Four, always (OR-8098): the next page, never a row; no Back, nowhere to go back to (OR-8198).
-    expect(asked.controls.map(r => [r.id, r.command ?? r.disabled])).toEqual([['place:more', 'focus:page:1']]);
+    // Four, always (OR-8098), and no More… at rest (rule 4): no page turned on; no Back, nowhere to go back to
+    // (OR-8198); what the four leave, a lens away.
+    expect(asked.controls).toEqual([]);
     expect(asked.back).toBeUndefined();
+    expect(MenuCensus.unlensed(first)).toEqual([]);
     const drawn = MenuCensus.count(MenuCensus.html(first));
-    expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4, question: 1 }]);
-    // The rest of the one list four at a time: each page a menu of four rows at most, under its kinds' headings, Back
-    // to the page before and the next page while there is one; nothing folded under anything.
+    expect([drawn.menus, drawn.promoted, drawn.sources]).toEqual([1, 4, { offer: 4 }]);
+    // The rest of the one list four at a time, the lenses' pages: each a menu of four rows at most, under its kinds'
+    // headings, Back to the page before and the next page while there is one; nothing folded under anything.
     const seen = new Set<string>(), headings: string[] = [], labels: string[] = [];
     for (let n = 1; n < asked.page.of; n++) {
       const p = page(n), q = p.question!.place!, c = MenuCensus.count(MenuCensus.html(p));

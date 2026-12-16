@@ -7,12 +7,12 @@ import type { Frame } from '../../../src/creation/protocol';
 import { MenuCensus } from '../../support/menu-census';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The question's controls (the owner's
-// play of 4 December, OR-7458: the first page showed five rows, "Something else…" among them; the menu's grammar is
-// four acts and the baseline controls, doc/design/four-controls.md). See more (Something else…) is the place's
-// question's own control, carried apart from its acts and never counted in the four; the page draws it because the
-// engine asks it, in one fixed place (the menu's last line), the terminal offers it as next, and the Spectrum lists it
-// at its rows' foot (PlaceQuestion.drawn). Back left the menu (OR-8198): the way back is the compass's, the rail's
-// back icon, offered as back by the terminal.
+// play of 4 December, OR-7458: the first page showed five rows, "Something else…" among them). Since OR-8098's
+// specification (doc/design/menu-items.md), rules 2 to 4: a page shows four menu action items at most, everything
+// counted, Back the fourth where there is somewhere to go back to, and the default view has no More…: with every lens
+// out (OR-8629) the first page is the four alone, no page turned on from it, and every row the place has past them a
+// lens away (MenuCensus.unlensed). A page past the four, reached by a command, keeps rule 3: Back the last of its rows.
+// The person lens is on the rail (OR-8198), drawn by the Spectrum at its rows' foot (PlaceQuestion.drawn).
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 0, 1 outdoors.
@@ -30,27 +30,33 @@ const yard = `
   Person wat "Wat" at yard { Role "the carter". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at yard.`;
 describe('Interface › The question\'s controls', () => {
-  it('holds four acts on the first page, see more apart, drawn in one place by every client', async () => {
+  it('holds the four alone on the first page, no More…, the rest a lens away, alike in every client', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => ({ ...framed, question: MenuTree.question(framed, { kind: 'place', page: n }) }) as Frame;
     const first = page(0).question!.place!, second = page(1).question!.place!;
     expect([first.rows.length, first.promoted]).toEqual([4, 4]);
-    // Four, always (OR-8098): the next page named by the kind it begins (the yard's ways both among the four, its
-    // people first: "People ›"), never a row; neither Back (nowhere to go back to) nor Yourself beside it (OR-8198).
-    expect(first.controls.map(c => [c.label, c.command ?? c.disabled])).toEqual([
-      [expect.stringMatching(/^(People|Things) ›$/), 'focus:page:1']]);
+    // Four, and nothing beside them (rule 4): no page turned on, neither Back (nowhere to go back to) nor Yourself
+    // among them (OR-8198); every lens out on the rail, and what the four leave a lens away.
+    expect(first.controls).toEqual([]);
+    expect(Object.keys(framed.leaf.glance?.lenses ?? {}).length).toBeGreaterThan(1);
+    expect(MenuCensus.unlensed(page(0))).toEqual([]);
+    // The page, the terminal and the runner alike: no next anywhere (PlaceQuestion.next, the terminal's and the
+    // runner's page), the page drawing four rows and no control.
+    expect(PlaceQuestion.next(first)).toBeUndefined();
+    expect(TerminalPlace.offered(first, new Map(), { all: [], shown: [] })?.next).toBeUndefined();
+    const html = MenuCensus.html(page(0));
+    expect(html).not.toContain('data-choice="place:more"');
+    expect(MenuCensus.count(html).rows).toBe(4);
     expect(second.rows.length).toBeLessThanOrEqual(4);
     expect(second.controls.map(c => c.id)).not.toContain(PlaceQuestion.back);
     expect(second.back?.command).toBe('focus:page:0');
-    // The page: the acts as rows, the control on the menu's last line, by the engine's id; Back the last of the rows,
-    // the fourth at most (OR-8724: re-pinned, the way back off the rail and in the menu again).
-    const html = MenuCensus.html(page(0));
-    expect(html).toMatch(/<li class="question-controls"[^>]*>(?:(?!<\/li>)[\s\S])*data-choice="place:more"/);
+    // A page past the four: Back the last of the rows, the fourth at most (OR-8724: the way back off the rail and in the
+    // menu).
     expect(MenuCensus.html(page(1))).toMatch(/<ol[^>]*class="led[^"]*"(?:(?!<\/ol>)[\s\S])*data-choice="place:back"/);
     expect(second.rows.at(-1)?.id).toBe(PlaceQuestion.back);
-    // The terminal: see more as next, the way back as back; the Spectrum: the acts (the way back the last of them),
-    // the control, then the person lens at their foot.
+    // The terminal: the way back as back; the Spectrum: the acts (the way back the last of them), the controls, then
+    // the person lens at their foot.
     const said = TerminalPlace.offered(second, new Map(), { all: [], shown: [] });
     expect(said?.back?.command).toBe('focus:page:0');
     expect(PlaceQuestion.drawn(second).slice(second.rows.length)).toEqual([...second.controls, second.self!]);

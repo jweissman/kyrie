@@ -18,9 +18,12 @@ import type { Owed } from '../presentation/speech-turns';
 // done where the company stands, worked out once here for every client, in one menu from one source. Its first page is
 // the engine's four (the glance's offer: Offers.scene, the places among them, never beside them); every other row of
 // the scene, one flat level (each way from here, each thing at hand by its look, each person by a talk, each wait), is
-// on the one page after it, grouped by kind under plain headings, turned to by Something else… (focus:page:1, a step of
-// the session's focus that takes no time; OR-7989: never a page under a page), so that nothing the lenses gave is out
-// of reach and nothing stands in a second menu or a block of its own.
+// on the pages after it, grouped by kind under plain headings (focus:page:<n>, a step of the session's focus that
+// takes no time; OR-7989: never a page under a page), so that nothing the lenses gave is out of reach and nothing
+// stands in a second menu or a block of its own. With every lens out (OR-8629) no page is turned on from the four
+// (doc/design/menu-items.md rule 4: the default view has no More…): those pages are the lenses' rest, a lens away,
+// listed beside the four by a client given commands (PlaceQuestion.others); where no lens is out, Something else…
+// turns to them.
 // The company's own page (the character, save and Options: the backstage) is among them, the first of its kind. rows:
 // this page's acts, in the order drawn; promoted: how many of them lead are the four (the first page's); controls: the
 // question's own, never among the acts and never counted in the four (the owner's play, 4 December: five rows on the
@@ -60,7 +63,8 @@ export interface Elsewhere { id: string; label: string; command: string }
 interface Page { rows: Choice[]; label: string; groups?: Group[] }
 // How a question's pages are turned (PlaceQuestion.pager): the page shown, how many of the first page lead, where Back
 // goes from the first page (out of a focus; else the way the company came), how many pages next turns through.
-interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number }
+// lensed: the rest is the lenses' (rule 4), so no page is turned on from the first.
+interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number; lensed?: boolean }
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceQuestion.standing).
@@ -173,7 +177,11 @@ export class PlaceQuestion {
     const mine = this.flat(frame, menu, kept.filter(c => this.kind(c) === 'yours'));
     const selves = this.chunk(mine.rows, this.room - 1)
       .map(r => ({ rows: r, label: '', groups: [{ label: 'Yourself', at: 0 }] }));
-    const at = { page, promoted: four.length, ...came ? { came } : {} };
+    // With every lens out (OR-8629; the diamond stands where two or more are offered, OR-8296), the four are all the
+    // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
+    // the rest a lens away.
+    const lensed = Object.keys(frame.leaf.glance?.lenses ?? {}).length > 1;
+    const at = { page, promoted: four.length, ...came ? { came } : {}, ...lensed ? { lensed } : {} };
     // All of it on one page where it fits there.
     if (four.length + rest.length <= room) {
       return this.pager(menu, [{ rows: [...four, ...rest], label: '' }, ...selves], { ...at, chain: 1 });
@@ -241,7 +249,7 @@ export class PlaceQuestion {
   private static pager(menu: MenuNode, pages: Page[], at: Paging): PlaceAsked {
     const { promoted, out, came } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
-    const marks = this.marks(menu, shown.rows), end = mine ? pages.length - 1 : chain - 1;
+    const marks = this.marks(menu, shown.rows), end = mine ? pages.length - 1 : at.lensed && !n ? 0 : chain - 1;
     const to = mine ? `focus:page:${n === chain ? 0 : n - 1}` : n ? `focus:page:${n - 1}` : out;
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;

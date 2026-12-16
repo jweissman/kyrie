@@ -1,11 +1,12 @@
 import type { Page } from 'playwright-core';
 import { Rail } from './rail';
 
-// The place at rest is one menu (OR-1490): its four, then the rest of the scene's rows a page at a time, turned on by
-// the question's control (the place's question: PlaceQuestion; doc/design/four-controls.md); the way back the last of
-// the rows (OR-8724) and the company's own rows the person lens's page, on the rail (OR-8198).
-// A spec looks for a row there as a player does, back to the first page, then turning the pages on; true once the
-// selector has something on it, false where no page holds it.
+// The place at rest is one menu (OR-1490): its four, and with every lens out (OR-8629) nothing turned on from them
+// (doc/design/menu-items.md rule 4: the default view has no More…), the rest a lens away; where no lens is out (the
+// pitch dark), the rest of the scene's rows a page at a time, turned on by the question's control (PlaceQuestion); the
+// way back the last of the rows (OR-8724) and the company's own rows the person lens's page, on the rail (OR-8198).
+// A spec looks for a row there as a player does, back to the first page, then turning any pages on, then through each
+// lens; true once the selector has something on it, false where none holds it.
 export class PlacePages {
   static readonly more = '[data-choice="place:more"]';
   // The way back as it turns a page: the last of the rows (OR-8724; on the first page inside a site the way the
@@ -34,8 +35,30 @@ export class PlacePages {
         if (await PlacePages.kindHolds(page, find, settle)) { return true; }
       }
       const more = page.locator(PlacePages.more);
-      if (!await more.count()) { return PlacePages.yours(page, find, settle); }
+      if (!await more.count()) {
+        return await PlacePages.lensed(page, find, settle) || PlacePages.yours(page, find, settle);
+      }
       await more.click(); await settle();
+    }
+    return false;
+  }
+  // Through each lens on the rail (the places, what is at hand, the waits, who is here), its own pages turned (its
+  // More…), left open where it holds what is sought, put away where it does not.
+  static readonly lenses = ['go', 'look', 'wait', 'talk'] as const;
+  private static async lensed(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
+    for (const lens of PlacePages.lenses) {
+      const mark = `.rail-mark.opens-${lens}`;
+      if (!await page.locator(mark).count()) { continue; }
+      await Rail.open(page, lens).catch(() => undefined); await settle();
+      for (let turns = 0; turns < 8; turns++) {
+        if (await page.locator(find).count()) { return true; }
+        const more = page.locator('[data-action="lens-page"]');
+        if (!await more.count()) { break; }
+        await more.click(); await settle();
+      }
+      if (await page.locator(`${mark}:is([aria-pressed="true"], [aria-expanded="true"])`).count()) {
+        await Rail.click(page, mark); await settle();
+      }
     }
     return false;
   }

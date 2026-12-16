@@ -11,6 +11,8 @@ import { MenuCensus, type Counted } from './support/menu-census';
 import { ContinuityCensus } from '../scripts/continuity-census';
 import kept from '../ratchets.json';
 import { TownCensus } from './support/town-census';
+import { PageCensus, type Kind, type Page } from './support/page-census';
+import { PageWalks } from './support/page-walks';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): on every resting page of the census's
 // walks (the warrior's golden walk, which is the first hour, the cold mage's, eighty steps of the gold-follower), on a
@@ -19,7 +21,8 @@ import { TownCensus } from './support/town-census';
 // of them promoted. Every lens out on the rail from the start, folded behind the diamond (the owner, 15 December,
 // OR-8629; the compass and the book the character's own from the start, OR-1880; the mage, a scholar, has the
 // journal), and every
-// act the lenses would have given within reach of the one menu (MenuCensus.unreached), and every row's words naming
+// act the lenses would have given within reach of the one menu (MenuCensus.unreached), every row past the four a lens
+// away (MenuCensus.unlensed: no More… at rest, doc/design/menu-items.md rule 4), and every row's words naming
 // what it is done to, none empty or ending unfinished (MenuCensus.unnamed, OR-8081); and no act the menu offers, on
 // any of its pages, leaves the hex the company stands in, the map's own rows apart (MenuCensus.crossing: OR-652, the
 // owner's crossing). The census is printed,
@@ -50,12 +53,13 @@ describe('every resting page of the census walks', () => {
         const lost = MenuCensus.unreached(frame), unnamed = MenuCensus.unnamed(frame);
         const crossed = MenuCensus.crossing(s.campaign, frame);
         across += MenuCensus.across(s.campaign).length;
-        const crowded = MenuCensus.crowded(frame);
+        const crowded = MenuCensus.crowded(frame), unlensed = MenuCensus.unlensed(frame);
         const why = [c.menus !== 1 ? `${c.menus} menus (${c.holders.join(' ')})` : '',
           c.promoted > 4 ? `${c.promoted} promoted` : '', c.sources.opener ? `${c.sources.opener} rows of the page's own` : '',
           lost.length ? `out of reach: ${lost.join('; ')}` : '',
           unnamed.length ? `words naming nothing: ${unnamed.join('; ')}` : '',
-          crowded.length ? `more than four, or a turning row: ${crowded.join('; ')}` : ''].filter(Boolean);
+          crowded.length ? `more than four, or a turning row: ${crowded.join('; ')}` : '',
+          unlensed.length ? `past the four and a lens away from none: ${unlensed.join('; ')}` : ''].filter(Boolean);
         crossings.push(...crossed.map(x => `${w.name} t${turn} ${screen.place.id}: ${x}`));
         if (why.length) { wrong.push(`t${turn} ${screen.place.id}: ${why.join(', ')}`); }
       }
@@ -96,4 +100,44 @@ describe('every place of the first town is reached by the ways its pages offer',
   it('s0', () => TownCensus.census('s0', 7), 60000);
   it('iscoed', () => TownCensus.census('iscoed', 10), 60000);
   it('a1', () => TownCensus.census('a1', 11), 60000);
+});
+// OR-8098's census (doc/design/menu-items.md, "How it is held"): every page of the census walks, of every kind (the
+// opening, the place at rest and each lens over it, a talk, a trade, a fight), drawn as the page draws it and every
+// menu action item on it counted (PageCensus): the items past four (rule 2), the phantoms, items that are none of the
+// question's rows (rule 1), the repeated intentions among the four at rest (rule 5), and the pages that carry a list
+// hint (rule 10, sparing). Each sum by kind is a ratchet that only falls (ratchets.json, page-census.<kind>.<measure>),
+// zero its target but for the lists; the breakdown is printed for the commit to quote, and shows each fix lowering
+// its line. The walks are four lives of the census's worlds and Porthalen's counter (PageWalks).
+const census = (key: string): number | undefined =>
+  (kept as Record<string, { value: number } | undefined>)[`page-census.${key}`]?.value;
+const walked: Page[] = [];
+describe('every page of the census walks, by its kind', () => {
+  for (const life of PageWalks.lives) {
+    it(`${life.name}: walked through the page's own host`, async () => {
+      const w = await PageWalks.life(life);
+      walked.push(...w.pages);
+      expect(w.frames).toBeGreaterThan(PageWalks.steps);
+    }, 300000);
+  }
+  it('Porthalen\'s counter: traded through', async () => {
+    const w = await PageWalks.trade();
+    walked.push(...w.pages);
+    expect(w.pages.some(p => p.kind === 'trade')).toBe(true);
+  }, 120000);
+  it('holds each kind\'s items past four, phantoms, repeated intentions and lists to their ratchets', () => {
+    const t = PageCensus.tally(walked), over: string[] = [];
+    for (const kind of PageCensus.kinds) {
+      const k = t[kind];
+      console.log(`${kind}: ${k.pages} pages; past four ${k.over}, phantoms ${k.phantoms}, repeated intentions `
+        + `${k.repeats}, lists ${k.lists}; most ${k.most}${k.examples.length ? `; e.g. ${k.examples[0]}` : ''}`);
+      for (const [measure, n] of Object.entries({ over: k.over, phantoms: k.phantoms, repeats: k.repeats,
+        lists: k.lists })) {
+        const most = census(`${kind}.${measure}`);
+        if (most === undefined || n > most) { over.push(`${kind}.${measure} ${n} (kept ${most ?? 'none'})`); }
+      }
+    }
+    // Every kind the walks are to reach, reached.
+    expect((['rest', 'lens', 'talk', 'trade', 'fight'] as Kind[]).filter(k => !t[k].pages)).toEqual([]);
+    expect(over).toEqual([]);
+  });
 });

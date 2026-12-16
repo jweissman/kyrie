@@ -41,9 +41,10 @@ describe('the way back and the person lens', () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = asked(framed, 0), self = first.page.own!;
-    // The first page: the four and the next page, nothing to go back to; the person lens given.
+    // The first page: the four alone (doc/design/menu-items.md rule 4: no More… at rest, every lens out, the rest a
+    // lens away), nothing to go back to; the person lens given.
     expect(first.rows.length).toBeLessThanOrEqual(4);
-    expect(first.controls.map(c => c.id)).toEqual([PlaceQuestion.more]);
+    expect(first.controls).toEqual([]);
     expect(first.back).toBeUndefined();
     expect(first.self).toMatchObject({ id: PlaceQuestion.person, label: 'Yourself', command: `focus:page:${self}`,
       on: false });
@@ -74,7 +75,7 @@ describe('the way back and the person lens', () => {
     expect(menu(drawn(framed, 0))).not.toMatch(/place:back|place:self|Yourself/);
     // The terminal: back and you; the runner: page.back and page.self.
     expect(TerminalPlace.offered(second, new Map(), { all: [], shown: [] })?.back?.command).toBe('focus:page:0');
-    expect(PlaceQuestion.turns(first)).toMatchObject({ next: 'focus:page:1', self: `focus:page:${self}` });
+    expect(PlaceQuestion.turns(first)).toEqual({ at: 0, of: first.page.of, self: `focus:page:${self}` });
     expect(PlaceQuestion.turns(second)?.back).toBe('focus:page:0');
   });
   it('is the way the company came into a site, on the first page', async () => {

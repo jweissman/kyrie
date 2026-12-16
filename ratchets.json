@@ -483,7 +483,7 @@
   "page-census.opening.phantoms": {"direction":"min","value":0},
   "page-census.opening.repeats": {"direction":"min","value":0},
   "page-census.rest.lists": {"direction":"min","value":0},
-  "page-census.rest.over": {"direction":"min","value":30},
+  "page-census.rest.over": {"direction":"min","value":0},
   "page-census.rest.phantoms": {"direction":"min","value":15},
   "page-census.rest.repeats": {"direction":"min","value":4},
   "page-census.talk.lists": {"direction":"min","value":0},

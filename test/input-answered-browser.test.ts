@@ -77,12 +77,18 @@ class Answered {
       ...answered !== undefined && drawn !== undefined ? { drawn: drawn - answered } : {} };
   }
   // A way drawn among the rows shown, else turned to as a player turns to it (OR-5261): a busy place's four lead with
-  // its people and its aim, its ways on the pages Something else… turns (PlaceQuestion), each turn a step of the focus
-  // that takes no time, not itself a way read. Whether one was found, within a round of the pages.
+  // its people and its aim, its ways a lens away (the places lens: no More… at rest, doc/design/menu-items.md rule 4),
+  // or on the pages a page turns where no lens is out (PlaceQuestion), each opening or turn taking no time, not itself
+  // a way read. Whether one was found, within a round of the pages.
   static async found(page: Page): Promise<boolean> {
     for (let turn = 0; turn < 8; turn++) {
       if (await page.locator(this.ways.of).count()) { return true; }
       const more = page.locator('[data-act="place:more"]:visible');
+      if (!await more.count() && await page.locator('.rail-mark.opens-go').count()) {
+        await Rail.open(page, 'go').catch(() => undefined);
+        await Answered.idle(page);
+        return !!await page.locator(this.ways.of).count();
+      }
       if (!await more.count()) { return false; }
       await more.first().click();
       await Answered.idle(page);

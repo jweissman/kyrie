@@ -7,7 +7,7 @@ Feature: Acts offered in a scene
   Scenario: The place at rest is one menu, the engine's four first
     Spec: test/small/one-menu.test.ts
     In: the place at rest
-    Test: is one menu: the engine's four, then the rest four at a time, every row of the scene on a page
+    Test: is one menu: the engine's four alone, the rest a lens away, every row of the scene on a page
 
   Scenario: The rest past the four is one flat page by kind, a place's ways its own (OR-7989)
     Spec: test/small/place-one-page-after.test.ts
@@ -47,7 +47,7 @@ Feature: Acts offered in a scene
   Scenario: A row standing alone on the page after the four says whom it is done to (OR-8081)
     Spec: test/small/one-menu.test.ts
     In: the place at rest
-    Test: is one menu: the engine's four, then the rest four at a time, every row of the scene on a page
+    Test: is one menu: the engine's four alone, the rest a lens away, every row of the scene on a page
 
   Scenario: A riddle's focus is asked in place of the four, its words the rows, the four back once put aside (OR-1301)
     Spec: test/riddle-focus.test.ts
@@ -59,10 +59,10 @@ Feature: Acts offered in a scene
     In: the page and the terminal draw one question
     Test: on the page after the four, the engine's headings over the same rows
 
-  Scenario: Four rows at most on every page of the place, paged and gone back by the frame's controls (OR-8098)
+  Scenario: Four rows at most on every page of the place, no More… at rest, the rest a lens away (OR-8098)
     Spec: test/small/one-menu.test.ts
     In: the place at rest
-    Test: is one menu: the engine's four, then the rest four at a time, every row of the scene on a page
+    Test: is one menu: the engine's four alone, the rest a lens away, every row of the scene on a page
 
   Scenario: holds four acts on a page with a speaker's rest asked for, the fourth on the next page
     Spec: test/small/one-menu.test.ts
