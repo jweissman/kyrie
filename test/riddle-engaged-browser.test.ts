@@ -46,13 +46,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the old woman\'s riddle on the page
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
       await outOfTheAdit(d);
-      // Her riddle's own row, within her drawer, opened by looking at her riddle as a player does (the page's id).
-      const id = async (words: RegExp) => (await d.inspect()).observed
-        ?.find(o => /_pl_riddle\//.test(o) && words.test(o));
-      await d.act('region__s1_pl_riddle#look');
-      const stop = await id(/Stop for the old woman/);
-      expect(stop).toEqual(expect.any(String));
-      await d.act(stop!);
+      // Stopped for by her riddle's own act in what is at hand (the things lens, Look…), as a player finds it: with
+      // every lens out (OR-8629) the place's rows have no page turned on from them, and a thing's look is no row of the
+      // place the page draws (the look at her riddle had been pressed by its index, drawn nowhere: OR-8924).
+      const stop = await d.inLens('look', /^Stop for the old woman/);
+      expect(await stop.count()).toBe(1);
+      await stop.click();
+      await d.settle();
       // Stopped for, her riddle's page is open, her answers first (OR-1463: a thing's acts are its own page's, the
       // engaged frame open on it); put away, the place's menu as drawn leads with her answers, and has nothing
       // besides the ways off the green (the engine's rows, as the runner offers them: the-old-womans-riddle.pin). Read

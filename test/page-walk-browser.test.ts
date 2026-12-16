@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 import type { MonoDriver } from './support/mono-driver';
 
 // The page cold play's driver works the controls a player has (GR-24; cold play 9 had stopped measuring the game at
@@ -106,8 +107,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
     // A town across the country among the map's rows, a page at a time (More places…): the map draws what the
     // company knows (OR-810), the country's towns among them, after the walks about Porthalen (Gatesend; the notice on
     // the well-post now tells only of the town's own jobs). A way into the next hex is one too, by go(…): not that.
+    // On the earned stage (Rail.earn, as every spec that opens the map stands): the map is earned by a map of the land
+    // carried (Earned), and a life come up out of the adit carries none, so M had opened nothing and the map's rows
+    // were waited on for eight seconds (OR-8924's remainder, read headlessly: with the map open, Gatesend is the tenth
+    // of its fourteen rows, its fourth page of three).
+    await Rail.earn(page);
     const here = (await d.inspect()).place?.id;
     await d.key('m');
+    expect((await d.inspect()).mode).toBe('map');
     const town = page.locator(':is([data-action="map-view"], [data-action="map-road"])[data-choice^="travel:"]',
       { hasText: /Gatesend/ }), more = page.locator('[data-action="more-places"]');
     for (let p = 0; p < 12 && !await town.count() && await more.count(); p++) { await more.click(); await d.settle(); }
