@@ -13,10 +13,12 @@ describe('a beast in the race, staged', () => {
   Place mill_town "Pendle" is settlement at 0, 0.
   Place square "the green" is room within mill_town at 1, 1 outdoors.
   Company party "You" of 1 at square.
+  Person tam "Tam" at square { Role "the keeper of the house on the green". Peaceable. Pronouns he. }
   Initially Set quantity(party, gold) to 10.
   Stage beast_night "the night the beast came down" of stranded at square {
     town bound to mill_town.
     green bound to square.
+    house bound to tam.
 ${given}  }
 }`;
   const start = (given = '', seed = 'tiny') => Tiny.start(town(given), { horizon: ['probing'], seed });

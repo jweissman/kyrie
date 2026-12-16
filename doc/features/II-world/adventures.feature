@@ -1271,16 +1271,18 @@ Feature: Adventures and their endings
 
   @OR-8904 @P3 @requirement
   Scenario: A first town's story-shape heard on a gold-follower's way through the town
-    Wanted: nine blind bots over three starts holding the trial (tafofuwe) and the toll (gemobegi, heduduha), all on
-      the oubliette (shapes2-1219): each gold-ignorer met its town's kit (Orabel shown her cord; the toll-post hauled
-      down, "the best moment of the game"; the grant read and the toll left as a reason to go back), and none of the
-      six who followed the gold took one up; four never heard its sign, told only on the green as they crossed it on
-      the way to the deep. Found, never handed out (AGENTS.md's first town), but found by more than one disposition:
-      its sign heard again on a return to the town, or told by the house among what it hears | shapes2-1219, 19
-      December (cold play)
-    Status: open (19 Dec)
-    How: the kit's sign heard from the town's rooms beside the green, or the house's trader telling it once the
-      company is back from the deep (TownReturn), never led by gold
+    Spec: test/features/world/gold-to-the-deep.pin.test.ts
+    In: four census starts, one for each kit, a life come over the hills followed by its gold to the house
+    Test: told at the house the gold leads to, and begun from there
+    Status: closed (19 Dec, vary8-1219): each kit's sign is told at the board of the house as well as on the green (the
+      house's keeper staged as the beast's, the trial's and the debt's `house`, the toll's trader the same: Trader 2,
+      whose house the first aim and the return lead to), a line seen there while the trouble stands, and asked of her
+      it is begun from there, what its first person would have told known: the chain's toll, the charge, the stranger's
+      terms, the beast's hunger. Never led to: no gold names it, and her question about it is on her talk's second page.
+      On heduduha, tafofuwe, susuvuze and getenujo the line is met at the first frame in the house, two acts in; each
+      kit's fragment is test/features/world/the-house-hears-the-town.pin. Before it, nine blind bots over three starts
+      (shapes2-1219, cold play): none of the six who followed the gold took a kit up, and four never heard its sign,
+      told only on the green as a journey crossed it among the town's other noises
     When: M22-beta, World
 
   @OR-8755 @P2 @requirement

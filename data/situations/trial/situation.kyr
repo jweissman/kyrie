@@ -6,6 +6,8 @@ Module trial "A neighbour on trial" {
   Place town "the town" is settlement.
   Place green "the green" is room.
   Entity keeper: group "the keeper of the shrine".
+  // And the keeper of the house where the town's talk is heard, who has heard of it (OR-8904).
+  Entity house: group "the keeper of the house where the town's talk is heard".
 
   // What the tables draw by the country: what he is charged with taking, where it was found; and the people.
   Entity stolen: fact "a deer of the lord's chase".
@@ -32,6 +34,14 @@ Module trial "A neighbour on trial" {
   Entity cry: fact "Someone is shut in the lock-up behind the green, calling for water.".
   Passage lockup_way "the path behind the green" is path between green and lockup taking 3 minutes hidden until cry.
   Observe cry_heard at green as sign by sound when state(charge, pending) "Behind the green, through a barred window, a man is calling for water." teaches cry.
+  // And told where the town's talk is heard, at the house's board (OR-8904): a company that only crossed the green on
+  // its way to the deep had heard this among the town's other noises and never come round to it. Heard there, and
+  // asked of the house, it is begun from the house as from the green; never led to.
+  Observe cry_told near house of house as sign by sound when state(charge, pending) "At the board they are saying that {accused} is shut in the lock-up behind the green." teaches cry.
+  Topic house_ask with house "Ask {house} about the lock-up" when knows(actor, cry) and state(charge, pending) and not knows(actor, charge_known) once {
+    Says "'{accused}, the carter. Honest as they come,' says {house}. '{accuser} swore he took {stolen}, and it was found {hidden}. The lord's justice hears it when he rides in.'".
+    On discuss { Assert knows(actor, charge_known). }
+  }
   Observe lockup_scene at lockup as fixture when true "A stone hut with one barred window, its door held by an iron bar across it.".
   Thing charge "the charge" at lockup {
     State pending "{accused} sits on the straw inside, his face to the bars.".

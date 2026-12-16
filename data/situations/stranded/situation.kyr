@@ -4,6 +4,8 @@ Module stranded "A beast in the race" {
   // What the staging binds: the town it lies in and the green its bellowing is heard from.
   Place town "the town" is settlement.
   Place green "the green" is room.
+  // And the keeper of the house where the town's talk is heard, who has heard of it (OR-8904).
+  Entity house: group "the keeper of the house where the town's talk is heard".
 
   // What the tables draw by the country: the beast, what it eats, what the lord's reeve wants of it, and its people.
   Entity fodder: fact "hay".
@@ -31,6 +33,14 @@ Module stranded "A beast in the race" {
   Entity bellow: fact "Something big is thrashing in the race down at the mill, and the wheel there has stopped.".
   Passage race_way "the lane down to the mill" is path between green and race taking 10 minutes hidden until bellow.
   Observe bellow_heard at green as sign by sound when state(beast, wedged) "Down the lane, past the last houses, something big thrashes in the water, and the mill-wheel that should be turning is quiet." teaches bellow.
+  // And told where the town's talk is heard, at the house's board (OR-8904): a company that only crossed the green on
+  // its way to the deep had heard this among the town's other noises and never come round to it. Heard there, and
+  // asked of the house, it is begun from the house as from the green; never led to.
+  Observe bellow_told near house of house as sign by sound when state(beast, wedged) "At the board they are saying that something big has come down the water into the mill-race, and the wheel has stopped." teaches bellow.
+  Topic house_ask with house "Ask {house} about the beast in the race" when knows(actor, bellow) and state(beast, wedged) and not knows(actor, fed_known) once {
+    Says "'{beast}, wedged under the wheel,' says {house}. 'The miller's boy carries it {fodder}. It wants feeding before it can swim, and the reeve will have it if nobody helps it.'".
+    On discuss { Assert knows(actor, fed_known). }
+  }
   Observe race_scene at race as fixture when true "The race runs black under the mill, between walls of dressed stone. Above it the sluice-gate holds back the pond.".
   Thing beast "the beast" at race {
     State wedged "{beast} is wedged in the race below the wheel, the water piling white against it. It turns its head to watch you.".

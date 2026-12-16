@@ -351,7 +351,8 @@
 // (data/situations) and staged by the town's own roles: a group of its own (shape), drawn apart from the
 // encounters above under a salt of its own (src/world/reference-settlement.ts: ReferenceSettlement.shapes, never
 // the ring's). {t} is the settlement's id (its green {t}_green, the
-// keeper of its store {t}_merchant, of its shrine {t}_priest, the trader in what the country gives {t}_innkeeper),
+// keeper of its store {t}_merchant, of its shrine {t}_priest, the trader in what the country gives {t}_innkeeper, whose
+// house hears the town and tells each kit's sign as its `house`: OR-8904),
 // {terrain} the country's terrain, which each kit's tables draw by. One option of
 // the group is drawn for a town by its world's seed, by its own salt (ReferenceSettlement.shapeSalt), so that the
 // other encounters of the town are drawn as before; most towns draw none (quiet), the sparse first town
@@ -371,6 +372,7 @@
     Given terrain "{terrain}".
     town bound to {t}.
     green bound to {t}_green.
+    house bound to {t}_innkeeper.
   }
 //
 // ---- A neighbour on trial (data/situations/trial; from A Winter in Carth): a man of the town held in a lock-up
@@ -383,6 +385,7 @@
     town bound to {t}.
     green bound to {t}_green.
     keeper bound to {t}_priest.
+    house bound to {t}_innkeeper.
   }
 //
 // ---- A debt come due (data/situations/debt-due; from The Borrowed Bell): the last of those who lent the town a holy
@@ -394,6 +397,7 @@
     town bound to {t}.
     green bound to {t}_green.
     keeper bound to {t}_merchant.
+    house bound to {t}_innkeeper.
   }
 //
 // ---- A toll on the crossing (data/situations/toll; from The Third Night): a toll-farmer with the lord's lease has

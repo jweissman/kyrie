@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "about": "A Beast in the Race (doc/adventures/shapes-2026-11-28.md's Whale Out of Place; decomposed from The Calf in the Tail-Race, data/adventures/tailrace, which stays whole as its province): a great beast wedged in a town's mill-race, the wheel stopped, a child feeding it and the lord's reeve coming for it on a schedule. Its knot: floated out by the sluice once fed, talked or bought free of the reeve, or given up to him; left, the reeve takes it, and unfed it dies. Staged at a town (Stage … of stranded at <green> { town bound to <settlement>. green bound to <room>. Given terrain \"…\". }); its tables draw the beast, its fodder and the reeve's claim by the country's terrain, its people's names from the country's townsfolk.",
+  "about": "A Beast in the Race (doc/adventures/shapes-2026-11-28.md's Whale Out of Place; decomposed from The Calf in the Tail-Race, data/adventures/tailrace, which stays whole as its province): a great beast wedged in a town's mill-race, the wheel stopped, a child feeding it and the lord's reeve coming for it on a schedule. Its knot: floated out by the sluice once fed, talked or bought free of the reeve, or given up to him; left, the reeve takes it, and unfed it dies. Staged at a town (Stage … of stranded at <green> { town bound to <settlement>. green bound to <room>. house bound to <person>. Given terrain \"…\". }); its tables draw the beast, its fodder and the reeve's claim by the country's terrain, its people's names from the country's townsfolk.",
   "source": "situation.kyr",
   "rules": ["core", "probing"],
   "globals": ["party"],
-  "imports": ["party", "town", "green"],
+  "imports": ["party", "town", "green", "house"],
   "at": "green",
   "roles": {
     "party": { "type": "group" },
     "town": { "type": "place" },
-    "green": { "type": "place" }
+    "green": { "type": "place" },
+    "house": { "type": "group" }
   },
   "generation": {
     "type": "stranded",
