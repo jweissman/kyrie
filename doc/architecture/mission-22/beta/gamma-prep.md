@@ -17,8 +17,11 @@ and performance serving the inner loop first, then headroom. This page is the le
 - **The two counts of words disagree, and both are partial.**
   - corpus-words counts quoted strings in data/**/*.kyr{,t}: 1,055,191.
   - The world gate's `words` counts prose and dialogue lines (CorpusWorks): 1,165,193.
-  - Neither counts the scene scripts as written. data/**/*.scene holds about 793,000 raw words, syntax included: Wenna's
-    talk, the oubliette and the adit are there.
+  - corpus-words counts none of the scene scripts. data/**/*.scene is 687 files and about 793,000 raw words, syntax
+    included. Read by the lead's regex (speech, told lines and choice labels, brackets and effects stripped), about
+    436,000 of those words are ones a player reads. The largest are book-of-faces 38,203, quittance 26,503 and
+    liberty-of-the-ice 21,846. So the corpus is nearer 1.5 million than 1.06 against the half-million budget, and the
+    provinces' share is larger still.
 
 ## The reading
 
