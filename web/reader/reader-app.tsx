@@ -296,6 +296,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (frame.combat?.outcome) { this.onward(); return; }
     // A thing looked at, or looked away from, on the page's own (until OR-1452); someone talked to, or left, is the
     // engine's, by the row's command (talk_to or focus:talk, take_leave or focus:place).
+    // A thing of several acts is the engine's focus, asked in place of the four in the one frame (OR-8669), never a
+    // page of the page's own.
+    if (ReaderApp.asks(choice)) { void this.perform(choice, choice.label); return; }
     const turned = TalkLines.turn(choice);
     if (turned && turned.kind !== 'person' && !/#leave$/.test(choice.id)) { this.attend(choice, turned); return; }
     if (turned && choice.command) { void this.perform(choice, choice.label); return; }
@@ -345,6 +348,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // What the page attends to: whom the engine's focus talks with (Frame.question), else the thing looked at, else the
   // place.
   get attention(): Attention { return ReaderApp.attending(this.state); }
+  // Whether a row asks the engine's focus in place of the four (a riddle's words, a thing's acts: focus:ask), which
+  // the page performs, never turning to a page of its own.
+  static asks(choice: Choice): boolean { return PlaceQuestion.asks(choice); }
   static attending(s: Pick<AppState, 'frame' | 'examined'>): Attention {
     const focus = s.frame?.question?.focus;
     return focus?.kind === 'talk' ? { kind: 'person', id: focus.with }

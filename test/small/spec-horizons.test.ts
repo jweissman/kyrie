@@ -179,6 +179,7 @@ import kept from '../../ratchets.json';
 // +1: fewer questions at the decision's askers, the same answers, on the kernel (perf-1220, OR-9100 to OR-9102).
 // +1: a temperament's rules asked of whom the company faces, on inhabitants and canon (act-1221, OR-9140).
 // +1: a command's checkpoint of who is in each group, on the kernel (act-1221, OR-9142).
+// +1: a thing of several acts asked in place of the four, in the one frame, on the probing (exit2-1221, OR-8669).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

@@ -5,6 +5,7 @@ import { Attending } from '../presentation/attending';
 import { Doable, type Row } from '../presentation/doable';
 import { Words } from '../presentation/words';
 import { MenuModel, type Menu } from './menu-model';
+import { PlaceQuestion } from './place-question';
 
 // What one of the four is called, in the engine (OR-2223: a row's three depths; AR-05, the page's text inference): the
 // words the page had composed for each of the engine's four, from the act the glance leads with and the menu's choice
@@ -58,7 +59,10 @@ export class FourWords {
       .find(k => k.id === c.id)?.children;
     if (c.focus || !kids?.length || !g || !screen) { return c; }
     const does = Doable.one(g, screen, c.id, a.command).does;
-    if (!does || c.command === does) { return c; }
+    // A thing of several acts is asked in place of the four, in the one frame (OR-8669), never folded open under its
+    // row nor turned to a page of the client's own.
+    if (!does) { return PlaceQuestion.look.test(c.id) && !c.command ? PlaceQuestion.looked(c) : c; }
+    if (c.command === does) { return c; }
     return Attending.all(kids).find(k => k.command === does && !k.children?.length) ?? c;
   }
   // As the player would say it: "Make much of the grey dog", "Look at the fresh ruts".

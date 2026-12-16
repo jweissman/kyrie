@@ -3,13 +3,12 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { Doable } from '../../src/presentation/doable';
-import type { AppState, ReaderApp } from '../../web/reader/reader-app';
+import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { Act } from '../../web/reader/stage/act';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
-import { TalkLines } from '../../src/frame/talk-lines';
 
 // A thing's look among the scene's four does what the engine's one row for it does (Doable, TB-12; AT-07 step 4): the
 // one act under it where it holds only that, done at once; else it turns to the thing's own page of flat acts, where
@@ -53,17 +52,19 @@ describe('a thing\'s look among the four', () => {
     expect(done.command).toBe(Doable.one(t.glance, t.screen, look.id).does!);
     expect(done.id).not.toBe(look.id);
   });
-  // Where it holds more, it is one row, and pressed it turns to the thing's own page of flat acts (the playtest,
-  // 26 November, OR-1295: "Unfolding menus only in a fight"; "Look at the bronze ring" had opened its acts beneath it),
-  // never done by its first act.
-  it('is one row where it holds more, which turns to the thing\'s own page, never unfolding under it', async () => {
+  // Where it holds more, it is one row, and pressed it asks the thing's acts in place of the four, in the one frame
+  // (the playtest, 26 November, OR-1295: "Unfolding menus only in a fight"; "Look at the bronze ring" had opened its
+  // acts beneath it; OR-8669: the thing's own page had taken the company out of the resting scene), never done by its
+  // first act.
+  it('is one row where it holds more, which asks its acts in place of the four, never unfolding under it', async () => {
     const t = await Tiny.start(lane), page = Page.of(t), look = GlanceStage.choice(page.app, 't__tablet#look')!;
     expect(look.children).toBeUndefined();
-    expect(GlanceStage.acted(page.app, led(look.id), look)).toBe(look);
+    const asked = GlanceStage.acted(page.app, led(look.id), look);
+    expect([asked.id, asked.command]).toEqual([look.id, 'focus:ask:t__tablet#look']);
     const html = renderToStaticMarkup(createElement(GlanceStage.Acts, { app: page.app, draw: Act.draw(page.app),
       acts: [led(look.id)] }));
     expect(/data-act="t__tablet#look"/.test(html)).toBe(true);
     expect(html).not.toContain('aria-expanded');
-    expect(TalkLines.turn(look)).toEqual({ kind: 'thing', id: 't__tablet' });
+    expect(ReaderApp.asks(asked)).toBe(true);
   });
 });

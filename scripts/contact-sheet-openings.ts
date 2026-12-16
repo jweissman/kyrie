@@ -174,6 +174,11 @@ export class SheetOpenings {
   // A thing's row pressed, and in its look, the act within it.
   async within(row: string, act: string): Promise<void> {
     await MonoDriver.enter(this.page, row); await this.d.settle();
-    if ((await this.d.inspect()).mode === 'examine') { await this.d.choose(act); await this.d.away(); }
+    const s = await this.d.inspect();
+    if (s.mode === 'examine') { await this.d.choose(act); await this.d.away(); return; }
+    // Asked in place of the four, in the one frame (OR-8669): the act among its rows, and the four come back.
+    if (/#look$/.test(row.match(/data-act="([^"]+)"/)?.[1] ?? '') && s.asked?.some(c => c.label.startsWith(act))) {
+      await this.d.choose(act);
+    }
   }
 }

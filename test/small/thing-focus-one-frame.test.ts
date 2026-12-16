@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { FourWords } from '../../src/frame/four-words';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import type { Frame } from '../../src/creation/protocol';
+import type { Promoted } from '../../src/presentation/glance-types';
+import { ReaderApp } from '../../web/reader/reader-app';
+import { PageCensus } from '../support/page-census';
+
+// Focus stays in the one frame (the owner's play, 16 December, OR-8669: "Still seeing violations of 'one resting
+// scene' requirement with focus taking me out (looking at cards in this case) … we should only draw a single template
+// and let the engine fill it in"). A thing of several acts is the engine's focus, asked in place of the four by its
+// row (focus:ask, the session's own, no time), its acts the rows of the place's question with Back fourth and what it
+// is said above them, drawn in the resting scene; never the page's own thing page (ThingStage, mode "examine").
+const table = `
+  Place parlour "the parlour" is room at 0, 0.
+  Company party "You" of 1 at parlour.
+  Thing cards "the cards on the table" at parlour {
+    State dealt "The cards lie dealt.". State turned "One more card is turned.". State gathered "The cards are gathered.".
+    Change turn "Turn a card" from dealt to turned. Change gather "Gather the cards" from dealt to gathered. }
+  Goal false.`;
+const framed = (t: Tiny, focus = t.session.focus) => {
+  const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame, focus);
+  return frame;
+};
+describe('a thing of several acts, looked at', () => {
+  it('is asked in place of the four in the one frame, its acts the rows and Back fourth', async () => {
+    const t = await Tiny.start(table, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    const frame = framed(t), menu = QuestionMenu.drawn(frame, 'here', []);
+    const look = t.glance.offer!.primary.find(o => o.choice === 't__cards#look')!;
+    expect(look).toBeDefined();
+    // The row the four draw for it asks the engine's focus, and the page performs it (never ThingStage).
+    const row = FourWords.taken({ glance: t.glance, screen: t.screen, menu }, look as unknown as Promoted)!;
+    expect(row.command).toBe('focus:ask:t__cards#look');
+    expect(row.children).toBeUndefined();
+    expect(ReaderApp.asks(row)).toBe(true);
+    // The place's question leads with the same row.
+    const four = frame.question!.place!.rows.find(r => r.id === 't__cards#look')!;
+    expect(four.command).toBe('focus:ask:t__cards#look');
+    await t.perform(row.command!);
+    expect(t.session.focus).toEqual({ kind: 'place', asking: 't__cards#look' });
+    const asked = framed(t.look()).question!.place!;
+    expect(asked.says).toBe('The cards lie dealt.');
+    expect(asked.rows.map(r => r.label)).toEqual(['Turn a card', 'Gather the cards', 'Back']);
+    expect(asked.rows.at(-1)!.command).toBe('focus:place');
+    // Drawn in the resting scene's frame: the explore stage, its rows the question's, the thing said above them.
+    const html = PageCensus.html(framed(t));
+    expect(html).toContain('data-mode="explore"');
+    expect(html).not.toContain('data-mode="examine"');
+    expect(html).toContain('The cards lie dealt.');
+    expect(html).toContain('data-question="says"');
+    expect(PageCensus.page(framed(t)).phantoms).toEqual([]);
+    // An act done, the four again.
+    await t.perform(asked.rows[0]!.command!);
+    expect(t.session.focus).toEqual({ kind: 'place' });
+  }, 60000);
+});
