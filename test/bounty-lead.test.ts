@@ -25,6 +25,9 @@ describe('a price on a power', () => {
       party: [{ name: 'Aud', raceId: 'elf', classId: 'ranger' }] });
     const s = await PlaySession.start(w.path, 'ember', w.source), c = s.campaign;
     await GeneratedWorld.travel(s, c.world.one('at', 'pricePatron__widow')!.replace(/^region__/, ''));
+    // Her grief read first, sat with on her step (OR-9001): the question is not a stranger's to ask in passing.
+    const sit = PlayerView.choices(c).find(x => /^Sit a while on the step/.test(x.choice.name))!;
+    expect((await s.leg(sit.choice.id)).response).toContain('kept his supper by the fire');
     const offer = PlayerView.choices(c).find(x => /what she is waiting for/.test(x.choice.name))!;
     expect((await s.leg(offer.choice.id)).response).toContain('looking toward a toll-house by the water');
     // Laid across the country to where she looks, not only as far as the wood it stands in (OR-35; it had been
@@ -99,6 +102,9 @@ describe('the widow\'s price on iscoed', () => {
       await host.handle({ kind: 'perform', command: typeof c === 'string' ? c : c.command! }) as Frame;
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'iscoed', origin: 'drove', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] } as never) as Frame;
+    const rest = f.question!.resting!, sit = /^pricePatron__widow\/0:Sit a while on the step/;
+    f = await act(flat([...rest.choices, ...rest.sections.flatMap(x => x.choices),
+      ...rest.scene.subjects.flatMap(x => x.choices)]).find(x => sit.test(x.id))!);
     f = await act(offered(f, 'pricePatron__widow#talk'));
     f = await act(row(f, /what she is waiting for/));
     f = await act(row(f, /^Take your leave/));

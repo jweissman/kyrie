@@ -67,6 +67,36 @@ Feature: Towns and their frames
       count and 8b acceptance await quantity comparison
     When: M22-beta, World
 
+  @OR-9000 @P2 @requirement
+  Scenario: A first-town job's way on, said as it is paid, read as that job's next part
+    Spec: test/small/quantity.test.ts
+    In: the quantity gate
+    Test: reads an aim that comes as one of its story is seen through as that one's next part (OR-9000)
+    Status: closed (20 Dec, vary9-1219): the world gate's "first-town aims handed out" read an aim by the acts of the
+      turn it came in, so the undertown's way on (u_onward_sought_pit), which a job's payer says as the job is paid,
+      was read as handed out by the paying: a question no stranger is offered, opened by the den cleared below. Its
+      reading was unsound, not the world: an aim that comes as another of its own story is seen through, in the same
+      act, is now read as come by as that one was (QuantityWalks.come), and the life's own as before. Thorn's way on
+      is read with the bear job it follows, asked after on grounds; a1's with the dead job. Another story's aim ended
+      in the same act says nothing of it. The first find: OR-370's remainder, "the job's way on said by its payer"
+    When: M22-beta, Instruments
+
+  @OR-9001 @P2 @requirement
+  Scenario: A price on the raiders told to one who sits with its patron, never asked by a stranger in passing
+    Spec: test/features/world/first-town-aims-uncovered.pin.test.ts
+    In: World › First-town aims uncovered by investigation
+    Test: tells the widow's price to one who has sat with her, not to a stranger in passing
+    Status: closed (20 Dec, vary9-1219): the bounty kit's two patrons offered their price to anyone who walked up ("Ask
+      the woman in black what she is waiting for", "Ask the elders what they are whispering about", each `when
+      true`), a job handed out by its row (the owner, 24 November: a first town's jobs uncovered by investigation, a
+      check among them). Now the widow's grief is read by one who sits a while with her on her step (insight, fair),
+      and the elders' talk overheard by one who draws water at the well's far side (stealth, fair); either read
+      wrong, they keep their counsel and may be tried again, and only then is the price asked. On Iscoed's
+      gold-follower walk the widow is sat with, read, and her price taken up as uncovered: the world gate's handed out
+      from 31% (4 of 13) to 14% (2 of 14) with OR-9000, Iscoed's keeper's count of the country and the reeve's
+      posted sea-gate the two still handed out (a public notice, and a question to the keeper of travellers)
+    When: M22-beta, World
+
   @OR-645 @P2 @requirement
   Scenario: The forest worlds the repository's specs walk by name keep the generated first town (declared…
     Wanted: The forest worlds the repository's specs walk by name keep the generated first town (declared in data, the
