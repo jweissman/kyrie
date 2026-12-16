@@ -7,6 +7,8 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // What someone could wield is said of the company alone, which equips what it carries (belongings.kyr's equip_item, its
 // only reader): said of every creature, it had been three facts in four of a generated world (Mission 21,
 // world/construction.md §6). One who joins is said to be able to wield what they can; one who has not joined is not.
+// And only of the kinds each carries (OR-9360): said of every kind the world holds, a recruit's facts had named the
+// kinds of placements held back far off, which a world taking them up late read otherwise.
 const green = `
   Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
@@ -33,5 +35,8 @@ describe('what someone could wield', () => {
     expect(company(t)).toHaveLength(2);
     expect(wields(t)).toEqual(company(t));
     expect(wields(t)).toContain(wenna(t));
+    const carried = (ref: string) => new Set(t.world.related('ownedItem').filter(f => f.args[1] === ref)
+      .map(f => t.world.one('itemKind', f.args[0]!)));
+    for (const f of t.world.related('proficient')) { expect(carried(f.args[0]!).has(f.args[1]!)).toBe(true); }
   });
 });

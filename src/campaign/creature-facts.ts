@@ -267,16 +267,17 @@ export class CreatureFacts {
     }
     // What a member owns and wears; the kinds they can use; what they could be taught; what they could treat, and
     // cast now. Each is written as the whole set: what holds now, and the end of what held and no longer does.
+    const mine = (c.state.inventory ?? []).filter(i => scope.itemIds.has(i.id));
     if (has.has('ownedItem')) {
-      const mine = (c.state.inventory ?? []).filter(i => scope.itemIds.has(i.id));
       changes.push(...this.set(scope, 'ownedItem', reference, mine.map(i => i.id)),
         ...has.has('wearing') ? this.set(scope, 'wearing', reference, mine.filter(i => i.equipped).map(i => i.id)) : []);
     }
-    // What a member could wield, for the company alone, which equips what it carries (belongings.kyr's equip_item, the
-    // only reader): said of everyone, it had been three facts in four of a world (construction.md §6).
+    // What a member could wield of what they carry, for the company alone (belongings.kyr's equip_item, the only
+    // reader, equips what a member owns): said of everyone, it had been three facts in four of a world (construction.md
+    // §6); said of every kind, a recruit's facts named the kinds of placements held back far off (OR-9360).
     if (has.has('proficient')) {
-      changes.push(...this.set(scope, 'proficient', reference, company
-        ? kinds.filter(k => Creation.canEquip(scope.catalog, c.classId, k.id)).map(k => k.id) : []));
+      changes.push(...this.set(scope, 'proficient', reference, company ? kinds.filter(k => mine.some(i => i.definition
+        === k.id) && Creation.canEquip(scope.catalog, c.classId, k.id)).map(k => k.id) : []));
     }
     const learned = [...c.base.abilities, ...c.state.learnedAbilities];
     if (has.has('canTrain')) {
