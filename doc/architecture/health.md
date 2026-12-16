@@ -1,6 +1,6 @@
 # Readiness by gate
 
-Written 15 Dec 08:30 by nightly run 49494088565 (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, declared in doc/architecture/mission-22/beta/gates.json and BRIEF.md §11). `scripts/support health` prints it again from health.json; `--gate <id>` gives readiness for one gate.
+Written 16 Dec 08:39 by nightly run 49749664734 (scripts/health/page-write.ts; the gates by scripts/health/gates.ts, declared in doc/architecture/mission-22/beta/gates.json and BRIEF.md §11). `scripts/support health` prints it again from health.json; `--gate <id>` gives readiness for one gate.
 
 **Readiness for M22-beta's exit: 4 of 7 conditions met (57%).**
 
@@ -12,7 +12,7 @@ Readiness for this gate: 0% (not met, 0 of 1). Read from doc/architecture/missio
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
-| P0 and P1 defects live in the supported slice | 20 (1 P0) of 233 declared | 0 | not met | OR-23, OR-7614, OR-1138, OR-7110, OR-5201, OR-5203, OR-8094, OR-8097, OR-8098, OR-8125, OR-8129, OR-8133, OR-8669, OR-8672, OR-8660, OR-8715, OR-8716, OR-8718, OR-8721, OR-8730 |
+| P0 and P1 defects live in the supported slice | 18 (0 P0) of 245 declared | 0 | not met | OR-23, OR-7614, OR-1138, OR-7110, OR-5201, OR-8094, OR-8850, OR-8851, OR-8852, OR-8097, OR-8098, OR-8125, OR-8129, OR-8133, OR-8669, OR-8672, OR-8721, OR-8924 |
 
 ### Exit 2: Trust and integrity
 
@@ -31,11 +31,11 @@ Readiness for this gate: 0% (not met, 0 of 9). Read from doc/architecture/missio
 
 | Criterion | Reading | Target | Met | Blocked by |
 |---|---|---|---|---|
-| New life to first frame (headless ms) | 5.16 s | < 1 s | not met |  |
-| New life to first act answered (headless ms) | 5.3 s | < 1.5 s | not met |  |
-| Median decision, act and legal actions (headless ms) | 20 ms | < 15 ms | not met |  |
-| Median turn setting out on no journey (headless ms) | 71 ms | < 30 ms | not met |  |
-| Median journey leg (headless ms) | 12.3 ms | < 5 ms | not met |  |
+| New life to first frame (headless ms) | 3.04 s | < 1 s | not met |  |
+| New life to first act answered (headless ms) | 3.16 s | < 1.5 s | not met |  |
+| Median decision, act and legal actions (headless ms) | 18 ms | < 15 ms | not met |  |
+| Median turn setting out on no journey (headless ms) | 68 ms | < 30 ms | not met |  |
+| Median journey leg (headless ms) | 13.7 ms | < 5 ms | not met |  |
 | A fresh world's start on s0, a new player's | 3.87 s to 4 s | < 1 s | not met |  |
 | An ordinary act settled in the browser | 427 ms to 460 ms | < 300 ms | not met |  |
 | Play to the first act in the browser, returning | 10.9 s to 12.3 s | < 1.5 s | not met |  |
@@ -175,20 +175,20 @@ Each line is one reading, when and whence it was read; a stale one is said as no
 
 - Fun: not measured since 29 Nov (doc/architecture/owner-verdicts.jsonl).
 - Cold play: the latest round, careful-reader's, scored 84 of 100 on the reference-loop rubric v1 (doc/cold-play/rounds, 5 Dec).
-- First quarter hour: 6 of 6 walks free of gamebreakers in their first 30 presses; 0 found (the opening walks, nightly run 49494088565, 15 Dec 08:20).
-- Defects: 1 P0 and 19 P1 open in the supported slice (the tree at 98a87c737, 15 Dec 08:30).
-- Experience gate: 48 of 53 measures within their bands; out: supported slice P0/P1 defects 20 against ≤ 18; heap kept a turn, warrior walk (KB) 1539 against ≤ 1381.5; screens past four lines or ten clauses, four first hours 19 against ≤ 15; and 2 more (experience gate, nightly run 49494088565, 15 Dec 08:30).
-- Performance: 0 of 5 of BRIEF.md §4's targets met; new life to first frame 5.16 s against 1 s; new life to first act answered 5.3 s against 1.5 s; median decision, act and legal actions 20 ms against 15 ms; and 2 more (experience gate, nightly run 49494088565, 15 Dec 08:30).
-- World: 7 world-gate targets at 82 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); first-town aims handed out, not uncovered (%) 31, its goal 0 (69); aims seen through by arriving alone (%) 18, its goal 0 (82); and 4 more (world gate, nightly run 49494088565, 15 Dec 08:15).
-- World guards: 39 of 43 world-gate guards hold; out: kinds of answer to what is met below, over five expeditions at 5; rounds of a fight with a swarm of beasts (three or more of a kind), delved (median) at 3; what the fifth expedition brings home (coin) at 18; and 1 more (world gate, nightly run 49494088565, 15 Dec 08:15).
-- Combats per game day: 2.47 a game day off the core loop, the census walks pooled (out of its band) (world gate, nightly run 49494088565, 15 Dec 08:15).
-- Atlas colours: 4 of the five Atlas colours both offered and taken, the median walk (reported, not held) (world gate, nightly run 49494088565, 15 Dec 08:15).
-- New words: 285 words not seen before in the second hour of play, the median walk (reported, not held) (world gate, nightly run 49494088565, 15 Dec 08:15).
-- Atlas census: the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified (Atlas census, nightly run 49494088565, 15 Dec 08:30).
-- Parity: the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed (the tree at 98a87c737, 15 Dec 08:30).
-- Features: 140 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (161 represented, 21 with one open) (the tree at 98a87c737, 15 Dec 08:30).
-- Debt: closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1 (the tree at 98a87c737, 15 Dec 08:30).
-- Exit: 4 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human (the tree at 98a87c737, 15 Dec 08:30).
-- Long lives: longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), monk 60 days (alive at the day cap), mystic 38 days (alive at the trip cap), mage 20 days (alive at the trip cap); 288 lives over 48 runs, 25 with a broken invariant (the soak's runs to run 48, 15 Dec 06:59).
+- First quarter hour: 6 of 6 walks free of gamebreakers in their first 30 presses; 0 found (the opening walks, nightly run 49749664734, 16 Dec 08:29).
+- Defects: 0 P0 and 18 P1 open in the supported slice (the tree at dbed21ad1, 16 Dec 08:39).
+- Experience gate: 54 of 55 measures within their bands; out: sentences of more than one sense, four first hours 23 against ≤ 21 (experience gate, nightly run 49749664734, 16 Dec 08:39).
+- Performance: 0 of 5 of BRIEF.md §4's targets met; new life to first frame 3.04 s against 1 s; new life to first act answered 3.16 s against 1.5 s; median decision, act and legal actions 18 ms against 15 ms; and 2 more (experience gate, nightly run 49749664734, 16 Dec 08:39).
+- World: 7 world-gate targets at 82 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); first-town aims handed out, not uncovered (%) 31, its goal 0 (69); aims seen through by arriving alone (%) 18, its goal 0 (82); and 4 more (world gate, nightly run 49749664734, 16 Dec 08:12).
+- World guards: 39 of 43 world-gate guards hold; out: kinds of answer to what is met below, over five expeditions at 5; rounds of a fight with a swarm of beasts (three or more of a kind), delved (median) at 3; what the fifth expedition brings home (coin) at 18; and 1 more (world gate, nightly run 49749664734, 16 Dec 08:12).
+- Combats per game day: 2.49 a game day off the core loop, the census walks pooled (out of its band) (world gate, nightly run 49749664734, 16 Dec 08:12).
+- Atlas colours: 4 of the five Atlas colours both offered and taken, the median walk (reported, not held) (world gate, nightly run 49749664734, 16 Dec 08:12).
+- New words: 246 words not seen before in the second hour of play, the median walk (reported, not held) (world gate, nightly run 49749664734, 16 Dec 08:12).
+- Atlas census: the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified (Atlas census, nightly run 49749664734, 16 Dec 08:39).
+- Parity: the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed (the tree at dbed21ad1, 16 Dec 08:39).
+- Features: 141 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (161 represented, 20 with one open) (the tree at dbed21ad1, 16 Dec 08:39).
+- Debt: closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1 (the tree at dbed21ad1, 16 Dec 08:39).
+- Exit: 4 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human (the tree at dbed21ad1, 16 Dec 08:39).
+- Long lives: longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), monk 60 days (alive at the day cap), mystic 38 days (alive at the trip cap), mage 20 days (alive at the trip cap); 312 lives over 52 runs, 25 with a broken invariant (the soak's runs to run 52, 16 Dec 06:42).
 
-Also read: exit 4 of 7 proved, 0 accepted · 2.47 fights a game day · 285 new words in the second hour · longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), monk 60 days (alive at the day cap), mystic 38 days (alive at the trip cap), mage 20 days (alive at the trip cap).
+Also read: exit 4 of 7 proved, 0 accepted · 2.49 fights a game day · 246 new words in the second hour · longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), monk 60 days (alive at the day cap), mystic 38 days (alive at the trip cap), mage 20 days (alive at the trip cap).
