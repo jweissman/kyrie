@@ -212,6 +212,41 @@ Feature: Incremental computation
       and a controller's acts had each been looked for among them all, for each (the country beyond's composing, a later
       life, 0.25 to 0.12 s)
 
+  @OR-9100
+  Scenario: What a query proposes of the actor is tried only against the parts asking of it, the facts first
+    Spec: test/small/fewer-questions.test.ts
+    In: fewer questions, the same answers
+    Test: tries what a query proposes against only the parts asking of it, the facts first (OR-9100)
+    Sources: OR-8596 (perf-1220): the decision's askers by time (a profile of the golden walk's 42 decisions, each
+      sample put down to the first frame of src/ above the language's): SchemaAsks.met 10.4% of a decision,
+      RuleHolds.failed 3.5, Perceptions.after 3.3, CampaignTick.held 3.2, CampaignTick.found 2.8. Of met, the proposals
+      of reaches had been tried against every part asking of the actor too (not benighted, equipped for), each asked
+      again of every thing the company reaches, though the closed part had asked them once: the probing schemas'
+      proposals 0.08-0.12 -> 0.03-0.05 ms a decision each. Held by an oracle beside play (each SchemaAsks.met asked
+      both ways, 33,132 calls and 7,185 proposals over asks-oracle's walks, none differing) and asks-oracle's 589 lines
+      byte for byte
+
+  @OR-9101
+  Scenario: The lines perceived are found by the places the company stands at, not by asking each line
+    Spec: test/small/fewer-questions.test.ts
+    In: the lines perceived where the company stands (OR-9101)
+    Test: are those every line asked would give, in the module's order, at, within, beside and near
+    Sources: OR-8596 (perf-1220): KyrObservations.read had asked every line of the module whether the company stands
+      where it is perceived, an act and a frame (Perceptions.after, 3.3% of a decision, two thirds of it that scan);
+      ObservationPlaces files them by anchor and place. Held by an oracle beside play (each reading read both ways,
+      1,222 readings and 9,884 lines, none differing) and asks-oracle's lines byte for byte
+
+  @OR-9102
+  Scenario: A candidate is asked only what its joins have not proved of it
+    Spec: test/small/fewer-questions.test.ts
+    In: fewer questions, the same answers
+    Test: asks of a candidate only what its joins have not proved (OR-9102)
+    Sources: OR-8596 (perf-1220): Operators.bound had tested every candidate binding against its whole precondition,
+      the facts its joins had just found among it (a twelfth of a grounding's time); PreconditionRest leaves out each
+      fact joined or tested of the candidate that asks of no ?variable. Held to grounding every binding afresh over a
+      seeded walk (› grounds each schema as grounding every binding afresh does), by an oracle beside play (5,302
+      groundings and 13,061 acts asked both ways, none differing) and asks-oracle's lines byte for byte
+
   Scenario: An aim's shut place is looked for along the ways only where something barring one can be told of
     Spec: test/small/shut-told.test.ts
     In: an aim's shut place, opened

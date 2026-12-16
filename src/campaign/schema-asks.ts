@@ -95,12 +95,25 @@ export class SchemaAsks {
       }
       const open = [...new Set(part.args.filter(a => a !== 'actor' && parameters.has(a)))];
       if (!open.length) { continue; }
-      const asked = new Set(['actor', ...open]);
-      const tests = conjuncts.filter(c => this.names(c).every(n => asked.has(n) || !parameters.has(n)));
       out.push({ query, args: part.args.map(a => open.includes(a) ? `?${a}` : a),
-        open: open.map(name => ({ name, type: parameters.get(name)! })), tests });
+        open: open.map(name => ({ name, type: parameters.get(name)! })), tests: this.tests(world, conjuncts, open,
+          parameters) });
     }
     return out;
+  }
+  // The parts tried against each proposal: those that ask of what the query proposes, the facts first and the rest
+  // after. Not those asking only of the actor and things named: the closed part, asked and found to hold before any
+  // proposal is tried (see met), they had been asked again of each, the dark and what the company is equipped with
+  // read again for every thing it reaches (OR-9100).
+  private static tests(world: World, conjuncts: Predicate[], open: string[], parameters: Map<string, string>)
+    : Predicate[] {
+    const asked = new Set(['actor', ...open]);
+    const tests = conjuncts.filter(c => this.names(c).every(n => asked.has(n) || !parameters.has(n))
+      && this.names(c).some(n => asked.has(n) && n !== 'actor' || n.startsWith('?')));
+    return [...tests.filter(c => this.fact(world, c)), ...tests.filter(c => !this.fact(world, c))];
+  }
+  private static fact(world: World, c: Predicate): boolean {
+    return c.kind === 'call' && world.relates(c.name) && !ComputedRelations.has(c.name);
   }
   // The facts in an order that joins each through what is already bound (the actor, a thing named, or a variable an
   // earlier one bound), so that none is asked of a whole relation where a bound name would pick out a few of its facts;
