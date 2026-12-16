@@ -21,6 +21,17 @@ export class EngineGuard extends EngineHost {
   static readonly starts = new Set<Request['kind']>(['begin', 'set-out', 'resume']);
   // The start's time and each decision's, for the crystal ball (CrystalBall).
   private readonly timings: { start?: number; decisions: OracleDecision[] } = { decisions: [] };
+  // When the first frame went out during the act under way: a fight's opening answers the act, while the request
+  // itself stays open until the fight is over, so an attack's time had been the whole fight, the player's thinking
+  // included (OR-9214: the crystal ball's "6576 ms attack", the engine's part under 150 ms).
+  // The times of the frames lately sent, each request's answer the first of them after it began (requests overlap: a
+  // fight's blows are asked while the act that opened it is still under way).
+  private readonly frames: number[];
+  constructor(post: ConstructorParameters<typeof EngineHost>[0]) {
+    const frames: number[] = [];
+    super(m => { if (m.kind === 'frame') { frames.push(performance.now()); if (frames.length > 64) { frames.shift(); } } post(m); });
+    this.frames = frames;
+  }
   override async handle(request: Request): Promise<unknown> {
     if (request.kind === 'health') { return EngineGuard.health(); }
     // The oracle's report with the start's and the decisions' times this host has seen (OR-1151, the crystal ball).
@@ -28,7 +39,9 @@ export class EngineGuard extends EngineHost {
     if (request.kind === 'record') { return this.played ? Oracle.record(this.played) : null; }
     const game = this.game, began = performance.now();
     try {
-      const done = await super.handle(request), took = performance.now() - began;
+      const done = await super.handle(request), framed = this.frames.find(at => at >= began);
+      // An act answered by a frame before its request ends (a fight opened) is timed to that frame.
+      const took = (framed ?? performance.now()) - began;
       if (EngineGuard.starts.has(request.kind)) { this.timings.start = took; this.timings.decisions.length = 0; }
       const decided = EngineGuard.acts.has(request.kind);
       if (decided) { this.timings.decisions.push(EngineGuard.decision(request, done, took)); }

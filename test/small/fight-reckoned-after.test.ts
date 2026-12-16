@@ -42,4 +42,23 @@ describe('a blow in a fight', () => {
     } finally { reckon.mockRestore(); }
   });
   it('was read where the standing moved, once at least', () => { expect(moved).toBeGreaterThan(0); });
+  // The fight's opening too (OR-9214, the owner's crystal ball: an attack answered after six seconds, the engine's part
+  // under 150 ms): its moment was reckoned in full before the attack's first frame, as no blow is; now the frame goes
+  // first with what is known, and the moment is reckoned after it, the frame sent again.
+  it('opens before its moment is reckoned, the moment sent after', async () => {
+    const t = await Tiny.start(`
+      Place cellar "the cellar" is room at 0, 0 indoors.
+      Person rats "the rats" at cellar { Role "rats, fat and bold". Species rat. Numbers 6. Level 1. Lair cellar. }
+      Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }], seed: 'tiny' });
+    const posts: { frame: Frame; reckoned: number }[] = [], reckon = spyOn(DangerSense, 'of');
+    const host = new EngineHost(m => { if (m.kind === 'frame') { posts.push({ frame: m.frame, reckoned: reckon.mock.calls.length }); } });
+    (host as unknown as { session: PlaySession }).session = t.session;
+    try {
+      void host.handle({ kind: 'perform', command: 'attack(t__rats)' });
+      for (let i = 0; i < 200 && !posts.some(p => p.frame.combat); i++) { await new Promise(r => setTimeout(r, 0)); }
+      expect(posts.find(p => p.frame.combat)?.reckoned).toBe(0);
+      for (let i = 0; i < 100 && !reckon.mock.calls.length; i++) { await new Promise(r => setTimeout(r, 1)); }
+      expect(reckon.mock.calls.length).toBeGreaterThan(0);
+    } finally { reckon.mockRestore(); }
+  });
 });
