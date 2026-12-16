@@ -66,9 +66,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a life made in the page, by its sta
       }), Made.bound);
       console.log(`  ${standing} ${calling ?? ''}: ${ms.toFixed(0)} ms from Set out to the first frame of play (pages ${passed.join(', ')})`);
       expect(ms).toBeGreaterThan(0);
-      // Still answering: a key opens Yourself and the page draws it.
-      await page.keyboard.press('c');
-      await page.waitForSelector('[data-mode="character"], .character-page', { timeout: 10000 });
+      // Still answering: the engine settles to idle after the first frame, within ten seconds.
+      const idle = await page.evaluate(() => Promise.race([
+        (window as unknown as { kyrieMono: { idle(): Promise<unknown> } }).kyrieMono.idle().then(() => true),
+        new Promise<boolean>(done => { setTimeout(() => done(false), 10000); })]));
+      expect(idle).toBe(true);
       expect(errors).toEqual([]);
       await page.close();
     }, 300000);

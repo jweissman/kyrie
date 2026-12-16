@@ -2227,6 +2227,7 @@
     "test/standing-chosen.test.ts": 1730,
     "test/standing-modules-found.test.ts": 242008,
     "test/standing-modules-gates.test.ts": 77641,
+    "test/standing-set-out-browser.test.ts": 90000,
     "test/start-snapshot-world.test.ts": 25450,
     "test/stat-expressions.test.ts": 312,
     "test/state-note.test.ts": 764,
