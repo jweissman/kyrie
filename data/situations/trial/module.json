@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "about": "A Neighbour on Trial (doc/adventures/shapes-2026-11-28.md's trial and its official on a schedule; decomposed from A Winter in Carth, data/adventures/winter-in-carth, which stays whole as its province, with The Wreck Court of skeel and The Wrong Boat's sergeant beside it): a man of the town held in its lock-up for the lord's justice, charged on his neighbour's oath with taking what was the lord's. Its knot: his neighbour shamed out of the charge once her cord is read on what was found, spoken for before the justice (easier once the keeper of the shrine vouches), his fine paid, or the lock-up's bar forced and he gone; left, the justice hears it at first light and puts him out of the town. Staged at a town's green (Stage … of trial at <green> { town bound to <settlement>. green bound to <room>. keeper bound to <person>. Given terrain \"…\". }); its tables draw what he is charged with taking and where it was found by the country's terrain, its people's names from the country's townsfolk.",
+  "about": "A Neighbour on Trial (doc/adventures/shapes-2026-11-28.md's trial and its official on a schedule; decomposed from A Winter in Carth, data/adventures/winter-in-carth, which stays whole as its province, with The Wreck Court of skeel and The Wrong Boat's sergeant beside it): a man of the town held in its lock-up for the lord's justice, charged on his neighbour's oath with taking what was the lord's. Its knot: his neighbour shamed out of the charge once her cord is read on what was found, spoken for before the justice (easier once the keeper of the shrine vouches), his fine paid, or the lock-up's bar forced and he gone; left, the justice hears it at first light and puts him out of the town. Staged at a town's green (Stage … of trial at <green> { town bound to <settlement>. green bound to <room>. keeper bound to <person>. house bound to <person>. Given terrain \"…\". }); its tables draw what he is charged with taking and where it was found by the country's terrain, its people's names from the country's townsfolk.",
   "source": "situation.kyr",
   "rules": ["core", "probing"],
   "globals": ["party"],
-  "imports": ["party", "town", "green", "keeper"],
+  "imports": ["party", "town", "green", "keeper", "house"],
   "at": "green",
   "roles": {
     "party": { "type": "group" },
     "town": { "type": "place" },
     "green": { "type": "place" },
-    "keeper": { "type": "group" }
+    "keeper": { "type": "group" },
+    "house": { "type": "group" }
   },
   "generation": {
     "type": "trial",

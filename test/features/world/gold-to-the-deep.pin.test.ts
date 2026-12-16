@@ -95,6 +95,58 @@ describe('World › Gold to the deep, on the coast', () => {
   }, 600_000);
 });
 
+// A first town's kit heard on the gold's way (OR-8904; the lower rung, each kit on a fragment:
+// test/features/world/the-house-hears-the-town.pin). Nine blind bots over three starts holding a kit (shapes2-1219):
+// each gold-ignorer met its town's kit, none of the six who followed the gold took one up, and four never heard its
+// sign, told only on the green among the town's other noises as a journey crossed it. On four census starts, one for
+// each kit, a life come over the hills is followed by its gold alone (GoldFollower.pick) to the house its aim leads to;
+// there the kit's sign is told at the board (the line's own id among what the frame says is seen), within four acts,
+// and the company knows it. Then the kit is begun from there by the player's own choice, never by gold: the house's
+// keeper spoken with, her own question answered, the kit's question found among what can be asked of her and asked, and
+// what the kit's first person would have told is known.
+const starts: [string, string, string, string, string, string][] = [
+  // seed, the kit's installation, the house's line and the sign it teaches, its question, and what asking it teaches
+  ['heduduha', 'toll', 'shouting_told', 'shouting', 'trader_chain', 'toll_known'],
+  ['tafofuwe', 'trial', 'cry_told', 'cry', 'house_ask', 'charge_known'],
+  ['susuvuze', 'debt', 'come_told', 'come_for', 'house_ask', 'terms_known'],
+  ['getenujo', 'stranded', 'bellow_told', 'bellow', 'house_ask', 'fed_known']];
+describe('World › Gold to the deep, past a first town\'s kit', () => {
+  it.each(starts.map(s => [s[0], s[1], s] as const))('%s (%s): told at the house the gold leads to, and begun from there',
+    async (seed, kit, [, , line, sign, ask, taught]) => {
+    const host = new EngineHost(() => undefined), id = (local: string) => `regions1${kit}__${local}`;
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed, origin: 'wanderer', opening: 'none',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    const c = () => host.played!.campaign;
+    const knows = (local: string) => c().world.test({ kind: 'call', name: 'knows', args: ['party', id(local)] } as never);
+    expect(c().installations.some(m => m.id === `regions1${kit}`)).toBe(true);
+    const told = (x: Frame) => (x.screen.observed ?? []).some(o => o.id.split('@')[0] === id(line));
+    let met: number | undefined;
+    for (let n = 0; n <= 4 && met === undefined; n++) {
+      if (told(f)) { met = n; break; }
+      f = await Walked.fought(host, GoldFollower.pick(f)!.command!);
+    }
+    expect({ seed, met: met !== undefined, at: f.screen.place.id }).toEqual({ seed, met: true, at: 'region__s1_taproom' });
+    expect(knows(sign)).toBe(true);
+    // Never led to: nothing gold names the kit.
+    expect(GoldFollower.rows(f).filter(x => x.tone === 'gold' && (x.row.command ?? x.row.id).startsWith(`regions1${kit}`)))
+      .toEqual([]);
+    // Begun from there: the house's keeper spoken with, her own question answered, and the kit's asked.
+    f = await Walked.fought(host, 'talk_to(region__s1_innkeeper)');
+    const command = (x: { row: { command?: string; id: string } }) => x.row.command ?? x.row.id;
+    const pages = new Set<string>();
+    for (let n = 0; n < 8 && !knows(taught); n++) {
+      const rows = GoldFollower.rows(f), question = rows.find(x => command(x) === id(ask));
+      const page = rows.find(x => command(x).startsWith('focus:page:') && !pages.has(command(x)));
+      const answer = rows.find(x => !/^(take_leave|focus:)/.test(command(x)));
+      const next = question ?? page ?? answer;
+      expect({ seed, rows: next ? 'some' : rows.map(x => x.row.label) }).toEqual({ seed, rows: 'some' });
+      pages.add(command(next!));
+      f = await Walked.fought(host, command(next!));
+    }
+    expect(knows(taught)).toBe(true);
+  }, 60_000);
+});
+
 // No map before one is found (the owner, 5 December: "I also thought we weren't doing maps due to compactification,
 // just the compass, since all POIs should be accessible within the current hex"; OR-7814). At a frame no row the
 // engine offers opens the map (view:map, a chart, a way across the hex) while the map is not among the surfaces

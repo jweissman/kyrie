@@ -5,6 +5,8 @@ Module debt_due "A debt come due" {
   Place town "the town" is settlement.
   Place green "the green" is room.
   Entity keeper: group "the keeper of the measures".
+  // And the keeper of the house where the town's talk is heard, who has heard of it (OR-8904).
+  Entity house: group "the keeper of the house where the town's talk is heard".
 
   // What the tables draw by the country: what was lent, who lent it, and where it was set; and the collector's name.
   Entity piece: fact "a piece of a bell".
@@ -36,6 +38,15 @@ Module debt_due "A debt come due" {
   Observe mark_read near piece_set when tried(piece_set, looking) and state(piece_set, set) "Cut small on {piece}, half worn away by feet: a tooth beside a star." teaches mark_known.
   Topic collector_ask with collector "Ask {collector} what she has come for" when state(piece_set, set) once {
     Says "'{piece},' says {collector}, and points to {setting}. '{lender} lent it in the hungry year, so this market would weigh honest. I am the last of them, and I have come for it.'".
+    On discuss { Assert knows(actor, terms_known). }
+  }
+  // And told where the town's talk is heard, at the house's board (OR-8904): a company that only crossed the green on
+  // its way to the deep had heard this among the town's other noises and never come round to it. Heard there, and
+  // asked of the house, it is begun from the house as from the green; never led to.
+  Entity come_for: fact "A stranger stands on the green and will not go until she is given {piece}.".
+  Observe come_told near house of house as sign by sound when state(piece_set, set) and not knows(party, terms_known) "At the board they are saying that a stranger on the green has come for {piece}, and will not go without it." teaches come_for.
+  Topic house_ask with house "Ask {house} about the stranger on the green" when knows(actor, come_for) and state(piece_set, set) and not knows(actor, terms_known) once {
+    Says "'{collector}, she calls herself,' says {house}. 'Her kin lent {piece} to the town in a hungry year, and it was set in {setting}. She is the last of them.'".
     On discuss { Assert knows(actor, terms_known). }
   }
   Topic keeper_ask with keeper "Ask {keeper} about {piece}" when knows(actor, terms_known) and state(piece_set, set) once {

@@ -158,6 +158,7 @@ import kept from '../../ratchets.json';
 // +3: the waterside's boat, chalked riddle and drawing, Fun Friday's pins, on the inhabitants, belongings and
 // probing (pins-1214).
 // +1: who comes at the company as something is done told once, on the inhabitants and belongings (prose-1218).
+// +1: a first town's kit told at the house's board and asked of its keeper, on probing (vary8-1219, OR-8904).
 // +1: a room seen again by a light lit again, recalled, on the belongings (prose-1218, OR-8570).
 // +1: a band that comes at the company as it fights another, met in the same command, on the inhabitants and
 // belongings (assault-1218, OR-8700).

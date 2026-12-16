@@ -20,6 +20,7 @@ describe('a debt come due, staged', () => {
     town bound to mart.
     green bound to square.
     keeper bound to wenna.
+    house bound to wenna.
 ${given}  }
 }`;
   const start = (given = '', seed = 'tiny') => Tiny.start(town(given), { horizon: ['probing'], seed });

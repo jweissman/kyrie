@@ -20,6 +20,7 @@ describe('a neighbour on trial, staged', () => {
     town bound to carts.
     green bound to square.
     keeper bound to agnes.
+    house bound to agnes.
 ${given}  }
 }`;
   const start = (given = '', seed = 'tiny') => Tiny.start(town(given), { horizon: ['probing'], seed });
