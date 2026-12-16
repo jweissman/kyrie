@@ -102,8 +102,13 @@ export class PlaceQuestion {
     if (!menu || frame.combat) { return undefined; }
     const scene = menu.scene;
     const tops = [...scene.subjects.flatMap(x => x.choices), ...scene.near, ...scene.far, ...scene.you];
-    const opener = Attending.all(tops).find(c => c.id === id && c.focus && c.children?.length);
+    const opener = Attending.all(tops)
+      .find(c => c.id === id && (c.focus || this.look.test(c.id)) && c.children?.length);
     if (!opener) { return undefined; }
+    // A thing looked at is asked here too, in the one frame (OR-8669: looking at cards had drawn a page of its own),
+    // what it is said above its acts.
+    const thing = opener.focus ? undefined : scene.subjects.find(x => `${x.id}#look` === opener.id);
+    const says = opener.focus ?? thing?.about ?? thing?.note;
     // What it asks first (the riddle's words, each grave or a risk, together on the first page), then the tries on it.
     const all = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
     const rows = [...all.filter(c => c.grave || c.risk), ...all.filter(c => !c.grave && !c.risk)];
@@ -116,7 +121,19 @@ export class PlaceQuestion {
     const counted = turn ? { ...asked, controls: asked.controls.filter(c => c !== turn),
       rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
     return this.greyed(frame, { ...counted, page: { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 },
-      says: this.unsaid(frame, opener.focus!) });
+      ...says ? { says: this.unsaid(frame, says) } : {} });
+  }
+  // A thing's look (Attending's opener): asked in place of the four where it holds more than one act (OR-8669).
+  static readonly look = /#look$/;
+  // The row that asks a thing's acts in place of the four, by the session's own command (no time): the one frame's,
+  // never a page of the client's own (OR-8669).
+  // Whether a row asks a focus in place of the four (focus:ask: a riddle's words, a thing's acts), which a client
+  // performs as the engine's, never a page of its own (the engine reads its own ids: OR-5200).
+  static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }
+  static looked(c: Choice): Choice {
+    const row = { ...c, command: `focus:ask:${c.id}` };
+    delete row.children;
+    return row;
   }
   // The turn to a focus's next page, a row among its four (rule 2: More… counted).
   static readonly further = 'More…';
@@ -444,7 +461,7 @@ export class PlaceQuestion {
     const row = Doable.one(g, frame.screen, c.id, o.command);
     const kid = row.only && row.does ? Attending.all(kids).find(k => k.command === row.does && !k.children?.length)
       : undefined;
-    if (!kid) { return c; }
+    if (!kid) { return this.look.test(c.id) ? this.looked(c) : c; }
     // And what that act asks before it is done (Grave.asks), so that the question finds it armed when chosen once
     // (ArmedRow) and no client does it at one press (OR-8715: the statue's Break, pressed in the lens, armed again and
     // again, never said nor done).
