@@ -48,7 +48,9 @@ export class HeadYield {
     const foot = Math.max(rail?.bottom ?? 0, strip?.height ? strip.bottom : 0);
     if (rail?.height) { el.style.setProperty('--rail-foot', `${Math.ceil(foot - el.getBoundingClientRect().top)}px`); }
     else { el.style.removeProperty('--rail-foot'); }
-    if (HeadYield.fits(el, card, focus)) { return; }
+    // With the lenses taken up under the rail, the head under them is set smaller at once, so that the lens's telling
+    // and rows keep the room the strip takes (OR-9600).
+    if (!(strip?.height && rail && strip.top >= rail.bottom) && HeadYield.fits(el, card, focus)) { return; }
     for (const step of HeadYield.steps) {
       HeadYield.set(el, step);
       HeadYield.widen(el, card);
