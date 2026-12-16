@@ -58,7 +58,10 @@ Module adit "Under the fall" {
   // Consequence: where the badger stood, its scrapings turned up an old miner's bar, kept from then on, which shifts a
   // weight one pair of hands could not.
   Entity sett_bared: fact "".
-  Event sett_opens at drift when clear(party) and not knows(party, sett_bared) "Where the badger stood, its scrapings have turned up something long and red with rust: an old miner's pinch-bar, its point still true." teaches sett_bared.
+  // And with the drift clear, the man on the prop's far end is heard (OR-8801): why the company is held, said in the
+  // scene and kept by the world (ivorHeard, Ivor at the mouth), not a second note on the first day; one rule for both.
+  Event sett_opens at drift when clear(party) and not knows(party, sett_bared) "Where the badger stood, its scrapings have turned up something long and red with rust: an old miner's pinch-bar, its point still true. Over the fallen prop the dark is grey, and a pipe glows in it. 'That you, Probert's boy?' a man says. 'You stay in there and forget my cart.'" teaches sett_bared then {
+    Assert ivorHeard(party). }
   Item old_bar "an old miner's pinch-bar" is crowbar at drift hidden until sett_bared.
   // A sign of it, new until seen, so that what the fight turned up is led with among the four (OR-461).
   Observe bar_lies near old_bar of old_bar as sign when at(old_bar, drift) "The old pinch-bar lies in the badger's scrapings, red with rust, its point still true.".
@@ -80,19 +83,18 @@ Module adit "Under the fall" {
     Role "a coal-cutter who works the old drift by night, with no leave from the lord". Pronouns he. Peaceable. Ancestry human.
   }
   Entity held: fact "Ivor Lloyd cuts the lord's coal out of the old drift by night. Dai saw his cart, and Ivor sits on the far end of the fallen prop to keep the boy in until he has thought what to do.".
-  Event ivor_heard at drift when at(party, drift) and clear(party) and at(ivor, mouth) and not knows(party, held) "Over the fallen prop the dark is grey, and a pipe glows in it. 'That you, Probert's boy?' a man says. 'You stay in there and forget my cart.'" teaches held then { }
   Relation ivorTalked(group) private. Relation ivorDeaf(group) private. Relation ivorTricked(group) private.
   Relation ivorWise(group) private. Relation ivorPaid(group) private. Relation ivorHailed(group) private.
+  Relation ivorHeard(group) private.
   Query ivorDone(a: group) means ivorTalked(a) or ivorTricked(a) or ivorPaid(a) or ivorHailed(a).
   Entity ivor_home: fact "Ivor Lloyd lifted the prop off the old drift and went home with his cart. He will cut no more coal there.".
-  Entity ivor_hailed: fact "Ivor Lloyd lifted the prop for Probert's boy, whose father he owes, and went off with his cart.".
   Entity ivor_fled: fact "Ivor Lloyd ran with his cart, sure the reeve's men were on the road.".
   Entity ivor_paid: fact "Ivor Lloyd levered the prop up with the old pinch-bar, and went off with it.".
   Entity dc_ivor_fear: difficulty "against his fear of the reeve".
   Initially Set toBeat(dc_ivor_fear) to 15.
   Action talk_ivor(actor: group, site: place) "Tell Ivor over the fallen prop that nobody will hear of his coal" {
     Description "Talked round, he lifts the prop and goes home. Fail, and he has heard enough.".
-    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and ivorHeard(actor)
       and at(ivor, mouth) and not ivorDone(actor) and not ivorDeaf(actor) and not travelsWith(dai, actor).
     Time 5 minutes.
     Resolve check(actor, persuasion, dc_ivor_fear).
@@ -103,17 +105,17 @@ Module adit "Under the fall" {
   }
   Action hail_ivor(actor: group, site: place) "Let Dai call Ivor off the fallen prop" {
     Description "Dai's father cut coal beside Ivor for twenty years.".
-    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and ivorHeard(actor)
       and at(ivor, mouth) and travelsWith(dai, actor) and not ivorDone(actor).
-    Time 3 minutes.
-    On success { Assert ivorHailed(actor). Assert state(prop, raised). Retract at(ivor, mouth). Assert knows(actor, ivor_hailed). }
+    Time 2 minutes.
+    On success { Assert ivorHailed(actor). Assert state(prop, raised). Retract at(ivor, mouth). }
     Result "'Ivor Lloyd,' Dai calls, 'my da carried you home from the Plough twice this winter.' A long quiet. Then the prop comes up on Ivor's shoulder, and his cart goes off down the hill.".
   }
   Entity dc_ivor_reeve: difficulty "against his wits".
   Initially Set toBeat(dc_ivor_reeve) to 14.
   Action trick_ivor(actor: group, site: place) "Shout that the reeve's men are on the road" {
     Description "Believed, he runs with his cart and leaves the prop down. Seen through, he will hear no more.".
-    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and ivorHeard(actor)
       and at(ivor, mouth) and not ivorDone(actor) and not ivorWise(actor).
     Time 3 minutes.
     Resolve check(actor, deception, dc_ivor_reeve).
@@ -124,7 +126,7 @@ Module adit "Under the fall" {
   }
   Action pay_ivor(actor: group, site: place) "Push the old pinch-bar out under the fallen prop to Ivor" {
     Description "A good bar, and a coal-cutter's want.".
-    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and ivorHeard(actor)
       and at(ivor, mouth) and not ivorDone(actor) and holding(actor, crowbar) and not travelsWith(dai, actor).
     Time 3 minutes.
     On success { Spend crowbar from actor. Assert ivorPaid(actor). Assert state(prop, raised). Retract at(ivor, mouth). Assert knows(actor, ivor_paid). }
