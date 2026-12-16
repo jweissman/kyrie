@@ -530,6 +530,14 @@ Feature: Start-up and loading
       frame 3678 and 4035 ms (main's 4616, 4957), startRatio 1013 and 982 (1181, 1203; the baseline 1363), the first
       act 3788 and 4143 (4723, 5078). Remains: the country's own module (its writing and its install, about half the
       cold start) is one module the first frame stands in, and cannot wait unsplit
+    Note: the start's measure read as the page ships it (19 Dec, split-1219; design-lazy-activation.md, 12 and 13):
+      the quality gate's start and first act with the parses the page's build makes (ParsePack, made as the build
+      makes it), the start with none and nothing parsed kept reported beside them (packless), never a gate. CI's
+      quality job 49692412084: 4100 ms with the pack, 4670 without, in one job; locally from nothing parsed 4403-4475
+      against 5264-5290. Its baseline is lowered from a green main run once landed. The country's own module measured
+      by section (growth 22% of its text, tracts 14%, the deep 12%, none named by the first frame or act) and not yet
+      split: its earlier lines name what later ones declare, the record reads its order, and a part does not yet join
+      in its host's order (13's cut, in order)
     Note: measured by its six stages (9 Dec, coldstart-1209: start-stages.ts --kept, five runs, p50, local): to the
       first frame 1911 ms; the country restored 146, its drawing taken up 329, who comes installed 870 (its modules
       loaded and compiled 350, everyone projected 185, its people placed 107, its rules settled 92, their creatures 88,

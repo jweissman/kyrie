@@ -316,6 +316,70 @@ start, 885 and 880 ms, against 21, 1351 and 1397; the country 1745 and 1994 agai
 982 against 1181 and 1203; the first act 3788 and 4143 against 4723 and 5078; a world made ahead 342-374 to its first
 frame, as before. (The heap kept a turn fails its band on main and the branch alike.)
 
+## Measured (19 December, split-1219: the start as the page ships it, and the country's module)
+
+12. **The gate's start read with the parses the page ships** (the lead's call; scripts/quality/shipped-parses.ts). The
+   page's build parses what every new world asks (ParsePack: the seeds of its pool drawn a process each, what two or
+   more parsed alike) and the page asks it after the browser's own store, so a player's first start never parses the
+   shared rules, the kits and situations or their templates' shapes. The gate's start and first act are now read so:
+   the pack made as the build makes it (scripts/site-snapshots.ts whole, its processes from nothing parsed, a store of
+   their own, KYRIE_PARSE_DIR), kept by the engine's content hash, given to the walk's process after what it keeps.
+   The start with no pack and nothing parsed kept (a process of its own) is read beside it as `packless` and
+   `packlessFirst`, reported, never a gate nor in the baseline (QualityBands.reported). Measured, from nothing parsed:
+   locally 5264 and 5290 ms without the pack, 4403 and 4475 with it (parses within the start 121, 1.55 s, against 85,
+   1.04 s); on CI's quality job (49692412084) 4670 without and 4100 with, in one job. The pack takes about a sixth
+   of a cold start, not the three seconds supposed: what it leaves parsed is the country's own module (its 26 files,
+   seed-made, which no pack can hold), the dominant parse that remains. The record and every frame are as before
+   (the oracle below: no engine change).
+
+13. **The country's module, measured** (the golden walk's Iscoed; out/split: the module's files dumped, each
+   declaration's section by its provenance, every reference between sections by the ids it names). 5,630 of the
+   world's 7,660 entities, 811 of its 974 rules, 958 of its 1,103 acts; installed in 251 ms warm, 538 cold with the
+   pack (region-company 151 and 261 beside it); its 26 files some 1.1 MB as Kyr. By share of the module's text:
+
+   | Section | Declarations | Share | Referenced by an earlier line |
+   |---|---|---|---|
+   | region-growth (what grows on the land) | 2,091 | 21.9% | none |
+   | region-tracts (the open country's cells and ways) | 1,499 | 14.2% | none (rovers, meetings and animals after it) |
+   | deep (the deep sites' rooms) | 570 | 12.2% | marvels |
+   | work (the makers' works) | 352 | 6.2% | marvels, renewal, stock |
+   | borders | 119 | 5.7% | sights (forward), tracts |
+   | community (the towns' people) | 325 | 5.2% | quarters, errands |
+   | region-weather | 322 | 4.2% | none (the sky it moves is read by growth, works, sights, borders) |
+   | the rest (settlements, roads, zones, sites, fellows, traffic, meetings, rovers, quarters…) | | 30.4% | |
+
+   What the first frame and the first act show name only the company's part (the adit's rooms, the torch: 4 and 5 of
+   the country's ids, none of its own sections'); the company's part names 62 of the country's ids (the towns and
+   their people, sites and works, the sky, a quarter), none of growth, tracts, the deep or weather's rules. What the
+   rules settled before the first frame read of those is for the oracle to say, a split's proof.
+
+   **Why it was not cut here.** Three things the split must answer, each found by trying it against the oracle:
+   - *The module refers forward.* A part installed under the country (ModuleExtension) is compiled against what the
+     country declares, never the reverse, and the country's earlier lines name what later ones declare: the towns
+     name the roads' ways (`at(s3_r2_goat, s4_s3_way)`), growth, works and borders the sky the weather declares, the
+     shops and the stores the quarters laid out last (`connects(s1_shop_door, s1_shop, s1_q_market_way)`), the
+     quarters the general store. So no run of the files is a part as written; what can wait is the sections nothing
+     earlier names (growth, tracts and what follows them to the economy, weather's rules), which lie apart in the
+     module's order.
+   - *The record reads the module's order.* Moving the country's far-only lines after the rest, in one module,
+     changed three commands' record (the order of the kinds a recruit is proficient in: the kinds first named by the
+     stores). Moving the block from the tracts to the economy after the stores and quarters, in one module, left the
+     golden walk's record byte for byte. So a part held must join where its lines stood, entry by entry, or the
+     writer must write the parts that may wait last in every life (a change of order whose record is the oracle's).
+   - *A part is not yet its host's own files.* That block installed eagerly as a part under the country, after it,
+     gave the same facts in another order in 14 commands: the kinds it names joined before the kits' (`bell`,
+     `toll_silver` ahead of `bell_teeth`), and a kit's sight perceived before the drove's. ModuleExtension holds what
+     a part declares and draws to its host's; the order it joins in is not yet the host's.
+
+   The cut, in order: (a) the writer writes what may wait (growth, tracts and after, weather's rules) as its last
+   lines in every life, the oracle holding the record; (b) a part joins its host in the order its lines would have
+   (its kinds and observations where the host's own files would put them), proved eagerly first; (c) that part
+   offered to wait through the first frame (LazyUnit.frame: taken up between frames, its rules unrun until the first
+   command), and only then until neared, for the sections whose rules are not heard anywhere (weather, traffic and
+   rovers are). The saving is bounded by the module's install: about half of it, some 130 ms warm and 270 cold with
+   the pack; the country's writing (510 ms warm) stays within the start while the kits' placing reads every line of
+   it (Composition.region).
+
 ## The next deferrals, in order
 
 1. A far placement's catch-up written where the world installed whole wrote it (the order of command 59 above): what
@@ -328,3 +392,5 @@ frame, as before. (The heap kept a turn fails its band on main and the branch al
 4. The drawing of the country (825 ms warm: the kits placed and placing 430 of it) is the other dominant stage; it is
    kept by a country made ahead (CountryCache), which the page's worker does not keep yet (the reframe's seventh
    step, not begun).
+5. The country's own module split as 13 above sets out: what may wait written last, a part joined in its host's
+   order, then held through the first frame.
