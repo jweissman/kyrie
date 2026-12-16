@@ -88,7 +88,8 @@ describe('a new life begun under the fall in the old adit', () => {
     // Why the company is held (OR-8801): Ivor Lloyd on the prop's far end, for the cart Dai saw; Dai calls him off it.
     expect(holds('knows', 'party', 'adit__held')).toBe(true);
     expect(rows(s).some(x => /^Lift the fallen prop/.test(x.label))).toBe(false);
-    // With Dai along, his word is the one thing to do at the prop, offered as itself (the golden walk's adit__prop#look).
+    // With Dai along his word is the one thing to do at the prop, offered as itself (the golden walk's
+    // adit__prop#look).
     await step(/^Let Dai call Ivor off the fallen prop/);
     expect([holds('state', 'adit__prop', 'adit__raised'), holds('knows', 'party', 'adit__ivor_hailed')]).toEqual([true, true]);
     await step(/^Up to the old drift's mouth/);
