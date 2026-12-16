@@ -392,16 +392,6 @@
   },
   "blockers": [
    {
-    "id": "OR-9212",
-    "owner": "Defects stream (after OR-9201): the map by ids, never names",
-    "accept": "every highlight and every journey from the map by the place's id, every client alike; a fragment with two places of one name"
-   },
-   {
-    "id": "OR-9200",
-    "owner": "The lead (foreground): the page's set-out read in the browser, test/standing-set-out-browser",
-    "accept": "a human thief, a commoner and a hero each made in the built page and set out, the first frame of play drawn within its bound, no page error, a key answered after; the owner's hang reproduced or ruled out by name"
-   },
-   {
     "id": "OR-8094",
     "owner": "Game stream (next revision): the lead at the deep's mouth first, proved by gold continuity on talirawe (spikes and critical path of 15 Dec)",
     "accept": "the owner kind of life replayed never goes round or stops without a word; the silent stop on seed owner10 pinned; the night loop closed (wages-1214 AimPlaces)"
@@ -440,14 +430,6 @@
    }
   ],
   "urgent": [
-   {
-    "id": "OR-9212",
-    "why": "an act that lies: the map highlights one place and takes the company to another of the same name (the owner, 21 December)"
-   },
-   {
-    "id": "OR-9200",
-    "why": "a softlock: the owner's game unresponsive at the end of character creation (21 December), the first minute of every life"
-   }
   ]
  }
 }
