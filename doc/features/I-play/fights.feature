@@ -465,7 +465,9 @@ Feature: Fights that cost
       if the median is long, a swarm is not losing heart at the first of it to fall as OR-1855 and OR-1864 say (the
       morale draw, the rout), and that is a defect to file with its fight | the world gate over reckon-1202, 2
       December (scripts/quantity/delver.ts a1 --trace)
-    Status: open (2 Dec)
+    Status: open (19 Dec, night-1219): the world gate's swarm band red on it every night; on the night's dispatch
+      over main (49675242308) a1's delve fought two swarms, of 3 and 11 rounds (each delve's median the upper of two),
+      iscoed 2 and 3, thorn 2 and 3; still to be replayed over many fight seeds; no band moved · before: open (2 Dec)
     When: M22-beta, Game
 
   @OR-7522 @P2 @requirement
