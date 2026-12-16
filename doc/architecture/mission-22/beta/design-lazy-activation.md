@@ -267,6 +267,55 @@ the first hour's reckoning), the take-up a step in every client alike, and slots
    the first frame taken up between (717). Its p95 journey leg read 202 and 232 against main's 62 and 110 (the
    baseline 91), where the walk's legs locally are main's (p95 266-346 against 280-343): not yet explained.
 
+## Built (19 December, cold-1219: the cold start measured and cut)
+
+The owner, 19 December: "cold start is still at 7s?" (main's quality job 49646981495: to the first frame 7310 ms;
+the country drawn 2769, the campaign composed 3827, of which installs 2676; other runs 5.2 to 5.5 s).
+
+**Measured first** (out/oracle/parts.ts: one start as the quality gate's, `--frame`, every Costs note by stage and id;
+cold is an empty parse store, as CI's quality job has, not `KYRIE_PARSE_STORE=0`, which keeps clones in the process
+instead of writing; CPU profiles beside). Locally, on a loaded machine (read the shares, not the times):
+
+- The country drawn: the country's module written (RegionWriter: its lines 510 ms warm, the company's part 183, laid
+  out and parted; written once, not twice), the kits placed (Composition.expand, 0.6 s warm, 1.3 to 1.9 s cold: their
+  Kyr parsed), the drawing 0.3 to 0.5 s. Cold, the writing's template shapes are parsed afresh (1.5 s of ohm). Every
+  line the country writes is installed as the one `region` module the first frame stands in; none of it can wait
+  without splitting that module (not done here).
+- The installs: canon, region, region-company (who comes), and of the placements drove 389 ms cold, gate 333, pans
+  147, raidersFolk 141, shore 79, the words 30 to 75 each. Only the adit (where the company begins) and the life's own
+  modules are read by the first frame; the drove cannot wait (the origin imports it).
+- Not parsing at all: an empty store's writes. Every parse, shape and check written to disk within the start (some
+  3,200 files: 1.0 to 1.3 s locally), and the checks' table written whole at each turn of the loop (16 times, 507 ms).
+
+**Cut:**
+
+9. **The store written once writing rests** (ChecksKept.rest, ParseStore.rest: 250 ms after the last given, or at the
+   process's exit), never within the start: the checks' table twice, not sixteen times; each parse still copied as it
+   is given (its serialization), only its file waits.
+10. **What waits only through the first frame** (`LazyUnit.frame`; a scenario's or kit's `lazy: 'frame'`): held where
+   a life holds through the first frame and never until neared, so the lives that do not (the specs', the
+   instruments') are as before. Marked: the first town's goings-on (iscoed-pans, -gate, -evening, -shore) and the
+   raiders' hold and the price on them (the raider-hold and bounty kits), the raiders' tellers waiting apart as before.
+   Taken up with the rest before the first command, in the world's order, so painted where the world installed whole
+   paints them (not among `waits`: painted after everyone, the walk's frame life gave a hobb under the first town a
+   face the life held back never showed). The golden walk's life installs at its start only the canon, the country,
+   the drove and its word, the adit, the life's own and who comes (10 installs, main's 21).
+11. **The terminal's play on a world named** takes up a world made ahead where one is (TerminalAhead.open), as its
+   title does. The page (EngineAhead: a world made ahead for the choices, else the seed's country made ahead) and the
+   terminal's title already did; PlayTool's named lives and the runner keep their fixed starts.
+
+The oracle: the record after every command (`campaign.history`) byte for byte main's over the golden walk lazy, whole
+and `--frame` and the lazy placements' fixture lazy and eager; the first frame and the first twenty lines' frames of
+each the same; LazyProof.contributed empty at the first frame for every unit held (and not for the world whole).
+
+The start, interleaved with main (five a side, a process a start, p50, a loaded machine): to the first frame warm
+4189 -> 3716 ms and cold 9137 -> 7109; installs cold 2812 -> 1729; the campaign composed cold 4237 -> 3133; the first
+act 305 -> 288 warm, 303 -> 284 cold; the take-up between frames 727 -> 1254 warm, 2515 both cold. On CI's quality job,
+two pairs dispatched together: to the first frame 3678 and 4035 ms against main's 4616 and 4957 (installs 10 over the
+start, 885 and 880 ms, against 21, 1351 and 1397; the country 1745 and 1994 against 2058 and 2241); startRatio 1013 and
+982 against 1181 and 1203; the first act 3788 and 4143 against 4723 and 5078; a world made ahead 342-374 to its first
+frame, as before. (The heap kept a turn fails its band on main and the branch alike.)
+
 ## The next deferrals, in order
 
 1. A far placement's catch-up written where the world installed whole wrote it (the order of command 59 above): what
