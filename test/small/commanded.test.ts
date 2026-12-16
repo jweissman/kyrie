@@ -49,4 +49,12 @@ describe('a command commanded', () => {
     expect(t.campaign.offered().some(o => o.id.includes('spend'))).toBe(false);
     expect(a.projection().rows.some(r => r.choice.id.includes('spend'))).toBe(true);
   });
+  // The same through enact, the page's host's way in (OR-9503's first step): its command's projection kept as its own.
+  it('keeps an enacted command\'s projection its own after the next', async () => {
+    const t = await Tiny.start(world, { horizon: [] });
+    const act = (id: string) => t.campaign.offered().find(o => o.id.includes(id))!.id;
+    const a = await t.session.enact(act('drive'));
+    await t.session.enact(act('spend'));
+    expect(a.projection().rows.some(r => r.choice.id.includes('spend'))).toBe(true);
+  });
 });

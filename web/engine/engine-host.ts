@@ -3,7 +3,7 @@ import { CompanyPortraits } from '../../src/paintings/company-portraits';
 import { PlaySession } from '../../src/session/play-session';
 import { SessionAttention } from '../../src/session/session-attention';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
-import { CommandCoordinator } from '../../src/session/command-coordinator';
+import { CommandCoordinator, type Commanded } from '../../src/session/command-coordinator';
 import { ActionFeedbackView, type ActionFeedback } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import { Undertakings } from '../../src/presentation/undertakings';
@@ -52,7 +52,7 @@ export class EngineHost {
   // doing: the act under way, by its label (see begun).
   private opening: string[] = []; private doing?: string;
   // How long the story was when the command under way began: what was told before it did not start its fight.
-  private began = 0; private screen?: Screen;
+  private began = 0; private screen?: Screen; private commanded?: Commanded;
   // The last command, as the narrator tells it until the next; and the country the company was last in, so that
   // coming into another is marked. last: the last act and its timings, for the oracle (OR-1151).
   protected told?: Told; private last?: OracleAct; private country?: string; private crossed = false;
@@ -155,7 +155,7 @@ export class EngineHost {
   // A game begun: its session played, nothing of the last one's telling kept, and its first page told.
   private took(session: PlaySession, apart: boolean): Frame {
     this.session = session; this.log = []; this.opening = []; this.screen = undefined; this.told = undefined;
-    this.country = undefined; this.crossed = false; this.worlds.held = undefined; this.apart = apart;
+    this.country = this.commanded = undefined; this.crossed = false; this.worlds.held = undefined; this.apart = apart;
     return this.settled();
   }
   // A game kept in this browser (packed), or a save file: a checkpoint, with or without the page's telling of it.
@@ -182,7 +182,7 @@ export class EngineHost {
     if (this.frontier) { this.session.extend(this.widening(game)); }
     this.log = (saved.log ?? []).map((e, i) => ({ ...e, id: e.id ?? i, notes: e.notes ?? [] }));
     this.bound = saved.bound;
-    this.opening = []; this.screen = undefined; this.told = undefined; this.country = undefined;
+    this.opening = []; this.screen = undefined; this.told = this.commanded = undefined; this.country = undefined;
     // Kept before anything was done (the page left in its opening), it opens as it began, on its opening; there is
     // nothing to take up (reloaded in the opening, the place had said why the company came three times over: in the
     // recap, the place and the aim).
@@ -228,8 +228,8 @@ export class EngineHost {
     this.doing = context.way ? context.said : PlayerFrame.of(campaign).row(command)?.choice.name;
     try {
       // The row's grounded act sent with its id, as the runner's (OR-8696); a journey's leg the act of the way taken.
-      const event = await session.perform(command, this.controlling(game),
-        context.way ?? CommandCoordinator.given(campaign, command));
+      const done = this.commanded = await session.enact(command, this.controlling(game),
+        context.way ?? CommandCoordinator.given(campaign, command)), event = done.result;
       if (game !== this.game) { throw new Error('That game is no longer under way.'); }
       const after = PlayerView.seen(campaign, !!context.way), moved = before.location?.id !== after.location?.id;
       const feedback = ActionFeedbackView.read(campaign, event, before, after);

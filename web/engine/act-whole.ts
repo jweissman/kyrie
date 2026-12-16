@@ -11,9 +11,10 @@ import type { PlaySession } from '../../src/session/play-session';
 // (test/small/fault-boundary).
 export class ActWhole {
   // The host's telling of the game that an act and its frame change, by name (EngineHost's own fields): what it last
-  // told and showed, the country and the recap, the journey held, the fight's opening and the fight held.
+  // told and showed, the country and the recap, the journey held, the fight's opening and the fight held, and the
+  // command's own result (Commanded).
   static readonly shown = ['told', 'last', 'screen', 'country', 'crossed', 'resumed', 'bound', 'boundFor', 'opening',
-    'fought'] as const;
+    'fought', 'commanded'] as const;
   // Taken back only into the game the act began in (a game begun or opened meanwhile is the host's session no longer);
   // with no game under way, or a command already under way, the act is run as it is (the host refuses it).
   static async of<T>(host: object, session: PlaySession | undefined, command: string, run: () => Promise<T>):
