@@ -1,0 +1,42 @@
+{"look":true}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_ant_oswy#talk"}
+{"act":"take_leave(region__s1_ant_oswy)"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_wk_shop"}
+{"act":"company/0:Search here"}
+{"look":true}
+{"act":"travel:region__s1_shrine"}
+{"act":"region__s1_altar#look"}
+{"act":"company/0:Rest six hours"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_wood_edge"}
+{"look":true}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:page:1"}
+{"act":"focus:trade:on"}
+{"act":"focus:page:1"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"focus:trade:off"}
+{"act":"take_leave(region__s1_merchant)"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__t167"}
+{"look":true}
+{"act":"company/0:Make camp for the night"}
+{"act":"region__wr107#talk"}
+{"act":"region__wr107/0:Look through the bracken for the shepherd's ewe"}
+{"act":"company/0:Make camp and sleep"}
+{"act":"company/0:Make camp for the night"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:regions1stranded__race"}
+{"act":"regions1stranded__miller#talk"}
+{"act":"focus:on"}
+{"look":true}
+{"act":"focus:on"}
+{"act":"regions1stranded__child#talk"}
+{"act":"regions1stranded__beast#look"}
+{"look":true}
+{"act":"regions1stranded__miller#talk"}
+{"act":"focus:page:1"}

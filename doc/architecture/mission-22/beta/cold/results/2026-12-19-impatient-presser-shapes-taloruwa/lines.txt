@@ -1,0 +1,76 @@
+{"follow":"origin__work"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_innkeeper#talk"}
+{"follow":"region__s1_wood_go"}
+{"act":"region__s1_traveller#talk"}
+{"act":"region__s1_traveller#talk"}
+{"act":"travel:region__s1_wood_stones"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:region__s1_traveller_person:0:Light on Aud"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"exit:region__s1_ud_porch_mouth"}
+{"act":"company/0:Gather up what lies here, for Aud"}
+{"act":"exit:region__s1_ud_porch_doors"}
+{"act":"region__s1_ud_porch_doors_coins#look"}
+{"act":"region__s1_ud_porch_doors_coins/0:Gather up the coins"}
+{"act":"exit:region__s1_ud_porch_gallery/0:Risk the uneven flag — Aud goes first"}
+{"act":"exit:region__s1_ud_porch_stair_head"}
+{"act":"region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot_wheel#look"}
+{"act":"region__s1_ud_porch_stair_head_coins/0:Gather up the coins"}
+{"act":"exit:region__s1_ud_choir_stair_foot"}
+{"act":"region__s1_ud_choir_stair_foot_dwellers/0:Attack"}
+{"act":"fight:sweep:region__s1_ud_choir_stair_foot_dwellers_person"}
+{"act":"fight:sweep:region__s1_ud_choir_stair_foot_dwellers_person_2"}
+{"act":"fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3"}
+{"act":"fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3"}
+{"act":"fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3"}
+{"act":"region__s1_overdue#talk"}
+{"act":"company/0:Gather up what lies here, for Aud"}
+{"follow":"region__s1_stake_home"}
+{"act":"exit:region__s1_ud_porch_stair_head/0:Go by the gap over the pivot-door"}
+{"follow":"region__s1_stake_home"}
+{"act":"company/0:Wait an hour"}
+{"act":"light:region__party_1__torch"}
+{"act":"exit:region__s1_ud_porch_gallery"}
+{"act":"exit:region__s1_ud_porch_doors/0:Go"}
+{"act":"exit:region__s1_ud_porch_mouth"}
+{"follow":"region__s1_stake_home"}
+{"act":"exit:region__s1_ud"}
+{"follow":"region__s1_stake_home"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"travel:region__s1_taproom"}
+{"follow":"regions1debt__due_ask"}
+{"act":"region__s1_innkeeper#talk"}
+{"act":"exit:region__s1_green"}
+{"act":"regions1debt__collector#talk"}
+{"act":"regions1debt__collector#talk"}
+{"act":"regions1debt__collector/0:Pay Alma 8 coin to write off the debt"}
+{"act":"exit:region__s1_shrine"}
+{"act":"region__s1_priest#talk"}
+{"act":"region__w1_hook"}
+{"follow":"region__w1_sought"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__t30"}
+{"act":"company/0:Look out over the country from here"}
+{"follow":"region__w1_sought"}
+{"look":true}
+{"act":"exit:region__s1_green"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_survey_asked"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_survey"}
+{"act":"region__s1_surveyor#talk"}
+{"act":"map:region__w1"}
+{"act":"travel:region__w1"}
+{"act":"exit:region__w1_floor"}
+{"act":"exit:region__w1_top"}
+{"act":"region__w1_ring#look"}
+{"act":"region__wonder_eternal_candle#look"}
+{"follow":"region__w2_sought"}
+{"act":"exit:region__w1_floor"}
+{"act":"exit:region__w1"}
+{"follow":"region__w2_sought"}
+{"act":"map:region__w2"}
+{"act":"travel:region__w2"}

@@ -1,0 +1,1772 @@
+== turn 0 arrive | at region__s1_approach | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > Over the hills
+  > You have come over the hills into Talledge with your trade and little else. Any country has work for one who will do what others will not. Vinefast has no inn. Work is heard of at Jessen’s house, where what the fell gives is bought.
+  > The road comes down off the high ground in long zigzags. Below you at the foot of it is Vinefast: stone roofs, a wall round the top of the rise, and a gate-tower, smoke from the chimneys.
+  > Two men are robbing a pedlar: they have his pack open in the middle of the road, and are going through it. The pedlar sits in the ditch with a hand to his head, blood between the fingers. One of them holds a lantern up to the light and laughs. Then they see you, and stop laughing. They wait to see what you are.
+  > the road down into Vinefast · 30 Haysel, morning · windy
+  > A girl minding goats on the slope above the road stands up to watch you come down. She shouts down to the houses that a stranger is coming.
+  > He holds a hand to his head.
+  > An aim: Go to Jessen's house and ask after the work in Vinefast that others will not do · follow 1
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Jessen's house and ask after the work in Vinefast that others will not do."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work | Resolve to go to Jessen's house []  
+  P origin__pedlar#talk | Talk to the pedlar — pay the robbers three coin · 3 coin ['payoff']  
+  P exit:region__s1_green | To the bailey of Vinefast ['exploration']  10
+  P origin__pedlar/0:Stand up to the robbers · an even chance · one try | Stand up to the robbers · an even chance · one try ['exploration', 'danger'] ['fight'] 2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  11
+== turn 0 inspect | at region__s1_approach | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > the road down into Vinefast · 30 Haysel, 8:00 a.m. · windy
+  > The road comes down off the high ground in long zigzags. Below you at the foot of it is Vinefast: stone roofs, a wall round the top of the rise, and a gate-tower, smoke from the chimneys.
+  > You have come over the hills into Talledge with your trade and little else. Any country has work for one who will do what others will not. Vinefast has no inn. Work is heard of at Jessen’s house, where what the fell gives is bought.
+  > A girl minding goats on the slope above the road stands up to watch you come down. She shouts down to the houses that a stranger is coming.
+  > He holds a hand to his head.
+  > Two men are robbing a pedlar: they have his pack open in the middle of the road, and are going through it. The pedlar sits in the ditch with a hand to his head, blood between the fingers. One of them holds a lantern up to the light and laughs. Then they see you, and stop laughing. They wait to see what you are.
+  > The two robbers are here.
+  > An aim: Go to Jessen's house and ask after the work in Vinefast that others will not do · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Jessen's house and ask after the work in Vinefast that others will not do."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work | Resolve to go to Jessen's house []  
+  P origin__pedlar#talk | Talk to the pedlar — pay the robbers three coin · 3 coin ['payoff']  
+  P exit:region__s1_green | To the bailey of Vinefast ['exploration']  10
+  P origin__pedlar/0:Stand up to the robbers · an even chance · one try | Stand up to the robbers · an even chance · one try ['exploration', 'danger'] ['fight'] 2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  11
+== turn 1 arrive | at region__s1_taproom | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > Jessen's house
+  > A fire of peat and heather in the middle of the floor, and the smoke going up through a gap in the slates. Fleeces are piled on the benches, and crooks lean by the door.
+  > ‘Jocelyn there is looking for work,’ says Jessen. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > You see the cards on the window table.
+  > Elspie’s goat has strayed out into the fell, and Elspie is asking after her at every door. A shuttered shop across the way ticks, though it has been shut since the winter. A wall was built across the Narrowpass at Vinefast long ago, and soldiers have been paid to stand on it ever since. The oldest house in Vinefast is the Lambs’. Above the last roofs of Vinefast the fell goes up to a shoulder of stones.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_innkeeper#talk | Ask Jessen about the fell ['exploration', 'knowledge']  
+  P region__s1_traveller#talk | Jocelyn: whether she would come along ['companionship', 'knowledge']  
+  P region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R exit:region__s1_green | To the bailey of Vinefast   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R travel:region__s1_shop | To Holmes's store ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Camulus ['exploration']  2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+== turn 1 inspect | at region__s1_taproom | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > Jessen's house · 30 Haysel, 8:11 a.m. · windy
+  > A fire of peat and heather in the middle of the floor, and the smoke going up through a gap in the slates. Fleeces are piled on the benches, and crooks lean by the door. Whoever comes down off the fell comes here first, to sell what they found and say what they saw. What the house has bought of them is kept in an iron-bound chest under the bench. A pair of boots stands at the stair-foot, grey with dust. A board on the wall is ruled into six depths, one under another, the lower ones bare of chalk. Above it Constance Holt and Colin Holt are cut and struck through: hands the old halls under the fell kept.
+  > A map of the country is pinned up by the door, drawn in a careful hand.
+  > ‘Jocelyn there is looking for work,’ says Jessen. ‘Would go anywhere with anyone, for a few coins and their keep.’
+  > The stair is for those who have a room here.
+  > At the window table an old woman lays out patience with cards as soft as cloth. She cheats, slowly and with great care.
+  > The tally-board hangs by the door, chalked with the Company’s work.
+  > Jessen, a shepherd and wool-seller at Vinefast, who keeps sheep, sells fleeces, and hears what is seen up on the fell, is here. Jocelyn, a scholar, is here. Morwen Ashlock, an old boatwoman playing patience at the window table, is here. So is Mabel Hogg.
+  > ‘Work?’ says Jessen. ‘Hiring on pays coppers. The tally-board pays better, and all of it is under the fell.’
+  > An aim: Ask Jessen · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_innkeeper#talk | Ask Jessen about the fell ['exploration', 'knowledge']  
+  P region__s1_traveller#talk | Jocelyn: whether she would come along ['companionship', 'knowledge']  
+  P region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R exit:region__s1_green | To the bailey of Vinefast   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R travel:region__s1_shop | To Holmes's store ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Camulus ['exploration']  2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop ['exploration']  2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+== turn 2 arrive | at region__s1_ck_shop | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > the clockmaker's shuttered shop
+  > Clocks cover every wall, all stopped but one. On the bench a great clock lies open, its wheels in rows on a cloth.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P travel:region__s1_shop | To Holmes's store ['exploration']  2
+  R company/0:Search here | Search here   20
+  R region__s1_ck_ada#talk | Talk to Ada Tench   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Camulus ['exploration']  2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+  R travel:region__s1_green | Out to the bailey of Vinefast   1
+== turn 3 outcome | at region__s1_ck_shop | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > ‘Shut that! The draught gets in the springs,’ says Ada Tench.
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_ck_ada#talk | Ask Ada Tench about the clock on the bench []  
+  P take_leave(region__s1_ck_ada) | Take your leave of Ada Tench []  
+== turn 4 outcome | at region__s1_ck_shop | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > ‘His last, promised to the shrine,’ says Ada Tench. ‘A wheel is missing, and I can’t work out its teeth.’
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P take_leave(region__s1_ck_ada) | Take your leave of Ada Tench []  
+== turn 5 outcome | at region__s1_ck_shop | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > Ada Tench turns away before you have finished.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P region__s1_ck_clock#look | Work out the missing wheel's teeth with Ada Tench · an even chance ['exploration']  
+  R company/0:Search here | Search here   20
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  R travel:region__s1_shop | To Holmes's store ['exploration']  2
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Camulus ['exploration']  2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+  R travel:region__s1_green | Out to the bailey of Vinefast   1
+== turn 6 outcome | at region__s1_ck_shop | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > With care, a little at a time, you search the clockmaker’s shuttered shop. Nothing is hidden here but what you can already see.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P region__s1_ck_clock#look | Work out the missing wheel's teeth with Ada Tench · an even chance ['exploration']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  R travel:region__s1_shop | To Holmes's store ['exploration']  2
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Camulus ['exploration']  2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+  R travel:region__s1_green | Out to the bailey of Vinefast   1
+== turn 6 inspect | at region__s1_ck_shop | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > the clockmaker's shuttered shop · 30 Haysel, 8:33 a.m. · windy
+  > Clocks cover every wall, all stopped but one. On the bench a great clock lies open, its wheels in rows on a cloth.
+  > The great clock lies open on the bench. One of its rows of wheels is short a wheel.
+  > Ada Tench, the dead clockmaker’s apprentice, sixteen, with oil to her elbows, is here.
+  > An aim: Ask Jessen · follow 1
+  > Provisions: Food for 2 days.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P region__s1_ck_clock#look | Work out the missing wheel's teeth with Ada Tench · an even chance ['exploration']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  R travel:region__s1_shop | To Holmes's store ['exploration']  2
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Camulus ['exploration']  2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+  R travel:region__s1_green | Out to the bailey of Vinefast   1
+== turn 7 arrive | at region__s1_shrine | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 2}
+  > the shrine of Camulus
+  > A pillar of the old stone, leaning a little: the pillar of Camulus, Champion of the Host. Offerings of iron lie before it.
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P travel:region__s1_shop | To Holmes's store ['exploration']  2
+  P region__s1_priest#talk | Talk to Talons []  
+  R region__s1_altar#look | Leave an offering, and ask the god's favour for Nest · 4 coin   
+  R exit:region__s1_green | To the bailey of Vinefast   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  R company/0:Rest six hours | Rest six hours   360
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+== turn 8 outcome | at region__s1_shrine | Nest, human thief, 6 of 8 | purse {'coin': 8, 'rations': 2}
+  > You leave 4 coin at the pillar of Camulus and keep the observance.
+  > ‘Have you eaten?’ says Talons. ‘You have come a long way.’
+  > You take 2 radiant damage (6 HP left).
+  > You go out with the favour of war.
+  > You give up 4 coin (8 left).
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P travel:region__s1_shop | To Holmes's store ['exploration']  2
+  P region__s1_priest#talk | Talk to Talons []  
+  R exit:region__s1_green | To the bailey of Vinefast   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   720
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+  R company/0:Rest six hours | Rest six hours   360
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+== turn 9 outcome | at region__s1_shrine | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 2}
+  > 30 Haysel, afternoon
+  > You eat, bind your hurts and sleep for six hours.
+  > Nest recovers 2 HP (8 HP).
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P travel:region__s1_shop | To Holmes's store ['exploration']  2
+  P region__s1_priest#talk | Talk to Talons []  
+  R exit:region__s1_green | To the bailey of Vinefast   1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   360
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+  R company/0:Rest six hours | Rest six hours   360
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+== turn 10 arrive | at region__s1_green | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > the bailey of Vinefast
+  > The fells rise steeply behind the last houses.
+  > You give up 1 ration (1 left).
+  > Provisions: Food for 1 day.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P regions1debt__collector#talk | Talk to Alma — ask what she has come for ['exploration', 'knowledge']  
+  P region__s1_gt_nell#talk | Talk to Elspie — ask where her goat went ['knowledge']  
+  P exit:region__s1_shop | To Holmes's store ['exploration']  1
+  R region__s1_green_amaranth#look | Gather a handful of amaranth for Nest   
+  R region__s1_green_bay#look | Gather a sprig of bay for Nest   
+  R regions1debt__piece_set#look | Look closely at the piece in the threshold   
+  R exit:region__s1_taproom | To Jessen's house ['companionship']  1
+  R exit:region__s1_ck_shop | To the clockmaker's shuttered shop   1
+  R exit:region__s1_approach | To the road down into Vinefast   10
+  R exit:region__s1_shrine | To the shrine of Camulus   1
+  R exit:region__s1_wood_edge | Into the fell above Vinefast by the lane up out of the town ['exploration']  20
+  R exit:region__t30 | To the country about Vinefast   10
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   360
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+== turn 11 outcome | at region__s1_green | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > You look closely at the piece in the threshold.
+  > Cut small on a piece of an altar-stone, half worn away by feet: a tooth beside a star.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P regions1debt__collector#talk | Talk to Alma — ask what she has come for ['exploration', 'knowledge']  
+  P region__s1_gt_nell#talk | Talk to Elspie — ask where her goat went ['knowledge']  
+  P exit:region__s1_shop | To Holmes's store ['exploration']  1
+  R region__s1_green_amaranth#look | Gather a handful of amaranth for Nest   
+  R region__s1_green_bay#look | Gather a sprig of bay for Nest   
+  R exit:region__s1_taproom | To Jessen's house ['companionship']  1
+  R exit:region__s1_ck_shop | To the clockmaker's shuttered shop   1
+  R exit:region__s1_approach | To the road down into Vinefast   10
+  R exit:region__s1_shrine | To the shrine of Camulus   1
+  R exit:region__s1_wood_edge | Into the fell above Vinefast by the lane up out of the town ['exploration']  20
+  R exit:region__t30 | To the country about Vinefast   10
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   360
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   180
+== turn 12 outcome | at region__s1_green | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > You gather a handful of amaranth.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P regions1debt__collector#talk | Talk to Alma — ask what she has come for ['exploration', 'knowledge']  
+  P region__s1_gt_nell#talk | Talk to Elspie — ask where her goat went ['knowledge']  
+  P exit:region__s1_shop | To Holmes's store ['exploration']  1
+  R region__s1_green_bay#look | Gather a sprig of bay for Nest   
+  R exit:region__s1_taproom | To Jessen's house ['companionship']  1
+  R exit:region__s1_ck_shop | To the clockmaker's shuttered shop   1
+  R exit:region__s1_approach | To the road down into Vinefast   10
+  R exit:region__s1_shrine | To the shrine of Camulus   1
+  R exit:region__s1_wood_edge | Into the fell above Vinefast by the lane up out of the town ['exploration']  20
+  R exit:region__t30 | To the country about Vinefast   10
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   350
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   170
+== turn 13 outcome | at region__s1_green | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > You gather a sprig of bay.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P regions1debt__collector#talk | Talk to Alma — ask what she has come for ['exploration', 'knowledge']  
+  P region__s1_gt_nell#talk | Talk to Elspie — ask where her goat went ['knowledge']  
+  P exit:region__s1_wood_edge | Into the fell above Vinefast by the lane up out of the town ['exploration']  20
+  R exit:region__s1_shop | To Holmes's store ['exploration']  1
+  R exit:region__s1_taproom | To Jessen's house ['companionship']  1
+  R exit:region__s1_ck_shop | To the clockmaker's shuttered shop   1
+  R exit:region__s1_approach | To the road down into Vinefast   10
+  R exit:region__s1_shrine | To the shrine of Camulus   1
+  R exit:region__t30 | To the country about Vinefast   10
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   340
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+== turn 14 arrive | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > Holmes's store
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+  P region__s1_merchant#talk | Talk to Holmes []  
+  P exit:region__s1_green | To the bailey of Vinefast []  1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   340
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   160
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_shrine | To the shrine of Camulus   2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+== turn 15 outcome | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > Holmes takes in your road dust. ‘What do you need?’
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_merchant#talk | Ask Holmes what the matter is in Vinefast []  
+  P take_leave(region__s1_merchant) | Take your leave of Holmes []  
+  P focus:page:1 | Something else… []  
+== turn 15 inspect | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > Holmes's store · 30 Haysel, 3:29 p.m. · windy
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Holmes, a keeper of the store at Vinefast, who sells what the fell asks for and buys what comes down off it, is here.
+  > An aim: Ask Jessen · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 1 day.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P focus:trade:on | Trade []  
+  P take_leave(region__s1_merchant) | Take your leave of Holmes []  
+  P focus:page:2 | Something else… []  
+== turn 15 inspect | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > Holmes's store · 30 Haysel, 3:29 p.m. · windy
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Holmes, a keeper of the store at Vinefast, who sells what the fell asks for and buys what comes down off it, is here.
+  > An aim: Ask Jessen · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 1 day.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_merchant/0:Sell a shortsword — 4 coin | Sell a shortsword to Holmes [] ['grave'] 
+  P region__s1_merchant/0:Sell studded leather armor — 15 coin | Sell studded leather armor to Holmes [] ['grave'] 
+  P region__s1_merchant/0:Sell thieves' tools — 12 coin | Sell thieves' tools to Holmes []  
+  P focus:page:1 | More… []  
+  P focus:trade:off | Back []  
+== turn 15 inspect | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 8, 'rations': 1}
+  > Holmes's store · 30 Haysel, 3:29 p.m. · windy
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Holmes, a keeper of the store at Vinefast, who sells what the fell asks for and buys what comes down off it, is here.
+  > An aim: Ask Jessen · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 1 day.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_merchant/0:Sell a candle — 1 coin | Sell a candle to Holmes []  
+  P region__s1_merchant/0:Buy/0:A ration — 2 coin | Buy one ration from Holmes · 2 coin []  
+  P region__s1_merchant/0:Buy/0:A torch — 1 coin | Buy a torch for Nest · 1 coin []  
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+== turn 16 outcome | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 6, 'rations': 2}
+  > Holmes counts the coins and hands over a ration.
+  > You gain 1 ration; you give up 2 coin (6 left).
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_merchant/0:Sell a candle — 1 coin | Sell a candle to Holmes []  
+  P region__s1_merchant/0:Buy/0:A ration — 2 coin | Buy one ration from Holmes · 2 coin []  
+  P region__s1_merchant/0:Buy/0:A torch — 1 coin | Buy a torch for Nest · 1 coin []  
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+== turn 17 outcome | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > Holmes is paid, and you take a torch.
+  > You give up 1 coin (5 left).
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_merchant/0:Sell thieves' tools — 12 coin | Sell thieves' tools to Holmes []  
+  P region__s1_merchant/0:Sell a candle — 1 coin | Sell a candle to Holmes []  
+  P region__s1_merchant/0:Buy/0:A ration — 2 coin | Buy one ration from Holmes · 2 coin []  
+  P focus:page:2 | More… []  
+  P focus:trade:off | Back []  
+== turn 17 inspect | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > Holmes's store · 30 Haysel, 3:35 p.m. · windy
+  > A long low room of dry stone under a slate roof: coils of rope and crooks along one wall, picks and arms on pegs along the other. A lamp burns over the counter, and the scales on it are kept bright.
+  > Holmes, a keeper of the store at Vinefast, who sells what the fell asks for and buys what comes down off it, is here.
+  > An aim: Ask Jessen · follow 1
+  > Sky: Daylight.
+  > Provisions: Food for 2 days.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_merchant/0:Talk/0:Ask Holmes what the matter is in Vinefast | Ask Holmes what the matter is in Vinefast []  
+  P take_leave(region__s1_merchant) | Take your leave of Holmes []  
+  P focus:page:1 | Something else… []  
+== turn 18 outcome | at region__s1_shop | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > ‘Look after yourself,’ says Holmes. ‘I mean it.’
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work_woods', 'Ask Jessen, shepherd and wool-seller at Vinefast, about the fell: what pays in Vinefast comes out of them.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:origin__work_woods | Resolve to ask Jessen []  
+  P travel:region__s1_wood_edge | To the head of the lane ['exploration']  21
+  P exit:region__s1_green | To the bailey of Vinefast []  1
+  P travel:region__s1_shrine | To the shrine of Camulus []  2
+  R region__s1_merchant#talk | Talk to Holmes   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   330
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   150
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+== turn 19 arrive | at region__s1_wood_edge | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the head of the lane
+  > The lane ends at a gate in a dry-stone wall. Beyond it the drove-way goes up the fell in long turns, grey with scree.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_go', 'The old stones stand at the head of the gill, on the shoulder of the fell. Nobody in Vinefast goes up there.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_wood_go | Take up this aim []  
+  P exit:region__s1_wood_ride | To the drove-way ['exploration']  30
+  P travel:region__s1_shop | To Holmes's store []  21
+  R exit:region__s1_wood_stones | To the fallen stones on the shoulder of the fell ['exploration']  40
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   310
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   130
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__party_1__candle) | Light a candle   
+  R travel:region__s1_taproom | To Jessen's house   21
+  R travel:region__s1_shrine | To the shrine of Camulus   21
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   21
+  R travel:region__s1_approach | To the road down into Vinefast   30
+  R exit:region__s1_green | Out to the bailey of Vinefast   20
+== turn 20 arrive | at region__s1_wood_stones | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the fallen stones on the shoulder of the fell
+  > On the shoulder of the fell a bare outcrop rises out of the scree, smooth as a pebble. Great grey stones lie fallen at its foot, set in a row once by Caelumturris.
+  > You see the humming stone.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_wood_below', 'Between two of the fallen stones on the shoulder of the fell a stair goes down into the dark. Take more light than seems sensible.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_wood_below | Resolve to take more light than seems sensible []  
+  P exit:region__s1_wood_ride | To the drove-way ['exploration']  50
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P travel:region__s1_green | To the bailey of Vinefast []  60
+  R exit:region__s1_wood_edge | To the head of the lane   40
+  R exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   270
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   90
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__party_1__candle) | Light a candle   
+  R travel:region__s1_shop | To Holmes's store   61
+  R travel:region__s1_taproom | To Jessen's house   61
+  R travel:region__s1_shrine | To the shrine of Camulus   61
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   61
+  R travel:region__s1_approach | To the road down into Vinefast   70
+== turn 21 arrive | at region__s1_ud | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the stair under the fallen stones
+  > Your boot stops at the lip of a ledge. Far below, water drips into still water, slow as a clock.
+  > Need: Dark, a light to hand
+  > Provisions: Food for 2 days · Nothing lit · 1 torch, 1 candle to spare.
+  [led] ["light_item(region__party_1__candle)"]
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["Dark, a light to hand"]
+  [going] {"kind": "gilded", "act": "light:region__party_1__candle", "said": "Your aim’s way goes on into the dark: light what you carry."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P light:region__party_1__candle | Nest: light a candle ['undertaking']  
+  P light:region__s1_merchant_torch_1 | Nest: light a torch []  
+  P region__s1_ud_waiting#talk | Orm: whether he would come down with you ['companionship']  
+  R exit:region__s1_ud_porch_mouth | Into the old halls under the fell by the way in ['exploration']  2
+  R exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   270
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   90
+  R travel:region__s1_green | Out to the bailey of Vinefast   62
+== turn 22 arrive | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the mouth of the hall
+  > Inside the mouth the rock is as smooth as without, the floor worn into a shallow trough by feet. The air coming out of the hill is cool and has no smell.
+  > You see a stone reed and a cantor’s token.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P company/0:Gather up what lies here, for Nest | Gather up what lies here, for Nest ['payoff']  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_porch_mouth_find0#look | Collect a stone reed for Nest ['payoff']  
+  R region__s1_ud_porch_mouth_find1#look | Collect a cantor's token for Nest ['payoff']  
+  R exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 260
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 80
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__party_1__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   64
+== turn 23 outcome | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > You take a stone reed.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P region__s1_ud_porch_mouth_find1#look | Collect a cantor's token for Nest ['payoff']  
+  R company/0:Search here | Search here   20
+  R exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 260
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 80
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__party_1__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   64
+== turn 24 outcome | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > You take a cantor’s token.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Search here | Search here   20
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 260
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 80
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__party_1__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   64
+== turn 25 outcome | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > 30 Haysel, evening
+  > With care, a little at a time, you search the mouth of the hall. Nothing is hidden here but what you can already see.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 240
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__party_1__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   64
+== turn 25 inspect | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the mouth of the hall · 30 Haysel, 5:02 p.m.
+  > Inside the mouth the rock is as smooth as without, the floor worn into a shallow trough by feet. The air coming out of the hill is cool and has no smell. Somewhere far in, something is humming. The warlords who came after the Stone-Singers made a hold of the cave mouth: a wall of rough stones piled across half of it, ugly against the smooth rock, with a slit to shoot from.
+  > An aim: A stranger on the green has come for something the town owes · follow 1
+  > Provisions: Food for 2 days.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 240
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__party_1__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   64
+== turn 26 outcome | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > You light a candle.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 240
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   64
+== turn 27 arrive | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the hall of doors
+  > A long hall with doors along both sides, each a single slab of the hill’s stone. They stand open or shut on pivots still true.
+  > Movement in the echoing gallery goes still when you do.
+  > You see scattered coins and the words scratched on a door.
+  > Need: Heave the flag up out of its bed and lay it aside: needs brawn
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["Heave the flag up out of its bed and lay it aside: needs brawn"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  P region__s1_ud_porch_doors_after1_doc#look | Read the words scratched on the door ['exploration', 'knowledge']  
+  R company/0:Search here | Search here   20
+  R exit:region__s1_ud_porch_gallery/0:Risk the pressure plate — Nest goes first | To the echoing gallery — risk the pressure plate — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_porch_gallery/0:Wedge the plate so it cannot sink | Wedge the plate so it cannot sink ['exploration']  3
+  R exit:region__s1_ud_porch_gallery/0:Look at the pressure plate/0:Look closely | Look closely at the pressure plate ['exploration']  2
+  R exit:region__s1_ud_porch_listening/0:Risk the shimmering glyph — Nest goes first | To the listening-room — risk the shimmering glyph — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_porch_listening/0:Look at the shimmering glyph/0:Look closely | Look closely at the shimmering glyph ['exploration']  2
+  R exit:region__s1_ud_porch_mouth | To the mouth of the hall   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 240
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   66
+== turn 28 outcome | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > You look closely at the pressure plate.
+  > One flag of the floor sits a finger’s breadth proud of the rest, with no dust in the crack round it. A foot’s weight on it would set off whatever it is joined to; so would any weight.
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["Heave the flag up out of its bed and lay it aside: needs brawn"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  P region__s1_ud_porch_doors_after1_doc#look | Read the words scratched on the door ['exploration', 'knowledge']  
+  R company/0:Search here | Search here   20
+  R exit:region__s1_ud_porch_gallery/0:Risk the pressure plate — Nest goes first | To the echoing gallery — risk the pressure plate — Nest goes first ['exploration', 'danger'] ['trap'] 2
+  R exit:region__s1_ud_porch_gallery/0:Wedge the plate so it cannot sink | Wedge the plate so it cannot sink ['exploration']  3
+  R exit:region__s1_ud_porch_listening/0:Risk the shimmering glyph — Nest goes first | To the listening-room — risk the shimmering glyph — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_porch_listening/0:Look at the shimmering glyph/0:Look closely | Look closely at the shimmering glyph ['exploration']  2
+  R exit:region__s1_ud_porch_mouth | To the mouth of the hall   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 240
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   66
+== turn 29 outcome | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > The pressure plate is made safe. Whoever goes by now goes by unharmed.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here   20
+  R region__s1_ud_porch_doors_after1_doc#look | Read the words scratched on the door ['exploration', 'knowledge']  
+  R exit:region__s1_ud_porch_mouth | To the mouth of the hall   2
+  R exit:region__s1_ud_porch_listening/0:Risk the shimmering glyph — Nest goes first | To the listening-room — risk the shimmering glyph — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_porch_listening/0:Look at the shimmering glyph/0:Look closely | Look closely at the shimmering glyph ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 230
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   66
+== turn 30 outcome | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > You have read the words scratched on a door.
+  > THESE HALLS ARE THE LORD OF STĀNCEPAN’S. HIS MEN WENT DOWN AND DID NOT COME UP. NONE GOES DOWN.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here   20
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R exit:region__s1_ud_porch_listening/0:Risk the shimmering glyph — Nest goes first | To the listening-room — risk the shimmering glyph — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_porch_listening/0:Look at the shimmering glyph/0:Look closely | Look closely at the shimmering glyph ['exploration']  2
+  R exit:region__s1_ud_porch_mouth | To the mouth of the hall   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 230
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   66
+== turn 31 outcome | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > You look closely at the shimmering glyph.
+  > The glyph is a word, written to be read by whoever passes it; reading it is what sets it off. Someone who knew the letters could unsay it.
+  > None of you knows how to deal with it as you are: it wants someone who knows the old scripts, a ten-foot pole, to set it off from afar or a priest’s words.
+  > Need: Unsay the glyph, letter by letter: needs lore
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["Unsay the glyph, letter by letter: needs lore"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  P exit:region__s1_ud_porch_mouth | To the mouth of the hall []  2
+  R company/0:Search here | Search here   20
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R exit:region__s1_ud_porch_listening/0:Risk the arcane glyph — Nest goes first | To the listening-room — risk the arcane glyph — Nest goes first ['exploration', 'danger'] ['trap'] 2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 230
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   66
+== turn 32 arrive | at region__s1_ud_porch_gallery | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the echoing gallery
+  > A gallery that bends, and bends again, so that what you say runs on ahead of you round the corners and comes back changed. There is a hum in the stone here, very low, that may only be the blood in your ears.
+  > The little dragons are here: pseudodragons. Each is a dragon no bigger than a cat.
+  > You see scattered coins.
+  > They stand their ground and watch you. They will not wait long.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P exit:region__s1_ud_porch_doors | To the hall of doors []  2
+  P exit:region__s1_ud_porch_stair_head | To the head of the stair ['exploration']  2
+  P region__s1_ud_porch_gallery_coins#look | Look at scattered coins ['exploration'] ['warned'] 
+  R region__s1_ud_porch_gallery_dwellers/0:Attack | Attack the little dragons ['danger'] ['fight'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+== turn 32 inspect | at region__s1_ud_porch_gallery | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the echoing gallery · 30 Haysel, 5:17 p.m.
+  > A gallery that bends, and bends again, so that what you say runs on ahead of you round the corners and comes back changed. There is a hum in the stone here, very low, that may only be the blood in your ears. The pressure plate is made safe. Whoever goes by now goes by unharmed.
+  > Under the hum of the gallery there is another sound, a long clean note from somewhere above, like wind across the mouth of a jar.
+  > Coins lie heaped in a niche in the wall, green and stuck together, left there as an offering.
+  > The little dragons are here.
+  > The little dragons are watching you. In a few minutes they will be on you.
+  > An aim: A stranger on the green has come for something the town owes · follow 1
+  > Provisions: Food for 2 days · Nest's candle, an hour and 50 minutes left · 1 torch to spare.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P exit:region__s1_ud_porch_doors | To the hall of doors []  2
+  P exit:region__s1_ud_porch_stair_head | To the head of the stair ['exploration']  2
+  P region__s1_ud_porch_gallery_coins#look | Look at scattered coins ['exploration'] ['warned'] 
+  R region__s1_ud_porch_gallery_dwellers/0:Attack | Attack the little dragons ['danger'] ['fight'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+== turn 33 arrive | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > the head of the stair
+  > The gallery ends at a stair going down into the hill. A stone door stands closed across it on its pivot, its edge sunk a finger’s breadth into the floor.
+  > Movement in the echoing gallery goes still when you do.
+  > You see scattered coins.
+  > Need: The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_stair_head_wonder_glowing_runes#look | Read the runes ['wonder', 'exploration']  
+  P region__s1_ud_porch_stair_head_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here   20
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 230
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   50
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   70
+== turn 34 outcome | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 2}
+  > With care, a little at a time, you search the head of the stair. Nothing is hidden here but what you can already see.
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_stair_head_wonder_glowing_runes#look | Read the runes ['wonder', 'exploration']  
+  P region__s1_ud_porch_stair_head_coins#look | Look at scattered coins ['exploration']  
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 210
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   30
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   70
+== turn 35 outcome | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 1}
+  > You cannot read them, and then you can. They tell you nothing you could say again, but you see more after.
+  > You see through pretence.
+  > You give up 1 ration (1 left).
+  > The runes are dark.
+  > Provisions: Food for 1 day · Nest's candle, an hour and 20 minutes left · 1 torch to spare.
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_stair_head_coins#look | Look at scattered coins ['exploration']  
+  P exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 200
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   20
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   70
+== turn 35 inspect | at region__s1_ud_porch_stair_head | None
+  > Look at scattered coins:
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_ud_porch_stair_head_coins/0:Gather up the coins | Gather up the coins []  
+  P region__s1_ud_porch_stair_head_coins/0:Look closely | Look closely at scattered coins []  
+== turn 36 outcome | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 5, 'rations': 1}
+  > You look closely at scattered coins. Looked at closely, it is just as it seems.
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_stair_head_coins#look | Gather up the coins ['exploration']  
+  P exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 200
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   20
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   70
+== turn 37 outcome | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 18, 'rations': 1}
+  > 13 coin, all told, most of it old and some of it good.
+  > A crack between two flagstones is only a crack now.
+  > You gain 13 coin.
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 200
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   20
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   70
+== turn 38 arrive | at region__s1_ud_porch_gallery | Nest, human thief, 8 of 8 | purse {'coin': 18, 'rations': 1}
+  > the echoing gallery
+  > A gallery that bends, and bends again, so that what you say runs on ahead of you round the corners and comes back changed.
+  > The little dragons are here: pseudodragons. Each is a dragon no bigger than a cat.
+  > They are watching you. In a few minutes they will be on you.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P exit:region__s1_ud_porch_doors | To the hall of doors [] ['warned'] 2
+  P region__s1_ud_porch_gallery_coins#look | Look at scattered coins ['exploration'] ['warned'] 
+  P exit:region__s1_ud_porch_stair_head | To the head of the stair [] ['warned'] 2
+  R region__s1_ud_porch_gallery_dwellers/0:Attack | Attack the little dragons ['danger'] ['fight'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(region__s1_merchant_torch_1) | Light a torch  ['warned'] 
+== turn 39 arrive | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 18, 'rations': 1}
+  > the hall of doors
+  > A long hall with doors along both sides, each a single slab of the hill’s stone.
+  > Need: Unsay the glyph, letter by letter: needs lore
+  > Provisions: Food for 1 day · Nest's candle, an hour and 10 minutes left · 1 torch to spare.
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["Unsay the glyph, letter by letter: needs lore"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  P exit:region__s1_ud_porch_mouth | To the mouth of the hall []  2
+  R company/0:Search here | Search here   20
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery   2
+  R exit:region__s1_ud_porch_listening/0:Risk the arcane glyph — Nest goes first | To the listening-room — risk the arcane glyph — Nest goes first ['exploration', 'danger'] ['trap'] 2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 190
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   10
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   66
+== turn 40 arrive | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 18, 'rations': 1}
+  > the mouth of the hall
+  > Inside the mouth the rock is as smooth as without, the floor worn into a shallow trough by feet.
+  > Provisions: Food for 1 day · Nest's candle, put out with an hour and 10 minutes left · 1 torch to spare.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['companionship']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 190
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   10
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   64
+== turn 41 arrive | at region__s1_ud | Nest, human thief, 8 of 8 | purse {'coin': 18, 'rations': 1}
+  > the stair under the fallen stones
+  > The stair ends at a round mouth in the rock, older than the fell above it. It is as smooth as the inside of a shell, and no chisel made it.
+  > The stair ends at a round mouth in the rock, older than the fell above it. It is as smooth as the inside of a shell, and no chisel made it. Over it, cut in the old script: CAELUMTURRIS.
+  > When the wind goes over the fell, the rock of the ledge gives out a note, low and long. No bat roosts within sound of it.
+  > The steps come out on a ledge over a hall that could hold the whole of Vinefast. Its far wall is the bare rock of the fell, and cold air pours past you down into the dark.
+  > Provisions: Food for 1 day · Nest's candle, an hour and 10 minutes left · 1 torch to spare.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_waiting#talk | Orm: whether he would come down with you ['companionship']  
+  P company/0:Search here | Search here ['knowledge']  20
+  R exit:region__s1_ud_porch_mouth | Into the old halls under the fell by the way in ['exploration']  2
+  R exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 190
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   10
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   62
+== turn 42 outcome | at region__s1_ud | Nest, human thief, 8 of 8 | purse {'coin': 18, 'rations': 1}
+  > ‘My brother went down at the turn of the year,’ says Orm. ‘I will come for 6 coin. If we find him, we bring him up.’
+  > Orm would join the company: a human warrior of level 1, asking 6 coin. Can defend, guard, taunt, steel yourself, cleave, prepare charge, charge, set spear, second wind, sweeping strike.
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_waiting#talk | Ask Orm to join the company ['companionship']  
+  P exit:region__s1_ud_porch_mouth | Into the old halls under the fell by the way in ['exploration']  2
+  R company/0:Search here | Search here   20
+  R exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 190
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   10
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R travel:region__s1_green | Out to the bailey of Vinefast   62
+== turn 43 outcome | at region__s1_ud | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > Orm weighs the coin, and nods. ‘For that, I’ll go as far as you like.’
+  > You give up 6 coin (12 left); Orm joins you.
+  > Provisions: Food for 1 day · Nest's candle, an hour left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_mouth | Into the old halls under the fell by the way in ['exploration']  2
+  P exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell []  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 180
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 180
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   102
+== turn 44 arrive | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the mouth of the hall
+  > The air coming out of the hill is cool and has no smell.
+  > Provisions: Food for 1 day · Nest's candle, put out with an hour left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P exit:region__s1_ud | Down to the stair under the fallen stones []  2
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 180
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 180
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   104
+== turn 45 arrive | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the hall of doors
+  > Your footsteps come back to you a little higher than you made them.
+  > Provisions: Food for 1 day · Nest's candle, an hour left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["Unsay the glyph, letter by letter: needs lore"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery   2
+  R exit:region__s1_ud_porch_listening/0:Risk the arcane glyph — Orm goes first | To the listening-room — risk the arcane glyph — Orm goes first ['exploration', 'danger'] ['trap'] 2
+  R exit:region__s1_ud_porch_listening/0:Hold the pole's end across the glyph, looking away | Hold the pole's end across the glyph, looking away ['exploration']  3
+  R exit:region__s1_ud_porch_listening/0:Look at the arcane glyph | Prod the arcane glyph with the pole ['exploration']  2
+  R exit:region__s1_ud_porch_mouth | To the mouth of the hall   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 180
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 180
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   106
+== turn 46 outcome | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > The arcane glyph goes off at the pole’s end: a radiant flash, spent on nothing.
+  > The arcane glyph has been set off from a pole’s length away, and is spent.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P exit:region__s1_ud_porch_listening | To the listening-room ['exploration']  2
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery   2
+  R exit:region__s1_ud_porch_mouth | To the mouth of the hall   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 180
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 180
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   106
+== turn 47 arrive | at region__s1_ud_porch_listening | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the listening-room
+  > A round room with a bench cut round its wall and a hollow in its floor like a bowl. Speak, and the room gives it back to you from behind your head, softly, a moment late.
+  > You see a rose-quartz note.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_listening_find0#look | Collect a rose-quartz note for Nest ['payoff']  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_porch_listening_hears#look | Listen at the bowl in the floor   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 180
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 180
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   108
+== turn 48 outcome | at region__s1_ud_porch_listening | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > You put an ear to the bowl in the floor, and hold your breath.
+  > With your ear to the bowl the whole of the upper hall is in it, small and near: water dripping somewhere, the low hum of the hill, your own breath coming back to you.
+  > Out of the bowl, as if at your shoulder: movement, in the echoing gallery.
+  > Out of the bowl, as if at your shoulder: soft steps that stop to listen, in the sounding-shaft.
+  > Provisions: Food for 1 day · Nest's candle, 50 minutes left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_listening_find0#look | Collect a rose-quartz note for Nest ['payoff']  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 170
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 170
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   108
+== turn 49 outcome | at region__s1_ud_porch_listening | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > Nest takes a rose-quartz note.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 170
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 170
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   108
+== turn 50 arrive | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the hall of doors
+  > A long hall with doors along both sides, each a single slab of the hill’s stone.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  P exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R company/0:Search here | Search here   20
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_listening | To the listening-room   2
+  R exit:region__s1_ud_porch_mouth | To the mouth of the hall   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 170
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 170
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   106
+== turn 51 arrive | at region__s1_ud_porch_gallery | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the echoing gallery
+  > There is a hum in the stone here, very low, that may only be the blood in your ears.
+  > The little dragons are here: pseudodragons. Each is a dragon no bigger than a cat.
+  > They are watching you. In a few minutes they will be on you.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_ud_porch_gallery_dwellers/0:Attack | Attack the little dragons ['danger'] ['fight'] 10
+  P exit:region__s1_ud_porch_doors | To the hall of doors []  2
+  P region__s1_ud_porch_gallery_coins#look | Look at scattered coins ['exploration']  
+  R exit:region__s1_ud_porch_stair_head | To the head of the stair ['exploration']  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+== turn 52 arrive | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the head of the stair
+  > The gallery ends at a stair going down into the hill.
+  > A crack between two flagstones is only a crack now.
+  > Need: The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [need] ["The stair behind the pivot-door: A door of stone stands closed across the stair on its pivot. Or by the gap over the pivot-door"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot_wheel#look | Lift the settled door off its stone with a bar ['exploration']  
+  P exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 170
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 170
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   110
+== turn 53 outcome | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > Orm sets their shoulder to it and heaves. It gives with a groan you hope nobody heard.
+  > The pivot-door swings on its pivot as true as the day it was sung there.
+  > Provisions: Food for 1 day · Nest's candle, 40 minutes left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P exit:region__s1_ud_choir_stair_foot | Down to the foot of the stair ['exploration']  3
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery   2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 160
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 160
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   110
+== turn 54 arrive | at region__s1_ud_choir_stair_foot | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the foot of the stair
+  > The stair comes down into a hall so high your light does not find its roof. The sound of your steps goes up into it and does not come back.
+  > The dread bats are here, each a small brown body hung on leather wings with long finger-bones.
+  > You see the narrow door, the cantors’ chest and a singing bowl.
+  > They will not let you come any nearer.
+  [company] ["Orm, human warrior, 13 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_lift', 'Get Hamo Hogg up, and bring him out.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_ud_choir_stair_foot_dwellers/0:Attack | Attack the dread bats ['danger'] ['fight'] 10
+  P exit:region__s1_ud_porch_stair_head | Up to the head of the stair ['exploration']  3
+  P region__s1_ud_choir_stair_foot_find1#look | Collect a singing bowl for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_short#look | Lift the stone bar from the narrow door ['exploration', 'knowledge']  
+  R region__s1_ud_choir_stair_foot_find0#look | Collect a coil of rope for Nest   
+  R region__s1_ud_choir_stair_foot_gem0#look | Collect a tiny musgravite cabochon for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_order/0:Prod it with the pole | Prod the cantors' chest with the pole ['exploration']  
+  R region__s1_ud_choir_stair_foot_order/0:Listen at it | Listen at the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Break the cantors' chest open | Break the cantors' chest open ['exploration']  
+  R region__s1_ud_choir_stair_foot_order/0:Feel under the bone keys for the catch · likely · one try | Feel under the bone keys for the catch · likely · one try   
+  R region__s1_ud_choir_stair_foot_order/0:Press the bone key marked with the bell | Press the bone key marked with the bell   
+  R region__s1_ud_choir_stair_foot_order/0:Press the bone key marked with the drum | Press the bone key marked with the drum   
+  R region__s1_ud_choir_stair_foot_order/0:Press the bone key marked with the reed-pipe | Press the bone key marked with the reed-pipe   
+  R exit:region__s1_ud_choir_choir_hall/0:Risk the humming thing — Orm goes first | To the choir — risk the humming thing — Orm goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Look closely | Look closely at the humming thing ['exploration']  2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Prod it with the pole | Prod the humming thing with the pole ['exploration']  2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+== turn 55 fight | at None | None
+  > Under the keys the catch is a peg of bone. You work it free, and the lid comes up. The dread bats come at you to drive you off.
+  > Bat 1 rises over Orm, to maul.
+  > Bat 2 rises over Orm, to maul.
+  > Bat 3 rises over Orm, to maul.
+  > Nest 8/8 · Orm 13/13 | against you: Bat 1 1/1 · Bat 2 1/1 · Bat 3 1/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person | Melee Attack at Bat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3 | Melee Attack at Bat 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dirty_trick:region__s1_ud_choir_stair_foot_dwellers_person | Dirty Trick at Bat 1 ['danger']  
+  R fight:dirty_trick:region__s1_ud_choir_stair_foot_dwellers_person_2 | Dirty Trick at Bat 2 ['danger']  
+  R fight:dirty_trick:region__s1_ud_choir_stair_foot_dwellers_person_3 | Dirty Trick at Bat 3 ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:item-amaranth_gathered:region__party_1 | Use an amaranth on Nest ['danger']  
+  R fight:item-amaranth_gathered:region__s1_ud_waiting_person | Use an amaranth on Orm ['danger']  
+  R fight:item-bay_gathered:region__party_1 | Use a bay on Nest ['danger']  
+  R fight:item-bay_gathered:region__s1_ud_waiting_person | Use a bay on Orm ['danger']  
+== turn 56 fight | at None | None
+  > Nest uses Dirty Trick on Bat 1. It cannot see. It rears up on its hind legs, ready to strike Orm next turn. Bat 3 rears up on its hind legs, ready to strike Orm next turn.
+  > Bat 1 towers over Orm, about to come down.
+  > Bat 2 rises over Orm, to maul.
+  > Bat 3 towers over Orm, about to come down.
+  > Nest 8/8 · Orm 13/13 | against you: Bat 1 1/1 · Bat 2 1/1 · Bat 3 1/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person | Melee Attack at Bat 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Orm fight this turn []  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3 | Melee Attack at Bat 3 ['danger']  
+  R fight:cleave:region__s1_ud_choir_stair_foot_dwellers_person | Cleave at Bat 1 ['danger']  
+  R fight:cleave:region__s1_ud_choir_stair_foot_dwellers_person_2 | Cleave at Bat 2 ['danger']  
+  R fight:cleave:region__s1_ud_choir_stair_foot_dwellers_person_3 | Cleave at Bat 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:sweep:region__s1_ud_choir_stair_foot_dwellers_person | Sweeping Strike at Bat 1 ['danger']  
+  R fight:sweep:region__s1_ud_choir_stair_foot_dwellers_person_2 | Sweeping Strike at Bat 2 ['danger']  
+  R fight:sweep:region__s1_ud_choir_stair_foot_dwellers_person_3 | Sweeping Strike at Bat 3 ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person | Taunt at Bat 1 ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person_2 | Taunt at Bat 2 ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person_3 | Taunt at Bat 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_ud_waiting_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Nest ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Orm ['danger']  
+== turn 57 fight | at None | None
+  > Orm uses Sweeping Strike on Bat 2, and misses. It rears up on its hind legs, ready to strike Orm next turn.
+  > Bat 1 towers over Orm, about to come down.
+  > Bat 2 towers over Orm, about to come down.
+  > Bat 3 towers over Orm, about to come down.
+  > Nest 8/8 · Orm 13/13 | against you: Bat 1 1/1 · Bat 2 1/1 · Bat 3 1/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person | Melee Attack at Bat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3 | Melee Attack at Bat 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:item-amaranth_gathered:region__party_1 | Use an amaranth on Nest ['danger']  
+  R fight:item-amaranth_gathered:region__s1_ud_waiting_person | Use an amaranth on Orm ['danger']  
+  R fight:item-bay_gathered:region__party_1 | Use a bay on Nest ['danger']  
+  R fight:item-bay_gathered:region__s1_ud_waiting_person | Use a bay on Orm ['danger']  
+== turn 58 fight | at None | None
+  > Nest strikes at Bat 2 and misses.
+  > Bat 3 uses Maul on Orm, and misses.
+  > Bat 2 uses Maul on Orm, and misses.
+  > Bat 1 towers over Orm, about to come down.
+  > Nest 8/8 · Orm 13/13 | against you: Bat 1 1/1 · Bat 2 1/1 · Bat 3 1/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person | Melee Attack at Bat 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Orm fight this turn []  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3 | Melee Attack at Bat 3 ['danger']  
+  R fight:cleave:region__s1_ud_choir_stair_foot_dwellers_person | Cleave at Bat 1 ['danger']  
+  R fight:cleave:region__s1_ud_choir_stair_foot_dwellers_person_2 | Cleave at Bat 2 ['danger']  
+  R fight:cleave:region__s1_ud_choir_stair_foot_dwellers_person_3 | Cleave at Bat 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person | Taunt at Bat 1 ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person_2 | Taunt at Bat 2 ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person_3 | Taunt at Bat 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_ud_waiting_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Nest ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Orm ['danger']  
+== turn 59 fight | at None | None
+  > Orm uses Cleave on Bat 1, and misses.
+  > Bat 1 uses Maul on Orm, and misses.
+  > Bat 1, Bat 2 and Bat 3 circle Orm, teeth bared, to come at once from both sides.
+  > Nest 8/8 · Orm 13/13 | against you: Bat 1 1/1 · Bat 2 1/1 · Bat 3 1/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person | Melee Attack at Bat 1 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Orm fight this turn []  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3 | Melee Attack at Bat 3 ['danger']  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person | Taunt at Bat 1 ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person_2 | Taunt at Bat 2 ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person_3 | Taunt at Bat 3 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_ud_waiting_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Nest ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Orm ['danger']  
+== turn None None | at None | None
+  [error] "not offered in the fight: fight:sweep:region__s1_ud_choir_stair_foot_dwellers_person (Orm acts now)"
+  aims: []
+== turn 60 fight | at None | None
+  > Orm hits Bat 1 with the longsword, for 5. It falls. Orm grins: ‘Got 'em!’
+  > Bat 3's bite misses Orm.
+  > Bat 2 bares its teeth at Orm.
+  > Nest 8/8 · Orm 13/13 | against you: Bat 1 0/1 · Bat 2 1/1 · Bat 3 1/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_3 | Melee Attack at Bat 3 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:item-amaranth_gathered:region__party_1 | Use an amaranth on Nest ['danger']  
+  R fight:item-amaranth_gathered:region__s1_ud_waiting_person | Use an amaranth on Orm ['danger']  
+  R fight:item-bay_gathered:region__party_1 | Use a bay on Nest ['danger']  
+  R fight:item-bay_gathered:region__s1_ud_waiting_person | Use a bay on Orm ['danger']  
+== turn 61 fight | at None | None
+  > Nest hits Bat 3 with the shortsword, for 6. It falls. Nest stands over what is left a moment, breathing hard, and does not look pleased.
+  > Bat 2's bite catches Orm, for 5.
+  > Bat 2's bite misses Orm.
+  > Nest 8/8 · Orm 8/13 | against you: Bat 1 0/1 · Bat 2 1/1 · Bat 3 0/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  R fight:item-amaranth_gathered:region__party_1 | Use an amaranth on Nest ['danger']  
+  R fight:item-amaranth_gathered:region__s1_ud_waiting_person | Use an amaranth on Orm ['danger']  
+  R fight:item-bay_gathered:region__party_1 | Use a bay on Nest ['danger']  
+  R fight:item-bay_gathered:region__s1_ud_waiting_person | Use a bay on Orm ['danger']  
+== turn 62 fight | at None | None
+  > Nest strikes at Bat 2 and misses.
+  > Nest 8/8 · Orm 8/13 | against you: Bat 1 0/1 · Bat 2 1/1 · Bat 3 0/1
+  aims: []
+  P fight:melee:region__s1_ud_choir_stair_foot_dwellers_person_2 | Melee Attack at Bat 2 ['danger']  
+  P fight:flee:region__s1_ud_waiting_person | Flee []  
+  P fight:auto | Let Orm fight this turn []  
+  R fight:defend:region__s1_ud_waiting_person | Defend ['danger']  
+  R fight:prepare_charge:region__s1_ud_waiting_person | Prepare Charge ['danger']  
+  R fight:second_wind:region__s1_ud_waiting_person | Second Wind ['danger']  
+  R fight:taunt:region__s1_ud_choir_stair_foot_dwellers_person_2 | Taunt at Bat 2 ['danger']  
+  R fight:vigor_up:region__s1_ud_waiting_person | Steel Yourself ['danger']  
+  R fight:wait:region__s1_ud_waiting_person | Wait ['danger']  
+  R fight:take_high_ground:region__s1_ud_waiting_person | Take the high ground ['danger']  
+  R fight:guard:region__party_1 | Guard at Nest ['danger']  
+  R fight:guard:region__s1_ud_waiting_person | Guard at Orm ['danger']  
+== turn 63 outcome | at region__s1_ud_choir_stair_foot | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > Orm hits Bat 2 with the longsword, for 3. It falls.
+  > The fight is won.
+  > The cantors’ chest stands open.
+  > Provisions: Food for 1 day · Nest's candle, 20 minutes left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:6"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_lift', 'Get Hamo Hogg up, and bring him out.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_lift | Resolve to get Hamo Hogg up []  
+  P region__s1_overdue#talk | Ask Hamo Hogg to come with you ['exploration']  
+  P company/0:Gather up what lies here, for Nest | Gather up what lies here, for Nest ['payoff']  2
+  R region__s1_ud_choir_stair_foot_order_gift#look | Take a crystal orb out of the cantors' chest for Nest ['payoff']  
+  R company/0:Search here | Search here   20
+  R region__s1_ud_choir_stair_foot_short#look | Lift the stone bar from the narrow door ['exploration', 'knowledge']  
+  R region__s1_ud_choir_stair_foot_find0#look | Collect a coil of rope for Nest   
+  R region__s1_ud_choir_stair_foot_find1#look | Collect a singing bowl for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_gem0#look | Collect a tiny musgravite cabochon for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_order/0:Put in a torch | Put a torch in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a handful of amaranth | Put a handful of amaranth in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a sprig of bay | Put a sprig of bay in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a stone reed | Put a stone reed in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a cantor's token | Put a cantor's token in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a rose-quartz note | Put a rose-quartz note in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a shortsword | Put a shortsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Studded leather armor | Put studded leather armor in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Thieves' tools | Put thieves' tools in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a longsword | Put a longsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Chain mail | Put chain mail in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a ten-foot pole | Put a ten-foot pole in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a candle | Put a candle in the cantors' chest   
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_choir_choir_hall/0:Risk the humming thing — Nest goes first | To the choir — risk the humming thing — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Look closely | Look closely at the humming thing ['exploration']  2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Prod it with the pole | Prod the humming thing with the pole ['exploration']  2
+  R exit:region__s1_ud_porch_stair_head | Up to the head of the stair ['exploration']  3
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'roused'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 140
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 140
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   113
+== turn 64 outcome | at region__s1_ud_choir_stair_foot | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > Nest takes a crystal orb from the cantors’ chest.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:6"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_lift', 'Get Hamo Hogg up, and bring him out.'), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_lift | Resolve to get Hamo Hogg up []  
+  P region__s1_overdue#talk | Ask Hamo Hogg to come with you ['exploration']  
+  P company/0:Gather up what lies here, for Nest | Gather up what lies here, for Nest ['payoff']  2
+  R region__s1_ud_choir_stair_foot_short#look | Lift the stone bar from the narrow door ['exploration', 'knowledge']  
+  R company/0:Search here | Search here   20
+  R region__s1_ud_choir_stair_foot_find0#look | Collect a coil of rope for Nest   
+  R region__s1_ud_choir_stair_foot_find1#look | Collect a singing bowl for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_gem0#look | Collect a tiny musgravite cabochon for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_order/0:Put in a torch | Put a torch in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a handful of amaranth | Put a handful of amaranth in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a sprig of bay | Put a sprig of bay in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a stone reed | Put a stone reed in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a cantor's token | Put a cantor's token in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a rose-quartz note | Put a rose-quartz note in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a crystal orb | Put a crystal orb in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a shortsword | Put a shortsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Studded leather armor | Put studded leather armor in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Thieves' tools | Put thieves' tools in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a longsword | Put a longsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Chain mail | Put chain mail in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a ten-foot pole | Put a ten-foot pole in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a candle | Put a candle in the cantors' chest   
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_choir_choir_hall/0:Risk the humming thing — Nest goes first | To the choir — risk the humming thing — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Look closely | Look closely at the humming thing ['exploration']  2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Prod it with the pole | Prod the humming thing with the pole ['exploration']  2
+  R exit:region__s1_ud_porch_stair_head | Up to the head of the stair ['exploration']  3
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'roused'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 140
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 140
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   113
+== turn 65 outcome | at region__s1_ud_choir_stair_foot | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > Hamo Hogg falls in beside you, keeping close.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:6"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P company/0:Gather up what lies here, for Nest | Gather up what lies here, for Nest ['payoff']  2
+  P region__s1_ud_choir_stair_foot_short#look | Lift the stone bar from the narrow door ['exploration', 'knowledge']  
+  R company/0:Search here | Search here   20
+  R region__s1_ud_choir_stair_foot_find0#look | Collect a coil of rope for Nest   
+  R region__s1_ud_choir_stair_foot_find1#look | Collect a singing bowl for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_gem0#look | Collect a tiny musgravite cabochon for Nest ['payoff']  
+  R region__s1_ud_choir_stair_foot_order/0:Put in a torch | Put a torch in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a handful of amaranth | Put a handful of amaranth in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a sprig of bay | Put a sprig of bay in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a stone reed | Put a stone reed in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a cantor's token | Put a cantor's token in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a rose-quartz note | Put a rose-quartz note in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a crystal orb | Put a crystal orb in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a shortsword | Put a shortsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Studded leather armor | Put studded leather armor in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Thieves' tools | Put thieves' tools in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a longsword | Put a longsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Chain mail | Put chain mail in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a ten-foot pole | Put a ten-foot pole in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a candle | Put a candle in the cantors' chest   
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_stair_head | Up to the head of the stair ['exploration']  3
+  R exit:region__s1_ud_choir_choir_hall/0:Risk the humming thing — Nest goes first | To the choir — risk the humming thing — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Look closely | Look closely at the humming thing ['exploration']  2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Prod it with the pole | Prod the humming thing with the pole ['exploration']  2
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'roused'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 140
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 140
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   113
+== turn 66 outcome | at region__s1_ud_choir_stair_foot | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > Nest takes a tiny musgravite cabochon.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P region__s1_ud_choir_stair_foot_find1#look | Collect a singing bowl for Nest ['payoff']  
+  P region__s1_ud_choir_stair_foot_short#look | Lift the stone bar from the narrow door ['exploration', 'knowledge']  
+  R company/0:Search here | Search here   20
+  R region__s1_ud_choir_stair_foot_find0#look | Collect a coil of rope for Nest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a torch | Put a torch in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a handful of amaranth | Put a handful of amaranth in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a sprig of bay | Put a sprig of bay in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a stone reed | Put a stone reed in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a cantor's token | Put a cantor's token in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a rose-quartz note | Put a rose-quartz note in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a tiny musgravite cabochon | Put a tiny musgravite cabochon in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a crystal orb | Put a crystal orb in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a shortsword | Put a shortsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Studded leather armor | Put studded leather armor in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Thieves' tools | Put thieves' tools in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a longsword | Put a longsword in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in — Chain mail | Put chain mail in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a ten-foot pole | Put a ten-foot pole in the cantors' chest   
+  R region__s1_ud_choir_stair_foot_order/0:Put in a candle | Put a candle in the cantors' chest   
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_stair_head | Up to the head of the stair ['exploration']  3
+  R exit:region__s1_ud_choir_choir_hall/0:Risk the humming thing — Nest goes first | To the choir — risk the humming thing — Nest goes first ['exploration', 'danger'] ['trap', 'unlooked'] 2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Look closely | Look closely at the humming thing ['exploration']  2
+  R exit:region__s1_ud_choir_choir_hall/0:Look at the humming thing/0:Prod it with the pole | Prod the humming thing with the pole ['exploration']  2
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters', 'roused'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 140
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 140
+  R company/0:Gather up what lies here, for Nest | Gather up what lies here, for Nest   2
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   113
+== turn 67 arrive | at region__s1_ud_porch_stair_head | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the head of the stair
+  > A stone door stands closed across it on its pivot, its edge sunk a finger’s breadth into the floor.
+  > Provisions: Food for 1 day · Nest's candle, 10 minutes left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P exit:region__s1_ud_porch_gallery | To the echoing gallery ['exploration']  2
+  P exit:region__s1_ud_choir_stair_foot | Down to the foot of the stair []  3
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 130
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 130
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   110
+== turn 68 arrive | at region__s1_ud_porch_gallery | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the echoing gallery
+  > A gallery that bends, and bends again, so that what you say runs on ahead of you round the corners and comes back changed.
+  > The little dragons are here: pseudodragons. Each is a dragon no bigger than a cat.
+  > They are watching you. In 8 minutes they will be on you.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P region__s1_ud_porch_gallery_dwellers/0:Attack | Attack the little dragons ['danger'] ['fight'] 10
+  P exit:region__s1_ud_porch_doors | To the hall of doors ['exploration']  2
+  P region__s1_ud_porch_gallery_coins#look | Look at scattered coins ['exploration']  
+  R exit:region__s1_ud_porch_stair_head | To the head of the stair   2
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+== turn 69 arrive | at region__s1_ud_porch_doors | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the hall of doors
+  > Your footsteps come back to you a little higher than you made them.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P region__s1_ud_porch_doors_coins#look | Look at scattered coins ['exploration']  
+  P exit:region__s1_ud_porch_mouth | To the mouth of the hall ['exploration']  2
+  R company/0:Search here | Search here  ['gutters'] 20
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_listening | To the listening-room   2
+  R exit:region__s1_ud_porch_gallery | To the echoing gallery   2
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters', 'roused'] 130
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters', 'roused'] 130
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   106
+== turn 70 arrive | at region__s1_ud_porch_mouth | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the mouth of the hall
+  > Somewhere far in, something is humming.
+  > Provisions: Food for 1 day · Nest's candle, put out with 10 minutes left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P exit:region__s1_ud | Down to the stair under the fallen stones ['exploration']  2
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud_porch_doors | To the hall of doors   2
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark  ['roused'] 130
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['roused'] 130
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   104
+== turn 71 arrive | at region__s1_ud | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 1}
+  > the stair under the fallen stones
+  > The stair ends at a round mouth in the rock, older than the fell above it.
+  > Provisions: Food for 1 day · Nest's candle, 10 minutes left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P exit:region__s1_ud_porch_mouth | Into the old halls under the fell by the way in []  2
+  P exit:region__s1_wood_stones | Up to the fallen stones on the shoulder of the fell []  2
+  R company/0:Search here | Search here  ['gutters'] 20
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour  ['gutters'] 60
+  R company/0:Wait until dark | Wait until dark  ['gutters'] 130
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['gutters'] 130
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_green | Out to the bailey of Vinefast   102
+== turn 72 arrive | at region__s1_wood_stones | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 0}
+  > the fallen stones on the shoulder of the fell
+  > On the shoulder of the fell a bare outcrop rises out of the scree, smooth as a pebble.
+  > The light is going: nobody climbs the gill in the dark.
+  > Sky: An old crescent moon.
+  > Provisions: No food · Nest's candle, put out with 10 minutes left · 2 torches, 1 candle to spare.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P exit:region__s1_wood_ride | To the drove-way ['exploration']  50
+  P region__s1_wood_doorstone#look | Listen at the humming stone ['wonder']  
+  P travel:region__s1_green | To the bailey of Vinefast []  100
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_ud | Down to the stair under the fallen stones   2
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   120
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   120
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_wood_edge | To the head of the lane   80
+  R travel:region__s1_shop | To Holmes's store   101
+  R travel:region__s1_taproom | To Jessen's house ['exploration']  101
+  R travel:region__s1_shrine | To the shrine of Camulus   101
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   101
+  R travel:region__s1_approach | To the road down into Vinefast   110
+  R travel:region__s1_ud_choir_stair_foot | Down to the foot of the stair   13
+== turn None None | at None | None
+  [error] "not offered: exit:region__s1_wood_edge"
+  aims: []
+== turn 73 arrive | at region__s1_green | Nest, human thief, 8 of 8 | purse {'coin': 12, 'rations': 0}
+  > the bailey of Vinefast
+  > The Bitterwater runs by below the houses, and beyond the roofs lies the Swanswater.
+  > A room of glass lies in the scree it fell on, down the last field.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:5"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('region__s1_stake_home', "Bring Hamo Hogg up to Jessen's."), ('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:region__s1_stake_home | Resolve to bring Hamo Hogg up to Jessen's []  
+  P regions1debt__collector#talk | Talk to Alma — ask what she has come for ['exploration', 'knowledge']  
+  P region__s1_gt_nell#talk | Talk to Elspie — ask where her goat went ['knowledge']  
+  P exit:region__s1_wood_edge | Into the fell above Vinefast by the lane up out of the town ['exploration'] ['night'] 20
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R talk_to(region__s1_overdue) | Talk to Hamo Hogg   
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_shop | To Holmes's store   1
+  R exit:region__s1_taproom | To Jessen's house ['companionship']  1
+  R exit:region__s1_ck_shop | To the clockmaker's shuttered shop   1
+  R exit:region__s1_approach | To the road down into Vinefast   10
+  R exit:region__s1_shrine | To the shrine of Camulus   1
+  R exit:region__t30 | To the country about Vinefast   10
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   20
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   20
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell  ['night'] 100
+  R travel:region__s1_ud_choir_stair_foot | Down to the foot of the stair  ['night'] 113
+== turn 74 arrive | at region__s1_taproom | Nest, human thief, 8 of 8 | purse {'coin': 32, 'rations': 0}
+  > Jessen's house
+  > A fire of peat and heather in the middle of the floor, and the smoke going up through a gap in the slates.
+  > ‘You went on past the porch?’ says Jessen. ‘Into the singing?’ A long look at you. ‘They say you come out of there hearing it for a month. Eat on the house tonight, and tell me if you do.’
+  > ‘Hamo Hogg!’ says Jessen, and counts twenty coin out of the Company’s box.
+  [company] ["Orm, human warrior, 8 of 13"]
+  [bonds] ["Talons, grim: acquainted", "Jessen, tender: acquainted", "Hamo Hogg, impoverished: trusted"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('regions1debt__due_ask', 'A stranger on the green has come for something the town owes. Ask her what.')]
+  P follow:regions1debt__due_ask | Resolve to ask her what []  
+  P region__s1_innkeeper#talk | Jessen: what the matter is in Vinefast ['exploration', 'payoff', 'knowledge']  
+  P region__s1_traveller#talk | Jocelyn: whether she would come along ['companionship', 'knowledge']  
+  P region__s1_cards#look | Sit down across from Morwen Ashlock and let her deal you in, a penny a hand · 1 coin ['exploration']  
+  R use_item(region__s1_green_bay_1,region__member_s1_ud_waiting_person) | Use a sprig of bay on Orm   
+  R region__s1_overdue#talk | Talk to Hamo Hogg ['knowledge']  
+  R region__s1_ud_waiting#talk | Talk to Orm ['knowledge']  
+  R exit:region__s1_green | To the bailey of Vinefast   1
+  R mend:use_item(region__s1_green_amaranth_1,region__member_s1_ud_waiting_person) | Use a handful of amaranth on Orm   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   20
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   20
+  R company/0:Put out Nest's light for good | Put out Nest's light for good   1
+  R light_item(region__s1_merchant_torch_1) | Light a torch   
+  R light_item(region__s1_ud_waiting_person__candle) | Light a candle   
+  R travel:region__s1_shop | To Holmes's store   2
+  R travel:region__s1_shrine | To the shrine of Camulus   2
+  R travel:region__s1_ck_shop | To the clockmaker's shuttered shop   2
+  R travel:region__s1_approach | To the road down into Vinefast   11
+  R travel:region__s1_wood_edge | To the head of the lane ['exploration'] ['night'] 21
+  R travel:region__s1_wood_stones | To the fallen stones on the shoulder of the fell  ['night'] 101
+  R travel:region__s1_ud_choir_stair_foot | Down to the foot of the stair  ['night'] 114

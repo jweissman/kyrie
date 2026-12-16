@@ -1,0 +1,2 @@
+world suviduba, as human/warrior/Aud, at c97fb7011 (origin/shapes-1219) (the terminal runner, headless; no stock opening asked: the runner's --world begins the origin's errand)
+model claude-sonnet-5-5 (claude -p, tools held to send.sh, show.py and its own log and report); prompt scripts/cold-play/prompt.md; judged by scripts/cold-play/judge.sh on the reference loop's version 2, the same model, its tools held to the round's folder
