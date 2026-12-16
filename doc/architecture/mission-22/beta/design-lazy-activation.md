@@ -454,6 +454,17 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    afresh (lists of 11,000 entities and 24,000 initial facts, names of 24,000 `at` facts), once a module, twenty times a
    take-up. Placing once a take-up asks the installs after the first to read unplaced lists, and what they write
    follows what they read (a recruit's proficiencies in the catalog's order, OR-9360): not tried here.
+20. **15's precondition, built** (OR-9360). What a member could wield is said of the kinds they carry (CreatureFacts:
+   belongings.kyr's equip_item, its one reader, equips what a member owns), not of every kind the world holds; and the
+   Numbered House's mirror is withheld only where the company stands at its ring (`when capable(party, light) and
+   at(party, reckoning)`), not wherever its torch is lit. Every world's record moves once (the kept trace re-pinned:
+   it comes where it came). The oracle over the golden walk: held through the first frame (`--frame`), its record now
+   differs from the walk installed whole only where a far placement's catch-up writes (the walk's lines 36, 37, 46, 47
+   and 51, counted from 0, as before), no longer at 4, 12 and 29 (a recruit's proficiencies). With start-1221-due's commit (d67bb9aaf)
+   applied over it, the howe and the arcology held to their day and taken up between turns as the page takes them up,
+   the record is the same: the three commands that refuted 15 (0, 4 and 11) are the walk installed whole's. That
+   experiment, measured over this (interleaved, warm, quickest of three): the take-up between frames 876 -> 621 ms, the
+   first act pressed at once 3567 -> 3323 (the walk whole, 3139-3170). Not landed here: it is 15's step, the lead's.
 
 ## The next deferrals, in order
 

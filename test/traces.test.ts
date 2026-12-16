@@ -36,6 +36,10 @@ import { Traces, type Kept } from '../src/cli/traces';
 // so the stair under the fallen stones is one down from the hill, and each deep's shortcuts and its floors' climbs go
 // one level, which moves the world's key at the first step; the three steps go nowhere under ground, and it comes
 // where it came.
+// Re-pinned again, 21 December (takeup-1221, OR-9360): what a member could wield is said of the kinds they carry, not
+// of every kind the world holds (belongings.kyr's equip_item, its one reader, equips what a member owns), and the
+// Numbered House's mirror is withheld only where the company stands at its ring, which moves the world's key at the
+// first step; the three steps equip nothing and go nowhere near the House, and it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

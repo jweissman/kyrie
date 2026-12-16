@@ -604,6 +604,12 @@ Feature: Start-up and loading
       world's record once, its traces re-pinned with that reason), and the arcology's mirror's withholding read where
       the company stands, not wherever its torch is lit; then the howe and the arcology declared due again, the oracle
       (every command's record) byte for byte
+    Note: the precondition built (takeup-1221, design-lazy-activation.md 20): proficient said of the kinds a member
+      carries, the mirror withheld only where the company stands at its ring; every world's record moved once, the kept
+      trace re-pinned (it comes where it came). With start-1221-due's commit applied over it, the walk as the page plays
+      it differs from the walk installed whole only where far placements' catch-up writes (lines 36, 37, 46, 47 and 51
+      from 0, as before): commands 0, 4 and 11 the same. Measured so (interleaved, warm): the take-up 876 -> 621 ms, the first act
+      pressed at once 3567 -> 3323. Open until the howe and the arcology are declared due on main
     When: M22-beta, Instruments
 
   @OR-9363 @P1 @requirement
