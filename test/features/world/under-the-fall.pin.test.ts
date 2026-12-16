@@ -89,7 +89,7 @@ describe('a new life begun under the fall in the old adit', () => {
     expect(rows(s).some(x => /^Lift the fallen prop/.test(x.label))).toBe(false);
     // With Dai along his word is the one thing to do at the prop, offered as itself (the golden walk's
     // adit__prop#look).
-    await step(/^Let Dai call Ivor off the fallen prop/);
+    await step(/^Let Dai call Ivor off the prop/);
     expect([holds('state', 'adit__prop', 'adit__raised'), holds('adit__ivorHailed', 'party')]).toEqual([true, true]);
     await step(/^Up to the old drift's mouth/);
     // Out in the open: Dai goes home grateful; the way down is the drove road into the town.
@@ -114,7 +114,7 @@ describe('a new life begun under the fall in the old adit', () => {
     s = await fight(r, s);
     // Ivor heard on the prop in the dark, and tricked off it; the prop heaved blind.
     journey.roll('pass');
-    try { s = await take(r, s, /^Shout that the reeve's men are on the road/); } finally { journey.roll(); }
+    try { s = await take(r, s, /^Shout that the reeve's men come/); } finally { journey.roll(); }
     expect(w().test(ModuleWriter.call('knows', 'party', 'adit__ivor_fled'))).toBe(true);
     s = await take(r, s, /^Feel along the fallen prop in the dark/);
     s = await take(r, s, /^Up to the old drift's mouth/);
@@ -156,7 +156,7 @@ describe('a new life begun under the fall in the old adit', () => {
       }
       s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
       journey.roll('pass');
-      try { s = await take(r, s, /^Shout that the reeve's men are on the road/); } finally { journey.roll(); }
+      try { s = await take(r, s, /^Shout that the reeve's men come/); } finally { journey.roll(); }
       for (const words of [/^Heave the fallen prop up alone/, /^Up to the old drift's mouth/]) {
         s = await take(r, s, words);
       }
@@ -195,7 +195,7 @@ describe('the knot under the fall', () => {
         expect(holds('knows', 'party', 'adit__ivor_home')).toBe(true);
       } else {
         s = await rolled(s, /^Tell Ivor over the fallen prop/, 'fail');
-        s = await rolled(s, /^Shout that the reeve's men are on the road/, 'fail');
+        s = await rolled(s, /^Shout that the reeve's men come/, 'fail');
         expect(rows(s).some(x => /^Shout that the reeve|^Tell Ivor over/.test(x.label))).toBe(false);
         s = await take(r, s, /^Collect an old miner's pinch-bar/);
         s = await prop(s, /^Push the old pinch-bar out under the fallen prop/);
