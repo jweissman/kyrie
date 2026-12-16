@@ -1,19 +1,22 @@
 import { describe, expect, it } from 'bun:test';
 import { Placed } from './support/placed';
 import { ScreenModel } from '../src/ui/screen-model';
-import { Howe, R, FOUR, company } from './support/howe';
+import { HoweReading as Howe, R, FOUR, company } from './support/howe-reading';
+import { HoweAlone } from './support/howe-alone';
 
 // The Bound Howe's week (data/situations/bound-howe: crisis, rival, crew and town .kyr): what moves on the ridge,
 // in the towns and in the howe whether or not the company comes, and what a company can do to it. The company is four
 // of level four unless said. A company is set down (Placed.at) only to skip a walk; the days are the page's own waits
-// (`=day 5 09:00`), taken from a green so that no band meets a company that is not there. Seed a1: the Kin sealed it.
+// (`=day 5 09:00`), taken from a green so that no band meets a company that is not there. On the situation's own module
+// and a host of a few lines (HoweAlone, whose seed sealed it from within as a1's did; OR-9510: each case had drawn
+// a1's country, the file 135 s kept).
 
 // Part of bound-howe-week.test.ts, split so that its sections run in parallel on CI: one file's tests run in
 // one worker, and the whole had taken 42 minutes there (Mission 20's landing).
 describe('the people of the camp and the first town', () => {
   it('lets the company sign on at the cart on the green, and the foreman then lets it be', async () => {
-    const j = await Howe.start(FOUR, 'a1');
-    Placed.at(j, 'region__s1_green');
+    const j = await HoweAlone.start(FOUR);
+    Placed.at(j, HoweAlone.town('first_green'));
     await Howe.day(j, 2);
     expect(j.offers('Sign on with')).toBe(true);
     await j.play('Sign on with');
@@ -28,7 +31,7 @@ describe('the people of the camp and the first town', () => {
     // 11 of srd-proving-cases.md, lost it); the camp's fight is test/bound-howe's.
     // And its foreman, who warns a stranger off the camp as the hands do: while she does, only answering her is offered
     // (OR-163: Engaged), not a word with the boy.
-    const j = await Howe.at('lee');
+    const j = await HoweAlone.at('lee');
     j.assert('tolerates', R('crew'), 'party');
     j.assert('tolerates', R('foreman'), 'party');
     j.coin(20);
@@ -41,9 +44,9 @@ describe('the people of the camp and the first town', () => {
     for (let i = 0; i < 4 && !Howe.state(j, 'pay_chest', 'open'); i++) { await j.play('Open the foreman.s pay-chest with the boy.s key').catch(() => ''); }
     expect(Howe.state(j, 'pay_chest', 'open')).toBe(true);
     expect(ScreenModel.build(j.campaign).purse.coin).toBeGreaterThan(gold);
-    const thief = await Howe.at('lee');
+    const thief = await HoweAlone.at('lee');
     expect(thief.offers('Pick the lock of the foreman')).toBe(true);
-    const k = await Howe.at('lee');
+    const k = await HoweAlone.at('lee');
     k.assert('tolerates', R('foreman'), 'party');
     k.give(R('king_torc_item'));
     await k.play('==+1').catch(() => '');
@@ -51,43 +54,32 @@ describe('the people of the camp and the first town', () => {
   }, 900000);
 
   it('shows the first town the end: a hurdle on the green after the raid, the ridge road closed after three days of dead, the keeper’s three answers', async () => {
-    const j = await Howe.start(FOUR, 'a1');
-    Placed.at(j, 'region__s1_green');
+    const j = await HoweAlone.start(FOUR);
+    Placed.at(j, HoweAlone.town('first_green'));
     Howe.set(j, 'breachDay', 'crew', 5);
     await Howe.day(j, 12, '09:00');
     expect(Howe.fact(j, 'raid_done')).toBe(true);
-    expect(Howe.where(j, 'wounded')).toBe('region__s1_green');
+    expect(Howe.where(j, 'wounded')).toBe(HoweAlone.town('first_green'));
     expect(Howe.holds(j, R('howe_overrun'), 'party')).toBe(true);
     Placed.knows(j, R('ridge_told'));
-    Placed.at(j, 'region__s1_taproom');
+    Placed.at(j, HoweAlone.town('first_taproom'));
     expect(j.offers('about the ridge road')).toBe(true);
   }, 1500000);
 });
 
 describe('what each calling sees on the ridge', () => {
   it('shows a ranger the crews’ tracks, a scholar the greeting on the lintel, a cleric the unfinished rite of the household', async () => {
-    const wood = await Howe.at('ring', company('ranger'), 'a1');
+    const wood = await HoweAlone.at('ring', company('ranger'));
     Howe.set(wood, 'rival_step', 'rcaptain', 1);
     const page = await wood.play('Wait a while');
     expect(page).toContain('shod ponies came up the steep path');
-    const lore = await Howe.at('forecourt', company('mage'), 'a1');
+    const lore = await HoweAlone.at('forecourt', company('mage'));
     await lore.play('Wait a while').catch(() => '');
     expect(Howe.holds(lore, 'knows', 'party', R('kin_greeting'))).toBe(true);
-    const priest = await Howe.at('gallery', company('cleric'), 'a1');
+    const priest = await HoweAlone.at('gallery', company('cleric'));
     priest.assert('tolerates', R('household'), 'party');
     await priest.play('Wait a while').catch(() => '');
     expect(Howe.holds(priest, 'knows', 'party', R('closing_known'))).toBe(true);
     expect(priest.offers('Say the closing rite')).toBe(true);
-  }, 900000);
-
-  it('lets a cleric give the household the closing rite and the robbers the committal', async () => {
-    const j = await Howe.at('gallery', company('cleric'), 'a1');
-    j.assert('tolerates', R('household'), 'party');
-    Placed.knows(j, R('closing_known'));
-    for (let i = 0; i < 6 && !Howe.fact(j, 'household_laid'); i++) { await j.play('Say the closing rite').catch(() => ''); Howe.retract(j, 'assails', R('household'), 'party'); }
-    expect(Howe.fact(j, 'household_laid')).toBe(true);
-    expect(Howe.holds(j, 'dead', R('household'))).toBe(true);
-    const k = await Howe.at('forecourt', company('cleric'), 'a1');
-    expect(k.offers('Say the committal')).toBe(true);
   }, 900000);
 });

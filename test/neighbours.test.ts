@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
+import { Kept } from './support/kept';
 
-const start = async (classId = 'warrior', seed = 'kahitude') => Journey.of(await DrawnWorld.start(seed, { origin: 'debt',
-  party: [{ name: 'Ralf', raceId: 'human', classId }] }, NodeBundleSource.shared));
+// Drawn once a process for each calling and seed, and resumed for each case (Kept.drawn; OR-9510: nine draws of
+// kahitude, one a case).
+const start = async (classId = 'warrior', seed = 'kahitude') => (await Kept.drawn(seed, { origin: 'debt',
+  party: [{ name: 'Ralf', raceId: 'human', classId }] })).journey;
 const r = (id: string) => `region__${id}`;
 
 // The first town's own people (data/generation/town/neighbours.kyrt): a scholar, an acolyte and an apprentice, what the

@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
+import { Kept } from './support/kept';
 import { ScreenModel } from '../src/ui/screen-model';
 
-const start = async (seed = 'kahitude') => Journey.of(await DrawnWorld.start(seed, { origin: 'debt',
-  party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared));
-const source = async (seed = 'kahitude') => [...((await WorldAssembler.assemble(seed, NodeBundleSource.shared, {})).source as
-  unknown as { files: Map<string, string> }).files.values()].join('\n');
+// Drawn once a process and resumed for each case (Kept.drawn), and the assembled country's text read once (OR-9510:
+// eight draws of kahitude and an assembly a case that read its text).
+const start = async (seed = 'kahitude') => (await Kept.drawn(seed, { origin: 'debt',
+  party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] })).journey;
+const sources = new Map<string, Promise<string>>();
+const source = (seed = 'kahitude') => sources.get(seed) ?? sources.set(seed, WorldAssembler.assemble(seed,
+  NodeBundleSource.shared, {}).then(w => [...(w.source as unknown as { files: Map<string, string> }).files.values()]
+  .join('\n'))).get(seed)!;
 const r = (id: string) => `region__${id}`;
 
 // Small situations played and not paid (troubles.kyrt, conflict.kyrt): someone missing, someone to escort, odd animals,

@@ -9,6 +9,8 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { DeepArgument } from '../src/world/deep/deep-argument';
 import { TopicGrounds } from '../src/ui/topic-grounds';
+import { Journey } from '../src/session/journey';
+import { Kept } from './support/kept';
 
 // An argument with consequences (Proof B): Highburgh's priest holds that the Delvers' wall must stay shut, and will not
 // pray for, heal or raise whoever opens it. The company can argue it out, each way once, at odds the page states:
@@ -17,7 +19,14 @@ import { TopicGrounds } from '../src/ui/topic-grounds';
 // again is held to; a threat, a lie found out, the stair opened in defiance or the promise broken shut the shrine
 // to the company for good, and the shrine shows it.
 class Shrine {
-  static async start() {
+  // Made once a process and resumed for each case (Kept.of; OR-9510: each case had assembled wren and walked to the
+  // stair, seven assemblies in the file).
+  static async start(): Promise<PlaySession> {
+    return (await Kept.of('deep-argument: wren, a wanderer warrior at the walled stair, the bane unknown',
+      async () => Journey.of(await this.made()))).session;
+  }
+  // Made afresh: for a case that changes what the country is assembled from.
+  static async made() {
     const w = await WorldAssembler.assemble('wren', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'wren', w.source);
@@ -128,7 +137,7 @@ describe('the walled stair, argued at the shrine', () => {
   it('is argued in the ways its public content names', async () => {
     DeepArgument.said.moves.push({ id: 'bell', label: 'Ring the shrine bell for {priest}', check: 'persuasion, dc_easy',
       yes: '{priest} listens to the bell.', no: '{priest} does not listen.' });
-    try { expect(Shrine.names(await Shrine.start())).toContain('Ring the shrine bell for Baern · an even chance · one try'); } finally {
+    try { expect(Shrine.names(await Shrine.made())).toContain('Ring the shrine bell for Baern · an even chance · one try'); } finally {
       DeepArgument.said.moves.pop();
     }
   }, 120000);

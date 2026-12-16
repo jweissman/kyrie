@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
-import { DrawnWorld } from '../src/composition/drawn-world';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { Glanced } from './support/glanced';
+import { Kept } from './support/kept';
 
 // The debt followed, as the player chooses it (nothing is followed for them: the owner, 12 November).
-const debtor = async () => Journey.of(Glanced.following(await DrawnWorld.start('kahitude', { origin: 'debt', chain: 'salvage',
-  party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared)));
+// Drawn once a process and resumed for each case (Kept.drawn; OR-9510: six draws of kahitude, one a case).
+const debtor = async () => Journey.of(Glanced.following((await Kept.drawn('kahitude', { origin: 'debt', chain: 'salvage',
+  party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] })).journey.session));
 
 // The landing at Thornhaven, the debt's way to the inn: the page had led with Stoneking's mound beside it, "further
 // in", where the mummy that kills a newcomer waits; the inn no longer told of deep halls, but the town led there. A
@@ -75,7 +75,7 @@ describe('the hobs’ store, after a parley', () => {
     const steps = ['Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford'];
     const leads = async (raceId: string, classId: string) => {
       const party = [{ name: 'Mialee', raceId, classId }];
-      const j = Journey.of(await DrawnWorld.start('kahitude', { origin: 'debt', chain: 'salvage', party }, NodeBundleSource.shared));
+      const j = (await Kept.drawn('kahitude', { origin: 'debt', chain: 'salvage', party })).journey;
       await j.play(...steps);
       return Glanced.of(j.session).glance.acts.map(a => a.label).join(' | ');
     };
