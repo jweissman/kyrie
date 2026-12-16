@@ -95,8 +95,10 @@ export class LocalKinds {
   private isCalling(id: string): boolean {
     return Object.hasOwn(this.callings, id) || Object.hasOwn(Canon.classes, Canon.resolve('classes', id));
   }
-  // What a calling is not given by the one it is like: the encyclopedia's words of it, and whether it is playable.
-  private static readonly unlike = ['life', 'defined', 'becomes', 'regard', 'gather', 'paid', 'practice', 'playable'];
+  // What a calling is not given by the one it is like: the encyclopedia's words of it, whether it is playable, and the
+  // standing it is the own calling of (one like the commoner's is not the commoner's standing's: OR-8850).
+  private static readonly unlike = ['life', 'defined', 'becomes', 'regard', 'gather', 'paid', 'practice', 'playable',
+    'standing'];
   // A calling of the module's own (OR-8713), made from the one it is like: its hit die, arms, armour and slots that
   // one's, its qualities and techniques laid over, its encyclopedia's prose not inherited. Kept as it is made, so a
   // people declared after it in the module may take it up.

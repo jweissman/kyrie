@@ -24,9 +24,9 @@ Feature: Aims and the gold thread
     In: the way out of a site walked through
     Test: gives way at the fallen stones to the way on toward the working unseen below the stair
 
-  Scenario: The owner's commoner ranger on seed owner10 is led on for 160 moves, round nowhere and silent nowhere (OR-8094)
+  Scenario: A ranger on seed owner10 (the owner's was a commoner ranger, before OR-8850) is led on for 160 moves, round nowhere and silent nowhere (OR-8094)
     Spec: test/gold-rounds.test.ts
-    In: the gold on seed owner10, a commoner ranger from the oubliette
+    In: the gold on seed owner10, a ranger from the oubliette
     Test: leads on for 160 moves, round nowhere and silent nowhere
 
   Scenario: goes down by the wheel on the gold alone, never twice in one place under one lead

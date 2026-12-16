@@ -30,7 +30,9 @@ describe('a calling in Kyr', () => {
     expect(made).toMatchObject({ name: 'Engineer', description: 'Keeps machines.', playable: true,
       hitDie: commoner.hitDie, weapons: commoner.weapons, proficiencies: commoner.proficiencies,
       attributes: { intelligence: 2, charisma: -1 }, abilities: [...commoner.abilities, 'take_high_ground'],
-      features: [{ level: 3, abilities: ['take_high_ground'] }] });
+      features: [...commoner.features ?? [], { level: 3, abilities: ['take_high_ground'] }] });
+    // Nor is it the commoner's standing's own calling (OR-8850).
+    expect(made.standing).toBeUndefined();
     // The encyclopedia's words are the commoner's own, not the engineer's.
     expect(made.life).toBeUndefined();
   });

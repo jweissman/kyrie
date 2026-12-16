@@ -1379,6 +1379,14 @@
       "abilities": [
         "defend"
       ],
+      "features": [
+        { "level": 3, "traits": ["fleet"] },
+        { "level": 6, "traits": ["held_mind"] },
+        { "level": 9, "traits": ["slippery"] },
+        { "level": 12, "traits": ["veteran"] },
+        { "level": 15, "traits": ["unbroken"] },
+        { "level": 18, "traits": ["weapon_master"] }
+      ],
       "playable": true,
       "adventuring": false,
       "standing": "commoner",
