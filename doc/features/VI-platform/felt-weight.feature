@@ -20,12 +20,23 @@ Feature: Weight measured as it is felt: pacing, responsiveness and readability a
     Status: open (9 Dec)
 
   @OR-9223 @P2 @requirement
-  Scenario: Every budget of exit condition 3 measured within two weeks
-    Wanted: A fresh world's start (scripts/performance/fresh-start.ts, kept from 28 November) and Play to the first act
-      in the browser, returning (the lead's measure, 24 November) measured again on main, their entries in
-      scripts/performance/readings.json replaced with the run's date and where it is written up, so that the exit
-      conditions (scripts/health/exit.ts, stale past two weeks since OR-9221) read them as measured; and the experience
-      gate's numbers read locally from a night's readings, not its kept band (scripts/quality/baseline.json's start
-      4.73 s, where the nightly of 16 December read 3.04 s) | the exit-gates builder, 21 December
+  Scenario: Every budget of exit condition 3 measured within two weeks: the fresh start again, a night's numbers read
+    Spec: test/small/health-performance.test.ts
+    In: the health meter's performance synthesis
+    Test: reads the gate tonight, else its kept CI baseline, and the instruments' kept readings
+    Status: closed (21 Dec, exit2-1221): a fresh world's start on s0 measured again (scripts/performance/fresh-start.ts
+      rounds s0 --rounds 3 through heavy.sh, the machine quiet: 4.35 s to 4.43 s, the median 4.39 s, against 3.87 s to
+      4 s on 28 November; parse 443 ms, drawing the country 1.78 s, composing the world 2.25 s), its entry in
+      scripts/performance/readings.json dated; and the experience gate's numbers kept on the health page by the
+      nightly (health.json's performance reading, its numbers) and read locally while fresh, before the kept band
+      (PerformanceSynthesis.night). The browser's first act, the remainder, is OR-9320
+    When: M22-beta, Instruments
+
+  @OR-9320 @P2 @requirement
+  Scenario: Play to the first act in the browser measured again
+    Wanted: Play to the first act in the browser, returning (scripts/performance/readings.json's play-first-act, the
+      lead's measure of 24 November, 10.9 s to 12.3 s) measured again on main, in CI's browser lane or the lead's
+      Chromium (a reading a builder cannot take on this machine), its entry replaced with the run's date, so that exit
+      condition 3 reads every budget as measured within two weeks | OR-9223's remainder (exit2-1221)
     Status: open (21 Dec)
     When: M22-beta, Instruments

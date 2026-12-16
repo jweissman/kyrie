@@ -43,6 +43,10 @@ contrasting adventure (the adit), and OR-9161, a ratchet on Kyr written beside a
 - OR-9223 (wanted, felt-weight): measure again a fresh world's start (fresh-start.ts through heavy.sh, an hour) and
   Play to the first act in the browser (CI's browser lane, or the lead's Chromium: a reading the builder cannot take
   here). Their entries in scripts/performance/readings.json replaced with the run's date.
+  Done for the fresh start (exit2-1221, OR-9223 closed): 4.35 s to 4.43 s on s0 through heavy.sh, the machine
+  quiet, against 3.87 s to 4 s on 28 November (the start has risen half a second); and the experience gate's numbers
+  now kept on the health page by the nightly and read locally while fresh, not the kept band. The browser's first act
+  is OR-9320, the lead's reading.
 - OR-7850 (the lead, performance, in the queue): the start's fall by deferral measured on CI. The numbers stay a
   direction, never the bar (the owner, 18 December); the condition asks them measured and said, and the fall shown.
 

@@ -107,8 +107,13 @@ export class HealthPageWriter {
       at, from, fresh: this.nightly },
       performance: { said: `${perf.length - unmet.length} of ${perf.length} of BRIEF.md §4's targets met`
         + (unmet.length ? `; ${this.list(unmet)}` : ''), at, from, fresh: this.nightly,
-      ...perf.length ? { score: this.nearness(perf) } : {} },
+      ...perf.length ? { score: this.nearness(perf) } : {}, numbers: this.numbers(readings) },
     };
+  }
+  // The gate's numbers as read tonight, each finite one, kept on the health page for a local reading (OR-9223).
+  static numbers(readings: Record<string, number | null>): Record<string, number> {
+    return Object.fromEntries(Object.entries(readings).filter((e): e is [string, number] => typeof e[1] === 'number'
+      && Number.isFinite(e[1])));
   }
   // How the Atlas census's reading begins where its strict pass holds (read again by the exit conditions).
   static readonly holds = 'the strict pass holds';
