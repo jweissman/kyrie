@@ -1302,3 +1302,12 @@ Feature: Authoring forms and their lint
     Spec: test/small/opening-scene.test.ts
     In: an opening in scene form
     Test: lowers the oubliette's stakes, talk, facts, flags, aims and clock from the script alone
+
+  @OR-9181 @P2 @defect
+  Scenario: A talk page's line told nowhere, or guarded inside an answer, is refused at its line
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: refuses a talk page's line told nowhere, or guarded inside an answer that tells it whatever holds
+    Status: closed (21 Dec, defects14-1221): ScenePages.talk refuses a line before a talk's first choice (it had been
+      lowered to nothing) and a guarded line within an answer (its guard had been dropped, the line told whatever held),
+      each at its line, with what to write instead
