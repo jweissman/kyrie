@@ -122,6 +122,8 @@ this help the player forget the interface and become interested in what happens 
     (the owner, 18 December; asks/2026-12-18-performance-direction.md): each measured and said unmet while it is, never
     dropped, and first forcing deferred generation under compactification.
   - The fixes are incremental computation, not a language port.
+  - Performance serves the inner loop first (OR-9508), then headroom: visual processing, motion design and deeper
+    players and themes, with less compute ceded to the engine (the owner, 21 December; asks/2026-12-21-gamma-prep.md).
 
 ## Testing
 
@@ -330,6 +332,9 @@ this help the player forget the interface and become interested in what happens 
   The direction (the owner, 24 November): two top-level parts an author can latch onto, `settings/` (campaign-level
   metadata and tables) and `scenarios/` (specific adventures and stories), with a small global part for rule modules
   and catalogs. It is researched before anything moves (doc/architecture/mission-22/beta/data-layout.md).
+  The owner, 21 December: `setting` (global campaign details) and `scenario` (specific stories and adventures), done in
+  beta as gamma's preparatory pass (OR-8329, OR-9509), with the corpus pruned and decomposed (OR-9211) and the
+  authoring surface restored.
 - **Orsino:**
   - `data/catalog/orsino/` is generated (`bin/kyrie orsino catalog`);
   - a hand entry may replace a generated one only by naming the same `source.orsino`;

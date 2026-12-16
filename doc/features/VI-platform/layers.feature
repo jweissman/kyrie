@@ -819,9 +819,15 @@ Feature: Architecture and layers
     Status: open (12 Dec)
     When: M23, Instruments
 
+  @OR-9509 @P1 @direction
+  Scenario: A preparatory pass for gamma: the housecleaning done in beta
+    Wanted: In order: main's nightly green (its reds' own rows); the inner loop fast (OR-9508); data/ as setting and scenario (OR-8329); the corpus pruned and decomposed to its budget (OR-9211); the authoring surface restored, a story written in the scene script alone; then the headroom that performance buys, spent on visual processing, motion and deeper players and themes. Acceptance: each named row closed on its own proof | the owner, 21 December (asks/2026-12-21-gamma-prep.md)
+    Status: open (21 Dec)
+    When: M22-beta, Instruments
+
   @OR-8329 @P1 @requirement
   Scenario: data/ in three parts an author can latch onto: kernel, settings, scenarios
-    Wanted: The move of doc/architecture/mission-22/beta/data-layout.md: a path alias in BundleSource.resolve first, a re-exporting module a folder for src's 339 static imports, then folder by folder, each a gated commit with the census (scripts/census/data-paths.ts) rerun; today's scenarios/ placement records dissolved beside their stories. Acceptance: data/'s top level is kernel, settings, scenarios and campaigns; the alias table empty and removed | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Wanted: The owner, 21 December: `setting` (global campaign details) and `scenario` (specific stories and adventures). The move of doc/architecture/mission-22/beta/data-layout.md: a path alias in BundleSource.resolve first, a re-exporting module a folder for src's 339 static imports, then folder by folder, each a gated commit with the census (scripts/census/data-paths.ts) rerun; today's scenarios/ placement records dissolved beside their stories. Acceptance: data/'s top level is kernel, settings, scenarios and campaigns; the alias table empty and removed | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
     Status: open (12 Dec)
     When: M22-beta, Instruments
 
