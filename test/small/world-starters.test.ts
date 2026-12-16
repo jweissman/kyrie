@@ -18,4 +18,8 @@ describe('the spec files that start a whole world', () => {
     expect(w.starts('test/no-lead-round.test.ts')).toBe(true);
     expect(w.starts('test/marked-left.test.ts')).toBe(true);
   });
+  it('are read by a helper’s code, not its comments: the howe’s own module starts no world (OR-9510)', () => {
+    // HoweAlone's note of the drawn country's `Howe.town` had marked every spec on the situation alone.
+    expect(new WorldStarters().starts('test/bound-howe-week.test.ts')).toBe(false);
+  });
 });

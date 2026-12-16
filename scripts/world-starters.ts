@@ -19,7 +19,9 @@ export class WorldStarters {
     if (this.calls) { return this.calls; }
     const methods: { name: string; body: string }[] = [];
     for (const file of new Glob('test/support/**/*.ts').scanSync('.')) {
-      methods.push(...WorldStarters.methods(readFileSync(file, 'utf8')));
+      // Its code, not its comments (as a spec's own text is read, `starts`): HoweAlone's note of the drawn country's
+      // `Howe.town` had counted every spec on the howe's own module as starting a world (OR-9510).
+      methods.push(...WorldStarters.methods(readFileSync(file, 'utf8').replace(/^\s*\/\/.*$/gm, '')));
     }
     const found = new Set<string>();
     for (let grew = true; grew;) {
