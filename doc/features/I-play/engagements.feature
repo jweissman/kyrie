@@ -15,10 +15,10 @@ Feature: Engagements and warnings
     Test: at the drove's gate well, the conger warning: the same
 
   @OR-9120
-  Scenario: works the head of the way it tells of on the barrow's second level, in every barrow, and nowhere else
+  Scenario: works the head of the way it tells of on the barrow's second level, where no leader keeps it, and nowhere else
     Spec: test/small/deep-talkers.test.ts
     In: a band that talks below the first level
-    Test: works the head of the way it tells of on the barrow's second level, in every barrow, and nowhere else
+    Test: works the head of the way it tells of on the barrow's second level, where no leader keeps it, and nowhere else
 
   Scenario: leaves every other room of the deep as it was drawn, and the room's own treasure, trap and riddle
     Spec: test/small/deep-talkers.test.ts

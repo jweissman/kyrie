@@ -32,6 +32,9 @@ import { Traces, type Kept } from '../src/cli/traces';
 // Re-pinned again, 20 December (vary9-1219, OR-9001, OR-9002): a price on the raiders is told to one who sits with the
 // widow or overhears the elders, and the reeve is asked of the sea-gate on grounds read or seen, which moves the
 // world's key at the first step; the three steps meet none of them, and it comes where it came.
+// Re-pinned again, 21 December (vary12-1219, OR-9120): a barrow's halls hold the captain's men at the robbers' tunnel,
+// and a band warned off quits by one shared law (warned_off_quits), which moves the world's key at the first step; the
+// three steps go nowhere near a deep, and it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

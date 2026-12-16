@@ -12,11 +12,12 @@
     Says {!tells}.
     On discuss { Assert knows(actor, {told}). }
   }
-  Rule {b}_lets_slip when deceived({b}, party) and not knows(party, {told}) says {!slips} teaches {told} { }
-  Rule {b}_quits when warnedOff({b}, party) and not together({b}, party) and at({b}, {room}) {
-    Retract at({b}, {room}). Assert quit({b}).
-  }
+  Initially Assert quitsFrom({b}, {room}).
   Observe {b}_quit at {room} when quit({b}) {!quit}.
   Observe {b}_known at {room} when seenThrough({b}, party) and able({b}) {!known}.
+--- slip
+  // What is let slip to one taken for its own, by whichever of the bands that tell of the way believed the lie: one
+  // rule a way, said in the words of the first of them (OR-9120: the barrow's captain and his men tell of one tunnel).
+  Rule {b}_lets_slip when {deceived} and not knows(party, {told}) says {!slips} teaches {told} { }
 --- gone
   Observe {b}_gone at {entry} as sign when quit({b}) {!sign}.

@@ -17,14 +17,14 @@ const plan = (purpose: DeepPurpose, key: string) => {
 };
 const without: DeepPurpose = { ...barrow, talkers: [] };
 describe('a band that talks below the first level', () => {
-  it('works the head of the way it tells of on the barrow\'s second level, in every barrow, and nowhere else', () => {
+  it('works the head of the way it tells of on the barrow\'s second level, where no leader keeps it, and nowhere else', () => {
     const drawn = new Set<string>();
     for (const key of keys) {
-      const { content } = plan(barrow, key);
+      const { content } = plan(barrow, key), was = plan(without, key).content;
       const talking = content.filter(c => c.room.level > 0 && c.dwellers?.group.parley);
-      expect(talking.map(c => [c.room.level, c.room.role])).toEqual([[1, 'ossuary']]);
-      expect(talking[0]!.dwellers!.group.ancestry).toBe('human');
-      drawn.add(talking[0]!.dwellers!.group.label);
+      const led = was.find(c => c.room.level === 1 && c.room.role === 'ossuary')?.dwellers?.elite;
+      expect(talking.map(c => [c.room.level, c.room.role])).toEqual(led ? [] : [[1, 'ossuary']]);
+      for (const t of talking) { drawn.add(t.dwellers!.group.label); }
     }
     // Drawn among the level's talkers by the room's own key: more than one met across barrows.
     expect(drawn.size).toBeGreaterThan(1);
@@ -50,7 +50,12 @@ describe('a band that talks below the first level', () => {
       const told = `${tellers[0]!.dwellers!.id}_told`;
       expect(lines.match(/^\s*Passage /gm)?.length).toBe(1);
       expect(lines.match(/^\s*Discovery /gm)?.length).toBe(1);
+      // One rule a way for the lie that lets it slip, whichever of them believed it; one shared law for quitting.
+      expect(lines.match(/^\s*Rule \S+_lets_slip when \(/gm)?.length).toBe(1);
+      expect(lines).not.toMatch(/_quits when/);
       for (const t of tellers) {
+        expect(lines).toContain(`deceived(${t.dwellers!.id}, party)`);
+        expect(lines).toContain(`Initially Assert quitsFrom(${t.dwellers!.id}, ${t.room.id}).`);
         expect(lines).toContain(`Topic ${t.dwellers!.id}_tells`);
         expect(lines).toMatch(new RegExp(`Topic ${t.dwellers!.id}_tells[^]*?knows\\(actor, ${told}\\)`));
       }

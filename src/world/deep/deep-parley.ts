@@ -21,6 +21,8 @@ export interface Parley {
   // What shows at the way onto its level once it has quit (OR-1449).
   sign?: string;
 }
+// What a lie believed lets slip of a way: in whose words, by whichever of the bands that tell of it (by).
+interface Slip { b: string; slips: string; by: string[]; way?: string }
 export class DeepParley {
   static readonly q = JSON.stringify;
   static readonly template = KyrTemplates.parse(text);
@@ -31,16 +33,19 @@ export class DeepParley {
   static ways(layout: DeepLayout, content: DeepContent[]): DeepLink[] {
     return content.flatMap(c => c.dwellers?.group.parley ? this.way(layout, c.dwellers.group.parley) ?? [] : []);
   }
-  // A way two bands tell of (the barrow's captain and his diggers, the robbers' tunnel) is written once, hidden until
-  // the first of them tells it; the second's telling teaches the same (DeepTalkers, OR-9120).
+  // A way two bands tell of (the barrow's captain and his men, the robbers' tunnel) is written once, hidden until
+  // the first of them tells it; the second's telling teaches the same, and a lie believed by either lets it slip, in
+  // the first one's words (DeepTalkers, OR-9120).
   static lines(layout: DeepLayout, content: DeepContent[]): string[] {
-    const told = new Map<string, string>();
-    return content.flatMap(c => {
+    const told = new Map<string, Slip>();
+    const bands = content.flatMap(c => {
       const p = c.dwellers?.group.parley, b = c.dwellers?.id;
       const level = layout.levels[c.room.level], entry = level && DeepKnown.entry(layout, level)?.id;
       return p && b ? [...this.band(layout, { b, room: c.room.id, p }, told),
         ...p.sign && entry ? this.kyr('gone', { b, entry, sign: this.say(b, p.sign) }) : []] : [];
     });
+    return [...bands, ...[...told].flatMap(([t, f]) => this.kyr('slip', { b: f.b, told: t, slips: f.slips,
+      deceived: `(${f.by.map(b => `deceived(${b}, party)`).join(' or ')})` }))];
   }
   private static way(layout: DeepLayout, p: Parley): DeepLink | undefined {
     const level = layout.levels.find(l => l.id === `${layout.site}_${p.way[0]}`);
@@ -49,14 +54,14 @@ export class DeepParley {
   }
   // A line of the band's, with the band named where it says {band}.
   private static say(b: string, s: string): string { return this.q(s.replaceAll('{band}', `{${b}}`)); }
-  private static band(layout: DeepLayout, at: { b: string; room: string; p: Parley }, ways: Map<string, string>):
-    string[] {
+  private static band(layout: DeepLayout, at: { b: string; room: string; p: Parley },
+    ways: Map<string, Slip>): string[] {
     const { b, room, p } = at, way = this.way(layout, p), say = this.say.bind(this, b);
-    const first = way && ways.get(way.id), told = first ?? `${b}_told`;
-    if (way && !first) { ways.set(way.id, told); }
+    const first = [...ways].find(([, f]) => way && f.way === way.id), told = first?.[0] ?? `${b}_told`;
+    if (first) { first[1].by.push(b); } else { ways.set(told, { b, slips: say(p.slips), by: [b], way: way?.id }); }
     return [...first ? [] : way ? this.kyr('hidden', { told, found: p.found, a: way.a, way: way.id, name: way.name,
       kind: way.kind, to: way.b, minutes: String(way.minutes) }) : this.kyr('open', { told, found: p.found }),
-    ...this.kyr('band', { b, room, told, ask: say(p.ask), tells: say(p.tells), slips: say(p.slips), quit: say(p.quit),
+    ...this.kyr('band', { b, room, told, ask: say(p.ask), tells: say(p.tells), quit: say(p.quit),
       known: say(p.known) })];
   }
 }

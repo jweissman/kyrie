@@ -299,6 +299,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Warned off where it has nowhere of its own to fall back to (a deep site's band, DeepParley), it does not stay to be
   // warned again: once the company has gone, it quits the place, and whoever comes by finds where it was empty.
   Relation quit(group).
+  // Where a band that may be warned off works (DeepParley): one law for every such band, never one rule a band.
+  Relation quitsFrom(group, place).
+  Rule warned_off_quits when warnedOff(?b, ?c) and quitsFrom(?b, ?r) and at(?b, ?r) and not together(?b, ?c) {
+    Retract at(?b, ?r). Assert quit(?b).
+  }
   // What changes a deep level's known ground (DeepKnown): a band there that does not let the company be, and a trap set
   // on a way.
   Query stirs(p: place, c: group) means at(?g, p) and able(?g) and not tolerates(?g, c) and not company(?g).
