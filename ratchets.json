@@ -557,7 +557,7 @@
   "quantity.aimless": {"direction":"min","value":1},
   "quantity.answered": {"direction":"max","value":6},
   "quantity.bestiary": {"direction":"max","value":49},
-  "quantity.bosses": {"direction":"max","value":34},
+  "quantity.bosses": {"direction":"max","value":36},
   "quantity.colours": {"direction":"max","value":3},
   "quantity.delved": {"direction":"max","value":3.33},
   "quantity.entered": {"direction":"max","value":6},
