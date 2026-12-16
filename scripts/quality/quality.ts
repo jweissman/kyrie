@@ -7,8 +7,8 @@
 //     start      a new life begun and its first frame told; first, its first act answered besides (the browser's
 //                Play-to-act is the page's to measure; this is the engine's share of it). Read with the parses the
 //                page ships (ParsePack, made as the page's build makes it: scripts/quality/shipped-parses.ts), since
-//                19 December: read without them, on CI from nothing parsed, it had counted some three seconds of
-//                parsing that no player's start pays, and could not be moved by what the start does
+//                19 December: read without them, on CI from nothing parsed, it had counted parsing that no player's
+//                start pays (a sixth of it), which nothing the start does could move
 //     packless   the start with no pack and nothing parsed kept, and packlessFirst its first act, in a process of
 //                its own: reported beside the start, never a gate and never in the baseline (QualityBands.reported)
 //     turn       the median turn; still and still95, a turn that sets out on no journey, median and p95 (budget 30)
