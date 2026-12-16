@@ -443,11 +443,14 @@ export class ReaderOpening {
     this.app.setState({ phase: 'closed', error: '' });
     try { window.close(); } catch { /* not this page's to close */ }
   };
+  // The game taken up once what the engine was keeping is kept: read meanwhile, it was the game before, its world
+  // already put out of the vault for the new one's (OR-8827).
   readonly carryOn = () => {
-    const saved = this.kept();
-    if (!saved) { return; }
     // A world kept in the vault is fetched as the game is taken up (see WorldVault).
     void (async () => {
+      await this.app.keptAll();
+      const saved = this.kept();
+      if (!saved) { return; }
       const world = ReaderStore.worldOf(saved) ?? (saved.vaulted ? await WorldVault.get(saved.vaulted) : undefined);
       await this.resume(saved.text, world,
         this.played.bind(this, saved));

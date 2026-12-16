@@ -31,6 +31,8 @@ class Page {
   readonly engine = { request: this.request.bind(this) };
   readonly opening = new ReaderOpening(this as unknown as ReaderApp);
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
+  // Nothing kept by this page meanwhile: Continue waits on no keeping under way (ReaderApp.keptAll, OR-8827).
+  keptAll(): Promise<void> { return Promise.resolve(); }
   private async request(r: Request): Promise<unknown> {
     this.asked.push(structuredClone(r));
     return structuredClone(await this.host.handle(structuredClone(r)));
@@ -165,7 +167,10 @@ describe('a new game, set out on at once', () => {
     expect(page.actions()).toEqual(['begin', 'continue', ...apart]);
     expect(page.asked.some(r => r.kind === 'ahead')).toBe(false);
     page.press('continue');
-    for (let i = 0; i < 400 && page.state.phase !== 'title'; i++) { await new Promise(r => setTimeout(r, 25)); }
+    // Taken up once what is being kept is (OR-8827), a moment after the press: until it is refused.
+    for (let i = 0; i < 400 && (!refused.length || page.state.phase !== 'title'); i++) {
+      await new Promise(r => setTimeout(r, 25));
+    }
     // Not opened: the title again, Continue gone, why said in the engine's line, and remembered beside the game.
     expect(page.mode()).toBe('title');
     expect(page.actions()).toEqual(['begin', ...apart]);

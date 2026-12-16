@@ -236,6 +236,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     }
   }
   private keeping: Promise<void> = Promise.resolve();
+  // Every game the engine sent kept as far as it goes: what Continue opens is the last of them (see carryOn).
+  keptAll(): Promise<void> { return this.keeping; }
   // The game last kept in play (see keep), and the one the title offers to carry on with: that, else the one read.
   private lastKept?: SavedGame;
   get savedGame(): SavedGame | undefined { return this.lastKept ?? this.state.saved; }
@@ -254,8 +256,12 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     }
     // In play the game kept is held, not drawn (only the title draws it): drawn, it had been the page rebuilt whole a
     // second time after every answer, as the player began to read it and might press again (OR-91).
+    // Held as the last kept wherever the page stands: a game kept once the title was back (a take-up between frames,
+    // its world grown) had put a new world in the vault in place of the one the held game was played in, and Continue
+    // opened the held game without its world (OR-8827: "no longer kept in this browser", the scene never come).
+    if (saved) { this.lastKept = saved; }
     if (saved && this.state.phase === 'play' && !this.state.unkept) {
-      this.lastKept = saved; Timings.kept(performance.now() - started, size);
+      Timings.kept(performance.now() - started, size);
     } else if (saved) { this.setState({ saved, unkept: undefined }, () => Timings.kept(performance.now() - started, size)); }
     // Not kept (the browser's storage is full, or refused): the player is told, and given the save to take.
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
