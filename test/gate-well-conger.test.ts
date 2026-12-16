@@ -82,7 +82,7 @@ describe('the conger in the gate-well, on the warrior\'s route', () => {
       keeperWalk.after(g + 5 + n);
     }
     expect(keeperWalk.differences).toEqual([]);
-    expect(text(s)).toContain('The fight is won.');
+    expect(text(s)).toMatch(/The fight is won\b[^.]*\./);
     // Its coming is told as the fight begins, never again after it is won (GR-05, S3-0's warrior step 43).
     expect(text(s)).not.toContain('comes at you out of the silt');
     // The search it broke off, made again; then the pawl taken, as the route took it.

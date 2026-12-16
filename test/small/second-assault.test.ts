@@ -74,8 +74,8 @@ describe('a command of several fights', () => {
   };
   it('tells a fight won and the next lost each in its place, and is lost', async () => {
     const { said, ended, feedback } = await lit(12);
-    expect(ended).toEqual(['The fight is won.', 'The fight is lost.']);
-    const won = said.indexOf('The fight is won.'), thane = said.indexOf('The barrow-thane comes at you.');
+    expect(ended).toEqual(['The fight is won over the barrow-king without a wound.', 'The fight is lost.']);
+    const won = said.indexOf('The fight is won over the barrow-king without a wound.'), thane = said.indexOf('The barrow-thane comes at you.');
     expect(won).toBeGreaterThan(said.indexOf('The barrow-king falls.'));
     expect(thane).toBeGreaterThan(won);
     expect(said.indexOf('The fight is lost.')).toBeGreaterThan(said.indexOf('Ama falls.'));
@@ -85,11 +85,12 @@ describe('a command of several fights', () => {
   });
   it('tells two fights won each with its own end', async () => {
     const { said, ended, feedback } = await lit();
-    expect(ended).toEqual(['The fight is won.', 'The fight is won.']);
-    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.lastIndexOf('The fight is won.');
-    expect(said.indexOf('The fight is won.')).toBeLessThan(thane);
+    // Each in its own words, over whom it was won (FightEnd).
+    expect(ended).toEqual(['The fight is won over the barrow-king without a wound.', 'The fight is won over the barrow-thane without a wound.']);
+    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.indexOf('The fight is won over the barrow-thane without a wound.');
+    expect(said.indexOf('The fight is won over the barrow-king without a wound.')).toBeLessThan(thane);
     expect(last).toBeGreaterThan(said.indexOf('The barrow-thane falls.'));
     expect(said.indexOf('The barrow-thane falls.')).toBeGreaterThan(thane);
-    expect(feedback.result).toBe('The fight is won.');
+    expect(feedback.result).toBe('The fight is won over the barrow-thane without a wound.');
   });
 });

@@ -34,7 +34,7 @@ describe('who comes at the company as something is done', () => {
     expect(t.campaign.history.at(-1)!.prelude?.response).toBe('Ama lights a candle. The barrow-king comes at you.');
     expect(said[0]).toBe('Ama lights a candle. The barrow-king comes at you.');
     expect(said.filter(l => l.includes('comes at you'))).toHaveLength(1);
-    expect(said).toContain('The fight is won.');
+    expect(said.some(l => /^The fight is won\b/.test(l))).toBe(true);
   });
   // So with a warning that stops something done: told after it, among what happened, not also as its last words (the
   // bone hall's wall levered out had told "The corpse-lights stand their ground and watch you." under it, and again).

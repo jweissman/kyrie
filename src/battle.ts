@@ -1,4 +1,4 @@
-import { Flight } from './rules/flight';
+import { FightEnd } from './fight-end'; import { Flight } from './rules/flight';
 import { Spellcasting } from './rules/spellcasting'; import { Conditions } from './ports/conditions';
 import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import { CreatureStore, type CreatureLease } from './creature-store'; import type { Creature } from './creature';
@@ -463,6 +463,6 @@ export class Battle {
   }
   private finish(outcome: Outcome, reason: Extract<CombatEvent, { type: 'end' }>['reason'], fled?: { actor: string; team: Team }) {
     this.outcome = outcome;
-    this.history.push({ type: 'end', turn: this.turn, outcome, reason, ...(fled ? { fled } : {}) });
+    this.history.push(FightEnd.ended(this.fighters, { turn: this.turn, outcome, reason, ...fled ? { fled } : {} }));
   }
 }

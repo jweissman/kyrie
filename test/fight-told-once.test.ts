@@ -49,7 +49,7 @@ describe('a fight ended', () => {
     const before = PlayerView.observe(c), event = await s.leg('attack(region__s1_u_rats)');
     const leaf = Narrator.leaf(c, ScreenModel.build(c), { event, feedback: ActionFeedbackView.read(c, event, before),
       said: 'Attack the rats', moved: false });
-    const won = leaf.exchange!.lines.find(l => l.text === 'The fight is won.');
+    const won = leaf.exchange!.lines.find(l => /^The fight is won\b/.test(l.text));
     expect(leaf.exchange!.tone).toBe('fight');
     expect(won?.kind).toBe('fight');
   }, 120000);

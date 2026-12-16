@@ -1568,6 +1568,7 @@
     "test/small/fight-turns-counted.test.ts": 1011,
     "test/small/fight-unusable.test.ts": 333,
     "test/small/fight-way-out.test.ts": 318,
+    "test/small/fight-won-own-words.test.ts": 410,
     "test/small/fight-words.test.ts": 1669,
     "test/small/figments.test.ts": 829,
     "test/small/fine-coats.test.ts": 335,

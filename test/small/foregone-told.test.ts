@@ -24,9 +24,9 @@ describe('a foregone fight, in the page', () => {
     expect(exchange.tone).toBe('fight');
     const told = renderToStaticMarkup(createElement(Told.Happened, { exchange, said: true }));
     expect(told).toContain('A rat falls.');
-    expect(told).toContain('The fight is won.');
+    expect(told).toMatch(/The fight is won\b[^.]*\./);
     const held = renderToStaticMarkup(createElement(Told.Happened,
       { exchange: { ...exchange, held: true }, said: true }));
-    expect(held).not.toContain('The fight is won.');
+    expect(held).not.toMatch(/The fight is won/);
   });
 });

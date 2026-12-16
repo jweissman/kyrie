@@ -127,7 +127,10 @@ export type CombatEvent = (
     // milestone: of experience for a milestone achieved, the milestone, so that its line is known to tell it.
     item?: string; milestone?: string }
   | { type: 'end'; turn: number; outcome: Outcome; reason: 'elimination' | 'turn-limit' | 'retreat' | 'yielded' | 'routed';
-    fled?: { actor: string; team: Team } }) & { visibility?: 'private' };
+    fled?: { actor: string; team: Team };
+    // Won: whom it was won over (the other side, by name) and whether the company came out of it unhurt, the fight's
+    // own facts for telling its end (FightEnd).
+    beaten?: string[]; unhurt?: true }) & { visibility?: 'private' };
 export interface BattleState {
   combatants: Fighter[]; turn: number; actor: string; outcome: Outcome | null;
   // What each creature on the other side declared it means to do this round, and who acts next, in order.

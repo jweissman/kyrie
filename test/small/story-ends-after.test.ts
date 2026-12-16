@@ -14,9 +14,9 @@ describe('a fight in the Story', () => {
     const f = ActionFeedbackView.read(c, event, before);
     const { lines } = PlayTranscript.entry(event, f, { id: 0, said: 'Attack the rats', move: false, moved: false,
       place: 'green', placeName: 'the green', elapsed: event.elapsed });
-    const won = lines.indexOf('The fight is won.'), fell = lines.findLastIndex(l => / falls\.$/.test(l));
+    const won = lines.findIndex(l => /^The fight is won\b/.test(l)), fell = lines.findLastIndex(l => / falls\.$/.test(l));
     expect([f.ended, fell >= 0]).toEqual([true, true]);
     expect(won).toBeGreaterThan(fell);
-    expect(lines.filter(l => l === 'The fight is won.')).toHaveLength(1);
+    expect(lines.filter(l => /^The fight is won\b/.test(l))).toHaveLength(1);
   });
 });

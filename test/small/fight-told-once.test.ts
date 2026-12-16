@@ -24,7 +24,7 @@ describe('a fight told through the runner', () => {
       expect(said.match(/\bRat 1(?: falls|[^.\n]*, for \d+\. It falls)\b/g)).toHaveLength(1);
       expect(said.match(/\bRat 2(?: falls|[^.\n]*, for \d+\. It falls)\b/g)).toHaveLength(1);
       expect(said).not.toMatch(/the (first|second) rat|slashing damage|gains \d+ experience/);
-      expect(said.match(/The fight is won\./g)).toHaveLength(1);
+      expect(said.match(/The fight is won\b[^.]*\./g)).toHaveLength(1);
     });
   }
 });

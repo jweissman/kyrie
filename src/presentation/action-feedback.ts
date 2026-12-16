@@ -1,3 +1,4 @@
+import { FightEnd } from '../fight-end';
 import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
 import { CharacterFacts } from '../rules/character-facts';
 import { Narration, type Tidied } from './narration';
@@ -374,7 +375,7 @@ export class ActionFeedbackView {
     const ended = event.combat.findLast(e => e.type === 'end');
     if (ended?.type !== 'end') { return undefined; }
     const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
-    return `${ended.outcome === 'fighters' ? 'The fight is won.' : ended.outcome === 'escaped' ? ended.fled?.team === 'goblins'
+    return `${ended.outcome === 'fighters' ? FightEnd.won(ended) : ended.outcome === 'escaped' ? ended.fled?.team === 'goblins'
       ? 'Your opponent flees, and the ground is yours.' : 'You are clear of the fight.'
       : ended.outcome === 'goblins' ? ended.reason === 'yielded' ? 'You are beaten, and yield.' : 'The fight is lost.'
         : 'The fight ends with neither side the better.'}`
