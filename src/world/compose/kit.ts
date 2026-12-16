@@ -41,8 +41,9 @@ export interface KitManifest {
   // declined is a finding (the cold review's REV-01).
   declines?: Record<string, string>;
   // Whether a placement of it may wait until the company nears it, as a scenario's may (PendingPlacements: held back
-  // where all it binds lies two hexes or more from the start and nothing installed imports it; OR-7850).
-  lazy?: boolean;
+  // where all it binds lies two hexes or more from the start and nothing installed imports it; OR-7850); or, 'frame',
+  // only through the first frame, those who tell of it apart (LazyUnit.frame).
+  lazy?: boolean | 'frame';
 }
 export interface Kit { path: string; manifest: KitManifest; tables: Record<string, DeemValue> }
 

@@ -11,7 +11,9 @@ import { EntityIndex, Spatial } from 'kyr-lang';
 // may wait: see unfit): the placement's modules and the word of it, in the world's order, and the files the world
 // generated for them.
 // word: it holds no one, only what someone of the world tells of a placement (a teller's word held apart from it).
-export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true }
+// frame: it waits only through the first frame (see soon), never until neared: a first town's goings-on, which its
+// scenario keeps installed from the first command on wherever the company begins (ScenarioManifest.lazy 'frame').
+export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true }
 // A placement the world holds back until the company nears it: its requests as the world drew them apart (StoryCasts:
 // so its people are named as they would have been), the places of the world it binds (its sites, its towns' rooms,
 // the carriers of its word) by entity id, and the generated files it is read from, kept with the game so that a game
@@ -52,9 +54,9 @@ export class PendingPlacements {
   static async hold(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { source: BundleSource; path: string; start?: string; frame?: boolean }): Promise<PendingPlacement[]> {
     const held = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} });
-    if (held.some(h => h.far < this.apart)) { this.assembled = at.source; }
+    if (held.some(h => this.isSoon(h))) { this.assembled = at.source; }
     return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
-      ...far < this.apart ? { soon: true as const } : {},
+      ...this.isSoon({ unit, far }) ? { soon: true as const } : {},
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
       ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
         const path = at.source.resolve(f, at.path);
@@ -73,6 +75,8 @@ export class PendingPlacements {
       .map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }
+  // Held only through the first frame: one nearer than `apart`, or one that waits no longer wherever it lies (frame).
+  private static isSoon(h: { unit: LazyUnit; far: number }): boolean { return h.far < this.apart || !!h.unit.frame; }
   static waits(campaign: Campaign): readonly { id: string; modules: string[] }[] {
     return campaign.tickState.current.waits ?? [];
   }
@@ -82,6 +86,8 @@ export class PendingPlacements {
     const start = at.start ?? campaign.world.one('at', 'party') ?? '', apart = at.apart ?? this.apart;
     const byId = new Map(modules.map(r => [r.id, r]));
     let held = units.flatMap(u => {
+      // One that waits only through the first frame, only where the life holds through it (apart 0: see hold).
+      if (u.frame && apart > 0) { return []; }
       const requests = u.modules.flatMap(id => byId.get(id) ?? []);
       if (requests.length !== u.modules.length) { return []; }
       const places = this.places(campaign, requests);

@@ -38,5 +38,6 @@
       ],
       "opens": false
     }
-  ]
+  ],
+  "lazy": "frame"
 }

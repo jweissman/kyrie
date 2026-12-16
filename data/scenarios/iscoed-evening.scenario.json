@@ -21,5 +21,6 @@
         "keeper": "@town.innkeeper"
       }
     }
-  ]
+  ],
+  "lazy": "frame"
 }
