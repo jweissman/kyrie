@@ -1306,3 +1306,58 @@ Feature: Adventures and their endings
     Spec: test/features/world/the-room-in-the-barley.pin.test.ts
     In: the room in the barley
     Test: on a coast seed, lies past the foot of the headland in the trampled snow
+
+  Scenario: is heard from the green, fed twice, and floated out by the sluice, which each failure loosens
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: is heard from the green, fed twice, and floated out by the sluice, which each failure loosens
+
+  Scenario: talked free of the reeve once he comes, his men rope it out; failed, he hears no more
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: talked free of the reeve once he comes, his men rope it out; failed, he hears no more
+
+  Scenario: bought from the reeve for its worth, or given up to him for a finder's share
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: bought from the reeve for its worth, or given up to him for a finder's share
+
+  Scenario: the sluice raised before it is fed, it drowns in the flood
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: the sluice raised before it is fed, it drowns in the flood
+
+  Scenario: left alone, unfed it dies; fed and left, the reeve takes it
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: left alone, unfed it dies; fed and left, the reeve takes it
+
+  Scenario: draws its beast, its fodder and its people by the country, the same for the same staging
+    Spec: test/features/world/a-beast-in-the-race.pin.test.ts
+    In: a beast in the race, staged
+    Test: draws its beast, its fodder and its people by the country, the same for the same staging
+
+  Scenario: talked round once the lenders' mark is read, she writes it off and the piece stays
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: talked round once the lenders' mark is read, she writes it off and the piece stays
+
+  Scenario: refused, the keeper swears the measures in its place, and the piece is prised out and given her
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: refused, the keeper swears the measures in its place, and the piece is prised out and given her
+
+  Scenario: bought out for coin; or given the piece bare, and the market left to quarrel
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: bought out for coin; or given the piece bare, and the market left to quarrel
+
+  Scenario: left alone, she goes at the second dusk with nothing, and the debt stands
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: left alone, she goes at the second dusk with nothing, and the debt stands
+
+  Scenario: draws what was lent, by whom and where, by the country, the same for the same staging
+    Spec: test/features/world/a-debt-come-due.pin.test.ts
+    In: a debt come due, staged
+    Test: draws what was lent, by whom and where, by the country, the same for the same staging
