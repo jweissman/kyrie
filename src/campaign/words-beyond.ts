@@ -15,15 +15,19 @@ interface At { module: Module; world: World; playerActor?: string }
 export class WordsBeyond {
   private static readonly leading = new WorldMemo<Map<string, string[]>>();
   // Whether a word is held now: it leads somewhere, everywhere it leads lies across the hex, and no map is carried.
+  // Never a word the life's own errand waits on (its origin's or its standing's aims, Undertakings.background): the
+  // errand is followed to the map (AimContinuity.mapless), and its word held had left it nowhere to begin (the debtor's
+  // innkeeper, asked about the country round, tells of the old places the debt is to be paid from).
   static held(at: At, fact: string): boolean {
     const places = this.places(at.world).get(fact);
-    return !!places?.length && this.unmapped(at) && this.across(at, places);
+    return !!places?.length && !this.errand(at.world).has(fact) && this.unmapped(at) && this.across(at, places);
   }
-  // A topic that teaches a word held and no word that is not (what else it does is said with the word).
+  // A topic that teaches words held and nothing else known by it (what else it does is said with the word): one that
+  // tells something besides (the debtor's innkeeper, of the country round) is said.
   static told(at: At, action: Operator): boolean {
     if (!action.topic) { return false; }
     const taught = at.world.due(action.success).flatMap(c => c.kind === 'assert' && c.call.name === 'knows'
-      && c.call.args[1] ? [c.call.args[1]] : []).filter(f => this.places(at.world).has(f));
+      && c.call.args[1] ? [c.call.args[1]] : []);
     return taught.length > 0 && taught.every(f => this.held(at, f));
   }
   // An aim given on a word held: its condition waits on knowing it.
@@ -34,6 +38,11 @@ export class WordsBeyond {
   private static waits(p: Predicate): string[] {
     if (p.kind === 'and') { return [...this.waits(p.left), ...this.waits(p.right)]; }
     return p.kind === 'call' && p.name === 'knows' && p.args[1] ? [p.args[1]] : [];
+  }
+  private static readonly errands = new WorldMemo<Set<string>>();
+  private static errand(world: World): Set<string> {
+    return this.errands.of(world, 'errand', () => new Set((world.module.objectives ?? [])
+      .filter(o => /^(origin|standing)__/.test(o.id)).flatMap(o => this.waits(o.when))));
   }
   private static unmapped(at: At): boolean {
     return !Earned.has(Earned.of(at.world, at.playerActor), 'the_map');
