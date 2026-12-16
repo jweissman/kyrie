@@ -45,4 +45,12 @@ describe('a scene\'s lowering, kept', () => {
     expect(ParseStore.open(root)!.edition).not.toBe(first);
     expect(ParseStore.sources).toContain('packages/kyr-lang/src');
   });
+  it('is the same edition in every root that holds the same sources, so a seeded store is read (OR-9508)', () => {
+    const roots = [0, 1].map(() => mkdtempSync(join(tmpdir(), 'kyrie-edition-')));
+    for (const root of roots) {
+      mkdirSync(join(root, 'packages/kyr-lang/src'), { recursive: true });
+      writeFileSync(join(root, 'packages/kyr-lang/src/Kyr.ohm'), 'Kyr {}');
+    }
+    expect(ParseStore.open(roots[1])!.edition).toBe(ParseStore.open(roots[0])!.edition);
+  });
 });
