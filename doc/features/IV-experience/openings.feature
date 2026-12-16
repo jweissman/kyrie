@@ -1094,3 +1094,8 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the oubliette's yard, as told
     Test: tells each line of the yard once on arrival, Aled cut loose
+
+  Scenario: tells each line of the yard once on arrival, Aled cut loose
+    Spec: test/features/world/the-contested-opening.pin.test.ts
+    In: the oubliette's yard, as told
+    Test: tells each line of the yard once on arrival, Aled cut loose
