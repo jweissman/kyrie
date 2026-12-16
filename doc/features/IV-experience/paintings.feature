@@ -383,3 +383,21 @@ Feature: Paintings and portraits
       four pages at 1280 and 390
     When: M22-beta, Instruments
 
+  @OR-9209 @P2 @defect
+  Scenario: Tethys painted from its own setting, never against it, and none of the canon's likenesses for its people
+    Spec: test/boundary-coexist.test.ts
+    In: Tethys's paintings and portraits
+    Test: are each of its own setting, or none: never the canon's country or its people
+    Status: closed (21 Dec, defects14-1221): the moon set's black sky stands by day (data/paintings/fit.json's by-day
+      rule answered by a lunar painting: the landing pad had been the reed landing, the laboratory nothing); a setting
+      of its own (canon: false) is given none of the canon's likenesses, old masters or callings' portraits
+      (Sittings.painted, Portraits.own and face), until its own are commissioned (OR-9380)
+
+  @OR-9380 @P2 @requirement
+  Scenario: Tethys's people have faces of their own setting
+    Wanted: Tethys's people have faces of their own: its company and those met in its episode (a salvage captain, a
+      station's operations chief, a data broker, a barkeep) are drawn without a likeness since OR-9209, the corpus
+      holding no portrait of a panhuman future | OR-9209's closing, 21 December (defects14-1221)
+    How: a commission (the corpus lacks the setting, not a named person): a sheet of Tethys's callings and peoples, after
+      OR-9210's top-down design, read by a likeness family of the setting's own
+    When: M23, art
