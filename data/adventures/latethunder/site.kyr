@@ -6,7 +6,7 @@ Module latethunder "The Late Thunder" {
   Place cleugh_road "the Cleugh road" is wilderness within country at 0, 0.
   Place brattle "Brattle" is settlement within country at 0, 1.
   Place long_field_site "the Long Field" is wilderness within country at 1, 1.
-  Place rise "Cairn Rise" is site within country at 1, 2.
+  Place rise "Cairn Rise" is site within country at 1, 2. Initially Assert landform(rise, land_barrow).
   Place dry_ear "the Dry Ear" is building within brattle.
   Place mill "Ashgrove's mill" is building within brattle.
   Place belfry "St Merewen's belfry" is building within brattle.
@@ -28,7 +28,7 @@ Module latethunder "The Late Thunder" {
   Discovery bease_held "Bease Mirelow, fifteen, is held in the white bolt that still stands in the Hanging Oak, mid-laugh, as she was when it struck.".
   Discovery twin_halves "A flash and its thunder are one event in two halves: the light on Cairn Rise will not let go of Bease until its thunder is finished.".
   Discovery ways_known "A thunder can be put to rest three ways: smothered, which buries it alive; taken in by a vessel, such as a bell; or answered by the one it was meant for.".
-  Discovery laugh_known "Inside the edge of the late thunder is a girl's laugh, held down very low, like a bright thing at the bottom of a barrel.".
+  Discovery laugh_known "Inside the edge of the late thunder is a girl's laugh, held down low, like a bright thing at the bottom of a barrel.".
   Discovery words_known "The late thunder is one word, said by a girl in a laugh: 'Coming!'".
   Discovery tea_call "Every evening Gert Mirelow stood at the edge of the green and called her daughter down off the Rise for tea; Bease always answered 'Coming!', and the whole hill said it back.".
   Discovery gert_afraid "Gert Mirelow has not called since: she was calling when the bolt fell, and believes that whatever is up there heard her and answered.".

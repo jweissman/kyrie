@@ -8,7 +8,7 @@ Module windfall "Windfall" {
   Place hythe "Hythe" is settlement within country at 0, 1.
   Place ash_field "the Ash Field" is wilderness within country at 1, 1.
   Place gault "the Gault" is wilderness within country at 0, 2.
-  Place seagate "the old sea-gate" is site within country at 0, 3.
+  Place seagate "the old sea-gate" is site within country at 0, 3. Initially Assert landform(seagate, land_gate).
 
   Place spare_bucket "the Spare Bucket" is building within hythe.
   Place kirk "St Aldith's" is site within hythe.
@@ -37,7 +37,7 @@ Module windfall "Windfall" {
   // ── The road ──────────────────────────────────────────────────────────────────────────────────────────────────────
   Observe road_apples at road when true "Apples lie in the road, hundreds of them, wet and unbruised, in a drift that goes on past the bend. Across a hedge a goat with a bell on regards you over the top of it, which it has eaten.".
   Observe road_sign at road when true "A hand-painted sign on a post: THE ORCHARD IS NOT HERE. Another hand has nailed it up again on a different post, one that is nearer the village.".
-  Observe road_dark at road when dark() "From the fields south of the road comes a sound like a very large crowd taking off its boots.".
+  Observe road_dark at road when dark() "From the fields south of the road comes a sound like a large crowd taking off its boots.".
 
   // ── Hythe ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   Observe commons_scene at commons when true "A commons of cropped grass with a pump, forty low houses and a squat church of grey stone. Every door has a bucket by it and every bucket has an apple in it.".

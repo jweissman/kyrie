@@ -14,15 +14,19 @@ import { RegionKey } from './region-key';
 import { Vantage } from './vantage';
 import { ModuleSource } from './kyr-values';
 
-interface Kind { id: string; name: string; scene: string; ambience: string; view?: boolean; things?: Feature[] }
+// sign: what the map shows it as (a grove, a tarn, a ford), the author's, where its kind has a sign of its own.
+interface Kind {
+  id: string; name: string; scene: string; ambience: string; view?: boolean; things?: Feature[]; sign?: string;
+}
 interface Table {
   trails: string[]; into: string; hint?: string; entry: { name: string; scene: string };
   lost: { name: string; scene: string; astray: string; guided: string }; landmarks: Kind[]; water: Kind[];
   view: { change: string; seen: string; unseen: string };
 }
-// One place in a stretch of wild country, where it stands on the land and what it is.
+// One place in a stretch of wild country, where it stands on the land and what it is; sign, what the map shows it as
+// (its kind's, or a way in for an edge: see Kind).
 export interface Landmark { id: string; cell: number; part: number; name: string; scene: string; ambience: string;
-  view?: boolean; water?: string; side?: string; kind?: string; things?: Feature[]; by?: string }
+  view?: boolean; water?: string; side?: string; kind?: string; things?: Feature[]; by?: string; sign?: string }
 // Where a way into wild country starts: a road running by it, or a settlement near it; the cell it starts from, and
 // the settlement it is known by.
 // at: for a way off a road, the hex the road's own room stands on (its crossing, or its middle: see RegionRoads), which
@@ -78,7 +82,8 @@ export class RegionZones {
     zone.parts.forEach((cells, i) => {
       const centre = zone.centres[i]!, kind = i === 0 ? undefined : kinds.shift();
       out.push(kind ? { ...kind, kind: kind.id, id: this.room(zone, i), cell: centre, part: i }
-        : { id: this.room(zone, i), cell: centre, part: 0, name: t.entry.name, scene: t.entry.scene, ambience: '' });
+        : { id: this.room(zone, i), cell: centre, part: 0, name: t.entry.name, scene: t.entry.scene, ambience: '',
+          sign: 'way' });
       const far = [...cells].sort((a, b) => Terrain.distance(land, b, centre) - Terrain.distance(land, a, centre))[0]!;
       const second = cells.length >= 8 && Terrain.distance(land, far, centre) >= 2 ? kinds.shift() : undefined;
       if (second) { out.push({ ...second, kind: second.id, id: `${this.room(zone, i)}_2`, cell: far, part: i }); }
@@ -116,7 +121,7 @@ export class RegionZones {
       if ([...marks, ...out].some(l => Terrain.distance(land, l.cell, near) <= 1)
         || this.facing(region, zone, [...marks, ...out]).includes(s.by)) { continue; }
       out.push({ id: `${zone.id}_side${out.length + 1}`, cell: near, part: this.owner(zone, near), name: t.entry.name,
-        scene: t.entry.scene, ambience: '', side: s.by });
+        scene: t.entry.scene, ambience: '', side: s.by, sign: 'way' });
     }
     return out;
   }

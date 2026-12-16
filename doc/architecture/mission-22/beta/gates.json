@@ -15,7 +15,7 @@
    "criteria": [
     { "name": "every name-bearing field bound to a declaration identity (imports first)", "rows": ["OR-1371"] },
     { "name": "the binding carried into the conformed module and read by the runtime without a name looked up again, Action and Topic first", "rows": ["OR-7968"] },
-    { "name": "the page and the engine read no meaning from words", "rows": ["OR-5201"] }
+    { "name": "the page and the engine read no meaning from words", "rows": ["OR-5201", "OR-9547"] }
    ] },
   { "id": "language-3", "name": "Gate 3: phase views",
    "criteria": [

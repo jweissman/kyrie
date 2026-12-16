@@ -24,6 +24,8 @@ export class ModuleDrafts {
     return { ...chart, roads: this.scoped(chart.roads, id), parts: this.scoped(chart.parts, id),
       places: this.scoped(chart.places, id), ...chart.glosses ? { glosses: this.scoped(chart.glosses, id) } : {},
       ...chart.kinds ? { kinds: this.scoped(chart.kinds, id) } : {},
+      ...chart.signs ? { signs: this.scoped(chart.signs, id) } : {},
+      ...chart.forms ? { forms: this.scoped(chart.forms, id) } : {},
       ...chart.rooms ? { rooms: this.scoped(chart.rooms, id) } : {} };
   }
   // A chart's own ids, scoped to its module; one of another module's already (a province's region, drawn on the land

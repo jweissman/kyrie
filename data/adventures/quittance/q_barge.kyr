@@ -400,7 +400,7 @@ Module quittance "Quittance" {
     On success { Spend forged_writ from actor. Assert state(bg_hatch, open). }
     On failure { Spend forged_writ from actor. Decrease regard(lamprey) by 1 or to nothing. Assert bg_writ_caught(party). }
     Result "The bellman holds the writ to the light and turns it over. 'Wet,' he says, doubtfully. 'Everything's wet.' He puts the paper in his hat as if it had been the real one and swings the dogs. The paper is not seen again.".
-    Otherwise "The bellman holds the writ to the light, and then to a lamp, and then he goes very quiet. 'A fish,' he says, 'that has never met a river.' The writ goes into his hat and, presumably, up the stairs to Captain Dree. The dogs stay as they were.".
+    Otherwise "The bellman holds the writ to the light, and then to a lamp, and then he goes quiet. 'A fish,' he says, 'that has never met a river.' The writ goes into his hat and, presumably, up the stairs to Captain Dree. The dogs stay as they were.".
   }
   Relation bg_writ_caught(group).
   Action bg_hatch_combination(actor: group) "Set the six dials of the hatch to the Teague combination" {

@@ -54,7 +54,18 @@ export class AuthoredLand {
     }));
     return { width: f.width, height: f.height, cover: cover.join(''), rivers, roads: this.roads(module, areas, f),
       parts, places: Object.fromEntries(areas.map(a => [a.id, this.centre(a, f)])),
-      blocks: Object.fromEntries(areas.map(a => [a.id, this.cells(a, f)])) };
+      blocks: Object.fromEntries(areas.map(a => [a.id, this.cells(a, f)])), signs: this.signs(areas, forms) };
+  }
+  // What each site is on the land, for the map's sign, as its author said (landform(tower, land_tower)); a site that
+  // is a stretch of river is its crossing. Never read from its name ("the Warden's gate" had been a cave, for the den
+  // in Warden: OR-5201).
+  static readonly sites = new Set(['tower', 'ruin', 'cave', 'barrow', 'shrine', 'camp', 'tarn', 'crag', 'grove', 'ford',
+    'gate', 'stone']);
+  private static signs(areas: Entity[], forms: Map<string, string>): Record<string, string> {
+    return Object.fromEntries(areas.filter(a => a.space!.kind === 'site').flatMap(a => {
+      const form = forms.get(a.id), sign = form === 'river' ? 'ford' : form;
+      return sign && this.sites.has(sign) ? [[a.id, sign]] : [];
+    }));
   }
   // What an area's own land makes of its block: a lake, a wood, a peak or a pass; a settlement's open ground.
   private static lay(cover: string[], a: Entity, at: { form?: string; f: Frame; draw: Draw }) {

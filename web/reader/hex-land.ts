@@ -93,24 +93,20 @@ export class HexLand {
     return land.towns[a.id] ?? (a.visited ? 'visited' : 'heard');
   }
   // A place's sign: not made out, a question; only heard of, a place and no more, whatever its name says (hearing of
-  // a place shows that it is there, finding it shows what it is: OWN-24); seen or been to, by what it is called (a
-  // tower, a cave, a shrine), else by what it is (a site's broken walls, a standing stone).
+  // a place shows that it is there, finding it shows what it is: OWN-24); seen or been to, by what the world says it
+  // is on the land (a way into wild country, a grove, a ford: Land's sign), else by what it is (a site's broken walls,
+  // a standing stone). Never by its name: words in it had made "the Warden's gate" a cave and every edge of a wood
+  // called Oakhurst a grove (OR-5201).
   static sign(m: Land['marks'][number]): string {
-    // What the place is, as the world made it (a cave, a barrow), before anything its name might suggest; a place
-    // only heard of by what it is said to be, one glimpsed by its shape (the owner, 4 November: not a "?").
+    // What the place is, as the world made it (a cave, a barrow), before anything else; a place only heard of by what
+    // it is said to be, one glimpsed by its shape (the owner, 4 November: not a "?").
     if (HexLand.kinds.has(m.kind)) { return m.kind; }
     if (m.state === 'unknown') { return 'unknown'; }
     if (m.state === 'heard') { return 'place'; }
-    return this.signs.find(([re]) => re.test(m.name))?.[1] ?? (m.kind === 'site' ? 'ruin' : 'stone');
+    return m.sign ?? (m.kind === 'site' ? 'ruin' : 'stone');
   }
   // The kinds of site the world makes that have a sign of their own.
   static readonly kinds = new Set(['tower', 'ruin', 'cave', 'barrow', 'shrine', 'camp', 'tarn', 'crag', 'grove']);
-  // Each place on the land with its sign: a town; anything else by what it is called (a tower, a cave, a shrine).
-  static readonly signs: [RegExp, string][] = [[/tower|keep|spire/i, 'tower'], [/ruin|fallen|walls|arch/i, 'ruin'],
-    [/cave|hollow|den|adit|workings|mine|pit/i, 'cave'], [/shrine|chapel|altar|well/i, 'shrine'],
-    [/mound|barrow|cairn/i, 'barrow'], [/camp|clearing|burners/i, 'camp'], [/stone|march/i, 'stone'],
-    [/tarn|mere|pool|spring/i, 'tarn'], [/crag|rock|scar/i, 'crag'], [/ford|crossing|bridge/i, 'ford'],
-    [/grove|oak|thorn|willow|alder/i, 'grove'], [/way into|gate/i, 'gate']];
   // Whether a place stands on the land by itself: not one within a town, which its town stands for on the map (the
   // town's own plan draws its rooms). Wapshott's ground, the circus's backyard and its ring of living-wagons had stood
   // as signs over Lowmouth's houses, with its inn and its salt-house, and a touch on the town had chosen the wagons,

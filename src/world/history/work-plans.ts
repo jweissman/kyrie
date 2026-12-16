@@ -16,6 +16,8 @@ export interface WorkPlan {
   count?: number;
   // How it looks from outside in each of its shapes, when that differs (@seen a round tower | a square tower | …).
   looks?: string[];
+  // What each of its shapes is, a word the map draws it by (@forms round | square | fallen), in the order of its looks.
+  forms?: string[];
   // What its makers named works of its kind: a noun to go with the art's own words ("pool"), or a pair ("deep/pool").
   names: string[]; danger: number; sections: PlanSection[];
   // The greatest of its makers' works in a region (@great): hidden from the folk, found by knowing the makers' story.
@@ -76,6 +78,7 @@ export class WorkPlans {
         if (looks.length > 1) { plan.looks = looks; }
         break;
       }
+      case 'forms': plan.forms = value.split('|').map(f => f.trim()); break;
       case 'danger': plan.danger = Number(value); break;
       case 'count': plan.count = Number(value); break;
       case 'great': plan.great = value === 'yes'; break;
