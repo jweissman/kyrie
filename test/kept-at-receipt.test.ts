@@ -35,6 +35,13 @@ describe('a game kept by the page\'s host', () => {
     await host.handle({ kind: 'world', seed: 'a1' });
     await host.handle({ kind: 'creation' });
     await host.handle({ kind: 'set-out', rolled: true, apart: true });
+    // What the world held through the first frame (a1's factors and den) is taken up as the frame goes, before the
+    // game is kept: the receipts read a moment after it have it, so that the page's first press, waiting for it as
+    // they do, is its act alone (OR-8825: taken up only once the new world was keyed, the press had paid for it).
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const first = await host.handle({ kind: 'receipts' }) as { id: string }[];
+    expect(first.length).toBeGreaterThan(0);
+    expect(first.every(r => PlaySession.taking(r.id))).toBe(true);
     await Kept.settle(1);
     expect(Kept.saved.length).toBe(1);
     for (let i = 0; i < 3; i++) { await host.handle({ kind: 'perform', command: 'wait' }); await Kept.settle(i + 2); }

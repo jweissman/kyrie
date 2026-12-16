@@ -409,7 +409,10 @@ export class EngineHost {
   // The game is kept once its frame has gone to the page, so the page never waits on it: at a receipt, a command
   // committed (MT-24), or the journey held changed, and not again for a message that committed nothing (a frame
   // drawn again, a story asked for): it had been kept twice for every act.
-  private saving() { setTimeout(() => { void this.keep(); }, 0); }
+  // What the world held through the first frame is taken up first, as soon as the frame has gone, and the game kept
+  // with it: taken up only once the world new to keep was keyed (rest), the page's first press had come before it and
+  // paid for it within its act (take-up:factors,den and go, OR-8825).
+  private saving() { setTimeout(() => { void this.up.first(this.session).then(() => this.keep()); }, 0); }
   // What changed is kept; the world it happened in, only when it is new.
   private async keep() {
     if (!this.session || this.turn) { return; } if (!EngineHost.keeps) { this.rest(); return; }
