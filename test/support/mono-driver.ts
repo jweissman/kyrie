@@ -295,7 +295,7 @@ export class MonoDriver {
   // the play goes on and the gap is counted, not lost.
   async act(id: string): Promise<'page' | 'map' | 'fallback'> {
     if (id === MonoDriver.map) {
-      if ((await this.inspect()).mode !== 'map') { await this.key('m'); }
+      if (!await this.mapped()) { await this.key('m'); }
       return 'page';
     }
     const state = await this.inspect(), on = state.choices.some(c => c.id === id);
@@ -338,6 +338,10 @@ export class MonoDriver {
       return 'fallback';
     }
   }
+  // Whether the map is up: the map's view, or the map raised over the stage (its menu drawn).
+  private async mapped(): Promise<boolean> {
+    return (await this.inspect()).mode === 'map' || await this.page.locator('.map-menu').count() > 0;
+  }
   // The one row drawn flat for a thing's look not drawn itself (see act), or none.
   private async flat(state: MonoInspection, id: string): Promise<string | undefined> {
     const thing = /^(.+)#look$/.exec(id)?.[1], index = state.choices.findIndex(c => c.id === id);
@@ -365,8 +369,10 @@ export class MonoDriver {
   // close by entered at a touch; one viewed first, then Travel to, held), or the way on (Go on, held); then the place
   // come to entered. False where the map does not row it.
   async journey(id: string): Promise<boolean> {
-    if ((await this.inspect()).mode !== 'map') { await this.key('m'); }
     const has = async (q: string) => (await this.page.locator(q).count()) > 0;
+    // Raised over the stage in a country of hexes, the map leaves the view here (ReaderApp.show): known open by
+    // its menu: M again would put it away.
+    if (!await this.mapped()) { await this.key('m'); }
     const road = `[data-action="map-road"][data-choice="${id}"]`, view = `[data-action="map-view"][data-choice="${id}"]`;
     const go = `[data-action="set-out"][data-choice="${id}"]`, on = '[data-action="go-on"]';
     // The map's places a page at a time (More places…, OR-152), turned until the place is among them, or round.

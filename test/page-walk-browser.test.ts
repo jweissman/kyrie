@@ -114,7 +114,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
     await Rail.earn(page);
     const here = (await d.inspect()).place?.id;
     await d.key('m');
-    expect((await d.inspect()).mode).toBe('map');
+    // Raised over the stage in a country drawn in hexes (ReaderApp.show: outdoors, the view still here), its menu
+    // the map's own.
+    await page.waitForSelector('.map-menu', { state: 'visible' });
     const town = page.locator(':is([data-action="map-view"], [data-action="map-road"])[data-choice^="travel:"]',
       { hasText: /Gatesend/ }), more = page.locator('[data-action="more-places"]');
     for (let p = 0; p < 12 && !await town.count() && await more.count(); p++) { await more.click(); await d.settle(); }
