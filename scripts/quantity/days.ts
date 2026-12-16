@@ -18,7 +18,8 @@ export interface Lived {
   // before, at each press.
   presses: number; offered: Record<string, number>; taken: Record<string, number>; fresh: number[];
 }
-interface Walk { name: string; minutes: number; fights: number; days?: Lived }
+interface Walk { name: string; minutes: number; fights: number; days?: Lived;
+  grounds?: { below?: { minutes: number; fights: number } } }
 interface Life { name: string; minutes: number; fights: number }
 
 export class QuantityDays {
@@ -98,13 +99,25 @@ export class QuantityDays {
   }
   // Combats a game day off the core loop: the census walks' fights over their game time pooled, a fight being too rare
   // an event to read a rate from one walk's few hours (each walk's said, and the five-expedition lives' beside them).
+  // Off the first dungeon (QuantityPlaces.below): since the page's gold leads a new life to its mouth (OR-1501), the
+  // gold-followers go down into it within their first hours, and a1's and thorn's every fight was there (the rats'
+  // warren, the buck, the bear, the keeper), the core loop's own; read with them, a1's two hours below had made it 15
+  // fights a day and held the census at 2.48 (OR-7128). Each walk's time and fights below are said beside it.
   static daily(r: Readings): Reading {
-    const ws = this.walks(r).filter(w => w.minutes > 0), lives = this.lives(r).filter(l => l.minutes > 0);
+    const ws = this.walks(r).map(w => this.off(w)).filter(w => w.minutes > 0);
+    const lives = this.lives(r).filter(l => l.minutes > 0);
     if (!ws.length) { return { value: null, note: 'not read' }; }
     const fights = ws.reduce((n, w) => n + w.fights, 0), minutes = ws.reduce((n, w) => n + w.minutes, 0);
-    return { value: this.perDay(fights, minutes), note: `${fights} in ${Math.round(minutes / 144) / 10} days: `
-      + `${ws.map(w => this.said(w)).join(', ')}${lives.length ? `; on the core loop, five expeditions: `
-        + `${lives.map(l => this.said(l)).join(', ')}` : ''}` };
+    return { value: this.perDay(fights, minutes), note: `${fights} in ${Math.round(minutes / 144) / 10} days off the `
+      + `first dungeon: ${ws.map(w => `${this.said(w)}${w.below ? `, below ${w.below.fights} in `
+        + `${Math.round(w.below.minutes / 6) / 10} h` : ''}`).join(', ')}${lives.length
+        ? `; on the core loop, five expeditions: ${lives.map(l => this.said(l)).join(', ')}` : ''}` };
+  }
+  // A walk's time and fights off the first dungeon, and what it had below.
+  static off(w: Walk): Walk & { below?: { minutes: number; fights: number } } {
+    const below = w.grounds?.below;
+    if (!below?.minutes && !below?.fights) { return w; }
+    return { ...w, minutes: w.minutes - below.minutes, fights: w.fights - below.fights, below };
   }
   // Of the Atlas's colours, how many each walk was both offered and took; every colour's offers and takes summed.
   static exposure(r: Readings): Reading {
