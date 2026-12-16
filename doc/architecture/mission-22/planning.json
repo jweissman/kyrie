@@ -278,6 +278,7 @@
    "OR-8097",
    "OR-8098",
    "OR-9020",
+   "OR-9200",
    "OR-8123",
    "OR-8260",
    "OR-8261",
@@ -386,6 +387,11 @@
   },
   "blockers": [
    {
+    "id": "OR-9200",
+    "owner": "The lead (foreground): the page's set-out read in the browser, test/standing-set-out-browser",
+    "accept": "a human thief, a commoner and a hero each made in the built page and set out, the first frame of play drawn within its bound, no page error, a key answered after; the owner's hang reproduced or ruled out by name"
+   },
+   {
     "id": "OR-8094",
     "owner": "Game stream (next revision): the lead at the deep's mouth first, proved by gold continuity on talirawe (spikes and critical path of 15 Dec)",
     "accept": "the owner kind of life replayed never goes round or stops without a word; the silent stop on seed owner10 pinned; the night loop closed (wages-1214 AimPlaces)"
@@ -438,6 +444,11 @@
     "accept": "what check:fast and test:small prove and cost, measured; the tests tiered by what they start, each tier's cost held by a ratchet; the slow specs made cheaper at the lowest tier that proves their claim"
    }
   ],
-  "urgent": []
+  "urgent": [
+   {
+    "id": "OR-9200",
+    "why": "a softlock: the owner's game unresponsive at the end of character creation (21 December), the first minute of every life"
+   }
+  ]
  }
 }
