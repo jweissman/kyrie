@@ -4,9 +4,10 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
-import { ModuleWriter } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { Quartered } from './support/quartered';
+import { WrenRecord } from './support/wren-record';
 
 // The principal demonstration, kept four times over: deep sites played to their hearts by the page's own choices
 // (test/fixtures/descent/<seed>.choices, one choice's words a line, matched as test/long-expedition matches them). In
@@ -53,6 +54,12 @@ class Descent {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId }] });
     const s = await PlaySession.start(w.path, seed, w.source);
+    // On the earned stage (OR-1245), as the golden walk is: each walk goes to a deep site hexes off from its town,
+    // which is the map's way alone, and a word of a place across the hex is held until a map is had (OR-8852).
+    Earned.grant(s.campaign);
+    // Wren's record was walked before the denser deep (OR-1230 to OR-1234), and plays as it was walked, as level-chart
+    // and long-expedition play it: the bands that put on the adit level since taken out of it (WrenRecord, OR-8565).
+    if (seed === 'wren') { WrenRecord.clear(s); }
     // A purse for the road: the routes were written when a treasure sold for its whole worth, and buy their light,
     // food and glossaries from what they sell; a dealer pays half now (the cold review of 1 November).
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
@@ -70,10 +77,12 @@ class Descent {
 }
 
 describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', () => {
-  it('brings the heart of the vein up into daylight, by the page\'s own choices alone', async () => {
+  // Wren's record was cut to its first ride down the cage on 26 November (db300e71c), and claims what it reaches
+  // (OR-8565): the adit level cleared over two expeditions, and the company come down to the deep galleries.
+  it('goes down the vein to its second level, by the page\'s own choices alone', async () => {
     const s = await Descent.play('wren', 'warrior');
-    expect(s.campaign.world.test(ModuleWriter.call('region__w9_raised'))).toBe(true);
-    expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Thoradin', 'Veit']);
+    expect(s.campaign.world.one('at', 'party')).toBe('region__w9_haulage_shaft_bottom');
+    expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Thoradin']);
   }, 900000);
   it('brings the Wardens\' reading-glass up out of the cisterns, by a second company in a second world', async () => {
     const s = await Descent.play('thorn', 'ranger');
