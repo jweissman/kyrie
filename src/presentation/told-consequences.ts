@@ -29,7 +29,8 @@ export class ToldConsequences {
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
       ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
     const held = left.filter(ActConsequences.held), rest = left.filter(c => !ActConsequences.held(c));
-    return [...parts.length ? [{ text: this.sentence(parts), told: [...folded, ...rest], folds: folded.map(c => c.item) }] : [],
+    const told = { told: [...folded, ...rest], folds: folded.map(c => c.item) };
+    return [...parts.length ? [{ text: this.sentence(parts), ...told }] : [],
       ...held.length ? [{ text: this.sentence(this.held(held)), told: held, folds: [], update: true as const }] : []];
   }
   // As lines of the act's telling, after its own (Narrator.exchange): events, with what each tells and folds.
