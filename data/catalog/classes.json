@@ -1379,7 +1379,9 @@
       "abilities": [
         "defend"
       ],
+      "playable": true,
       "adventuring": false,
+      "standing": "commoner",
       "weapons": [
         "fist"
       ],

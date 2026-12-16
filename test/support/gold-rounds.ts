@@ -5,7 +5,11 @@ import { LedAgain } from '../../src/presentation/led-again';
 import type { Glance } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
 import { GoldBreach } from './gold-breach';
+import { Earned, ModuleWriter } from 'kyr-lang';
+import { Undertakings } from '../../src/presentation/undertakings';
+import { Passages } from '../../src/presentation/passages';
 import type { Campaign } from '../../src/campaign/campaign';
+import standings from '../../data/standing/standings.json';
 
 // The gold followed over many lives (OR-2430): twenty lives on s0 made as creation makes them (test/small/opening-
 // drawn's sample: presenting, standing and calling by turns), each followed by the page's leads alone (HonestPlayer)
@@ -33,8 +37,10 @@ export class GoldRounds {
     const presenting = ['she', 'he', 'they'][n % 3]!, standing = given?.standing ?? this.standings[n % this.standings.length]!;
     await choose('presenting', presenting);
     if (standing !== 'hero') { await choose('standing', standing); }
-    // A house's heir takes its one calling, not asked.
-    const calling = standing === 'aristocrat' ? '' : given?.calling ?? this.callings[n % this.callings.length]!;
+    // A standing that takes its own calling (a house's heir its noble, a commoner the commoner's: OR-8850) is not
+    // asked one.
+    const own = standings.standings.some(x => x.id === standing && 'calling' in x && x.calling);
+    const calling = own ? '' : given?.calling ?? this.callings[n % this.callings.length]!;
     if (calling) { await choose('calling', calling); }
     await host.handle({ kind: 'set-out', ...given?.opening ? { opening: given.opening } : {} });
     return { host, life: `${given?.seed ?? n}: ${standing} ${calling || 'heir'}, ${host.played!.campaign.module.id}` };
@@ -61,6 +67,37 @@ export class GoldRounds {
     }
     return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
       installed: c.installations.map(i => i.id), breaches: [...breaches, ...this.stalls(frontiers, marks)] };
+  }
+  // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
+  // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads
+  // for up to forty moves, until the map is had and a journey set out on (see test/gold-rounds-b).
+  static async mapless(life: Life): Promise<{ work: string; mapped: number; set: boolean; breaches: string[];
+    log: string[] }> {
+    const { host } = await this.begun(life), s = host.played!, c = s.campaign;
+    let h = new HonestPlayer(s);
+    for (let n = 0; n < 60 && c.running && Undertakings.followed(c); n++) { if (!(await h.step())) { break; } }
+    const here = c.world.one('at', 'party') ?? '';
+    // The first work whose site lies across the hex from where the opening left the company.
+    const work = (c.module.objectives ?? []).map(o => o.id).filter(id => /__w\d+_sought$/.test(id))
+      .find(id => Passages.leaves(c.module, here, [id.replace(/_sought$/, '')])) ?? '';
+    if (!work) { return { work, mapped: -1, set: false, breaches: [], log: h.log.slice(-12) }; }
+    const named = ModuleWriter.call('knows', 'party', work.replace(/_sought$/, '_named'));
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: named }]));
+    c.refreshProjection();
+    h = new HonestPlayer(s);
+    await h.glanced.perform(`follow:${work}`);
+    const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
+    let mapped = -1, set = false;
+    for (let n = 0; n < 40 && c.running && !set; n++) {
+      const g = h.glanced.glance, k = g.continuance;
+      const broke = this.breach(c, g, h.glanced.screen);
+      if (broke) { breaches.push(`move ${n}: ${broke}`); }
+      frontiers.push(k?.kind === 'frontier' ? k.said : undefined); marks.push(LedAgain.of(c).mark);
+      if (mapped < 0 && Earned.of(c.world, c.playerActor).includes('the_map')) { mapped = n; }
+      if (!(await h.step())) { break; }
+      set = mapped >= 0 && h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
+    }
+    return { work, mapped, set, breaches: [...breaches, ...this.stalls(frontiers, marks)], log: h.log.slice(-12) };
   }
   // The gold's contract at a turn (GoldBreach: kept apart, so that a fragment's spec reads it without the worlds this
   // file begins).

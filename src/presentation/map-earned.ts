@@ -1,9 +1,9 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
-import type { Predicate } from 'kyr-lang';
+import { EntityIndex, Spatial, type Predicate } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
-import { CompanySenses } from './company-senses';
+import { CompanySenses, type MapTelling } from './company-senses';
 
 // The acts that earn the map of the land (the owner, 2 December: "you could earn a map quickly hopefully — l. 3 should
 // probably just come with one, or you could visit a surveyor, or a library etc."), each an ordinary act whose
@@ -26,9 +26,12 @@ export class MapEarned {
     // Never toward a surveyor the company cannot pay: it had gone up the stair and down again, turn after turn, with
     // too little coin to buy (the census's gold walk, three coin to the map's five).
     const places = CompanySenses.mapSources(campaign, screen.purse.coin >= this.price(campaign));
-    if (!places.size || places.has(screen.place.id)) { return undefined; }
-    const next = first(id => places.has(id)), ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
-    return next ? open.find(c => (!!c.exit && ways.get(c.exit) === next) || c.choice === `travel:${next}`) : undefined;
+    if (places.has(screen.place.id)) { return undefined; }
+    const next = places.size ? first(id => places.has(id)) : undefined;
+    const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
+    // With no known way to one, finding out where one is (sought, OR-8852: the first town's surveyor, asked after).
+    return next ? open.find(c => (!!c.exit && ways.get(c.exit) === next) || c.choice === `travel:${next}`)
+      : this.sought(campaign, screen, open, first);
   }
   // The coin a map is bought for: buy_survey's own price, as its precondition asks it of the company's purse.
   static price(campaign: Campaign): number {
@@ -49,5 +52,46 @@ export class MapEarned {
     const legal = new Set(PlayerFrame.of(campaign).rows.map(r => r.choice.id));
     const talk = open.find(c => c.kind === 'talk' && !!c.subject && legal.has(`buy_survey(${c.subject})`));
     return talk && { ...talk, for: `buy_survey(${talk.subject})` };
+  }
+  // Where the map of the land is to be had, but the company does not yet know the way there (OR-8852: the first town's
+  // surveyor, whose stair is found only once it is known where they are): the gold goes to finding out, never to a stop
+  // at "no map". What tells it is read from what the world's acts do, not named by an author
+  // (CompanySenses.mapTellings: a fact that leads to a place where a map is had, and the act that teaches it, said by
+  // whom). Here, that telling is the step, held within the talk with the teller (as a map bought is: Promoted.for);
+  // else the way toward where its grounds are seen (the map pinned up by the inn's door), or toward the teller; and
+  // where the way there is not yet known, toward the town it is in.
+  // The candidate here that finds out where a map is had, or the way toward where it is found out; none where the
+  // world tells nothing of it, or the company knows it all already.
+  static sought(campaign: Campaign, screen: Screen, cands: Candidate[],
+    first: (to: (id: string) => boolean) => string | undefined): Candidate | undefined {
+    const tellings = CompanySenses.mapTellings(campaign);
+    if (!tellings.length) { return undefined; }
+    const open = cands.filter(c => !c.barred && !c.held), told = this.telling(campaign, open, tellings);
+    if (told) { return told; }
+    const targets = new Set(tellings.flatMap(t => t.toward));
+    if (!targets.size || targets.has(screen.place.id)) { return undefined; }
+    const towns = this.towns(campaign, targets), ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
+    const next = first(id => targets.has(id)) ?? (towns.has(this.town(campaign, screen.place.id) ?? '') ? undefined
+      : first(id => towns.has(this.town(campaign, id) ?? '')));
+    return next ? open.find(c => (!!c.exit && ways.get(c.exit) === next) || c.choice === `travel:${next}`) : undefined;
+  }
+  // The talk here with the one who tells it, led for the telling, where it can be asked now.
+  private static telling(campaign: Campaign, open: Candidate[], tellings: MapTelling[]): Candidate | undefined {
+    const by = new Map(tellings.map(t => [t.act, t]));
+    for (const r of PlayerFrame.of(campaign).rows.filter(x => by.has(x.action.schema ?? x.action.id))) {
+      const own = open.find(c => c.choice === r.choice.id || c.command === r.choice.id);
+      if (own) { return own; }
+      const teller = by.get(r.action.schema ?? r.action.id)?.teller;
+      const talk = open.find(c => c.kind === 'talk' && !!c.subject && c.subject === teller);
+      if (talk) { return { ...talk, for: r.choice.id }; }
+    }
+    return undefined;
+  }
+  private static towns(campaign: Campaign, places: Set<string>): Set<string> {
+    return new Set([...places].flatMap(p => this.town(campaign, p) ?? []));
+  }
+  private static town(campaign: Campaign, place: string): string | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;
   }
 }

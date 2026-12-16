@@ -10,9 +10,11 @@
       "say": "Nobody knows your name and nobody is waiting on you. You work for your bread, and the heroic work is not offered to you until you have earned a name.",
       "kit": ["dagger", "candle"],
       "carries": "a knife",
+      "calling": "commoner",
       "facts": [
         ["Purse", "Nothing"],
-        ["Carries", "A knife and a candle: your calling's arms and armour are not yours yet"],
+        ["Calling", "None: a living to make. The heroic callings are a hero's"],
+        ["Carries", "A knife and a candle"],
         ["Known to", "Nobody"],
         ["Owes", "Nothing but your bed and your bread"],
         ["Reaches", "The town's work, hired by the day; not the heroic undertakings"],

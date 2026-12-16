@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type World } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type Entity, type Objective, type Observation, type Predicate, type World }
+  from 'kyr-lang';
 import type { PassageModel } from './passage-model';
 import { AimWords } from './aim-words';
 import type { CardTable } from './screen-types';
@@ -14,6 +15,8 @@ import type { CardTable } from './screen-types';
 // - which things perceived are growing things;
 // - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
 // - who each of the company is, in their persona's words as the world holds them (core.kyr's persona).
+// A telling of where the map of the land is had (mapTellings): the act, who tells it, and where it is to be had.
+export type MapTelling = { act: string; teller?: string; toward: string[] };
 export class CompanySenses {
   // Where the map of the land is to be had (MapEarned): where one who draws maps stands, where the company can pay
   // them (buying), and every library.
@@ -23,6 +26,45 @@ export class CompanySenses {
       ? w.related('drawsMaps').flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
     const kept = w.relates('library') ? w.related('library').map(r => r.args[0]!) : [];
     return new Set([...drawers, ...kept]);
+  }
+  // The tellings of where the map of the land is had that the company has not yet been told (MapEarned.sought,
+  // OR-8852): each act that teaches a fact leading to where one who draws maps stands, or to a library; who tells it
+  // (toldBy); and where it is to be had: where the grounds it asks are seen while not known (an observation there
+  // teaches them: the map pinned up by the inn's door), else where its teller stands.
+  static mapTellings(campaign: Campaign): MapTelling[] {
+    const w = campaign.world;
+    if (!w.relates('leadsTo')) { return []; }
+    const sources = this.mapSources(campaign, true);
+    const facts = new Set(w.related('leadsTo').filter(l => sources.has(l.args[1]!)).map(l => l.args[0]!)
+      .filter(f => !this.known(campaign, f)));
+    if (!facts.size) { return []; }
+    return campaign.module.actions.flatMap(a => {
+      const fact = a.success.find(c => c.kind === 'assert' && c.call.name === 'knows' && facts.has(c.call.args[1] ?? ''));
+      if (fact?.kind !== 'assert') { return []; }
+      const by = a.success.find(c => c.kind === 'assert' && c.call.name === 'toldBy' && c.call.args[2] === fact.call.args[1]);
+      const teller = by?.kind === 'assert' ? by.call.args[1] : undefined;
+      const unknown = this.grounds(a.requires).filter(g => !this.known(campaign, g));
+      const seen = (campaign.module.observations ?? []).filter(o => o.teaches && unknown.includes(o.teaches) && o.place)
+        .map(o => o.place!);
+      const at = teller && w.one('at', teller);
+      return [{ act: a.id, ...teller ? { teller } : {}, toward: unknown.length ? seen : at ? [at] : [] }];
+    });
+  }
+  private static known(campaign: Campaign, fact: string): boolean {
+    const w = campaign.world;
+    return w.test(ModuleWriter.call('knows', campaign.playerActor ?? 'party', fact));
+  }
+  // The facts an act asks the one who does it to know.
+  private static grounds(p: Predicate): string[] {
+    if (p.kind === 'and' || p.kind === 'or') { return [...this.grounds(p.left), ...this.grounds(p.right)]; }
+    return p.kind === 'call' && p.name === 'knows' && p.args[0] === 'actor' && p.args[1] ? [p.args[1]] : [];
+  }
+  // Whether the company could pay what someone asks to join it (people.kyr's recruit: quantity(actor, gold) >= hire):
+  // one it cannot pay is not advertised until it can (Companions; OR-8851).
+  static affordable(campaign: Campaign, who: string): boolean {
+    const w = campaign.world, actor = campaign.playerActor ?? 'party';
+    if (!w.measures('hire')) { return true; }
+    return w.number(ModuleWriter.call('hire', who)) <= w.number(ModuleWriter.call('quantity', actor, 'gold'));
   }
   // The hand at a card table the company sits at, as it sees it (the arcana's rules keep it: data/rules/arcana.kyr):
   // the tricks each side has taken, the dealer's leader face up, the company's own, and the cards it carries.

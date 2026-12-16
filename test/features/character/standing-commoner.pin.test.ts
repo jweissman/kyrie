@@ -118,7 +118,9 @@ describe('Character › The commoner lives in the engine', () => {
     };
     // The made life holds the card, and begins in the dark of the fall, which it sees by.
     expect(c.readout.creatures[0]!.state.inventory!.some(i => i.definition === 'bonfire')).toBe(true);
-    expect([j.at('party'), holds('unlit', 'region__s1_adit_fall')]).toEqual(['region__s1_adit_fall', true]);
+    // (Which town's adit is the life's draw: a commoner's calling the commoner's since OR-8850, s4's on iscoed.)
+    const fall = j.at('party')!;
+    expect([/^region__s\d+_adit_fall$/.test(fall), holds('unlit', fall)]).toEqual([true, true]);
     lit();
     await j.play('To the old gallery'); lit();
     for (let hour = 0; hour < 4; hour++) { await j.play('Wait an hour'); lit(); }

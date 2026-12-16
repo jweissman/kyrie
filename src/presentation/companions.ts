@@ -1,4 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
+import { CompanySenses } from './company-senses';
 import { ModuleWriter, type Operator, type Predicate, type World, WorldMemo } from 'kyr-lang';
 
 // Who could join the company (the owner, 11 November: companionship its own facet, grounded in a real recruitment,
@@ -11,6 +12,8 @@ export class Companions {
   // What it read noted again wherever it is used again (WorldMemo).
   private static readonly seen = new WorldMemo<Set<string>>();
   private static readonly making = new WeakMap<object, Operator[]>();
+  // Only those the company could pay to join it (CompanySenses.affordable; OR-8851: on pufopude a would-be companion
+  // had been marked as one who might join, and no row asked them, the company short of their price).
   static possible(campaign: Campaign): Set<string> {
     const actor = campaign.playerActor, world = campaign.world;
     if (!actor || !world.relates('willing')) { return new Set(); }
@@ -18,7 +21,7 @@ export class Companions {
       const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
       return new Set([...world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!),
         ...this.speakers(campaign).filter(o => this.askable(world, o, actor)).map(o => o.speaker!)]
-        .filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w))));
+        .filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w)) && CompanySenses.affordable(campaign, w)));
     });
   }
   // Whether such a topic could be asked now, were the company where they are: its author's condition, and not said
