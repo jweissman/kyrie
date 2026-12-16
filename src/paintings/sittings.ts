@@ -272,6 +272,8 @@ export class Sittings {
   // goblins is not, nor a lizardfolk). The one gate of every reading above, so that whoever is met by their emblem is
   // never given a painting elsewhere: Gesk, a lizardfolk met by his emblem in Gatesend's taproom, had been the
   // ascetic's painting on his page and in a fight, and a bare glyph on the scene once he joined (OR-1070).
-  static painted(campaign: Campaign, id: string): boolean { return !!this.member(campaign, id); }
+  // Nor anyone of a setting of its own (OR-9209): the old masters are the canon's people, never a panhuman future's
+  // (Tethys's captain and station chief had been a squire and a lutenist); none, until its own are commissioned.
+  static painted(campaign: Campaign, id: string): boolean { return !campaign.canonless && !!this.member(campaign, id); }
 
 }

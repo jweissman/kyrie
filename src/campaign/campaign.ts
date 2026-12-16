@@ -424,7 +424,9 @@ export class Campaign implements WatchHost {
     current: this.current }; }
   applyAction(action: Operator, success = true) { this.apply(action, success); }
   refreshProjection() { this.refresh(); } recordObservations() { this.observe(); }
-  commitWorld(world: World) { this.commit(world); }
+  // canonless: of a setting of its own, without the canon (CanonInstall.dated), whose people none of the canon's
+  // likenesses are of (Sittings.painted).
+  commitWorld(world: World) { this.commit(world); } get canonless(): boolean { return !!this.current.canonless; }
   amend(event: CampaignEvent) { this.log[this.log.length - 1] = structuredClone(event); }
   advanceWatch(combat: CombatEvent[], asleep = false) { return Installed.within(this.installation, () => {
       const elapsed = ++this.current.elapsed;
