@@ -35,5 +35,6 @@
     { "fact": "arcology.hum_talk", "topic": "the hum in the hollow beyond {works}", "channels": ["temple", "tavern"], "opens": false },
     { "fact": "arcology.culvert_talk", "topic": "the arch where the brook comes out under the road at {works}", "channels": ["road", "market"] }
   ],
-  "lazy": true
+  "lazy": true,
+  "due": { "day": 3 }
 }

@@ -464,7 +464,15 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    applied over it, the howe and the arcology held to their day and taken up between turns as the page takes them up,
    the record is the same: the three commands that refuted 15 (0, 4 and 11) are the walk installed whole's. That
    experiment, measured over this (interleaved, warm, quickest of three): the take-up between frames 876 -> 621 ms, the
-   first act pressed at once 3567 -> 3323 (the walk whole, 3139-3170). Not landed here: it is 15's step, the lead's.
+   first act pressed at once 3567 -> 3323 (the walk whole, 3139-3170).
+21. **15, landed** (the lead's call; start-1221-due's commit over 20, takeup-1221 rebased on main). The runner and the
+   terminal, which take nothing up between frames, take what is due by the session's own step before the next
+   (PlaySession: PendingPlacements.dueNow, as between frames, six hours ahead), not after the command that brings it,
+   whose own record had lacked it (the arcology's spring at the green, line 13). The oracle in all four ways (whole,
+   lazy, `--frame` as the runner and as the page play it, what is due taken up between turns): only lines 36, 37, 46,
+   47 and 51 differ from the walk installed whole, as before. Against main (interleaved, warm, quickest of three): to
+   the first frame 3017 -> 2991 ms, taken up between frames 1210 -> 680, the first act pressed at once 4390 -> 3808
+   (the walk whole, to its first act, 3400-3531).
 
 ## The next deferrals, in order
 
