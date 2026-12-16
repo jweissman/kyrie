@@ -1435,3 +1435,63 @@ Feature: Adventures and their endings
     Spec: test/features/world/a-debt-come-due.pin.test.ts
     In: a debt come due, staged
     Test: draws what was lent, by whom and where, by the country, the same for the same staging
+
+  Scenario: the cord on what was found read, his neighbour is shamed out of the charge before the green
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: the cord on what was found read, his neighbour is shamed out of the charge before the green
+
+  Scenario: the keeper vouching, spoken for before the justice and cleared; failed, the justice hears no more
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: the keeper vouching, spoken for before the justice and cleared; failed, the justice hears no more
+
+  Scenario: his fine paid to the justice, he is let go with his name in the book
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: his fine paid to the justice, he is let go with his name in the book
+
+  Scenario: the bar forced before the justice comes, which each failure loosens, he goes and his house stands empty
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: the bar forced before the justice comes, which each failure loosens, he goes and his house stands empty
+
+  Scenario: left alone, the justice hears it at first light and puts him out of the town
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: left alone, the justice hears it at first light and puts him out of the town
+
+  Scenario: draws the charge and where it was found by the country, its people the same for the same staging
+    Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
+    In: a neighbour on trial, staged
+    Test: draws the charge and where it was found by the country, its people the same for the same staging
+
+  Scenario: the trader asked, the grant read on the mark-stone and shown, the toll-farmer takes his chain down
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: the trader asked, the grant read on the mark-stone and shown, the toll-farmer takes his chain down
+
+  Scenario: paid off for the year, the chain lies coiled and the carts come in
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: paid off for the year, the chain lies coiled and the carts come in
+
+  Scenario: the post hauled down in the dark, which each failure rocks looser; not by day
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: the post hauled down in the dark, which each failure rocks looser; not by day
+
+  Scenario: kept for a share of it, the carriers turn back and the trader is left short
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: kept for a share of it, the carriers turn back and the trader is left short
+
+  Scenario: left alone, the carriers turn back for good
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: left alone, the carriers turn back for good
+
+  Scenario: draws the crossing and its goods by the country, its people the same for the same staging
+    Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
+    In: a toll on the crossing, staged
+    Test: draws the crossing and its goods by the country, its people the same for the same staging
