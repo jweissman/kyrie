@@ -41,9 +41,12 @@ export class HeadYield {
     // Beside the panel, not over it (a wide screen): the head keeps its room, and the panel its own measure.
     if (focus.getBoundingClientRect().left >= card.getBoundingClientRect().right) { delete el.dataset.over; return; }
     el.dataset.over = '';
-    // Who is here stands under the rail's foot once the head is set smaller (rest.css, --faces-top).
+    // Who is here stands under the rail's foot once the head is set smaller (rest.css, --faces-top), and under its
+    // lenses taken up where they stand under it (OR-9600: at 390 the strip had covered the wolves' likeness).
     const rail = el.querySelector<HTMLElement>('.scene-rail')?.getBoundingClientRect();
-    if (rail?.height) { el.style.setProperty('--rail-foot', `${Math.ceil(rail.bottom - el.getBoundingClientRect().top)}px`); }
+    const strip = el.querySelector<HTMLElement>('.scene-rail.unfolded > .lenses-fold')?.getBoundingClientRect();
+    const foot = Math.max(rail?.bottom ?? 0, strip?.height ? strip.bottom : 0);
+    if (rail?.height) { el.style.setProperty('--rail-foot', `${Math.ceil(foot - el.getBoundingClientRect().top)}px`); }
     else { el.style.removeProperty('--rail-foot'); }
     if (HeadYield.fits(el, card, focus)) { return; }
     for (const step of HeadYield.steps) {
