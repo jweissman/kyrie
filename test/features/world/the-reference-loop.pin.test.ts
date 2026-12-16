@@ -17,9 +17,10 @@ import { Beside } from '../../../src/campaign/beside';
 // between them (OR-1501: the dungeon's mouth a named, seen place, never found by circling); take what
 // the last party left on the ledge, go down into the first level and fight what is there, come out, rest at the shrine,
 // sell what was gathered, and after a night go down again, to find the first level as it was left and something new in
-// it. A rope left in the halls' dead-shaft on the second trip, the third begins there from the way in, in one act,
-// where the first two walked the whole first level; a rope in the king's chimney, and the next goes straight to the
-// third level (the delver's way down, the cold play's D1: test/features/world/the-way-down.pin.test.ts). Every act
+// it. A rope left in the halls' dead-shaft on the second trip, the third begins there from the fallen stones, in one
+// act (Descents, leg by leg, each way one level: OR-9201), where the first two walked the whole first level; a rope in
+// the king's chimney, and the next goes down to the third level so (the delver's way down, the cold play's D1:
+// test/features/world/the-way-down.pin.test.ts). Every act
 // by the rows the runner offers, ways by where they go and acts by their words; it fails on a first town
 // that is not the reference game's (the woods, the way down among the stones, the three working places are none of them
 // there).
@@ -201,10 +202,12 @@ describe('World › The reference loop', () => {
     await act('^Sell a club'); await act('^Buy one ration');
     await maybe('^Buy a torch'); await maybe('^Buy an oil firebomb');
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
-    // The third trip begins at the depth reached: from the way in, down the rope to the halls in one act, where the
-    // first two had walked the whole first level (the mouth, the passage, the chamber, the back-stone, the stair).
-    await act('^Light a torch'); await to('ud');
-    moves = 0; await to('ud_halls_stair_foot'); await lit();
+    // The third trip begins at the depth reached: from the fallen stones, down to the halls in one act (Descents: the
+    // rope left in the dead-shaft made the stair's foot sure), where the first two had walked the whole first level
+    // (the mouth, the passage, the chamber, the back-stone, the stair). Not by the rope from the way in straight down
+    // past the first level: every way below ground goes one level (OR-9201), and the journey walks its legs.
+    await act('^Light a torch');
+    moves = 0; await say(`travel:${P('ud_halls_stair_foot')}`); await lit();
     expect(at()).toBe(P('ud_halls_stair_foot'));
     expect(moves).toBeLessThan(walked);
     await maybe('^Attack '); await lit();
@@ -221,15 +224,15 @@ describe('World › The reference loop', () => {
     // The king's door sealed with a stone, broken; and down.
     if (!await maybe('^Down to')) { await act('Break the seal-stone'); await lit(); await maybe('^Down to'); }
     expect(at()).toMatch(new RegExp(`^${P('ud_grave')}_`));
-    // And a rope left in the king's chimney: the next trip goes from the way in straight to the third level.
+    // And a rope left in the king's chimney: the next trip goes down to the third level in one act, its legs walked.
     await lit(); await maybe('^Attack '); await lit();
     await act("^Climb the king's chimney and leave a rope");
     // Seen hanging by a light (a torch gone out as the rope went up had left it unknown).
     await lit();
     await act(`^Out to ${heart}`);
     await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
-    await act('^Light a torch'); await to('ud');
-    moves = 0; await to('ud_grave_antechamber');
+    await act('^Light a torch');
+    moves = 0; await say(`travel:${P('ud_grave_antechamber')}`);
     expect([at(), moves]).toEqual([P('ud_grave_antechamber'), 1]);
   }, 600000);
 });

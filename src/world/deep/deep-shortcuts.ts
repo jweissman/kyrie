@@ -1,5 +1,5 @@
 import text from '../../../data/generation/deep/shortcuts.kyrt' with { type: 'text' };
-import type { DeepLayout, DeepLink, DeepRoom } from './deep-layout';
+import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import type { DeepShortcut } from './deep-purposes';
 import { KyrTemplates } from '../kyr-template';
 
@@ -22,15 +22,24 @@ export class DeepShortcuts {
   }
   // Down one level at a time, as every way below ground goes (OR-9201; the owner, 21 December: "we shouldn't be able
   // to jump from level 1 to level 4"): from the room the level above's own shortcut serves, where it has one, else from
-  // where that level is first come to, never from the way in straight down past the levels between. The way from the
+  // where a way between the two goes down, else where that level is first come to; never from the way in straight down
+  // past the levels between. The way from the
   // top to a level made sure is walked in one act all the same, by its legs (Descents).
   private static way(layout: DeepLayout, s: DeepShortcut, all: readonly DeepShortcut[]):
     Pick<DeepLink, 'id' | 'a' | 'b'> | undefined {
     const room = this.room(layout, s), level = room && layout.levels.find(l => l.rooms.includes(room));
     const above = level && layout.levels.find(l => l.index === level.index - 1);
     const chained = above && all.map(o => this.room(layout, o)).find(r => !!r && above.rooms.includes(r));
-    const from = chained ?? above?.rooms[0];
+    const from = chained ?? (above && level && this.head(layout, above, level)) ?? above?.rooms[0];
     return room && from ? { id: `${room.id}_short_way`, a: from.id, b: room.id } : undefined;
+  }
+  // The room of the level above that a way between the two goes down from (the mine's shaft head): the shortcut hangs
+  // beside it, so that the level above is crossed as before to come to it.
+  private static head(layout: DeepLayout, above: DeepLevel, level: DeepLevel): DeepRoom | undefined {
+    const ids = new Set(level.rooms.map(r => r.id));
+    const link = layout.links.find(l => l.between && ((ids.has(l.b) && above.rooms.some(r => r.id === l.a))
+      || (ids.has(l.a) && above.rooms.some(r => r.id === l.b))));
+    return link && above.rooms.find(r => r.id === link.a || r.id === link.b);
   }
   private static room(layout: DeepLayout, s: DeepShortcut): DeepRoom | undefined {
     const level = layout.levels.find(l => l.id === `${layout.site}_${s.level}`);

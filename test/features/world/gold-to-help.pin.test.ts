@@ -63,7 +63,9 @@ describe('World › Gold to the help', () => {
     // Each act once: the way back the company came (OR-8198, the compass's) is the way's own act, by its words.
     const gold = () => [...new Map(GoldFollower.rows(f).filter(x => x.tone === 'gold')
       .map(x => [x.row.command ?? x.row.id, x.row.label] as const).reverse()).values()].reverse();
-    expect(gold()).toEqual(['Down to the stair under the fallen stones']);
+    // Out to the stair, at the first level's own depth since the stair is one down from the hill (OR-9201: it had been
+    // four down, and the way up to it from the deep's doorway said Down).
+    expect(gold()).toEqual(['Out to the stair under the fallen stones']);
     expect(f.leaf.glance?.need?.some(n => /ask Alma, at the stair under the fallen stones/.test(n))).toBe(true);
     f = await host.handle(MenuModel.request('go(region__s1_ud_in,region__s1_ud)')) as Frame;
     expect(gold()).toContain('Talk to Alma');

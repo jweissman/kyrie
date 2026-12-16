@@ -86,8 +86,8 @@ describe('World › The way down', () => {
     await go(t, 'head'); await t.play('Work the seized wheel free'); await go(t, 'foot');
     await t.play("Oil the cage's sheaves and hook it to the chain");
     expect(carried(t, 'flask')).toBe(false);
-    // From the adit's mouth, the level above, the tub-road and the cage straight down.
-    await go(t, 'head'); await go(t, 'mouth');
+    // From the shaft head on the level above, where the cage goes down, the tub-road and the cage straight down.
+    await go(t, 'head');
     await t.perform('go(t__foot_short_way,t__foot)');
     expect(t.where()).toBe('t__foot');
   });
