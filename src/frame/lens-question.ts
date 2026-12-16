@@ -100,9 +100,14 @@ export class LensQuestion {
     return { id: a.choice, label: a.label, tone, ...a.command ? { command: a.command } : {},
       ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {} };
   }
-  // The rows a client lists of a lens's page, where it has one (the first where it is asked none or one not there).
-  static level(asked: LensAsked | undefined, key: string = this.first): LensLevel | undefined {
-    return asked?.levels[key] ?? asked?.levels[this.first];
+  // The page of a lens shown at a key a client holds (the things focused and the page turned to: LensQuestion.key):
+  // that page; else, where the lens no longer has it (an act done, the lens's acts changed), the first page of what is
+  // focused; else the lens's first. Every client keeps only the key and asks this (OR-8960: one projection).
+  static shown(asked: LensAsked | undefined, key?: string): LensLevel | undefined {
+    if (!asked) { return undefined; }
+    if (key && asked.levels[key]) { return asked.levels[key]; }
+    const focused = key ? (JSON.parse(key) as [string[], number])[0] : [];
+    return asked.levels[this.key(focused, 0)] ?? asked.levels[this.first];
   }
   // Of a row in a lens's rows (Row), as LensFocus gives them, the row of the question it is drawn as.
   static rowId(lens: Lens, r: Row): string { return LensFocus.unit(r) ? this.unitId(lens, r.key) : r.choice; }

@@ -1,4 +1,5 @@
-import { TerminalPlace } from './terminal-place'; import { Config } from '../ports/config';
+import { TerminalPlace } from './terminal-place';
+import { TerminalLens } from './terminal-lens'; import { Config } from '../ports/config';
 import { RailMarks } from '../frame/rail-marks';
 import { TerminalInput, type Asking, type Picking } from './terminal-input';
 import { TerminalFight } from './terminal-fight';
@@ -54,7 +55,8 @@ const quitPlay = 'The player left the encounter.';
 export interface Listed {
   id: string; name: string; time: number; targets?: string[]; leaves?: Leaf[]; gilded?: boolean; signed?: Signed;
   journey?: Journeyed; type?: ActType; told?: string[]; opens?: string[]; says?: string; intent?: string;
-  look?: string[]; spent?: boolean }
+  // turns: a row of a lens's page that turns the lens (TerminalLens), the page it turns to (LensQuestion.key).
+  look?: string[]; spent?: boolean; turns?: string }
 // What a turn offers: every act, the few led with (or said to whoever is spoken with), and the lens they come through.
 // rest: where the few are a surface's own (a lens, a talk), the rest of its own, as the page's All or Something
 // else… has them.
@@ -74,6 +76,8 @@ interface Played { scene?: TerminalScene; profile?: boolean; saveAs?: boolean }
 interface Turn {
   told?: Told; current?: { screen: Screen; leaf: ReturnType<typeof Narrator.leaf>; question?: Question };
   scene?: TerminalScene; helped?: boolean; attended?: boolean; profile?: { world?: number }; lens?: Lens;
+  // The page of the lens the turn stands on (LensQuestion.key), turned by its rows (TerminalLens); none, its first.
+  lensAt?: string;
   // The last act and how long the engine took over it, for the oracle (OR-1151).
   last?: OracleAct;
   // An opener taken: its rows listed, until anything is done (TerminalDoable).
@@ -140,7 +144,7 @@ export class Terminal {
   }
   // What a turn offers (read by test/support/three-clients too, beside the page's and the runner's: OR-1450).
   static foreground(session: PlaySession, glance: ReturnType<typeof Narrator.leaf>['glance'], screen: Screen,
-    at: { question?: Question; lens?: Lens; opened?: Listed; travel?: Asked } = {}): Offered {
+    at: { question?: Question; lens?: Lens; opened?: Listed; travel?: Asked; lensAt?: string } = {}): Offered {
     const { question, lens } = at;
     // Each choice's minutes, as the page says them (ActionTime.minutes), not its ticks: "Bury him · 1 min" had taken
     // two hours, a way into the next stretch of country listed in minutes took ninety (cold review A, 12 November).
@@ -183,6 +187,10 @@ export class Terminal {
     // page draws it; every other act under all.
     // Through a lens, its own few, ranked as the scene's are, from the same acts (Glance.lenses): attention, not time.
     const lensed = lens && glance?.lenses[lens];
+    // Its page of the engine's question, as the page plays it (OR-8960): never its acts flat.
+    const paged = lens && lensed && TerminalLens.offered(lens, question?.lenses?.[lens], { all, byId, key, marks },
+      at.lensAt);
+    if (paged) { return paged; }
     const chosen = lensed ? lensed.promoted.map(a => key(a)) : [...new Set(ids)];
     const first = chosen.flatMap(id => byId.get(id) ?? []).slice(0, 4);
     const more = lensed ? lensed.promoted.length + lensed.rest.length - first.length : 0;
@@ -202,14 +210,6 @@ export class Terminal {
     const typed = all.find(c => c.id === next.command)?.name ?? next.label;
     console.log(`\nNext: ${Typography.plain(next.text)}${next.at ? ` (${next.at})` : ''}`
       + `${next.aim ? human ? ' · a to follow' : ` · follow ${n}` : typed ? ` · ${Typography.plain(typed)}` : ''}`);
-  }
-  // Where the rest lies: each lens by how many it holds, as the page's rail opens them; the journeys the page puts on
-  // its map (49 in a1's first scene, 42 of them set-outs to places known, had been one list under `all`); and `all`.
-  private static more(glance: Glance | undefined, all: Listed[], n: number): string {
-    const lenses = Object.entries(glance?.lenses ?? {}).map(([name, l]) => `${name} ${l.promoted.length + l.rest.length}`)
-      .filter(said => !said.endsWith(' 0'));
-    const journeys = all.filter(c => c.id.startsWith('travel:')).length;
-    return `(more: ${[...lenses, ...journeys ? [`map ${journeys}`] : [], `all ${n}`].join(' · ')})`;
   }
   // While someone is spoken with, what can be put to them: the engine's question (OR-1451), each row as the turn lists
   // its act, marked as the question marks it, the question's own rows (Trade, the next page, Back) by their commands.
@@ -261,7 +261,7 @@ export class Terminal {
       const { screen, leaf } = turn.current;
       const offered = TerminalDepths.deepened(this.foreground(session, leaf.glance, screen,
         { ...turn.current.question ? { question: turn.current.question } : {}, lens: turn.lens, opened: turn.opened,
-          travel: leaf.travel }), turn.current.question);
+          travel: leaf.travel, ...turn.lensAt ? { lensAt: turn.lensAt } : {} }), turn.current.question);
       this.next(leaf.glance?.next, screen, { all: offered.all, human });
       const answer = human ? await this.picked(input, offered, { turn, session })
         : await this.typed(input, offered, turn);
@@ -273,6 +273,8 @@ export class Terminal {
         console.log('Choose a number, or type a choice as it is written (all lists every one; ? the commands).');
         continue;
       }
+      // A row of a lens's page that turns it: the lens at that page, no act (TerminalLens).
+      if (choice.turns) { turn.lensAt = choice.turns; continue; }
       // Picked again at once, the act just done (Enter struck twice): not taken, and said so (OR-2226; RepeatGuard).
       if (human && session.repeats.refuses(choice.id)) { console.log(RepeatGuard.said); continue; }
       session.attention.taken(choice.id);
@@ -288,9 +290,9 @@ export class Terminal {
     const glance = turn.current?.leaf.glance;
     console.log('');
     TerminalDoable.heading(offered).forEach(l => console.log(l));
-    if (offered.lens) { console.log(`(${offered.lens.name}${offered.lens.more ? ` · ${offered.lens.more} more: all` : ''})`); }
+    if (offered.lens) { console.log(TerminalLens.said(offered.lens.name, offered.lens.more)); }
     this.choices(offered.first, offered.headings);
-    if (offered.more) { console.log(this.more(glance, offered.all, offered.more)); }
+    if (offered.more) { console.log(TerminalLens.more(glance, offered.all, offered.more)); }
     if (offered.next) { console.log(TerminalPlace.said(offered.next, TerminalColour.depth())); }
     if (offered.back) { console.log(TerminalPlace.said(offered.back, TerminalColour.depth(), 'back')); }
     if (offered.self) { console.log(TerminalPlace.said(offered.self, TerminalColour.depth(), 'you')); }
@@ -362,7 +364,7 @@ export class Terminal {
     if (answer === 'help' || answer === '?') { console.log(Terminal.commands); return true; }
     // A lens: what is led with, by kind (things, people, places, time); here, the scene's own. It takes no time.
     if (Terminal.lenses.has(answer)) {
-      turn.lens = answer === 'here' ? undefined : answer as Lens; turn.opened = undefined;
+      turn.lens = answer === 'here' ? undefined : answer as Lens; turn.opened = undefined; turn.lensAt = undefined;
       return true;
     }
     if (answer === 'map') { TerminalBooks.map(session); return true; }
@@ -456,7 +458,7 @@ export class Terminal {
       const feedback = ActionFeedbackView.read(session.campaign, event, before);
       const moved = before.location?.id !== after.location?.id;
       turn.told = { event, feedback, said: choice.name, moved };
-      if (moved) { turn.lens = undefined; }
+      if (moved) { turn.lens = undefined; turn.lensAt = undefined; }
       turn.current = undefined;
     } catch (error) {
       if (error instanceof Error && error.message === quitPlay) { return false; }

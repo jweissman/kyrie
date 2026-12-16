@@ -70,8 +70,7 @@ export class LensFocused {
   }
   // The page of a lens's question shown: the things focused and the page turned to, else the first.
   static level(asked: LensAsked | undefined, focused: readonly string[], page: number): LensLevel | undefined {
-    return asked?.levels[LensQuestion.key(focused, page)] ?? asked?.levels[LensQuestion.key(focused, 0)]
-      ?? LensQuestion.level(asked);
+    return LensQuestion.shown(asked, LensQuestion.key(focused, page));
   }
   // The witnesses of every act on a lens's pages under a row that turns to them (a thing gathered by focus: every page
   // focused on it and on what is gathered within it), the kept rows apart (no part of the lens's mark).

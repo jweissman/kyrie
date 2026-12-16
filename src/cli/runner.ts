@@ -3,7 +3,6 @@ import type { PlaySession } from '../session/play-session';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { ActionFeedbackView } from '../presentation/action-feedback';
-import type { Continuance } from '../presentation/aim-continuity';
 import { Narrator, type Exchange, type Leaf, type Told } from '../presentation/narrator';
 import type { Lens, Successor } from '../presentation/glance-types';
 import type { ActType, Bearing } from '../presentation/offer';
@@ -38,9 +37,9 @@ import type { Question } from '../frame/talk-question';
 import { PackSaid } from '../presentation/pack-said';
 import { RunnerAgain } from './runner-again';
 import { AttentionReads } from '../presentation/attention-reads';
-import { RunnerEnding } from './runner-ending';
+import { RunnerEnding } from './runner-ending'; import { RunnerSaid } from './runner-said';
+import { RunnerLens } from './runner-lens';
 import type { CampaignEvent } from '../campaign/campaign-types';
-import { Obituary } from '../narrative/obituary';
 import { FightBegun } from '../presentation/fight-begun';
 import { ChoiceIds } from '../presentation/choice-ids'; import { ScreenViews } from '../presentation/screen-views';
 import { PlayCensus } from '../presentation/play-census'; import { FourWhys } from '../presentation/four-why';
@@ -56,7 +55,10 @@ import { PlayCensus } from '../presentation/play-census'; import { FourWhys } fr
 export interface Offered { id: string; label: string; does?: string; aspects: string[]; type: ActType; minutes?: number;
   marks: string[]; bearing?: Bearing; opens?: Offered[]; says?: string; aside?: string; note?: string;
   // Done here with nothing new to give, for now (Spent, OR-6700): what the page draws grey.
-  spent?: true; leaves?: true /* a site's way out added as a journey (Row.leaves), last of all (Leaving) */ }
+  spent?: true; leaves?: true /* a site's way out added as a journey (Row.leaves), last of all (Leaving) */;
+  // A row of a lens's page that turns the lens (a thing gathered by focus, More…, Leave it for now: RunnerLens): taken
+  // (by its id, or as {"lens", "page"}), the lens is looked through at that page; no time.
+  turns?: { lens: Lens; page: string } }
 // What the runner says on each turn: how it was come to (arriving somewhere, what came of an act, or looked at on
 // purpose), the scene's lines as the terminal tells them, the four led with and the rest, the aim and what is needed.
 // scene.prose: of its lines, the narration alone (not the heading nor the aim and what is needed), as the scene
@@ -100,7 +102,7 @@ export interface Aim { id: string; text: string; story?: string; followed?: true
 // What an agent may send: an act by its id, a lens to look through, the place looked at whole, every choice, or an aim
 // to follow (none, to follow none).
 // follow: an aim by its id, or by the number the scene says it by ("· follow 1": cold play 2, CL-11).
-export type Asked = { act: string } | { lens: Lens | 'journeys' | 'pack' } | { look: true } | { more: true }
+export type Asked = { act: string } | { lens: Lens | 'journeys' | 'pack'; page?: string } | { look: true } | { more: true }
   | { follow: string | number | null } | { why: true };
 
 // A runner for agents playing blind (the owner, 14 November: TB-05): the terminal's own projection (the leaf, the
@@ -131,6 +133,8 @@ export class Runner {
   private now?: { read: object; glance?: { of: Leaf['glance'] } };
   // The narrator's leaf the last turn said was told from, for a review of the journey (src/cli/journey-review.ts).
   private leafed?: Leaf;
+  // The lens's page last offered, by the rows on it that turn it (RunnerLens): one taken next turns the lens.
+  private lensAt?: { lens: Lens; to: Record<string, string> };
   get leaf(): Leaf | undefined { return this.leafed; }
   // What came of the last act, as the turn was told from it (serve's view of the same turn: the parity measure).
   get last(): Told | undefined { return this.told; }
@@ -169,35 +173,17 @@ export class Runner {
     const led = RunnerLed.of(now.frame, screen, offer.primary, { ...RunnerLed.glanced(g), rest: offer.rest });
     return { turn: this.n, moment: turned === 'arrive' ? 'arrive' : turned === 'act' ? 'outcome' : 'inspect',
       scene: { lines, prose: this.scene.told.at(-1)?.lines ?? [] }, offer, ...led.length ? { led } : {},
-      purse: { coin: screen.purse.coin, rations: screen.purse.rations }, ...Runner.company(screen),
-      ...aim ? { aim: Typography.plain(aim.text) } : {}, ...Runner.aims(screen),
-      ...g?.need?.length ? { need: g.need } : {}, ...g?.continuance ? { going: Runner.going(g.continuance) } : {},
+      purse: { coin: screen.purse.coin, rations: screen.purse.rations }, ...RunnerSaid.company(screen),
+      ...aim ? { aim: Typography.plain(aim.text) } : {}, ...RunnerSaid.aims(screen),
+      ...g?.need?.length ? { need: g.need } : {}, ...g?.continuance ? { going: RunnerSaid.going(g.continuance) } : {},
       ...g?.next ? { next: Runner.next(g.next) } : {}, ...RunnerOffer.railed({ screen, leaf, question }),
       ...RunnerAmid.of(c, screen) ? { amid: true as const } : {}, ...this.instruments(screen, turned),
-      ...Runner.promised(screen), ...c.running ? {} : Runner.ended(c) };
+      ...Runner.promised(screen), ...c.running ? {} : RunnerSaid.ended(c) };
   }
   // Whether the scene itself offers a row doing an act, or by its id (a journey the aim's, laid for the scene).
   private lays(act: string): boolean {
     const { offer: o, under } = this.offer(this.standing.screen, this.glanced());
     return RunnerOffer.flat([...o.primary, ...o.rest, ...under]).some(x => x.id === act || x.does === act);
-  }
-  private static aims(screen: Screen): Pick<Said, 'aims'> {
-    return screen.aims?.length ? { aims: screen.aims.map(a => ({ id: a.id, text: Typography.plain(a.text),
-      ...a.story ? { story: a.story.title } : {}, ...a.followed ? { followed: true as const } : {} })) } : {};
-  }
-  private static going(c: Continuance): NonNullable<Said['going']> {
-    return { kind: c.kind, ...'witness' in c ? { act: c.witness } : {}, ...c.said ? { said: c.said } : {} };
-  }
-  private static company(screen: Screen): Pick<Said, 'company' | 'you' | 'bonds'> {
-    const [you, ...rest] = (screen.party ?? []).map(m => `${m.name}, ${m.line}, ${m.hp} of ${m.maxHp}`);
-    return { ...you ? { you } : {}, ...rest.length ? { company: rest } : {},
-      ...screen.bonds?.length ? { bonds: screen.bonds.map(b => b.line) } : {} };
-  }
-  // The story's end as the page's last page tells it (AB-04: an agent had been left with an empty offer and no word of
-  // how it came to it).
-  private static ended(c: PlaySession['campaign']): Pick<Said, 'end' | 'ending'> {
-    const { title, lines } = Obituary.ending(c);
-    return { end: true, ending: { title, lines } };
   }
   private instruments(screen: Screen, turned: Turned): Pick<Said, 'at' | 'changed' | 'kept'> {
     const changed = this.told && turned !== 'look' ? RunnerPayoff.changed(this.told.event, this.told.said) : [];
@@ -322,9 +308,13 @@ export class Runner {
     if (this.fight.fighting && !('act' in asked) && !('follow' in asked)) {
       return { turn: this.n, moment: 'fight', scene: { lines: this.fight.lines(), prose: [] }, offer: this.fight.offer() };
     }
+    // A row of the lens's page that turns it (RunnerLens), taken by its id: the lens at the page it turns to.
+    const paged = this.lensAt, to = 'act' in asked && paged?.to[asked.act];
+    this.lensAt = undefined;
+    if (paged && to) { return this.lensed(paged.lens, undefined, to); }
     if ('look' in asked) { return this.said('look'); }
     if ('why' in asked) { const why = this.glanced()?.why; return { ...this.said('look'), why: why ? FourWhys.lines(why) : [] }; }
-    if ('lens' in asked) { return this.lensed(asked.lens); }
+    if ('lens' in asked) { return this.lensed(asked.lens, undefined, asked.page); }
     if ('more' in asked) { return this.said(); }
     if ('follow' in asked) { return this.follow(asked.follow); }
     if (!('act' in asked) || typeof asked.act !== 'string') { return { error: `nothing asked: ${line}` }; }
@@ -438,7 +428,8 @@ export class Runner {
   // lens as it ranks any surface of its own).
   // The journeys' lens is every journey, those the rest keeps first, as the page's map holds them (CL-33); opened at a
   // place (first: a row led with across the country, Row.chart), its journey first.
-  private lensed(lens: Lens | 'journeys' | 'pack', first?: string): Said | { error: string } {
+  // page: a page of the lens's question (LensQuestion.key), as a row that turns it says (RunnerLens).
+  private lensed(lens: Lens | 'journeys' | 'pack', first?: string, page?: string): Said | { error: string } {
     const screen = this.standing.screen, g = this.glanced();
     if (lens === 'pack') {
       const all = this.offer(screen, g).pack, lines = PackSaid.lines(screen);
@@ -454,8 +445,12 @@ export class Runner {
     if (!g?.lenses[lens]) { return { error: `no lens: ${String(lens)}` }; }
     // The things lens says what the company carries too, as the page's pack does (OR-688).
     const lines = lens === 'things' ? PackSaid.lines(screen) : [];
-    return { turn: this.n, moment: 'inspect', scene: { lines, prose: [] },
-      offer: RunnerOffer.lensed(screen, g, this.names(), lens) };
+    // The page of the lens's question asked (OR-8960), as the page plays it: at most four, its turning rows among them.
+    const question = QuestionAsked.settle(this.session, { screen, leaf: this.leafed ?? { glance: g } as Leaf });
+    const { offer, level } = RunnerLens.paged(RunnerOffer.lensed(screen, g, this.names(), lens),
+      question.lenses?.[lens], lens, page);
+    if (level) { this.lensAt = { lens, to: level.to }; }
+    return { turn: this.n, moment: 'inspect', scene: { lines, prose: [] }, offer };
   }
   // A command of the focus (focus:…: turned to someone, a page of the talk, its wares): the session's own, no time.
   // Turned to someone, as the page opens the talk: who is spoken to and what can be seen of them now, with what can
@@ -485,7 +480,7 @@ export class Runner {
     const led = opener.says ? RunnerLed.of(this.standing.frame, screen, primary, { lead: g?.lead }) : [];
     return { turn: this.n, moment: 'inspect', scene: { lines: [`${opener.label}:`, ...says], prose: says },
       at: screen.place.id, offer: { primary, rest: rows.slice(four) }, ...led.length ? { led } : {},
-      ...Runner.aims(screen), ...g?.continuance ? { going: Runner.going(g.continuance) } : {} };
+      ...RunnerSaid.aims(screen), ...g?.continuance ? { going: RunnerSaid.going(g.continuance) } : {} };
   }
   // The runner on stdio: a turn said on starting and after every line read; the transcript kept, if asked for.
   static async main(args: string[]): Promise<number> {

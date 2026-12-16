@@ -1,0 +1,29 @@
+import type { Screen } from '../presentation/screen-types';
+import type { Continuance } from '../presentation/aim-continuity';
+import type { PlaySession } from '../session/play-session';
+import { Obituary } from '../narrative/obituary';
+import { Typography } from '../presentation/typography';
+import type { Said } from './runner';
+
+// What the runner says on a turn of the company and its aims, beside the offer (Runner.said): the aims held, how the
+// one followed goes on, who goes with the one who plays, and the story's end.
+export class RunnerSaid {
+  static aims(screen: Screen): Pick<Said, 'aims'> {
+    return screen.aims?.length ? { aims: screen.aims.map(a => ({ id: a.id, text: Typography.plain(a.text),
+      ...a.story ? { story: a.story.title } : {}, ...a.followed ? { followed: true as const } : {} })) } : {};
+  }
+  static going(c: Continuance): NonNullable<Said['going']> {
+    return { kind: c.kind, ...'witness' in c ? { act: c.witness } : {}, ...c.said ? { said: c.said } : {} };
+  }
+  static company(screen: Screen): Pick<Said, 'company' | 'you' | 'bonds'> {
+    const [you, ...rest] = (screen.party ?? []).map(m => `${m.name}, ${m.line}, ${m.hp} of ${m.maxHp}`);
+    return { ...you ? { you } : {}, ...rest.length ? { company: rest } : {},
+      ...screen.bonds?.length ? { bonds: screen.bonds.map(b => b.line) } : {} };
+  }
+  // The story's end as the page's last page tells it (AB-04: an agent had been left with an empty offer and no word of
+  // how it came to it).
+  static ended(c: PlaySession['campaign']): Pick<Said, 'end' | 'ending'> {
+    const { title, lines } = Obituary.ending(c);
+    return { end: true, ending: { title, lines } };
+  }
+}
