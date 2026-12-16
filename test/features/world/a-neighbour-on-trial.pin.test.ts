@@ -71,6 +71,13 @@ ${given}  }
     expect(flag(t, 'trial_cleared')).toBe(true);
     expect(t.where(id('accused'))).toBe('t__square');
     expect(t.journey.holds('grateful', id('accused'), 'party')).toBe(true);
+    // Refused, she will not hear of it again, and the keeper's word before the justice is what is left.
+    const deaf = await there([]);
+    await played(deaf, [], 'Look closely', 'To the green', [`Show ${name(deaf, 'accuser')} her own cord`, 'fail']);
+    expect(deaf.journey.offers(`Show ${name(deaf, 'accuser')} her own cord`)).toBe(false);
+    Pursuit.follow(deaf.campaign, id('trial_vouch'));
+    deaf.look();
+    expect(deaf.gold.length).toBe(1);
     expect(broken).toEqual([]);
   }, 20000);
 

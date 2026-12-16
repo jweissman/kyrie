@@ -73,6 +73,8 @@ ${given}  }
     await played(deaf, [], 'Look closely', [`Show ${name(deaf, 'tollman')} the grant`, 'fail']);
     expect(deaf.journey.offers(`Show ${name(deaf, 'tollman')} the grant`)).toBe(false);
     expect(chain(deaf, 'up')).toBe(true);
+    // Refused the grant, he says what is left: his toll, or paying him off for the year, which is offered.
+    expect(deaf.journey.offers(`Pay ${name(deaf, 'tollman')} 8 coin`)).toBe(true);
     expect(broken).toEqual([]);
   }, 20000);
 
@@ -117,7 +119,7 @@ ${given}  }
 
   it('draws the crossing and its goods by the country, its people the same for the same staging', async () => {
     const forest = await start(), again = await start(), frost = await start('    Given terrain "frost".\n');
-    for (const local of ['ford', 'goods', 'tollman', 'carter']) { expect(name(again, local)).toBe(name(forest, local)); }
+    for (const local of ['ford', 'freight', 'tollman', 'carter']) { expect(name(again, local)).toBe(name(forest, local)); }
     expect(['the ford below the town', 'the old plank bridge']).toContain(name(forest, 'ford'));
     expect(['the ice road over the firth', 'the stone bridge']).toContain(name(frost, 'ford'));
     const seeds = await Promise.all(['a', 'b', 'c', 'd', 'e'].map(s => start('', s)));

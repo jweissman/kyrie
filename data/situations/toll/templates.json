@@ -16,7 +16,7 @@
   "toll_labels": {
     "__no_id": true,
     "ford": "=lookup(tollWay, #terrain)",
-    "goods": "=lookup(tollGoods, #terrain)"
+    "freight": "=lookup(tollGoods, #terrain)"
   },
   "toll_casting": {
     "__no_id": true,

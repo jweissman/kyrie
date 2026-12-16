@@ -45,31 +45,31 @@ Module trial "A neighbour on trial" {
   Entity charge_known: fact "{accuser} swore that {accused} took {stolen}, and what was left of it was found {hidden}. The lord's justice hears the charge when he rides in.".
   Entity grudge_known: fact "{accuser} has wanted {accused}'s strip of ground beside her own since her husband died.".
   Topic accused_ask with accused "Ask {accused} what he is held for" when state(charge, pending) once {
-    Says "'{stolen},' says {accused}. 'Found {hidden}, and I never put it there. {accuser} swore to it. She's wanted my strip of ground since her man died.'".
+    Says "'{stolen},' says {accused}. 'Found {hidden}, and I never put it there. {accuser} swore to it. She's wanted my strip of ground since she buried her husband.'".
     On discuss { Assert knows(actor, charge_known). Assert knows(actor, grudge_known). }
   }
-  // What was found, kept by the door for the justice: the cord on it is hers.
-  Thing evidence "what was found" at lockup {
-    State kept "What was found {hidden} lies by the lock-up's door in a sack, for the justice to see.".
+  // What was found, kept in a sack by the door for the justice: the cord on it is hers.
+  Thing evidence "the sack by the door" at lockup {
+    State kept "A sack lies by the lock-up's door, tied at the neck: what was found {hidden}, kept for the justice to see.".
     Tries looking.
   }
-  Entity cord_known: fact "The cord tied round what was found is plaited three-ply, the way {accuser} plaits her washing-lines and nobody else in the town does.".
+  Entity cord_known: fact "The cord tied round the sack by the lock-up's door is plaited three-ply, the way {accuser} plaits her washing-lines and nobody else in the town does.".
   Observe cord_read near evidence when tried(evidence, looking) and state(charge, pending) "Round the sack's neck is a cord plaited three-ply, an odd, careful way. You have seen it on a washing-line by the green." teaches cord_known.
 
   // ── The accuser: shamed out of it ───────────────────────────────────────────────────────────────────────────────
   Relation withdrawn(group). Relation accuserDeaf(group).
   Entity dc_accuser: difficulty "against her pride".
   Initially Set toBeat(dc_accuser) to 13.
-  Action shame_accuser(actor: group, site: place) "Show {accuser} her own cord on what was found" with accuser {
+  Action shame_accuser(actor: group, site: place) "Show {accuser} her own cord on the sack" with accuser {
     Description "Before the green, where her neighbours can hear. Fail, and she will not hear of it again.".
-    Requires able(actor) and at(actor, site) and at(actor, green) and state(charge, pending) and at(accuser, green)
+    Requires able(actor) and at(actor, site) and at(actor, green) and state(charge, pending)
       and knows(actor, cord_known) and knows(actor, grudge_known) and not accuserDeaf(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_accuser).
     On success { Assert withdrawn(actor). }
     On failure { Assert accuserDeaf(actor). }
     Result "{accuser} looks at the cord, and at the faces round the well. 'I may have been mistook,' she says, and goes to the lock-up to have the bar drawn. She pays the costs out of her apron.".
-    Otherwise "'Anybody can plait a cord,' says {accuser}, loudly, and goes indoors.".
+    Otherwise "'Anybody can plait a cord,' says {accuser}, loudly, and turns her back on you.".
   }
   Rule withdrawn_freed when withdrawn(party) and state(charge, pending) says "The bar comes off the lock-up's door, and {accused} walks out blinking into the green." {
     Retract state(charge, pending). Assert state(charge, cleared). Assert trial_cleared(party). Retract at(accused, lockup).
@@ -78,16 +78,17 @@ Module trial "A neighbour on trial" {
   // ── The keeper of the shrine vouches for him ───────────────────────────────────────────────────────────────────
   Relation vouched(entity).
   Topic keeper_ask with keeper "Ask {keeper} to speak for {accused} before the justice" when knows(actor, charge_known) and state(charge, pending) and not vouched(keeper) once {
-    Says "'He has carried for this shrine since he was a boy, and never kept back a candle-end,' says {keeper}. 'I'll put my hand to that before any justice.'".
+    Says "'He has carried for this shrine since he was a boy, and never kept back a candle-end,' says {keeper}. 'I'll swear to that before any justice.'".
     On discuss { Assert vouched(keeper). }
   }
 
   // ── The justice: spoken to, or paid ────────────────────────────────────────────────────────────────────────────
   Relation begun(place). Measure begunAt(place).
   Rule trial_begins when at(party, lockup) and not begun(lockup) { Assert begun(lockup). Set begunAt(lockup) to watch(clock). }
+  Query justiceIn() means at(justice, lockup).
   Query justiceDue() means begun(lockup) and watch(clock) >= begunAt(lockup) + 72 and state(charge, pending).
   Entity hearing_known: fact "The lord's justice hears the charge against {accused} at first light. A fine of 7 coin, paid to him, lets a man go.".
-  Event justice_comes at lockup when at(justice, lockup) and state(charge, pending) and not knows(party, hearing_known) "The lord's justice rides up to the lock-up with a book under his arm, and looks through the bars. 'I hear it at first light,' he says. 'Seven coin of fine lets him go, if anybody has seven coin.'" teaches hearing_known then { }
+  Event justice_comes at lockup when at(justice, lockup) and state(charge, pending) and not knows(party, hearing_known) "The lord's justice rides up to the lock-up with a book under his arm, and looks through the bars. 'I hear it at dawn,' he says. 'Seven coin of fine lets him go, if anybody has seven coin.'" teaches hearing_known then { }
   Relation justiceDeaf(group).
   Entity dc_justice: difficulty "against the justice".
   Initially Set toBeat(dc_justice) to 16.
@@ -95,18 +96,18 @@ Module trial "A neighbour on trial" {
   Rule dc_justice_cord when knows(party, cord_known) and toBeat(dc_justice) > 10 { Set toBeat(dc_justice) to 10. }
   Action speak_justice(actor: group, site: place) "Speak for {accused} before the justice" with justice {
     Description "Cleared, he goes home. Fail, and the justice has heard all he means to hear from you.".
-    Requires able(actor) and at(actor, site) and at(actor, lockup) and at(justice, lockup) and state(charge, pending)
+    Requires able(actor) and at(actor, site) and at(actor, lockup) and state(charge, pending)
       and knows(actor, hearing_known) and not justiceDeaf(actor).
     Time 20 minutes.
     Resolve check(actor, persuasion, dc_justice).
     On success { Retract state(charge, pending). Assert state(charge, cleared). Assert trial_cleared(actor). }
     On failure { Assert justiceDeaf(actor). }
     Result "The justice writes a long while in his book. 'Not proven,' he says, 'and not to be brought again.' He has the bar drawn, and {accused} walks out.".
-    Otherwise "The justice hears you out, and writes nothing. 'At first light,' he says.".
+    Otherwise "The justice hears you out, and writes nothing. 'At dawn,' he says.".
   }
   Action pay_fine(actor: group, site: place) "Pay the justice 7 coin of fine for {accused}" with justice {
     Description "He is let go, and his name stays in the justice's book.".
-    Requires able(actor) and at(actor, site) and at(actor, lockup) and at(justice, lockup) and state(charge, pending)
+    Requires able(actor) and at(actor, site) and at(actor, lockup) and state(charge, pending)
       and knows(actor, hearing_known) and quantity(actor, gold) >= 7.
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 7. Retract state(charge, pending). Assert state(charge, fined). Assert trial_paid(actor). }
@@ -120,7 +121,7 @@ Module trial "A neighbour on trial" {
   Initially Set toBeat(dc_bar) to 15.
   Action force_bar(actor: group, site: place) "Wrench the bar off the lock-up's door" {
     Description "An iron bar in rusted staples. Each try works it looser. He will not stay in the town after.".
-    Requires able(actor) and at(actor, site) and at(actor, lockup) and state(charge, pending) and not at(justice, lockup)
+    Requires able(actor) and at(actor, site) and at(actor, lockup) and state(charge, pending) and not justiceIn()
       and knows(actor, charge_known).
     Time 20 minutes.
     Resolve check(actor, brawn, dc_bar).
@@ -144,8 +145,11 @@ Module trial "A neighbour on trial" {
   Milestone m_cleared "cleared a man of the town of a charge" worth 100 when trial_cleared(party).
 
   // ── What the company is after, once it has been to the lock-up ──────────────────────────────────────────────────
-  Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence "{accused} says he never took {stolen}. Look at what was found.".
+  Objective trial_look when knows(party, charge_known) and state(charge, pending) and not knows(party, cord_known) toward evidence "{accused} says he never took {stolen}. Look in the sack by the door.".
   Objective trial_shame when knows(party, cord_known) and state(charge, pending) and at(accuser, green) and not accuserDeaf(party) toward accuser "The cord is {accuser}'s. Show it to her before the green.".
+  // Refused by his neighbour, what is left is said (a gold-ignorer's cold play on tafofuwe: "one try" at her had closed
+  // the aim with no word of what could be done next): the keeper's word before the justice, who comes.
+  Objective trial_vouch when accuserDeaf(party) and state(charge, pending) and not vouched(keeper) and not justiceIn() toward keeper "{accuser} will not hear of it. Ask {keeper} to speak for {accused} when the justice comes.".
   Objective trial_speak when at(justice, lockup) and state(charge, pending) and not justiceDeaf(party) toward justice "The justice has come. Speak for {accused}, or pay his fine.".
   Goal trial_cleared(party).
 }

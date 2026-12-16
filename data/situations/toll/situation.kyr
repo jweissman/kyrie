@@ -9,7 +9,7 @@ Module toll "A toll on the crossing" {
 
   // What the tables draw by the country: the crossing and what comes over it; and the people.
   Entity ford: fact "the ford below the town".
-  Entity goods: fact "charcoal".
+  Entity freight: fact "charcoal".
   Person tollman "the toll-farmer" at crossing { Role "the toll-farmer, who has had the lord's lease of the crossing since the spring". Peaceable. Pronouns he. }
   Person carter "the carter" at crossing { Role "a carrier turned back at the chain with her load". Peaceable. Pronouns she. }
 
@@ -38,15 +38,15 @@ Module toll "A toll on the crossing" {
   }
 
   // ── The carter: what the chain costs ───────────────────────────────────────────────────────────────────────────
-  Entity toll_known: fact "{tollman} has farmed the lord's toll on {ford} since the spring, two coin a cart. The carriers who bring {goods} to {trader} have begun to turn back.".
+  Entity toll_known: fact "{tollman} has farmed the lord's toll on {ford} since the spring, two coin a cart. The carriers who bring {freight} to {trader} have begun to turn back.".
   Topic carter_ask with carter "Ask {carter} why she is turned back" when state(chain, up) once {
-    Says "'Two coin a cart,' says {carter}, 'for {goods} that fetches three at {trader}'s. I'll go round by the hills another year, or not at all.'".
+    Says "'Two coin a cart,' says {carter}, 'for {freight} that fetches three at {trader}'s. I'll go round by the hills another year, or not at all.'".
     On discuss { Assert knows(actor, toll_known). }
   }
   // The trader remembers the grant, cut on a stone nobody reads.
   Entity grant_hint: fact "{trader} says the town was granted free passage over {ford} long ago, and the grant was cut on a mark-stone at the crossing.".
   Topic trader_ask with trader "Ask {trader} about the toll on {ford}" when knows(actor, toll_known) and state(chain, up) once {
-    Says "'There was never a toll on {ford} in my mother's day,' says {trader}. 'There's an old grant cut on a stone down there. Nobody's read it since.'".
+    Says "'My mother never paid a toll on {ford},' says {trader}. 'The town's grant is cut on a stone down there, under the moss.'".
     On discuss { Assert knows(actor, grant_hint). }
   }
   Thing stone "the mark-stone" at crossing {
@@ -62,18 +62,18 @@ Module toll "A toll on the crossing" {
   Initially Set toBeat(dc_tollman) to 13.
   Action show_grant(actor: group, site: place) "Show {tollman} the grant on the mark-stone" with tollman {
     Description "Read out before the carters, it is his lord's own word against him. Fail, and he hears no more of it.".
-    Requires able(actor) and at(actor, site) and at(actor, crossing) and at(tollman, crossing) and state(chain, up)
+    Requires able(actor) and at(actor, site) and at(actor, crossing) and state(chain, up)
       and knows(actor, grant_known) and not tollDeaf(actor).
     Time 10 minutes.
     Resolve check(actor, persuasion, dc_tollman).
     On success { Retract state(chain, up). Assert state(chain, struck). Assert toll_struck(actor). }
     On failure { Assert tollDeaf(actor). }
     Result "{tollman} reads the stone with his finger, twice. Then he unbolts the chain and drops it in his cart, and pulls the board off the post. The carters cheer him down the road.".
-    Otherwise "'Moss and old letters,' says {tollman}. 'My lease is on parchment.'".
+    Otherwise "'Moss and scratches,' says {tollman}. 'My lease is on parchment. Two coin a cart, or eight for the town's carts to the spring.'".
   }
   Action pay_toll(actor: group, site: place) "Pay {tollman} 8 coin for the town's carts this year" with tollman {
     Description "He lets the chain down for the year, and the carts come in.".
-    Requires able(actor) and at(actor, site) and at(actor, crossing) and at(tollman, crossing) and state(chain, up)
+    Requires able(actor) and at(actor, site) and at(actor, crossing) and state(chain, up)
       and knows(actor, toll_known) and quantity(actor, gold) >= 8.
     Time 5 minutes.
     On success { Decrease quantity(actor, gold) by 8. Retract state(chain, up). Assert state(chain, paid). Assert toll_paid(actor). }
@@ -81,7 +81,7 @@ Module toll "A toll on the crossing" {
   }
   Action keep_toll(actor: group, site: place) "Stand at the chain for {tollman}, for a share of the toll" with tollman {
     Description "Two coin of every five. The carriers will not come back.".
-    Requires able(actor) and at(actor, site) and at(actor, crossing) and at(tollman, crossing) and state(chain, up)
+    Requires able(actor) and at(actor, site) and at(actor, crossing) and state(chain, up)
       and knows(actor, toll_known).
     Time 1 hour.
     On success { Retract state(chain, up). Assert state(chain, kept). Assert toll_kept(actor). Increase quantity(actor, gold) by 4. }
@@ -118,8 +118,8 @@ Module toll "A toll on the crossing" {
   Relation toll_stands(group).
   Query tollOpen(a: group) means toll_struck(a) or toll_paid(a) or toll_torn(a).
   Rule trader_glad when tollOpen(party) and not grateful(trader, party) { Assert grateful(trader, party). }
-  Observe carts_in at green as fixture when tollOpen(party) "A cart of {goods} stands at {trader}'s door, unloading.".
-  Observe carts_gone at green as fixture when toll_kept(party) or toll_stands(party) "Nothing has come in over {ford} for days, and {trader} has little of {goods} to sell.".
+  Observe carts_in at green as fixture when tollOpen(party) "A cart of {freight} stands at {trader}'s door, unloading.".
+  Observe carts_gone at green as fixture when toll_kept(party) or toll_stands(party) "Nothing has come in over {ford} for days, and {trader} has little of {freight} to sell.".
   Milestone m_struck "struck an unlawful toll off a town's crossing" worth 100 when toll_struck(party).
 
   // ── What the company is after, once it has been down to the crossing ────────────────────────────────────────────
