@@ -444,6 +444,9 @@ Feature: Fights that cost
     Wanted: The yard's ladder is a parameter (Yard.read's ladder: a named run of seeded fights); a constrained start
       (the Gladiator first) gets its arena's ladder, scored by the same reading, and a census over the builds creation
       can make shows the share that climb it, held low ("most builds shouldn't be able to solve it": the owner, 1 Dec)
+      Archaeology (21 Dec, D06): builds also designed backwards: a remarkable result chosen first, the combination of
+      characteristics that makes it possible established, and that build made obtainable through ordinary play | the
+      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, D06).
     Status: open (1 Dec)
     How: a Ladder in data beside the start; a census script over creation's builds (callings × perks × gear), its
       share a ratchet
@@ -549,6 +552,10 @@ Feature: Fights that cost
   Scenario: Each effect's victory points measured by the simulation
     Wanted: The win-point delta of each skill, item, spell, ability, perk and effect estimated by the simulation (the
       sparring analysis), a census grouping each with its real strength, for broad balancing | the owner, 7 December
+      Archaeology (21 Dec, B12): the census over thousands of legal combatants and parties, the exceptional
+      combinations among them, says which abilities matter, which choices are dominated, which reactions are
+      pathological, the time to resolution and the different routes to victory | the owner's archaeology, 21 December
+      (asks/2026-12-21-archaeology.md, B12).
     Status: open (7 Dec)
     When: M22-beta, Game
 
@@ -576,6 +583,9 @@ Feature: Fights that cost
       spell two, for its concentration); the page's head coherent (OR-8024). Measured against the reference loop's
       fights and proved on the yard first | the owner's play, 8 December: "Combat is still really underwhelming … it
       needs a full rethinking … we need a clearer design" (asks/2026-12-08-play-notes.md)
+      Archaeology (21 Dec, B03): after a meaningful opening decision the fight may be committed to: its autoplay obeys
+      the same mechanics, dangers and costs as a fight played by hand, and stops at a consequential change | the
+      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B03).
     Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-combat.md); its direction-level choices are the owner's
     When: M22-beta, Game
 
@@ -658,6 +668,9 @@ Feature: Fights that cost
   @OR-8489 @P1 @direction
   Scenario: A fight is active: the hero in the hand, the rest on a timer
     Wanted: Combat active and engaging by default: the player controls the hero alone at first (a companion's casting and items in hand only at a certain intimacy, later), everyone else acting by themselves on a clock; the acts chosen go into a queue; automations that answer a condition, each role or archetype beginning with one (a healer heals one at 20%, a tank strikes the highest defence, a skirmisher the lowest hit points), the player able to set them | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
+      Archaeology (21 Dec, B05): a policy is equipment for the mind (protect, survive, conserve magic, focus the
+      dangerous foe, retreat at a threshold), set for a companion or the company, and a part of a build | the owner's
+      archaeology, 21 December (asks/2026-12-21-archaeology.md, B05).
     Status: open (13 Dec; after the fast combat simulation, OR-8477)
     When: M22-beta, Game
 

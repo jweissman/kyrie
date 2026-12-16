@@ -30,5 +30,9 @@ Feature: Shared rules and mechanisms over one-off scripts
       player; the corpus of rule cases counted and held to milliseconds a case. With OR-407's remainder (the tiny-world
       specs still on the whole of the shared rules and the canon) | the owner, 18 December
       (asks/2026-12-18-packages-and-inner-loop.md)
+      Archaeology (21 Dec, P13): beyond combat, an independent ecological ruleset as the second proof: production,
+      material interaction, growth or social interaction simulated from a minimal installed ruleset without
+      instantiating Westernesse (the allotment society of test/small/boundary-allotment the nearest today) | the
+      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P13).
     Status: open (18 Dec)
     When: M22-beta, Instruments

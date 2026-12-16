@@ -440,6 +440,9 @@ Feature: Openings
     Wanted: "The constraints need to genuinely feel like puzzles": what is blocked and why is said (the pit: Wenna
       tells it now, open-1210; the rope or her shoulders); the bell-rope and the yard each with a second way (the
       clapper muffled, Aled's word to the riders) | the owner, 6 December (open-1210)
+      Archaeology (21 Dec, G05): the second ways composed, not branched: one obstacle answered by force, machinery,
+      knowledge, money, magic or others' help through shared rules, without six bespoke branches repeating the
+      scenario | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, G05).
     Status: open (6 Dec, open-1210). The yard has two more ways now (14 Dec, mill-1214, OR-8022): the toll-silver given
       Morrow, the wheel-slot slipped through; and Wenna a third, by the life's own reason (own_why). The bell-rope's
       second way remains
@@ -451,6 +454,9 @@ Feature: Openings
     Wanted: No violet means; the toll-silver Morrow asks for is never found or used; the knots do not interconnect (the
       miller does not tell of the bell-rope before it is cut); the fight's lines are the engine's, flat against the pulp
       above them | the oubliette's gap analysis (pit-1206)
+      Archaeology (21 Dec, A05): each knot untied changes the culmination: who takes part, whether reinforcements
+      come, whether flight is possible, what the company carries into it and which settlement it can reach after | the
+      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, A05).
     Status: open (7 Dec, register-1207). The toll-silver found and used (14 Dec, mill-1214, OR-8022): dug from the
       wheel-pit floor once the charter is known, given Morrow (the mill caused › gives Morrow the toll-silver…); the
       knots' connection, violet and the fight's lines remain
@@ -750,6 +756,10 @@ Feature: Openings
   @OR-8332 @P1 @requirement
   Scenario: A trapped scenario is a situation: each obstacle with its reason, each person with why they have not solved it
     Wanted: Before a trapped scenario is written (the oubliette, the ravine, the mountain fall), its table is filled in: each obstacle, who could solve it, why they have not, and what solving it gives the next step; an empty cell is a hole in the story. The table kept beside the scenario's teleplay, and the authoring guide teaches it. Acceptance: the oubliette's table (doc/design/oubliette-situation-2026-12-12.md) and one for each scenario drawn; no way out opened by a single roll with nothing resisting it | the owner, 12 December (asks/2026-12-12-oubliette-situation.md)
+      Archaeology (21 Dec, A04): the table names the strategic adversary apart from the tactical one: the captain is
+      fought, but the institution that imprisons, its interest in the prisoner and its hold on the country go on, so
+      defeating Morrow does not by itself free the company (OR-9160 is the oubliette's defect of it) | the owner's
+      archaeology, 21 December (asks/2026-12-21-archaeology.md, A04).
     Status: open (12 Dec)
     When: M22-beta, World
 

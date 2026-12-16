@@ -630,3 +630,14 @@ Feature: Testing instruments
       judge of its own (scripts/cold-play/judge.sh). Three rounds on the runner judged 45, 39 and 36 (OR-8777). Left:
       the page's rounds, the round records (doc/cold-play/rounds) and the nightly report
     When: M22-beta, Instruments
+
+  @OR-9254 @P3 @requirement
+  Scenario: A party of the tenth level met in the middle of its history
+    Wanted: A tester asks for a party of the tenth level and gets one with a past: the fights it won and the scar one
+      of them carries, the gear it found and bought, the house it lodges with, the places it knows and the enemies it
+      made, all coherent with the world it stands in. From there it plays on, and whether the tenth level is a good
+      game is tested without anyone grinding to it. The same at the fifth, fifteenth and twentieth | the owner's
+      archaeology, 21 December (asks/2026-12-21-archaeology.md, D11)
+    How: a fixture generator that plays a life forward headless (OR-8473's advance) or composes a plausible history
+      under the world's invariants, levels 5, 10, 15 and 20; a census of what high-level play offers
+    Status: open (21 Dec): recorded, not activated; in no slice or queue

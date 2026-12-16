@@ -20,6 +20,8 @@ Feature: Belongings with a history
       clearly: a company's configuration grants named bonuses, first-class in the runtime, proved by Tethys's crew and
       taken back by Westernesse (a war-band's formation) | the owner, 26 November
       (doc/design/direction-2026-11-26-tethys.md)
+      Archaeology (21 Dec, B09): a formation first as a set of protections, attack preferences, reactions and orders,
+      needing no spatial grid | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B09).
     Status: open (26 Nov)
     How: a direction, with Tethys's next slice
     When: M22-beta, Instruments

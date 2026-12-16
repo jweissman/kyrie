@@ -11,6 +11,9 @@ Feature: Perks that make possible what was impossible
       engine fields it uses, where it is offered and its glyph; a level-up offering a minor (or three microperks), a
       major at an act's turn (3, 5, 7, 10, 15), take_feat one source of it | the perk design, 1 December
       (doc/design/direction-2026-12-01-perks.md)
+      Archaeology (21 Dec, D05): a minor perk may grow into an extraordinary one by use, training or achievement, its
+      growth opening another domain of action rather than raising the same modifier | the owner's archaeology, 21
+      December (asks/2026-12-21-archaeology.md, D05).
     Status: open (1 Dec)
     How: after OR-1083; acceptance: a fragment's level-up offers a perk of its tier and the sheet holds it; the perk-
       map census reads the records
@@ -112,6 +115,9 @@ Feature: Perks that make possible what was impossible
     Wanted: The perk map's gaps (doc/architecture/perk-map.md): a microperk for each profession kind, several perks
       along each school's and order's path, a perk for each people and standing, and colour × terrain builds beside
       Howdy, Sheriff | the owner, 1 December (owner-perks-1201)
+      Archaeology (21 Dec, D09): a profession (smith, interpreter, scribe, physician, farmer) holds a rich set of acts
+      of its own, apart from the heroic calling, never only an introductory backstory | the owner's archaeology, 21
+      December (asks/2026-12-21-archaeology.md, D09).
     Status: open (1 Dec)
     How: each written in data/rules/perks.mercy, `for each` a domain where it repeats (a profession kind, a school);
       the census's ratchet (ratchets.json) raised with each wave

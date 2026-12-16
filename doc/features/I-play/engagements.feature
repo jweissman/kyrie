@@ -94,6 +94,9 @@ Feature: Engagements and warnings
       restraint, custody after), morale derived from wounds, odds, leadership, loyalty, escape and stakes, capture and
       its prisoner situation | an external review shared by the owner, 28 November, night
       (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
+      Archaeology (21 Dec, B02): a confrontation known to be near lets the company stand, withdraw, bargain,
+      surrender, hide or prepare an intervention, each possible only as the foe's disposition and awareness allow |
+      the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B02).
     Status: open (29 Nov)
     How: a direction, the first extension of combat after "fights that cost"
     When: M22-gamma, Game

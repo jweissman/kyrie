@@ -708,6 +708,12 @@ Feature: Incremental computation
   @OR-8473 @P1 @requirement
   Scenario: Commands that advance the world without the player
     Wanted: An advance command (a span of the world's time with no act) and a party's undertaking advanced headless (OR-8443's benchmark its first use); then speculative execution: a branch of the authoritative state advanced, compared, discarded or committed (doc/architecture/runtime-boundary-2026-12-13.md) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
+      Archaeology (21 Dec, P20): measured at the scale of the strategic fantasy: many actors and institutions advanced
+      over substantial world time, the unit of computation chosen so that the world aspired to is economically
+      feasible | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P20).
+      Archaeology (21 Dec, P04): speculation cannot leak: a hypothetical act, conversation, route or fight explored on
+      a branch never mutates the actual world, advances its real clock, consumes its randomness or reveals privileged
+      knowledge to the wrong observer | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P04).
     Status: open (13 Dec)
     When: M22-beta, Instruments
 

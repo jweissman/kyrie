@@ -444,6 +444,9 @@ Feature: Rows, lenses and the frame
     Wanted: An illiterate character has no book, not even of themselves (the owner, 27 November, late): nothing in the
       game says a character cannot read, so every character has the book | the owner, 27 November, late (filed by
       rail-1128)
+      Archaeology (21 Dec, C09): letters, calendars, maps, contracts, archives and books are sources of agency, and an
+      illiterate life is barred from real activities by it, not only from a decorative widget | the owner's
+      archaeology, 21 December (asks/2026-12-21-archaeology.md, C09).
     Status: open (28 Nov)
     How: acceptance: a calling, people or background that cannot read is said so in the data, and the engine's rail
       leaves the book out of its tools for them (Surfaces.tools, the one place it is decided), the company's page

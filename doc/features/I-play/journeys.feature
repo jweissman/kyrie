@@ -63,6 +63,9 @@ Feature: Journeys over known ways
       guild pays for and honours what the company has mapped; tells the frontier from the retreat underground, and
       sees an aim through …) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability pinned that no
       request asked for)
+      Archaeology (21 Dec, H07): a journey changes with its means: a caravan, a ship, a road, a guide, a trained
+      mount, a portal or a spell each a different kind of journey with its own constraints, not one movement renamed |
+      the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, H07).
     Status: open (24 Nov)
     How: 2 of 7 pins met; open: the land is revealed as a journey crosses it, hex by hex, not after it; exploring a
       region is an act of its own, rolled on the region's table of finds; crossing into a new hex draws from what that
