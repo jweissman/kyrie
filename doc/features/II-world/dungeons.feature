@@ -502,15 +502,19 @@ Feature: Dungeons and sites
   Scenario: The first dungeon's first level holds a cache in every start
     Spec: test/small/deep-guarded.test.ts
     In: the first dungeon's bosses and their caches
-    Test: gives the strongest band of each of the first two levels a cache of its own, set down where it falls
-    Status: closed (19 Dec, vary8-1219): the strongest band drawn on each of a first dungeon's first two levels (the deep
-      under the woods and the one under the town) keeps a cache rolled on Deem's `carried` template, the hoard's first
-      tier (d0), with a stone besides (Orsino's gemstone), never placed. It is seen behind the band while it stands
-      (DeepGuarded, below.kyrt's `guarded`), set down where the band falls, and drawn by keys of its own. Over fourteen
-      of the census's seeds read whole (QuantityStarts.one), the first level's least was 16 (tapagado) and 24 (getenujo),
-      two of fourteen under a cache (25); after, the least is 31 and the median rises from about 55 to 100. The second
-      level's least goes from 79 to 129. The hundred starts' own reading is the night's census. The first find, the
-      census (shapes2-1219, nightly 49720041340): 17 of 100 first levels held less than a cache, from 0 to 327, median 51
+    Test: gives the strongest band of a first or second level short of a cache the stones that make one
+    Status: closed (19 Dec, vary8-1219): on each of a first dungeon's first two levels (the deep under the woods and
+      the one under the town) whose rolled treasure comes to less than a cache at a dealer's, the strongest band drawn
+      there keeps the stones that make it one and not much over (DeepGuarded): each is Orsino's gemstone rolled on
+      Deem's template, never placed, seen behind the band while it stands (below.kyrt's `guarded`), set down where it
+      falls, and drawn by keys of its own. A level that holds a cache already is as it was, the reference country's
+      deep among them (s0's first two levels, 49 and 307). The census on the branch's first version (nightly
+      49741770386, one stone on every boss) left 6 of 100 first levels under a cache. Read whole on those six and on
+      tapagado and getenujo, every first level now holds 25 to 32. The night's census reads the hundred. A hoard of
+      Deem's `carried` template on every boss had piled the reference life's purse (571 against its ratchet's 315) and
+      taken the first level past half the second (test/features/world/the-first-level-pays), so neither is used. The
+      first find, the census (shapes2-1219, nightly 49720041340): 17 of 100 first levels held less than a cache, from 0
+      to 327, median 51
     When: M22-beta, World
 
   @OR-8901 @P3 @requirement

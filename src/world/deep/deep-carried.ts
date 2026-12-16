@@ -27,10 +27,8 @@ export class DeepCarried {
     const known = this.kinds.has(kind) ? kind : 'any';
     return Stones.possessions(key, { kind: known, depth, deep: `d${Math.min(depth, this.deepest)}` }) as unknown as Carried;
   }
-  // stones: so many stones besides what the roll gives, each Orsino's gemstone of its own (a first dungeon's boss's
-  // cache, DeepGuarded).
   static lines(at: { id: string; beyond: string; purpose: DeepPurpose; key: string; kind: string; depth: number;
-    said?: string; stones?: number }): string[] {
+    said?: string }): string[] {
     const { id, beyond, key } = at, roll = this.roll(key, at.kind, at.depth), lines: string[] = [];
     const things: string[] = [];
     for (const [n, thing] of roll.things.entries()) {
@@ -44,14 +42,26 @@ export class DeepCarried {
       }
       things.push(item);
     }
-    for (let n = 0; n < (at.stones ?? 0); n++) {
-      const item = `${id}_stone${n}`;
-      lines.push(...this.stone(Stones.drawn(`${key}:besides${n}`), item, beyond));
-      things.push(item);
-    }
     if (roll.coin > 0) {
       lines.push(...DeepRooms.coins(beyond, roll.coin, { id: `${id}_coins`, key, pairs: this.pairs }));
       things.push(`${id}_coins`);
+    }
+    return things.length ? [...lines, ...this.dropped(at, things)] : lines;
+  }
+  // Stones alone, each Orsino's gemstone of its own, drawn one by one until together they come to so much (each by what
+  // it comes to: its worth, or a part of it, as a dealer pays half): waiting beyond, and set down where the band falls
+  // (a first dungeon's boss's cache, DeepGuarded). A stone that would bring them past so much and over is passed over
+  // (Orsino's gemstone now and then draws a huge painite worth a thousand), and none is drawn past the twenty-fourth.
+  static stones(at: { id: string; beyond: string; key: string; worth: number; over: number; said: string;
+    part?: number }): string[] {
+    const lines: string[] = [], things: string[] = [];
+    for (let n = 0, worth = 0; worth < at.worth && n < 24; n++) {
+      const item = `${at.id}_stone${things.length}`, g = Stones.drawn(`${at.key}:${n}`);
+      const comes = Math.max(1, Math.floor(g.worth / (at.part ?? 1)));
+      if (worth + comes > at.worth + at.over) { continue; }
+      lines.push(...this.stone(g, item, at.beyond));
+      things.push(item);
+      worth += comes;
     }
     return things.length ? [...lines, ...this.dropped(at, things)] : lines;
   }

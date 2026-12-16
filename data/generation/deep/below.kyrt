@@ -12,7 +12,7 @@
   Observe {id} at {room} when dead({warden}) "{said}".
 --- guarded
   // A boss of one of the first dungeon's two levels of serious resistance ({id}), in its room ({room}), and the cache it
-  // keeps ({hoard}, a place within its level {within}), rolled on Deem's `carried` template and set down where it falls
+  // keeps ({hoard}, a place within its level {within}), stones rolled on Deem's template and set down where it falls
   // (src/world/deep/deep-guarded.ts; OR-8900).
   Place {hoard} "under the cache" is room within {within}.
-  Observe {id}_hoard_seen at {room} when able({id}) "A cache of coin and old gear lies heaped against the far wall. Its keepers stand between it and you.".
+  Observe {id}_hoard_seen at {room} when able({id}) "Stones glitter in a heap against the far wall. Their keepers stand between them and you.".
