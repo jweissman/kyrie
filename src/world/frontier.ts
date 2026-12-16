@@ -175,7 +175,11 @@ export class Frontier {
     const gate = Frontier.gate(edge);
     const province = gate && Countries.provinces.find(c => c.id === gate);
     if (province) {
-      if (!campaign.installed.includes(Provinces.install(province.id))) {
+      // A way within the first town's hex only once its track is known (OR-8125): a dozen leave the wild's open places,
+      // hidden, and each parsed ahead as the company stood there had taken seconds a frame.
+      const hidden = edge.endsWith(Provinces.way(province.id))
+        && !campaign.world.test({ kind: 'call', name: 'knows', args: ['party', `${edge}_known`] });
+      if (!hidden && !campaign.installed.includes(Provinces.install(province.id))) {
         await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${province.bundle}`),
           this.base);
       }
