@@ -1,4 +1,4 @@
-import { Caches, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, WorldChange } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, WorldChange } from 'kyr-lang';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
@@ -7,16 +7,15 @@ import { Outcome } from './outcome';
 // What the company knows, and how: seen with its own eyes, found in a source, read, or heard from someone; and when
 // it learned it.
 export class CompanyKnowledge {
-  // The facts a sight of the view teaches (an observation's view sight: its bearing, how far off, what is seen), by
-  // module: known by the view, never by "To the north, " in their words (OR-5201).
-  private static readonly sighted = Caches.make<object, Set<string>>({ name: 'facts a sight teaches', layer: 'player',
-    scope: 'world', weigh: this.weighed, most: 2 });
-  private static weighed(this: void, _module: object, facts: Set<string>): number { return 64 + facts.size * 48; }
+  // The facts a sight of the view teaches (an observation's view sight: its bearing, how far off, what is seen): known
+  // by the view, never by "To the north, " in their words (OR-5201). Kept with what the log taught (learnt), so that
+  // it goes with the life (a cache keyed by the module had held a life let go).
   private static sights(campaign: Campaign): Set<string> {
-    const module = campaign.module, kept = this.sighted.get(module);
-    if (kept) { return kept; }
-    const made = new Set((module.observations ?? []).flatMap(o => o.view?.part === 'sight' && o.teaches ? [o.teaches] : []));
-    this.sighted.set(module, made);
+    const kept = this.learnt.get(campaign.history);
+    if (kept?.sights) { return kept.sights; }
+    const made = new Set((campaign.module.observations ?? [])
+      .flatMap(o => o.view?.part === 'sight' && o.teaches ? [o.teaches] : []));
+    if (kept) { kept.sights = made; }
     return made;
   }
   static of(campaign: Campaign, actor: string, labels: Map<string, string>): PlayerSnapshot['knowledge'] {
@@ -69,12 +68,14 @@ export class CompanyKnowledge {
   // When the company learned each thing it knows, from the log: read once, and then only what the log has added since
   // (a log cut back, by a command undone, is read again).
   private static readonly learnt = new WeakMap<readonly CampaignEvent[],
-    { actor: string; read: number; last?: CampaignEvent; learned: Map<string, { at: number; action: string }> }>();
+    { actor: string; read: number; last?: CampaignEvent; learned: Map<string, { at: number; action: string }>;
+      sights?: Set<string> }>();
   private static learned(campaign: Campaign, actor: string): Map<string, { at: number; action: string }> {
     const log = campaign.history;
     let kept = this.learnt.get(log);
     if (!kept || kept.actor !== actor || kept.read > log.length || log[kept.read - 1] !== kept.last) {
-      kept = { actor, read: 0, learned: new Map() }; this.learnt.set(log, kept);
+      kept = { actor, read: 0, learned: new Map(), ...kept?.sights ? { sights: kept.sights } : {} };
+      this.learnt.set(log, kept);
     }
     for (; kept.read < log.length; kept.read++) {
       const e = log[kept.read]!;
