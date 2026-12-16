@@ -75,6 +75,11 @@ Feature: Aims and the gold thread
     In: World › One thread of gold to the help
     Test: gilds one way at a time toward the pump-room spider, by the help, to the stair
 
+  Scenario: leaves Hadrian at the shrine by gold, the aim followed, on pufopude
+    Spec: test/features/world/gold-to-help.pin.test.ts
+    In: World › The leave carries the aim on
+    Test: leaves Hadrian at the shrine by gold, the aim followed, on pufopude
+
   Scenario: gilds the counterweight that opens the aim's way, a keeper met off that way setting nothing aside
     Spec: test/features/world/gold-in-the-barrow.pin.test.ts
     In: World › Gold in the barrow
