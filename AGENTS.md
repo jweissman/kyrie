@@ -373,6 +373,10 @@ this help the player forget the interface and become interested in what happens 
 - **Inner loop:** `bun run check:fast` (~30 s), `bun run test:small` and the specs being fixed. **No long tests on
   this machine** (the owner, 25 November): the changed specs, the canary, the world gate, the full suite, browser runs
   and tours are CI's load. Land small and often; a red main is mended or reverted at once. Use `gh run watch --interval 60`, one at a time.
+- **Branch nightlies are the lead's, rare and batched** (the owner, 21 December: "nightlies run against every branch which
+  is wasting gh minutes"). A builder dispatches ci.yml only, never nightly.yml; one that needs a browser, gate or world
+  reading says so and the lead runs one lane (`-f only=<job>`) for a batch of branches. A dispatch naming no jobs runs
+  the whole night on main alone (nightly.yml).
 - **Machine load:** at most two subagents at once, cold-play agents included (the owner, 26 November, superseding
   three besides the lead). The first slot goes to the critical path (the frame tree); the other rotates among World,
   Game and cold play. WSL has 19 GB: every heavy run (a suite, a world walk, the world gate) goes

@@ -15,7 +15,9 @@ name: Nightly
 on:
   schedule: [{ cron: '0 8 * * *' }]
   # A dispatch may name the jobs it runs (gh workflow run Nightly --ref <branch> -f only="quality browser"): a branch's
-  # reading of the gates and the staged timings without the whole night's minutes. Empty, every job runs.
+  # reading of the gates and the staged timings without the whole night's minutes. Empty, every job runs, on main
+  # alone: a branch names its jobs or runs none (the owner, 21 December: branch nightlies were wasting the minutes;
+  # a branch's lane is the lead's to dispatch, once, batched, never a builder's per commit).
   workflow_dispatch:
     inputs:
       only: { description: "the jobs to run, by name, space-separated (empty: all)", required: false, default: "" }
@@ -26,7 +28,7 @@ defaults:
 jobs:
   # 1. The whole suite: sixteen shards balanced by the files' kept times (test/timings.json).
   suite:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' suite ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' suite ') }}
     name: "1 · suite ${{ matrix.shard }}/16"
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -80,7 +82,7 @@ jobs:
   # walk). Its table is the job's summary, and its readings a line of the log that `bun run quality --update
   # --from=<run id>` writes into the ci baseline.
   quality:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' quality ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' quality ') }}
     name: "2 · quality (the experience gate)"
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -162,7 +164,7 @@ jobs:
   health:
     name: the health meter (a window, never a gate)
     needs: [quality, quantity, paintings, earnings]
-    if: ${{ !cancelled() && (!inputs.only || contains(format(' {0} ', inputs.only), ' health ')) }}
+    if: ${{ !cancelled() && ((!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' health ')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     continue-on-error: true
@@ -286,7 +288,7 @@ jobs:
   # errands, the first dungeon and stranded content, each in its band or under its ratchet (AGENTS.md: a band passes
   # because the world is right, never by widening it). Run only on a builder's machine until 26 November.
   quantity:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' quantity ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' quantity ') }}
     name: "2 · quantity (the world gate)"
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -318,7 +320,7 @@ jobs:
   # named worlds (pw01 to pw100) and played five steps by the page's leads, every frame's painting judged; held at 2%
   # or fewer unresolved (the owner, 27 November). Its own job, for it takes about twenty minutes.
   paintings:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' paintings ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' paintings ') }}
     name: "2 · quantity, the paintings of a new life's first steps"
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -349,7 +351,7 @@ jobs:
   # a dungeon in its hex and the situations it begins with; the census as a table in the summary, the gate's numbers
   # under it (QUANTITY_STARTS keeps the table too). Its own job: a hundred starts take about ten minutes.
   starts:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' starts ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' starts ') }}
     name: "2 · quantity, a hundred starts sampled"
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -385,7 +387,7 @@ jobs:
   # its purse read at every return: the first pays, the second buys what the first could not, the debt payable from
   # the first level, and poor at the start. Its own job, for its thirty-two lives take about as long as the gate.
   earnings:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' earnings ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' earnings ') }}
     name: "2 · quantity, the purse over the first expeditions"
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -414,7 +416,7 @@ jobs:
   # The Kyr lint: every campaign held to errors and recommended content to warnings too; the drawn worlds a1, iscoed
   # and kite held to errors, their warnings told in the log. Then the reference interpreter beside the runtime.
   kyr-lint:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' kyr-lint ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' kyr-lint ') }}
     name: "2 · kyr lint, campaigns and drawn worlds"
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -452,7 +454,7 @@ jobs:
   # to what play must keep true; a failure is written with what makes it again. Evidence until a night has seen it
   # green (continue-on-error), then a gate.
   play:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' play ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' play ') }}
     name: "3 · simulated players (autoplay and the matrix)"
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -484,7 +486,7 @@ jobs:
         with: { name: autoplay, path: "${{ runner.temp }}/autoplay", if-no-files-found: ignore }
   # 4. Through the page and the long walks.
   long:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' long ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' long ') }}
     name: "4 · long descents"
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -516,7 +518,7 @@ jobs:
   # shard 1's reds had hidden the same way until 14 December (OR-8672); 103 files. And 45 minutes: at six, the shard
   # holding the long walks (spectrum-hour, mono-hour) was still cut off at 30 (run 49433341117).
   browser:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' browser ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -546,7 +548,7 @@ jobs:
   # The reference first hour played through the page by its leads alone, a picture of every step kept as the run's
   # artifact (test/reference-hour.test.ts): evidence of where the page stops leading, read by a person, not a gate.
   tour:
-    if: ${{ !inputs.only || contains(format(' {0} ', inputs.only), ' tour ') }}
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' tour ') }}
     name: "4 · reference hour, through the page"
     runs-on: ubuntu-24.04
     timeout-minutes: 30
