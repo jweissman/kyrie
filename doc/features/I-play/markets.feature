@@ -14,10 +14,10 @@ Feature: Markets and prices
     In: haggling over a price
     Test: is offered once for the trader, and every ware is then priced by what the argument left it
 
-  Scenario: A trader's long counter paged by the engine, each row's price its own, More… and Back its rows
+  Scenario: A trader's long counter one list of the engine's, buying before selling, each row's price its own
     Spec: test/small/trade-question.test.ts
     In: trade's question
-    Test: orders sales, what cannot be paid for, the wares and the services, each price its row's own
+    Test: orders the wares and the services, then the sales and what cannot be paid for, each price its row's own
 
   Scenario: The trade's page kept through a thing bought
     Spec: test/small/trade-question.test.ts
