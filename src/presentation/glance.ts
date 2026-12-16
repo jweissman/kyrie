@@ -16,7 +16,7 @@ import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
-import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimContinuity } from './aim-continuity';
+import { AimRoute } from './aim-route'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
 import { Home } from './home'; import { Stranded } from './stranded';
 import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
@@ -235,7 +235,7 @@ export class Glance {
     const alternatives = Alternatives.of(rows), seen = [...screen.people, ...screen.things].map(t => t.id);
     const coin = AimAdvances.wants(campaign), holding = this.holding(campaign, screen, named);
     return { ...aim ? { aim } : {}, ...advances.size ? { advances } : {}, ...coin ? { coin } : {}, holding, schema,
-      ...alternatives.size ? { alternatives } : {},
+      ...alternatives.size ? { alternatives } : {}, ...AimMeans.kit(campaign, screen, rows, args),
       args, touches, authored, serves: Undertakings.serving(campaign, rows),
       speakers: new Set(rows.filter(r => r.action.speaker).map(r => r.choice.id)),
       again: new Set(rows.filter(r => r.action.recalls).map(r => r.choice.id)),

@@ -88,7 +88,13 @@ export class Scenery {
     // toll-house of dressed stone on the water had been a sunny glade with stags in it (Mission 20's first cold round).
     const mark = screen.region?.land?.marks.find(m => m.id === screen.place.id);
     const sited = mark && SceneKinds.kinds.find(k => k.kind === mark.kind)?.ground;
-    const site = sited?.length ? this.pick(this.seasonal(sited, season), screen.place.id, screen) : undefined;
+    // Where none of its own is painted in the sky now, its weather-free painting, never the land it stands in: in rain
+    // Cloudtower, a watchtower on the fells whose one painting is in the sun, had been plain woodland, no tower drawn
+    // (OR-8920; the owner's "there is _not_ a tower there", 19 December; AGENTS.md: a missing weather variant falls
+    // back to the weather-free painting, never to a contradicting one). Its light still keeps (no sunlit tower by
+    // night), and the page draws the weather over it where the outside is seen.
+    const its = sited?.length ? this.seasonal(sited, season) : [];
+    const site = this.pick(its, screen.place.id, screen) ?? this.fair(its, screen);
     return site ?? this.land(screen, where, season);
   }
   // What a place is painted by where its kind is not: its land's form, its settlement's land, its terrain, its kind
@@ -187,6 +193,10 @@ export class Scenery {
   private static pick(all: string[], id: string, screen?: Screen): string | undefined {
     const views = screen ? this.own(screen, all.filter(v => Fits.fits(screen, v))) : all;
     return views.length ? views[this.spread(id) % views.length] : undefined;
+  }
+  private static fair(all: string[], screen: Screen): string | undefined {
+    const views = all.filter(v => Fits.fair(screen, v));
+    return views.length ? views[this.spread(screen.place.id) % views.length] : undefined;
   }
   // Of those that fit, the ones painted in the sky's own weather where there are any (rain in the rain, fog in the
   // fog): a town's lane in fog had stood for its market-place in rain with the lane in rain beside it.

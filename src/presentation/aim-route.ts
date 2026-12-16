@@ -21,7 +21,9 @@ export class AimRoute {
     // The way in shut for want of something, whoever sells it, where they are: the aim's, and nothing else it names.
     const lead = AimLeading.at(campaign, screen);
     if (lead?.source === 'means') {
-      aimed = new Set(lead.next.flatMap(id => [id, CompanyRecall.whereabouts(campaign, screen, id) ?? id]));
+      // Never seen, where the company knows they keep shop (Streamvillage's chandler, OR-8980).
+      aimed = new Set(lead.next.flatMap(id => [id, CompanyRecall.whereabouts(campaign, screen, id)
+        ?? CompanyRecall.shop(campaign, id) ?? id]));
     }
     const by = AimLeading.route(campaign, AimLeading.stand(campaign, screen))?.next ?? [];
     // Out of an enclosed place toward what it names, or where its author says it is gone to by (the courier's town).

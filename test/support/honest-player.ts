@@ -40,7 +40,8 @@ export class HonestPlayer {
       const replies = Attending.all(sub?.choices ?? []).filter(c => c.command && !/^(buy|sell)_/.test(c.command));
       // A sale led for the aim is in Trade, drawn in the aim's gold: opened, and the sale made (see TalkStage.ToTrade);
       // and the map of the land bought where it is led for (MapEarned).
-      if (lead.for && (/^sell_/.test(lead.for) || MapEarned.earns(lead.for))) {
+      // And what opens the aim's way, bought where it is led for (AimMeans.kit: Streamvillage's iron spikes).
+      if (lead.for && (/^(sell|buy)_/.test(lead.for) || MapEarned.earns(lead.for))) {
         this.log.push(`  trades: ${lead.for}`); await this.perform(lead.for); return true;
       }
       // An act on them led for itself (an ask past a danger, an arm-wrestle), as it is led; a talk, for what it is led

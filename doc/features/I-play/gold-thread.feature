@@ -24,6 +24,16 @@ Feature: Aims and the gold thread
     In: the way out of a site walked through
     Test: gives way at the fallen stones to the way on toward the working unseen below the stair
 
+  Scenario: A tower whose way in wants climbing or a rope says the need at its foot and leads to whoever sells it, then in and up (OR-8980)
+    Spec: test/small/tower-foot-means.test.ts
+    In: a tower whose way in wants climbing or a rope
+    Test: says the need at its foot and leads to whoever sells a rope, then in and up
+
+  Scenario: A commoner on pufopude, the owner's seed, is led to Cloudtower, back for the iron spikes its broken stair wants, and up to the ring-room (OR-8980)
+    Spec: test/gold-rounds-b.test.ts
+    In: an aim at a tower whose way in wants what the company has not got
+    Test: leads to whoever sells it and on up to the top (pufopude)
+
   Scenario: A ranger on seed owner10 (the owner's was a commoner ranger, before OR-8850) is led on for 160 moves, round nowhere and silent nowhere (OR-8094)
     Spec: test/gold-rounds.test.ts
     In: the gold on seed owner10, a ranger from the oubliette

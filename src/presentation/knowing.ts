@@ -43,6 +43,12 @@ export class Knowing {
   static here(campaign: Campaign): string | undefined {
     return campaign.playerActor ? campaign.world.one('at', campaign.playerActor) : undefined;
   }
+  // The kind of a thing the company is offered or sees (a ware on a counter: Streamvillage's iron spikes,
+  // AimMeans.kit).
+  static kind(campaign: Campaign, id: string): string | undefined { return this.kindIn(campaign.world, id); }
+  private static kindIn(w: World, id: string): string | undefined {
+    return w.relates('itemKind') ? w.one('itemKind', id) : undefined;
+  }
   static standingWith(campaign: Campaign, company: string) {
     const world = campaign.world;
     return world.measures('standingWith')
@@ -170,7 +176,7 @@ export class Knowing {
   // A thing seen in a place: its kind's use (ItemKnown), else, where the world counts it a valuable, that it is
   // treasure (OR-7709).
   static use(catalog: ItemCatalog, w: World, id: string): string | undefined {
-    const kind = w.relates('itemKind') ? w.one('itemKind', id) : undefined;
+    const kind = this.kindIn(w, id);
     if (!kind) { return undefined; }
     return ItemKnown.use(catalog, kind) ?? (this.valuable(w, id) ? 'treasure, for selling' : undefined);
   }

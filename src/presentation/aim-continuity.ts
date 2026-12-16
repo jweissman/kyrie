@@ -488,8 +488,11 @@ export class AimContinuity {
     const about = lead.source === 'here' && def ? [...Stakes.read(campaign, def)].filter(id => !byId.get(id)?.space) : [];
     // Where what it waits on lies here to be found, the search of here acts on it (the drain's letters).
     const search = AimLeading.lies(campaign, AimLeading.stand(campaign, screen));
+    // Whoever sells what opens the aim's way (the means), where the company knows they keep shop, never seen there yet
+    // (OR-8980: Streamvillage's chandler, for Cloudtower's broken stair, the journey there laid and nothing gold).
     const step = new Set([...lead.next, ...about,
-      ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id) ?? [])]);
+      ...lead.next.flatMap(id => byId.get(id)?.space ? [] : CompanyRecall.whereabouts(campaign, screen, id)
+        ?? (lead.source === 'means' ? CompanyRecall.shop(campaign, id) : undefined) ?? [])]);
     // Where the step is what bars the way, an act whose site is the bar acts on it too (the speaking door's words).
     const skip = lead.source === 'barred' ? ['actor'] : ['actor', 'site'];
     const bound = PlayerFrame.of(campaign).bound(skip);

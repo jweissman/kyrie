@@ -273,7 +273,13 @@ export class AimLeading {
       .filter(x => x.way.length > 1).toSorted((a, b) => a.way.length - b.way.length)[0];
     if (!near) { return undefined; }
     const exit = stand.ways.find(e => e.to === near.way[1]), bar = exit?.barred ? exit.bars : undefined;
-    return bar ? { aim: def.id, source: 'barred', next: [bar] } : { aim: def.id, source: near.source, next: [near.p] };
+    if (bar) { return { aim: def.id, source: 'barred', next: [bar] }; }
+    // Barred by nothing standing on it, but for want of what the company has not got (Cloudtower's broken stair to the
+    // door, wanting climbing or a coil of rope): whoever sells what would open it is the step, where the company knows
+    // of one (AimMeans.lead), never the ring-room beyond, which nothing here goes on toward (OR-8980: the gold had said
+    // nothing bore on the aim at the tower's foot, and wandered).
+    const means = exit?.barred ? AimMeans.lead(campaign, def, Stakes.named(campaign, def)) : undefined;
+    return means ?? { aim: def.id, source: near.source, next: [near.p] };
   }
   // The site a place is in; or, under the ground with no site over it, the ground under the place it is within: the
   // rooms under a town are one site to what an aim waits on there (the first quarter hour's census, 19 November: the

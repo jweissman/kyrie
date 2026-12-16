@@ -2,39 +2,68 @@ import type { Campaign } from '../campaign/campaign';
 import { type Entity, type Objective, EntityIndex, Spatial } from 'kyr-lang';
 import { KnownWays } from './known-ways';
 import { VisitedPlaces } from './visited-places';
-import { Means } from './means';
+import { Means, type Lead } from './means';
 import type { AimLead } from './aim-lead';
 import type { Stand } from './stand';
 import { Shut } from './shut';
 import { Waits } from './waits';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
+import { Undertakings } from './undertakings';
+import { Stakes } from './stakes';
+import type { FrameRows } from './player-frame';
+import type { Screen } from './screen-types';
+import { AimLeading } from './aim-lead';
 
 // What the aim followed waits on lies in a site the company has come to and found shut to it: every way in it knows
 // asks for something it has not got (a climb, without climbing or a rope; a portcullis to heave, without the brawn),
-// and nothing open goes further in. Then the step is whoever sells what would open a way, where the company has been
-// (OPR-01: a1's debt, a lone mage at Ironkeep, one steel coin found under the gate and the portcullis too heavy; the
-// breach in the curtain wall wanted climbing or a rope, Mik sells a coil of rope at the salt-house the debt began in,
-// and nothing had led anywhere: the gold walker went out into the open fields and back, gate to mouth and back, for
-// sixty acts). Never a seller somewhere the company has not been (the knowledge boundary, AR-21), and not while a way
-// it knows and can take goes on in.
+// and nothing open goes further in. Then the step is whoever sells what would open a way, where the company knows of
+// them (OPR-01: a1's debt, a lone mage at Ironkeep, one steel coin found under the gate and the portcullis too heavy;
+// the breach in the curtain wall wanted climbing or a rope, Mik sells a coil of rope at the salt-house the debt began
+// in, and nothing had led anywhere: the gold walker went out into the open fields and back, gate to mouth and back, for
+// sixty acts). Never a seller the company does not know of (the knowledge boundary, AR-21): one seen, or keeping a shop
+// in a town it has been in (CompanyRecall.shop, OR-881: Streamvillage's iron spikes, its shop passed by and not
+// entered, for Cloudtower's broken stair a hex off, OR-8980); and not while a way it knows and can take goes on in.
 export class AimMeans {
   static lead(campaign: Campaign, def: Objective, named: Set<string>): AimLead | undefined {
+    const seller = this.sources(campaign, def, named)[0]?.seller;
+    return seller ? { aim: def.id, source: 'means', next: [seller] } : undefined;
+  }
+  // The kinds of thing that seller sells that would open the way: what is bought of them for it (Glance's kit).
+  static kinds(campaign: Campaign, def: Objective, named: Set<string>): Set<string> {
+    const from = this.sources(campaign, def, named), seller = from[0]?.seller;
+    return new Set(from.filter(s => s.seller === seller).map(s => s.kind));
+  }
+  // The buys offered here of what would open the aim's way, while whoever sells it is the aim's step (the lead's
+  // means): each by its choice (Affordances' means, inside the talk with them, so that the talk is led for it). At
+  // Streamvillage's store, for Cloudtower's broken stair, Cedric's talk had been gold and the torch bought (OR-8980).
+  static kit(campaign: Campaign, screen: Screen, rows: FrameRows, args: Map<string, string[]>): { kit?: Set<string> } {
+    const def = Undertakings.followed(campaign);
+    if (!def || AimLeading.at(campaign, screen)?.source !== 'means') { return {}; }
+    const kinds = this.kinds(campaign, def, Stakes.named(campaign, def));
+    const kit = new Set(rows.filter(r => (r.action.schema ?? r.action.id) === 'buy_item'
+      && kinds.has(Knowing.kind(campaign, args.get(r.choice.id)?.[0] ?? '') ?? '')).map(r => r.choice.id));
+    return kit.size ? { kit } : {};
+  }
+  // Each seller and kind that would open a way in, the nearest seller first.
+  private static sources(campaign: Campaign, def: Objective, named: Set<string>): Lead['from'] {
     const byId = EntityIndex.of(campaign.module.entities).byId, actor = campaign.playerActor ?? 'party';
     const been = VisitedPlaces.of(campaign, actor), graph = KnownWays.graph(campaign);
     // The places of the site the aim names that the company has stood in, and the site.
     const site = [...named].flatMap(id => this.sites(byId, graph, id)).at(0);
     const stood = [...been].filter(p => named.has(p) || this.siteOf(byId, p) === site);
-    if (!site || !stood.length) { return undefined; }
+    if (!site || !stood.length) { return []; }
     const at = { byId, site, been };
-    if (stood.some(p => KnownWays.way(campaign, p, id => this.untried(at, id), { able: true }))) { return undefined; }
+    if (stood.some(p => KnownWays.way(campaign, p, id => this.untried(at, id), { able: true }))) { return []; }
     const needs = [...new Set(stood.flatMap(p => (graph.get(p) ?? [])
       .filter(w => w.status === 'needs' && this.untried(at, w.to)).flatMap(w => this.needs(campaign, w.passage))))];
+    // By the ways it knows, across the open country it has crossed as a journey crosses it (from Cloudtower's foot, out
+    // on the fells, the way back to Streamvillage).
     const here = Knowing.here(campaign) ?? '';
-    const seller = Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
-      .map(s => ({ s, way: s.at === here ? 0 : KnownWays.way(campaign, here, id => id === s.at)?.minutes }))
-      .filter(x => x.way !== undefined).toSorted((a, b) => a.way! - b.way!)[0]?.s;
-    return seller ? { aim: def.id, source: 'means', next: [seller.seller] } : undefined;
+    return Means.sources(campaign, needs).filter(s => s.at)
+      .map(s => ({ s, way: s.at === here ? 0
+        : KnownWays.way(campaign, here, id => id === s.at, { roam: true })?.minutes }))
+      .filter(x => x.way !== undefined).toSorted((a, b) => a.way! - b.way!).map(x => x.s);
   }
   // The aim's place shut to the company (Shut) and a thing it wants to be had in the world: whoever tells where it is,
   // or the thing where it lies, is the step (OR-172: Orla Pennick, who knows where the old press key hangs, once the

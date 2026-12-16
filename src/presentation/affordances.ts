@@ -22,8 +22,9 @@ export interface Reading {
   // Whether what it waits on is known to lie within the site here (see AimLeads.within): only then is a way further in
   // the aim's.
   within?: boolean;
-  // The places that hold what the aim followed names (its town, its site): a journey there goes toward it.
-  holding?: Set<string>;
+  // The places that hold what the aim followed names (its town, its site): a journey there goes toward it. kit: the
+  // buys here of what would open the aim's way, while whoever sells it is its step (AimMeans.kit).
+  holding?: Set<string>; kit?: Set<string>;
   schema: Map<string, string>; args: Map<string, string[]>; speakers: Set<string>; again?: Set<string>; // recalls
   // What each choice's success changes the standing of: the entities its effects name (the rite of rest, the raiser).
   touches?: Map<string, Set<string>>;
@@ -348,6 +349,7 @@ export class Affordances {
     // Someone who would join a company of one (a cleric alone had turned back from every fight of the first town's
     // jobs, and never been told the traveller at the inn would come for a few coin).
     const hand = r.needs.alone && this.offered(leaves, r, ['recruit']);
+    const kit = r.kit && leaves.find(c => r.kit!.has(c.command!));
     const sale = this.offered(leaves, r, ['sell_valuable']), lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
     return [...bed ? [{ why: 'night' as const, note: `${r.needs.night ? 'for the night' : 'a rest for the weary'}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
       // Before the aim: going on with nothing to see by is going on into the dark.
@@ -355,7 +357,8 @@ export class Affordances {
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
       ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : [],
       ...sale ? [{ why: 'spoils' as const, note: ChoicePrice.priced(sale), choice: sale }] : [],
-      ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${lesson.lesson ?? ''}` }] : []];
+      ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${lesson.lesson ?? ''}` }] : [],
+      ...kit ? [{ why: 'means' as const, choice: kit, note: `the way in: ${ChoicePrice.priced(kit)}` }] : []];
   }
   // Whether a place is, or holds, something the aim names, by the world's nesting (never by its id's spelling: the road
   // between Fearnmaere and Brockminster, region__s2_s5_way, had been "in" Fearnmaere, region__s2).

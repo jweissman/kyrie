@@ -70,9 +70,11 @@ export class GoldRounds {
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads
-  // for up to forty moves, until the map is had and a journey set out on (see test/gold-rounds-b).
-  static async mapless(life: Life): Promise<{ work: string; mapped: number; set: boolean; breaches: string[];
-    log: string[] }> {
+  // for up to forty moves, until the map is had and a journey set out on (see test/gold-rounds-b). Or, till 'top', for
+  // up to a hundred and twenty, until the company stands at the work's far end (its _top: the ring-room of Cloudtower,
+  // whatever its way in wants, OR-8980); top: the move it came there, or -1.
+  static async mapless(life: Life, till: 'set' | 'top' = 'set'): Promise<{ work: string; mapped: number; set: boolean;
+    top: number; breaches: string[]; log: string[] }> {
     const { host } = await this.begun(life), s = host.played!, c = s.campaign;
     let h = new HonestPlayer(s);
     for (let n = 0; n < 60 && c.running && Undertakings.followed(c); n++) { if (!(await h.step())) { break; } }
@@ -80,15 +82,16 @@ export class GoldRounds {
     // The first work whose site lies across the hex from where the opening left the company.
     const work = (c.module.objectives ?? []).map(o => o.id).filter(id => /__w\d+_sought$/.test(id))
       .find(id => Passages.leaves(c.module, here, [id.replace(/_sought$/, '')])) ?? '';
-    if (!work) { return { work, mapped: -1, set: false, breaches: [], log: h.log.slice(-12) }; }
+    if (!work) { return { work, mapped: -1, set: false, top: -1, breaches: [], log: h.log.slice(-12) }; }
     const named = ModuleWriter.call('knows', 'party', work.replace(/_sought$/, '_named'));
     c.commitWorld(c.world.apply([{ kind: 'assert', call: named }]));
     c.refreshProjection();
     h = new HonestPlayer(s);
     await h.glanced.perform(`follow:${work}`);
     const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
-    let mapped = -1, set = false;
-    for (let n = 0; n < 40 && c.running && !set; n++) {
+    let mapped = -1, set = false, top = -1;
+    const far = work.replace(/_sought$/, '_top'), most = till === 'top' ? 120 : 40;
+    for (let n = 0; n < most && c.running && !(till === 'top' ? top >= 0 : set); n++) {
       const g = h.glanced.glance, k = g.continuance;
       const broke = this.breach(c, g, h.glanced.screen);
       if (broke) { breaches.push(`move ${n}: ${broke}`); }
@@ -96,8 +99,10 @@ export class GoldRounds {
       if (mapped < 0 && Earned.of(c.world, c.playerActor).includes('the_map')) { mapped = n; }
       if (!(await h.step())) { break; }
       set = mapped >= 0 && h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
+      if (top < 0 && c.world.one('at', 'party') === far) { top = n; }
     }
-    return { work, mapped, set, breaches: [...breaches, ...this.stalls(frontiers, marks)], log: h.log.slice(-12) };
+    return { work, mapped, set, top, breaches: [...breaches, ...this.stalls(frontiers, marks)],
+      log: h.log.slice(-12) };
   }
   // The gold's contract at a turn (GoldBreach: kept apart, so that a fragment's spec reads it without the worlds this
   // file begins).

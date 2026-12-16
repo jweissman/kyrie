@@ -16,6 +16,9 @@ import { Passages } from './passages';
 import { KnownCountry } from './known-country';
 import { Descents } from './descents';
 import { Surfaces } from './surfaces';
+import { AimLeading } from './aim-lead';
+import { Knowing } from './knowing';
+import { CompanyRecall } from './company-recall';
 
 export type { Leg } from './known-ways';
 // The way to a known place over ways the company knows: the place asked for, the room the way comes to, its legs in
@@ -285,7 +288,8 @@ export class Itineraries {
     // (And by the aims held, which rank what is charted: an aim taken up by a talk, the reeve's sea-gate, had left the
     // chart ranked as before it while the company stood where it stood: test/screen-oracle.)
     const from = [campaign.running, following?.id, following?.chosen, KeptParts.token(region),
-      ...VisitedPlaces.of(campaign, actor), at.also ?? '', ...Undertakings.aimed(campaign).held].join('\u0000');
+      ...VisitedPlaces.of(campaign, actor), at.also ?? '', ...Undertakings.aimed(campaign).held,
+      this.means(campaign) ?? ''].join('\u0000');
     return KeptParts.of(world, `${key}:${actor}`, from, () => read(ObservationText.presented(world)));
   }
   // The scene's journeys: the walks about the town, and, in a country not drawn in hexes, every lead and road; in one
@@ -320,7 +324,8 @@ export class Itineraries {
   // led toward the cisterns at all (OR-871).
   private static aimed(campaign: Campaign, at: string): Laying {
     // And the first town, where a healer and a bed are, while one of the company lies senseless (OR-6020).
-    const bed = this.bed(campaign), followed = [...Undertakings.aimed(campaign).followed, ...bed ? [bed] : []];
+    const bed = this.bed(campaign), means = this.means(campaign);
+    const followed = [...Undertakings.aimed(campaign).followed, ...bed ? [bed] : [], ...means ? [means] : []];
     const byId = this.byId(campaign);
     const ways = new Set((this.graph(campaign).get(at) ?? []).map(w => w.to));
     return { only: this.aimsAt.bind(this, { byId, ways, followed, entities: campaign.module.entities }),
@@ -333,6 +338,14 @@ export class Itineraries {
     if (!this.country(campaign).senseless) { return undefined; }
     return [...VisitedPlaces.of(campaign, party)].map(id => Spatial.ancestry(byId, id)
       .find(e => e.space?.kind === 'settlement')?.id).find(Boolean);
+  }
+  // Where whoever sells what would open the aim's way keeps shop, while that is the aim's step (AimMeans): the journey
+  // there is laid beside the aim's, as the bed's is (OR-8980: at Cloudtower's foot, the broken stair wanting climbing
+  // or a coil of rope, Streamvillage's iron spikes lay a hex back, and no row went toward them).
+  static means(campaign: Campaign): string | undefined {
+    const at = Knowing.here(campaign);
+    const lead = at ? AimLeading.of(campaign, KnownWays.stand(campaign, at)) : undefined;
+    return lead?.source === 'means' && lead.next[0] ? CompanyRecall.shop(campaign, lead.next[0]) : undefined;
   }
   private static aimsAt(on: { byId: Map<string, Entity>; ways: Set<string>; followed: string[];
     entities: readonly Entity[] }, id: string, connects?: readonly Call[]): boolean {

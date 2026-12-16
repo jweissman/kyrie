@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import { EntityIndex, Spatial, ItemNames } from 'kyr-lang';
+import { type Entity, EntityIndex, Spatial, ItemNames } from 'kyr-lang';
+import { AimAdvances } from './aim-advances';
 import { Means, type Lead } from './means';
 import { CompanyRecall } from './company-recall';
 
@@ -35,11 +36,12 @@ export class Threshold {
   // (the corn-store's padlock, said at Porthalen's landing as the need of the reeve's claim, which names the landing
   // and nothing behind that door: S3-0, GR-11); in a site every way on not yet taken is.
   private static ways(screen: Screen, named: Set<string>, campaign?: Campaign): Screen['exits'] {
-    const site = screen.path.some(p => p.kind === 'site');
-    if (!named.has(screen.place.id) && !site) { return []; }
+    const site = screen.path.some(p => p.kind === 'site'), at = named.has(screen.place.id);
+    if (!at && !site && !campaign) { return []; }
     return screen.exits.filter(e => !e.visited && !e.crosses && !e.acts.some(a => a.moves && !a.disabled)
       && (e.acts.some(a => a.disabled) || (!e.acts.length && !!e.blocked))
-      && (site || !campaign || this.toward(campaign, screen, named, e.destination.id)));
+      && (site || !campaign || (at && this.toward(campaign, screen, named, e.destination.id))
+        || this.into(campaign, e.destination.id)));
   }
   // Whether a way goes to a place the aim names, or to where the company knows something it names to lie or stand
   // (OR-881: never where it stands unseen).
@@ -47,6 +49,16 @@ export class Threshold {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     return named.has(to) || [...named].some(id => id !== screen.place.id
       && [id, CompanyRecall.where(campaign, id) ?? ''].some(at => Spatial.ancestry(byId, at).some(a => a.id === to)));
+  }
+  // Or, wherever the company stands, a way into the site of a place the aim is to come to or find something in
+  // (OR-8980: at Cloudtower's foot the broken stair to the door, wanting climbing or a coil of rope, is the only way
+  // toward the ring-room above, and was said nowhere; the lead there is whoever sells what opens it, AimMeans).
+  private static into(campaign: Campaign, to: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, site = this.site(byId, to);
+    return !!site && AimAdvances.ahead(campaign).some(p => this.site(byId, p) === site);
+  }
+  private static site(byId: Map<string, Entity>, id: string): string | undefined {
+    return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'site')?.id;
   }
   // "Needs brawn: no one in the company can use it now." and "You would need climbing or a coil of rope." alike.
   private static clause(reason: string): string {

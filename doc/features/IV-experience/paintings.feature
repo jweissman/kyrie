@@ -9,6 +9,11 @@ Feature: Paintings and portraits
     In: the painting a scene shows
     Test: keeps to the world's sky and hour at every turn of the warrior's golden walk, from the way in
 
+  Scenario: A site painted by the kind the map knows it for is that kind in any weather by day, never the land it stands in (OR-9040)
+    Spec: test/small/site-own-painting.test.ts
+    In: a site painted by the kind the map knows it for
+    Test: is that kind in any weather by day, never the land it stands in
+
   Scenario: gives a kind whose paintings are all of a dry day to what it lies in, in rain, fog and storm
     Spec: test/features/world/painted-for-the-sky.pin.test.ts
     In: a place painted for the sky it is under

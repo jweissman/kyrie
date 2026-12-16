@@ -12,6 +12,7 @@ import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
 import { CampaignReading } from './campaign-reading';
+import { KnownWays } from './known-ways';
 
 // The aim followed is a destination, leads and a route (review-mitigations U1; the lead's ruling, 13 November, PL-13):
 // a place it names, been to already, is the aim's only while something there would now bring about what it waits on,
@@ -98,8 +99,24 @@ export class AimLeads {
     const by = new Set(to && been.has(to) ? [] : AimLeading.route(campaign, stand)?.next ?? []);
     if (mouth) { by.add(mouth); }
     const inside = Itineraries.enclosed(campaign, here);
-    return new Set([...named].filter(id => id !== here && been.has(id) && !by.has(id)
+    const gates = this.gates(campaign);
+    return new Set([...named].filter(id => id !== here && been.has(id) && !by.has(id) && !gates(id)
       && !(inside && !Itineraries.enclosed(campaign, id)) && !this.there(campaign, id)));
+  }
+  // Nor a place it names whose way into the site of a place the aim is to come to is open to the company now, and not
+  // yet taken: Cloudtower's foot, once the iron spikes are had for its broken stair, is the way up to the ring-room
+  // again, never spent (OR-8980: back in Streamvillage with them, nothing led there).
+  private static gates(campaign: Campaign): (id: string) => boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, recall = CompanyRecall.of(campaign);
+    const sites = new Set(AimAdvances.unreached(campaign).flatMap(p => this.site(byId, p) ?? []));
+    if (!sites.size) { return this.never; }
+    return this.gate.bind(this, { byId, recall, sites, graph: KnownWays.graph(campaign) });
+  }
+  private static never(this: void): boolean { return false; }
+  private static gate(at: { byId: Map<string, Entity>; recall: CompanyRecall; sites: Set<string>;
+    graph: ReturnType<typeof KnownWays.graph> }, id: string): boolean {
+    return (at.graph.get(id) ?? []).some(w => w.status === 'open' && !at.recall.been(w.to)
+      && at.sites.has(this.site(at.byId, w.to) ?? ''));
   }
   private static readonly kinds = new WeakMap<object, Map<string, Set<string>>>();
   private static could(campaign: Campaign, def: NonNullable<ReturnType<typeof Undertakings.followed>>): Set<string> {
