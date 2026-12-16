@@ -65,16 +65,45 @@ export class ParseStore implements ParseStorage {
     return join(this.dir, createHash('sha1').update(this.version).update(key).digest('hex'));
   }
   get(key: string): Module | undefined {
-    try { return deserialize(readFileSync(this.path(key))) as Module; } catch { return undefined; }
+    const path = this.path(key), waiting = this.waiting.get(path);
+    try { return deserialize(waiting ?? readFileSync(path)) as Module; } catch { return undefined; }
   }
 
-  // Written whole, then moved into place, so that a worker reading at the same moment reads all of it or none.
+  // Copied as it is given (its serialization), and written once writing rests (`rest` after the last given) or the
+  // process ends, never within the work that gave it: a cold start's writes, every parse and shape kept a file of its
+  // own, had been a tenth of its time (OR-7850). Read back from what waits until then.
   set(key: string, module: Module) {
-    try {
-      const path = this.path(key), part = `${path}.${process.pid}`;
-      writeFileSync(part, serialize(module));
-      renameSync(part, path);
-
-    } catch { /* A store that cannot be written is only slower. */ }
+    try { this.waiting.set(this.path(key), serialize(module)); } catch { return; }
+    this.last = performance.now();
+    this.pending ??= setTimeout(() => { this.rested(); }, ParseStore.rest);
+    ParseStore.unwritten.add(this);
+    if (!ParseStore.exiting) {
+      ParseStore.exiting = true;
+      process.once('exit', () => { for (const store of ParseStore.unwritten) { store.write(); } });
+    }
+  }
+  static readonly rest = 250;
+  private readonly waiting = new Map<string, Buffer>();
+  private pending?: ReturnType<typeof setTimeout>;
+  private last = 0;
+  private static readonly unwritten = new Set<ParseStore>();
+  private static exiting = false;
+  private rested(): void {
+    const quiet = performance.now() - this.last;
+    if (quiet >= ParseStore.rest) { this.write(); return; }
+    this.pending = setTimeout(() => { this.rested(); }, ParseStore.rest - quiet);
+  }
+  // What waits, written: each whole, then moved into place, so that a worker reading at the same moment reads all of
+  // it or none.
+  write(): void {
+    clearTimeout(this.pending); this.pending = undefined;
+    for (const [path, bytes] of this.waiting) {
+      try {
+        const part = `${path}.${process.pid}`;
+        writeFileSync(part, bytes);
+        renameSync(part, path);
+      } catch { /* A store that cannot be written is only slower. */ }
+    }
+    this.waiting.clear(); ParseStore.unwritten.delete(this);
   }
 }
