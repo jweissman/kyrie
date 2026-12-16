@@ -14,6 +14,22 @@ Feature: Engagements and warnings
     In: Conflict › An engagement answered
     Test: at the drove's gate well, the conger warning: the same
 
+  @OR-9120
+  Scenario: works the head of the way it tells of on the barrow's second level, in every barrow, and nowhere else
+    Spec: test/small/deep-talkers.test.ts
+    In: a band that talks below the first level
+    Test: works the head of the way it tells of on the barrow's second level, in every barrow, and nowhere else
+
+  Scenario: leaves every other room of the deep as it was drawn, and the room's own treasure, trap and riddle
+    Spec: test/small/deep-talkers.test.ts
+    In: a band that talks below the first level
+    Test: leaves every other room of the deep as it was drawn, and the room's own treasure, trap and riddle
+
+  Scenario: writes the tunnel once, hidden until the first band that tells of it tells it, and both teach it
+    Spec: test/small/deep-talkers.test.ts
+    In: a band that talks below the first level
+    Test: writes the tunnel once, hidden until the first band that tells of it tells it, and both teach it
+
   Scenario: before a fight the company is told what is at risk, as it reckons it, in words
     Wanted: before a fight the company is told what is at risk, as it reckons it, in words
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Transparent stakes: it.todo)

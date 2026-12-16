@@ -630,3 +630,15 @@ Feature: Testing instruments
       judge of its own (scripts/cold-play/judge.sh). Three rounds on the runner judged 45, 39 and 36 (OR-8777). Left:
       the page's rounds, the round records (doc/cold-play/rounds) and the nightly report
     When: M22-beta, Instruments
+
+  @OR-9121 @P3 @requirement
+  Scenario: The five expeditions' careful life falls on a band that let it be
+    Wanted: The careful life (scripts/quantity/expeditions.ts) fights whoever its reckoning says it would not fall to,
+      whether or not the band lets it be: on s0 the barrow's tunnel-guards, talked round and asked on its second trip
+      (OR-9120), are attacked on its fourth once it has outgrown them, and the monk's and the thief's lives do the same.
+      A player who had made peace keeps it or breaks it by choice; the policy never weighs it | vary12-1219's probes of
+      s0's five expeditions, 21 December
+    Status: open (21 Dec)
+    How: a requirement; acceptance: the careful life leaves a band that tolerates it be (or breaks the peace by a rule
+      of its own, said), measured by the world gate before and after
+    When: M22-beta, Instruments

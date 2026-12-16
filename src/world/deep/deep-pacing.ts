@@ -9,6 +9,7 @@ import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import { Stones, type DeepStone } from './stones';
 import { DeepPlacement } from './deep-placement';
+import { DeepTalkers } from './deep-talkers';
 import { Challenge } from '../challenge';
 
 // Who is met in a room: a group of a depth's dwellers, at a level, perhaps with an aspect; an elite is fewer and
@@ -47,7 +48,8 @@ export class DeepPacing {
   // could pay it only by selling its own gear.
   static readonly purse = 4;
   static plan(purpose: DeepPurpose, layout: DeepLayout, key: string): DeepContent[] {
-    return layout.levels.flatMap(level => this.level({ purpose, layout, level }, new Draw(`${key}:pace:${level.index}`)));
+    return layout.levels.flatMap(level => DeepTalkers.place(purpose, level,
+      this.level({ purpose, layout, level }, new Draw(`${key}:pace:${level.index}`))));
   }
   private static level(at: { purpose: DeepPurpose; layout: DeepLayout; level: DeepLevel }, draw: Draw): DeepContent[] {
     const { purpose, layout, level } = at, order = this.order(layout, level);

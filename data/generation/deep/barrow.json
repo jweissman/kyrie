@@ -121,6 +121,32 @@
       { "species": "nightmare", "count": 1, "label": "the king's horse", "role": "the black horse they buried with the king, burning where its eyes were", "temperament": "territorial" }
     ] }
   ],
+  "talkers": [
+    { "depth": 1, "groups": [
+      { "ancestry": "human", "calling": "thief", "count": 3, "label": "the diggers", "role": "the captain's diggers, driving a tunnel under the king's door from behind the fallen bones", "temperament": "wary",
+        "parley": {
+          "ask": "Ask {band} what they are digging for",
+          "tells": "'His treasury,' says {band}. 'Not by his door. Our tunnel goes in behind the fallen bones here, and up among his gold.'",
+          "way": ["halls", "ossuary"],
+          "found": "Behind the fallen bones in the ossuary, a tunnel propped with grave-boards goes down under the king's door. It is the robbers' way to his treasury.",
+          "slips": "Taken for one of the gang, you are shown the work. The tunnel behind the fallen bones comes up in the king's treasury.",
+          "quit": "The diggers have gone from the ossuary. A broken pick and a basket of spoil lie by the fallen bones.",
+          "sign": "No sound of picks comes along the halls now.",
+          "known": "The diggers have their picks up. A night was long enough to think over what you said you were after."
+        } },
+      { "ancestry": "human", "calling": "warrior", "count": 2, "label": "the tunnel-guards", "role": "two of the captain's men, set to keep the robbers' tunnel behind the fallen bones", "temperament": "wary",
+        "parley": {
+          "ask": "Ask {band} what they are keeping",
+          "tells": "'The way in,' says {band}. 'Ours goes under the king's door, from behind the fallen bones up into his treasury. Say nothing to the captain.'",
+          "way": ["halls", "ossuary"],
+          "found": "Behind the fallen bones in the ossuary, a tunnel propped with grave-boards goes down under the king's door. It is the robbers' way to his treasury.",
+          "slips": "Taken for one of the gang, you are waved past: the tunnel behind the fallen bones comes up in the king's treasury.",
+          "quit": "The tunnel-guards have gone. Their dice and a stub of candle are left on a skull by the fallen bones.",
+          "sign": "No voices come along the halls now.",
+          "known": "The tunnel-guards stand with their swords out. A night was long enough to think over what you said you were after."
+        } }
+    ] }
+  ],
   "keeper": {
     "species": "mummy",
     "variations": ["royal"],

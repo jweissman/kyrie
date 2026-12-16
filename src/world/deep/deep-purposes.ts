@@ -127,6 +127,8 @@ export interface DeepPurpose {
   devices?: { id: string; label: string; role: string }[];
   // Who leads at a depth, or is worse than the rest: what an elite room holds.
   elites?: { depth: number; groups: DeepGroup[] }[];
+  // Who works a level below the first, and will talk: each with what it tells of the way it works (DeepTalkers).
+  talkers?: { depth: number; groups: DeepGroup[] }[];
   // What keeps the bottom, too strong to fight when the site is first found: where it shrinks back to, and what it
   // cannot bear.
   // robbed: what it does as its heart is taken from under it, which it comes at once for.

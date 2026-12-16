@@ -31,11 +31,14 @@ export class DeepParley {
   static ways(layout: DeepLayout, content: DeepContent[]): DeepLink[] {
     return content.flatMap(c => c.dwellers?.group.parley ? this.way(layout, c.dwellers.group.parley) ?? [] : []);
   }
+  // A way two bands tell of (the barrow's captain and his diggers, the robbers' tunnel) is written once, hidden until
+  // the first of them tells it; the second's telling teaches the same (DeepTalkers, OR-9120).
   static lines(layout: DeepLayout, content: DeepContent[]): string[] {
+    const told = new Map<string, string>();
     return content.flatMap(c => {
       const p = c.dwellers?.group.parley, b = c.dwellers?.id;
       const level = layout.levels[c.room.level], entry = level && DeepKnown.entry(layout, level)?.id;
-      return p && b ? [...this.band(layout, { b, room: c.room.id, p }),
+      return p && b ? [...this.band(layout, { b, room: c.room.id, p }, told),
         ...p.sign && entry ? this.kyr('gone', { b, entry, sign: this.say(b, p.sign) }) : []] : [];
     });
   }
@@ -46,10 +49,13 @@ export class DeepParley {
   }
   // A line of the band's, with the band named where it says {band}.
   private static say(b: string, s: string): string { return this.q(s.replaceAll('{band}', `{${b}}`)); }
-  private static band(layout: DeepLayout, at: { b: string; room: string; p: Parley }): string[] {
-    const { b, room, p } = at, told = `${b}_told`, way = this.way(layout, p), say = this.say.bind(this, b);
-    return [...way ? this.kyr('hidden', { told, found: p.found, a: way.a, way: way.id, name: way.name, kind: way.kind,
-      to: way.b, minutes: String(way.minutes) }) : this.kyr('open', { told, found: p.found }),
+  private static band(layout: DeepLayout, at: { b: string; room: string; p: Parley }, ways: Map<string, string>):
+    string[] {
+    const { b, room, p } = at, way = this.way(layout, p), say = this.say.bind(this, b);
+    const first = way && ways.get(way.id), told = first ?? `${b}_told`;
+    if (way && !first) { ways.set(way.id, told); }
+    return [...first ? [] : way ? this.kyr('hidden', { told, found: p.found, a: way.a, way: way.id, name: way.name,
+      kind: way.kind, to: way.b, minutes: String(way.minutes) }) : this.kyr('open', { told, found: p.found }),
     ...this.kyr('band', { b, room, told, ask: say(p.ask), tells: say(p.tells), slips: say(p.slips), quit: say(p.quit),
       known: say(p.known) })];
   }

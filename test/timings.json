@@ -1469,6 +1469,7 @@
     "test/small/deep-bestiary.test.ts": 6135,
     "test/small/deep-cache.test.ts": 1175,
     "test/small/deep-country.test.ts": 4000,
+    "test/small/deep-talkers.test.ts": 900,
     "test/small/deep-depth.test.ts": 3906,
     "test/small/deep-fights.test.ts": 4868,
     "test/small/deep-guarded.test.ts": 1132,
