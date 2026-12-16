@@ -321,6 +321,8 @@ export class MonoDriver {
       return 'page';
     }
     try { await this.pick(c => c.id === id, id); return 'page'; } catch (e) {
+      // Why no control a player has was found, kept for the walk that asked to say (OR-8924).
+      this.fellBack = (e as Error).message.slice(0, 2400);
       const command = MonoDriver.command(state, id);
       if (!command) { throw e; }
       await this.page.keyboard.press('Escape').catch(MonoDriver.none);
@@ -341,6 +343,8 @@ export class MonoDriver {
     const kid = await kids.first().getAttribute('data-choice');
     return kid ? `.intentions [data-action="choice"][data-choice="${kid}"] >> visible=true >> nth=0` : undefined;
   }
+  // Why the last act fell back on the page's own automation (see act).
+  fellBack = '';
   static readonly map = 'view:map';
   // What the page would do for an id, where it can do it: the row's command, or the id itself where it is one.
   private static command(state: MonoInspection, id: string): string | undefined {

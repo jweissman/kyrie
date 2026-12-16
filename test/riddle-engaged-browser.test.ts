@@ -22,7 +22,8 @@ const outOfTheAdit = async (d: MonoDriver) => {
     const offered = await d.offered(), row = offered.find(c => words.test(c.label));
     if (!row) { throw new Error(`${String(words)} is not offered: ${offered.map(c => c.label).join(' | ')}`); }
     const how = await d.act(row!.id);
-    expect([String(words), row!.id, how]).not.toEqual([String(words), row!.id, 'fallback']);
+    expect([String(words), row!.id, how, how === 'fallback' ? d.fellBack : '']).not
+      .toEqual([String(words), row!.id, 'fallback', d.fellBack]);
     if (String(words) === String(/^Attack$/)) { await d.fight(); }
   }
   expect((await d.inspect()).place?.id).toBe('region__s1_green');
