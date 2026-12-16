@@ -92,6 +92,10 @@ describe('the painting of a place', () => {
   it('is of what lies under a town by what it is, and of no grotto, library or well', () => {
     const cellar = Scene.seen(Scene.room('region__s2_u_cellar', 'the corn-store cellar', under));
     expect(['scene-cellar', 'scene-salt-warehouse']).toContain(cellar!);
+    // The hole's own room, drawn for every new life beside the oubliette (OR-7913): a farm's dug store, never the
+    // orchard over it, whose fields are seen only from the open (OR-8823: a blank field, its first steps lit).
+    expect(['scene-cellar', 'scene-grain-cellar']).toContain(Scene.seen(Scene.room('region__s2_hole_hole',
+      'the hiding-hole under the orchard', under))!);
     for (const [id, name] of [['region__s2_u_warren', 'the rat-runs'], ['region__s2_u_nest', 'the nest'],
       ['region__s2_u_brood', 'the brood-chamber'], ['region__s2_u_drain', 'the old drain']] as const) {
       // The owner's paintings of 8 November: the runs and the drain, a burrow or a culvert; the brood, its webbed cave.

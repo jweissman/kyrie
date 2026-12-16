@@ -197,7 +197,7 @@
     {"kind": "granary", "words": ["corn-store", "granary", "grain-store", "barn", "garner"], "ground": ["scene-granary", "scene-granary-lantern"], "room": ["scene-granary-interior", "scene-granary-lantern", "scene-granary-night"]},
     {"kind": "undercroft", "words": ["undercroft", "undercrofts"], "room": ["scene-undercroft-dark"]},
     {"kind": "warehouse", "words": ["warehouse", "warehouses", "storehouse", "store-house"], "room": ["scene-warehouse"]},
-    {"kind": "cellar", "words": ["cellar"], "room": ["scene-cellar", "scene-grain-cellar"]},
+    {"kind": "cellar", "words": ["cellar", "hiding-hole"], "room": ["scene-cellar", "scene-grain-cellar"]},
     {"kind": "brood", "words": ["brood", "brood-chamber", "web", "webs", "spider", "spiders", "egg-sacs"], "room": ["scene-spider-chamber"]},
     {"kind": "drain", "words": ["drain", "culvert", "sewer", "sewers", "outfall"], "room": ["scene-sewer-drain"]},
     {"kind": "vermin", "words": ["rat", "rats", "runs", "warren", "nest", "burrow", "crawl"], "room": ["scene-burrow"]},
