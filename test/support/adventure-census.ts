@@ -48,7 +48,7 @@ export class AdventureCensus {
     try { led = await TownLeadWalk.walk(home, country); } catch (e) {
       return { country, entered: false, stall: `led: ${(e as Error).message.slice(0, 160)}`, steps: 0 };
     }
-    if (led.at !== `region__gate_${country}`) {
+    if (led.at !== `region__way_${country}`) {
       return { country, entered: false, stall: `led short, at ${led.at}`, steps: 0 };
     }
     const within = `p${country}__`;

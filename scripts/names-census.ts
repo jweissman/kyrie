@@ -96,10 +96,11 @@ export class NamesCensus {
   private static add(out: Named[], [seed, namer, what]: [string, string, string], name: string | undefined): void {
     if (name) { out.push({ seed, namer, what, name, common: false }); }
   }
-  // Who wrote a place's name: a gate to a province (an authored country beyond, reached from the first), the edge of
+  // Who wrote a place's name: a gate to a province (an authored country beyond, reached from the first) or its way in
+  // within the first town's hex (OR-8125), both named by the province, the edge of
   // the country (its neighbours' names), or the kits and templates written into it.
   private static written(id: string): string {
-    return id.startsWith('gate_') ? 'beyond (a province)' : id.startsWith('edge_') ? 'beyond (a neighbour)'
+    return /^(gate|way)_/.test(id) ? 'beyond (a province)' : id.startsWith('edge_') ? 'beyond (a neighbour)'
       : 'written';
   }
   // What the country's templates write in plain English words, not a name made of meaning: an inn's sign, the

@@ -8,4 +8,6 @@ export class RegionIds {
   // The room a province is entered by, in its country; the module installed for it.
   static room(id: string): string { return `gate_${id}`; }
   static install(id: string): string { return `p${id}`; }
+  // A province's way in within the first town's own hex (OR-8125), apart from its gate out on the country's land.
+  static way(id: string): string { return `way_${id}`; }
 }

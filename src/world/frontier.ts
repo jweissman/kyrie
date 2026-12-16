@@ -58,8 +58,8 @@ export class Frontier {
   async expand(campaign: Campaign): Promise<{ region?: Region; rid: string } | undefined> {
     await ModuleBundle.pending.nearing(campaign, this.base);
     await this.renew(campaign);
-    const gate = new RegExp(`^${RegionWriter.id}__${Provinces.room('(\\w+)')}$`).exec(campaign.world.one('at', 'party') ?? '');
-    if (gate) { await this.province(campaign, gate[1]!); return undefined; }
+    const gate = Frontier.gate(campaign.world.one('at', 'party') ?? '');
+    if (gate) { await this.province(campaign, gate); return undefined; }
     const at = /^(.+)__edge_(north|east|south|west)$/.exec(campaign.world.one('at', 'party') ?? '');
     const here = at && WorldGrid.at(at[1]!);
     if (!at || !here) { return undefined; }
@@ -106,9 +106,17 @@ export class Frontier {
   takeUp(campaign: Campaign, ids: readonly string[], stop?: () => boolean) {
     return ModuleBundle.pending.takeUp(campaign, ids, this.base, stop);
   }
-  // A province of the first country (see Provinces), the first time a company stands at its way in: the adventure
-  // installed within the country, not as a country of its own, and the road on from the way in to where its own
-  // places begin.
+  // The province a place is a way into: its gate on the country's land, or its way within the first town's own hex
+  // (Provinces.way, OR-8125).
+  private static readonly gates = [Provinces.room('(\\w+)'), Provinces.way('(\\w+)')]
+    .map(id => new RegExp(`^${RegionWriter.id}__${id}$`));
+  static gate(place: string): string | undefined {
+    for (const r of this.gates) { const m = r.exec(place); if (m) { return m[1]; } }
+    return undefined;
+  }
+  // A province of the first country (see Provinces), the first time a company stands at a way into it: the adventure
+  // installed within the country, not as a country of its own, and the road on from each of its ways in the world
+  // holds to where its own places begin.
   private async province(campaign: Campaign, id: string) {
     const country = Countries.provinces.find(c => c.id === id), install = Provinces.install(id);
     if (!country) { return; }
@@ -116,17 +124,19 @@ export class Frontier {
     // And what other adventures are set in its city, in a world saved before they were (see CityResidents).
     await CityResidents.install(campaign, this.base, id, install);
   }
-  // The adventure itself, and the road on from its way in.
+  // The adventure itself, and the road on from each way in.
   private async author(campaign: Campaign, country: Country, install: string) {
     const id = country.id;
     const word = Frontier.word(country, `${RegionWriter.id}.${Provinces.room(id)}_beyond`);
     await campaign.install({ id: install, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
       imports: { party: `${RegionWriter.id}.party`, ...word, ...await this.herald(campaign, country) }, chapter: true,
       within: `${RegionWriter.id}__region` }, this.base, false, Frontier.oneByOne);
-    const link = `link${install}`;
-    await campaign.install({ id: link, bundle: `${link}/module.json`, imports: {
-      here: `${RegionWriter.id}.${Provinces.room(id)}`, there: `${install}.${country.entry}` } },
-    new OverlayBundleSource(this.base, this.road(link, `the road on into ${country.name}`, '1 hour')));
+    const ways = [{ link: `link${install}`, room: Provinces.room(id) }, { link: `link${install}way`, room: Provinces.way(id) }];
+    for (const way of ways.filter(w => campaign.module.entities.some(e => e.id === `${RegionWriter.id}__${w.room}`))) {
+      await campaign.install({ id: way.link, bundle: `${way.link}/module.json`, imports: {
+        here: `${RegionWriter.id}.${way.room}`, there: `${install}.${country.entry}` } },
+      new OverlayBundleSource(this.base, this.road(way.link, `the road on into ${country.name}`, '1 hour')));
+    }
   }
   // What the first country's towns have going on next, begun as it falls due (see Renewal); one the country has none
   // for is not looked for again.
@@ -162,8 +172,8 @@ export class Frontier {
   // the adventure of a province whose way in it is, parsed, where it is not installed yet (OR-5060: the gate of
   // Calamy, the map asked the way there, had parsed its adventure as the company came, 0.6 s).
   private async beyond(campaign: Campaign, edge: string): Promise<void> {
-    const gate = new RegExp(`^${RegionWriter.id}__${Provinces.room('(\\w+)')}$`).exec(edge);
-    const province = gate && Countries.provinces.find(c => c.id === gate[1]);
+    const gate = Frontier.gate(edge);
+    const province = gate && Countries.provinces.find(c => c.id === gate);
     if (province) {
       if (!campaign.installed.includes(Provinces.install(province.id))) {
         await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${province.bundle}`),

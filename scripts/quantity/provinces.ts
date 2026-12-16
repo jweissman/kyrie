@@ -75,16 +75,18 @@ export class QuantityProvinces {
     const aim = `region__${Provinces.room(lead.country)}_lead_aim`;
     const followed = await r.ask(JSON.stringify({ follow: aim }));
     if (!('error' in followed)) { said = followed; }
-    const gate = `region__${Provinces.room(lead.country)}`;
-    for (let i = 0; i < this.most && s.campaign.world.one('at', 'party') !== gate && this.standing(s); i++) {
+    // Either way in: its gate on the country's land, or its way within the town's own hex (OR-8125).
+    const ways = [`region__${Provinces.room(lead.country)}`, `region__${Provinces.way(lead.country)}`];
+    for (let i = 0; i < this.most && !ways.includes(this.at(s)) && this.standing(s); i++) {
       // Whoever bars the road is fought, as the five expeditions' company fights what it meets.
       const rows = TalkWay.rows(said), next = rows.find(x => x.aspects.includes('undertaking'))
         ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label));
       if (!next) { break; }
       said = await this.act(r, said, next);
     }
-    return s.campaign.world.one('at', 'party') === gate ? lead.country : undefined;
+    return ways.includes(this.at(s)) ? lead.country : undefined;
   }
+  private static at(s: PlaySession): string { return s.campaign.world.one('at', 'party') ?? ''; }
   private static plain(text: string): string { return text.replace(/[‘’]/g, "'"); }
   private static async go(r: Runner, said: Said, place: string): Promise<Said> {
     if (r.session.campaign.world.one('at', 'party') === place) { return said; }

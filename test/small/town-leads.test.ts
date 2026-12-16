@@ -28,15 +28,24 @@ describe('the town\'s leads', () => {
       const room = Provinces.room(p.country), id = `${room}_lead`, l = lead(p.country)!;
       // Seen on the green, and only once the first return has been met (the start stays empty); after the first, only
       // once the way in of the one before has been reached.
+      // A way in reached is either: its gate, or its way within the hex.
+      const before = led[i - 1]?.country ?? '', prev = Provinces.room(before), was = Provinces.way(before);
       const sign = new RegExp(`Observe ${id}_sign at ${t}_green as sign when ${t}_hail\\(party\\)`
-        + (i ? ` and been\\(party, ${Provinces.room(led[i - 1]!.country)}\\)` : ' and not been'));
+        + (i ? ` and \\(been\\(party, ${prev}\\) or been\\(party, ${was}\\)\\)` : ' and not \\(been'));
       expect([p.country, sign.test(text)]).toEqual([p.country, true]);
       // Asked of one person of the town's three, on the grounds seen.
       expect(text).toContain(`Topic ${id}_ask with ${t}_${l.ask} "Ask {${t}_${l.ask}} about ${l.about}" when knows(actor, ${id}_seen)`);
       // Told, the province's heard fact is known, and the aim is its way in; the first gives a map of the district,
       // which the way across the country needs (Earned).
-      expect(text).toContain(`On discuss { Assert knows(actor, ${room}_beyond). Assert ${id}_led(actor).${i ? '' : ' Give map to actor.'} }`);
-      expect(text).toContain(`Objective ${id}_aim when ${id}_led(party) and not been(party, ${room}) toward ${room} `);
+      const way = Provinces.way(p.country), reached = `(been(party, ${room}) or been(party, ${way}))`;
+      expect(text).toContain(`On discuss { Assert knows(actor, ${room}_beyond). Assert knows(actor, ${way}_known). `
+        + `Assert ${id}_led(actor).${i ? '' : ' Give map to actor.'} }`);
+      expect(text).toContain(`Objective ${id}_aim when ${id}_led(party) and not ${reached} toward ${way} `);
+      // Its way within the town's own hex (OR-8125): a place of the town's wild, off one of its open places by a track
+      // hidden until the lead tells of it.
+      expect(text).toContain(`Place ${way} "the way to ${p.name}" is room within ${t}_wood outdoors.`);
+      expect(text).toContain(`Passage ${way}_track "the ${Provinces.country(p.country).side} track toward ${p.name}" is path `
+        + `between ${t}_wood_${RegionGates.host(Provinces.country(p.country))} and ${way} taking 30 minutes hidden until ${way}_known.`);
     }
     // Nowhere else, and nothing of it before the first return: every lead line reads the meeting or what it set.
     expect(text.match(/_lead_sign at /g)?.length).toBe(led.length);

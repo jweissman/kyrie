@@ -3,6 +3,7 @@ import { KyrTemplates } from './kyr-template';
 import { TownReturn } from './town-return';
 import { Foundings } from './founding';
 import { Provinces, type Province } from './provinces';
+import type { Country } from './countries';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionBorders } from './region-borders';
@@ -52,20 +53,42 @@ export class RegionGates {
   // December, loosening RegionBorders.rumour's "hears of nothing out in the country but its old woods" for this town
   // only): one lead for each province that has one (countries.json's lead), seen on its heart and asked of one of the
   // town's three, which tells the province's heard fact and gives the aim of its way in (data/generation/town/
-  // notice.kyrt's returnlead). One at a time, the nearest by the road first, each once the way in of the one before has
+  // notice.kyrt's returnlead). One at a time, the nearest by the road first, each once a way in of the one before has
   // been reached. Set down with the first return (TownReturn), whose meeting it reads.
+  // Its way in is in the town's own hex (OR-8125; compactification, the owner, 14 December: "all adventures now create
+  // POIs in the single starting hex, organized topologically"): a track off one of the town's wild's open places (see
+  // host), placed as the world is made and hidden until the lead tells of it; its gate out on the country's land is
+  // the map's, and either is the province's way in (Frontier.province).
   static leads(region: Region, s: Settlement): string[] {
     const q = JSON.stringify, t = s.id, heart = Foundings.of(region, region.settlements.indexOf(s)).heart;
     const led = this.led(region, s);
     return led.flatMap((p, i) => {
-      const lead = Provinces.country(p.country).lead!, room = Provinces.room(p.country), who = `${t}_${lead.ask}`;
-      const prev = led[i - 1], after = prev ? ` and been(party, ${Provinces.room(prev.country)})` : '';
+      const country = Provinces.country(p.country), lead = country.lead!, room = Provinces.room(p.country);
+      const who = `${t}_${lead.ask}`, prev = led[i - 1], after = prev ? ` and ${this.reached(prev, 'party')}` : '';
+      const way = Provinces.way(p.country), host = `${t}_wood_${this.host(country)}`;
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
         after, gives: i ? '' : ' Give map to actor.', seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
-        says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(lead.aim ?? `Take the road to ${p.name}.`) },
+        says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(lead.aim ?? `Take the road to ${p.name}.`),
+        way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
+        track: q(`the ${country.side} track toward ${p.name}`),
+        wayfact: q(`A track goes ${country.side} from {${host}}, toward ${p.name}.`),
+        wayscene: q(`The track goes on ${country.side} into ${p.name}.`) },
       'town leads');
     });
   }
+  // Whether a province's way in has been reached by the company (who): its gate, or its way within the hex.
+  private static reached(p: Province, who: string): string {
+    return `(been(${who}, ${Provinces.room(p.country)}) or been(${who}, ${Provinces.way(p.country)}))`;
+  }
+  // The ways within the town's own hex it leads to (see leads), which the country gives others to read.
+  static ways(region: Region, s: Settlement): string[] {
+    return this.led(region, s).map(p => Provinces.way(p.country));
+  }
+  // The open place of the town's wild a province's track leaves from, by the kind of land the province is (the
+  // places every wild of SettlementArchetypes has, known from the first: its edge, its ride and its clearing): wet or
+  // wooded country off the ride, high country off the clearing, open country, a shore or a desert off the edge.
+  static readonly hosts: Record<string, string> = { forest: 'ride', marsh: 'ride', mountain: 'burners', frost: 'burners' };
+  static host(c: Country): string { return c.shore ? 'edge' : this.hosts[c.terrain] ?? 'edge'; }
   // The provinces the town leads to, in the order it gives them: the nearest first, those placed after the country
   // filled (countries.json's late) after the rest, so that what a life was first led to stays as it was when they came.
   static led(region: Region, s: Settlement): Province[] {

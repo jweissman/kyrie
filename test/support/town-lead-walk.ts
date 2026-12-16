@@ -41,11 +41,12 @@ export class TownLeadWalk {
     // needs (Earned); its aim, and those of the leads between, stand as walked.
     if (before.length) { await this.ask_(w, order[0]!); }
     w.campaign.commitWorld(w.world.apply(before.map(c => ({ kind: 'assert' as const,
-      call: ModuleWriter.call('been', 'party', `region__${Provinces.room(c)}`) }))));
+      call: ModuleWriter.call('been', 'party', `region__${Provinces.way(c)}`) }))));
     w.campaign.refreshProjection();
     const seen = await this.ask_(w, country), told = w.steps.at(-1)!.told.join(' '), aim = w.s.aim;
-    const gate = `region__${Provinces.room(country)}`;
-    for (let i = 0; i < 40 && w.at() !== gate && !w.wiped(); i++) {
+    // Its way in within the town's own hex (OR-8125), which its aim leads to; its lead's ids are its gate's.
+    const gate = `region__${Provinces.room(country)}`, way = `region__${Provinces.way(country)}`;
+    for (let i = 0; i < 40 && w.at() !== way && w.at() !== gate && !w.wiped(); i++) {
       // Its own aim held to, as a player holds to the one asked for: a province passed on the road (its way in on the
       // way) gives aims of its own, newer, which the gold-follower would otherwise take up.
       // (Where the scene says its aims: the map open says none.)
