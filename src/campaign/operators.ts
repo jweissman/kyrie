@@ -9,6 +9,7 @@ import { SchemaAsks } from './schema-asks';
 import { HostTransitions } from './host-transitions';
 import { SchemaFamilies } from './schema-families';
 import { OperatorTables } from './operator-tables';
+import { PreconditionRest } from './precondition-rest';
 
 type Actors = readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[];
 type Binding = Record<string, string>;
@@ -30,6 +31,8 @@ export class Operators {
   private readonly made = new Map<string, Operator>();
   private static readonly kept = 4096;
   private readonly atoms = new Map<string, Call[]>();
+  // What of each schema's precondition is left to ask once its joins have proved some of it (see PreconditionRest).
+  private readonly rests = new Map<string, Map<string, Predicate>>();
   // Its schemas filed by what their acts could be done to (OR-5412: what a reader of a few rows grounds).
   readonly families: SchemaFamilies;
   // from: the operators made before these (its families carried: SchemaFamilies.carry).
@@ -154,9 +157,12 @@ export class Operators {
       return this.bindings(world, schema, actor !== undefined ? { actor } : {})
         .filter(b => HostTransitions.offered(world, t, b, () => this.make(schema, b))).map(b => this.make(schema, b));
     }
-    return this.bindings(world, schema, actor !== undefined ? { actor } : {})
-      .filter(b => world.test(schema.requires, b)).map(b => this.make(schema, b))
-      .filter(op => world.admits(op.success));
+    // Each candidate asked what its joins have not proved of it (see PreconditionRest).
+    const proved = new Set<Call>(), rows = this.bindings(world, schema, actor !== undefined ? { actor } : {}, proved);
+    const rests = this.rests.get(schema.id) ?? new Map<string, Predicate>();
+    this.rests.set(schema.id, rests);
+    const rest = PreconditionRest.of(schema.requires, proved, rests);
+    return rows.filter(b => world.test(rest, b)).map(b => this.make(schema, b)).filter(op => world.admits(op.success));
   }
   // KYRIE_CHECK_GATES=1: every action the gate passes over is grounded anyway, and its being possible is an error. Read
   // from the configuration booted (Config), never as the module loads.
@@ -223,7 +229,8 @@ export class Operators {
   }
   // Candidate bindings: join the required facts most-constrained first, then enumerate any parameter they leave
   // open over the entities of its type. A superset of the applicable bindings; applicable() tests each one.
-  private bindings(world: World, schema: Operator, initial: Binding): Binding[] {
+  // proved: the parts every candidate given holds of, as their joins found or tested them (see PreconditionRest).
+  private bindings(world: World, schema: Operator, initial: Binding, proved?: Set<Call>): Binding[] {
     const parameters = schema.parameters!, names = new Set(parameters.map(p => p.name));
     if (Object.entries(initial).some(([p, v]) => !this.fits(schema, p, v))) { return []; }
     let rows: Binding[] = [initial];
@@ -234,7 +241,9 @@ export class Operators {
       if (!open.length) { break; }
       const atom = open.reduce((best, a) => this.score(a, names, bound) > this.score(best, names, bound) ? a : best);
       pending.splice(pending.indexOf(atom), 1);
-      rows = this.closed(world, pending, this.join(world, schema, atom, rows) ?? rows, names);
+      const joined = this.join(world, schema, atom, rows);
+      if (joined && proved && !this.queries.has(atom.name) && PreconditionRest.proves(atom)) { proved.add(atom); }
+      rows = this.closed(world, pending, joined ?? rows, { names, proved });
     }
     // A parameter left open is enumerated over the entities of its type, in the module's order: over every entity, a
     // company's raise_quality had tested the whole world's for being a quality each step (performance-report.md §3).
@@ -269,12 +278,16 @@ export class Operators {
   // must hold of any binding that is an act). Joined only while it had something left open, such a fact had been
   // tested only with the whole precondition at the end: give's every thing carried by everyone here (2,148 candidates
   // over the warrior's walk, none an act), for want of what the one given to wants (OR-183's legal actions).
-  private closed(world: World, pending: Call[], rows: Binding[], names: Set<string>): Binding[] {
+  private closed(world: World, pending: Call[], rows: Binding[], { names, proved }: { names: Set<string>;
+    proved?: Set<Call> }): Binding[] {
     if (!rows.length) { return rows; }
     const bound = new Set(Object.keys(rows[0]!));
     const shut = pending.filter(a => a.args.every(x => !names.has(x) || bound.has(x)));
     if (!shut.length) { return rows; }
-    for (const a of shut) { pending.splice(pending.indexOf(a), 1); }
+    for (const a of shut) {
+      pending.splice(pending.indexOf(a), 1);
+      if (proved && PreconditionRest.proves(a)) { proved.add(a); }
+    }
     return rows.filter(b => shut.every(a => world.test(a, b)));
   }
   // The rows extended by what an atom proposes for its open parameters. A query that leaves one of them open in any

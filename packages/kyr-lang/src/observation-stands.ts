@@ -24,16 +24,18 @@ export class ObservationStands {
     return !!here && Spatial.ancestry(EntityIndex.of(world.module.entities).byId, here).some(e => e.id === area);
   }
   at(place: string, anchor: Observation['anchor'] = 'at'): boolean {
-    if (anchor === 'at') { return this.places.has(place); }
+    if (anchor === 'near') { return !!this.setting && this.setting.near(this.world, this.actor, place); }
+    return this.anchored(anchor).has(place);
+  }
+  // The places a line by this anchor is perceived at from where the company stands: where it is, the areas it is
+  // within, the ways from it (connects(way, here, there)); a line near a thing is asked of the setting (see at).
+  anchored(anchor: Exclude<Observation['anchor'], 'near' | undefined>): ReadonlySet<string> {
+    if (anchor === 'at') { return this.places; }
     if (anchor === 'within') {
-      return (this.areas ??= new Set(this.here ? Spatial.ancestry(EntityIndex.of(this.world.module.entities).byId,
-        this.here).map(e => e.id) : [])).has(place);
+      return this.areas ??= new Set(this.here ? Spatial.ancestry(EntityIndex.of(this.world.module.entities).byId,
+        this.here).map(e => e.id) : []);
     }
-    if (anchor === 'near') {
-      return !!this.setting && this.setting.near(this.world, this.actor, place);
-    }
-    // A way from where it stands: connects(way, here, there).
-    return (this.ways ??= new Set([...this.places].flatMap(at => this.world.relatedTo('connects', at)
-      .map(c => c.args[0]!)))).has(place);
+    return this.ways ??= new Set([...this.places].flatMap(at => this.world.relatedTo('connects', at)
+      .map(c => c.args[0]!)));
   }
 }

@@ -3,6 +3,7 @@ import { World } from './world';
 import { Senses } from './senses';
 import { ObservationText } from './observation-text';
 import { ObservationStands, type ObservationSetting } from './observation-stands';
+import { ObservationPlaces } from './observation-places';
 
 export type { ObservationSetting } from './observation-stands';
 import { QueryIndex } from './query-index';
@@ -40,19 +41,18 @@ export class KyrObservations {
   }
   // The lines the company perceives where it stands, of those the reference rules on.
   static read(world: World, actor: string, dark = false, setting?: ObservationSetting): KyrSeen[] {
-    // Where a line is perceived is asked first, of every line (cheaply: most are of another place); what reaches the
-    // company there after, of those few.
+    // Where a line is perceived is found first, by the places the company stands at (ObservationPlaces); what reaches
+    // the company there after, of those few.
     const here = world.one('at', actor), stands = new ObservationStands(world, actor, here, setting);
-    const noticing = new Map<string, Noticing>(), all = world.module.observations ?? [];
+    const noticing = new Map<string, Noticing>(), lines = ObservationPlaces.of(world.module.observations ?? []);
     const reading = { world, actor, dark, setting, noticing };
-    const placed = all.filter(o => !o.place.startsWith('?') && (!o.from || o.from === here)
-      && stands.at(o.place, o.anchor) && this.reaches(reading, o) && world.test(o.when)
+    const placed = lines.standing(stands, here).filter(o => this.reaches(reading, o) && world.test(o.when)
       && this.noticed(world, o.about ?? (o.anchor === 'near' ? o.place : undefined), actor));
     const told: KyrSeen[] = [...placed.filter(o => (o.anchor ?? 'at') === 'at'),
       ...placed.filter(o => (o.anchor ?? 'at') !== 'at')].map(o => ({ id: o.id,
       text: ObservationText.render(o.text, world, true, this.first(world, o)), ...o.about ? { about: o.about } : {},
       ...noticing.get(o.id) === 'sure' ? { sure: true as const } : {} }));
-    for (const o of all.filter(x => x.place.startsWith('?') && this.reaches(reading, x))) {
+    for (const o of lines.variable.filter(x => this.reaches(reading, x))) {
       told.push(...this.each(world, actor, o, stands));
     }
     return told.filter((o, i) => told.findIndex(x => x.text === o.text) === i);
