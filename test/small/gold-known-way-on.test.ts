@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// The gold toward a site goes on along the way the frontier says is known (OR-8860): on s7 a ranger's aim, the crown
+// out of the barrow under the beeches, was gold from the green into the old woods, and at the wood's edge the frontier
+// said the way toward the barrow known (Itineraries.plan, on to the barrow's mouth) while no way there acted on it
+// (KnownWays.first, asked for the site itself and never a room within it), so the page's leads went back by the store
+// and the green for the rest of 200 moves. The step's first leg is the known way's, read from the same itinerary.
+const country = `
+  Place town "Brookland" is settlement.
+  Place green "the green" is room within town at 0, 0 outdoors.
+  Place edge "the wood's edge" is room at 1, 0 outdoors.
+  Place ride "the old ride" is room at 2, 0 outdoors.
+  Place field "the flattened barley" is room at 1, 1 outdoors.
+  Place barrow "the barrow under the beeches" is site.
+  Place mouth "the barrow's mouth" is room within barrow at 3, 0 outdoors.
+  Passage path "the path up into the old woods" is path between green and edge.
+  Passage barley "the barley's gap" is path between edge and field.
+  Passage into "the old ride under the trees" is path between edge and ride.
+  Passage slope "the slope up to the mound" is path between ride and mouth.
+  Company party "You" of 1 at green.
+  Entity crown_out: fact "The crown is out of the barrow.".
+  Objective bring when not knows(party, crown_out) toward barrow "Bring the crown of the first king out of the barrow.".
+  Goal false.`;
+const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'ranger' as const }];
+describe('a known way toward a site', () => {
+  it('is gold leg by leg from where the frontier would say it is known, never said known with nothing going on', async () => {
+    const t = await Tiny.start(country, { party, horizon: ['inhabitants'] });
+    // The woods walked once, the barrow's mouth seen from the ride, never gone into.
+    await t.play('>t__edge', '>t__ride', '>t__edge', '>t__green');
+    const led: string[] = [];
+    for (let n = 0; n < 5; n++) {
+      const gold = t.follow('bring').glance.acts.find(a => a.continues);
+      led.push(gold?.choice ?? `frontier: ${t.glance.continuance?.said ?? ''}`);
+      if (!gold) { break; }
+      await t.perform(gold.command!);
+    }
+    expect(led.slice(0, 3)).toEqual(['exit:t__edge', 'exit:t__ride', 'exit:t__mouth']);
+  });
+});
