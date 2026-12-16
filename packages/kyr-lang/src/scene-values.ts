@@ -7,6 +7,7 @@ import { DeclaredLines } from './declared-lines';
 import { PersonParser } from './person-parser';
 import { Guards } from './guards';
 import { SceneConditions } from './scene-conditions';
+import { SceneNames } from './scene-names';
 import { ObjectParser } from './object-parser';
 import { StatementsInPlace } from './statements-in-place';
 import type { ThingSpec } from './world-constructs';
@@ -27,6 +28,11 @@ export interface ThingValues { site: ThingSpec['site']; type?: string; hidden?: 
 export class SceneValues {
   private static readonly by: Provenance = { generator: 'scene', construct: 'head' };
   private static of(construct: string): Provenance { return { ...this.by, construct }; }
+  // The front matter's `bound:` entries (`merchant (the store-keeper)`), each an id and the role it is known by.
+  static bound(words: string | undefined): { id: string; role: string }[] {
+    return SceneNames.list(words ?? '').map(w => /^([\w-]+)\s*\(([^)]*)\)$/.exec(w))
+      .filter((m): m is RegExpExecArray => !!m).map(m => ({ id: m[1]!, role: m[2]!.trim() }));
+  }
   static entity(id: string, type: string, name: string): string {
     const value = { id, type, name };
     return ModuleSource.field({ field: 'entity', value }, `Entity ${id}: ${type} ${JSON.stringify(name)}.`,

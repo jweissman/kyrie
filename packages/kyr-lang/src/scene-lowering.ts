@@ -78,6 +78,9 @@ export class SceneLowering {
       // `company: You`: the company the script's you is, where the script stands alone (the oubliette, OR-8097): its
       // module's party, as an opening's module is bound to it.
       if (f.front.company) { declared.set('company', SceneValues.entity('party', 'group', f.front.company.trim())); }
+      // `bound: merchant (the store-keeper)`: whoever of the world around it the script names, declared as its
+      // installation binds them (an opening's binds), never a Person of its own: who they are is the world's.
+      for (const b of SceneValues.bound(f.front.bound)) { declared.set(`bound_${b.id}`, SceneValues.entity(b.id, 'group', b.role)); }
       // `claims:` and `facts:`: what its people hold true, and what tells for or against it (belief.kyr).
       for (const d of SceneClaims.lower(f.front, names, f.file)) { declared.set(`claim_${declared.size}`, d); }
       // `flags:`: the facts the script keeps for itself, declared by the glossary that names them.
