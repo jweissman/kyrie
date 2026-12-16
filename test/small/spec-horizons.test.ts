@@ -169,6 +169,8 @@ import kept from '../../ratchets.json';
 // (tell-1219, OR-8739).
 // +1: the first town's encounters drawn from a repertoire, each played on its town's three rooms, on the probing,
 // inhabitants and belongings (vary2-1219, OR-8754).
+// +2: a fact read by another than its thing, on the inhabitants and probing, and a known way on toward a site, on the
+// inhabitants (regress-1219, OR-8840, OR-8860).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

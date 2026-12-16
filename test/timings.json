@@ -1611,6 +1611,7 @@
     "test/small/gold-lead.test.ts": 789,
     "test/small/gold-out-townward.test.ts": 890,
     "test/small/gold-paid-to.test.ts": 378,
+    "test/small/gold-read-by-another.test.ts": 1360,
     "test/small/gold-site.test.ts": 1167,
     "test/small/gold-standoff.test.ts": 551,
     "test/small/gold-step-room.test.ts": 1254,

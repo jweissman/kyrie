@@ -64,6 +64,8 @@ export class AimLeading {
     if (route) { return route; }
     const placed = AimPlaced.of(campaign, def);
     if (placed) { return { aim, source: 'placed', next: [placed.place] }; }
+    const taught = this.teacher(campaign, stand, aim);
+    if (taught) { return taught; }
     // Gone in past the place it names, what it waits on further in is still the step, not the way back out to it (a
     // hold gone into from its porch had led back to the porch).
     const within = this.within(campaign, stand, def);
@@ -75,6 +77,15 @@ export class AimLeading {
     return unshut ?? within ?? this.level(campaign, stand, named, aim) ?? this.ahead(campaign, stand, named, aim)
       ?? this.deeper(campaign, stand, named, aim) ?? AimMeans.lead(campaign, def, named)
       ?? { aim, source: 'here', next: [stand.here] };
+  }
+  // What the aim waits on to be known seen only where the company cannot read it, and someone it knows of would teach
+  // it: the nearest of them by the ways known, their place the step (the steward who reads the grant aloud: at the
+  // press, the gold had said a frontier, and two lives stood there 75 and 82 turns, OR-8840).
+  private static teacher(campaign: Campaign, stand: Stand, aim: string): AimLead | undefined {
+    const at = new Set(AimAdvances.teachers(campaign));
+    if (at.has(stand.here)) { return { aim, source: 'taught', next: [stand.here] }; }
+    const to = at.size ? KnownWays.way(campaign, stand.here, id => at.has(id))?.legs.at(-1)?.to : undefined;
+    return to ? { aim, source: 'taught', next: [to] } : undefined;
   }
   // In a site a place the aim names is come down to from (the old woods, the stair down between their stones), not at
   // it and not yet been there, with a way known on to it: that way, never the site's rooms not yet seen (OR-2036, the
