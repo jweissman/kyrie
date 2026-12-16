@@ -37,6 +37,7 @@ describe('what an act did, told (OR-8131)', () => {
     expect(t.campaign.history.at(-1)?.consequences).toEqual([{ kind: 'acquired', of: 'gold', quantity: 14, left: 14,
       name: 'coin', handled: 'told' }]);
     expect(lines(t)).toEqual(['‘Here,’ says Ama.', 'You gain 14 coin.']);
+    expect(t.leaf.exchange?.lines.at(-1)?.update).toBe(true);
   });
   it('tells a thing an author\'s act gave, by its name, once', async () => {
     const t = await ask(await Tiny.start(yard, { horizon: ['belongings'] }), 'gift');
@@ -84,7 +85,9 @@ describe('what an act did, told (OR-8131)', () => {
   it('tells what came at once together, counted: a lantern, two flasks, and the coin', async () => {
     const t = await ask(await Tiny.start(yard, { horizon: ['belongings'] }), 'paid');
     expect(lines(t)).toEqual(['‘Ten coin,’ says Ama, ‘and a light for the drain.’',
-      'You take a lantern and two flasks of lamp oil; you gain 10 coin.']);
+      'You take a lantern and two flasks of lamp oil.', 'You gain 10 coin.']);
+    // The coin an update, the log's (OR-8822), the things the flow's.
+    expect(t.leaf.exchange?.lines.filter(l => l.update).map(l => l.text)).toEqual(['You gain 10 coin.']);
   });
 });
 

@@ -1,5 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { ActConsequences, type ActConsequence, type Thing } from '../campaign/act-consequences';
+import { ActConsequences, type ActConsequence, type Held, type Thing } from '../campaign/act-consequences';
 import { Words } from './words';
 
 // What an act did to the company, told after the act's own words (OR-8131): its typed consequences (ActConsequences,
@@ -9,14 +9,17 @@ import { Words } from './words';
 // Several things a resolution took at once (a pile gathered) are told together, the one sentence in place of a line
 // each (OR-8133: "You gather a purse of fourteen silver pennies and a bone comb."), their lines folded into it (folds).
 // told: the consequences the sentence tells, for the census (scripts/continuity-census.ts) to hold none untold.
-export interface ToldLine { text: string; told: ActConsequence[]; folds: string[] }
+// The purse's count got or given up ("You gain 9 coin.", "You give up 50 coin (5 left).") is an engine update, the
+// log's and the Book's, never the flow's (the owner, 29 November: ScreenEconomy), so it is a line of its own marked as
+// one where it is made (update), still told with the act and carrying what it tells (OR-8822).
+export interface ToldLine { text: string; told: ActConsequence[]; folds: string[]; update?: true }
 export class ToldConsequences {
-  static of(campaign: Campaign, event: CampaignEvent): ToldLine | undefined {
+  static of(campaign: Campaign, event: CampaignEvent): ToldLine[] {
     const all = event.consequences ?? [], left = ActConsequences.untold(all, event.combat);
     const taken = new Set(event.combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
     const gathered = all.filter(ActConsequences.thing).filter(c => c.kind === 'acquired' && taken.has(c.item));
     const folded = gathered.length > 1 ? gathered : [];
-    if (!left.length && !folded.length) { return undefined; }
+    if (!left.length && !folded.length) { return []; }
     const solo = campaign.readout.partyIds.length === 1, verb = event.act?.declaration === 'take_pile' ? 'gather' : 'take';
     // What came at once is told together, whichever way it came (a resolution's gain, or the act's own write), each
     // thing once, counted by its name and whose it is: "Ilse takes a lantern and two flasks of lamp oil".
@@ -24,16 +27,19 @@ export class ToldConsequences {
     const parts = [...folded.length ? this.owned(campaign, [...folded, ...came], [verb, `${verb}s`], solo)
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
-      ...this.held(left), ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
-    const text = parts.join('; ');
-    return { text: `${text.charAt(0).toUpperCase()}${text.slice(1)}.`, told: [...folded, ...left],
-      folds: folded.map(c => c.item) };
+      ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
+    const held = left.filter(ActConsequences.held), rest = left.filter(c => !ActConsequences.held(c));
+    return [...parts.length ? [{ text: this.sentence(parts), told: [...folded, ...rest], folds: folded.map(c => c.item) }] : [],
+      ...held.length ? [{ text: this.sentence(this.held(held)), told: held, folds: [], update: true as const }] : []];
   }
-  // As a line of the act's telling, after its own (Narrator.exchange): an event, with what it tells and folds.
+  // As lines of the act's telling, after its own (Narrator.exchange): events, with what each tells and folds.
   static lines(campaign: Campaign, event: CampaignEvent):
-    { text: string; kind: 'event'; consequences: ActConsequence[]; folds: string[] }[] {
-    const told = this.of(campaign, event);
-    return told ? [{ text: told.text, kind: 'event', consequences: told.told, folds: told.folds }] : [];
+    { text: string; kind: 'event'; consequences: ActConsequence[]; folds: string[]; update?: true }[] {
+    return this.of(campaign, event).map(({ told, ...l }) => ({ ...l, kind: 'event' as const, consequences: told }));
+  }
+  private static sentence(parts: readonly string[]): string {
+    const text = parts.join('; ');
+    return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
   }
   // Things by who has them now (or had them), each said once with its count ("two bone combs").
   private static owned(campaign: Campaign, things: readonly Thing[], verbs: [string, string], solo: boolean) {
@@ -44,8 +50,7 @@ export class ToldConsequences {
       return `${you ? 'you' : owner} ${you ? verbs[0] : verbs[1]} ${Words.listed(this.counted(names))}`;
     });
   }
-  private static held(left: readonly ActConsequence[]): string[] {
-    const held = left.filter(ActConsequences.held);
+  private static held(held: readonly Held[]): string[] {
     const gained = held.filter(c => c.kind === 'acquired').map(c => `${c.quantity} ${c.name}`);
     // What is spent is said with what is left of it ("you give up 6 coin (4 left)"): the price was the row's.
     const spent = held.filter(c => c.kind === 'spent').map(c => `${c.quantity} ${c.name} (${c.left} left)`);

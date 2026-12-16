@@ -72,6 +72,6 @@ describe('a spell learned, told by its lesson or by the engine (OR-8575)', () =>
     expect(consequences).toEqual([{ kind: 'learned', who: 't__member_party_1', what: 'meteor_swarm',
       name: 'Meteor Swarm', owner: expect.any(String), handled: 'told' }]);
     const event = { action: 'x', result: 'success', elapsed: 0, changes: [], combat: [], consequences } as CampaignEvent;
-    expect(ToldConsequences.of(t.campaign, event)?.text).toBe('You learn Meteor Swarm.');
+    expect(ToldConsequences.of(t.campaign, event)[0]?.text).toBe('You learn Meteor Swarm.');
   });
 });
