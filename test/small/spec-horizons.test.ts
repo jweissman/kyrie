@@ -169,6 +169,7 @@ import kept from '../../ratchets.json';
 // (tell-1219, OR-8739).
 // +1: the first town's encounters drawn from a repertoire, each played on its town's three rooms, on the probing,
 // inhabitants and belongings (vary2-1219, OR-8754).
+// +2: a beast in the race and a debt come due, kits decomposed from the adventures, on the probing (shapes-1219).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

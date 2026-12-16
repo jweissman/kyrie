@@ -1,0 +1,90 @@
+{
+ "debtPiece": {
+  "about": "A Debt Come Due's draws by the country's terrain (#terrain): what the town borrowed, who lent it, and where it was set.",
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "a shard of a bell",
+    "a link of a chain"
+   ],
+   "marsh": [
+    "a shard of a bell",
+    "a bronze nail"
+   ],
+   "hills": [
+    "a shard of a bell",
+    "a link of a chain"
+   ],
+   "mountain": [
+    "a piece of an altar-stone",
+    "a shard of a bell"
+   ],
+   "frost": [
+    "a shard of a bell",
+    "a whalebone peg"
+   ],
+   "desert": [
+    "a piece of an altar-stone",
+    "a bronze nail"
+   ]
+  }
+ },
+ "debtLender": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "the sisters of the drowned priory",
+    "the hermits of the old wood"
+   ],
+   "marsh": [
+    "the drowned priory",
+    "the sisters of the causeway"
+   ],
+   "hills": [
+    "the brothers of the high chapel",
+    "the drowned priory"
+   ],
+   "mountain": [
+    "the monks of the pass",
+    "the brothers of the high chapel"
+   ],
+   "frost": [
+    "the sisters of the ice-house",
+    "the drowned priory"
+   ],
+   "desert": [
+    "the well-keepers of the old oasis",
+    "the brothers of the salt chapel"
+   ]
+  }
+ },
+ "debtSetting": {
+  "discriminator": "terrain",
+  "groups": {
+   "forest": [
+    "the threshold of the weighing-house",
+    "the foot of the market cross"
+   ],
+   "marsh": [
+    "the threshold of the weighing-house",
+    "the eel-market's weighing stone"
+   ],
+   "hills": [
+    "the foot of the market cross",
+    "the threshold of the weighing-house"
+   ],
+   "mountain": [
+    "the foot of the market cross",
+    "the weighing stone by the well"
+   ],
+   "frost": [
+    "the threshold of the weighing-house",
+    "the foot of the market cross"
+   ],
+   "desert": [
+    "the weighing stone by the well",
+    "the foot of the market cross"
+   ]
+  }
+ }
+}

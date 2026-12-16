@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "about": "A Debt Come Due (doc/adventures/shapes-2026-11-28.md; decomposed from The Borrowed Bell, data/adventures/borrowedbell, which stays whole as its province): long ago a town borrowed a piece of something holy and set it where its market is held, which keeps its measures honest; the last of those who lent it has come to take it back. Its knot: talked into forgiving the debt (easier once the lenders' mark is read on the piece), bought out with coin, paid with the piece once the keeper of the measures swears a promise in its place, or the piece prised out and given her bare, the market left to quarrel; left, she goes at the second dusk and the debt stands. Staged at a town's green (Stage … of debt-due at <green> { town bound to <settlement>. green bound to <room>. keeper bound to <person>. Given terrain \"…\". }); its tables draw what was lent, who lent it and where it was set by the country's terrain, the collector's name from the country's townsfolk.",
+  "source": "situation.kyr",
+  "rules": ["core", "probing"],
+  "globals": ["party"],
+  "imports": ["party", "town", "green", "keeper"],
+  "at": "green",
+  "roles": {
+    "party": { "type": "group" },
+    "town": { "type": "place" },
+    "green": { "type": "place" },
+    "keeper": { "type": "group" }
+  },
+  "generation": {
+    "type": "debt_due",
+    "context": { "terrain": "marsh", "ancestry": "human" },
+    "tables": "tables.json",
+    "templates": "templates.json"
+  },
+  "exports": {
+    "piece": "piece_set",
+    "collector": "collector"
+  }
+}

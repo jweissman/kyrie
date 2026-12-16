@@ -1,0 +1,126 @@
+Module debt_due "A debt come due" {
+  Description "Long ago, in a hungry year, the town borrowed a piece of something holy and set it where its market is held, and while it lies there the town's measures are kept honest. Now the last of those who lent it has come to take it back. The debt is forgiven by talk, bought out, paid with a promise sworn in its place, or the piece is prised out and the market left to quarrel.".
+  Entity party: group "Your company".
+  // What the staging binds: the town, the green its market is held on, and the one there who keeps its measures.
+  Place town "the town" is settlement.
+  Place green "the green" is room.
+  Entity keeper: group "the keeper of the measures".
+
+  // What the tables draw by the country: what was lent, who lent it, and where it was set; and the collector's name.
+  Entity piece: fact "a piece of a bell".
+  Entity lender: fact "the drowned priory".
+  Entity setting: fact "the threshold of the weighing-house".
+  Person collector "the collector" at green {
+    Role "the last of those who lent it, come to take it back". Peaceable. Pronouns she.
+  }
+
+  // The knot (the owner, 19 December, OR-8733; decomposed from The Borrowed Bell, data/adventures/borrowedbell, the debt
+  // come due of doc/adventures/shapes-2026-11-28.md): the collector is the core, resolved four ways, each a change the
+  // world keeps. Talked into forgiving it (persuasion, easier once the company has read the lenders' mark on it): she
+  // writes the debt off and goes, and the piece stays. Paid with a promise: the keeper of the measures swears one in
+  // its place, then it is prised out and given her: the market keeps its measures by oath. Bought out with coin: she
+  // takes the money and goes, the piece stays. Prised out and given her with no promise sworn: the market's measures
+  // go back to the quarrel they were before it. Left, she goes at the second dusk with nothing, and the debt stands.
+  Situation due "A debt come due" at green {
+    Incident mark "the lenders' mark on the piece" of piece_set resolved when knows(party, mark_known) or not state(piece_set, set).
+    Incident promise "the keeper's promise in its place" of keeper resolved when promised(keeper) or not state(piece_set, set).
+    Core collector "the collector: talked round, paid with a promise, bought out or given the piece bare" of collector resolved when dueSettled(party).
+    Turn "the debt is settled" when dueSettled(party).
+    Done when dueSettled(party).
+  }
+
+  // ── What lies on the green, and why it matters ──────────────────────────────────────────────────────────────────
+  Entity terms_known: fact "{collector} has come for {piece}, lent by {lender} in a hungry year and set in {setting}. While it lies there the town's measures are kept honest.".
+  Entity mark_known: fact "The lenders' mark is cut on {piece}: a tooth beside a star. It was lent, not given.".
+  Thing piece_set "the piece in the threshold" at green {
+    State set "{piece} is set in {setting}, worn bright where feet have crossed it.".
+    State loose "{piece} lies loose in {setting}, the mortar round it broken.".
+    State gone "Where {piece} was set there is a hole, and the mortar round it.".
+    Tries looking.
+  }
+  Observe mark_read near piece_set when tried(piece_set, looking) and state(piece_set, set) "Cut small on {piece}, half worn away by feet: a tooth beside a star." teaches mark_known.
+  Topic collector_ask with collector "Ask {collector} what she has come for" when state(piece_set, set) once {
+    Says "'{piece},' says {collector}, and points to {setting}. '{lender} lent it in the hungry year, so this market would weigh honest. I am the last of them, and I have come for it.'".
+    On discuss { Assert knows(actor, terms_known). }
+  }
+  Topic keeper_ask with keeper "Ask {keeper} about {piece}" when knows(actor, terms_known) and state(piece_set, set) once {
+    Says "'Take that out,' says {keeper}, 'and every scale on this green goes crooked by the next market. My grandmother remembered what it was like before.'".
+    On discuss { Assert knows(actor, keeper_fear). }
+  }
+  Entity keeper_fear: fact "{keeper} says the market's scales go crooked once {piece} is taken out.".
+
+  // ── Talked round: she forgives it ───────────────────────────────────────────────────────────────────────────────
+  Relation forgave(group). Relation deaf(group). Relation promised(entity). Relation bought(group).
+  Relation bare(group). Relation unpaid(group).
+  Query dueSettled(a: group) means forgave(a) or bought(a) or not state(piece_set, set) or unpaid(a).
+  Entity dc_collector: difficulty "against her duty".
+  Initially Set toBeat(dc_collector) to 16.
+  Rule dc_eased when knows(party, mark_known) and toBeat(dc_collector) > 12 { Set toBeat(dc_collector) to 12. }
+  Action talk_collector(actor: group, site: place) "Tell {collector} the debt was paid in every honest market since" with collector {
+    Description "Talked round, she writes the debt off. Fail, and she hears no more of it.".
+    Requires able(actor) and at(actor, site) and at(actor, green) and state(piece_set, set)
+      and knows(actor, terms_known) and not deaf(actor) and not dueSettled(actor).
+    Time 10 minutes.
+    Resolve check(actor, persuasion, dc_collector).
+    On success { Assert forgave(actor). Retract at(collector, green). }
+    On failure { Assert deaf(actor). }
+    Result "{collector} looks a long while at the scales on the green. Then she takes a scrap of vellum from her sleeve and draws a line through a name. 'Paid,' she says, and walks away down the road.".
+    Otherwise "'Lent is lent,' says {collector}.".
+  }
+  // ── Bought out ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Action buy_debt(actor: group, site: place) "Pay {collector} 8 coin to write off the debt" with collector {
+    Description "She takes the money for {lender}, and the piece stays where it is.".
+    Requires able(actor) and at(actor, site) and at(actor, green) and state(piece_set, set)
+      and knows(actor, terms_known) and quantity(actor, gold) >= 8 and not dueSettled(actor).
+    Time 5 minutes.
+    On success { Decrease quantity(actor, gold) by 8. Assert bought(actor). Retract at(collector, green). Assert grateful(keeper, party). }
+    Result "{collector} counts the coins into a purse that has nothing else in it. 'For {lender},' she says, and goes.".
+  }
+  // ── A promise in its place, then the piece given ─────────────────────────────────────────────────────────────────
+  Topic keeper_swears with keeper "Ask {keeper} to swear the measures honest before the green, in its place" when knows(actor, keeper_fear) and state(piece_set, set) and not promised(keeper) once {
+    Says "{keeper} looks round at the faces on the green, and puts a hand on the scales. 'Honest weight, before all of you, whether that thing is under our feet or not.' Somebody claps.".
+    On discuss { Assert promised(keeper). }
+  }
+  Entity dc_mortar: difficulty "against the mortar".
+  Initially Set toBeat(dc_mortar) to 14.
+  Action prise_piece(actor: group, site: place) "Prise {piece} out of {setting}" {
+    Description "Old mortar. Each try breaks a little more of it.".
+    Requires able(actor) and at(actor, site) and at(actor, green) and state(piece_set, set) and knows(actor, terms_known)
+      and not forgave(actor) and not bought(actor).
+    Time 20 minutes.
+    Resolve check(actor, brawn, dc_mortar).
+    On success { Retract state(piece_set, set). Assert state(piece_set, loose). }
+    On failure { Decrease toBeat(dc_mortar) by 2. }
+    Result "The mortar cracks round it, and {piece} comes up into your hand, cold.".
+    Otherwise "The mortar chips and holds. It is weaker than it was.".
+  }
+  Action give_piece(actor: group, site: place) "Give {piece} to {collector}" with collector {
+    Requires able(actor) and at(actor, site) and at(actor, green) and state(piece_set, loose).
+    Time 5 minutes.
+    On success { Retract state(piece_set, loose). Assert state(piece_set, gone). Retract at(collector, green). Increase quantity(actor, gold) by 3. }
+    Result "{collector} wraps {piece} in her vellum. 'Three coin,' she says, 'for carrying what I could not.' She goes down the road with it.".
+  }
+  Rule kept_by_oath when state(piece_set, gone) and promised(keeper) and not debt_kept(party) { Assert debt_kept(party). Assert grateful(keeper, party). }
+  Rule left_bare when state(piece_set, gone) and not promised(keeper) and not bare(party) { Assert bare(party). }
+
+  // ── Left: she goes at the second dusk with nothing ─────────────────────────────────────────────────────────────
+  Relation begun(place). Measure begunAt(place).
+  Rule due_begins when at(party, green) and not begun(green) { Assert begun(green). Set begunAt(green) to watch(clock). }
+  Rule goes_unpaid heard at green when begun(green) and watch(clock) >= begunAt(green) + 216 and at(collector, green) and state(piece_set, set) and not dueSettled(party) says "{collector} stands up from the step, folds her vellum, and goes down the road without looking back. The debt stands." {
+    Assert unpaid(party). Retract at(collector, green). }
+
+  // ── What the world keeps ────────────────────────────────────────────────────────────────────────────────────────
+  Relation debt_kept(group).
+  Observe kept_scene at green when debt_kept(party) "Over the empty hole in {setting} the scales hang level, and {keeper} weighs out honest measure for everyone to see.".
+  Observe bare_scene at green when bare(party) "On the green two traders argue over a scale, and a third is taking down his stall.".
+  Observe forgiven_scene at green when forgave(party) or bought(party) "{piece} lies in {setting}, worn bright, and owed to nobody.".
+  Milestone m_settled "settled a town's old debt" worth 100 when forgave(party) or bought(party) or debt_kept(party).
+
+  // ── What the company is after ────────────────────────────────────────────────────────────────────────────────────
+  Objective due_ask when at(collector, green) and not knows(party, terms_known) toward collector "A stranger on the green has come for something the town owes. Ask her what.".
+  Objective due_settle when knows(party, terms_known) and not deaf(party) and not dueSettled(party) toward collector "{collector} has come for {piece}. Talk her into forgiving the debt, or settle it.".
+  Objective due_promise when deaf(party) and not promised(keeper) and state(piece_set, set) and not dueSettled(party) toward keeper "{collector} will not forgive the debt. Ask {keeper} to swear the measures honest without {piece}.".
+  Objective due_prise when promised(keeper) and state(piece_set, set) and not dueSettled(party) toward piece_set "{keeper} has sworn the measures. Prise {piece} out for {collector}.".
+  Objective due_give when state(piece_set, loose) and at(collector, green) toward collector "Give {piece} to {collector}.".
+  Goal forgave(party) or bought(party) or debt_kept(party).
+}
