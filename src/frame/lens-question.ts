@@ -67,10 +67,13 @@ export class LensQuestion {
     if (view.focused.length < focused.length || levels[this.key(focused, 0)] || focused.length > this.deepest) {
       return;
     }
-    const pages = Paging.of(view.rows, LensDrawn.per, 0, { lead: kept.length }).pages;
+    // Leave it for now takes a place of the four where it stands (rule 2: everything counted; OR-9020: the census over
+    // every page of a lens found a thing focused beside the place's kept rows drawn five).
+    const room = LensDrawn.per - (view.leave && back ? 1 : 0);
+    const pages = Paging.of(view.rows, room, 0, { lead: kept.length }).pages;
     const thing = focused[0]?.startsWith('thing:') ? focused[0].slice('thing:'.length) : undefined;
     for (let page = 0; page < pages; page++) {
-      const paged = Paging.of(view.rows, LensDrawn.per, page, { lead: kept.length }), to: Record<string, string> = {};
+      const paged = Paging.of(view.rows, room, page, { lead: kept.length }), to: Record<string, string> = {};
       const rows = paged.shown.map(r => {
         if (!LensFocus.unit(r)) { return this.act(r, lens); }
         const id = this.unitId(lens, r.key);
@@ -90,7 +93,7 @@ export class LensQuestion {
     for (const r of view.rows) {
       if (!LensFocus.unit(r)) { continue; }
       const on = Array.from({ length: pages }, (_, n) => n)
-        .find(n => Paging.of(view.rows, LensDrawn.per, n, { lead: kept.length }).shown.includes(r)) ?? 0;
+        .find(n => Paging.of(view.rows, room, n, { lead: kept.length }).shown.includes(r)) ?? 0;
       this.walk(at, [...focused, r.key], this.key(focused, on));
     }
   }

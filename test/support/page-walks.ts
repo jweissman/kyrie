@@ -74,10 +74,10 @@ export class PageWalks {
   // A frame counted, and every lens over it where it is the place at rest (its lenses folded out, one at a time).
   static count(pages: Page[], frame: Frame) {
     const kind = PageCensus.kind(frame);
-    pages.push(PageCensus.page(frame, {}, kind));
+    pages.push(PageCensus.page(frame, {}, kind), ...kind === 'fight' ? PageCensus.handPages(frame) : []);
     // The end of a life is drawn as its page whatever lens is open (Held.page, BookStage.Ending): no lens over it.
     if (kind !== 'rest' || !frame.question?.place || !frame.screen.running) { return; }
-    for (const lens of PageCensus.lenses) { pages.push(PageCensus.page(frame, lens, 'lens')); }
+    for (const lens of PageCensus.lenses) { pages.push(...PageCensus.lensPages(frame, lens)); }
   }
   // A command pressed, every fight turn it brings on counted as the page is sent it and pressed through.
   private static async press(w: ReturnType<typeof PageWalks.host>, command: string, pages: Page[]):
@@ -87,7 +87,7 @@ export class PageWalks {
     let got = await this.within(acting, 4000);
     for (let n = 0; got === undefined && n < 60; n++) {
       const sent = w.posted as Frame | undefined;
-      if (sent?.combat) { pages.push(PageCensus.page(sent, {}, 'fight')); w.posted = undefined; }
+      if (sent?.combat) { pages.push(PageCensus.page(sent, {}, 'fight'), ...PageCensus.handPages(sent)); w.posted = undefined; }
       await this.within(w.host.handle({ kind: 'fight', through: true } as never) as Promise<unknown>, 3000);
       got = await this.within(acting, 500);
     }
@@ -100,7 +100,7 @@ export class PageWalks {
       await this.within(w.host.handle({ kind: 'fight', through: true } as never) as Promise<unknown>, 3000);
       const sent = w.posted as Frame | undefined;
       if (sent && !sent.combat) { return sent; }
-      if (sent) { pages.push(PageCensus.page(sent, {}, 'fight')); }
+      if (sent) { pages.push(PageCensus.page(sent, {}, 'fight'), ...PageCensus.handPages(sent)); }
     }
     return undefined;
   }

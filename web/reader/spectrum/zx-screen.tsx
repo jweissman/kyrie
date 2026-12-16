@@ -60,6 +60,10 @@ export interface ZxParts {
   // Its rows a page the engine has paged already (the place's question, a talk's, a trade's, a step of the making's),
   // drawn as they are and never paged again by the frame (OR-2542, OR-2844: two More… rows on one screen).
   paged?: boolean;
+  // Where the frame turns a list the engine hints (doc/design/menu-items.md rule 10: a trade's side), how many rows
+  // after the list stand under every page of it (the turn to the other side, Back): the list one item, turned within
+  // itself, never paged among the rows beside it (OR-9020).
+  fixed?: number;
   back?: () => void;
   // The page's rail (the title's): marks in the console line, by the diamond.
   rail?: ZxMark[];
@@ -77,7 +81,7 @@ export class ZxScreen {
     const [taken, takes] = useState<{ id: string; n: number }>();
     const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
     const [page, turn] = useState(() => Math.max(0, Math.floor((parts.lit ?? 0) / per)));
-    const paged = ZxScreen.paged(parts.rows, { per, page }), [pressed, press] = useState<string>();
+    const paged = ZxScreen.paged(parts.rows, { per, page, fixed: parts.fixed ?? 0 }), [pressed, press] = useState<string>();
     const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more'
       ? { ...r, go: () => { turn(paged.page + 1); light(0); say(undefined); } } : ZxScreen.pressed(r, press)) };
     const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
@@ -270,10 +274,16 @@ export class ZxScreen {
   }
   // A long list a page at a time: per rows, then More… where there are more pages (O and P turn them too). The four
   // and the rest a page on (the owner's ruling: one menu, at most four promoted), never a fifth choice beside them.
-  static paged(rows: ZxRow[], at: { per: number; page: number }): { rows: ZxRow[]; pages: number; page: number } {
-    if (rows.length <= at.per) { return { rows, pages: 1, page: 0 }; }
-    const each = at.per, pages = Math.ceil(rows.length / each), page = ((at.page % pages) + pages) % pages;
+  // fixed: the rows after a list that stand under every page of it, the list's entries alone turned (ZxParts.fixed).
+  static paged(rows: ZxRow[], at: { per: number; page: number; fixed?: number }):
+    { rows: ZxRow[]; pages: number; page: number } {
+    const fixed = Math.min(at.fixed ?? 0, rows.length), list = rows.slice(0, rows.length - fixed);
+    if (list.length <= at.per && (fixed || rows.length <= at.per)) { return { rows, pages: 1, page: 0 }; }
+    // The list's entries four a page (rule 10: a list more than four, by the engine's hint; the frame's four a page of
+    // its entries), the rows beside it under them.
+    const under = rows.slice(rows.length - fixed), each = Math.max(1, at.per);
+    const pages = Math.ceil(list.length / each), page = ((at.page % pages) + pages) % pages;
     const more: ZxRow = { id: 'zx-more', label: `More… (${page + 1} of ${pages})`, go: () => undefined };
-    return { rows: [...rows.slice(page * each, page * each + each), more], pages, page };
+    return { rows: [...list.slice(page * each, page * each + each), ...pages > 1 ? [more] : [], ...under], pages, page };
   }
 }

@@ -48,6 +48,21 @@ describe('a lens\'s question', () => {
     expect(focused.back).toBe(LensQuestion.first);
   });
 });
+// The census over every page of a lens (OR-9020) found a thing focused beside the place's kept rows (the goblins, the
+// adit's coins) drawn five: the kept two, the coins' two acts and Leave it for now. Leave it and More… are counted, and
+// kept rows that fill the first page leave it to the turn alone.
+describe('a lens focused beside the rows it keeps', () => {
+  it('is four at most on every page, Leave it and More… counted', () => {
+    const rest = [...[1, 2, 3].map(n => act('coins', n)), ...[1, 2, 3, 4, 5].map(n => act(`stone${n}`, 1))];
+    const kept = [act('goblins', 1), act('goblins', 2)];
+    const asked = LensQuestion.of(at({ promoted: [], rest, aspects: [], kept } as unknown as Lensed), 'things')!;
+    const levels = Object.values(asked.levels);
+    expect(levels.some(l => l.focused.length && l.rows.some(r => r.label === LensQuestion.leave))).toBe(true);
+    expect(levels.filter(l => l.rows.length > 4).map(l => l.rows.map(r => r.label))).toEqual([]);
+    const reached = new Set(levels.flatMap(l => l.rows.map(r => r.id)));
+    expect(rest.filter(a => !reached.has(a.choice))).toEqual([]);
+  });
+});
 const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
 const section = (id: string, choices: Choice[]): Section => ({ id, title: id, tone: 'ability', glyph: '', choices });
 describe('a fight\'s hand', () => {

@@ -85,6 +85,21 @@ describe('Interface › Trade in the Spectrum', () => {
     const t = (listed.state.frame!.question!.talk as unknown as Record<string, unknown>);
     t.list = TradeQuestion.rows(Store.trading(), { page: 0, who: 'Levan', purse: 12 }).list;
     expect(ZxTrade.parts(listed).paged).toBe(false);
+    // The list one item (rule 10; OR-9020): its entries turned within it four a page, the turn to the other side and
+    // Back under every page of it, never paged away among its entries. Until 21 December the frame turned the side's
+    // rows four at a time, wares, Sell… and Back alike, so Back stood only on the last of its pages.
+    const side = ZxTrade.parts(listed), entries = side.rows.length - side.fixed!;
+    expect(side.fixed).toBe(2);
+    const turned = Array.from({ length: Math.ceil(entries / 4) }, (_, page) => ZxScreen.paged(side.rows,
+      { per: 4, page, fixed: side.fixed! }).rows.map(r => r.id));
+    expect(turned.length).toBeGreaterThan(1);
+    for (const page of turned) {
+      expect(page.slice(-3)).toEqual(['zx-more', TradeQuestion.more, TradeQuestion.back]);
+      expect(page.length).toBeLessThanOrEqual(4 + 3);
+    }
+    expect(new Set(turned.flatMap(p => p.slice(0, -3))).size).toBe(entries);
+    const shown = renderToStaticMarkup(createElement(ZxScreen.View, { parts: side }));
+    expect(drawn(shown).slice(-2)).toEqual([TradeQuestion.more, TradeQuestion.back]);
   });
   it('puts the purse in the status line, each ware\'s price at its right and a sale\'s takings, from the row\'s price', () => {
     const html = Store.html(0), rows = Store.every();
