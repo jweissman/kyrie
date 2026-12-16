@@ -57,14 +57,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the old woman\'s riddle on the page
       // engaged frame open on it); put away, the place's menu as drawn leads with her answers, and has nothing
       // besides the ways off the green (the engine's rows, as the runner offers them: the-old-womans-riddle.pin). Read
       // as drawn: the inspection's choices are the scene's whole list, not the four (OR-7120: its first was a way).
-      const labels = async () => (await d.offered()).map(c => c.label);
-      expect((await labels()).slice(0, 3).every(l => answers.test(l))).toBe(true);
+      // The engine's question at the place (the inspection's asked, the rows the page draws, the four first), never the
+      // menu's whole list, whose first are who is here (OR-8924's remainder: the choices led with the people's talk).
+      const asked = async () => ((await d.inspect()).asked ?? []).map(c => c.label);
+      const three = [expect.stringMatching(answers), expect.stringMatching(answers), expect.stringMatching(answers)];
+      expect((await asked()).slice(0, 3)).toEqual(three);
       for (let i = 0; i < 3 && (await d.inspect()).mode !== 'explore'; i++) { await d.key('Escape'); }
       expect((await d.inspect()).mode).toBe('explore');
       const drawn = () => page.locator('[data-menu] [data-action]').evaluateAll(es => es
         .map(e => (e as HTMLElement).innerText.split('\n')[0]!.trim()));
       const rows = await drawn();
-      expect(rows.slice(0, 3).every(r => answers.test(r))).toBe(true);
+      expect(rows.slice(0, 3)).toEqual(three);
       expect(rows.filter(r => /Owain|take it up/.test(r))).toEqual([]);
       expect(rows.filter(r => !answers.test(r) && !/^(To |Into |Out |Up |Down |Ways|More|Next page|Back)/.test(r)))
         .toEqual([]);
