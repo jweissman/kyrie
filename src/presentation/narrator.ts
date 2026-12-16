@@ -8,7 +8,7 @@ import { SecondPerson } from './second-person';
 import type { Observation, Operator, Shelter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
 import type { Screen, TargetRow } from './screen-types';
-import { ActionFeedbackView, type ActionFeedback } from './action-feedback';
+import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
 import { FictionalTime } from '../campaign/fictional-time';
 import { Typography } from './typography';
 import { Narration } from './narration';
@@ -558,7 +558,7 @@ export class Narrator {
   // "A drover went out and did not come home. His dog did." told by Eamon is
   // "‘A drover went out and did not come home,’ says Eamon. ‘His dog did.’"
   // "Coin: 22 → 21" reads "−1 coin (21 now)" (NarratorWords).
-  static resource(line: string): string { return NarratorWords.resource(line); }
+  static resource(t: Tally): string { return NarratorWords.resource(t); }
   // What was learned, as much of it as can be acted on (NarratorWords.gist).
   static gist(fact: string): string { return NarratorWords.gist(fact); }
 }

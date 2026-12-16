@@ -36,9 +36,12 @@ type Taught = { id: string; text: string; credit?: true };
 // used: of each event a thing's use brought about (an act whose source is a thing: a torch lit), the thing.
 type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean; ends?: CampaignEvent['combat'];
   used?: ReadonlyMap<CampaignEvent['combat'][number], string> };
+// A count the act moved (coin, rations): what it is called, what there was and what there is (OR-5201: kept by its
+// fields where it is made, never written as words and read back).
+export interface Tally { name: string; from: number; to: number }
 export interface ActionFeedback {
   // immediate: what happened at once, each line with what it is as it was made (FeedbackLine).
-  attempt: string; result: string; resources: string[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
+  attempt: string; result: string; resources: Tally[]; time: string; immediate: FeedbackLine[]; discoveries: string[];
   observations: string[]; available: string[]; unavailable: string[]; events: string[];
   // Of the observations, each one's part of a view from up high, where it is one (its observation's ObservationView,
   // or whose knowledge made it out), in step with them; given only where one is (OR-5204).
@@ -456,7 +459,7 @@ export class ActionFeedbackView {
       .flatMap(id => {
         const a = before.resources?.find(r => r.id === id), b = after.resources?.find(r => r.id === id);
         return (a?.amount ?? 0) === (b?.amount ?? 0) ? [] :
-          [`${a?.name ?? b?.name}: ${a?.amount ?? 0} → ${b?.amount ?? 0}`];
+          [{ name: a?.name ?? b?.name ?? id, from: a?.amount ?? 0, to: b?.amount ?? 0 }];
       });
     // An aim given whose fight is beyond a company alone is said so by whoever gave it (OR-64; see Outmatched), taken
     // or offered to take up (OR-248): Eamon warns a lone mage of the quarry as he tells of it.

@@ -1,4 +1,5 @@
 import { Sentences } from './sentences';
+import type { Tally } from './action-feedback';
 
 // The narrator's small reckonings of words, kept apart from its telling (narrator.ts, for the lint's limits): a line as
 // words, flattened for comparing, how many words, a learned fact's gist, whether it was just said, and a resource's
@@ -7,12 +8,12 @@ export class NarratorWords {
   // A line as words, whatever its quotes were curled to.
   static plain(text: string): string { return text.replace(/[‘’]/g, '\'').replace(/[“”]/g, '"').trim(); }
   // "Coin: 22 → 21" reads "−1 coin (21 now)".
-  static resource(line: string): string {
-    const m = /^(.+): (\d+) → (\d+)$/.exec(line);
-    if (!m) { return line; }
-    const [, name, a, b] = m, delta = Number(b) - Number(a);
-    return `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${name!.toLowerCase()} (${b} now)`;
+  static resource(t: Tally): string {
+    const delta = t.to - t.from;
+    return `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${t.name.toLowerCase()} (${t.to} now)`;
   }
+  // "Coin: 22 → 21", as a count's change is listed where its words are its own line.
+  static listed(t: Tally): string { return `${t.name}: ${t.from} → ${t.to}`; }
   // Whether what was learned has just been said, if in the middle of a longer line (OR-30: a priest "tells you what the
   // shrine has always kept of it: what sleeps in the king's grave cannot abide the light of day; …", and "You know
   // now" said it again word for word), or an aim says it again, in its first words.

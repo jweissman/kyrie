@@ -1,5 +1,6 @@
 import type { Promoted, Why } from './glance-types';
 import type { ActionFeedback } from './action-feedback';
+import { NarratorWords } from './narrator-words';
 import { Sentences } from './sentences';
 
 // What came of the last act, as one frame (the cold review's REV-05, the systemic review's SYS-01): what was
@@ -37,7 +38,8 @@ export class DecisionFrame {
   // The company's state the act changed, each in a line.
   static changed(acted: Acted): string[] {
     const f = acted.feedback;
-    return [...acted.moved ? [`Now at ${acted.place}`] : [], ...f.resources, ...(f.aims ?? []).map(a => `Aim: ${a}`),
+    return [...acted.moved ? [`Now at ${acted.place}`] : [], ...f.resources.map(t => NarratorWords.listed(t)),
+      ...(f.aims ?? []).map(a => `Aim: ${a}`),
       ...(f.offered ?? []).map(a => `To take up: ${a}`), ...(f.amended ?? []).map(a => `Aim now: ${a}`), ...f.leads ?? [],
       ...acted.moved ? [] : f.discoveries.map(d => `Learnt: ${Sentences.first(d)}`)];
   }

@@ -78,7 +78,7 @@ describe('the frame after an act, made up', () => {
   });
   it('says a failure, its result in a sentence, and what it cost', () => {
     const f = DecisionFrame.after(Made.acted({ result: 'It will not move. The lever is rusted fast.',
-      resources: ['Coin: 12 → 10'] }, false, true), [], Made.standing);
+      resources: [{ name: 'Coin', from: 12, to: 10 }] }, false, true), [], Made.standing);
     expect(f).toEqual({ attempt: 'Pull the lever', result: 'It will not move.', failed: true,
       changed: ['Coin: 12 → 10'] });
   });
