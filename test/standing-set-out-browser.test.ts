@@ -15,10 +15,11 @@ class Made {
   static readonly bound = 30000;
   static at(page: Page) { return page.getAttribute('.creation', 'data-page'); }
   // The first card of the page, or at the standing the one asked for; on once the page has changed.
-  static async next(page: Page, standing: string): Promise<boolean> {
+  static async next(page: Page, standing: string, calling?: string): Promise<boolean> {
     const was = await Made.at(page);
     const row = was === 'standing' ? `.composed-rows [data-option="${standing}"]`
-      : '.composed-rows [data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
+      : was === 'calling' && calling ? `.composed-rows [data-option="${calling}"]`
+        : '.composed-rows [data-option]:not([data-option="more"]):not(:disabled) >> nth=0';
     await page.click(row);
     return page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, was,
       { timeout: 4000 }).then(() => true, () => false);
@@ -34,8 +35,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a life made in the page, by its sta
   }, 300000);
   afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
 
-  for (const standing of ['commoner', 'hero']) {
-    it(`as a ${standing}: creation to its name, Set out, and the world drawn, the page answering`, async () => {
+  // The owner's life as they remember it, a human thief (a hero's calling), beside a commoner and a hero.
+  for (const [standing, calling] of [['commoner'], ['hero'], ['hero', 'thief']] as [string, string?][]) {
+    it(`as a ${standing}${calling ? ` ${calling}` : ''}: creation to its name, Set out, and the world drawn`, async () => {
       const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, query: '' });
       await page.waitForSelector('[data-action="begin"]', { state: 'visible', timeout: 60000 });
       await page.evaluate(() => document.querySelector<HTMLElement>('[data-action="begin"]')!.click());
@@ -45,7 +47,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a life made in the page, by its sta
       const passed: (string | null)[] = [];
       for (let i = 0; i < 14 && (await Made.at(page)) !== 'name'; i++) {
         passed.push(await Made.at(page));
-        expect([passed.at(-1), await Made.next(page, standing)]).toEqual([passed.at(-1), true]);
+        expect([passed.at(-1), await Made.next(page, standing, calling)]).toEqual([passed.at(-1), true]);
       }
       expect(passed).toContain('standing');
       const ms = await page.evaluate(bound => new Promise<number>(done => {
@@ -58,7 +60,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a life made in the page, by its sta
         setTimeout(() => { watching.disconnect(); done(-1); }, bound);
         document.querySelector<HTMLElement>('[data-action="start"]')!.click();
       }), Made.bound);
-      console.log(`  ${standing}: ${ms.toFixed(0)} ms from Set out to the first frame of play (pages ${passed.join(', ')})`);
+      console.log(`  ${standing} ${calling ?? ''}: ${ms.toFixed(0)} ms from Set out to the first frame of play (pages ${passed.join(', ')})`);
       expect(ms).toBeGreaterThan(0);
       // Still answering: a key opens Yourself and the page draws it.
       await page.keyboard.press('c');
