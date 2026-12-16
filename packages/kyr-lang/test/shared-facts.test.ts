@@ -5,7 +5,8 @@ import { SharedFacts } from 'kyr-lang';
 // shares (OR-8437), read and iterated as the map copied at every fork would be: the same entries, in the same order (a
 // key set again kept where it stands, one deleted and set again last, new keys after those before them), whatever is
 // set or deleted on either side of a fork, through chains and trees of forks, and past the writes after which it is
-// made whole again. And a write to a fork of a large map copies none of it.
+// made whole again; read whole at once (list) as it iterates, and what was written since another sharing its base
+// (written) the only keys whose values the two may differ in. And a write to a fork of a large map copies none of it.
 describe('shared facts', () => {
   it('hold, in order, what a map copied at every fork holds', () => {
     const draws = new Draws(11), rand = draws.next.bind(draws);
@@ -24,6 +25,13 @@ describe('shared facts', () => {
           }
           for (const [g, n] of pairs) {
             expect([...g.entries()]).toEqual([...n.entries()]);
+            // Read whole at once as its entries list it; and every key not among what was written since another
+            // sharing its base holding the same value in both (OR-9363: World.placed reads only those).
+            expect((g as SharedFacts<number>).list()).toEqual([...n.entries()]);
+            for (const [h] of pairs) {
+              const written = (g as SharedFacts<number>).written(h);
+              for (const [k, v] of written ? n : []) { if (!written!.has(k)) { expect(h.get(k)).toBe(v); } }
+            }
             expect([...g.keys()]).toEqual([...n.keys()]);
             expect(g.size).toBe(n.size);
             expect(g.get(key)).toBe(n.get(key));

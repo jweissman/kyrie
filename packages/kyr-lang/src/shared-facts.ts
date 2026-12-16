@@ -83,6 +83,25 @@ export class SharedFacts<V> implements Map<string, V> {
       if (!this.base.has(k) || this.gone.has(k)) { yield [k, v]; }
     }
   }
+  // The keys whose values here may differ from another map's (undefined where the two share no base): what either
+  // wrote over it, and what the other deleted of it. A shared base is never written, so every other key holds the
+  // base's value in both (OR-9363: a world's facts placed by what was written since, not by every fact's value).
+  written(other: Map<string, V> | undefined): ReadonlySet<string> | undefined {
+    if (!(other instanceof SharedFacts) || this.owns || other.owns || this.base !== other.base) { return undefined; }
+    return new Set([...this.over.keys(), ...other.over.keys(), ...other.gone]);
+  }
+  // Its entries as entries() lists them, made at once (read whole: World.placed, OR-9363).
+  list(): [string, V][] {
+    if (this.owns) { return [...this.base]; }
+    const out: [string, V][] = [], over = this.over.size ? this.over : undefined;
+    const gone = this.gone.size ? this.gone : undefined;
+    for (const [k, v] of this.base) {
+      if (gone?.has(k)) { continue; }
+      out.push([k, over?.has(k) ? over.get(k)! : v]);
+    }
+    if (over) { for (const [k, v] of over) { if (!this.base.has(k) || gone?.has(k)) { out.push([k, v]); } } }
+    return out;
+  }
   *keys(): MapIterator<string> { for (const [k] of this.entries()) { yield k; } }
   *values(): MapIterator<V> { for (const [, v] of this.entries()) { yield v; } }
   [Symbol.iterator](): MapIterator<[string, V]> { return this.entries(); }

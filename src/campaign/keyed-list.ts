@@ -17,6 +17,14 @@ export class KeyedList<T> {
     at.size = list.length;
     return at.index;
   }
+  // The same values in another order (a placement set where the world installed whole holds it: JoinOrder): the index
+  // moved to it, where each key names one value (so that the first of each is the one there is), else left.
+  moved(from: readonly T[], to: readonly T[]): void {
+    if (from === to || from.length !== to.length || !this.kept.has(from)) { return; }
+    const index = this.own(from);
+    if (index.size !== from.length) { return; }
+    this.kept.delete(from); this.kept.set(to, { size: to.length, index });
+  }
   // The left with what the right names that it does not (each once), sharing both's values: the left's index moved
   // to it.
   union(left: readonly T[], right: readonly T[]): T[] {

@@ -6,6 +6,7 @@ import { OverlayBundleSource } from './overlay-bundle-source';
 import { Crossing } from './crossing';
 import { CampaignTick, type Happening } from './campaign-tick';
 import { EntityIndex, Spatial } from 'kyr-lang';
+import { Costs } from '../costs';
 
 // What a world's manifest offers to hold back (written by the world assembler for a placement whose scenario says it
 // may wait: see unfit): the placement's modules and the word of it, in the world's order, and the files the world
@@ -221,8 +222,9 @@ export class PendingPlacements {
       await campaign.install({ ...r, bundle: this.found(r.bundle, source), begun: 0 }, from, false,
         i === requests.length - 1);
     }
-    const before = campaign.world, said = taking.flatMap(p => this.caughtUp(campaign, p.requests.map(r => r.id)));
-    campaign.commitWorld(campaign.world.placed(before));
+    const before = campaign.world, said = Costs.time('caught up',
+      () => taking.flatMap(p => this.caughtUp(campaign, p.requests.map(r => r.id))));
+    campaign.commitWorld(Costs.time('names placed', () => campaign.world.placed(before)));
     return said;
   }
   // Its own rules run through the watches it waited (see CampaignTick.caughtUp), and the shared rules with them; and

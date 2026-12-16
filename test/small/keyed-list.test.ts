@@ -26,4 +26,20 @@ describe('a list\'s index, kept with the lists joined from it', () => {
     expect([...list.index(a).keys()]).toEqual(['a']);
     expect([...list.index(joined).keys()]).toEqual(['a', 'b', 'e']);
   });
+  // A list set in another order (a placement taken up where the world installed whole holds it: JoinOrder) keeps the
+  // index where each key names one entry; where a key names two, the first may differ, and it is indexed afresh.
+  it('keeps its index with the same entries in another order, where each key names one', () => {
+    let keyed = 0;
+    const list = new KeyedList<Named>(v => { keyed++; return v.id; });
+    const joined = list.union([{ id: 'a', n: 1 }], [{ id: 'b', n: 2 }, { id: 'c', n: 3 }]);
+    const moved = [joined[0]!, joined[2]!, joined[1]!];
+    keyed = 0;
+    list.moved(joined, moved);
+    expect([list.index(moved).get('c'), keyed]).toEqual([joined[2], 0]);
+    const twice = [{ id: 'd', n: 1 }, { id: 'd', n: 2 }];
+    list.index(twice);
+    const turned = [twice[1]!, twice[0]!];
+    list.moved(twice, turned);
+    expect(list.index(turned).get('d')).toBe(twice[1]!);
+  });
 });
