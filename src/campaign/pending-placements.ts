@@ -68,10 +68,12 @@ export class PendingPlacements {
   // and in one that takes them up late (Sittings; OR-8742). Not a word held apart, which has no one to paint. Those
   // nearer too where the life holds them through the first frame (frame): their people painted after everyone else,
   // so that no face the first frame shows changes as they are taken up, nor in a world made ahead with them taken up.
+  // Not one that waits only through the first frame (LazyUnit.frame): taken up before the first command wherever it
+  // lies, in the world's order (JoinOrder), it is painted where the world installed whole paints it.
   static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { start?: string; frame?: boolean }) {
     const waits = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} })
-      .filter(h => !h.unit.word)
+      .filter(h => !h.unit.word && !h.unit.frame)
       .map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }
