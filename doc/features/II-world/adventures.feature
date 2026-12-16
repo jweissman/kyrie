@@ -1497,3 +1497,8 @@ Feature: Adventures and their endings
     Spec: test/features/world/a-toll-on-the-crossing.pin.test.ts
     In: a toll on the crossing, staged
     Test: draws the crossing and its goods by the country, its people the same for the same staging
+
+  Scenario: tells each kit at the house the gold leads to, and begins it there on four starts
+    Spec: test/features/world/gold-to-the-deep.pin.test.ts
+    In: World › Gold to the deep, past a first town's kit
+    Test: tells each kit at the house the gold leads to, and begins it there on four starts
