@@ -8,7 +8,7 @@ import { Fold, type Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
 import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
-import { TradeQuestion } from './trade-question';
+import { TradeQuestion, type Listed } from './trade-question';
 import { Paging } from './paging';
 import { TradeUse } from './trade-use';
 import type { TalkLine } from './talk-lines';
@@ -74,6 +74,9 @@ export interface TalkAsked {
   // trading, a page of the trade (TradeQuestion, OR-2551), each row's price its own, More… and Back. page: the
   // talk's page, or trading, the trade's.
   rows: Choice[]; marks: Record<string, Leaf[]>;
+  // Trading, the list the rows hold (TradeQuestion: the side of the trade shown, its entries one item among the page's
+  // four, doc/design/menu-items.md rule 10), which every client draws together.
+  list?: Listed;
   // Each row's intent, title and why, by its id (RowDepths, OR-2223), set as the question is asked (MenuTree.question).
   depths?: Record<string, Depth>;
 }
@@ -159,7 +162,7 @@ export class TalkQuestion {
     });
     const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
-    return { ...out, ...traded ? { page: traded.page } : {}, rows,
+    return { ...out, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {}, rows,
       marks: this.marks(rows, replies, { services: counted, hidden,
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
   }
@@ -198,13 +201,14 @@ export class TalkQuestion {
     const per = Math.max(1, room), pages = 1 + Math.ceil(order.length / per), at = ((page % pages) + pages) % pages;
     return { shown: at ? order.slice((at - 1) * per, at * per) : [], at, pages };
   }
-  // Talking: an answer owed, the page shown (Trade in its place among it), taking leave, and the next page.
+  // Talking: an answer owed, the page shown (Trade in its place among it), the next page, and taking leave last (the
+  // way back from a talk is the fourth: doc/design/menu-items.md rule 3).
   private static talking(q: Omit<TalkAsked, 'rows' | 'marks'>, salient: Choice[], more: Choice[]): Choice[] {
     const next = q.page.of > 1 ? [{ id: this.more, tone: 'person' as const, command: `focus:page:${q.page.at + 1}`,
       label: [...salient, ...more].every(c => this.spent(q.asked, c)) ? 'Ask again…' : 'Something else…',
       note: `${q.page.at + 1} of ${q.page.of}` }] : [];
     return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
-      command: 'focus:trade:on' } : c), q.talk.leave, ...next];
+      command: 'focus:trade:on' } : c), ...next, q.talk.leave];
   }
   // What each thing to say bears, as the talk drawer marks it: itself, or what it opens; asked again, or put already
   // in this talk, nothing (see MenuTree.replies).

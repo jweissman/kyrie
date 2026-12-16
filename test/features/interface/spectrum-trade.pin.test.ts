@@ -11,8 +11,9 @@ import { ZxTrade } from '../../../web/reader/spectrum/zx-trade';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Trade in the Spectrum (the owner, 29
 // November: "Trade broke the ZX spectrum view pretty badly"; "the trade issue was because an item had a long subtitle,
 // it broke layout"; OR-2222, OR-2551): a template of its own, drawn from the engine's trade question and nothing
-// else. Its rows are the question's page of rows in the question's order, paged by the engine (TradeQuestion: the
-// store at s0 has some forty, five sales, a haggle, the wares and Back), its More… and Back the engine's; a ware's row
+// else. Its rows are the question's rows in the question's order, one side of the trade at a time (TradeQuestion:
+// buying first, its wares and services one list the engine hints, doc/design/menu-items.md rule 10; then selling),
+// the turn to the other side and Back the engine's, Back last; a ware's row
 // has its price at the right and how few are left under it, a sale's what it fetches, each read from the row's own
 // price; a ware dearer than the purse is quiet and shut; the purse in the status line; what the trader buys said in a
 // line, and what they would buy and cannot pay for and what nothing buys shut rows of the question; and a row's
@@ -71,17 +72,17 @@ describe('Interface › Trade in the Spectrum', () => {
     const html = Store.html();
     expect(html).toContain('data-template="trade"');
     const drawn = (h: string) => [...h.matchAll(/data-row="([^"]+)"/g)].map(m => m[1]!.replace(/&#x27;/g, '\''));
-    // A page: the engine's three rows, its More… and Back (four acts); nothing paged by the Spectrum's own count.
+    // A side: the engine's list, its turn and Back; nothing paged by the Spectrum's own count.
     expect(drawn(html)).toEqual(engine);
     expect(engine.slice(-2)).toEqual([TradeQuestion.more, TradeQuestion.back]);
-    // Every row reached on the engine's pages, Back last on each.
+    // Every row reached on the engine's two sides, Back last on each.
     const pages = Array.from({ length: Store.rows().of }, (_, page) => drawn(Store.html(page)));
-    expect(pages.length).toBe(5);
+    expect(pages.length).toBe(2);
     for (const page of pages) { expect(page.at(-1)).toBe(TradeQuestion.back); }
     expect(new Set(pages.flat()).size).toBe(Store.trading().sales.length + 1 + 6 + 2 + 1 + 2 + 2);
   });
   it('puts the purse in the status line, each ware\'s price at its right and a sale\'s takings, from the row\'s price', () => {
-    const html = Store.html(1), rows = Store.every();
+    const html = Store.html(0), rows = Store.every();
     expect(html).toMatch(/<span class="zx-status"[^>]*>12 COIN<\/span>/);
     const row = (id: string) => rows.find(r => r.id.endsWith(id))!;
     expect(row('Sell a battleaxe — 2 coin')).toMatchObject({ label: 'Sell a battleaxe', price: '+2' });

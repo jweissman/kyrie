@@ -5,9 +5,11 @@ import { TradeQuestion, type Trading } from '../../src/frame/trade-question';
 import { Focusing, type Focus } from '../../src/session/focus';
 
 // Trade's question is the engine's, whole (OR-2551): every row of it in its order, each price a field of its row
-// (never read again from its words), what cannot be bought or sold today a shut row of it, and a long counter paged
-// as the place's question is, More… and Back its own rows, so that every client draws the same pages and none pages
-// a store or reads a price for itself. Setting-independent: a counter of its own, no world.
+// (never read again from its words), what cannot be bought or sold today a shut row of it. Buying and selling apart,
+// buying first (OR-8628), each side a list the engine hints, one item among the page's four however long
+// (doc/design/menu-items.md rule 10: Levan's counter had run to thirteen pages of three), the turn to the other side
+// and Back its own rows, Back last (rule 3), so that every client draws the same rows and none pages a store or reads
+// a price for itself. Setting-independent: a counter of its own, no world.
 class Counter {
   static buy(name: string, price: number, extra: Partial<Choice> = {}): Choice {
     return { id: `levan/0:Buy/0:${name} — ${price} coin`, label: name, tone: 'person', command: `buy_item(${name},p1)`,
@@ -37,38 +39,43 @@ class Counter {
 }
 
 describe('trade\'s question', () => {
-  it('pages a long counter, More… and Back its own rows, every row reached once, Back last on every page', () => {
-    const first = Counter.page(0);
-    // Three a page and Back: four acts, More… the page turned apart (the owner, 1 December: four wares and Back had
-    // been five acts on one page).
-    expect(first.page).toEqual({ at: 0, of: 6 });
-    expect(first.rows.filter(r => r.id !== TradeQuestion.more).length).toBe(4);
-    expect(first.rows.length).toBe(TradeQuestion.room + 2);
-    expect(first.rows.at(-2)).toMatchObject({ id: TradeQuestion.more, command: 'focus:page:1', label: 'More…' });
+  it('lists a long counter as one item, buying first, the turn to selling and Back its own rows, Back last', () => {
+    const first = Counter.page(0), second = Counter.page(1);
+    // Buying: every ware and service at once, one list (rule 10), never three a page; Sell… and Back after it.
+    expect(first.page).toEqual({ at: 0, of: 2 });
+    const entries = first.rows.slice(0, -2);
+    expect(entries.length).toBe(1 + 1 + 2 + 10 + 1 + 1);
+    expect(first.list).toEqual({ id: TradeQuestion.buying, label: 'Their wares', rows: entries.map(r => r.id) });
+    expect(first.rows.at(-2)).toMatchObject({ id: TradeQuestion.more, command: 'focus:page:1', label: 'Sell…' });
     expect(first.rows.at(-1)).toMatchObject({ id: TradeQuestion.back, command: 'focus:trade:off' });
-    const pages = [0, 1, 2, 3, 4, 5].map(n => Counter.page(n).rows);
-    for (const rows of pages) { expect(rows.at(-1)!.id).toBe(TradeQuestion.back); }
-    expect(pages[5]!.at(-2)).toMatchObject({ command: 'focus:page:6', label: 'Back to the first' });
-    const ids = pages.flat().map(r => r.id).filter(id => id !== TradeQuestion.more && id !== TradeQuestion.back);
+    // Three items on the page: the list, the turn and Back.
+    expect(1 + first.rows.filter(r => !first.list!.rows.includes(r.id)).length).toBe(3);
+    // Selling: what they would buy of the company's, and what they cannot pay for; Buy… back to the first side.
+    expect(second.list).toMatchObject({ id: TradeQuestion.selling, rows: second.rows.slice(0, -2).map(r => r.id) });
+    expect(second.rows.map(r => r.label)).toEqual(['Sell a battleaxe', 'Sell a string of rings', 'Buy…', 'Back']);
+    expect(second.rows.at(-2)).toMatchObject({ command: 'focus:page:0' });
+    const ids = [...first.rows, ...second.rows].map(r => r.id)
+      .filter(id => id !== TradeQuestion.more && id !== TradeQuestion.back);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.length).toBe(1 + 1 + 1 + 1 + 2 + 10 + 1 + 1);
-    // Round to the first: no page is lost by turning past the last.
-    expect(Counter.page(6).rows.map(r => r.id)).toEqual(pages[0]!.map(r => r.id));
+    // Round to the first: no side is lost by turning past the last.
+    expect(Counter.page(2).rows.map(r => r.id)).toEqual(first.rows.map(r => r.id));
   });
-  it('keeps a short counter on one page, with no More…', () => {
+  it('keeps a counter with nothing to sell to one side, with no turn', () => {
     const t = Counter.trading(0);
-    const one = TradeQuestion.rows({ ...t, wares: t.wares.slice(0, 1), short: [] }, { page: 0, who: 'Levan', purse: 12 });
-    expect(one.rows.length).toBe(1 + 1 + 1 + 1);
+    const one = TradeQuestion.rows({ ...t, wares: t.wares.slice(0, 1), sales: [], short: [] },
+      { page: 0, who: 'Levan', purse: 12 });
+    expect(one.rows.map(r => r.label)).toEqual(['A torch', 'Haggle with Levan', 'Back']);
     expect(one.page).toEqual({ at: 0, of: 1 });
     expect(one.rows.some(r => r.id === TradeQuestion.more)).toBe(false);
   });
-  it('orders sales, what cannot be paid for, the wares and the services, each price its row\'s own', () => {
-    const rows = [0, 1, 2, 3, 4, 5].flatMap(n => Counter.page(n).rows);
+  it('orders the wares and the services, then the sales and what cannot be paid for, each price its row\'s own', () => {
+    const rows = [0, 1].flatMap(n => Counter.page(n).rows);
     const at = (label: string) => rows.find(r => r.label === label)!;
-    expect(rows[0]).toMatchObject({ label: 'Sell a battleaxe', priced: { coin: 2, fetches: true } });
-    expect(rows[1]).toMatchObject({ id: 'trade:short:A string of rings', label: 'Sell a string of rings',
+    expect(rows[0]).toMatchObject({ label: 'A torch', priced: { coin: 1, left: 8 } });
+    expect(at('Sell a battleaxe')).toMatchObject({ priced: { coin: 2, fetches: true } });
+    expect(at('Sell a string of rings')).toMatchObject({ id: 'trade:short:A string of rings',
       disabled: 'Levan has not the coin for it today', priced: { coin: 30, fetches: true } });
-    expect(rows[1]!.command).toBeUndefined();
+    expect(at('Sell a string of rings').command).toBeUndefined();
     expect(at('A torch')).toMatchObject({ command: 'buy_item(A torch,p1)', priced: { coin: 1, left: 8 } });
     // Beyond the purse, dear, by the purse and the price (no words read).
     expect(at('Plate mail').priced).toEqual({ coin: 100, left: 1, dear: true });
@@ -79,8 +86,7 @@ describe('trade\'s question', () => {
     // What nothing buys is shut, its price and none left said as fields.
     expect(at('Lamp oil')).toMatchObject({ id: 'trade:ware:oil', disabled: 'Not to be bought today',
       priced: { coin: 1, left: 0 } });
-    expect(rows.filter(r => r.id !== TradeQuestion.more && r.id !== TradeQuestion.back).at(-1)!.label)
-      .toBe('Haggle with Levan');
+    expect(Counter.page(0).rows.slice(0, -2).at(-1)!.label).toBe('Haggle with Levan');
   });
   it('keeps the trade\'s page through a thing bought, and goes back to the first on Back', () => {
     const focus: Focus = { kind: 'talk', with: 'levan', page: 2, trading: true };

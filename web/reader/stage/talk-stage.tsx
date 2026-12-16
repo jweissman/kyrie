@@ -100,17 +100,18 @@ export class TalkStage {
             <ol className="leave replies">
               {/* Each marked by the engine's question as the Spectrum's are (TalkQuestion.marks: Back by what is to be said
                   beside the trade, the leave by the aim's step beyond the talk, OR-7363), never neutral by the page. */}
+              {/* The page turned (a talk's Something else…, a trade's other side) before the way out, which is the last
+                  (doc/design/menu-items.md rule 3: Back is the fourth), the acts running 1 to 4 without a gap. */}
+              {/* Marked by the fold of what it turns to (AT-07 §5 step 3): the other side of the trade, and the topics
+                  not in view. */}
+              {more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
+                onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
+                label={more.label} aside={more.note} /></li>}
               {q.trading && back ? <li className={backMark?.tone ? 'marked' : undefined}><ChoiceRow.Button
                 data={{ action: 'trade-back' }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label="Back" />
               </li>
                 : <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={talk.leave} draw={draw}
                   number={a + q.shown.length + 1} {...ChoiceRow.mark(leaveMark)} label={talk.leave.label} /></li>}
-              {/* The page turned last, below the acts, which run 1 to 4 without a gap (M22's review: 1, 2, 3, the
-                  pager, 4). */}
-              {/* Marked by the fold of what it turns to (AT-07 §5 step 3): Trade's services, and the topics not in view. */}
-              {more && <li className="more-talk"><ChoiceRow.Button data={{ action: 'more-talk' }}
-                onClick={() => app.choose(more)} {...ChoiceRow.mark(Fold.mark(drawn(more), gilded))}
-                label={more.label} aside={more.note} /></li>}
               {/* What a considered row says, in its reserved line at the foot (OR-2557). */}
               <SecondLook.Line app={app} />
             </ol>
@@ -292,10 +293,12 @@ export class TalkStage {
   }
   // What is had of someone for coin or work, apart from what is said (the owner, 16 November: the trade page in the menu's
   // own rows, never a table, a list that unfolds or an act that is two): the engine's trade question (TradeQuestion,
-  // OR-2551), a page of it at a time, every row in its order and each price its row's own (Choice.priced): what they
-  // will buy of what the company carries, what they would and cannot pay for (shut), what is on their counter (a
-  // thing for each of the company that could take it a row for each), their services; the purse said once above, and
-  // what they buy in a line; More… and Back, by the leave, are drawn at the foot.
+  // OR-2551), one side of it at a time, buying first (OR-8628), its entries the list the engine hints (TalkAsked.list:
+  // doc/design/menu-items.md rule 10), one item however long, scrolled within its place, every entry in its order and
+  // each price its row's own (Choice.priced): what is on their counter (a thing for each of the company that could take
+  // it a row for each) and their services; or what they will buy of what the company carries, and what they would and
+  // cannot pay for (shut); the purse said once above, and what they buy in a line; the turn to the other side and
+  // Back, by the leave, are drawn at the foot.
   static Trading({ app, q, draw }: { app: ReaderApp; q: TalkAsked; draw: Draw }) {
     const coin = app.state.frame!.screen.purse.coin, { buys } = q;
     const rows = q.rows.filter(c => c.id !== TalkQuestion.back && c.id !== TradeQuestion.more);
@@ -303,7 +306,8 @@ export class TalkStage {
       <p className="label">{`You have ${coin} ${app.state.frame!.screen.purse.currency ?? 'coin'}`}</p>
       {buys.length > 0 && <p className="buys">Buys {buys.slice(0, 4).map(b => `${b.name.toLowerCase()} (${b.price})`)
         .join(', ')}{buys.length > 4 ? ', and more' : ''}.</p>}
-      <ol className="replies trade-list" data-list>
+      <ol className="replies trade-list" data-list {...q.list ? { 'data-list-hint': q.list.id } : {}}
+        aria-label={q.list?.label ?? 'Trade'}>
         {rows.map((c, i) => TalkStage.traded(c, i + 1, draw))}</ol>
     </section>;
   }
