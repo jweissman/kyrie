@@ -1,4 +1,4 @@
-import { Caches, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex } from 'kyr-lang';
+import { Caches, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, WorldChange } from 'kyr-lang';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
@@ -78,10 +78,9 @@ export class CompanyKnowledge {
     }
     for (; kept.read < log.length; kept.read++) {
       const e = log[kept.read]!;
-      for (const c of e.changes) {
-        const m = /^\+ knows\(([^,]+), ([^)]+)\)$/.exec(c);
-        if (m && m[1] === actor && !kept.learned.has(m[2]!)) {
-          kept.learned.set(m[2]!, { at: e.elapsed, action: e.action });
+      for (const [who, fact, ...more] of WorldChange.of(e.changes, 'knows')) {
+        if (who === actor && fact && !more.length && !kept.learned.has(fact)) {
+          kept.learned.set(fact, { at: e.elapsed, action: e.action });
         }
       }
     }

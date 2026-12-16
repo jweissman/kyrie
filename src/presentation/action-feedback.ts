@@ -13,7 +13,7 @@ import { Fought } from './fought';
 import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../campaign/fictional-time';
-import { type Operator, type Predicate, ObservationText } from 'kyr-lang';
+import { type Operator, type Predicate, ObservationText, WorldChange } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
 import { RuleWords } from '../narrative/rule-words';
@@ -201,7 +201,7 @@ export class ActionFeedbackView {
   }
   private static taught(campaign: Campaign, event: CampaignEvent): Taught[] {
     // Whatever the command taught, a mark with no words included (the brother kneeling by the cart, seen once).
-    const learned = new Set(event.changes.flatMap(c => /^\+ knows\([^,]+, ([^)]+)\)$/.exec(c)?.[1] ?? []));
+    const learned = new Set(WorldChange.of(event.changes, 'knows').flatMap(a => a.length === 2 ? [a[1]!] : []));
     return (event.perceptions ?? []).filter(p => p.kind === 'observation').flatMap(p => {
       const o = this.observation(campaign, p.id);
       if (!o?.teaches || !learned.has(o.teaches)) { return []; }

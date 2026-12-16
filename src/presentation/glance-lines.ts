@@ -2,7 +2,7 @@ import { Words } from './words';
 import { Sentences } from './sentences';
 import type { Campaign } from '../campaign/campaign';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText,
-  Senses } from 'kyr-lang';
+  Senses, WorldChange } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Screen, TargetRow } from './screen-types';
 import { Typography } from './typography';
@@ -41,7 +41,7 @@ export class GlanceLines {
     // Staying, what was done leads: the place and its life are as they were.
     const lively = at.arrival === 'stay' ? undefined
       : this.life(screen, { defs, present, kept: at.kept, own, sight, arrival: at.arrival, recall: at.recall,
-        warned: new Set((at.changes ?? []).flatMap(c => /^\+ warned\(([^,]+),/.exec(c)?.[1] ?? [])) });
+        warned: new Set(WorldChange.of(at.changes ?? [], 'warned').flatMap(a => a.length >= 2 ? [a[0]!] : [])) });
     // Nor, at the opening, anyone's doings: the incident has just said who is at the company's elbow.
     const life = charge && own.length ? undefined : lively;
     // Who is alive here is read as ever (every client alike, the opening told apart or not); only its words go unsaid

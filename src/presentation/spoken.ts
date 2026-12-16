@@ -1,7 +1,7 @@
 import { LineMoments, type Typed } from './line-moments';
 import { Sentences } from './sentences';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { ObservationText, type Operator } from 'kyr-lang';
+import { ObservationText, type Operator, WorldChange } from 'kyr-lang';
 import type { ActionFeedback } from './action-feedback';
 import { Words } from './words';
 
@@ -62,7 +62,7 @@ export class Spoken {
     const action = campaign.operator(event.action), informant = action?.schema === 'ask' ? action.bindings?.informant : '';
     if (!informant || event.result !== 'success') { return []; }
     const speaker = (names.get(informant) ?? informant).split(', ')[0]!;
-    return event.changes.map(line => /^\+ knows\([^,]+, ([^)]+)\)$/.exec(line)?.[1])
+    return WorldChange.of(event.changes, 'knows').map(a => a.length === 2 ? a[1] : undefined)
       .map(fact => fact && campaign.module.entities.find(e => e.id === fact)?.name)
       .filter((text): text is string => !!text)
       .map(text => this.speech(ObservationText.render(text, campaign.world), speaker));

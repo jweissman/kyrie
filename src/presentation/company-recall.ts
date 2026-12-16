@@ -1,6 +1,6 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { VisitedPlaces } from './visited-places';
-import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, WorldChange } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
@@ -120,9 +120,8 @@ export class CompanyRecall {
   }
   // Staying in a place: those come to it while the company stood there seen there.
   private static arrived(r: Read, event: CampaignEvent, place: string) {
-    for (const c of event.changes) {
-      const m = /^\+ at\(([^,]+), ([^)]+)\)$/.exec(c);
-      if (m && m[2] === place && m[1] !== r.actor) { r.saw.set(m[1]!, place); }
+    for (const [who, where, ...more] of WorldChange.of(event.changes, 'at')) {
+      if (where === place && !more.length && who !== r.actor) { r.saw.set(who!, place); }
     }
   }
   // Staying in a place: those gone from it while the company stood there seen to go, to a place the company has been
@@ -131,13 +130,11 @@ export class CompanyRecall {
   // customs-house, where it had last seen Bran, long after he had walked out of it (OR-971).
   private static went(r: Read, event: CampaignEvent, place: string): Map<string, string | undefined> {
     const out = new Map<string, string | undefined>(), to = new Map<string, string>();
-    for (const c of event.changes) {
-      const m = /^\+ at\(([^,]+), ([^)]+)\)$/.exec(c);
-      if (m) { to.set(m[1]!, m[2]!); }
+    for (const [who, where, ...more] of WorldChange.of(event.changes, 'at')) {
+      if (where && !more.length) { to.set(who!, where); }
     }
-    for (const c of event.changes) {
-      const m = /^- at\(([^,]+), ([^)]+)\)$/.exec(c), id = m?.[1];
-      const dest = id && m[2] === place && id !== r.actor ? to.get(id) : undefined;
+    for (const [id, from, ...more] of WorldChange.of(event.changes, 'at', '-')) {
+      const dest = id && from === place && !more.length && id !== r.actor ? to.get(id) : undefined;
       if (dest && dest !== place) { out.set(id!, r.visited.has(dest) ? dest : undefined); }
     }
     return out;
