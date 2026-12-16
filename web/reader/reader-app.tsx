@@ -429,10 +429,12 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
           : Surfaces.has(next.screen, 'the_map') && (walked && going ? !fromScene && !next.combat
           : going && fromScene ? false : ReaderApp.outdoors(frame, next)),
         walking: undefined,
-        exploring: keeps ? this.state.exploring : undefined, kept: keeps,
+        // One lens at a time (OR-9216): the person lens turned to puts away whichever was open over the scene.
+        exploring: keeps && !ReaderApp.selfTurned(frame, next) ? this.state.exploring : undefined, kept: keeps,
         // Talk is a lens on one place: gone on to another, it is put away (the contact sheet, 12 November: the rats
         // lay dead in the next room's foot, Talk still on).
-        talking: next.screen.place.id === frame.screen.place.id ? this.state.talking : undefined,
+        talking: next.screen.place.id === frame.screen.place.id && !ReaderApp.selfTurned(frame, next)
+          ? this.state.talking : undefined,
         acted: thing }, () => { Explorer.settle(this); });
     } catch (error) { this.failed(error); }
   }
@@ -446,6 +448,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   readonly explore = (part?: Part) => { Explorer.open(this, part); };
   // What stays open over what was done in it: a thing's pane, a wait, while the company is where it was and no fight
   // has come.
+  // Whether the person lens's page has just been turned to (PlaceAsked.self).
+  static selfTurned(before: Frame, after: Frame): boolean {
+    return !!after.question?.place?.self?.on && !before.question?.place?.self?.on;
+  }
   static keeps(part: Part | undefined, before: Frame, after: Frame): boolean {
     return (part === 'look' || part === 'wait') && !after.combat && after.screen.place.id === before.screen.place.id;
   }

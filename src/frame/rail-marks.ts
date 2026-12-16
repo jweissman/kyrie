@@ -3,7 +3,10 @@ import type { Glance } from '../presentation/glance-types';
 import type { Question } from './talk-question';
 import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
-import type { RailLens } from '../presentation/glance-types';
+import type { Lens, RailLens } from '../presentation/glance-types';
+import { Fold } from '../presentation/fold';
+import { LensDrawn } from './lens-drawn';
+import { MenuTree } from './menu-tree';
 import { SceneModel } from '../presentation/scene';
 import { Surfaces } from '../presentation/surfaces';
 import { Typography } from '../presentation/typography';
@@ -37,19 +40,25 @@ export class RailMarks {
   // The rail of a frame: from the engine's rail hint (Glance.rail), what the company has earned (Screen.surfaces) and
   // the place's question (its person lens, drawn by its own constant glyph: OR-8724). onMap: the map is open over the
   // scene (the page's), its mark then the way back to where the company is, and the place's own marks put away.
-  static of(frame: Framed | undefined, at: { onMap?: boolean } = {}): RailList {
+  // open: the lens a client holds open over the scene (the page's Talk, Look, Wait or the compass's places), which
+  // takes no time and changes no world: one lens is on at a time (OR-9216; the owner, 21 December: "multiple lenses
+  // can be selected at once"), the one open over the scene, else the person lens where its page is the question's.
+  static of(frame: Framed | undefined, at: { onMap?: boolean; open?: RailLens } = {}): RailList {
     if (!frame) { return { marks: [], gathered: false }; }
     const rail = frame.leaf.glance?.rail, place = at.onMap ? undefined : frame.question?.place;
-    const marks: RailMark[] = [];
-    if (!at.onMap) { marks.push(...RailMarks.lenses(frame)); }
-    const self = place?.self;
+    const marks: RailMark[] = [], open = at.onMap ? undefined : at.open;
+    if (!at.onMap) {
+      marks.push(...RailMarks.lenses(frame).map(m => m.part === open ? { ...m, on: true as const } : m));
+    }
+    const self = place?.self, on = !!self?.on && !open;
     if (self) {
-      marks.push({ part: 'person', kind: 'lens', label: self.on ? `${self.label}: back to the place` : self.label,
+      marks.push({ part: 'person', kind: 'lens', label: on ? `${self.label}: back to the place` : self.label,
         glyph: PlaceQuestion.glyph, act: self, leaves: self.on ? [] : place!.marks[self.id] ?? [],
-        ...self.on ? { on: true } : {} });
+        ...on ? { on: true } : {} });
     }
     if (!at.onMap && Surfaces.tool(rail, 'compass')) {
-      marks.push({ part: 'compass', kind: 'tool', label: 'The compass', glyph: 'the_compass' });
+      marks.push({ part: 'compass', kind: 'tool', label: 'The compass', glyph: 'the_compass',
+        ...open === 'go' ? { on: true as const } : {} });
     }
     if (at.onMap || (Surfaces.has(frame.screen, 'the_map') && !frame.leaf.glance?.enclosed)) {
       marks.push({ part: 'map', kind: 'tool', label: at.onMap ? 'The map: back to where you are' : 'The map',
@@ -72,8 +81,32 @@ export class RailMarks {
     return parts.filter(l => l !== 'talk' || present)
       .map(part => ({ part, kind: 'lens' as const, ...RailMarks.lensed[part] }));
   }
+  // The witnesses of a lens's rows as it draws them over the resting menu, every opener open (LensRows.marks).
+  static drawn(frame: Framed, lens: Lens): Leaf[] | undefined {
+    const lensed = frame.leaf.glance?.lenses?.[lens], resting = frame.question?.resting;
+    const marks = frame.question?.marks?.lensed[lens];
+    if (!lensed || !resting || !marks) { return undefined; }
+    const at = { ...frame.leaf.glance ? { glance: frame.leaf.glance } : {}, screen: frame.screen,
+      menu: MenuTree.opened(resting, []) };
+    return LensDrawn.of(at, lens, lensed).all.flatMap(a => marks[a.choice] ?? []);
+  }
+  // The diamond as every client draws it (OR-1084's ruling; OR-9215, the owner, 21 December: "Diamond doesn't inherit
+  // the colors of the lens pips it encloses"): filled with the pips of the lenses folded behind it, each lens's pip as
+  // its own mark draws it, in the one precedence, and nothing else; someone who might join an icon among them, never a
+  // colour. Look's pip is the fold of the witnesses of the rows the things lens draws (drawn); the person lens's of its
+  // page's leaves; no other lens bears one (Talk's none: CN-07; Wait and the glass none). Worked out only where a
+  // client draws the diamond, never in listing the rail. The aim's gold only where the way is shown (gilded).
+  static diamond(frame: Framed, list: RailList, gilded: boolean):
+    { tones: string[]; words: string[]; companion: boolean } {
+    const pips = RailMarks.folded(list).flatMap(m => Fold.mark((m.part === 'look' ? RailMarks.drawn(frame, 'things')
+      : m.leaves) ?? [], gilded) ?? []);
+    return { tones: [...new Set(pips.flatMap(p => p.tone ?? []))],
+      words: [...new Set(pips.flatMap(p => p.words || []))], companion: pips.some(p => !!p.companion) };
+  }
   // The lenses of a rail, in its order.
   static folded(list: RailList): RailMark[] { return list.marks.filter(m => m.kind === 'lens'); }
+  // The one mark on, of the lenses and the compass that opens the places lens (the map's own is the way back from it).
+  static on(list: RailList): RailPart | undefined { return list.marks.find(m => m.on && m.part !== 'map')?.part; }
   // The rail as a client given commands lists it (the runner's turn), where it holds a mark: each by its part, kind
   // and words, whether it is on, and the command of the engine's act it takes (the person lens).
   static listed(frame: Framed): { rail?: Railed[] } {

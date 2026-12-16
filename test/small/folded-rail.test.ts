@@ -112,7 +112,9 @@ describe('the rail\'s marks on the page', () => {
   it('draws the diamond wherever two lenses or more are offered, lit only with a pip in it', () => {
     expect(mark({ drawn: true })).toBe('');
     expect(mark({ drawn: false, lenses: ['look', 'wait'] })).toContain('lenses-mark dim');
-    expect(mark({ lenses: ['look', 'wait'], diamond: ['knowledge'] })).toContain('lenses-mark glinting');
+    // Lit by its lenses' pips alone (OR-9215): what the lenses hold with no lens's pip showing it leaves it dim; lit
+    // by a pip, test/small/diamond-takes-pips.
+    expect(mark({ lenses: ['look', 'wait'], diamond: ['knowledge'] })).toContain('lenses-mark dim');
   });
   // The owner's play of 28 November (OR-2108): "Rail items with no active pips … shouldn't have an on-hover action
   // that highlights them."

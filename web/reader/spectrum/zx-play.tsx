@@ -3,7 +3,6 @@ import type { Choice } from '../../../src/presentation/choice-list';
 import type { Frame } from '../../../src/creation/protocol';
 import type { Leaf } from '../../../src/presentation/fold';
 import { Fold } from '../../../src/presentation/fold';
-import { Surfaces } from '../../../src/presentation/surfaces';
 import type { ToldPart } from '../../../src/frame/scene-told';
 import { Words } from '../../../src/presentation/words';
 import { Scenery } from '../../../src/ui/scenery';
@@ -15,6 +14,7 @@ import { Presses } from '../../../src/presentation/press';
 import type { ZxLine, ZxParts } from './zx-screen';
 import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { PlaceQuestion } from '../../../src/frame/place-question';
+import { RailMarks } from '../../../src/frame/rail-marks';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 
@@ -40,15 +40,16 @@ export class ZxPlay {
       ...said ? { say: ZxPages.plain(said) }
         : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
   }
-  // Where, and the diamond: what the folded lenses hold, as the engine says it (Surfaces.diamond), one ink.
+  // Where, and the diamond: the pips of the lenses it folds, as the engine says them (RailMarks.diamond, OR-9215), one ink.
   static head(app: ReaderApp, frame: Frame): Pick<ZxParts, 'head' | 'diamond'> {
-    const rail = frame.leaf.glance?.rail, held = Surfaces.diamond(rail, Guidance.shown(app)), place = frame.screen.place;
+    const rail = frame.leaf.glance?.rail, place = frame.screen.place;
+    const held = rail?.drawn ? RailMarks.diamond(frame, RailMarks.of(frame), Guidance.shown(app)) : undefined;
     // Lit only where a lens it holds would add a row to the menu (rail.drawn, as the painted page's Folded.holds: the
     // owner, 29 November, "The diamond shouldn't be blue unless it actually has investigation/perception/knowledge
     // checks you can do"); else empty.
-    const lit = !!rail?.drawn && held.tones.length > 0;
+    const lit = !!held && held.tones.length > 0;
     return { head: [ZxPages.plain(Words.upper(place.name)), ...place.depth ? [Depth.said(place.depth)] : []],
-      diamond: lit ? { words: held.words, tone: held.tones[0]! } : { words: [] } };
+      diamond: held && lit ? { words: held.words, tone: held.tones[0]! } : { words: [] } };
   }
   static picture(frame: Frame): Pick<ZxParts, 'picture'> {
     const plate = frame.screen.dark ? undefined : Scenery.seen(frame.screen);

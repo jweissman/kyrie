@@ -1122,6 +1122,16 @@ Feature: Rows, lenses and the frame
     How: with OR-8133: the scene's own act (take_pile) for coins, the focus page not drawn for them
     When: M22-beta, Game
 
+  Scenario: One lens on at a time, the rail as the engine lists it saying which (OR-9216)
+    Spec: test/small/one-lens-on.test.ts
+    In: one lens on at a time
+    Test: draws one mark pressed on the page, whichever is open
+
+  Scenario: The diamond takes the colours of the pips of the lenses it folds (OR-9215)
+    Spec: test/small/diamond-takes-pips.test.ts
+    In: the diamond
+    Test: is filled with the pips of the lenses it folds, on the page as the engine says
+
   @OR-8545 @P0 @defect
   Scenario: Menu rows are the frame's alone: no quasi-rows on the character sheet
     Wanted: The character sheet draws quasi-menu rows of its own. Menu rows are on every page, embedded by the page's frame; there are no other interactive items, and they are never hidden by a fold or a scroll (as a component: an absurd number of options may scroll within it). Acceptance: no interactive element outside the frame's menu on any page, held by a contact-sheet census and the design-system check (OR-8547) | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md)

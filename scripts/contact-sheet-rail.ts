@@ -29,6 +29,14 @@ export class SheetRail {
     await cam.step('yourself', 'Yourself pressed: the person lens\'s page, its glyph on', async () => {
       await page.locator('.scene-rail [data-choice="place:self"]').first().click(); await d.settle();
     });
+    // Look opened over Yourself's page: one lens on, Look's mark pressed and Yourself's not (OR-9216); the diamond lit
+    // by the pips of the lenses it folds (OR-9215).
+    await cam.step('yourself-look', 'Look opened over Yourself: one lens on, the diamond by its lenses\' pips', async () => {
+      const look = page.locator('.scene-rail .rail-mark.opens-look').first();
+      if (!await look.isVisible()) { await page.locator('[data-action="lenses"]').first().click(); await d.settle(); }
+      if (await look.isVisible()) { await look.click(); await d.settle(); }
+    });
+    await page.keyboard.press('Escape'); await d.settle();
     await page.locator('.scene-rail [data-choice="place:self"]').first().click(); await d.settle();
     await cam.step('compass', 'The compass taken up: the ways within the hex', () => SheetRail.compass(page, d));
     await page.keyboard.press('Escape'); await d.settle();

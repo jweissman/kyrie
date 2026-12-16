@@ -19,6 +19,7 @@ import { Folded } from './folded-rail';
 import { Surfaces } from '../../../src/presentation/surfaces';
 import { Act, type Draw } from './act';
 import { RailMarks, type RailMark } from '../../../src/frame/rail-marks';
+import type { RailLens } from '../../../src/presentation/glance-types';
 
 // How a touch on the rail stands now (amendment 6, the owner's notes of 11 November): lit, by the tone of what it has
 // that is new or the aim's; ordinary, with something in it still useful; dim, with nothing new for now (it can still
@@ -36,7 +37,7 @@ export class SceneRail {
   // gathered behind the diamond (OR-1084), folded or unfolded at it; one lens stands alone. Folded, the strip cannot be
   // pressed: the diamond alone is.
   static View({ app, onMap, alone }: { app: ReaderApp; draw?: Draw; onMap?: boolean; alone?: boolean }) {
-    const list = RailMarks.of(app.state.frame, onMap ? { onMap } : {}), lenses = RailMarks.folded(list);
+    const list = SceneRail.list(app, onMap), lenses = RailMarks.folded(list);
     const tools = list.marks.filter(m => m.kind === 'tool');
     const open = list.gathered && Folded.open(app);
     const drawn = (m: RailMark) => <SceneRail.Drawn key={m.part} app={app} mark={m} />;
@@ -50,6 +51,14 @@ export class SceneRail {
         {tools.map(drawn)}
       </nav>
     );
+  }
+  // The rail as the engine lists it, the lens the scene holds open said (one lens on at a time: OR-9216).
+  static list(app: ReaderApp, onMap?: boolean) {
+    return RailMarks.of(app.state.frame, { ...onMap ? { onMap } : {}, open: SceneRail.open(app) });
+  }
+  // The lens held open over the scene: Go, Look or Wait, else Talk where it was touched on.
+  static open(app: ReaderApp): RailLens | undefined {
+    return app.state.exploring ?? (app.state.talking ? 'talk' : undefined);
   }
   // Every mark of the rail, by what the engine lists it as (RailMark): one ground, lit only while it is on.
   static Drawn({ app, mark }: { app: ReaderApp; mark: RailMark }) {
@@ -88,7 +97,9 @@ export class SceneRail {
   // The talk lens: who is here, the company with them, their likenesses shown or put away; its pip, the tone of the
   // first of those not of the company the place has something with (see WorldStage.seen).
   static Talk({ app }: { app: ReaderApp }) {
-    const on = SceneRail.talking(app), people = WorldStage.present(app);
+    // Pressed while it is the one lens on: shown for a danger here only while no other lens is (OR-9216).
+    const other = RailMarks.on(SceneRail.list(app));
+    const on = SceneRail.talking(app) && (!other || other === 'talk'), people = WorldStage.present(app);
     if (!people.length) { return null; }
     const said = on ? 'Talk: put away who is here' : 'Talk: who is here';
     // No pip on the People mark (CN-07, the owner, 14 November: "Simply having a person nearby need not receive a
@@ -189,8 +200,11 @@ export class SceneRail {
   }
   // The leaves of the rows a touch opens, which its mark is the fold of (Fold): the lens's, where the scene draws it as
   // the engine's lens (LensRows); else, in the attend look, each way's or thing's row (without).
+  // Look's are the engine's own of its mark (RailMarks.drawn), which the diamond folds too (OR-9215).
   private static opened(app: ReaderApp, lens: 'places' | 'things', without: Leaf[]): Leaf[] {
-    return SceneRail.lensed(app, lens) ? LensRows.marks(app, lens, GlanceStage.choice) : without;
+    if (!SceneRail.lensed(app, lens)) { return without; }
+    const frame = app.state.frame, own = lens === 'things' && frame ? RailMarks.drawn(frame, lens) : undefined;
+    return own ?? LensRows.marks(app, lens, GlanceStage.choice);
   }
   // Whether a touch opens the engine's lens (else the panel's own list): the strip's tiles over it are marked from it.
   static lensed(app: ReaderApp, lens: 'places' | 'things'): boolean {

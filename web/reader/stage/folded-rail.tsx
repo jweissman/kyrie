@@ -1,11 +1,9 @@
 import type { CSSProperties } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { Attested } from '../../../src/presentation/attest';
-import { Surfaces } from '../../../src/presentation/surfaces';
 import { Glyphs } from '../creation/glyphs';
 import { Guidance } from '../guidance';
 import { SecondLook } from './second-look';
-import { Fold } from '../../../src/presentation/fold';
 import { RailMarks } from '../../../src/frame/rail-marks';
 
 // The lenses folded behind one faceted diamond (OR-1084, the owner, 26 November: "fade the lenses rail in the resting
@@ -14,9 +12,10 @@ import { RailMarks } from '../../../src/frame/rail-marks';
 // (Rail.unfolded: after act I, or while one of them holds something); a press, Enter on it or F folds or unfolds them
 // here, a lens opened keeps them so, and the engine's word holds again at a new place.
 // The diamond glitters with what the folded lenses hold (the owner: the one designed element coloured so, the colour
-// grammar's exception, AGENTS.md): its cut filled, still, with the Atlas colour of each opportunity their rows bear,
-// as the engine says it (Rail.diamond, from the lenses' own rows: Lensed.aspects), never a list of the page's own: one
-// colour for one, a restrained OKLab gradient across several, dim where there are none. Nothing in it moves or flashes.
+// grammar's exception, AGENTS.md): its cut filled, still, with the colours of the pips of the lenses it folds, each
+// lens's pip as its own mark draws it (RailMarks.diamond; OR-9215, the owner, 21 December: "Diamond doesn't inherit
+// the colors of the lens pips it encloses"), never a list of the page's own: one colour for one, a restrained OKLab
+// gradient across several, dim where there are none. Nothing in it moves or flashes.
 export class Folded {
   // Unfolded: as the engine says, unless folded here; taken up here; or a lens of it open (the compass's Go is none).
   static open(app: ReaderApp): boolean {
@@ -46,15 +45,12 @@ export class Folded {
   static mapped(app: ReaderApp): boolean {
     return !!app.state.frame?.screen.surfaces?.includes('the_map') && !app.state.frame?.leaf.glance?.enclosed;
   }
-  // What the diamond holds, as the engine says it (Surfaces.diamond), the aim's gold only where the way is shown; and
-  // what the person lens's page holds out of view, its leaves folded as its own mark folds them.
+  // What the diamond holds: the pips of the lenses folded behind it, each as its own mark draws it, the aim's gold only
+  // where the way is shown (RailMarks.diamond, every client alike: OR-9215).
   static held(app: ReaderApp) {
-    const shown = Guidance.shown(app), held = Surfaces.diamond(app.state.frame?.leaf.glance?.rail, shown);
-    const own = RailMarks.of(app.state.frame).marks.flatMap(m => m.kind === 'lens' && m.leaves
-      ? Fold.mark(m.leaves, shown) ?? [] : []);
-    return { ...held, tones: [...new Set([...held.tones, ...own.flatMap(m => m.tone ?? [])])],
-      words: [...new Set([...held.words, ...own.flatMap(m => m.words || [])])],
-      companion: held.companion || own.some(m => !!m.companion) };
+    const frame = app.state.frame;
+    return frame ? RailMarks.diamond(frame, RailMarks.of(frame), Guidance.shown(app))
+      : { tones: [], words: [], companion: false };
   }
   // Its fill: none (dim), one tone, or a restrained OKLab gradient across several, in the precedence they come in.
   static fill(tones: readonly string[]): string | undefined { return Folded.gradient([...tones]); }
