@@ -17,22 +17,20 @@ Module widow_patron "A widow's price" {
   Entity price: fact "A widow will pay her savings and her son's ring for the raiders' chief, dead or run off.".
   Initially Assert established(price).
   Initially Assert leadsTo(price, lair).
-  // Her price is not asked of her by a stranger in passing (OR-9001; the owner, 24 November: a first town's jobs are
-  // uncovered by investigation, not handed out): it is told to one who sits with her and reads what she is waiting
-  // for. Read wrong, she keeps her own counsel, and may be sat with again another time.
-  Entity grief: fact "The woman in black's son went up after the raiders and has not come back. She watches the road toward {lair} for him.".
-  Initially Assert established(grief).
-  Action sit_with "Sit a while on the step with the woman in black" at town before widow {
-    Time 10 minutes.
-    Requires not knows(actor, grief) and not knows(actor, price).
-    Resolve check(actor, insight, dc_fair).
-    On success { Assert knows(actor, grief). }
-    Result "She lets you sit. After a time she says, to the road and not to you, that her boy went up after them at the new moon. She has kept his supper by the fire every night since.".
-    Otherwise "She does not look round. After a while it is plain she will not talk to a stranger today, and you leave her to the road.".
+  // Her price is not given a stranger who asks in passing (OR-9001; the owner, 24 November: a first town's jobs are
+  // uncovered by investigation, a check among them, not handed out): asked, she says only who she waits for; her price
+  // is told to one who, turned to her, sits with her a while and reads her right. Read wrong, she keeps her counsel,
+  // and may be sat with again another time.
+  Topic offer with widow "Ask the woman in black what she is waiting for" when not knows(actor, price) once {
+    Says "'For my boy,' she says, and nothing more. She does not look away from the road.".
   }
-  Topic offer with widow "Ask the woman in black what she is waiting for" when knows(actor, grief) once {
-    Says "'For somebody to go up there,' she says, looking toward {lair}, 'and do what my boy went to do.' She opens her hand: coins, and a ring. 'All I have, for {chief}. Dead or run, I don't care which. Just gone.'".
-    On discuss { Assert knows(actor, price). }
+  Action sit_with "Sit a while on the step with the woman in black" at town with widow {
+    Time 10 minutes.
+    Requires addressed(widow, actor) and not knows(actor, price).
+    Resolve check(actor, insight, dc_fair).
+    On success { Assert knows(actor, price). }
+    Result "She lets you sit. After a time she says, to the road and not to you, that her boy went up after the raiders at the new moon. 'Somebody should go up there,' she says, looking toward {lair}, 'and do what my boy went to do.' She opens her hand: coins, and a ring. 'All I have, for {chief}. Dead or run, I don't care which. Just gone.'".
+    Otherwise "She does not look round. After a while it is plain she will not talk to a stranger today, and you leave her to the road.".
   }
   Relation met(entity).
   Objective chief_price when knows(party, price) and not knows(party, paid_out) toward lair "A widow will pay her savings to see the raiders' chief dead or run off.".

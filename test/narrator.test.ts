@@ -77,16 +77,16 @@ describe('the narrator', () => {
     // What the Story keeps of her: the voice tables' lines, as the page told them.
     const kept = () => s.campaign.history.flatMap(e => e.voiced ?? []).filter(v => v.actor === 'pricePatron__widow')
       .map(v => v.text);
-    // Her grief read as she is sat with (OR-9001), which is what opens the question.
-    const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
-    c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'pricePatron__grief') }]));
     await Telling.take(s, /^Talk to the woman in black/);
     await Telling.take(s, /^Ask the woman in black what she is waiting for/);
     const leave = await Telling.take(s, /^Take your leave of the woman in black/);
     expect(leave.exchange!.lines.map(l => l.text)).toContain('The woman in black lifts a hand, once.');
     expect(kept().at(-1)).toBe('The woman in black lifts a hand, once.');
-    // The raiders' chief gone (as the kit's chief_gone rule has it), she is told so, pays, and goes in.
-    c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('pricePatron__met', 'pricePatron__price') }]));
+    // Her price told as she is sat with (OR-9001), and the raiders' chief gone (as the kit's chief_gone rule has it):
+    // she is told so, pays, and goes in.
+    const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+    c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'pricePatron__price') },
+      { kind: 'assert', call: ModuleWriter.call('pricePatron__met', 'pricePatron__price') }]));
     await Telling.take(s, /^Talk to the woman in black/);
     await Telling.take(s, /^Tell the woman in black it is done/);
     expect(PlayerView.choices(s.campaign).map(x => x.choice.name).filter(n => /woman in black/.test(n))).toEqual([]);

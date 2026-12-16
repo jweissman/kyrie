@@ -34,7 +34,7 @@ describe('as the company would tell it', () => {
     const s = await Thorn.start(), home = s.campaign.world.one('at', 'pricePatron__widow')!;
     Thorn.put(s, home.replace(/^region__/, ''));
     expect(Thorn.names(s)).toEqual(expect.arrayContaining(['Talk to the woman in black',
-      'Sit a while on the step with the woman in black · an even chance']));
+      'Ask the woman in black what she is waiting for']));
   }, 60000);
   it('has a traveller resting at an inn tell of where they came from', async () => {
     const s = await Thorn.start();

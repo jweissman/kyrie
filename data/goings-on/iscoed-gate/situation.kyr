@@ -44,7 +44,13 @@ Module gate "The last sea-gate" {
   Entity gate_posted: fact "A notice on the well-post at {town}, under the reeve's seal: thirty crowns to whoever mends the sea-gate at {hamlet}. Reeve Annis Talfryn is on the green.".
   Initially Assert askedOf(gate_posted, reeve).
   Observe notice_read at green as sign when not mended(party) and not flooded(party) and not knows(party, failing) and not knows(party, gate_posted) "A notice is nailed to the post by the well, newer than the others, the reeve's seal at its foot." teaches gate_posted.
-  Observe bank_scene at bank when not mended(party) and not flooded(party) "The sea-bank runs straight as a rule between the grey water and the green fen, a man's height above both. Where it meets the river stands a squat stone gatehouse, and from under it, even now at the ebb, the sea runs into the fen with a sound like a mill-race.".
+  // Seen for oneself on the sea-bank, the gate's trouble is grounds to ask the reeve of it, as her notice read is
+  // (OR-9002, as the undertown's quarry job is asked after by one who has read the notice or seen the clawed gate,
+  // OR-370): the reeve is asked of the sea-gate at Gatesend by one who has read of it or seen it, never by a stranger
+  // who has done neither (a specific question about the world is offered only on grounds the character has).
+  Entity gate_seen: fact "Under the Wardens' gatehouse at {hamlet} the sea runs into the fen even at the ebb: the sea-gate there does not shut. The reeve at {town} keeps the sea-gates.".
+  Initially Assert askedOf(gate_seen, reeve).
+  Observe bank_scene at bank when not mended(party) and not flooded(party) "The sea-bank runs straight as a rule between the grey water and the green fen, a man's height above both. Where it meets the river stands a squat stone gatehouse, and from under it, even now at the ebb, the sea runs into the fen with a sound like a mill-race." teaches gate_seen.
   Observe bank_mended at bank when mended(party) "The sea-bank runs straight between the grey water and the green fen. Under the gatehouse the water lies still.".
   Observe bank_flooded at bank when flooded(party) "The fen behind the sea-bank is a sheet of grey water to the ridge, with the roofs of {hamlet} standing out of it and gulls on the ridge-trees.".
   Observe gatehouse_scene at gatehouse when not mended(party) and (not at(conger, well) or not able(conger)) "Inside, a windlass of black oak as thick as a man fills the room, its drum wound with chain that goes down through a slot in the floor. A ratchet ring of bronze is set round its axle. Over the door a wave inside a ring is cut in the lintel.".
@@ -79,9 +85,9 @@ Module gate "The last sea-gate" {
   }
   Observe pin_seen at gatehouse as sign when holding(party, pawl_kind) and not knows(party, cut) "Turning the pawl over in the light at the door, you see that the stub of its pin is bright and square: sawn through, not worn." teaches cut.
 
-  Topic reeve_gate with reeve "Ask the reeve about the sea-gate at Gatesend" when not mended(party) and not flooded(party) once {
+  Topic reeve_gate with reeve "Ask the reeve about the sea-gate at Gatesend" when (knows(party, gate_posted) or knows(party, gate_seen)) and not mended(party) and not flooded(party) once {
     Says "'It will not shut,' says the reeve. 'It has not shut since the new moon. I have written to the Rì's engineers in Dun Rìerdan, and they will come in the summer, with a bill, and the fen will have been sea since the spring.' She looks at you as if measuring rope. 'Six days to the spring tide. Thirty crowns. Nobody in Gatesend will go into the gatehouse now, with the sea running under it like a mill-race.'".
-    On discuss { Assert knows(actor, failing). Assert knows(actor, tide). Retract knows(actor, gate_posted). }
+    On discuss { Assert knows(actor, failing). Assert knows(actor, tide). Retract knows(actor, gate_posted). Retract knows(actor, gate_seen). }
   }
   Action wind_gate "Set the pawl in its socket and wind the sea-gate shut" at gatehouse {
     Time 1 hours.
