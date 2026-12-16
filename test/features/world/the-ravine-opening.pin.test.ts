@@ -2,18 +2,17 @@ import { describe, expect, it } from 'bun:test';
 import { OpeningBeats } from '../../../scripts/opening-beats';
 import { StockOpenings } from '../../../src/world/stock-openings';
 
-// The ravine begun where the arcology stands (OR-2310): `--opening ravine` on Iscoed, whose standing Numbered House
-// (data/situations/arcology) the ravine is cut into; s0, the reference game's country, places no arcology, and its
-// one hex takes no more world (the owner, 26 November). The drove's errand, played by the page's gold as a cold player
-// follows it on the runner's own offer (scripts/opening-beats.ts), every glance in the strict Atlas grounds. Its beats
-// by act: the dark's first frame three acts by the senses (two lights and the scree felt through) and nothing else;
-// at the light, the four colours of the cut drawn, its own aim offered before the life's errand (the foot of the cut
-// has no way out to be seen) and gold on taking it up; the salvager beside you; the House's engine gallery climbed
-// into by the service ladder; the chain closed by the wheel's mathematics. Iscoed keeps its own start, the adit
-// (OR-2311 chooses). A whole drawn life, about ten seconds: CI's suite and the night's (test/lanes.json).
-describe('the ravine, opened where the arcology stands', () => {
+// The ravine begun in the reference country (OR-2310; drawn there since OR-8801): `--opening ravine` on sutukeba, a
+// census seed that draws it, its rooms the town's (it stood once only where the arcology stands, Iscoed's Numbered
+// House). The brothers' errand, played by the page's gold as a cold player follows it on the runner's own offer
+// (scripts/opening-beats.ts), every glance in the strict Atlas grounds. Its beats by act: the dark's first frame three
+// acts by the senses (two lights and the scree felt through) and nothing else; at the light, the four colours of the
+// cut drawn, its own aim offered before the life's errand and gold on taking it up; the salvager beside you; the
+// House's engine gallery climbed into by the service ladder; the chain closed by the wheel's mathematics. Iscoed keeps
+// its own start, the adit. A whole drawn life, about ten seconds: CI's suite and the night's (test/lanes.json).
+describe('the ravine, opened in the reference country', () => {
   it('holds its beats, by act, in the strict grounds', async () => {
-    const b = await OpeningBeats.walk({ world: 'iscoed', origin: 'drove', opening: 'ravine', strict: true });
+    const b = await OpeningBeats.walk({ world: 'sutukeba', origin: 'order', opening: 'ravine', strict: true });
     console.log(OpeningBeats.table(b));
     expect(b.dark.acts).toBeLessThanOrEqual(3);
     expect(b.dark.labels.every(l => /light|scree for the lantern/.test(l))).toBe(true);

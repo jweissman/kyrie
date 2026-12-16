@@ -399,8 +399,8 @@ Feature: Openings
       (keeper_shamed). The ravine: Teague, the salvager's partner, holds the rope at the lip for the House's copper
       (held), resolved four ways: talked down (teague_home), bought with the scree's purse (teague_paid), tricked off the
       lip and the cut climbed by a roll each failure eases (teague_fled), or met at the top by the service ladder past
-      the spider on its foot (the first fight) and fought (teague_sworn; won, teague_took); its rooms the town's where
-      no arcology stands (StockOpenings.placed). The adit: Ivor Lloyd, a coal-thief, sits on the prop's far end (held),
+      the spider on its foot (the first fight) and fought (teague_sworn; won, teague_took); its rooms the town's in
+      every world, Iscoed's too. The adit: Ivor Lloyd, a coal-thief, sits on the prop's far end (held),
       resolved four ways: talked round (ivor_home), hailed by Dai (ivor_hailed), tricked (ivor_fled, the prop then
       lifted) or paid the old pinch-bar (ivor_paid); the badger, the first fight, got past by a bout or the bread fed
       into its sett; its prose the road's and the hill's, not the fen's. Proved headlessly, each path by its words, the
