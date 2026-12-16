@@ -13,7 +13,21 @@ export interface Ran { file: string; capability: string; scenario: Scenario; res
 interface Case { name: string; failed: boolean; skipped: boolean }
 
 export class FeatureRunner {
+  // Ten minutes a spec, or twice its kept time where that is longer (test/timings.json): the played census's shards
+  // keep 750 s, and at ten minutes had been killed and said only "the spec did not run: ".
   static readonly timeout = 600_000;
+  static allowed(root: string, spec: string): number {
+    const kept = this.kept(root)[spec];
+    return Math.max(this.timeout, kept ? kept * 2 : 0);
+  }
+  private static times?: Record<string, number>;
+  private static kept(root: string): Record<string, number> {
+    if (!this.times) {
+      const f = join(root, 'test/timings.json');
+      this.times = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as { files?: Record<string, number> }).files ?? {} : {};
+    }
+    return this.times;
+  }
   static run(root: string, files: FeatureFile[], record = true): Ran[] {
     const out: Ran[] = [], bySpec = new Map<string, { file: FeatureFile; s: Scenario }[]>();
     for (const file of files) {
@@ -48,10 +62,12 @@ export class FeatureRunner {
     // An adventure's own spec is run by the adventures' runner, for that adventure alone.
     const adventure = /^data\/adventures\/([^/]+)\/specs\/[^/]+\.kyr$/.exec(spec)?.[1];
     const ran = spawnSync('bun', ['test', adventure ? './test/adventures.test.ts' : `./${spec}`, '-t', pattern,
-      '--reporter=junit', `--reporter-outfile=${report}`], { cwd: root, encoding: 'utf8', timeout: this.timeout,
+      '--reporter=junit', `--reporter-outfile=${report}`], { cwd: root, encoding: 'utf8', timeout: this.allowed(root, spec),
       maxBuffer: 1 << 26, env: adventure ? { ...process.env, KYRIE_ADVENTURE: adventure } : process.env });
     if (!existsSync(report)) {
-      return { cases: [], why: `the spec did not run: ${(ran.stderr ?? '').trim().split('\n').slice(-2).join(' ')}` };
+      const killed = ran.signal ? `killed by ${ran.signal} after ${this.allowed(root, spec) / 1000} s` : '';
+      const said = (ran.stderr ?? '').trim().split('\n').slice(-2).join(' ');
+      return { cases: [], why: `the spec did not run: ${[killed, said].filter(Boolean).join('; ') || 'nothing said'}` };
     }
     const cases = this.cases(readFileSync(report, 'utf8'));
     rmSync(report, { force: true });
