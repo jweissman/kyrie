@@ -37,7 +37,8 @@ const outOfTheAdit = async (d: MonoDriver) => {
     const offered = await d.offered(), row = offered.find(c => words.test(c.label));
     if (!row) { throw new Error(`${String(words)} is not offered: ${offered.map(c => c.label).join(' | ')}`); }
     const how = await d.act(row!.id);
-    expect(how).not.toBe('fallback');
+    // Said with the step, so that a step taken by the page's own automation names itself.
+    expect([String(words), row!.id, how]).not.toEqual([String(words), row!.id, 'fallback']);
     // The badger stands between the company and the prop until the bout with it is over (under-the-fall.pin, since
     // OR-461 to OR-464): fought by the page's own fight, as a player fights it.
     if (String(words) === String(/^Attack$/)) { await d.fight(); }
