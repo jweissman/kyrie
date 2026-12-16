@@ -3,12 +3,11 @@ import type { Told } from './narrator';
 
 // Whom the last act spoke to, where the company stayed: the one greeted, or the one a question was put to. What is
 // next to ask them is led while they are spoken with (Affordances: the reeve's own topics had stood in the rest while
-// she was talked to, cold play 4, CL-49).
+// she was talked to, cold play 4, CL-49). Read from the act's own speaker (CampaignEvent.speaker, the transition's),
+// never parsed back out of its command's words (OR-5201: a regex over talk_to(…)'s arguments, the same on 175 asks).
 export class TalkingWith {
-  static of(campaign: Campaign, told: Told | undefined): { talking?: string } {
-    const act = !told || told.moved ? undefined : /^([^(]+)\(([^)]*)\)$/.exec(told.event.action);
-    const who = act && (act[1] === 'talk_to' ? act[2]!.split(',')[1]?.trim()
-      : campaign.module.actions.find(a => a.id === act[1])?.speaker);
+  static of(_campaign: Campaign, told: Told | undefined): { talking?: string } {
+    const who = !told || told.moved ? undefined : told.event.speaker;
     return who ? { talking: who } : {};
   }
 }
