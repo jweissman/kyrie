@@ -1,4 +1,5 @@
 import type { CampaignEvent } from '../campaign/campaign-types';
+import { WorldChange } from 'kyr-lang';
 
 // Something that happened in the world, as the simulation knows it, before anyone has said a word about it: who
 // joined, who turned on the company, what a dog did when it was patted. Read from what a command changed; told by the
@@ -32,9 +33,9 @@ export class Happenings {
   static read(event: CampaignEvent, company: string, petted: Set<string>): Happening[] {
     const out: Happening[] = [];
     for (const change of event.changes) {
-      const m = /^([+-]) (\w+)\(([^)]*)\)$/.exec(change);
-      if (!m) { continue; }
-      const [, sign, relation, list] = m, args = list!.split(', ');
+      const c = WorldChange.read(change);
+      if (!c || c.value !== undefined) { continue; }
+      const { sign, name: relation } = c, args = c.args.length ? c.args : [''];
       for (const r of this.readings.filter(x => x.sign === sign && x.relation === relation)) {
         const roles = Object.fromEntries(r.roles.map((role, i) => [role, args[i]!]));
         if (roles.company && roles.company !== company) { continue; }

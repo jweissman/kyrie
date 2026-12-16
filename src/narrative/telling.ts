@@ -8,7 +8,7 @@ import { Journeys } from './journeys';
 import { Days } from './days'; import { Answers } from './answers';
 import { NightSkies } from './night-skies';
 import { RuleWords } from './rule-words';
-import { ModuleWriter, ObservationText, EntityIndex } from 'kyr-lang';
+import { ModuleWriter, ObservationText, EntityIndex, WorldChange } from 'kyr-lang';
 
 export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
 // What the company is told of what a command made happen, in the voice tables' words: chosen for the moment, never
@@ -29,7 +29,7 @@ export class Telling {
     // What the world has already said in its own words (a rule's thanks, a creature's warning) is not said again; and
     // someone brought home is not told to have left.
     const said = (event.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text).join(' ');
-    const home = new Set(event.changes.map(c => /^\+ cameHome\(([^)]*)\)$/.exec(c)?.[1]).filter(Boolean));
+    const home = new Set<string | undefined>(WorldChange.of(event.changes, 'cameHome').map(a => a.join(', ')).filter(Boolean));
     // In a conversation only the one spoken with greets: a dog coming to see who you are is told after it, with what is
     // done next (OR-149: Patch had barked inside Owain's greeting).
     const talking = Telling.talking(campaign, event.action);

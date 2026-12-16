@@ -1,4 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import { WorldChange } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
@@ -164,10 +165,10 @@ export class LedAgain {
   }
   // Whether one change is part of the story (see the mark).
   private static story(change: string, moved: boolean, company: Set<string>): boolean {
-    const m = /^[+-] (\w+)\(([^)]*)\)/.exec(change);
-    if (!m) { return !moved; }
-    const args = m[2]!.split(',').map(a => a.trim());
-    if (this.passing.has(m[1]!) || args.includes('clock')) { return false; }
+    const c = WorldChange.read(change);
+    if (!c) { return !moved; }
+    const args = c.args;
+    if (this.passing.has(c.name) || args.includes('clock')) { return false; }
     return !moved || args.some(a => company.has(a));
   }
 }

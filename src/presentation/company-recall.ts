@@ -147,7 +147,8 @@ export class CompanyRecall {
   }
   // Whether a command made the company more than it was: someone come along, a level gained.
   private static grew(event: CampaignEvent): boolean {
-    return event.changes.some(c => /^\+ (memberOf|travelsWith)\(|\blevel\(/.test(c));
+    return event.changes.map(c => WorldChange.read(c)).some(c => c && (c.name === 'level'
+      || (c.sign === '+' && ['memberOf', 'travelsWith'].includes(c.name))));
   }
   // Whether a try failed and its failure eased its own check: what it must beat fell (the oubliette's grate, "looser
   // than it was", two easier at each pull that fails). The next try is a fresh one, at a check the world has changed:
@@ -157,13 +158,14 @@ export class CompanyRecall {
     if (event.result !== 'failure') { return false; }
     const act = campaign.module.actions.find(a => a.id === event.action.split('(')[0]);
     const dc = act?.resolve?.name === 'check' ? act.resolve.args[2] : undefined;
-    const [before, after] = dc ? ['-', '+'].map(sign => event.changes
-      .find(c => c.startsWith(`${sign} toBeat(${dc}) = `))?.split(' = ')[1]) : [];
+    const [before, after] = dc ? ['-', '+'].map(sign => event.changes.map(c => WorldChange.read(c))
+      .find(c => c?.sign === sign && c.name === 'toBeat' && c.args.join(', ') === dc)?.value) : [];
     return before !== undefined && after !== undefined && Number(after) < Number(before);
   }
   // Whether a command brought the company news: something it knows now, someone with it, a level gained.
   private static news(event: CampaignEvent): boolean {
-    return event.changes.some(c => /^\+ (knows|memberOf)\(/.test(c) || /\blevel\(/.test(c));
+    return event.changes.map(c => WorldChange.read(c)).some(c => c && (c.name === 'level'
+      || (c.sign === '+' && ['knows', 'memberOf'].includes(c.name))));
   }
   // Whether the company has left this place twice having done nothing there, with no news since: once is passing
   // through, or not yet getting to what is there (the ruts at the bridge, still to be looked at).

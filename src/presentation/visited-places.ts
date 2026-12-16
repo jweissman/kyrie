@@ -1,5 +1,5 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { EntityIndex, Spatial } from 'kyr-lang';
+import { EntityIndex, Spatial, WorldChange } from 'kyr-lang';
 
 interface Deck { vessel: string; site: string }
 // Where a company has been, from the event log: kept per log and read on from where the last reading stopped.
@@ -43,10 +43,10 @@ export class VisitedPlaces {
   }
   static moves(changes: string[] | undefined, at: Map<string, string>) {
     for (const line of changes ?? []) {
-      const match = /^([+-]) at\(([^,]+), ([^)]+)\)$/.exec(line);
-      if (!match) { continue; }
-      if (match[1] === '+') { at.set(match[2]!, match[3]!); }
-      else if (at.get(match[2]!) === match[3]) { at.delete(match[2]!); }
+      const c = line.includes(' at(') ? WorldChange.read(line) : undefined;
+      if (!c || c.name !== 'at' || c.args.length !== 2 || c.value !== undefined) { continue; }
+      const [who, where] = c.args as [string, string];
+      if (c.sign === '+') { at.set(who, where); } else if (at.get(who) === where) { at.delete(who); }
     }
   }
 }
