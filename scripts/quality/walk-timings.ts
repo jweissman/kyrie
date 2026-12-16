@@ -20,11 +20,12 @@ import { StartSnapshotFiles } from '../../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../../src/session/start-snapshots';
 import { StartSnapshotPlan } from '../start-snapshots';
 import { type Asked, ReadingsAsked } from './readings-asked';
+import { ShippedParses } from './shipped-parses';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
   | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind' | 'country'
-  | 'compose' | 'readings';
+  | 'compose' | 'readings' | 'packless' | 'packlessFirst';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -38,7 +39,10 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 // the world started and its first frame told, then every turn timed whole and by its parts. One walk serves them all,
 // so that the gate's times cost one start (on a runner, about seven seconds of the job's minutes).
 //   start:      a new life begun as the page begins one (what is near held through the first frame: PlayTool's
-//               --frame) and its first frame told (PlayTool.start, then the runner's first account of it)
+//               --frame; the parses the page ships asked after what the process keeps, ShippedParses) and its first
+//               frame told (PlayTool.start, then the runner's first account of it)
+//   packless:   the same start with no pack and nothing parsed kept, in a process of its own, and packlessFirst its
+//               first act: reported beside the start, never a gate (ShippedParses says why; QualityBands.reported)
 //   first:      the start, and the first act answered (what the world held through the first frame taken up between,
 //               as the page's host takes it up while the player reads: PendingPlacements.soon)
 //   ahead:      the same start taken up from its world made ahead (StartSnapshots, OR-2710: kept as the walk began,
@@ -72,6 +76,13 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 export class WalkTimings {
   private static legs: number[] = [];
   static async played(): Promise<Record<Walked, Reading>> {
+    // The start with no pack read first, in a process of its own; then the pack the page ships, made as its build
+    // makes it (a process a seed, and kept by the tree's content), given to this process's start, as the page's is,
+    // its making not counted.
+    const packless = ShippedParses.spawned(), restore = ShippedParses.given(ShippedParses.built());
+    try { return await this.walked(packless); } finally { restore(); }
+  }
+  private static async walked(packless: { start: number; first: number }): Promise<Record<Walked, Reading>> {
     const t0 = performance.now(), o = PlayTool.parse(GoldenWalk.args());
     // Its world made ahead as it began, before --earned (which is done after a start), the keeping not counted.
     const mark = Costs.mark(), { journey } = await PlayTool.start({ ...o, earned: false, frame: true });
@@ -107,6 +118,9 @@ export class WalkTimings {
       ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
       ...this.compiled(costs), ...this.read(turns), heap: this.kept(held, turns.length), ...this.held(held),
       ...await this.hosted(),
+      packless: { value: packless.start,
+        note: 'no pack and nothing parsed kept, a process of its own: reported, never a gate' },
+      packlessFirst: { value: packless.first, note: `the start ${packless.start} ms, then its first line` },
       wide: { value: wide.intents, note: `of ${wide.rows} rows, ${wide.titles} titles wider than ${wide.width}` } };
   }
   // Between turns, as the page's host between frames while the player reads (DangerAhead): the fights an act here
