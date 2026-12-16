@@ -3,6 +3,7 @@ import { MissionExit, type Condition } from '../../scripts/health/exit';
 import { readFileSync } from 'node:fs';
 import { ColdPlay, type Judged } from '../../scripts/health/cold-play';
 import { PlanningViews } from '../../scripts/planning-views';
+import { QualityBands } from '../../scripts/quality/bands';
 
 // M22-beta's exit conditions (BRIEF.md §11; scripts/health/exit.ts), read from the instruments that measure them:
 // all seven, in order, each told at the four levels §11 asks a closeout to keep apart; a budget over its target said
@@ -37,6 +38,16 @@ describe('the exit conditions', () => {
     expect(budgets.evidence.some(e => e.startsWith(`the start's fall by deferral (${MissionExit.deferral})`))).toBe(true);
     const deferral = budgets.criteria.find(c => c.name.startsWith('the start falls by deferral'))!;
     if (!deferral.met) { expect(budgets.proved).toBe(false); }
+  });
+  // The first frame and the first act read together (the owner's review of 21 December, item 5.7): the first act
+  // pressed at once beside the first act, against the first act's 1.5 s; said unread, never dropped, where unread.
+  it('reads the first act pressed at once beside the first act, against the first act\'s target', () => {
+    const names = cs.find(c => c.n === 3)!.criteria.map(c => c.name), labels = QualityBands.labels;
+    const first = names.indexOf(labels.first), atOnce = names.indexOf(labels.atOnce);
+    expect([first >= 0, atOnce]).toEqual([true, first + 1]);
+    expect(cs.find(c => c.n === 3)!.criteria[atOnce]!.target).toBe('< 1.5 s');
+    const unread = MissionExit.unread([], ['atOnce']);
+    expect(unread.map(r => [r.id, r.reading, r.status])).toEqual([['atOnce', null, 'no reading']]);
   });
   it('waits on no person: a condition cold-verified and proved asks nothing more, and a play recorded is evidence', () => {
     const none: Condition = { ...cs[6]!, human: null, cold: true, proved: true };
