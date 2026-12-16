@@ -40,6 +40,9 @@ import { Traces, type Kept } from '../src/cli/traces';
 // of every kind the world holds (belongings.kyr's equip_item, its one reader, equips what a member owns), and the
 // Numbered House's mirror is withheld only where the company stands at its ring, which moves the world's key at the
 // first step; the three steps equip nothing and go nowhere near the House, and it comes where it came.
+// Re-pinned again, 21 December (typed-1221, OR-5201): the rules' core names what a site is on the land for the map's
+// sign (land_tower, land_barrow, land_shrine, land_grove, land_ford, land_gate), six entities in every world, which
+// moves the world's key at the first step; the three steps read none of them, and it comes where it came.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {
