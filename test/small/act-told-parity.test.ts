@@ -25,8 +25,9 @@ const world = `
 async function told(act: string) {
   const page = await Tiny.start(world, { horizon: [] }), op = page.campaign.offered().find(o => o.id.includes(act))!;
   await page.perform(op.id);
-  const owed = (page.leaf.exchange?.lines ?? []).filter(l => l.kind === 'event' || l.kind === 'telling')
-    .map(l => Typography.plain(l.text));
+  const all = (page.leaf.exchange?.lines ?? []).filter(l => l.kind === 'event' || l.kind === 'telling');
+  const owed = all.filter(l => !l.update).map(l => Typography.plain(l.text));
+  const updates = all.filter(l => l.update).map(l => Typography.plain(l.text));
   const t = await Tiny.start(world, { horizon: [] }), r = new Runner(t.session), first = r.said();
   const label = op.name;
   // The runner's row of the act (its words, a price said after them).
@@ -36,14 +37,21 @@ async function told(act: string) {
   const drawn = 'error' in said ? said.error : [...said.scene.prose, ...said.scene.lines].map(l => Typography.plain(l)).join('\n');
   // And kept as it was told, in the record of what the player was told of the act (SaidRecord: narration is durable).
   const kept = (t.session.said(t.campaign.history.length - 1) ?? []).map(l => Typography.plain(l.text));
-  return { owed, missing: owed.filter(l => !drawn.includes(l)), kept };
+  return { owed, updates, missing: owed.filter(l => !drawn.includes(l)), kept, drawn };
 }
+// The purse's count is an engine update (the owner, 29 November; OR-8822): told with the act and marked as one where
+// it is made, so that no client says it in the flow, nor keeps it among what the player was told; the log has it.
 describe('an act told alike by every client (OR-8135)', () => {
-  it.each([['drive', 'You gain 4 coin.'], ['hire', 'You give up 6 coin (4 left).'], ['accuse', 'You gain 8 coin.']])(
-    'draws %s and what came of it in the runner and the terminal as the page does', async (act, consequence) => {
-      const { owed, missing, kept } = await told(act);
-      expect(owed).toContain(consequence);
-      expect(kept).toContain(consequence);
+  it.each([['drive', 'The beasts go in at a run.', 'You gain 4 coin.'],
+    ['hire', 'A drover takes the coin.', 'You give up 6 coin (4 left).'],
+    ['accuse', 'The yard pays you for the name.', 'You gain 8 coin.']])(
+    'draws %s and what came of it in the runner and the terminal as the page does', async (act, line, consequence) => {
+      const { owed, updates, missing, kept, drawn } = await told(act);
+      expect(owed).toContain(line);
+      expect(kept).toContain(line);
       expect(missing).toEqual([]);
+      expect(updates).toEqual([consequence]);
+      expect(kept).not.toContain(consequence);
+      expect(drawn).not.toContain(consequence);
     });
 });
