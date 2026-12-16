@@ -1,0 +1,74 @@
+/// <reference lib="dom" />
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { SiteBuild } from '../src/cli/site-build';
+import { MonoBrowser } from './support/mono-browser';
+import { GoldRounds } from './support/gold-rounds';
+import type { MonoDriver, MonoInspection } from './support/mono-driver';
+
+// The owner's kind of life on the deployed page (OR-8094; the owner, 9 December: "there were golden paths that seemed
+// to lead in circles or else just peter out"): a fresh life begun by Set out now, as the deployed page begins one (no
+// world asked for), and the gold followed from the first scene by a player's controls alone, the one gold row among
+// the four (li[data-continues]) pressed each turn. The headless census (test/gold-rounds) walks the engine's leads;
+// this walks what the page draws of them. Read as GoldRounds reads a walk: never back and forth between the same two
+// places more than twice running with the story unmoved (here, by what the page shows of it: the aims as the journal
+// draws them), and never a page that leads nothing without saying why (a frontier the glance says, as the engine's
+// question holds it: kyrieMono.inspect's glance.frontier). A fight met on the way is fought by the page's own fight; a
+// conversation the gold opens is taken leave of when it leads nothing more within it (OR-9501 is that row's).
+// The cheapest failing route this finds becomes a headless pin.
+class GoldOnThePage {
+  static readonly moves = 60;
+  // What the page shows of the story's state: the aims, their words and which is followed.
+  static mark(s: MonoInspection): string {
+    return JSON.stringify((s.aims ?? []).map(a => [a.id, a.text, !!a.followed]));
+  }
+  // The gold row's choice, where one is drawn and visible.
+  static async gold(d: MonoDriver): Promise<string | undefined> {
+    const row = d.page.locator('li[data-continues] [data-choice] >> visible=true').first();
+    return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
+  }
+}
+describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from a fresh life (OR-8094)', () => {
+  let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
+  beforeAll(async () => {
+    site = await mkdtemp(join(tmpdir(), 'kyrie-gold-'));
+    await SiteBuild.site(site, {});
+    browser = await MonoBrowser.launch();
+  }, 300000);
+  afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); });
+  it('never goes round between two places, nor stops without a word', async () => {
+    const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, pointer: false, query: '' });
+    page.setDefaultTimeout(8000);
+    await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
+    await page.click('[data-action="start"]');
+    await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
+    const places: string[] = [], marks: number[] = [], seen = new Map<string, number>(), by: string[] = [];
+    let stopped: string | undefined;
+    for (let n = 0; n < GoldOnThePage.moves; n++) {
+      await d.settle();
+      let s = await d.inspect();
+      if (s.mode === 'combat') { await d.fight(); continue; }
+      let gold = await GoldOnThePage.gold(d);
+      if (!gold && ['talk', 'examine'].includes(s.mode)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d); }
+      const mark = GoldOnThePage.mark(s);
+      if (!seen.has(mark)) { seen.set(mark, seen.size); }
+      places.push(s.place?.id ?? s.mode); marks.push(seen.get(mark)!);
+      if (!gold) {
+        // Nothing gold: true only where the page says what stands (a frontier), never silent.
+        if (!s.glance?.frontier) { stopped = `move ${n} at ${s.place?.id ?? s.mode} (${s.mode}): nothing gold, nothing said`; }
+        break;
+      }
+      const how = await d.act(gold);
+      by.push(`${n} ${s.place?.id ?? s.mode}: ${gold} (${how})`);
+    }
+    console.log(by.join('\n'));
+    expect({ stopped, rounds: GoldRounds.rounds(places, marks) }).toEqual({ stopped: undefined, rounds: [] });
+    // Every press a player's control: none by the page's own automation.
+    expect(by.filter(b => b.endsWith('(fallback)'))).toEqual([]);
+    expect(places.length).toBeGreaterThan(5);
+    expect(errors).toEqual([]);
+  }, 900000);
+});

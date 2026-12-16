@@ -15,8 +15,9 @@ export interface MonoInspection {
   log: { title: string; lines: string[] }[]; party?: { name: string; hp: number }[]; pending: boolean; error: string;
   talk?: { kind: string; text: string }[];
   // At a place: what its glance leads with and rows, and which sheet draws each other choice (see Raised).
+  // frontier: what the glance says stands where nothing is led (the aim's frontier), as a gold walk reads a stop.
   glance?: { arrival: string; sight?: string; acts: { choice: string; why: string; marks: string[] }[];
-    ways: string[] };
+    ways: string[]; frontier?: string };
   sheets?: { look: string[]; ways: string[]; more: string[] };
   armed?: string;
   // Every id the page can do now (the engine's offer as the page holds it), and the aims as the journal draws them.

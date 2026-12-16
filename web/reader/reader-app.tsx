@@ -541,6 +541,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const frame = await this.engine.request<Frame | null>({ kind: 'earn' });
     if (frame) { this.setState({ frame, cursor: 0, open: [], hovered: undefined }); }
   };
+  // What the glance says stands where nothing is led (the aim's frontier), for the inspection a gold walk reads.
+  static frontier(glance: { continuance?: { kind: string; said?: string } }): { frontier?: string } {
+    const k = glance.continuance;
+    return k?.kind === 'frontier' && k.said ? { frontier: k.said } : {};
+  }
   static earned(view: View, screen?: Screen): View | undefined {
     if (view === 'map') { return Surfaces.has(screen, 'the_map') ? view : undefined; }
     return ['journal', 'story'].includes(view) && !Surfaces.has(screen, 'the_journal') ? 'company' : view;
@@ -592,7 +597,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       ...frame?.leaf.glance && menu.sheets && s.view === 'here' && this.attention.kind === 'place' && !frame.combat
         ? { glance: { arrival: frame.leaf.glance.arrival, sight: frame.leaf.glance.sight?.id,
           acts: frame.leaf.glance.acts.map(a => ({ choice: a.choice, why: a.why, marks: a.marks.map(m => m.kind) })),
-          ways: frame.leaf.glance.ways }, sheets: menu.sheets } : {},
+          ways: frame.leaf.glance.ways, ...ReaderApp.frontier(frame.leaf.glance) }, sheets: menu.sheets } : {},
       ...armed ? { armed: armed.id } : {}, lensing: Explorer.lensing(this),
       // The aims as the journal draws them, which is followed and by what (GR-24: a page cold play wrote none down).
       aims: (frame?.screen.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {},
