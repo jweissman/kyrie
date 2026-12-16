@@ -1,0 +1,87 @@
+{"look":true}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"company/0:Wait until dark"}
+{"look":true}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_cards#look"}
+{"act":"region__s1_cards/0:Watch her hands this trick, not the cards · unlikely"}
+{"act":"region__s1_cards/0:Watch her hands this trick, not the cards · unlikely"}
+{"act":"region__s1_morwen#talk"}
+{"act":"region__s1_morwen#talk"}
+{"act":"take_leave(region__s1_morwen)"}
+{"act":"region__s1_morwen/0:Ask Morwen Ashlock to read the old cards for you, a penny · 1 coin | Ask Morwen Ashlock to read the old cards for you, a penny · 1 coin"}
+{"act":"region__s1_morwen/0:Ask Morwen Ashlock to read the old cards for you, a penny · 1 coin"}
+{"act":"region__s1_cards#look"}
+{"act":"region__s1_cards/0:Cheat back: slip a knave from your sleeve · unlikely"}
+{"act":"exit:region__s1_green"}
+{"act":"region__s1_green_euphrosyne#look"}
+{"act":"region__s1_green_hazel#look"}
+{"act":"exit:region__s1_shrine"}
+{"act":"region__s1_altar#look"}
+{"act":"company/0:Rest six hours"}
+{"act":"exit:region__s1_green"}
+{"act":"exit:region__s1_wood_edge"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"exit:region__s1_ud"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"exit:region__s1_wood_edge"}
+{"look":true}
+{"act":"travel:region__s1_shop"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:page:1"}
+{"act":"region__s1_merchant/0:Buy/0:A ration — 2 coin"}
+{"act":"region__s1_merchant/0:Talk/0:Tell Mistral of the stair under the fallen stones"}
+{"act":"region__s1_merchant#talk"}
+{"act":"region__s1_merchant#talk"}
+{"act":"focus:on"}
+{"act":"focus:page:1"}
+{"act":"focus:trade:on"}
+{"act":"focus:page:1"}
+{"act":"focus:page:2"}
+{"act":"region__s1_merchant/0:Buy/0:A torch — 1 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A torch — 1 coin"}
+{"act":"region__s1_merchant/0:Buy/0:A candle — 1 coin"}
+{"act":"focus:trade:off"}
+{"act":"take_leave(region__s1_merchant)"}
+{"act":"exit:region__s1_green"}
+{"act":"region__s1_th_wat#talk"}
+{"act":"take_leave(region__s1_th_wat)"}
+{"act":"exit:region__s1_wood_edge"}
+{"act":"exit:region__s1_wood_stones"}
+{"act":"exit:region__s1_ud"}
+{"act":"light:region__s1_merchant_torch_1"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"company/0:Search here"}
+{"act":"company/0:Gather up what lies here, for Nest"}
+{"act":"exit:region__s1_ud_adit_mouth"}
+{"act":"company/0:Fill a hooded lantern, oil still in it from the lantern's oil, in a stoppered flask and light it"}
+{"look":true}
+{"act":"company/0:Search here"}
+{"act":"exit:region__s1_ud_adit_adit"}
+{"act":"region__s1_ud_adit_adit_coins/0:Gather up the coins"}
+{"act":"exit:region__s1_ud_adit_mouth"}
+{"act":"exit:region__s1_ud"}
+{"act":"region__s1_ud_waiting#talk"}
+{"act":"exit:region__s1_ud_adit_mouth"}
+{"act":"exit:region__s1_ud_adit_adit"}
+{"act":"region__s1_ud_adit_adit_dwellers/0:Attack"}
+{"act":"fight:dirty_trick:region__s1_ud_adit_adit_dwellers_person_2"}
+{"act":"fight:sweep:region__s1_ud_adit_adit_dwellers_person"}
+{"act":"fight:melee:region__s1_ud_adit_adit_dwellers_person_2"}
+{"act":"fight:dirty_trick:region__s1_ud_adit_adit_dwellers_person"}
+{"look":true}
+{"act":"fight:ranged:region__s1_ud_adit_adit_dwellers_person_2"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"fight:auto"}
+{"act":"region__s1_ud_adit_adit_casket/0:Feel along the casket's lid for the catch · likely · one try"}
+{"act":"region__s1_ud_adit_adit_casket/0:Listen at it"}
+{"act":"region__s1_ud_adit_adit_casket#look"}
+{"look":true}
+{"act":"region__s1_ud_adit_adit_casket/0:Press the word “Glove” on the casket"}
+{"look":true}
+{"look":true}
+{"act":"region__s1_ud_adit_adit_casket_gift#look"}
+{"act":"company/0:Eat a packet of hard bread and cheese in oilcloth"}
+{"act":"exit:region__s1_ud_adit_forge/0:Look at the humming thing/0:Look closely"}
