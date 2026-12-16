@@ -33,7 +33,7 @@ export class TownReturn {
       ...this.put(values, 'reached'),
       ...foot.flatMap(b => [...this.put(values, 'foot', this.band(at, b)),
         ...this.dead(at, b) ? this.put(values, 'footdead', this.band(at, b)) : []]),
-      ...this.put(values, 'hail'), ...this.veteran(at, values),
+      ...this.put(values, 'hail'), ...this.depths(at), ...this.veteran(at, values),
       ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b))),
       ...this.comers(at).flatMap(b => this.put(values, 'warn', { ...this.band(at, b),
         beyond: `${at.layout.levels[0]!.id}_beyond` })),
@@ -65,6 +65,16 @@ export class TownReturn {
   static comers(at: Pick<ReturnTown, 'layout' | 'bands'>): TallyBand[] {
     const first = at.layout.levels[0];
     return first ? at.bands.filter(b => b.id === `${first.id}_newcomers`) : [];
+  }
+  // Each level from the second with a way on down: the room the way goes on down from, chalked at a return from it
+  // (the first level's is the first return's own, {fromroom}).
+  private static depths(at: ReturnTown): string[] {
+    const levels = at.layout.levels;
+    return levels.slice(1, -1).flatMap((l, i) => {
+      const next = levels[i + 2]!, link = at.layout.links.find(k => k.between && l.rooms.some(r => r.id === k.a)
+        && next.rooms.some(r => r.id === k.b));
+      return link ? this.put({ t: at.t }, 'depth', { level: l.id, room: link.a }) : [];
+    });
   }
   // The way down from the first level to the second.
   static stair(at: Pick<ReturnTown, 'layout'>): DeepLink | undefined {
