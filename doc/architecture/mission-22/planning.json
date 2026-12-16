@@ -422,11 +422,6 @@
     "accept": "the item focus page in the one frame (OR-8133's remainder: its pile gathered in one press, closed 21 Dec)"
    },
    {
-    "id": "OR-8669",
-    "owner": "Game stream (next revision): with OR-8632 (focus no separate path) and OR-8670 (one-off pages ratchet)",
-    "accept": "focus (cards, riddles) drawn in the one frame from the engine's hints; no page template of its own"
-   },
-   {
     "id": "OR-8672",
     "owner": "The lead (Instruments), first in the next revision: the nightly is the slice's own walks",
     "accept": "main's nightly green, or each spec still red named with its row and moved out of the gating jobs with why"
