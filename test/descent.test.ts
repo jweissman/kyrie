@@ -55,7 +55,7 @@ class Descent {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId }] });
     const s = await PlaySession.start(w.path, seed, w.source);
     // On the earned stage (OR-1245), as the golden walk is: each walk goes to a deep site hexes off from its town,
-    // which is the map's way alone, and a word of a place across the hex is held until a map is had (OR-8852).
+    // which is the map's way alone.
     Earned.grant(s.campaign);
     // Wren's record was walked before the denser deep (OR-1230 to OR-1234), and plays as it was walked, as level-chart
     // and long-expedition play it: the bands that put on the adit level since taken out of it (WrenRecord, OR-8565).
