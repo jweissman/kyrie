@@ -1,0 +1,2 @@
+world s0, as human/cleric/Ifor, at 0020e3772 (0020e3772ab77304a2b9afc745ca537f23017345), opening oubliette (the terminal runner, headless)
+model claude-sonnet-5-5 (claude -p, tools held to send.sh, show.py and its own log and report); prompt scripts/cold-play/prompt.md at 0020e3772; judged by scripts/cold-play/judge.sh on the reference loop's version 2, the same model, its tools held to the round's folder

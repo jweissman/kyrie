@@ -1,0 +1,53 @@
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:on"}
+{"act":"company/0:Feel through the straw"}
+{"act":"company/0:Strike a match, three left · beyond you"}
+{"act":"company/0:Wait a while"}
+{"look":true}
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Strike a match, two left · an even chance"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:page:1"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Strike a match, one left · an even chance"}
+{"act":"company/0:Search here"}
+{"look":true}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"oubliette__wenna#talk"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"company/0:Wait and watch, until something changes"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"company/0:Take Kell as he steps off the ladder · likely · one try"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"oubliette__held_1#look"}
+{"act":"oubliette__held_2#look"}
+{"act":"oubliette__held_3#look"}
+{"act":"oubliette__held_4#look"}
+{"act":"fight:dirty_trick:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:flee:region__party_1"}
+{"act":"exit:region__s1_oubliette_pit"}
+{"act":"company/0:Rest six hours"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"oubliette__bellrope#look"}
+{"act":"company/0:Lift the wheel-pit flags and dig"}
+{"act":"oubliette__held_4#look"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:place"}
+{"act":"exit:region__s1_oubliette_yard"}
+{"act":"oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · an even chance · one try"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:place"}
+{"act":"exit:region__s1_approach"}
+{"act":"origin__carter/0:Help him, for a share of the load"}

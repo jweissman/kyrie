@@ -1,0 +1,897 @@
+== turn 0 arrive | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, morning
+  > It is pitch dark. Without a light you can see nothing.
+  > ‘Wake up,’ says Wenna, a fierce whisper, off to your left, low to the stone. ‘Wake up! You fell hard. Kell threw you down himself, on a sell-sword’s word.’ ‘You paid a penny to sleep in our loft, and broke Kell’s nose when Morrow’s riders came in at midnight,’ says Wenna, in the dark. ‘You picked a bad ford to cross, stranger.’ ‘Morrow hangs my father from our own wheel at noon,’ says Wenna, through the bars. ‘I’ve a flint, and all my tinder’s wet. You’re lying on the only dry straw down here. Have you a light?’
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P oubliette__wenna#talk | Talk to Wenna Hale — ask how to get out ['knowledge']  
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 1 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > ‘It’s the toll-pit. The grate’s bolted from above, and Kell sits on it with the key. Nobody climbs out while he’s up there.’
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  P focus:on | Ask Wenna Hale to go on []  
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 1 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > ‘Kell has to come down to us.’
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Feel through the straw | Feel through the straw ['exploration']  5
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 2 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Strike a match, three left · beyond you | Strike a match, three left · beyond you ['knowledge']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 3 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Not in the open! Kell’s on the grate. Turn your back to it. Cup it.’
+  > Pitch dark. Two matches left.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Strike a match, two left · beyond you | Strike a match, two left · beyond you ['knowledge']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   780
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+0 hidden routine rests)
+== turn 4 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Time passes.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Strike a match, two left · beyond you | Strike a match, two left · beyond you ['knowledge']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 4 inspect | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 8:16 a.m.
+  > It is pitch dark. Without a light you can see nothing.
+  > Pitch dark. Two matches left.
+  > In the dark you can hear Wenna Hale close by.
+  > Following: Pitch dark, and three matches. Make a light.
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [led] ["oubliette__turn_your_back_to_the_draught"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Turn your back to the draught"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Turn your back to the draught | Turn your back to the draught ['undertaking', 'exploration']  1
+  P company/0:Strike a match, two left · beyond you | Strike a match, two left · beyond you ['knowledge']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 5 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > You crouch with your back to the grate and your coat held open. The cold falls on your shoulders now, and the grate sees only your back.
+  > ‘Again. Slower. Let it take before you breathe.’
+  [led] ["oubliette__strike_a_match_two_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, two left · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, two left · an even chance | Strike a match, two left · an even chance ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 6 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Careful. That’s two.’
+  > Pitch dark. One match left.
+  [led] ["oubliette__strike_a_match_one_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, one left · an even chance | Strike a match, one left · an even chance ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 7 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale nods once, and works on until you speak.
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · an even chance"}
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 7 inspect | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 8:18 a.m.
+  > It is pitch dark. Without a light you can see nothing.
+  > Pitch dark. One match left.
+  > In the dark you can hear Wenna Hale close by.
+  > Following: Pitch dark, and three matches. Make a light.
+  > Need: No light
+  > Provisions: Food for 2 days · Nothing lit · nothing to spare.
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · an even chance"}
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P oubliette__wenna#talk | Ask Wenna again how to get out []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:2 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 8 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale goes over it again for you, in the same words as before.
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · an even chance"}
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 9 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale has gone back to work before you have turned round.
+  [led] ["oubliette__strike_a_match_one_left"]
+  [need] ["No light"]
+  [going] {"kind": "step", "act": "company/0:Strike a match, one left · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}]
+  [amid] true
+  aims: [('oubliette__o_dark', 'Pitch dark, and three matches. Make a light.')]
+  P company/0:Strike a match, one left · an even chance | Strike a match, one left · an even chance ['knowledge', 'undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 10 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > The match flares blue, and the draught snuffs it.
+  > ‘Here. Reach through the bars.’
+  > A flint and steel comes into your hand, warm from her bodice. Steel rings on flint, close to the straw, and the straw takes.
+  > ‘There. Now I can see your face.’
+  > ‘Father leaded this grille in himself. Get yourself out, then get me out. Kell wants the silver more than Morrow does. If I tell him I’ll show him where it’s hid, he’ll come down for it alone. He has the key.’
+  > ‘Bury the fire under the straw, so he sees only me. Then stand where the ladder lands.’
+  > A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.
+  > Following: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R company/0:Search here | Search here   20
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   770
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   230
+  (+0 hidden routine rests)
+== turn 11 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > With care, a little at a time, you search the oubliette under the mill. Nothing is hidden here but what you can already see.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  (+0 hidden routine rests)
+== turn 11 inspect | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill · 30 Haysel, 8:39 a.m.
+  > A bottle-shaped pit of wet stone and old straw. The grate is bolted far above. At the foot of the wall, a low drain-arch, barred with a grille.
+  > Wenna Hale stands to her waist in black water behind the grille, her arms wrapped round her.
+  > Following: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.
+  > Provisions: Food for 2 days.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R oubliette__wenna#talk | Talk to Wenna Hale ['knowledge']  
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  (+0 hidden routine rests)
+== turn 12 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > ‘You,’ says Wenna Hale, neither pleased nor otherwise.
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P oubliette__wenna#talk | Ask Wenna about the toll-silver ['knowledge']  
+  P oubliette__wenna/0:Talk/0:Ask Wenna about Morrow | Ask Wenna about Morrow ['knowledge']  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 13 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > ‘A sell-sword who calls himself captain. No lord sent him. His six rode till dawn from the upper ford for our silver.’
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P focus:on | Ask Wenna Hale to go on []  
+  P oubliette__wenna#talk | Ask Wenna about the toll-silver ['knowledge']  
+  P oubliette__wenna/0:Talk/0:Ask Wenna who she is | Ask Wenna who she is []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 14 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > ‘The mill takes the ford toll by charter. When the last lord died, Father stopped paying his share. Forty years of ford tolls under the wheel-pit floor.’
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P focus:on | Ask Wenna Hale to go on []  
+  P oubliette__wenna#talk | Ask Wenna who she is []  
+  P oubliette__wenna/0:Talk/0:Ask Wenna again about the toll-silver | Ask Wenna again about the toll-silver []  
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Something else… []  
+  (+0 hidden routine rests)
+== turn 15 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > ‘Wenna Hale. The miller’s daughter. I spat in Morrow’s face, so he threw me in the wet pen to cool off.’
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 16 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale has gone back to work before you have turned round.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   750
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   210
+  (+0 hidden routine rests)
+== turn 17 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > 30 Haysel, afternoon
+  > ‘Noon!’ Boots on the cellar steps. Morrow’s men drag Aled Hale up to his wheel.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   540
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   360
+  (+0 hidden routine rests)
+== turn 18 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Overhead, the wheel creaks once under a weight, and the riders laugh.
+  [led] ["oubliette__bank_the_fire_under_the_straw_and_wait_in_the_dark_at_the_ladder_s_foot"]
+  [going] {"kind": "step", "act": "company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_ruse', "Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.")]
+  P company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot | Bank the fire under the straw, and wait in the dark at the ladder's foot ['undertaking']  5
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   470
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   290
+  (+0 hidden routine rests)
+== turn 19 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > You heap wet straw over the fire until only a red eye shows under it. ‘Kell! Kell, I’ll show you where Father hid it. You alone. Not him.’ ‘Me alone? And the stranger?’ ‘Hasn’t stirred since you threw him. Dead, or near it.’ A key in a lock. A bolt drawn back. The ford-keepers’ ladder comes down, and a lantern after it.
+  > Following: Kell's lantern comes down the ladder. Take him as he steps off it.
+  [led] ["oubliette__take_kell_as_he_steps_off_the_ladder"]
+  [going] {"kind": "step", "act": "company/0:Take Kell as he steps off the ladder · likely · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_kell', "Kell's lantern comes down the ladder. Take him as he steps off it.")]
+  P company/0:Take Kell as he steps off the ladder · likely · one try | Take Kell as he steps off the ladder · likely · one try ['undertaking']  1
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   460
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   280
+  (+0 hidden routine rests)
+== turn 20 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Kell twists away and goes up the ladder like a cat, shouting. ‘Captain! They’re loose in the hole!’ The ladder goes up after him. The bolt slams home. ‘Clever. Then stay down there and rot.’ Boots go off across the boards, and the grate is left unwatched.
+  > Following: Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.
+  [led] ["oubliette__climb_to_the_grate_and_wrench_at_its_rusted_bar"]
+  [going] {"kind": "step", "act": "company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_climb', 'Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.')]
+  P company/0:Climb to the grate and wrench at its rusted bar · an even chance | Climb to the grate and wrench at its rusted bar · an even chance ['undertaking']  10
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   460
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   280
+  (+0 hidden routine rests)
+== turn 21 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Your fingers slip on the wet stone. You drop back into the straw, and the bar is looser for it.
+  [led] ["oubliette__climb_to_the_grate_and_wrench_at_its_rusted_bar"]
+  [going] {"kind": "step", "act": "company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_climb', 'Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.')]
+  P company/0:Climb to the grate and wrench at its rusted bar · an even chance | Climb to the grate and wrench at its rusted bar · an even chance ['undertaking']  10
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   450
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   270
+  (+0 hidden routine rests)
+== turn 22 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > The rusted bar comes out of the stone. You lift the grate on your shoulders and roll out onto the cellar boards.
+  > Following: Up the ford-keepers' ladder, through the grate.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'exploration']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   440
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   260
+  R company/0:Rest six hours | Rest six hours   360
+  (+0 hidden routine rests)
+== turn 23 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale nods once, and works on until you speak.
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P take_leave(oubliette__wenna) | Take your leave of Wenna Hale []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 24 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > Wenna Hale has gone back to work before you have turned round.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_cellar"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_pit', "Up the ford-keepers' ladder, through the grate.")]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking', 'exploration']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   440
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   260
+  R company/0:Rest six hours | Rest six hours   360
+  (+0 hidden routine rests)
+== turn 25 arrive | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > the wheel-race cellar
+  > Black water runs under the floor. Grey daylight falls through the wheel-slot.
+  > Your gear lies in a heap by the wheel-shaft, where Morrow’s men threw it.
+  > You see your leather armor, your thieves’ tools and your candle.
+  > Following: Your gear lies in a heap by the wheel-shaft. Take it back.
+  [led] ["take_pile(region__member_party_1)"]
+  [going] {"kind": "step", "act": "company/0:Gather up what lies here, for Nest"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.')]
+  P company/0:Gather up what lies here, for Nest | Gather up what lies here, for Nest ['undertaking']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here   20
+  R oubliette__held_1#look | Collect your dagger for Nest   
+  R oubliette__held_2#look | Collect your leather armor for Nest   
+  R oubliette__held_3#look | Collect your thieves' tools for Nest   
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   440
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   260
+  (+1 hidden routine rests)
+== turn 26 outcome | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > You take your dagger.
+  > Following: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.
+  > Need: Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first.
+  [need] ["Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."]
+  [going] {"kind": "frontier", "said": "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__held_2#look | Collect your leather armor for Nest   
+  R oubliette__held_3#look | Collect your thieves' tools for Nest   
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 440
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 260
+  R company/0:Gather up what lies here, for Nest | Gather up what lies here, for Nest   2
+  (+0 hidden routine rests)
+== turn 27 outcome | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 2}
+  > You take your leather armor.
+  > Two rats the size of cats come up out of the race, squealing.
+  > The race rats are watching you. In a few minutes they will be on you.
+  [need] ["Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."]
+  [going] {"kind": "frontier", "said": "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_rats', 'Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.')]
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill [] ['warned'] 2
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration'] ['warned'] 2
+  R oubliette__held_3#look | Collect your thieves' tools for Nest  ['warned'] 
+  R oubliette__held_4#look | Collect your candle for Nest  ['warned'] 
+  R oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+0 hidden routine rests)
+== turn 28 fight | at None | None
+  > The rats come at your ankles, all together.
+  > Nest takes your thieves' tools. The race rats come at you!
+  > Rat 1 and Rat 2 scurry at Nest together, teeth first.
+  > Nest 7/7 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dirty_trick:oubliette__rats_person | Dirty Trick at Rat 1 ['danger']  
+  R fight:dirty_trick:oubliette__rats_person_2 | Dirty Trick at Rat 2 ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn None None | at None | None
+  [error] "not offered in the fight: oubliette__held_4#look (Nest acts now)"
+  aims: []
+  (+0 hidden routine rests)
+== turn 29 fight | at None | None
+  > Nest uses Dirty Trick on Rat 1. It cannot see.
+  > Rat 2's gnawing bite misses Nest.
+  > Rat 1's gnawing bite catches Nest, for 1.
+  > Rat 1 and Rat 2 scurry at Nest together, teeth first.
+  > Nest 6/7 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 30 fight | at None | None
+  > Nest strikes at Rat 2 and misses. Nest bleeds, for 2. Nest's wound festers.
+  > Rat 2's gnawing bite misses Nest.
+  > Rat 1's gnawing bite misses Nest.
+  > Rat 2's gnawing bite misses Nest.
+  > Rat 1's gnawing bite misses Nest.
+  > Nest 4/7 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 31 fight | at None | None
+  > Nest strikes at Rat 2 and misses. Nest bleeds, for 2. Rat 1 can see again. Nest winces, and still looks round to see who else is hurt.
+  > Rat 2's gnawing bite misses Nest.
+  > Rat 1's gnawing bite catches Nest, for 1.
+  > Nest 1/7 | against you: Rat 1 2/2 · Rat 2 2/2
+  aims: []
+  P fight:melee:oubliette__rats_person | Melee Attack at Rat 1 ['danger']  
+  P fight:flee:region__party_1 | Flee []  
+  P fight:auto | Let Nest fight this turn []  
+  R fight:melee:oubliette__rats_person_2 | Melee Attack at Rat 2 ['danger']  
+  R fight:defend:region__party_1 | Defend ['danger']  
+  R fight:dodge:region__party_1 | Dodge ['danger']  
+  R fight:poison_weapon:region__party_1 | Poison Weapon ['danger']  
+  R fight:smoke_screen:region__party_1 | Smoke Screen ['danger']  
+  R fight:wait:region__party_1 | Wait ['danger']  
+  R fight:take_high_ground:region__party_1 | Take the high ground ['danger']  
+  (+0 hidden routine rests)
+== turn 32 outcome | at region__s1_oubliette_cellar | Nest, human thief, 1 of 7 | purse {'coin': 12, 'rations': 2}
+  > Nest uses Flee. Nest tries to get away, and cannot. Nest bleeds, for 1. Nest falls. Nest is beaten, and yields.
+  > You are beaten, and yield.
+  > ‘They had the better of you. Lie up on the dry straw in the pit till you’re whole.’
+  > Following: Your gear lies in a heap by the wheel-shaft. Take it back.
+  > Need: Nest: 1 of 7 · Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first.
+  [need] ["Nest: 1 of 7", "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."]
+  [going] {"kind": "frontier", "said": "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.'), ('oubliette__o_bar', "Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.")]
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P company/0:Take the iron bar off the wheel-shaft | Take the iron bar off the wheel-shaft ['exploration']  1
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration'] ['warned'] 20
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 420
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 240
+  (+1 hidden routine rests)
+== turn 33 arrive | at region__s1_oubliette_pit | Nest, human thief, 1 of 7 | purse {'coin': 12, 'rations': 2}
+  > the oubliette under the mill
+  > A bottle-shaped pit of wet stone and old straw.
+  [need] ["Nest: 1 of 7", "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."]
+  [going] {"kind": "frontier", "said": "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.'), ('oubliette__o_bar', "Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.")]
+  P company/0:Rest six hours | Rest six hours []  360
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_oubliette_cellar | To the wheel-race cellar ['undertaking']  2
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   420
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   240
+  (+1 hidden routine rests)
+== turn 34 outcome | at region__s1_oubliette_pit | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > 30 Haysel, evening
+  > You eat, bind your hurts and sleep for six hours.
+  > Nest recovers 6 HP (7 HP).
+  > You give up 1 ration (1 left).
+  > Need: Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first.
+  > Provisions: Food for 1 day.
+  [led] ["go(oubliette__ford_keepers_ladder_up_through_the_grate,region__s1_oubliette_cellar)"]
+  [need] ["Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."]
+  [going] {"kind": "frontier", "said": "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:1"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.'), ('oubliette__o_bar', "Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.")]
+  P exit:region__s1_oubliette_cellar | To the wheel-race cellar ['exploration']  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   60
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   60
+  R company/0:Rest six hours | Rest six hours   360
+  (+1 hidden routine rests)
+== turn 35 arrive | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > the wheel-race cellar
+  > Black water runs under the floor.
+  > The race rats are here, each a brown rat of the barns.
+  [need] ["Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."]
+  [going] {"kind": "frontier", "said": "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.'), ('oubliette__o_bar', "Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.")]
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P company/0:Take the iron bar off the wheel-shaft | Take the iron bar off the wheel-shaft ['exploration']  1
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration'] ['warned'] 20
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 60
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 60
+  (+1 hidden routine rests)
+== turn 36 outcome | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > The bar is cold and heavy, long enough to lever with.
+  [need] ["Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."]
+  [going] {"kind": "frontier", "said": "Your aim waits: The wheel-race cellar: the race rats is beyond it, and beyond the company as it is; more hands, or more seasoning, first."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.'), ('oubliette__o_wenna', 'Wenna is under the race-grating. Lever it up with the iron bar.')]
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  P company/0:Lever up the race-grating, and pull Wenna out | Lever up the race-grating, and pull Wenna out ['exploration'] ['warned'] 10
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration'] ['warned'] 20
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 60
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 60
+  (+1 hidden routine rests)
+== turn 37 outcome | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor. ‘Took you long enough.’
+  > ‘Good. Now that bell-rope, before one of them up there leans on it.’
+  [led] ["attack(oubliette__rats)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "led", "act": "oubliette__rats/0:Attack", "said": "Attack the race rats: your aim's way, at a risk."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:4"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.')]
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P oubliette__bellrope#look | Cut the bell-rope ['exploration']  
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig ['exploration'] ['warned'] 20
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 50
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 50
+  (+3 hidden routine rests)
+== turn 38 outcome | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > The bell-rope hangs cut, a yard above the floor.
+  [led] ["attack(oubliette__rats)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "led", "act": "oubliette__rats/0:Attack", "said": "Attack the race rats: your aim's way, at a risk."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.'), ('oubliette__o_yard_late', 'Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.')]
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  P company/0:Lift the wheel-pit flags and dig | Lift the wheel-pit flags and dig [] ['warned'] 20
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 50
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 50
+  (+2 hidden routine rests)
+== turn 39 outcome | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > Under the flags, a sack of black pennies, forty years of them. It takes both arms to lift.
+  [led] ["attack(oubliette__rats)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "led", "act": "oubliette__rats/0:Attack", "said": "Attack the race rats: your aim's way, at a risk."}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_gear', 'Your gear lies in a heap by the wheel-shaft. Take it back.'), ('oubliette__o_yard_late', 'Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.')]
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['exploration']  2
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__held_4#look | Collect your candle for Nest   
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 30
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 30
+  (+2 hidden routine rests)
+== turn 40 outcome | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > Nest takes your candle.
+  > Following: Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.
+  [led] ["go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_yard)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_yard"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_yard_late', 'Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.')]
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['undertaking']  2
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration'] ['warned'] 10
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 30
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 30
+  (+3 hidden routine rests)
+== turn 40 inspect | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > Wenna Hale:
+  > Wenna Hale, the miller's daughter, thrown into the wet pen for spitting at the captain
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_yard"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_yard_late', 'Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.')]
+  P focus:place | Take your leave []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 40 inspect | at region__s1_oubliette_cellar | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > the wheel-race cellar · 30 Haysel, 8:39 p.m.
+  > Black water runs under the floor. Grey daylight falls through the wheel-slot. A bell-rope runs up through the vault. Cut ropes lie round the wheel-shaft, where Aled Hale was bound.
+  > The bell-rope hangs cut, a yard above the floor.
+  > The race rats, the rats of the millrace, fat on the mill’s grain, are here.
+  > Following: Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.
+  > Provisions: Food for 1 day.
+  [led] ["go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_yard)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "exit:region__s1_oubliette_yard"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_yard_late', 'Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.')]
+  P exit:region__s1_oubliette_yard | Up to the mill yard at the ford above Streamhold ['undertaking']  2
+  P oubliette__rats/0:Attack | Attack the race rats ['danger'] ['fight'] 10
+  P company/0:Slip out through the wheel-slot to the ford · an even chance · one try | Slip out through the wheel-slot to the ford · an even chance · one try ['exploration'] ['warned'] 10
+  P exit:region__s1_oubliette_pit | To the oubliette under the mill []  2
+  R company/0:Search here | Search here  ['warned'] 20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while  ['warned'] 10
+  R company/0:Wait an hour | Wait an hour  ['warned'] 60
+  R company/0:Wait until dark | Wait until dark  ['warned'] 30
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes  ['warned'] 30
+  (+3 hidden routine rests)
+== turn 41 arrive | at region__s1_oubliette_yard | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > the mill yard at the ford above Streamhold · windy
+  > Aled Hale hangs from the rim of his own wheel.
+  > Captain Morrow is here.
+  > Captain Morrow turns from the wheel, his axe already out.
+  > Captain Morrow will give you 9 minutes, no more.
+  > Following: Morrow is too much for you. Slip out by the wheel-slot to the ford.
+  > Sky: An old crescent moon.
+  > Provisions: Food for 1 day.
+  [led] ["oubliette__tell_morrow_he_has_no_right_to_the_mill", "go(oubliette__stone_steps_up_into_the_yard,region__s1_oubliette_cellar)"]
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [going] {"kind": "step", "act": "oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:2"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  [amid] true
+  aims: [('oubliette__o_slip_late', 'Morrow is too much for you. Slip out by the wheel-slot to the ford.'), ('oubliette__o_parley', 'Captain Morrow holds the mill yard by no right. Talk him off it.')]
+  P oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try | Tell Morrow he has no right to the mill · likely · one try ['danger', 'undertaking', 'knowledge']  5
+  P oubliette__captain/0:Tell Morrow the silver lies in the toll-pit · an even chance · one try | Tell Morrow the silver lies in the toll-pit · an even chance · one try ['danger', 'knowledge']  5
+  P oubliette__captain/0:Give Morrow the toll-silver | Give Morrow the toll-silver ['danger', 'knowledge']  5
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R oubliette__captain/0:Attack | Attack Captain Morrow ['danger'] ['fight'] 10
+  R company/0:Wait a while | Stand your ground ['danger'] ['fight', 'warned'] 10
+  (+3 hidden routine rests)
+== turn 42 outcome | at region__s1_oubliette_yard | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > Morrow takes a lantern and goes down the ford-keepers’ ladder. You draw the ladder up after him. ‘Hale! Hale, you dog!’ Without their captain, his riders saddle and splash away over the ford.
+  > Under the boards, Morrow shouts himself hoarse.
+  > ‘They rode for Streamhold. I’m coming. I want to see where they stop.’
+  > The wheel turns again over the ford.
+  > An aim: Go to Finnan's house and ask after the work in Streamhold that others will not do · follow 1
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [next] {"text": "Go to Finnan's house and ask after the work in Streamhold that others will not do.", "follow": "origin__work"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do.")]
+  P exit:region__s1_approach | To the road into Streamhold ['exploration'] ['night'] 20
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   20
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   20
+  (+5 hidden routine rests)
+== turn 42 inspect | at region__s1_oubliette_yard | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > Wenna Hale:
+  > Wenna Hale, the miller's daughter, thrown into the wet pen for spitting at the captain
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [next] {"text": "Go to Finnan's house and ask after the work in Streamhold that others will not do.", "follow": "origin__work"}
+  [rail] [{"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do.")]
+  P focus:place | Take your leave []  
+  P focus:page:1 | Ask again… []  
+  (+0 hidden routine rests)
+== turn 42 inspect | at region__s1_oubliette_yard | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > the mill yard at the ford above Streamhold · 30 Haysel, 8:46 p.m. · windy
+  > An aim: Go to Finnan's house and ask after the work in Streamhold that others will not do · follow 1
+  > Sky: An old crescent moon.
+  > Provisions: Food for 1 day.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [next] {"text": "Go to Finnan's house and ask after the work in Streamhold that others will not do.", "follow": "origin__work"}
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do.")]
+  P exit:region__s1_approach | To the road into Streamhold ['exploration'] ['night'] 20
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_oubliette_cellar | Down to the wheel-race cellar []  2
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until dark | Wait until dark   20
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   20
+  (+5 hidden routine rests)
+== turn 43 arrive | at region__s1_approach | Nest, human thief, 7 of 7 | purse {'coin': 12, 'rations': 1}
+  > the road into Streamhold · 30 Haysel, night
+  > The road comes out from under the trees, and there is Streamhold in its clearing. You see masts at the landing, timber stacked to season along the road, and smoke from a dozen chimneys.
+  > A cart has slid off the road. One wheel is in the ditch up to the hub, and the horse is straining in the shafts. The wagoner stands in the ditch, pushing at the wheel with his shoulder. He looks up as you come, but he does not ask for help.
+  > You see the cart.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do.")]
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P origin__cart#look | Look at the cart ['exploration']  
+  P origin__carter#talk | Talk to the wagoner ['exploration']  
+  P exit:region__s1_green | To the landing at Streamhold []  10
+  R origin__carter/0:Help him, for a share of the load | Help him, for a share of the load ['exploration']  30
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R exit:region__s1_oubliette_yard | To the mill yard at the ford above Streamhold  ['night'] 20
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until first light | Wait until first light   540
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   540
+  R company/0:Lie back and watch the sky | Lie back and watch the sky   30
+  (+4 hidden routine rests)
+== turn 44 outcome | at region__s1_approach | Nest, human thief, 7 of 7 | purse {'coin': 13, 'rations': 2}
+  > ‘A share?’ says the wagoner. ‘A sack of meal and a coin, then. Be quick.’ You push the wheel with him while the horse pulls, and the cart comes up out of the ditch. He gives you the sack and the coin, and says nothing more.
+  > You gain 1 coin and 1 ration.
+  > The cart is back on the road, and the horse stands quiet.
+  > Sky: An old crescent moon.
+  > Provisions: Food for 2 days.
+  [company] ["Wenna Hale, human warrior, 12 of 12"]
+  [rail] [{"part": "person", "kind": "lens", "label": "Yourself", "command": "focus:page:3"}, {"part": "compass", "kind": "tool", "label": "The compass"}, {"part": "keep", "kind": "tool", "label": "Your character"}]
+  aims: [('origin__work', "Go to Finnan's house and ask after the work in Streamhold that others will not do.")]
+  P follow:origin__work | Resolve to go to Finnan's house []  
+  P exit:region__s1_green | To the landing at Streamhold []  10
+  P exit:region__s1_oubliette_yard | To the mill yard at the ford above Streamhold [] ['night'] 20
+  R oubliette__wenna#talk | Talk to Wenna Hale   
+  R company/0:Wait a while | Wait a while   10
+  R company/0:Wait an hour | Wait an hour   60
+  R company/0:Wait until first light | Wait until first light   510
+  R company/0:Wait and watch, until something changes | Wait and watch, until something changes   510
+  R company/0:Lie back and watch the sky | Lie back and watch the sky   30
+  (+4 hidden routine rests)

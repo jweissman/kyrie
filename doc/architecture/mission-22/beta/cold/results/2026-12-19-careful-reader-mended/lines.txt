@@ -1,0 +1,40 @@
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:on"}
+{"act":"company/0:Turn your back to the draught"}
+{"act":"company/0:Feel through the straw"}
+{"act":"company/0:Strike a match, three left · an even chance"}
+{"act":"company/0:Strike a match, two left · an even chance"}
+{"act":"oubliette__wenna#talk"}
+{"act":"focus:page:1"}
+{"act":"oubliette__wenna#talk"}
+{"act":"take_leave(oubliette__wenna)"}
+{"act":"company/0:Strike a match, one left · an even chance"}
+{"act":"company/0:Search here"}
+{"act":"company/0:Bank the fire under the straw, and wait in the dark at the ladder's foot"}
+{"act":"prepare:region__party_1/0:Prepare spells/0:In place of Heat Drain (first-level slot)/0:Smite Evil"}
+{"act":"company/0:Take Kell as he steps off the ladder · an even chance · one try"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"company/0:Climb to the grate and wrench at its rusted bar · an even chance"}
+{"act":"exit:region__s1_oubliette_cellar"}
+{"act":"company/0:Gather up what lies here, for Ifor"}
+{"act":"oubliette__miller/0:Cut Aled Hale loose from the wheel-shaft"}
+{"act":"oubliette__rats/0:Attack"}
+{"act":"fight:melee:oubliette__rats_person"}
+{"act":"fight:cleave:oubliette__rats_person"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:melee:oubliette__rats_person_2"}
+{"act":"fight:cleave:oubliette__rats_person_2"}
+{"act":"fight:sweep:oubliette__rats_person_2"}
+{"act":"fight:aqua_bolt:oubliette__rats_person_2"}
+{"act":"company/0:Take the iron bar off the wheel-shaft"}
+{"act":"company/0:Lever up the race-grating, and pull Wenna out"}
+{"act":"oubliette__wenna/0:Talk/0:Ask Wenna about Morrow"}
+{"act":"focus:on"}
+{"act":"oubliette__bellrope#look"}
+{"act":"mend:oubliette__miller_person"}
+{"act":"company/0:Lift the wheel-pit flags and dig"}
+{"act":"exit:region__s1_oubliette_yard"}
+{"act":"oubliette__captain/0:Tell Morrow he has no right to the mill · likely · one try"}
+{"follow":"origin__work"}
+{"act":"travel:region__s1_taproom"}
+{"act":"region__s1_innkeeper#talk"}

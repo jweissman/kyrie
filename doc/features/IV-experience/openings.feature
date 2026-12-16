@@ -935,7 +935,12 @@ Feature: Openings
       impatient presser talked Morrow round (judged 39), the careful reader outwitted him into the toll-pit (judged 45,
       capped at 50 by OR-8802's line, mended), the gold-ignorer dug the silver and never reached the yard (judged 36,
       held at 1 HP after a cellar fight it had not chosen: OR-8805). No bot fought Morrow as its way out (the careful
-      reader fought him after penning him). Never human acceptance
+      reader fought him after penning him). Again after OR-8803 to OR-8805 were mended (open2-1219, on the runner at
+      0020e3772, s0, the oubliette; results/2026-12-19-*-mended): the impatient presser talked Morrow round (36, was 39),
+      the careful reader talked him round (34, was 45), the gold-ignorer outwitted him into the toll-pit, resting whole
+      on the pit's straw after the rats beat it (36, was 36). And over a drawn hole life (subotegi, the hole;
+      results/2026-12-19-*-hole): the careful reader 45, the gold-ignorer 38, the impatient presser 39. What they met
+      is filed (OR-8841 to OR-8847). Never human acceptance
     How: with the cold-play bots refreshed (OR-8738): scripts/cold-play.sh on the page where it can run, or the
       runner; scripts/cold-play/judge.sh for the score
     When: M22-beta, World
