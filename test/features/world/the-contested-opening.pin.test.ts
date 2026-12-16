@@ -218,10 +218,11 @@ describe('the contested opening, the oubliette under the mill', () => {
     const out = take === 'pass' ? ['o_pit'] : ['o_climb', 'o_pit'];
     const yard = take === 'pass' ? ['o_parley'] : ['o_parley', 'o_morrow'];
     // Wenna asked how to get out once the pit is lit (OR-8721): her plan is hers to tell when asked.
-    // Aled cut loose under the aim that says so, o_miller, in its turn (OR-9180: on s0 the gold had led to him first
-    // under the aim to take the gear back, the help the yard's fight wants led under words that named something else).
-    expect(aims, `${aims.join(' ')}`).toEqual(['o_dark', 'o_out', 'o_ruse', 'o_kell', ...out, 'o_gear', 'o_rats', 'o_bar',
-      'o_wenna', 'o_miller', 'o_bell', 'o_yard', ...yard]);
+    // Aled cut loose under the aim that says so, o_miller, the cellar's first (OR-9180: on s0 the gold had led to him
+    // first under the aim to take the gear back, the help the yard's fight wants led under words that named something
+    // else).
+    expect(aims, `${aims.join(' ')}`).toEqual(['o_dark', 'o_out', 'o_ruse', 'o_kell', ...out, 'o_miller', 'o_gear', 'o_rats',
+      'o_bar', 'o_wenna', 'o_bell', 'o_yard', ...yard]);
     expect(under.filter(([, command]) => command === 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft'))
       .toEqual([['o_miller', 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft']]);
     expect(under.find(([aim]) => aim === 'o_gear')?.[1]).toMatch(/^take_pile\(/);
