@@ -287,7 +287,11 @@ export class MonoDriver {
     // A row the menu draws that is not among the choices as listed (a find led with, drawn as its own act: OR-1850) is
     // touched where it is drawn.
     const drawn = `.intentions [data-action="choice"][data-choice="${id}"] >> visible=true >> nth=0`;
-    if (!on && await this.page.locator(drawn).count()) {
+    // So too one among the choices whose own row is not drawn where its place in them is (OR-8924: the pinch-bar the
+    // badger's scrapings turn up, led with as a find, drawn by its own act and not at its index).
+    const index = state.choices.findIndex(c => c.id === id);
+    const placed = on && await this.page.locator(`.intentions [data-action="choice"][data-index="${index}"] >> visible=true`).count();
+    if (!placed && await this.page.locator(drawn).count()) {
       // Chosen again where it asks before it is done (a fight that could be lost: Grave), as pick does.
       await this.click(drawn);
       if (await this.asks(drawn, id)) { await this.click(drawn); }
