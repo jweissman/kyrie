@@ -12,7 +12,8 @@ import type { DeepContent } from './deep-pacing';
 // - Warned off (face_down), with nowhere of its own to fall back to, it quits the place once the company has gone,
 //   and leaves what it had where it was.
 // - Fought, it is dead, as any band.
-// It comes out to the company the first time the company is in a room by its own, to see who is there (OR-9080):
+// It comes out to the company the first time the company is in a room by its own, to see who is there (OR-9080;
+// data/rules/inhabitants.kyr, comesOut):
 // kept in a room off the way through, the captain had been gone round by every careful company that heard him (s0,
 // five expeditions), so his words were never met; come out, it can be answered in the open, and left.
 // The way it dug is hidden until told, or found by searching where it starts.

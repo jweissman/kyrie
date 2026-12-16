@@ -18,14 +18,8 @@
   }
   Observe {b}_quit at {room} when quit({b}) {!quit}.
   Observe {b}_known at {room} when seenThrough({b}, party) and able({b}) {!known}.
-  // The first time the company is in a room by its own, unspoken to, it comes out to see who is there: met in the
-  // open, it can be answered there. Once the company has gone, it goes back to its own room.
-  Relation {b}_came().
-  Rule {b}_comes when able({b}) and not routed({b}) and not {b}_came() and not spokenTo({b}, party) and at({b}, {room}) and at(party, ?p) and connects(?w, ?p, {room}) says {!comes} {
-    Assert {b}_came(). Retract at({b}, {room}). Assert at({b}, ?p).
-  }
-  Rule {b}_goes_back when {b}_came() and able({b}) and at({b}, ?o) and distinct(?o, {room}) and not together({b}, party) {
-    Retract at({b}, ?o). Assert at({b}, {room}).
-  }
+  // It comes out to a company in the room by its own, once (data/rules/inhabitants.kyr, comesOut).
+  Entity {b}_comes: fact {!comes}.
+  Initially Assert comesOut({b}, {room}, {b}_comes).
 --- gone
   Observe {b}_gone at {entry} as sign when quit({b}) {!sign}.

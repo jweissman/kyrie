@@ -296,6 +296,19 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Rule lie_remembered when seenThrough(?g, ?c) and together(?g, ?c) and able(?g) and not assails(?g, ?c) says "A night has gone by since you told {?g} you were after the same thing, and the lie is known. There is no more talking now." {
     Assert assails(?g, ?c).
   }
+  // A band that talks, kept in a room off the way through (a deep site's, DeepParley: comesOut, its room and its words),
+  // comes out the first time the company stands in a room by its own, unspoken to, to see who is there: met in the
+  // open, it can be answered there; once the company has gone, it goes back to its room (OR-9080: s0's captain, in his
+  // recess, had been gone round by every careful company that heard him, and his words never met).
+  Relation comesOut(group, place, entity). Relation cameOut(group).
+  Rule band_comes_out when comesOut(?b, ?r, ?t) and able(?b) and not routed(?b) and not cameOut(?b)
+    and company(?c) and not spokenTo(?b, ?c) and at(?b, ?r) and at(?c, ?p) and connects(?w, ?p, ?r) says "{?t}" {
+    Assert cameOut(?b). Retract at(?b, ?r). Assert at(?b, ?p).
+  }
+  Rule band_goes_back when cameOut(?b) and comesOut(?b, ?r, ?t) and able(?b) and at(?b, ?o) and distinct(?o, ?r)
+    and company(?c) and not together(?b, ?c) {
+    Retract at(?b, ?o). Assert at(?b, ?r).
+  }
   // Warned off where it has nowhere of its own to fall back to (a deep site's band, DeepParley), it does not stay to be
   // warned again: once the company has gone, it quits the place, and whoever comes by finds where it was empty.
   Relation quit(group).
