@@ -9,6 +9,8 @@
 //                page ships (ParsePack, made as the page's build makes it: scripts/quality/shipped-parses.ts), since
 //                19 December: read without them, on CI from nothing parsed, it had counted parsing that no player's
 //                start pays (a sixth of it), which nothing the start does could move
+//     atOnce     the start and its first act together, the act pressed at once: what the world held through the
+//                first frame taken up before it, as a press waits for it (OR-9361); held from its first CI baseline
 //     packless   the start with no pack and nothing parsed kept, and packlessFirst its first act, in a process of
 //                its own: reported beside the start, never a gate and never in the baseline (QualityBands.reported)
 //     turn       the median turn; still and still95, a turn that sets out on no journey, median and p95 (budget 30)

@@ -2083,6 +2083,7 @@
     "test/small/start-settles-once.test.ts": 1628,
     "test/small/start-shield.test.ts": 497,
     "test/small/start-snapshots.test.ts": 3486,
+    "test/small/start-together.test.ts": 360,
     "test/small/starving-will-not-wait.test.ts": 844,
     "test/small/state-changes.test.ts": 1515,
     "test/small/stated-time.test.ts": 1368,

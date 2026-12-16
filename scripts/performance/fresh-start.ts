@@ -7,19 +7,27 @@
 //   scripts/machine/heavy.sh bun scripts/performance/fresh-start.ts census          (kite and thorn, one process each)
 //   scripts/machine/heavy.sh bun scripts/performance/fresh-start.ts start s0 [--texts] [--json]
 //   scripts/machine/heavy.sh bun scripts/performance/fresh-start.ts rounds s0 a1 [--rounds 3] [--against <tree>]
+//     [--frame]
 // --texts: each text parsed, dearest first (the declaration shapes and their --shapes went with OR-8067: generators
 // hand their declarations as values); rounds: the seeds interleaved,
 // one process each, here and (--against) in another worktree whose census is taken too, so that before and after are
 // read under the same load, each from an empty store.
+// Each reading is the first frame and the first act together (OR-9361; the owner's review of 21 December, item 5.7):
+// the start, its first frame told, what the world held through it taken up (none unless --frame), and the first row it
+// offers answered; startMs is the start alone, as it was read before. --frame: begun as the page begins a life (what is
+// near held through the first frame: PlayTool's --frame), the take-up waited for, as a press at once waits for it.
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PlayTool } from '../../src/cli/play-tool';
+import { Runner } from '../../src/cli/runner';
+import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { Costs, type Tally } from '../../src/costs';
 import { Stopwatch } from '../../src/stopwatch';
 import { ParseCache } from 'kyr-lang';
 import { CensusStore } from './census-store';
 
-interface Reading { seed: string; startMs: number; tally: Tally; phases: { label: string; ms: number }[] }
+interface Reading { seed: string; startMs: number; tally: Tally; phases: { label: string; ms: number }[];
+  frameMs?: number; heldMs?: number; actMs?: number; frame?: boolean }
 class FreshStart {
   static readonly census = 'node_modules/.cache/fresh-start-census.json';
   static readonly seen = ['kite', 'thorn'];
@@ -38,10 +46,18 @@ class FreshStart {
       kb: (measure.bytes ?? 0) / 1024, ms: measure.ms ?? 0 });
     this.set!(...a);
   }
-  private static async begin(seed: string): Promise<Reading> {
+  private static async begin(seed: string, frame = false): Promise<Reading> {
     const watch = new Stopwatch(undefined, true), mark = Costs.mark(), t0 = performance.now();
-    await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna']), watch);
-    return { seed, startMs: Math.round(performance.now() - t0), tally: Costs.since(mark),
+    const { journey } = await PlayTool.start({ ...PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna']),
+      frame }, watch);
+    const startMs = performance.now() - t0, tally = Costs.since(mark), r = new Runner(journey.session);
+    const said = r.said(), framed = performance.now() - t0;
+    await journey.session.soon();
+    if (frame) { EngineTakeUp.read(journey.session); }
+    const held = performance.now() - t0 - framed, first = said.offer.primary[0]?.id, t1 = performance.now();
+    if (first) { await r.ask(JSON.stringify({ act: first })); }
+    return { seed, startMs: Math.round(startMs), tally, frameMs: Math.round(framed), heldMs: Math.round(held),
+      actMs: Math.round(framed + held + performance.now() - t1), ...frame ? { frame } : {},
       phases: watch.phases.map(p => ({ label: p.label, ms: Math.round(p.ms) })) };
   }
   private static async taken(seed: string | undefined): Promise<number> {
@@ -63,14 +79,15 @@ class FreshStart {
   }
   static said(r: Reading): string {
     const t = r.tally;
-    return `${r.seed} start ${r.startMs} ms · parse ${t.parse?.n ?? 0} (${Math.round((t.parse?.bytes ?? 0) / 1024)}`
+    return `${r.seed} start ${r.startMs} ms · first frame ${r.frameMs ?? '-'} · held ${r.heldMs ?? '-'} · first act `
+      + `${r.actMs ?? '-'}${r.frame ? ' (--frame)' : ''} · parse ${t.parse?.n ?? 0} (${Math.round((t.parse?.bytes ?? 0) / 1024)}`
       + ` KB) ${Math.round(t.parse?.ms ?? 0)} ms (clone ${Math.round(t['parse clone']?.ms ?? 0)}) · `
       + r.phases.map(p => `${p.label} ${p.ms}`).join(' · ');
   }
   private static async started(seed: string, args: string[]): Promise<number> {
     this.wrap(new Set(JSON.parse(readFileSync(this.census, 'utf8')) as string[]), false);
     if (args.includes('--texts')) { this.set = ParseCache.set.bind(ParseCache); ParseCache.set = this.noted.bind(this); }
-    const r = await this.begin(seed);
+    const r = await this.begin(seed, args.includes('--frame'));
     if (args.includes('--json')) { console.log(JSON.stringify(r)); return 0; }
     for (const x of this.texts.sort((a, b) => b.ms - a.ms)) {
       console.log(`  ${x.ms.toFixed(0).padStart(5)} ms ${x.kb.toFixed(0).padStart(5)} KB  ${x.head}`);
@@ -91,7 +108,8 @@ class FreshStart {
     for (let round = 0; round < n; round++) {
       for (const seed of seeds.length ? seeds : ['s0', 'a1']) {
         for (const tree of trees) {
-          const out = Bun.spawnSync(['bun', join(tree, 'scripts/performance/fresh-start.ts'), 'start', seed, '--json'],
+          const out = Bun.spawnSync(['bun', join(tree, 'scripts/performance/fresh-start.ts'), 'start', seed, '--json',
+            ...args.includes('--frame') ? ['--frame'] : []],
             { cwd: tree }).stdout.toString().trim().split('\n').at(-1)!;
           const r = JSON.parse(out) as Reading, key = `${tree} ${seed}`;
           readings.set(key, [...readings.get(key) ?? [], r]);
@@ -100,7 +118,8 @@ class FreshStart {
       }
     }
     for (const [key, rs] of readings) {
-      console.log(`median ${key}: start ${this.median(rs.map(r => r.startMs))} ms, parse `
+      console.log(`median ${key}: start ${this.median(rs.map(r => r.startMs))} ms, first frame `
+        + `${this.median(rs.map(r => r.frameMs ?? 0))}, first act ${this.median(rs.map(r => r.actMs ?? 0))}, parse `
         + `${Math.round(this.median(rs.map(r => r.tally.parse?.ms ?? 0)))} ms of `
         + `${Math.round(this.median(rs.map(r => r.tally.parse?.bytes ?? 0)) / 1024)} KB`);
     }

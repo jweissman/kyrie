@@ -21,11 +21,12 @@ import { StartSnapshots } from '../../src/session/start-snapshots';
 import { StartSnapshotPlan } from '../start-snapshots';
 import { type Asked, ReadingsAsked } from './readings-asked';
 import { ShippedParses } from './shipped-parses';
+import { StartTogether } from './start-together';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
   | 'page' | 'page95' | 'heap' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind' | 'country'
-  | 'compose' | 'readings' | 'packless' | 'packlessFirst';
+  | 'compose' | 'readings' | 'packless' | 'packlessFirst' | 'atOnce';
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -45,6 +46,11 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //               first act: reported beside the start, never a gate (ShippedParses says why; QualityBands.reported)
 //   first:      the start, and the first act answered (what the world held through the first frame taken up between,
 //               as the page's host takes it up while the player reads: PendingPlacements.soon)
+//   atOnce:     the start and its first act measured together, the act pressed at once (OR-9361; the owner's review of
+//               21 December, item 5.7: "a faster frame followed by a slower first act is not a gain"): the first
+//               frame, what the world held through it taken up (a press waits for it: EngineTakeUp.soon), and the
+//               first act answered. `first` leaves the take-up to the reading between, as a player who reads first
+//               meets it; atOnce is the first act of one who does not
 //   ahead:      the same start taken up from its world made ahead (StartSnapshots, OR-2710: kept as the walk began,
 //               then taken up in a new process, as a player's is) and its first frame told; aheadFirst, its first act
 //   turn:       the median turn, every turn of the walk
@@ -98,7 +104,8 @@ export class WalkTimings {
     const between = performance.now();
     await journey.session.soon();
     EngineTakeUp.read(journey.session);
-    this.reading += performance.now() - between;
+    const taken = performance.now() - between;
+    this.reading += taken;
     this.timing(journey.session.campaign);
     const step = this.stepping();
     depths.take(journey.session.told?.question);
@@ -114,7 +121,7 @@ export class WalkTimings {
     } finally { step.restore(); this.asked.end(); }
     held.push(this.heap());
     const wide = depths.read();
-    return { ...this.started(begun, turns, costs), ...this.takenAhead(ahead.dir), ...this.turned(turns),
+    return { ...this.started(begun, turns, costs, taken), ...this.takenAhead(ahead.dir), ...this.turned(turns),
       ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
       ...this.compiled(costs), ...this.read(turns), heap: this.kept(held, turns.length), ...this.held(held),
       ...await this.hosted(),
@@ -186,12 +193,15 @@ export class WalkTimings {
   // The start's stages beside it (OR-7711): Costs' tally within PlayTool.start, the largest first, each including what
   // is within it (the campaign its installs, an install its binding); scripts/performance/start-stages.ts repeats it.
   static readonly stages = ['world', 'campaign', 'install', 'kits', 'bind', 'screen'] as const;
-  private static started(begun: number, turns: Turn[], c: ReturnType<typeof Costs.since>)
-    : Pick<Record<Walked, Reading>, 'start' | 'first'> {
-    const once = turns[0]!.ms, by = this.stages.filter(s => c[s]).map(s => `${s} ${Math.round(c[s]!.ms)}`).join(' · ');
-    return { start: { value: Math.round(begun), note: `PlayTool.start and the runner's first frame told; by its `
+  private static started(begun: number, turns: Turn[], c: ReturnType<typeof Costs.since>, held: number)
+    : Pick<Record<Walked, Reading>, 'start' | 'first' | 'atOnce'> {
+    const by = this.stages.filter(s => c[s]).map(s => `${s} ${Math.round(c[s]!.ms)}`).join(' · ');
+    const { start, first, atOnce } = StartTogether.read(begun, held, turns[0]!.ms);
+    return { start: { value: start, note: `PlayTool.start and the runner's first frame told; by its `
       + `stages: ${by || 'none noted'}` },
-      first: { value: Math.round(begun + once), note: `the start ${Math.round(begun)} ms, the first line ${Math.round(once)}` } };
+      first: { value: first, note: `the start ${start} ms, the first line ${Math.round(turns[0]!.ms)}` },
+      atOnce: { value: atOnce, note: `the start ${start} ms, what it held through the first frame taken up `
+        + `${Math.round(held)}, the first line ${Math.round(turns[0]!.ms)}` } };
   }
   // The walk's world kept as it began, in a directory of its own, and how long the keeping took.
   private static async madeAhead(o: ReturnType<typeof PlayTool.parse>, session: PlaySession)
