@@ -29,7 +29,8 @@ class Naming {
   static async on(page: Page, step: string) {
     for (let i = 0; i < 10 && await Naming.at(page) !== step; i++) {
       const was = await Naming.at(page);
-      await MonoDriver.enter(page, '.composed-rows [data-option]:not(:disabled) >> nth=0');
+      // Past the standing by the hero's card: a commoner is asked no calling (OR-8850).
+      await MonoDriver.enter(page, '.composed-rows [data-option]:not([data-option="commoner"]):not(:disabled) >> nth=0');
       await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, was,
         { timeout: 5000 });
     }
