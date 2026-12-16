@@ -182,6 +182,7 @@ Kell is listening: kellStirred(you)
 the fire is banked: banked(you)
 the fire is not banked: not banked(you)
 Kell is taken: kellTaken(you)
+Kell was never taken: not kellTaken(you)
 Kell got away: ruseFailed(you)
 the ruse is untried: not kellTaken(you) and not ruseFailed(you)
 you know Wenna's plan: knows(you, plan)
@@ -314,8 +315,13 @@ EVENT noon_hangs when it is noon and Morrow holds the mill and Aled is still ali
 SCENE IN THE PIT at pit
 * Sit in the straw and wait [when you are caged and the grate is still bolted; 60 minutes; about: Morrow's men bolted the grate. Nothing to do but listen to the yard.]
     *You sit in the straw and listen to the yard overhead.*
-* Climb out past Kell [when you are caged and the grate is unbolted; 20 minutes]
+* Climb out past Kell [when you are caged and the grate is unbolted and Kell was never taken; 20 minutes]
     *Kell walks you up through the cellar and out of the gate, his knife at your back, and leaves you on the ford road.*
+    (you are let out)
+// Kell bound with his own belt does not walk anyone anywhere (OR-8902: a gold-ignorer on gemobegi had tied him, and
+// was walked out by him): one of Morrow's riders lets the company out, and Kell, untied, watches it go.
+* Climb out past Morrow's rider [when you are caged and the grate is unbolted and Kell is taken; 20 minutes]
+    *One of Morrow's riders walks you up through the cellar and out of the gate, his knife at your back. Kell sits on the cellar steps rubbing his wrists, and spits as you pass. The rider leaves you on the ford road.*
     (you are let out)
 * Feel through the straw [once; 5 minutes; about: Old straw, a foot deep. Toll-dodgers slept on it.]
     *Under the straw your hands find a coil of rope, plaited from straw and rag. A toll-dodger made it last Michaelmas and never used it.*

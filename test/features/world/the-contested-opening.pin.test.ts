@@ -288,8 +288,9 @@ describe('the contested opening, the oubliette under the mill', () => {
 
 // A lost yard (OR-8531, OR-8532, the owner, 13 December): a thief who frees Aled and cuts the bell-rope, two of the
 // three down before Morrow, and the company yields; never one fall. Back in the pit, Aled roped in the
-// cellar again; noon heard from below and Aled hanged; Kell lets the company out on the road, and Wenna stays to cut
-// her father down. Never the town walked into at once, and never Aled said hanged while he stands in the company.
+// cellar again; noon heard from below and Aled hanged; a rider lets the company out on the road (Kell, bound on the
+// way out, never: OR-8902), and Wenna stays to cut her father down. Never the town walked into at once, and never
+// Aled said hanged while he stands in the company.
 describe('the contested opening, the oubliette under the mill', () => {
   it('drops a company that loses the yard back in the pit, to hear the noon hanging and be let out', async () => {
     const j = (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Cecily',
@@ -301,9 +302,13 @@ describe('the contested opening, the oubliette under the mill', () => {
     // Two of the three down, the thief come up from the rats' bout with a little life among them (OR-8733).
     expect(j.latest).toMatch(/falls\.[\s\S]*falls\.[\s\S]*You are beaten, and yield/);
     expect([pit(j), has(j, 'caged'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
-    for (let n = 0; n < 8 && !j.offers('Climb out past Kell'); n++) { await j.play('Sit in the straw and wait'); }
+    // Kell, taken and bound with his own belt on the way out, lets no one out: one of Morrow's riders does (OR-8902).
+    const out = 'Climb out past Morrow\'s rider';
+    for (let n = 0; n < 8 && !j.offers(out); n++) { await j.play('Sit in the straw and wait'); }
     expect(j.campaign.world.test(ModuleWriter.call('dead', 'oubliette__miller'))).toBe(true);
-    await j.play('Climb out past Kell');
+    expect(j.offers('Climb out past Kell')).toBe(false);
+    await j.play(out);
+    expect(j.latest).toMatch(/rubbing his wrists/);
     expect(j.holds('at', 'party', 'region__s1_oubliette_pit')).toBe(false);
     expect(j.latest).toMatch(/cut him down/);
     expect(j.campaign.readout.partyIds.length).toBe(1);
