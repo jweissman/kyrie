@@ -113,8 +113,10 @@ describe('a deep site, from the inn', () => {
     // their morale, and a warrior of the first, alone against three, fell to the dice it drew after; this is the
     // renewal's case, not the fight's. On the dice keyed by who draws them (OR-6302) the crossing's three beat a lone
     // warrior of the second about one fight in four (29 of 40 won over other seeds), and this world's draws are one of
-    // those, for one of the third and for two of the second too: a warrior of the fourth clears it.
-    const { s } = await Delve.start('warrior', 4);
+    // those, for one of the third and for two of the second too: a warrior of the fourth cleared it, with three Second
+    // Winds in the one fight. Since the Second Wind is the SRD 5.1's, once until a rest (OR-9341), the fourth falls at
+    // its forty-first turn: a warrior of the fifth clears it, with 3 hit points left of 41.
+    const { s } = await Delve.start('warrior', 5);
     // A second torch from the smith, for the second day.
     await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
       /^Take Ulfgar's door/, /^Buy a torch for Wenna/, /^Take Ulfgar's door/, ...Delve.road.slice(1), /^Light a torch$/,

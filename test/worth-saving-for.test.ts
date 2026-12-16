@@ -12,8 +12,11 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // not a fixed one: on the old single stream it was the fourth, on the dice keyed by who draws them (OR-6302) the
 // fourth return holds 142 and the fifth 628, so she is taken on before the sixth; on the reckoning stable under them
 // (OR-6803) the fourth holds 152, and she is taken on before the fifth. About a hundred seconds: CI's suite
-// and the night's.
-const price = 200;
+// and the night's. Her price 400 since the Second Wind is the SRD 5.1's, once until a rest (OR-9341): the warrior's
+// hurts kept, the third trip takes the second level's well of offerings, 343 brought home where the third had brought
+// 69, and 200 was earned in one trip; from the second level the careful player goes down with a potion of healing
+// and the house's greater draught (QuantityStaging.deep), what the deep there asks of a warrior who winds once.
+const price = 400;
 let played: Promise<[Awaited<ReturnType<typeof EconomyLoop.trips>>, Awaited<ReturnType<typeof EconomyLoop.trips>>]>;
 const runs = () => played ??= (async () => {
   const hired = await EconomyLoop.trips('s0', 7);

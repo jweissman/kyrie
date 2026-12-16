@@ -19,7 +19,7 @@ export class QuantityStaging {
   // The gear the company goes down with, never sold (the jar of noonlight the halls' bane, OR-1620; the cloth, herbs
   // and draught it mends a hurt with below).
   static readonly kept = new RegExp('^(torch|candle|rations|oil_firebomb|longsword|chainmail|pole|rope|lamp_oil|lantern'
-    + '|noonlight|bandages|herbs|minor_healing_potion)$');
+    + '|noonlight|bandages|herbs|minor_healing_potion|healing_potion|major_healing_potion|cloak_of_protection)$');
   // What it buys in the town, as the purse allows, by who sells it, cheapest want first: at the house, a draught (a
   // minor potion of healing, eighteen) once it can pay for one; at the shop, two torches, a ration, cloth to bind two
   // hurts below (bandages, a coin each: the cheapest mending the town sells, within reach of a poor company), and a
@@ -27,15 +27,25 @@ export class QuantityStaging {
   static readonly buys: readonly (readonly [string, string, number])[] = [['region__s1_taproom', 'minor_healing_potion', 1],
     ['region__s1_shop', 'torch', 2], ['region__s1_shop', 'rations', 1], ['region__s1_shop', 'bandages', 2],
     ['region__s1_shop', 'oil_firebomb', 1]];
+  // And once it has come back from the second level (the Company's tally, s1_deepest), what the deep there asks of a
+  // company whose warrior winds once until a rest (OR-9341): the house's greater draught and its cloak of protection
+  // out of its chest (worn at once), and a potion of healing off the store's dearer shelf, each the town's one. Bought
+  // once the old hand is with it: it saves for her first, and goes down to the second level with her.
+  static readonly deep: readonly (readonly [string, string, number])[] = [['region__s1_taproom', 'major_healing_potion', 1],
+    ['region__s1_taproom', 'cloak_of_protection', 1], ['region__s1_shop', 'healing_potion', 1]];
   static async buy(s: PlaySession, d: Stager): Promise<void> {
     await this.enlist(s, d);
-    for (const [room, kind, want] of this.buys) {
+    const below = s.campaign.world.number({ kind: 'call', name: 'region__s1_deepest', args: ['party'] }) >= 2
+      && !!this.invested.get(s);
+    for (const [room, kind, want] of [...below ? this.deep : [], ...this.buys]) {
       if (this.count(s, kind) >= want || !this.affords(s, kind)) { continue; }
       await d.walk(s, room);
       while (this.count(s, kind) < want) {
         const buy = d.ids(s).find(id => id.startsWith('buy_item(') && id.includes(`_${kind}_`));
         if (!buy || !await d.act(s, buy)) { break; }
       }
+      const wear = d.ids(s).find(id => id.startsWith('equip_item(') && id.includes(`,${kind},`));
+      if (wear && kind === 'cloak_of_protection') { await d.act(s, wear); }
     }
     await d.walk(s, 'region__s1_shop');
     // And food to go down with (OR-5442: below is hungry work, a ration within the hour of each descent and every six

@@ -6,10 +6,12 @@ import { FirstFights, type Walked } from './support/first-fights';
 // steps offer, never a trivial skirmish whose only trace is experience"). The first two fights of a life on the
 // reference seed s0 and on s4, each played by the gold-follower and by the careful player (test/support/first-fights).
 // Read 21 December: each of the eight leaves a hurt, a use spent, a thing won, a band routed or the board's bounty.
-// Not yet held: blood drawn (five of the eight draw none from warriors in mail: OR-8129), a blow taken kept into the
-// next fight (a lone warrior on s0 healed herself with her Second Wind four times in one fight: OR-9341), and the dark
-// vessel the dead of the mound leave standing on s0, broken in one blow for 165 experience and nothing else of its own
-// (OR-9343). About forty seconds, four lives: CI's suite and the night's, never the push lane's ten seconds.
+// Held since 21 December (OR-9341): a blow taken is kept into the next fight. A lone warrior on s0 had healed herself
+// with her Second Wind four times in one fight (Orsino's, back with every turn's cooldown); it is now the SRD 5.1's,
+// once until a rest, and the first fights' blows are carried into the second. Not yet held: blood drawn (five of the
+// eight draw none from warriors in mail: OR-8129), and the dark vessel the dead of the mound leave standing on s0,
+// broken in one blow for 165 experience and nothing else of its own (OR-9343). About forty seconds, four lives: CI's
+// suite and the night's, never the push lane's ten seconds.
 const walks: Walked[] = [];
 beforeAll(async () => {
   for (const seed of ['s0', 's4']) {
@@ -24,5 +26,12 @@ describe('the first fights of the reference loop', () => {
         expect([w.seed, w.player, f.command, f.traces.length > 0]).toEqual([w.seed, w.player, f.command, true]);
       }
     }
+  });
+  it('keep a blow taken: no one winds twice between rests, and a hurt of the first fight is carried into the second', () => {
+    // Read before (Orsino's Second Wind): five winds between rests (s4, the gold-follower), and none of the four lives
+    // kept a hurt of the first fight through the second; after, one, and s0's gold-follower keeps hers (9, then 6).
+    expect(Math.max(...walks.map(w => FirstFights.winded(w.history)))).toBe(1);
+    expect(walks.flatMap(w => FirstFights.carried(w).map(id => `${w.seed} ${w.player} ${id}`)).length)
+      .toBeGreaterThan(0);
   });
 });

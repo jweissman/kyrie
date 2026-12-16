@@ -108,8 +108,11 @@ describe('A Parliament of Books: the Lexicon', () => {
     // at the fifth and 40 at the fourth (44 before only a wound bled). The fourth had rested on one of those draws
     // (and the third, before techniques rested in 4fbff0a, on a Second Wind every turn). Seventh level since the
     // Scholiasts, pixies of Dexterity 18 with daggers, strike at the SRD's rate (FixedStatBlock.natural: +5, where
-    // their Strength had given them -1): four of them felled a sixth-level soldier in mail on this walk's draw.
-    const j = await Calamy.start('vask', [{ ...warrior[0]!, level: 7 }]);
+    // their Strength had given them -1): four of them felled a sixth-level soldier in mail on this walk's draw. Tenth
+    // since the Second Wind is the SRD 5.1's, once until a rest (OR-9341): the seventh had come through with 35 of 52
+    // on a Second Wind every few turns; on one, the seventh, eighth and ninth fall to the four on this walk's draw, and
+    // the tenth stands with 19 of 70.
+    const j = await Calamy.start('vask', [{ ...warrior[0]!, level: 10 }]);
     await Calamy.play(j, ...Steps.corvell, 'go:corvell_hall', 'Talk to Sir Gideon', 'left of their own accord', 'Take your leave',
       'go:crake_front', 'Talk to Absalom', 'Tell Absalom Crake you told', 'take you where the books go', 'Take your leave', 'go:crake_parlour',
       'ribbon: Take', 'go:reading_room', 'Talk to the Catalogue', 'about the Black Lexicon', 'Take your leave', 'go:gloss_wood', '=+2', '=+2',

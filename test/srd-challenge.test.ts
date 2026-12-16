@@ -33,11 +33,12 @@ describe('the challenge of the SRD kinds', () => {
     expect(BestiaryTool.won('boar/wild', 1, { warrior: 1, foes: 1 }, BestiaryTool.measured)).toBeLessThan(0.5);
     expect(BestiaryTool.won('boar/wild', 1, { warrior: 2, foes: 1 }, BestiaryTool.measured)).toBeGreaterThanOrEqual(0.5);
   }, 60000);
-  // Their 10/magic and 5/adamantine: no blade of the catalog's passes either. A warrior of the twentieth level gets
-  // enough past ten to beat the unicorn; the flesh golem no one beats.
-  it('finds only a twentieth-level warrior who beats the unicorn, and none who beats the flesh golem', () => {
-    expect([Challenge.of('unicorn'), Challenge.of('golem/flesh')]).toEqual([20, 24]);
-    expect(BestiaryTool.won('unicorn', 1, { warrior: 20, foes: 1 })).toBeGreaterThanOrEqual(0.5);
-    expect(BestiaryTool.won('unicorn', 1, { warrior: 18, foes: 1 })).toBeLessThan(0.5);
+  // Their 10/magic and 5/adamantine: no blade of the catalog's passes either. A warrior of the twentieth level had got
+  // enough past ten to beat the unicorn (20), on a Second Wind every few turns; since it is the SRD 5.1's, once until
+  // a rest (OR-9341), he wins a quarter of the tool's fights, and the unicorn measures 24 as the flesh golem does,
+  // beyond any warrior (bin/kyrie bestiary challenge unicorn, 21 December).
+  it('finds no warrior who beats the unicorn, nor the flesh golem', () => {
+    expect([Challenge.of('unicorn'), Challenge.of('golem/flesh')]).toEqual([24, 24]);
+    expect(BestiaryTool.won('unicorn', 1, { warrior: 20, foes: 1 })).toBeLessThan(0.5);
   }, 60000);
 });

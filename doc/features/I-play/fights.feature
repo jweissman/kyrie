@@ -58,6 +58,11 @@ Feature: Fights that cost
     In: the first fights of the reference loop
     Test: are two in every life, and each leaves something the world keeps beyond the experience it gave
 
+  Scenario: keep a blow taken: no one winds twice between rests, and a hurt of the first fight is carried into the second
+    Spec: test/first-fights.test.ts
+    In: the first fights of the reference loop
+    Test: keep a blow taken: no one winds twice between rests, and a hurt of the first fight is carried into the second
+
   Scenario: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
     Wanted: a fight won costs something kept after it (wounds, a spell spent) and changes what follows
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Combat with outcomes, costs and

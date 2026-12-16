@@ -139,11 +139,14 @@ class Unmapped {
 // Past the stair (OR-8551, the owner, 13 December: on tazegoze the gold led down the stair from the stones, nothing
 // was gold at the stair in the dark, and the way back up and the gold down again went round three times): in the dark
 // with a light carried, lighting it is the gold step (AimKindle), and the gold goes on into the barrow, never back up.
+// A warrior of the second level: since the Second Wind is the SRD 5.1's, once until a rest (OR-9341), the long
+// passage's fight is reckoned one that could end a lone warrior of the first, and the gold rightly turns him at the
+// barrow's mouth back up to the stair to ask Hamo to join him; this is the light's case, not the company's.
 describe('World › Gold to the deep', () => {
   it('lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones', async () => {
     const host = new EngineHost(() => undefined), places: string[] = [];
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'tazegoze', origin: 'map', opening: 'none',
-      party: [{ name: 'Randal', raceId: 'human', classId: 'warrior' }] }) as Frame;
+      party: [{ name: 'Randal', raceId: 'human', classId: 'warrior', level: 2 }] }) as Frame;
     for (let i = 0; i < 12 && !/barrow_passage$/.test(f.screen.place.id); i++) {
       places.push(f.screen.place.id);
       const pick = GoldFollower.pick(f);

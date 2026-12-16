@@ -11,10 +11,11 @@ import { ModuleWriter } from 'kyr-lang';
 // someone in the town who pays to be rid of it, the three joined below in an undercroft, and under that a vault found
 // by searching it (the owner, 1 November: "we shouldn't have to explore to start an adventuring loop").
 class Town {
-  static async start(two = false, seed = 'kite') {
+  static async start(two: boolean | 'three' = false, seed = 'kite') {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
       { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
-        ...two ? [{ name: 'Brand', raceId: 'human', classId: 'cleric' }] : []] });
+        ...two ? [{ name: 'Brand', raceId: 'human', classId: 'cleric' }] : [],
+        ...two === 'three' ? [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] : []] });
     return PlaySession.start(w.path, seed, w.source);
   }
   static async take(s: PlaySession, ...steps: RegExp[]) {
@@ -69,9 +70,11 @@ describe('under the town the company begins in', () => {
   }, 120000);
   it('has the dead raised by someone, found out by the opened graves and the chalk, and laid by the candle', async () => {
     // (A warrior and a cleric: since a foe brought to nothing stays down (CO-05), the dice fall otherwise, and a lone
-    // first-level warrior falls to the dead that turn on the living once their raiser is down.)
+    // first-level warrior falls to the dead that turn on the living once their raiser is down. A third, a second
+    // warrior: since the Second Wind is the SRD 5.1's, once until a rest (OR-9341), Wenna spends hers at the twelfth
+    // turn, where she had spent three, and falls at the thirty-second to the dead, with no candle left to pinch.)
     // In a town whose churchyard draws the raised dead (kite's draws the bone-pickers since the yard's second cause).
-    const s = await Town.start(true, 'hawk'), c = s.campaign;
+    const s = await Town.start('three', 'hawk'), c = s.campaign;
     // The crypt's bats, which come down at a light, are another fight than this one's (19 November).
     const k = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     k.commit(k.world.apply([{ kind: 'assert', call: ModuleWriter.call('region__s1_u_came', 'region__s1_u_crypt_bats') }]));
