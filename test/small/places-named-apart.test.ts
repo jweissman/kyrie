@@ -15,11 +15,13 @@ import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 const places = (text: string) => [...text.matchAll(/^\s*Place (\S+) "([^"]+)" is (wilderness|settlement|site) /gm)]
   .map(m => ({ id: m[1]!, name: m[2]!.toLowerCase() }));
 describe('a country\'s places', () => {
-  it.each([['nuvabefu'], ['subotegi'], ['tafofuwe']])('on %s are each called by a name of its own', async seed => {
-    const { region } = await WorldDrawings.of(seed, NodeBundleSource.shared);
-    const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
-    const named = places(text), twins = named.filter(p => named.some(o => o.id !== p.id && o.name === p.name));
-    expect(named.length).toBeGreaterThan(20);
-    expect(twins).toEqual([]);
+  it('are each called by a name of their own, on three countries that had twins', async () => {
+    for (const seed of ['nuvabefu', 'subotegi', 'tafofuwe']) {
+      const { region } = await WorldDrawings.of(seed, NodeBundleSource.shared);
+      const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
+      const named = places(text), twins = named.filter(p => named.some(o => o.id !== p.id && o.name === p.name));
+      expect([seed, named.length > 20]).toEqual([seed, true]);
+      expect([seed, twins]).toEqual([seed, []]);
+    }
   });
 });

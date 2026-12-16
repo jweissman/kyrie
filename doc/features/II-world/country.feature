@@ -7,7 +7,7 @@ Feature: Countries and regions
   Scenario: No two places of a country are called alike at the world level (OR-9213)
     Spec: test/small/places-named-apart.test.ts
     In: a country's places
-    Test: on nuvabefu are each called by a name of its own
+    Test: are each called by a name of their own, on three countries that had twins
 
   @OR-173 @P1 @requirement
   Scenario: Activities fictionalized without participation
