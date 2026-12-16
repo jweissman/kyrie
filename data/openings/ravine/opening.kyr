@@ -1,13 +1,13 @@
 Module ravine "The day the ground gave way" {
-  Description "A life that begins in the dark at the foot of a cut in the flank of the Numbered House: the ground gave way under you on the hill above the old road, and a salvager came down with you. A service ladder behind the House's wheel goes up through its engine gallery, and the long stair from the gallery comes out on the Landing under its brass doors.".
+  Description "A life that begins in the dark at the foot of a cut on the hill above {town}: the ground gave way under you into a House the old builders left buried there, and a salvager came down with you. Her partner Teague stands at the lip with the rope, and will not let it down until she gives up the House's copper. A service ladder behind the House's wheel goes up through its engine gallery, and the long stair from the gallery comes out at the lip.".
   Entity party: group "You".
-  // The reference country's binding of the ravine (data/situations/ravine, OR-2310), where the arcology stands (Iscoed's
-  // standing Numbered House, data/situations/arcology): the cut and the engine gallery are the opening's own rooms, in
-  // the land of the House's works; the long stair comes out on the House's Landing, the shelf under its brass doors,
-  // and the House and the country are found from there.
+  // The reference country's binding of the ravine (data/situations/ravine, OR-2310): the cut, the engine gallery and
+  // the lip of the cut are the opening's own rooms, on the hill above the town, the path from the lip going down into
+  // it. Where the arcology stands (Iscoed's Numbered House, data/situations/arcology) they lie in the land of the
+  // House's works; elsewhere in the town's hex, so that the ravine is drawn for a new life anywhere (OR-8801).
   Place floor "The foot of the cut" is room.
   Place gallery "The engine gallery" is room.
-  Place landing "The Landing" is room.
+  Place top "The lip of the cut" is room.
   // A salvager who came down the hill after the House's copper and fell with you: heard in the dark, seen by the light.
   Person salvager "{handshe}" nowhere {
     Role "a salvager who fell with you, her ankle turned". Pronouns she. Peaceable. Ancestry human. Calling thief.
@@ -15,7 +15,7 @@ Module ravine "The day the ground gave way" {
   }
   Stage ground_gave "the day the ground gave way" of ravine at floor {
     deep bound to gallery.
-    further bound to landing.
+    further bound to top.
     fellow bound to salvager.
   }
 }

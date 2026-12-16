@@ -31,8 +31,10 @@ describe('the hole, opened in the reference country', () => {
   }, 120000);
   it('is drawn beside the oubliette for a new life, s0 keeping the oubliette', () => {
     // Its knot brought to the oubliette's standard (OR-7913), it is drawn among the openings a new life in the
-    // reference game begins in; s0's own draw stays the oubliette, and asked by name, it is begun anywhere.
-    expect(StockOpenings.drawable).toEqual(['hole', 'oubliette']);
+    // reference game begins in, every one of the library's since OR-8801; s0's own draw stays the oubliette, and
+    // asked by name, it is begun anywhere.
+    expect([...StockOpenings.drawable].sort()).toEqual(['adit', 'hole', 'oubliette', 'oubliette', 'ravine',
+      'undercroft']);
     expect(StockOpenings.chosen('s0')).toBe('oubliette');
     expect(StockOpenings.chosen('subotegi')).toBe('hole');
     expect(StockOpenings.chosen('s0', 'hole')).toBe('hole');
@@ -59,6 +61,29 @@ describe('the hole, opened in the reference country', () => {
     await played('Tell Hob no provost comes back', 'pass');
     await played('Up to the');
     expect(j.campaign.world.one('at', 'party')).toMatch(/_hole_farm$/);
+    expect(broken).toEqual([]);
+  }, 60000);
+  // Drawn beside it since OR-8801, the ravine, on a census seed that draws it (sutukeba), where no arcology stands
+  // (its drawn life kept here among the reference game's, its own pin's file starting no whole world): its rooms the
+  // town's, why the company is held said as the cut is tried, Teague talked down from the rope, and up to the lip;
+  // the gold's contract read at every move.
+  it('begins a life in the ravine where it is drawn, and is talked out of it by its own words', async () => {
+    expect(StockOpenings.chosen('sutukeba')).toBe('ravine');
+    const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'sutukeba', '--as', 'human/warrior/Aud',
+      '--opening', StockOpenings.chosen('sutukeba')!]));
+    const broken: string[] = [];
+    const played = async (words: string, roll?: 'pass' | 'fail') => {
+      j.roll(roll);
+      try { await j.play(words); } finally { j.roll(); }
+      const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
+      if (b) { broken.push(`${words}: ${b}`); }
+    };
+    expect(j.campaign.installations.some(i => i.id === 'ravine')).toBe(true);
+    for (const step of ['Feel through the scree for the lantern', 'Try the climb up the cut wall']) { await played(step); }
+    expect(j.campaign.world.related('knows').some(r => r.args[0] === 'party' && /__held$/.test(r.args[1]!))).toBe(true);
+    await played('Tell Teague the copper', 'pass');
+    await played('Up to the');
+    expect(j.campaign.world.one('at', 'party')).toMatch(/_ravine_top$/);
     expect(broken).toEqual([]);
   }, 60000);
 });

@@ -24,7 +24,9 @@ import type { OriginOpening } from './origin-opening';
 // A bind's module: what another installation exports, by its id and export (the ravine's arcology.landing), where the
 // opening is staged inside a placed adventure rather than the region's own places.
 // A room's within: the place of a placed scenario it is in (the ravine's rooms in the land of the arcology's works,
-// by the placement's binding and a part of it: works, land), so that it lies in that place's hex, not the town's.
+// by the placement's binding and a part of it: works, land), so that it lies in that place's hex, not the town's;
+// where the world has not placed it, the room lies in the town's, so that the opening stands in any start's hex
+// (OR-8801: the ravine drawn for a new life in the reference game, where no arcology stands).
 // exit: the road from its last room to where the origin begins; none where the module makes its own ways out (the
 // oubliette's, gated by Morrow's holding the yard: OR-8022), bound to where the origin begins by {start}.
 // {reason} in its source: why the life came, by its origin: the origin's id where the module names a reason for it
@@ -71,8 +73,12 @@ export class StockOpenings {
   // The contested openings a new life in the reference game is drawn among (the owner, 6 December: "openings are
   // drawn across a range"; doc/design/direction-2026-12-06-contested.md), keyed by the seed alone. None is no longer
   // a draw (the owner, 6 December: "these debt openings have got to go. It needs to be all the constrained
-  // situation"): every new life there begins constrained, and its origin's errand waits for the town.
-  static readonly drawable: readonly (string | undefined)[] = ['hole', 'oubliette'];
+  // situation"): every new life there begins constrained, and its origin's errand waits for the town. Every opening
+  // of the library, each brought to the knot's standard (the owner, 19 December: "once we have more openings you
+  // should hit every opening type"; OR-8801), the oubliette, the reference game's own, twice: the seeds the specs
+  // begin on (s0, fresh1, 7) keep it, and the census's first seed (subotegi) the hole.
+  static readonly drawable: readonly (string | undefined)[] = ['hole', 'undercroft', 'ravine', 'oubliette', 'adit',
+    'oubliette'];
   static drawn(seed: string): string | undefined {
     if (!FreshSeeds.referenced(seed)) { return undefined; }
     let h = 0;
@@ -137,7 +143,7 @@ export class StockOpenings {
     const opening: Opened = { settlement: s, start: this.own(s, m, m.start), to: at.start.place,
       ...m.contested ? { contested: true } : {},
       rooms: m.rooms.map(({ within, ...r }) => ({ ...r, id: this.own(s, m, r.id), name: this.town(r.name, town),
-        ...within ? { within: this.placed(within, at.placements ?? [], m.id) } : {} })),
+        ...this.placed(within, at.placements ?? []) })),
       ...m.exit ? { exit: { id: this.own(s, m, 'exit'), from: this.own(s, m, m.exit.from),
         way: this.town(m.exit.way, town), minutes: m.exit.minutes } } : {},
       ...binds.some(([, b]) => b.region) ? { bound: binds.flatMap(([, b]) => b.region
@@ -161,13 +167,13 @@ export class StockOpenings {
       ? RegionUndertown.entry(region, s) : undefined;
     return id.replace(/\{start\}/g, start.place).replace(/\{s\}/g, settlement).replace(/\{deep\.(mouth|in)\}/g, (whole, k: 'mouth' | 'in') => entry?.[k] ?? whole);
   }
-  // The place of a placed scenario a room is within (see OpeningManifest): an opening staged in an adventure the world
-  // has not placed cannot be begun there.
-  private static placed(within: { scenario: string; place: string; part?: string }, placements: Placement[],
-    id: string): string {
-    const bound = placements.find(p => p.scenario === within.scenario && p.rid === 'region')?.bindings[within.place];
-    if (!bound) { throw new Error(`The ${id} opening is staged in ${within.scenario}, which this world has not placed`); }
-    return within.part ? `${bound}_${within.part}` : bound;
+  // The place of a placed scenario a room is within (see OpeningManifest), where the world placed it; else none, and
+  // the room is the town's.
+  private static placed(within: { scenario: string; place: string; part?: string } | undefined,
+    placements: Placement[]): { within?: string } {
+    const bound = within && placements.find(p => p.scenario === within.scenario && p.rid === 'region')
+      ?.bindings[within.place];
+    return bound ? { within: within.part ? `${bound}_${within.part}` : bound } : {};
   }
   private static town(text: string, town: string): string { return text.replace(/\{town\}/g, town); }
   // Why the life came, as the module names its reasons (why_<origin>): the origin's own, else the default.

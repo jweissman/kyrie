@@ -22,7 +22,9 @@ describe('the ravine, opened where the arcology stands', () => {
     for (const a of ['danger', 'payoff', 'knowledge', 'wonder'] as const) { expect(b.beats[a]?.acts).toBe(1); }
     expect(b.beats.undertaking?.acts).toBe(2);
     expect(b.beats.companion?.acts).toBeLessThanOrEqual(3);
-    expect(b.beats.release?.acts).toBeLessThanOrEqual(5);
+    // Six since the knot (OR-8801): Teague at the lip, or the spider on the ladder's foot, stands before the gallery,
+    // as the hole's Hob and dog do.
+    expect(b.beats.release?.acts).toBeLessThanOrEqual(6);
     expect(b.beats.release?.said).toBe('region__s1_ravine_gallery');
     expect(b.beats.chain?.said).toBe('mathematics');
     expect(b.beats.chain!.acts).toBeLessThanOrEqual(12);

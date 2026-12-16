@@ -1,5 +1,5 @@
 Module undercroft "Shut in under the shrine" {
-  Description "A storm has brought the roof of the shrine down across the trapdoor of its undercroft, and the company is shut in below in the dark. Five things are down there with it: a rat, a coin, words scratched on the wall, the trapdoor and the shrine's broken orrery. The way out is the old way through the far wall, into the barrow where the orrery's missing gear lies.".
+  Description "A storm has brought the roof of the shrine down across the trapdoor of its undercroft, and the company is shut in below in the dark. Five things are down there with it: a rat, a coin, words scratched on the wall, the trapdoor and the shrine's broken orrery. The keeper has wedged the fallen beam over the trapdoor and salted its edge against the dead, who walk the old way on a storm night. The way out is past her: talked round, answered with the shrine's office, or come round to by the old way through the far wall, into the barrow where the orrery's missing gear lies.".
   Entity party: group "Your company".
   Place cellar "the undercroft" is room.
   Place above "the shrine" is room.
@@ -14,15 +14,26 @@ Module undercroft "Shut in under the shrine" {
   // (the way out) and the orrery (strange); the fellow beside you; the way through the far wall, into the barrow;
   // and the chain: a fight there pays and gives the gear's mark, the mark makes the undertaking, and the gear set back
   // in the orrery is a wonder that teaches the stars and shows what is coming back among them.
+  // The knot (the owner, 19 December, OR-8733, as the oubliette's and the hole's: "at least three things to do to
+  // resolve the situation … You need to be able to negotiate … the first combat just comes from wandering the dungeon
+  // to find something"; OR-8801): why the company is held is a fact said at the trapdoor (the keeper has wedged the
+  // fallen beam over it and salted its edge: on a storm night the dead walk the old way, and nothing comes up out of
+  // the undercroft before first light). The keeper is resolved three ways, each a change the world keeps: talked round
+  // through the boards (persuasion, easier with her own novice's voice): she levers the beam off and owns her fright;
+  // answered with the shrine's office, which the dead cannot say (rites, easier with the novice to lead it): she
+  // levers it off and blesses the company on the steps; or left, the company come round by the old way through the far
+  // wall, the rat in its broken arch the first fight, met looking for the way out: she finds the living came round
+  // the way she salted against, and lifts the beam herself. A failed talk or office is met, and the other ways stand.
   Situation shut_in "Shut in under the shrine" at cellar {
     Incident dark "the dark the storm left you in: a light made" of party resolved when not benighted(party).
     Incident rat "a rat in the dark, by the far wall" of rat resolved when not able(rat) or routed(rat) or yielded(party, rat).
     Incident coin "an offering-coin fallen through the boards" of coin resolved when not at(coin, cellar).
     Incident words "words scratched in the whitewash" of words resolved when state(words, read).
     Incident orrery "the broken orrery, faintly lit" of orrery resolved when state(orrery, turning).
-    Core trapdoor "the trapdoor, pinned from above: the way out" of trapdoor resolved when been(party, deep) or state(trapdoor, open).
-    Turn "the far wall opens on the old way" when archFound(party).
-    Done when been(party, deep).
+    Incident trapdoor "the trapdoor, pinned and salted from above: the way out" of trapdoor resolved when been(party, deep) or state(trapdoor, open).
+    Core keeper "the keeper over the trapdoor: talked round, answered with the office, or come round to by the old way" of keeper resolved when keeperDone(party).
+    Turn "the keeper lets the living up, or the far wall opens on the old way" when keeperDone(party).
+    Done when been(party, deep) or been(party, above).
   }
 
   // What the tables draw by the country: what lives down here, what is left to eat, the instrument and its gear, and
@@ -61,7 +72,8 @@ Module undercroft "Shut in under the shrine" {
   }
   Relation archFound(group).
   Rule arch_found when knows(party, way_found) and not archFound(party) { Assert archFound(party). }
-  Event rat_gone at cellar when (not able(rat) or routed(rat)) and not archFound(party) "Low on the far wall, where the rat came from, bricks have fallen out of an old arch. Cold air breathes out of the hole, and the smell of earth." teaches way_found.
+  Query ratClear(a: group) means not able(rat) or routed(rat) or yielded(a, rat).
+  Event rat_gone at cellar when ratClear(party) and not archFound(party) "Low on the far wall, where the rat came from, bricks have fallen out of an old arch. Cold air breathes out of the hole, and the smell of earth." teaches way_found.
 
   // ── The coin (to take): an offering fallen through the boards from the dish above ───────────────────────────────
   Kind offering_kind "an offering-coin" like steel_coin worth 2 described "A silver coin with the shrine's sun struck on it, fallen through the boards from the offering-dish above.".
@@ -85,7 +97,50 @@ Module undercroft "Shut in under the shrine" {
   }
   Passage hatch "the steps up through the trapdoor" is passage between cellar and above opening when state(trapdoor, open) "The trapdoor will not lift: the roof is down across it above.".
   // From above, once the company has come round: the fallen beam levered off it.
-  Event keeper_sees at above when gotOut(party) "{keeper} straightens from the roof-beam the storm brought down across the trapdoor. 'You came round by the shut way?' A long look. 'Nobody has been through there in my years here.'" then { }
+  // Why the company is held, said as the trapdoor is tried: the keeper above it, salting it against the dead.
+  Entity held: fact "The keeper has wedged the fallen roof-beam over the trapdoor and salted its edge. On a storm night the dead walk the old way under the shrine, she believes, and nothing comes up out of the undercroft before first light.".
+  Event keeper_heard at cellar when state(trapdoor, pinned) and not keeperDone(party) and not knows(party, held) "Salt trickles down through the crack, and {keeper}'s voice comes after it: 'Stay down there. Nothing comes up out of the undercroft till the storm is over.' {fellow} whispers: 'She thinks we're the dead, come up from the barrow.'" teaches held then { }
+  Relation keeperTalked(group) private. Relation keeperDeaf(group) private. Relation keeperAnswered(group) private.
+  Relation keeperUnsure(group) private.
+  // Out by the old way, the keeper is left over a trapdoor the living have gone from: resolved by their getting out,
+  // and come round to as they come into the shrine (keeper_sees).
+  Query keeperDone(a: group) means keeperTalked(a) or keeperAnswered(a) or gotOut(a).
+  Entity keeper_let: fact "The keeper lifted the beam off the undercroft for a living voice, and owns she was afraid.".
+  Entity keeper_blessed: fact "The keeper heard the shrine's office said under the boards, and blessed the company on the steps.".
+  Entity keeper_shamed: fact "The keeper salted the living in on a storm night. They came round by the old way she salted against.".
+  // Talked round, through the boards: the dead do not ask for the novice's supper.
+  Entity dc_keeper_fear: difficulty "against her fear of the dead".
+  Initially Set toBeat(dc_keeper_fear) to 15.
+  Rule dc_keeper_eased when travelsWith(fellow, party) and toBeat(dc_keeper_fear) > 10 { Set toBeat(dc_keeper_fear) to 10. }
+  Action talk_keeper(actor: group, site: place) "Tell {keeper} through the boards that you are living" {
+    Description "Talked round, she levers the beam off. Fail, and she will hear no more voices from under the boards.".
+    Requires able(actor) and at(actor, cellar) and at(actor, site) and not benighted(actor) and knows(actor, held)
+      and state(trapdoor, pinned) and not keeperDone(actor) and not keeperDeaf(actor).
+    Time 5 minutes.
+    Resolve check(actor, persuasion, dc_keeper_fear).
+    On success { Assert keeperTalked(actor). Assert state(beam, shifted). Assert knows(actor, keeper_let). }
+    On failure { Assert keeperDeaf(actor). }
+    Result "A long quiet over the boards. Then the beam grinds off the trapdoor, and {keeper} stands at the top of the steps with a lamp, the rain behind her. 'Living,' she says. 'I was afraid. Come up.'".
+    Otherwise "'The dead say that too,' says {keeper}, and more salt comes down through the crack.".
+  }
+  // Answered with the shrine's office, which the dead cannot say.
+  Entity dc_keeper_office: difficulty "against the office's every verse".
+  Initially Set toBeat(dc_keeper_office) to 14.
+  Rule dc_office_eased when travelsWith(fellow, party) and toBeat(dc_keeper_office) > 10 { Set toBeat(dc_keeper_office) to 10. }
+  Action office_keeper(actor: group, site: place) "Say the shrine's evening office up through the boards" {
+    Description "The dead cannot say it, the keeper holds. Stumble, and she takes it for their mockery.".
+    Requires able(actor) and at(actor, cellar) and at(actor, site) and not benighted(actor) and knows(actor, held)
+      and state(trapdoor, pinned) and not keeperDone(actor) and not keeperUnsure(actor).
+    Time 5 minutes.
+    Resolve check(actor, rites, dc_keeper_office).
+    On success { Assert keeperAnswered(actor). Assert state(beam, shifted). Assert knows(actor, keeper_blessed). }
+    On failure { Assert keeperUnsure(actor). }
+    Result "Verse by verse, the office goes up through the boards, and at the last {keeper}'s voice takes up the response. The beam grinds off the trapdoor. She meets you on the steps with salt on her hands, and makes the shrine's sign over each of you.".
+    Otherwise "You stumble on the third verse. 'Near enough to fool a living ear,' says {keeper}. 'Not mine.'".
+  }
+  // Come round by the old way: the living out by the way she salted against, and the beam lifted for them.
+  Event keeper_sees at above when gotOut(party) and at(party, above) and not keeperTalked(party) and not keeperAnswered(party) and not knows(party, keeper_shamed) "{keeper} straightens from the roof-beam the storm brought down across the trapdoor, salt still in her fist. 'You came round by the shut way?' A long look. 'And I salted it against you.' She levers the beam off the trapdoor herself." teaches keeper_shamed then {
+    Assert state(beam, shifted). }
   Thing beam "the fallen roof-beam" at above {
     State down "A roof-beam the storm brought down lies across the floor, over the trapdoor to the undercroft.".
     State shifted "The fallen roof-beam lies pushed aside, clear of the trapdoor.".
@@ -119,7 +174,8 @@ Module undercroft "Shut in under the shrine" {
   Observe companion_seen near fellow of fellow when not benighted(party) and not travelsWith(fellow, party) "{fellow} is pressed against the wall at the foot of the steps, white in the lamplight.".
 
   // ── The barrow: the old way, a fight that pays, and the gear's mark ──────────────────────────────────────────────────
-  Passage oldway "the old way through the far wall" is passage between cellar and deep hidden until way_found taking 10 minutes.
+  // The rat stands in the broken arch it comes and goes by: the first fight, met looking for the way out (OR-8801).
+  Passage oldway "the old way through the far wall" is passage between cellar and deep hidden until way_found taking 10 minutes opening when ratClear(party) "The rat sits up in the broken arch and will not give it up.".
   Person brood "the old buck rat" at deep {
     Role "the biggest of the rats that come and go by the old way, as big as a cat, keeping their nest". Species rat. Numbers 1. Level 1. Temperament territorial. Lair deep.
     Warns "Where the old way comes out, a buck rat as big as a cat stands up over a nest of rags and bones and does not give ground.".
@@ -138,8 +194,14 @@ Module undercroft "Shut in under the shrine" {
   Rule got_out when been(party, deep) and not gotOut(party) { Assert gotOut(party). }
   Objective shut_in_out when not benighted(party) and not travelsWith(fellow, party) and not archFound(party) and not gotOut(party) toward fellow, cellar "{fellow} is shut in down here with you. Keep together, and find the way out.".
   Objective shut_in_way when travelsWith(fellow, party) and state(trapdoor, closed_down) and not archFound(party) and not gotOut(party) toward trapdoor "Get out of the undercroft: the steps go up to the trapdoor.".
-  Objective shut_in_rats when state(trapdoor, pinned) and not archFound(party) and not gotOut(party) "The trapdoor is pinned from above. The rats get in and out of here somehow: find the way they go.".
-  Objective shut_in_arch when archFound(party) and not gotOut(party) toward deep "Go out by the old way through the far wall, the way the rats go.".
+  // Led first to the talk, while it is untried (as the hole's Hob and the oubliette's Morrow: never the fight as the
+  // one golden path); the talk spent, to the office or the old way.
+  Objective shut_in_keeper when state(trapdoor, pinned) and knows(party, held) and not keeperTalked(party) and not keeperAnswered(party) and not keeperDeaf(party) and not gotOut(party) "{keeper} has salted the trapdoor against the dead. Tell her you are living.".
+  Objective shut_in_office when state(trapdoor, pinned) and knows(party, held) and keeperDeaf(party) and not keeperAnswered(party) and not keeperUnsure(party) and not archFound(party) and not gotOut(party) "{keeper} will not hear a voice from under the boards. Say the shrine's office up to her, or find the way the rats go.".
+  Objective shut_in_rats when state(trapdoor, pinned) and not archFound(party) and not gotOut(party) and (not knows(party, held) or (keeperDeaf(party) and keeperUnsure(party))) "The trapdoor is pinned from above. The rats get in and out of here somehow: find the way they go.".
+  Objective shut_in_rat when archFound(party) and not ratClear(party) and not state(trapdoor, open) and not gotOut(party) toward rat "The rat sits up in the broken arch of the old way. Get past it.".
+  Objective shut_in_arch when archFound(party) and ratClear(party) and not state(trapdoor, open) and not gotOut(party) toward deep "Go out by the old way through the far wall, the way the rats go.".
+  Objective shut_in_up when state(trapdoor, open) and not been(party, above) and not gotOut(party) toward above "The trapdoor stands open. Up the steps into the shrine.".
   Objective shut_in_nest when gotOut(party) and not knows(party, gear_mark) and not state(orrery, turning) toward brood "The rats nest where the old way comes out. Whatever they carried off from the shrine is in their nest.".
   Objective shut_in_gear when knows(party, gear_mark) and not state(orrery, turning) and not carries(party, gear) toward further "The brass tooth is from the orrery's missing gear: find the rest of it, where the rats' runs go.".
   Objective shut_in_home when carries(party, gear) and not state(orrery, turning) toward orrery "Bring the brass gear back to the orrery in the undercroft.".

@@ -6,12 +6,22 @@ Module adit "Under the fall" {
   // scrapings turned up, kept; the seam of starstone in the drift wall, a wonder (OR-440); and the prop lifted, the way
   // out. Said here over the facts the declarations below keep; the lint holds it to having its turn and its core, and
   // to each incident being one the play can resolve.
+  // The knot (the owner, 19 December, OR-8733, as the oubliette's and the hole's; OR-8801): why the company is held is
+  // a fact said once the badger no longer stands between it and the prop (Ivor Lloyd, who cuts the lord's coal out of
+  // the old drift by night, sits on the prop's far end to keep in the boy who saw his cart). Ivor is resolved four
+  // ways, each a change the world keeps: talked round (persuasion, through the gap over the prop, light or none): he
+  // lifts the prop and goes home; hailed by Dai, whose father he owes (sure, with Dai along): he lifts it for the boy;
+  // tricked (deception: the reeve's men on the road): he runs with his cart, the prop left down for the company to lift;
+  // or paid with the old pinch-bar the badger's scrapings turned up: he levers the prop up with it and goes off with
+  // it. The badger in the drift, two ways past it (fought, or fed the bread into its sett), is the first fight, met
+  // looking for the way out. A failed talk or trick is met, and the other ways stand.
   Situation under_the_fall "Under the fall" at fall {
     Incident dark "the dark the roof left you in: a light made, or the wall felt along" of party resolved when not benighted(party) or been(party, gallery).
     Incident bread "the bread and cheese dropped where the roof came in" of bait resolved when not at(bait, fall).
     Incident boy "Dai Probert, afraid of the beast in the drift, to be got out" of dai resolved when travelsWith(dai, party) or grateful(dai, party).
     Incident badger "an old boar badger standing its ground in the drift" of badger resolved when not able(badger) or routed(badger) or yielded(party, badger).
-    Core prop "the fallen prop across the old drift: the way out" of prop resolved when state(prop, raised).
+    Incident prop "the fallen prop across the old drift: the way out" of prop resolved when state(prop, raised).
+    Core ivor "Ivor Lloyd on the prop's far end: talked off, hailed by Dai, tricked or paid" of ivor resolved when ivorDone(party).
     Turn "the prop comes up, and beyond it the dark is grey" when state(prop, raised).
     Done when at(party, mouth).
   }
@@ -53,25 +63,90 @@ Module adit "Under the fall" {
   Observe bar_lies near old_bar of old_bar as sign when at(old_bar, drift) "The old pinch-bar lies in the badger's scrapings, red with rust, its point still true.".
   // The way out: a prop fallen across the end of the old drift, lifted by two, levered by one with the old bar, or
   // heaved by one at a cost; not while the badger stands its ground between you and it.
-  Query clear(a: group) means not able(badger) or routed(badger) or yielded(a, badger).
+  Query clear(a: group) means not able(badger) or routed(badger) or yielded(a, badger) or fed(badger).
+  // The second way past the badger: the bread and cheese thrown into its sett, and it goes in after them.
+  Relation fed(group) private.
+  Action feed_badger(actor: group, site: place) "Throw your bread and cheese into the badger's sett" {
+    Description "A badger will eat anything. It might go in after it, and stay in.".
+    Requires able(actor) and at(actor, drift) and at(actor, site) and not benighted(actor) and holding(actor, bait_kind)
+      and able(badger) and not routed(badger) and not yielded(actor, badger) and not fed(badger).
+    Time 2 minutes.
+    On success { Spend bait_kind from actor. Assert fed(badger). Retract at(badger, drift). }
+    Result "The cloth lands in the sett's mouth. The badger stops its chattering, sniffs, and backs in after it. Crunching, then nothing.".
+  }
+  // Why the company is held, said once the badger no longer stands between it and the prop: the man on its far end.
+  Person ivor "Ivor Lloyd" at mouth {
+    Role "a coal-cutter who works the old drift by night, with no leave from the lord". Pronouns he. Peaceable. Ancestry human.
+  }
+  Entity held: fact "Ivor Lloyd cuts the lord's coal out of the old drift by night. Dai saw his cart, and Ivor sits on the far end of the fallen prop to keep the boy in until he has thought what to do.".
+  Event ivor_heard at drift when at(party, drift) and clear(party) and at(ivor, mouth) and not knows(party, held) "Over the fallen prop the dark is grey, and a pipe glows in it. 'That you, Probert's boy?' a man says. 'You stay in there and forget my cart.'" teaches held then { }
+  Relation ivorTalked(group) private. Relation ivorDeaf(group) private. Relation ivorTricked(group) private.
+  Relation ivorWise(group) private. Relation ivorPaid(group) private. Relation ivorHailed(group) private.
+  Query ivorDone(a: group) means ivorTalked(a) or ivorTricked(a) or ivorPaid(a) or ivorHailed(a).
+  Entity ivor_home: fact "Ivor Lloyd lifted the prop off the old drift and went home with his cart. He will cut no more coal there.".
+  Entity ivor_hailed: fact "Ivor Lloyd lifted the prop for Probert's boy, whose father he owes, and went off with his cart.".
+  Entity ivor_fled: fact "Ivor Lloyd ran with his cart, sure the reeve's men were on the road.".
+  Entity ivor_paid: fact "Ivor Lloyd levered the prop up with the old pinch-bar, and went off with it.".
+  Entity dc_ivor_fear: difficulty "against his fear of the reeve".
+  Initially Set toBeat(dc_ivor_fear) to 15.
+  Action talk_ivor(actor: group, site: place) "Tell Ivor over the fallen prop that nobody will hear of his coal" {
+    Description "Talked round, he lifts the prop and goes home. Fail, and he has heard enough.".
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+      and at(ivor, mouth) and not ivorDone(actor) and not ivorDeaf(actor).
+    Time 5 minutes.
+    Resolve check(actor, persuasion, dc_ivor_fear).
+    On success { Assert ivorTalked(actor). Assert state(prop, raised). Retract at(ivor, mouth). Assert knows(actor, ivor_home). }
+    On failure { Assert ivorDeaf(actor). }
+    Result "The pipe glows twice. 'Nobody,' Ivor says. 'Nor the boy.' The prop comes up on his shoulder, a lump of shale kicked under it, and his cart goes off down the hill.".
+    Otherwise "'That's what they all say,' says Ivor, and settles his weight on the prop.".
+  }
+  Action hail_ivor(actor: group, site: place) "Let Dai call Ivor off the fallen prop" {
+    Description "Dai's father cut coal beside Ivor for twenty years.".
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+      and at(ivor, mouth) and travelsWith(dai, actor) and not ivorDone(actor).
+    Time 3 minutes.
+    On success { Assert ivorHailed(actor). Assert state(prop, raised). Retract at(ivor, mouth). Assert knows(actor, ivor_hailed). }
+    Result "'Ivor Lloyd,' Dai calls, 'my da carried you home from the Plough twice this winter.' A long quiet. Then the prop comes up on Ivor's shoulder, and his cart goes off down the hill.".
+  }
+  Entity dc_ivor_reeve: difficulty "against his wits".
+  Initially Set toBeat(dc_ivor_reeve) to 14.
+  Action trick_ivor(actor: group, site: place) "Shout that the reeve's men are on the road" {
+    Description "Believed, he runs with his cart and leaves the prop down. Seen through, he will hear no more.".
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+      and at(ivor, mouth) and not ivorDone(actor) and not ivorWise(actor).
+    Time 3 minutes.
+    Resolve check(actor, deception, dc_ivor_reeve).
+    On success { Assert ivorTricked(actor). Retract at(ivor, mouth). Assert knows(actor, ivor_fled). }
+    On failure { Assert ivorWise(actor). }
+    Result "The pipe drops. Boots, a horse cursed, and cart-wheels going off down the hill fast. The prop is still down.".
+    Otherwise "Ivor laughs. 'The reeve's abed till noon.'".
+  }
+  Action pay_ivor(actor: group, site: place) "Push the old pinch-bar out under the fallen prop to Ivor" {
+    Description "A good bar, and a coal-cutter's want.".
+    Requires able(actor) and at(actor, drift) and at(actor, site) and clear(actor) and knows(actor, held)
+      and at(ivor, mouth) and not ivorDone(actor) and holding(actor, crowbar).
+    Time 3 minutes.
+    On success { Spend crowbar from actor. Assert ivorPaid(actor). Assert state(prop, raised). Retract at(ivor, mouth). Assert knows(actor, ivor_paid). }
+    Result "A hand takes the bar. Its point goes in under the prop from outside, and the prop comes up groaning. Ivor goes off down the hill with his cart and the bar.".
+  }
   Passage drift_end "the end of the old drift" is passage between drift and mouth opening when state(prop, raised) "A pit-prop lies across the end of the drift, its end wedged in the floor. It has to be lifted first.".
   Hazard prop_strain "The weight of the prop" means { Deal (1d4) physical damage to ally unless strength save against (12). }
   Action lift_together(actor: group, site: place) "Lift the fallen prop with Dai" {
-    Requires able(actor) and clear(actor) and at(actor, site) and at(prop, site) and state(prop, down) and travelsWith(dai, actor).
+    Requires able(actor) and clear(actor) and at(actor, site) and at(prop, site) and state(prop, down) and travelsWith(dai, actor) and not at(ivor, mouth).
     Time 2 minutes.
     On success { Assert state(prop, raised). }
     Result "Dai takes one end and you the other. On three it comes up, and he kicks a lump of shale under it.".
   }
   Action lever_prop(actor: group, site: place) "Lever the fallen prop up with the old bar" {
     Requires able(actor) and clear(actor) and at(actor, site) and at(prop, site) and state(prop, down) and not benighted(actor)
-      and holding(actor, crowbar) and not travelsWith(dai, actor).
+      and holding(actor, crowbar) and not travelsWith(dai, actor) and not at(ivor, mouth).
     Time 2 minutes.
     On success { Assert state(prop, raised). }
     Result "The bar's point under the prop, your weight on the end of it, and the prop comes up groaning: enough to kick a lump of shale under it.".
   }
   Action heave_alone(actor: group, lifter: member, site: place) "Heave the fallen prop up alone; {lifter} takes the weight" {
     Requires able(actor) and clear(actor) and at(actor, site) and at(prop, site) and state(prop, down) and memberOf(lifter, actor)
-      and awake(lifter) and not benighted(actor) and not travelsWith(dai, actor) and not holding(actor, crowbar).
+      and awake(lifter) and not benighted(actor) and not travelsWith(dai, actor) and not holding(actor, crowbar) and not at(ivor, mouth).
     Time 2 minutes. Resolve expose(prop_strain, lifter).
     On success { Assert state(prop, raised). }
     Result "A shoulder under the prop, a long breath, and it comes up a hand's breadth: enough to kick a lump of shale under it.".
@@ -80,7 +155,7 @@ Module adit "Under the fall" {
   Hazard blind_strain "The prop's weight, in the dark" means { Deal (1d6) physical damage to ally unless strength save against (13). }
   Action heave_blind(actor: group, lifter: member) "Feel along the fallen prop in the dark and heave; {lifter} takes the weight" {
     Requires able(actor) and clear(actor) and at(actor, drift) and benighted(actor) and state(prop, down) and memberOf(lifter, actor)
-      and awake(lifter).
+      and awake(lifter) and not at(ivor, mouth).
     Time 5 minutes. Resolve expose(blind_strain, lifter).
     On success { Assert state(prop, raised). }
     Result "A barked knee finds the prop. A shoulder under it, blind, and it comes up; a lump of shale kicked under it by feel holds it there. Beyond it the dark is grey.".

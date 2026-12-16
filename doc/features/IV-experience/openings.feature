@@ -387,7 +387,27 @@ Feature: Openings
       staged only where the arcology stands (Iscoed), so it wants a staging in the reference country first; the adit is
       Iscoed's own, its prose the fen's | the owner, 19 December (asks/2026-12-19-opening-variation-economy.md), split by
       open-1219 from OR-7913
-    Status: open (19 Dec)
+    Spec: test/features/world/the-undercroft-opening.pin.test.ts
+    In: the undercroft, opened in the reference country
+    Test: begins a life in it where it is drawn, and is talked out of it by its own words
+    Status: closed (19 Dec, open2-1219): every opening of the library brought to the knot's standard and drawn for a
+      new life (StockOpenings.drawable: the hole, the undercroft, the ravine, the oubliette twice, the adit; s0, fresh1
+      and 7 keep the oubliette, subotegi the hole). The undercroft: the keeper has salted the trapdoor against the dead
+      (held, said at the trapdoor), resolved three ways: talked round through the boards (persuasion, eased by her
+      novice: she lifts the beam, keeper_let), answered with the shrine's office (rites: keeper_blessed), or left, the
+      company out by the old way past the rat in its arch (the first fight), the keeper come round to in the shrine
+      (keeper_shamed). The ravine: Teague, the salvager's partner, holds the rope at the lip for the House's copper
+      (held), resolved four ways: talked down (teague_home), bought with the scree's purse (teague_paid), tricked off the
+      lip and the cut climbed by a roll each failure eases (teague_fled), or met at the top by the service ladder past
+      the spider on its foot (the first fight) and fought (teague_sworn; won, teague_took); its rooms the town's where
+      no arcology stands (StockOpenings.placed). The adit: Ivor Lloyd, a coal-thief, sits on the prop's far end (held),
+      resolved four ways: talked round (ivor_home), hailed by Dai (ivor_hailed), tricked (ivor_fled, the prop then
+      lifted) or paid the old pinch-bar (ivor_paid); the badger, the first fight, got past by a bout or the bread fed
+      into its sett; its prose the road's and the hill's, not the fen's. Proved headlessly, each path by its words, the
+      gold's contract read after every move: the-undercroft.pin and the-ravine.pin (fragments, GoldBreach),
+      under-the-fall.pin (whole lives), and a life begun where each is drawn (tapagado, sutukeba, hetujedo) talked out
+      of it (the-undercroft-opening, the-ravine-opening, under-the-fall). The census's openings 2 to 5 of 5
+      (start-census.baseline, ratchets.json's quantity.openings, the world gate's baseline) · before: open (19 Dec)
     How: the hole's knot as the pattern (data/situations/hole: a holder on the way out, a dc_ eased by a companion, a
       failure met, the means guarded by the first fight); StockOpenings.drawable; scripts/quantity/baseline.json
     When: M22-beta, World

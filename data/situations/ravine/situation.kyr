@@ -1,5 +1,5 @@
 Module ravine "Fallen into the ravine" {
-  Description "The ground gave way in the flank of the old House, and the company has fallen into the ravine it opened, beside another who fell with it, hurt. Five things are down there with it: a cave spider, a purse in the scree, numbers painted on the cut wall, the sheer wall itself, and a wheel of the House still turning in the dark. The way out is the service ladder behind the wheel, up through the House's levels.".
+  Description "The ground gave way in the flank of the old House, and the company has fallen into the ravine it opened, beside another who fell with it, hurt. Five things are down there with it: a cave spider, a purse in the scree, numbers painted on the cut wall, the sheer wall itself, and a wheel of the House still turning in the dark. Teague, the salvager's partner, stands at the lip of the cut with the rope, and will not let it down until she gives up the House's copper. The way out is past him: talked, bought or tricked away from the rope, or come up to by the service ladder behind the wheel, through the House's levels.".
   Entity party: group "Your company".
   Place ravine "the ravine" is room.
   Place deep "the gallery" is room.
@@ -12,15 +12,24 @@ Module ravine "Fallen into the ravine" {
   // (strange); the one who fell with you, hurt; the service ladder behind the wheel, up into the House's engine
   // gallery; and the chain: the pack-rat nesting in the gallery fought pays and gives the wheel's mark, the mark makes the
   // undertaking, and the governor set back in the wheel is a wonder that teaches the count and shows what it runs to.
+  // The knot (the owner, 19 December, OR-8733, as the oubliette's and the hole's; OR-8801): why the company is held is
+  // a fact said as the cut is tried (Teague, the salvager's partner, at the lip with the rope: they fell out over the
+  // House's copper, and he lets no rope down until she gives it up). Teague is resolved four ways, each a change the
+  // world keeps: talked round (persuasion, easier with the salvager, who knows him): he lets the rope down and goes
+  // home; bought off with the purse from the scree: he lets it down and goes with it; tricked (deception: the lip is
+  // going under him): he runs, the rope left coiled at the top, and the cut is climbed by a roll each failure eases; or
+  // met at the top, come up by the service ladder past the spider at its foot (the first fight, met looking for the
+  // way out), and fought, a bout: beaten, he runs off sworn to have the copper yet; winning, he takes it.
   Situation fallen "Fallen into the ravine" at ravine {
     Incident dark "the dark at the foot of the cut: a light made" of party resolved when not benighted(party).
     Incident spider "a cave spider on the cut wall" of spider resolved when not able(spider) or routed(spider) or yielded(party, spider).
     Incident purse "a purse in the scree" of purse resolved when not at(purse, ravine).
     Incident numbers "the numbers painted on the cut wall" of numbers resolved when state(numbers, read).
     Incident wheel "the wheel still turning in the wall" of wheel resolved when state(wheel, true_count).
-    Core cut "the cut wall, sheer: the way out" of cut resolved when been(party, deep).
-    Turn "the service ladder behind the wheel" when ladderFound(party).
-    Done when been(party, deep).
+    Incident cut "the cut wall, sheer: the way out" of cut resolved when been(party, deep) or been(party, further).
+    Core teague "Teague at the lip with the rope: talked down, bought, tricked or fought" of teague resolved when teagueDone(party).
+    Turn "Teague is gone from the rope" when teagueDone(party).
+    Done when (been(party, deep) or been(party, further)) and teagueDone(party).
   }
 
   // What the tables draw by the country: the water in the dark, the purse, the wheel and what its count runs to.
@@ -56,10 +65,11 @@ Module ravine "Fallen into the ravine" {
   }
   Relation ladderFound(group).
   Rule ladder_found when knows(party, way_found) and not ladderFound(party) { Assert ladderFound(party). }
+  Query spiderClear(a: group) means not able(spider) or routed(spider) or yielded(a, spider).
   // Out of the cut, the spider goes up it into the light: it does not wait at the foot for the company to come back.
   Event spider_climbs at deep when gotOut(party) and at(spider, ravine) and able(spider) and not routed(spider) "Below, in the cut, something pale goes up the wall past the turning wheel, and is gone toward the strip of sky." then {
     Retract at(spider, ravine). }
-  Event spider_gone at ravine when (not able(spider) or routed(spider)) and not ladderFound(party) "Where the spider went, behind the turning wheel, iron rungs go up into the dark: a service ladder, its foot buried in the scree." teaches way_found.
+  Event spider_gone at ravine when spiderClear(party) and not ladderFound(party) "Where the spider went, behind the turning wheel, iron rungs go up into the dark: a service ladder, its foot buried in the scree." teaches way_found.
 
   // ── The purse (to take): someone fell here before you ───────────────────────────────────────────────────────────
   Kind purse_kind "a salvager's purse" like steel_coin worth 3 described "A leather purse gone hard with damp, a few coins in it, and a thread still tied to its neck.".
@@ -78,8 +88,87 @@ Module ravine "Fallen into the ravine" {
   Thing cut "the cut wall" at ravine {
     State untried "The walls of the cut go up forty feet to the strip of sky, raw rock below and the House's broken floors above.".
     State tried "The cut wall is sheer and rotten: it comes away in your hands at the height of a man. Not with the one beside you hurt.".
+    State roped "A rope hangs down the cut wall from the lip, knotted every yard.".
     Change climb "Try the climb up the cut wall" from untried to tried.
   }
+  Passage rope "the rope up the cut wall" is climb between ravine and further opening when state(cut, roped) "The cut wall is sheer and rotten, and the rope is at the top.".
+  // Why the company is held, said as the cut is tried: the partner at the lip, and the copper between them.
+  Entity held: fact "Teague, the salvager's partner, stands at the lip of the cut with the rope. They fell out over the House's copper, and he lets no rope down until she gives it up.".
+  Event teague_heard at ravine when state(cut, tried) and at(teague, further) and able(teague) and not knows(party, held) "Grit comes down from the lip, and a man looks over against the strip of sky, a coil of rope on his shoulder. 'Hurt, are you?' he calls. 'Give up the copper, and you get the rope.' {fellow} spits. 'Teague. My partner, till this morning.'" teaches held then { }
+  // Gone from the rope, he leaves it where he stood: let down, or coiled at the top for a climber to reach.
+  Person teague "Teague" at further {
+    Role "Teague, the salvager's partner, who keeps the rope at the lip of the cut". Ancestry human. Numbers 1. Level 1. Temperament territorial. Lair further. Pronouns he.
+    Carries club.
+    Warns "At the lip of the cut stands a salvager with a coil of rope on his shoulder and a club in his fist. He does not put either down.".
+    Comes "Teague comes at you with the club.".
+    Pleads "Teague throws down the club and runs off over the hill.".
+  }
+  Initially Set encounterXp(teague) to 20.
+  Initially Assert yields(teague).
+  Relation teagueTalked(group) private. Relation teagueDeaf(group) private. Relation teagueTricked(group) private.
+  Relation teagueWise(group) private. Relation teaguePaid(group) private. Relation sworn(group, group).
+  Query teagueDone(a: group) means not at(teague, further) or not able(teague) or routed(teague) or yielded(a, teague).
+  Query teagueHolds() means at(teague, further) and able(teague) and not routed(teague).
+  Entity teague_home: fact "Teague let the rope down the cut and went home over the hill. The copper is the salvager's.".
+  Entity teague_paid: fact "Teague let the rope down for the purse from the scree, and went off with it.".
+  Entity teague_fled: fact "Teague ran off over the hill, sure the lip of the cut was going under him.".
+  Entity teague_sworn: fact "Teague ran off over the hill, sworn to have the House's copper off the salvager yet.".
+  Entity teague_took: fact "Teague took the salvager's copper and went off over the hill with it.".
+  Entity dc_teague_greed: difficulty "against his greed".
+  Initially Set toBeat(dc_teague_greed) to 15.
+  Rule dc_teague_eased when travelsWith(fellow, party) and toBeat(dc_teague_greed) > 10 { Set toBeat(dc_teague_greed) to 10. }
+  Action talk_teague(actor: group, site: place) "Tell Teague the copper is no use to a partner left in a hole" {
+    Description "Talked round, he lets the rope down and goes home. Fail, and he has heard enough.".
+    Requires able(actor) and at(actor, ravine) and at(actor, site) and not benighted(actor)
+      and knows(actor, held) and teagueHolds() and not teagueTalked(actor) and not teagueDeaf(actor).
+    Time 5 minutes.
+    Resolve check(actor, persuasion, dc_teague_greed).
+    On success { Assert teagueTalked(actor). Assert state(cut, roped). Retract at(teague, further). Assert knows(actor, teague_home). }
+    On failure { Assert teagueDeaf(actor). }
+    Result "A long quiet at the lip. 'Nine years,' Teague says at last. 'Have it, then.' The rope comes down the cut wall, knotted every yard, and his boots go off over the hill.".
+    Otherwise "'The copper, then the rope,' says Teague, and sits down on the lip to wait.".
+  }
+  Entity dc_teague_fear: difficulty "against his fear of the cut".
+  Initially Set toBeat(dc_teague_fear) to 14.
+  Rule dc_teague_fear_eased when travelsWith(fellow, party) and toBeat(dc_teague_fear) > 10 { Set toBeat(dc_teague_fear) to 10. }
+  Action trick_teague(actor: group, site: place) "Shout up to Teague that the lip is going under him" {
+    Description "Believed, he runs and leaves the rope at the top. Seen through, he will hear no more.".
+    Requires able(actor) and at(actor, ravine) and at(actor, site) and not benighted(actor)
+      and knows(actor, held) and teagueHolds() and not teagueTricked(actor) and not teagueWise(actor).
+    Time 5 minutes.
+    Resolve check(actor, deception, dc_teague_fear).
+    On success { Assert teagueTricked(actor). Retract at(teague, further). Assert knows(actor, teague_fled). }
+    On failure { Assert teagueWise(actor). }
+    Result "A fistful of scree thrown up past him, and a yell. Teague looks down at his feet, and is gone off the lip at a run. The rope lies coiled at the top where he dropped it.".
+    Otherwise "Teague stamps on the lip. 'Rock,' he says. 'Same as yesterday.'".
+  }
+  Action pay_teague(actor: group, site: place) "Throw the purse from the scree up to Teague" {
+    Description "Someone else's coins, for the rope.".
+    Requires able(actor) and at(actor, ravine) and at(actor, site) and not benighted(actor)
+      and knows(actor, held) and teagueHolds() and holding(actor, purse_kind).
+    Time 3 minutes.
+    On success { Spend purse_kind from actor. Assert teaguePaid(actor). Assert state(cut, roped). Retract at(teague, further). Assert knows(actor, teague_paid). }
+    Result "Teague catches the purse one-handed and weighs it. The rope comes down the cut wall, knotted every yard, and he goes off over the hill.".
+  }
+  // Tricked away, the rope lies coiled at the top: the cut climbed to it, a roll each failure eases.
+  Entity dc_cut: difficulty "against the rotten wall".
+  Initially Set toBeat(dc_cut) to 16.
+  Action climb_cut(actor: group, site: place) "Climb the rotten wall to the rope at the top" {
+    Description "Forty feet of rotten rock, and the rope coiled at the lip. Each try finds more holds.".
+    Requires able(actor) and at(actor, ravine) and at(actor, site) and not benighted(actor) and state(cut, tried)
+      and not at(teague, further) and not state(cut, roped).
+    Time 10 minutes.
+    Resolve check(actor, climbing, dc_cut).
+    On success { Assert state(cut, roped). }
+    On failure { Decrease toBeat(dc_cut) by 2. }
+    Result "Hold by rotten hold to the lip, and over it. You let Teague's rope down for the rest.".
+    Otherwise "A hold comes away, and you slide back into the scree. You know the wall better for it.".
+  }
+  // Fought at the top, come up by the ladder: beaten, he runs off sworn; the company beaten, he takes the copper.
+  Event teague_runs at further when routed(teague) and at(party, further) and not sworn(teague, party) "'That copper's mine yet,' Teague says, and runs off over the hill." teaches teague_sworn then {
+    Assert sworn(teague, party). Retract at(teague, further). Assert state(cut, roped). }
+  Event teague_takes at further when yielded(party, teague) and at(party, further) and not knows(party, teague_took) "Teague has the copper out of {fellow}'s bag while you are down. 'Nine years,' he says, and goes off over the hill with it." teaches teague_took then {
+    Retract at(teague, further). Assert state(cut, roped). }
 
   // ── The wheel (strange): the House's, still turning, its governor lost ─────────────────────────────────────────────
   Kind governor_kind "the wheel's governor" like bronze_bearing worth 0 weighing 1 described "Two brass balls on a hinged spindle, the length of your forearm, a wheel stamped on the boss.".
@@ -107,7 +196,8 @@ Module ravine "Fallen into the ravine" {
   Observe companion_seen near fellow of fellow when not benighted(party) and not travelsWith(fellow, party) "{fellow} sits in the scree with one leg out straight before her, her face grey in the light.".
 
   // ── The House's levels: the ladder, a fight that pays, and the wheel's mark ─────────────────────────────────────────
-  Passage ladder "the service ladder behind the wheel" is ladder between ravine and deep hidden until way_found taking 10 minutes.
+  // The spider holds the ladder's foot: the first fight, met looking for the way out (OR-8801).
+  Passage ladder "the service ladder behind the wheel" is ladder between ravine and deep hidden until way_found taking 10 minutes opening when spiderClear(party) "The spider sits on the ladder's foot, its legs drawn in. It will not let you by.".
   // A rat, not a machine of the House: a species written `like` another is drawn with the other's looks and likeness
   // (a sweeping-engine like a rat had been told as "a brown rat of the barns": OR-2429).
   Person tender "the pack-rat" at deep {
@@ -127,11 +217,17 @@ Module ravine "Fallen into the ravine" {
 
   // ── What the company is after ────────────────────────────────────────────────────────────────────────────────────
   Relation gotOut(group).
-  Rule got_out when been(party, deep) and not gotOut(party) { Assert gotOut(party). }
+  Rule got_out when (been(party, deep) or been(party, further)) and not gotOut(party) { Assert gotOut(party). }
   Objective fallen_out when not benighted(party) and not travelsWith(fellow, party) and not ladderFound(party) and not gotOut(party) toward fellow, ravine "{fellow} fell with you, and she is hurt. Keep together, and find a way up.".
   Objective fallen_way when travelsWith(fellow, party) and state(cut, untried) and not ladderFound(party) and not gotOut(party) toward cut "Get out of the ravine: the cut wall goes up to the sky.".
-  Objective fallen_spider when state(cut, tried) and not ladderFound(party) and not gotOut(party) "The cut wall will not be climbed. The spider gets in and out of here somehow: find the way it goes.".
-  Objective fallen_ladder when ladderFound(party) and not gotOut(party) toward deep "Climb out by the service ladder behind the wheel.".
+  // Led first to the talk, while it is untried (as the hole's Hob: never the fight as the one golden path); the talk
+  // spent, to the trick, the purse or the ladder.
+  Objective fallen_teague when state(cut, tried) and teagueHolds() and knows(party, held) and not teagueTalked(party) and not teagueDeaf(party) and not gotOut(party) "Teague holds the rope at the lip, for the copper. Talk him out of it.".
+  Objective fallen_past when state(cut, tried) and teagueHolds() and teagueDeaf(party) and not ladderFound(party) and not gotOut(party) "Teague will not hear you. Trick him, buy the rope, or find the way the spider goes.".
+  Objective fallen_spider when state(cut, tried) and not teagueHolds() and not state(cut, roped) and not ladderFound(party) and not gotOut(party) "Teague is gone, and the rope with him at the top. Climb to it, or find the way the spider goes.".
+  Objective fallen_hold when ladderFound(party) and not spiderClear(party) and not state(cut, roped) and not gotOut(party) toward spider "The spider sits on the foot of the service ladder. Get past it.".
+  Objective fallen_ladder when ladderFound(party) and spiderClear(party) and not state(cut, roped) and not gotOut(party) toward deep "Climb out by the service ladder behind the wheel.".
+  Objective fallen_rope when state(cut, roped) and not gotOut(party) and not been(party, further) toward further "The rope hangs down the cut wall. Up it, and out.".
   Objective fallen_tender when gotOut(party) and not knows(party, wheel_mark) and not state(wheel, true_count) toward tender "Something nests in the engine gallery and carries off what shines. Whatever came out of the wheel's hub, it took.".
   Objective fallen_governor when knows(party, wheel_mark) and not state(wheel, true_count) and not carries(party, governor) toward further "The pack-rat's runs go up the long stair: find the wheel's governor in its hoard by the door.".
   Objective fallen_home when carries(party, governor) and not state(wheel, true_count) toward wheel "Bring the governor back down to the wheel in the ravine.".

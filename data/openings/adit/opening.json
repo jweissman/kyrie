@@ -6,4 +6,4 @@
     { "id": "mouth", "name": "the old drift's mouth above {town}" }
   ],
   "start": "fall",
-  "exit": { "from": "mouth", "way": "the drove road down into {town}", "minutes": 20 } }
+  "exit": { "from": "mouth", "way": "the road down into {town}", "minutes": 20 } }
