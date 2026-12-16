@@ -65,7 +65,9 @@ export interface PlayerSnapshot {
   // when.
   knowledge: { id: string; text: string; source?: 'seen' | 'did' | 'found' | 'heard' | 'read'; from?: string; at?: number;
     // Heard from someone, and since seen or found for itself: a report borne out.
-    confirmed?: true }[];
+    confirmed?: true;
+    // Taught by a sight of the view (its observation's view sight): it says itself where the place lies and how far.
+    placed?: true }[];
   assumptions: { id: string; text: string }[];
   deadlines: { situation: string; pressure: string; at: number; passed: boolean }[];
   capabilities?: { name: string; providers: string[] }[];

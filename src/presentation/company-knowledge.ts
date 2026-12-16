@@ -1,4 +1,4 @@
-import { EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex } from 'kyr-lang';
+import { Caches, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex } from 'kyr-lang';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
@@ -7,6 +7,18 @@ import { Outcome } from './outcome';
 // What the company knows, and how: seen with its own eyes, found in a source, read, or heard from someone; and when
 // it learned it.
 export class CompanyKnowledge {
+  // The facts a sight of the view teaches (an observation's view sight: its bearing, how far off, what is seen), by
+  // module: known by the view, never by "To the north, " in their words (OR-5201).
+  private static readonly sighted = Caches.make<object, Set<string>>({ name: 'facts a sight teaches', layer: 'player',
+    scope: 'world', weigh: this.weighed, most: 2 });
+  private static weighed(this: void, _module: object, facts: Set<string>): number { return 64 + facts.size * 48; }
+  private static sights(campaign: Campaign): Set<string> {
+    const module = campaign.module, kept = this.sighted.get(module);
+    if (kept) { return kept; }
+    const made = new Set((module.observations ?? []).flatMap(o => o.view?.part === 'sight' && o.teaches ? [o.teaches] : []));
+    this.sighted.set(module, made);
+    return made;
+  }
   static of(campaign: Campaign, actor: string, labels: Map<string, string>): PlayerSnapshot['knowledge'] {
     const world = campaign.world, learned = this.learned(campaign, actor), reached = this.reached(campaign, actor);
     // A fact with no words is a mark an author keeps (the brother knelt by the cart), not something to be told.
@@ -15,7 +27,7 @@ export class CompanyKnowledge {
     // a drover freed held, the salt-pans fuelled going cold (FH-25).
     // Nor a wonder met (OR-440): its discovery is known and kept, but the thing is told where it stands, not carried as
     // a note (the first day's load, FH-25); the Book's own place for the wonders met is OR-460.
-    const spent = CompanyKnowledge.over(world);
+    const spent = CompanyKnowledge.over(world), sights = this.sights(campaign);
     const wonders = new Set(world.relates('wonder') ? world.related('wonder').map(r => r.args[1]!) : []);
     const known = EntityIndex.of(campaign.module.entities).ordered(world.related('knows', actor).map(r => r.args[1]!))
       .filter(e => e.name && !spent.has(e.id) && !wonders.has(e.id));
@@ -35,7 +47,7 @@ export class CompanyKnowledge {
       return { id: e.id, text: ObservationText.render(e.name, world), ...source ? { source } : {},
         ...told && (seen || found || read || reached.has(e.id) || this.borne(world, actor, e.id))
           ? { confirmed: true as const } : {},
-        ...from ? { from } : {}, ...by ? { at: by.at } : {} };
+        ...from ? { from } : {}, ...by ? { at: by.at } : {}, ...sights.has(e.id) ? { placed: true as const } : {} };
     });
   }
   // What was learnt in play by an act that names no source of its own (no witnessing, no telling written for it): the

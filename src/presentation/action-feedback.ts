@@ -159,13 +159,13 @@ export class ActionFeedbackView {
     burn: 'It does not take the flame.' };
   // Where something learned leads, when nothing said where it is: somewhere to set out for now, and how far (the lone
   // tower joined the journeys unsaid, after the opened graves: play 7, M17-42).
-  private static leads(campaign: Campaign, learned: { id: string; text: string }[],
+  private static leads(campaign: Campaign, learned: { id: string; text: string; placed?: true }[],
     known: Set<string>): { leads?: string[] } {
     const world = campaign.world;
     if (!learned.length || !world.relates('leadsTo')) { return {}; }
     const said = learned.map(k => k.text).join(' ').toLowerCase(), told = world.related('leadsTo');
     // A sight from somewhere high says itself where the place lies and how far ("To the north, not far off: …").
-    const placed = new Set(learned.filter(k => /^To the [a-z-]+, /.test(k.text)).map(k => k.id));
+    const placed = new Set(learned.filter(k => k.placed).map(k => k.id));
     const places = [...new Set(told.filter(r => learned.some(k => k.id === r.args[0]) && !placed.has(r.args[0]!))
       .map(r => r.args[1]!))].filter(place => !told.some(r => r.args[1] === place && known.has(r.args[0]!)));
     const leads = places.flatMap(place => {
