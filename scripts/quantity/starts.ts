@@ -17,6 +17,7 @@ import { EngineStarts } from '../../web/engine/engine-starts';
 import { Scenarios } from '../../web/scenarios';
 import { NoviceCountry } from '../novice-country';
 import { QuantityDungeon } from './dungeon';
+import { QuantityTwins } from './twins';
 import { RegionUndertown } from '../../src/world/region-undertown';
 import type { Reading } from './measures';
 
@@ -42,6 +43,8 @@ export interface Start {
   dungeon?: { name: string; minutes: number; held: number; kind?: string; levels?: number; bosses?: string[];
     caches?: number[] }; inHex: boolean;
   situations: string[]; placed: string[]; ms: number;
+  // Each name two places the map can show are called by, with what installs each (QuantityTwins, OR-9213).
+  twins?: string[];
 }
 export interface Drawn { seed: string; terrain: string; archetype?: string; opening?: string; encounters: string[] }
 export class QuantityStarts {
@@ -113,7 +116,7 @@ export class QuantityStarts {
       sites: this.sites(rooms, town?.id ?? '', at.opening),
       ...dungeon ? { dungeon } : {}, inHex: !!dungeon && dungeon.minutes <= this.hex,
       situations: this.situations(c, at.opening), placed: [...new Set(placements.map(p => p.scenario))].sort(),
-      ms: Math.round(performance.now() - t) };
+      twins: QuantityTwins.of(c).map(x => QuantityTwins.said(x)), ms: Math.round(performance.now() - t) };
   }
   // The town's own rooms, those of what is staged in it besides (a room grown in the barley): every place it contains.
   private static rooms(c: Campaign, town: string): Entity[] {

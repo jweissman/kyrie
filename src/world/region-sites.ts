@@ -202,11 +202,35 @@ export class RegionSites {
     return RegionGeography.compass(centre, seat.spot);
   }
   // Where a site is, as people say it: the wild country it stands in, or which way it lies from the settlement.
+  // A site in its own stretch of country names that stretch, and no two stretches are called alike: where an earlier
+  // site's stretch is already called by its way from the town (the woods south of Riverview), this one is called by
+  // its way from the next nearest settlement, then by how it looks (OR-9213: two places called the woods south of
+  // Riverview in one country).
   static where(seat: Seat, region: Region): string {
     const zone = RegionGeography.atlas(region).zones.find(z => z.id === seat.site.zone);
     if (zone) { return zone.naming.name; }
-    const side = RegionGeography.compass(RegionGeography.spot(region, seat.town.cell!), seat.spot);
-    return `the ${RegionGeography.country[region.terrain] ?? 'country'} ${side === 'here' ? 'around' : `${side} of`} ${seat.town.name}`;
+    const taken = new Set<string>();
+    for (const other of RegionGeography.seats(region)) {
+      if (other.site.zone !== undefined && RegionGeography.atlas(region).zones.some(z => z.id === other.site.zone)) {
+        continue;
+      }
+      const name = this.ways(other, region).find(n => !taken.has(n))
+        ?? `the ${RegionGeography.country[region.terrain] ?? 'country'} about ${this.seenAs(other, region)}`;
+      if (other.site.id === seat.site.id) { return name; }
+      taken.add(name);
+    }
+    return this.ways(seat, region)[0]!;
+  }
+  // A site's stretch of country by its way from each settlement, the one it is reached from first, then the nearest.
+  private static ways(seat: Seat, region: Region): string[] {
+    const land = RegionGeography.atlas(region).land, country = RegionGeography.country[region.terrain] ?? 'country';
+    const cell = seat.site.cell!, towns = [seat.town, ...region.settlements
+      .filter(s => s !== seat.town && s.cell !== undefined)
+      .sort((a, b) => Terrain.distance(land, a.cell!, cell) - Terrain.distance(land, b.cell!, cell))];
+    return towns.map(town => {
+      const side = RegionGeography.compass(RegionGeography.spot(region, town.cell!), seat.spot);
+      return `the ${country} ${side === 'here' ? 'around' : `${side} of`} ${town.name}`;
+    });
   }
   // Whether the folk call a work by something other than what its letters say.
   private static worn(region: Region, site: Region['sites'][number]): boolean {

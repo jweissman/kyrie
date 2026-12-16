@@ -119,6 +119,9 @@
   },
   "unusual": {
    "floor": 100
+  },
+  "apart": {
+   "floor": 100
   }
  }
 }

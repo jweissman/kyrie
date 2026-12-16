@@ -109,10 +109,11 @@ export class RegionRoads {
     const roads = RegionGeography.roads(region), owns = roads.map(r => this.own(r, region));
     const i = roads.findIndex(r => r.way === road.way);
     if (i < 0) { return this.own(road, region); }
-    const [way, on, out] = (['way', 'on', 'out'] as const).map(key => this.told(roads, owns, i, key));
-    return { ...owns[i]!, way: way!, on: on!, out: out! };
+    // Its land too: two roads over one river had each crossed a land called the vale of that river (OR-9213).
+    const [way, on, out, land] = (['way', 'on', 'out', 'land'] as const).map(key => this.told(roads, owns, i, key));
+    return { ...owns[i]!, way: way!, on: on!, out: out!, land: land! };
   }
-  private static told(roads: Road[], owns: WayNames[], i: number, key: 'way' | 'on' | 'out'): string {
+  private static told(roads: Road[], owns: WayNames[], i: number, key: 'way' | 'on' | 'out' | 'land'): string {
     const name = owns[i]![key], alike = roads.filter((_, j) => owns[j]![key] === name);
     if (!/\p{Lu}/u.test(name) || alike.length < 2) { return name; }
     const nearer = this.nearer(roads[i]!).name;
@@ -148,7 +149,9 @@ export class RegionRoads {
         on: `the ${bridge ? 'bridge over' : 'ford of'} the ${name}`,
         scene: `${bridge ? draw.pick(this.bridges) : draw.pick(this.fords)}`.replaceAll('{river}', name)
           .replaceAll('{to}', to.name) };
-      case 'wood': return { land: name, way: `the road through ${name}`, kind: 'road',
+      // The road's own stretch of the wood, not the wood: a land called as the wood is had been a second place of the
+      // wood's name in the country (OR-9213: on nuvabefu two places called Darkwood, the wood and its road's land).
+      case 'wood': return { land: `the ${name} road`, way: `the road through ${name}`, kind: 'road',
         out: `the ${name} road`, on: `the ${name} road`,
         scene: draw.pick(this.woods).replaceAll('{wood}', name) };
       case 'pass': return { land: `the ${name}`, way: `the top of the ${name}`, kind: 'road',

@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Countries and regions
 
+  Scenario: No two places of a country are called alike at the world level (OR-9213)
+    Spec: test/small/places-named-apart.test.ts
+    In: a country's places
+    Test: on nuvabefu are each called by a name of its own
+
   @OR-173 @P1 @requirement
   Scenario: Activities fictionalized without participation
     Wanted: Activities fictionalized without participation: the Fun Friday pins say what is done and remember it, but

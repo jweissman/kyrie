@@ -228,6 +228,12 @@ export class Reckon {
     return QuantityStarts.share(r.starts, s => Object.values(s.basics).every(Boolean), 'without');
   }
   static unusual(r: Readings): Reading { return QuantityStarts.share(r.starts, s => s.unusual.length > 0, 'without'); }
+  // Starts whose world calls no two places the map can show alike (QuantityTwins, OR-9213).
+  static apart(r: Readings): Reading {
+    const share = QuantityStarts.share(r.starts, s => !s.twins?.length, 'with two places of one name');
+    const twins = (r.starts ?? []).flatMap(s => (s.twins ?? []).map(t => `${s.seed} ${t}`));
+    return twins.length ? { ...share, note: `${share.note}; ${twins.slice(0, 6).join('; ')}` } : share;
+  }
   static staged(r: Readings): Reading { return QuantityStarts.situationsMet(r.starts); }
   static sites(r: Readings): Reading { return QuantityStarts.sitesMet(r.starts); }
   static deepkinds(r: Readings): Reading { return QuantityStarts.deepKinds(r.starts); }
