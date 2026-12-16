@@ -74,8 +74,10 @@ describe('one question on the frame', () => {
   });
   it('carries the resting scene\'s menu and the books, which a client draws as they are', async () => {
     const t = await Tiny.start(lane, { horizon: ['probing'] });
-    const at = asked(t), { marks, ways, books, ...resting } = at.menu, frame = at.frame;
-    expect([at.question.marks, at.question.ways, at.question.books]).toEqual([marks, ways, books]);
+    const at = asked(t), { marks, ways, books, lenses, ...resting } = at.menu, frame = at.frame;
+    // Each lens over the place, the question's own (LensQuestion, OR-8098 rule 6), worked out with the menu.
+    expect([at.question.marks, at.question.ways, at.question.books, at.question.lenses])
+      .toEqual([marks, ways, books, lenses]);
     expect(at.question.resting).toEqual(resting);
     expect(Object.keys(MenuTree.framed(told(t)))).not.toContain('menu');
     expect(QuestionMenu.drawn(frame, 'here', [])).toEqual(MenuTree.opened(resting, []));
