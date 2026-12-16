@@ -242,8 +242,10 @@ export class QuantityExpeditions {
     at: { place?: string; been: Set<string>; tried: Set<string>; most: number; avoided: string[];
       sought: Set<string>; shunned: Set<string>; met: { n: number }; arrival: { room: string; bands: Set<string> } }) {
     // Whoever is there is fought where the company's own reckoning says it would not fall (slight, fair or hard, and
-    // not mortal); one it says could end a life is gone round.
-    const ids = this.ids(s), c = s.campaign, attacks = ids.filter(id => id.startsWith('attack('));
+    // not mortal); one it says could end a life is gone round. One that lets the company be is left be (OR-9121: the
+    // barrow's tunnel-guards, talked round on s0's second trip, had been fallen on at its fourth).
+    const ids = this.ids(s), c = s.campaign, attacks = ids.filter(id => id.startsWith('attack(')
+      && !c.world.test({ kind: 'call', name: 'tolerates', args: [QuantityCaution.band(id), 'party'] }));
     const beyond = new Set(attacks.filter(id => QuantityCaution.mortal(s, QuantityCaution.band(id))));
     at.avoided.push(...[...beyond].filter(id => !at.avoided.includes(id)));
     const fight = attacks.find(id => !beyond.has(id));
