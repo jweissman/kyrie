@@ -107,6 +107,8 @@ export interface AppState {
   // What is focused in the lens turned on, outermost first: a thing that did not fit its four, then a run of its acts
   // alike (a riddle's words): see LensFocus.
   focused?: string[];
+  // The page of the lens's question shown, at what is focused (LensQuestion.key): the first where none is said.
+  paged?: number;
   // A journey made on the map: the way it went, to the hex it came to (the town, or where on the road it was stopped),
   // your mark walking it before what came of it is told, and told when it has (see JourneyCourse).
   walking?: { way: number[]; done: () => void; known?: number[] };

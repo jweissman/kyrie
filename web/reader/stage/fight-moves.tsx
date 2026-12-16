@@ -140,7 +140,7 @@ export class FightMoves {
       <div className="hand-detail" aria-live="polite">
         <div className="aiming kind-ways">
           {turning && <FightMoves.More row={turning} go={more} />}
-          <FightMoves.Quiet action="panel-back" act={FightHand.back} go={() => go(back)} label="Back" />
+          <FightMoves.Quiet action="panel-back" row={FightHand.back} go={() => go(back)} label="Back" />
         </div>
         {said}
       </div>
@@ -148,18 +148,18 @@ export class FightMoves {
   }
   // A row of the hand that opens a level of it (a kind of move, More…), the engine's (FightHand), in place of the rows.
   static KindRow({ row, to, go }: { row: Choice; to: string; go: (node: string) => void }) {
-    return <ChoiceRow.Button className="move kind" data={{ action: 'panel', panel: to }} act={row.id}
+    return <ChoiceRow.Button className="move kind" data={{ action: 'panel', panel: to, choice: row.id }}
       onClick={() => go(to)} label={Typography.curl(row.label)} />;
   }
   // The next page of a level of the hand (a kind's moves, whom), the engine's More… (rule 9: counted among the four).
   static More({ row, go }: { row: Choice; go: () => void }) {
-    return <ChoiceRow.Button className="move quiet" data={{ action: 'more-moves' }} act={row.id} onClick={go}
+    return <ChoiceRow.Button className="move quiet" data={{ action: 'more-moves', choice: row.id }} onClick={go}
       plain="neutral" label={row.label} aside={row.note ?? ''} />;
   }
   // Out of aiming, or of a kind opened, a level at a time (Escape does the same): a row of the one menu, quiet beside
   // the moves (OR-05), never a button of the page's own (OR-94).
-  static Quiet({ action, go, label, act }: { action: string; go: () => void; label: string; act?: string }) {
-    return <ChoiceRow.Button className="move quiet" data={{ action }} {...act ? { act } : {}} onClick={go} plain="neutral"
+  static Quiet({ action, go, label, row }: { action: string; go: () => void; label: string; row?: string }) {
+    return <ChoiceRow.Button className="move quiet" data={{ action, choice: row }} onClick={go} plain="neutral"
       label={label}
       extra={<kbd className="row-key">Esc</kbd>} />;
   }

@@ -3,6 +3,7 @@ import { AtHand } from './at-hand';
 import { GlanceStage } from './glance';
 import { Pastime } from './pastime';
 import { Wayfinder } from './wayfinder';
+import { LensFocused } from './lens-focused';
 
 export type Part = 'go' | 'look' | 'wait';
 
@@ -39,7 +40,7 @@ export class Explorer {
     const inner = Object.keys((lens && app.state.frame?.leaf.glance?.lenses?.[lens]?.leaves) ?? {});
     const ways = [...part === 'look' ? GlanceStage.holders(app, 'things') : [], ...inner];
     app.setState({ exploring: part, hovered: held?.id, kept: part ? false : app.state.kept, keyed: false,
-      focused: undefined,
+      focused: undefined, paged: undefined,
       open: held ? [...new Set([...held.opens, ...ways])] : ways.length ? ways : app.state.open });
   }
   // The keys while one is open: up and down through its own choices only, Enter on the one they are on (or the way
@@ -70,7 +71,7 @@ export class Explorer {
     }
     // Out of a focus first, a level at a time (see LensFocus), then out of the lens.
     if (key === 'Escape' || key === 'Backspace') {
-      if (app.state.focused?.length) { app.setState({ focused: app.state.focused.slice(0, -1) }); } else { app.explore(); }
+      if (app.state.focused?.length) { LensFocused.out(app); } else { app.explore(); }
       return true;
     }
     return /^[1-9]$/.test(key);

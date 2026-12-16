@@ -44,6 +44,8 @@ describe('a lens\'s question', () => {
     const focused = asked.levels[first.to[chest!.id]!]!;
     expect(focused.focused).toEqual(['thing:chest']);
     expect(focused.rows).toHaveLength(4);
+    // Out of it (Leave it for now, or Escape), the page the chest stands on.
+    expect(focused.back).toBe(LensQuestion.first);
   });
 });
 const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
