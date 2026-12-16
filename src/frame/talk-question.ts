@@ -5,6 +5,7 @@ import { TalkFocus } from '../presentation/talk-focus';
 import type { Counter } from '../presentation/trade-model';
 import type { Frame } from '../creation/protocol';
 import { Fold, type Leaf } from '../presentation/fold';
+import { Attest } from '../presentation/attest';
 import { Emphasis } from '../presentation/emphasis';
 import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
@@ -171,7 +172,7 @@ export class TalkQuestion {
     const hidden = traded?.hidden ?? [...order, ...trades && !leads ? ['trade' as const] : []]
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {}, rows,
-      marks: this.marks(rows, replies, { services: counted, hidden,
+      marks: this.marks(rows, replies, { services: counted, hidden, leave: this.left(g, who, talk, replies),
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
   }
   // Every colour the talk bears on its first page where it can be: one past the page's More… takes the place of the
@@ -232,10 +233,25 @@ export class TalkQuestion {
   // Back from trading, of what is to be said beside the trade (the owner's play, 3 December: the debt's coin in hand at
   // the creditor's counter, "Pay your debt" gold in the talk behind it, and nothing gold in the trade; OR-7352).
   private static marks(rows: Choice[], replies: Record<string, Leaf[]>,
-    of: { services: Choice[]; hidden: Choice[]; talk: Choice[] }): Record<string, Leaf[]> {
-    return Object.fromEntries(rows.map(r => [r.id, r.id === this.trade ? this.fold(replies, of.services)
+    of: { services: Choice[]; hidden: Choice[]; talk: Choice[]; leave: Record<string, Leaf[]> }):
+    Record<string, Leaf[]> {
+    return Object.fromEntries(rows.map(r => [r.id, of.leave[r.id]
+      ?? (r.id === this.trade ? this.fold(replies, of.services)
       : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden)
-        : r.id === TradeQuestion.back ? this.fold(replies, of.talk) : replies[r.id] ?? []]));
+        : r.id === TradeQuestion.back ? this.fold(replies, of.talk) : replies[r.id] ?? [])]));
+  }
+  // The leave, where nothing to be said here carries the aim on and its next step lies at the place: the aim's gold
+  // alone, of that step (OR-9501). The leave had borne nothing, so that a talk the aim had led into, its topic put,
+  // left the page with no gold on it, and the oubliette's builder had made Wenna's plan an act of the pit.
+  private static left(g: Frame['leaf']['glance'], who: string, talk: Talk, replies: Record<string, Leaf[]>):
+    Record<string, Leaf[]> {
+    if (Object.values(replies).some(ls => ls.some(l => this.aimed(l)))) { return {}; }
+    const steps = (g?.acts ?? []).filter(a => a.continues && a.subject !== who)
+      .map(a => Fold.step(a.choice, [Attest.only(Attest.witness(g, a.choice), 'undertaking')])).filter(l => this.aimed(l));
+    return steps.length ? { [talk.leave.id]: steps } : {};
+  }
+  private static aimed(l: Leaf): boolean {
+    return l.witnesses.some(w => w.aspects.includes('undertaking'));
   }
   // A ware bought for each of the company in turn is folded by each of its buyings.
   private static fold(replies: Record<string, Leaf[]>, cs: Choice[]): Leaf[] {

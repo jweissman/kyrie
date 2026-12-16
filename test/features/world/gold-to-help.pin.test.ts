@@ -171,3 +171,22 @@ describe('World › One thread of gold to the help', () => {
     expect(f.screen.place.id).toBe('region__s1_ud_haulage_pump');
   }, 120000);
 });
+
+// World › The leave carries the aim on (OR-9501). A talk the gold had led into, its topic put, had nothing gold on it:
+// the leave bore nothing, the aim's next step out at the place, and the gold-follower left only because it leaves a
+// talk with nothing gold (the oubliette's builder had made Wenna's plan an act of the pit for it). Where the place's
+// gold carries the aim on, the talk's leave bears it.
+describe('World › The leave carries the aim on', () => {
+  it('leaves Hadrian at the shrine by gold, the aim followed, on pufopude', async () => {
+    const talks: { who: string; gold: string[] }[] = [];
+    await GoldFollower.walk('pufopude', 'order', 12, (f: Frame) => {
+      const talk = f.question?.talk;
+      if (!talk || !f.screen.aims?.some(a => a.followed)) { return; }
+      talks.push({ who: talk.talk.subject.name, gold: GoldFollower.rows(f).filter(x => x.tone === 'gold')
+        .map(x => x.row.command ?? x.row.id) });
+    });
+    expect(talks.map(t => t.who)).toContain('Hadrian');
+    expect(talks.filter(t => !t.gold.length)).toEqual([]);
+    expect(talks.find(t => t.who === 'Hadrian')!.gold.some(c => /^take_leave\(/.test(c))).toBe(true);
+  }, 60000);
+});
