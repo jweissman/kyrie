@@ -31,12 +31,25 @@ const words = [new RegExp(`\\.(test|exec)\\(\\s*[^)]*\\b${field}\\b`),
   /\.(test|exec)\(\s*n\s*\)/];
 const ids = [/\.(id|command|choice|act|does)\??\.(startsWith|endsWith|includes)\(/,
   /\/\^?[a-z_]+[:#(_][^/\n]*\/[gimsuy]*\.(test|exec)\([^)]*\b(id|command|choice|act|does)\b/];
+// Classified outside semantic inference (the owner's review of 21 December, item 3: "if it is punctuation or
+// grammatical formatting only, classify it outside semantic inference"), each by what it reads and why it decides
+// nothing: they are named here, never silently skipped, and the census's counts are of what is left.
+const formatting: [file: string, read: RegExp, why: string][] = [
+  ['web/reader/route-card.tsx', /way\.name\.endsWith/, 'a stretch of road\'s title cut from its context, the towns it lies '
+    + 'between: the words the engine made, said in two parts; nothing is chosen by them'],
+  ['web/reader/stage/place-stage.tsx', /s\.note\?\.startsWith\(first\)/, 'a why not said again where the note already '
+    + 'begins with it: a comparison of two strings the engine made, for wording alone'],
+  ['web/reader/board/board.ts', /\^hex:/, 'the map\'s own selection key for a cell, the page\'s and no engine id'],
+];
 class Census {
+  static classified(f: string, line: string): boolean {
+    return formatting.some(([file, read]) => f === file && read.test(line));
+  }
   static of(): { words: string[]; ids: string[] } {
     const root = join(import.meta.dir, '../..'), out = { words: [] as string[], ids: [] as string[] };
     for (const f of [...new Glob('web/reader/**/*.{ts,tsx}').scanSync(root)].sort()) {
       readFileSync(join(root, f), 'utf8').split('\n').forEach((line, i) => {
-        if (line.trim().startsWith('//')) { return; }
+        if (line.trim().startsWith('//') || Census.classified(f, line)) { return; }
         if (words.some(r => r.test(line))) { out.words.push(`${f}:${i + 1}`); } else if (ids.some(r => r.test(line))) {
           out.ids.push(`${f}:${i + 1}`);
         }
@@ -49,8 +62,10 @@ class Census {
 describe('the page\'s reads of words', () => {
   it('are no more than they were', () => {
     const { words: w, ids: d } = Census.of();
-    expect(w.length).toBeLessThanOrEqual(5);
-    expect(d.length).toBeLessThanOrEqual(1);
+    // Left (21 December): the map's signs read from a place's name (hex-land, board-field, board-places), wanting the
+    // world's kind of each place on the land (a town's approach, a way into wild country, a tower's shape).
+    expect(w.length).toBeLessThanOrEqual(3);
+    expect(d.length).toBe(0);
     expect(w.length + d.length).toBeGreaterThan(0);
   });
   it('read no note, moment, roll, panorama or level from its words', () => {
