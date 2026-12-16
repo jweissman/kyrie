@@ -15,10 +15,10 @@ import { WrenRecord } from './support/wren-record';
 // the vein brought up into daylight on the sixth day: the pump-room's shift-boss, a wraith whose touch takes levels,
 // left alone until the warrior has her second level and a second warrior is fetched from the burners' clearing, then
 // fought by the three, the bucket-chain set on the axle, and the water waited out at the foot of the stair. In thorn,
-// the Water-Wardens' cisterns by a ranger and a pilgrim, with a soldier fetched from Fairholt to tear the seal off the
-// deep gate, to the reading-glass brought up at first light on the fifth day. In d4, the Stone-Singers' hall by a bard,
-// a pilgrim and a mason, with a crowbar for the pivot-door and a pole for the enchanted thing in the long hall, the
-// casket's riddle answered ("one in every corner and two in every room": O), the dirge bell taken in the unfinished
+// the Water-Wardens' cisterns by a ranger and a pilgrim, with a soldier fetched from Brooktown, down through the
+// drained cisterns to the Wardens' archive (re-recorded 21 December: OR-8921). In d4, the Stone-Singers' hall by a
+// bard, a pilgrim and a mason, with a crowbar for the pivot-door and a pole for the enchanted thing in the long hall,
+// the casket's riddle answered ("one in every corner and two in every room": O), the dirge bell taken in the unfinished
 // hall and rung over the singers, to the tuning-stone brought out at first light on the second day, the bard and the
 // pilgrim felled on the way and carried up by the mason. (Re-recorded 28 November: the hall of doors' things are in a
 // rotted pack and a pile now, the chorus's casket asks another word, and its unsung stone and barricade come at the
@@ -84,10 +84,20 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
     expect(s.campaign.world.one('at', 'party')).toBe('region__w9_haulage_shaft_bottom');
     expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Thoradin']);
   }, 900000);
-  it('brings the Wardens\' reading-glass up out of the cisterns, by a second company in a second world', async () => {
+  // Thorn's record played again through the cisterns as now drawn, 21 December, and claims what it reaches (OR-8921):
+  // the rats at the head of the stair fought, the bronze sluice-keys taken where they are drawn now (the master
+  // sluice); Yoriel fetched from Brooktown before the stair's foot, whose band of three a company of two does not
+  // survive; the colonnade's fish-folk fought fresh after a night at the Flame, the bronze pin driven at the great
+  // wheel, the master sluice-gate swung to empty the deep cistern of black water, the plate torn from the deep gate,
+  // the drowned hall's band, the uneven flag leant on with the pole, and the archive's keeper, to the Wardens'
+  // oath-tablet. The still water's shore past it ends a company of the first level, and the deep renews at the stair's
+  // foot while it goes home to gain one: the reading-glass is past this record.
+  it('goes down through the drained cisterns to the Wardens\' archive, by a second company in a second world', async () => {
     const s = await Descent.play('thorn', 'ranger');
-    expect(s.campaign.world.test(ModuleWriter.call('region__w8_raised'))).toBe(true);
+    expect(s.campaign.world.one('at', 'party')).toBe('region__w8_cistern_archive');
     expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Arlen', 'Yoriel']);
+    const r = s.campaign.readout;
+    expect(r.partyIds.every(id => (r.creatures.find(c => c.id === id)?.state.hp ?? 0) > 0)).toBe(true);
   }, 900000);
   it('brings the Stone-Singers\' tuning-stone up out of their hall, by a bard who reads the old script', async () => {
     const s = await Descent.play('d4', 'bard');

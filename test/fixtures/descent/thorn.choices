@@ -24,32 +24,19 @@
 ^Take the conduit to the gate-hall
 ^Gather up the coins
 ^Collect a silver ladle for Wenna
+^Take the conduit to the master sluice
+^Gather up the coins
+^Collect a bronze sluice-key for Wenna
+^Collect a huge princess-cut zircon blue for Wenna
+^Take the conduit to the gate-hall
 ^Take the passage to the reading-room
 ^Read the brothers' tablet
 ^Collect a brothers' ewer for Arlen
 ^Take the passage to the head of the stair
 ^Gather up the coins
-^Collect a bronze sluice-key for Wenna
-^Take the gap over the bronze gate
-^Take the conduit to the colonnade
-^Unstrap the notebook and read it
-^Gather up the coins
-^Collect a torch for Arlen
-^Take the conduit to the great wheel
-^Light a torch
-^Drive the bronze pin home
-^Gather up the coins
-^Take the conduit to the colonnade
-^Rest and recover at the colonnade
-^Rest and recover at the colonnade
-^Take the conduit to the foot of the stair
-^Take the gap over the bronze gate
+^Attack the rats
 ^Take the passage to the reading-room
 ^Take the passage to the gate-hall
-^Take the conduit to the master sluice
-^Swing the master sluice-gate
-^Gather up the coins
-^Take the conduit to the gate-hall
 ^Take the conduit to the doorway
 ^Take the way in to Whitelake
 ^Take the track to the old bank
@@ -58,38 +45,8 @@
 ^Take Hallon's door
 ^Sell a silver ladle to Hallon
 ^Sell a brothers' ewer to Hallon
-^Buy one ration from Hallon
-^Buy one ration from Hallon
-^Buy one ration from Hallon
-^Buy a torch for Arlen
+^Sell a huge princess-cut zircon
 ^Take Hallon's door
-^Take \w+'s door to \w+'s apothecary
-^Buy a dandelion for Wenna
-^Buy comfrey for Arlen
-^Take \w+'s door to the landing
-^Take the path into Ashgrove to the edge
-^Take a holloway between banks of root to the old bank
-^Take the track to Whitelake
-^Take the way in to the doorway
-^Take the conduit to the gate-hall
-^Take the passage to the reading-room
-^Take the passage to the head of the stair
-^Take the gap over the bronze gate
-^Take the conduit to the colonnade
-^Rest and recover at the colonnade
-^Light a torch
-^Collect a hand mirror for Wenna
-^Look closely at the (?:enchanted object|humming thing)
-^Risk the (?:enchanted object|humming thing) on the way to the pipe gallery; Arlen goes first
-^Take the conduit to the foot of the stair
-^Take the gap over the bronze gate
-^Take the passage to the reading-room
-^Take the passage to the gate-hall
-^Take the conduit to the doorway
-^Take the way in to Whitelake
-^Take the track to the old bank
-^Take a holloway between banks of root to the edge
-^Take the path into Ashgrove to the landing
 ^Take the door of the Laughing Flame to the taproom
 ^Take a bed and supper from Cyril
 ^Buy one ration from Cyril
@@ -102,7 +59,6 @@
 ^Buy a lantern for Wenna
 ^Buy a flask of lamp oil for Wenna
 ^Buy a flask of lamp oil for Wenna
-^Sell a hand mirror to Lindal
 ^Take the road to the east-west road over the woods$
 ^Take the road to the reed-yard at Brooktown
 ^Ask Yoriel whether
@@ -119,8 +75,47 @@
 ^Take the conduit to the gate-hall
 ^Take the passage to the reading-room
 ^Take the passage to the head of the stair
-^Attack the rats
 ^Work the seized gate-wheel free
+^Take the stair behind the bronze gate
+^Take the stair behind the bronze gate to the head
+^Take the passage to the reading-room
+^Take the passage to the gate-hall
+^Take the conduit to the doorway
+^Take the way in to Whitelake
+^Take the track to the old bank
+^Take a holloway between banks of root to the edge
+^Take the path into Ashgrove to the landing
+^Take the door of the Laughing Flame to the taproom
+^Take a bed and supper from Cyril
+^Take the door of the Laughing Flame to the landing
+^Take the path into Ashgrove to the edge
+^Take a holloway between banks of root to the old bank
+^Take the track to Whitelake
+^Take the way in to the doorway
+^Take the conduit to the gate-hall
+^Take the passage to the reading-room
+^Take the passage to the head of the stair
+^Take the stair behind the bronze gate
+^Take the conduit to the colonnade
+^Attack the fish-folk
+^Rest and recover at the colonnade
+^Gather up the coins
+^Unstrap the notebook and read it
+^Take a minor potion of healing out of a rotted pack for Wenna
+^Take the conduit to the great wheel
+^Drive the bronze pin home
+^Gather up the coins
+^Collect a hand mirror for Wenna
+^Take the conduit to the colonnade
+^Take the conduit to the foot of the stair
+^Take the stair behind the bronze gate to the head
+^Take the passage to the reading-room
+^Take the passage to the gate-hall
+^Take the conduit to the master sluice
+^Swing the master sluice-gate
+^Take the conduit to the gate-hall
+^Take the passage to the reading-room
+^Take the passage to the head of the stair
 ^Take the stair behind the bronze gate
 ^Take the conduit to the colonnade
 ^Rest and recover at the colonnade
@@ -128,32 +123,11 @@
 ^Take the magical rune|^Take the passage to the end of the gallery|^Take the walkway to the end
 ^Tear the bronze plate from the gate
 ^Take the gate of the deep cistern to the landing
-^Attack the savage cistern-water
-^Look closely at the (?:pressure plate|uneven flag)
-^Lean on the plate with the pole
+^Use a minor potion of healing on Arlen
 ^Take the walkway to the drowned hall
 ^Gather up the coins
-^Look closely at the (?:arcane glyph|shimmering glyph)
-^Hold the pole's end across the glyph
+^Look closely at the uneven flag
+^Lean on the plate with the pole
 ^Take the walkway to the archive|^Take the passage to the archive|^Take .* to the archive
 ^Collect the Wardens' oath-tablet for Yoriel
 ^Equip the Wardens' oath-tablet on Yoriel
-^Take the steps cut in the cistern wall to the shore
-^Take the passage to the still water
-^Collect the Wardens' reading-glass for Wenna
-^Press the word “Ice”
-^Take a jeweled torc out of the stone casket for Arlen
-^Take the passage to the shore
-^Take the steps cut in the cistern wall to the archive
-^Take the conduit to the drowned hall
-^Take the walkway to the landing
-^Take the gate of the deep cistern to the end of the gallery
-^Take the walkway to the pipe gallery
-^Take the walkway to the colonnade
-^Take the conduit to the foot of the stair
-^Take the stair behind the bronze gate
-^Take the passage to the reading-room
-^Take the passage to the gate-hall
-^Take the conduit to the doorway
-^Take the way in to Whitelake
-^Wait until first light
