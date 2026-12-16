@@ -40,8 +40,6 @@ ${given}  }
     const t = await start(given);
     await played(t, broken, 'Wait a while');
     expect(t.journey.holds('knows', 'party', id('bellow'))).toBe(true);
-    Pursuit.follow(t.campaign, id('stuck_see'));
-    t.look();
     await played(t, broken, `To ${name(t, 'race')}`);
     expect(t.where()).toBe(id('race'));
     await played(t, broken, `Ask ${name(t, 'child')} about`, `Ask ${name(t, 'miller')} about her wheel`);
@@ -59,7 +57,6 @@ ${given}  }
   it('is heard from the green, fed twice, and floated out by the sluice, which each failure loosens', async () => {
     const broken: string[] = [];
     const t = await there(broken);
-    expect(t.journey.offers('Heave up the sluice-gate')).toBe(false);
     await played(t, broken, `Carry ${name(t, 'fodder')} down`, 'Wait an hour', 'Wait an hour', 'Wait an hour',
       'Wait an hour', 'Wait an hour', `Carry ${name(t, 'fodder')} down`);
     await played(t, broken, ['Heave up the sluice-gate', 'fail'], ['Heave up the sluice-gate', 'pass']);
@@ -101,6 +98,13 @@ ${given}  }
     expect(coin(given)).toBe(13);
     expect(given.journey.holds('grateful', id('child'), 'party')).toBe(false);
     expect(broken).toEqual([]);
+  }, 20000);
+
+  it('the sluice raised before it is fed, it drowns in the flood', async () => {
+    const t = await there([]);
+    await played(t, [], ['Heave up the sluice-gate', 'pass']);
+    expect(state(t, 'drowned')).toBe(true);
+    expect(t.journey.holds(id('stranded_freed'), 'party')).toBe(false);
   }, 20000);
 
   it('left alone, unfed it dies; fed and left, the reeve takes it', async () => {
