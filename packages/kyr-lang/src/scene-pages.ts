@@ -187,6 +187,7 @@ export class ScenePages {
     }
   }
   private static talk(page: ScenePage, head: Head, at: PageWhere): void {
+    this.unheard(page, at);
     const actor: PageWhere = { ...at, who: 'actor' };
     for (const [i, { choice, beats }] of this.choices(page).entries()) {
       const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
@@ -204,6 +205,27 @@ export class ScenePages {
         ...o.changes ? { success: o.changes } : {}, ...h.once ? { once: true } : {}, ...h.only ? { only: true } : {},
         ...o.failed.text ? { otherwise: o.failed.text } : {} }));
     }
+  }
+  // A line of a talk page before its first `>` choice has no turn to be told in: refused at its line, never lowered
+  // to nothing (OR-9181: the store-keeper's refusal, `[when …] *…*` above his talk's one choice, was said nowhere).
+  // What is to be said as the talk opens goes under a choice; what is seen where they stand, on a page at that place.
+  private static unheard(page: ScenePage, at: PageWhere): void {
+    const lost = this.before(page).find(b => ['narration', 'plain', 'speech', 'acts'].includes(b.kind));
+    if (lost) {
+      throw new Error(`${at.file}:${lost.line}: ${this.lineSaid(lost)}a line of the talk ${page.id} `
+        + 'before its first choice is told nowhere (put it under a > choice, or on a page at the place it is seen)');
+    }
+    // Nor a guard on a line within a choice's answer, which the answer tells whatever holds: the line said, its
+    // condition dropped (the guard is the choice's own, `> [when …]`).
+    const guarded = this.choices(page).flatMap(c => c.beats).find(b => 'guards' in b && b.guards.length > 0);
+    if (guarded) {
+      throw new Error(`${at.file}:${guarded.line}: ${this.lineSaid(guarded)}a guarded line in `
+        + `the talk ${page.id}'s answer is told whatever holds (guard the > choice, or make it a choice of its own)`);
+    }
+  }
+  private static lineSaid(b: Beat): string {
+    const said = 'text' in b ? b.text : 'words' in b ? b.words : '';
+    return said ? `${said}: ` : '';
   }
   // A part an act gives (`Time 2.`, a phrase's `Resolve …`) where what holds it has no line for it: refused, never
   // dropped, as it had been (OR-8402: `(Time 3.)` in a talk took no time and said nothing). A talk's choice puts a

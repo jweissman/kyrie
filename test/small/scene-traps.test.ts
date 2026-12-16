@@ -48,6 +48,17 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
       .toMatch(/^trap\.scene:13:\d+: \[the guard looks down\.\] is not read: a ";" inside the cost: text ends it/);
     expect(lower([...head, ...page].join('\n').replace('rings; the', 'rings. The'))).toBe('lowered');
   });
+  // A talk page's line outside any answer, or guarded within one, is refused at its line (OR-9181: the store-keeper's
+  // refusal, `[when …] *…*` above his talk's one choice, had been lowered to nothing and said nowhere).
+  it('refuses a talk page\'s line told nowhere, or guarded inside an answer that tells it whatever holds', () => {
+    const talk = (...lines: string[]) => lower([...head, 'SCENE moll-talk with moll', ...lines].join('\n'));
+    expect(talk('[when the cell is dark] *Moll turns her back.*', '> Ask Moll her name', 'MOLL. Moll.'))
+      .toMatch(/^trap\.scene:13:\d+: Moll turns her back\.: a line of the talk moll-talk before its first choice/);
+    expect(talk('MOLL. Who asks?', '> Ask Moll her name', 'MOLL. Moll.')).toMatch(/^trap\.scene:13:\d+: Who asks\?: a line/);
+    expect(talk('> Ask Moll her name', 'MOLL. Moll.', '[when the cell is dark] *Moll turns her back.*'))
+      .toMatch(/^trap\.scene:15:\d+: Moll turns her back\.: a guarded line in the talk moll-talk's answer/);
+    expect(talk('> [when the cell is dark] Ask Moll her name', 'MOLL. Moll.', '*Moll turns her back.*')).toBe('lowered');
+  });
   // Seeing is knowing (Perceptions.witness), but a life's first page is shown before any act has perceived it: what
   // it shows teaches at the first act, which had told the line again with what came of it (TaughtSigns).
   it('tells a line that teaches once, though the page it was shown on taught nothing until the first act', async () => {
