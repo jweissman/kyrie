@@ -11,13 +11,16 @@ export type Ground = 'place' | 'road' | 'town';
 // One expedition into a combat place: from going in to coming out, the fights begun and whether it brought anything
 // home (coin gained, or a valuable taken up).
 export interface Expedition { place: string; fights: number; reward: boolean }
-// A walk's time and fights by ground, and its expeditions.
+// A walk's time and fights by ground, and its expeditions; and, of its time and fights at combat places, those in the
+// first dungeon (below: the ground under a town, its undertown and the deep site below it), the core loop's own.
 export interface Grounds { place: { minutes: number; fights: number }; road: { minutes: number; fights: number };
-  expeditions: Expedition[] }
+  expeditions: Expedition[]; below?: { minutes: number; fights: number } }
 export class QuantityPlaces {
   static empty(): Grounds {
-    return { place: { minutes: 0, fights: 0 }, road: { minutes: 0, fights: 0 }, expeditions: [] };
+    return { place: { minutes: 0, fights: 0 }, road: { minutes: 0, fights: 0 }, expeditions: [],
+      below: { minutes: 0, fights: 0 } };
   }
+  static below(c: Campaign, at: string): boolean { return !!this.place(c, at)?.endsWith(':below'); }
   // The combat place a place is in (its site, or the ground under its town), if any.
   static place(c: Campaign, at: string): string | undefined {
     const up = Spatial.ancestry(EntityIndex.of(c.module.entities).byId, at);
@@ -37,6 +40,7 @@ export class QuantityPlaces {
     const ground = this.ground(c, at.from), fights = at.events.filter(e => e.combat.some(x => x.type === 'initiative'))
       .length;
     if (ground !== 'town') { g[ground].minutes += at.minutes; g[ground].fights += fights; }
+    if (g.below && this.below(c, at.from)) { g.below.minutes += at.minutes; g.below.fights += fights; }
     const was = this.place(c, at.from), now = this.place(c, at.to), open = g.expeditions.at(-1);
     const reward = at.gold > 0 || at.events.some(e => e.changes.some(x => /^\+ ownedItem\(/.test(x)
       && this.valuable(c, x)));
