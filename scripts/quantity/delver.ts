@@ -13,6 +13,7 @@ import { NoviceCountry } from '../novice-country';
 import { QuantityDungeon } from './dungeon';
 import { QuantityPlaces } from './places';
 import { Content } from '../../src/content';
+import { DangerSense } from '../../src/presentation/danger-sense';
 import type { CombatEvent } from '../../src/model';
 
 // A delve into the first dungeon, as the quantity gate walks it (the acceptance ladder's third rung, a cheap automated
@@ -26,10 +27,11 @@ import type { CombatEvent } from '../../src/model';
 // last steps in the dark is not reading the dungeon's fights an hour, so that reading was unsound (thorn's, its candle
 // out at three hours, had walked the halls past the way down to the grave for its last sixty steps: OR-7113's branch).
 // The fights an hour are read over the lit delve alone.
-// rounds: each fight's, one initiative a round; beasts: those of the fights with a swarm of beasts (see beasts); low:
+// rounds: each fight's, one initiative a round; beasts: those of the fights with a swarm of beasts (see beasts);
+// swarms: each of those fights' median rounds, played out from where it began over many keyed draws (see swarm); low:
 // the life's lowest hit points through the delve, as a share of its most.
 export interface Delved { name: string; seed: string; site: string; minutes: number; fights: number; levels: number;
-  rooms: number; fell: boolean; rounds?: number[]; beasts?: number[]; low?: number }
+  rooms: number; fell: boolean; rounds?: number[]; beasts?: number[]; swarms?: number[]; low?: number }
 export class QuantityDelver {
   static readonly as = 'human/warrior/Wenna';
   static readonly steps = 60;
@@ -45,6 +47,7 @@ export class QuantityDelver {
     const place = QuantityPlaces.place(c, dungeon.entry), been = new Map<string, number>(), tried = new Set<string>();
     const levels = new Set<string>(), start = BoredomCensus.minutes(s), from = c.history.length;
     let low = 1;
+    const swarms: number[] = [];
     await this.act(r, this.offers(r.said()).find(id => id.startsWith('light_item(')));
     for (let i = 0; i < steps && c.running && this.standing(s); i++) {
       const here = BoredomCensus.here(s);
@@ -59,6 +62,7 @@ export class QuantityDelver {
       if (!next) { break; }
       tried.add(next);
       if (QuantityDelver.trace) { console.error(here, '->', next); }
+      swarms.push(...this.swarm(s, next));
       await this.act(r, next);
       low = Math.min(low, this.share(s));
     }
@@ -66,7 +70,19 @@ export class QuantityDelver {
     return { ...out, minutes: BoredomCensus.minutes(s) - start, levels: levels.size, rooms: been.size,
       fights: fought.length, fell: !this.standing(s), low: Math.round(low * 100) / 100,
       rounds: fought.map(e => this.rounds(e.combat)),
-      beasts: fought.filter(e => this.beasts(c, e.combat)).map(e => this.rounds(e.combat)) };
+      beasts: fought.filter(e => this.beasts(c, e.combat)).map(e => this.rounds(e.combat)), swarms };
+  }
+  // A fight with a swarm of beasts about to be begun, played out from where it begins over so many keyed draws
+  // (DangerSense.rounds), its median rounds: the delve's one throw of it is a single draw, and a1's rats, met at the
+  // head of the winze in 11 rounds, take 3 at the median of 101, 401 or 1,001 draws and 11 in their last few (OR-7114:
+  // the dice's tail). They sit at the line (4 at the median of 200 drawn under other keys), where the warrior's Second
+  // Wind, back every turn, is a blow given up (OR-9341: without it, 3 in 142 of 200).
+  static readonly draws = 101;
+  private static swarm(s: PlaySession, act: string): number[] {
+    const group = /^attack\(([^,)]+)/.exec(act)?.[1], c = s.campaign;
+    const read = group ? DangerSense.rounds(c, group, this.draws) : undefined;
+    if (!read || !this.swarmOf(c, read.foes.map(f => f.raceId))) { return []; }
+    return [read.rounds.sort((a, b) => a - b)[Math.floor(read.rounds.length / 2)]!];
   }
   // Set down at the way in (the journey there is the gold walk's to measure, not this one's), and made hard to kill
   // (as the fight specs make a warrior of three hundred hit points): what is read is how much the deep holds to fight
@@ -128,10 +144,13 @@ export class QuantityDelver {
   private static beasts(c: PlaySession['campaign'], combat: CombatEvent[]): boolean {
     const first = combat.find(x => x.type === 'initiative'), party = new Set(c.readout.partyIds);
     const foes = first?.type === 'initiative' ? first.order.map(o => o.id).filter(id => !party.has(id)) : [];
-    const races = [...new Set(foes.map(id => c.readout.creatures.find(k => k.id === id)?.raceId ?? ''))];
-    const kind = races.length === 1 ? Content.race(c.catalog, races[0]!) as { kind?: string; type?: string }
+    return this.swarmOf(c, foes.map(id => c.readout.creatures.find(k => k.id === id)?.raceId ?? ''));
+  }
+  private static swarmOf(c: PlaySession['campaign'], races: string[]): boolean {
+    const kinds = [...new Set(races)];
+    const kind = kinds.length === 1 ? Content.race(c.catalog, kinds[0]!) as { kind?: string; type?: string }
       : undefined;
-    return foes.length >= 3 && kind?.kind === 'animal' && kind.type !== 'undead';
+    return races.length >= 3 && kind?.kind === 'animal' && kind.type !== 'undead';
   }
   // The life's own hit points as a share of its most: how near the delve came to costing it.
   private static share(s: PlaySession): number {

@@ -259,7 +259,12 @@ lethal, the place itself foreboding it. Three measures read it.
   which asks for their death, so they fight to the last (OR-1864). With a rout meeting that wait too it had read 3 (3 /
   3 / 2), and broke what the deep renewed tells and a walk of it; three rounds or fewer becomes a band once it holds.
   A bear, a pair of wolves and the dead are no swarm. The dead of the halls are long fights (OR-1861): 52 rounds over
-  the stair-foot's spirits on thorn, to a delver of three hundred hit points.
+  the stair-foot's spirits on thorn, to a delver of three hundred hit points. Since 21 December (OR-7114) each swarm's
+  fight is read as its own median, played out from where it begins over 101 keyed draws (DangerSense.rounds, as the
+  reckoning plays a fight), not the delve's one throw of it: a1's rats at the head of the winze, 11 rounds as fought,
+  are 3 at the median of 101, 401 or 1,001 draws, 11 their tail. It reads 3 (3 / 3 / 3). They sit at the line (4 at
+  the median of 200 under other keys), where the warrior's Second Wind, back every turn, is a blow given up (OR-9341:
+  without it 3 in 142 of 200, the bats 2).
 - **Forced back** (`forced`, said). Of the five expeditions on s0, those that came home hurt (turned back below three
   fifths) or not at all. It reads 50%: the second turned back hurt, and the fourth fell. It is the same on main
   (OR-1860), and the fifth never goes, so the ladder's rung measures read 99. It becomes a band once it is understood.
