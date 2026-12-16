@@ -6,6 +6,7 @@ import { Terrain } from '../src/world/land/terrain';
 import { RegionGates } from '../src/world/region-gates';
 import { Provinces } from '../src/world/provinces';
 import { Countries } from '../src/world/countries';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
 
 // The corpus in the reference hex (OR-8125; the owner, 9 December: "Under compactification there should be 60+
 // adventures in the hex but it seems like there's almost none?"). Every authored adventure is a province of the first
@@ -13,7 +14,8 @@ import { Countries } from '../src/world/countries';
 // the reference seeds, as the world draws them (WorldDrawings), before anyone plays:
 //   corpus:   the authored adventures (countries.json's provinces);
 //   placed:   those with a way in on the first country's land;
-//   inHex:    those whose way in is in the first town's own hex (the reference hex: compactification's one place);
+//   inHex:    those with a way in in the first town's own hex (the reference hex: compactification's one place): its
+//             gate, or its way within the hex, a track off the town's wild (RegionGates.leads, OR-8125);
 //   near:     those within two hexes of it (ReferenceSettlement.quiet's reach);
 //   findable: those the first town gives an entry to, a lead asked of one of its three (RegionGates.leads, after the
 //             first return, one at a time);
@@ -32,9 +34,9 @@ export class AdventureCensus {
   static readonly seeds = ['s0', 's4', 's7'];
   static readonly counts = ['placed', 'inHex', 'near', 'findable', 'open'] as const;
   static async placed(seed: string, base: BundleSource): Promise<Placed> {
-    const { region } = await WorldDrawings.of(seed, base), atlas = RegionGeography.atlas(region);
-    const town = atlas.seats[0]!.cell, provinces = region.provinces ?? [], first = region.settlements[0]!;
-    const hexes = provinces.map(p => Terrain.hexes(atlas.land, town, p.gate.cell));
+    const { region } = await WorldDrawings.of(seed, base);
+    const provinces = region.provinces ?? [], first = region.settlements[0]!;
+    const hexes = [...(await this.hexes(seed, base)).values()];
     const led = RegionGates.led(region, first);
     return { corpus: Countries.provinces.length, placed: provinces.length, inHex: hexes.filter(h => h === 0).length,
       near: hexes.filter(h => h <= 2).length, findable: led.length, open: Math.min(1, led.length) };
@@ -45,11 +47,15 @@ export class AdventureCensus {
     const markers = new Set(ids.map(id => id.slice(id.lastIndexOf('__') + 2)));
     return Countries.provinces.filter(c => !markers.has(c.marker) || hexes.get(c.id) !== 0).map(c => c.id);
   }
-  // Each province's distance in hexes from the first town, by its way in.
+  // Each province's distance in hexes from the first town, by its nearest way in: none, where the first town is the
+  // reference game's and leads to it, by its way within the hex (RegionGates.leads).
   static async hexes(seed: string, base: BundleSource): Promise<Map<string, number>> {
     const { region } = await WorldDrawings.of(seed, base), atlas = RegionGeography.atlas(region);
-    const town = atlas.seats[0]!.cell;
-    return new Map((region.provinces ?? []).map(p => [p.country, Terrain.hexes(atlas.land, town, p.gate.cell)]));
+    const town = atlas.seats[0]!.cell, first = region.settlements[0]!;
+    const within = new Set(ReferenceSettlement.is(region, first)
+      ? RegionGates.led(region, first).map(p => p.country) : []);
+    return new Map((region.provinces ?? []).map(p => [p.country,
+      within.has(p.country) ? 0 : Terrain.hexes(atlas.land, town, p.gate.cell)]));
   }
   // The provinces a life has entered: each installed the first time the company stands at its way in
   // (Frontier.province), by its installation's id.

@@ -358,15 +358,23 @@
 // the district ({gives}): the way in is across the country, which is the map's to cross (HexBoundary), and the map is
 // earned by a map carried (Earned), so that the aim leads there. {t} the town's id; {id} the lead's;
 // {!seen} what is seen on its heart (the green, or a landing: its founding's); {!title} what is asked.
+// Its way in within the town's own hex (OR-8125), {way}: a place of the town's wild ({!wayname}), off its open place
+// {host} by a track ({!track}) hidden until the lead tells of it ({way}_known, {!wayfact}), where the province is
+// entered as at its gate {room} (Frontier.province); the aim leads there, and either reached ({reached}, {reachedby}
+// as the one who asks) is the lead's way in reached.
 --- returnlead
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
-  Observe {id}_sign at {t}_green as sign when {t}_hail(party){after} and not been(party, {room}) and not {id}_led(party) {!seen} teaches {id}_seen.
-  Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not been(actor, {room}) once {
+  Observe {id}_sign at {t}_green as sign when {t}_hail(party){after} and not {reached} and not {id}_led(party) {!seen} teaches {id}_seen.
+  Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not {reachedby} once {
     Says {!says}.
-    On discuss { Assert knows(actor, {beyond}). Assert {id}_led(actor).{gives} }
+    On discuss { Assert knows(actor, {beyond}). Assert knows(actor, {way}_known). Assert {id}_led(actor).{gives} }
   }
-  Objective {id}_aim when {id}_led(party) and not been(party, {room}) toward {room} {!aim}.
+  Objective {id}_aim when {id}_led(party) and not {reached} toward {way} {!aim}.
+  Place {way} {!wayname} is room within {t}_wood outdoors.
+  Passage {way}_track {!track} is path between {host} and {way} taking 30 minutes hidden until {way}_known.
+  Entity {way}_known: fact {!wayfact}.
+  Observe {way}_scene at {way} as fixture when true {!wayscene}.
 // The Pendles' arcs (OR-7452; the owner, 4 December: "always have at least a few stories … a paragon quest that grants
 // a perk, a turn in a personal arc quest, a dramatic death or exit from the stage — although if you intervene they can
 // live a quiet life"). The Company's own are a family: {vetname} the mother, {lostname} the son who was overdue below,

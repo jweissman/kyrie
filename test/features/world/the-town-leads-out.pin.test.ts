@@ -7,8 +7,9 @@ import { TwoExpeditions } from '../../support/two-expeditions';
 // reference life on s0 (TwoExpeditions): down under the stones and back, met at the board; then on the green a
 // pedlar's cart of Lull cloth, half of it unravelled, which Finnan is asked about. She tells of the Lull, gives the
 // company a map of the district, and its aim is the way in, which a gold-follower is led to, where the Lull is
-// installed (Frontier.province). Before the first return the green shows nothing of it. The trust contracts hold at
-// every turn (MarkTruth, TrustCensus). About eighteen seconds, CI's suite.
+// installed (Frontier.province): its way within the first town's own hex, a track off the old woods hidden until she
+// tells of it (OR-8125), not its gate hexes off. Before the first return the green shows nothing of it. The trust
+// contracts hold at every turn (MarkTruth, TrustCensus). About eighteen seconds, CI's suite.
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
 // Streamhold).
 describe('World › The town leads out', () => {
@@ -28,14 +29,15 @@ describe('World › The town leads out', () => {
       expect(w.holds('knows', 'party', 'region__gate_lull_beyond')).toBe(true);
       expect(w.s.aim).toBe('Go north past Sixways, to the way into the Lull.');
       // A gold-follower: the one row in the aim's gold, else out of the talk; nothing chosen for its words.
-      for (let i = 0; i < 12 && w.at() !== 'region__gate_lull' && !w.wiped(); i++) {
+      // Its way in is in the town's own hex (OR-8125): a track off the old woods, hidden until Finnan told of it.
+      for (let i = 0; i < 12 && w.at() !== 'region__way_lull' && !w.wiped(); i++) {
         const gold = w.rows().find(x => x.aspects.includes('undertaking'));
         const leave = w.rows().find(x => /^Take your leave/.test(x.label));
         const next = gold ?? leave;
         if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${w.rows().map(x => x.label).join(' | ')}`); }
         await w.say(next.id, next.label);
       }
-      expect(w.at()).toBe('region__gate_lull');
+      expect(w.at()).toBe('region__way_lull');
       expect(w.campaign.installed).toContain('plull');
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);

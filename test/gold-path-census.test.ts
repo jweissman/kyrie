@@ -24,7 +24,7 @@ describe('the gold followed from the first town into every province', () => {
       try {
         const r = await TownLeadWalk.walk(home, country);
         breaches.push(...r.w.path.breaches.map(b => `${country}: ${b}`));
-        (r.at === `region__gate_${country}` ? reached : short).push(country);
+        (r.at === `region__way_${country}` ? reached : short).push(country);
       } catch { short.push(country); }
     }
   }, 900000);

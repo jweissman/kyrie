@@ -65,4 +65,6 @@ export class Provinces {
   // The room a province is entered by, in its country; the module installed for it; and the place it lies within.
   static room(id: string): string { return RegionIds.room(id); }
   static install(id: string): string { return RegionIds.install(id); }
+  // Its way in within the first town's own hex, where the town has one (RegionGates.ways).
+  static way(id: string): string { return RegionIds.way(id); }
 }
