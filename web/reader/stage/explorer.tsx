@@ -19,6 +19,13 @@ export class Explorer {
       app.setState({ exploring: undefined, kept: false, hovered: undefined });
     }
   }
+  // For automation (kyrieMono.inspect): the lens turned on and the page of its question shown, beside the lenses the
+  // glance and the question hold.
+  static lensing(app: ReaderApp) {
+    const s = app.state, frame = s.frame;
+    return { exploring: s.exploring, focused: s.focused, paged: s.paged,
+      asked: Object.keys(frame?.question?.lenses ?? {}), glanced: Object.keys(frame?.leaf.glance?.lenses ?? {}) };
+  }
   // Which of these holds a choice, so that the keys coming to it, or automation, open it there.
   static holder(app: ReaderApp, id: string): Part | undefined {
     if (Wayfinder.ways(app).some(w => w.c.id === id || w.way.id === id)) { return 'go'; }

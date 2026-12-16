@@ -575,7 +575,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: reference-hour, path: "${{ runner.temp }}/tour" }
   # The funnel's reading: every stage's result in one table, the night red where a gate is (simulated play and the
-  # reference hour are evidence, told but not counted, until they are promoted).
+  # reference hour are evidence, told but not counted, until they are promoted). A dispatch that names its jobs (only)
+  # reads the stages it ran: one it skipped is told, not counted.
   funnel:
     name: the funnel
     if: always()
@@ -585,8 +586,8 @@ jobs:
     defaults: { run: { working-directory: . } }
     steps:
       - name: Read the stages
-        env: { NEEDS: "${{ toJSON(needs) }}" }
+        env: { NEEDS: "${{ toJSON(needs) }}", ONLY: "${{ inputs.only }}" }
         run: |
           echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
-          bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | .key')
+          bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
           test -z "$bad" || { echo "red at: $bad"; exit 1; }

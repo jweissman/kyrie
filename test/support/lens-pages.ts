@@ -27,15 +27,16 @@ export class LensPages {
     }
     return false;
   }
-  // A way gone by the places lens, as a player goes it (CN-01): the lens turned on at its mark where it is not on
-  // already (a second press on the mark puts it away), out of any focus left standing to its first page, and its
+  // The places lens's mark: the compass, which is the places lens (Go) wherever it stands (Surfaces.lens; never among
+  // the lenses folded behind the diamond: Surfaces.rail, SceneRail.Compass).
+  static readonly compass = '.rail-mark.opens-go';
+  // A way gone by the places lens, as a player goes it (CN-01): the lens turned on at the compass where it is not on
+  // already (aria-expanded: a second press puts it away), out of any focus left standing to its first page, and its
   // pages turned and its things focused until the way there is on show; then taken. Where the lens does not hold it,
   // the error says what the lens holds (the browser lane had only timed out on the row, OR-8098).
   static async way(page: Page, click: (selector: string) => Promise<void>, place: string): Promise<void> {
-    // Pressed again where the press found it on already and put it away (a journey's arrival can leave it so).
-    for (let n = 0; n < 2 && !await page.locator('.glance .lens-places').count(); n++) {
-      await click('.rail-mark.opens-go');
-    }
+    if (!await page.locator(`${LensPages.compass}[aria-expanded="true"]`).count()) { await click(LensPages.compass); }
+    await page.locator('.glance .lens-places').first().waitFor({ state: 'attached', timeout: 5000 }).catch(() => undefined);
     await LensPages.top(page);
     const row = `.glance .lens :is([data-act="travel:${place}"], [data-act^="exit:${place}"]) >> nth=0`;
     if (!await LensPages.seek(page, row)) {
@@ -54,7 +55,14 @@ export class LensPages {
       const marks = [...document.querySelectorAll<HTMLElement>('.rail-mark.opens-go')]
         .map(e => `${e.className}[${e.getAttribute('aria-expanded') ?? ''}${e.hasAttribute('disabled') ? ' disabled' : ''}]`);
       const mode = document.querySelector<HTMLElement>('[data-mode]')?.dataset.mode ?? '';
-      if (!lens) { return `no lens on show (mode ${mode}; marks ${marks.join(', ')}; glance ${!!document.querySelector('.glance')})`; }
+      const lensing = JSON.stringify((window as unknown as { kyrieMono: { inspect(): { lensing?: unknown } } })
+        .kyrieMono.inspect().lensing ?? null);
+      const menu = [...document.querySelectorAll<HTMLElement>('[data-region="do"] [class]')].slice(0, 8)
+        .map(e => e.className).join(' / ');
+      if (!lens) {
+        return `no lens on show (mode ${mode}; marks ${marks.join(', ')}; glance ${!!document.querySelector('.glance')};`
+          + ` lensing ${lensing}; drawn ${menu})`;
+      }
       const rows = [...lens.querySelectorAll<HTMLElement>('[data-act], [data-action]')]
         .map(e => `${e.dataset.act ?? e.dataset.action ?? ''} "${(e.textContent ?? '').trim().slice(0, 40)}"`);
       return `${lens.className} focus=${lens.dataset.focus ?? ''}: ${rows.join(' | ')}`;
@@ -63,7 +71,9 @@ export class LensPages {
   // Out of a focus, a level: its "Leave it for now", or the Escape key.
   static async out(page: Page): Promise<void> {
     const leave = page.locator('.glance .lens [data-action="defocus"]');
-    if (await leave.count()) { await leave.click(); } else { await page.keyboard.press('Escape'); }
+    // Escape only within a focus: at the lens's first level it puts the whole lens away.
+    if (await leave.count()) { await leave.click(); }
+    else if (await page.locator('.glance .lens[data-focus]').count()) { await page.keyboard.press('Escape'); }
     await page.waitForTimeout(60);
   }
   // Turns pages until the lens says something matching the text.
