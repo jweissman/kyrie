@@ -27,3 +27,13 @@ Verbatim:
   against the 30 stated). Then it is headroom: visual processing, motion design and deeper players and themes, with
   less compute ceded to the engine.
 - **The gamma-prep pass** (OR-9509) is the order these are taken in.
+
+## The owner's second message, the same evening
+
+Verbatim:
+
+> The whole point is to install all the adventures, not to kick them out arbitrarily? In any case, just something to keep in mind about architecture and perf: I keep thinking that if we isolate/lower/cheapen tests to the appropriate layer (without making them vacuous), as well as pruning back full-world tests so they are very few and journey-oriented, we could save so much time. If there were clear kyr-runtime and kyr-player targets I think a lot of tests could move there. Adventure specific tests could be colocated there. We need to break apart the testing monolith somehow
+
+(It answered the lead's plan, gamma-prep.md, whose step 3 had the default setting install only the adventures that
+work. Withdrawn: every adventure stays installed. Pruning edits within each story, and the install's cost is the
+engine's to cut. The test monolith is OR-9510.)

@@ -819,9 +819,15 @@ Feature: Architecture and layers
     Status: open (12 Dec)
     When: M23, Instruments
 
+  @OR-9510 @P1 @direction
+  Scenario: The testing monolith broken apart: tests at their layer, full-world tests few and journey-shaped
+    Wanted: Tests isolated, lowered and cheapened to the layer they prove, never vacuous; full-world specs pruned back to a few journey walks; kyrie-runtime and kyrie-player each a test target importing nothing above its layer; an adventure's specs colocated in its folder. Measured 21 December: 2,416 timed spec files, 668 minutes; the 739 over ten seconds carry 626 of them; the hundred slowest 297; 700 start a whole world. Acceptance: the world-starters ratchet and the suite's kept minutes each halved, every moved spec proving what it proved before | the owner, 21 December (asks/2026-12-21-gamma-prep.md, the second message)
+    Status: open (21 Dec)
+    When: M22-beta, Instruments
+
   @OR-9509 @P1 @direction
   Scenario: A preparatory pass for gamma: the housecleaning done in beta
-    Wanted: In order: main's nightly green (its reds' own rows); the inner loop fast (OR-9508); data/ as setting and scenario (OR-8329); the corpus pruned and decomposed to its budget (OR-9211); the authoring surface restored, a story written in the scene script alone; then the headroom that performance buys, spent on visual processing, motion and deeper players and themes. Acceptance: each named row closed on its own proof | the owner, 21 December (asks/2026-12-21-gamma-prep.md)
+    Wanted: In order: main's nightly green (its reds' own rows); the inner loop fast (OR-9508); the testing monolith broken apart (OR-9510); data/ as setting and scenario (OR-8329); the corpus pruned and decomposed to its budget within each story, every adventure kept installed (OR-9211); the authoring surface restored, a story written in the scene script alone; then the headroom that performance buys, spent on visual processing, motion and deeper players and themes. Acceptance: each named row closed on its own proof | the owner, 21 December (asks/2026-12-21-gamma-prep.md)
     Status: open (21 Dec)
     When: M22-beta, Instruments
 

@@ -12,8 +12,9 @@ and performance serving the inner loop first, then headroom. This page is the le
   - The largest are book-of-faces (157,605), gosses-company (65,136), quittance (57,984), parliament-of-books (45,597) and
     the-grand-tour (35,866).
 - **Few are entered.** The world gate's five-expedition lives, led by the first town, enter between 4 and 9 of the 59
-  ("10. Authored adventures the five-expedition lives enter"). Every life installs all of them. The start and the heap
-  pay for each (memory-heap census, 1 December: about 6 MB a module installed).
+  ("10. Authored adventures the five-expedition lives enter"). Every life installs all of them, as it should. The start
+  and the heap pay for each (memory-heap census, 1 December: about 6 MB a module installed), which is the engine's
+  cost to cut.
 - **The two counts of words disagree, and both are partial.**
   - corpus-words counts quoted strings in data/**/*.kyr{,t}: 1,055,191.
   - The world gate's `words` counts prose and dialogue lines (CorpusWorks): 1,165,193.
@@ -23,30 +24,46 @@ and performance serving the inner loop first, then headroom. This page is the le
     liberty-of-the-ice 21,846. So the corpus is nearer 1.5 million than 1.06 against the half-million budget, and the
     provinces' share is larger still.
 
-## The reading
+## The reading (corrected by the owner the same evening)
 
-The setting/scenario split, the pruning and the inner loop are one change seen three ways.
-- **A setting** is the global campaign: rules, catalogs, the reference game's town, woods and deep, generation's tables.
-- **A scenario** is a story: an adventure, an opening, a going-on.
-- **A campaign** installs a setting and the scenarios it chooses.
-- **Today every world installs every scenario** as a province. That is why the corpus, the start and the heap are what
-  they are, and why compactification's "one place" is contradicted by 59 provinces a life never sees.
+The lead's first reading had the default setting install only the adventures that work. **The owner: "The whole
+point is to install all the adventures, not to kick them out arbitrarily."** Every adventure stays installed in the
+first country. Withdrawn. So:
 
-Pruning by decomposition, not deletion (AGENTS.md), then reads:
-1. **One count of the corpus** that includes the scene scripts' prose and speech, and the world gate's `words` and
-   corpus-words made the same number (a reading made sound, said why).
-2. **A ledger per scenario:** its words, whether a led life enters it, its open rows, its friction, and its last cold
-   play. That says which adventures "aren't working", by evidence, not taste.
-3. **The default setting installs the scenarios that work.**
-   - The rest stay whole in `scenario/`, each reachable by a door the player can reach (no hidden switches: a campaign
-     of its own on the front page, as the 63 campaign files already are).
-   - What a story does well is decomposed into situations and kits that the setting's generation can place in the hex.
-   - The installed corpus falls under the half-million budget without one word deleted. The start and heap fall with
-     it, which is the inner loop's and the player's headroom.
-4. **The move to `setting/` and `scenario/`** (OR-8329; data-layout.md's order: a path alias in BundleSource.resolve,
-   then folder by folder) follows the ledger, so that no file moves twice.
-5. **The authoring surface restored:** one scenario written start to end in the scene script alone, installed by a
-   campaign, played headlessly. It is the proof that the boundaries bought expressiveness.
+1. **One count of the corpus.** It includes the scene scripts' prose and speech. The world gate's `words` and
+   corpus-words become the same number: a reading made sound, with why.
+2. **A ledger per scenario:** its words, whether a led life enters it, its open rows, its friction and its last cold
+   play. It says where pruning pays: which stories are bloated, and which are reached and still dull.
+3. **Pruning edits within each story.** Empty words go: the axe, at most three sentences a turn, no compound clauses.
+   What a story does well is decomposed into situations and kits that generation can place, the story kept whole and
+   installed. The largest go first (book-of-faces, gosses-company, quittance, parliament-of-books, the-grand-tour).
+4. **The cost of installing everything is the engine's to cut,** never the content's: lazy take-up (OR-9363), placements
+   held to their day, module heap. It is part of the inner loop's performance.
+5. **The move to `setting/` and `scenario/`** (OR-8329; data-layout.md's order: a path alias in BundleSource.resolve,
+   then folder by folder). An adventure's own specs move with it (OR-9510).
+6. **The authoring surface restored:** one scenario written start to end in the scene script alone, installed by a
+   campaign, played headlessly. It proves that the boundaries bought expressiveness.
+
+## The test monolith (OR-9510; the owner, the same evening)
+
+The owner: isolate, lower and cheapen tests to their layer without making them vacuous; prune full-world tests back
+to very few, journey-oriented ones; give kyr-runtime and kyr-player clear test targets; colocate adventure-specific
+tests with their adventure.
+
+Measured from test/timings.json on 21 December:
+- 2,416 timed spec files, 668 minutes kept in all;
+- the 739 over ten seconds carry 626 of those minutes (94%);
+- the hundred slowest carry 297 minutes (44%);
+- 700 spec files start a whole world (ratchets.json: world-starters).
+
+Breaking it apart:
+- **Test targets by package.** packages/kyr-lang has its own tests already. kyrie-runtime and kyrie-player each get a
+  test folder and a runner target that imports nothing above its layer, held by the import lint.
+- **Adventure specs colocated with the adventure.** A scenario's folder holds its specs, which move with it in OR-8329.
+- **A census of world-starting specs by what each proves.** A spec that proves a rule or a projection is lowered to a
+  Kyr fragment or a page object (AGENTS.md: pay only for the semantics under test). One that proves a journey joins a
+  few journey walks, each taking many checkpoints in one world. The world-starters ratchet falls with every one.
+- **The order:** the hundred slowest first, which buy back half the suite's time.
 
 ## Order and owners
 
@@ -56,9 +73,9 @@ Pruning by decomposition, not deletion (AGENTS.md), then reads:
    - The world gate's five reds: the variation helper, after loop2.
    - The long descents: OR-8921.
 2. **The inner loop:** OR-9508, the maturity helper after typed-1221.
-3. **One count and the ledger:** steps 1 and 2 above, by the lead and the variation helper.
-4. **The default setting's scenarios chosen from the ledger:** a direction-level call, made by the lead on its evidence
-   and written down.
-5. **The move:** OR-8329.
-6. **The decomposition of the largest stories:** OR-9211.
+3. **The test monolith:** OR-9510, the hundred slowest first. It serves the inner loop and CI's minutes as much as
+   any engine change.
+4. **One count and the ledger:** steps 1 and 2 above, by the lead and the variation helper.
+5. **Pruning within the largest stories:** OR-9211.
+6. **The move:** OR-8329, each adventure's specs with it.
 7. **The authoring proof.**
