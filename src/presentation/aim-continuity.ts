@@ -12,6 +12,7 @@ import { Stakes } from './stakes';
 import { CompanyLight } from './company-light';
 import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from './aim-aside'; import type { Promoted } from './glance-types';
 import { KnownWays } from './known-ways';
+import { Passages } from './passages';
 import { AimAdvances } from './aim-advances';
 import { Outmatched } from './outmatched';
 import { Guarded } from './guarded';
@@ -471,6 +472,12 @@ export class AimContinuity {
   }
   // The offered acts that act on the lead's step: done to or with what it names, a way to where it is, a journey to
   // the town or site it lies in (as RunnerLed reads the four).
+  private static planned(campaign: Campaign, here: string, lead: AimLead): string | undefined {
+    const plan = lead.source === 'toward' && lead.next[0] ? Itineraries.plan(campaign, lead.next[0]) : undefined;
+    // Never a way that leaves the hex, which is the map's (KnownWays.unmapped; the owner, 25 November).
+    const leg = plan && !Passages.leaves(campaign.module, here, [plan.to]) ? plan.legs[0] : undefined;
+    return leg?.from === here ? leg.to : undefined;
+  }
   static acting(campaign: Campaign, screen: Screen, lead: AimLead, cands: Candidate[]): Candidate[] {
     if (!lead.next.length) { return []; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
@@ -490,7 +497,11 @@ export class AimContinuity {
     // A way is on the step too where it is the first of the known way there (CL-65: from the barrow's halls the way
     // out to the daylight is two rooms long, and only a way straight to the step had counted).
     const here = screen.place.id;
-    const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true });
+    // Or the first leg of the way the frontier says is known (Itineraries.plan), where the step is a site and its
+    // known way goes on to a room within it: the wood's edge had said the way toward the barrow known, and no way of
+    // its own had acted on it, so the gold went round by the green and the store (OR-8860).
+    const first = KnownWays.first(campaign, here, id => id !== here && step.has(id), { able: true })
+      ?? this.planned(campaign, here, lead);
     // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     return cands.filter(c => {

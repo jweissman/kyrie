@@ -1607,6 +1607,7 @@
     "test/small/gold-doors.test.ts": 1143,
     "test/small/gold-fight.test.ts": 1057,
     "test/small/gold-follows-the-job.test.ts": 1780,
+    "test/small/gold-known-way-on.test.ts": 1930,
     "test/small/gold-last-seen.test.ts": 1233,
     "test/small/gold-lead.test.ts": 789,
     "test/small/gold-out-townward.test.ts": 890,
