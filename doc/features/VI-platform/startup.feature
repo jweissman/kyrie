@@ -587,29 +587,24 @@ Feature: Start-up and loading
 
   @OR-9360 @P2 @requirement
   Scenario: A near placement waits past the first act to the day its first hook may fire, its record the same
+    Spec: test/lazy-placements-s0.test.ts
+    In: the golden walk held back and whole
+    Test: holds what is near through the first frame, and is the same life
     Wanted: The owner's review of 21 December, item 5.4 (declared time-based activation for early hooks): a near
       placement held through the first frame waits on past the first act until the day its first hook in the first
       town may fire nears, or a place it binds is where the company stands or an offered act goes, and the life's
       record is byte for byte the walk installed whole | start-1221, 21 Dec
-    Status: open (21 Dec, start-1221: built and refuted, not landed; branch start-1221-due, design-lazy-activation.md
-      15). The howe (day 2) and the arcology (day 3) declared (ScenarioManifest.due) and held so: taken up between
-      frames at the walk's line 14 (the green offered), the take-up before the first act 791 -> 566 ms and the first act
-      pressed at once 3553 -> 3312 (warm, quiet, quickest of three interleaved), the first frame the same. But three
-      commands' records differ from the walk installed whole, each a projection over what the held modules declare: the
-      arcology's mirror, far off, no longer withheld once the company's torch is lit (command 0), and the recruit Dai's
-      proficiency in every item kind of the world, the howe's eleven among them (commands 4 and 11). The world converges
-      once they are taken up (everyone projected); the record does not
-    How: first what is read of a held placement before it is taken up, made its own or none: proficient written for the
-      kinds a member owns (its one reader, belongings.kyr's equip_item, asks of no other: a subtraction that moves every
-      world's record once, its traces re-pinned with that reason), and the arcology's mirror's withholding read where
-      the company stands, not wherever its torch is lit; then the howe and the arcology declared due again, the oracle
-      (every command's record) byte for byte
-    Note: the precondition built (takeup-1221, design-lazy-activation.md 20): proficient said of the kinds a member
-      carries, the mirror withheld only where the company stands at its ring; every world's record moved once, the kept
-      trace re-pinned (it comes where it came). With start-1221-due's commit applied over it, the walk as the page plays
-      it differs from the walk installed whole only where far placements' catch-up writes (lines 36, 37, 46, 47 and 51
-      from 0, as before): commands 0, 4 and 11 the same. Measured so (interleaved, warm): the take-up 876 -> 621 ms, the first act
-      pressed at once 3567 -> 3323. Open until the howe and the arcology are declared due on main
+    Status: closed (21 Dec, takeup-1221; design-lazy-activation.md 15 and 20). Refuted first (start-1221-due): three
+      commands' records differed from the walk installed whole, the arcology's mirror unwithheld far off as the torch
+      was lit (command 0) and the recruit Dai proficient in every item kind of the world (commands 4 and 11). The
+      precondition: proficient said of the kinds a member carries, the mirror withheld only where the company stands at
+      its ring (every world's record moved once, the kept trace re-pinned: it comes where it came). Then the howe (day
+      2) and the arcology (day 3) declared due (ScenarioManifest.due), taken up between frames as the page takes them up,
+      or by the session's own step before the next where nothing took them up between (the runner, the terminal). The
+      golden walk's record in all four ways (whole, lazy, held through the frame as the runner and as the page play it)
+      differs from the walk installed whole only where far placements' catch-up writes (lines 36, 37, 46, 47 and 51
+      from 0, as before). Against main, interleaved, warm, quickest of three: taken up between frames 1210 -> 680 ms,
+      the first act pressed at once 4390 -> 3808 (the walk whole 3400-3531)
     When: M22-beta, Instruments
 
   @OR-9363 @P1 @requirement

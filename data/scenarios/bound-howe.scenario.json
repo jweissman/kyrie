@@ -80,5 +80,6 @@
       "opens": false
     }
   ],
-  "lazy": true
+  "lazy": true,
+  "due": { "day": 2 }
 }

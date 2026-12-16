@@ -103,13 +103,19 @@ describe('the golden walk held back and whole', () => {
   // Its people are painted after everyone else, as a far placement's (PendingPlacements.mayWait), so the faces are
   // its own, and no one's changes on the way. With them the first town's goings-on (the pans, the sea-gate, the
   // evening, the shore) and the raiders' hold and the price on them, which wait only through the first frame
-  // (LazyUnit.frame), their tellers apart.
+  // (LazyUnit.frame), their tellers apart. The howe and the arcology wait on past the first act to the day their first
+  // hook may fire (ScenarioManifest.due, OR-9360), or until a place each binds is where the company stands or an act
+  // offered goes.
   it('holds what is near through the first frame, and is the same life', async () => {
     const lazy = await heldBack(), framed = await WalkedFaces.of('frame');
-    const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'arcology',
-      'boundhowe', 'raiders', 'price', 'tinker4'];
-    expect(framed.held).toEqual(expect.arrayContaining([...near, ...lazy.held]));
+    const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'raiders', 'price',
+      'tinker4'], due = ['arcology', 'boundhowe'];
+    expect(framed.held).toEqual(expect.arrayContaining([...near, ...due, ...lazy.held]));
     expect(framed.session.transcript.steps[0]!.command).toBe(`take-up:${near.join(',')}`);
+    // The howe and the arcology held to their day (OR-9360), each taken up by a step of its own before the command
+    // that would read it, the same life.
+    const later = framed.session.transcript.steps.slice(1).map(s => s.command).filter(c => c.startsWith('take-up:'));
+    for (const id of due) { expect(later.some(c => c.slice('take-up:'.length).split(',').includes(id))).toBe(true); }
     expect(Object.keys(framed.faces).sort()).toEqual(Object.keys(lazy.faces).sort());
     expect(Object.entries(framed.faces).filter(([, f]) => f.length > 1)).toEqual([]);
     const known = (steps: unknown[]): unknown[][] => steps.map(s => [(s as unknown[])[0], (s as unknown[])[2]]);
