@@ -41,10 +41,7 @@
     Result "The word sinks and comes back up. The casket breathes out, once, cold as a well in winter, and stays shut.".
   }
 --- coins
-  // Coin left lying in a room: {lying} and {gathered} a pair from hoards.json; {count} how much, in words. Gathered in
-  // one press where it lies, and told how much (the owner, 9 December: "it shouldn't require five clicks just to pick up
-  // some coins? And again it doesn't really tell you how many you found"; OR-8133): nothing more to see in it by
-  // looking closely, so its one act is the place's row (OR-2080), never a look that opens a page of two.
+  // Coin left lying: {lying} and {gathered} from hoards.json; {count} in words. One press (OR-8133, OR-2080).
   Thing {id} "scattered coins" at {room} {
     State lying "{lying}".
     State gathered "{gathered}".
