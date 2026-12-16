@@ -7,7 +7,7 @@
 // name, {town} the settlement nearest and {keeper} its innkeeper; {!empty} when it stands empty (whoever it held,
 // not the peaceable, dead; or the company been in its den); {thanks} the shepherds' purse.
 --- region
-  Relation emptied(place). Measure nightsEmpty(place). Relation cleared(place).
+  Relation emptied(place) private. Measure nightsEmpty(place) private. Relation cleared(place).
   Place elsewhere "somewhere else" is room.
 --- work
   Person {comers} {!name} at elsewhere {

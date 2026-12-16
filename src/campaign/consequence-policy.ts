@@ -40,6 +40,8 @@ export interface Authored {
 const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight', 'hour',
   'nightCount', 'day', 'dayDice', 'season', 'lastSlept', 'lingered', 'treatable', 'needsCare', 'carried', 'brings',
   'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
+  // A binding tried and not come off is not tried again while they lie there (care.kyr): the rules' own reckoning.
+  'bindingTried',
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
   'stageDue', 'tolerates', 'peaceable', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
   'arrivedAt', 'toldMatter', 'toldBy', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able', 'awake',
