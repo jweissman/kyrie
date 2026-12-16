@@ -16,7 +16,20 @@ Module elders_patron "The elders' price" {
   Entity price: fact "The elders will pay twenty-five crowns, pooled, to see the raiders' band broken, and feed whoever does it.".
   Initially Assert established(price).
   Initially Assert leadsTo(price, lair).
-  Topic offer with elders "Ask the elders what they are whispering about" when true once {
+  // What they whisper is not for a stranger who walks up (OR-9001; the owner, 24 November: a first town's jobs are
+  // uncovered by investigation, not handed out): it is overheard by one who keeps to the well's far side and listens,
+  // and then they may be asked of it. Heard, they stop; the company may listen again another time.
+  Entity whisper: fact "The elders at the well are pooling coin against the raiders at {lair}, and arguing over who could be trusted with it.".
+  Initially Assert established(whisper).
+  Action listen_elders "Draw water at the well's far side, and listen to the elders" at town before elders {
+    Time 10 minutes.
+    Requires not knows(actor, whisper) and not knows(actor, price).
+    Resolve check(actor, stealth, dc_fair).
+    On success { Assert knows(actor, whisper). }
+    Result "They forget you are there. It is the raiders, and money: whose share is short, and whether a stranger could be trusted with it.".
+    Otherwise "The oldest looks up at the first creak of the rope, and the three of them talk about the weather until you have gone.".
+  }
+  Topic offer with elders "Ask the elders what they are whispering about" when knows(actor, whisper) once {
     Says "'Them up at {lair},' says the oldest, and doesn't need to point. 'We've put together what we can. Twenty-five crowns, to see that band broken: not the chief, the band, every last one run off or under. And whoever does it eats at our tables till they die.'".
     On discuss { Assert knows(actor, price). }
   }

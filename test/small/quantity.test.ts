@@ -119,6 +119,19 @@ describe('the quantity gate', () => {
     expect(QuantityCountry.hexes(c, { land: 'land', cell: 0 }, { land: 'land', cell: 3 })).toBe(3);
     expect(QuantityCountry.hexes(c, { land: 'land', cell: 0 }, { land: 'other', cell: 0 })).toBe(Infinity);
   });
+  it('reads an aim that comes as one of its story is seen through as that one\'s next part (OR-9000)', () => {
+    const done = (id: string, line: 'investigated' | 'handed' | 'own') => ({ id, key: id, kind: 'reach', text: '',
+      travelled: 0, done: true, arrived: false, line });
+    const never = () => false;
+    // The way on said as the quarry's job is paid: come by as the job was, asked after on grounds.
+    expect(QuantityWalks.come('region__s1_u_onward_sought_pit', false,
+      [done('region__s1_u_bear_job_owed', 'investigated')], never)).toBe('investigated');
+    // Another story's aim seen through in the same act says nothing of it: by its own acts, a question to anyone.
+    expect(QuantityWalks.come('pricePatron__chief_price', false, [done('gate__gate_claim', 'investigated')], never))
+      .toBe('handed');
+    expect(QuantityWalks.come('drove__west_aim', true, [], () => true)).toBe('own');
+    expect(QuantityWalks.come('gate__gate_aim', false, [], () => true)).toBe('investigated');
+  });
   it('reads the economy\'s ladder: expeditions to each rung, a rung with no ware, a rung bought out (OR-1125)', () => {
     const ladder: Ladder = { start: 12, coin: [9, 0, 77, 75, 75],
       wares: [['torch', 1], ['dagger', 2], ['greatsword', 30], ['banded', 60], ['plate', 400]] };

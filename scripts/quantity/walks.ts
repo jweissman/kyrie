@@ -32,6 +32,8 @@ export interface AimRead {
   // handed out (a notice read, a word on arriving, a rule): the owner, 24 November, "initial quests folded behind
   // investigation checks rather than just given out constantly". Unsaid for the aims held as the walk began.
   town?: 'investigated' | 'handed';
+  // How it was come by, wherever: its first part's way for a next part (OR-9000), the life's own, or as town is said.
+  line?: 'investigated' | 'handed' | 'own';
 }
 // Someone who came to matter on the walk: one who joined the company, or someone an aim was about.
 export interface Mattered { id: string; name: string; why: 'joined' | 'anchor' }
@@ -91,11 +93,12 @@ export class QuantityWalks {
     const events = c.history.slice(b.history), held = Undertakings.held(c), now = new Set(held.map(o => o.id));
     if (moved && b.followed) { st.aims.get(b.followed)!.travelled += took; }
     const arrivedOnly = moved && events.every(e => /^(go|travel|enter|leave|wait|ascend|descend)\b/.test(e.action));
+    const finished: AimRead[] = [];
     for (const id of b.held) {
       const a = st.aims.get(id)!;
-      if (!now.has(id) && !a.done) { a.done = true; a.arrived = arrivedOnly; }
+      if (!now.has(id) && !a.done) { a.done = true; a.arrived = arrivedOnly; finished.push(a); }
     }
-    this.hold(st, held, events);
+    this.hold(st, held, events, finished);
     QuantityPlaces.turn(c, st.w.grounds!, { from: b.at, to: BoredomCensus.here(st.s), minutes: took, events,
       gold: this.coin(st) - b.gold });
     st.w.turns.push(this.turned(r, said));
@@ -107,7 +110,7 @@ export class QuantityWalks {
     return c.world.number(ModuleWriter.call('quantity', c.playerActor ?? 'party', 'gold'));
   }
   // Every aim held, kept once it is first held, with whoever it is about.
-  private static hold(st: State, held: Objective[], events?: CampaignEvent[]) {
+  private static hold(st: State, held: Objective[], events?: CampaignEvent[], finished: AimRead[] = []) {
     const c = st.s.campaign, here = c.world.one('at', c.playerActor ?? 'party') ?? '';
     // The town itself, not the ground under it: an aim taken up below by coming on what it is about (the rats come up
     // into the old working face, OR-413) is uncovered by going there, where the town's own rooms had held it as handed
@@ -119,10 +122,20 @@ export class QuantityWalks {
     for (const o of held.filter(x => !st.aims.has(x.id))) {
       const own = Stakes.own(o) || (!!origin && o.id.startsWith(`${origin}__`));
       const anchor = Stakes.target(c, o).subject;
+      const line = this.come(o.id, own, finished, () => !!events && this.investigated(c, events));
       st.aims.set(o.id, { id: o.id, key: DifferenceCensus.key(o.id), kind: this.kind(o.when), text: o.text,
-        travelled: 0, done: false, arrived: false, ...anchor ? { anchor } : {},
-        ...inTown && !own ? { town: this.investigated(c, events!) ? 'investigated' as const : 'handed' as const } : {} });
+        travelled: 0, done: false, arrived: false, ...anchor ? { anchor } : {}, ...events ? { line } : {},
+        ...inTown && line !== 'own' ? { town: line } : {} });
     }
+  }
+  // How an aim was come by: the life's own; or, where it comes as another of its story is seen through in the same
+  // act, as that one was, for it is that one's next part (OR-9000: the old ways going on, said as the quarry's job is
+  // paid, follow from the den cleared below, not from a job handed out at the counter; thorn's u_onward_sought_pit had
+  // been read as handed out by the paying, a question no stranger is offered); or by the acts that gave it.
+  static come(id: string, own: boolean, finished: AimRead[], investigated: () => boolean): AimRead['line'] {
+    if (own) { return 'own'; }
+    return finished.find(a => a.line && a.id.split('__')[0] === id.split('__')[0])?.line
+      ?? (investigated() ? 'investigated' : 'handed');
   }
   static readonly looking = new Set(['search', 'look_closely', 'examine']);
   // Whether the acts that gave an aim were investigation: a check, a search, a look closer, or a question asked of
