@@ -322,22 +322,17 @@ Feature: Aims and the gold thread
     When: M22-beta, Instruments
 
   @OR-9342 @P2 @requirement
-  Scenario: A later return from deeper is met in the town, and the next departure goes down to it
-    Wanted: The first return is met by the board's keeper by deed and the way down to the first level's stair head is
-      chalked, made sure; every later return is met by nothing in the town (OR-2053's reading: s0's and s4's fourth
-      returns change the next departure only by what moved below and a fact known), and every later trip walks down
-      through the levels it has already walked. Tried on loop-1221 (91c611c96): each return from deeper than the board
-      has chalked met by the keeper ("Finnan chalks your way down to the king's door."), the level's way on down made
-      sure (the level itself the thing that makes it sure: passages.kyr's secured), a deed for the Company; s0's places
-      made sure below at each departure 0, 2, 2, 2, 2 before and 0, 2, 3, 3, 4 with it, its fifth trip down to the
-      king's guard-chamber in one act. Held back: it breaks the economy's holds (test/worth-saving-for: a trip before
-      the old hand's hire brought home 343, the price 200; 761 coin piled at the fifth return, the ratchet 315), the
-      repetition census (told 28, the ratchet 23) and fresh-seeds' place words (the mountain's causeway) | the lead's
-      ruling on M22-beta's exit condition 4, 21 December; the owner's archaeology, A06 (asks/2026-12-21-archaeology.md)
-    Status: open (21 Dec)
-    How: the chalk as tried, with the economy read and tuned with it (what the deeper levels pay against a trip that
-      goes straight to them), the lead's world-gate reading before and after; then test/departures' second test as it
-      was on 91c611c96
+  Scenario: from deeper than the board has chalked, sets the next out to it in one act
+    Spec: test/departures.test.ts
+    In: a return to the first town
+    Test: from deeper than the board has chalked, sets the next out to it in one act
+    Status: closed (21 Dec, loop2-1221): every later return from a level with a way on down that the board has not
+      chalked is met by the keeper's chalk, the level the thing that makes its room sure (passages.kyr's secured), by
+      the board's one rule (notice.kyrt's charted, read over {t}_chalks: no rule more) and a level's facts
+      (returndepth). s0's places made sure below at each departure 0, 2, 2, 2, 2 before, 0, 2, 3, 3, 4 after; s4's 0, 0,
+      1, 1, 1. No line more told (the repetition census held); the reads census, test/worth-saving-for (its flat ratchet
+      held with the old hand at 400 and the deep's wants, OR-9341) and fresh-seeds held. The kept trace wren-tower-
+      climbed re-pinned: four facts more move the world's key; it comes where it came
     When: M22-beta, Game
 
   @OR-2131 @P2 @direction
