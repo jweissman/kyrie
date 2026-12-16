@@ -150,3 +150,18 @@ describe('the camp in the lee: a foreman, a crew, a cook, and four ways with the
   }, 300000);
 });
 
+// From bound-howe-week-people.test.ts, whose other cases are played on the situation's own module (HoweAlone): on
+// that host the closing rite is not reached as on a1's drawn country (the seal kept as the company comes into the
+// gallery, the company set out of it), so this case keeps a1's country (OR-9510).
+describe('what a cleric can do on the ridge', () => {
+  it('lets a cleric give the household the closing rite and the robbers the committal', async () => {
+    const j = await Howe.at('gallery', company('cleric'), 'a1');
+    j.assert('tolerates', R('household'), 'party');
+    Placed.knows(j, R('closing_known'));
+    for (let i = 0; i < 6 && !Howe.fact(j, 'household_laid'); i++) { await j.play('Say the closing rite').catch(() => ''); Howe.retract(j, 'assails', R('household'), 'party'); }
+    expect(Howe.fact(j, 'household_laid')).toBe(true);
+    expect(Howe.holds(j, 'dead', R('household'))).toBe(true);
+    const k = await Howe.at('forecourt', company('cleric'), 'a1');
+    expect(k.offers('Say the committal')).toBe(true);
+  }, 900000);
+});
