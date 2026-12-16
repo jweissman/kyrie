@@ -29,24 +29,20 @@ describe('the hole, opened in the reference country', () => {
     expect(b.beats.chain?.said).toBe('wayfinding');
     expect(b.beats.chain!.acts).toBeLessThanOrEqual(12);
   }, 120000);
-  it('is drawn beside the oubliette for a new life, s0 keeping the oubliette', () => {
-    // Its knot brought to the oubliette's standard (OR-7913), it is drawn among the openings a new life in the
-    // reference game begins in, every one of the library's since OR-8801; s0's own draw stays the oubliette, and
-    // asked by name, it is begun anywhere.
-    expect([...StockOpenings.drawable].sort()).toEqual(['adit', 'hole', 'oubliette', 'oubliette', 'ravine',
-      'undercroft']);
+  it('is begun by name, never drawn: every new life draws the oubliette alone', () => {
+    // The oubliette alone is drawn for a new life (the owner, 19 December: "Let's keep to one until we're sure we
+    // understand what beats are needed"); asked by name, the hole is begun anywhere, its knot kept.
+    expect([...StockOpenings.drawable]).toEqual(['oubliette']);
     expect(StockOpenings.chosen('s0')).toBe('oubliette');
-    expect(StockOpenings.chosen('subotegi')).toBe('hole');
+    expect(StockOpenings.chosen('subotegi')).toBe('oubliette');
     expect(StockOpenings.chosen('s0', 'hole')).toBe('hole');
     expect(PlayTool.parse(['--world', 's0', '--opening', 'hole']).opening).toBe('hole');
   });
-  // A life on the census's first seed (subotegi), begun in what is drawn there for a new life: why the company is
-  // held said at the hurdle, Hob talked off the horse, and up into the burned farm; the gold's contract read at every
-  // move.
-  it('begins a life in it where it is drawn, and is talked out of by its own words', async () => {
-    const drawn = StockOpenings.chosen('subotegi')!;
+  // A life on the census's first seed (subotegi), begun in the hole by name: why the company is held said at the
+  // hurdle, Hob talked off the horse, and up into the burned farm; the gold's contract read at every move.
+  it('begins a life in it, asked by name, and is talked out of by its own words', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'subotegi', '--as', 'human/warrior/Aud',
-      '--opening', drawn]));
+      '--opening', 'hole']));
     const broken: string[] = [];
     const played = async (words: string, roll?: 'pass' | 'fail') => {
       j.roll(roll);
@@ -63,14 +59,13 @@ describe('the hole, opened in the reference country', () => {
     expect(j.campaign.world.one('at', 'party')).toMatch(/_hole_farm$/);
     expect(broken).toEqual([]);
   }, 60000);
-  // Drawn beside it since OR-8801, the ravine, on a census seed that draws it (sutukeba), where no arcology stands
+  // The ravine, asked by name on a census seed (sutukeba), where no arcology stands
   // (its drawn life kept here among the reference game's, its own pin's file starting no whole world): its rooms the
   // town's, why the company is held said as the cut is tried, Teague talked down from the rope, and up to the lip;
   // the gold's contract read at every move.
-  it('begins a life in the ravine where it is drawn, and is talked out of it by its own words', async () => {
-    expect(StockOpenings.chosen('sutukeba')).toBe('ravine');
+  it('begins a life in the ravine, asked by name, and is talked out of it by its own words', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'sutukeba', '--as', 'human/warrior/Aud',
-      '--opening', StockOpenings.chosen('sutukeba')!]));
+      '--opening', 'ravine']));
     const broken: string[] = [];
     const played = async (words: string, roll?: 'pass' | 'fail') => {
       j.roll(roll);

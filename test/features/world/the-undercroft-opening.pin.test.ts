@@ -35,13 +35,12 @@ describe('the undercroft, opened in the reference country', () => {
     expect(StockOpenings.chosen('s0', 'undercroft')).toBe('undercroft');
     expect(PlayTool.parse(['--world', 's0', '--opening', 'undercroft']).opening).toBe('undercroft');
   });
-  // A life on a census seed that draws the undercroft (tapagado; OR-8801), begun where it is drawn: why the company is
+  // A life on a census seed (tapagado), begun in the undercroft by name (OR-8801): why the company is
   // held said at the trapdoor, the keeper talked round through the boards, and up into the shrine; the gold's contract
   // read at every move.
-  it('begins a life in it where it is drawn, and is talked out of it by its own words', async () => {
-    expect(StockOpenings.chosen('tapagado')).toBe('undercroft');
+  it('begins a life in it, asked by name, and is talked out of it by its own words', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'tapagado', '--as', 'human/warrior/Aud',
-      '--opening', StockOpenings.chosen('tapagado')!]));
+      '--opening', 'undercroft']));
     const broken: string[] = [];
     const played = async (words: string, roll?: 'pass' | 'fail') => {
       j.roll(roll);

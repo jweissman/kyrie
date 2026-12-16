@@ -70,15 +70,14 @@ export class StockOpenings {
     if (asked) { return asked === this.none ? undefined : asked; }
     return StrategicAtlas.at(seed, 0, 0)?.opening ?? this.drawn(seed);
   }
-  // The contested openings a new life in the reference game is drawn among (the owner, 6 December: "openings are
-  // drawn across a range"; doc/design/direction-2026-12-06-contested.md), keyed by the seed alone. None is no longer
-  // a draw (the owner, 6 December: "these debt openings have got to go. It needs to be all the constrained
-  // situation"): every new life there begins constrained, and its origin's errand waits for the town. Every opening
-  // of the library, each brought to the knot's standard (the owner, 19 December: "once we have more openings you
-  // should hit every opening type"; OR-8801), the oubliette, the reference game's own, twice: the seeds the specs
-  // begin on (s0, fresh1, 7) keep it, and the census's first seed (subotegi) the hole.
-  static readonly drawable: readonly (string | undefined)[] = ['hole', 'undercroft', 'ravine', 'oubliette', 'adit',
-    'oubliette'];
+  // The contested openings a new life in the reference game is drawn among, keyed by the seed alone. None is no
+  // longer a draw (the owner, 6 December: "these debt openings have got to go. It needs to be all the constrained
+  // situation"): every new life there begins constrained, and its origin's errand waits for the town. The oubliette
+  // alone again (the owner, 19 December, after playing a drawn one: "I'm not sure about the other openings, the one I
+  // got was very unclear and chaotic and it felt like I eventually just walked out? Let's keep to one until we're sure
+  // we understand what beats are needed and then can work out the variances"): the hole, the undercroft, the ravine
+  // and the adit keep their knots in the library, begun by name (chosen's asked, the page's ?stock=), never drawn.
+  static readonly drawable: readonly (string | undefined)[] = ['oubliette'];
   static drawn(seed: string): string | undefined {
     if (!FreshSeeds.referenced(seed)) { return undefined; }
     let h = 0;

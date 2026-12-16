@@ -159,15 +159,15 @@ Feature: Openings
     In: the hole's knot
     Test: lost to in the yard: Hob takes the drummer back over the ridge
 
-  Scenario: The hole drawn beside the oubliette for a new life, s0 keeping the oubliette (OR-7913)
+  Scenario: The hole begun by name, never drawn: every new life draws the oubliette alone (OR-7913)
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+    Test: is begun by name, never drawn: every new life draws the oubliette alone
 
-  Scenario: The hole begun where it is drawn, talked out of by its own words (OR-7913)
+  Scenario: The hole begun by name, talked out of by its own words (OR-7913)
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: begins a life in it where it is drawn, and is talked out of by its own words
+    Test: begins a life in it, asked by name, and is talked out of by its own words
 
   Scenario: climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count
     Spec: test/features/world/the-ravine.pin.test.ts
@@ -359,7 +359,7 @@ Feature: Openings
       that lives begin in more than one constrained situation | the owner, 6 December (open-1210)
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+    Test: is begun by name, never drawn: every new life draws the oubliette alone
     Status: closed (19 Dec, open-1219): the hole (the morning of the army), its knot brought to the oubliette's
       standard (OR-8733), drawn beside it for every new life in the reference game (StockOpenings.drawable: the hole, the
       oubliette; s0 keeps the oubliette). Why the company is held is a fact said at the hurdle: a dead horse on it, and
@@ -389,8 +389,11 @@ Feature: Openings
       open-1219 from OR-7913
     Spec: test/features/world/the-undercroft-opening.pin.test.ts
     In: the undercroft, opened in the reference country
-    Test: begins a life in it where it is drawn, and is talked out of it by its own words
-    Status: closed (19 Dec, open2-1219): every opening of the library brought to the knot's standard and drawn for a
+    Test: begins a life in it, asked by name, and is talked out of it by its own words
+    Status: closed (19 Dec, open2-1219; the draw taken back by one-opening-1219, the owner, 19 December, after playing
+      a drawn one: "Let's keep to one until we're sure we understand what beats are needed and then can work out the
+      variances": every new life draws the oubliette alone, the others begun by name, their knots kept): every opening
+      of the library brought to the knot's standard and drawn for a
       new life (StockOpenings.drawable: the hole, the undercroft, the ravine, the oubliette twice, the adit; s0, fresh1
       and 7 keep the oubliette, subotegi the hole). The undercroft: the keeper has salted the trapdoor against the dead
       (held, said at the trapdoor), resolved three ways: talked round through the boards (persuasion, eased by her
@@ -987,25 +990,25 @@ Feature: Openings
     In: the hole's knot
     Test: lost to in the yard: Hob takes the drummer back over the ridge
 
-  Scenario: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+  Scenario: is begun by name, never drawn: every new life draws the oubliette alone
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: is drawn beside the oubliette for a new life, s0 keeping the oubliette
+    Test: is begun by name, never drawn: every new life draws the oubliette alone
 
-  Scenario: begins a life in it where it is drawn, and is talked out of by its own words
+  Scenario: begins a life in it, asked by name, and is talked out of by its own words
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: begins a life in it where it is drawn, and is talked out of by its own words
+    Test: begins a life in it, asked by name, and is talked out of by its own words
 
   Scenario: feeds the badger past, and talks Ivor off the prop, or pays him with the old bar where the words fail
     Spec: test/features/world/under-the-fall.pin.test.ts
     In: the knot under the fall
     Test: feeds the badger past, and talks Ivor off the prop, or pays him with the old bar where the words fail
 
-  Scenario: begins a life in it where it is drawn for a new life in the reference game, and is talked out of it
+  Scenario: begins a life in it, asked by name in the reference game, and is talked out of it
     Spec: test/features/world/under-the-fall.pin.test.ts
     In: the knot under the fall
-    Test: begins a life in it where it is drawn for a new life in the reference game, and is talked out of it
+    Test: begins a life in it, asked by name in the reference game, and is talked out of it
 
   Scenario: says why the company is held, and leads first to the talk: the keeper talked round lifts the beam
     Spec: test/features/world/the-undercroft.pin.test.ts
@@ -1022,15 +1025,15 @@ Feature: Openings
     In: the undercroft's knot
     Test: is left where both fail: out by the old way past the rat in its arch, the keeper come round to in the shrine
 
-  Scenario: begins a life in it where it is drawn, and is talked out of it by its own words
+  Scenario: begins a life in it, asked by name, and is talked out of it by its own words
     Spec: test/features/world/the-undercroft-opening.pin.test.ts
     In: the undercroft, opened in the reference country
-    Test: begins a life in it where it is drawn, and is talked out of it by its own words
+    Test: begins a life in it, asked by name, and is talked out of it by its own words
 
-  Scenario: begins a life in the ravine where it is drawn, and is talked out of it by its own words
+  Scenario: begins a life in the ravine, asked by name, and is talked out of it by its own words
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
-    Test: begins a life in the ravine where it is drawn, and is talked out of it by its own words
+    Test: begins a life in the ravine, asked by name, and is talked out of it by its own words
 
   Scenario: says why the company is held, and leads first to the talk: Teague talked down lets the rope down
     Spec: test/features/world/the-ravine.pin.test.ts

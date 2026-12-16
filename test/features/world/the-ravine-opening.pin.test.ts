@@ -2,8 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { OpeningBeats } from '../../../scripts/opening-beats';
 import { StockOpenings } from '../../../src/world/stock-openings';
 
-// The ravine begun in the reference country (OR-2310; drawn there since OR-8801): `--opening ravine` on sutukeba, a
-// census seed that draws it, its rooms the town's (it stood once only where the arcology stands, Iscoed's Numbered
+// The ravine begun in the reference country (OR-2310; its knot since OR-8801, begun by name): `--opening ravine` on
+// sutukeba, a census seed, its rooms the town's (it stood once only where the arcology stands, Iscoed's Numbered
 // House). The brothers' errand, played by the page's gold as a cold player follows it on the runner's own offer
 // (scripts/opening-beats.ts), every glance in the strict Atlas grounds. Its beats by act: the dark's first frame three
 // acts by the senses (two lights and the scree felt through) and nothing else; at the light, the four colours of the

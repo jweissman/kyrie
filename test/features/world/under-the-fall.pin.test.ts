@@ -3,7 +3,6 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ModuleWriter } from 'kyr-lang';
-import { StockOpenings } from '../../../src/world/stock-openings';
 import { Glanced } from '../../support/glanced';
 import { GoldRounds } from '../../support/gold-rounds';
 
@@ -208,11 +207,10 @@ describe('the knot under the fall', () => {
       expect(w().one('at', 'party')).toBe('region__s1_adit_mouth');
     }
   }, 180000);
-  // A life on a census seed that draws the adit (hetujedo; OR-8801), in the reference game, not Iscoed: its prose the
-  // road's and the hill's, not the fen's; the badger fought by a light, why the company is held said at the prop, Ivor
-  // talked off it, and out at the drift's mouth; the gold's contract read at every move.
-  it('begins a life in it where it is drawn for a new life in the reference game, and is talked out of it', async () => {
-    expect(StockOpenings.chosen('hetujedo')).toBe('adit');
+  // A life on a census seed (hetujedo), begun in the adit by name (OR-8801), in the reference game, not Iscoed: its
+  // prose the road's and the hill's, not the fen's; the badger fought by a light, why the company is held said at the
+  // prop, Ivor talked off it, and out at the drift's mouth; the gold's contract read at every move.
+  it('begins a life in it, asked by name in the reference game, and is talked out of it', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 'hetujedo', '--as', 'human/warrior/Aud',
       '--opening', 'adit']));
     const broken: string[] = [];
