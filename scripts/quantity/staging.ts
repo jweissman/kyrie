@@ -37,12 +37,19 @@ export class QuantityStaging {
     await this.enlist(s, d);
     const below = s.campaign.world.number({ kind: 'call', name: 'region__s1_deepest', args: ['party'] }) >= 2
       && !!this.invested.get(s);
+    const deep = new Set(this.deep.map(([, kind]) => kind));
     for (const [room, kind, want] of [...below ? this.deep : [], ...this.buys]) {
       if (this.count(s, kind) >= want || !this.affords(s, kind)) { continue; }
       await d.walk(s, room);
+      const before = this.gold(s);
       while (this.count(s, kind) < want) {
         const buy = d.ids(s).find(id => id.startsWith('buy_item(') && id.includes(`_${kind}_`));
         if (!buy || !await d.act(s, buy)) { break; }
+      }
+      // What the deep asks is bought off the ladder's rungs, as her hire is: kept beside the purse, so that buying it
+      // is not read as a trip that brought nothing home (QuantityLadder.of).
+      if (deep.has(kind) && this.gold(s) < before) {
+        this.invested.set(s, (this.invested.get(s) ?? 0) + before - this.gold(s));
       }
       const wear = d.ids(s).find(id => id.startsWith('equip_item(') && id.includes(`,${kind},`));
       if (wear && kind === 'cloak_of_protection') { await d.act(s, wear); }
