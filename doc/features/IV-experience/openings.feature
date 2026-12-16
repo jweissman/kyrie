@@ -1085,19 +1085,12 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter
 
-  @OR-9180 @P2 @defect
   Scenario: The gold under the oubliette's aims leads each aim's own step, Aled cut loose under the aim that says so
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: leads every step by gold on s0, Kell taken off the ladder, to Morrow talked round and the release
-    Status: closed (21 Dec, defects14-1221): the help the yard's fight wants (Outmatched.culmination) led only under an
-      aim that goes into that fight, naming the band or where it stands; and a person's one deed that the aim followed
-      waits on led as its step (Leaves.advance), so the gather is gold under o_gear and Aled's cut under o_miller
 
-  @OR-9182 @P2 @defect
   Scenario: Each line of the oubliette's yard told once as the company comes up into it, Aled cut loose
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the oubliette's yard, as told
     Test: tells each line of the yard once on arrival, Aled cut loose
-    Status: closed (21 Dec, defects14-1221): not seen twice on main at 08eb90fc2 (the told text by PlayTool and the
-      runner, Aled cut loose in his turn and first); held by a pin on the told text
