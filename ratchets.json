@@ -485,7 +485,7 @@
   "page-census.rest.lists": {"direction":"min","value":0},
   "page-census.rest.over": {"direction":"min","value":0},
   "page-census.rest.phantoms": {"direction":"min","value":15},
-  "page-census.rest.repeats": {"direction":"min","value":4},
+  "page-census.rest.repeats": {"direction":"min","value":0},
   "page-census.talk.lists": {"direction":"min","value":0},
   "page-census.talk.over": {"direction":"min","value":0},
   "page-census.talk.phantoms": {"direction":"min","value":0},
