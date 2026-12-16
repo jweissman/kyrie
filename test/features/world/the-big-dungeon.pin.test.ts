@@ -10,7 +10,7 @@ import { DeepPurposes } from '../../../src/world/deep/deep-purposes';
 // its ways over a pool of eight seeds on every kind of deep (properties, never one world pinned): every floor is
 // reached from the way in; every floor below the makers' holds
 // its warden on a hoard rolled on Deem, a riddle casket, a trap forewarned by its sign, a camp no band keeps with a
-// climb back up to the foot of the first stair, and at its way down a lead heard once its warden is fallen;
+// climb back up to the floor above, and at its way down a lead heard once its warden is fallen;
 // danger rises floor by floor.
 // The census below is held only to rise. No world is started: the site's generator alone, by its key.
 const census = { floors: 6, guarded: 3, cached: 3, riddled: 3, trapped: 3, camps: 2, leads: 2, climbs: 2 };
@@ -51,8 +51,10 @@ describe('World › The Big Dungeon under the old woods', () => {
         riddled: count(cs => cs.some(c => c.riddle)), trapped: count(cs => cs.some(c => c.trap)),
         camps: count(cs => cs.some(c => /_camp$/.test(c.room.role) && !c.dwellers)),
         leads: count((_, id) => lines.includes(`Observe ${id}_lead at `)),
+        // A climb from the camp up to the floor above, one level, as every way below ground goes (OR-9201: it had gone
+        // straight to the foot of the makers' first stair).
         climbs: deep.filter(l => layout.links.some(k => k.oneWay && k.kind === 'climb'
-          && l.rooms.some(r => r.id === k.a) && k.b === layout.levels[1]!.rooms[0]!.id)).length,
+          && l.rooms.some(r => r.id === k.a) && layout.levels[l.index - 1]!.rooms.some(r => r.id === k.b))).length,
       };
       for (const [part, least] of Object.entries(census)) {
         if (part !== 'floors') { expect(parts[part as keyof typeof parts]).toBeGreaterThanOrEqual(least); }

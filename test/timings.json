@@ -1483,6 +1483,7 @@
     "test/small/deep-prize-price.test.ts": 329,
     "test/small/deep-wooded.test.ts": 1492,
     "test/small/dependents.test.ts": 650,
+    "test/small/depth-steps.test.ts": 735,
     "test/small/device-claimed.test.ts": 1372,
     "test/small/dice-behind.test.ts": 124,
     "test/small/difference-census.test.ts": 175,

@@ -53,11 +53,11 @@ export class DeepBelow {
     const above: Spec[] = [f.level, ...specs];
     const downs: DeepConnector[] = floors.map((fl, n) => ({ kind: fl.way.kind, from: [above[n]!.id, above[n]!.down!],
       to: [fl.id, fl.spine[0]!], minutes: fl.way.minutes, names: fl.way.names }));
-    // The climb from each floor's camp back up to the foot of the makers' first stair: one way, up only, a shortcut
-    // once found. Not into the first level, whose way in is kept secure from its stair (DeepPacing.secured).
-    const top = purpose.levels[1] ?? purpose.levels[0]!;
-    const climbs: DeepConnector[] = floors.map(fl => ({ kind: 'climb', from: [fl.id, fl.safe!],
-      to: [top.id, top.spine[0]!], minutes: 30, names: fl.climb, oneWay: true }));
+    // The climb from each floor's camp back up: one way, up only, a shortcut once found, and one level, as every way
+    // below ground goes (OR-9201: it had climbed straight to the foot of the makers' first stair, from four and five
+    // levels below it), to the room the floor above goes down to it from.
+    const climbs: DeepConnector[] = floors.map((fl, n) => ({ kind: 'climb', from: [fl.id, fl.safe!],
+      to: [above[n]!.id, above[n]!.down!], minutes: 30, names: fl.climb, oneWay: true }));
     return { ...purpose, levels: [...purpose.levels, f.level, ...specs],
       connectors: [...purpose.connectors, { kind: way.kind, from: [bottom.id, way.from],
         to: [f.level.id, f.level.spine[0]!], minutes: way.minutes, names: way.names }, ...downs, ...climbs],

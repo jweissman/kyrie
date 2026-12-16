@@ -1,5 +1,5 @@
 import text from '../../../data/generation/deep/shortcuts.kyrt' with { type: 'text' };
-import type { DeepLayout } from './deep-layout';
+import type { DeepLayout, DeepLink, DeepRoom } from './deep-layout';
 import type { DeepShortcut } from './deep-purposes';
 import { KyrTemplates } from '../kyr-template';
 
@@ -14,20 +14,39 @@ export class DeepShortcuts {
   static readonly q = JSON.stringify;
   static readonly template = KyrTemplates.parse(text);
   static lines(layout: DeepLayout, shortcuts: readonly DeepShortcut[]): string[] {
-    return shortcuts.flatMap(s => this.one(layout, s));
+    return shortcuts.flatMap(s => this.one(layout, s, shortcuts));
+  }
+  // The ways the shortcuts make, each from where it is gone down from to the room it serves (test/small/depth-steps).
+  static ways(layout: DeepLayout, shortcuts: readonly DeepShortcut[]): Pick<DeepLink, 'id' | 'a' | 'b'>[] {
+    return shortcuts.flatMap(s => this.way(layout, s, shortcuts) ?? []);
+  }
+  // Down one level at a time, as every way below ground goes (OR-9201; the owner, 21 December: "we shouldn't be able
+  // to jump from level 1 to level 4"): from the room the level above's own shortcut serves, where it has one, else from
+  // where that level is first come to, never from the way in straight down past the levels between. The way from the
+  // top to a level made sure is walked in one act all the same, by its legs (Descents).
+  private static way(layout: DeepLayout, s: DeepShortcut, all: readonly DeepShortcut[]):
+    Pick<DeepLink, 'id' | 'a' | 'b'> | undefined {
+    const room = this.room(layout, s), level = room && layout.levels.find(l => l.rooms.includes(room));
+    const above = level && layout.levels.find(l => l.index === level.index - 1);
+    const chained = above && all.map(o => this.room(layout, o)).find(r => !!r && above.rooms.includes(r));
+    const from = chained ?? above?.rooms[0];
+    return room && from ? { id: `${room.id}_short_way`, a: from.id, b: room.id } : undefined;
+  }
+  private static room(layout: DeepLayout, s: DeepShortcut): DeepRoom | undefined {
+    const level = layout.levels.find(l => l.id === `${layout.site}_${s.level}`);
+    return level?.index ? level.rooms.find(r => r.role === s.at) : undefined;
   }
   // The room it serves (the level's room of that role), and the gear that must be working first, if any: the way
   // into that room worked by a winch (the mine's cage on its winding wheel).
-  private static one(layout: DeepLayout, s: DeepShortcut): string[] {
-    const level = layout.levels.find(l => l.id === `${layout.site}_${s.level}`);
-    const room = level?.index ? level.rooms.find(r => r.role === s.at) : undefined;
-    if (!room) { return []; }
+  private static one(layout: DeepLayout, s: DeepShortcut, all: readonly DeepShortcut[]): string[] {
+    const way = this.way(layout, s, all), room = way && layout.levels.flatMap(l => l.rooms).find(r => r.id === way.b);
+    if (!way || !room) { return []; }
     const q = this.q, id = `${room.id}_short`, known = `${id}_known`;
     const gear = s.geared ? layout.links.find(l => l.between && l.b === room.id && l.mechanism === 'winch') : undefined;
     const needs = [s.needs ? ` needing ${s.needs}` : '', s.consumes ? ` consuming ${s.consumes}` : '',
       gear ? ` when state(${gear.id}_wheel, turning)${s.geared ? ` ${q(s.geared)}` : ''}` : ''].join('');
     return KyrTemplates.group(this.template, 'shortcut', { id, known, room: room.id, site: layout.site, told: s.told,
-      thing: s.thing, unmade: s.unmade, made: s.made, make: s.make, way: s.way, kind: s.kind,
+      thing: s.thing, unmade: s.unmade, made: s.made, make: s.make, way: s.way, kind: s.kind, from: way.a,
       minutes: String(s.minutes), needs }, 'deep shortcuts');
   }
 }

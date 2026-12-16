@@ -281,7 +281,7 @@
 --- stair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
+  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   // Beheld only by a light: in the pitch dark the ledge is heard, not seen (the narration's senses, 29 November).
@@ -593,7 +593,7 @@
 --- coaststair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
+  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
@@ -894,7 +894,7 @@
 --- marshstair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
+  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
@@ -1196,7 +1196,7 @@
 --- mountainstair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 4 down.
+  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }

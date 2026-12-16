@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Dungeons and sites
 
+  Scenario: No way below ground joins places whose depths differ by more than one, generated or authored (OR-9201)
+    Spec: test/small/depth-steps.test.ts
+    In: a way below ground
+    Test: joins no two levels of a generated deep more than one apart, nor its way in to any but its first
+
+  Scenario: No authored passage joins two places whose given depths differ by more than one (OR-9201)
+    Spec: test/small/depth-steps.test.ts
+    In: a way below ground
+    Test: joins no two authored places whose depths differ by more than one
+
   Scenario: is walked by the offered rows alone, out and back twice, and the town answers
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
     In: the reference journey under Porthalen
@@ -36,10 +46,10 @@ Feature: Dungeons and sites
     Test: trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and
       descends again
 
-  Scenario: is made from below with a rope, stays made, and is offered from the way in straight down to that depth
+  Scenario: is made from below with a rope, stays made, and is offered from the level above straight down to it
     Spec: test/features/world/the-way-down.pin.test.ts
     In: World › The way down
-    Test: is made from below with a rope, stays made, and is offered from the way in straight down to that depth
+    Test: is made from below with a rope, stays made, and is offered from the level above straight down to it
 
   Scenario: in the mine is the cage, hooked to its chain with oil once the winding wheel above is free
     Spec: test/features/world/the-way-down.pin.test.ts
