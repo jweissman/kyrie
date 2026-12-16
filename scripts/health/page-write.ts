@@ -110,12 +110,14 @@ export class HealthPageWriter {
       ...perf.length ? { score: this.nearness(perf) } : {} },
     };
   }
+  // How the Atlas census's reading begins where its strict pass holds (read again by the exit conditions).
+  static readonly holds = 'the strict pass holds';
   static atlas(path: string | undefined, by: string): Record<string, Reading> {
     const a = this.json(path) as { passed: boolean; strict: boolean; bare: number; unjustified: number;
       error?: string } | null;
     if (!a?.strict) { return {}; }
     const said = a.error ? `the strict pass failed to run: ${a.error.slice(0, 80)}`
-      : `${a.passed ? 'the strict pass holds' : 'the strict pass fails'}: ${a.bare} coloured claims of the first act `
+      : `${a.passed ? this.holds : 'the strict pass fails'}: ${a.bare} coloured claims of the first act `
         + `without a ground, ${a.unjustified} unjustified`;
     return { atlas: { said, at: this.stamp, from: `Atlas census, ${by}`, fresh: this.nightly } };
   }
