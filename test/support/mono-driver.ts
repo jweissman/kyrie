@@ -311,6 +311,12 @@ export class MonoDriver {
       if (await this.asks(drawn, id)) { await this.click(drawn); }
       return 'page';
     }
+    // Looking at a thing, an act it does not hold is reached by turning back from it first, as a player does (OR-8924:
+    // the prop's drawer stays open on what pushing the bar did, Turn back its one row, and the way up to the drift's
+    // mouth is the place's).
+    if (state.mode === 'examine' && !await this.page.locator(`.intentions [data-choice="${id}"]`).count()) {
+      await this.away();
+    }
     // A thing whose few acts the four draw flat, each its own row in its own words (GlanceStage.flat: the pinch-bar the
     // badger's scrapings turn up, its look among the choices and "Collect an old miner's pinch-bar" drawn in its place,
     // OR-8924): its one act drawn is pressed where the thing's own row is not.
