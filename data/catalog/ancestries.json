@@ -7,7 +7,7 @@
       "account": [
         "Humans are the most numerous of the peoples and the greater part of most countries. Their skin runs from the pale of the north to the brown of the river country, their hair from flax to black, and they age quickly beside elves and dwarves.",
         "Most live in villages of thirty to a hundred households, a day's walk from a market town, under a lord or a reeve, a town council or a guild; a town of two thousand souls is a great place. A family holds its land or its trade from one generation to the next. They marry young, quarrel over boundaries and keep the old feasts, and most never go further than the next market. Those who do are carters, soldiers and pilgrims.",
-        "Other peoples find them hasty and short-lived, always building and always moving the boundary stones. Yet their coin and their law are the ones most others deal in, so a human is seldom a stranger anywhere. Blood gives a human life nothing but a quickness to learn: no door is shut on the face, the market's talk is a human's own tongue, and what sets one apart is the trade and the calling, not the people."
+        "Other peoples find them hasty and short-lived, always building and always moving the boundary stones. Their coin and their law are the ones most others deal in, so a human is seldom a stranger anywhere. Humans learn quickly and speak Common, the language of traders. Every calling is open to them, and a human is known by a trade, not by a people."
       ],
       "build": "Of middling height, five and a half feet or so, and of every build.",
       "ages": "Grown at sixteen; old at seventy.",
@@ -404,11 +404,11 @@
     },
     "lizardfolk": {
       "name": "Lizardfolk",
-      "description": "A reptilian person of the swamps and the water's edge.",
+      "description": "Lizardfolk of the marshes: strong, hardy and at home in the water, patient hunters who keep a bargain to the letter.",
       "account": [
         "Lizardfolk are a reptilian people of the swamps and the water's edge, scaled in greens and browns, blunt-snouted, with a crest along the skull. They keep still a long time, and then are quick.",
         "A tribe is fifty to a hundred, on the islands and causeways of the marsh, and is seldom seen a day from water. It holds to one end above every other, the survival of the group whole and healthy. Tribes differ in how far they have come: many make weapons and shields and build shelters, while others live in caves and fight with tooth and claw. They eat anything, as a point of pride, and like best the flesh of thinking creatures. They almost never pass up a hunt, and a human who wanders into their country must be wary.",
-        "Dykers and fishers trade with a tribe they know and keep clear of one they do not, for a lizardfolk bargain is kept to the letter, and so is a lizardfolk hunt. Townsfolk lock up their geese when one comes in, and are slow to sell it a bed. Strong, hardy and at home in the water, a lizardfolk speaks Vyrmál, the old wyrm-speech. A life begun at home is begun on the causeways of the marsh; among others, as a stranger who keeps a bargain to the letter."
+        "Dykers and fishers trade with a tribe they know and keep clear of one they do not, for a lizardfolk bargain is kept to the letter, and so is a lizardfolk hunt. Townsfolk lock up their geese when one comes in, and are slow to sell it a bed. Strong, hardy and at home in the water, a lizardfolk speaks Vyrmál, the old wyrm-speech. One raised in the marsh grows up on its causeways; one raised in a town is a stranger there."
       ],
       "build": "Of human height and heavier, with a thick tail.",
       "ages": "Grown at fourteen; old at sixty.",
@@ -451,11 +451,11 @@
     "catfolk": {
       "name": "Catfolk",
       "difficult": "catfolk blood",
-      "description": "An agile, stealthy person with feline traits, often a hunter.",
+      "description": "Catfolk of the forest edges and the caravan roads: the quickest of the peoples, hunters and scouts, hard to hit and lucky in a fall.",
       "account": [
         "Catfolk are curious, proud and restless. Their short fur takes the colours of a cat's coat; their ears are tufted, their eyes slit, and a long tail tells more of their mood than their face does.",
         "There are no catfolk towns. A band is two or three families, a dozen or twenty souls, hunting the forest edges beside elves or travelling the desert roads with human caravans, and sleeping half the day. Most towns see a band twice a year, at the fur markets, where it trades and hires out its scouts. The rest keep the largest and loudest quarter of Menagerie Ecumenon, the great city of the plains. They gamble on everything and keep their oaths by the moon: a promise made at the full is kept, and one made at the dark is a game.",
-        "Townsfolk count the spoons when a band comes in, and hire its scouts anyway; a catfolk scout who keeps a promise is talked of for years, as if it were rare. It is not. Catfolk are the quickest of the peoples, hard to hit and lucky in a fall, and every calling is open to them. A life begun in a town is begun as an outsider, welcome for a story or a hunt and watched at the market."
+        "Townsfolk count the spoons when a band comes in, and hire its scouts anyway; a catfolk scout who keeps a promise is talked of for years, as if it were rare. It is not. Catfolk are the quickest of the peoples, hard to hit and lucky in a fall, and every calling is open to them. A catfolk raised in a town is an outsider there, welcome for a story or a hunt and watched at the market."
       ],
       "build": "Of human height, lean and light.",
       "ages": "Grown at fifteen; old at sixty.",
@@ -569,7 +569,7 @@
     "birdfolk": {
       "name": "Birdfolk",
       "difficult": "birdfolk blood",
-      "description": "An avian person with keen eyes, who can glide on the wind.",
+      "description": "Birdfolk of the high crags: map-makers and messengers with keen eyes, who glide on the wind.",
       "account": [
         "Birdfolk are the map-makers and messengers of the high places. A feathered head with a hooked beak looks out of round, keen eyes, and their wings fold at the back, with hands at the joint of each.",
         "An eyrie is a few families on one crag, forty souls at most, and the next may be three days' flight off. They keep to the mountains and the windward heights of the frost country, often above a dwarf hold or a herders' pasture they trade with. They see farther than anyone and stay nowhere long. Their ward in Menagerie Ecumenon is a rookery tower whose trade is news, sold by the word and dearer if it is true.",

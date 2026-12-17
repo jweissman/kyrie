@@ -460,7 +460,10 @@ Feature: Lore, history and the codex
       do here in the same table spaces, ie by class)." Magic's first page a table by calling and spell level whose
       cells are the spells themselves, each a link to its entry; the slots table later, under the callings that cast |
       the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md)
-    Status: open (15 Dec)
+    Spec: test/small/encyclopedia-depth.test.ts
+    In: the encyclopedia gives every part of Imbar a useful account
+    Test: opens Magic on linked spells by calling and level, with slots later
+    Status: closed: the chapter leads with linked spells by calling and spell level, including the Bard's own grants; slot tables follow under Spellcasting
     When: M22-beta, World
 
   @OR-8606 @P2 @requirement
@@ -510,6 +513,51 @@ Feature: Lore, history and the codex
       unfinished | the owner, 5 December (asks/2026-12-05-encyclopedia.md); found unticketed by the lead's sweep
     Status: open (15 Dec)
     When: M22-beta, World
+
+  @OR-9570 @P2 @requirement
+  Scenario: The Imbarion set as an early manual, in two columns
+    Wanted: "It would be nice to make this look _very close_ to an early OSR manual"; "we should resurrect the
+      two-column layout"; "beautiful texts you get lost in … prose clarity, typography, clean integration of media like
+      images". A chapter's entries and an entry's own page set as the handbooks of 1978 to 1981 were: two
+      hyphenated columns ruled between where the page holds two measures, one on a phone; heads in bold capitals; a
+      creature's and a spell's facts as run-in stat lines; tables ruled; plates inset in the column | the owner, 21
+      December (asks/2026-12-21-imbarion.md)
+    Spec: test/small/encyclopedia-register.test.ts
+    In: the encyclopedia in the one register
+    Test: sets its listings and an entry read alone in two hyphenated columns, one on a phone
+    Status: closed: EncyclopediaManual sets every listing (the creatures' and peoples' too) and an entry read alone in two hyphenated columns ruled between, ragged right as OR-7500 holds every page (the old manuals justified theirs), one on a phone; a listing in spreads each balanced on its own, an entry kept whole unless its spread runs it on (tests: "sets a long listing in spreads…", "runs a spread holding an entry too long…"); heads and names in bold small capitals, an entry's name the link to its page, stat lines of bold capital terms, tables ruled in the book face, plates inset in the column. Looked at in a local contact sheet (64 pictures at 1280 and 390, 0 lines below AA) before the run-on and ragged columns; those two are held by the specs alone until CI's contact sheets
+    When: M22-beta, World
+
+  @OR-9571 @P3 @direction
+  Scenario: Nothing in the books lives in a structure of its own
+    Wanted: "nothing should live in specialized data structures just for itself; everything should be uniform Deem
+      tables we can utilize for variation". Every list, table and account the books show (the encyclopedia's kinds,
+      wonders, words, plates) a uniform Deem table the world also draws on, so that variation and the books read one
+      source; a census of the books' own data files, held to fall | the owner, 21 December (asks/2026-12-21-imbarion.md)
+    Status: open (21 Dec)
+    How: a census first: data/rules/encyclopedia-kinds.json and src/handbook's own lists, each with the Deem table it
+      would be
+    When: M23, Instruments
+
+  @OR-9572 @P3 @direction
+  Scenario: No ontology hard-coded in the books
+    Wanted: "There should be no hardcoded information about the structure of the ontology for the encyclopaedia
+      (although the overall tripartite book structure of phb/mm/dmg is probably fine); it should all be projected from
+      the world database". The books' chapters, sections and kinds projected from the world's ontology (Mercy's kinds),
+      the three books' order alone fixed in the books' code | the owner, 21 December (asks/2026-12-21-imbarion.md)
+    Status: open (21 Dec)
+    How: after OR-7718 (one query layer over the known) and OR-9571
+    When: M23, Instruments
+
+  @OR-9573 @P3 @direction
+  Scenario: The cyclopaedia as one page over a world query
+    Wanted: "maybe it even simplifies because Cyclopaedia can in theory be 'one page' with a given world query result
+      transformed into components? But more of an open-ended question". An open question: whether every page of the
+      books is one page drawing a world query's result as components, the chapters and entries its queries | the
+      owner, 21 December (asks/2026-12-21-imbarion.md)
+    Status: open (21 Dec)
+    How: a design note, after OR-7718 and OR-9572
+    When: M23, Instruments
 
   Scenario: The encyclopedia opens over the game, as its own page, with links that are links
     Spec: test/encyclopedia-overlay.test.ts

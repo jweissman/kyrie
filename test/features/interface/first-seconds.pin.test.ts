@@ -37,4 +37,10 @@ describe('Interface › The first five seconds', () => {
       expect([row.id, row.act.kind === 'quit']).toEqual([row.id, false]);
     }
   });
+  it('answers a rail press during the reveal as its own way, so one click opens the encyclopedia', () => {
+    const target = (classes: string) => ({ target: { closest: (selector: string) =>
+      classes.split(' ').some(c => selector.split(/[, ]+/).includes(`.${c}`)) ? {} : null } });
+    expect(TitlePage.reveals({ type: 'pointerdown', ...target('rail-mark title-mark') } as unknown as Event)).toBe(true);
+    expect(TitlePage.reveals({ type: 'pointerdown', ...target('painting') } as unknown as Event)).toBe(false);
+  });
 });

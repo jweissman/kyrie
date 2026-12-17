@@ -2,6 +2,7 @@ import type { EnginePage, PageRow } from './opening-pages';
 import type { CreationEntry } from './creation-flow';
 import type { BookLeaf } from './book-pages';
 import { Books, type BookChapter, type BookData, type BookEntry, type BookSection } from '../presentation/books';
+import { Identity } from '../presentation/identity';
 
 // Where an entry stands in the book: its chapter, its section and its place among the section's entries.
 interface Placed { entry: BookEntry; chapter: BookChapter; section: BookSection; at: number }
@@ -43,11 +44,11 @@ export class BookEntries {
   }
   // What the book does not tell of, said plainly, with the way back: never a page that pretends.
   private static untold(): Omit<EnginePage, 'hints'> {
-    return { id: 'book', ask: 'The Encyclopedia of Imbar', chosen: 'back', back: 'back',
+    return { id: 'book', ask: Identity.books, chosen: 'back', back: 'back',
       line: 'The book does not tell of it.', rows: [{ id: 'back', label: 'The books', act: { kind: 'book', at: 'books' } }] };
   }
   private static waiting(): Omit<EnginePage, 'hints'> {
-    return { id: 'book', ask: 'The Encyclopedia of Imbar', chosen: 'back', back: 'back',
+    return { id: 'book', ask: Identity.books, chosen: 'back', back: 'back',
       waits: 'Wait a moment: the book is being opened.',
       rows: [{ id: 'back', label: 'The books', act: { kind: 'book', at: 'books' } }] };
   }

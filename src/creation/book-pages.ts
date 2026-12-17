@@ -5,6 +5,7 @@ import { CreationPerks } from './creation-perks';
 import { OpeningPages, type EnginePage, type PageRow, type Settings } from './opening-pages';
 import { Books as EncyclopediaBooks, type Book, type BookData } from '../presentation/books';
 import { BookEntries } from './book-entries';
+import { Identity } from '../presentation/identity';
 
 // A page of the encyclopedia in the frame (BookPages.page): a calling's, a people's or a perk's, its figure by its
 // name, its line in play, and its page a page deep (CreationEntries: a calling's statbox, its levels, its account and
@@ -40,7 +41,7 @@ export class BookPages {
     return chapter === BookPages.callings ? `calling:${id}` : `${chapter}:${id}`;
   }
   static of(book: string): string { return `book:${book}`; }
-  static readonly heading = 'The Encyclopedia of Imbar';
+  static readonly heading = Identity.books;
   static readonly asks = 'Which book are you after?';
   // The books' theme, set once for every page of them; the Spectrum's dress where Options sets it (OR-2222).
   static hints(now: Settings): EnginePage['hints'] {

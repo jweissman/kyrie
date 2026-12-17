@@ -7,6 +7,7 @@ import { HeldPress } from '../held-press';
 import { Glyphs } from './glyphs';
 import type { Offer } from './composed-options';
 import { Figures } from './figures';
+import { Identity } from '../../../src/presentation/identity';
 
 // Whether a card's page is open (reading: the page of the card considered), the card turning over to it, and the
 // gestures that open it, turn it to another and go back to the cards.
@@ -124,7 +125,7 @@ export class CreationCards {
         <div className="book-body" key={card.id} data-book={card.id} data-went={went > 0 ? 'on' : 'back'}
           onPointerDown={e => { from.current = [e.clientX, e.clientY]; }} onPointerUp={swiped}
           onPointerCancel={() => { from.current = undefined; }}>
-          <header className="book-running"><span>The Encyclopedia of Imbar</span><span>{section}</span></header>
+          <header className="book-running"><span>{Identity.books}</span><span>{section}</span></header>
           <h2 className="book-title">{card.figure && <Figures.View figure={card.figure} size="icon"
             className="book-figure" apart="book" />}{Typography.curl(card.name)}</h2>
           {entry?.statbox ? <CreationCards.Statbox entry={entry} /> : entry && <CreationCards.Gives entry={entry} />}

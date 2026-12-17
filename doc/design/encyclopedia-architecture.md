@@ -34,14 +34,35 @@ drawn emblem, each chapter in one part:
 | God | The gods; The old makers, and after |
 | Plane | Imbar and the planes; Lands of rumour |
 
-**The opening page is the contents.** Over the title, the four the book opens on as big cards, each now by its part's
-emblem (wonder, life, calling, perk). Under the search, the whole contents: every part by its emblem, every chapter in it
-with its count, and every major heading and group of every chapter (the sections and their groups), each linked to its
-place and marked by its category's emblem where one is drawn. Nothing on the book is reachable only by opening a
-chapter first.
+**The front door asks which book.** The books are the Imbarion (`Identity.books`, the owner's own name of 5 December,
+OR-7720), set once and read by every client: the front door's masthead, each book's running head, the rail's tab and
+creation's book pages. The masthead is the book glyph and the name in large rubricated small capitals, with its line, "A
+Cyclopaedia of Imbar, in three books", over a double rule; the question follows in ink. Below
+the book cards is a search across all entries. Each book opens on its subjects, using the same card layout: an emblem,
+a title, a description even on a phone, and a quiet line of detail. The Callings card keeps its figures as a detail,
+not in place of its emblem. Below the subject cards is the whole book's index: its parts, chapters and their entry
+counts, and every major heading and group linked to its place.
+
+**Set as an early manual** (OR-9570, EncyclopediaManual). Every listing, creatures and peoples included, runs in two
+hyphenated columns ruled between, the handbooks of 1978 to 1981 its model. The columns are ragged right, not justified
+as the old manuals' were: the page's rule against rivers (OR-7500) holds in the books too. On a phone, one column. A
+listing is set in spreads of about a screen and a half (EncyclopediaManual.spreads), each balanced on its own and ruled
+from the next, so that a long section is never two columns the length of all of it. An entry is kept whole in its
+column, unless its spread holds one too long to stand beside another (or one alone, more than a few lines): that spread
+runs it on into the next column, as a monster's entry ran on in the old manuals, its head, plate, kind and facts kept
+together. An entry's name is the way to its own page, in ink. A subject's head and an entry's name are bold small capitals (small capitals, not a transform, so a name reads as
+written), a subject's over a double rule. Facts are a stat line of bold capital terms with their colons and values in
+the book face, between two rules. Tables are in the book face, ruled, never shaded. A plate is inset in its column; an
+initial is set only where an entry is read alone. An entry read alone is the manual's article: its name and kind across
+the page, its plate, facts and account in two columns.
 
 **A chapter's contents holds every group.** Its sections and all their groups, each by its emblem; no group dropped for
-being many.
+being many. A chapter opens with its name and introduction. On a wide leaf, search and contents stay alongside the
+reading; on a narrow leaf, search stays visible and the contents open on demand. Wide tables scroll inside the leaf.
+
+**Magic opens with spells, not slots.** A table sets out the playable spells by calling and spell level, each linked
+to its own page. It includes a calling's grants as well as the spells open through its specializations. The spell
+listings and techniques follow; the slot tables stay together under Spellcasting.
 
 **Categories by the emblems.** The engine names each section's and entry's category (EmblemCategories): the creatures'
 orders by the monster sheet (the reference's demons are the fiends), the wonders worn and wielded grouped by their kinds

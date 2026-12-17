@@ -42,7 +42,7 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
   });
   it('opens to the encyclopedia\'s page and the way back to the cards, taking nothing itself', () => {
     const page = beside({ ...shut, reading: true }, 'elf');
-    expect(page).toContain('<span>The Encyclopedia of Imbar</span><span>Ancestries</span>');
+    expect(page).toContain('<span>The Imbarion</span><span>Ancestries</span>');
     expect(page).toMatch(/<h2 class="book-title">Elf<\/h2>/);
     expect(page).toMatch(/<p class="book-lede">Elves of the frontier woods/);
     // One continuous account, never under heads (OR-8552).

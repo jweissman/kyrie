@@ -8,6 +8,7 @@ import { EncyclopediaParts } from './encyclopedia-parts';
 import { EncyclopediaKinds } from './encyclopedia-kinds';
 import { EncyclopediaBooks } from './encyclopedia-books';
 import { EncyclopediaEmblems } from './encyclopedia-emblems';
+import { EncyclopediaMagic } from './encyclopedia-magic';
 import { Canon } from '../canon/canon';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
@@ -90,6 +91,8 @@ export class Encyclopedia {
       // And every entry left without one its emblem by what it is, where it stands (OR-8505).
       .map(s => EncyclopediaEmblems.named(s, c.id)) }))
       .filter(c => c.sections.length);
+    const magic = this.chapters.find(c => c.id === 'magic');
+    if (magic) { magic.sections = EncyclopediaMagic.open(magic.sections); }
     Encyclopedia.peoples(this.chapters);
   }
   // A section with its weapons as base weapons and their variants (OR-7783), all the way down.
