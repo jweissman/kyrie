@@ -191,7 +191,7 @@ export class ChoiceGrouping {
     const label = typeof action.name === 'string' ? action.name : '';
     return !action.press ? {} : { press: action.press === 'long' ? Presses.made(label) : Presses.hold(label) };
   }
-  private static warn(leaf: object, action: Operator, context: GroupingContext, name: string) {
+  private static warn(leaf: object, action: Operator, context: GroupingContext) {
     const b = action.bindings ?? {}, camp = (action.schema ?? action.id) === 'camp';
     const exposed = Exposure.risked(context, camp, b.site ?? '', action.movement?.destination ?? b.destination ?? '');
     if (exposed) { Object.assign(leaf, { grave: exposed }); }
@@ -204,7 +204,7 @@ export class ChoiceGrouping {
     // A way in reckoned for what is heard there (Provocation.arrival) is said so and stays a way: a risk, it would be
     // led never, and the aim led back to it from outside (OR-2761); a ward is led before it (Wards).
     const going = (action.schema ?? action.id) === 'go';
-    const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, name);
+    const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, context.odds?.(action));
     if (reckoned) { Object.assign(leaf, { reckoned, ...risk ? { risk: true } : {} }); }
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);
     if (!this.rules[action.schema ?? action.id] && !action.grave && !('risk' in leaf)
@@ -275,7 +275,7 @@ export class ChoiceGrouping {
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
       ...context.rows ? {} : { ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) } };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
-    ChoiceGrouping.warn(leaf, action, context, choice.name);
+    ChoiceGrouping.warn(leaf, action, context);
     if (action.movement) {
       const verb = b.escorted_group ? `Escort ${context.names.get(b.escorted_group) ?? b.escorted_group}` : 'Go';
       const way = action.movement.passage ?? b.way;
@@ -292,6 +292,7 @@ export class ChoiceGrouping {
     const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!) : ItemUses.offered(schema, b, context);
     Object.assign(leaf, told ? { about: told } : {});
     const data = { choice: choice.name, b, context };
+    Object.assign(leaf, ChoiceGrouping.versus(schema, data));
     const path = this.called(action, choice.name) ?? rule.path.map(text => this.fill(text, data));
     if (!Carriers.handed(rule.path.at(-1), `${schema}|${b.find}`, data, { path, leaf })) { return; }
     const doer = rule.doer && b[rule.doer];
@@ -389,9 +390,17 @@ export class ChoiceGrouping {
       key === 'worthfee' ? String(data.context.fees?.get(`worth:${data.b.form}`) ?? 0) :
       key === 'hirefee' ? ` — ${data.context.fees?.get(`hire:${data.b.recruit}`) ?? 0} coin`.replace(/^ — 0 coin$/, '') :
       key === 'them' || key === 'their' ? PronounWords.of(data.context.world, data.b.companion, key) :
-      key === 'versus' ? (data.context.world ? PurchaseCompare.versus(data.context.catalog,
-        data.context.world, data.b.form ?? '', { recipient: data.b.recipient ?? '', names: data.context.names }) : '') :
+      key === 'versus' ? PurchaseCompare.said(this.compared(data)) :
         data.context.names.get(data.b[key] ?? key) ?? data.b[key] ?? key);
+  }
+  // What a thing for sale is beside what its buyer has on (PurchaseCompare.of), as a field of its own (Act.versus).
+  private static versus(schema: string, data: Filling): { versus?: string } {
+    const versus = schema === 'buy_item' ? this.compared(data) : '';
+    return versus ? { versus } : {};
+  }
+  private static compared({ b, context }: Filling): string {
+    return context.world ? PurchaseCompare.of(context.catalog, context.world, b.form ?? '',
+      { recipient: b.recipient ?? '', names: context.names }) : '';
   }
   // The way a thing stands on, by its name (a door, not where it goes: "Listen at the hall" had been said of a door).
   private static passage({ b, context }: Filling): string {

@@ -64,7 +64,7 @@ export class TradeQuestion {
     }
     const each = !!w.buy.children?.length;
     return (each ? w.buy.children! : [w.buy]).map(k => {
-      const versus = / · ((?:better|worse|as good) (?:than|as) your .+)$/.exec(k.label)?.[1];
+      const versus = k.versus;
       const priced: Priced = { coin: w.price, left: w.stock, ...versus ? { versus } : {},
         ...!k.command && w.price > purse ? { dear: true as const } : {} };
       return { ...k, label: each ? `${w.buy!.label} ${k.label}` : k.label, priced,

@@ -77,9 +77,10 @@ export class BattleLines {
   private static harmOf(a: ArenaAbility): number | undefined {
     const first = a.effects.find(e => e.kind === 'damage') as { amount?: Amount } | undefined;
     if (!first?.amount) { return undefined; }
-    // Its dice alone: the words end on the roll's range in brackets ("2d6 (2 to 12)"), which is not a part of it.
-    const text = MechanicsText.amount(first.amount, SpellLines.actor).replace(/ \([^()]*\)$/, '');
-    return /per|to /.test(text) ? undefined : this.average(text) || undefined;
+    // None where it grows with the caster's level (MechanicsText.scales: read from the amount, never from its words'
+    // "per" and "to", OR-9547); else its dice alone, the words' range in brackets ("2d6 (2–12)") no part of them.
+    if (MechanicsText.scales(first.amount)) { return undefined; }
+    return this.average(MechanicsText.amount(first.amount, SpellLines.actor).replace(/ \([^()]*\)$/, '')) || undefined;
   }
   // A roll's average from its words: "2d6+1" is 8; "1d8+2+1d4" is 9.
   static average(dice: string): number {

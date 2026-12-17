@@ -294,6 +294,13 @@ export class MechanicsText {
   // A die a caster level, to a cap (roll(cappedLevel(10), 6)): said as the SRD says it, "1d6 per caster level, to
   // 10d6", with whatever the rest adds; a cap alone (cappedLevel(5)) as "1 per caster level, to 5".
   static readonly levelled = /^roll\(cappedLevel\((\d+)\), (\d+)\)(?: \+ (.+))?$/;
+  // Whether an amount grows with the caster's level to a cap (a die a level, a die every so many, one a level): what
+  // amount says "per caster level, to" of.
+  static scales(amount: Amount): boolean {
+    return amount.kind !== 'literal' && (this.levelled.test(amount.expression) || this.every.test(amount.expression)
+      || /cappedLevel/.test(amount.expression));
+  }
+  private static readonly every = /^roll\(min\(floor\(#castingLevel \/ (\d+)\), (\d+)\), (\d+)\)$/;
   static amount(amount: Amount, actor?: Record<string, number>): string {
     if (amount.kind === 'literal') { return String(amount.value); }
     const levelled = amount.expression.match(this.levelled);
@@ -302,7 +309,7 @@ export class MechanicsText {
       return `1d${sides} per caster level, to ${most}d${sides}${also}`;
     }
     // A die every so many caster levels, to a cap (Vampiric Touch's roll(min(floor(#castingLevel / 2), 10), 6)).
-    const every = amount.expression.match(/^roll\(min\(floor\(#castingLevel \/ (\d+)\), (\d+)\), (\d+)\)$/);
+    const every = amount.expression.match(this.every);
     if (every) { return `1d${every[3]} per ${every[1]} caster levels, to ${every[2]}d${every[3]}`; }
     if (/cappedLevel/.test(amount.expression)) {
       return amount.expression.replace(/cappedLevel\((\d+)\)/g, '1 per caster level, to $1');

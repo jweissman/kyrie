@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'bun:test';
+import { EngineWordReads } from '../../scripts/engine-word-reads';
+import { EngineWordFamilies } from '../../scripts/engine-word-families';
+import { Ratchets } from '../../scripts/ratchet-ledger';
+import { Content } from '../../src/content';
+import { MechanicsText } from '../../src/presentation/mechanics-text';
+import { SpellLines } from '../../src/presentation/spell-lines';
+import { ChoiceWording } from '../../src/presentation/choice-wording';
+import { ChoiceFight } from '../../src/ui/choice-fight';
+import { WaresStacked } from '../../src/ui/wares-stacked';
+import type { Odds } from '../../src/rules/checks';
+import type { Amount } from 'kyr-lang';
+import type { TargetRow } from '../../src/presentation/screen-types';
+
+// The engine's reads of meaning from words (OR-9547; doc/architecture/mission-22/beta/engine-word-reads.md): every
+// read the page's census's patterns catch in src/presentation, src/narrative, src/frame and src/ui is classed (semantic
+// inference, formatting, diagnostics, a catalog's own words; and, named outside them, the engine's own protocol and
+// what is no read of words at all), each by its file and its own text with its family and why. The semantic reads only
+// fall (ratchets.json), family by family, each moved to a field the layer that knows it sets.
+describe('the engine\'s reads of words', () => {
+  it('are each classed, and every class names a read still there', () => {
+    const reads = EngineWordReads.reads();
+    expect(reads.filter(r => !r.class).map(r => `${r.at}: ${r.line}`)).toEqual([]);
+    const stale = EngineWordFamilies.reads.filter(([file, read, family]) =>
+      !reads.some(r => r.at.startsWith(`${file}:`) && read.test(r.line) && r.family === family));
+    expect(stale.map(([file, read]) => `${file} ${String(read)}`)).toEqual([]);
+    for (const family of new Set(EngineWordFamilies.reads.map(r => r[2]))) {
+      expect(EngineWordFamilies.families[family]).toBeDefined();
+    }
+  });
+  it('infer no more of play from words than they did', () => {
+    const now = EngineWordReads.count(), kept = Ratchets.group('engine-word-reads');
+    expect(now.semantic).toBeLessThanOrEqual(kept.semantic ?? 0);
+    expect(kept.semantic).toBeLessThanOrEqual(now.semantic);
+  });
+  it('still catch a read of words, of each class, where one is written', () => {
+    for (const line of ['if (/inn\\b|tavern/.test(words)) {', 'return a.command?.startsWith(\'take_pile(\');',
+      'return /[.!?]$/.test(said) ? said : `${said}.`;', 'c.id.startsWith(\'travel:\')']) {
+      expect(EngineWordReads.caught(line)).toBe(true);
+    }
+  });
+});
+
+// The sample family moved (24 December): a value read back from words the engine made, each now the value itself. The
+// deleted readings are kept here as the oracle the fields are held equal to.
+describe('a value the engine made, read as the value, never back from its words', () => {
+  it('says a harm that grows with the caster\'s level, by its amount (every ability\'s, as its words had said)', () => {
+    const amounts = Content.abilities.flatMap(a => a.effects.flatMap(e => e.kind === 'damage'
+      ? [(e as { amount?: Amount }).amount] : [])).filter((x): x is Amount => !!x);
+    expect(amounts.length).toBeGreaterThan(50);
+    const worded = (a: Amount) => /per|to /.test(MechanicsText.amount(a, SpellLines.actor).replace(/ \([^()]*\)$/, ''));
+    expect(amounts.filter(a => MechanicsText.scales(a) !== worded(a)).map(a => a.kind === 'literal' ? a.value
+      : a.expression)).toEqual([]);
+    expect(amounts.some(a => MechanicsText.scales(a))).toBe(true);
+  });
+  it('leads a check whose failure is a fight only where its odds are sure or likely, by the odds', () => {
+    const odds: (Odds | undefined)[] = ['sure', 'likely', 'even', 'unlikely', 'beyond', undefined];
+    for (const failed of [true, false]) {
+      for (const o of odds) {
+        const name = `Talk them round${o ? ` · ${ChoiceWording.chances[o]}` : ''} · one try`;
+        const r = { failed, danger: 'grave', text: '' } as Parameters<typeof ChoiceFight.risky>[0];
+        expect(ChoiceFight.risky(r, o)).toBe(!failed || !/ · (sure|likely)\b/.test(name));
+      }
+    }
+  });
+  it('counts identical wares on a shelf as they are stacked', () => {
+    const ware = (name: string, note?: string) => ({ id: name, name, kind: 'thing', ...note ? { note } : {} }) as
+      unknown as TargetRow;
+    const rows = WaresStacked.of([ware('a torch', 'for sale'), ware('a rope', 'for sale'), ware('a torch', 'for sale'),
+      ware('a torch'), ware('a torch', 'for sale')]);
+    expect(rows.map(r => [r.name, r.note])).toEqual([['a torch', 'for sale ×3'], ['a rope', 'for sale'],
+      ['a torch', undefined]]);
+  });
+});

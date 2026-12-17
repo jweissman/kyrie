@@ -115,11 +115,19 @@ export class ChoiceWording {
   // Whether a check is beyond the one who would make it, as its row says.
   static beyond(campaign: Campaign, check: Call): boolean { return this.odds(campaign, check) === this.chances.beyond; }
   private static odds(campaign: Campaign, check: Call): string | undefined {
+    const odds = this.chance(campaign, check);
+    return odds && this.chances[odds];
+  }
+  // The odds of an act's check as its row says them, the value itself (ChoiceFight.risky reads it, never the words).
+  static of(campaign: Campaign, action: Operator): Odds | undefined {
+    return action.resolve?.name === 'check' ? this.chance(campaign, action.resolve) : undefined;
+  }
+  private static chance(campaign: Campaign, check: Call): Odds | undefined {
     const read = campaign.readout, company = read.creatures.filter(c => read.partyIds.includes(c.id));
     const hard = Checks.known(check.args[2]!, id => Checks.measured(id,
       { world: campaign.world, catalog: campaign.catalog, creatures: read.creatures, actors: campaign.actors }));
     const rests = Checks.rests(campaign.world, check.args[1]!);
     return hard === undefined ? undefined
-      : this.chances[Checks.odds(campaign.catalog, company, Checks.skill(check.args[1]!), { difficulty: hard, rests })];
+      : Checks.odds(campaign.catalog, company, Checks.skill(check.args[1]!), { difficulty: hard, rests });
   }
 }

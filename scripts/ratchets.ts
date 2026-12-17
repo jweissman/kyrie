@@ -7,6 +7,7 @@ import { CreationPresses } from './census/creation-presses';
 import { CanonPorts } from './canon-ports';
 import { CanonReads } from './canon-reads';
 import { PresenterReads } from './presenter-reads';
+import { EngineWordReads } from './engine-word-reads';
 import { Layers } from './layers';
 import { Cycles } from './cycles';
 import { RatchetEdges } from './ratchet-edges';
@@ -66,6 +67,7 @@ if (import.meta.main) {
       ...Ratchets.falling('generated-kyr', GeneratedKyr.readBack()),
       ...Ratchets.falling('script-kyr', ScriptKyr.census()),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
+      'engine-word-reads.semantic': { direction: 'min' as const, value: EngineWordReads.count().semantic },
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
       'clause-load.heavy': { direction: 'min' as const, value: ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0) },
