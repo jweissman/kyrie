@@ -107,9 +107,14 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Assert at(?g, ?r). Retract assails(?g, ?c). Retract warned(?g, ?c).
   }
   // Beaten, it may beg; then it goes back to its refuge, and comes out again the next day.
-  Rule temper_yields when routed(?g) and company(?c) and together(?g, ?c) and able(?g) and plea(?g, ?p)
-    and not yielded(?g, ?c) says "{?p}" {
-    Assert yielded(?g, ?c). Assert tolerates(?g, ?c). Retract assails(?g, ?c).
+  // And outmatched, a band that would rather bargain than fight begs before it is beaten (OR-8103, OR-1392): one that
+  // talks, met by a company with one in it of a higher level than its own, lets the company be and gives it room; a
+  // band the company does not outmatch warns or falls on as before.
+  Query outmatched(g: group, c: group) means memberOf(?m, c) and memberOf(?f, g) and levelOf(?m) > levelOf(?f).
+  Relation bargains(group).
+  Rule temper_yields when (routed(?g) or bargains(?g) and talks(?g) and outmatched(?g, ?c)) and company(?c)
+    and together(?g, ?c) and able(?g) and plea(?g, ?p) and not yielded(?g, ?c) says "{?p}" {
+    Assert yielded(?g, ?c). Assert tolerates(?g, ?c). Retract assails(?g, ?c). Retract warned(?g, ?c).
   }
   Rule temper_falls_back when routed(?g) and refuge(?g, ?r) and not at(?g, ?r) { Assert at(?g, ?r). }
   // Warned off, one that has somewhere to go gives ground and goes there (PT-32: a warn-off that came off changed

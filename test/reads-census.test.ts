@@ -126,6 +126,8 @@ import kept from '../ratchets.json';
 // 1,888 -> 1,701, the same 187 each, each settled unmet before and no longer asked at all; the rules the same.
 // Held 585 -> 584 (takeup-1221, OR-9360): the Numbered House's mirror is withheld only where the company stands at its
 // ring, so the company's torch lit in the adit no longer lets it far off (bronze_ring_set_mirror__allowed held 1 -> 0).
+// bargain-1222 (OR-8103): the newcomers' bargaining folded into temper_yields as one more way a band yields, no rule
+// of its own: rules 4,029 -> 4,021, and held 584 -> 583, the world's, one fewer rule holding as asked again.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

@@ -25,7 +25,8 @@
     "dominion": {},
     "probing": {},
     "inhabitants": {
-      "dominion": "captured: whom a seizing creature has taken"
+      "dominion": "captured: whom a seizing creature has taken",
+      "care": "levelOf: a band outmatched would rather bargain (OR-8103)"
     },
     "growing": {},
     "making": {

@@ -50,6 +50,9 @@ export interface DeepGroup {
   variations?: string[];
   // What a band that talks says, and what comes of each answer to it (DeepParley).
   parley?: Parley;
+  // Whether newcomers of it would rather bargain than fight a company that outmatches them (DeepTime, OR-8103): by
+  // default those of a people, who talk.
+  bargains?: boolean;
 }
 import type { Alteration } from './deep-history';
 import type { Parley } from './deep-parley';

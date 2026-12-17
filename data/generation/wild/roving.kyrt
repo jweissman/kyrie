@@ -29,7 +29,7 @@
     Assert at({r}, ?p). Assert roved({r}).
   }
   Topic {r}_news with {r} "Ask the pedlar what news there is off the roads" when not knows(actor, {site}_found) once {
-    Says "'There's {seen} off to the {toward},' says the pedlar, easing the frame off {his} shoulders. 'I don't go near it, but you look like you might.' And you are told the way, as a pedlar knows a way: by gates and stiles and the lone thorn.".
+    Says "'There's {seen} off to the {toward},' says the pedlar. 'I don't go near it, but you might.' The way is told by gates, stiles and the lone thorn.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
   }
 >> lead
@@ -57,7 +57,7 @@
     Requires able(actor) and company(actor) and at(actor, site) and at({r}, site) and knows(actor, {r}_lost) and not roverDone({r}_ewe).
     Time 2.
     On success { Assert roverDone({r}_ewe). Increase quantity(actor, gold) by 3. Give 1 rations to actor. }
-    Result "You find her a stone's throw off, hung up in a bramble by her fleece and complaining of it. The shepherd has her loose in a moment. 'There,' {he} says, and gives you three coin and a heel of cheese out of {his} bag. 'That's a day saved.'".
+    Result "You find her a stone's throw off, hung up in a bramble by her fleece. The shepherd frees her, and gives you three coin and a heel of cheese. 'That's a day saved.'".
   }
 --- any wolves 1
   // Wolves following the company at a distance: their sign first, then their warning; they keep off from the roads.

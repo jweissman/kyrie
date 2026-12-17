@@ -62,4 +62,28 @@ describe('Conflict › A band answered more ways than one', () => {
     await t.perform('go(t__hall_bones,t__bones)');
     expect(JSON.stringify(t.leaf)).toContain('No smoke comes from the den now.');
   });
+  // Outmatched, a band of a people would rather bargain than fight (OR-8103, OR-1392; data/rules/inhabitants.kyr's
+  // temper_bargains, the deep's newcomers: DeepTime): met by a company with one in it of a higher level, it says so
+  // and lets the company by, so words, not blows, answer it; met by one it is a match for, it warns as before.
+  it('bargains, outmatched, and lets the company by; a match for the company, warns as before', async () => {
+    const kyr = [`  Place hall "the hall" is room at 0, 0.`, `  Place den "the den" is room at 1, 0.`,
+      `  Passage arch "the arch" is doorway between hall and den taking 1 minute.`, `  Company party "You" of 1 at hall.`,
+      `  Person gang "the gang" at den { Role "two cutpurses". Ancestry human. Calling thief. Level 1. Numbers 2.`
+        + ` Temperament territorial. }`, `  Initially Assert bargains(gang).`,
+      `  Entity gang_plea: fact "'No fight,' says one of them. 'You pass.'".`, `  Initially Assert plea(gang, gang_plea).`]
+      .join('\n');
+    const met = async (level: number) => {
+      const t = await Tiny.start(kyr, { seed: 'b1', party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level }] });
+      await t.perform('go(t__arch,t__den)');
+      return t;
+    };
+    const outmatched = await met(3);
+    expect(outmatched.world.related('yielded').map(r => r.args)).toEqual([['t__gang', 'party']]);
+    expect(outmatched.leaf.exchange!.lines.map(l => l.text)).toContain('‘No fight,’ says one of them. ‘You pass.’');
+    expect(offered(outmatched).some(c => c.command.startsWith('attack('))).toBe(false);
+    const matched = await met(1);
+    expect(matched.world.related('yielded')).toEqual([]);
+    expect(matched.world.related('warned').map(r => r.args)).toEqual([['t__gang', 'party']]);
+  });
 });
+

@@ -64,8 +64,9 @@ describe('the shared rules, as packages', () => {
   it('installs a package with its closure, in the standard order', async () => {
     expect(packages.closure(['making'])).toEqual(['core', 'passages', 'people', 'needs', 'discovery', 'care',
       'belongings', 'dominion', 'making']);
-    expect(packages.closure(['inhabitants'])).toEqual(['core', 'passages', 'people', 'discovery', 'dominion',
-      'inhabitants']);
+    // Inhabitants read care's levelOf: a band outmatched would rather bargain (OR-8103).
+    expect(packages.closure(['inhabitants'])).toEqual(['core', 'passages', 'people', 'needs', 'discovery', 'care',
+      'dominion', 'inhabitants']);
     const t = await Declared.start('inhabitants');
     expect(t.campaign.module.relations.some(r => r.name === 'captured')).toBe(true);
     expect(t.campaign.module.relations.some(r => r.name === 'soldBy')).toBe(false);

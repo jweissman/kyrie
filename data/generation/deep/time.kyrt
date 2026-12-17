@@ -7,6 +7,17 @@
   Place {beyond} "the workings beyond" is room within {level}.
 --- band
   Person {id} "{label}" at {beyond} { Role "{role}". {!who} Numbers {count}. Level {rank}. Temperament {temperament}. }
+--- bargain
+  // Newcomers of a people that would rather bargain than fight a company that outmatches them (data/rules/inhabitants.kyr,
+  // temper_bargains; OR-8103): what they say, and, let be, what they tell when asked.
+  Initially Assert bargains({id}).
+  Entity {id}_plea: fact "'No fight,' says the biggest of {label}. 'You pass.'".
+  Initially Assert plea({id}, {id}_plea).
+  Entity {id}_told: fact "The dead below are many, and hungry.".
+  Topic {id}_tells with {id} "Ask {label} what they have dug into" when tolerates({id}, actor) and not knows(actor, {id}_told) once {
+    Says "'Old dead below. Many. Hungry.'".
+    On discuss { Assert knows(actor, {id}_told). }
+  }
 --- sign
   // Moved in, they are seen at the way onto the level (OR-1449).
   Observe {id}_sign at {entry} as sign when not at({id}, {beyond}) and able({id}) "{sign}".

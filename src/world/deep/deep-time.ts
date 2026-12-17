@@ -70,6 +70,8 @@ export class DeepTime {
     const kind = group.species ? Canon.creature(group.species).type : undefined;
     return [...this.kyr('band', { id, label: group.label, beyond, role: group.role, who, count: String(group.count),
       rank: String(w.rank), temperament: group.temperament }),
+    // Newcomers of a people, who talk, would rather bargain than fight a company that outmatches them (OR-8103).
+    ...group.bargains ?? !!group.ancestry ? this.kyr('bargain', { id, label: group.label }) : [],
     ...this.seen({ id, beyond, level: level.id, entry: DeepKnown.entry(layout, level)?.id,
       temperament: group.temperament }),
     ...w.after ? [...this.moves({ id, beyond, level: level.id, rule: `${id}_follows`,
