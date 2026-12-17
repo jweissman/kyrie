@@ -1,8 +1,8 @@
 import { Words } from './words';
 import { Sentences } from './sentences';
 import type { Campaign } from '../campaign/campaign';
-import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText,
-  Senses, WorldChange } from 'kyr-lang';
+import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText, Senses, Delta,
+  type WorldDelta } from 'kyr-lang';
 import { FictionalTime } from '../campaign/fictional-time';
 import type { Screen, TargetRow } from './screen-types';
 import { Typography } from './typography';
@@ -28,7 +28,7 @@ export class GlanceLines {
   // apart: what an opening told just before (Telling.apart), said again in no line here; where it met someone on the
   // road, what lies about them is its telling's, and no list of what is here follows it (OR-1687).
   static of(campaign: Campaign, screen: Screen, at: { arrival: Arrival; recall: CompanyRecall; kept: Line[];
-    changed: string[]; changes?: readonly string[]; apart?: { texts: ReadonlySet<string>; met: boolean } }): Lines {
+    changed: string[]; delta?: WorldDelta; apart?: { texts: ReadonlySet<string>; met: boolean } }): Lines {
     const defs = this.defs(campaign.module), present = this.present(screen);
     // The place's own; else, where no line is its own (an opening's, an origin's), one set at it about nothing.
     // At the opening, only the company's charge (see Charge): the rest of the place is the second turn's.
@@ -41,7 +41,7 @@ export class GlanceLines {
     // Staying, what was done leads: the place and its life are as they were.
     const lively = at.arrival === 'stay' ? undefined
       : this.life(screen, { defs, present, kept: at.kept, own, sight, arrival: at.arrival, recall: at.recall,
-        warned: new Set(WorldChange.of(at.changes ?? [], 'warned').flatMap(a => a.length >= 2 ? [a[0]!] : [])) });
+        warned: new Set((at.delta ? Delta.facts(at.delta, 'warned') : []).flatMap(a => a.length >= 2 ? [a[0]!] : [])) });
     // Nor, at the opening, anyone's doings: the incident has just said who is at the company's elbow.
     const life = charge && own.length ? undefined : lively;
     // Who is alive here is read as ever (every client alike, the opening told apart or not); only its words go unsaid

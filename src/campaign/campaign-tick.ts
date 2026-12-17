@@ -4,7 +4,7 @@ import { Calendar, type CalendarStart } from './calendar';
 import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { Agency } from './agency';
-import { ActionTime } from './action-time';
+import { ActionTime } from './action-time'; import { EventDelta } from './event-delta';
 import { CreatureFacts } from './creature-facts';
 import { Planner } from './planner';
 import { ModuleWriter, ObservationText, World, KeyedReads, Reads, WorldReads, EndingOrder, type Call, type Change,
@@ -532,5 +532,6 @@ export class CampaignTick {
   private static bind(call: Call, binding: Record<string, string>): Call {
     return { ...call, args: call.args.map(a => binding[a] ?? a) };
   }
-  static diff(before: World, after: World): string[] { return after.changes(before); }
+  // The history's text of what changed, the delta it is written from held beside it (EventDelta, OR-9505).
+  static diff(before: World, after: World): string[] { return EventDelta.written(after.delta(before)); }
 }

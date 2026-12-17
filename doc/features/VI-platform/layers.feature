@@ -1395,3 +1395,51 @@ Feature: Architecture and layers
       (asks/2026-12-24-prettier.md)
     Status: deferred (24 Dec): a quiet time, after the package extraction
     When: M22-gamma, Instruments
+
+  Scenario: A command carries what it changed in the world as values, its history's text written from them and never read back within the engine or the player
+    Spec: test/small/event-delta.test.ts
+    In: a command's structured delta
+    Test: is carried live, its result's text written from it, never read back
+    Sources: OR-9505 (delta-1224), the owner's architecture review of 24 December (asks/2026-12-24-arch-review.md §2)
+
+  Scenario: No reader in the engine or the player parses a command's change text: only a history restored and the diagnostics read it
+    Spec: test/small/event-delta.test.ts
+    In: a command's structured delta
+    Test: is the only way any reader in the engine or the player has what a command changed
+    Sources: OR-9505 (delta-1224): the source gate, as one-lifecycle holds OR-9503's
+
+  @OR-9912 @P3 @requirement
+  Scenario: An act's typed consequences are read from its command's delta
+    Wanted: ActConsequences.on reads what the act did to the company from the command's structured delta
+      (World.delta, OR-9505) in place of a second comparison of the same two worlds (after.changesSince(before), which
+      looks at every relation's list whose map differs); a measure's before and after are both in the delta, and the
+      consequences' order is held by the kept traces | split from OR-9505 (delta-1224), 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9913 @P3 @direction
+  Scenario: Each change of a command's delta names what wrote it
+    Wanted: each change of a WorldDelta says what wrote it (the act's identity, a rule's firing by its id and binding,
+      what was learned by perceiving, a fight's flight), so that semantic lineage (OR-9742) follows a lowered act
+      into the history's causal record by values; today the delta is joined from its parts (EventDelta.joined:
+      the act, then what was learned, then the rules' answer) and the parts' writers are lost in the join | split
+      from OR-9505 (delta-1224), 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9914 @P3 @requirement
+  Scenario: The flight recorder keeps what each command changed
+    Wanted: the flight recorder (OR-9661) keeps, for each request it traces, the shape of the command's delta (its
+      relations, measures and how many entities it touched, from Commanded.delta), so that a wedged or slow command
+      says what it was changing, without the history's text | split from OR-9505 (delta-1224), 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9915 @P3 @requirement
+  Scenario: The author tools explain an act from its command's delta
+    Wanted: the author tools that explain what an act did (src/cli/review-delta, why-fact, runner-payoff,
+      runner-fidelity, runner-experience, companion-audit, scripts/boredom-census) read Commanded.delta where they
+      hold the live command, in place of the history's text and patterns of their own over it; the text stays theirs
+      only for a kept transcript | split from OR-9505 (delta-1224), 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments

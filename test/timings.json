@@ -1520,6 +1520,7 @@
     "test/small/ending-page.test.ts": 428,
     "test/small/engine-prebuilt.test.ts": 1675,
     "test/small/engine-word-reads.test.ts": 470,
+    "test/small/event-delta.test.ts": 1000,
     "test/small/every-adventure-placed.test.ts": 227,
     "test/small/every-blow-told.test.ts": 174,
     "test/small/exchange-act.test.ts": 624,

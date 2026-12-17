@@ -1,4 +1,5 @@
-import type { Module } from 'kyr-lang';
+import { EventDelta } from './event-delta';
+import type { Module, WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { ActConsequences } from './act-consequences';
 import type { CampaignEvent } from './campaign-types';
@@ -18,9 +19,9 @@ export class CommandResult {
   constructor(private readonly log: CampaignEvent[], act: CampaignEvent) { this.told = this.entry = act; }
   // The act's part, built once: what it did, then what was perceived after it and learned (noted among its changes),
   // what the rules did in answer (a milestone's experience among its combat: OR-8577), and its causal receipt.
-  static act(done: CampaignEvent, after: { noted: string[]; perceptions: CampaignEvent['perceptions'];
+  static act(done: CampaignEvent, after: { noted: WorldDelta; perceptions: CampaignEvent['perceptions'];
     answered: CombatEvent[]; resolution?: CommandResolution }, module: Module): CampaignEvent {
-    const event: CampaignEvent = { ...done, changes: [...done.changes, ...after.noted],
+    const event: CampaignEvent = { ...done, changes: EventDelta.joined(EventDelta.of(done), after.noted),
       combat: [...done.combat, ...after.answered], ...after.resolution ? { resolution: after.resolution } : {} };
     ActConsequences.perceived(event, after.perceptions, module);
     return event;
@@ -35,11 +36,11 @@ export class CommandResult {
   fought(told: CampaignEvent) { this.write(); this.told = this.entry = told; }
   // The part written to the record: before the fight that falls on the company is drawn, whose draws and receipt
   // count the record as it stands, and at the command's end.
-  write() { if (this.entry) { this.log.push(structuredClone(this.entry)); this.entry = undefined; } }
+  write() { if (this.entry) { this.log.push(EventDelta.copied(this.entry)); this.entry = undefined; } }
   // The command's result, as the record keeps it; its last part held open until the command closes
   // (Campaign.closeCommand), for what comes of the command after the world's act to be kept with it by this hand alone
   // (OR-8739): what the placements taken up after it said (heard), and what the company was told of it (tell).
-  written(): CampaignEvent { this.write(); this.last = this.log.at(-1); return structuredClone(this.last!); }
+  written(): CampaignEvent { this.write(); this.last = this.log.at(-1); return EventDelta.copied(this.last!); }
   private last?: CampaignEvent;
   // What was perceived of it, as the record keeps it.
   get perceptions(): CampaignEvent['perceptions'] { return this.last?.perceptions; }

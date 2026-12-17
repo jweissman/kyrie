@@ -1,9 +1,10 @@
+import { EventDelta } from '../campaign/event-delta';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
 import { ContestedOpening } from '../campaign/contested-opening';
 import { OwnWords } from './own-words';
-import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
-  EntityIndex, KyrObservations, WorldReads } from 'kyr-lang';
+import { Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText, EntityIndex,
+  KyrObservations, WorldReads, Delta } from 'kyr-lang';
 import type { Creature } from '../creature';
 import type { Campaign } from '../campaign/campaign';
 import type { Operator } from '../campaign/planner';
@@ -353,7 +354,7 @@ export class PlayerView {
         ...(reason ? { reason } : {}) };
     });
     const lastMove = [...campaign.history].reverse()
-      .find(event => event.changes.includes(`+ at(${actor}, ${location.id})`));
+      .find(event => Delta.has(EventDelta.of(event), '+', 'at', [actor, location.id]));
     const action = lastMove ? campaign.operator(lastMove.action) : undefined;
     const movement = action?.movement;
     return { ancestry, exits, ...(movement ? { enteredFrom: { id: movement.origin,

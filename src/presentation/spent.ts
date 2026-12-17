@@ -1,5 +1,6 @@
+import { EventDelta } from '../campaign/event-delta';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { WorldChange } from 'kyr-lang';
+import { type Changed } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { LedAgain } from './led-again';
@@ -84,8 +85,9 @@ export class Spent {
   // One command: the places its changes touched marked, and the act kept where it was done, after its own changes.
   private static take(r: Read, event: CampaignEvent) {
     const here = r.at.get(r.actor);
-    VisitedPlaces.moves(event.changes, r.at);
-    const touched = new Set(event.changes.flatMap(c => this.touched(c, here)));
+    const delta = EventDelta.of(event);
+    VisitedPlaces.moves(delta, r.at);
+    const touched = new Set(delta.changes.flatMap(c => this.touched(c, here)));
     for (const p of touched) { r.marks.set(p, (r.marks.get(p) ?? 0) + 1); }
     if (!here || !this.rests(event.action)) { return; }
     const done = r.done.get(here) ?? r.done.set(here, new Map()).get(here)!;
@@ -94,9 +96,8 @@ export class Spent {
   // The places a change of the story touches: where the company stood as it was made, and any place it names; never
   // where the company stands, the attention paid it in passing, its body's hours (LedAgain.passing), the clock or the
   // world's own state (the dark).
-  private static touched(change: string, here: string | undefined): string[] {
-    const c = WorldChange.read(change);
-    if (!c || LedAgain.passing.has(c.name)) { return []; }
+  private static touched(c: Changed, here: string | undefined): string[] {
+    if (LedAgain.passing.has(c.name)) { return []; }
     const args = c.args.filter(Boolean);
     // The world's own hours and skies (dark(), the clock) are no change of the place's.
     if (!args.length || args.includes('clock')) { return []; }

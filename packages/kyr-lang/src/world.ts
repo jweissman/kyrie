@@ -1,9 +1,8 @@
-import { Arithmetic } from './arithmetic';
-import type { Call, Change, Module, NumberValue, Predicate, Signature, Value, WorldState } from './module';
+import type { Call, Change, Module, NumberValue, Predicate, Signature, Value, WorldState } from './module'; import { Arithmetic } from './arithmetic';
 import { ComputedRelations } from './computed-relations'; import { RelationViews } from './relation-views';
 import { Asking } from './asking'; import { QueryModes } from './query-modes'; import { Counts } from './counts';
 import { Displaced } from './displaced'; import { FactLineage } from './fact-lineage'; import { Stamps } from './stamps'; import { WorldReads } from './world-reads'; import { DeclaredReads } from './declared-reads';
-import { WorldDiff } from './world-diff'; import { ForkedMap } from './forked-map';
+import { WorldDiff } from './world-diff'; import type { WorldDelta } from './world-delta'; import { ForkedMap } from './forked-map';
 import { SharedFacts } from './shared-facts'; import { WorldPlacing, type Placing, type WorldNamed } from './world-placing';
 
 // Name lookups for a module's signatures. Modules are assembled before execution; a changed signature list
@@ -472,4 +471,6 @@ export class World {
   // What changed from an earlier world to this one, as "- fact" and "+ fact" lines: of the same line, only what was
   // written since is compared; of another, everything (WorldDiff).
   changes(from: World): string[] { return WorldDiff.changes(from, this); }
+  // The same, as values (OR-9505): what a command carries live, its words written only for the history.
+  delta(from: World): WorldDelta { return WorldDiff.delta(from, this); }
 }

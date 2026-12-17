@@ -1,6 +1,7 @@
+import { EventDelta } from '../campaign/event-delta';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { VisitedPlaces } from './visited-places';
-import { EntityIndex, Spatial, type Entity, WorldChange } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, Delta } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
@@ -71,7 +72,7 @@ export class CompanyRecall {
       if (whom) { talked.add(whom); }
       done.add(last.action);
     }
-    const moved = !!last && !!from && last.changes.includes(`- at(${actor}, ${from})`);
+    const moved = !!last && !!from && Delta.has(EventDelta.of(last), '-', 'at', [actor, from]);
     const came = moved ? from : r.came, left = moved && !r.stay ? from : undefined;
     const went = last && from && !moved ? this.went(r, last, from) : new Map<string, string | undefined>();
     return new CompanyRecall(r, { talked, done, went, ...from ? { from } : {}, ...came ? { came } : {},
@@ -92,7 +93,7 @@ export class CompanyRecall {
     } else if (here) { r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action)); }
     if (CompanyRecall.grew(event)) { r.grown++; }
     for (const p of event.perceptions ?? []) { r.seen.add(p.id); r.texts.add(p.text); }
-    VisitedPlaces.moves(event.changes, r.at);
+    VisitedPlaces.moves(EventDelta.of(event), r.at);
     const there = r.at.get(r.actor);
     if (there) { r.visited.add(there); }
     if (there && there !== here) {
@@ -120,7 +121,7 @@ export class CompanyRecall {
   }
   // Staying in a place: those come to it while the company stood there seen there.
   private static arrived(r: Read, event: CampaignEvent, place: string) {
-    for (const [who, where, ...more] of WorldChange.of(event.changes, 'at')) {
+    for (const [who, where, ...more] of Delta.facts(EventDelta.of(event), 'at')) {
       if (where === place && !more.length && who !== r.actor) { r.saw.set(who!, place); }
     }
   }
@@ -130,10 +131,11 @@ export class CompanyRecall {
   // customs-house, where it had last seen Bran, long after he had walked out of it (OR-971).
   private static went(r: Read, event: CampaignEvent, place: string): Map<string, string | undefined> {
     const out = new Map<string, string | undefined>(), to = new Map<string, string>();
-    for (const [who, where, ...more] of WorldChange.of(event.changes, 'at')) {
+    const delta = EventDelta.of(event);
+    for (const [who, where, ...more] of Delta.facts(delta, 'at')) {
       if (where && !more.length) { to.set(who!, where); }
     }
-    for (const [id, from, ...more] of WorldChange.of(event.changes, 'at', '-')) {
+    for (const [id, from, ...more] of Delta.facts(delta, 'at', '-')) {
       const dest = id && from === place && !more.length && id !== r.actor ? to.get(id) : undefined;
       if (dest && dest !== place) { out.set(id!, r.visited.has(dest) ? dest : undefined); }
     }
@@ -147,8 +149,8 @@ export class CompanyRecall {
   }
   // Whether a command made the company more than it was: someone come along, a level gained.
   private static grew(event: CampaignEvent): boolean {
-    return event.changes.map(c => WorldChange.read(c)).some(c => c && (c.name === 'level'
-      || (c.sign === '+' && ['memberOf', 'travelsWith'].includes(c.name))));
+    return EventDelta.of(event).changes.some(c => c.name === 'level'
+      || (c.sign === '+' && ['memberOf', 'travelsWith'].includes(c.name)));
   }
   // Whether a try failed and its failure eased its own check: what it must beat fell (the oubliette's grate, "looser
   // than it was", two easier at each pull that fails). The next try is a fresh one, at a check the world has changed:
@@ -158,14 +160,14 @@ export class CompanyRecall {
     if (event.result !== 'failure') { return false; }
     const act = campaign.module.actions.find(a => a.id === event.action.split('(')[0]);
     const dc = act?.resolve?.name === 'check' ? act.resolve.args[2] : undefined;
-    const [before, after] = dc ? ['-', '+'].map(sign => event.changes.map(c => WorldChange.read(c))
-      .find(c => c?.sign === sign && c.name === 'toBeat' && c.args.join(', ') === dc)?.value) : [];
-    return before !== undefined && after !== undefined && Number(after) < Number(before);
+    const [before, after] = dc ? (['-', '+'] as const).map(sign => Delta.named(EventDelta.of(event), 'toBeat', sign)
+      .find(c => c.args.join(', ') === dc)?.value) : [];
+    return before !== undefined && after !== undefined && after < before;
   }
   // Whether a command brought the company news: something it knows now, someone with it, a level gained.
   private static news(event: CampaignEvent): boolean {
-    return event.changes.map(c => WorldChange.read(c)).some(c => c && (c.name === 'level'
-      || (c.sign === '+' && ['knows', 'memberOf'].includes(c.name))));
+    return EventDelta.of(event).changes.some(c => c.name === 'level'
+      || (c.sign === '+' && ['knows', 'memberOf'].includes(c.name)));
   }
   // Whether the company has left this place twice having done nothing there, with no news since: once is passing
   // through, or not yet getting to what is there (the ruts at the bridge, still to be looked at).

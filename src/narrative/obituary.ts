@@ -1,5 +1,6 @@
+import { EventDelta } from '../campaign/event-delta';
 import type { Campaign } from '../campaign/campaign';
-import { ObservationText, Endings, WorldChange } from 'kyr-lang';
+import { ObservationText, Endings, Delta } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import type { CombatEvent } from '../model';
 import { Content } from '../content';
@@ -70,9 +71,9 @@ export class Obituary {
   // company still standing over them (OR-683): where they fell, and when they died.
   private static unrisen(campaign: Campaign): { title: string; lines: string[]; memorial: Memorial } | undefined {
     const first = campaign.readout.partyIds[0], history = campaign.history;
-    const ref = campaign.module.entities.find(e => e.creatureId === first)?.id, dies = `+ slain(${ref})`;
+    const ref = campaign.module.entities.find(e => e.creatureId === first)?.id, dies = [ref ?? ''];
     const died = ref ? [...history].reverse().find(e => !e.combat.some(c => c.type === 'initiative')
-      && e.changes.includes(dies)) : undefined;
+      && Delta.has(EventDelta.of(e), '+', 'slain', dies)) : undefined;
     const since = died ? history.slice(history.indexOf(died) + 1) : [];
     if (!first || !died || since.some(e => e.combat.some(c => c.type === 'revive' && c.target === first))) { return undefined; }
     const who = this.names(campaign).get(first) ?? 'You', where = campaign.world.one('at', campaign.playerActor ?? 'party');
@@ -127,7 +128,7 @@ export class Obituary {
   private static scene(campaign: Campaign, event: CampaignEvent): string | undefined {
     const who = campaign.playerActor ?? 'party', history = campaign.history;
     for (const e of history.slice(0, history.indexOf(event) + 1).reverse()) {
-      const at = WorldChange.of(e.changes, 'at').find(a => a.length === 2 && a[0] === who)?.[1];
+      const at = Delta.facts(EventDelta.of(e), 'at').find(a => a.length === 2 && a[0] === who)?.[1];
       if (at) { return at; }
     }
     return undefined;

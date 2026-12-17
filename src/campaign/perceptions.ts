@@ -1,5 +1,6 @@
 import { Nearby } from './nearby';
-import { ObservationText, ModuleWriter, type Module, type World, KyrObservations } from 'kyr-lang';
+import { ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed,
+  type WorldDelta } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
@@ -28,7 +29,7 @@ export class Perceptions {
     told: facts.map(f => ({ id: f, kind: 'discovery' as const,
       text: ObservationText.render(module.entities.find(e => e.id === f)!.name, world) })),
     // How the event's changes record it, so the journal can say when it was seen.
-    noted: facts.map(f => `+ knows(${player}, ${f})`) };
+    noted: facts.map(f => ({ sign: '+' as const, name: 'knows', args: [player, f] })) };
   }
   // What the company perceives after a command, and learns by it, settled: what it learns may show it more (once
   // the cart is found, the brother kneeling by it), and the world's rules answer it (a conclusion drawn from what was
@@ -36,10 +37,10 @@ export class Perceptions {
   // times over at most. Each thing perceived is told once; what is learned, and what the rules then do, is committed
   // to the host, and noted among the command's changes; answered says whether the rules did anything.
   static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[] }):
-    { perceptions: CampaignEvent['perceptions']; noted: string[]; answered: boolean } {
+    { perceptions: CampaignEvent['perceptions']; noted: WorldDelta; answered: boolean } {
     const module = host.module, player = host.playerActor;
     let world = seen.after, perceived = this.after(module, { ...seen, player }), answered = false;
-    const all = [...perceived ?? []], noted: string[] = [];
+    const all = [...perceived ?? []], noted: Changed[] = [];
     for (let pass = 0; perceived && pass < 3; pass++) {
       const learned = this.witness(module, world, player, perceived);
       if (!learned.changes.length) { break; }
@@ -48,7 +49,9 @@ export class Perceptions {
       noted.push(...learned.noted);
       all.push(...learned.told);
       const known = host.world, said = CampaignTick.answer(host, since);
-      if (host.world !== known) { answered = true; host.refreshProjection(); noted.push(...host.world.changes(known)); }
+      if (host.world !== known) {
+        answered = true; host.refreshProjection(); noted.push(...host.world.delta(known).changes);
+      }
       world = host.world;
       perceived = this.after(module, { ...seen, player, after: world, happenings: said });
       all.push(...(perceived ?? []).filter(p => !all.some(a => a.kind === p.kind && a.id === p.id)));
@@ -58,7 +61,7 @@ export class Perceptions {
     const told = all.map(p => p.kind === 'discovery'
       ? { ...p, text: ObservationText.render(module.entities.find(e => e.id === p.id)!.name, world) } : p);
     return { perceptions: told.length || perceived ? told.filter((p, i) => told.findIndex(a => a.kind === p.kind
-      && a.id === p.id) === i) : undefined, noted, answered };
+      && a.id === p.id) === i) : undefined, noted: Delta.made(noted), answered };
   }
   static after(module: Module, seen: { before: World; after: World; player: string | undefined;
     happenings: Happening[] }): CampaignEvent['perceptions'] {

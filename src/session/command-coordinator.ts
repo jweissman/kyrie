@@ -2,6 +2,8 @@ import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Costs } from '../costs';
+import { EventDelta } from '../campaign/event-delta';
+import type { WorldDelta } from 'kyr-lang';
 import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Telling, type Voiced } from '../narrative/telling';
@@ -31,9 +33,11 @@ export interface TranscriptStep { command: string; combat?: Command[]; digest?: 
 // worked out once, when a client first asks for it and never before (one projection per command: OR-8695's carrier).
 // And what the client tells of it (CommandTelling: what was perceived before and after it, whether the company moved,
 // and its feedback), worked out with the projection, once (OR-9503: no client reads them from the campaign itself).
+// delta: what the command changed in the world, as values (OR-9505), the one its result's history text was written
+// from (EventDelta): what everyone after the command reads of what it did.
 export interface Commanded {
-  result: CampaignEvent; receipt: Receipt | undefined; step?: TranscriptStep; projection: () => PlayerFrame;
-  telling: () => CommandTelling; seal: () => void }
+  result: CampaignEvent; delta: WorldDelta; receipt: Receipt | undefined; step?: TranscriptStep;
+  projection: () => PlayerFrame; telling: () => CommandTelling; seal: () => void }
 // What a Commanded is made of beyond its result: its receipt and step, what was perceived before it (none, quiet), and,
 // unsealed, whether the session still stands where it left it.
 export interface Made { receipt?: Receipt; step?: TranscriptStep; before?: Before; still?: () => boolean }
@@ -73,8 +77,8 @@ export class CommandCoordinator {
   }
   static done(campaign: Campaign, result: CampaignEvent, made: Made = {}): Commanded {
     const { receipt, step, before, still } = made, once = new CommandProjection(campaign, result, before, still);
-    return { result, receipt, ...step ? { step } : {}, projection: once.of.bind(once), telling: once.told.bind(once),
-      seal: once.seal.bind(once) };
+    return { result, delta: EventDelta.of(result), receipt, ...step ? { step } : {}, projection: once.of.bind(once),
+      telling: once.told.bind(once), seal: once.seal.bind(once) };
   }
   // Open from resolved to committed: no save, no frame meanwhile. The caller holds the command open (OpenCommand), for
   // whoever asks how far it went, and closes the campaign's command after.

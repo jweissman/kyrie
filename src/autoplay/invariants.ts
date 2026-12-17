@@ -1,3 +1,4 @@
+import { EventDelta } from '../campaign/event-delta';
 import { CreatureSchema } from '../creature';
 import { PlaySession } from '../session/play-session';
 import { PlayerFrame } from '../presentation/player-frame';
@@ -36,7 +37,7 @@ export class Invariants {
   // never empty (the register's COR-14).
   static told(event: CampaignEvent): Violation[] {
     const said = [...(event.perceptions ?? []).map(p => p.text), event.response ?? ''].join('').trim();
-    return said || event.changes.length || event.combat.length ? []
+    return said || EventDelta.of(event).changes.length || event.combat.length ? []
       : [{ kind: 'silent', message: `${event.action} told nothing and changed nothing` }];
   }
   // What the page said a command would take, where it says (more than ten minutes), is what it took, unless something

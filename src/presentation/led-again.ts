@@ -1,5 +1,6 @@
+import { EventDelta } from '../campaign/event-delta';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { WorldChange } from 'kyr-lang';
+import { Delta, type Changed } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
@@ -141,13 +142,15 @@ export class LedAgain {
     at: { company: Set<string>; whom?: string; led?: Map<string, Set<Why>>; aim: string }) {
     this.onward(r, event, !at.led);
     const here = r.at.get(r.actor);
-    VisitedPlaces.moves(event.changes, r.at);
+    const delta = EventDelta.of(event);
+    VisitedPlaces.moves(delta, r.at);
     // A step, or time let pass (a wait, a rest): only what it brought the company is its story, not the world going
     // about its hours meanwhile (a walker waited after each journey, and the town's comings and goings had hidden a
     // round of Brockminster, the road and Windtower).
     const moved = r.at.get(r.actor) !== here, passed = moved || this.idle.test(event.action);
-    const fresh = event.changes.filter(c => !r.seen.has(c) && this.story(c, passed, at.company));
-    for (const c of fresh) { r.seen.add(c); }
+    const fresh = delta.changes.map(c => [Delta.line(c), c] as const)
+      .filter(([key, c]) => !r.seen.has(key) && this.story(c, passed, at.company));
+    for (const [key] of fresh) { r.seen.add(key); }
     if (fresh.length) { r.mark++; }
     // The act as it was led: by its command; a talk led for nothing in it, by whatever was said to them in it (b2's
     // Honoria asked how the larder stands again and again, the talk led each time); or a journey led about the town
@@ -188,9 +191,7 @@ export class LedAgain {
     done.set(as[0], { mark: r.mark, times: again ? was.times + 1 : 1, whys, aim, aimed });
   }
   // Whether one change is part of the story (see the mark).
-  private static story(change: string, moved: boolean, company: Set<string>): boolean {
-    const c = WorldChange.read(change);
-    if (!c) { return !moved; }
+  private static story(c: Changed, moved: boolean, company: Set<string>): boolean {
     const args = c.args;
     if (this.passing.has(c.name) || args.includes('clock')) { return false; }
     return !moved || args.some(a => company.has(a));

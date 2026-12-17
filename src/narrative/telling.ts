@@ -1,3 +1,4 @@
+import { EventDelta } from '../campaign/event-delta';
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { Happenings, type Happening } from './happening';
@@ -8,7 +9,7 @@ import { Journeys } from './journeys';
 import { Days } from './days'; import { Answers } from './answers';
 import { NightSkies } from './night-skies';
 import { RuleWords } from './rule-words';
-import { ModuleWriter, ObservationText, EntityIndex, WorldChange } from 'kyr-lang';
+import { ModuleWriter, ObservationText, EntityIndex, Delta } from 'kyr-lang';
 
 export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
 // What the company is told of what a command made happen, in the voice tables' words: chosen for the moment, never
@@ -29,7 +30,7 @@ export class Telling {
     // What the world has already said in its own words (a rule's thanks, a creature's warning) is not said again; and
     // someone brought home is not told to have left.
     const said = (event.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text).join(' ');
-    const home = new Set<string | undefined>(WorldChange.of(event.changes, 'cameHome').map(a => a.join(', ')).filter(Boolean));
+    const home = new Set<string | undefined>(Delta.facts(EventDelta.of(event), 'cameHome').map(a => a.join(', ')).filter(Boolean));
     // In a conversation only the one spoken with greets: a dog coming to see who you are is told after it, with what is
     // done next (OR-149: Patch had barked inside Owain's greeting).
     const talking = Telling.talking(campaign, event.action);
@@ -115,15 +116,16 @@ export class Telling {
   // again is greeted as one met again (Hern, who had walked a day with the company, greeted it as a stranger: A Winter
   // in Carth's friction 7).
   private static met(campaign: Campaign, event: CampaignEvent, company: string, actors: string[]): string[] {
-    const ties = new Set(actors.flatMap(a => ['following', 'travelsWith', 'addressed', 'greeted']
-      .map(r => `+ ${r}(${a}, ${company})`)));
+    const ties = new Set(['following', 'travelsWith', 'addressed', 'greeted']), whom = new Set(actors);
     // The command being told is the last in the history (a copy of it, not the event itself).
     const before = campaign.history.at(-1)?.action === event.action ? campaign.history.slice(0, -1) : campaign.history;
-    const met = new Set(before.flatMap(e => e.changes.filter(c => ties.has(c))));
+    const met = new Set(before.flatMap(e => EventDelta.of(e).changes.flatMap(c => c.sign === '+'
+      && ties.has(c.name) && c.value === undefined && c.args.length === 2 && c.args[1] === company
+      && whom.has(c.args[0]!) ? [c.args[0]!] : [])));
     // Or has already answered something put to them: Gek, who gave her job and her key to a question asked before any
     // greeting, had then said "I don't know you" (cold play 5, CL-36).
     const answered = new Set(before.map(e => e.speaker).filter((x): x is string => !!x));
-    return actors.filter(a => answered.has(a) || [...met].some(c => c.includes(`(${a}, `)));
+    return actors.filter(a => answered.has(a) || met.has(a));
   }
   // Whoever has nobody in them still standing (a sergeant cut down, a band all fallen). Not a group gone into the
   // company: a recruit's own band is done with when they join, and they say so.

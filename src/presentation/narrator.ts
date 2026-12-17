@@ -1,5 +1,6 @@
+import { EventDelta } from '../campaign/event-delta';
 import { ContestedOpening } from '../campaign/contested-opening';
-import { WorldChange } from 'kyr-lang';
+import { Delta } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
@@ -209,7 +210,7 @@ export class Narrator {
   // Whether what is seen is a thing's state that the command itself set.
   private static altered(def: Observation | undefined, event: CampaignEvent): boolean {
     const when = def?.when;
-    return when?.kind === 'call' && when.name === 'state' && event.changes.includes(`+ state(${when.args.join(', ')})`);
+    return when?.kind === 'call' && when.name === 'state' && Delta.has(EventDelta.of(event), '+', 'state', when.args);
   }
   // What an opening told, in the words the place would say it in, and whether it met someone on the road.
   private static apart(screen: Pick<Screen, 'observed'>, opening: Opening): { texts: Set<string>; met: boolean } {
@@ -320,13 +321,13 @@ export class Narrator {
   }
   // Whether the company has just come out from under a roof (or the ground): where it was before the command.
   private static cameOut(campaign: Campaign, event: CampaignEvent): boolean {
-    const player = campaign.playerActor, left = WorldChange.of(event.changes, 'at', '-')
+    const player = campaign.playerActor, left = Delta.facts(EventDelta.of(event), 'at', '-')
       .find(a => a.length >= 2 && a[0] === player)?.slice(1).join(', ');
     return !left || PlaceShelter.of(campaign, left) !== 'outdoors';
   }
   private static skyTurned(event?: CampaignEvent): boolean {
-    return !!event?.changes.some(c => { const s = c.includes('state(') ? WorldChange.read(c) : undefined;
-      return s?.name === 'state' && s.args.length >= 2 && s.args[0]!.endsWith('sky'); });
+    return !!event && Delta.named(EventDelta.of(event), 'state').some(s => s.args.length >= 2
+      && s.args[0]!.endsWith('sky'));
   }
   // Who and what is here: as they can be seen now, or simply who they are.
   // Whoever fell in the fight just told: told dead by it, not again as lying dead above its telling ("The rats lie
@@ -483,7 +484,7 @@ export class Narrator {
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
-      ...LastingTold.of(event.changes, campaign.playerActor, campaign.readout.partyIds.length === 1),
+      ...LastingTold.of(EventDelta.of(event), campaign.playerActor, campaign.readout.partyIds.length === 1),
     // What someone says, whether answering or of their own accord (a companion's word on coming somewhere), is speech.
     ].flatMap(l => SaidBy.parted(l, saidBy));
     // Going somewhere is told by the place it brings you to: "You arrive at the old bank" adds nothing to it.

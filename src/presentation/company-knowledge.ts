@@ -1,4 +1,5 @@
-import { EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, WorldChange } from 'kyr-lang';
+import { EventDelta } from '../campaign/event-delta';
+import { EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
@@ -79,7 +80,7 @@ export class CompanyKnowledge {
     }
     for (; kept.read < log.length; kept.read++) {
       const e = log[kept.read]!;
-      for (const [who, fact, ...more] of WorldChange.of(e.changes, 'knows')) {
+      for (const [who, fact, ...more] of Delta.facts(EventDelta.of(e), 'knows')) {
         if (who === actor && fact && !more.length && !kept.learned.has(fact)) {
           kept.learned.set(fact, { at: e.elapsed, action: e.action });
         }

@@ -40,7 +40,7 @@ describe('the host reading the reference country\'s observations by the language
             JSON.stringify(reading(court))}`);
         }
         const learned = Perceptions.witness(module, w, player, host.map(o => ({ ...o, kind: 'observation' as const })))
-          .noted.map(n => n.replace(/^\+ knows\(party, (.+)\)$/, '$1'));
+          .noted.map(n => n.args[1]!);
         const taught = KyrObservations.taught(w, player, court);
         if (JSON.stringify(taught) !== JSON.stringify(learned)) {
           differ.push(`${place}${dark ? ' (dark)' : ''}: taught by the host ${learned.join(', ')}, by the reference ${

@@ -1,5 +1,6 @@
+import { EventDelta } from '../campaign/event-delta';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { WorldChange } from 'kyr-lang';
+import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
 import type { Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
@@ -105,6 +106,6 @@ export class LedUnchosen {
   private static chosen(event: CampaignEvent, key: string): boolean {
     if (CompanyRecall.same(key, event.action)) { return true; }
     const to = /^to:(.+)$/.exec(key)?.[1];
-    return !!to && WorldChange.of(event.changes, 'at').some(a => a.length >= 2 && a.at(-1) === to);
+    return !!to && Delta.facts(EventDelta.of(event), 'at').some(a => a.length >= 2 && a.at(-1) === to);
   }
 }

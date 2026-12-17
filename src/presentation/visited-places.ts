@@ -1,5 +1,6 @@
+import { EventDelta } from '../campaign/event-delta';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
-import { EntityIndex, Spatial, WorldChange } from 'kyr-lang';
+import { EntityIndex, Spatial, Delta, type WorldDelta } from 'kyr-lang';
 
 interface Deck { vessel: string; site: string }
 // Where a company has been, from the event log: kept per log and read on from where the last reading stopped.
@@ -23,7 +24,7 @@ export class VisitedPlaces {
     }
     const decks = this.decks(campaign);
     for (; t.read < log.length; t.read++) {
-      this.moves(log[t.read]!.changes, t.at);
+      this.moves(EventDelta.of(log[t.read]!), t.at);
       if (t.at.has(actor)) { t.visited.add(t.at.get(actor)!); }
       const vessel = decks.length && t.at.has(actor) ? this.aboard(campaign, decks, t.at.get(actor)!) : undefined;
       if (vessel && t.at.has(vessel)) { t.visited.add(t.at.get(vessel)!); }
@@ -41,12 +42,12 @@ export class VisitedPlaces {
     const line = Spatial.ancestry(EntityIndex.of(campaign.module.entities).byId, place).map(e => e.id);
     return decks.find(d => line.includes(d.site))?.vessel;
   }
-  static moves(changes: string[] | undefined, at: Map<string, string>) {
-    for (const line of changes ?? []) {
-      const c = line.includes(' at(') ? WorldChange.read(line) : undefined;
-      if (!c || c.name !== 'at' || c.args.length !== 2 || c.value !== undefined) { continue; }
-      const [who, where] = c.args as [string, string];
-      if (c.sign === '+') { at.set(who, where); } else if (at.get(who) === where) { at.delete(who); }
+  // Who came where and who left where by one command's changes (EventDelta), or only one of them's (who).
+  static moves(delta: WorldDelta, at: Map<string, string>, who?: string) {
+    for (const c of Delta.named(delta, 'at')) {
+      if (c.args.length !== 2 || c.value !== undefined || (who !== undefined && c.args[0] !== who)) { continue; }
+      const [one, where] = c.args as [string, string];
+      if (c.sign === '+') { at.set(one, where); } else if (at.get(one) === where) { at.delete(one); }
     }
   }
 }

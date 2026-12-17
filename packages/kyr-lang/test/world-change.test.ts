@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { WorldChange } from '../src/world-change';
+import { Delta, ModuleParser, ModuleWriter, World } from 'kyr-lang';
 
 // A world's change lines read as what they are (OR-5201): the sign, the relation, its arguments, a measure's value;
 // no reader parses them with a pattern of its own.
@@ -17,5 +18,39 @@ describe('a world change read', () => {
     expect(WorldChange.of(lines, 'at')).toEqual([['party', 'yard'], ['dai', 'gate']]);
     expect(WorldChange.of(lines, 'at', '-')).toEqual([['dai', 'yard']]);
     expect(WorldChange.of(lines, 'knows')).toEqual([['party', 'f']]);
+  });
+});
+
+// A world's change made as values (OR-9505): its words are its lines, and read back where a history is restored they
+// are the same values; of worlds of one line (written since) and of two (compared whole).
+describe('a world delta', () => {
+  const m = ModuleParser.parse(`Module w "W" { Kind thing. Kind place. Relation at(thing, place) exclusive.
+    Relation lit(thing). Measure count(thing). Entity a: thing "a". Entity b: thing "b". Entity yard: place "yard".
+    Entity gate: place "gate". }`);
+  const call = ModuleWriter.call.bind(ModuleWriter);
+  const before = new World(m).apply([{ kind: 'assert', call: call('at', 'a', 'yard') },
+    { kind: 'set', call: call('count', 'a'), value: ModuleWriter.number(12) }]);
+  const after = before.apply([{ kind: 'assert', call: call('at', 'a', 'gate') },
+    { kind: 'assert', call: call('lit', 'b') }, { kind: 'set', call: call('count', 'a'), value: ModuleWriter.number(13) }]);
+  it('is the change as values, its lines its words', () => {
+    const delta = after.delta(before);
+    expect(delta.changes).toEqual([{ sign: '-', name: 'at', args: ['a', 'yard'] },
+      { sign: '-', name: 'count', args: ['a'], value: 12 }, { sign: '+', name: 'at', args: ['a', 'gate'] },
+      { sign: '+', name: 'count', args: ['a'], value: 13 }, { sign: '+', name: 'lit', args: ['b'] }]);
+    expect(Delta.lines(delta)).toEqual(after.changes(before));
+    expect([...delta.relations].sort()).toEqual(['at', 'lit']);
+    expect([...delta.measures]).toEqual(['count']);
+    expect([...delta.entities].sort()).toEqual(['a', 'b', 'gate', 'yard']);
+    expect(Delta.facts(delta, 'at', '-')).toEqual([['a', 'yard']]);
+    expect(Delta.has(delta, '+', 'lit', ['b'])).toBe(true);
+    expect(Delta.has(delta, '+', 'lit', ['a'])).toBe(false);
+  });
+  it('reads back from its lines as the same values, of one line or of two', () => {
+    const apart = new World(m).apply([{ kind: 'assert', call: call('lit', 'a') }]);
+    for (const [to, from] of [[after, before], [before, after], [apart, after], [after, apart]] as const) {
+      const delta = to.delta(from);
+      expect(WorldChange.delta(Delta.lines(delta))).toEqual(delta);
+      expect(Delta.lines(delta)).toEqual(to.changes(from));
+    }
   });
 });

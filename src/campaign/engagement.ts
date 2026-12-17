@@ -1,8 +1,9 @@
+import { EventDelta } from './event-delta';
 import { CreatureFacts } from './creature-facts';
-import { ModuleWriter, type Change, type Operator } from 'kyr-lang';
+import { Delta, ModuleWriter, type Change, type Operator } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import type { Moment } from '../model';
-import { CampaignTick, type TickHost } from './campaign-tick';
+import type { TickHost } from './campaign-tick';
 import type { Battle } from '../arena';
 import type { CommandResult } from './command-result';
 
@@ -103,7 +104,7 @@ export class Engagement {
       && !came.includes(p));
     const told: CampaignEvent = { ...fight, combat: [...first.combat, ...fight.combat],
       perceptions: [...before, ...fight.perceptions ?? []],
-      changes: [...fight.changes, ...CampaignTick.diff(world, after)],
+      changes: EventDelta.joined(EventDelta.of(fight), after.delta(world)),
       prelude: first.prelude ? this.onset(first.prelude, first, came)
         : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
         ...(first.perceptions?.length ? { perceptions: first.perceptions } : {}) }, ...(back ? { fledTo: back } : {}) };
@@ -136,16 +137,15 @@ export class Engagement {
     const { response, ...rest } = event;
     result.keep({ ...rest, ...response && response !== gone ? { response } : {},
       perceptions: event.perceptions?.filter(p => p.text !== gone),
-      changes: [...event.changes, ...CampaignTick.diff(world, after)], fledTo: back });
+      changes: EventDelta.joined(EventDelta.of(event), after.delta(world)), fledTo: back });
   }
   private static ran(event: CampaignEvent): boolean {
     return event.combat.some(e => e.type === 'end' && e.outcome === 'escaped' && e.fled?.team !== 'goblins');
   }
   // The place the company was in before it came here, from what the log records.
   private static cameFrom(events: readonly CampaignEvent[], player: string, here?: string): string | undefined {
-    const pattern = new RegExp(`^- at\\(${player}, (.+)\\)$`);
     for (const event of events.toReversed()) {
-      const left = event.changes.map(c => pattern.exec(c)?.[1]).find(Boolean);
+      const left = Delta.facts(EventDelta.of(event), 'at', '-').find(a => a.length === 2 && a[0] === player)?.[1];
       if (left && left !== here) { return left; }
     }
     return undefined;

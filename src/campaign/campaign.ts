@@ -21,7 +21,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order';
+import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -427,7 +427,7 @@ export class Campaign implements WatchHost {
   // canonless: of a setting of its own, without the canon (CanonInstall.dated), whose people none of the canon's
   // likenesses are of (Sittings.painted).
   commitWorld(world: World) { this.commit(world); } get canonless(): boolean { return !!this.current.canonless; }
-  amend(event: CampaignEvent) { this.log[this.log.length - 1] = structuredClone(event); }
+  amend(event: CampaignEvent) { this.log[this.log.length - 1] = EventDelta.copied(event); }
   advanceWatch(combat: CombatEvent[], asleep = false) { return Installed.within(this.installation, () => {
       const elapsed = ++this.current.elapsed;
       const scene = { world: this.world, actors: this.live, player: this.playerActor, asleep, seed: this.current.seed };

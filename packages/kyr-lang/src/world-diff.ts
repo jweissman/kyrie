@@ -2,10 +2,13 @@ import type { Call } from './module';
 import type { World } from './world';
 import { FactLineage } from './fact-lineage';
 import { WorldReads } from './world-reads';
+import { Delta, type Changed, type WorldDelta } from './world-delta';
 
 type Measure = { call: Call; value: number };
 type Facts = ReadonlyMap<string, Call> | undefined;
 type Values = ReadonlyMap<string, Measure> | undefined;
+// A fact or a measure with its words, by which changes are sorted and two worlds of no common line compared.
+type Entry = { text: string; call: Call; value?: number };
 // What differs between two worlds of one line, name by name: read off the keys written since their lists' common
 // root (FactLineage) where they have one, else by going through both lists. A rule's firing, a projection and every
 // event's change list each compared where everyone is, all 1,500 facts of it twice, for the one person who moved (the
@@ -46,44 +49,64 @@ export class WorldDiff {
     for (const [key, m] of now ?? []) { if (then?.get(key)?.value !== m.value) { out.push(m.call); } }
     for (const [key, m] of then ?? []) { if (!now?.has(key)) { out.push(m.call); } }
   }
-  // What changed from an earlier world to a later one, as "- fact" and "+ fact" lines, each sorted: of the same line,
-  // only the names written since, and of those only what differs; of another, everything.
-  static changes(from: World, to: World): string[] {
-    if (!from.sameLine(to)) { return this.lines(from.describe(), to.describe()); }
+  // What changed from an earlier world to a later one (World.delta): the facts and measures gone, then those come,
+  // each sorted by its words: of the same line, only the names written since, and of those only what differs; of
+  // another, everything. Made as values, never read back from words; its words (World.changes) are its lines.
+  static delta(from: World, to: World): WorldDelta {
+    if (!from.sameLine(to)) { return this.made(this.whole(this.entries(from), this.entries(to))); }
     const names = new Set(to.stamping.written(from.stamping, true)), whole = new Set<string>();
-    const gone: string[] = [], come: string[] = [];
+    const gone: Entry[] = [], come: Entry[] = [];
     for (const name of names) {
       WorldReads.saw(name);
       if (!this.lined(from.held(name), to.held(name), gone, come)) { whole.add(name); }
     }
-    const rest = whole.size ? this.lines(from.describe(whole), to.describe(whole)) : [];
-    return [...[...gone.sort(), ...rest.filter(l => l.startsWith('- ')).map(l => l.slice(2))].sort().map(l => `- ${l}`),
-      ...[...come.sort(), ...rest.filter(l => l.startsWith('+ ')).map(l => l.slice(2))].sort().map(l => `+ ${l}`)];
+    if (!whole.size) { return this.made({ gone, come }); }
+    const rest = this.whole(this.entries(from, whole), this.entries(to, whole));
+    return this.made({ gone: gone.concat(rest.gone), come: come.concat(rest.come) });
   }
-  private static lines(previous: string[], next: string[]): string[] {
-    const was = new Set(previous), is = new Set(next);
-    return [...previous.filter(s => !is.has(s)).map(s => `- ${s}`), ...next.filter(s => !was.has(s)).map(s => `+ ${s}`)];
+  static changes(from: World, to: World): string[] { return Delta.lines(this.delta(from, to)); }
+  private static made({ gone, come }: { gone: Entry[]; come: Entry[] }): WorldDelta {
+    return Delta.made([...this.sorted(gone).map(e => this.changed('-', e)),
+      ...this.sorted(come).map(e => this.changed('+', e))]);
   }
-  // One name's lines gone and come, read off its lists' line; false where they have none (or a fact's words could be
-  // another's: an argument with a comma and space in it, or none), to be compared whole.
-  private static lined([was, then]: ReturnType<World['held']>, [is, now]: ReturnType<World['held']>, gone: string[],
-    come: string[]): boolean {
+  private static sorted(entries: Entry[]): Entry[] {
+    return entries.sort((a, b) => a.text < b.text ? -1 : a.text > b.text ? 1 : 0);
+  }
+  private static changed(sign: '+' | '-', e: Entry): Changed {
+    return { sign, name: e.call.name, args: e.call.args, ...e.value === undefined ? {} : { value: e.value } };
+  }
+  // Everything one world holds (of these names), each with its words, by which two are compared whole.
+  private static entries(world: World, names?: ReadonlySet<string>): Entry[] {
+    const held = names ? [...names].map(name => world.held(name)) : undefined;
+    const facts = held ? held.flatMap(([f]) => [...f?.values() ?? []]) : world.view.relations;
+    const measures = held ? held.flatMap(([, m]) => [...m?.values() ?? []]) : world.view.measures;
+    return [...facts.map(call => ({ text: this.format(call), call })),
+      ...measures.map(m => ({ text: `${this.format(m.call)} = ${m.value}`, call: m.call, value: m.value }))];
+  }
+  private static whole(previous: Entry[], next: Entry[]): { gone: Entry[]; come: Entry[] } {
+    const was = new Set(previous.map(e => e.text)), is = new Set(next.map(e => e.text));
+    return { gone: previous.filter(e => !is.has(e.text)), come: next.filter(e => !was.has(e.text)) };
+  }
+  // One name's facts and measures gone and come, read off its lists' line; false where they have none (or a fact's
+  // words could be another's: an argument with a comma and space in it, or none), to be compared whole.
+  private static lined([was, then]: ReturnType<World['held']>, [is, now]: ReturnType<World['held']>, gone: Entry[],
+    come: Entry[]): boolean {
     const facts = was === is ? [] : FactLineage.touched(was, is);
     const values = then === now ? [] : FactLineage.touched(then, now);
     if (!facts || !values) { return false; }
-    const a: string[] = [], b: string[] = [];
+    const a: Entry[] = [], b: Entry[] = [];
     for (const key of facts) {
       const x = was?.get(key), y = is?.get(key);
       if (!x === !y) { continue; }
       if (!this.plain((x ?? y)!)) { return false; }
-      (x ? a : b).push(this.format((x ?? y)!));
+      (x ? a : b).push({ text: this.format((x ?? y)!), call: (x ?? y)! });
     }
     for (const key of values) {
       const x = then?.get(key), y = now?.get(key);
       if (x?.value === y?.value) { continue; }
       if (!this.plain((x ?? y)!.call)) { return false; }
-      if (x) { a.push(`${this.format(x.call)} = ${x.value}`); }
-      if (y) { b.push(`${this.format(y.call)} = ${y.value}`); }
+      if (x) { a.push({ text: `${this.format(x.call)} = ${x.value}`, call: x.call, value: x.value }); }
+      if (y) { b.push({ text: `${this.format(y.call)} = ${y.value}`, call: y.call, value: y.value }); }
     }
     gone.push(...a); come.push(...b);
     return true;

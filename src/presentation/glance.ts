@@ -1,9 +1,8 @@
-import type { Campaign } from '../campaign/campaign'; import { Offers } from './offer'; import { CompanyLight } from './company-light';
+import type { Campaign } from '../campaign/campaign'; import { Offers } from './offer'; import { CompanyLight } from './company-light'; import { EventDelta } from '../campaign/event-delta';
 import { Threshold } from './threshold'; import { HeldActs, type Host } from './held-acts';
 import { LedWords } from './led-words'; import { HeldLead } from './held-lead';
 export type { Host };
-import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter,
-  EntityIndex } from 'kyr-lang';
+import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
 import { AimAdvances } from './aim-advances'; import { AimLeads } from './aim-leads';
 import { Affordances, type Reading } from './affordances';
 import { Knowing } from './knowing';
@@ -48,7 +47,8 @@ export class Glance {
     const recall = CompanyRecall.of(campaign), here = screen.place.id, asks = ArrivalAttention.asks(campaign);
     const arrival: Arrival = !told ? 'opening' : !told.moved ? 'stay'
       : recall.been(here) || telling.known ? 'return' : 'first';
-    const lines = GlanceLines.of(campaign, screen, { ...telling, arrival, recall, changes: told?.event.changes }),
+    const lines = GlanceLines.of(campaign, screen, { ...telling, arrival, recall,
+      ...told ? { delta: EventDelta.of(told.event) } : {} }),
       scene = Attending.place(SceneModel.build(screen)), sensed = Perception.sensed(campaign, screen);
     const reading = this.reading(campaign, screen, { recall, life: lines.lived, pointed: lines.pointed, sensed, told });
     const s: Situation = { threat: scene.subjects.some(x => SceneModel.threat(x)), warned: !!screen.warned,
