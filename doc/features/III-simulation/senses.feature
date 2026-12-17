@@ -19,3 +19,14 @@ Feature: Senses with their reach, keenness and limits
     Status: open (7 Dec, register-1207)
     How: a fragment spec
     When: M22-beta, Game
+
+  @OR-9740 @P2 @requirement
+  Scenario: Seeing in the dark is not bearing a light
+    Wanted: Seeing in the dark is not bearing a light: benighted (data/rules/core.kyr) reads only the capability of
+      light, so a sight in the dark (darkvision, from a people, a perk, a spell or a potion) would light the
+      oubliette's pit for others, Wenna answering a witchlight and Morrow hearing a light below, where none is shed.
+      Wanted: a capability of sight in the dark beside light, benighted reading either, and what others see (a light
+      shown, a fire smoked out) reading light alone; the oubliette played through with each, as a pin | The owner, 24
+      December (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World

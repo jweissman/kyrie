@@ -31,3 +31,14 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: Deem's compositional generation (OR-9515); the varied repertoire of OR-310 and OR-311; the corpus decomposed
       into situations and kits (OR-9211)
     When: M22-gamma, World
+
+  @OR-9741 @P1 @direction
+  Scenario: An authored obstacle asks for what is needed, never one thing that gives it
+    Wanted: An authored obstacle asks for what is needed (heat, light, a cut, a climb, a crossing, a key's work), as a
+      capability the simulation grants by any means (a torch, a spell, a potion, a device, a companion's gift), never
+      for one item or flag that gives it; the fiction moved into the simulation so that every situation is open to
+      several solutions. Acceptance: a census of authored conditions that name an item or a private flag where a
+      capability would serve, falling, beginning with the openings | The owner, 24 December
+      (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
