@@ -73,8 +73,10 @@ describe('a new life begun under the fall in the old adit', () => {
     s = await fight(r, s);
     expect(holds('yielded', 'adit__badger', 'party')).toBe(true);
     expect(s.scene.lines.join(' ')).toMatch(/Dai Probert/);
+    // Why the company is held (OR-8801), heard as the drift clears: the man on the prop's far end, unnamed yet.
+    expect(s.scene.lines.join(' ')).toMatch(/.That you, Probert.s boy\?. a man says/);
     // What lasts: the old bar its scrapings turned up, led with among the four (OR-461), and kept.
-    expect(holds('knows', 'party', 'adit__sett_bared')).toBe(true);
+    expect(w().one('at', 'adit__old_bar')).toBe('region__s1_adit_drift');
     expect(s.offer!.primary.some(x => /^Collect an old miner's pinch-bar/.test(x.label))).toBe(true);
     await step(/^Collect an old miner's pinch-bar/);
     expect(holds('ownedItem', 'adit__old_bar', 'region__member_party_1')).toBe(true);
@@ -85,12 +87,12 @@ describe('a new life begun under the fall in the old adit', () => {
     await step(/^Hold your light to the seam/);
     expect([holds('state', 'adit__seam', 'adit__kindled'), holds('unlit', 'region__s1_adit_drift')]).toEqual([true, false]);
     // Why the company is held (OR-8801): Ivor Lloyd on the prop's far end, for the cart Dai saw; Dai calls him off it.
-    expect(holds('adit__ivorHeard', 'party')).toBe(true);
     expect(rows(s).some(x => /^Lift the fallen prop/.test(x.label))).toBe(false);
     // With Dai along his word is the one thing to do at the prop, offered as itself (the golden walk's
     // adit__prop#look).
     await step(/^Let Dai call Ivor off the prop/);
-    expect([holds('state', 'adit__prop', 'adit__raised'), holds('adit__ivorHailed', 'party')]).toEqual([true, true]);
+    expect([holds('state', 'adit__prop', 'adit__raised'), holds('at', 'adit__ivor', 'region__s1_adit_mouth')])
+      .toEqual([true, false]);
     await step(/^Up to the old drift's mouth/);
     // Out in the open: Dai goes home grateful; the way down is the drove road into the town.
     expect(holds('grateful', 'adit__dai', 'party')).toBe(true);
@@ -189,7 +191,8 @@ describe('the knot under the fall', () => {
         s = await take(r, s, words);
       }
       s = await take(r, s, /^Throw your bread and cheese into the badger's sett/);
-      expect([holds('adit__fed', 'adit__badger'), holds('adit__ivorHeard', 'party')]).toEqual([true, true]);
+      expect([holds('at', 'adit__badger', 'region__s1_adit_drift'), w().one('at', 'adit__old_bar')])
+        .toEqual([false, 'region__s1_adit_drift']);
       if (talked) {
         s = await rolled(s, /^Tell Ivor over the fallen prop/, 'pass');
         expect(holds('knows', 'party', 'adit__ivor_home')).toBe(true);
@@ -222,7 +225,7 @@ describe('the knot under the fall', () => {
     };
     for (const step of ['light a torch', 'To the old gallery', 'To the old drift']) { await played(step); }
     for (let n = 0; n < 16 && j.offers('Attack'); n++) { await played('Attack'); }
-    expect(j.holds('adit__ivorHeard', 'party')).toBe(true);
+    expect(j.campaign.world.one('at', 'adit__old_bar')).toMatch(/_adit_drift$/);
     await played('Tell Ivor over the fallen prop', 'pass');
     await played('Up to the');
     expect(j.campaign.world.one('at', 'party')).toMatch(/_adit_mouth$/);

@@ -162,8 +162,9 @@ export class SceneLowering {
   private static flags(files: readonly SceneFile[]): { open: Set<string>; done: Set<string> } {
     const open = new Set<string>(), done = new Set<string>();
     for (const f of files) {
+      // A choice's own words (`about: … go in after it`, `cost: …`) are none of its conditions.
       const conditions = [f.front.when ?? '', ...f.pages.flatMap(p => [p.head, ...p.beats.flatMap(b =>
-        'guards' in b ? b.guards : [])])];
+        'guards' in b ? b.guards.map(g => g.replace(/(?:cost|about):[^;]*/g, '')) : [])])];
       for (const c of conditions) {
         for (const m of c.matchAll(/(?:^|\s)after\s+([\w.-]+)/g)) { done.add(ScenePages.flag(m[1]!, f.front)); }
       }

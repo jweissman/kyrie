@@ -2034,6 +2034,7 @@
     "test/small/scene-play.test.ts": 1948,
     "test/small/scene-raise-ids.test.ts": 795,
     "test/small/scene-raise-shapes.test.ts": 661,
+    "test/small/scene-risks.test.ts": 1038,
     "test/small/scene-script-plays.test.ts": 2353,
     "test/small/scene-script.test.ts": 1581,
     "test/small/scene-told.test.ts": 1544,

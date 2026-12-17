@@ -44,10 +44,35 @@ Feature: Authoring forms and their lint
     In: a script names the member a person of its module makes
     Test: as member_<id>_person, where the module declares that person
 
-  Scenario: An opening is written as a scene script and its Kyr, read as one module
+  Scenario: The adit is its script alone, its knot, things and risks in words (OR-7825, OR-9162)
     Spec: test/small/opening-scene.test.ts
     In: an opening in scene form
-    Test: is read as one module of its Kyr and its script lowered
+    Test: reads the adit as its script alone: its knot, its things and its risks in words, no Kyr beside it
+
+  Scenario: Every act, beat and line the adit tells names its script line (OR-9162)
+    Spec: test/small/opening-scene.test.ts
+    In: an opening in scene form
+    Test: names the script line of every act, beat and line the adit tells, and lints as the world fills it
+
+  Scenario: A member the player picks put at risk, and an item of the catalog's kind, in the script's words (OR-9162)
+    Spec: test/small/scene-risks.test.ts
+    In: the adit's three statements, in the script dialect
+    Test: lowers a risk to an act that takes one of the company, its hazard declared where it is written
+
+  Scenario: A risk mis-said or beside a check, and a thing's line no word reads, refused at the script's line (OR-9162)
+    Spec: test/small/scene-risks.test.ts
+    In: the adit's three statements, in the script dialect
+    Test: refuses a risk mis-said, or beside a check, and a thing's line it cannot read, at the script's line
+
+  Scenario: The member picked goes first, and bread and cheese is eaten, not used (OR-9162)
+    Spec: test/small/scene-risks.test.ts
+    In: the adit's three statements, in the script dialect
+    Test: plays them: the member picked goes first, and the bread is eaten, not used
+
+  Scenario: An item of a kind the catalog does not hold is refused as the module is made (OR-9162)
+    Spec: test/small/scene-risks.test.ts
+    In: the adit's three statements, in the script dialect
+    Test: refuses an item of a kind the catalog does not hold, as the module is made
 
   @OR-1370 @P1 @requirement
   Scenario: A reference in the symbol table has only its containing declaration's position, not the…
@@ -1308,3 +1333,30 @@ Feature: Authoring forms and their lint
     Spec: test/small/scene-traps.test.ts
     In: the scene dialect's traps, at the author's line
     Test: refuses a talk page's line told nowhere, or guarded inside an answer that tells it whatever holds
+
+  @OR-9771 @P3 @direction
+  Scenario: A thing taken past a danger, kept as the thing in hand and not a flag
+    Wanted: The oubliette's iron bar is a private flag (barTaken: "Take the iron bar off the wheel-shaft", read by its
+      means incident, two aims and the race-grating's lever) where the world could keep the bar itself, in hand, as the
+      adit's old pinch-bar now is (an item of ## Things of the catalog's kind, OR-9162). Two things stand between: a
+      take that waits on a condition (the bar is reached only past the rats), and a bar told apart from a crowbar the
+      life carries already (holding a crowbar is not holding Aled's) | OR-9162 (adit-1224): the item form checked
+      against the oubliette
+    Status: open (24 Dec)
+    How: an item's take guarded in ## Things (`taken when <words>`), its holding read by the item's own id
+      (ownedItem), never its kind; the oubliette's barTaken retired with it, its pin and players the same
+    When: M22-beta, World
+
+  @OR-9772 @P3 @direction
+  Scenario: A try spent whatever came of it, said in the script's words
+    Wanted: Kyr spends a check's try on failure as on success (`Resolve check(…) once.`, WorldConstructs.tried: a latch
+      the world keeps for each binding), but the dialect's `once` is the act's receipt, written on success alone; so a
+      talk or a trick tried and failed keeps a flag of the script's own, the adit's ivorDeaf and ivorWise and the
+      oubliette's rebuffed and duped (each a glossary phrase, a guard and an act). A bracket item for it, read as Kyr's
+      tried, retires the adit's two; the oubliette's two are read besides by its aims (the talk spent), which want the
+      tried latch read by its act's name, as done(<act>) reads a receipt | OR-9162 (adit-1224): the two flags it left
+    Status: open (24 Dec)
+    How: SceneOptions' bracket (`one try`), lowered to the action's tried field; a read of it (`tried(<act>)`) beside
+      done(<act>) in WorldReceipts, settled as the module is made
+    When: M22-beta, Instruments
+

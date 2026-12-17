@@ -321,6 +321,8 @@ export interface ItemKind {
   weapon?: WeaponStats; armor?: ArmorStats; hooks?: Hooks;
   // What it burns, lit (a lantern burns lamp oil): an item kind whose use is the light it gives.
   fuel?: string;
+  // Eaten, not used (bread and cheese carried from home): the company's meal, by belongings.kyr's eat_item (food).
+  food?: true;
   // How many times it can be used before it is spent (a wand of magic missile's twenty); once, unless it says.
   charges?: number;
   // What it brings whoever carries it equipped as if they were trained in it: magic only (a feather that keeps its

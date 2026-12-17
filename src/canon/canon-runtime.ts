@@ -131,7 +131,7 @@ export class CanonRuntime {
       ...i.modifiers ? { modifiers: i.modifiers } : {}, ...i.hooks ? { hooks: i.hooks } : {},
       ...i.weapon ? { weapon: i.weapon } : {}, ...i.armor ? { armor: i.armor } : {},
       ...i.use ? { use: i.use } : {}, ...i.casterLevel !== undefined ? { casterLevel: i.casterLevel } : {},
-      ...i.fuel ? { fuel: i.fuel } : {},
+      ...i.fuel ? { fuel: i.fuel } : {}, ...i.food ? { food: true } : {},
       ...i.charges ? { charges: i.charges } : {}, ...i.tool ? { tool: i.tool } : {},
       ...i.aids ? { aids: i.aids } : {}, ...i.charm ? { charm: i.charm } : {},
       ...i.material ? { material: i.material } : {} } as RuntimeItem;

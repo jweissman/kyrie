@@ -128,6 +128,9 @@ import kept from '../ratchets.json';
 // ring, so the company's torch lit in the adit no longer lets it far off (bronze_ring_set_mirror__allowed held 1 -> 0).
 // bargain-1222 (OR-8103): the newcomers' bargaining folded into temper_yields as one more way a band yields, no rule
 // of its own: rules 4,029 -> 4,021, and held 584 -> 583, the world's, one fewer rule holding as asked again.
+// adit-1224 (OR-9162): the adit its script alone, its flags gone, so its acts are grounded on the world's own facts:
+// groundings asked again 2,590 -> 2,588, nothing 2,144 -> 2,141 and settled unmet 1,701 -> 1,698, each settled unmet
+// before and no longer asked; rules and held the same.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

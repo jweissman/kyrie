@@ -5,20 +5,47 @@ import { StockOpenings } from '../../src/world/stock-openings';
 import { SceneLint } from '../../src/cli/scene-lint';
 import { DeclaredLines, SceneModules } from 'kyr-lang';
 
-// An opening written as a scene script and the Kyr kept beside it (OR-7825: the adit, Under the fall): read as one
-// module, the Kyr's head over both bodies, the script lowered, the template's slots ({town}) left for the world to
-// fill.
+// An opening written as a scene script (OR-7825, the adit, Under the fall; OR-9162, its script alone): read as one
+// module, the script lowered, the template's slots ({town}) left for the world to fill.
 describe('an opening in scene form', () => {
-  it('is read as one module of its Kyr and its script lowered', async () => {
-    const o = await StockOpenings.load(NodeBundleSource.shared, 'adit');
-    expect(o.manifest.source).toEqual(['opening.kyr', 'opening.scene']);
+  it('reads the adit as its script alone: its knot, its things and its risks in words, no Kyr beside it', async () => {
+    const o = await StockOpenings.load(NodeBundleSource.shared, 'adit'), source = DeclaredLines.text(o.source);
+    expect(o.manifest.source).toBe('opening.scene');
+    expect(existsSync('data/openings/adit/opening.kyr')).toBe(false);
     expect(o.source.split('\n')[0]).toBe('Module adit "Under the fall" {');
     expect(o.source.match(/^Module /gm)).toHaveLength(1);
-    expect(o.source).toContain('Situation under_the_fall "Under the fall" at fall {');
-    expect(DeclaredLines.text(o.source)).toMatch(/Person dai "Dai Probert" at gallery \{/);
-    expect(DeclaredLines.text(o.source))
-      .toMatch(/Topic dai_help with dai "Tell Dai you will get him out" when .* once \{/);
+    expect(source).toContain('Situation under_the_fall "Under the fall" at fall {');
+    expect(source).toMatch(/Person dai "Dai Probert" at gallery \{/);
+    expect(source).toMatch(/Topic dai_help with dai "Tell Dai you will get him out" when .* once \{/);
     expect(o.source).toContain('{town}');
+    // Ivor resolved by a change the world keeps (off the prop), never by a flag of the script's own (OR-9162).
+    expect(source).toContain('Core ivor "Ivor Lloyd on the prop\'s far end: talked off, hailed by Dai, tricked or paid" of '
+      + 'ivor resolved when (not at(ivor, mouth)).');
+    expect(source).not.toMatch(/ivorDone|ivorHeard|ivorHailed|ivorTalked|ivorTricked|ivorPaid|sett_bared|\bfed\(/);
+    expect(source).not.toMatch(/Goal /);
+    // Its bread the catalog's kind (eaten: food), its bar an item turned up by the event that clears the drift.
+    expect(source).toContain('Item bait "your bread and cheese" is bread_and_cheese at fall.');
+    expect(source).toContain('Item old_bar "an old miner\'s pinch-bar" is crowbar nowhere.');
+    // A member the player picks put at risk, in words: the act takes them, its hazard declared where it is written.
+    expect(source).toMatch(new RegExp(String.raw`Action heave_the_fallen_prop_up_alone\(actor: group, whoever: member\) `
+      + String.raw`"Heave the fallen prop up alone; \{whoever\} takes the weight"[^]*?Resolve expose\(risk_weight_of_the_prop, whoever\)\.`));
+    expect(source).toContain('Hazard risk_weight_of_the_prop "The weight of the prop" means { Deal (1d4) physical damage to '
+      + 'ally unless strength save against (12). }');
+  });
+  // Every consequential act, line and beat of the adit names the script line it was written at (the architecture
+  // review of 24 December, item 5: "every consequential act traceable to its script source"), as the command result
+  // keeps it by its id (StockOpenings.written), and the script is linted as the world fills it.
+  it('names the script line of every act, beat and line the adit tells, and lints as the world fills it', async () => {
+    const o = await StockOpenings.load(NodeBundleSource.shared, 'adit'), source = DeclaredLines.text(o.source);
+    const written = await StockOpenings.written(NodeBundleSource.shared, 'adit');
+    const script = readFileSync('data/openings/adit/opening.scene', 'utf8').split('\n');
+    const ids = [...source.matchAll(/\n {2}(?:Action|Event|Rule|Topic|Observe) (\w+)/g)].map(m => m[1]!);
+    expect(ids.length).toBeGreaterThan(25);
+    expect(ids.filter(id => !/^opening\.scene:\d+$/.test(written[`adit__${id}`] ?? ''))).toEqual([]);
+    // The grope at its bullet.
+    const at = Number(written.adit__feel_along_the_wall_in_the_dark!.split(':')[1]);
+    expect(script[at - 1]).toMatch(/^\* Feel along the wall in the dark \[/);
+    expect(SceneLint.compiled(['data/openings/adit/opening.scene']).filter(f => f.level === 'error')).toEqual([]);
   });
   // The oubliette's stakes, talk and facts in words (OR-8097): ## Stakes its Situation, a talk page Wenna's questions,
   // the front matter's facts its premise.
@@ -53,6 +80,11 @@ describe('an opening in scene form', () => {
     expect(source).toMatch(new RegExp(String.raw`Rule \w+ when \(grateForced\(party\)\) and \(not restful\(pit\)\) `
       + String.raw`\{ Assert restful\(pit\)\. \}`));
     expect(source).not.toMatch(/hangsAt|noon\(\)|Goal /);
+    // What the climb's row says it costs is what its failure does (OR-9770: it had said a fall was a bruise, and dealt
+    // none): the hour, the bar loosened; and no choice's words read as a page waited on (`him_done`, OR-9162).
+    const climb = /Action climb_to_the_grate[^]*?\n {2}\}/.exec(source)?.[0] ?? '';
+    expect(climb).toContain('Description "Wet stone up to the grate. A fall costs the hour.".');
+    expect(source).not.toMatch(/Relation \w+_done\(/);
   });
   // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is
   // written in Kyr; a calling after an ancestry, and a kind alone, as before.
