@@ -9,6 +9,7 @@ import { HandbookText } from './text';
 import { CompanyChapters } from './phb-company';
 import type { OrsinoAppendix } from './orsino-appendix';
 import { MonsterDescribers } from './mm-describers';
+import { CreatureKin } from './mm-kin';
 import { CreatureVariants } from '../creature-variants';
 import { CreaturePortraits } from '../paintings/creature-portraits';
 import type { CanonItemReader } from './catalog';
@@ -60,7 +61,7 @@ export class MonsterManual {
     return g ? `${g.base} + Constitution modifier + ${g.perLevel} a level` : `d${st.hitDie ?? 0} a level`;
   }
   creature(id: string): Entry {
-    const s = Canon.creature(id), st = s.statistics;
+    const s = Canon.creature(id), st = s.statistics, kin = CreatureKin.parts(s);
     const armor = st?.armor ? this.items.definition(st.armor) : undefined;
     const worth = s.worth ? `${s.worth.base ? `${s.worth.base} + ` : ''}${s.worth.perLevel} experience a level`
       : `${Advancement.table.species[s.type ?? ''] ?? Advancement.table.species.monster!} experience a level`;
@@ -94,9 +95,11 @@ export class MonsterManual {
       rulesOf: [...(s.abilities ?? []).map(a => `ability:${a}`),
         ...(s.traits ?? []).flatMap(t => HandbookText.trait(t).map(() => `trait:${t}`))],
       text: [s.description, ...s.looks && !s.description?.includes(s.looks) ? [s.looks] : []].filter(Boolean),
+      ...kin.length ? { parts: kin } : {},
       notes: HandbookStatus.notes(s as Parameters<typeof HandbookStatus.notes>[0]),
       refs: [...(s.abilities ?? []).map(a => `ability:${a}`), ...(s.traits ?? []).filter(t => MonsterManual.natured(t))
-        .map(t => `trait:${t}`), ...s.variantOf ? [`species:${Canon.resolve('species', s.variantOf).split('/')[0]}`] : []],
+        .map(t => `trait:${t}`), ...s.variantOf ? [`species:${Canon.resolve('species', s.variantOf).split('/')[0]}`] : [],
+        ...CreatureKin.refs(id)],
       ...this.painted(id) };
   }
   // How many of its own spells a creature with no calling casts a day, until it rests (see DailyUses).
