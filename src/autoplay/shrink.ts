@@ -45,16 +45,18 @@ export class Shrinker {
       for (const step of steps) {
         if (!s.campaign.running) { break; }
         if (!PlayerFrame.of(s.campaign).rows.some(c => c.choice.id === step.command)) { continue; }
-        await s.leg(step.command, new Following(step.combat ?? []).next);
+        await AutoplayRun.played(s, step.command, new Following(step.combat ?? []).next);
       }
       if (last && s.campaign.running) { await this.move(s, last); }
     } catch (error) { return (error as Error).message; }
     return [...Invariants.creatures(s), ...Invariants.offered(s), ...Invariants.party(s)][0]?.message;
   }
-  private static performing(s: PlaySession, command: string) { return s.leg(command); }
+  private static performing(s: PlaySession, command: string) { return AutoplayRun.played(s, command); }
   private static async move(s: PlaySession, move: Move) {
     if (move.kind === 'travel') {
       await Travel.go({ campaign: s.campaign, perform: this.performing.bind(this, s) }, move.to);
-    } else if (PlayerFrame.of(s.campaign).rows.some(c => c.choice.id === move.id)) { await s.leg(move.id); }
+    } else if (PlayerFrame.of(s.campaign).rows.some(c => c.choice.id === move.id)) {
+      await AutoplayRun.played(s, move.id);
+    }
   }
 }

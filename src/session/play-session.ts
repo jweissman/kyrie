@@ -277,9 +277,10 @@ export class PlaySession {
   }
   // The frame a client's screen is built on (ScreenModel.of): its last command's own projection, while that is the
   // session's last and the campaign stands as it left it; else (a game begun or opened, what the world held taken up
-  // between frames, a surface earned) the campaign's as it stands.
+  // between frames, a surface earned, a fight under way) the campaign's as it stands.
   framed(done?: Commanded): PlayerFrame {
-    const last = this.receipts.at(-1), frame = last && done?.receipt === last ? done.projection() : undefined;
+    const last = this.receipts.at(-1), frame = last && !this.busy && done?.receipt === last ? done.projection()
+      : undefined;
     return frame?.current ? frame : PlayerFrame.of(this.campaign);
   }
   // The frame after the command a client was last given, worked out before the campaign moves on where no one has

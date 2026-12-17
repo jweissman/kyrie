@@ -1,7 +1,7 @@
 import { Guidance } from './guidance';
 import { WorldAssembler } from '../world/world-assembler';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import { PlaySession, type SessionCheckpoint, type TranscriptStep } from '../session/play-session';
+import { PlaySession, type CombatController, type SessionCheckpoint, type TranscriptStep } from '../session/play-session';
 import { Frontier } from '../world/frontier';
 import { PlayerFrame } from '../presentation/player-frame';
 import { VisitedPlaces } from '../presentation/visited-places';
@@ -202,10 +202,15 @@ export class AutoplayRun {
       else if (!done.stopped) { throw new Error(`A journey to ${move.to} neither arrived nor said why it stopped`); }
       return;
     }
-    this.counted(await s.leg(move.id, player.controller), move.id, metrics);
+    this.counted(await AutoplayRun.played(s, move.id, player.controller), move.id, metrics);
   }
   private static async performing(s: PlaySession, player: AutoPlayer, metrics: Metrics, command: string) {
-    return this.counted(await s.leg(command, player.controller), command, metrics);
+    return this.counted(await AutoplayRun.played(s, command, player.controller), command, metrics);
+  }
+  // A step of an automated player's through the session's one lifecycle (OR-9503): carried as a step is played, a way
+  // that goes somewhere a leg toward it (Movement's 'kept'), told nothing, its frame read, if at all, before the next.
+  static async played(s: PlaySession, command: string, controller?: CombatController): Promise<CampaignEvent> {
+    return (await s.command({ key: command, movement: 'kept', quiet: true, unsealed: true }, controller)).result;
   }
   private static counted(event: CampaignEvent, command: string, metrics: Metrics): CampaignEvent {
     metrics.commands++;

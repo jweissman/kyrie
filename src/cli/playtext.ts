@@ -5,10 +5,8 @@
 import { WorldAssembler } from '../world/world-assembler';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { PlaySession } from '../session/play-session';
-import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { ScreenModel } from '../ui/screen-model';
-import { ActionFeedbackView } from '../presentation/action-feedback';
 import { Narrator, type Leaf } from '../presentation/narrator';
 import { Narration } from '../presentation/narration';
 import { Expressions } from '../rules/expressions';
@@ -63,11 +61,11 @@ export class Playtext {
       const choices = PlayerFrame.of(s.campaign).rows.filter(c => !this.skip.test(c.choice.id))
         .flatMap(c => this.favoured.test(c.choice.id) ? [c, c, c] : [c]);
       if (!choices.length) { out.push('*There is nothing left to do.*'); break; }
-      const c = choices[rng.number(`1d${choices.length}`) - 1]!, before = PlayerView.observe(s.campaign);
-      const event = await s.perform(c.choice.id), feedback = ActionFeedbackView.read(s.campaign, event, before);
-      const moved = before.location?.id !== s.campaign.world.one('at', 'party'), now = ScreenModel.build(s.campaign);
+      const c = choices[rng.number(`1d${choices.length}`) - 1]!;
+      // Told by the command's own telling, its screen the command's projection's (OR-9503).
+      const done = await s.command({ key: c.choice.id, act: c.action.id }), now = ScreenModel.of(done.projection());
       out.push(`**${i + 1}. ${c.choice.name}**`, '', ...this.page(Narrator.leaf(s.campaign, now,
-        { event, feedback, said: c.choice.name, moved }), now.place.name, now.clock, args.includes('--glance')));
+        done.telling().told(c.choice.name)), now.place.name, now.clock, args.includes('--glance')));
     }
     console.log(out.join('\n'));
   }

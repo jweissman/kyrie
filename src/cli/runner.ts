@@ -1,8 +1,6 @@
 import { appendFile } from 'node:fs/promises'; import { Config } from '../ports/config';
 import type { PlaySession } from '../session/play-session';
-import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
-import { ActionFeedbackView } from '../presentation/action-feedback';
 import { Narrator, type Exchange, type Leaf, type Told } from '../presentation/narrator';
 import type { Lens, Successor } from '../presentation/glance-types';
 import type { ActType, Bearing } from '../presentation/offer';
@@ -39,7 +37,7 @@ import { RunnerAgain } from './runner-again';
 import { AttentionReads } from '../presentation/attention-reads';
 import { RunnerEnding } from './runner-ending'; import { RunnerSaid } from './runner-said';
 import { RunnerLens } from './runner-lens';
-import type { CampaignEvent } from '../campaign/campaign-types';
+import type { Commanded } from '../session/command-coordinator';
 import { FightBegun } from '../presentation/fight-begun';
 import { ChoiceIds } from '../presentation/choice-ids'; import { ScreenViews } from '../presentation/screen-views';
 import { PlayCensus } from '../presentation/play-census'; import { FourWhys } from '../presentation/four-why';
@@ -121,8 +119,10 @@ export class Runner {
   private fight = new RunnerFight();
   private again = new RunnerAgain();
   // since: how long the story was as it began (see FightBegun), and its words.
-  private doing?: { act: string; before: ReturnType<typeof PlayerView.observe>; leg: Promise<CampaignEvent>;
-    since: number; label?: string };
+  // The act's own result, as the session's one lifecycle returns it (Commanded, OR-9503): told from its telling.
+  private doing?: { act: string; leg: Promise<Commanded>; since: number; label?: string };
+  // The last command's own result, whose projection the runner's screen is built on (PlaySession.framed).
+  private commanded?: Commanded;
   // Whom the company is talking with is the session's (PlaySession.focus, OR-1451), as for every client.
   private get with(): string | undefined {
     const focus = this.session.focus;
@@ -261,9 +261,9 @@ export class Runner {
     return this.standing.frame.names;
   }
   private get standing(): { frame: PlayerFrame; screen: Screen; told: NonNullable<Runner['now']> } {
-    const c = this.campaign, frame = PlayerFrame.of(c);
+    const frame = this.session.framed(this.commanded);
     if (this.now?.read.deref() !== frame.revision.read) { this.now = { read: new WeakRef(frame.revision.read) }; }
-    return { frame, screen: ScreenModel.build(c), told: this.now };
+    return { frame, screen: ScreenModel.of(frame), told: this.now };
   }
   // The turn as the map has it: its screen charted, glanced at as the page's map is (both the revision's readings:
   // Itineraries.charted, Narrator.leaf), worked out only where the map is asked for (its journeys looked through, or
@@ -366,12 +366,12 @@ export class Runner {
     const charted = /^view:map(?::(.+))?$/.exec(act);
     if (charted) { return this.lensed('journeys', charted[1] && `travel:${charted[1]}`); }
     // An aim chosen to follow: the session's own command, no event of the world to be told.
-    if (act.startsWith('follow:')) { this.now = undefined; await this.session.leg(act); return this.said('look'); }
+    if (act.startsWith('follow:')) { this.now = undefined; await this.own(act); return this.said('look'); }
     // Whether the company goes on talking after it is the session's (Focusing.after: a plea to Wat, made in his talk,
     // is said in it by what came of it, its dice the log's: test/small/talk-roll-said).
     // The row's act sent with it, its id the command's key (CommandCoordinator, OR-8696): never found again by a frame.
-    this.doing = { act, before: PlayerView.observe(this.campaign), since: this.campaign.history.length,
-      label: this.names().get(act), leg: this.lead(act, PlayerFrame.of(this.campaign).row(act)?.action.id) };
+    this.doing = { act, since: this.campaign.history.length, label: this.names().get(act),
+      leg: this.lead(act, this.standing.frame.row(act)?.action.id) };
     return this.went();
   }
   // Anything asked once the story has ended is answered with the ending, and what it offers done (CL-53: a look after
@@ -386,9 +386,14 @@ export class Runner {
     return this.said('arrive');
   }
   // An act set going: what stood before it is let go.
-  private lead(act: string, grounded?: string): Promise<CampaignEvent> {
+  // What was perceived before it is read by the session as it begins (Commanded.telling).
+  private lead(act: string, grounded?: string): Promise<Commanded> {
     this.now = undefined;
-    return this.session.leg(act, this.fight.controller, grounded);
+    return this.session.command({ key: act, ...grounded ? { act: grounded } : {} }, this.fight.controller);
+  }
+  // A command of the session's own (an aim followed, the focus), held as the last.
+  private async own(command: string): Promise<Commanded> {
+    return this.commanded = await this.session.command({ key: command });
   }
   // The act going on: its next turn of a fight, if one began, else what came of it.
   private async went(): Promise<Said | { error: string }> {
@@ -407,11 +412,10 @@ export class Runner {
       const lines = this.fight.lines(() => FightBegun.lines(this.campaign, doing.since, doing.label));
       return { turn: this.n, moment: 'fight', scene: { lines, prose: [] }, offer: this.fight.offer() };
     }
-    const event = out.done as CampaignEvent, before = doing.before;
+    const done = this.commanded = out.done as Commanded, event = done.result, told = done.telling();
+    const before = told.before;
     this.doing = undefined;
-    const moved = before.location?.id !== this.campaign.world.one('at', this.campaign.playerActor ?? 'party');
-    const feedback = this.fight.closed(ActionFeedbackView.read(this.campaign, event, before));
-    this.told = { event, feedback, said: doing.act, moved };
+    this.told = { ...told.told(doing.act), feedback: this.fight.closed(told.feedback) };
     this.now = undefined;
     if (before.location?.id) { this.payoff.note(before.location.id, RunnerPayoff.changed(event, doing.act)); }
     this.n++;
@@ -426,7 +430,7 @@ export class Runner {
     const id = typeof by === 'number' ? aims[by - 1]?.id ?? String(by) : by;
     if (id !== null && !aims.some(a => a.id === id)) { return { error: `no aim: ${id}` }; }
     this.now = undefined;
-    if (id !== null) { await this.session.leg(`follow:${id}`); } else { Pursuit.follow(this.campaign); }
+    if (id !== null) { await this.own(`follow:${id}`); } else { Pursuit.follow(this.campaign); }
     return this.said('look');
   }
   // A lens looked through: no world act, no time; its acts as the offer, each as the scene offers it (Offers ranks a
@@ -463,7 +467,7 @@ export class Runner {
   // Asked to go on, what is said next is the scene's telling (SpeechOwed).
   private async focused(command: string): Promise<Said | { error: string }> {
     let spoken: string | undefined;
-    try { spoken = (await this.session.leg(command)).response; } catch (e) { return { error: `not offered: ${command}: ${e instanceof Error ? e.message : String(e)}` }; }
+    try { spoken = (await this.own(command)).result.response; } catch (e) { return { error: `not offered: ${command}: ${e instanceof Error ? e.message : String(e)}` }; }
     if (spoken) { const s = this.said('act'), l = [Typography.plain(spoken)]; return { ...s, moment: 'outcome', scene: { lines: l, prose: l } }; }
     const said = this.said('look'), who = this.with, screen = this.standing.screen;
     const p = who && command.startsWith('focus:talk:') ? screen.people.find(x => x.id === who) : undefined;

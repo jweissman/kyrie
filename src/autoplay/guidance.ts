@@ -12,7 +12,7 @@ export class Guidance {
     const c = s.campaign;
     if (Undertakings.followed(c)) { return; }
     const held = Undertakings.held(c)[0];
-    if (held) { await s.leg(`follow:${held.id}`); }
+    if (held) { await s.command({ key: `follow:${held.id}`, quiet: true, unsealed: true }); }
   }
   // Whether the page guides now: true or false where an aim is followed, undefined where none is.
   static guided(s: PlaySession): boolean | undefined {
