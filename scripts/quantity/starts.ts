@@ -1,4 +1,5 @@
 import { appendFileSync, writeFileSync } from 'node:fs';
+import { PendingPlacements } from '../../src/campaign/pending-placements';
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
 import { StartSnapshots } from '../../src/session/start-snapshots';
@@ -34,8 +35,8 @@ import type { Reading } from './measures';
 //   its way in within two hexes' walk of the town's heart (AGENTS.md: "in its hex, or within two"; a hex is an hour's
 //   walk, Terrain);
 // - the situations and kits begun with the life (its installations near enough to be installed at the start, those
-//   held only through its first frame among them; the far ones held back), and every story the drawing placed in the
-//   country.
+//   held only through its first frame or past its first act among them; the far ones held back), and every story
+//   the drawing placed in the country.
 // The drawn reading (drawn) is the first of these alone, without a world written: cheap enough for every push.
 export interface Start {
   seed: string; terrain: string; archetype?: string; opening?: string; origin?: string; town?: string;
@@ -102,6 +103,11 @@ export class QuantityStarts {
     // What the life holds only through its first frame (PlaySession.soon: the town's goings-on, OR-7850) it begins
     // with all the same, taken up at once after it: read before, a start had seemed to begin with ten (OR-8824).
     await session.soon();
+    // And what it holds near past the first act (PendingPlacement.due: a story to its day, the price on the raiders and
+    // the toll until they are come to), in the world as much, taken up the same way: held, the census had lost them
+    // from what a life begins with (OR-9513: 20 to 17).
+    const due = PendingPlacements.held(session.campaign).filter(p => p.due !== undefined).map(p => p.id);
+    if (due.length) { await session.leg(`take-up:${due.join(',')}`); }
     const { region, placements } = await WorldDrawings.of(seed, Scenarios.source(), {});
     const c = session.campaign, first = region.settlements[0];
     const town = first ? c.module.entities.find(e => e.id === `region__${first.id}`) : undefined;
