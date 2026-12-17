@@ -1385,3 +1385,13 @@ Feature: Architecture and layers
       PlaySession.command | split from OR-9503 (commanded-1224), 24 December
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-9910 @P3 @direction
+  Scenario: kyr-lang under prettier, and sharper limits in packages
+    Wanted: kyr-lang formatted by prettier, its fallout refactored to the line limit, and sharper lint limits for
+      packages/ than for the prototype, since a package promoted there is closer to production software: the prettier
+      pass first, the limits after; deferred to a quiet time after the extraction lands, the owner being "very
+      hesitant to spend cycles on pure polish when the actual experience is so rough" | the owner, 24 December
+      (asks/2026-12-24-prettier.md)
+    Status: deferred (24 Dec): a quiet time, after the package extraction
+    When: M22-gamma, Instruments
