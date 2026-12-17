@@ -72,7 +72,7 @@ export class Tending {
   }
   static readonly binding = 'Bind the wounds';
   // Whether an act binds a fallen one's wounds: under their name in "Tend …", never loose beside it too.
-  static binds(a: Act): boolean { return /^bind_wounds\(/.test(a.command ?? ''); }
+  static binds(a: Act): boolean { return !!a.command && a.does === 'bind_wounds'; }
   // A lasting ward (see Wards), by its name: a technique whose every effect lays on an ally, unsaved, a condition that
   // lasts beyond a fight (as FieldUse.safe has it) and makes its bearer harder to hit.
   static ward(id: string): string | undefined {

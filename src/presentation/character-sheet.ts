@@ -169,8 +169,8 @@ export class CharacterSheets {
     const world = campaign.world;
     return world.relates('willing') ? world.number(ModuleWriter.call('hire', group)) : 0;
   }
-  private static asks(acts: { command?: string; children?: unknown[] }[]): boolean {
-    return acts.some(a => a.command?.startsWith('recruit(') || this.asks((a.children ?? []) as typeof acts));
+  private static asks(acts: { command?: string; does?: string; children?: unknown[] }[]): boolean {
+    return acts.some(a => (!!a.command && a.does === 'recruit') || this.asks((a.children ?? []) as typeof acts));
   }
   // A sheet is the record's and its kinds': a record is replaced when it changes, never changed where it lies
   // (CreatureStore), so one worked out for a record is its sheet for as long as it lies there, not worked out again on

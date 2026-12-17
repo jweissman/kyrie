@@ -466,7 +466,7 @@ export class Affordances {
   // The way itself is its going, where the way has other acts beside it (a band heard in there to be drawn out): the
   // way down from the back-stone to the foot of the stair had been no way on at all (OR-2430).
   private static inward(c: Choice, exit: string, r: Reading): Why[] {
-    const going = c.id === exit || (c.id.startsWith(`${exit}/`) && /^go\(/.test(c.command ?? ''));
+    const going = c.id === exit || (c.id.startsWith(`${exit}/`) && !!c.command && c.does === 'go');
     if (!going || c.risk) { return []; }
     return r.inward.has(exit) ? ['deeper'] : r.inward.has(`~${exit}`) ? ['onward'] : r.inward.has(`^${exit}`) ? ['out'] : [];
   }

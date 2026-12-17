@@ -91,11 +91,11 @@ export class Marks {
   // but still led: withheld, the aim led back to it from outside, round and round (OR-2761); a ward is led before it.
   static dreaded(acts: readonly Act[]): boolean {
     return acts.some(a => a.children?.length ? this.dreaded(a.children)
-      : !!a.command?.startsWith('draw_out(') && !!a.reckoned && this.asks(a.reckoned));
+      : !!a.command && a.does === 'draw_out' && !!a.reckoned && this.asks(a.reckoned));
   }
   // An act that meets what is heard in there: drawing it out, or going in to it (a going reckoned: ChoiceFight).
   private static meets(a: Act): boolean {
-    return !!a.command?.startsWith('draw_out(') || (!!a.command?.startsWith('go(') && !!a.reckoned);
+    return !!a.command && (a.does === 'draw_out' || (a.does === 'go' && !!a.reckoned));
   }
   // A danger here: someone the company could fight who is not with it, nor down (as SceneModel.threat has it).
   static threat(this: void, row: TargetRow): boolean { return !!row.reckoning && !row.companion && !row.state; }

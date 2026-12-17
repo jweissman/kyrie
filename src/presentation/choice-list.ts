@@ -105,8 +105,8 @@ export class ChoiceList {
     // The lantern first: it burns longest.
     return this.lamps(screen).concat(screen.items.filter(i => i.light).flatMap((i): Choice[] => {
       const acts = i.acts.flatMap(a => a.children ?? [a]);
-      const own = acts.find(a => a.command?.startsWith('light_item('))
-        ?? acts.find(a => a.command?.startsWith('use_item(') && a.bound?.includes(i.ownerName));
+      const own = acts.find(a => a.command && a.does === 'light_item')
+        ?? acts.find(a => a.command && a.does === 'use_item' && a.bound?.includes(i.ownerName));
       // "a torch", "the lantern", but "Garth's spare torch" as it is named, and "your torch" as it is (it had read
       // "light a your torch").
       const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name
@@ -119,7 +119,7 @@ export class ChoiceList {
   // two flasks of oil could not be lit when a torch died in a barrow (Mission 20's third round, D 136).
   private static lamps(screen: Screen): Choice[] {
     const lamp = [...screen.items.flatMap(i => i.acts), ...screen.camp, ...screen.unplaced]
-      .flatMap(a => a.children ?? [a]).find(a => a.command?.startsWith('light_lamp('));
+      .flatMap(a => a.children ?? [a]).find(a => a.command && a.does === 'light_lamp');
     return lamp ? [{ id: 'light:lamp', label: 'Fill a lantern and light it', tone: 'item' as const,
       command: lamp.command! }] : [];
   }
