@@ -155,3 +155,8 @@ Feature: Engagements and warnings
     How: acceptance: a fight beyond the company fled from on the golden walk by two routes, one leaving a
       companion behind alive and one losing a pack; each consequence a world fact read later
     When: M22-beta, Game
+
+  Scenario: bargains, outmatched, and lets the company by; a match for the company, warns as before
+    Spec: test/features/conflict/parley.pin.test.ts
+    In: Conflict › A band answered more ways than one
+    Test: bargains, outmatched, and lets the company by; a match for the company, warns as before
