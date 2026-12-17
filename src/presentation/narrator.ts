@@ -5,6 +5,7 @@ import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import { LastingTold } from './lasting-told';
 import { SecondPerson } from './second-person';
 import type { Observation, Operator, Shelter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
@@ -87,11 +88,6 @@ export interface Told { event: CampaignEvent; feedback: ActionFeedback; said?: s
 // passing life of a place is told the first time, the sky when the company comes under it or it changes, and the
 // sky not at all beneath a roof or underground.
 export class Narrator {
-  // Weariness come on, said to one as to one ("The company is weary" for one traveller was the M16 free play's).
-  static weary(one: boolean): string {
-    return one ? 'It is a long time since you slept. You are weary, and will fight the worse for it until you sleep.'
-      : 'It is a long time since anyone slept. The company is weary, and will fight the worse for it until it sleeps.';
-  }
   // The composer's naming of a place for a kit's word (see KitWord.requests): it teaches, and says nothing.
   static readonly naming = /Name__named(@|$)/;
   // opening: what an opening told before the first place (see Prologue), which the place leaves out.
@@ -486,9 +482,8 @@ export class Narrator {
       // What a fight set off is told after the blows that set it off: the Banns at Hessel read a man on his knees
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
-      // Weariness come on is told after the rest, not in the middle of a scene (A Winter in Carth's friction 14).
-      ...event.changes.includes(`+ weary(${campaign.playerActor})`)
-        ? [{ text: Narrator.weary(campaign.readout.partyIds.length === 1), kind: 'event' as const }] : [],
+      // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
+      ...LastingTold.of(event.changes, campaign.playerActor, campaign.readout.partyIds.length === 1),
     // What someone says, whether answering or of their own accord (a companion's word on coming somewhere), is speech.
     ].flatMap(l => SaidBy.parted(l, saidBy));
     // Going somewhere is told by the place it brings you to: "You arrive at the old bank" adds nothing to it.

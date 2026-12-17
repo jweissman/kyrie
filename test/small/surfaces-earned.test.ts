@@ -9,6 +9,7 @@ import { Oracle, type OracleReport } from '../../src/presentation/oracle';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
+import { LastingTold } from '../../src/presentation/lasting-told';
 import { CreatureStore } from '../../src/creature-store';
 import type { CampaignActor } from '../../src/campaign/definition';
 import type { RailLens } from '../../src/presentation/glance-types';
@@ -55,6 +56,11 @@ describe('surfaces earned', () => {
     const take = t.campaign.offered().find(o => /atlas/.test(o.id) && /take|pick/i.test(o.schema ?? o.id))!;
     await t.perform(take.id);
     expect(t.screen.surfaces).toEqual(['the_map']);
+    // Said as it is earned, a find (OR-9746: the owner, granted the map, could not tell why), and only then.
+    const told = () => (t.leaf.exchange?.lines ?? []).map(l => l.text);
+    expect(told()).toContain(LastingTold.mapped);
+    await t.perform('wait');
+    expect(told()).not.toContain(LastingTold.mapped);
   });
   it('earns the journal with a scribe among the company', async () => {
     const t = await Tiny.start(rooms, { party: [{ name: 'Odo', raceId: 'human', classId: 'mage', level: 1,

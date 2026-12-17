@@ -546,6 +546,7 @@
     "test/features/world/the-start-is-the-dungeon.pin.test.ts": 16849,
     "test/features/world/the-stones-in-sight.pin.test.ts": 3099,
     "test/features/world/the-town-frame.pin.test.ts": 43275,
+    "test/features/world/the-town-leads-out.pin.test.ts": 83000,
     "test/features/world/the-undercroft-opening.pin.test.ts": 30500,
     "test/features/world/the-undercroft.pin.test.ts": 10300,
     "test/features/world/the-way-down.pin.test.ts": 2522,

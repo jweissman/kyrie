@@ -227,3 +227,14 @@ Feature: Wayfinding and bearings
     How: a pin on the reference hex: from the town, Explore… thrice finds a place unknown or an encounter each time,
       and a known place is walked to in one act and back; the wanderer's reach ratchet in the world gate
     When: M22-beta, Game
+
+  @OR-9842 @P2 @requirement
+  Scenario: Every surface earned in play is said as it is earned
+    Wanted: The map's earning is now said as it is earned (LastingTold, OR-9746); the encyclopedia earned on standing in
+      a library, the journal with a scribe or a scholar joined, and the lenses at act II or by a perk are earned unsaid.
+      Each is said once, as the find it is, by the act that earns it, and never for an earning granted outside play
+      (Earned.grant) | OR-9746's reading (hex-1224, the owner's playtest of 24 December)
+    Status: open (24 Dec)
+    How: LastingTold's lines by the surface, from the act's own change (+ earned(company, surface)); a fragment for each
+      in test/small/surfaces-earned
+    When: M22-beta, Game

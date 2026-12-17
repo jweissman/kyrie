@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'bun:test';
 import { TwoExpeditions } from '../../support/two-expeditions';
+import { PlayTool } from '../../../src/cli/play-tool';
+import { HonestPlayer } from '../../support/honest-player';
+import { HexBoundary } from '../../../src/hex-boundary';
+import { Earned } from 'kyr-lang';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads out (the owner, 1 December:
 // the reference town may give one grounded lead per adventure province, seen in town, asked of one person, only after
 // the company's first return from the deep; data/generation/town/notice.kyrt's returnlead, RegionGates.leads). The
 // reference life on s0 (TwoExpeditions): down under the stones and back, met at the board; then on the green a
-// pedlar's cart of Lull cloth, half of it unravelled, which Finnan is asked about. She tells of the Lull, gives the
-// company a map of the district, and its aim is the way in, which a gold-follower is led to, where the Lull is
-// installed (Frontier.province): its way within the first town's own hex, a track off the old woods hidden until she
-// tells of it (OR-8125), not its gate hexes off. Before the first return the green shows nothing of it. The trust
-// contracts hold at every turn (MarkTruth, TrustCensus). About eighteen seconds, CI's suite.
+// pedlar's cart of Lull cloth, half of it unravelled, which Finnan is asked about. She tells of the Lull and gives no
+// map (hers had earned the world map unsaid: OR-9746). Its aim is the way in, which a gold-follower is led to, where
+// the Lull is installed (Frontier.province): its way within the first town's own hex, a track off the old woods
+// hidden until she tells of it (OR-8125), not its gate hexes off. Before the first return the green shows nothing of
+// it. The trust contracts hold at every turn (MarkTruth, TrustCensus). About eighteen seconds, CI's suite.
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
 // Streamhold).
 describe('World › The town leads out', () => {
@@ -28,6 +32,7 @@ describe('World › The town leads out', () => {
       expect(told).toMatch(/[‘']Lull cloth,[’'] says Finnan/);
       expect(w.holds('knows', 'party', 'region__gate_lull_beyond')).toBe(true);
       expect(w.s.aim).toBe('Take the north track from the old ride toward the Lull.');
+      expect(w.holds('earned', 'party', 'the_map')).toBe(false);
       // A gold-follower: the one row in the aim's gold, else out of the talk; nothing chosen for its words.
       // Its way in is in the town's own hex (OR-8125): a track off the old woods, hidden until Finnan told of it.
       for (let i = 0; i < 12 && w.at() !== 'region__way_lull' && !w.wiped(); i++) {
@@ -42,4 +47,29 @@ describe('World › The town leads out', () => {
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);
     }, 600000);
+  // The slice keeps its hex (the owner's playtest of 24 December, OR-9746: "I kept getting taken to the world map and
+  // paths beyond the hex; finally I was actually granted the world map for some reason (a little obscure)"). A life on
+  // talirawe, the owner's seed, of the lost origin, followed by the page's leads alone (HonestPlayer): into the old
+  // workings under the stones, back to the town, where the first province's lead is seen and asked of the chandler
+  // (the three-night candles). Her lead had handed over a map of the district unsaid: the world map was earned, and
+  // the page led the life out by the road, to the edge of another country and into a far dungeon hexes off (46 of 170
+  // moves out of the hex, red before). Now no map is given, and every place it stands in is in the town's own hex.
+  // About thirty-five seconds.
+  it('a life on talirawe led by the page through the town, the woods and the deep never leaves the hex', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin', 'lost',
+      '--as', 'human/warrior/Gytha']));
+    const s = journey.session, c = s.campaign, h = new HonestPlayer(s);
+    const at = () => c.world.one('at', c.playerActor ?? 'party') ?? '';
+    const home = HexBoundary.hex(c.module, at()), out: string[] = [], been = new Set<string>();
+    for (let n = 0; n < 130 && c.running && await h.step(); n++) {
+      been.add(at());
+      if (HexBoundary.hex(c.module, at()) !== home) { out.push(`${n}: ${at()}`); }
+    }
+    // The lead asked: its aim the way in within the hex, and no map of the land for it.
+    expect(c.world.test({ kind: 'call', name: 'knows', args: ['party', 'region__gate_hume_beyond'] })).toBe(true);
+    expect(Earned.of(c.world, c.playerActor)).not.toContain('the_map');
+    expect(out).toEqual([]);
+    // The core loop walked: the town, the woods and the deep.
+    expect([...been].some(p => /_s1_ud_/.test(p)) && [...been].some(p => /_s1_wood_/.test(p))).toBe(true);
+  }, 240_000);
 });

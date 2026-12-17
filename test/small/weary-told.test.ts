@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
-import { Narrator } from '../../src/presentation/narrator';
+import { LastingTold } from '../../src/presentation/lasting-told';
 
 // Weariness come on is told after what came of the action, not in the middle of it (A Winter in Carth's friction 14:
 // "It is a long time since you slept" landed in the middle of the Ash-reeve's visit). A tower to climb, the company
@@ -21,6 +21,6 @@ describe('weariness', () => {
     await t.perform(t.journey.choices().find(x => x.label.startsWith('Climb the tower'))!.command);
     const lines = t.leaf.exchange!.lines.map(l => l.text);
     expect(lines.join(' ')).toContain('The way down is the stair you came up.');
-    expect(lines.at(-1)).toBe(Narrator.weary(true));
+    expect(lines.at(-1)).toBe(LastingTold.weary(true));
   });
 });
