@@ -2,13 +2,14 @@ import { describe, expect, it } from 'bun:test';
 import { Canon } from '../src/canon/canon';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import generated from '../data/catalog/orsino/abilities.json';
+import type { Ability } from '../src/rules/catalog-schema';
 
 // The spells' structure pass (the owner, 24 December: "a pass on SRD alignment of existing spell corpus";
 // doc/architecture/mission-22/beta/spells-orsino.md; OR-9874): a spell Orsino placed at another level or in another
 // school than the SRD's stands at the SRD's level and in its school, where no draw a life begins with moves (both
 // levels the fourth or above, or a prayer's school, which no draw reads) and no creature casts it. What it does is
 // Orsino's still, effect for effect, until its own proof case converts it.
-const orsino = generated.abilities as Record<string, { effects?: unknown; spell?: { level: number } }>;
+const orsino = generated.abilities as unknown as Record<string, Ability>;
 const mended = Object.entries(Canon.abilities).filter(([, a]) => a.source?.orsino && a.source.notes?.includes('OR-9874'));
 const cast = new Set(Object.values(Canon.species).flatMap(s => s.abilities ?? []));
 describe('the spells\' structure, as the SRD has it', () => {

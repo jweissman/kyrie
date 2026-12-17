@@ -12,8 +12,9 @@ describe('every catalog ability as an effect sentence', () => {
     // 418 with the mystic's four powers (OR-2440); 421 with the black cards' three techniques (OR-2580); 422 with the
     // lizardfolk's Blade and bite (OR-2628), whose blow with the body's own weapon has no sentence yet; 423 with Take
     // the high ground (OR-2630); 425 with Aphrodite's Fair Face and Winter's Long Frost (29 November, night); 426
-    // with the SRD's Flare and its Dazzled condition (OR-8484).
-    expect(census.total).toBe(426);
+    // with the SRD's Flare and its Dazzled condition (OR-8484); 464 with the spells' structure pass, 38 hand entries
+    // standing for Orsino's at the SRD's level or school (OR-9874).
+    expect(census.total).toBe(464);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

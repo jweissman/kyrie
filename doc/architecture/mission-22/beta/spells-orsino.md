@@ -61,17 +61,16 @@ inanimate`), its condition already played.
 Of 290 spells, 123 have an SRD counterpart in the concordance; the other 167 are Orsino's or Kyr's own (Zephyrwild,
 Hornet Swarm …) and have none to be measured against.
 
-**Mended: the structure pass (OR-9874).** 39 spells: 27 now stand in the SRD's school, 19 at its level
+**Mended: the structure pass (OR-9874).** 39 spells: 27 now stand in the SRD's school, 18 at its level
 (data/catalog/abilities.json, each a hand entry naming its Orsino source, its note saying what moved;
-test/srd-spell-structure.test.ts). Structure passing: 48 of 123 before, 75 after.
+test/srd-spell-structure.test.ts). Structure passing: 48 of 123 before, 74 after.
 
 - At the SRD's level and school: Blade Barrier (6, evocation), Disintegrate (6, transmutation), Divine Power (4,
-  evocation), Insanity (7, enchantment), Major Restoration (7, conjuration), Mass Heal (9, conjuration), Raise Dead (5,
-  conjuration).
+  evocation), Insanity (7, enchantment), Major Restoration (7, conjuration), Mass Heal (9, conjuration).
 - At the SRD's level: Contagion (4), Control Undead (7), Ice Storm (4), Globe of Invulnerability (6), Mass Charm (8),
   Meteor Swarm (9), Polar Ray (8), Summon Monster IV to VII (4 to 7), True Seeing (6).
 - In the SRD's school: Cloudkill, Darkness, Daylight, Death Ward, Dominate Monster, Harm, Holy Smite, Implosion, Lesser
-  Restoration, Nightmare, Prayer, Protection from Energy, Resurrection, Spike Growth, Stoneskin, Sunburst (the prayers),
+  Restoration, Raise Dead, Nightmare, Prayer, Protection from Energy, Resurrection, Spike Growth, Stoneskin, Sunburst (the prayers),
   Restoration (Kyr's own), Dominate Person, Symbol of Insanity, Glyph of Warding.
 
 The rule for what was mended: a level moved only where both levels are the fourth or above (a life's first draws are
@@ -81,7 +80,9 @@ spell does is Orsino's still.
 
 **Left, with why.**
 
-- 28 level mismatches would move the draws a life begins with, or what a creature casts (OR-9875): Haste (5 to 3),
+- 29 level mismatches would move the draws a life begins with, what a creature casts, or what a company does (OR-9875):
+  Raise Dead (4 to 5: a company's cleric raises the dead afield at the seventh level, which the fifth would put off to
+  the ninth; test/small/raise-afield, test/small/life-lost), Haste (5 to 3),
   Invisibility (6 to 2), Enlarge (4 to 1), False Life (4 to 2), Prismatic Spray (2 to 7), Mind Blank (2 to 8), Curse
   (0 to 3, sixteen creatures cast it), Heal (5 to 6, five creatures), Slow (two creatures), Animate Dead (one), the
   Summon Monster I to III, Confusion, Blindness, Obscuring Mist, Summon Swarm, Daylight, Death Ward, Prayer,
