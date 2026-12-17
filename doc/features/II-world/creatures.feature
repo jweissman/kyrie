@@ -126,3 +126,18 @@ Feature: Creatures with lore
       written as abilities, SRD-accurate, so that the people's page tells them | books-1224 (24 December)
     Status: open (24 Dec)
     When: M22-beta, World
+
+  Scenario: links a creature's spells to Magic with how often it casts them, never defining them again (OR-9724)
+    Spec: test/features/world/bestiary-pages.pin.test.ts
+    In: World › The bestiary read as a design instrument
+    Test: links a creature's spells to Magic with how often it casts them, never defining them again (OR-9724)
+
+  Scenario: heads a creature's traits "Feats", each still a link, in the book apart and in the frame (OR-9725)
+    Spec: test/features/world/bestiary-pages.pin.test.ts
+    In: World › The bestiary read as a design instrument
+    Test: heads a creature's traits "Feats", each still a link, in the book apart and in the frame (OR-9725)
+
+  Scenario: gathers what an entrance holds and invites a reader in, from the book's own entries (OR-9723)
+    Spec: test/features/world/bestiary-pages.pin.test.ts
+    In: World › The bestiary read as a design instrument
+    Test: gathers what an entrance holds and invites a reader in, from the book's own entries (OR-9723)
