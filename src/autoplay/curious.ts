@@ -201,7 +201,8 @@ export class Curious {
   }
   private mine(place: string): boolean { return !this.bounds || place.startsWith(this.bounds.within); }
   private toward(all: Offered[], here: string, places: string[], back?: string): Offered | undefined {
-    const ways = WaysFound.of(this.j.campaign.world, here, places);
+    let ways = new Map<string, [string, string][]>();
+    try { ways = WaysFound.of(this.j.campaign.world, here, places); } catch { /* no way anywhere now */ }
     let best: [string, string][] | undefined;
     for (const way of places.map(p => ways.get(p)).filter(w => !!w)) {
       if (way.length && way[0]![1] !== back && (!best || way.length < best.length)) { best = way; }

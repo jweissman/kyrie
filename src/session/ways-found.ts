@@ -7,7 +7,9 @@ import { ModuleWriter, type World } from 'kyr-lang';
 export class WaysFound {
   // Each place's way, as the passages taken and the places come to; a place with no way is left out.
   static of(world: World, start: string, targets: readonly string[], company = 'party'): Map<string, [string, string][]> {
-    const out = new Map<string, [string, string][]>(), from = WaysFound.links(world);
+    const out = new Map<string, [string, string][]>();
+    if (!targets.length) { return out; }
+    const from = WaysFound.links(world);
     for (const dry of [true, false]) {
       const left = targets.filter(t => !out.has(t));
       if (!left.length) { break; }
