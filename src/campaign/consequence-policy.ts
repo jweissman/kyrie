@@ -58,7 +58,21 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // A band's terms, whether its fight is a bout (core.kyr's yields), are its disposition, as peaceable is: what comes
   // of them is told by the fight's own lines (yielded, routed). The adit's badger takes them as a light shows it
   // (OR-8576), and nothing has happened yet that a line could tell.
-  'yields'] as const;
+  'yields',
+  // The rules' own reckoning of a held card's due (arcana.kyr, OR-9563): the meal or sleep already counted (brideMeal,
+  // empressMeal, feverSlept, as nextMeal and lastSlept), the day a toll was last taken (maskedHeartPaid,
+  // winterSpoiled: the toll's own rule says its words), and the watch a card was taken up (heldSince, its ripeness).
+  'brideMeal', 'empressMeal', 'feverSlept', 'maskedHeartPaid', 'winterSpoiled', 'heldSince',
+  // A haggle's once-only marks (services.kyr, OR-9563): the price moved by it is told by the haggle's words, and the
+  // mark only keeps it from moving again, as tried keeps a try.
+  'haggled', 'haggledItem',
+  // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr), a rest's
+  // meal reckoned (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
+  // (inhabitants.kyr's awaits, core.kyr's forewarned), each told by what ended it.
+  'pileGathered', 'rested', 'awaits', 'forewarned',
+  // The ways a thing can be tried (passages.kyr, written by figments.kyr and probing.kyr, OR-9563): what it answers
+  // to, suits and can be probed by, the rules' reckoning of the acts offered on it, as capable and swappable are.
+  'answers', 'suits', 'probeable'] as const;
 const covered = ['knows', 'learned', 'weary', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'grateful',
   'achieved', 'keyholder', 'hire'] as const;
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
