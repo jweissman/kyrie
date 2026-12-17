@@ -72,3 +72,32 @@ host calling `perform` directly.
 
 Each step keeps the golden walk's record (its commands and kept digests) unchanged, and the client-parity and
 travel-conformance specs green. Each is small enough to land on its own.
+
+## Done (commanded-1224, 24 December: OR-9503 closed)
+
+Four steps, each its own commit, following the owner's architecture review of 24 December
+(asks/2026-12-24-arch-review.md §1):
+
+1. **Given carries the movement** (`Movement`: `'local'`, the default, an act of the scene, which crosses into no
+   other hex; `{ leg: to }`, a journey's leg, the one act that may, toward its end alone; `'kept'`, a step played as it
+   was played, for the kept transcripts and the scripted players). `command()` reads what was perceived before the
+   act (a glimpse for a leg) and returns its telling with its projection (`CommandTelling`: before, after, moved, the
+   feedback, the story's entry), worked out once and sealed together. `quiet` (told nothing, nothing read before) and
+   `unsealed` (read only before the next command, refused after) for the clients that tell nothing. The carrying
+   itself is `CommandCarrier`'s. test/small/commanded-movement.
+2. **The page's host on `command()`**: a row, a journey's leg (`Traveller.perform` now says where the leg goes), an
+   aim followed and the focus's commands. Its story's entry, feedback, movement and before and after are the
+   Commanded's telling's; its screen is `ScreenModel.of(session.framed(commanded))`, the command's own projection
+   while it is the session's last and the campaign stands as it left it (`PlayerFrame.current`). `enact` gone;
+   `PlayTranscript` moved into src/session. test/small/page-commanded, test/small/fault-boundary.
+3. **The other clients**: the terminal (its books and place), the runner, serve, playtext, the automated players and
+   the scripted journey (whose pages are told from the command's telling, owed until read as before).
+4. **`perform` and `leg` off the public surface**: perform the session's own, leg and enact gone; the specs and the
+   scripts step through test/support/played (rewritten by the type checker's reading of each call: 964 in the specs,
+   18 in the scripts). test/small/one-lifecycle holds that no client calls a legacy way in, nor rebuilds the feedback,
+   the perception or the story's entry from the campaign.
+
+What point 5 above called the host's own readings stay the host's: the leaf, the glance held, the fight's frames
+(built from the campaign while a command is under way, which has no Commanded yet), the atmosphere and the leg told by
+its receipt (LegTold). Left, as rows of their own: the automated clients' `'kept'` movement (OR-9750) and the
+instruments that hook the session's own perform (OR-9751).
