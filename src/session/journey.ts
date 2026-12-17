@@ -4,7 +4,6 @@ import type { BundleSource } from '../campaign/bundle-source';
 import type { CampaignEvent } from '../campaign/campaign';
 import type { CreatureGenerationContext } from '../content';
 import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
-import { ScreenModel } from '../ui/screen-model';
 import type { Screen } from '../presentation/screen-types';
 import { ChoiceList } from '../presentation/choice-list';
 import { JourneyChoices } from './journey-choices';
@@ -14,6 +13,7 @@ import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
 import { Itineraries } from '../presentation/itinerary';
 import { StepPage, type Moment } from './step-page';
+import { JourneyScreens } from './journey-screens';
 
 // A choice the page offers, as an author names it in a step: its label ("Push and pull at it", "Pack › A torch ›
 // Light", "a torch: Light"), and the same under the heading it is offered beneath ("the Sleeper's left eyelid: Push and
@@ -63,9 +63,8 @@ export class Journey {
   // naming both and which won by the order they are written in, and warned of as it happens, so that the author
   // learns of it from the journeys and not in play (the Grand Tour's friction 4, GTR-04).
   readonly contested: string[] = [];
-  // The page as last built, and the world and log it was built of: a step reads the page to find its choice, and
-  // again to tell what came of it, and a wait reads it up to three times; the page is the same until either changes.
-  private built?: { moment: Moment; screen: Screen };
+  // The page, kept for the world and log it was built of; and its rows alone, to find a step's choice.
+  private readonly screens = new JourneyScreens(this);
   private constructor(readonly session: PlaySession, private readonly strict: boolean) {}
   static async start(campaign: string, seed = 'journey', options: { source?: BundleSource;
     party?: CreatureGenerationContext[]; strict?: boolean; pages?: 'kept' | 'read' } = {}): Promise<Journey> {
@@ -79,8 +78,17 @@ export class Journey {
   get campaign() { return this.session.campaign; }
   // Every choice that can be taken now: what the page offers where the company stands, its pack, and each thing it
   // carries (the item panel).
+  // Read off the screen's rows alone where the whole is not built for the world as it stands (ScreenModel.rows,
+  // OR-9567: a tenth of a step), and off the whole where a list of them reads what is drawn beside them.
   choices(): Offered[] {
-    const screen = this.screen(), out: Offered[] = [];
+    try { return Journey.listed(this.screens.rows()); } catch (error) {
+      if (!(error instanceof Error) || error.name !== 'Unbuilt') { throw error; }
+      return Journey.listed(this.screen());
+    }
+  }
+  // The choices a screen offers, its rows' leaves each with its heading (see choices).
+  static listed(screen: Screen): Offered[] {
+    const out: Offered[] = [];
     for (const section of ChoiceList.explore(screen)) {
       for (const c of JourneyChoices.leaves(section.choices)) { out.push({ ...c, full: `${section.title}: ${c.label}` }); }
     }
@@ -277,15 +285,7 @@ export class Journey {
       }
     }
   }
-  screen(): Screen {
-    const now = this.moment(), b = this.built;
-    if (b && StepPage.same(b.moment, now)) { return b.screen; }
-    // Charted (the map's journeys laid, Itineraries.charted): a journey is played as the page plays it, its map at
-    // hand, where an ordinary turn's screen lays only the aim's journey (routes on demand, OR-633).
-    const screen = Itineraries.charted(this.campaign, ScreenModel.build(this.campaign));
-    this.built = { moment: now, screen };
-    return screen;
-  }
+  screen(): Screen { return this.screens.whole(); }
   // The world and log as they stand: the page built of them is the same until either changes.
   moment(): Moment {
     const log = this.campaign.history;

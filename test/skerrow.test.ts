@@ -3,6 +3,8 @@ import { Journey } from '../src/session/journey';
 import { Endings } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { PlaySession } from '../src/session/play-session';
+import { ScreenModel } from '../src/ui/screen-model';
+import { Itineraries } from '../src/presentation/itinerary';
 import steps from './fixtures/skerrow/journey.json';
 
 // The Light on Scarth Holm, played from the road end by the labels a player sees: no teleports. Each journey is a
@@ -424,5 +426,15 @@ describe('The Light on Scarth Holm', () => {
     const again = PlaySession.resume(JSON.parse(JSON.stringify(j.session.checkpoint())), { trusted: true });
     expect(Journey.of(again).holds('hettieSecret', 'party')).toBe(true);
     expect(reached(j)).toBeUndefined();
+  }, 120000);
+  // A step's choice found off the screen's rows alone is the whole screen's (ScreenModel.rows, OR-9567): every row the
+  // same at every step of a night's walk, so that no step's label resolves to another choice.
+  it('finds every step\'s choice off its rows, as the whole screen offers it', async () => {
+    const j = await start();
+    const whole = () => Journey.listed(Itineraries.charted(j.campaign, ScreenModel.build(j.campaign)));
+    for (const step of [...steps.cross_in, ...steps.talk, ...steps.to_lamp]) {
+      expect(Journey.listed(ScreenModel.rows(j.campaign))).toEqual(whole());
+      await j.play(step);
+    }
   }, 120000);
 });

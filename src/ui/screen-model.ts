@@ -3,7 +3,7 @@ import { Traits } from '../ports/traits'; import { Abilities } from '../ports/ab
 import { CharacterFacts } from '../rules/character-facts'; import { Identities } from '../rules/identities';
 import { Band } from './band'; import { Costs } from '../costs';
 import { Emblems } from '../presentation/emblems'; import { EncyclopediaEntry } from './encyclopedia-entry';
-import { CharacterSheets } from '../presentation/character-sheet'; import { Itineraries } from '../presentation/itinerary';
+import { CharacterSheets } from '../presentation/character-sheet';
 import { EntityIndex, ItemNames, ModuleWriter, type Entity, Earned, type World, ObservationText } from 'kyr-lang';
 import { Passages } from '../presentation/passages';
 import { KnownNames } from '../presentation/known-names'; import { Engaged } from '../presentation/engaged';
@@ -14,25 +14,23 @@ import { Conditions as ConditionSense } from '../ports/conditions'; import { Adv
 import { Bodies } from '../ports/bodies'; import { Content } from '../content';
 import { Illumination } from './illumination'; import { Wards } from '../presentation/wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';
 import type { ItemCatalog } from '../item-catalog';
-import { FictionalTime } from '../campaign/fictional-time'; import { ScreenPurse } from './screen-purse';
+import { FictionalTime } from '../campaign/fictional-time';
 import { Calendar } from '../campaign/calendar';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
 import type { Campaign } from '../campaign/campaign';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
-import { CompanyRecall } from '../presentation/company-recall'; import { DangerSense } from '../presentation/danger-sense';
+import { DangerSense } from '../presentation/danger-sense';
 import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
-import { ChartModel } from '../presentation/chart-model'; import { Carriers } from '../presentation/carriers';
+import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../presentation/worn-slots';
 import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
-import { TalkWeight } from '../presentation/talk-weight';
-import { Stakes } from '../presentation/stakes'; import { Quarters } from '../presentation/quarters'; import { TownPlan } from './town-plan'; import { Undertakings } from '../presentation/undertakings';
+import { ScreenBeside } from './screen-beside';
+import { Stakes } from '../presentation/stakes';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
 import { ScreenKnowledge } from './screen-knowledge';
-import { Deeds } from '../presentation/deeds';
-import { BondsShown } from '../presentation/bonds-shown';
 import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
 
@@ -58,8 +56,16 @@ export class ScreenModel {
     return frame.revision.reading(`screen ${c.command ?? ''}`,
       () => Costs.time('screen', () => c.within(() => this.built(c, frame))));
   }
+  // The screen's rows alone (a journey's matching of a step to its row, OR-9567): what is drawn beside them left out,
+  // each part of it a field that throws when read (ScreenBeside), so that a reader needing it builds the whole screen.
+  static rows(c: Campaign): Screen {
+    if (c.command && !c.fighting) { return this.refused(c); }
+    const frame = PlayerFrame.of(c);
+    return frame.revision.reading(`rows ${c.command ?? ''}`,
+      () => Costs.time('screen', () => c.within(() => this.built(c, frame, true))));
+  }
   private static refused(c: Campaign): never { throw new Error(`Frame only between commands (${c.command} is under way)`); }
-  private static built(campaign: Campaign, frame = PlayerFrame.of(campaign)): Screen {
+  private static built(campaign: Campaign, frame = PlayerFrame.of(campaign), bare = false): Screen {
     const view = PlayerView.observe(campaign), world = campaign.world, entities = ObservationText.presented(world);
     const names = new KnownNames(campaign), prices = ScreenPrices.items(world), knowing = frame.knowing;
     const present = new Set(view.present.map(p => p.id)), foresight = knowing.foresight;
@@ -78,7 +84,6 @@ export class ScreenModel {
     const unlit = !!here && world.test(ModuleWriter.call('unlit', here));
     const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped, unlit);
     const dark = view.observations.some(o => o.id === 'darkness'), stakes = Stakes.of(campaign), owed = Owed.of(campaign);
-    const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
     // Who has something to be asked now, of the revision's one offer (OR-7964): never the campaign asked again.
     const asked = new Set(frame.offered.flatMap(a => a.speaker ? [a.speaker] : []));
     // Each person in the one painting they are met in wherever they are (see Portraits).
@@ -86,7 +91,10 @@ export class ScreenModel {
       ...this.marks(p.id, { along, stakes, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
       ...scene.says.has(p.id) ? { says: scene.says.get(p.id)! } : {},
       ...CharacterSheets.recruit(campaign, p.id, grouped.targets.get(p.id) ?? []) })));
-    const screen: Screen = {
+    // What is drawn beside the rows, in four parts where it has always been laid, or none of it (see rows).
+    const [held, kept, charted, journeys] = bare ? [{}, {}, {}, {}] : ScreenBeside.of({ campaign, view, frame, world,
+      entities, names, here, visited, knowledge: this.knowledge.bind(this), formations: this.formations.bind(this) });
+    const screen = {
       title: view.title, clock: FictionalTime.at(view.elapsed, view.minutes), elapsed: view.elapsed,
       running: view.running, ...Patience.of(campaign, view.minutes),
       ...this.when(campaign, view.elapsed), path: here ? passages.path(here) : [], place: passages.place(here),
@@ -96,27 +104,22 @@ export class ScreenModel {
       // A kind's painting is of its kind, as an emblem is (the menagerie, 6 November): two dogs here are both dogs.
       people: Portraits.joined([...rows.filter(r => ['person', 'creature', 'animal'].includes(r.kind)), ...companions],
         campaign, party, Emblems.has.bind(Emblems)),
-      things: rows.filter(r => r.kind === 'thing' || r.kind === 'feature'), party, items, camp: grouped.camp,
-      purse: ScreenPurse.of(campaign, view.resources),
-      knowledge: this.knowledge(view, world, names), ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign),
+      things: rows.filter(r => r.kind === 'thing' || r.kind === 'feature'), party, items, camp: grouped.camp, ...held,
       surfaces: Earned.of(world, campaign.playerActor),
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),
-      capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`),
-      formations: this.formations(campaign),
+      capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`), ...kept,
       // Not the counters here nor the town's services: views, worked out only where a step draws them (ScreenViews).
-      ...Undertakings.shown(campaign, view.objectives ?? [], here), ...Owed.shown(campaign),
-      ...TalkWeight.shown(campaign, frame), ...stakes.size ? { aimed: [...stakes] } : {},
-      ...charted, expedition: this.expedition(world, view, items, unlit),
+      ...stakes.size ? { aimed: [...stakes] } : {}, ...charted, expedition: this.expedition(world, view, items, unlit),
       map: view.map.places.map(p => ({ id: p.id, name: p.name, visited: p.visited, here: p.id === here,
-        zone: passages.path(p.id).slice(0, -1).at(-1)?.name ?? p.zone ?? '' })),
-      ...Itineraries.shown(campaign, entities, charted.region), ...Quarters.shown(world, entities, here),
+        zone: passages.path(p.id).slice(0, -1).at(-1)?.name ?? p.zone ?? '' })), ...journeys,
       unplaced: [...grouped.unplaced, ...[...unclaimed.entries()].flatMap(([id, acts]) =>
         acts.map(a => ({ ...a, label: `${entities.get(id)?.name ?? id}: ${a.label}` })))],
-    };
+    } as Screen;
     // Engaged, only what answers the threat (OR-163).
-    const recall = CompanyRecall.of(campaign), camp = this.camp(screen, world, here);
-    return Engaged.screen(Engaged.tabled(campaign, { ...screen, people: FightHelp.on(campaign, screen), camp,
-      ...TownPlan.of(screen, entities, world, { visited, recall }) }), campaign.schemaList);
+    const camp = this.camp(screen, world, here), at = { campaign, entities, world, visited };
+    const laid = Engaged.screen(Engaged.tabled(campaign, { ...screen, people: FightHelp.on(campaign, screen), camp,
+      ...bare ? {} : ScreenBeside.plan(screen, at) }), campaign.schemaList);
+    return bare ? ScreenBeside.unbuilt(laid) : laid;
   }
   // What the company's light will not last through, and what may find it meanwhile, said beside each act that takes
   // its time (LightLeft, Wandering).

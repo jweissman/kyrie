@@ -1,0 +1,56 @@
+import type { Entity, World } from 'kyr-lang';
+import type { Campaign } from '../campaign/campaign';
+import type { Screen } from '../presentation/screen-types';
+import type { PlayerSnapshot } from '../presentation/player-view';
+import type { PlayerFrame } from '../presentation/player-frame';
+import type { KnownNames } from '../presentation/known-names';
+import { ChartModel } from '../presentation/chart-model';
+import { Itineraries } from '../presentation/itinerary';
+import { Quarters } from '../presentation/quarters';
+import { Undertakings } from '../presentation/undertakings';
+import { Owed } from '../narrative/owed';
+import { TalkWeight } from '../presentation/talk-weight';
+import { Deeds } from '../presentation/deeds';
+import { BondsShown } from '../presentation/bonds-shown';
+import { CompanyRecall } from '../presentation/company-recall';
+import { ScreenPurse } from './screen-purse';
+import { TownPlan } from './town-plan';
+
+export interface BesideAt {
+  campaign: Campaign; view: PlayerSnapshot; frame: PlayerFrame; world: World; entities: Map<string, Entity>;
+  names: KnownNames; here: string; visited: Set<string>;
+  knowledge: (view: PlayerSnapshot, world: World, names: KnownNames) => Screen['knowledge'];
+  formations: (campaign: Campaign) => Screen['formations'];
+}
+// What a screen draws beside its rows (OR-9567): the purse, what the company knows and has done, its aims, whom it
+// owes, what talk weighs, the chart and its journeys, the quarters, and the town's plan. A list of the rows (a
+// journey's matching of a step to its row: ChoiceList.explore and pack) reads none of it, and it had been a tenth of an
+// adventure's step; ScreenModel.rows leaves it out, each of its parts there a field that throws when read (unbuilt),
+// so that a reader of one is told to build the whole screen, never handed a part that was not worked out.
+export class ScreenBeside {
+  // In the four places a screen has always laid them: what is held and done; formations, aims, debts and the weight
+  // of talk; the chart; its journeys and quarters.
+  static of(at: BesideAt) {
+    const { campaign, view, frame, world, entities, names, here, visited } = at;
+    const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
+    return [{ purse: ScreenPurse.of(campaign, view.resources), knowledge: at.knowledge(view, world, names),
+      ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign) }, { formations: at.formations(campaign),
+      ...Undertakings.shown(campaign, view.objectives ?? [], here), ...Owed.shown(campaign),
+      ...TalkWeight.shown(campaign, frame) }, charted,
+    { ...Itineraries.shown(campaign, entities, charted.region), ...Quarters.shown(world, entities, here) }];
+  }
+  // The town's plan, of the screen as it is laid (TownPlan reads its place, its ways and what is around it).
+  static plan(screen: Screen, at: Pick<BesideAt, 'campaign' | 'entities' | 'world' | 'visited'>): Pick<Screen, 'plan'> {
+    return TownPlan.of(screen, at.entities, at.world, { visited: at.visited, recall: CompanyRecall.of(at.campaign) });
+  }
+  static readonly keys: readonly (keyof Screen)[] = ['purse', 'knowledge', 'formations', 'done', 'deeds', 'bonds',
+    'objectives', 'aims', 'leads', 'paying', 'weighty', 'sought', 'region', 'destinations', 'roads', 'around',
+    'overland', 'quarters', 'plan', 'chart', 'mapped'];
+  // A screen of its rows alone, each part beside them a field that throws when read, a copy of it (spread) included.
+  static unbuilt(screen: Screen): Screen {
+    const fields = Object.fromEntries(ScreenBeside.keys.map(k => [k, { enumerable: true, get: ScreenBeside.thrown }]));
+    return Object.defineProperties(screen, fields);
+  }
+  static thrown(): never { throw Object.assign(new Error('A part of the screen beside its rows was read of a screen '
+    + 'of its rows alone (ScreenModel.rows, OR-9567): build the whole screen'), { name: 'Unbuilt' }); }
+}
