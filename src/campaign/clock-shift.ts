@@ -16,6 +16,8 @@ type Addition = CampaignDefinition;
 // Its day and its night are its own, counted from the same morning (Parliament of Books' Court sits at ten on the
 // fourth day, Low Water's hymn is sung on the second, Patient Star's crew sets out on the fourth: placed, they came on
 // the world's); its hour is the world's.
+// A story's clock, not the world's: the authored adventure's own timeline, begun when it is entered; the world's own
+// simulation held until neared (the first town's placements) is installed as at the world's start and caught up.
 export class ClockShift {
   static readonly day = 144;
   static apply(module: Module, addition: Addition, id: string, reached: number) {
