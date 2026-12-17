@@ -21,8 +21,10 @@ const top = [room('mouth'), room('hall')];
 const layout: DeepLayout = { site: 'pit', levels: [{ id: 'pit_top', index: 0, name: 'the top', flooded: false,
   rooms: top }], links: [{ id: 'mouth_hall', a: 'mouth', b: 'hall', kind: 'tunnel', name: 'the passage', minutes: 2 }] };
 const rats = { species: 'rat', count: 1, label: 'the rats', role: 'rats', temperament: 'wary' };
+// Robbers who fight whoever comes, not bargain with a company that outmatches them (OR-8103): what is proved here is
+// the renewal.
 const robbers = { ancestry: 'human', calling: 'thief', count: 1, label: 'the robbers', role: 'robbers',
-  temperament: 'wary' };
+  temperament: 'wary', bargains: false };
 const content = [{ room: top[1]!, guide: 'mob', dwellers: { id: 'rats', level: 1, group: rats } }] as DeepContent[];
 const purpose = { dwellers: [{ depth: 0, groups: [rats, robbers] }] } as unknown as DeepPurpose;
 const kyr = [`  Place mouth "the mouth" is room at 0, 0.`, `  Place hall "the hall" is room at 1, 0.`,
