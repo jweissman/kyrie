@@ -10,7 +10,7 @@ CHAINED. A little book hangs on a chain at the mouth of the vestibule, worn soft
 PERSON ladder: the library ladder, at hex_first
 Role "a library ladder on a brass rail, very old, which remembers every reader who has climbed it". Peaceable.
 Pronouns it. Manner compassionate.
-*The ladder on its rail rolls a foot toward you, of its own accord, and its rungs creak in a way that is almost a word.*
+*The ladder rolls a foot toward you on its rail, its rungs creaking almost a word.*
 LIBRARY (it says). Up? Or are you only looking? Most are only looking.
 ---
 THING beings_book: the fat book with a green ribbon, at hex_bestiary
@@ -32,7 +32,7 @@ OPEN. A thin red book lies open at the end of the shelf: A CHRONOLOGY OF CALAMY,
 PERSON two_books: the Two Books, at hex_two_books
 Role "a grammar and a book of tides, shelved together so long they have become a household". Peaceable.
 Pronouns they. Manner cheerful.
-*On a shelf by itself in a narrow hexagon stand two old books, spine to spine, leaning on each other: a small grammar in green and a fat book of tides in brown.*
+*In a narrow hexagon two old books lean spine to spine on a shelf alone: a small green grammar and a fat brown book of tides.*
 TWO (says the grammar). Visitors.
 TWO (says the book of tides) (at the same moment, in exactly the same voice, and they both laugh). Visitors.
 TWO (they say). He always does that.
@@ -40,17 +40,17 @@ TWO (they say). He always does that.
 PERSON silverfish: the silverfish, at hex_untitled
 Role "the eaters of paste and margins". Species silverfish_kind. Level 1. Numbers 3.
 WARNS:
-*Out of the bottom shelves, quick as spilled water, come three silverfish each as long as your forearm, scaled like fish, glinting; they stop in a fan in front of you with their feelers going, and the nearest opens a mouth full of half-eaten letters.*
+*Out of the bottom shelves, quick as spilled water, come three forearm-long silverfish, glinting, and fan out before you, the nearest opening a mouth full of half-eaten letters.*
 COMES:
 *The silverfish pour over the floor at you.*
 PLEADS:
 *The silverfish flicker back into the bottom shelves and are gone.*
 ---
-THING book_damned: a book bound in something black that is not leather, at hex_doors
-CASED. Behind the first glass, a book bound in something black that is not leather, warm to look at. Plate: LIBER DAMNATORUM. THE BOOK OF THE DAMNED. ITS LAST LINE IS A DOOR.
+THING book_damned: a book bound in a black that is not leather, at hex_doors
+CASED. Behind the first glass, a book bound in a black that is not leather, warm to look at. Plate: LIBER DAMNATORUM. ITS LAST LINE IS A DOOR.
 ---
 THING book_exalted: a book bound in white vellum that gives off a faint light, at hex_doors
-CASED. Behind the second glass, a book in white vellum, very plain, that gives off a faint light of its own. Plate: LIBER EXALTATORUM. IT IS READ BY THOSE IT READS FIRST.
+CASED. Behind the second glass, plain white vellum giving off its own faint light. Plate: LIBER EXALTATORUM. IT IS READ BY THOSE IT READS FIRST.
 ---
 THING book_realms: a long narrow index bound in blue, at hex_doors
 CASED. Behind the third glass, a long narrow book in blue. Plate: AN INDEX OF THE PLANES AND REALMS BEYOND, AND OF THE LIBRARIES THEREIN.
@@ -60,20 +60,19 @@ GILT. A gilt inscription runs across the far mirror, backwards in every reflecti
 ---
 // ── The lending desk: a short way, for a name. ──
 THING lending_desk: the lending desk at the end of the lamps, at gallery_lamps
-WAITING. At the far end of the Gallery of Lamps a lending desk stands with a slip on it, and beside the slip a pen, inked, as if somebody had only just put it down.
+WAITING. At the end of the Gallery of Lamps a lending desk holds a slip and a freshly inked pen.
 ---
 SCENE catalogue-rename with catalogue
 > [id catalogue_rename] [once] [if misnamed] Ask the Catalogue to enter you again, under your own name
-CATALOGUE (says the Catalogue) (with the weariness of a clerk who has seen it a great many times). You signed the slip.
-*A drawer opens and a card comes out with a name on it that is nearly yours.*
-CATALOGUE (says the Catalogue). Say it. Aloud. All of it. The Stacks cannot alter what is said; only what is written.
-*You say your name. The card hears it, and is corrected, and goes back.*
-CATALOGUE (says the Catalogue). Entered. Again. Do not sign things down there.
+CATALOGUE (says the Catalogue) (wearily). You signed the slip.
+*A card slides out bearing a name nearly yours.*
+CATALOGUE. Say it aloud, all of it. The Stacks alter what is written, not what is said.
+*You say your name, and the card is corrected, and goes back.*
+CATALOGUE. Entered, again. Do not sign things down there.
 (no longer misnamed)
 ---
 SCENE fenwick-slip with fenwick
 > [id fenwick_slip] [once] [if you know fenwick_met] Ask Dr. Fenwick about the lending desk
 *Fenwick goes pale.*
-AURELIAN. I signed it, (beat) in my first week. It gave me the shortest way to the Hexagon of Doors, and I went there, and it was exactly as short as it said.
+AURELIAN. I signed it, (beat) my first week, and it gave me a way to the Hexagon of Doors exactly as short as it said. I have not been sure of my name since. The Catalogue would fix it if I asked; I have not liked to. It might be right.
 *He looks at his hands.*
-AURELIAN. I have not been entirely sure of my name since. The Catalogue would fix it if I asked. I have not liked to ask. It might be right.

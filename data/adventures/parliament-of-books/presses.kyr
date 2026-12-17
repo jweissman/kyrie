@@ -1,5 +1,5 @@
 Module calamy "A Parliament of Books" {
-  Discovery pleas_project "Ambrose Doble is about to print the Pleas for Every Hearth: the city's law, the Great Roll of Pleas that is kept chained in the Court, in a cheap edition of two thousand copies, so that every household in Calamy may own its own law. He has modernized the spelling, and left out the Ninth Plea, which nobody understands.".
+  Discovery pleas_project "Ambrose Doble will print the Pleas, the city's law, at a penny for every hearth, without the Ninth Plea.".
   Relation ninthRestored(group).
   Relation kitOffersSewing(group).
   Relation dobleWillSew(group).
@@ -7,20 +7,20 @@ Module calamy "A Parliament of Books" {
   // The paper, the printing, and the waking of the law.
   Relation paperIn(group). Relation pleasPrinted(group). Relation pleasAbroad(group). Relation pleasAwake(group). Relation pleasSeized(group).
   Rule paper_from_mills when day(clock) == 4 and hour(clock) == 12 and millsRun(millrace) and not paperIn(doble)
-    says "A string of carts comes over the bridge from the Hithe loaded with white paper from the tide-mills, and goes along the river wall toward Newmarket." { Assert paperIn(doble). }
+    says "Carts of white tide-mill paper come over the bridge from the Hithe and along the river wall to Newmarket." { Assert paperIn(doble). }
   Rule paper_from_ostrey when day(clock) == 6 and hour(clock) == 12 and not paperIn(doble) { Assert paperIn(doble). }
   Rule pleas_print when paperIn(doble) and hour(clock) == 18 and not pleasPrinted(doble) and not pressBroken(doble) and day(clock) >= 5
     says "From Newmarket, all evening, the thump of Doble's presses, going without a pause." { Assert pleasPrinted(doble). }
   Rule pleas_seized when pleasPrinted(doble) and ordinancePassed(guildhall) and not kitSewsPrint(kit) and not pleasSeized(doble) and hour(clock) == 7
-    says "Word goes round before breakfast: the Imprimatur's men are in Doble's yard with the Ordinance in one hand and a cart in the other, taking the Pleas away unsewn, all two thousand." { Assert pleasSeized(doble). }
+    says "Word goes round before breakfast: the Imprimatur's men are in Doble's yard with the Ordinance and a cart, taking away all two thousand Pleas unsewn." { Assert pleasSeized(doble). }
   Rule pleas_abroad when pleasPrinted(doble) and not pleasSeized(doble) and hour(clock) == 9 and not pleasAbroad(doble)
     says "Ink-boys are crying the Pleas in every street: the law of Calamy, a penny, the law for every hearth!" { Assert pleasAbroad(doble). Set pleasOutAt(doble) to watch(clock). }
   Measure pleasOutAt(group).
   Rule pleas_wake when pleasAbroad(doble) and not kitSewsPrint(kit) and not pleasAwake(doble) and watch(clock) >= pleasOutAt(doble) + 72 and hour(clock) >= 8
-    says "Something has happened in the night all over Calamy. In kitchen after kitchen, on shelves and tables, the penny Pleas have woken, two thousand of them, one voice, and every one of them is reading aloud to its household, in the old spelling it was not printed in, the law." { Assert pleasAwake(doble). }
+    says "In the night, in kitchen after kitchen, two thousand penny Pleas wake as one voice and read the law aloud to their households, in the old spelling they were not printed in." { Assert pleasAwake(doble). }
   Relation awlsWarned(group). Measure awlsPatience(group).
   Rule awls_warn at press_yard when at(awls, press_yard) and not peaceable(awls) and at(party, press_yard) and not awlsWarned(awls) and not awlsStopped(saul)
-    says "In the dark of the yard shapes come over the wall, three of them, then Saul Vetch: Binders' lads in leather aprons with mallets and awls. 'Out of the way,' says Saul. 'We've no quarrel with you. It's the machine.'" {
+    says "Three shapes come over the yard wall in the dark, then Saul Vetch: Binders' lads in leather aprons with mallets and awls. 'Out of the way,' says Saul. 'No quarrel with you. It's the machine.'" {
     Assert awlsWarned(awls). Set awlsPatience(awls) to watch(clock) + 1. }
   Rule awls_come at press_yard when awlsWarned(awls) and at(awls, press_yard) and at(party, press_yard) and not peaceable(awls) and not awlsStopped(saul)
     and watch(clock) >= awlsPatience(awls) and not assails(awls, party) says "The Awls come at you with their mallets." {

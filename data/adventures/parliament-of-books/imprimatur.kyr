@@ -1,28 +1,28 @@
 Module calamy "A Parliament of Books" {
-  Observe ashpit_scene at ashpit when true "A square of beaten earth in the middle of the Close, black in the middle, with the Church of the Lamp on one side, the Stationers' Hall on another, a grey building with barred windows and a little lamp carved over its door on a third, and the Court steps going up on the fourth. In the black middle men are building a bonfire of faggots and old timber, a great cone of it, higher every day, for the Kindling.".
-  Observe pyre_grows at ashpit when day(clock) >= 5 and not kindlingDone(ashpit) "The Kindling fire stands twice the height of a man now, faggots and broken furniture and old shutters, with a ladder against it and a boy on the ladder.".
-  Discovery ash_lines "The ash from the Thursday brazier at the Ashpit does not blow away. It lies on the beaten earth in fine straight grey lines, like the lines of a page, and the sweepers go round it.".
-  Observe ash_in_lines at ashpit when burnings(rhule) >= 1 and not burningNow() and not kindlingDone(ashpit) "By the cold brazier at the edge of the Ashpit the ash of Thursday's burning has not blown away, though the wind is off the river. It lies on the beaten earth in fine straight lines, grey, close together, like the lines of a page; and the sweepers have swept round it." teaches ash_lines.
+  Observe ashpit_scene at ashpit when true "A square of beaten earth in the Close, black at its heart, between the Church of the Lamp, a barred grey building with a lamp carved over its door, and the Court steps. Men build the Kindling cone of faggots in the middle, higher every day.".
+  Observe pyre_grows at ashpit when day(clock) >= 5 and not kindlingDone(ashpit) "The Kindling fire stands twice a man's height now, faggots and broken furniture and shutters, a boy up a ladder against it.".
+  Discovery ash_lines "The ash of the Thursday burnings lies in lines like a page.".
+  Observe ash_in_lines at ashpit when burnings(rhule) >= 1 and not burningNow() and not kindlingDone(ashpit) "By the cold brazier the ash of Thursday's burning lies on the beaten earth in fine grey lines, close as the lines of a page, though the wind is off the river. The sweepers have swept round it." teaches ash_lines.
   Relation kindlingDone(place).
-  Observe imp_scene at imp_office when true "A long grey room with a counter down it, and behind the counter clerks in grey stamping papers with a little brass lamp: LICENSED. LICENSED. REFUSED. On the wall a great framed list in small letters, INDEX OF BOOKS REFUSED, ADDED TO SINCE THE YEAR 1060, and beside it a newer board with a slot in it like a poor-box: UNQUIET VOLUMES HERE. FOUR PENCE PAID. A door behind the counter; a cold passage to a kitchen; steps going down." teaches imprimatur_named.
-  Observe imp_letters at imp_office when true "Behind the counter, on its own shelf, a row of grey boxes tied with tape and sealed with the little lamp, each with a label in an old hand: CORRESPONDENCE OF THE CENSOR-GENERAL WITH THE CENSORS OF HALLAM. OF ORSK. OF THE SALT TOWNS. OF TESSALY (UNANSWERED). 1132-1140. NOT TO BE OPENED.".
+  Observe imp_scene at imp_office when true "A long grey room where clerks stamp papers with a brass lamp: LICENSED. REFUSED. On the wall hangs the INDEX OF BOOKS REFUSED, and beside it a slot like a poor-box: UNQUIET VOLUMES HERE. FOUR PENCE PAID." teaches imprimatur_named.
+  Observe imp_letters at imp_office when true "Behind the counter a row of grey boxes, taped and sealed with the little lamp: CORRESPONDENCE OF THE CENSOR-GENERAL WITH THE CENSORS OF HALLAM. OF ORSK. OF TESSALY (UNANSWERED). 1132-1140. NOT TO BE OPENED.".
   Topic clerk_box with clerk "Ask the clerk about the box for unquiet volumes" when true once {
-    Says "'Four pence a volume, paid at this counter, no name asked, a receipt if you want one, and nobody does.' The clerk does not look up from the ledger. 'Almanacks, this year, mostly. Those I give a penny for; they are not worth four, and there are three thousand of them.' A stamp comes down: REFUSED. 'They go downstairs in a sack. On Thursday the Deputy Censor takes what she judges to the Ashpit. The rest are kept for the Kindling.' The box in the wall gives a small dry cough. 'Some of them bite,' says the clerk. 'I did say.'".
+    Says "'Four pence a volume, no name asked; a penny for almanacks,' says the clerk, not looking up. The box in the wall coughs dryly, and a stamp comes down: REFUSED. 'Thursday the Deputy Censor takes what she judges to the Ashpit. Some bite. I did say.'".
   }
   Topic clerk_licence with clerk "Ask the clerk how a book is licensed" when true once {
-    Says "The clerk counts it off on inky fingers. 'A copy to this counter, a fee of a shilling, a reader's fortnight. The reader reads it for anything against the Parliament or the Lamp, and for anything that moves. If it says nothing it should not: LICENSED. If it says something it should not, the cuts are marked in red and you may print it cut.' They glance at the slot in the wall. 'If it says something by itself, it is not a licence you want. It is the box.'".
+    Says "The clerk counts on inky fingers. 'A copy, a shilling, a reader's fortnight; cuts in red, and you may print it cut.' A glance at the slot. 'If it speaks by itself, you want the box.'".
   }
-  Observe imp_kitchen_scene at imp_kitchen when true "A big cold kitchen with a scrubbed table, a banked fire, a dresser of plain plates, and on a nail by the chimney a penny almanack, curling. On the table there is a single candlestick with the candle burnt right down, and a chair pushed back as if someone got up from it in a hurry.".
-  Observe rhule_room_scene at rhule_room when true "A small square room with a plain table, two chairs, a cot made up tight, a shelf of law-books, and a grey door in the far wall with a good lock on it. On the table, open, a book with its pages cut out: a neat ladder of stubs where whole chapters were.".
+  Observe imp_kitchen_scene at imp_kitchen when true "A big cold kitchen, a scrubbed table, a banked fire, a penny almanack curling on a nail by the chimney. On the table a candle burnt right down, and a chair pushed back in a hurry.".
+  Observe rhule_room_scene at rhule_room when true "A small square room: a plain table, a cot made up tight, law-books, and a grey door in the far wall with a good lock. On the table lies a book with its pages cut out, a neat ladder of stubs where whole chapters were.".
   Measure doubt(group).
   Relation liedTo(group). Relation rhuleMet(group).
-  Discovery rhule_view "Hester Rhule believes the quickening spreads from book to book like rot; that a book which alters its own text is a lie that cannot be corrected; and that she burns unquiet volumes to save the rest from the mob that would burn them all.".
+  Discovery rhule_view "Hester Rhule believes the quickening spreads like rot, and burns the unquiet so a frightened street will not burn them all.".
   Topic rhule_unquiet with rhule "Ask the Deputy Censor what an unquiet volume is" when true once {
-    Says "'A book that does what a book should not do,' says Hester Rhule. 'Speaks. Sings. Moves. Alters what it says.' She lays her hand flat on the cut book in front of her. 'That last is the one that matters. A book that can change its own text is a lie nobody can correct. Your will says one thing on Monday and another on Tuesday. Your law says what it likes.' She looks at you directly for the first time. 'It spreads. It began with Doble's and now there is a bestiary in the Customs bond that has been Sewn for six hundred years, talking. I burn them on Thursdays, in public, so that people see it done properly, by the Imprimatur, and do not take it into their own hands and burn everything with a voice. I have seen what a frightened street does with a fire.' A pause. 'I was fourteen.'".
+    Says "'A book that alters its own text is a lie nobody can correct,' says Hester Rhule, her hand flat on the cut book. 'It spreads. I burn them Thursdays, in public, properly, so a frightened street does not burn everything with a voice. I have seen that.' A pause. 'I was fourteen.'".
     On discuss { Assert knows(actor, rhule_view). Assert rhuleMet(rhule). }
   }
   Topic rhule_father with rhule "Ask Hester Rhule about her father" when knows(actor, rhule_view) once {
-    Says "'A binder. Needle Street.' Rhule's square hands lie still on the table. 'He could Sew a book so it would last a thousand years. He taught me, before they let girls in the Company and after, when nobody was looking.' She almost smiles. 'He thought the Imprimatur was a necessary evil. He said, every book is a little dangerous, Hessie, that's what they're for. Somebody has to say which ones are too dangerous.' She turns the cut book's pages over, stub after stub. 'He did not think that somebody should be his daughter.'".
+    Says "'A binder, Needle Street. He taught me when nobody was looking, and said every book is a little dangerous, Hessie, that's what they're for.' She turns the stubs one by one. 'Somebody must say which are too dangerous. He did not think it should be his daughter.'".
   }
   // Burnings on Thursdays: the second, fifth and eighth days, at noon, unless she has stopped them.
   Relation burningsStopped(group). Relation burningSeen(group). Measure burnings(group).
@@ -31,75 +31,75 @@ Module calamy "A Parliament of Books" {
     Assert at(rhule, ashpit). Assert at(crowd, ashpit). Increase burnings(rhule) by 1. }
   Rule rhule_from_burn when hour(clock) == 13 and at(rhule, ashpit) and not kindlingNight() { Assert at(rhule, rhule_room). Assert at(crowd, imp_cells). }
   Query kindlingNight() means day(clock) == 9 and hour(clock) >= 18.
-  Observe burning_scene at ashpit when burningNow() "At the edge of the Ashpit, away from the great Kindling pile, a brazier burns, and Hester Rhule stands beside it in grey with a clerk holding a basket. The crowd stands back. From the basket she takes the week's unquiet volumes one by one and reads out each title in a clear voice, as at a funeral, and puts it in the fire. A book of hours. A ready-reckoner. A penny almanack, then another, then six more.".
+  Observe burning_scene at ashpit when burningNow() "At the Ashpit's edge Hester Rhule stands in grey by a brazier, the crowd standing back. She reads each unquiet volume's title as at a funeral and puts it in the fire. A book of hours. A penny almanack, then another, then six more.".
   Rule almanacks_cry at ashpit when burningNow() and not burningSeen(party)
-    says "As the first almanack goes into the brazier there is a sound: not from the fire, but from everywhere, faint and thin and all at once, from every kitchen round the Close, from the Imprimatur's own windows, from the Lamb across the river for all you know. A cry. Then another as the second goes in. The crowd shifts. Somebody laughs, the wrong way. Hester Rhule's hand does not stop." {
+    says "As the first almanack goes in a cry rises, not from the fire but faint and thin from everywhere at once, every kitchen round the Close, the Imprimatur's own windows. Another, as the second goes in. A man in the crowd laughs the wrong way, and Hester Rhule's hand does not stop." {
     Assert burningSeen(party). }
   Topic rhule_heard with rhule "Ask Hester Rhule what she hears when the almanacks go into the fire" when burningSeen(actor) and not heardCry(rhule) once {
-    Says "Rhule is quiet for a long moment. 'The glue,' she says. 'Doble's glue, boiling in the spines. It whistles.' She looks at her hands. 'It does not whistle in the Hithe. It does not whistle in my kitchen, across the Close, with the window shut.' Another silence. 'I hear it. Every Thursday I hear it from my kitchen, at night, after. The almanack on the nail, crying out when nobody's burning anything, as if it were remembering.' She looks up. 'I have told myself it is the glue for eight weeks. You are the first person who has asked.'".
+    Says "Rhule is quiet. 'The glue. Doble's glue boiling in the spines.' She looks at her hands. 'But I hear it at night in my kitchen with the window shut, the almanack on the nail crying out as if it remembered. You are the first to ask.'".
     On discuss { Assert heardCry(rhule). Increase doubt(rhule) by 1. }
   }
   Relation heardCry(group).
   Relation rhuleGone(group).
-  Observe rhule_reading at imp_kitchen when at(rhule, imp_kitchen) "At the scrubbed table, by one candle, Hester Rhule sits in her shirtsleeves with a sheaf of loose pages in front of her, cut pages, their edges ragged where a knife went down a margin. She is reading. She does not hear you come in for a moment. When she does, she puts her hand flat on the pages, as a child does on a letter.".
-  Discovery rhule_reads "Hester Rhule sits up in the Imprimatur's kitchen at night reading pages cut out of books: the Imprimatur's excisions, which she is supposed to keep locked away unread.".
+  Observe rhule_reading at imp_kitchen when at(rhule, imp_kitchen) "By one candle at the scrubbed table Hester Rhule sits in her shirtsleeves over loose cut pages, their edges ragged where a knife went down a margin. She is reading, and when she hears you she lays her hand flat on the pages, as a child covers a letter.".
+  Discovery rhule_reads "Hester Rhule sits up at night in the Imprimatur's kitchen reading the excisions she is sworn to keep locked away unread.".
   Observe rhule_caught at imp_kitchen when at(rhule, imp_kitchen) "She is reading the pages the Imprimatur cut." teaches rhule_reads.
-  Observe excisions_scene at excisions when true "A narrow room lined to the ceiling with shallow drawers, hundreds of them, each with a brass label-holder and a card: the name of a book, the chapters, a year, a censor's initials. VARNE, LANTERN-BEARERS, CANTO II LINES 1-40, 1206, R.T. AMBERY, LOST SERMONS, ALL, 1150, P. ORME, PHYSICK, CAPP. XIV-XVII, 1131, PARDOE. The air smells of old paper and something sharper, like a room where someone has been crying. One drawer stands a little open.".
-  Discovery orme_cut "In the Cupboard of Excisions, in the drawer marked ORME, PHYSICK, CAPP. XIV-XVII, lie the four chapters Censor-General Pardoe cut from Mother Orme's Physick in 1131, with his note: XIV to XVI cut for impiety, as touching the bodies of women and the hindering of birth; XVII cut for that it teacheth the making of the Grey Water, a poison past cure. XV is the remedy for the marsh ague.".
-  Discovery canto_cut "In the Cupboard of Excisions lie forty lines of the second canto of Isolde Varne's Lantern-Bearers, cut in 1206 from the papers she left when she died, by a censor who found them seditious. The second canto was begun.".
+  Observe excisions_scene at excisions when true "A narrow room of shallow drawers to the ceiling, each carded with a book, its chapters, a year, a censor's initials: VARNE, LANTERN-BEARERS, CANTO II LINES 1-40, 1206, R.T. ORME, PHYSICK, CAPP. XIV-XVII, 1131, PARDOE. The air smells of old paper and of a room where a woman has been crying. One drawer stands a little open.".
+  Discovery orme_cut "The ORME drawer in the Cupboard of Excisions holds the four chapters Pardoe cut in 1131. The fifteenth is the cure for the marsh ague; the seventeenth teaches a poison.".
+  Discovery canto_cut "The Cupboard of Excisions holds forty lines of the second canto of Varne's Lantern-Bearers. The canto was begun.".
   Item orme_pages "Orme's cut chapters" is pages_kind at excisions owned by rhule.
   Item canto_lines "the forty cut lines of Varne's second canto" is pages_kind at excisions owned by rhule.
-  Observe orme_drawer at excisions when at(orme_pages, excisions) "In the open drawer, ORME, a bundle of pages tied with tape, and a slip in a crabbed old hand pinned to the top." teaches orme_cut.
-  Observe varne_drawer at excisions when at(canto_lines, excisions) "Further along, a drawer marked VARNE, LANTERN-BEARERS, CANTO II LINES 1-40, and in it a single folded sheet in a woman's quick hand, the ink gone brown, the last line breaking off in the middle." teaches canto_cut.
+  Observe orme_drawer at excisions when at(orme_pages, excisions) "In the open ORME drawer, a taped bundle of pages, a slip in a crabbed old hand pinned on top." teaches orme_cut.
+  Observe varne_drawer at excisions when at(canto_lines, excisions) "In the VARNE drawer, one folded sheet in a woman's quick hand, the ink gone brown, the last line breaking off." teaches canto_cut.
   // How the company may come by the pages: asked for, or taken.
   Relation pagesGiven(group). Relation cupboardShown(group).
   Topic rhule_cupboard with rhule "Ask Hester Rhule about the pages she reads at night" when (knows(actor, rhule_reads) or knows(actor, cupboard_known)) and not cupboardShown(rhule) and doubt(rhule) >= 2 once {
-    Says "Rhule goes still. Then she gets up, and takes a key from inside her collar on a cord, and opens the grey door. 'The Cupboard of Excisions,' she says. 'Every page the Imprimatur has cut from a book in three hundred years. We are to keep them and never read them, so that what was cut can never be said to have been destroyed.' She stands in the door with her back to you. 'I read them. Every night for six years. Some of them were cut for nothing at all. A joke about a bishop. A woman's name.' Her voice does not change. 'Some of them were cut because they would kill people. I have not been able to tell which is which, by reading. I have tried.'".
+    Says "Rhule takes a key from her collar and opens the grey door. 'The Cupboard of Excisions: every page the Imprimatur cut in three hundred years, kept unread. I have read them every night for six years.' Her back is to you. 'Some were cut for a joke about a bishop; some because they would kill. I cannot tell which by reading. I have tried.'".
     On discuss { Assert cupboardShown(rhule). Assert state(excision_lock, open). Assert knows(actor, cupboard_known). }
   }
   Topic rhule_cupboard_denied with rhule "Ask Hester Rhule about the pages she reads at night" when (knows(actor, rhule_reads) or knows(actor, cupboard_known)) and not cupboardShown(rhule) and doubt(rhule) < 2 once {
-    Says "'I read the law,' says Rhule, perfectly evenly, and you know she is lying, and she knows you know. 'You are mistaken about the hour, and about the pages.' She picks up her pen. 'Good day.'".
+    Says "'I read the law,' says Rhule evenly; you know she lies, and she knows you know. 'You mistake the hour, and the pages. Good day.'".
   }
   Topic rhule_orme with rhule "Ask Hester Rhule for Orme's cut chapter on the marsh ague, for the children of the Hithe" when cupboardShown(rhule) and knows(actor, orme_remedy) and not pagesGiven(rhule) once {
-    Says "Rhule opens the ORME drawer and takes out the bundle and unpins Pardoe's slip and reads it to you, though she must know it by heart. Impiety. The Grey Water, a poison past cure. 'Chapter fifteen is the ague,' she says. 'I know. I have read it a hundred times and thought of the Hithe.' She holds the bundle a moment. 'Seventeen is the poison. Pardoe was right about seventeen.' She takes seventeen out, and puts it back in the drawer, and gives you the rest. 'Take it to whoever needs it. I will lend it. If anyone asks, the Imprimatur lent it.' She closes the drawer. 'That has never been said in this room.'".
+    Says "Rhule reads Pardoe's slip though she knows it by heart. 'Fifteen is the ague; I've thought of the Hithe a hundred times. Pardoe was right about seventeen.' She keeps seventeen back and gives you the rest. 'Lent, by the Imprimatur. That has never been said in this room.'".
     On discuss { Assert pagesGiven(rhule). Assert lends(rhule, orme_pages, actor). Assert ormePoisonKept(rhule). }
   }
   Relation ormePoisonKept(group).
   Topic rhule_canto with rhule "Ask Hester Rhule for the forty lines of Varne's second canto" when cupboardShown(rhule) and knows(actor, canto_cut) once {
-    Says "'Varne.' Rhule takes the sheet out and holds it to the window. 'Seditious, R.T. wrote. I have read it nine times looking for the sedition. I think it was this line.' She points: a line about a lamp carried into a dark house, and the house waking. 'He thought she meant the Duke. I think she meant nothing at all; I think she meant a lamp.' She hands it to you. 'Lent. Bring it back, or bring me word of where it went.'".
+    Says "Rhule holds the sheet to the window. 'Seditious, R.T. wrote. This line, I think': a lamp carried into a dark house, and the house waking. 'He thought she meant the Duke. I think she meant a lamp. Lent; bring it back, or word of where it went.'".
     On discuss { Assert lends(rhule, canto_lines, actor). }
   }
   // Who told the company about the Cupboard, if Rhule asks: the truth, or a lie.
   Relation askedSource(group).
   Topic rhule_who with rhule "Tell Hester Rhule how you knew about the Cupboard" when cupboardShown(rhule) and knows(actor, almanack_secret) and not askedSource(rhule) once {
-    Says "You tell her: the almanack on the nail in her kitchen. Rhule turns and looks through the open door, down the cold passage, toward the kitchen. 'It heard me,' she says. 'Every night.' She does not seem angry. She seems like someone who has put a hand out in the dark and found another hand. 'Every night for eight weeks something was listening to me read what nobody was meant to read, and it did not tell anyone until it had a reason.' She is quiet. 'I would not have been so careful.'".
+    Says "You tell her: the almanack on her kitchen nail. Rhule looks down the cold passage. 'It heard me every night, and told nobody until it had a reason.' She is not angry; she is a woman who put out a hand in the dark and found another. 'I would not have been so careful.'".
     On discuss { Assert askedSource(rhule). Increase doubt(rhule) by 1. }
   }
   Topic rhule_who_lie with rhule "Tell Hester Rhule that Absalom Crake told you about the Cupboard" when cupboardShown(rhule) and knows(actor, almanack_secret) and not askedSource(rhule) once {
-    Says "Rhule looks at you with no expression at all. 'Crake,' she says. 'Crake has never been in this building in his life.' She writes something in the margin of the cut book, one word, small. 'Very well.' She does not ask again, and she does not believe you, and you can see that she has filed it, the way she files everything.".
+    Says "Rhule's face is empty. 'Crake has never set foot in this building.' She writes one small word in the cut book's margin. 'Very well.' She does not believe you, and files it, as she files everything.".
     On discuss { Assert askedSource(rhule). Assert liedTo(rhule). }
   }
   // Rhule's turnings, by what she has been shown.
   Topic rhule_ruling with rhule "Tell Hester Rhule the Court of Pleas has ruled a book may plead" when paskRuled(court) and not toldRuling(rhule) once {
-    Says "'I heard.' Rhule's hand lies on the cut book. 'Haddon ruled that a book may be heard in its own cause. A treatise on sheep.' She almost smiles. 'If a book may plead in the Court of Pleas, then it is someone the law can wrong. And if the law can wrong it, I can.' She closes the cut book. 'I have been burning litigants.'".
+    Says "'I heard. A treatise on sheep, heard in its own cause.' She almost smiles. 'If a book may plead, the law can wrong it; and if the law can, so can I.' She closes the cut book. 'I have been burning litigants.'".
     On discuss { Assert toldRuling(rhule). Increase doubt(rhule) by 1. }
   }
   Relation toldRuling(group).
   Topic rhule_colophon with rhule "Tell Hester Rhule the first term of the Colophon: no book burned in Calamy save by its own leave" when knows(actor, kindling_is_rite) and not toldColophon(rhule) once {
-    Says "Hester Rhule listens to all of it without moving: Ambery, the books that asked to sleep, the bargain, the year-book that went to the fire of its own will, the almanacks that have not. When you have done she sits with her square hands flat on the table through the quarter-chime. 'Save by its own leave,' she says at last. 'It is in the Imprimatur's charter. The first line. I thought it meant the author's leave. Everyone always has.' She stands up and goes to the window and looks out at the Kindling pile going up in the Ashpit. 'Nine hundred years,' she says, 'and I am the one holding the torch.'".
+    Says "Hester Rhule listens without moving. 'Save by its own leave. The first line of our charter; I thought it meant the author's.' She stands at the window over the rising Kindling pile. 'Nine hundred years, and I am the one holding the torch.'".
     On discuss { Assert toldColophon(rhule). Increase doubt(rhule) by 2. }
   }
   Relation toldColophon(group).
   Topic rhule_stop with rhule "Ask Hester Rhule to stop the Thursday burnings" when doubt(rhule) >= 3 and not burningsStopped(rhule) once {
-    Says "'Yes,' says Rhule, before you have finished asking. 'I stopped them in my head on Tuesday. I have been waiting for someone to say it so that I could.' She takes a printed notice from a drawer, UNQUIET VOLUMES, and tears it across. 'The box stays. Anything that is brought in, I will keep. I will not burn it.' She looks at the torn notice. 'The Censor-General will have my place for this. He is in Ostrey for his gout. He can come back and take it.'".
+    Says "'Yes,' says Rhule, before you finish. 'I stopped them in my head on Tuesday and waited for a voice to say it.' She tears the UNQUIET VOLUMES notice across. 'The box stays; whatever comes in, I keep, and burn nothing. The Censor-General can come back from his gout in Ostrey and take my place.'".
     On discuss { Assert burningsStopped(rhule). }
   }
   Topic rhule_come with rhule "Ask Hester Rhule to come with you to the country where the books go" when doubt(rhule) >= 4 and (crakeGuides(crake) or readingTaught(actor)) and not travelsWith(rhule, actor) and not liedTo(rhule) once {
-    Says "Rhule looks at you as if you had asked her to walk into the river. Then she stands, and takes her grey coat from the peg, and her key on its cord, and, after a moment, the ORME drawer's empty label. 'If I am going to stand in front of them,' she says, 'I will stand in front of them myself, and not send a clerk.' She buttons the coat to the throat. 'The Imprimatur cut three hundred years of them. Somebody from the Imprimatur should be there to be told so.'".
+    Says "Rhule looks as if you had asked her to walk into the river. Then she takes her grey coat and her key. 'If I am to stand before them, I'll stand myself. The Imprimatur cut three hundred years of them; one of us should be there to be told so.'".
     On discuss { Assert willing(rhule, actor). Set hire(rhule) to 0. }
   }
   Topic rhule_travel_plane with rhule travelling "Ask Hester Rhule what she makes of this country" when inCommonplace(actor) once {
-    Says "Rhule looks about her for a long time before she answers, at the pale light, the ground of written words, the beams coming down. 'I thought it would be a library,' she says. 'Somewhere you could put things back in order.' She watches a line of marginalia go by like ants. 'It is not in order. It was never going to be in order.' Her square hands open and close. 'My father would have known what to do with his hands here. I only know what to do with a knife.'".
+    Says "Rhule looks long at the pale light and the written ground. 'I thought it would be a library, where things go back in order.' Her square hands open and close. 'My father would have known what to do with his hands here. I only know a knife.'".
   }
   Query inCommonplace(a: group) means at(a, ?p) and planeRoom(?p).
   Relation planeRoom(place).

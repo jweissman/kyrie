@@ -1,9 +1,9 @@
 Module calamy "A Parliament of Books" {
   Person sallis "Mr. Sallis of the Customs" at customs_yard {
     Role "a customs officer". Ancestry human. Background tax_collector. Peaceable. Manner grim. Pronouns he.
-    Greets "A tired man in a blue coat with a bunch of keys at his belt nods at you from the customs-house step. 'Bond's open till dusk. If you've goods in it, show me the docket. If you haven't, there's nothing in there you want.'".
+    Greets "A tired man in a blue coat, keys at his belt, nods from the customs-house step. 'Bond's open till dusk. Show me your docket, or there's nothing in there you want.'".
   }
-  Discovery bond_trouble "Something walks the Customs bond at night. The watchman, Dobbin Quayle, ran out of it four nights ago with his coat torn to ribbons and will not go back; the gate has claw-marks on the inside. Mr. Sallis of the Customs says it is a book.".
+  Discovery bond_trouble "A beast walks the Customs bond by night. Mr. Sallis says it is a book.".
   Relation bondOpen(place).
   Thing bond_bar "the bar on the bond gate" on bond_gate {
     State open "The bond gate stands open.".
@@ -12,15 +12,15 @@ Module calamy "A Parliament of Books" {
   }
   // At dusk Mr. Sallis calls everyone out before he bars the gate; going in after dark is a thing one does on purpose.
   Rule bond_clears when hour(clock) == 19 and state(bond_bar, open) and not bestiaryQuiet(bestiary) and inBond(party)
-    says "A bell rings below, and Mr. Sallis's voice comes up the stair: 'Bond's shutting! Out, everybody, out, I'm not having anyone in there after dark!' He stands at the gate with his keys until you are through it." {
+    says "A bell rings below. 'Bond's shutting!' calls Mr. Sallis up the stair. 'Out, everybody; nobody in here after dark!' He waits at the gate with his keys until you are through." {
     Assert at(party, customs_yard). }
   Query inBond(c: group) means at(c, bond_floor) or at(c, bond_loft).
   Rule bond_shuts when hour(clock) == 19 and state(bond_bar, open) and not bestiaryQuiet(bestiary) { Assert state(bond_bar, barred). }
   Rule bond_opens when hour(clock) == 7 and state(bond_bar, barred) { Assert state(bond_bar, open). }
   Initially Assert unlit(bond_floor). Initially Assert unlit(bond_loft).
   Relation bestiaryQuiet(group). Relation bestiaryResewn(group). Relation bestiaryBurned(group). Relation bestiaryStolen(group).
-  Discovery bestiary_unsewn "The Hithe Bestiary was Sewn six hundred years ago and slept the whole time, dreaming of home, until thieves cut its thread for its gold. Then it woke, here, in its body, and could not get back.".
-  Discovery bestiary_pages "The Bestiary's beasts go back into their pages if each is read its own page, aloud, in order, as a bestiary was meant to be read: the manticore at the third leaf, the bonnacon at the ninth, the caladrius at the twelfth.".
+  Discovery bestiary_unsewn "Thieves cut the Hithe Bestiary's thread for its gold, and it woke after six hundred years Sewn, and cannot get home.".
+  Discovery bestiary_pages "Each of the Bestiary's beasts goes home if read its own page aloud: the manticore the third leaf, the bonnacon the ninth, the caladrius the twelfth.".
   Relation inPage(group).
   Query beastsOut() means (hour(clock) >= 21 or hour(clock) < 5) and not bestiaryQuiet(bestiary).
   Rule caladrius_heals at bond_loft when beastsOut() and not inPage(caladrius) and at(party, bond_loft) once { }

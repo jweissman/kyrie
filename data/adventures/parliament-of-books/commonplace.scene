@@ -8,14 +8,14 @@ THING first_words: the first words, at wellhead
 TURNING. The first words wait in the basin to be read, if anyone will lean over and look.
 ---
 SITUATION vask-foot-scene at vask_foot
-*At the end of the black-letter road a tower stands up out of the paper, black, narrow, windowless, its stones cut with letters so heavy and ornate they are hard to read and harder to look at. Three great chains come out of its top and go away across the sky in three directions, taut, humming.*
+*At the end of the black-letter road a narrow windowless tower stands up out of the paper, its stones cut with letters too ornate to read and hard to look at. Three great chains run from its top across the sky, taut, humming.*
 ---
 SITUATION vask-top-scene at vask_top
-[id vask_top_scene] [when not lexiconFreed(lexicon)] *The top of the tower is a single round room with no roof, and in the middle of it, held off the floor by three chains that run from its spine to the three corners of the sky, hangs the Lexicon: a book as big as a door, bound in something dark, open, its pages turning by themselves slowly, as if it were looking for something.*
+[id vask_top_scene] [when not lexiconFreed(lexicon)] *The roofless round room at the top holds the Lexicon, hung by three chains from its spine to three corners of the sky: a dark-bound book big as a door, its pages turning slowly by themselves, searching.*
 [id vask_top_freed] [when lexiconFreed(lexicon)] *The top of the tower is empty. Three cut chains hang slack from the corners of the sky.*
 ---
 SITUATION chamber-scene at chamber
-*A chamber with no walls and no roof, open to the beams, and its floor is the Great Roll of Pleas: unrolled, enormous, a road of old yellow skin a hundred paces wide covered in crabbed writing and red capitals, going away in both directions further than you can see. Down its middle runs a line of seats, each different: a high-backed chair, a little stool, a slab of black stone with three ring-bolts in it, a bed of herbs, a doorstep, a heap of loose pages. In front of the seats, set into the floor of the Roll itself, a long brass plate engraved THE ORDER PAPER.*
+*A chamber without walls or roof, open to the beams, floored by the Great Roll of Pleas unrolled a hundred paces wide, crabbed writing and red capitals going away further than you can see. Down its middle runs a line of seats, each different: a high chair, a little stool, a black slab with three ring-bolts, a bed of herbs, a doorstep, a heap of loose pages. Before them a long brass plate is set into the Roll: THE ORDER PAPER.*
 ---
 PERSON catalogue: the Catalogue of the Founders, at reading_room
 Role "a cliff of little drawers, and a voice". Peaceable. Pronouns it. Manner stoic.
@@ -46,5 +46,5 @@ EVENT errata_beaten when routed(errata) and not erratiBeaten(party)
 // The Remainder Market, where the price of anything is a reading.
 PERSON remainderman: the Remainderman, at remainder_market
 Role "a broker of unsold books, himself a book of trade tables". Peaceable. Pronouns he. Manner jovial.
-*A stout ledger in a waistcoat, with a pencil behind where his ear would be, spreads his covers.*
-REMAINDERMAN (CONT'D). A reader! Alive! Welcome, welcome to the Remainder Market. Everything you see is for sale, and everything is priced in readings: a page aloud, an hour aloud, the whole thing aloud to the end. Some of my stock hasn't been read since the Fallow campus went under the sea.
+*A stout ledger in a waistcoat, a pencil behind where an ear would be, spreads his covers.*
+REMAINDERMAN (CONT'D). A reader, alive! Welcome to the Remainder Market, where all is priced in readings: a page aloud, an hour, the whole thing to the end. Some of my stock hasn't been read since the Fallow campus went under the sea.

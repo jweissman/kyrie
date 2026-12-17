@@ -1,10 +1,10 @@
 Module calamy "A Parliament of Books" {
-  Discovery rhyme_heard "The children of Calamy skip to a rhyme on the bridge: SEW IT UP AND SEND IT HOME, READ IT ONCE AND LEAVE ALONE, BURN IT IF IT ASKS YOU TO, KINDLING KINDLING ONE FOR YOU.".
-  Discovery pepper_verse "The Kindling rhyme has a second verse the children of Calamy skip to when the rope goes fast: DOWN IT GOES AND DOWN IT STAYS, PARDOE READS IT ALL ITS DAYS, ASH AND ASH AND ONE TWO THREE, PARDOE'S COMING, NOT FOR ME.".
+  Discovery rhyme_heard "The children's Kindling rhyme: SEW IT UP AND SEND IT HOME, READ IT ONCE AND LEAVE ALONE, BURN IT IF IT ASKS YOU TO.".
+  Discovery pepper_verse "The Kindling rhyme has a second verse: DOWN IT GOES AND DOWN IT STAYS, PARDOE READS IT ALL ITS DAYS.".
   Relation readToChildren(group).
-  Discovery ballad_trouble "The Ballad of Alderman Prowse, four hundred broadsides that woke and sing themselves in every alehouse in Calamy, tells how the alderman courted a fishwife's daughter and was thrown in the river by her mother. Alderman Prowse wants it suppressed; the Ballad wants to be sung; Dickon Spry wants to sell it.".
+  Discovery ballad_trouble "The Ballad of Alderman Prowse sings itself in every alehouse. Prowse wants it suppressed; the Ballad wants to be sung; Dickon Spry wants to sell it.".
   Relation balladBurned(group). Relation balladRevised(group).
   Relation prowseSatisfied(group).
   Item ballad_bundle "Dickon's whole stock of the Ballad" is ballad_kind at bridge_middle hidden until ballad_bought.
-  Discovery ballad_bought "You have bought Dickon Spry's whole stock of the Ballad of Alderman Prowse, every sheet he has, for ten coin.".
+  Discovery ballad_bought "You have bought Dickon Spry's whole stock of the Ballad of Alderman Prowse for ten coin.".
 }
