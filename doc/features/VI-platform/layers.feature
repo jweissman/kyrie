@@ -819,6 +819,30 @@ Feature: Architecture and layers
     Status: open (12 Dec)
     When: M23, Instruments
 
+  @OR-9514 @P2 @direction
+  Scenario: The catalogue of authorable types: what an author can make
+    Wanted: For each authorable kind (spell, ability, feat, perk, creature, ancestry, profession, material, plant, item, institution, environment, encounter, situation, mechanism, wonder), its declaration form, properties, references, compositional dimensions, effects, examples, validation and limits, derived from the language and the installed definitions, never a second account kept by hand; one canonical semantic representation of each kind for the setting, generation, the rules, tools and presentation. Acceptance: the catalogue generated, and a person adds a plant, a spell, a monster family or a perk without reading TypeScript | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Status: open (21 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-9515 @P2 @direction
+  Scenario: Deem's compositional generation, sampled directly
+    Wanted: Templates describe the construction of a kind of thing and tables its choices and variations: a creature's lineage, maturity, environment and adaptations as dimensions, not an enumerated creature each; characters, items, settlements, institutions and situations from reusable dimensions; templates kept readable; module-local tables, explicit dependencies, stable identities and provenance. Acceptance: a specimen of a kind generated, constrained, compared and validated, its provenance inspected, without a campaign | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Status: open (21 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-9516 @P1 @direction
+  Scenario: The creative dividend measured
+    Wanted: The marginal cost of authoring a spell, a build, a conversation, an institution, an opening or a scenario: the native code it changes, the bespoke control machinery it needs, how fast it is verified and revised, read for each change of creative material and reported beside the performance measures. Acceptance: an instrument (scripts/health or planning-instruments) that reads, for the commits that add or change creative material, the share of them that touch no native code, trending, never a gate | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Status: open (21 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9517 @P2 @direction
+  Scenario: Deem expressions and Kyr effects explainable in context
+    Wanted: Partially evaluable in context, so that descriptions, tooltips, dice explanations, forecasts, balance tests and authoring diagnostics read one mechanical semantics, never a second copy of it. Acceptance: one spell's and one check's explanation drawn from their evaluated expressions on the page and in a balance test | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
+    Status: open (21 Dec)
+    When: M22-gamma, Instruments
+
   @OR-9510 @P1 @direction
   Scenario: The testing monolith broken apart: tests at their layer, full-world tests few and journey-shaped
     Wanted: Tests isolated, lowered and cheapened to the layer they prove, never vacuous; full-world specs pruned back to a few journey walks; kyrie-runtime and kyrie-player each a test target importing nothing above its layer; an adventure's specs colocated in its folder. Measured 21 December: 2,416 timed spec files, 668 minutes; the 739 over ten seconds carry 626 of them; the hundred slowest 297; 700 start a whole world. Acceptance: the world-starters ratchet and the suite's kept minutes each halved, every moved spec proving what it proved before | the owner, 21 December (asks/2026-12-21-gamma-prep.md, the second message)
