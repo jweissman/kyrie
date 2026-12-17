@@ -39,6 +39,9 @@ export class Curious {
   static readonly refusing = /^(attack|engage|ambush|assail|drop|set_down|prepare|unequip|equip|douse|steal|threaten)/;
   private readonly talked = new Map<string, number>();
   private readonly been = new Map<string, number>();
+  private roamed = -1;
+  private at?: string;
+  private came?: string;
   private readonly tried = new Set<string>();
   private readonly ops: Map<string, Operator>;
   readonly reach: Reach = { rooms: new Set(), people: new Map(), topicsOffered: new Set(), topicsTaken: new Set(),
@@ -94,6 +97,7 @@ export class Curious {
   private record(): boolean {
     const before = this.known;
     const sc = this.j.screen(), r = this.reach, clock = sc.clock;
+    if (this.at !== sc.place.id) { this.came = this.at; this.at = sc.place.id; }
     r.rooms.add(sc.place.id); this.been.set(sc.place.id, this.watch);
     r.crowd.set(sc.place.id, Math.max(r.crowd.get(sc.place.id) ?? 0, sc.people.length));
     for (const p of sc.people) {
@@ -165,19 +169,27 @@ export class Curious {
     const w = this.j.campaign.world, here = w.one('at', this.j.campaign.playerActor ?? 'party')!;
     const unseen = w.module.entities.filter(e => e.type === 'place' && e.space?.kind === 'room'
       && !this.reach.rooms.has(e.id) && (!this.bounds || e.id.startsWith(this.bounds.within))).map(e => e.id);
-    const again = [...this.been.entries()].filter(([p]) => p !== here).sort((a, b) => a[1] - b[1]).map(([p]) => p);
-    for (const list of [unseen, this.reach.idle % 2 ? again.slice(0, 6) : []]) {
-      const first = this.toward(all, here, list);
-      if (first) { return first; }
-    }
-    return undefined;
+    // Round again within its bounds alone: the way in it was led to is been, and the oldest, and a way back out to it
+    // is no way it may take (windfall's road, once its way out was offered there: OR-9589).
+    const again = [...this.been.entries()].filter(([p]) => p !== here && this.mine(p))
+      .sort((a, b) => a[1] - b[1]).map(([p]) => p);
+    // Toward a room not yet seen, never straight back where it came from: Journey.way reads only its first leg as open,
+    // so two rooms each found the other on the way to a room behind a shut passage (cleave's stub and ledge: OR-9589).
+    const first = this.toward(all, here, unseen, this.came);
+    if (first) { return first; }
+    // One step round again for each hour waited, never a round of steps with no hour between (cleave's stub and
+    // ledge, walked to and fro 200 times in one evening: OR-9589).
+    if (!(this.reach.idle % 2) || this.roamed === this.reach.idle) { return undefined; }
+    this.roamed = this.reach.idle;
+    return this.toward(all, here, again.slice(0, 6));
   }
-  private toward(all: Offered[], here: string, places: string[]): Offered | undefined {
+  private mine(place: string): boolean { return !this.bounds || place.startsWith(this.bounds.within); }
+  private toward(all: Offered[], here: string, places: string[], back?: string): Offered | undefined {
     let best: [string, string][] | undefined;
     for (const p of places) {
       try {
         const way = Journey.way(this.j.campaign.world, here, p);
-        if (way.length && (!best || way.length < best.length)) { best = way; }
+        if (way.length && way[0]![1] !== back && (!best || way.length < best.length)) { best = way; }
       } catch { /* no way there now */ }
     }
     return best && all.find(c => c.command === `go(${best[0]![0]},${best[0]![1]})`);
