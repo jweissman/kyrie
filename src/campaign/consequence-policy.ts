@@ -42,6 +42,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
   // A binding tried and not come off is not tried again while they lie there (care.kyr): the rules' own reckoning.
   'bindingTried',
+  // What a member can wield, said only of the kinds they carry (belongings.kyr; OR-9360): the rules' reckoning of a
+  // calling against a thing held, shown on the sheet, changed as a thing is taken, lit, eaten or bought, never news.
+  'proficient',
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
   'stageDue', 'tolerates', 'peaceable', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
   'arrivedAt', 'toldMatter', 'toldBy', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able', 'awake',

@@ -48,6 +48,11 @@ describe('every committed change classified (ConsequencePolicy)', () => {
       ['drove__thanked', 'rule:drove__thanks']], [['drove__owed', 'drove__o']]]);
     expect([...ConsequencePolicy.authored(module, { action: 'drove__pay', result: 'success' }).wrote]).toEqual([]);
   });
+  // The continuity census of 21 December: 21 breaches over three walks, each a thing taken, lit, eaten or bought.
+  it('keeps what a member can wield silent as a thing changes hands', () => {
+    expect(ConsequencePolicy.classify('+ proficient(region__member_party_1, crowbar)', [], 'party')).toBe('silent');
+    expect(ConsequencePolicy.classify('- proficient(region__member_party_1, torch)', [], 'party')).toBe('silent');
+  });
   it('leaves a kernel fact of no class unclassified', () => {
     expect(ConsequencePolicy.tally(['+ knows(party, seam)', '+ omen(party)'], [], 'party'))
       .toMatchObject({ classes: new Map([['covered', 1]]), unclassified: ['+ omen(party)'] });
