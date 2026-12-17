@@ -1,7 +1,7 @@
 import type { Entry } from './model';
 
 // The Imbarion set as an early manual is set (the owner, 21 December: "very close to an early OSR manual … resurrect
-// the two-column layout"; OR-9570; the research brief in asks/2026-12-21-imbarion.md): two hyphenated columns ruled
+// the two-column layout"; OR-9620; the research brief in asks/2026-12-21-imbarion.md): two hyphenated columns ruled
 // between, ragged right (OR-7500: the old manuals justified theirs, but the page's rule is no rivers), every kind of
 // entry alike; heads in bold capitals, a subject's over a double rule; a stat
 // line of bold capital terms, each with its colon, and its values in the book face, unboxed; tables in the book face,

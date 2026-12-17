@@ -36,7 +36,7 @@ describe('the encyclopedia in the one register', () => {
     expect(coloured.filter(([sel, c]) => !inks.has(c) && !(c === 'var(--rubric)' && rubricated.test(sel)))).toEqual([]);
     expect(EncyclopediaHtml.css).not.toMatch(/--link|Folio\.ink\.link|#6B2418/i);
   });
-  // Set as an early manual (the owner, 21 December: "resurrect the two-column layout"; OR-9570): every listing, the
+  // Set as an early manual (the owner, 21 December: "resurrect the two-column layout"; OR-9620): every listing, the
   // creatures' and the peoples' too, and an entry read alone in two hyphenated columns, ragged right as every page is
   // (OR-7500), one on a phone.
   it('sets its listings and an entry read alone in two hyphenated columns, one on a phone', () => {
