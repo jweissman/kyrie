@@ -288,6 +288,25 @@ World-starters: 694 -> 693 (marked-left gone). rule-wakeups and quiet-watches fa
 but only because it does not see a world begun by AutoplayRun.run or ReachTool.run (OR-9565: five files uncounted),
 so the ratchet is lowered by one, not three.
 
+## Lowered to a tiny world (lower-1222, 22 December)
+
+The census first read correctly (OR-9565: a world begun by AutoplayRun.run or ReachTool.run counted; 691 -> 696,
+the lead's re-pin). scripts/spec-audit.ts calls 2,409 of 2,943 expensive cases local semantics, but it is a keyword
+reading: most of the world-starting files it calls all-local assert of generated content (a country's first town, a
+placement, a drawn route, a seed's people), which only a world proves. Read file by file, three were rules standing
+in a drawn world for want of a fragment, and each is now a tiny world of a few lines, every case kept under its name,
+each checked to fail under the regression it guards (the code broken on purpose, then put back):
+
+| file | before (s, two runs) | after (s) | kept (CI's, scaled) | broken on purpose |
+|---|---|---|---|---|
+| fight-held | 42.1, 41.8 | 3.3, 3.2 | 126.3 -> 9.8 | the host not holding an ended fight: two of three fail |
+| interrupted-search | 9.9, 9.8 | 1.2, 1.2 | 24.1 -> 2.9 | a search broken off by its light given its finds: fails, as the old one did |
+| inn-work | 10.2, 8.4 | 1.0, 0.9 | 21.2 -> 2.2 | the song checked as persuasion (the feature file's "the old rule fails it"): fails |
+
+Kept: 171.6 s to 14.9. World-starters 696 -> 693; specs on a horizon 460 -> 462. fight-held's hounds are a hall's
+own (the hound, three at the third level), so its names are "the hound" and "Hound 1", where a1's embalmers' were
+"the skeletal hound": the property held (named by kind, told apart only as targets) is the same.
+
 ## What comes next, in order
 
 1. **Kept prefixes in the adventure suites** (rung c): done where it pays (above), a sixth of the five files kept; the

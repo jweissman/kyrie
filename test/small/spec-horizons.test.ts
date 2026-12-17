@@ -180,6 +180,8 @@ import kept from '../../ratchets.json';
 // +1: a temperament's rules asked of whom the company faces, on inhabitants and canon (act-1221, OR-9140).
 // +1: a command's checkpoint of who is in each group, on the kernel (act-1221, OR-9142).
 // +1: a thing of several acts asked in place of the four, in the one frame, on the probing (exit2-1221, OR-8669).
+// 460 → 462 (lower-1222, OR-9510): a search broken off by its light, and the inn's work and song, each off a drawn
+// world onto a tiny one on the services.
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
