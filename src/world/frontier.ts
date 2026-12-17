@@ -115,28 +115,35 @@ export class Frontier {
     return undefined;
   }
   // A province of the first country (see Provinces), the first time a company stands at a way into it: the adventure
-  // installed within the country, not as a country of its own, and the road on from each of its ways in the world
-  // holds to where its own places begin.
+  // installed within the country, not as a country of its own; and the road on from the way the company stands at to
+  // where its own places begin, that way's alone, the first time it stands there (OR-9542: joined to its gate on the
+  // land and its way within the hex at once, the adventure showed two ways out, one across the country by a row of
+  // the four, and the gold went back and forth between them).
   private async province(campaign: Campaign, id: string) {
     const country = Countries.provinces.find(c => c.id === id), install = Provinces.install(id);
     if (!country) { return; }
     if (!campaign.installed.includes(install)) { await this.author(campaign, country, install); }
+    await this.roadOn(campaign, country, install);
     // And what other adventures are set in its city, in a world saved before they were (see CityResidents).
     await CityResidents.install(campaign, this.base, id, install);
   }
-  // The adventure itself, and the road on from each way in.
+  // The adventure itself.
   private async author(campaign: Campaign, country: Country, install: string) {
-    const id = country.id;
-    const word = Frontier.word(country, `${RegionWriter.id}.${Provinces.room(id)}_beyond`);
+    const word = Frontier.word(country, `${RegionWriter.id}.${Provinces.room(country.id)}_beyond`);
     await campaign.install({ id: install, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
       imports: { party: `${RegionWriter.id}.party`, ...word, ...await this.herald(campaign, country) }, chapter: true,
       within: `${RegionWriter.id}__region` }, this.base, false, Frontier.oneByOne);
-    const ways = [{ link: `link${install}`, room: Provinces.room(id) }, { link: `link${install}way`, room: Provinces.way(id) }];
-    for (const way of ways.filter(w => campaign.module.entities.some(e => e.id === `${RegionWriter.id}__${w.room}`))) {
-      await campaign.install({ id: way.link, bundle: `${way.link}/module.json`, imports: {
-        here: `${RegionWriter.id}.${way.room}`, there: `${install}.${country.entry}` } },
-      new OverlayBundleSource(this.base, this.road(way.link, `the road on into ${country.name}`, '1 hour')));
-    }
+  }
+  // The road on from the way in the company stands at, once: its gate on the land (link<install>), or its way within
+  // the hex (link<install>way).
+  private async roadOn(campaign: Campaign, country: Country, install: string) {
+    const here = campaign.world.one('at', 'party') ?? '', id = country.id;
+    const way = [{ link: `link${install}`, room: Provinces.room(id) }, { link: `link${install}way`, room: Provinces.way(id) }]
+      .find(w => here === `${RegionWriter.id}__${w.room}`);
+    if (!way || campaign.installed.includes(way.link)) { return; }
+    await campaign.install({ id: way.link, bundle: `${way.link}/module.json`, imports: {
+      here: `${RegionWriter.id}.${way.room}`, there: `${install}.${country.entry}` } },
+    new OverlayBundleSource(this.base, this.road(way.link, `the road on into ${country.name}`, '1 hour')));
   }
   // What the first country's towns have going on next, begun as it falls due (see Renewal); one the country has none
   // for is not looked for again.

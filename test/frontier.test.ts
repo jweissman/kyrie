@@ -12,6 +12,8 @@ import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import recurrent from '../data/scenarios/recurrent.json';
+import { Countries } from '../src/world/countries';
+import { Provinces } from '../src/world/provinces';
 
 // A generated world goes on past the edges of its first region: an old road runs out to a march-stone on every side,
 // and the first time the company stands at one the country beyond is drawn from the world's seed and where it lies,
@@ -144,5 +146,27 @@ describe('the world beyond a region', () => {
     await March.choose(u, /road on into the Ghessil Uplands/);
     expect(u.campaign.world.one('at', 'party')).toBe('pghessil__square');
   }, 180000);
+  // A province has two ways in: its gate out on the country's land, the map's way in, and its way within the first
+  // town's own hex (OR-8125). Entered by one, the adventure is joined to that one alone (OR-9542): joined to both at
+  // once, a company inside saw two near-alike ways out, one of them across the country by a row of the four (ways to
+  // another hex only on the map), and the gold and the adventures' census went back and forth between them.
+  it('joins a province entered by its way within the hex to that way alone, never to its gate', async () => {
+    // On s0, whose provinces have both ways in (a1's are beyond its own country).
+    const w = await WorldAssembler.assemble('s0', NodeBundleSource.shared);
+    const c = (await PlaySession.start(w.path, 's0', w.source)).campaign, frontier = new Frontier('s0', NodeBundleSource.shared);
+    const has = (id: string) => c.module.entities.some(e => e.id === id);
+    const country = Countries.provinces.find(p => has(`region__${Provinces.way(p.id)}`)
+      && has(`region__${Provinces.room(p.id)}`))!;
+    expect(country).toBeDefined();
+    const way = `region__${Provinces.way(country.id)}`, gate = `region__${Provinces.room(country.id)}`;
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', c.world.one('at', 'party')!) },
+      { kind: 'assert', call: ModuleWriter.call('at', 'party', way) }]));
+    await frontier.expand(c);
+    const entry = `${Provinces.install(country.id)}__${country.entry}`;
+    expect(has(entry)).toBe(true);
+    const ends = c.world.related('connects').filter(r => r.args.slice(1).includes(entry))
+      .map(r => r.args.slice(1).find(a => a !== entry));
+    expect(ends).toContain(way);
+    expect(ends).not.toContain(gate);
+  }, 60000);
 });
-
