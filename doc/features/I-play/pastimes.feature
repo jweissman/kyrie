@@ -212,6 +212,28 @@ Feature: Pastimes and pleasures
     In: Pleasure › Drawing the waterside
     Test: is drawn, kept, noticed, given and hung, and talked about the next day
 
+  @OR-9700 @P2 @requirement
+  Scenario: The page draws the sky instrument opened by lying back to watch the sky
+    Wanted: Lying back to watch the sky opens the sky instrument (Instrument.open, Fun Friday 24 December): the
+      terminal says it whatever its mode, and the page does not yet draw it. The page draws the open sky whole, as the
+      stars page does at creation (the moon by its phase, the month's bright star where it stands, the sign only for
+      one who reads the stars), from the instrument's own reading and nothing of its own; put away by the next act |
+      the owner, 20 November: "does the night sky use our sky instrument?"; the Fun Friday review of 23 December
+    Status: open (24 Dec)
+    How: web/reader draws the leaf's open sky instrument with the creation sky's canvas; a contact sheet at 1280 and
+      390
+    When: M22-beta, Game
+
+  @OR-9701 @P3 @requirement
+  Scenario: The window table's Iscoed spec retired, its cases carried onto the s0 table
+    Wanted: test/features/pleasure/the-window-table.pin.test.ts starts Iscoed, a kept world no life is given, to
+      prove Morwen Ashlock's game, which Fog in the first town now proves on the s0 table every life sits at: its walked
+      out on and remembered, and its caught cheat never dealt in again (fog-in-the-first-town's "sat at again", 24
+      December). Retired by the lead's REVERTS_OK gate, never to hide a red | the Fun Friday review of 23 December
+    Status: open (24 Dec)
+    How: the lead deletes the spec and its three scenarios above, the whole-world count lowered by one
+    When: M22-beta, Instruments
+
   @OR-7887 @P3 @requirement
   Scenario: The elk hunt yields meat as the five-colour economy counts it
     Wanted: Oswy Hart's elk hunt (data/generation/town/uneasy.kyrt's antlers) yields four days of rations; where
