@@ -12,13 +12,14 @@ Module origin "What is owed" {
   // Once answered, the creditor's greeting is not said again.
   Relation spoke(group).
   Initially Set owed(loan) to 50. Initially Assert inDebtTo(party, creditor).
-  // Told as the life begins wherever it begins (OR-9891: begun in the oubliette under the mill, a debt nobody had
-  // spoken of was first named when it was called in, fifty coin owed to the one who had paid for the ride): what is
-  // owed, to whom and for what, said once and kept in the journal.
-  Entity owing: fact "Fifty coin owed to {creditor}, by market day.".
-  Rule owed_said when owed(loan) > 0 and not knows(party, owing) says "You owe {creditor} fifty coin for {lost}, by market day." teaches owing { }
+  // Known from the life's first page wherever it begins, in the journal (OR-9891: begun in the oubliette under the
+  // mill, a debt nobody had spoken of was first named when it was called in). Taught by a rule as the life began, it
+  // had stopped the first timed act at its first tick (a thing learned breaks off a wait or a search).
+  Entity owing: fact "Fifty coin owed to {creditor}.".
+  Initially Assert established(owing). Initially Assert knows(party, owing).
+  Observe owed at shop as feature when owed(loan) > 0 and watch(clock) < 2 "You owe {creditor} fifty coin, for {lost}, lost at the ford last spring. By market day, ten days from now.".
   // Come in off the road, the town named: the opening had told what was owed and never where (its critique).
-  Observe arrival at shop as feature when watch(clock) < 1 "{homename} has not changed. You come in with your head down, past faces that knew you once, and go straight to {creditor}'s door.".
+  Observe arrival at shop as feature when watch(clock) < 1 "{homename} has not changed. You come in with your head down, and go straight to {creditor}'s door.".
   Observe sees near creditor when owed(loan) > 0 and watch(clock) < 2 and not spoke(party) "'{protagonist},' says {creditor}, and does not get up. 'Fifty coin, by market day. You'll have heard I said so.'".
   Topic promise with creditor "Tell {creditor} you will have it by market day" when owed(loan) > 0 and not called(actor) once {
     Says "'See that I do,' says {creditor}, going back to the tally. 'There's no shortage of work for someone with nothing to lose. Ask at the inn.'".
@@ -31,7 +32,7 @@ Module origin "What is owed" {
   Relation sized(group).
   Topic where_coin with creditor "Ask {creditor} where a person finds fifty coin" when owed(loan) > 0 and not called(actor)
     and not sized(actor) and not capable(actor, lockwork) once {
-    Says "{creditor} snorts. 'Not by honest work, in ten days: the notice by the well has jobs that will keep you fed. For fifty, you go out where nobody else will go, and {keeper} at {inn} hears where.'".
+    Says "{creditor} snorts. 'Not by honest work, in ten days: the notice by the well has jobs to keep you fed. For fifty, you go out where nobody else will go, and {keeper} at {inn} hears where.'".
     On discuss { Assert sized(actor). Assert spoke(actor). }
   }
   Topic where_coin_thief with creditor "Ask {creditor} where a person finds fifty coin" when owed(loan) > 0 and not called(actor)

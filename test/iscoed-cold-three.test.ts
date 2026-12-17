@@ -64,10 +64,11 @@ describe('the first reference-loop cold round', () => {
     // OR-7530: at Levan's, his talk is a talk; what the company would sell is inside it, never done by talking.
     const levan = rlRows(said(125)).find(o => o.id === 'region__s1_merchant#talk')!;
     expect([levan.label, levan.does ?? '']).toEqual(['Talk to Levan', expect.not.stringMatching(/^sell_/)]);
-    // OR-7534: weary in town, the shrine's pallet is led with, and taken it ends the weariness.
+    // OR-7534: weary in town, the shrine's pallet is led with, and taken it ends the weariness. Led as itself, its
+    // price said, never as a talk titled by it (OR-9890: a talk opened pays nothing).
     const shrine = said(235);
     expect(shrine.offer.primary.map(o => o.label)).toContain(
-      "Talk to Samwise — take a pallet by the shrine's fire, and a bowl of what is in the pot");
+      "Take a pallet by the shrine's fire, and a bowl of what is in the pot from Samwise · 1 coin");
     // OR-7535: the way through the barrow shut says why.
     expect(said(246).scene.lines.join(' ')).toContain('dwellers on it now will not let you by');
     // OR-7531: the captain lied to at T51 falls on the company a day later, and the break is told with its cause.
