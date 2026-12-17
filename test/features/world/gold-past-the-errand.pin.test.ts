@@ -3,6 +3,8 @@ import { EngineHost } from '../../../web/engine/engine-host';
 import { MenuModel } from '../../../src/frame/menu-model';
 import type { Frame } from '../../../src/creation/protocol';
 import { GoldFollower } from '../../support/gold-follower';
+import { GoldBreach } from '../../support/gold-breach';
+import { Walked } from '../../support/walked';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold past the errand (the owner's play of
 // 3 December: "I accepted two quests but nothing was giving me gold anywhere … the quests both petered out and I'm
@@ -40,4 +42,30 @@ describe('World › Gold past the errand', () => {
     expect(there(f)).toBe(true);
     expect(walked.length).toBeGreaterThanOrEqual(4);
   }, 120000);
+  // The errand seen through (OR-9649): the gold on the deployed page, a life come with the lost sister's letter, had
+  // found her cloak-pin at the wood's top and stood there with nothing gold and nothing said, the old stones held and
+  // offered to be taken up. Gold comes only with an aim chosen (the owner, 12 November): none, and what stands said.
+  it("says what stands, never gold, once the sister's cloak-pin is found and nothing is followed", async () => {
+    const host = new EngineHost(() => undefined), c = () => host.played!.campaign;
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 's0', origin: 'lost', opening: 'none',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    const followed = (x: Frame) => x.screen.aims?.find(a => a.followed)?.id;
+    const unled = (x: Frame) => ({ followed: followed(x), gold: GoldFollower.rows(x).filter(r => r.tone === 'gold').length,
+      offered: GoldFollower.rows(x).some(r => r.row.command?.startsWith('follow:')),
+      said: x.leaf.glance?.continuance?.kind === 'frontier' && !!x.leaf.glance.continuance.said });
+    const breaches: string[] = [], walked: string[] = [];
+    for (let n = 0; n < 12 && (n === 0 || followed(f)); n++) {
+      const broke = GoldBreach.of(c(), f.leaf.glance!, f.screen);
+      if (broke) { breaches.push(`${n} at ${f.screen.place.id}: ${broke}`); }
+      const pick = GoldFollower.pick(f);
+      if (!pick?.command) { break; }
+      walked.push(pick.command);
+      f = await Walked.fought(host, pick.command);
+    }
+    expect(walked[0]).toBe('follow:origin__gone');
+    expect(walked.some(w => w.startsWith('take_item(origin__pin'))).toBe(true);
+    expect(breaches).toEqual([]);
+    expect(f.screen.place.id).toMatch(/_wood_top$/);
+    expect(unled(f)).toEqual({ followed: undefined, gold: 0, offered: true, said: true });
+  }, 60000);
 });
