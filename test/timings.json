@@ -2164,6 +2164,7 @@
     "test/small/town-standing.test.ts": 6313,
     "test/small/town-stands-for-its-rooms.test.ts": 732,
     "test/small/trace-kept-steps.test.ts": 398,
+    "test/small/traces-verdict.test.ts": 864,
     "test/small/tracts-variety.test.ts": 709,
     "test/small/trade-drawn.test.ts": 850,
     "test/small/trade-question.test.ts": 168,
