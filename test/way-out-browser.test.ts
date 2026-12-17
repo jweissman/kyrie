@@ -92,8 +92,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         await anew.hover(); await page.mouse.down(); await page.waitForTimeout(1400); await page.mouse.up();
         await page.waitForSelector('[data-action="set-out-now"], .zx [data-row="set-out-now"]');
         await page.locator('[data-action="set-out-now"], .zx [data-row="set-out-now"]').first().click();
-        await page.waitForFunction(() => ['explore', 'prologue'].includes((window as unknown as {
-          kyrieMono: { inspect: () => { mode: string } } }).kyrieMono.inspect().mode), undefined, { timeout: 120000 });
+        await MonoBrowser.entered(page);
         expect(await page.evaluate(() => (window as unknown as { wayOut?: number }).wayOut)).toBe(1);
         expect(errors).toEqual([]);
         await page.close();

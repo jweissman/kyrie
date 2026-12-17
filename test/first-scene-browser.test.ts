@@ -104,7 +104,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way into the first scene', () =
       // The opening as drawn: told pages first (the way into a town), or none, the life opening in its first scene (a
       // stock opening, the oubliette under the mill, played by acts in the dark: OR-7976's walker had waited two
       // minutes on a told page that never comes).
-      await page.waitForSelector('[data-mode="prologue"], [data-mode="explore"]', { timeout: 120000 });
+      await MonoBrowser.entered(page);
       for (let i = 0; i < 12 && !await page.locator('[data-mode="explore"]').count(); i++) {
         await page.waitForTimeout(2600); await Passage.on(page);
       }

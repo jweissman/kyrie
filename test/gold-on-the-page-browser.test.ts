@@ -42,9 +42,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '' });
     page.setDefaultTimeout(8000);
-    await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
-    await page.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
+    // Set out now from the title, as the deployed page begins a life (New Game, then A new life, at once): the spec had
+    // waited three minutes on creation's page, which the title never opens, and pressed a Set out drawn nowhere.
+    await page.waitForSelector('[data-action="begin"]', { state: 'visible', timeout: 120000 });
+    await page.click('[data-action="begin"]');
+    await page.click('[data-action="set-out-now"]');
+    await MonoBrowser.entered(page, ['explore', 'prologue'], 180000);
     const places: string[] = [], marks: number[] = [], seen = new Map<string, number>(), by: string[] = [];
     let stopped: string | undefined;
     for (let n = 0; n < GoldOnThePage.moves; n++) {

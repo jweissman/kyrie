@@ -102,7 +102,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the start holds still', () => {
     expect(shuffled).toEqual([]);
     // Set out, into the opening: watched.
     await d.click('[data-action="start"]');
-    await page.waitForSelector('[data-mode="prologue"], [data-mode="explore"]', { timeout: 120000 });
+    await MonoBrowser.entered(page);
     await Steady.watch(page, 2000, moved);
     expect([...new Set(moved)]).toEqual([]);
     expect(errors).toEqual([]);

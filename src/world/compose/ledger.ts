@@ -18,7 +18,7 @@ export class Ledger {
     ledger.current = ledger.current.apply(commitments.map(c => c.value === undefined
       ? { kind: 'assert' as const, call: ModuleWriter.call(c.fact, ...c.args) }
       : { kind: 'set' as const, call: ModuleWriter.call(c.fact, ...c.args), value: ModuleWriter.number(c.value) }));
-    ledger.commitments.push(...commitments);
+    for (const c of commitments) { ledger.commitments.push(c); }
     return ledger;
   }
   get world(): World { return this.current; }
@@ -62,7 +62,9 @@ export class Ledger {
     });
     this.current = this.current.apply(fresh.map(v => ({ kind: 'set' as const,
       call: ModuleWriter.call(v.fact, ...v.args), value: ModuleWriter.number(v.value) })));
-    this.commitments.push(...fresh.map(v => ({ ...v, by })));
+    // One at a time, never spread as arguments: a region's distances run to thousands, past what a browser's worker
+    // takes as the arguments of one call (OR-9640: s0's first country, Maximum call stack size exceeded).
+    for (const v of fresh) { this.commitments.push({ ...v, by }); }
   }
   // The people the ledger knows of, as a list an author reads: each one who practises a craft, what they practise,
   // and the settlement they live in (practises, dwells), in the order they were committed.
