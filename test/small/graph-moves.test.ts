@@ -2,9 +2,10 @@ import { afterEach, describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PresenterNode } from '../../src/presentation/presenter-graph';
 import { Shut } from '../../src/presentation/shut';
+import { KnownWays } from '../../src/presentation/known-ways';
 
 // The presenter's queries moved onto the presenter graph one at a time (OR-9743, the architecture review of 24
-// December): a thing barring a way (Shut's node). Each is held from
+// December): a thing barring a way (Shut's node), and a search of the known ways (KnownWays' node). Each is held from
 // one world to the next while nothing it read is written, and is the query worked out whole (the eager oracle). A
 // green, a lane off it and a corn-store whose padlock wants lockwork, which no one has.
 const store = `
@@ -40,5 +41,16 @@ describe('the presenter\'s queries on the presenter graph', () => {
     expect(t.world.one('at', 'party')).toBe('t__lane');
     expect(Shut.told(t.campaign)).toBe(false);
     expect(times.get('barred')).toBe(1);
+  });
+  it('holds a search of the known ways where an act writes nothing it read, and checks it once a world', async () => {
+    const t = await Tiny.start(store, { party, horizon: ['probing'] }), times = counted();
+    PresenterNode.oracle = true;
+    const tree = KnownWays.tree(t.campaign, 't__green');
+    expect(tree.order).toEqual(['t__green', 't__lane']);
+    expect(KnownWays.tree(t.campaign, 't__green')).toBe(tree);
+    expect(times.get('ways searched')).toBe(1);
+    await t.perform('wait');
+    expect(KnownWays.tree(t.campaign, 't__green')).toBe(tree);
+    expect(times.get('ways searched')).toBe(1);
   });
 });

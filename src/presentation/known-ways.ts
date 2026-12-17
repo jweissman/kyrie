@@ -8,6 +8,7 @@ import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
 import { type WayInfo, PassageModel } from './passage-model';
+import { PresenterNode } from './presenter-graph';
 import type { Stand } from './stand';
 import type { Chart, Screen } from './screen-types';
 
@@ -30,6 +31,9 @@ export interface Tree { order: string[]; best: Map<string, Way>;
 // where what was added changed nothing of it: see grown), and the tree it found.
 interface Searched { token: string; ways: readonly WayInfo[]; tree: Tree }
 type Flags = { clear: boolean; roam: boolean; barred: boolean };
+// A search asked of the presenter graph: by its key and what it is kept by (token), from where, over what, by whom,
+// and where the company has been, which the known ways turn on (with the streets of a town it has stood in).
+interface SearchAt { key: string; token: string; actor: string; from: string; over: Over; been: string[] }
 
 // The one way-finder over the ways the company knows (AR-21): those it has walked from, been told of, the country's
 // roads (which its folk know), and with wayfinding every road and path of the country (see ChartModel.ways). Every
@@ -45,8 +49,11 @@ export class KnownWays {
   private static readonly read = new WorldMemo<WayInfo[]>();
   // The known ways from each place (see Itineraries.graph).
   static graph(campaign: Campaign, clear = false, roam = false, barred = false): Map<string, WayInfo[]> {
+    return this.grouped(this.known(campaign, roam), { clear, roam, barred });
+  }
+  private static grouped(ways: readonly WayInfo[], flags: Flags): Map<string, WayInfo[]> {
     const graph = new Map<string, WayInfo[]>();
-    for (const w of this.edges(this.known(campaign, roam), { clear, roam, barred }).values()) {
+    for (const w of this.edges(ways, flags).values()) {
       const from = graph.get(w.from);
       if (from) { from.push(w); } else { graph.set(w.from, [w]); }
     }
@@ -189,14 +196,36 @@ export class KnownWays {
   // changes nothing it found (see grown): a step into a shop off the green had searched the whole country again, from
   // every place a journey was planned from, for every frame the page charts (still-1201: most of the map's time).
   static tree(campaign: Campaign, from: string, over: Over = {}): Tree {
-    const actor = campaign.playerActor ?? '', been = [...VisitedPlaces.of(campaign, actor)].sort().join('\u0000');
-    const key = `ways:${actor}:${from}:${this.key(over)}`;
+    const actor = campaign.playerActor ?? '', visited = [...VisitedPlaces.of(campaign, actor)].sort();
+    const key = `ways:${actor}:${from}:${this.key(over)}`, been = visited.join('\u0000');
     const token = KeptParts.keeping ? this.grown(campaign, key, been, { from, over }) : been;
+    if (!over.roam && KeptParts.keeping) {
+      return this.asked(campaign, { key, token, actor, from, over, been: visited });
+    }
     return KeptParts.of(campaign.world, key, token, () => {
       const ways = this.known(campaign, !!over.roam), tree = this.search(campaign, from, over);
       this.searches(campaign.module).set(key, { token, ways, tree });
       return tree;
     });
+  }
+  // A search over the ways known by name alone (not roaming), a node of the presenter graph (OR-9743): keyed by the
+  // search and what it is kept by (see grown), it asks the known ways of their node directly, so that what they read
+  // written (a thing learnt, `knows`: the ways told) and coming out the same keeps the search (early cutoff), where a
+  // part kept by every read under it had searched again: a fifth of the searches of no-lead-round's steps on a1.
+  private static readonly searchNode = new PresenterNode<SearchAt, Tree>('ways searched',
+    { key: KnownWays.searchKey, read: KnownWays.searching });
+  private static searchKey(this: void, at: SearchAt): string { return `${at.key}\u0001${at.token}`; }
+  private static searching(this: void, world: World, at: SearchAt): Tree {
+    const been = KnownWays.streets(world, new Set(at.been));
+    const ways = new ChartModel(world, at.actor, ObservationText.presented(world)).ways(been);
+    return KnownWays.searchOver(world, ways, at.from, at.over);
+  }
+  private static asked(campaign: Campaign, at: SearchAt): Tree {
+    const tree = this.searchNode.of(campaign.world, at), kept = this.searches(campaign.module);
+    if (kept.get(at.key)?.tree !== tree) {
+      kept.set(at.key, { token: at.token, ways: this.known(campaign, false), tree });
+    }
+    return tree;
   }
   // The searches last made, a module's own, the last `lately` asked for kept (as KeptParts keeps the trees).
   private static readonly searched = new WeakMap<Module, Map<string, Searched>>();
@@ -246,13 +275,19 @@ export class KnownWays {
     return true;
   }
   private static key(o: Over): string {
+    // A first leg kept to none of the places (first, empty) is not one kept to none (no first): the two had shared a
+    // key, and a search that could go nowhere was answered by one that went everywhere (the graph's oracle, OR-9743).
     return [o.clear, o.roam, o.barred, o.able].map(x => Number(!!x)).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`
-      + [...o.first ?? []].sort().join(',');
+      + (o.first ? `[${[...o.first].sort().join(',')}]` : '');
   }
   private static search(campaign: Campaign, from: string, over: Over): Tree {
-    const graph = this.graph(campaign, over.clear, over.roam, over.barred), order: string[] = [];
+    return this.searchOver(campaign.world, this.known(campaign, !!over.roam), from, over);
+  }
+  // The search over these ways (see tree), of the world alone.
+  private static searchOver(world: World, ways: readonly WayInfo[], from: string, over: Over): Tree {
+    const graph = this.grouped(ways, { clear: !!over.clear, roam: !!over.roam, barred: !!over.barred });
     const best = new Map<string, Way>([[from, { minutes: 0, legs: [], roads: 0 }]]), done = new Set<string>();
-    const roads = this.roads(campaign), byId = EntityIndex.of(campaign.module.entities).byId;
+    const roads = this.roads(world.module), byId = EntityIndex.of(world.module.entities).byId, order: string[] = [];
     for (const open = [from]; open.length;) {
       open.sort((a, b) => this.sooner(best.get(a)!, best.get(b)!));
       const at = open.shift()!, so = best.get(at)!;
@@ -261,7 +296,7 @@ export class KnownWays {
       if (over.legs !== undefined && so.legs.length >= over.legs) { continue; }
       for (const w of graph.get(at) ?? []) {
         if (!this.takes(w, { over, at, from, byId })) { continue; }
-        const leg = Overland.minutes(campaign, w), was = best.get(w.to);
+        const leg = Overland.minutes({ world }, w), was = best.get(w.to);
         const next = { minutes: so.minutes + leg, roads: so.roads + (roads.has(w.to) ? 1 : 0),
           legs: [...so.legs, { passage: w.passage, way: w.name, from: at, to: w.to, minutes: leg }] };
         if (was && this.sooner(was, next) <= 0) { continue; }
@@ -289,20 +324,23 @@ export class KnownWays {
   // once for the tree, not once for every place a journey is planned to (a screen plans to every lead, road, walk
   // about town and mark on the map, and each had walked the whole of the order: OR-91's profile).
   static firstWithin(tree: Tree, byId: Map<string, Entity>, place: string): string | undefined {
-    if (tree.within?.byId !== byId) {
+    let within = tree.within;
+    if (within?.byId !== byId) {
       const first = new Map<string, string>();
       for (const id of tree.order) {
         if (!first.has(id)) { first.set(id, id); }
         for (const e of Spatial.ancestry(byId, id)) { if (!first.has(e.id)) { first.set(e.id, id); } }
       }
-      tree.within = { byId, first };
+      // Not part of the tree's value (a search kept and one made afresh are alike: PresenterNode.equal).
+      within = { byId, first };
+      Object.defineProperty(tree, 'within', { value: within, writable: true, configurable: true });
     }
-    return tree.within.first.get(place);
+    return within.first.get(place);
   }
   // The roads of the country as places (a road is one place, its stretches each a way onto it): read once a module.
   private static readonly roadsOf = new WeakMap<object, Set<string>>();
-  private static roads(campaign: Campaign): Set<string> {
-    const m = campaign.module, kept = this.roadsOf.get(m);
+  private static roads(m: Module): Set<string> {
+    const kept = this.roadsOf.get(m);
     if (kept) { return kept; }
     const roads = new Set(Object.values(m.charts ?? {}).flatMap(c => Object.keys(c.roads ?? {})));
     this.roadsOf.set(m, roads);

@@ -79,7 +79,7 @@ export class Overland {
     });
   }
   // How long a way is reckoned to take: across water not yet seen, as open ground; else as it takes.
-  static minutes(campaign: Campaign, way: Pick<WayInfo, 'passage'>): number {
+  static minutes(campaign: Pick<Campaign, 'world'>, way: Pick<WayInfo, 'passage'>): number {
     return this.reckoned(way.passage) ? this.ordinary : ActionTime.passage(campaign.world, way.passage);
   }
 }
