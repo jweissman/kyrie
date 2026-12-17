@@ -27,6 +27,7 @@ import { AimStandoff } from './aim-standoff';
 import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { AimKindle } from './aim-kindle';
+import { HeldActs } from './held-acts';
 import type { AimStand } from './aim-stand';
 
 // How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
@@ -246,9 +247,19 @@ export class AimContinuity {
   // company down, aim or none (the lead's ruling, 2 December). With no aim, Wenna bound and senseless in the
   // barrow's recess, no way was led while she was down (Promotion.allowed) and none back, and a company that
   // followed the page waited in the dark for twenty turns (the repetition census's s0 gold-follower).
+  // Else, with an aim held and none followed, offered to be taken up (HeldActs.follow), that is what stands, said,
+  // and never gold (the owner, 12 November: gold comes only with an aim chosen): a life whose errand was seen through
+  // (the sister's cloak-pin taken up at the wood's top) had been led nothing gold and told nothing (OR-9649).
   private static unaimed(campaign: Campaign, screen: Screen, at: Led):
     { acts: Promoted[]; continuance: Continuance } | undefined {
-    if (!at.s.down) { return undefined; }
+    const care = at.s.down ? this.care(campaign, screen, at) : undefined;
+    if (care) { return care; }
+    return HeldActs.follow(screen) ? { acts: at.acts, continuance: { kind: 'frontier', said: this.unfollowed } }
+      : undefined;
+  }
+  static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
+  private static care(campaign: Campaign, screen: Screen, at: Led):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
     const cands = at.cands.filter(c => !c.held), bed = this.bed(campaign, screen, cands);
     const care = AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
     return care?.step ? this.interim(at.acts, care) : undefined;
