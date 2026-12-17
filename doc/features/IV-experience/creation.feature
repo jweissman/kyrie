@@ -714,7 +714,21 @@ Feature: Character creation
   @OR-8427 @P1 @requirement
   Scenario: Creation begins by proposing a whole character, each detail shown and changeable
     Wanted: Creation able to begin from a proposed character: the life drawn whole (people, sign, calling, before, trade, perk, name), its details shown and each changeable by going to its step, taken by the long hold alone, unlike a cold start which shows none. Its fall is held by creation.presses (OR-8378: nine on the reference walk). Acceptance: the proposed life set out in two presses or fewer; the census's count falls | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night-2.md)
-    Status: open (13 Dec)
+    Status: open (13 Dec): the external design review of 24 December asks to go back to any step from the
+      phases (asks/2026-12-24-design-review.md), which this row's changeable details give
+    When: M22-beta, Game
+
+  @OR-9800 @P2 @requirement
+  Scenario: Every page of creation has an instrument of its own
+    Wanted: "Aim for an instrument on EVERY creation page" (the owner, 2 December): the sign has its sky, the calling
+      its wheel and the card its spread, while standing, specialty, learning, the perk, the name and setting out are a
+      title, a list and a note on black, alike at a glance (the external design review of 24 December: "05–18 are
+      nearly indistinguishable at thumbnail scale"). Each step drawn by an instrument the engine hints, mundane first
+      (the standings' emblems, OR-8121; the schools' figures; the perk's glyph large; a name written), on the dark glass,
+      no parchment, no words in a hue, no light behind. Acceptance: the make walk at 1920x1440 and 390x844, each step a
+      silhouette of its own at thumbnail size, looked at page by page | the external design review of 24 December
+      (asks/2026-12-24-design-review.md), on the owner's direction of 2 December
+    Status: open (24 Dec)
     When: M22-beta, Game
 
   @OR-8633 @P2 @requirement

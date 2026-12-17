@@ -145,7 +145,8 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
   @OR-8373 @P1 @requirement
   Scenario: The character page as a game's hero screen, not an administrative sheet
     Wanted: A huge image of the hero intruding from beyond the viewport, their name as the huge title, quick vitals; clear sections for each kind of thing that belongs there (perks, gear, bonds, knowledge…), compact, never scrolled; a lookbook entry of several heroes at different levels to judge it by. Acceptance: the lookbook entry looked at; a cold aesthetic evaluation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
-    Status: open (12 Dec)
+    Status: open (12 Dec): the external design review of 24 December asks the same of the pack and the sheet:
+      firmer sections and larger type, so the rows do not blur (asks/2026-12-24-design-review.md)
     When: M22-beta, Game
 
   @OR-8540 @P1 @direction
