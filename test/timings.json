@@ -2485,6 +2485,7 @@
     "test/small/flight-record-reloaded.test.ts": 610,
     "test/small/spread-arguments.test.ts": 420,
     "test/save-codec-stack.test.ts": 900,
-    "test/small/beyond-the-hex.test.ts": 1100
+    "test/small/beyond-the-hex.test.ts": 1100,
+    "test/small/graph-moves.test.ts": 1080
   }
 }
