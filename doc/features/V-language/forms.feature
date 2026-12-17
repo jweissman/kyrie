@@ -830,7 +830,8 @@ Feature: Authoring forms and their lint
     Wanted: every tool that reads an adventure's .kyr text from its folder (bin/kyrie stats, prose, voice repeats,
       the author lints, the corpus counts) reads its .scene files lowered (SceneTexts), as the suggestions' shapes do
       now | the port of 1 December (scene-1201)
-    Status: open (8 Dec, record-1214): `bin/kyrie verify` (OR-7826) and `bin/kyrie lint`'s sources
+    Status: open (22 Dec, corpus-1222): scripts/corpus-words.ts, the corpus's one count, reads them lowered too
+      (OR-9584) · before: open (8 Dec, record-1214): `bin/kyrie verify` (OR-7826) and `bin/kyrie lint`'s sources
       (src/cli/lint-source.ts) read an adventure's .scene files lowered (SceneTexts); the other tools it names not
       re-checked · before: open (1 Dec)
     When: M22-beta, Instruments
