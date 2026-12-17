@@ -38,6 +38,11 @@ describe('the encyclopedia files each thing by its kind', () => {
     const peoples = Object.keys(kinds.peoples).map(p => `species:${p}`);
     expect(entries('creatures').filter(e => peoples.includes(e.id)).map(e => e.title)).toEqual([]);
     expect(entries('peoples').map(e => e.id)).toContain('species:locatah');
+    // The intelligent kinds the bestiary had filed only as monsters, among the peoples in their own words (OR-9722).
+    const xill = entries('peoples').find(e => e.id === 'species:xill')!;
+    expect([xill.kind, xill.category]).toEqual(['an extraplanar people', 'ontology:life']);
+    expect(xill.facts?.find(([k]) => k === 'Defenses')?.[1]).toBe('resists spells (21)');
+    expect(entries('peoples').find(e => e.id === 'species:yuanti')?.kind).toBe('a people of serpent blood');
   });
   it('tells a creature\'s abilities in its body, its description kept, flee and defend unsaid (OR-7785)', () => {
     const creatures = [...entries('creatures'), ...entries('peoples')].filter(e => e.id.startsWith('species:'));
@@ -45,7 +50,9 @@ describe('the encyclopedia files each thing by its kind', () => {
     expect(creatures.filter(e => e.rules?.some(r => /^(Flee|Defend)\b/.test(r))).map(e => e.title)).toEqual([]);
     const mind = creatures.find(e => e.id === 'species:mind_destroyer')!;
     expect(mind.text?.join(' ')).toContain('octopus');
-    expect(mind.rules?.length).toBeGreaterThan(3);
+    // Its spells one line, each a link to its entry in Magic and never told again (OR-9724).
+    expect(mind.rules?.[0]).toMatch(/^Spells a day: .*\[\[Mind Melt\|ability:psionic_blast\]\]/);
+    expect(mind.rules?.some(r => r.startsWith('Mind Melt:'))).toBe(false);
   });
   // On the books' parchment since the owner's ask of 13 December (OR-8507): light, the dark glass gone from it.
   it('sets its chapters\' tabs on one line at every width, on the books\' parchment (OR-7786, OR-8507)', () => {

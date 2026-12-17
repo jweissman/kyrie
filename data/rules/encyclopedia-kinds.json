@@ -1,5 +1,5 @@
 {
- "about": "How the encyclopedia files what is not plain by its record (the owner's browse, 5 December; OR-7782 to OR-7784). A wonder is a singular thing pointing past the story: an instrument, an engine, a phenomenon, or a relic by explicit mark here; every other thing of power is treasure. The wonders are the countries' (data/generation/scenes/wonders.json), each by its kind. A creature of the bestiary that is a people is filed with the peoples, by the ancestry it is. Held by test/small/encyclopedia-kinds.test.ts.",
+ "about": "How the encyclopedia files what is not plain by its record (the owner's browse, 5 December; OR-7782 to OR-7784). A wonder is a singular thing pointing past the story: an instrument, an engine, a phenomenon, or a relic by explicit mark here; every other thing of power is treasure. The wonders are the countries' (data/generation/scenes/wonders.json), each by its kind. A creature of the bestiary that is a people (an intelligent kind with folk and ways of its own, not a beast nor a monster) is filed with the peoples, by the ancestry it is, or else said by its own words (the owner, 24 December: the xill \"shouldn't be listed purely as monsters but as intelligent species\"; OR-9722). Held by test/small/encyclopedia-kinds.test.ts.",
  "wonders": {
   "instrument": ["arcane_clock", "celestial_map", "celestial_observatory", "magical_sundial", "living_book",
    "enchanted_mirror", "enchanted_flute", "arcane_lantern", "magical_lantern"],
@@ -13,5 +13,5 @@
    "time_dilation", "unearthly_silence"]
  },
  "relics": ["tirions_fury", "sword_of_ages", "aeon_stone", "phoenix_talon", "staff_of_power", "aegis_of_eternity"],
- "peoples": {"locatah": "fishfolk"}
+ "peoples": {"locatah": "fishfolk", "xill": "an extraplanar people", "yuanti": "a people of serpent blood"}
 }

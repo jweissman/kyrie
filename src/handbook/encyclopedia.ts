@@ -9,7 +9,9 @@ import { EncyclopediaKinds } from './encyclopedia-kinds';
 import { EncyclopediaBooks } from './encyclopedia-books';
 import { EncyclopediaEmblems } from './encyclopedia-emblems';
 import { EncyclopediaMagic } from './encyclopedia-magic';
+import { EncyclopediaSpells } from './encyclopedia-spells';
 import { Canon } from '../canon/canon';
+import { CharacterFacts } from '../rules/character-facts';
 
 export interface Chapter { id: string; title: string; lede: string[]; sections: Section[] }
 // A land an adventure lies in, as its own folk and its neighbours speak of it (countries.json): never what is found
@@ -93,7 +95,7 @@ export class Encyclopedia {
       .filter(c => c.sections.length);
     const magic = this.chapters.find(c => c.id === 'magic');
     if (magic) { magic.sections = EncyclopediaMagic.open(magic.sections); }
-    Encyclopedia.peoples(this.chapters);
+    Encyclopedia.peoples(EncyclopediaSpells.cast(this.chapters));
   }
   // A section with its weapons as base weapons and their variants (OR-7783), all the way down.
   private static filed(s: Section): Section {
@@ -105,11 +107,13 @@ export class Encyclopedia {
       !EncyclopediaKinds.people(e) || !met.push(Encyclopedia.person(e))) } : {},
     ...s.sections ? { sections: s.sections.map(x => this.strip(x, met)) } : {} };
   }
-  // A creature that is a people, said as one (a people of the coast, not a beast).
+  // A creature that is a people, said as one: of the ancestry it is (a people, of the fishfolk), else in its own words
+  // (an extraplanar people), never a beast.
   private static person(e: Entry): Entry {
-    const people = EncyclopediaKinds.people(e)!.replaceAll('_', ' ');
-    return { ...e, category: 'ontology:life', kind: `a people, of the ${people}`,
-      ...e.facts ? { facts: e.facts.map(([k, v]) => k === 'Type' ? [k, `a people, of the ${people}`] : [k, v]) } : {} };
+    const people = EncyclopediaKinds.people(e)!, kind = CharacterFacts.given.ancestries()[people]
+      ? `a people, of the ${people.replaceAll('_', ' ')}` : people;
+    return { ...e, category: 'ontology:life', kind,
+      ...e.facts ? { facts: e.facts.map(([k, v]) => k === 'Type' ? [k, kind] : [k, v]) } : {} };
   }
   // The bestiary's peoples moved from the creatures to the ancestries (OR-7784), as met abroad.
   private static peoples(chapters: Chapter[]) {
@@ -172,12 +176,14 @@ export class Encyclopedia {
   // nearly every kind has (flee, defend), which need not be said; its see-also keeps only what is not told.
   private static entry(e: Entry): Entry {
     const told = (e.rulesOf ?? []).filter(r => r.startsWith('ability:'));
-    const rules = (e.rules ?? []).filter((_, i) => !e.rulesOf?.[i] || (e.rulesOf[i]!.startsWith('ability:')
+    const kept = (e.rules ?? []).map((_, i) => i).filter(i => !e.rulesOf?.[i] || (e.rulesOf[i]!.startsWith('ability:')
       ? !Encyclopedia.universal(e.rulesOf[i]!) : (Encyclopedia.shared.get(e.rulesOf[i]!) ?? 0) < 2));
-    const refs = e.refs?.filter(r => !told.includes(r));
+    const rules = kept.map(i => e.rules![i]!), refs = e.refs?.filter(r => !told.includes(r));
+    // What each rule kept tells of, until a creature's spells are linked (EncyclopediaSpells), which lets it go.
+    const rulesOf = e.rulesOf && kept.map(i => e.rulesOf![i] ?? '');
     return { id: e.id, title: e.title, status: e.status, ...e.kind ? { kind: e.kind } : {},
       ...e.facts?.length ? { facts: e.facts } : {}, ...e.abilities ? { abilities: e.abilities } : {},
-      ...rules.length ? { rules } : {},
+      ...rules.length ? { rules } : {}, ...rules.length && rulesOf ? { rulesOf } : {},
       ...e.text?.length ? { text: Encyclopedia.unmade(e.text) } : {}, ...e.parts ? { parts: e.parts } : {},
       ...refs?.length ? { refs } : {},
       ...e.painting ? { painting: e.painting } : {},

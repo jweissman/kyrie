@@ -9,8 +9,10 @@ import { StatBlock } from './stat-block';
 import { FigureMark } from '../presentation/figure-mark';
 
 // A level of a calling as its page sets it out: the level, the experience it is reached at, what it casts with (its
-// slots by spell level, or its power points) and what it brings in kind.
-export interface CallingLevel { level: number; experience: number; casts?: string; gains: string[] }
+// slots by spell level, or its power points), what it brings in kind, and what is taken at it (a perk, a spell, a
+// feat).
+export interface CallingLevel { level: number; experience: number; casts?: string; gains: string[];
+  takes?: string[] }
 // A way of the calling (its specialization: a warrior's bent, a mage's school, a mystic's discipline), a small
 // choosable trait at the making, by name and what it does.
 export interface CallingWay { id: string; name: string; line: string }
@@ -21,16 +23,18 @@ export interface CallingWay { id: string; name: string; line: string }
 // statbox from the catalog as the engine plays it: the hit die, the qualities it leans on and the six it adds to, its
 // saves as those qualities make them, its armour and weapons, what it carries and the coin it brings (none: a life's
 // purse is the life's, OR-257), what it casts with, the skills it brings and those it can take up; its levels from the
-// first to the fifth (or as far as it is built: the mystic's three); its definition and its place among folk, each
-// written for it (data/catalog/classes.json); and its ways. What every calling has alike (Defend; a hit die and a
-// quality point at every level; a save as a d20 and its quality) is not said again on each.
+// first to the twentieth (OR-9720; or as far as it is built: the mystic's three), what each brings and what is taken;
+// its definition and its place among folk, each written for it (data/catalog/classes.json); and its ways. What every
+// calling has alike (Defend; a hit die and a quality point at every level; a save as a d20 and its quality) is not
+// said again on each.
 export class CallingPage {
-  static readonly top = 5;
+  // To the twentieth (the owner, 24 December: "Classes need feats/xp details going up to lvl 20"; OR-9720).
+  static readonly top = Progression.top;
   static readonly six = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'] as const;
   // The save each quality is read by, as the rules group them (FixedStatBlock.families).
   static readonly saves: Readonly<Record<string, string>> = { strength: 'Fortitude', constitution: 'Fortitude',
     dexterity: 'Reflex', intelligence: 'Will', wisdom: 'Will', charisma: 'Will' };
-  // How far its levels are built: five, or as many as its power points are given for (the mystic's three, OR-2440).
+  // How far its levels are built: twenty, or as many as its power points are given for (the mystic's three, OR-2440).
   static levelled(c: CharacterClass): number {
     return Math.min(CallingPage.top, c.powers?.points.length ?? CallingPage.top);
   }
@@ -95,16 +99,36 @@ export class CallingPage {
     const weights = p.weights?.length ? ` (${p.weights.join(' or ')})` : '';
     return `${HandbookText.capital(kinds.join(', ') || 'none')}${weights}`;
   }
-  // Its levels, the first to the last built: what each brings in kind, and what it casts with.
+  // Its levels, the first to the last built: what each brings in kind, what it casts with, and what is taken at it.
   static levels(id: string, c: CharacterClass): CallingLevel[] {
     const rows = Progression.levels(id).slice(0, CallingPage.levelled(c));
+    let feats = 0;
     return rows.map(r => {
-      const casts = c.spellcasting ? `${r.slots.map((n, i) => `${n} of level ${i + 1}`).join(', ')}`
+      // Its slots as a reference's table sets them, the first level's first: 4/2/1.
+      const casts = c.spellcasting ? r.slots.join('/')
         : c.powers ? `${c.powers.points[r.level - 1]} power points` : undefined;
       const first = r.level === 1 ? CallingPage.first(c) : [];
-      const gains = [...first, ...r.gains.filter(g => !/^level \d+ spells$/.test(g))];
-      return { level: r.level, experience: Advancement.threshold(r.level), ...casts ? { casts } : {}, gains };
+      const gains = [...first, ...r.gains.filter(g => !/^level \d+ spells$/.test(g) && !/^a feat\b/.test(g))];
+      const feat = CallingPage.feat(id, r.level, feats);
+      if (feat) { feats++; }
+      const takes = r.level > 1 ? ['a perk', ...CallingPage.specialist(c) ? ['a spell'] : [], ...feat ? [feat] : []] : [];
+      return { level: r.level, experience: Advancement.threshold(r.level), ...casts ? { casts } : {}, gains,
+        ...takes.length ? { takes } : {} };
     });
+  }
+  // Whether its ways each open a tradition's spells, so that every level gained teaches one (Advancement.specialist).
+  private static specialist(c: CharacterClass): boolean {
+    return (c.specializations ?? []).some(t => CallingPage.traits[t]?.spellAccess);
+  }
+  // The feat a level offers, as the rules offer it (Advancement.train, Advancement.offered): at every fifth level short
+  // of the twentieth, one of the calling's feats of that level or below that does something, while one is left after
+  // those taken at the fifths before; said with every feat it may be.
+  static feat(id: string, level: number, taken: number): string | undefined {
+    if (level % 5 !== 0 || level >= Progression.top) { return undefined; }
+    const open = Object.values(CallingPage.traits).filter(t => t.category === 'feat' && !t.unsupported
+      && !Advancement.inert(t) && t.requires?.class === id && (t.requires?.level ?? 1) <= level)
+      .map(t => t.name).sort((a, b) => a.localeCompare(b));
+    return open.length > taken ? `a feat: ${CallingPage.either(open)}` : undefined;
   }
   // What it begins knowing, by name: its own techniques, and the arts that come with its way (Defend is every
   // calling's, not said).
@@ -156,7 +180,8 @@ export class CallingPage {
     const { see, anchor } = own;
     const figure = e.figure ? FigureMark.svg(e.figure, { size: 'icon', root: '../', own: 'entry-figure' }) : '';
     const levels = (e.levels ?? []).map(l => `<tr><td>${l.level}</td><td>${l.experience}</td>${
-      e.levels!.some(x => x.casts) ? `<td>${esc(l.casts ?? '')}</td>` : ''}<td>${esc(l.gains.join('; ') || '—')}</td></tr>`).join('');
+      e.levels!.some(x => x.casts) ? `<td>${esc(l.casts ?? '')}</td>` : ''}<td>${esc(l.gains.join('; ') || '—')}</td>`
+      + `<td>${esc(l.takes?.join('; ') || '—')}</td></tr>`).join('');
     const casts = e.levels?.some(x => x.casts) ? `<th>${e.levels.some(x => /power/.test(x.casts ?? '')) ? 'Powers' : 'Slots'}</th>` : '';
     const classId = e.id.startsWith('class:') ? e.id.slice('class:'.length) : '';
     const { epigram, prose } = CallingPage.told(e.text ?? []);
@@ -165,7 +190,7 @@ export class CallingPage {
     return `<article class="item entry calling-page" id="${anchor}"><h3>${figure}${esc(e.title)}</h3>`
       + (epigram ? `<p class="epigram">${esc(epigram)}</p>` : '')
       + (own.kind ?? (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : '')) + (StatBlock.html(e, esc) ?? '')
-      + `<div class="scroll"><table class="levels"><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th></tr>`
+      + `<div class="scroll"><table class="levels"><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th><th>Takes</th></tr>`
       + `</thead><tbody>${levels}</tbody></table></div>`
       + (classId ? CallingPage.aspects(classId, e.ways ?? [], esc) : '')
       + (e.rules?.length ? `<div class="rules"><p class="label">Rules</p>${e.rules.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : '')

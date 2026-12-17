@@ -23,6 +23,8 @@ type Row = NonNullable<CreationEntry['groups']>[number]['rows'][number];
 // people's gifts by birth, a calling's first abilities), then what comes later. The fuller words are the
 // encyclopedia's. Each is written once: steps() is asked at every press, and a choice answers in milliseconds.
 export class CreationEntries {
+  // How many of a calling's levels its card says the later gifts of: the first five, as its page had set them out.
+  static readonly soon = 5;
   // Kept for each installation (OR-8702, campaign isolation): an entry is made of the installation's own ancestry,
   // calling or trade and its facts, so two campaigns in one process each have their own.
   private static made = new WeakMap<object, Map<string, CreationEntry | undefined>>();
@@ -77,8 +79,9 @@ export class CreationEntries {
       const found = c.entry, k = Callings.table()[c.id];
       if (!found || !k) { return undefined; }
       const knows = k.abilities.map(a => Identities.given.resolve('abilities', a)).filter(a => a !== 'defend');
-      // What its later levels bring in kind, as its page sets them out (the reference's, OR-2513).
-      const later = (found.levels ?? []).slice(1).flatMap(l => l.gains.map(g => `${g} (${l.level})`));
+      // What its next levels bring in kind, as its page sets them out (the reference's, OR-2513): the first few, which
+      // a life chosen now will meet; the page itself goes on to the twentieth (OR-9720).
+      const later = (found.levels ?? []).slice(1, CreationEntries.soon).flatMap(l => l.gains.map(g => `${g} (${l.level})`));
       const plain = c.armour === 'clothing' ? 'no armour' : c.armour === 'any armour' ? c.armour : undefined;
       const box = CreationEntries.fact.bind(null, { ...found, facts: found.statbox ?? found.facts });
       return { play: [`d${c.hitDie} hit die`, ...plain ? [plain] : [], ...c.casts ? [`casts by ${Words.upper(c.casts)}`] : []]

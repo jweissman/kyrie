@@ -11,7 +11,10 @@ import { EncyclopediaBooks, type Book } from './encyclopedia-books';
 import { EncyclopediaShelf } from './encyclopedia-shelf';
 import { EncyclopediaPlates } from './encyclopedia-plates';
 import { EncyclopediaEmblems } from './encyclopedia-emblems';
+import { EncyclopediaSpells } from './encyclopedia-spells';
+import { BookFeats } from '../presentation/book-feats';
 import { EncyclopediaWords } from './encyclopedia-words';
+import { EncyclopediaGathering } from './encyclopedia-gathering';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
 import { Identity } from '../presentation/identity';
 import { EncyclopediaManual } from './encyclopedia-manual';
@@ -38,10 +41,13 @@ export class EncyclopediaHtml {
   private readonly contents: EncyclopediaContents;
   constructor(readonly book: Encyclopedia) {
     this.where = book.where();
-    this.ruleNames = new Set([...this.where.values()].map(entry => entry.title.toLowerCase()));
+    this.ruleNames = new Set([...this.where.values()].map(entry => entry.title.toLowerCase())
+      .concat(EncyclopediaSpells.daily.toLowerCase()));
     this.contents = new EncyclopediaContents(book.chapters);
     this.shelf = new EncyclopediaShelf(book.chapters, ss => EncyclopediaHtml.count(ss));
   }
+  private gathered?: EncyclopediaGathering;
+  private get gathering(): EncyclopediaGathering { return this.gathered ??= new EncyclopediaGathering(this.book); }
   private readonly shelf: EncyclopediaShelf;
   static readonly title = EncyclopediaShelf.title;
   private static esc(s: string): string { return HandbookHtml.esc(s); }
@@ -97,13 +103,14 @@ export class EncyclopediaHtml {
   }
   // A book's own page: its subjects as cards, then its index for whoever would wander.
   bookPage(b: Book): string {
-    const body = `<main class="landing">${this.shelf.book(b, this.contents.index(b, c => EncyclopediaHtml.count(c.sections)))}</main>`;
+    const body = `<main class="landing">${this.shelf.book(b, this.gathering.book(b)
+      + this.contents.index(b, c => EncyclopediaHtml.count(c.sections)))}</main>`;
     return this.page(`${b.title} · ${EncyclopediaHtml.title}`, body, b.id);
   }
   chapter(c: Chapter): string {
     const lead = c.lede.map(p => `<p class="lede">${EncyclopediaHtml.esc(p)}</p>`).join('');
     const body = `<main class="layout" id="book"><header class="chapter-head">${EncyclopediaContents.over(c)}`
-      + `<h1>${EncyclopediaHtml.esc(c.title)}</h1>${lead}</header>`
+      + `<h1>${EncyclopediaHtml.esc(c.title)}</h1>${lead}${this.gathering.chapter(c.id)}</header>`
       + `<aside class="toc"><input type="search" id="find" placeholder="Search ${
         EncyclopediaHtml.esc(c.title.toLowerCase())}" aria-label="Search chapter">`
       + `<details id="chapter-contents" open><summary>Contents</summary><nav aria-label="Contents">${
@@ -170,8 +177,9 @@ export class EncyclopediaHtml {
       : EncyclopediaHtml.emblem(id, className);
   }
   private entry(e: Entry): string {
-    const see = [...new Set(e.refs ?? [])].filter(id => id !== e.id).map(id => this.link(id)).filter(Boolean);
-    const also = see.length ? `<p class="see"><span class="label">See also</span> ${see.join(', ')}</p>` : '';
+    const also = BookFeats.groups(e).map(([head, ids]) => [head, ids.map(id => this.link(id)).filter(Boolean)] as const)
+      .filter(([, see]) => see.length).map(([head, see]) => `<p class="see"><span class="label">${head}</span> ${
+        see.join(', ')}</p>`).join('');
     // A calling's, a page deep (OR-2513).
     if (e.levels) {
       // Its figure by its name (OR-2512), its drawn emblem on its kind line.
@@ -274,6 +282,7 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
 ${StatBlock.css('var(--ink)')}
 ${EncyclopediaContents.css}
 ${CallingPage.css}
+${EncyclopediaGathering.css}
 .entry .text { font-style: italic; margin: 8px 0; } .entry .text.part { font-style: normal; }
 /* What is read held to a measure (OR-5145: 45 to 75 characters a line), however wide the leaf. */
 .entry :is(.text, .kind, .see, dl), .rules p { max-width: 66ch; }

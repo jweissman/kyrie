@@ -1,7 +1,9 @@
 import tongues from 'languages';
 import peoples from '../../data/generation/tables/peoples.json';
 import folk from '../../data/generation/scenes/folk.json';
+import atlas from '../../data/imbar/atlas.json';
 import { Canon } from '../canon/canon';
+import { CharacterFacts } from '../rules/character-facts';
 import { HandbookText } from './text';
 import { CommonNames } from '../world/common-names';
 import { PlaceNames } from '../world/place-names';
@@ -43,6 +45,40 @@ export class PeopleFacts {
   private static names(id: string): string | undefined {
     const given = (folk.given as Record<string, Record<string, string[]>>)[id];
     return given ? ['she', 'he', 'they'].flatMap(k => (given[k] ?? []).slice(0, 3)).join(', ') : undefined;
+  }
+  // What more its page tells (the owner, 24 December: "Ancestries need more information. Maybe we should add a few
+  // more sections to each one"; OR-9721), each read from a record the world is made from, after its one account and
+  // never splitting it (OR-8552): the countries of Imbar it is the folk of (the strategic atlas), the peoples it lives
+  // beside, country by country (the region tables), and how the towns say it came (the tables a town is told from),
+  // framed as told. A people no record speaks of has none of them: what is missing is the data's, never filled here.
+  static readonly heads = ['Their country', 'Neighbours', 'As the towns tell it'] as const;
+  static parts(id: string): [string, string][] {
+    const countries = atlas.countries.filter(c => c.ancestry === id)
+      .map(c => `${c.name}: ${c.facts.polity}${c.facts.people ? `; ${c.facts.people}` : ''}.`);
+    const beside = this.beside(id), came = (peoples.peopleCame.groups as Record<string, string[]>)[id] ?? [];
+    const told = came.map(x => x.replaceAll('{trade}', 'work').replaceAll('{majority}', 'folk they live among'));
+    const [country, neighbours, towns] = this.heads;
+    return [...countries.length ? [[country, countries.join(' ')] as [string, string]] : [],
+      ...beside.length ? [[neighbours, `${beside.join('; ')}.`] as [string, string]] : [],
+      ...told.length ? [[towns, `${told.length > 1 ? `In one town they ${told[0]}; in another, they ${
+        told[1]}` : `They ${told[0]}`}.`] as [string, string]] : []];
+  }
+  // The peoples it shares a country with, by terrain: "In mountain country, human folk, gnomes and birdfolk".
+  private static beside(id: string): string[] {
+    const groups = Object.entries(peoples.regionPeoples.groups as Record<string, Settled[]>);
+    return groups.flatMap(([terrain, g]) => {
+      const with_ = [...new Set(g.filter(x => x.majority === id || x.others.includes(id))
+        .flatMap(x => [x.majority, ...x.others]))].filter(x => x !== id).map(x => this.folk(x));
+      return with_.length ? [`in ${terrain} country, ${this.and(with_)}`] : [];
+    }).map((x, i) => i ? x : x.charAt(0).toUpperCase() + x.slice(1));
+  }
+  // A people said as many: the region tables' word for its folk, else its name.
+  private static folk(id: string): string {
+    return (peoples.folkWord.groups as Record<string, string[]>)[id]?.[0]
+      ?? `${(CharacterFacts.given.ancestries()[id]?.name ?? id).toLowerCase()} folk`;
+  }
+  private static and(xs: string[]): string {
+    return xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0]!;
   }
   private static listed(terrains: string[]): string {
     const words = terrains.map(t => `${t} country`);

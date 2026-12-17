@@ -45,7 +45,9 @@ describe('the Encyclopedia of Imbar', () => {
     const creatures = html.chapter(book.chapters.find(c => c.id === 'creatures')!);
     expect(creatures).toContain('class="item entry creature-entry"');
     expect(creatures).toContain('class="creature-facts"');
-    expect(creatures).toContain('<b class="rule-name">Charm Person.</b>');
+    // A creature's spells linked to their entries in Magic, never told again (OR-9724).
+    expect(creatures).toContain('<b class="rule-name">Spells a day.</b>');
+    expect(creatures).toContain('<a class="wikilink" href="magic.html?entry=ability-charm">Charm Person</a>');
     expect(creatures).toContain('2d6 + 2 × level radiant damage');
     expect(creatures).not.toContain('<b class="rule-name">2d6');
     const unicorn = /<article class="item entry creature-entry" id="species-unicorn">[^]*?<\/article>/

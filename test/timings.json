@@ -503,6 +503,7 @@
     "test/features/world/a-wonder.pin.test.ts": 1945,
     "test/features/world/aim-lead.pin.test.ts": 2848,
     "test/features/world/ash-count-staged.pin.test.ts": 5759,
+    "test/features/world/bestiary-pages.pin.test.ts": 920,
     "test/features/world/debt-chains.pin.test.ts": 47640,
     "test/features/world/delay-costs.pin.test.ts": 5241,
     "test/features/world/exploration.pin.test.ts": 1273,

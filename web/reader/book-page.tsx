@@ -13,6 +13,7 @@ import { CreationCards } from './creation/creation-cards';
 import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
 import { BooksSeasoned } from './books-seasoned';
 import { Glyphs } from './creation/glyphs';
+import { BookFeats } from '../../src/presentation/book-feats';
 
 // How a row of the books is taken: by its act (PageActs) in the books' own pages; over the game (EncyclopediaOverlay),
 // a page of the book is opened where the overlay stands, and the way out of the books puts it away.
@@ -31,7 +32,7 @@ export class BookPage {
     const at = asked ?? app.state.book ?? BookPages.shelf, take = go ?? PageActs.take.bind(PageActs, app);
     const page = BookPages.page(at, { ...BookContent.sources(app), ...within ? { within } : {} }, app.state.options,
       BooksSeasoned.read()), leaf = page.leaf;
-    const cards = page.hints.present === 'cards' ? page.rows.filter(r => r.group && r.group !== 'See also') : [];
+    const cards = page.hints.present === 'cards' ? page.rows.filter(r => r.group && !BookFeats.heads.has(r.group)) : [];
     const rows = page.rows.filter(r => !cards.includes(r));
     const theme = page.hints.theme === 'books' || page.hints.theme === 'folio' ? page.hints.theme : undefined;
     // Over the game, a page of its own beside the game's (its id the game's #page's no longer).

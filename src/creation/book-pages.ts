@@ -6,6 +6,7 @@ import { OpeningPages, type EnginePage, type PageRow, type Settings } from './op
 import { Books as EncyclopediaBooks, type Book, type BookData } from '../presentation/books';
 import { BookEntries } from './book-entries';
 import { Identity } from '../presentation/identity';
+import { BookFeats } from '../presentation/book-feats';
 
 // A page of the encyclopedia in the frame (BookPages.page): a calling's, a people's or a perk's, its figure by its
 // name, its line in play, and its page a page deep (CreationEntries: a calling's statbox, its levels, its account and
@@ -73,7 +74,8 @@ export class BookPages {
     if (book) { return { ...BookPages.book(book, from), hints: { ...hints, present: 'cards' } }; }
     // Every subject, section and entry of the book's content its own page (OR-8504), its cards as cards.
     const entries = BookEntries.page(at, from.book);
-    if (entries) { return { ...entries, hints: { ...hints, ...entries.rows.some(r => r.group && r.group !== 'See also')
+    const carded = entries?.rows.some(r => r.group && !BookFeats.heads.has(r.group));
+    if (entries) { return { ...entries, hints: { ...hints, ...carded
       ? { present: 'cards' as const } : {} } }; }
     const [key, id] = BookPages.split(at), chapter = key ? BookPages.chapter(key, catalog) : undefined;
     if (key && chapter && id !== undefined) {

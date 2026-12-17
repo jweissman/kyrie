@@ -87,6 +87,25 @@ Feature: Peoples and ancestries
     Wanted: An ancestry's page has more to say: a few more sections (homeland, society, bearing, relations, names),
       each read from the people's records, so that the page is the design view of the people | The owner, 24 December
       (asks/2026-12-24-encyclopedia-notes.md)
+    Spec: test/features/character/peoples-told.pin.test.ts
+    In: Character › Each people told by where it lives, how it lives, and a life begun as one
+    Test: tells every people as one account, where it lives and how many among it, never under heads
+    Status: closed (24 Dec, books-1224): after its one account (never split: OR-8552), an ancestry's page tells what
+      more its records hold under heads of their own (PeopleFacts.parts), each read from a record the world is made
+      from: Their country (the strategic atlas's countries it is the folk of: Iscoed and Rìerdan, Brynach), Neighbours
+      (the region tables' peoples it shares a country with, by terrain) and As the towns tell it (the tables a town says
+      how its folk came from, framed as told); the same page in creation's book. Thirteen peoples have them; the nine
+      no record settles have none (OR-9728)
+    When: M22-beta, World
+
+  @OR-9728 @P2 @requirement
+  Scenario: Every people has the records its page reads
+    Wanted: Nine peoples have no record of where they settle, beside whom, or how the towns say they came (the goblin,
+      glimmerkin, gnoll, minotaur, ogre, merfolk, fishfolk, kobold and troll: catalogued before they are placed,
+      direction-2026-11-28-peoples.md), so their pages end with their account (OR-9721). Wanted, as their placement
+      lands: each in the region tables, with its two tellings of how it came; a country of the strategic atlas for
+      the peoples that have one. No people has a record of its faith or its gods yet: one would give each page its
+      gods | books-1224, read from the peoples' pages (24 December)
     Status: open (24 Dec)
     When: M22-beta, World
 
@@ -96,4 +115,20 @@ Feature: Peoples and ancestries
       not purely as monsters; the same for every intelligent kind filed only as a creature. No start as one: every
       start is human for now | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
     Status: open (24 Dec)
+
+  Scenario: The xill are an intelligent people a life can set out as
+    Wanted: The xill are an intelligent people with extraplanar traits, filed among the peoples, not only as a
+      monster; and so is any other intelligent kind filed only as a monster. Not a people a life sets out as (the
+      owner's correction the same day: "I didn't mean you should be able to start as the Xill, just that they
+      shouldn't be listed purely as monsters but as intelligent species") | The owner, 24 December
+      (asks/2026-12-24-encyclopedia-notes.md)
+    Spec: test/small/encyclopedia-kinds.test.ts
+    In: the encyclopedia files each thing by its kind
+    Test: files the bestiary's peoples with the peoples, never the beasts (OR-7784)
+    Status: closed (24 Dec, books-1224): filed in data (data/rules/encyclopedia-kinds.json, the bestiary's peoples):
+      the xill as an extraplanar people and the yuan-ti (the catalog's one humanoid kind) as a people of serpent blood,
+      both among the Peoples met abroad beside the locathah, said in their own words where no ancestry is theirs; their
+      stat blocks kept (the xill's spell resistance 21). Creation untouched. Not moved: the fey (dryad, nymph, satyr,
+      pixie, sprite, lillend), the celestials, demons, dragons and the mind destroyer, intelligent but kinds met one by
+      one rather than folk with ways of their own. The xill's other SRD powers are OR-9729
     When: M22-beta, World

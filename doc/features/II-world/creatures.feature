@@ -72,14 +72,26 @@ Feature: Creatures with lore
       once a long rest), never spelling a common spell out; only an ability truly its own is written out, and the room
       freed goes to the creature: its habitat, behaviour and society | The owner, 24 December
       (asks/2026-12-24-encyclopedia-notes.md)
-    Status: open (24 Dec)
+    Spec: test/features/world/bestiary-pages.pin.test.ts
+    In: World › The bestiary read as a design instrument
+    Test: links a creature's spells to Magic with how often it casts them, never defining them again (OR-9724)
+    Status: closed (24 Dec, books-1224): a creature's spells are one line, "Spells a day: 2 + its level, back after a
+      night's rest, from among" each spell a link to its entry in Magic (EncyclopediaSpells), its own uses a day said
+      where it names fewer; the "Spells a day" fact folded into it; what is its own (a bite, a breath, a scream) still
+      told whole. 5,502 words freed across the 140 creature pages (26,430 to 20,928). How often is the game's: a
+      calling-less creature spends a casting on every spell, its cantrips too (OR-9727)
     When: M22-beta, World
 
   @OR-9725 @P2 @requirement
   Scenario: A creature's feats are headed Feats
     Wanted: The creature page's section listing its feats is headed "Feats", not "See also", its wikilinks to the
       traits kept | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
-    Status: open (24 Dec)
+    Spec: test/features/world/bestiary-pages.pin.test.ts
+    In: World › The bestiary read as a design instrument
+    Test: heads a creature's traits "Feats", each still a link, in the book apart and in the frame (OR-9725)
+    Status: closed (24 Dec, books-1224): a creature's traits stand under "Feats", each a link to its entry; its kin
+      (the kinds altered from it, the kind it is altered from) under "See also"; the same heads for the frame's rows
+      (BookFeats), never its cards
     When: M22-beta, World
 
   @OR-9726 @P2 @direction
@@ -87,5 +99,30 @@ Feature: Creatures with lore
     Wanted: Creatures want more unique behaviour, profile and abilities, differentiated more broadly: some will come
       with the SRD made accurate; the encyclopedia is read as the design instrument that shows where kinds blur | The
       owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+    How: an instrument first (books-1224): bun scripts/creature-likeness.ts reads the bestiary as its pages read and
+      marks each kind alike (the same abilities and traits as another's), bare (none of its own), without a habitat,
+      without a bearing (no temperament) or templated (its description the generator's). Its first reading, 24
+      December: 134 kinds; alike 15, bare 72, no habitat 44, no bearing 91, templated 37. Shared signatures: the drake,
+      wyrm and wyvern; the angel and deva; the dryad and nymph; the elemental and mephit; the centipede and snake; the
+      wolf and hook-claw; the rhinoceros and three-horn. Blurred most: the angel, deva and mephit (four marks each); the
+      archon, automaton, balor, clockwork soldier, colossus, fiend, ifrit and marilith (no habitat, no bearing, templated)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9727 @P2 @requirement
+  Scenario: A creature casts its cantrips at will
+    Wanted: The SRD's innate spellcasting gives a monster's cantrips and lesser powers at will and the rest so many a day
+      each; here a calling-less creature spends one of its castings a day on every spell of its kind, its cantrips too
+      (DailyUses.innate), while the cantrip's own entry in Magic says "cast at will". Wanted: a creature's cantrips at
+      will, its page saying so beside its castings a day (OR-9724's line), SRD-accurate | books-1224, read from the
+      creatures' pages (24 December)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9729 @P2 @requirement
+  Scenario: The xill carry their extraplanar powers
+    Wanted: The xill are filed among the peoples (OR-9722), but of the SRD xill's extraplanar powers only the spell
+      resistance is in the record: no planewalk (Su), no implanting of eggs, no four-armed grapple. Wanted: those
+      written as abilities, SRD-accurate, so that the people's page tells them | books-1224 (24 December)
     Status: open (24 Dec)
     When: M22-beta, World

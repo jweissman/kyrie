@@ -7,6 +7,7 @@ import { CreationCards } from '../../../web/reader/creation/creation-cards';
 import { Typography } from '../../../src/presentation/typography';
 import { CallingPage } from '../../../src/handbook/calling-page';
 import { Canon } from '../../../src/canon/canon';
+import { Advancement } from '../../../src/rules/advancement';
 import { CanonVocabulary } from '../../../src/canon/canon-vocabulary';
 import { CatalogContext } from '../../../src/item-catalog';
 import { Handbooks } from '../../../src/handbook/handbooks';
@@ -42,11 +43,18 @@ describe('Character › Each calling\'s page, a page deep', () => {
       expect([card.id, entry.statbox!.map(([k]) => k).filter(k => lines.includes(k))]).toEqual([card.id, lines]);
       expect(entry.statbox!.find(([k]) => k === 'Hit die')![1]).toBe(`d${c.hitDie}`);
       expect(entry.scores!.map(([k]) => k)).toEqual(['Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha']);
-      // To the fifth level, or as far as it is built (the mystic's three, OR-2440).
-      const top = card.id === 'mystic' ? 3 : 5;
+      // To the twentieth level (OR-9720), or as far as it is built (the mystic's three, OR-2440), each by the
+      // experience the rules' table reaches it at, and what is taken at it: a perk at every level after the first, a
+      // feat at the fifths where the calling has one left.
+      const top = card.id === 'mystic' ? 3 : 20;
       const levels = Array.from({ length: top }, (_, i) => i + 1);
       expect([card.id, entry.levels!.map(l => l.level)]).toEqual([card.id, levels]);
+      expect([card.id, entry.levels!.map(l => l.experience)])
+        .toEqual([card.id, levels.map(l => Advancement.threshold(l))]);
+      expect([card.id, entry.levels!.slice(1).every(l => l.takes?.[0] === 'a perk')]).toEqual([card.id, true]);
       expect(entry.levels![0]!.gains[0]).toMatch(/^Begins knowing /);
+      const feats = entry.levels!.flatMap(l => (l.takes ?? []).filter(t => t.startsWith('a feat')).map(() => l.level));
+      expect([card.id, feats.every(l => l % 5 === 0 && l < 20)]).toEqual([card.id, true]);
       // Its definition, then its place among folk, one account, never under heads; each paragraph short.
       expect(entry.text![0]).toEqual({ text: c.defined! });
       expect([card.id, entry.text!.slice(1)]).toEqual([card.id, account(card.id).map(text => ({ text }))]);
@@ -65,7 +73,7 @@ describe('Character › Each calling\'s page, a page deep', () => {
       const html = renderToStaticMarkup(createElement(CreationCards.Book, { card, section: 'Callings',
         back: () => undefined, before: card, after: card, page: () => undefined, out: 'All the callings' }));
       expect(html).toContain('data-region="statbox"');
-      expect((html.match(/<tr data-level="\d"/g) ?? []).length).toBe(card.entry!.levels!.length);
+      expect((html.match(/<tr data-level="\d+"/g) ?? []).length).toBe(card.entry!.levels!.length);
       expect(html).not.toContain('run-in');
       expect(html).toContain(`<p class="book-para">${Typography.curl(account(card.id)[0]!)}`);
       expect(html.includes('data-region="ways"')).toBe((card.entry!.ways ?? []).length > 0);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { CompanyChapters } from '../../src/handbook/phb-company';
 import { StatBlock } from '../../src/handbook/stat-block';
+import { PeopleFacts } from '../../src/handbook/phb-peoples';
 import { CatalogContext } from '../../src/item-catalog';
 
 // An ancestry's entry is a stat block (the owner, 18 November, OR-83: "Ancestries especially seem like they need a SRD
@@ -22,9 +23,12 @@ describe('the encyclopedia\'s peoples and callings', () => {
       expect([e.id, facts.has('Folk of') || facts.has('Lives among others in')
         || unsettled.includes(e.id.replace('ancestry:', ''))]).toEqual([e.id, true]);
       // Its description, then one continuous account of how it looks, where and how it lives (OR-1801); a people a
-      // life may begin as, how it is seen and what that means too (OR-1802), woven, never under heads (OR-8552).
-      expect([e.id, (e.text?.length ?? 0) >= (e.kind === 'playable ancestry' ? 4 : 3), e.parts]).toEqual([e.id, true,
-        undefined]);
+      // life may begin as, how it is seen and what that means too (OR-1802), woven, never under heads (OR-8552); what
+      // more its records tell after it under heads of their own (OR-9721), none for a people no record settles.
+      expect([e.id, (e.text?.length ?? 0) >= (e.kind === 'playable ancestry' ? 4 : 3),
+        (e.parts ?? []).every(([h]) => (PeopleFacts.heads as readonly string[]).includes(h)),
+        unsettled.includes(e.id.replace('ancestry:', '')) ? e.parts : 'settled']).toEqual([e.id, true, true,
+        unsettled.includes(e.id.replace('ancestry:', '')) ? undefined : 'settled']);
     }
     const human = new Map(entries.find(e => e.id === 'ancestry:human')!.facts);
     expect(human.get('Tongue')).toMatch(/^Common/);

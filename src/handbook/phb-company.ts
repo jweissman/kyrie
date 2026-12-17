@@ -30,6 +30,8 @@ export class CompanyChapters {
       rules: a.traits.flatMap(t => HandbookText.trait(t)),
       // One continuous account after its description, never under heads (OR-8552).
       text: [a.description, ...a.account ?? []],
+      // And what more its records tell, each under its head, after the account (OR-9721).
+      ...PeopleFacts.parts(id).length ? { parts: PeopleFacts.parts(id) } : {},
       notes: HandbookStatus.notes(a),
       refs: [...a.classes.filter(c => Canon.classes[c]?.playable).map(c => `class:${c}`), ...a.traits.map(t => `trait:${t}`)] }));
     return { id: 'ancestries', title: 'Ancestries', intro: ['A companion\'s ancestry adds to their qualities, decides which '

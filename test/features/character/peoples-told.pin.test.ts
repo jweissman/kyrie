@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { CompanyChapters } from '../../../src/handbook/phb-company';
+import { PeopleFacts } from '../../../src/handbook/phb-peoples';
 import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import type { Setting } from '../../../src/creation/protocol';
@@ -14,6 +15,7 @@ const peoples = CompanyChapters.ancestries().entries ?? [];
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'told', names)] };
+const heads = new Set<string>(PeopleFacts.heads);
 const counted = new RegExp('\\b(few|fewer|dozen|hundreds?|thousand|twenty|thirty|forty|fifty|two|three|four|five|'
   + 'counted|numerous|one)\\b', 'i');
 
@@ -21,7 +23,9 @@ describe('Character › Each people told by where it lives, how it lives, and a 
   it('tells every people as one account, where it lives and how many among it, never under heads', () => {
     for (const e of peoples) {
       const account = (e.text ?? []).slice(1);
-      expect([e.id, account.length >= 2, counted.test(account.join(' ')), e.parts ?? []]).toEqual([e.id, true, true, []]);
+      // What more its records tell stands after it under its own heads (OR-9721), never splitting it.
+      expect([e.id, account.length >= 2, counted.test(account.join(' ')), (e.parts ?? []).every(([h]) => heads.has(h))])
+        .toEqual([e.id, true, true, true]);
       // A people a life may begin as is told to the end: how others see it, and what a life begun as one is.
       if (e.kind === 'playable ancestry') { expect([e.id, account.length >= 3]).toEqual([e.id, true]); }
     }
@@ -39,7 +43,8 @@ describe('Character › Each people told by where it lives, how it lives, and a 
     const elf = new CreationFlow(setting, Creation.catalog()).steps().find(x => x.id === 'you')!.cards
       .find(c => c.id === 'elf')!.entry!;
     expect(elf.book).toBe('Ancestries');
-    expect(elf.text?.map(p => p.heading)).toEqual([undefined, undefined, undefined, undefined]);
-    expect(elf.text?.at(-1)?.text).toMatch(/^Humans think them proud/);
+    expect(elf.text?.map(p => p.heading)).toEqual([undefined, undefined, undefined, undefined, 'Neighbours',
+      'As the towns tell it']);
+    expect(elf.text?.[3]?.text).toMatch(/^Humans think them proud/);
   });
 });

@@ -3,6 +3,8 @@ import type { CreationEntry } from './creation-flow';
 import type { BookLeaf } from './book-pages';
 import { Books, type BookChapter, type BookData, type BookEntry, type BookSection } from '../presentation/books';
 import { Identity } from '../presentation/identity';
+import { BookFeats } from '../presentation/book-feats';
+import { BookGathering } from '../presentation/book-gathering';
 
 // Where an entry stands in the book: its chapter, its section and its place among the section's entries.
 interface Placed { entry: BookEntry; chapter: BookChapter; section: BookSection; at: number }
@@ -96,8 +98,12 @@ export class BookEntries {
     const sections = c.sections.flatMap(s => s === own ? s.sections ?? [] : [s]);
     const cards = sections.map(s => BookEntries.card(s, 'Sections')), book = Books.book(c.id);
     const members = BookEntries.members(own?.entries ?? []);
+    // Its entrance gathers what it holds (OR-9723): its counts, its largest groups, where its kinds are met, a plate.
+    const gathered = BookGathering.of(c), plate = gathered.plates[0]?.plate;
     return { id: 'book', ask: c.title, chosen: (members[0] ?? cards[0])?.id ?? 'back', back: 'back',
       line: Books.subject(c.id)?.line ?? c.lede[0] ?? '',
+      ...gathered.facts.length ? { leaf: { entry: { facts: gathered.facts, rules: [], text: c.lede.slice(0, 1)
+        .map(text => ({ text })) }, ...plate ? { plate } : {} } } : {},
       rows: [...cards, ...members, { id: 'back', label: book?.title ?? 'The books',
         act: { kind: 'book', at: book ? `book:${book.id}` : 'books' } }] };
   }
@@ -122,7 +128,9 @@ export class BookEntries {
   private static leaf(p: Placed, all: Map<string, Placed>): Omit<EnginePage, 'hints'> {
     const e = p.entry, list = p.section.entries ?? [];
     const named: PageRow[] = (e.refs ?? []).flatMap(id => all.get(id) ? [{ id: `see:${id}`, label: all.get(id)!.entry.title,
-      group: 'See also', act: { kind: 'book', at: BookEntries.entry(id) } } as PageRow] : []);
+      group: BookFeats.head(e.id, id), act: { kind: 'book', at: BookEntries.entry(id) } } as PageRow] : [])
+      // A creature's feats first (OR-9725), then what it names besides.
+      .sort((a, b) => Number(a.group !== BookFeats.feats) - Number(b.group !== BookFeats.feats));
     return { id: 'book', ask: e.title, chosen: named[0]?.id ?? (list.length > 1 ? 'next' : 'back'), back: 'back',
       leaf: BookEntries.leafOf(e),
       rows: [...named, ...BookEntries.turn(p, 1), ...BookEntries.turn(p, -1),

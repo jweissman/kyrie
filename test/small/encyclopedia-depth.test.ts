@@ -1,4 +1,5 @@
 import { CallingPage } from '../../src/handbook/calling-page';
+import { PeopleFacts } from '../../src/handbook/phb-peoples';
 import { describe, expect, it } from 'bun:test';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { CatalogContext } from '../../src/item-catalog';
@@ -8,6 +9,9 @@ import type { Entry, Section } from '../../src/handbook/model';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaContents } from '../../src/handbook/encyclopedia-contents';
 import { EncyclopediaWords } from '../../src/handbook/encyclopedia-words';
+
+// The heads an ancestry's page tells more under after its account (OR-9721).
+const heads = new Set<string>(PeopleFacts.heads);
 
 // OR-124, OR-7789 and OR-7812: breadth is not a pile of names. Every chapter has something worth reading,
 // and the major kinds expose the particular lore or consequence that lets a reader tell one entry from another.
@@ -35,7 +39,9 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
     expect(entries('wonders').filter(page => page.id.startsWith('wonder:'))
       .filter(page => !page.facts?.some(([label]) => label === 'Approached')).map(page => page.id)).toEqual([]);
     expect(entries('peoples').filter(page => page.id.startsWith('ancestry:') && page.kind === 'playable ancestry')
-      .filter(page => (page.text?.length ?? 0) < 4 || page.parts?.length).map(page => page.id)).toEqual([]);
+      // Its account whole, and what more its records tell under their own heads after it (OR-9721), never splitting it.
+      .filter(page => (page.text?.length ?? 0) < 4 || (page.parts ?? []).some(([h]) => !heads.has(h)))
+      .map(page => page.id)).toEqual([]);
     expect(entries('callings').filter(page => page.id.startsWith('class:'))
       .filter(page => (page.text?.length ?? 0) < 5 || page.parts?.length).map(page => page.id)).toEqual([]);
     expect(entries('lives').filter(page => page.id.startsWith('background-kind:')).length).toBeGreaterThanOrEqual(14);

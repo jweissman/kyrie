@@ -186,5 +186,25 @@ Feature: Each calling with something of its own
     Wanted: A calling's page carries its progression to level 20: the experience for each level and the feats or perks
       taken at each, read from the rules' own tables, never written by hand | The owner, 24 December
       (asks/2026-12-24-encyclopedia-notes.md)
+    Spec: test/features/character/calling-pages.pin.test.ts
+    In: Character › Each calling's page, a page deep
+    Test: gives every calling offered its statbox, levels, definition, place among folk and ways
+    Status: closed (24 Dec, books-1224): every calling's page, in the book apart, the frame and creation's book alike,
+      runs to the twentieth level (the mystic to its third, as far as its power points are built), each by the
+      experience the rules' table reaches it at (Advancement.threshold), its slots as a table sets them (2/2/1), what
+      it brings in kind (Progression) and what is taken at it (CallingPage.takes): a perk at every level after the
+      first, a spell for a calling whose ways open a tradition, and a feat at the fifths while the rules offer one
+      (Advancement.offered), with the feats it may be. Read, not written: the mage's Focused Casting is inert, so the
+      mage is offered no feat; OR-9730 files the thin progressions the page shows
+    When: M22-beta, World
+
+  @OR-9730 @P2 @direction
+  Scenario: Every calling has something to take at its fifths and something new in its late levels
+    Wanted: The callings' pages to the twentieth level (OR-9720) show the progression thin: the mage, the monk and the
+      ranger are offered no feat at any level (the mage's one, Focused Casting, does nothing the game runs, and the
+      ranger's Animal Companion is unsupported), the thief and the cleric one at the fifth and none after; the mage and
+      the cleric gain nothing in kind after their first level but new spell levels; no calling gains anything in kind
+      from the eighteenth to the twentieth. Wanted: a feat at each of 5, 10 and 15 for every calling, and a capstone,
+      SRD-accurate where the reference has one | books-1224, read from the callings' pages (24 December)
     Status: open (24 Dec)
     When: M22-beta, World

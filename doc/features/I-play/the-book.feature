@@ -105,5 +105,13 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Wanted: The encyclopedia's entrance pages (the bestiary's, and every page that opens a part) are largely empty:
       each gathers what its part holds and invites a reader in, an opportunity for content | The owner, 24 December
       (asks/2026-12-24-encyclopedia-notes.md)
-    Status: open (24 Dec)
+    Spec: test/features/world/bestiary-pages.pin.test.ts
+    In: World › The bestiary read as a design instrument
+    Test: gathers what an entrance holds and invites a reader in, from the book's own entries (OR-9723)
+    Status: closed (24 Dec, books-1224): every subject's entrance gathers what it holds, counted from the book's own
+      entries (BookGathering, one derivation for both clients): how many entries in how many groups, its largest groups
+      by their counts, where its kinds are met most (their "Found in"), and a frieze of plates, one from each of its
+      largest groups, each to its entry; a book's page (the bestiary's) a frieze from across its subjects under their
+      cards; in the frame, a subject's page leads with the same gathering and a plate. Nothing written that the entries
+      do not say
     When: M22-beta, World

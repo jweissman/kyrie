@@ -180,12 +180,13 @@ export class CreationCards {
   }
   // A calling's statbox, first on its page as the SRD sets a class's (the owner, 29 November: "it should resemble an
   // SRD statbox and definition"; OR-2513): its six as a stat block's row, its lines (hit die, the quality it leans on,
-  // saves, armour and weapons, gear and coin, what it casts with, skills), then its levels from the first, each by its
-  // experience, what it casts with and what it brings in kind. Read from the engine's catalog (CallingPage).
+  // saves, armour and weapons, gear and coin, what it casts with, skills), then its levels from the first to the
+  // twentieth (OR-9720), each by its experience, what it casts with, what it brings in kind and what is taken at it.
+  // Read from the engine's catalog (CallingPage).
   // brief: its six alone, without its lines or its levels (creation's calling note, OR-8371: read at a glance, never
   // scrolled); the encyclopedia's own page has them all.
   static Statbox({ entry, brief }: { entry: NonNullable<CreationCard['entry']>; brief?: boolean }) {
-    const levels = entry.levels ?? [], casts = levels.some(l => l.casts);
+    const levels = entry.levels ?? [], casts = levels.some(l => l.casts), takes = levels.some(l => l.takes?.length);
     return <section className="book-gives book-statbox" aria-label="Statbox" data-region="statbox">
       <h3>In play</h3>
       {entry.scores && <table className="book-scores"><tbody>
@@ -195,10 +196,12 @@ export class CreationCards {
       {!brief && <dl className="book-facts book-lines">{entry.statbox!.map(([k, v]) =>
         <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
       {!brief && <table className="book-levels" data-region="levels"><thead><tr><th scope="col">Level</th>
+        <th scope="col">Experience</th>
         {casts && <th scope="col">{levels.some(l => /power/.test(l.casts ?? '')) ? 'Powers' : 'Slots'}</th>}
-        <th scope="col">Brings</th></tr></thead>
-      <tbody>{levels.map(l => <tr key={l.level} data-level={l.level}><td>{l.level}</td>
-        {casts && <td>{l.casts}</td>}<td>{Typography.curl(l.gains.join('; ') || '—')}</td></tr>)}</tbody></table>}
+        <th scope="col">Brings</th>{takes && <th scope="col">Takes</th>}</tr></thead>
+      <tbody>{levels.map(l => <tr key={l.level} data-level={l.level}><td>{l.level}</td><td>{l.experience}</td>
+        {casts && <td>{l.casts}</td>}<td>{Typography.curl(l.gains.join('; ') || '—')}</td>
+        {takes && <td>{Typography.curl(l.takes?.join('; ') || '—')}</td>}</tr>)}</tbody></table>}
     </section>;
   }
   // What it gives in play, first on its page (OR-1973): its six qualities as a stat block's row, what it is born with,
