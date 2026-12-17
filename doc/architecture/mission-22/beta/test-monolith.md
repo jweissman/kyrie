@@ -307,6 +307,57 @@ Kept: 171.6 s to 14.9. World-starters 696 -> 693; specs on a horizon 460 -> 462.
 own (the hound, three at the third level), so its names are "the hound" and "Hound 1", where a1's embalmers' were
 "the skeletal hound": the property held (named by kind, told apart only as targets) is the same.
 
+## Where an adventure spec's step goes (due-1222, 22 December)
+
+The adventure suites' minutes are steps no other case plays (above), so the lever is the step. Two suites were played
+whole on this machine with a preload that times each layer a journey's step passes through, each exclusive of the
+layers within it (the engine's leg, its watch loop and its world rules; the legal acts, Campaign.offered; the
+player's observation, PlayerView.observe; the frame, ScreenModel.build and Itineraries.charted; the telling,
+Narrator.leaf, the glance within it; the journey's own row matching), beside the engine's own Costs, and then a CPU
+profile of a few of each suite's journeys (bun --cpu-prof), read by inclusive time. The probes were scratch scripts,
+not kept; the numbers are here.
+
+| layer (exclusive) | skerrow (its own campaign): s, share | circus (a host of three towns): s, share |
+|---|---|---|
+| the frame: the screen built for the step's page (ScreenModel.build) | 17.9, 37% | 5.1, 12% |
+| the telling: the leaf, the glance within it (Narrator.leaf) | 12.7, 26% | 3.5, 8% |
+| the engine: the command's own work (resolve, tell, aims, commit, the projection) | 3.7, 8% | 6.4, 15% |
+| the engine: the watch loop, less its rules (WatchLoop.pass: Interruption, the watch's bookkeeping) | 2.4, 5% | 9.4, 21% |
+| the engine: the world's rules (CampaignTick.rules) | 1.7, 4% | 8.3, 19% |
+| the decision: the legal acts (Campaign.offered, the kept groundings) | 3.6, 7% | 6.3, 14% |
+| the player: what the company perceives (PlayerView.observe) | 2.2, 4% | 5.1, 12% |
+| the journey: its rows matched to a label (Journey.choices, matches) | 4.6, 9% | 1.4, 3% |
+| steps, and a step | 1,106 steps, 49.1 s: 44 ms | 301 steps, 44.1 s: 146 ms (each a wait of many hours) |
+
+Two shapes, and the top costs of each:
+
+1. **An adventure on its own campaign (skerrow, and the dialect specs' SpecPlay): the page, not the rules.** Three
+   fifths of a step is the page a journey builds after every command it offers (Journey.paged: the screen, then the
+   leaf and its glance), whether or not the spec reads it: the CPU profile has paged at 64% of the journeys' time,
+   the screen 42% (ScreenModel.built 29%: ChoiceGrouping.group 9%, the chart's parts 3%, the character sheet 2%), the
+   leaf 23% (the glance 17%). The rules are 4%. The kept groundings behind the legal acts are 7% (KeptGroundings.all).
+2. **An adventure placed in a world (circus, and every suite on a drawn country): the watches.** Long waits are most
+   of its steps (an hour a leg, untold: Journey.untold builds no page), so the engine is over half: the watch loop
+   and its rules 40%, the command's own work 15%, the legal acts 14% (asked again after every watch's world), the
+   observation before each hour 12% (kept for the hour's page, should it be paged). Interruption.begin is 6% of the
+   profile, most of it Interruption.present.
+
+**The next lever, in order:**
+
+- **A journey's page built only when it is read.** Most steps' pages are never read: a spec reads `j.page` (the last
+  step's) or a few labels' pages. A page built lazily must be built against the world it tells of, so the leaf has to
+  be taken before the next step moves the world: a journey could keep the screen's inputs (the reading revision it is
+  keyed by is already kept: CampaignReading) and build the leaf only when `page` or `taken[i].page` is asked, building
+  it eagerly only while the world is still the one it tells. Specs that read an earlier step's page (the circus's
+  `page` reads every step's) would then pay as now. Not small: every spec that reads `taken` is its proof, so it is
+  left as OR-9510's next step (worth up to three fifths of the own-campaign suites, the dialect's 400 s among them).
+- **The screen's choice grouping and the glance,** the two largest single parts of a page, for the page in play as
+  much as for specs (the browser's frame is the same build).
+- **The watch loop's own bookkeeping and the legal acts after every watch** for the world-placed suites: the
+  incremental computation the owner's direction names (OR-9508), measured by the same preload.
+
+Nothing was optimized on this branch: no single cost was both plainly wasteful and small to prove.
+
 ## What comes next, in order
 
 1. **Kept prefixes in the adventure suites** (rung c): done where it pays (above), a sixth of the five files kept; the
