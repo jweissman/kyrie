@@ -69,9 +69,10 @@ export class AdventureCensus {
     }).map(([, , id]) => id!) };
   }
   // The provinces a life has entered: each installed the first time the company stands at its way in
-  // (Frontier.province), by its installation's id.
-  static entered(installed: readonly { id: string }[]): string[] {
-    const ids = new Set(installed.map(i => i.id));
+  // (Frontier.province), by its installation's id; never one whose head alone the world was drawn with
+  // (AdventureHeads).
+  static entered(installed: readonly { id: string; head?: boolean }[]): string[] {
+    const ids = new Set(installed.filter(i => !i.head).map(i => i.id));
     return Countries.provinces.map(c => c.id).filter(id => ids.has(Provinces.install(id)));
   }
 }

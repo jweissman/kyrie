@@ -1,0 +1,190 @@
+# Adventure heads: every adventure present from the start (OR-9541, OR-8125)
+
+The World/maturity helper, 24 December (branch heads-1224). The owner asked today: "Maybe you could work on derisking
+compactification or at least see what is blocking placing all adventures at the starting hex". The owner's acceptance
+of 14 December (asks/2026-12-14-adventures-present.md): every adventure loaded at the start to "initial hooks and key
+places/faces", placed topologically in the hex and fixed from then on; "all _places_ have to exist, but we don't have
+to generate everything within them until the player approaches"; its social ties and adversaries live from the start.
+
+The short answer: **the campaign could not begin an installation with a part of it and complete it later. It can on
+this branch** (seven small changes in src/campaign, below). A head for every one of the 59 adventures is generated from
+its own files, installs at the start and takes the census's `absent` from 59 to 0 on s0. Its whole joins it later and
+leaves the same world as the whole installed alone, for all 59. **The heads are not yet drawn into the world**: at
+today's footprint they would add 3 s to a warm start and about 47 MB to the heap the world keeps. Two maturity rows
+shrink that first (OR-9820, OR-9821). The wiring is three lines (below).
+
+## 1. What an installed province costs, by part
+
+Measured headless on s0 (a human warrior's start, then Frontier's `author` for provinces, `checked` and `everyone`
+false as the frontier installs them), through heavy.sh, on the lead's WSL. The probes are in this session's scratchpad.
+They are not checked in.
+
+**All 59 whole**, after a start of 3.0 s and 168 MB (heap after GC, bun:jsc heapSize):
+
+| | cold (parses not on disk) | warm (compiled modules kept on disk) |
+|---|---|---|
+| time | 21.8 s (the lead's 36 s on a colder cache) | 5.2 s |
+| heap | +402 MB (CompiledModules keeps up to 64 compiled modules in the process) | +270 MB (4.6 MB a province) |
+| then projected and settled | +0.36 s and +0.52 s, +39 MB | +0.34 s and +0.49 s, +41 MB |
+
+The warm 5.2 s by stage (Costs): the modules loaded from the store and cloned, 2.58 s for 76 loads (heralds' and staged
+modules among them); populate 0.92 s, of which 2,066 creatures made took 0.62 s; prepare (the join) 0.70 s; JoinOrder
+0.07 s; symbols bound 0.11 s. Cold, the parse is most of it. Quittance alone: 1.31 s to load, of which the parse is
+0.55 s (grammar match 0.40, lowering 0.15, store 0.05). Its creatures took 0.05 s. Warm, Quittance loads in 0.13 s.
+
+**What the 59 add to the world** (the JSON size of each part of the joined module, a proxy for its share):
+
+| part | JSON | share | count |
+|---|---|---|---|
+| actions (acts, topics, a scene's beats) | 20.8 MB | 47% | |
+| rules | 6.5 MB | 15% | 8,549 |
+| initial facts | 6.3 MB | 14% | 58,557 changes; 58,904 facts in the world |
+| entities | 3.6 MB | 8% | 32,104 |
+| observations | 2.8 MB | 6% | |
+| definition (actors, creatures) | 2.0 MB | 4% | 1,355 actors, 2,066 creatures |
+| relations and measures | 0.9 MB | 2% | |
+| queries | 0.3 MB | 1% | |
+
+The heap holds about 6 bytes for each byte of the 44 MB of JSON. **Time:** the parse dominates a cold start; warm, it is
+the loading and cloning of compiled modules, then the people. **Memory:** the acts (actions) are half of it, then rules
+and first facts. Scenes, people and the projection are small beside them (the projection and settling of all 59, 41 MB).
+A head that leaves out the acts and rules leaves out three quarters of a province.
+
+**A finding in passing (OR-9820):** every installation copies the shared rules' own declarations under its namespace:
+46 perks, 11 landkinds, 4 trade classes, 3 degrees and the temperaments' words as facts, about 110 entities a module.
+An s0 start of 18 installations holds 3,496 perks. In the 59 heads, these copies are 2,714 perks, 649 landkinds, 236
+trade classes and 177 degrees, about 3,800 of the 11,791 entities the heads add.
+
+## 2. The head
+
+**Definition:** an adventure's head is
+- its places (every `Place`, its containment and its grid position);
+- the ways between them (`Passage`);
+- its key place or face (countries.json's `marker`, by whatever declares it);
+- what those name of its declarations, to closure: a fact a place is hidden until, a thing at a place, a person a
+  passage waits on, a query a passage opens by, a kind;
+- all of it under the ids its whole installation gives them (`p<province>__…`).
+
+It is read from the adventure's own files, with the scripts lowered as their loading lowers them (SceneModules), and
+split at their declarations (DeclarationParses.split, with `all` now taking Route/Promise/Occasion apart too). Nothing is
+written by an author: the head is generated, as "facets are inferred, authors write acts". It keeps no act, rule, topic,
+observation, objective or pursuit. Its exports are its own declarations, never the company it imports.
+
+**What the census counts:** `AdventureCensus.absent` reads a province as present when an entity whose id ends `__<marker>`
+is in the world and its way in is in the reference hex. The markers are 35 scene PERSONs, 4 Kyr Persons, 10 Places,
+3 Things, 2 Items, 2 Entities and 1 scene THING. So the key faces are mostly people a script declares, and a head has
+to read the scripts. Reading Kyr alone left 29 absent.
+
+**Fitting:** the closure takes in what the places name, and a few names are an act's own (a `Discovery`'s fact, a
+person the head does not hold). `AdventureHeads.fit` installs the head and reads each refusal:
+- a line of the head: that declaration is dropped;
+- a fact a place is hidden until, which only an act declares: a fact is declared for it;
+- an unknown function: what asks of it is dropped.
+
+It goes on until the head is taken. `bun scripts/adventure-heads.ts --write` writes what it took to
+data/adventures/heads.json. Two adventures need anything: haywad drops its rope-walk and three passages, and ghessil
+declares `trowel_paid`. Run without `--write`, the script fails when the file is stale.
+
+**The 59 heads on s0:** 11,791 entities (2,813 places, 2,723 facts, 1,967 passages, 248 items, 76 people with 84
+members, and the shared-rule copies of OR-9820), 12,701 facts, 73 actors, 84 creatures and 4 acts (ghessil's breath,
+fenced Kyr in a person's page).
+
+## 3. The blocker in the campaign, and what changed
+
+An installation could not be begun and completed later under one namespace. ModuleExtension (`under`, OR-4544) joins
+a *part* to an installed host. A part is written for the host and compiled against a header of what the host declares.
+That fits a company file joined to a country, but not the whole of something the host was the head of. On origin/main:
+
+1. **A second install of the same id is refused:** `Module already installed` (src/campaign/module-installations.ts:213).
+   A part escapes this, so the whole goes in as a part `under` its head: `BundleRequest.whole`.
+2. **Compiling against the header duplicates what the head derived** (`Duplicate entity member_otty_person`, from
+   packages/kyr-lang/src/module-compiler.ts:291; the header is taken at src/campaign/module-bundle.ts:445). A whole
+   declares everything its head did, so it is compiled as itself, with no header.
+3. **A redeclared entity is refused** unless it is a global the part completes (`completes`,
+   module-installations.ts:139, `Duplicate entity` at :120). For a whole, every entity under the head's namespace is
+   completed by the whole's declaration, whatever its type: a head's stand-in fact may be the whole's discovery.
+4. **The actors and creatures are joined by concatenation**, and the whole's people the head already held fail `Each
+   actor/creature must have one controller` (module-installations.ts:239). A whole's people now take the head's place
+   by id (`completed`).
+5. **The installation's symbols are the head's** (`joinedTo`, module-installations.ts:198), so what the whole stages
+   (Wet Drusilla's count) failed `Import dealt_with has no matching installed declaration`
+   (src/campaign/module-symbols.ts:58). A whole's symbols now replace its head's. What it stages is named by the
+   installation it joins, not by the whole's request (src/campaign/module-drafts.ts:19).
+6. **A newcomer's purse is taken in only for new actors** (`CreatureFacts.initialize`, module-installations.ts:71), so
+   Venn's forty crowns (an `Initially` only the whole holds) were lost to the projection. Those whose gold the whole's
+   own first facts set are now taken in too (`ModuleExtension.purses`).
+7. **A whole's first facts that name its own entities were all kept**, which could reset what the world has done with
+   a head's places since. A whole now keeps only the first facts its head did not already make.
+
+The record carries `head: true` until the whole joins (`InstalledModule.head`, `AdventureHeads.headOnly`). Frontier
+installs the whole under the head where there is one (`author`), and prepares it ahead the same way.
+`AdventureCensus.entered` leaves out a province whose head alone is installed.
+
+**The projection's redeclaration needed no change.** Redeclared.between reads what the whole adds, and the projected
+facts are the same: for all 59, a world given a head and then its whole equals the world given the whole alone, as
+sets. That covers every entity as declared, every fact, every actor, and the number of rules, acts, observations,
+queries, objectives and creatures (the oracle probe). Three of them (the Long Man's purse, Wet Drusilla's staging and
+Haywad's fitted head) are held by test/adventure-heads.test.ts (7.4 s).
+
+Wholes join the head in 70 ms (Haywad) to 770 ms (Calamy), warm.
+
+## 4. The prototype's numbers
+
+On s0, a human warrior. Each start is in a fresh process. "Warm" means the parse store and compiled modules are on disk.
+
+| | base (origin/main) | heads drawn with the world |
+|---|---|---|
+| start, warm | 4.4 s (two runs: 4,390 and 4,364 ms) | 7.4 s (7,397 ms) |
+| start, cold | not measured (the first run after a change) | 50 s: lowering the scripts of 59 adventures, 35 s in the drawing |
+| heap after GC | 169 MB (146 MB in another run, after its caches were dropped) | 260 MB, which is 193 MB once the scene-lowering cache (29 MB, 27 million characters) and the decl cache are dropped |
+| what the world itself keeps | | about +47 MB |
+| entities | 9,535 | 21,326 |
+| installations | 18 | 77 |
+| **absent (AdventureCensus.absent)** | **59** | **0** |
+
+The warm start's +3.0 s: the drawing +0.8 s (reading the 59 adventures, lowering and splitting them, writing the
+heads), and the campaign +2.2 s (59 more installs: their load 1.1 s, project and settle 0.3 s, the joined check 0.1 s).
+
+**The wiring** (not on the branch's head; at today's footprint it would raise the start's ratchet and the heap a turn
+keeps):
+
+```ts
+// src/world/world-assembler.ts, WorldAssembler.built, after this.spread(placements, …):
+    // Every province's head, its key places and faces there from the start (AdventureHeads, OR-8125).
+    modules.push(...await AdventureHeads.drawn(base, region, files));
+// and: import { AdventureHeads } from './adventure-heads';
+```
+
+## 5. Recommendation
+
+1. **Land the mechanism now** (this branch): heads are generated, a whole completes its head, the oracle spec holds it,
+   and nothing in play changes.
+2. **Shrink the head before wiring it:**
+   - **OR-9820:** the shared rules' declarations installed once, not copied into every installation. This removes
+     about a third of the heads' entities, and as much again from every installation the world already has: 18 at an
+     s0 start, 76 with the 59 whole.
+   - **OR-9821:** heads generated ahead, not lowered at each drawing: one compiled head module per adventure, kept by
+     its texts in the parse store, the way compiled modules are, with SceneModules' lowering cache bounded under
+     Caches. That takes away the 35 s cold drawing and the 29 MB cache.
+   - With both, the estimate is about +1.5 s warm and +30 MB. That is still a rise. The start's budget asks for a
+     cheaper install path for a head: a head installed with no checks, no people made until the whole joins, its
+     places only.
+3. **Then wire it** (the three lines above), re-pin the kept traces its new entities move (paintings, digests), and
+   lower the census ratchet `adventure-census.s0.absent` from 59 to 0 in the same landing (a count that only falls).
+4. **Before wiring, audit the readers of `campaign.installed`** that take an installation for an adventure entered
+   (OR-9822). There are 66 reads: CityResidents, Journey by a province's name, the walked census's callers (which pass
+   ids alone), and Endings and chapters.
+5. **The owner's last clause** (ties and adversaries live from the start) is not met by a head, which does nothing
+   (OR-9823). The way to it is PendingPlacements' own: the whole taken up with `begun` at the world's start and caught
+   up through the watches it waited (CampaignTick.caughtUp), instead of joined at the time the company arrives with its
+   clock shifted to then, as today.
+
+## What was not checked
+
+- **The page and the iPad:** no browser run. The heads' cost in the browser (IndexedDB parse store, the iPad's memory)
+  is unmeasured.
+- **The other seeds:** the heads were not drawn on s4 and s7 (census on s0 only).
+- **A whole joined after time has passed:** in the oracle it joins at the same watch as the head, with no play between.
+  It is equivalent to today's frontier (the whole is installed at arrival), but no spec walks it.
+- **A saved game with heads:** not reopened (the `head` flag is in the record; there is no save-compatibility promise).
+- **The full suite and the world gate:** left to CI. test:small and check:fast pass locally.

@@ -16,6 +16,7 @@ import { Sittings } from '../paintings/sittings';
 import type { DeemValue } from 'deem';
 import { EntityIndex, ModuleWriter } from 'kyr-lang';
 import { KyrTemplates } from './kyr-template';
+import { AdventureHeads } from './adventure-heads';
 import march from '../../data/generation/wild/march.kyrt' with { type: 'text' };
 
 // A generated world goes on past the edges of the region a company starts in. Each region's roads run out to a
@@ -122,17 +123,22 @@ export class Frontier {
   private async province(campaign: Campaign, id: string) {
     const country = Countries.provinces.find(c => c.id === id), install = Provinces.install(id);
     if (!country) { return; }
-    if (!campaign.installed.includes(install)) { await this.author(campaign, country, install); }
+    if (!campaign.installed.includes(install) || AdventureHeads.headOnly(campaign.installations, install)) {
+      await this.author(campaign, country, install);
+    }
     await this.roadOn(campaign, country, install);
     // And what other adventures are set in its city, in a world saved before they were (see CityResidents).
     await CityResidents.install(campaign, this.base, id, install);
   }
-  // The adventure itself.
+  // The adventure itself: whole, or its whole joined to its head, where the world was drawn with its head
+  // (AdventureHeads).
   private async author(campaign: Campaign, country: Country, install: string) {
     const word = Frontier.word(country, `${RegionWriter.id}.${Provinces.room(country.id)}_beyond`);
-    await campaign.install({ id: install, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
+    const request: BundleRequest = { id: install, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
       imports: { party: `${RegionWriter.id}.party`, ...word, ...await this.herald(campaign, country) }, chapter: true,
-      within: `${RegionWriter.id}__region` }, this.base, false, Frontier.oneByOne);
+      within: `${RegionWriter.id}__region` };
+    await campaign.install(AdventureHeads.headOnly(campaign.installations, install) ? AdventureHeads.whole(request)
+      : request, this.base, false, Frontier.oneByOne);
   }
   // The road on from the way in the company stands at, once: its gate on the land (link<install>), or its way within
   // the hex (link<install>way). Once both are joined, the road from the gate goes one way, in: from the entry the way
@@ -198,7 +204,9 @@ export class Frontier {
       // hidden, and each parsed ahead as the company stood there had taken seconds a frame.
       const hidden = edge.endsWith(Provinces.way(province.id))
         && !campaign.world.test({ kind: 'call', name: 'knows', args: ['party', `${edge}_known`] });
-      if (!hidden && !campaign.installed.includes(Provinces.install(province.id))) {
+      const install = Provinces.install(province.id);
+      const whole = campaign.installed.includes(install) && !AdventureHeads.headOnly(campaign.installations, install);
+      if (!hidden && !whole) {
         await ModuleBundle.prepare(campaign.vocabulary, this.base.resolve(`data/adventures/${province.bundle}`),
           this.base);
       }

@@ -15,8 +15,11 @@ export class ModuleDrafts {
     if (request.within) { ModuleDrafts.nest(draft, request.within); }
     if (manifest.experience) { draft.experience = manifest.experience; }
     if (request.chapter) { draft.chapter = true; }
+    if (request.head) { draft.head = true; }
     if (request.stagedBy) { draft.stagedBy = request.stagedBy; }
-    if (staged.length) { draft.staged = StagedSituations.requests(staged, request); }
+    // Staged by the installation it joins: a whole's, by its head's (ModuleExtension), as the whole installed alone.
+    const by = request.whole ? { ...request, id: draft.id } : request;
+    if (staged.length) { draft.staged = StagedSituations.requests(staged, by); }
     return draft;
   }
   // A chart's places, roads and parts named as the installed module names them.

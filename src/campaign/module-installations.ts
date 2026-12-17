@@ -59,8 +59,8 @@ export class ModuleInstallations {
     return Costs.time('prepare', () => this.prepared(...a));
   }
   private static populated(next: InstalledInstance, creatures: CreatureStore,
-    current: Parameters<typeof Membership.live>[1], { part = false, prior }: { part?: boolean;
-      prior?: CampaignDefinition } = {}) {
+    current: Parameters<typeof Membership.live>[1], { part = false, prior, draft }: { part?: boolean;
+      prior?: CampaignDefinition; draft?: ModuleDraft } = {}) {
     const had = new Set(Object.keys(current.inhabitants)), held = new Set(creatures.live.map(c => c.id));
     const actors = next.campaign!.actors.filter(a => !had.has(a.id));
     const added = next.campaign!.creatures.filter(c => !held.has(c.id));
@@ -68,7 +68,11 @@ export class ModuleInstallations {
     const store = creatures.with(catalog, added.map(entry => this.creature(catalog, entry)),
       part ? next.campaign!.creatures.map(c => c.id) : undefined);
     const world = next.live;
-    CreatureFacts.initialize(world, actors, store);
+    // And, for the whole of a head (ModuleExtension), the head's people whose purse the whole's own first facts give
+    // (an Initially the head did not hold): taken in as a newcomer's is.
+    const whole = draft?.whole ? ModuleExtension.purses(draft) : undefined;
+    const purses = whole ? next.campaign!.actors.filter(a => had.has(a.id) && whole.has(a.id)) : [];
+    CreatureFacts.initialize(world, [...actors, ...purses], store);
     const outcomes = new Set(prior?.outcomes ?? []), goals = new Set(prior?.actors.flatMap(a => a.goals) ?? []);
     for (const o of next.campaign!.outcomes) { if (!outcomes.has(o)) { world.test(o.predicate); } }
     for (const actor of next.campaign!.actors) {
@@ -133,10 +137,14 @@ export class ModuleInstallations {
     }
   }
   // A global its host stood in for that a part of it declares (ModuleExtension): the company the country names as
-  // `party`, which the company's own module declares as who it is. The part's declaration is the one kept.
+  // `party`, which the company's own module declares as who it is; or, for the whole of an adventure's head
+  // (AdventureHeads), what the head declared of it under its namespace. The part's declaration is the one kept.
   private static completes(draft: ModuleDraft, previous: Module['entities'][number] | undefined,
     entity: Module['entities'][number]): boolean {
-    return !!draft.part && !!previous && previous.type === entity.type && !entity.id.includes('__');
+    if (!draft.part || !previous) { return false; }
+    // A head's is provisional: a fact it stood in for what its whole declares as something else (AdventureHeads.mend).
+    if (draft.whole) { return entity.id.startsWith(`${draft.id}__`); }
+    return previous.type === entity.type && !entity.id.includes('__');
   }
   // What the engine declares of a draft (EngineDeclarations), among its campaign's kinds, and the company chosen
   // written into the one that declares it (CompanyChoices).
@@ -196,9 +204,19 @@ export class ModuleInstallations {
   // A part's exports are its host's, as if declared by it (another module imports the company's approach as the
   // region's): the host's installation, with them.
   private static joinedTo(installations: InstalledModule[], draft: ModuleDraft): InstalledModule[] {
-    return installations.map(m => m.id !== draft.id ? m : { ...m, exports: { ...m.exports, ...draft.exports },
+    return installations.map(m => m.id !== draft.id ? m : { ...draft.whole ? (({ head: _, ...rest }) => rest)(m) : m,
+      exports: { ...m.exports, ...draft.exports },
       ...draft.exported ? { exported: { ...m.exported, ...draft.exported } } : {},
-      ...draft.rolled ? { rolled: (m.rolled ?? 0) + draft.rolled } : {} });
+      ...draft.rolled ? { rolled: (m.rolled ?? 0) + draft.rolled } : {},
+      // A whole's symbols are its head's and more, bound as its own: what is staged after it imports by them.
+      ...draft.whole && draft.symbols ? { symbols: draft.symbols } : {} });
+  }
+  // Those installed before and those a draft adds: for the whole of a head (ModuleExtension), its own in place of
+  // the head's of the same id, where the head had them.
+  private static completed<T extends { id: string }>(prior: T[], added: T[], draft: ModuleDraft): T[] {
+    if (!draft.whole) { return [...prior, ...added]; }
+    const by = new Map(added.map(x => [x.id, x])), had = new Set(prior.map(x => x.id));
+    return [...prior.map(x => by.get(x.id) ?? x), ...added.filter(x => !had.has(x.id))];
   }
   // base.live: the world the installation joins, as it is (given, it is not built again from every fact).
   private static prepared(base: (CampaignInstance & { live?: World }) | undefined, draft: ModuleDraft, elapsed: number,
@@ -223,9 +241,9 @@ export class ModuleInstallations {
       ...(shadows.length ? { shadows } : {}), ...(prior?.names ? { names: prior.names } : {}),
       installations: draft.part ? this.joinedTo(prior?.installations ?? [], draft)
         : [...(prior?.installations ?? []), ModuleNamespace.record(draft, elapsed)],
-      actors: this.extended(company.actors(company.among([...prior?.actors ?? [], ...addition.actors],
+      actors: this.extended(company.actors(company.among(this.completed(prior?.actors ?? [], addition.actors, draft),
         new Set(addition.actors.map(a => a.id)), a => a.id)), addition.extensions ?? []),
-      creatures: company.creatures(company.among([...prior?.creatures ?? [], ...addition.creatures],
+      creatures: company.creatures(company.among(this.completed(prior?.creatures ?? [], addition.creatures, draft),
         new Set(addition.creatures.map(c => c.id)), c => c.id)),
       pressures: [...(prior?.pressures ?? []), ...addition.pressures.map(p => ({ ...p, at: elapsed + p.at }))],
       outcomes: [...(prior?.outcomes ?? []), ...addition.outcomes.map(o => ({ ...o, id: `${draft.id}.${o.id}` }))] };
