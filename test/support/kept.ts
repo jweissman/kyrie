@@ -1,4 +1,5 @@
-import { Journey, type Taken } from '../../src/session/journey';
+import { Journey } from '../../src/session/journey';
+import { StepPage, type StoredStep } from '../../src/session/step-page';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 import { DrawnWorld } from '../../src/composition/drawn-world';
 import { Frontier } from '../../src/world/frontier';
@@ -15,7 +16,7 @@ type Drawn = Parameters<typeof DrawnWorld.start>[1];
 // would have to invalidate. At most `most` kept (a checkpoint of Ombra is 9 MB), the longest-unused let go first.
 export class Kept {
   static most = 16;
-  private static readonly kept = new Map<string, { checkpoint: SessionCheckpoint; taken: Taken[] }>();
+  private static readonly kept = new Map<string, { checkpoint: SessionCheckpoint; taken: StoredStep[] }>();
   static hits = 0;
   private key: string;
   // The world as the last kept play left it: changed since by anything else (a step played on the journey itself, a
@@ -99,7 +100,10 @@ export class Kept {
     let from = 0;
     for (let n = steps.length; n > 0 && !from; n--) {
       const again = Kept.resumed(this.at(steps, n), Kept.trusted);
-      if (again) { this.journey = again; again.campaign.forced = this.forced; from = n; this.since = 0; }
+      if (again) {
+        again.pagesAre(this.journey.pagesKept); this.journey = again; again.campaign.forced = this.forced;
+        from = n; this.since = 0;
+      }
     }
     for (let i = from; i < steps.length; i++) {
       const began = performance.now();
@@ -117,7 +121,7 @@ export class Kept {
     let from = 0;
     for (let n = steps.length; n > 0 && !from; n--) {
       const again = Kept.resumed(this.at(steps, n));
-      if (again) { this.journey = again; from = n; }
+      if (again) { again.pagesAre(this.journey.pagesKept); this.journey = again; from = n; }
     }
     for (let i = from; i < steps.length; i++) {
       const began = performance.now();
@@ -130,7 +134,12 @@ export class Kept {
   }
   // A step slower than this is worth keeping where it leaves the game, in milliseconds.
   static slow = 250;
-  private at(steps: string[], n: number): string { return `${this.key}|${JSON.stringify(steps.slice(0, n))}`; }
+  // A journey that reads its pages only as they are told keeps and resumes its own: its steps' pages were never built,
+  // and one that keeps its pages could not read them (StepPage).
+  private at(steps: string[], n: number): string {
+    const read = this.journey.pagesKept === 'read' ? '|read' : '';
+    return `${this.key}${read}|${JSON.stringify(steps.slice(0, n))}`;
+  }
   // A checkpoint this process kept is resumed as the engine resumes the starts it keeps (StartSnapshots): its module
   // not validated again, its facts as it kept them, and held to its record's last checksum (PlaySession.resume).
   private static readonly trusted = { trusted: true, settled: true };
@@ -144,11 +153,12 @@ export class Kept {
     const session = PlaySession.resume(kept.checkpoint, handed), drawn = session.transcript.drawn;
     if (drawn) { session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn))); }
     const journey = Journey.of(session);
-    journey.taken.push(...structuredClone(kept.taken));
+    journey.taken.push(...StepPage.restored(structuredClone(kept.taken)));
     return journey;
   }
   private static keep(key: string, journey: Journey) {
-    this.kept.set(key, { checkpoint: journey.session.checkpoint(), taken: structuredClone(journey.taken) });
+    const taken = structuredClone(StepPage.stored(journey.taken));
+    this.kept.set(key, { checkpoint: journey.session.checkpoint(), taken });
     while (this.kept.size > this.most) { this.kept.delete(this.kept.keys().next().value!); }
   }
 }

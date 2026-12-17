@@ -26,6 +26,8 @@ class Shown {
   measure(): number { throw new Error('no measure here'); }
   check(): boolean { return false; }
   roll() { /* the die is the stand-in's to ignore */ }
+  // Its pages are kept, whatever it is told (Journey.pagesAre).
+  pagesAre() { return this; }
 }
 const ground = { campaign: 'none', walks: { out: ['Out'] }, file: 'specs/x.kyr' };
 const play = async (body: string, from = '') => {

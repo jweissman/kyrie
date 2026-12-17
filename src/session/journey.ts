@@ -9,13 +9,11 @@ import type { Screen } from '../presentation/screen-types';
 import { ChoiceList } from '../presentation/choice-list';
 import { JourneyChoices } from './journey-choices';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
-import { Narrator } from '../presentation/narrator';
-import { Narration } from '../presentation/narration';
-import { ActionFeedbackView } from '../presentation/action-feedback';
 import { Consequences } from '../campaign/consequences';
 import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
 import { Itineraries } from '../presentation/itinerary';
+import { StepPage, type Moment } from './step-page';
 
 // A choice the page offers, as an author names it in a step: its label ("Push and pull at it", "Pack › A torch ›
 // Light", "a torch: Light"), and the same under the heading it is offered beneath ("the Sleeper's left eyelid: Push and
@@ -67,12 +65,13 @@ export class Journey {
   readonly contested: string[] = [];
   // The page as last built, and the world and log it was built of: a step reads the page to find its choice, and
   // again to tell what came of it, and a wait reads it up to three times; the page is the same until either changes.
-  private built?: { world: World; length: number; last?: CampaignEvent; screen: Screen };
+  private built?: { moment: Moment; screen: Screen };
   private constructor(readonly session: PlaySession, private readonly strict: boolean) {}
   static async start(campaign: string, seed = 'journey', options: { source?: BundleSource;
-    party?: CreatureGenerationContext[]; strict?: boolean } = {}): Promise<Journey> {
+    party?: CreatureGenerationContext[]; strict?: boolean; pages?: 'kept' | 'read' } = {}): Promise<Journey> {
     const source = options.source ?? NodeBundleSource.shared;
-    return Journey.of(await PlaySession.start(campaign, seed, source, options.party), options.strict);
+    const journey = Journey.of(await PlaySession.start(campaign, seed, source, options.party), options.strict);
+    return journey.pagesAre(options.pages ?? 'kept');
   }
   static of(session: PlaySession, strict = Config.current.journeyStrict): Journey {
     return new Journey(session, strict);
@@ -237,28 +236,28 @@ export class Journey {
     const before = PlayerView.observe(this.campaign), { command, label, grave } = c;
     return this.paged(before, await this.session.leg(command, how, c.act), { label, command, grave });
   }
-  // What the page told of a command done, from what the company perceived before it.
+  // What the page told of a command done, from what the company perceived before it: built now where the journey keeps
+  // its pages, or owed until it is read where it reads them only as they are told (see pagesAre).
   private paged(before: PlayerSnapshot, event: CampaignEvent, { command, label, grave }: Omit<Offered, 'full'>) {
     if (this.unpaged) { return this.told(event, { label, command, grave }); }
-    const moved = before.location?.id !== this.at(this.campaign.playerActor ?? 'party');
-    const leaf = Narrator.leaf(this.campaign, this.screen(),
-      { event, feedback: ActionFeedbackView.read(this.campaign, event, before), said: label, moved });
-    const told = JourneyChoices.told(event);
-    // What the page says: the way there, a chapter opened, then as the stage sets it: coming somewhere, the place
-    // and what has changed in it and then what happened there; staying, what happened (see Narration.placeFirst).
-    const lines = leaf.exchange?.lines ?? [], opening = lines.filter(l => l.kind === 'opening').map(l => l.text);
-    // A speaker's turn is three sentences (SpeechOwed, OR-2103): a journey reads as a player who asks them to go on, so
-    // the rest of what they say follows their turn on its page, as the page tells it at each asking.
-    const happened = [...lines.filter(l => l.kind !== 'opening').map(l => l.text), ...leaf.exchange?.owed?.turns ?? []];
-    const place = [...(moved ? [...leaf.situation, ...leaf.presence] : []), ...leaf.changed];
-    const page = [...(leaf.journey ?? []), ...opening,
-      ...Narration.placeFirst(moved, lines) ? [...place, ...happened] : [...happened, ...place]].join(' ');
-    const chapter = leaf.heading?.kind === 'chapter' ? leaf.heading.title : undefined;
-    this.taken.push({ label, command, told, page, event, ...grave ? { grave } : {}, ...chapter ? { chapter } : {} });
-    if (Config.current.journeyTrace) { console.log(`[${label}] ${page}`); }
+    const told = JourneyChoices.told(event), step = { label, command, told, event, ...grave ? { grave } : {} };
+    const telling = { journey: this, before, event, label };
+    if (this.keeping === 'read' && !Config.current.journeyTrace) { this.taken.push(StepPage.owed(step, telling)); } else {
+      const { page, chapter } = StepPage.told(telling);
+      this.taken.push({ ...step, page, ...chapter ? { chapter } : {} });
+      if (Config.current.journeyTrace) { console.log(`[${label}] ${page}`); }
+    }
     this.contests(event);
     return told;
   }
+  // How a step's page is kept (OR-9510). kept, the default: built as the step is taken, for a spec that reads its
+  // pages after later steps (page, latest, taken). read: built only when it is read, before the next step moves the
+  // world, and never if it is not (a spec that reads no page, or only the last step's at once: an adventure's spec
+  // that claims nothing told); read later, it says it was not kept (StepPage). The page had been three fifths of an
+  // adventure's step, read or not. A journey traced (JOURNEY_TRACE) builds every page, to print it.
+  private keeping: 'kept' | 'read' = 'kept';
+  get pagesKept(): 'kept' | 'read' { return this.keeping; }
+  pagesAre(keeping: 'kept' | 'read'): this { this.keeping = keeping; return this; }
   // A journey whose pages no one reads (a fragment's: Tiny, unless its spec reads them) keeps what was told as its
   // page, as an hour untold does, and draws no narrator's leaf for it (OR-8706: a fourth of a fragment's step).
   unpaged = false;
@@ -279,13 +278,18 @@ export class Journey {
     }
   }
   screen(): Screen {
-    const world = this.campaign.world, log = this.campaign.history, b = this.built;
-    if (b && b.world === world && b.length === log.length && b.last === log.at(-1)) { return b.screen; }
+    const now = this.moment(), b = this.built;
+    if (b && StepPage.same(b.moment, now)) { return b.screen; }
     // Charted (the map's journeys laid, Itineraries.charted): a journey is played as the page plays it, its map at
     // hand, where an ordinary turn's screen lays only the aim's journey (routes on demand, OR-633).
     const screen = Itineraries.charted(this.campaign, ScreenModel.build(this.campaign));
-    this.built = { world, length: log.length, last: log.at(-1), screen };
+    this.built = { moment: now, screen };
     return screen;
+  }
+  // The world and log as they stand: the page built of them is the same until either changes.
+  moment(): Moment {
+    const log = this.campaign.history;
+    return { world: this.campaign.world, length: log.length, last: log.at(-1) };
   }
   // Every step's telling as the page gave it, one to a line, after its label.
   get page(): string { return this.taken.map(t => `[${t.label}] ${t.page}`).join('\n'); }
