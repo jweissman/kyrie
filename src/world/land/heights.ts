@@ -81,7 +81,9 @@ export class Heights {
     });
   }
   private static normal(heights: number[]): number[] {
-    const low = Math.min(...heights), high = Math.max(...heights);
+    // Folded, never spread as one call's arguments: a land's cells run to thousands (OR-9662, OR-9640).
+    const low = heights.reduce((a, h) => Math.min(a, h), Infinity);
+    const high = heights.reduce((a, h) => Math.max(a, h), -Infinity);
     return heights.map(h => (h - low) / Math.max(1e-9, high - low));
   }
 }

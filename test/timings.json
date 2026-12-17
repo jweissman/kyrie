@@ -2463,6 +2463,7 @@
     "test/small/ledger-many.test.ts": 1230,
     "test/start-worker-stack.test.ts": 7530,
     "test/engine-watchdog.test.ts": 6600,
-    "test/small/flight-record-reloaded.test.ts": 610
+    "test/small/flight-record-reloaded.test.ts": 610,
+    "test/small/spread-arguments.test.ts": 420
   }
 }

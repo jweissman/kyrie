@@ -36,8 +36,11 @@ export class SaveCodec {
   // had been one block of 54 ms in the worker as its first act was pressed). A run's length is a multiple of three, so
   // the runs' base64 joined is the whole's. A run's characters are made a spread of at most `spread` bytes at a time:
   // a worker's stack in Chromium takes no more (65,536 bytes spread was "Maximum call stack size exceeded"; a run of
-  // 98,304 at once had thrown at every keep of a world, and the page was told its game went unkept: OR-5351).
-  static readonly spread = 0x8000;
+  // 98,304 at once had thrown at every keep of a world, and the page was told its game went unkept: OR-5351). And
+  // a quarter of that since OR-9662: an iPad's worker has a 512 KB stack (WebKit's worker thread, the platform's
+  // default), in which JavaScriptCore (Bun's, scripts/stack-rehearsal) spread 32,768 bytes only under 500 frames and
+  // at most 45,056 with none; 8,192 leaves the keep a stack of its own.
+  static readonly spread = 0x2000;
   static readonly run = 3 * SaveCodec.spread;
   static async base64(bytes: Uint8Array, turn = SaveCodec.turn): Promise<string> {
     const parts: string[] = [];

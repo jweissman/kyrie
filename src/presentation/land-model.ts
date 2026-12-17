@@ -216,7 +216,7 @@ export class LandModel {
     for (let cell = 0; cell < chart.width * chart.height; cell++) {
       if (out[cell] !== undefined) { continue; }
       const by = blocks.map(([id, cells]) => ({ id,
-        d: Math.min(...cells.map(c => LandModel.apart(chart.width, c, cell))) }));
+        d: cells.reduce((a, c) => Math.min(a, LandModel.apart(chart.width, c, cell)), Infinity) }));
       out[cell] = by.sort((a, b) => a.d - b.d)[0]!.id;
     }
     return out;

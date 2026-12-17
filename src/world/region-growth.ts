@@ -65,7 +65,8 @@ export class RegionGrowth {
   static near(region: Region, plant: string, cell: number): { id: string; name: string }[] {
     const W = RegionGeography.atlas(region).land.width, o = Canon.plants[plant]!;
     return this.places(region).filter(p => o.habitats.some(h => this.habitats(region, p.cells).has(h)))
-      .map(p => ({ p, d: Math.min(...p.cells.map(c => this.apart(c, cell, W))) })).filter(x => x.d <= 8)
+      .map(p => ({ p, d: p.cells.reduce((a, c) => Math.min(a, this.apart(c, cell, W)), Infinity) }))
+      .filter(x => x.d <= 8)
       .sort((a, b) => a.d - b.d).map(x => ({ id: x.p.id, name: x.p.name }))
       // Two fords of the same river are one place to someone telling the way.
       .filter((n, i, all) => all.slice(0, i)
