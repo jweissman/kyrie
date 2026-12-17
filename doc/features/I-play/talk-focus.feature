@@ -243,3 +243,16 @@ Feature: Conversation held to its focus
     How: builds on OR-149 (talking to someone), OR-8374 (the hero's figure, extended the same day) and OR-8557 (big
       heads while speaking); dark-field portraits from OR-1095; the frame census of OR-2540
     When: M22-gamma, Game
+
+  @OR-9744 @P1 @requirement
+  Scenario: A talk is left by a dismiss every client draws, not by a row
+    Wanted: A talk is left by a dismiss every client draws, not by a row: the engine offers leaving (and going back)
+      on every page of play as a question's hint, and each client draws its own affordance for it, the page an × at
+      the upper right of a talk and Escape, the terminal and Spectrum their own key; "Take your leave" is a row of the
+      four only where there is nothing else to say or do. The owner: "remove 'take your leave' from conversation
+      options unless there's literally nothing else; expect the 'x' to be pressed instead, and we will need to provide
+      analogous affordances for all clients". It amends the four (Back is the fourth where there is somewhere to go
+      back to) for a talk and every page that is left by dismissing it; one projection, never a client's own control |
+      The owner's playtest, 24 December (asks/2026-12-24-playtest.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
