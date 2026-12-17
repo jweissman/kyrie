@@ -217,10 +217,47 @@ Every assertion is unchanged; the feature files cite these specs by path, and no
 Kept minutes: 692.5 s of these six files to 424.6 s. World-starters: 700 to 694 (the census fix above counts five; the
 howe's people one).
 
+## Kept prefixes in the adventure suites (monolith-1221, 22 December)
+
+`Kept.journey` (test/support/kept.ts) is the journey a spec holds, its plays going through the kept steps by
+themselves, so that a spec keeps its every line: no assertion changed and no test was renamed. SpecPlay takes it as
+its start (SpecGround.start), so every adventure's dialect specs use it; a TypeScript suite takes it in its helper's
+start (`City.kept`, `Hollins.kept`) or its own. What a case does after a resume reaches no other case: each resume is
+a fresh session from the checkpoint, and a journey changed by anything but its steps (a fact given, someone put, a
+check forced, a field set) is no longer kept or resumed (test/kept-journey).
+
+**The census's premise was wrong, and the saving is a sixth, not most.** Measured on this machine:
+
+- A campaign's second start in a process is about 20 ms (the first 1.2 s): starting afresh in every case cost almost
+  nothing. A checkpoint is about 100 ms to take and 100 to 200 to resume, and the first step after a resume is
+  about 250 ms slower than on a live session (its caches cold), so a resume pays only where the prefix it skips took
+  more than about a second (Kept.worth, 1 s; resumed trusted and settled, as StartSnapshots resumes a start).
+- Quittance's 212 dialect specs share half their leading steps, but most are short: 346 s afresh, 312 to 319 kept.
+- Twelve suites were converted and measured before and after. Five were kept, measured twice each in pairs (main's
+  tree, then this branch's, file by file):
+
+| file | before (s, two runs) | after (s) | kept time (CI's, scaled by the pair) |
+|---|---|---|---|
+| sallowfield | 128.8, 90.0 | 89.8, 62.7 | 257.6 -> 179.4 |
+| hollins | 84.4, 44.7 | 72.0, 43.1 | 133.5 -> 118.9 |
+| quittance-coldlamp | 46.5, 40.3 | 35.6, 28.6 | 129.1 -> 95.3 |
+| quittance-lamplighter | 34.3, 28.6 | 29.0, 21.4 | 99.5 -> 79.7 |
+| quittance's dialect specs | 339.0, 331.1 | 289.9, 296.2 | 400.0 -> 349.9 |
+
+  583.9 s to 484.3 s locally (a sixth); kept minutes 17.0 to 13.7. World-starters unchanged (none of these starts a
+  world).
+- Seven came out slower or no faster, and were left as they were: circus (81 -> 147, 123), what-tessary-owes
+  (89 -> 166, 115), the-third-night (79 -> 101, 98), patient-star (66 -> 86, 88), muster-played (105 -> 131, 99),
+  hessel (181 -> 166, 214) and skerrow (92 -> 82, 91); low-water and low-water-beyond start each case on a seed of
+  its own, so nothing is shared. Their cases play short, varied prefixes; their cost is the steps themselves.
+
+So the adventure suites' 127 minutes are mostly steps no other case plays. What lowers them is cheaper steps (the
+engine's own work, OR-9508's direction) and fewer cases at the world's scale (the ladder above), not keeping.
+
 ## What comes next, in order
 
-1. **Kept prefixes in the adventure suites** (rung c), starting with SpecPlay, then hessel, sallowfield, low-water,
-   muster, what-tessary-owes and the ombra seed searches. Their 127 minutes of the 303 are where most of it is.
+1. **Kept prefixes in the adventure suites** (rung c): done where it pays (above), a sixth of the five files kept; the
+   ombra seed searches remain (forced rolls in place of seed loops).
 2. **The three merges** (rung e): the differential walks, the page censuses, the gold walks. About 1,150 s.
 3. **The standing scenarios' rule cases to their own modules** (rung a): the howe's seven, the lord's talk, the walk's
    danger and endings, the goings-on. These lower world-starters.
