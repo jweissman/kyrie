@@ -8,6 +8,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { Glanced } from './support/glanced';
 import { Travel } from '../src/session/travel';
+import { Played } from './support/played';
 
 // The owner, 9 November: "the world map handles travel between hexes; local navigation handles movement among places
 // and structures within the current hex. Enforce this as a structural invariant." In generated countries, from every
@@ -71,13 +72,13 @@ describe('the campaign crosses into another hex only on a journey', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'kahitude', w.source), c = s.campaign;
     const local = ScreenModel.build(c).exits.find(e => !e.crosses && !e.blocked)!;
-    await s.perform(local.acts.find(a => a.command)!.command!);
+    await Played.perform(s, local.acts.find(a => a.command)!.command!);
     expect(c.world.one('at', 'party')).toBe(local.destination.id);
     const out = ScreenModel.build(c).exits.find(e => e.crosses && !e.blocked && e.transition !== 'cross_plane')!;
     const command = out.acts.find(a => a.command)!.command!, here = c.world.one('at', 'party'), clock = c.history.length;
-    await expect(s.perform(command)).rejects.toThrow(/from the map/);
+    await expect(Played.perform(s, command)).rejects.toThrow(/from the map/);
     expect([c.world.one('at', 'party'), c.history.length]).toEqual([here, clock]);
-    const done = await Travel.go({ campaign: c, perform: (x: string) => s.perform(x) }, out.destination.id);
+    const done = await Travel.go({ campaign: c, perform: (x: string) => Played.perform(s, x) }, out.destination.id);
     expect(done.legs.length).toBeGreaterThan(0);
     expect(c.world.one('at', 'party')).not.toBe(here);
   }, 120000);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // A search that finds nothing says so (the boredom census, BO-03): a search of a room where nothing is put away had
 // ended on "You search the cloth-hall with care, a little at a time." and no more, twenty minutes gone and nothing
@@ -18,10 +19,10 @@ const hall = `
 describe('a search', () => {
   it('says it found nothing where nothing is put away, and tells what it finds where something is', async () => {
     const t = await Tiny.start(hall, { horizon: [] });
-    expect((await t.session.leg('search(party,t__hall)')).response).toBe(
+    expect((await Played.leg(t.session, 'search(party,t__hall)')).response).toBe(
       'With care, a little at a time, you search the cloth-hall. Nothing is hidden here but what you can already see.');
     await t.play('To the back store');
-    const found = await t.session.leg('search(party,t__store)');
+    const found = await Played.leg(t.session, 'search(party,t__store)');
     expect(found.response).toBe('With care, a little at a time, you search the back store, behind the bales.');
     expect(t.world.test({ kind: 'call', name: 'knows', args: ['party', 't__tally'] })).toBe(true);
   });

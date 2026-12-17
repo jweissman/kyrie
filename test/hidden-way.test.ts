@@ -5,6 +5,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScenarioWord } from '../src/world/scenario-word';
 import { Glanced } from './support/glanced';
+import { Played } from './support/played';
 
 // A site whose way in is hidden says, where that way starts, that the place would bear searching, and the page leads
 // with searching it (the owner, 10 November: ruins led to stood closed, with no way in and nothing said of one).
@@ -18,7 +19,7 @@ describe('a hidden way in', () => {
     const g = Glanced.of(s);
     expect(g.leaf.situation.join(' ')).toContain(ScenarioWord.sign);
     expect(g.glance.acts.map(a => [a.why, a.label])).toContainEqual(['sign', 'Search here']);
-    await s.perform(PlayerView.choices(c).find(x => /^search\(/.test(x.choice.id))!.choice.id);
+    await Played.perform(s, PlayerView.choices(c).find(x => /^search\(/.test(x.choice.id))!.choice.id);
     expect(Glanced.of(s).screen.exits.map(e => e.destination.name)).toContain('the lip of the sink');
   }, 120000);
 });

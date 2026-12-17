@@ -14,7 +14,7 @@ import { QuantityStaging, type Stager } from './staging';
 import { QuantityProvinces } from './provinces';
 import { QuantityDays } from './days';
 import { QuantityReturns } from './returns';
-import { QuantityTrace } from './expedition-trace';
+import { QuantityTrace } from './expedition-trace'; import { Played } from '../../test/support/played';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
 // boredom-stimulation.md §8, §9): a rung-3 player with an explicit policy, not a search.
@@ -396,8 +396,8 @@ export class QuantityExpeditions {
     if (!id) { return undefined; }
     try {
       const below = this.here(s).startsWith('region__s1_ud'), from = s.campaign.history.length;
-      const forecast = QuantityTrace.forecast(s, id), event = await s.leg(id, b => Promise.resolve(this.fight(b)));
-      QuantityTrace.said(s, id, forecast);
+      const f = QuantityTrace.forecast(s, id), event = await Played.leg(s, id, b => Promise.resolve(this.fight(b)));
+      QuantityTrace.said(s, id, f);
       this.pressed[this.kind(id)]++;
       for (const e of s.campaign.history.slice(from)) {
         if (['traversal', 'administration'].includes(this.kind(e.action))) { this.tally[below ? 'below' : 'above']++; }

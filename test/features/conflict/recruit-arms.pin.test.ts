@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../../support/tiny';
 import { Runner, type Offered, type Said } from '../../../src/cli/runner';
 import type { CombatEvent } from '../../../src/model';
+import { Played } from '../../support/played';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › A recruit's own arms (OR-2660, OR-2890).
 // The reference loop's soldier, taken on at the herb-wife's fire, had gone down into the barrow's second level with
@@ -45,7 +46,7 @@ describe('Conflict › A recruit\'s own arms', () => {
     expect([weapon.definition, t.campaign.readout.partyIds.includes(thea.id)]).toEqual(['longsword', true]);
     await t.play('the den');
     const events: CombatEvent[] = [];
-    events.push(...(await t.session.leg('attack(t__rats)')).combat);
+    events.push(...(await Played.leg(t.session, 'attack(t__rats)')).combat);
     const blows = events.filter(e => e.type === 'attack' && e.actor === thea.id);
     expect(blows.length).toBeGreaterThan(0);
     expect([...new Set(blows.map(e => e.type === 'attack' ? e.weapon : ''))]).toEqual([weapon.definition]);

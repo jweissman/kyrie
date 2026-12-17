@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // A town's founding has a place of its own (the makers' well, a fortress's gate-tower), and something to do there
 // besides its work: a fresh play of Mission 17 stood at the makers' well at Naedltun, where "steps spiral down the
@@ -17,7 +18,7 @@ class Town {
   }
   static async act(s: PlaySession, name: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => name.test(x.choice.name))!;
-    return (await s.leg(c.choice.id)).perceptions?.filter(p => p.kind === 'observation').map(p => p.text) ?? [];
+    return (await Played.leg(s, c.choice.id)).perceptions?.filter(p => p.kind === 'observation').map(p => p.text) ?? [];
   }
 }
 

@@ -9,6 +9,7 @@ import { RegionGeography } from '../src/world/region-geography';
 import { GeneratedWorld } from './support/generated';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { Composition } from '../src/world/compose/composition';
+import { Played } from './support/played';
 
 // A toll can be talked down as well as paid or run (the play-structure investigation's PT-14: there was no talking down
 // a toll): the deserters told their war is over, the reeve told the company is on the lord's business. Said well, the
@@ -23,7 +24,7 @@ class Toll {
     const road = RegionGeography.roads(w.report.region).find(r => `region__${r.way}` === placed.post)!;
     const s = await PlaySession.start(w.path, seed, w.source), way = `region__${road.way}`;
     GeneratedWorld.put(s, `${road.from.id}_green`);
-    await s.leg(`go(region__road_${road.from.id}_${road.to.id},${way})`);
+    await Played.leg(s, `go(region__road_${road.from.id}_${road.to.id},${way})`);
     return { s, way, on: `go(region__road_${road.from.id}_${road.to.id}_on,region__${road.to.id}_green)` };
   }
   static legal(s: PlaySession) { return PlayerView.choices(s.campaign).map(c => c.choice.id); }
@@ -40,10 +41,10 @@ describe('a toll', () => {
     const outcomes = await Promise.all(['ash', 'kite', 'larch', 'thorn'].map(async seed => {
       const { s, way, on } = await Toll.stopped(seed), talk = `tollKeepers__talk_toll(party,${way})`;
       expect(Toll.legal(s)).toContain(talk);
-      await s.leg(talk);
+      await Played.leg(s, talk);
       if (Toll.fact(s, 'tolerates', 'tollKeepers__keepers', 'party')) {
         // Believed: the company goes on along the road, and has not run the toll.
-        await s.leg(on);
+        await Played.leg(s, on);
         expect(Toll.fact(s, 'hostile', 'tollKeepers__chief', 'party')).toBe(false);
         return 'believed';
       }

@@ -7,6 +7,7 @@ import { ModuleWriter, type Change } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // A resolution ended in "Nothing more is asked of you" (the play-structure investigation's PT-01): found, the
 // drover's cart points on, by the oxen's trail the son read, to the den the country has nearest his town (a link to
@@ -28,7 +29,7 @@ class Oxen {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
 }
 
@@ -41,7 +42,7 @@ describe('the thing that took the oxen', () => {
       expect(w.report.placements.find(p => p.instance === den)!.bindings.den).toBe(drover.bindings.lair);
       Oxen.set(s, [{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'drover__found_cart') }]);
       GeneratedWorld.put(s, `${drover.bindings.town}_green`);
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       // The son read the trail, and tells it.
       expect((await Oxen.take(s, /what he means to do now$/)).response).toContain('I want the yoke back');
       expect(Oxen.holds(s, 'knows', 'party', 'oxen__trail')).toBe(true);
@@ -50,10 +51,10 @@ describe('the thing that took the oxen', () => {
       // Dealt with (driven off, as smoke does), the den gives up the yoke.
       Oxen.set(s, [{ kind: 'assert', call: ModuleWriter.call('peaceable', `${den}__beasts`) }]);
       GeneratedWorld.put(s, drover.bindings.lair!);
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       await Oxen.take(s, /^Collect the drover's ox-yoke for Wenna$/);
       GeneratedWorld.put(s, `${drover.bindings.town}_taproom`);
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       const hung = await Oxen.take(s, /^Hang the yoke over the hearth/);
       expect(Oxen.holds(s, 'oxen__hung', 'party')).toBe(true);
       expect(hung.combat.some(e => e.type === 'gain' && e.detail === 'experience: the thing that took the oxen, seen through'))
@@ -63,7 +64,7 @@ describe('the thing that took the oxen', () => {
   it('follows the ruts the road speaks of, over the edge to the cart', async () => {
     const { w, s } = await Oxen.start(), drover = w.report.placements.find(p => p.scenario === 'drover')!;
     GeneratedWorld.put(s, drover.bindings.road!);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const followed = await Oxen.take(s, /^Follow the ruts over the edge$/);
     expect(Oxen.holds(s, 'knows', 'party', 'drover__found_cart')).toBe(true);
     expect((followed.perceptions ?? []).map(p => p.text).join(' ')).toContain('a cart lies on its side in the ditch');

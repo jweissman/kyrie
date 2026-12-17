@@ -7,6 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Advancement } from '../src/rules/advancement';
 import type { CreatureStore } from '../src/creature-store';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // Growth that opens play, not only numbers (CMB-08): a level's development may be a skill the calling teaches, and the
 // character sheet says what it would open that the company has come to and cannot do now. wren's Neblawigil: past the
@@ -16,7 +17,8 @@ describe('a level gained', () => {
     const w = await WorldAssembler.assemble('wren', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'wren', w.source), c = s.campaign;
-    const take = (pattern: RegExp) => s.leg(PlayerView.choices(c).find(x => pattern.test(x.choice.id))!.choice.id);
+    const take = (pattern: RegExp) =>
+      Played.leg(s, PlayerView.choices(c).find(x => pattern.test(x.choice.id))!.choice.id);
     const store = (c as unknown as { creatures: CreatureStore }).creatures, lease = store.acquire(c.state.partyIds);
     try {
       lease.creatures.forEach(x => { x.state.experience = Advancement.threshold(2); });
@@ -34,13 +36,13 @@ describe('a level gained', () => {
     expect(PlayerView.choices(c).some(x => x.choice.id.startsWith('go(region__w3_south'))).toBe(false);
     const climbing = ScreenModel.build(c).party[0]!.development!.options.find(o => o.id === 'climbing')!;
     expect(climbing.opens?.length).toBeGreaterThan(0);
-    await s.leg(climbing.command!);
+    await Played.leg(s, climbing.command!);
     expect(PlayerView.choices(c).some(x => x.choice.id.startsWith('go(region__w3_south'))).toBe(true);
     // And it is kept: through the watches of the torch burning, which once lost it (a creature made again from how it
     // stands in a fight kept everything of its state but the skills taken up).
-    await s.leg('wait_hour');
+    await Played.leg(s, 'wait_hour');
     expect(c.state.creatures.find(x => x.id === c.state.partyIds[0])!.state.skills).toEqual(['climbing']);
-    await s.leg(PlayerView.choices(c).find(x => x.choice.id.startsWith('go(region__w3_south'))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => x.choice.id.startsWith('go(region__w3_south'))!.choice.id);
     expect(c.world.one('at', 'party')).toBe('region__w3_right');
   }, 180000);
 });

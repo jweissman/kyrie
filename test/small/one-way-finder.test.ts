@@ -5,6 +5,7 @@ import { KnownWays } from '../../src/presentation/known-ways';
 import { AimLeading } from '../../src/presentation/aim-lead';
 import { AimRoute } from '../../src/presentation/aim-route';
 import { JourneyCourse } from '../../web/reader/journey-course';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407); on the earned stage, a map of the land carried: the
 // way across the country is the map's, and with no map carried the gold's step across is said, not gold (OR-7112).
@@ -66,7 +67,7 @@ describe('one way-finder', () => {
     expect(JourneyCourse.planned(t.screen, 't__barrow')).toEqual([0, 1, 2, 3, 4, 5]);
     // And it is walked leg by leg as laid.
     const passages = plan(t).legs.map(l => l.passage);
-    await t.session.leg('travel:t__barrow');
+    await Played.leg(t.session, 'travel:t__barrow');
     expect(t.session.journeyed?.legs.map(l => /^go\(([^,]+),/.exec(l.command)?.[1])).toEqual(passages);
   });
   it('out on the open country, the gold\'s step is the journey\'s first leg', async () => {

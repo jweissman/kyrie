@@ -7,6 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { SceneModel } from '../src/presentation/scene';
 import { Canon } from '../src/canon/canon';
 import { RegionShops } from '../src/world/region-shops';
+import { Played } from './support/played';
 
 // What the place at rest shows of the wagoner on the causeway, as the owner's own play of 7 November met him: a close
 // look at his ditched cart had found "it is just as it seems", and once the cart was out of the ditch nothing showed
@@ -23,7 +24,7 @@ class Causeway {
   static async act(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.id));
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.id).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   static carter(s: PlaySession) {
     return SceneModel.build(ScreenModel.build(s.campaign)).subjects.find(x => x.id === 'origin__carter');

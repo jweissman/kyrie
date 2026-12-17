@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { KyrObservations } from 'kyr-lang';
 import { Nearby } from '../src/campaign/nearby';
+import { Played } from './support/played';
 
 // Text anchored to a place the condition finds (Wapshott's Circus friction 2: written `near` a place, it was accepted
 // and never shown, a place standing nowhere): `Observe o at ?g when pitched(?g) "…"`, told where the circus is pitched.
@@ -22,7 +23,7 @@ describe('an observation at a place its condition finds', () => {
     const s = await PlaySession.start(source.resolve('oa.campaign.json'), 'oa', source);
     const told = () => KyrObservations.read(s.campaign.world, s.campaign.playerActor!, false, Nearby).map(o => o.text).join(' ');
     expect(told()).not.toContain('Striped tents');
-    await s.leg(`go(p__gap,p__lane)`);
+    await Played.leg(s, `go(p__gap,p__lane)`);
     expect(told()).toContain('Striped tents stand in the lane.');
   }, 60000);
   // A rule heard only near whoever its condition finds (the circus's friction 3: `near ?v` failed to load).
@@ -41,7 +42,7 @@ describe('an observation at a place its condition finds', () => {
         'oh.campaign.json': JSON.stringify({ version: 1, name: 'oh', modules: [{ id: 'p', bundle: 'oh/module.json' }],
           party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] }) });
       const s = await PlaySession.start(source.resolve('oh.campaign.json'), 'oh', source);
-      const e = await s.leg('p__ring(party,p__yard)');
+      const e = await Played.leg(s, 'p__ring(party,p__yard)');
       return (e.perceptions ?? []).map(p => p.text).join(' ');
     };
     expect(await start('yard')).toContain('Nan juggles three apples.');

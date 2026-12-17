@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Played } from './support/played';
 
 // Campaign isolation is an architectural invariant (the architectural review of 20 November, Finding A and Stage 0;
 // MT-29, AR-02; the owner: the two-campaign boundary test is the isolation invariant's proof), held at the engine's
@@ -42,8 +43,8 @@ describe('two campaigns in one process', () => {
     const gilt = await begin('gilt'), lead = await begin('lead');
     // Submitting an action in each, interleaved, and obtaining each one's frame after the other's.
     const [a, b] = [take(gilt), take(lead)];
-    expect((await gilt.perform(a)).result).toBe('success');
-    expect((await lead.perform(b)).result).toBe('success');
+    expect((await Played.perform(gilt, a)).result).toBe('success');
+    expect((await Played.perform(lead, b)).result).toBe('success');
     expect(coin(gilt)).toEqual(['a gilt coin']);
     expect(coin(lead)).toEqual(['a lead coin']);
     // Both commands under way at once, each awaited boundary of one the other's chance to run.
@@ -51,11 +52,11 @@ describe('two campaigns in one process', () => {
       .find(c => /^wait|^rest/.test(c.choice.id))?.choice.id;
     const [w1, w2] = [wait(gilt), wait(lead)];
     expect([w1, w2].every(Boolean)).toBe(true);
-    await Promise.all([gilt.perform(w1!), lead.perform(w2!)]);
+    await Promise.all([Played.perform(gilt, w1!), Played.perform(lead, w2!)]);
     expect([coin(gilt), coin(lead)]).toEqual([['a gilt coin'], ['a lead coin']]);
     // Persisting one, resuming it after the other has acted, and inspecting it: still itself.
     const kept = gilt.checkpoint();
-    await lead.perform(w2!);
+    await Played.perform(lead, w2!);
     const again = PlaySession.resume(kept);
     expect(coin(again)).toEqual(['a gilt coin']);
     expect(again.canonical()).toBe(gilt.canonical());
@@ -69,10 +70,10 @@ describe('two campaigns in one process', () => {
     let open!: () => void;
     const gate = new Promise<void>(resolve => { open = resolve; });
     gilt.extend({ expand: () => gate });
-    const taking = take(gilt), steps = gilt.transcript.steps.length, pending = gilt.perform(taking);
+    const taking = take(gilt), steps = gilt.transcript.steps.length, pending = Played.perform(gilt, taking);
     await Promise.resolve();
     // The other acts, and is itself, while the first waits.
-    expect((await lead.perform(take(lead))).result).toBe('success');
+    expect((await Played.perform(lead, take(lead))).result).toBe('success');
     expect(coin(lead)).toEqual(['a lead coin']);
     // Persisted mid-command: refused, by the session and by its campaign alike.
     expect(() => gilt.checkpoint()).toThrow('Save only between campaign commands');

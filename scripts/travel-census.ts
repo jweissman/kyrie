@@ -22,6 +22,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import { JourneyCourse } from '../web/reader/journey-course';
 import type { Campaign, CampaignEvent } from '../src/campaign/campaign';
 import type { Screen } from '../src/presentation/screen-types';
+import { Played } from '../test/support/played';
 
 type Class = 'mandatory' | 'discovery' | 'incident' | 'background';
 interface LegRow { to: string; minutes: number; cell?: number; from?: number; span: number; known: number; grew: number;
@@ -143,7 +144,7 @@ export class TravelCensus {
   // A leg as PlaySession.leg makes it, read as it lands: where it came, the minutes, the land it knew.
   static async leg(session: PlaySession, legs: LegRow[], command: string): Promise<CampaignEvent> {
     const c = session.campaign, before = this.screen(c).region?.land, from = c.readout.elapsed;
-    const event = await session.perform(command);
+    const event = await Played.perform(session, command);
     const land = this.screen(c).region?.land;
     legs.push({ to: this.screen(c).place.name, minutes: (c.readout.elapsed - from) * 10, cell: land?.here,
       from: before?.here, span: this.span(before, land), known: land?.known.length ?? 0,
@@ -153,7 +154,7 @@ export class TravelCensus {
   }
   static async sleep(session: PlaySession): Promise<void> {
     const c = session.campaign, rest = PlayerView.choices(c).find(x => /^(camp|sleep|rest)/.test(x.choice.id));
-    if (rest) { await session.perform(rest.choice.id); }
+    if (rest) { await Played.perform(session, rest.choice.id); }
   }
   static async world(spec: string, n: number): Promise<Made[]> {
     const [world, race = 'human', calling = 'warrior'] = spec.split('/');

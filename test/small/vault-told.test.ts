@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ChoiceList } from '../../src/presentation/choice-list';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants', 'belongings'], ...options });
@@ -23,7 +24,7 @@ const vault = `
 const told = async (level: number) => {
   const t = await start(vault, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level }] });
   await t.perform('light_item(t__party_1__torch)');
-  const leg = await t.session.leg('go(t__stair,t__vault)');
+  const leg = await Played.leg(t.session, 'go(t__stair,t__vault)');
   expect(t.where()).toBe('t__vault');
   // It warned, and has not closed: no fight in the going in.
   expect(leg.combat?.length ?? 0).toBe(0);

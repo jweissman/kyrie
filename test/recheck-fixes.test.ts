@@ -6,6 +6,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
 import { WorldAssembler } from '../src/world/world-assembler';
+import { Played } from './support/played';
 
 // Rows inherited from Mission 18 that the recheck of 6 November found still open, each by the mechanism it named.
 class Probe {
@@ -53,7 +54,7 @@ describe('rows the recheck found still open', () => {
   Rule bob_to_yard when at(party, hall) { Assert at(bob, yard). }
   Goal false.
 }`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(s.campaign.world.one('at', 'p__bob')).toBe('p__hall');
   }, 60000);
   // LOR-16: a level declared outdoors (a ship's upper deck) lent its rooms no shelter to the rules, which called them

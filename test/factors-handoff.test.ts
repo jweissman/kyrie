@@ -7,6 +7,7 @@ import { Journey } from '../src/session/journey';
 import { Frontier } from '../src/world/frontier';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // An authored -> generated -> persistent -> authored handoff (doc/imbar/04-authorability.md). The Long Man's
 // steward sells
@@ -29,10 +30,10 @@ class World {
   static choose(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern} among ${PlayerView.choices(s.campaign).map(x => x.choice.name).slice(0, 20).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   static async until(s: PlaySession, watch: number) {
-    for (let i = 0; i < 600 && s.campaign.state.elapsed < watch; i++) { await s.leg('wait'); }
+    for (let i = 0; i < 600 && s.campaign.state.elapsed < watch; i++) { await Played.leg(s, 'wait'); }
   }
 }
 
@@ -66,7 +67,7 @@ describe('the factor who buys old bronze', () => {
     const entry = PlayerView.choices(s.campaign).find(x => x.choice.id.startsWith('go(')
       && x.choice.id.includes(',pborrowedbell__'));
     if (!entry) { throw new Error('No road into Bell Landing'); }
-    await s.leg(entry.choice.id);
+    await Played.leg(s, entry.choice.id);
     await GeneratedWorld.travel(s, 'pborrowedbell__square');
     const choices = PlayerView.choices(s.campaign).map(x => x.choice.name);
     expect(choices.some(name => /what Cavel's return frees her from/.test(name))).toBe(true);
@@ -91,13 +92,13 @@ describe('the factor who buys old bronze', () => {
     // Only now does the company go south. Low Water is installed, and its Halm already has what the carter brought.
     await GeneratedWorld.travel(s, 'gate_lowwater');
     await frontier.expand(s.campaign);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(World.holds(s, 'keeps', 'plowwater__halm', 'plongman__teeth')).toBe(true);
     expect(World.holds(s, 'keeps', 'factors__carter', 'plongman__teeth')).toBe(false);
     expect(w.report.placements.filter(p => p.scenario === 'factors').length).toBe(1);
     // At the dig the company finds the lot on a cloth, and Halm says where it came from.
     await GeneratedWorld.travel(s, 'plowwater__dig');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).toContain('twelve teeth of green bronze');
     expect(World.said(await World.choose(s, /^Ask Halm where the bell-teeth/))).toContain('Founders\' Exchange in the north');
   }, 600000);
@@ -125,7 +126,7 @@ describe('the factor who buys old bronze', () => {
     expect(World.holds(s, 'factors__carterGone', 'factors__carter')).toBe(false);
     await GeneratedWorld.travel(s, 'gate_lowwater');
     await frontier.expand(s.campaign);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(World.holds(s, 'keeps', 'plowwater__halm', 'plongman__teeth')).toBe(false);
   }, 600000);
 });

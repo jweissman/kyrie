@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { Travel } from '../src/session/travel';
 import { Glanced } from './support/glanced';
+import { Played } from './support/played';
 
 // A trap survived leaves a game that can be played on (the owner's play of 11 November: a rune went off, the company
 // lived, and then the page offered nothing, and the map set out and came back to where it lay). A rune that hurts and
@@ -16,7 +17,7 @@ class Rune {
   static ids(s: PlaySession) { return PlayerView.choices(s.campaign).map(c => c.choice.id); }
   static async sprung() {
     const s = await this.start();
-    await s.leg(this.ids(s).find(id => id.startsWith('risk('))!);
+    await Played.leg(s, this.ids(s).find(id => id.startsWith('risk('))!);
     return s;
   }
 }
@@ -32,18 +33,18 @@ describe('a trap survived', () => {
   }, 60000);
   it('refuses a journey in words that say why, and goes nowhere', async () => {
     const s = await Rune.sprung();
-    const done = await Travel.go({ campaign: s.campaign, perform: c => s.perform(c) }, 'p__hall');
+    const done = await Travel.go({ campaign: s.campaign, perform: c => Played.perform(s, c) }, 'p__hall');
     expect(done).toMatchObject({ legs: [], arrived: false, stopped: 'You cannot move until what holds you passes' });
-    await s.leg('travel:p__hall');
+    await Played.leg(s, 'travel:p__hall');
     expect(s.campaign.world.one('at', 'party')).toBe('p__gallery');
   }, 60000);
   it('wakes, kept across a save, with the way back and a journey that goes', async () => {
     const s = PlaySession.resume(JSON.parse(JSON.stringify((await Rune.sprung()).checkpoint())));
     expect(Rune.ids(s)).toEqual(['lie_still']);
-    for (let i = 0; i < 12 && Rune.ids(s).includes('lie_still'); i++) { await s.leg('lie_still'); }
+    for (let i = 0; i < 12 && Rune.ids(s).includes('lie_still'); i++) { await Played.leg(s, 'lie_still'); }
     expect(Rune.ids(s)).toContain('go(p__gate,p__hall)');
     expect(Glanced.of(s).screen.party[0]!.conditions).toEqual([]);
-    await s.leg('travel:p__hall');
+    await Played.leg(s, 'travel:p__hall');
     expect(s.campaign.world.one('at', 'party')).toBe('p__hall');
   }, 60000);
 });

@@ -5,6 +5,7 @@ import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { PlayTranscript } from '../../src/session/play-transcript';
+import { Played } from '../support/played';
 
 // A check made in a conversation is told alike by every client (One projection): by what came of it, its dice never a
 // line of what was said nor a fold of the page's own (OR-2081: the page had folded them under "How it fell", and the
@@ -56,7 +57,7 @@ describe("a conversation's check", () => {
   it('keeps its dice in the engine\'s log, where they are looked at', async () => {
     const t = await Tiny.start(yard, { party, horizon: [] });
     t.journey.roll('fail');
-    const before = PlayerView.observe(t.campaign), event = await t.session.leg('t__plead');
+    const before = PlayerView.observe(t.campaign), event = await Played.leg(t.session, 't__plead');
     const entry = PlayTranscript.entry(event, ActionFeedbackView.read(t.campaign, event, before), { id: 0,
       said: 'Plead with Wat to open the gate', named: false, move: false, moved: false, elapsed: 0, place: 't__yard',
       placeName: 'the yard' } as never);

@@ -7,6 +7,7 @@ import { Provinces } from '../src/world/provinces';
 import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';
 import { MapPlay } from './support/map-play';
+import { Played } from './support/played';
 
 // When the Moths Are Late in a world that goes on: a province of the first country, as every adventure is
 // (test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in
@@ -33,7 +34,7 @@ describe('When the Moths Are Late, placed', () => {
     expect(j.campaign.installed).toContain('pombry');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',pombry__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('pombry__road');
     expect(j.campaign.module.entities.some(e => e.id === 'pombry__cuthra')).toBe(true);
   }, 900000);

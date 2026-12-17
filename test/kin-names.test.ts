@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import type { CreatureStore } from '../src/creature-store';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The family come home to are not called by the protagonist's own name (the fresh playtest of 7 November): a dwarf
 // warrior Harbek came home to kite's second town to a brother Harbek, and with two of the company called alike, the
@@ -20,7 +21,7 @@ describe('the family come home to', () => {
     expect(kin.length).toBe(2);
     expect(kin).not.toContain('Harbek');
     GeneratedWorld.put(s, 's1_general');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(PlayerView.choices(s.campaign).some(c => /^Buy a blanket for Harbek/.test(c.choice.name))).toBe(true);
   }, 120000);
 });

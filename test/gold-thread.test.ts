@@ -12,6 +12,7 @@ import { AimAdvances } from '../src/presentation/aim-advances';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { Pursuit } from '../src/session/pursuit';
+import { Played } from './support/played';
 
 // The thread of the gold, followed from the reason the company came (the owner's player report, 12 November: led
 // out of a place and back to it, and nothing there to advance the aim). A company that follows its errand and takes
@@ -46,7 +47,7 @@ class Thread {
       // tried on it is the player's answer to what it says, which a walker that takes only the gold cannot give. The
       // thread has come to it, and stops there honestly (a1's speaking door, at the head of the steps).
       if (!command) { return { end: 'riddle', trail }; }
-      const before = PlayerView.observe(c), at = before.location?.id, event = await s.leg(command);
+      const before = PlayerView.observe(c), at = before.location?.id, event = await Played.leg(s, command);
       // What the page offers as the aim is seen through (PL-06), told as the page tells the act.
       if (!Undertakings.followed(c)) {
         next = Narrator.leaf(c, ScreenModel.build(c), { event, feedback: ActionFeedbackView.read(c, event, before),
@@ -108,10 +109,11 @@ describe('the gold\'s thread', () => {
     const s = await DrawnWorld.start('a1', { origin: 'order',
       party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
     const c = s.campaign;
-    await s.leg(PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
     Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     GeneratedWorld.put(s, 'w2_hall');
-    await s.leg(PlayerView.choices(c).find(x => /light a candle|light a torch/i.test(x.choice.name))!.choice.id);
+    await Played.leg(s,
+      PlayerView.choices(c).find(x => /light a candle|light a torch/i.test(x.choice.name))!.choice.id);
     const next = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.continues);
     expect(next?.subject).toBe('region__w2_marks');
     expect(next?.inside?.[0]?.command).toBe('change_thing(region__w2_marks_read)');
@@ -122,7 +124,7 @@ describe('the gold\'s thread', () => {
     const s = await DrawnWorld.start('a1', { origin: 'order',
       party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
     const c = s.campaign;
-    await s.leg(PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
     Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     GeneratedWorld.put(s, 'w2');
     const next = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.continues);

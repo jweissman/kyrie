@@ -10,6 +10,7 @@ import { LedAgain } from '../../src/presentation/led-again';
 import { PlayerView } from '../../src/presentation/player-view';
 import { MapEarned } from '../../src/presentation/map-earned';
 import { Walked } from './walked';
+import { Played } from './played';
 
 // A player who knows nothing but what the page shows (the reviews of 9 November: no teleport, no private ids, no
 // knowledge given): each step is what the page leads with; at someone, the reply it draws in the aim's gold, or else
@@ -63,7 +64,7 @@ export class HonestPlayer {
     } else if (lead.command?.startsWith('travel:')) {
       Walked.drawn(g.screen, lead.command);
       const done = await Travel.go({ campaign: this.s.campaign,
-        perform: (c: string, _said: string, act: string) => this.s.leg(c, undefined, act) },
+        perform: (c: string, _said: string, act: string) => Played.leg(this.s, c, undefined, act) },
         lead.command.slice('travel:'.length));
       this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
       // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way).

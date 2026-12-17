@@ -13,6 +13,7 @@ import type { Attested } from '../../../src/presentation/attest';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import type { Frame } from '../../../src/creation/protocol';
 import { Tiny } from '../../support/tiny';
+import { Played } from '../../support/played';
 
 // The page and the terminal draw one question (TB-09, OR-2061; the external review of 29 November, step 1): asked of
 // the same player revision, every row the page draws on the place's pages, and every row of a talk, is a row the
@@ -68,20 +69,20 @@ describe('the page and the terminal draw one question', () => {
       if (followed) { t.follow('ford'); }
       const both = new Both(t), { question } = both.asked();
       for (let n = 0; n < question.place!.page.of; n++) {
-        if (n) { await t.session.perform(`focus:page:${n}`); }
+        if (n) { await Played.perform(t.session, `focus:page:${n}`); }
         const { page, terminal } = both.rows();
         expect(page.length).toBeGreaterThan(0);
         expect(terminal).toEqual(page);
       }
       // The aim's question is gold on both once it is followed, and on neither before.
-      if (followed) { await t.session.perform('focus:page:0'); }
+      if (followed) { await Played.perform(t.session, 'focus:page:0'); }
       const gold = both.rows().page.filter(([, d]) => d?.tone === 'gold').map(([c]) => c);
       expect(gold).toEqual(followed ? ['t__osric_ford'] : []);
     }
   });
   it('in a talk, each thing to say the same command and the same mark', async () => {
     const t = await start();
-    await t.session.perform('talk_to(t__wenna)');
+    await Played.perform(t.session, 'talk_to(t__wenna)');
     const both = new Both(t), { page, terminal } = both.rows();
     expect(page.length).toBeGreaterThan(1);
     expect(terminal).toEqual(page);
@@ -94,7 +95,7 @@ describe('the page and the terminal draw one question', () => {
   // draws under it, read from the question (PlaceQuestion.headings), none of its own; the runner carries the same.
   it('on the page after the four, the engine\'s headings over the same rows', async () => {
     const t = await start();
-    await t.session.perform('focus:page:1');
+    await Played.perform(t.session, 'focus:page:1');
     const c = t.campaign, screen = ScreenModel.build(c), leaf = new TerminalScene().leaf(c, screen);
     const question = QuestionAsked.settle(t.session, MenuTree.framed({ screen, leaf } as unknown as Frame));
     const place = question.place!, o = Terminal.foreground(t.session, leaf.glance, screen, { question });

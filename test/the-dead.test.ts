@@ -7,6 +7,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
 import { World, ModuleWriter, type Change } from 'kyr-lang';
+import { Played } from './support/played';
 
 // Nobody dead says goodbye. Found by an independent review of the deployed game: the company was talking to Sergeant
 // Mawr at his toll when it attacked him, and with him dead the road still offered to talk to him and to take its leave,
@@ -22,7 +23,7 @@ class Bar {
     const reeve = s.campaign.module.entities.find(e => e.id.endsWith('__chief')
       && s.campaign.world.test(ModuleWriter.call('at', e.id, 'region__s2_s3_way')))!.id;
     const talk = PlayerView.choices(s.campaign).find(x => x.choice.id === `talk_to(${reeve})`)!;
-    await s.leg(talk.choice.id);
+    await Played.leg(s, talk.choice.id);
     return { s, reeve };
   }
   static leaving(s: PlaySession, reeve: string) {
@@ -40,7 +41,7 @@ describe('the dead', () => {
       checkpoint.save.definition!.actors, new CreatureStore(ItemCatalog.of(checkpoint.save.module.catalog),
         checkpoint.save.creatures)).snapshot;
     const after = PlaySession.resume(checkpoint);
-    await after.perform('wait');
+    await Played.perform(after, 'wait');
     expect(Bar.leaving(after, reeve)).toEqual([]);
     expect(after.campaign.world.test(ModuleWriter.call('addressed', reeve, 'party'))).toBe(false);
   }, 60000);
@@ -48,7 +49,7 @@ describe('the dead', () => {
     const { s, reeve } = await Bar.start();
     const c = s.campaign as unknown as { world: { apply(c: Change[]): unknown }; commit(w: unknown): void };
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('hostile', reeve, 'party') }]));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(s.campaign.world.test(ModuleWriter.call('addressed', reeve, 'party'))).toBe(false);
   }, 60000);
 });

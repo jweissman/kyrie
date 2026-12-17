@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -34,7 +35,7 @@ describe('a ford in spate', () => {
     const t = await start(river(true));
     await t.perform('go(t__lane,t__near)');
     expect(t.journey.choices().some(c => c.command === 'go(t__ford,t__far)')).toBe(false);
-    await t.session.leg('travel:t__far');
+    await Played.leg(t.session, 'travel:t__far');
     expect([t.where(), t.session.journeyed?.legs.map(l => l.command)])
       .toEqual(['t__far', ['go(t__lane,t__down)', 'go(t__bridge,t__far)']]);
     const w = await start(river(true));
@@ -44,7 +45,7 @@ describe('a ford in spate', () => {
   });
   it('stops the journey at the ford where there is no bridge, saying it is in spate, and leaves it to be risked', async () => {
     const t = await start(river(false));
-    await t.session.leg('travel:t__far');
+    await Played.leg(t.session, 'travel:t__far');
     expect([t.where(), t.session.journeyed?.stopped]).toEqual(['t__near', expect.stringMatching(/spate/)]);
     expect(t.journey.choices().some(c => c.command.startsWith('risk(t__water,'))).toBe(true);
   });

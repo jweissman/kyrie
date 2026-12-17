@@ -9,6 +9,7 @@ import { Countries } from '../src/world/countries';
 import { Travel } from '../src/session/travel';
 import { GeneratedWorld } from './support/generated';
 import { Hours } from '../src/frame/hours';
+import { Played } from './support/played';
 
 // The way into adventure (Mission 16's Gate B): the first country's towns tell of the authored country beyond it,
 // the notice is up where travellers are kept, and once it is known the way there is known too, over the country's
@@ -44,24 +45,24 @@ describe('the way into Merrowdale', () => {
     // Every town's keeper of travellers can tell it, named for what it is about.
     const told = c.module.actions.filter(a => a.id.startsWith('region__gate_longman_beyond_told_'));
     expect(told.length).toBe(w.report.region.settlements.length);
-    await s.leg(PlayerView.choices(c).find(x => /bailey/.test(x.choice.name))!.choice.id);
-    await s.leg(PlayerView.choices(c).find(x => /Wooden Wolf/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => /bailey/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => /Wooden Wolf/.test(x.choice.name))!.choice.id);
     // Its notice hangs in the country's other towns (CO-03: the first town holds one neighbour's, here Ombra's); here
     // it is asked after.
     expect(names()).not.toContain('Read a notice from Merrowdale');
     const merrowdale = () => Itineraries.destinations(c).find(d => d.name === 'the way into Merrowdale');
     expect(merrowdale()).toBeUndefined();
-    await s.leg(PlayerView.choices(c).find(x => x.choice.name === 'Ask Fargrim about the forty crowns in Merrowdale')!
+    await Played.leg(s, PlayerView.choices(c).find(x => x.choice.name === 'Ask Fargrim about the forty crowns in Merrowdale')!
       .choice.id);
     // Known, the way in is somewhere to set out for, across the country as the company reckons it (OR-35).
     const to = merrowdale();
     expect(to!.legs.length).toBeGreaterThan(1);
     // Gone on with past whatever stops it on the way (a pedlar on the sheep-track), each time by the way laid then.
-    let done = await Travel.go({ campaign: c, perform: command => s.leg(command) }, to!.id);
+    let done = await Travel.go({ campaign: c, perform: command => Played.leg(s, command) }, to!.id);
     const first = done;
     for (let k = 0; k < 6 && !done.arrived; k++) {
       const on = merrowdale()!;
-      done = await Travel.go({ campaign: c, perform: command => s.leg(command) }, to!.id);
+      done = await Travel.go({ campaign: c, perform: command => Played.leg(s, command) }, to!.id);
       expect(done.legs.map(l => l.command)).toEqual(on.legs.slice(0, done.legs.length)
         .map(l => expect.stringContaining(`go(${l.passage},`)));
     }
@@ -85,7 +86,7 @@ describe('the way into Merrowdale', () => {
     await GeneratedWorld.travel(s, 's1_s4_way');
     const bridge = PlayerView.choices(c).find(x => x.choice.id.includes('region__road_s1_s4_on'))!;
     expect(bridge.choice.name).toStartWith('Take the bridge over the Swanswater');
-    const land = ((await s.leg(bridge.choice.id)).voiced ?? []).filter(v => v.kind === 'journey-land');
+    const land = ((await Played.leg(s, bridge.choice.id)).voiced ?? []).filter(v => v.kind === 'journey-land');
     expect(land.map(v => v.id)).toEqual([expect.stringMatching(/^journey-land\.river\.bridge\./)]);
   }, 120000);
   // The Bushweald play read "By the track to {region__w13}" in the legs of a journey home from the site it led to.

@@ -9,6 +9,7 @@ import { GeneratedWorld } from './support/generated';
 import type { Feature } from '../src/world/features';
 import wilds from '../data/generation/scenes/wilds.json';
 import skills from '../data/catalog/skills.json';
+import { Played } from './support/played';
 
 // The landmarks of wild country (a charcoal-burners' clearing, a shepherds' bothy, a cairn) were a scene and nothing
 // else: a fresh play of Mission 17 stood at them and could only go on (M17-20, brief VI). Each has something now to
@@ -29,7 +30,7 @@ class Wild {
   static async act(s: PlaySession, name: RegExp): Promise<string[]> {
     const c = PlayerView.choices(s.campaign).find(x => name.test(x.choice.name));
     if (!c) { throw new Error(`No ${name} among ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    return (await s.leg(c.choice.id)).perceptions?.map(p => p.text) ?? [];
+    return (await Played.leg(s, c.choice.id)).perceptions?.map(p => p.text) ?? [];
   }
   static seen(s: PlaySession): string[] { return ScreenModel.build(s.campaign).observed.map(o => o.text); }
 }

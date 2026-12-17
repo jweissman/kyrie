@@ -6,6 +6,7 @@ import { Grave } from '../../src/presentation/grave';
 import { Focusing } from '../../src/session/focus';
 import { Attending } from '../../src/presentation/attending';
 import type { Frame } from '../../src/creation/protocol';
+import { Played } from '../support/played';
 
 // Which grave act has been chosen once is the session's (OR-2802), never a client's memory (the page's
 // AppState.confirming had been it, the Spectrum taking it only through the page's own choose): a press on a row
@@ -37,7 +38,7 @@ describe('a grave act chosen once', () => {
     const first = Grave.press(chute, question)!;
     expect(first).toBe(Focusing.arm(chute.command!));
     expect(Focusing.parse(first)).toEqual({ kind: 'arm', command: chute.command! });
-    await t.session.perform(first);
+    await Played.perform(t.session, first);
     ({ question } = ask(t));
     expect(question.armed).toEqual({ command: chute.command!, said: Grave.said(chute)! });
     expect(Grave.armed(chute, question)).toBe(Grave.said(chute));
@@ -52,13 +53,13 @@ describe('a grave act chosen once', () => {
   it('is let go by anything else turned to or done', async () => {
     const t = await Tiny.start(shaft, { horizon: [] });
     const { rows } = ask(t), chute = rows.find(c => c.command && Grave.asks(c))!;
-    await t.session.perform(Focusing.arm(chute.command!));
+    await Played.perform(t.session, Focusing.arm(chute.command!));
     expect(t.session.focus.armed).toBe(chute.command);
-    await t.session.perform('focus:page:0');
+    await Played.perform(t.session, 'focus:page:0');
     expect(ask(t).question.armed).toBeUndefined();
-    await t.session.perform(Focusing.arm(chute.command!));
+    await Played.perform(t.session, Focusing.arm(chute.command!));
     const stair = rows.find(c => c.command && /gallery/.test(c.label))!;
-    await t.session.perform(stair.command!);
+    await Played.perform(t.session, stair.command!);
     expect(t.session.focus.armed).toBeUndefined();
   });
   it('is held within a fight\'s turn by the focus alone, no step of the transcript', async () => {

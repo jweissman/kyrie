@@ -8,6 +8,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
 import { ModuleWriter } from 'kyr-lang';
 import seen from '../data/paintings/seen.json';
+import { Played } from './support/played';
 
 // The family of one come home, as play 10 met them: a human mage's brother had been an elf ranger, the town's folk;
 // an old man in a window on the landing and a young shepherd once he had joined; the mother a girl cutting a fish,
@@ -25,7 +26,7 @@ class Home {
   static async act(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name) || pattern.test(x.choice.id));
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   static age(src = '') {
     return (seen as unknown as { paintings: Record<string, { age?: string }> }).paintings[/([\w-]+)\.webp$/.exec(src)?.[1] ?? '']?.age;
@@ -46,7 +47,7 @@ describe('the family of one come home', () => {
       .map(e => given(e.id));
     expect(['drover__wife', 'drover__son'].filter(id => others.includes(given(id)))).toEqual([]);
     GeneratedWorld.put(s, `${town}_green`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const met = Home.face(s, son);
     expect(Home.age(met)).not.toBe('old');
     const greeted = await Home.act(s, /^talk_to\(drover__son\)$/);
@@ -54,7 +55,7 @@ describe('the family of one come home', () => {
     await Home.act(s, /to join the company$/);
     expect(Home.face(s, son)).toBe(met);
     GeneratedWorld.put(s, `${town}_taproom`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Home.age(Home.face(s, 'drover__wife'))).not.toBe('young');
     const turned = PlayerView.observe(s.campaign), mother = await Home.act(s, /^talk_to\(drover__wife\)$/);
     const line = (e: typeof mother) => (e.voiced ?? []).find(v => v.kind === 'address')!;
@@ -85,13 +86,13 @@ describe('the family of one come home', () => {
   it('has the brother speak of the oxen once the cart is behind the company', async () => {
     const { s, town } = await Home.start();
     GeneratedWorld.put(s, `${town}_green`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await Home.act(s, /^talk_to\(drover__son\)$/);
     await Home.act(s, /what he means to do$/);
     await Home.act(s, /to join the company$/);
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'drover__found_cart') }]));
-    const told = await s.leg('wait');
+    const told = await Played.leg(s, 'wait');
     expect((told.perceptions ?? []).map(p => p.text).join(' '))
       .toMatch(/turns the spear in his hands\. .Whatever took the oxen is up at/);
     expect(ScreenModel.build(s.campaign).objectives.some(a => /took the drover.s oxen/.test(a))).toBe(true);

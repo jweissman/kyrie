@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // What the session does is whatever the rules offer, by its id (the architecture review's H2): the page shows one
 // "Take a candle" for two alike candles, and the other candle's taking could not be done by its own id.
@@ -22,7 +23,7 @@ describe('an action the rules offer', () => {
     const folded = offered.find(id => !shown.includes(id))!;
     expect(shown.length).toBe(1);
     expect(folded).toBeDefined();
-    expect((await s.leg(folded)).result).toBe('success');
-    await expect(s.leg('take_item(p__nothing,p__nobody)')).rejects.toThrow('Unavailable command');
+    expect((await Played.leg(s, folded)).result).toBe('success');
+    await expect(Played.leg(s, 'take_item(p__nothing,p__nobody)')).rejects.toThrow('Unavailable command');
   }, 60000);
 });

@@ -5,6 +5,7 @@ import { PlaySession } from '../../../src/session/play-session';
 import { Pressing } from '../../../src/pressing';
 import { CombatModel } from '../../../src/ui/combat-model';
 import { ChoiceList } from '../../../src/presentation/choice-list';
+import { Played } from '../../support/played';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › The banshees' fight turns (OR-1971; cold
 // round F6, 28 November, on the deployed page: Ulf, a warrior alone, fought the hall of the bones' three swift banshees
@@ -31,7 +32,7 @@ const fight = async (seed: string, pressed?: (battle: Battle) => void) => {
   const t = await Tiny.start(hall, { party, seed, horizon: ['inhabitants', 'canon'] });
   const turns: Turn[] = [];
   const attack = t.journey.choices().find(c => /^attack\(/.test(c.command))!.command;
-  await t.session.leg(attack, battle => {
+  await Played.leg(t.session, attack, battle => {
     pressed?.(battle);
     const screen = CombatModel.build(battle, undefined, undefined, { quick: true });
     const away = ChoiceList.combat(screen).find(s => s.id === 'away')?.choices ?? [];

@@ -2,6 +2,7 @@ import { describe, expect, it, spyOn } from 'bun:test';
 import { Items } from '../src/campaign/items';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Tiny } from './support/tiny';
+import { Played } from './support/played';
 
 // What a search turns up comes when it has run its course, not before it is known whether it happened. Found by an
 // architecture review: the search's finds were handed over as it began, and kept though the light gave out in the
@@ -23,7 +24,7 @@ class Search {
   static async search(t: Tiny) {
     const rummage = spyOn(Items, 'rummage');
     try {
-      const event = await t.session.leg(Search.of(t)!.command!);
+      const event = await Played.leg(t.session, Search.of(t)!.command!);
       return { event, rummaged: rummage.mock.calls.length };
     } finally { rummage.mockRestore(); }
   }

@@ -3,6 +3,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // Anyone's calling can be asked after, through whoever is of them: an escort who only travels with the company by
 // travelsWith(?h, party) and memberOf(?m, ?h) and hasCalling(?m, calling_x); one recruited, a member of the company
@@ -13,7 +14,7 @@ describe('a hired companion', () => {
     const w = await WorldAssembler.assemble('kahitude', NodeBundleSource.shared, { origin: 'kin',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'kahitude', w.source), c = s.campaign, who = 'region__s5_traveller';
-    const take = async (re: RegExp) => s.leg(PlayerView.choices(c).find(x => re.test(x.choice.id))!.choice.id);
+    const take = async (re: RegExp) => Played.leg(s, PlayerView.choices(c).find(x => re.test(x.choice.id))!.choice.id);
     await take(/,region__s5_green\)$/);
     await take(/,region__s5_taproom\)$/);
     // Anyone's calling is asked through whoever is of them: before they join, of their own group (as an escort who

@@ -13,6 +13,7 @@ import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { SettlementWriter } from '../src/world/settlement-writer';
 import type { CombatEvent } from '../src/model';
 import type { CreatureStore } from '../src/creature-store';
+import { Played } from './support/played';
 
 // One person comes into a generated country with a reason of their own, and the country knows them by it. a1 holds
 // the drover who did not come home, so a protagonist may be his child: his wife is their mother, his son their brother,
@@ -33,7 +34,7 @@ class Opening {
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire(s.campaign.state.partyIds);
     try { lease.creatures[0]!.state.gold = gold; lease.commit(lease.creatures); } finally { lease.release(); }
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
   }
   // What the world now holds besides (a fact learnt elsewhere).
   static grant(s: PlaySession, changes: Change[]) {
@@ -49,7 +50,7 @@ class Opening {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name) || pattern.test(x.choice.id));
     if (!c) { throw new Error(`No choice like ${pattern}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
 }
 
@@ -123,7 +124,7 @@ describe('an origin', () => {
     const aims = () => ScreenModel.build(c).objectives.join(' ');
     expect(PlayerView.choices(c).some(x => /^Ask .* about the child$/.test(x.choice.name))).toBe(false);
     expect(aims()).not.toContain('feverwort you carry');
-    for (let h = 0; h < 9; h++) { await s.leg('wait_hour'); }
+    for (let h = 0; h < 9; h++) { await Played.leg(s, 'wait_hour'); }
     expect(c.world.test(ModuleWriter.call('fever__dosed', 'fever__mother'))).toBe(false);
     expect(aims()).toContain('Find herbs again for the child');
     expect(aims()).not.toContain('feverwort you carry');
@@ -179,7 +180,7 @@ describe('an origin', () => {
     await Opening.take(s, new RegExp(`^Ask ${name} to join`));
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', `region__${road}`) }]));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const before = PlayerView.observe(s.campaign), found = await Opening.take(s, /^Search/);
     // To the drover's child he is their father, and the brother's kneeling is seen, not filed as something known
     // (the M16 free play read "a man under it", and "Kildrak knelt by the cart" under what it knew).
@@ -233,7 +234,7 @@ describe('an origin', () => {
     // to thirty of them.
     for (let n = 0; n < 80 && !s.campaign.world.test(ModuleWriter.call('origin__called', 'party')); n++) {
       const until = PlayerView.choices(s.campaign).find(c => ['wait_for_dark', 'wait_for_light'].includes(c.choice.id));
-      await s.leg(until?.choice.id ?? 'wait_hour');
+      await Played.leg(s, until?.choice.id ?? 'wait_hour');
     }
     expect(s.campaign.world.test(ModuleWriter.call('refusesService', 'region__s1_merchant', 'party'))).toBe(true);
     // Nor will anyone who wants the custom (OB-08): the keeper the creditor sent the company to refuses as well.

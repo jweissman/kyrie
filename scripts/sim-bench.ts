@@ -22,6 +22,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Campaign } from '../src/campaign/campaign';
 import type { Battle } from '../src/battle';
 import { JourneyReport } from './journey-report';
+import { Played } from '../test/support/played';
 
 interface Timed { kind: string; ms: number }
 export class SimBench {
@@ -85,7 +86,7 @@ export class SimBench {
   static async fight(this: void, battle: Battle) { await Promise.resolve(); Campaign.autofight(battle); }
   // B: the session's command, what is perceived before and after, its feedback, and the next choices.
   private static async session(s: PlaySession, command: string): Promise<boolean> {
-    const before = PlayerView.observe(s.campaign), event = await s.leg(command);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, command);
     ActionFeedbackView.read(s.campaign, event, before);
     PlayerView.choices(s.campaign);
     return event.combat.some(e => e.type === 'end');

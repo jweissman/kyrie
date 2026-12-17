@@ -23,6 +23,7 @@ import { StartSnapshotPlan } from '../start-snapshots';
 import { type Asked, ReadingsAsked } from './readings-asked';
 import { ShippedParses } from './shipped-parses';
 import { StartTogether } from './start-together';
+import { Played } from '../../test/support/played';
 
 export interface Reading { value: number | null; note: string }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
@@ -158,7 +159,7 @@ export class WalkTimings {
   // take-up, held a turn by what had read it; test/taken-up-lets-go).
   private static async past(session: PlaySession): Promise<void> {
     const due = PendingPlacements.held(session.campaign).filter(p => p.due !== undefined).map(p => p.id);
-    if (due.length) { await session.leg(`take-up:${due.join(',')}`); }
+    if (due.length) { await Played.leg(session, `take-up:${due.join(',')}`); }
   }
   private static session?: PlaySession;
   private static asked = new ReadingsAsked();

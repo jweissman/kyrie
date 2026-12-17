@@ -12,6 +12,7 @@ import { Pastime } from '../web/reader/stage/pastime';
 import { Act } from '../web/reader/stage/act';
 import { Explorer } from '../web/reader/stage/explorer';
 import type { AppState, ReaderApp } from '../web/reader/reader-app';
+import { Played } from './support/played';
 
 // The fresh playtest of 7 November waited until first light in a cellar under the tower, with a candle and then a
 // lantern burning, and woke worn out with both burned dry and a flask of oil gone: waiting for the light had spent the
@@ -41,7 +42,7 @@ class Night {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    await s.leg(c.choice.id);
+    await Played.leg(s, c.choice.id);
   }
   // What is left of each light the company has burning, by its kind, and the flasks of oil it carries.
   static lights(s: PlaySession) {

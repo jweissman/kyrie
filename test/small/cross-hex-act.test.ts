@@ -6,6 +6,7 @@ import { Crossing } from '../../src/campaign/crossing';
 import { ModuleWriter } from 'kyr-lang';
 import { CampaignLint } from '../../src/cli/campaign-lint';
 import { CrossingLint } from '../../src/cli/crossing-lint';
+import { Played } from '../support/played';
 
 // An act that is no way gone by and would put the company in another hex is never offered and is refused if sent; one
 // that puts it somewhere else in its own hex is done as written; and the lint says the first is an error, in its own
@@ -38,7 +39,7 @@ describe('an act that would cross into another hex', () => {
   it('is not offered, and is refused if sent, changing nothing', async () => {
     const t = await Fen.start(), clock = t.campaign.history.length;
     expect(Fen.offered(t)).not.toContain('t__ferry_over');
-    const sent = t.session.perform('t__ferry_over(party,t__quay)');
+    const sent = Played.perform(t.session, 't__ferry_over(party,t__quay)');
     await expect(sent).rejects.toBeInstanceOf(CrossingRefused);
     expect([t.where(), t.campaign.history.length]).toEqual(['t__quay', clock]);
   });

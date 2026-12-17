@@ -3,6 +3,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../src/session/play-session';
+import { Played } from './support/played';
 
 // A member's calling in a campaign of several modules (the Imbar adventure author's calling-portability audit, 6
 // November): each module that reads the world's rules has its own calling entities (hall__calling_warrior,
@@ -33,7 +34,7 @@ ${voice('yard')}
         { id: 'yard', bundle: 'copies/yard.json', imports: { party: 'hall.party' } }],
       party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] }) });
     const s = await PlaySession.start(src.resolve('copies.campaign.json'), 'copies', src);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const w = s.campaign.world;
     expect(['hall', 'yard'].map(m => w.test(ModuleWriter.call(`${m}__heard_${m}`, 'party')))).toEqual([true, true]);
   }, 60000);

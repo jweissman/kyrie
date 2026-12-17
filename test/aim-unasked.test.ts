@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import { AimWords } from '../src/presentation/aim-words';
+import { Played } from './support/played';
 
 // An aim is taken up by the player's choice, or is the company's own errand (OR-248, the first blind cold play's P102:
 // asking Gek what the old workings are worth gave two aims unasked, "A new aim" each). An answer that makes aims hold
@@ -18,7 +19,7 @@ describe('an aim given unasked', () => {
     const j = await start('iscoed');
     await j.play('Ask Gek what the matter is');
     const c = j.find('Ask Gek what the old workings are worth')!;
-    const before = PlayerView.observe(j.campaign), event = await j.session.leg(c.command);
+    const before = PlayerView.observe(j.campaign), event = await Played.leg(j.session, c.command);
     const feedback = ActionFeedbackView.read(j.campaign, event, before);
     expect([feedback.aims, feedback.taken]).toEqual([undefined, undefined]);
     expect(feedback.offered?.length).toBe(2);

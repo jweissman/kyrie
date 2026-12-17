@@ -5,6 +5,7 @@ import { QuestionAsked } from '../../../src/frame/question-asked';
 import { SpeechTurns } from '../../../src/presentation/speech-turns';
 import { Terminal } from '../../../src/cli/terminal';
 import type { Frame } from '../../../src/creation/protocol';
+import { Played } from '../../support/played';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Speech said in turns (OR-2103, the
 // owner's play of 28 November: "This character Rudd tells you way too many sentences at once … direct speech needs
@@ -43,7 +44,7 @@ describe('Interface › Speech said in turns', () => {
     expect(asked.lines.filter(l => l.kind === 'speech').map(l => l.text)).toEqual(said.map(l => l.text));
     const turns: string[] = [];
     for (let i = 0; i < 4 && t.session.focus.owed; i++) {
-      turns.push((await t.session.perform('focus:on')).response!);
+      turns.push((await Played.perform(t.session, 'focus:on')).response!);
     }
     expect(turns.map(x => SpeechTurns.said(x))).toEqual([3, 1]);
     expect(turns.at(-1)).toBe('‘The burners went, and didn’t burn in the woods again.’');
@@ -62,7 +63,7 @@ describe('Interface › Speech said in turns', () => {
     expect(at).toBe(place.promoted);
     const shown = Terminal.foreground(t.session, t.glance, t.screen, { question }).first.map(c => c.name);
     expect(shown).toContain('Ask Rudd to go on');
-    expect(SpeechTurns.said((await t.session.perform('focus:on')).response!)).toBe(3);
+    expect(SpeechTurns.said((await Played.perform(t.session, 'focus:on')).response!)).toBe(3);
   });
   it('tells what he does apart from what he says, a paragraph each', async () => {
     const t = await Tiny.start(green, { horizon: [] });

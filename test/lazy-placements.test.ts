@@ -10,6 +10,7 @@ import { ReadsOracle } from '../src/campaign/reads-oracle';
 import { RuleWakes } from '../src/campaign/rule-wakes';
 import { Costs } from '../src/costs';
 import { Composition } from '../src/world/compose/composition';
+import { Played } from './support/played';
 
 // A placement held back until the company nears it reaches, as it is first neared, the state the same world installed
 // whole has there (PendingPlacements; lazy-provinces.md's proof, on its cheapest rung). Lowmouth and Farholm, ten hexes
@@ -58,7 +59,7 @@ describe('a placement held back until it is neared', () => {
     expect(LazyProof.contributed(eager.campaign, held)).not.toEqual(nothing);
     const pending: string[][] = [];
     for (const command of walk) {
-      const a = await eager.perform(command), b = await lazy.perform(command);
+      const a = await Played.perform(eager, command), b = await Played.perform(lazy, command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
       pending.push(LazyProof.pending(lazy.campaign));
       if (pending.at(-1)!.length) {
@@ -91,14 +92,14 @@ describe('a placement held back until it is neared', () => {
     expect(PendingPlacements.neared(framed.campaign)).toEqual([{ id: 'drover', at: 0 }]);
     expect(LazyProof.seen(framed)).toEqual(LazyProof.seen(eager));
     for (const command of walk.slice(-4)) {
-      const a = await eager.perform(command), b = await framed.perform(command);
+      const a = await Played.perform(eager, command), b = await Played.perform(framed, command);
       expect([command, LazyProof.seen(framed, b)]).toEqual([command, LazyProof.seen(eager, a)]);
     }
   }, 30000);
   it('holds the rules idle before it across its join, each held to the full computation', async () => {
     const lazy = await Lazily.start(true), descends = spyOn(RuleWakes, 'descends');
     try {
-      await ReadsOracle.during(async () => { for (const command of walk) { await lazy.perform(command); } });
+      await ReadsOracle.during(async () => { for (const command of walk) { await Played.perform(lazy, command); } });
       expect(LazyProof.pending(lazy.campaign)).toEqual([]);
       expect(descends.mock.results.filter(r => r.value === true).length).toBeGreaterThan(50);
       expect(ReadsOracle.checked.rules).toBeGreaterThan(1000);
@@ -117,7 +118,7 @@ describe('a placement held back until it is neared', () => {
         taken.push(lazy.transcript.steps.at(-1)!.command);
         projected.push(Costs.since(mark).project?.n ?? 0);
       }
-      const a = await eager.perform(command), b = await lazy.perform(command);
+      const a = await Played.perform(eager, command), b = await Played.perform(lazy, command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
     }
     expect(taken.length).toBeGreaterThan(0);
@@ -134,7 +135,7 @@ describe('a placement held back until it is neared', () => {
     expect(again.transcript.steps.map(s => s.digest)).toEqual(lazy.transcript.steps.map(s => s.digest));
     // Without the step: what the command that comes near takes up after it, the same world at the end.
     const without = await Lazily.start(true);
-    for (const command of walk) { await without.perform(command); }
+    for (const command of walk) { await Played.perform(without, command); }
     expect(LazyProof.owned(without.campaign, held)).toEqual(LazyProof.owned(lazy.campaign, held));
     expect(without.transcript.steps.some(s => s.command.startsWith('take-up:'))).toBe(false);
   }, 30000);
@@ -151,7 +152,7 @@ describe('a placement held back until it is neared', () => {
         given++;
         expect([Digest.of(lazy.campaign), lazy.transcript.steps.length]).toEqual([before, steps]);
       }
-      const a = await eager.perform(command), b = await lazy.perform(command);
+      const a = await Played.perform(eager, command), b = await Played.perform(lazy, command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
     }
     expect(given).toBeGreaterThan(0);
@@ -161,7 +162,7 @@ describe('a placement held back until it is neared', () => {
     const eager = await Lazily.start(false), lazy = await Lazily.start(true);
     const climb = [...waits.slice(0, 40), 'go(party,home__green_taproom,home__green,home__taproom)', 'wait_hour(party)'];
     for (const command of climb) {
-      const a = await eager.perform(command), b = await lazy.perform(command);
+      const a = await Played.perform(eager, command), b = await Played.perform(lazy, command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
     }
     expect(lazy.campaign.world.test({ kind: 'call', name: 'witnessed', args: ['party', 'home__farholm_seen'] })).toBe(true);
@@ -172,10 +173,10 @@ describe('a placement held back until it is neared', () => {
   }, 30000);
   it('is held back in a game kept, and taken up on coming in, as in the game never kept; its record replays', async () => {
     const lazy = await Lazily.start(true);
-    for (const command of walk.slice(0, -2)) { await lazy.perform(command); }
+    for (const command of walk.slice(0, -2)) { await Played.perform(lazy, command); }
     const kept = Lazily.extended(PlaySession.resume(lazy.checkpoint()));
     expect(LazyProof.pending(kept.campaign)).toEqual(held);
-    for (const command of walk.slice(-2)) { await lazy.perform(command); await kept.perform(command); }
+    for (const command of walk.slice(-2)) { await Played.perform(lazy, command); await Played.perform(kept, command); }
     expect(LazyProof.owned(kept.campaign, held)).toEqual(LazyProof.owned(lazy.campaign, held));
     expect(kept.transcript.steps.map(s => s.digest)).toEqual(lazy.transcript.steps.map(s => s.digest));
     // Its record the same, in the order the world holds it: the game kept takes it up at its slot (KeptJoins).
@@ -217,7 +218,7 @@ describe('a placement held near with no day', () => {
     const taken: [number, string][] = [];
     for (const [i, command] of walk.entries()) {
       if (await lazy.takeUp()) { taken.push([i, lazy.transcript.steps.at(-1)!.command]); }
-      const a = await eager.perform(command), b = await lazy.perform(command);
+      const a = await Played.perform(eager, command), b = await Played.perform(lazy, command);
       expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
       if (i === waits.length) {
         const kept = PlaySession.resume(JSON.parse(JSON.stringify(lazy.checkpoint())) as ReturnType<PlaySession['checkpoint']>);

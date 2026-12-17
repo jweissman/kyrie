@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ChoiceList } from '../../src/presentation/choice-list';
+import { Played } from '../support/played';
 
 // The great barrow's last king (data/generation/works/great_barrow.kyrt), more than a fresh warrior alone can take now
 // that a blow for nothing no longer makes him bleed (R9-06, the lead's ruling of 13 November), must be told and
@@ -22,7 +23,7 @@ describe('the barrow-king, for a fresh warrior alone', () => {
     const t = await Tiny.start(howe, { horizon: ['inhabitants', 'belongings'],
       party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
     await t.perform('light_item(t__party_1__torch)');
-    const leg = await t.session.leg('go(t__high,t__throne)');
+    const leg = await Played.leg(t.session, 'go(t__high,t__throne)');
     expect(t.where()).toBe('t__throne');
     expect(leg.combat?.length ?? 0).toBe(0);
     t.look();

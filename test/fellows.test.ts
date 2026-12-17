@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter, ModuleParser } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // Whoever joins a company is somebody. a1's Cyril, a pedlar met at the inn at Lowmouth, comes from Mistshaw,
 // where a cousin keeps the inn: talked to on the road, Cyril says so, and has news of a place nobody likes to talk
@@ -22,12 +23,12 @@ class Fellowship {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern}: ${this.ways(s).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   // Meets the traveller at a settlement's inn and takes them on.
   static async hire(s: PlaySession, town: string, name: string) {
     GeneratedWorld.put(s, `${town}_taproom`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await this.take(s, new RegExp(`^Ask ${name} whether (he|she|they) would come along`));
     await this.take(s, new RegExp(`^Ask ${name} to join the company`));
   }
@@ -45,7 +46,7 @@ describe('a fellow traveller', () => {
     const { s } = await Fellowship.start();
     await Fellowship.hire(s, 's1', 'Cyril');
     GeneratedWorld.put(s, 's1_green');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(ScreenModel.build(s.campaign).people.find(p => p.companion)?.name).toBe('Cyril, pedlar');
     expect((await Fellowship.take(s, /^Ask Cyril about home$/)).response).toContain('Valerun. My cousin');
     const news = await Fellowship.take(s, /^Ask Cyril for the news$/);
@@ -74,7 +75,7 @@ describe('a fellow traveller', () => {
     const before = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
     // Where Osborn is: behind the counter of an inn, or on the green of a hamlet that has none.
     GeneratedWorld.put(s, s.campaign.world.one('at', 'region__s4_innkeeper')!.replace(/^region__/, ''));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBeGreaterThanOrEqual(before + 2);
     expect((await Fellowship.take(s, /^Ask Osborn about Cyril$/)).response).toContain('Cyril');
   }, 60000);
@@ -86,7 +87,7 @@ describe('a fellow traveller', () => {
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', `region__${zone.id}_lost`) },
       { kind: 'assert', call: ModuleWriter.call(`region__${zone.id}_heading`, 'party', goal) }]));
-    const event = await s.leg('wait');
+    const event = await Played.leg(s, 'wait');
     expect(s.campaign.world.one('at', 'party')).toBe(goal);
     expect(event.perceptions?.map(p => p.text).join(' ')).toContain(town.traveller);
   }, 60000);

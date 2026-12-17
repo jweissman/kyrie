@@ -7,6 +7,7 @@ import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ScreenViews } from '../src/presentation/screen-views';
 import { WrenRecord } from './support/wren-record';
+import { Played } from './support/played';
 
 // The plan of a deep site's level knows the site has others: the levels the company has stood on, top to bottom, and
 // which way each way off this level goes. The descent's own record, played to its first ride down the cage.
@@ -19,7 +20,7 @@ describe('the plan of a level', () => {
     const record = readFileSync(new URL('./fixtures/descent/wren.choices', import.meta.url), 'utf8').split('\n');
     for (const step of record.slice(0, record.indexOf('cage in the shaft') + 1)) {
       const c = (await Quartered.choice(s, new RegExp(step, 'i')))!;
-      await s.leg(c.choice.id);
+      await Played.leg(s, c.choice.id);
     }
     const chart = ScreenViews.drawn(s.campaign, ScreenModel.build(s.campaign)).chart!;
     expect(chart.levels).toEqual([{ name: 'the adit level', here: false }, { name: 'the deep galleries', here: true }]);

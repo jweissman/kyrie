@@ -13,6 +13,7 @@ import { AtHand } from '../../web/reader/stage/at-hand';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import { ChoiceRow } from '../../web/reader/stage/choice-row';
 import { Wayfinder } from '../../web/reader/stage/wayfinder';
+import { Played } from '../support/played';
 
 // One Question on the frame (OR-2803): what a client reads of the resting scene is the question's, the frame carrying
 // no menu of its own (Frame.menu retired, and MenuModel.build with it). It was moved a kind a slice: the scene's marks
@@ -47,7 +48,7 @@ describe('one question on the frame', () => {
     const at = asked(t);
     expect(at.question.marks).toEqual(at.menu.marks);
     expect(at.question.marks!.place.length).toBeGreaterThan(0);
-    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
+    await Played.perform(t.session, `focus:talk:${t.screen.people[0]!.id}`);
     const talking = asked(t);
     expect(talking.question.focus.kind).toBe('talk');
     expect(talking.question.marks).toEqual(at.question.marks!);
@@ -69,7 +70,7 @@ describe('one question on the frame', () => {
     expect(at.question.ways).toEqual(at.menu.ways);
     expect(at.question.ways!.map(w => w.to)).toEqual([t.screen.exits[0]!.destination.id]);
     expect(Wayfinder.ways(app(at.frame))).toBe(at.question.ways!);
-    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
+    await Played.perform(t.session, `focus:talk:${t.screen.people[0]!.id}`);
     expect(asked(t).question.ways).toEqual(at.question.ways!);
   });
   it('carries the resting scene\'s menu and the books, which a client draws as they are', async () => {
@@ -87,7 +88,7 @@ describe('one question on the frame', () => {
       .toEqual(SheetTree.opened(books!.company[first], []));
     const tablet = /^(.+)#look$/.exec(resting.choices.find(c => /tablet#look$/.test(c.id))!.id)![1]!;
     expect(QuestionMenu.drawn(frame, 'here', [], { examined: tablet }).examined?.subject.id).toBe(tablet);
-    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
+    await Played.perform(t.session, `focus:talk:${t.screen.people[0]!.id}`);
     const talking = asked(t).frame;
     expect(QuestionMenu.drawn(talking, 'here', [])).toEqual(TalkQuestion.menu(talking)!);
     expect(QuestionMenu.drawn(talking, 'here', []).talk?.subject.id).toBe(t.screen.people[0]!.id);

@@ -10,6 +10,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { GenerationSetting } from '../src/canon/generation-setting';
 import { GeneratedWorld } from './support/generated';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { Played } from './support/played';
 
 // Who lives in a generated region and what lives in its wild places: a mix of peoples that fits the country, each
 // person of their own people and named in their way; and dens that hold what makes dens in that kind of country.
@@ -72,7 +73,7 @@ describe('a den holds what lives where it is', () => {
     await GeneratedWorld.travel(s, den);
     const ids = PlayerView.choices(s.campaign).map(c => c.choice.id);
     expect(ids).not.toContain(`${module}__smoke_out(party,region__${den})`);
-    await s.leg(`${module}__lay_to_rest(party,region__${den})`);
+    await Played.leg(s, `${module}__lay_to_rest(party,region__${den})`);
     expect(s.campaign.world.test(ModuleWriter.call(`${module}__laid`, `${module}__beasts`))).toBe(true);
     expect(PlayerView.choices(s.campaign).map(c => c.choice.id)).toContain(`${module}__plunder(party,region__${den})`);
   }, 60000);

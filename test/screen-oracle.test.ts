@@ -19,6 +19,7 @@ import { ScreenViews } from '../src/presentation/screen-views';
 import { Ombra } from './support/ombra';
 import { PresenterNode } from '../src/presentation/presenter-graph';
 import { ReadoutReads } from '../src/campaign/readout-reads';
+import { Played } from './support/played';
 
 // The screen as the game builds it, with every part it keeps and carries from one revision to the next and every part
 // it leaves unasked, is the screen built afresh (OR-860 to OR-864): with the player's revision, the page's kept parts,
@@ -69,7 +70,7 @@ describe('the screen, as kept or afresh', () => {
     let stops = 0;
     for (const to of TravelCensus.far(s.campaign, 2).slice(0, 3)) {
       for (let tries = 0; tries < 4; tries++) {
-        await s.leg(`travel:${to.id}`);
+        await Played.leg(s, `travel:${to.id}`);
         same(s.campaign); stops++;
         const done = s.journeyed!;
         if (done.arrived || !done.legs.length) { break; }

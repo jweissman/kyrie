@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
 import { Countries } from '../src/world/countries';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The Weather Drove in a world that goes on (the coordinator's call, 24 November: batch 13 had integrated it with no
 // world reaching it). A province of the first country, as every adventure is (Mission 18's Gate B), its way in on the
@@ -31,7 +32,7 @@ describe('the Weather Drove, placed', () => {
     expect(s.campaign.installed).toContain('pweatherdrove');
     const road = PlayerView.choices(s.campaign).find(x => x.choice.id.endsWith(',pweatherdrove__road)'));
     expect(road?.choice.id).toBeDefined();
-    await s.leg(road!.choice.id);
+    await Played.leg(s, road!.choice.id);
     expect(s.campaign.world.one('at', 'party')).toBe('pweatherdrove__road');
     expect(s.campaign.module.entities.some(e => e.id === 'pweatherdrove__muckle')).toBe(true);
   }, 900000);

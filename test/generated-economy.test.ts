@@ -8,6 +8,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { RegionGeography } from '../src/world/region-geography';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { Composition } from '../src/world/compose/composition';
+import { Played } from './support/played';
 
 // Generated regions as economies: each settlement's trade gives it its own kind of merchant (Deem's merchantType),
 // and a band that makes a road its own (the toll-road kit) is felt in the inns at either end, through the same
@@ -67,30 +68,30 @@ describe('generated campaigns', () => {
     const toll = await Economy.toll('ash'), { s } = await Economy.start('ash');
     const [way, from, to] = [`region__${toll.way}`, toll.from, toll.to];
     const base = Economy.num(s, 'goodsPrice', `region__${toll.elsewhere}_innkeeper`, 'rations');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Economy.fact(s, 'tolls', 'tollKeepers__keepers', way)).toBe(true);
     expect(Economy.num(s, 'goodsPrice', `region__${from}_innkeeper`, 'rations')).toBeGreaterThan(base);
     expect(Economy.num(s, 'goodsPrice', `region__${toll.elsewhere}_innkeeper`, 'rations')).toBe(base);
     Economy.put(s, `region__${from}_green`);
-    const stopped = await s.leg(`go(region__road_${from}_${to},${way})`);
+    const stopped = await Played.leg(s, `go(region__road_${from}_${to},${way})`);
     expect((stopped.perceptions ?? []).map(p => p.text).join(' ')).toContain('Four coin, the lot of you');
     expect(Economy.legal(s)).toContain(`tollKeepers__pay_toll(party,${way})`);
     // Walking on without paying: the deserters remember, and set on the company when it comes back.
-    await s.leg(`go(region__road_${from}_${to}_on,region__${to}_green)`);
+    await Played.leg(s, `go(region__road_${from}_${to}_on,region__${to}_green)`);
     expect(Economy.fact(s, 'hostile', 'tollKeepers__chief', 'party')).toBe(true);
   }, 120000);
   it('buys the deserters\' bread on credit at the inn; bought empty, the inn is robbed in the night', async () => {
     const { market } = await Economy.toll('ash'), fed = await Economy.start('ash');
-    for (let h = 0; h < 72; h++) { await fed.s.leg('wait_hour'); }
+    for (let h = 0; h < 72; h++) { await Played.leg(fed.s, 'wait_hour'); }
     expect(Economy.num(fed.s, 'owes', 'tollKeepers__chief', `region__${market}_innkeeper`)).toBeGreaterThan(0);
     const starved = await Economy.start('ash');
     Economy.put(starved.s, `region__${market}_taproom`);
     // They start with three rations and eat one a night: by the fourth night they need bread.
     for (let h = 0; h < 100; h++) {
       for (let id; (id = Economy.legal(starved.s).find(x => x.startsWith(`buy_goods(rations,region__${market}_innkeeper)`)));) {
-        await starved.s.leg(id);
+        await Played.leg(starved.s, id);
       }
-      await starved.s.leg('wait_hour');
+      await Played.leg(starved.s, 'wait_hour');
     }
     expect(Economy.num(starved.s, 'losses', `region__${market}_green`)).toBeGreaterThanOrEqual(2);
   }, 240000);

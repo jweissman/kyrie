@@ -4,6 +4,7 @@ import { Walked } from '../support/walked';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
 import { Doable } from '../../src/presentation/doable';
+import { Played } from '../support/played';
 
 // One projection (the owner, 2 December; OR-7280): a row no client draws is never offered. With no map carried, a way
 // across the hex is drawn by no client (DoableJourneys.mapped hides it), so it is never among the four, never gold,
@@ -35,7 +36,7 @@ const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: 
 const start = async (coin = 8) => {
   const t = await Tiny.start(fen, { chart, horizon: ['belongings', 'care'] });
   t.journey.coin(coin);
-  await t.session.leg('follow:t__mound');
+  await Played.leg(t.session, 'follow:t__mound');
   return t.look();
 };
 const undrawn = (t: Tiny) => t.glance.acts.filter(a => DoableJourneys.undrawn(t.screen, a));

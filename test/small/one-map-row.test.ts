@@ -4,6 +4,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Doable, type Row } from '../../src/presentation/doable';
+import { Played } from '../support/played';
 
 // One row opens the map, never two (the owner's playtest, 25 November, OR-804: the first town's landing offered "Open
 // the map", a way into the next hex led as a filler of the four, beside "Open the world map"). The aim's way across in
@@ -32,8 +33,8 @@ const maps = (rows: Row[]) => Doable.flat(rows).filter(r => /^view:map(:|$)/.tes
 const rows = async (aim?: string, earned = true) => {
   // On the earned stage (OR-1245): the map is hidden until it is earned.
   const t = await Tiny.start(fen, { horizon: [], chart, earned }), c = t.campaign;
-  await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
-  if (aim) { await t.session.leg(`follow:${aim}`); }
+  await Played.leg(t.session, PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
+  if (aim) { await Played.leg(t.session, `follow:${aim}`); }
   const s = ScreenModel.build(c);
   return Doable.of(Narrator.leaf(c, s).glance!, s);
 };

@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // Low Water in a world that goes on: the Bowl of Ammerlin lies beyond the south march of a country of hills, woods or
 // fen, reached by the road across the march, and its own six days run from the morning after it is reached. It is
@@ -21,7 +22,7 @@ describe('the Bowl of Ammerlin in the one country', () => {
     const rid = 'plowwater';
     expect(s.campaign.module.entities.some(e => e.id === `${rid}__deep_gate`)).toBe(true);
     const c = PlayerView.choices(s.campaign).find(x => /road on into the Bowl/.test(x.choice.name))!;
-    await s.leg(c.choice.id);
+    await Played.leg(s, c.choice.id);
     expect(s.campaign.world.one('at', 'party')).toBe(`${rid}__rim_road`);
     // Its Hearing at its own watch 888, its watch read as the watches since the morning after it was reached.
     expect(s.campaign.world.number({ kind: 'call', name: `${rid}__hearingAt`, args: [`${rid}__bowl`] })).toBe(888);
@@ -29,11 +30,11 @@ describe('the Bowl of Ammerlin in the one country', () => {
       .toContain(`"right":{"kind":"number","value":${Math.ceil(elapsed / 144) * 144}}`);
     // Isaura waits at the head of the Stair for the Assessor; the Office's commission is the country's own.
     const head = PlayerView.choices(s.campaign).find(x => /head of the Stair/.test(x.choice.name))!;
-    await s.leg(head.choice.id);
+    await Played.leg(s, head.choice.id);
     expect(PlayerView.choices(s.campaign).some(x => /waiting for you/.test(x.choice.name))).toBe(true);
     // Gone back out to the country for the best part of ten days, the company comes back to a Bowl gone on without it.
     const go = async (re: RegExp) =>
-      s.leg(PlayerView.choices(s.campaign).find(x => re.test(x.choice.name))!.choice.id);
+      Played.leg(s, PlayerView.choices(s.campaign).find(x => re.test(x.choice.name))!.choice.id);
     await go(/north road, at the Rim/);
     await go(/way into the Bowl/);
     while (s.campaign.state.elapsed < elapsed + 1300) { await go(/^Wait an hour|An hour/); }

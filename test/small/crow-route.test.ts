@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { LandModel } from '../../src/presentation/land-model';
 import { JourneyCourse } from '../../web/reader/journey-course';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -55,7 +56,7 @@ describe('the way laid across the country', () => {
     expect(plan(t)!.minutes).toBe(10 + 6 * 30 + 10);
     // What is drawn is what is walked, leg by leg.
     const passages = plan(t)!.legs.map(l => l.passage);
-    await t.session.leg('travel:t__barrow');
+    await Played.leg(t.session, 'travel:t__barrow');
     expect(t.where()).toBe('t__mouth');
     expect(t.session.journeyed?.legs.map(l => /^go\(([^,]+),/.exec(l.command)?.[1])).toEqual(passages);
   });
@@ -74,7 +75,7 @@ describe('the way laid across the country', () => {
     // Nothing of the lake is told before it is seen: the leg over it is to country not yet seen.
     expect(t.screen.destinations?.find(d => d.id === 't__barrow')?.legs.map(l => l.to))
       .toContain('country not yet seen');
-    await t.session.leg('travel:t__barrow');
+    await Played.leg(t.session, 'travel:t__barrow');
     const journey = t.session.journeyed!;
     expect([t.where(), journey.stopped]).toEqual(['t__mouth', undefined]);
     expect(journey.legs.map(l => l.passed)).toContain('Water lies across the way ahead: the way on goes round it');

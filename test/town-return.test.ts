@@ -4,6 +4,7 @@ import { Glanced } from './support/glanced';
 import type { CreatureStore } from '../src/creature-store';
 import type { PlaySession } from '../src/session/play-session';
 import { Pursuit } from '../src/session/pursuit';
+import { Played } from './support/played';
 
 // Back in town with what was won, the page leads with what it can be put to: someone here who buys a treasure the
 // company carries, someone who teaches what it has earned and can pay for (a company back from a site was shown
@@ -17,7 +18,7 @@ class Back {
       lease.creatures[0]!.state.gold = won.gold ?? 0; lease.creatures[0]!.state.experience = won.experience ?? 0;
       lease.commit(lease.creatures);
     } finally { lease.release(); }
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const k = c as unknown as { world: { apply(c: Change[]): unknown }; commit(w: unknown): void };
     k.commit(k.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) },
       ...won.rings ? [{ kind: 'retract' as const, call: ModuleWriter.call('at', 'tower__rings', c.world.one('at', 'tower__rings')!) },
@@ -56,7 +57,7 @@ describe('back in town with what was won', () => {
       // And a map of the land carried (the earned stage's, as a surveyor's, a library's or the third level's would give
       // it): Moonlake lies across the hex, and no way across is drawn without one (OR-7282).
       { kind: 'assert', call: ModuleWriter.call('earned', s.campaign.playerActor ?? 'party', 'the_map') }]));
-    await s.leg(PlayerView.choices(s.campaign).find(x => /^Ask .*old cisterns/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(x => /^Ask .*old cisterns/.test(x.choice.name))!.choice.id);
     // The aim it gives followed, as the player chooses it (the owner, 12 November: none is followed for them).
     Pursuit.follow(s.campaign, Undertakings.held(s.campaign).find(o => !before.has(o.id))!.id);
     expect(Glanced.of(s).glance.acts[0]).toMatchObject({ label: 'Set out for Moonlake', why: 'named' });

@@ -9,6 +9,7 @@ import { World } from 'kyr-lang';
 import { ReviewScales } from './scales';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
+import { Played } from '../../test/support/played';
 
 type Read = (this: World, ...a: unknown[]) => unknown;
 class UnknownReads {
@@ -44,7 +45,7 @@ const scale = process.argv[2] ?? 'scenario', turns = Number(process.argv[3] ?? 5
 const session = await ReviewScales.start(scale);
 for (let i = 0; i <= turns; i++) {
   Narrator.leaf(session.campaign, ScreenModel.build(session.campaign));
-  if (i < turns) { await session.perform(ReviewScales.wait(session)); }
+  if (i < turns) { await Played.perform(session, ReviewScales.wait(session)); }
 }
 console.log(`${scale}: ${UnknownReads.reads} reads by name; ${unknown.size} names the world does not declare, read ${
   [...unknown.values()].reduce((a, b) => a + b, 0)} times`);

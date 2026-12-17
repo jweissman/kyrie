@@ -6,6 +6,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from './support/played';
 
 // A place is told in full the first time the company comes to it; come back to, it is recalled by its first sentence,
 // the next time by its next (OR-5444: a detail noticed again, never the same line at every return), and what is new in
@@ -14,7 +15,7 @@ import { ModuleWriter } from 'kyr-lang';
 class Home {
   static async go(s: PlaySession, to: string) {
     const c = PlayerView.choices(s.campaign).find(x => x.choice.id.startsWith('go(') && x.choice.id.endsWith(`${to})`))!;
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     return Narrator.leaf(s.campaign, ScreenModel.build(s.campaign),
       { event, feedback, said: c.choice.name, moved: true });

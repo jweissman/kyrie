@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
@@ -16,7 +17,7 @@ const lane = (variant: string) => `Place green "the green" is room at 0, 0 outdo
 describe('a starving beast', () => {
   it('falls on a company that comes to it, where a wary one of its kind does not', async () => {
     const fought = async (variant: string) => {
-      const t = await start(lane(variant)), event = await t.session.leg('go(t__g_l,t__lane)');
+      const t = await start(lane(variant)), event = await Played.leg(t.session, 'go(t__g_l,t__lane)');
       return [t.world.one('temperament', 't__rats'), event.changes.includes('- able(t__rats)')];
     };
     expect(await fought('Variant starving.')).toEqual(['temper_savage', true]);

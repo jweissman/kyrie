@@ -5,6 +5,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { readdirSync, readFileSync } from 'node:fs';
 import { EngineWrites } from '../src/campaign/engine-writes';
+import { Played } from './support/played';
 
 // What only the engine writes is not a constant of the world. The Patient Star's "Let Saro hold on" waits on whoever
 // joined as Saro (joinedAs), and lint, holding a list of the engine's writes of its own without it, said the action
@@ -18,8 +19,8 @@ describe('an action that waits on someone having joined', () => {
     const s = await PlaySession.start(probe, 'joined', NodeBundleSource.shared);
     const choice = (name: string) => PlayerView.choices(s.campaign).find(c => c.choice.name.startsWith(name));
     expect(choice('Thank Wil for coming')).toBeUndefined();
-    await s.leg(choice('Ask Wil Hobb')!.choice.id);
-    expect((await s.leg(choice('Thank Wil for coming')!.choice.id)).result).toBe('success');
+    await Played.leg(s, choice('Ask Wil Hobb')!.choice.id);
+    expect((await Played.leg(s, choice('Thank Wil for coming')!.choice.id)).result).toBe('success');
   }, 60000);
 });
 
@@ -56,7 +57,7 @@ describe('where the company has stood', () => {
     const s = await PlaySession.start('test/fixtures/ford-road/campaign.json', 'been', NodeBundleSource.shared);
     const been = () => s.campaign.world.related('been').filter(r => r.args[0] === 'party').map(r => r.args[1]);
     expect(been()).toEqual(['world__green']);
-    await s.leg('go(world__lane,world__copse)');
+    await Played.leg(s, 'go(world__lane,world__copse)');
     expect(been()).toEqual(['world__green', 'world__copse']);
   }, 60000);
 });

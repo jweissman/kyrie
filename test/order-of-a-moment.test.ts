@@ -3,10 +3,11 @@ import { PlaySession } from '../src/session/play-session';
 import { Tiny } from './support/tiny';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from './support/played';
 
 class Moment {
   static choose(s: PlaySession, label: string) {
-    return s.leg(PlayerView.choices(s.campaign).find(c => c.choice.name === label)!.choice.id);
+    return Played.leg(s, PlayerView.choices(s.campaign).find(c => c.choice.name === label)!.choice.id);
   }
   static measure(s: PlaySession, name: string): number {
     return s.campaign.world.number(ModuleWriter.call(`p__${name}`, 'party'));

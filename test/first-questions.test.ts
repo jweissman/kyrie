@@ -4,6 +4,7 @@ import { GeneratedWorld } from './support/generated';
 import { SceneModel } from '../src/presentation/scene';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Attending } from '../src/presentation/attending';
+import { Played } from './support/played';
 
 // The player knows too much (OR-423, the owner's playtest of 25 November): the first innkeeper a new life met offered
 // some seventeen questions about things it had never heard of. A census, by seed, of what the first people met offer
@@ -36,7 +37,7 @@ describe('the questions a new life is offered by the first people it meets', () 
     const said = () => (Attending.talk(SceneModel.build(ScreenModel.build(c)), 'region__s1_innkeeper')?.replies ?? [])
       .flatMap(r => [r, ...r.children ?? []]).map(r => r.label);
     expect(said().join(' | ')).not.toMatch(/old quarry|old drain|scholar upstairs|dead man/);
-    await s.leg('region__s1_innkeeper_matter');
+    await Played.leg(s, 'region__s1_innkeeper_matter');
     expect(said().join(' | ')).toMatch(/old drain/);
     expect(said().join(' | ')).toMatch(/scholar upstairs/);
   }, 120000);

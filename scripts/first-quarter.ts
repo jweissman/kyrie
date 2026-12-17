@@ -21,6 +21,7 @@ import { Stakes } from '../src/presentation/stakes';
 import { Itineraries } from '../src/presentation/itinerary';
 import type { PlaySession } from '../src/session/play-session';
 import { Pursuit } from '../src/session/pursuit';
+import { Played } from '../test/support/played';
 
 interface Step { step: number; command: string; place: string; minute: number; fight: boolean; taken: string[];
   done: string[]; under: boolean }
@@ -65,7 +66,7 @@ export class FirstQuarter {
     const [steps, asked] = typeof by === 'number' ? [by, []] : [by.steps, by.asked];
     const spec = { seed, origin, policy: 'gold' as const, steps, protagonist: { name: 'Wenna', raceId: 'human', classId } };
     const metrics = AutoplayRun.empty(), s = await AutoplayRun.start(spec, metrics), c = s.campaign;
-    for (const act of asked) { for (const a of KnownWays.quarterFirst(c, act)) { await s.leg(a); } }
+    for (const act of asked) { for (const a of KnownWays.quarterFirst(c, act)) { await Played.leg(s, a); } }
     const player = new AutoPlayer('gold', new Draw(`${seed}:${origin}:gold`));
     const start = this.minutes(s), first = ScreenModel.build(c).place.id, out: Step[] = [];
     let held = new Set(Undertakings.held(c).map(o => o.id));

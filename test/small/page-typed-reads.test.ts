@@ -13,6 +13,7 @@ import { Told } from '../../web/reader/stage/told';
 import { CharacterDoes } from '../../web/reader/character-does';
 import { Act } from '../../web/reader/stage/act';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // The page reads a field the engine sets, never the words (OR-5201, test/small/text-inference-ratchet's census): each
 // family moved, held to the words the page drew before by the deleted reading, kept here alone as the oracle.
@@ -37,7 +38,7 @@ describe('the page reads the engine\'s fields, not its words', () => {
         }
         const commands = cs.filter(c => c.command && !c.disabled).map(c => c.command!);
         if (!commands.length) { break; }
-        await s.perform(commands[(i * 7) % commands.length]!);
+        await Played.perform(s, commands[(i * 7) % commands.length]!);
       }
     }
     expect(apart).toBeGreaterThan(100);

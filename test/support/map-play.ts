@@ -6,6 +6,7 @@ import { Frontier } from '../../src/world/frontier';
 import { Travel } from '../../src/session/travel';
 import { MapCard } from './map-card';
 import { Itineraries } from '../../src/presentation/itinerary';
+import { Played } from './played';
 
 // A generated world played from its map: begun with one ranger from an origin, a set-out pressed on the map's card,
 // and gone on with as the page's "Go on to" would.
@@ -21,7 +22,7 @@ export class MapPlay {
       .extend(new Frontier(seed, NodeBundleSource.shared, DrawnWorld.options(drawn))));
   }
   static go(j: Journey, destination: string) {
-    return Travel.go({ campaign: j.campaign, perform: (c: string) => j.session.leg(c) }, destination);
+    return Travel.go({ campaign: j.campaign, perform: (c: string) => Played.leg(j.session, c) }, destination);
   }
   // Gone on with, as the page's "Go on to" would, past whatever stopped it on the way (a toll, pikes across the road,
   // nightfall), as long as each going gets somewhere. a1's way to the Black Keep stops seven times since AR-17 moved

@@ -8,6 +8,7 @@ import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';
 import { ModuleWriter } from 'kyr-lang';
 import { MapPlay } from './support/map-play';
+import { Played } from './support/played';
 
 // The Pitch of the Glass in a world that goes on: a province of the first country, as every adventure is
 // (test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in
@@ -35,7 +36,7 @@ describe('The Pitch of the Glass, placed', () => {
     expect(j.campaign.installed).toContain('ppitchpass');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',ppitchpass__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('ppitchpass__road');
     expect(j.campaign.module.entities.some(e => e.id === 'ppitchpass__marta')).toBe(true);
     // By its own ids: the journey's short names take the first module's of that name (another's crate).

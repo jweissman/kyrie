@@ -3,6 +3,7 @@ import { PlaySession, type SessionCheckpoint } from '../src/session/play-session
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { EngineHost } from '../web/engine/engine-host';
+import { Played } from './support/played';
 
 // A checkpoint is the game between commands (the independent review's A2): one taken while a command was under way,
 // its country beyond still being drawn, held the command's effects but not its step, so the save and its transcript
@@ -20,7 +21,7 @@ class Race {
 describe('a checkpoint', () => {
   it('is refused while a command is under way, and agrees with its transcript after', async () => {
     const s = await PlaySession.start('test/fixtures/probes/ordinary/ordinary.campaign.json', 'race', NodeBundleSource.shared);
-    const gate = Race.slow(s), pending = s.leg(Race.go(s));
+    const gate = Race.slow(s), pending = Played.leg(s, Race.go(s));
     await gate.entered;
     expect(() => s.checkpoint()).toThrow('Save only between campaign commands');
     gate.release(); await pending;

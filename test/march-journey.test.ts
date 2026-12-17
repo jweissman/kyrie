@@ -6,6 +6,7 @@ import { FictionalTime } from '../src/campaign/fictional-time';
 import { ModuleWriter } from 'kyr-lang';
 import companies from '../data/campaigns/companies.json';
 import type { CreatureGenerationContext } from '../src/content';
+import { Played } from './support/played';
 
 // Three expeditions out of Reedwake with one company, each answered without a fight: what the fellowship can do,
 // what it carries and what it has been told open the quiet ways. Each leg starts where the last one left off.
@@ -56,7 +57,9 @@ class Journey {
     const members = companies.companies.find(c => c.id === company)!.members as CreatureGenerationContext[];
     return PlaySession.start('test/fixtures/march/serewater-march.campaign.json', 'serewater', NodeBundleSource.shared, members);
   }
-  static async walk(s: PlaySession, commands: readonly string[]) { for (const c of commands) { await s.leg(c); } }
+  static async walk(s: PlaySession, commands: readonly string[]) {
+    for (const c of commands) { await Played.leg(s, c); }
+  }
   static experience(s: PlaySession) {
     return s.campaign.state.party.map(f => s.campaign.state.creatures.find(c => c.id === f.id)!.state.experience);
   }
@@ -115,12 +118,12 @@ describe('the Serewater March, three expeditions with one company', () => {
       'go(east__landing_lane,east__holt_green)']);
     const opened = () => s.campaign.world.number(ModuleWriter.call('tower__opened', 'tower__churchyard'));
     expect([Journey.test(s, 'at', 'tower__risen', 'tower__hall'), opened()]).toEqual([true, 5]);
-    while (!Journey.test(s, 'dark')) { await s.leg('wait'); }
+    while (!Journey.test(s, 'dark')) { await Played.leg(s, 'wait'); }
     // On the green after dark: the dead stand about it, and nobody stands at the foot of the tower stair.
     expect(Journey.test(s, 'at', 'tower__risen', 'east__holt_green')).toBe(true);
     expect(Journey.test(s, 'watched', 'tower__stair')).toBe(false);
     expect(PlayerView.choices(s.campaign).map(c => c.choice.id)).toContain('attack(tower__risen)');
-    await s.leg('wait_for_light');
+    await Played.leg(s, 'wait_for_light');
     expect([Journey.test(s, 'at', 'tower__risen', 'tower__hall'), Journey.test(s, 'watched', 'tower__stair'), opened()])
       .toEqual([true, true, 6]);
   }, 120000);

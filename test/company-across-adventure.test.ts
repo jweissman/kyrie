@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Journey } from '../src/session/journey';
 import { Frontier } from '../src/world/frontier';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The owner, 6 November: the runtime owns the company, and a preset party is no evidence. Begun alone in a drawn
 // world, a protagonist takes on someone met there, goes with them to an authored adventure's country, and a save
@@ -18,14 +19,14 @@ describe('a company made in play', () => {
     expect(c.readout.partyIds).toHaveLength(1);
     const brother = 'drover__son', at = () => c.world.one('at', 'party')!;
     for (const [passage, to] of Journey.way(c.world, at(), c.world.one('at', brother)!)) {
-      await s.leg(`go(${passage},${to})`);
+      await Played.leg(s, `go(${passage},${to})`);
     }
     const offered = () => PlayerView.choices(c).map(r => r.choice.id);
-    if (offered().includes(`talk_to(${brother})`)) { await s.leg(`talk_to(${brother})`); }
+    if (offered().includes(`talk_to(${brother})`)) { await Played.leg(s, `talk_to(${brother})`); }
     // He says he will come, asked what he means to do; then he is asked to.
-    await s.leg('drover__son_plan');
+    await Played.leg(s, 'drover__son_plan');
     expect(offered()).toContain(`recruit(${brother})`);
-    await s.leg(`recruit(${brother})`);
+    await Played.leg(s, `recruit(${brother})`);
     expect(c.readout.partyIds).toHaveLength(2);
     await GeneratedWorld.travel(s, 'gate_longman');
     const before = new Set(c.module.entities.map(e => e.id));

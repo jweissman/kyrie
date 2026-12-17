@@ -7,6 +7,7 @@ import { SpeechTurns } from '../../../src/presentation/speech-turns';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { Narrator } from '../../../src/presentation/narrator';
 import type { Frame } from '../../../src/creation/protocol';
+import { Played } from '../../support/played';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Speech kept with its turn (OR-2501; the
 // critical path's third gate, causal telling). "Aster puts the woundwort down. ‘My father was the last of the burners
@@ -66,13 +67,13 @@ describe('Interface › Speech kept with its turn', () => {
     expect(resumed.conversation!.lines).toEqual(lines);
     expect(resumed.said(turn)).toEqual(kept);
     // Her rest asked for after the save is hers, the same turn's, kept with the command that owed it.
-    const rest = (await resumed.perform('focus:on')).response!;
+    const rest = (await Played.perform(resumed, 'focus:on')).response!;
     expect(SpeechTurns.said(rest)).toBe(3);
     expect(resumed.conversation!.lines.at(-1)).toEqual({ kind: 'speech', text: rest, by: 'Aster',
       turn: lines.at(-1)!.turn });
     expect(resumed.said(turn)).toEqual([...kept, { kind: 'speech', text: rest, by: 'Aster' }]);
     // The world goes on (her talk left by waiting), and the history of that turn reads as it was told, whole.
-    await resumed.perform('wait');
+    await Played.perform(resumed, 'wait');
     QuestionAsked.settle(resumed, MenuTree.framed(frame(resumed)));
     const after = resumed.said(turn)!;
     expect(after).toEqual([...kept, { kind: 'speech', text: rest, by: 'Aster' }]);

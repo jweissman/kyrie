@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
 import { ScreenModel } from '../src/ui/screen-model';
 import { RegionRiddles } from '../src/world/region-riddles';
+import { Played } from './support/played';
 
 // A makers' work with a speaking door: Orsino's riddle cut in it, and a row of words, the answer among three wrong
 // ones of its kind. A wrong word and the stone breathes cold on whoever pressed it; the right one and the door turns
@@ -20,14 +21,14 @@ describe('a riddle at a door', () => {
     expect(words.length).toBe(4);
     const right = words.find(a => a.success.some(c => c.kind === 'retract'))!, wrong = words.find(a => a !== right)!;
     GeneratedWorld.put(s, work);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const offered = () => PlayerView.choices(s.campaign).map(c => c.choice.id);
     expect(offered().some(id => id.startsWith(`go(region__${work}_in,`))).toBe(false);
     const hp = ScreenModel.build(s.campaign).party[0]!.hp;
-    await s.leg(offered().find(id => id.startsWith(`${wrong.id}(`))!);
+    await Played.leg(s, offered().find(id => id.startsWith(`${wrong.id}(`))!);
     expect(ScreenModel.build(s.campaign).party[0]!.hp).toBeLessThanOrEqual(hp);
     expect(offered().some(id => id.startsWith(`go(region__${work}_in,`))).toBe(false);
-    const opened = await s.leg(offered().find(id => id.startsWith(`${right.id}(`))!);
+    const opened = await Played.leg(s, offered().find(id => id.startsWith(`${right.id}(`))!);
     expect(opened.response).toContain('the way in is open');
     expect(offered().some(id => id.startsWith(`go(region__${work}_in,`))).toBe(true);
     expect(offered().some(id => id.startsWith(`${right.id}(`))).toBe(false);

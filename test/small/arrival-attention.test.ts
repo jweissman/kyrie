@@ -3,6 +3,7 @@ import { Arrivals } from '../support/arrivals';
 import { Pursuit } from '../../src/session/pursuit';
 import { Travel } from '../../src/session/travel';
 import { ArrivalAttention } from '../../src/presentation/arrival-attention';
+import { Played } from '../support/played';
 
 // The engine's one account of attention where a journey's leg comes (ArrivalAttention; platform-separation.md's
 // immediate queue, step 2), read from the frame's rows and the projection, Travel's to stop by and the glance's to
@@ -39,9 +40,9 @@ describe('where a leg comes', () => {
     ArrivalAttention.checking = true; ArrivalAttention.checked.asked = 0; ArrivalAttention.checked.differ.length = 0;
     for (const [passage, to, reasons, stops] of cases) {
       if (to === 'well' && passage === 'p10') { Pursuit.follow(c, 'arrivals__water'); }
-      if (to === 'well' && passage === 'p11') { await s.leg('arrivals__riddle'); Arrivals.returning(s); }
+      if (to === 'well' && passage === 'p11') { await Played.leg(s, 'arrivals__riddle'); Arrivals.returning(s); }
       const before = Travel.condition(c), way = Arrivals.way(s, passage);
-      const event = await s.leg(way);
+      const event = await Played.leg(s, way);
       const a = Travel.attention(c, event, before, { to: `arrivals__${to}`, way });
       const asks = Arrivals.glanced(s), shown = Arrivals.shown(s);
       // The oracle: what asks the player here, as the glance has it, and as the rows have it.
@@ -56,11 +57,11 @@ describe('where a leg comes', () => {
   it('builds no page on a journey whose legs ask nothing', async () => {
     const s = await Arrivals.start();
     // Walked once, out and back, so that the way is known (KnownWays: ways from where the company has been).
-    for (const p of ['p1', 'p2', 'p3', 'p3', 'p2', 'p1']) { await s.leg(Arrivals.way(s, p)); }
+    for (const p of ['p1', 'p2', 'p3', 'p3', 'p2', 'p1']) { await Played.leg(s, Arrivals.way(s, p)); }
     Arrivals.returning(s);
     let done: Awaited<ReturnType<typeof Travel.go>> | undefined;
     const built = await Arrivals.built(async () => {
-      done = await Travel.go({ campaign: s.campaign, perform: (command: string) => s.leg(command) }, 'arrivals__copse');
+      done = await Travel.go({ campaign: s.campaign, perform: (command: string) => Played.leg(s, command) }, 'arrivals__copse');
     });
     expect([done!.arrived, done!.legs.map(l => l.passed ?? '')])
       .toEqual([true, ['The wind has dropped', '', 'A rook calls from the copse']]);

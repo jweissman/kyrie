@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { ModuleParser, MercyPhrases, SceneLowering, WorldReceipts } from 'kyr-lang';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { PlaySession } from '../../src/session/play-session';
+import { Played } from '../support/played';
 
 // OR-7968 (the language track's gate 2; asks/2026-12-07-maturity-path.md §1): every Action and Topic has one
 // installation-qualified identity, carried in the module made (conformed) and qualified as it is installed; every
@@ -83,12 +84,12 @@ describe('an act known by its identity (OR-7968)', () => {
     await within(async dir => {
       const s = await PlaySession.start(campaign(dir, bell()), 'act-identity', new NodeBundleSource());
       const own = s.campaign.offered().find(a => a.schema === 'home__own_wait')!;
-      const event = await s.perform(own.id);
+      const event = await Played.perform(s, own.id);
       expect(event.action).toBe(own.id);
       expect(event.act).toEqual({ installation: 'home', declaration: 'wait' });
       expect(s.receipts.at(-1)!.act).toEqual({ installation: 'home', declaration: 'wait' });
       const shared = s.campaign.offered().find(a => a.schema === 'wait')!;
-      await s.perform(shared.id);
+      await Played.perform(s, shared.id);
       expect(s.receipts.at(-1)!.act).toEqual({ installation: 'world_core', declaration: 'wait' });
     });
   }, 20000);
@@ -96,12 +97,12 @@ describe('an act known by its identity (OR-7968)', () => {
     await within(async dir => {
       const s = await PlaySession.start(campaign(dir, bell()), 'act-identity', new NodeBundleSource());
       const offered = (schema: string) => s.campaign.offered().some(a => a.schema === schema);
-      await s.perform(s.campaign.offered().find(a => a.schema === 'east__ring')!.id);
+      await Played.perform(s, s.campaign.offered().find(a => a.schema === 'east__ring')!.id);
       expect(WorldReceipts.held(s.campaign.world)).toEqual([{ installation: 'east', declaration: 'ring' }]);
       // East's bell is rung once; west's is another act, and home's wait reads home's own ring's receipt.
       expect([offered('east__ring'), offered('west__ring'), offered('home__own_wait')]).toEqual([false, true, true]);
       expect(WorldReceipts.source(s.campaign.module, 'east:act:ring')?.id).toBe('east__ring');
-      await s.perform(s.campaign.offered().find(a => a.schema === 'home__ring')!.id);
+      await Played.perform(s, s.campaign.offered().find(a => a.schema === 'home__ring')!.id);
       expect(offered('home__own_wait')).toBe(false);
       const resumed = PlaySession.resume(JSON.parse(JSON.stringify(s.checkpoint())) as ReturnType<PlaySession['checkpoint']>);
       expect(WorldReceipts.held(resumed.campaign.world)).toEqual(WorldReceipts.held(s.campaign.world));

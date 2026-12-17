@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter, type Change } from 'kyr-lang';
+import { Played } from './support/played';
 
 // How long the light will last, where it matters. Found by an independent review of the deployed game: the only
 // torch went out in the middle of a search, and nothing on the page had said how long it had, nor that there was no
@@ -22,7 +23,7 @@ describe('the company\'s light', () => {
     // to spare" beside it, the pack's kinds being counted by their names. (Everyone sets out with a torch and a
     // candle: the cold evaluation.)
     expect(ScreenModel.build(s.campaign).expedition.light).toBe('Nothing lit · 1 torch, 1 candle to spare');
-    await s.leg(PlayerView.choices(s.campaign).find(x => x.choice.name === 'Light a torch')!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(x => x.choice.name === 'Light a torch')!.choice.id);
     expect(ScreenModel.build(s.campaign).expedition.light)
       .toMatch(/^Wenna's torch, (an hour|\d+ minutes) left · 1 candle to spare$/);
     // Out in the day the torch is put out, and keeps what is left of it: said as burning, it read as burning on

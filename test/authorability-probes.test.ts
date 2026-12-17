@@ -6,6 +6,7 @@ import { Environment } from '../src/campaign/environment';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import { KyrLint } from '../src/cli/kyr-lint';
+import { Played } from './support/played';
 
 // What an independent author met writing The House That Grows (doc/adventures/house-that-grows/ledger.md, on the
 // branch house-that-grows-authoring), with the smallest fixture that shows each finding. Mission 12 repaired most of
@@ -24,7 +25,7 @@ class Probe {
   static async act(s: PlaySession, label: string) {
     const c = this.choices(s).find(x => new RegExp(label, 'i').test(x.label));
     if (!c) { throw new Error(`No /${label}/ among ${this.choices(s).map(x => x.label).join(' | ')}`); }
-    const e = await s.leg(c.command!);
+    const e = await Played.leg(s, c.command!);
     return [...(e.perceptions ?? []).map(p => p.text), e.response ?? ''].join(' ');
   }
   static holds(s: PlaySession, name: string, ...args: string[]) {
@@ -118,11 +119,11 @@ describe('Authorability probes', () => {
     const gate = (x: { command?: string }) => x.command?.startsWith('go(p__gate,') ?? false;
     expect(Probe.choices(s).some(gate)).toBe(false);
     expect(ScreenModel.build(s.campaign).observed.map(o => o.text).join(' ')).toContain('By day it is only a ring.');
-    await s.leg('wait_for_dark');
+    await Played.leg(s, 'wait_for_dark');
     expect(Probe.choices(s).some(gate)).toBe(true);
-    await s.leg(Probe.choices(s).find(gate)!.command!);
+    await Played.leg(s, Probe.choices(s).find(gate)!.command!);
     expect(s.campaign.world.one('at', 'party')).toBe('p__garden');
-    await s.leg('wait_for_light');
+    await Played.leg(s, 'wait_for_light');
     expect(Probe.choices(s).some(gate)).toBe(false);
   }, 60000);
 

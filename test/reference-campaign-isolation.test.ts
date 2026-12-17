@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import type { PlaySession } from '../src/session/play-session';
+import { Played } from './support/played';
 
 const seeds = ['s0', 's1'];
 const commands = ['wait', 'wait_hour'];
@@ -20,7 +21,7 @@ async function alone(seed: string) {
   const session = await start(seed);
   expect(Object.keys(session.campaign.module.catalog?.items ?? {}).length
     + Object.keys(session.campaign.module.catalog?.species ?? {}).length).toBeGreaterThan(0);
-  for (const command of commands) { await session.leg(command); }
+  for (const command of commands) { await Played.leg(session, command); }
   return untimed(session);
 }
 
@@ -36,8 +37,8 @@ describe('reference campaigns keep their own compilation catalogs', () => {
         + Object.keys(session.campaign.module.catalog?.species ?? {}).length).toBeGreaterThan(0);
     }
     for (const command of commands) {
-      await first.leg(command);
-      await second.leg(command);
+      await Played.leg(first, command);
+      await Played.leg(second, command);
     }
     expect(untimed(first)).toEqual(firstAlone);
     expect(untimed(second)).toEqual(secondAlone);

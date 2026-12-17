@@ -7,6 +7,7 @@ import { Undertakings } from '../src/presentation/undertakings';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Runner } from '../src/cli/runner';
 import type { PlaySession } from '../src/session/play-session';
+import { Played } from './support/played';
 
 // Stories apart from the miscellaneous aims (the owner, 18 November, OR-74): on the drove road one notice read had made
 // seven aims of one weight, the drove's own two among three town jobs, and nothing said which was the adventure. Each
@@ -15,7 +16,7 @@ import type { PlaySession } from '../src/session/play-session';
 // the reeve's notice for the sea-gate are leads, said with who to ask, and a story begins when that one is asked.
 describe('stories apart from the other aims', () => {
   const act = async (s: PlaySession, command: string) => {
-    const before = PlayerView.observe(s.campaign), event = await s.leg(command);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, command);
     return (ActionFeedbackView.read(s.campaign, event, before).taken ?? []).flatMap(t => t.begins ?? []);
   };
   it('on the drove road, after the green\'s signs and the well-post notice', async () => {

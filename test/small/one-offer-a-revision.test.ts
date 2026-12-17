@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Tiny } from '../support/tiny';
 import { PlayerRevision } from '../../src/presentation/player-revision';
+import { Played } from '../support/played';
 
 // One offer for each revision of a campaign (OR-7964; asks/2026-12-07-maturity-path.md, Slice 3): what is on offer is
 // worked out once for a revision (CampaignReading, read through PlayerRevision and PlayerFrame), and every row and
@@ -22,7 +23,7 @@ describe('one offer for each revision of a campaign (OR-7964)', () => {
   it('is asked of the campaign once as the page draws a frame, the people\'s marks read from it', async () => {
     const t = await Tiny.start(yard, { party, horizon: [] });
     // A wait: a new world, so a new revision, whose frame is not yet drawn.
-    await t.session.perform('wait(party)');
+    await Played.perform(t.session, 'wait(party)');
     const asked = spyOn(t.campaign, 'offered');
     try {
       t.look();

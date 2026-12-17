@@ -9,6 +9,7 @@ import { Campaign } from '../src/campaign/campaign';
 import type { CampaignSave } from '../src/campaign/campaign-types';
 import { Journey } from '../src/session/journey';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // The smallest modules that show what an independent author met writing Hold One Season (a slice of The Patient Star;
 // doc/adventures/patient-star/ledger.md). Each test pins what Kyr does today, and names the ledger entry. Where
@@ -32,7 +33,7 @@ class Probe {
   static async act(s: PlaySession, label: string) {
     const c = this.choices(s).find(x => new RegExp(label, 'i').test(x.label));
     if (!c) { throw new Error(`No /${label}/ among ${this.choices(s).map(x => x.label).join(' | ')}`); }
-    const e = await s.leg(c.command!);
+    const e = await Played.leg(s, c.command!);
     return [...(e.perceptions ?? []).map(p => p.text), e.response ?? ''].join(' ');
   }
   static holds(s: PlaySession, name: string, ...args: string[]) {

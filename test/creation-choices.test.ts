@@ -11,6 +11,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
 import { ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
+import { Played } from './support/played';
 
 // A protagonist's qualities are six rolls of three dice, placed by the player on the creation page, with what their
 // people and calling add: the cold playtest saw its rolled qualities and could not place them (CMB-03).
@@ -56,9 +57,9 @@ describe('a recruit seen before hiring', () => {
       { origin: 'kin', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'mere', w.source), c = s.campaign;
     GeneratedWorld.put(s, c.world.one('at', 'region__s1_traveller')!.replace(/^region__/, ''));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const brings = PlayerView.choices(c).find(x => /^Ask .* whether .* would come along/.test(x.choice.name))!;
-    await s.leg(brings.choice.id);
+    await Played.leg(s, brings.choice.id);
     const row = ScreenModel.build(c).people.find(p => p.id === 'region__s1_traveller')!;
     expect(row.recruit).toMatchObject({ level: 1, hire: 6 });
     expect(row.recruit!.sheet.fighting.map(b => b.label)).toContain('Hit points');
@@ -73,7 +74,7 @@ describe('a recruit seen before hiring', () => {
       lease.commit(lease.creatures);
     } finally { lease.release(); }
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold')), before = coin();
-    await s.leg(PlayerView.choices(c).find(x => /^recruit\(.*s1_traveller/.test(x.choice.id))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => /^recruit\(.*s1_traveller/.test(x.choice.id))!.choice.id);
     expect([c.state.partyIds.length, coin()]).toEqual([2, before - 6]);
   }, 120000);
 });

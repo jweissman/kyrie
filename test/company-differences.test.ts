@@ -6,6 +6,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import companies from '../data/campaigns/companies.json';
 import { Content, type CreatureGenerationContext } from '../src/content';
+import { Played } from './support/played';
 
 class Companies {
   static party(id: string): CreatureGenerationContext[] {
@@ -14,7 +15,7 @@ class Companies {
   static async at(id: string, ...commands: string[]) {
     const s = await PlaySession.start('test/fixtures/march/serewater-march.campaign.json', 'serewater', NodeBundleSource.shared,
       this.party(id));
-    for (const c of commands) { await s.leg(c); }
+    for (const c of commands) { await Played.leg(s, c); }
     return ChoiceList.all(ChoiceList.explore(ScreenModel.build(s.campaign)));
   }
   static find(choices: Choice[], label: string): Choice | undefined {

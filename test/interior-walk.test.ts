@@ -11,6 +11,7 @@ import type { Lens } from '../src/presentation/glance-types';
 import { Glanced } from './support/glanced';
 import { GeneratedWorld } from './support/generated';
 import { Heard } from './support/heard';
+import { Played } from './support/played';
 
 // The interior walk, headless (the owner, 14 November: CN-08, the fast half of the acceptance; the aesthetic line walks
 // it in the browser). In a1's undertown at Millholm: down the churchyard's stair into the crypt, a light, the lenses
@@ -84,7 +85,7 @@ describe('the interior walk', () => {
     expect(talk?.replies.map(r => r.label)).toContainEqual(expect.stringMatching(/black candle/));
     // The dead fought, the target changed from one turn to the next.
     const targets: string[] = [];
-    const fought = await g.s.leg('attack(region__s1_u_dead)', async (battle: unknown) => {
+    const fought = await Played.leg(g.s, 'attack(region__s1_u_dead)', async (battle: unknown) => {
       const b = battle as Fight, standing = new Set(b.state.combatants.filter(f => f.team !== 'fighters' && f.hp > 0)
         .map(f => f.id));
       const legal = b.legalCommands(), at = legal.filter(x => x.target && standing.has(x.target));

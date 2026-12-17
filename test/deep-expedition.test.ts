@@ -9,6 +9,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { ModuleWriter } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
+import { Played } from './support/played';
 
 // The deep site a Delver country has, played as a player plays it, by the words on the page: heard of at the home
 // inn, walked to by the way that was told, gone into by torchlight; the clock kept to the minute; its dwellers met
@@ -32,10 +33,10 @@ class Delve {
     // A door off a quarter's heart, taken from where the way to that heart is (ways follow topology, OR-8098).
     const all = PlayerView.choices(s.campaign), via = all.some(c => pattern.test(c.choice.name)) ? undefined
       : KnownWays.quarterWay(s.campaign, pattern.source, all.map(c => ({ command: c.choice.id })));
-    if (via) { await s.leg(via.command); }
+    if (via) { await Played.leg(s, via.command); }
     const choice = PlayerView.choices(s.campaign).find(c => pattern.test(c.choice.name));
     if (!choice) { throw new Error(`No choice ${pattern}: ${this.names(s).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(choice.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, choice.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before), f = feedback;
     const leaf = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), { event, feedback, said: choice.choice.name,
       moved: before.location?.id !== s.campaign.world.one('at', 'party') });

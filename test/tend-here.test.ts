@@ -6,6 +6,7 @@ import { SceneModel } from '../src/presentation/scene';
 import type { CreatureStore } from '../src/creature-store';
 import companies from '../data/campaigns/companies.json';
 import type { CreatureGenerationContext } from '../src/content';
+import { Played } from './support/played';
 
 // A hurt companion is tended where the company stands, by whatever of the company would mend them (play 9: the bard
 // came out of a fight at half her strength, the herbs in the pack's book and the cleric's cure on her sheet, and the
@@ -31,14 +32,14 @@ describe('a hurt companion', () => {
     expect(Hurt.tending(s)).toEqual([]);
     const elen = ScreenModel.build(s.campaign).party.find(m => m.name === 'Elen')!;
     Hurt.wound(s, elen.id, 3);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const [tend, ...others] = Hurt.tending(s);
     expect(others).toEqual([]);
     expect(tend).toMatchObject({ label: 'Tend Elen', note: '3 of 12' });
     // Dori's drawn spells hold Cure Light Wounds since the draw by rank (srd-proving-cases.md, case 11).
     expect(tend!.children!.map(c => c.label)).toEqual(['Dori: cast Cure Light Wounds', 'Dori: cast Cure Minor Wounds',
       'Dori: use bandages', 'Dori: use healing herbs']);
-    await s.leg(tend!.children![0]!.command!);
+    await Played.leg(s, tend!.children![0]!.command!);
     const after = ScreenModel.build(s.campaign).party.find(m => m.name === 'Elen')!;
     expect(after.hp).toBeGreaterThan(3);
     expect(Hurt.tending(s)[0]?.note ?? 'mended').not.toBe('3 of 12');

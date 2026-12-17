@@ -4,13 +4,14 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import type { CampaignEvent } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 class Situation {
   static readonly river = 'test/fixtures/march/serewater-march.campaign.json';
   static readonly quarry = 'test/fixtures/march/skellfold.campaign.json';
   static async start(manifest = Situation.river, ...commands: string[]) {
     const s = await PlaySession.start(manifest, 'serewater', NodeBundleSource.shared);
-    for (const c of commands) { await s.leg(c); }
+    for (const c of commands) { await Played.leg(s, c); }
     return s;
   }
   static fact(s: PlaySession, name: string, ...args: string[]) {
@@ -31,7 +32,7 @@ class Situation {
     'go(hill__stores_door,hill__workshop)', 'go(hill__gallery_steps,hill__gallery)', 'change_thing(hill__hound_soothe)',
     'go(hill__hoist_passage,hill__hoist)'];
   static async waitUntil(s: PlaySession, test: () => boolean, limit = 30) {
-    for (let i = 0; i < limit && !test(); i++) { await s.leg('wait'); }
+    for (let i = 0; i < limit && !test(); i++) { await Played.leg(s, 'wait'); }
   }
 }
 
@@ -54,13 +55,13 @@ describe('passages are physical and two-sided', () => {
       'go(hill__workshop_door,hill__workshop)', 'change_thing(hill__padlock_pick)', 'go(hill__stores_door,hill__stores)',
       'go(hill__tram_crawl,hill__hoist)');
     expect(Situation.legal(s)).not.toContain('go(hill__hoist_passage,hill__gallery)');
-    await s.leg('go(hill__tram_crawl,hill__stores)'); await s.leg('go(hill__stores_door,hill__workshop)');
-    await s.leg('go(hill__gallery_steps,hill__gallery)');
+    await Played.leg(s, 'go(hill__tram_crawl,hill__stores)'); await Played.leg(s, 'go(hill__stores_door,hill__workshop)');
+    await Played.leg(s, 'go(hill__gallery_steps,hill__gallery)');
     expect(Situation.legal(s)).not.toContain('go(hill__hoist_passage,hill__hoist)');
-    await s.leg('change_thing_paying(hill__hound_feed)');
+    await Played.leg(s, 'change_thing_paying(hill__hound_feed)');
     expect(Situation.state(s, 'hill__hound')).toBe('hill__calm');
     expect(Situation.legal(s)).toContain('go(hill__hoist_passage,hill__hoist)');
-    await s.leg('go(hill__hoist_passage,hill__hoist)');
+    await Played.leg(s, 'go(hill__hoist_passage,hill__hoist)');
     expect(Situation.legal(s)).toContain('go(hill__hoist_passage,hill__gallery)');
   }, 60000);
   it('a hidden way exists for nobody who has not learned of it', async () => {
@@ -72,7 +73,7 @@ describe('passages are physical and two-sided', () => {
     const q = await Situation.start(Situation.quarry, 'go(world__beck_path,world__lane_foot)', 'go(world__beck_lane,world__quarry_floor)',
       'go(world__adit_mouth,world__adit)', 'go(world__gallery_way,world__upper_gallery)');
     expect(Situation.legal(q)).not.toContain('go(world__ladder_shaft,world__lower_gallery)');
-    await q.perform('risk(world__ladder,world__member_party_2)');
+    await Played.perform(q, 'risk(world__ladder,world__member_party_2)');
     expect(Situation.where(q, 'party')).toBe('world__lower_gallery');
     expect(Situation.state(q, 'world__ladder')).toBe('world__broken');
     // What is left of the ladder can still be looked at or prodded, but it is no way down.
@@ -86,12 +87,12 @@ describe('the rescued person has intentions, not a flag', () => {
   it('levering frees them unhurt; they wait while you are there, then make their own way home', async () => {
     const s = await Situation.start(Situation.river, ...Situation.toPell);
     expect(Situation.legal(s)).not.toContain('lead(rescue__guest)');
-    await s.leg('rescue__lever_free(party,hill__hoist)');
+    await Played.leg(s, 'rescue__lever_free(party,hill__hoist)');
     expect([Situation.state(s, 'rescue__rack'), Situation.state(s, 'rescue__guest')]).toEqual(['rescue__propped', 'rescue__hurt']);
     expect(Situation.fact(s, 'hobbled', 'rescue__guest')).toBe(false);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Situation.where(s, 'rescue__guest')).toBe('hill__hoist');
-    await s.leg('send_off(rescue__guest)');
+    await Played.leg(s, 'send_off(rescue__guest)');
     await Situation.waitUntil(s, () => Situation.fact(s, 'rescue__returned', 'rescue__guest'));
     expect(Situation.where(s, 'rescue__guest')).toBe('march__ferry_room');
     expect(Situation.fact(s, 'rescue__escortedHome', 'rescue__guest', 'party')).toBe(false);
@@ -101,11 +102,11 @@ describe('the rescued person has intentions, not a flag', () => {
     const s = await Situation.start(Situation.river, ...Situation.toPell, 'rescue__lever_free(party,hill__hoist)', 'lead(rescue__guest)');
     for (const c of ['go(hill__hoist_passage,hill__gallery)', 'go(hill__gallery_steps,hill__workshop)',
       'go(hill__workshop_door,hill__vestibule)', 'go(hill__arch,hill__yard)']) {
-      await s.leg(c);
+      await Played.leg(s, c);
       expect(Situation.where(s, 'rescue__guest')).toBe(Situation.where(s, 'party'));
     }
-    for (const c of ['go(hill__yard_track,march__ridge)', 'go(march__ridge_track,march__causeway)']) { await s.leg(c); }
-    const quay = await s.leg('go(march__causeway_path,march__quay)');
+    for (const c of ['go(hill__yard_track,march__ridge)', 'go(march__ridge_track,march__causeway)']) { await Played.leg(s, c); }
+    const quay = await Played.leg(s, 'go(march__causeway_path,march__quay)');
     expect(Situation.seen(quay).join(' ')).toContain('Wren sees Pell, and runs.');
     expect(Situation.fact(s, 'following', 'rescue__guest', 'party')).toBe(false);
     expect(Situation.fact(s, 'rescue__escortedHome', 'rescue__guest', 'party')).toBe(true);
@@ -118,12 +119,12 @@ describe('the rescued person has intentions, not a flag', () => {
     expect([Situation.state(s, 'rescue__rack'), Situation.state(s, 'rescue__guest')]).toEqual(['rescue__toppled', 'rescue__lame']);
     const bran = s.campaign.state.creatures.find(c => c.name === 'Bran')!;
     expect(bran.state.hp).toBeLessThan(bran.base.maxHp);
-    await s.leg('go(hill__hoist_passage,hill__gallery)'); await s.leg('wait'); await s.leg('wait');
+    await Played.leg(s, 'go(hill__hoist_passage,hill__gallery)'); await Played.leg(s, 'wait'); await Played.leg(s, 'wait');
     expect(Situation.where(s, 'rescue__guest')).toBe('hill__hoist');
-    await s.leg('go(hill__hoist_passage,hill__hoist)'); await s.leg('lead(rescue__guest)');
-    await s.leg('go(hill__hoist_passage,hill__gallery)');
+    await Played.leg(s, 'go(hill__hoist_passage,hill__hoist)'); await Played.leg(s, 'lead(rescue__guest)');
+    await Played.leg(s, 'go(hill__hoist_passage,hill__gallery)');
     expect(Situation.where(s, 'rescue__guest')).toBe('hill__gallery');
-    await s.leg('rescue__set_leg(party,hill__gallery)');
+    await Played.leg(s, 'rescue__set_leg(party,hill__gallery)');
     expect(Situation.state(s, 'rescue__guest')).toBe('rescue__hurt');
   }, 90000);
   it('when every way home is shut to them, they say so instead of pretending to travel', async () => {
@@ -135,7 +136,7 @@ describe('the rescued person has intentions, not a flag', () => {
     expect(Situation.where(s, 'rescue__guest')).toBe('hill__hoist');
     expect(PlayerView.observe(s.campaign).present.find(p => p.id === 'rescue__guest')?.activity)
       .toBe('making for the ferry house, but no way is open to them');
-    await s.leg('lead(rescue__guest)'); await s.leg('go(hill__tram_crawl,hill__stores)');
+    await Played.leg(s, 'lead(rescue__guest)'); await Played.leg(s, 'go(hill__tram_crawl,hill__stores)');
     expect(Situation.where(s, 'rescue__guest')).toBe('hill__stores');
   }, 90000);
 });
@@ -157,7 +158,7 @@ describe('actions apply to what is actually there', () => {
     expect(Situation.legal(s)).not.toContain('rescue__lever_free(party,hill__hoist)');
     expect(Situation.legal(s)).toContain('rescue__dig_free(party,hill__hoist)');
     const started = s.campaign.state.elapsed;
-    const event = await s.leg('rescue__dig_free(party,hill__hoist)');
+    const event = await Played.leg(s, 'rescue__dig_free(party,hill__hoist)');
     expect(event.elapsed).toBe(started + 4);
     expect(Situation.state(s, 'rescue__rack')).toBe('rescue__dug');
     expect(Situation.legal(s).some(c => c.includes('heave_free'))).toBe(false);
@@ -169,11 +170,11 @@ describe('consequences are perceived where they happen', () => {
     const away = await Situation.start(Situation.river, 'go(march__ferry_door,march__ferry_room)');
     expect(Situation.where(away, 'rescue__relative')).toBe('march__quay');
     const events: string[] = [];
-    for (let i = 0; i < 40; i++) { events.push(...Situation.seen(await away.perform('wait'))); }
+    for (let i = 0; i < 40; i++) { events.push(...Situation.seen(await Played.perform(away, 'wait'))); }
     expect(Situation.state(away, 'rescue__water')).toBe('rescue__closed');
     expect(events.join(' ')).not.toContain('closes over');
     const s = await Situation.start(Situation.river, ...Situation.toPell.slice(0, -1));
-    expect(Situation.seen(await s.leg('go(hill__hoist_passage,hill__hoist)')).join(' ')).toContain('Mind the fallen timber rack');
+    expect(Situation.seen(await Played.leg(s, 'go(hill__hoist_passage,hill__hoist)')).join(' ')).toContain('Mind the fallen timber rack');
   }, 90000);
 });
 

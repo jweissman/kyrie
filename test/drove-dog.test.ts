@@ -9,6 +9,7 @@ import { ItemCatalog } from '../src/item-catalog';
 import { PlayerView } from '../src/presentation/player-view';
 import { Fighting } from '../src/rules/fighting';
 import { Tiny } from './support/tiny';
+import { Played } from './support/played';
 
 const content = new Content('drove-dog');
 const saves = ['fortitude', 'reflex', 'will'];
@@ -40,7 +41,7 @@ describe("the drover's dog by the SRD dog's numbers", () => {
     expect(t.campaign.readout.creatures.find(c => c.id === 'drover__dog_person')?.raceId).toBe('dog/drove');
     const pet = PlayerView.choices(t.campaign).find(c => c.choice.name === 'Make much of the grey dog');
     expect(pet).toBeDefined();
-    const event = await t.session.leg(pet!.choice.id);
+    const event = await Played.leg(t.session, pet!.choice.id);
     expect(event.voiced?.some(v => /^pet\.dog\./.test(v.id))).toBe(true);
     expect(event.perceptions?.some(p => p.id === 'drover__dog_tells')).toBe(true);
     expect(t.world.related('knows').some(r => r.args[0] === 'party' && r.args[1] === 'drover__dog_mud')).toBe(true);

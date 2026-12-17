@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // A journey's time passes on the way, not at the far end. The company sets out at once; whoever is where it is going
 // meets it as it arrives, for the journey's last watch; and a way that stops being open while the company is on it
@@ -25,7 +26,7 @@ class Ford {
 describe('journeys', () => {
   it('spends a journey on the way, and arrives for its last watch', async () => {
     const s = await Ford.start();
-    await s.leg('go(world__road,world__ford)');
+    await Played.leg(s, 'go(world__road,world__ford)');
     expect([Ford.at(s), s.campaign.state.elapsed]).toEqual(['world__ford', 6]);
     // A rule watching the road saw the company on it.
     expect(Ford.holds(s, 'world__seenOnRoad', 'party')).toBe(true);
@@ -33,32 +34,32 @@ describe('journeys', () => {
   });
   it('meets the company with whoever keeps the far end, and leaves it time to answer', async () => {
     const s = await Ford.start();
-    const arrival = await s.leg('go(world__road,world__ford)');
+    const arrival = await Played.leg(s, 'go(world__road,world__ford)');
     // The wolf warns as the company comes, and does not fall on it: an hour on the road is not an hour at the ford.
     expect(Ford.said(arrival)).toContain('hackles high');
     expect(arrival.combat).toEqual([]);
-    const away = await s.leg('go(world__road,world__green)');
+    const away = await Played.leg(s, 'go(world__road,world__green)');
     expect([Ford.at(s), away.combat]).toEqual(['world__green', []]);
   });
   it('lets a savage creature fall on the company as it arrives', async () => {
     const s = await Ford.start();
-    const arrival = await s.leg('go(world__lane,world__copse)');
+    const arrival = await Played.leg(s, 'go(world__lane,world__copse)');
     expect(arrival.combat.some(e => e.type === 'end')).toBe(true);
     expect(Ford.said(arrival.prelude ?? {})).toContain('out of the hazel');
   });
   it('gives a creature the place gave no words the plain words of its temperament', async () => {
     const s = await Ford.start();
-    const arrival = await s.leg('go(world__brake,world__thicket)');
+    const arrival = await Played.leg(s, 'go(world__brake,world__thicket)');
     expect(Ford.said(arrival)).toContain('An owlbear stands its ground and watches you.');
     expect(arrival.combat).toEqual([]);
-    const stayed = await s.leg('wait_hour');
+    const stayed = await Played.leg(s, 'wait_hour');
     expect(stayed.combat.some(e => e.type === 'end')).toBe(true);
     expect(Ford.said(stayed.prelude ?? {})).toContain('An owlbear comes at you.');
   });
   it('turns the company back when the way closes under it', async () => {
     const s = await Ford.start();
-    await s.leg('go(world__road,world__ford)');
-    const crossing = await s.leg('go(world__causeway,world__mill)');
+    await Played.leg(s, 'go(world__road,world__ford)');
+    const crossing = await Played.leg(s, 'go(world__causeway,world__mill)');
     expect([Ford.at(s), s.campaign.state.elapsed, crossing.result]).toEqual(['world__ford', 9, 'failure']);
     expect(crossing.response).toBe('The way is no longer open. You turn back to the ford.');
   });
@@ -66,7 +67,7 @@ describe('journeys', () => {
   // the way was judged by the ice the risk itself was breaking.
   it('keeps a company that risked what lies on a long way going, to the far end', async () => {
     const s = await PlaySession.start('test/fixtures/probes/long-risk/probe.campaign.json', 'risk', NodeBundleSource.shared);
-    const climb = await s.leg(Journey.of(s).find('risk ice on the links')!.command);
+    const climb = await Played.leg(s, Journey.of(s).find('risk ice on the links')!.command);
     expect(climb.response ?? '').not.toContain('no longer open');
     expect([Ford.at(s), s.campaign.state.elapsed, climb.result]).toEqual(['p__ledge', 72, 'success']);
     expect(Ford.holds(s, 'state', 'p__ice', 'p__broken')).toBe(true);
@@ -76,11 +77,11 @@ describe('journeys', () => {
   it('keeps a way open under whoever is crossing it, and lets a way always dangerous be risked', async () => {
     const s = await PlaySession.start('test/fixtures/probes/crossing/probe.campaign.json', 'cross', NodeBundleSource.shared);
     const choice = (name: RegExp) => PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id;
-    const over = await s.leg(choice(/^Take the sands/));
+    const over = await Played.leg(s, choice(/^Take the sands/));
     expect([Ford.at(s), over.result, Ford.holds(s, 'unopened', 'p__sands')]).toEqual(['p__holm', 'success', true]);
     const t = await PlaySession.start('test/fixtures/probes/crossing/probe.campaign.json', 'edge', NodeBundleSource.shared);
     const risk = PlayerView.choices(t.campaign).find(c => /^Risk the wind/.test(c.choice.name))!;
-    const edge = await t.perform(risk.choice.id);
+    const edge = await Played.perform(t, risk.choice.id);
     expect([Ford.at(t), edge.result, Ford.holds(t, 'state', 'p__wind', 'p__gusting')]).toEqual(['p__pulpit', 'success', true]);
   });
 });

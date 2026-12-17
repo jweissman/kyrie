@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // Orsino's things through one expedition (the owner, 6 November: several Orsino-derived objects discovered, taken
 // home, appraised, sold, equipped or used): h8's Delvers' mine holds a stone of Orsino's gemstone (a huge
@@ -23,7 +24,7 @@ class Expedition {
   static choose(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(" | ")}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   static gold(s: PlaySession) { return s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold')); }
   static kind(s: PlaySession, item: string) { return s.campaign.world.one('itemKind', `region__${item}`)!; }
@@ -34,7 +35,7 @@ class Expedition {
     c.commit(c.world.apply(s.campaign.world.related('at').filter(r => r.args[1] === `region__${room}` && r.args[0] !== 'party'
       && s.campaign.module.entities.some(e => e.id === r.args[0] && e.type === 'group'))
       .map(r => ({ kind: 'retract', call: ModuleWriter.call('at', ...r.args) }))));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     if (PlayerView.choices(s.campaign).some(x => x.choice.name === 'Light a torch')) {
       await Expedition.choose(s, /^Light a torch$/);
     }
@@ -60,7 +61,7 @@ describe('an expedition among Orsino\'s things', () => {
       .toEqual(expect.arrayContaining(['ring_of_strength', 'amulet_of_health']));
     // Home by the ways the world joins them, from the mine's mouth to the jeweller's.
     GeneratedWorld.put(s, 'w9_adit_adit');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await GeneratedWorld.travel(s, 's1_jewelry');
     expect(s.campaign.world.one('at', 'party')).toBe('region__s1_jewelry');
     let gold = Expedition.gold(s);

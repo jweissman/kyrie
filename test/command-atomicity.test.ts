@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import type { Campaign } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 // A command is one with what comes of it after it (the country beyond drawn and installed) and its step in the
 // transcript: if what comes after fails, nothing of the command is kept, and doing it again is as if the failure had
@@ -28,7 +29,7 @@ describe('a command and what comes of it', () => {
     it(`are undone together when what comes after fails${installs ? ', after installing' : ''}`, async () => {
       const s = await PlaySession.start(ordinary, 'atomic', source), before = s.canonical();
       s.extend(Failing.after(installs));
-      await expect(s.leg('wait')).rejects.toThrow(/could not be read/);
+      await expect(Played.leg(s, 'wait')).rejects.toThrow(/could not be read/);
       expect(s.canonical()).toBe(before);
       expect(s.transcript.steps).toEqual([]);
       expect(s.campaign.history.length).toBe(0);
@@ -37,10 +38,10 @@ describe('a command and what comes of it', () => {
       expect(s.receipts).toMatchObject([{ id: 'wait', revision: 0, outcome: 'undone' }]);
       // Done again with what comes after it as it should be, it is the game the failure never happened in.
       s.extend({ expand: () => Promise.resolve(undefined) });
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       expect(s.receipts.at(-1)).toMatchObject({ id: 'wait', revision: 1, outcome: 'success' });
       const plain = await PlaySession.start(ordinary, 'atomic', source);
-      await plain.perform('wait');
+      await Played.perform(plain, 'wait');
       expect(s.canonical()).toBe(plain.canonical());
     }, 60000);
   }

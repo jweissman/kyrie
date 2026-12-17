@@ -8,6 +8,7 @@ import { RegionShops } from '../src/world/region-shops';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
 import type { Region } from '../src/world/region-writer';
+import { Played } from './support/played';
 
 // A town keeps one of Orsino's shops beside its own merchant (a market town two), never of the family its merchant
 // already sells (Mission 18: a herb-wife's town had a dispensary and a potion-shop besides); each is kept by someone
@@ -25,11 +26,11 @@ describe("a town's shops", () => {
     const shop = shops.find(x => Math.min(...RegionShops.stocks[x.k]!.stock.map(([, fee]) => fee)) <= 12)!.id;
     const s = await PlaySession.start(w.path, 'kite', w.source);
     GeneratedWorld.put(s, shop);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const buy = PlayerView.choices(s.campaign).find(c => c.choice.id.startsWith(`buy_item(region__${shop}_keeper_`))!;
     expect(buy).toBeDefined();
     const gold = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    await s.leg(buy.choice.id);
+    await Played.leg(s, buy.choice.id);
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBeLessThan(gold);
   }, 60000);
   // A general store had the eight cheapest things of its kinds by name, a bedroll, a bell, dice and firewood, and no
@@ -63,7 +64,7 @@ describe('a purchase the company cannot afford', () => {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'mere', w.source), c = s.campaign;
     GeneratedWorld.put(s, 's1_chandlery');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const cc = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     cc.commit(cc.world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', 'party', 'gold'),
       value: { kind: 'number', value: 3 } }]));

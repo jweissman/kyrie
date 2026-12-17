@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Tiny } from './support/tiny';
+import { Played } from './support/played';
 
 // A requirement of one thing or another carried is met by either (AUT-06, The Hearing at Low Water's friction 8:
 // `carries(a, x) or carries(a, y)` in a requirement was never offered).
@@ -17,7 +18,7 @@ class Either {
   }
   static names(s: PlaySession) { return PlayerView.choices(s.campaign).map(c => c.choice.name); }
   static async take(s: PlaySession, what: RegExp) {
-    await s.leg(PlayerView.choices(s.campaign).find(c => what.test(c.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(c => what.test(c.choice.name))!.choice.id);
   }
 }
 

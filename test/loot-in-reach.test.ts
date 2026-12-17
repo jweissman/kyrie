@@ -9,6 +9,7 @@ import { Glanced } from './support/glanced';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { AtHand } from '../web/reader/stage/at-hand';
 import type { ReaderApp } from '../web/reader/reader-app';
+import { Played } from './support/played';
 
 // The fresh playtest of 7 November came home to Elmford as a dwarf named Harbek, and his brother, who joined him, was
 // Harbek too. The choices offer the two as one ("Collect a coil of rope for Harbek", for the first of them), and the
@@ -36,7 +37,7 @@ class Reach {
     const s = await this.start(seed, son);
     const green = s.campaign.world.one('at', 'drover__son')!;
     this.set(s, [{ kind: 'assert', call: ModuleWriter.call('at', 'party', green) }]);
-    for (const id of ['talk_to(drover__son)', 'drover__son_plan', 'recruit(drover__son)']) { await s.leg(id); }
+    for (const id of ['talk_to(drover__son)', 'drover__son_plan', 'recruit(drover__son)']) { await Played.leg(s, id); }
     return s;
   }
   // Into a room of the barrow by light, with whoever lives there gone (or, with them, to fight them).
@@ -61,7 +62,7 @@ describe('what lies in a deep site, with a brother of one\'s own name in the com
     expect(s.campaign.world.related('memberOf').filter(r => r.args[1] === 'party').length).toBe(2);
     Reach.enter(s, 'region__w8_halls_well');
     const before = Reach.hand(s);
-    await s.leg([...before.get('a torch')!][0]!);
+    await Played.leg(s, [...before.get('a torch')!][0]!);
     const after = Reach.hand(s);
     for (const name of ['a coil of rope', 'a potion of barkskin', 'a scroll of domination']) {
       expect([name, after.get(name)?.length]).toEqual([name, 1]);
@@ -80,7 +81,7 @@ describe('what lies in a deep site, with a brother of one\'s own name in the com
     const told = module.entities.find(e => e.id === `${chest}_order`)!.name;
     for (const mark of [...told.split(':')[1]!.matchAll(/the [a-z-]+/g)].map(m => m[0])) {
       const press = PlayerView.choices(s.campaign).find(c => c.choice.id.startsWith(`${chest}_m`) && c.choice.name.endsWith(mark))!;
-      await s.leg(press.choice.id);
+      await Played.leg(s, press.choice.id);
     }
     expect(Reach.hand(s).get(gift.name)?.[0]).toStartWith(`take_out(${gift.id},${chest},`);
   }, 30000);
@@ -91,7 +92,7 @@ describe('what lies in a deep site, with a brother of one\'s own name in the com
     const keeper = () => s.campaign.world.test(ModuleWriter.call('able', 'region__w8_keeper'));
     const lease = (s.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(['region__w8_keeper_person']);
     try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(keeper()).toBe(false);
     expect(Reach.hand(s).get('the crown of the first king')?.[0]).toStartWith('take_item(region__w8_heart,');
   }, 30000);

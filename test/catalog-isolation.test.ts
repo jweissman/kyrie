@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleParser } from 'kyr-lang';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { ItemCatalog } from '../src/item-catalog';
+import { Played } from './support/played';
 
 // What a campaign means does not turn on what else the process has done (the architecture review's H7, from its
 // probes det-kind-cache, det-parse-cache and det-concurrent): two campaigns' tonics were one tonic to whichever was
@@ -26,7 +27,7 @@ class Two {
   }
   static async uses(source: OverlayBundleSource, dir: string): Promise<string[]> {
     const s = await PlaySession.start(source.resolve(`det/${dir}.campaign.json`), 'seed', source);
-    await s.leg(PlayerView.choices(s.campaign).find(c => c.choice.id.startsWith('take_item'))!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(c => c.choice.id.startsWith('take_item'))!.choice.id);
     return PlayerView.choices(s.campaign).map(c => c.choice.id).filter(id => id.startsWith('use_item'));
   }
 }

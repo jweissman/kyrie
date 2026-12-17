@@ -57,7 +57,7 @@ export class EconomyLoop {
     return { trips, wares: QuantityLadder.wares(this.session!.campaign), returns };
   }
   private static readonly start = PlayTool.start.bind(PlayTool);
-  private static readonly legs = new WeakMap<PlaySession, PlaySession['leg']>();
+  private static readonly commands = new WeakMap<PlaySession, PlaySession['command']>();
   private static ledger: Ledger[] = [];
   private static session?: PlaySession;
   // A harness's reach into the life begun (as test/lantern's): the rations it sets out with.
@@ -70,14 +70,14 @@ export class EconomyLoop {
   private static async started(...a: Parameters<typeof PlayTool.start>) {
     const out = await EconomyLoop.start(...a), s = out.journey.session;
     EconomyLoop.session = s;
-    EconomyLoop.legs.set(s, s.leg.bind(s));
-    s.leg = EconomyLoop.kept;
+    EconomyLoop.commands.set(s, s.command.bind(s));
+    s.command = EconomyLoop.kept;
     return out;
   }
   // A command played as the session plays it (`this` the session), its coin, rations and hunger kept.
-  private static async kept(this: PlaySession, command: string, ...rest: unknown[]) {
-    const s = this, L = EconomyLoop, c0 = L.coin(s), r0 = L.rations(s);
-    const out = await (L.legs.get(s) as (...x: unknown[]) => ReturnType<PlaySession['leg']>)(command, ...rest);
+  private static async kept(this: PlaySession, ...a: Parameters<PlaySession['command']>) {
+    const s = this, L = EconomyLoop, c0 = L.coin(s), r0 = L.rations(s), command = a[0].key;
+    const out = await L.commands.get(s)!(...a);
     const coin = L.coin(s) - c0, rations = L.rations(s) - r0;
     const hungry = s.campaign.world.test(ModuleWriter.call('hungry', 'party'));
     if (coin || rations || hungry) {

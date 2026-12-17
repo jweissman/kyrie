@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
+import { Played } from '../support/played';
 
 // The gold never ends at "no map" where the first town has one who draws maps (OR-8852; the lead's ruling, 19
 // December): an aim whose way leaves the hex leads, while no map is carried, to finding out where the map is had, and
@@ -46,7 +47,7 @@ const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: 
 const start = async (coin = 8) => {
   const t = await Tiny.start(fen, { chart, horizon: ['belongings', 'care', 'people'] });
   t.journey.coin(coin);
-  await t.session.leg('follow:t__mound');
+  await Played.leg(t.session, 'follow:t__mound');
   return t.look();
 };
 const gold = (t: Tiny) => t.glance.acts.find(a => a.continues);
@@ -74,7 +75,7 @@ describe('an aim across the hex, the map-maker\'s loft not yet known', () => {
     const t = await Tiny.start(fen.replace(/Initially Assert drawsMaps\(kell\)\./, ''),
       { chart, horizon: ['belongings', 'care', 'people'] });
     t.journey.coin(8);
-    await t.session.leg('follow:t__mound');
+    await Played.leg(t.session, 'follow:t__mound');
     t.look();
     expect(gold(t)).toBeUndefined();
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: AimContinuity.unmapped });

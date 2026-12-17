@@ -7,6 +7,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import type { RegionChart } from '../src/presentation/screen-types';
+import { Played } from './support/played';
 
 // The map draws what the company knows of the land, as land: each known cell its land's tone, water as water, the
 // rest of the country fading to a trace; a name beside each place, never across another; and the company, the places
@@ -71,7 +72,7 @@ describe('the map', () => {
     const s = await PlaySession.start(w.path, 'a1', w.source);
     for (const way of [/s1_green\)$/, /to the edge of Oakwood/, /charcoal-burners/]) {
       const c = PlayerView.choices(s.campaign).find(x => way.test(x.choice.name) || way.test(x.choice.id))!;
-      await s.leg(c.choice.id);
+      await Played.leg(s, c.choice.id);
     }
     const region = ScreenModel.build(s.campaign).region!, land = region.land!;
     const clearing = land.marks.find(m => m.name.startsWith('the charcoal-burners\' clearing'))!;

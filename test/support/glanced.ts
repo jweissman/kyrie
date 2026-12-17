@@ -21,6 +21,7 @@ import { ScreenViews } from '../../src/presentation/screen-views';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Pursuit } from '../../src/session/pursuit';
+import { Played } from './played';
 
 // A game played for its glance (OWN-18, OWN-19): each command as the page does it, and the page told of it, with
 // what the glance led with and what the page draws to choose among.
@@ -52,7 +53,8 @@ export class Glanced {
   // Sent with the act its choice carries where the page drew it (OR-8750), as the page sends a row's.
   async perform(command: string): Promise<View> {
     const act = this.choices().find(x => x.command === command)?.act;
-    const c = this.s.campaign, before = PlayerView.observe(c), event = await this.s.leg(command, undefined, act);
+    const c = this.s.campaign, before = PlayerView.observe(c);
+    const event = await Played.leg(this.s, command, undefined, act);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     this.screen = ScreenModel.build(c);
     this.told = { event, feedback: ActionFeedbackView.read(c, event, before), said: command, moved };
@@ -74,7 +76,7 @@ export class Glanced {
   // Walks to a place by the shortest way the world joins them, a way at a time, and is told of the last.
   async to(place: string): Promise<View> {
     const path = Journey.way(this.s.campaign.world, this.s.campaign.world.one('at', 'party')!, place);
-    for (const [passage, to] of path.slice(0, -1)) { await this.s.leg(`go(${passage},${to})`); }
+    for (const [passage, to] of path.slice(0, -1)) { await Played.leg(this.s, `go(${passage},${to})`); }
     const [passage, to] = path.at(-1)!;
     return this.perform(`go(${passage},${to})`);
   }

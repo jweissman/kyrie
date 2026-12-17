@@ -20,6 +20,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { DangerSense, type Reckoning } from '../src/presentation/danger-sense';
 import { Advancement } from '../src/rules/advancement';
 import { GeneratedWorld } from './support/generated';
+import { Played as Steps } from './support/played';
 
 // What the play-structure investigation of 6596e18 found in ordinary play, held here: a way that goes one way only
 // says so, and a journey does not take it unasked (PT-17); a journey goes on past those who let the company by
@@ -48,11 +49,11 @@ class Played {
   static async walk(s: PlaySession, ...ways: string[]) {
     for (const way of ways) {
       const id = this.place(s, way);
-      await s.leg(PlayerView.choices(s.campaign).find(c => c.choice.id.startsWith(`go(${id},`))!.choice.id);
+      await Steps.leg(s, PlayerView.choices(s.campaign).find(c => c.choice.id.startsWith(`go(${id},`))!.choice.id);
     }
   }
   static go(s: PlaySession, to: string) {
-    return Travel.go({ campaign: s.campaign, perform: command => s.leg(command) }, this.place(s, to));
+    return Travel.go({ campaign: s.campaign, perform: command => Steps.leg(s, command) }, this.place(s, to));
   }
   // Each site's worthiest band, by what its members are worth (as the fragile-start audit chose a ruin's climax), and
   // how one fresh of a calling, alone, reckons it.
@@ -132,7 +133,7 @@ describe('a journey', () => {
       Person hobs "the hobs" at a { Role "hobs on the road". Ancestry goblin. Calling thief. Level 1. Numbers 2.
         Temperament territorial. Refuge den. }
       Initially Assert warnedOff(hobs, party). Initially Assert tolerates(hobs, party).`);
-    const event = await s.leg('wait');
+    const event = await Steps.leg(s, 'wait');
     expect(s.campaign.world.one('at', Played.place(s, 'the hobs'))).toBe(Played.place(s, 'the den'));
     expect(event.perceptions?.map(p => p.text)).toContainEqual(expect.stringMatching(/^The hobs give ground/));
   }, 60000);
@@ -151,7 +152,7 @@ describe('a risk that fails', () => {
         Hurts with torrent when high then fallen.
       }`);
     const risk = PlayerView.choices(s.campaign).find(c => /^Risk deep water.*; Ama goes first/.test(c.choice.name))!;
-    const done = await s.leg(risk.choice.id);
+    const done = await Steps.leg(s, risk.choice.id);
     expect(done.response).toContain('The torrent brings Ama down, and the company does not cross.');
     expect(done.response).not.toContain('exposed adventurer');
   }, 60000);
@@ -167,7 +168,7 @@ describe('in the dark', () => {
     // Said as one row in whole words, whom it is cast on with it (PB-29).
     const cast = ChoiceList.all(ChoiceList.explore(screen)).find(c => c.label === 'Osric: cast Light on Osric')!;
     expect(cast.command).toMatch(/^field_spell\(.*conjure_light/);
-    await s.leg(cast.command!);
+    await Steps.leg(s, cast.command!);
     expect(ScreenModel.build(s.campaign).dark).toBe(false);
   }, 60000);
 });
@@ -222,14 +223,14 @@ describe('one of the company who is down', () => {
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures, bo = s.campaign.state.partyIds[1]!;
     const lease = store.acquire([bo]);
     try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
-    await s.leg('wait');
+    await Steps.leg(s, 'wait');
     expect(ScreenModel.build(s.campaign).party.map(m => m.fallen)).toEqual([undefined, Standing.senseless]);
     const again = store.acquire([bo]);
     try {
       again.creatures[0]!.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
       again.commit(again.creatures);
     } finally { again.release(); }
-    await s.leg('wait');
+    await Steps.leg(s, 'wait');
     expect(ScreenModel.build(s.campaign).party[1]!.fallen).toBe(Standing.dead);
   }, 60000);
   // Someone dead is said to be once, beside their name, not twice ("Sir Hamo Ashdown … · dead  dead": the cold
@@ -244,7 +245,7 @@ describe('one of the company who is down', () => {
       lease.creatures[0]!.state.hp = 0; lease.creatures[0]!.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
       lease.commit(lease.creatures);
     } finally { lease.release(); }
-    await s.leg('wait');
+    await Steps.leg(s, 'wait');
     const her = SceneModel.build(ScreenModel.build(s.campaign)).subjects.find(x => x.name === 'Mira')!;
     expect([her.state, her.note]).toEqual(['dead', 'a carter']);
   }, 60000);
@@ -257,7 +258,7 @@ describe('one of the company who is down', () => {
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures, bo = s.campaign.state.partyIds[1]!;
     const lease = store.acquire([bo]);
     try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
-    await s.leg('wait');
+    await Steps.leg(s, 'wait');
     const screen = ScreenModel.build(s.campaign), name = screen.party[1]!.name;
     const leaves = (cs: Choice[]): Choice[] => cs.flatMap(c => [c, ...leaves(c.children ?? [])]);
     expect(leaves(ChoiceList.explore(screen).flatMap(x => x.choices)).filter(c => /^take_from\(/.test(c.command ?? '')))
@@ -303,7 +304,7 @@ describe('a night in the open', () => {
       { origin: 'wanderer', party: [{ name: 'Osric', raceId: 'human', classId: 'mage' }] });
     const s = await PlaySession.start(w.path, 'seed2', w.source);
     GeneratedWorld.put(s, 's1_s3_way');
-    await s.leg('wait');
+    await Steps.leg(s, 'wait');
     const camp = ScreenModel.build(s.campaign).camp.flatMap(a => a.children ?? [a]).find(a => a.command?.startsWith('camp('));
     // And who lies in wait on it after dark, where someone does (CL-58: seed2's raiders keep the same way).
     const said = (cold: string, way: string) => new RegExp(`^The cold on the \\S+ ${cold}\\.`
@@ -313,7 +314,7 @@ describe('a night in the open', () => {
     GeneratedWorld.put(s, 's1_green');
     // Something may come by on the green before dark (a circus parades there on the first afternoon) and break the
     // wait off; wait again until it is dark.
-    for (let n = 0; n < 4 && !s.campaign.world.test(ModuleWriter.call('dark')); n++) { await s.leg('wait_for_dark'); }
+    for (let n = 0; n < 4 && !s.campaign.world.test(ModuleWriter.call('dark')); n++) { await Steps.leg(s, 'wait_for_dark'); }
     const onto = ChoiceList.all(ChoiceList.explore(ScreenModel.build(s.campaign)))
       .find(c => c.command?.startsWith('go(') && c.command.endsWith(',region__s1_s3_way)'));
     expect(onto?.grave).toMatch(said('is down already, and there is no shelter there', 'that'));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
+import { Played } from '../support/played';
 
 // What a fight leaves in the world is the world's from then on: the foe that fell lies where it fell, dead, and offers
 // nothing more, the company's wounds are its own until they are tended, and both hold in a game kept and
@@ -19,7 +20,7 @@ describe('after a fight', () => {
   it('the fallen lie dead and offer nothing, the wounds stay, and both are kept', async () => {
     const t = await Tiny.start(gallery, { horizon: ['inhabitants'] }), full = hp(t.session);
     const attack = t.journey.choices().find(c => /^attack\(/.test(c.command))!.command;
-    const fought = await t.session.leg(attack);
+    const fought = await Played.leg(t.session, attack);
     expect(fought.combat.some(e => e.type === 'end')).toBe(true);
     t.look();
     expect(t.journey.choices().some(c => /^attack\(/.test(c.command))).toBe(false);

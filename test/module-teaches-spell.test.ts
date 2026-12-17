@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // A module can teach a catalog spell (the Book of Faces' BOF-04: Resolve reward wanted a reward ability, learn spent
 // a level's choice, and no mage's researched spell or bard's song could be taught): Resolve teach takes it into what
@@ -26,7 +27,7 @@ class Taught {
     return [...c.base.abilities, ...c.state.learnedAbilities].includes('drench');
   }
   static async read(s: PlaySession) {
-    return s.leg(PlayerView.choices(s.campaign).find(c => /drowned book/.test(c.choice.name))!.choice.id);
+    return Played.leg(s, PlayerView.choices(s.campaign).find(c => /drowned book/.test(c.choice.name))!.choice.id);
   }
 }
 

@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { ScenePlay } from '../src/cli/scene-play';
 import { LintSource } from '../src/cli/lint-source';
 import { SpeechCorpus } from '../src/cli/speech-corpus';
+import { Played } from './support/played';
 
 // The Mild Intention in a world that goes on: a province of the first country, as every adventure is
 // (test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in
@@ -38,7 +39,7 @@ describe('The Mild Intention, placed', () => {
     expect(j.campaign.installed).toContain('pleaven');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',pleaven__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('pleaven__road');
     expect(j.campaign.module.entities.some(e => e.id === 'pleaven__avert')).toBe(true);
   }, 900000);

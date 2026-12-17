@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Played } from './support/played';
 
 // What a rule says in the moment stands for the fact it teaches, and the fact's own text is the journal's (Low
 // Water's friction 4, What Tessary Owes' W11, the register's NAR-10): the page read "The bell of the yard rang at the
@@ -23,7 +24,7 @@ describe('a rule that teaches as it speaks', () => {
       'tq.campaign.json': JSON.stringify({ version: 1, name: 'tq', modules: [{ id: 'p', bundle: 'tq/module.json' }],
         party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] }) });
     const s = await PlaySession.start(source.resolve('tq.campaign.json'), 'tq', source);
-    const before = PlayerView.observe(s.campaign), event = await s.leg('wait');
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, 'wait');
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     const told = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), { event, feedback, moved: false }).exchange!;
     const lines = told.lines.map(l => l.text);

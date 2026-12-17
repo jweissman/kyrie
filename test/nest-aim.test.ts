@@ -7,6 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Pursuit } from '../src/session/pursuit';
 import type { PlaySession } from '../src/session/play-session';
+import { Played } from './support/played';
 
 // The aim's gold where the aim is (round 7, both players): in the rats' nest, with the nest's aim followed and the
 // old buck rat that keeps it in front of the company, the page had led "To the old drain, toward your aim" past it;
@@ -14,7 +15,7 @@ import type { PlaySession } from '../src/session/play-session';
 describe('the rats\' nest', () => {
   const choose = async (s: PlaySession, pattern: RegExp) => {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.id));
-    if (c) { await s.perform(c.choice.id); }
+    if (c) { await Played.perform(s, c.choice.id); }
   };
   const glance = (s: PlaySession) => Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).glance!;
   // To the nest, its aim followed, as both players chose it: a lone warrior of the level given.
@@ -26,7 +27,7 @@ describe('the rats\' nest', () => {
         if (!PlayerView.choices(s.campaign).some(x => x.choice.id === `go(${passage},${next})`)) {
           await choose(s, /unlock|open/);
         }
-        await s.leg(`go(${passage},${next})`);
+        await Played.leg(s, `go(${passage},${next})`);
         if (/cellar/.test(next)) { await choose(s, /^light_item\(/); }
       }
     };
@@ -37,7 +38,7 @@ describe('the rats\' nest', () => {
     await choose(s, /merchant_matter/);
     await choose(s, /rats_job_ask/);
     await walk('region__s1_u_warren');
-    await s.perform('attack(region__s1_u_rats)');
+    await Played.perform(s, 'attack(region__s1_u_rats)');
     Pursuit.follow(s.campaign, 'region__s1_u_rats_job_run');
     await choose(s, /nest_way/);
     // A light made only where none burns: a second, lit before the buck, had given him the first blow as the dice
@@ -52,7 +53,7 @@ describe('the rats\' nest', () => {
     const before = glance(s), gold = before.acts.find(a => a.continues);
     expect(gold?.command).toBe('attack(region__s1_u_buck)');
     expect(before.acts.filter(a => a.why === 'toward')).toEqual([]);
-    await s.perform('attack(region__s1_u_buck)');
+    await Played.perform(s, 'attack(region__s1_u_buck)');
     expect(glance(s).acts.find(a => a.continues)?.exit).toBe('exit:region__s1_u_warren');
   }, 120000);
   // At the first it fells him one fight in seven (60 of 402, read for its share: ReckonSample, OR-6803): a fight that
