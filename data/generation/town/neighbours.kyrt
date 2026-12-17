@@ -262,14 +262,14 @@
     Role "a scholar of the old script, who has been turned back from the hill twice". Ancestry human. Calling mage. Background scholar. Level 1. Peaceable. Manner cheerful. Pronouns she.
     Greets "A young woman with ink on both cuffs rises from a table covered with paper, knocks over a candle, catches it, and says, 'You look as if you can read or, failing that, walk. Which?'".
     Greets again "'Still the same page,' says Isaure Venn, and holds it up. 'It has not got any shorter.'" when {t}_iv_asked(party) and not travelsWith({t}_iv, party).
-    Joins "Isaure Venn gathers her papers, looks at them, puts back half, picks up the other half and says, to nobody, 'Bring the whole trunk to the shrine; I shall send for it.' Then, to you: 'Where first?'".
+    Joins "Isaure Venn gathers half her papers and leaves the rest. 'The trunk can follow,' she says. 'Where first?'".
     Leaves "Isaure Venn smiles, a little crookedly. 'I shall be at the table by the window,' she says. 'It has an excellent light for being wrong in.'" to {t}_taproom.
-    Remarks at {station}_hall "Isaure Venn stops in the doorway of the posting-hall and does not breathe for a moment. 'A *map*,' she says. 'A painted road, on a wall. Of the kind I have only read about in a footnote that said they did not survive.' She walks the length of it with a finger an inch from the plaster. 'There is a grey blank here. Written beside it, THE WORKS. I want it more than I have ever wanted anything.'".
-    Remarks at {station}_office "Isaure Venn makes a sound that is not a word and sits down on the floor of the stationmaster's office with her back against the pigeonholes. 'Somebody *filed* it,' she says. 'Somebody filed it all. Do you know how rare that is? Do you know how long I have been reading the leavings of people who filed nothing?'".
-    Remarks at {station}_roof "Isaure Venn looks along the ruled line of the road and then at the place where it bends. 'Nine miles,' she says. 'Somebody ordered a road that straight to bend, and someone obeyed, and then nobody wrote down why, and *that* is what I came into the world to find out.'".
-    Remarks at {t}_stones_hall "Isaure Venn stands at the foot of the dais and does not climb it, and reads the letters aloud to the wind, softly, as if not to wake anyone: the judgement-seat, the names of the judges, and, beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says. 'Or somebody wanted it remembered so much they could not bear to leave it as it was.'".
-    Remarks at {t}_manor_muniments "Isaure Venn does not touch anything. She walks the length of the room with her hands behind her back, reading the tags on the chests. 'Forty years,' she says, 'and the damp has not got in. Somebody was very good at keeping this house dry. I should like to know whom to thank.'".
-    Remarks at {t}_stones_under "Isaure Venn takes a breath, and then another. 'The chime,' she says. 'That is four notes. I have seen four notes. In my teacher's notebook, in a margin, not a word beside it. He said it was the oldest thing he had ever copied and that he could not tell me where.'".
+    Remarks at {station}_hall "Isaure Venn stops dead in the doorway of the posting-hall. 'A painted road, on a wall,' she says. 'I have read of them, in a footnote that said none survived.' Beside a grey blank on it is written THE WORKS. 'I want it more than anything.'".
+    Remarks at {station}_office "Isaure Venn sits down on the floor of the stationmaster's office with her back to the pigeonholes. 'Somebody *filed* it,' she says. 'All of it. Do you know how rare that is?'".
+    Remarks at {station}_roof "Isaure Venn looks along the ruled line of the road to where it bends. 'Nine miles straight, and then that,' she says. 'Somebody ordered it, and nobody wrote down why.'".
+    Remarks at {t}_stones_hall "Isaure Venn reads the letters on the dais aloud, softly, as if not to wake anyone: the judgement-seat, the judges' names, and beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says.".
+    Remarks at {t}_manor_muniments "Isaure Venn walks the room with her hands behind her back, reading the tags on the chests. 'Forty years, and the damp has not got in,' she says. 'I should like to know whom to thank.'".
+    Remarks at {t}_stones_under "Isaure Venn takes a breath. 'Four notes,' she says. 'My teacher copied them into a margin, and never knew where from.'".
     Remarks at {t}_manor_kitchen "Isaure Venn is given a heel of bread by Orla Pennick, and a look that goes through her. 'You,' says Orla Pennick, 'read.' 'Yes,' says Isaure Venn. 'Good. The steward does not. She counts.'".
   }
   Topic {t}_iv_stay with {t}_iv "Ask Isaure Venn if she would rather stay and copy the stage" when travelsWith({t}_iv, party) and at(party, {station}_office) once {
@@ -290,11 +290,11 @@
     Role "a scholar of the old script, who has been turned back from the hill twice". Ancestry human. Calling mage. Background scholar. Level 1. Peaceable. Manner cheerful. Pronouns she.
     Greets "A young woman with ink on both cuffs rises from a table covered with paper, knocks over a candle, catches it, and says, 'You look as if you can read or, failing that, walk. Which?'".
     Greets again "'Still the same page,' says Isaure Venn, and holds it up. 'It has not got any shorter.'" when {t}_iv_asked(party) and not travelsWith({t}_iv, party).
-    Joins "Isaure Venn gathers her papers, looks at them, puts back half, picks up the other half and says, to nobody, 'Bring the whole trunk to the shrine; I shall send for it.' Then, to you: 'Where first?'".
+    Joins "Isaure Venn gathers half her papers and leaves the rest. 'The trunk can follow,' she says. 'Where first?'".
     Leaves "Isaure Venn smiles, a little crookedly. 'I shall be at the table by the window,' she says. 'It has an excellent light for being wrong in.'" to {t}_taproom.
-    Remarks at {t}_stones_hall "Isaure Venn stands at the foot of the dais and does not climb it, and reads the letters aloud to the wind, softly, as if not to wake anyone: the judgement-seat, the names of the judges, and, beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says. 'Or somebody wanted it remembered so much they could not bear to leave it as it was.'".
-    Remarks at {t}_manor_muniments "Isaure Venn does not touch anything. She walks the length of the room with her hands behind her back, reading the tags on the chests. 'Forty years,' she says, 'and the damp has not got in. Somebody was very good at keeping this house dry. I should like to know whom to thank.'".
-    Remarks at {t}_stones_under "Isaure Venn takes a breath, and then another. 'The chime,' she says. 'That is four notes. I have seen four notes. In my teacher's notebook, in a margin, not a word beside it. He said it was the oldest thing he had ever copied and that he could not tell me where.'".
+    Remarks at {t}_stones_hall "Isaure Venn reads the letters on the dais aloud, softly, as if not to wake anyone: the judgement-seat, the judges' names, and beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says.".
+    Remarks at {t}_manor_muniments "Isaure Venn walks the room with her hands behind her back, reading the tags on the chests. 'Forty years, and the damp has not got in,' she says. 'I should like to know whom to thank.'".
+    Remarks at {t}_stones_under "Isaure Venn takes a breath. 'Four notes,' she says. 'My teacher copied them into a margin, and never knew where from.'".
     Remarks at {t}_manor_kitchen "Isaure Venn is given a heel of bread by Orla Pennick, and a look that goes through her. 'You,' says Orla Pennick, 'read.' 'Yes,' says Isaure Venn. 'Good. The steward does not. She counts.'".
   }
 --- anselm road 1 if station
@@ -355,7 +355,8 @@
   // How hard her cards are to beat: played straight against her cheating (her hand), and watched for the cheat (her
   // hands); each two easier for each card of the arcana the company carries, to four.
   Entity {t}_hand: difficulty "her hand". Entity {t}_hands: difficulty "her hands". Entity {t}_plain: difficulty "her hand played straight".
-  Rule {t}_odds when company(?c) and toBeat({t}_hand) != 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c) { Set toBeat({t}_hand) to 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_hands) to 13 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_plain) to 10 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). }
+  Entity {t}_thumb: difficulty "her thumb on the pack".
+  Rule {t}_odds when company(?c) and toBeat({t}_hand) != 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c) { Set toBeat({t}_hand) to 16 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_hands) to 13 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_plain) to 10 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). Set toBeat({t}_thumb) to 10 - 2 * min(count(holding(?c, ?k) and arcanum(?k)), 2) - {t}_omen(?c) + {t}_ill(?c). }
   // The tricks each side has taken (the arcana's, for every client to draw), her leader the Magician.
   Initially Assert cardTable({t}_cards). Initially Assert dealerLeads({t}_cards, face_magician).
   Relation {t}_cards_watched(group). Relation {t}_cards_slipped(group).
@@ -369,8 +370,14 @@
     Time 1.
     On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Set {t}_eye(actor) to dice({t}_morwen). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. She looks at you a long while. 'I don't know that face.'" when leads(actor, masked_heart).
+    Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. Her thumb taps the pack twice, as it did before the queen came up last time." when {t}_tell_seen(actor).
     Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. 'Best of three tricks. I cheat. Catch me at it, and the trick is yours. If I catch you, you drink somewhere else.'".
   }
+  // Her tell (Fun Friday, 24 December: a second sitting with something new, archaeology I06): one who has sat a hand
+  // out has seen her thumb tap the pack before the queen comes up from the bottom. At the next sitting her hands are
+  // watched by it, an easier catch; caught by it or not, she knows it is seen, and drops it.
+  Relation {t}_tell_seen(group). Relation {t}_tell_spent(group).
+  Rule {t}_tell_learnt when ({t}_cards_won(party) or {t}_cards_lost(party) or {t}_cards_laid(party)) and not engaged_in(party, {t}_cards) and not {t}_tell_seen(party) and not {t}_tell_spent(party) { Assert {t}_tell_seen(party). }
   Action {t}_cards_fool "Play Morwen Ashlock for her Fool, three pennies against the card" at {t}_taproom {
     Description "She has one card she does not play patience with: the Fool, soft as a rag, a traveller stepping off a cliff. Three pennies against it, best of three tricks.".
     Requires at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and {t}_cards_won(actor) and not {t}_fool_won(actor) and quantity(actor, gold) >= 3.
@@ -400,13 +407,22 @@
     Otherwise "Played straight, she is still better at it than you. Her trick.".
   }
   Action {t}_cards_watch(actor: group, site: place) "Watch her hands this trick, not the cards" {
-    Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not {t}_cards_watched(actor).
+    Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not {t}_cards_watched(actor) and not {t}_tell_seen(actor).
     Time 1.
     Resolve check(actor, insight, {t}_hands).
     On success { Assert {t}_cards_watched(actor). Increase tricksMine({t}_cards) by 1. }
     On failure { Increase tricksHers({t}_cards) by 1. }
     Result "You watch her hands, not the cards, and see the queen come from the bottom of the pack. You put one finger on it. Morwen Ashlock lets go of it and pushes the trick to you. 'Fair,' she says, and plays the rest of the hand straight.".
     Otherwise "You watch her hands so hard you lose track of your own cards. She takes the trick, and you never saw from where.".
+  }
+  Action {t}_cards_thumb(actor: group, site: place) "Watch her thumb on the pack this trick" {
+    Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not {t}_cards_watched(actor) and {t}_tell_seen(actor).
+    Time 1.
+    Resolve check(actor, insight, {t}_thumb).
+    On success { Assert {t}_cards_watched(actor). Increase tricksMine({t}_cards) by 1. Retract {t}_tell_seen(actor). Assert {t}_tell_spent(actor). }
+    On failure { Increase tricksHers({t}_cards) by 1. Retract {t}_tell_seen(actor). Assert {t}_tell_spent(actor). }
+    Result "Her thumb taps the pack twice, and you put one finger on the queen as it comes up from the bottom. Morwen Ashlock frowns at her own thumb. 'So that's what it does,' she says, and plays the rest of the hand straight.".
+    Otherwise "Her thumb taps the pack twice, but the queen comes off the top. 'Thought you'd seen that,' says Morwen Ashlock, and takes the trick.".
   }
   Action {t}_cards_cheat(actor: group, site: place) "Cheat back: slip a knave from your sleeve" {
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not leads(actor, horned_bride).

@@ -106,4 +106,26 @@ describe('Pleasure › Fog at the window table', () => {
     expect(odds).toBe(upright ? 15 : 17);
     expect(row(t, /^Ask Morwen Ashlock to read/)).toBeUndefined();
   });
+  // A second sitting has something new (Fun Friday, 24 December; archaeology I06): her tell, seen by one who has sat a
+  // hand out. Her thumb taps the pack before the queen comes up from the bottom; watched by it, the catch is easier,
+  // and caught by it or not, she drops it: the third sitting is watched by her hands again.
+  it('has a tell at the second sitting, watched by it once, and dropped', async () => {
+    const t = await WindowTable.sit([]);
+    await WindowTable.move(t, sit);
+    expect(row(t, /^Watch her thumb/)).toBeUndefined();
+    await WindowTable.move(t, /^Lay your cards down/);
+    await WindowTable.move(t, sit);
+    expect(said(t)).toContain('Her thumb taps the pack twice');
+    expect(rows(t).filter(l => /^(Play|Watch|Cheat|Lay)/.test(l))).toHaveLength(4);
+    expect(row(t, /^Watch her hands/)).toBeUndefined();
+    expect(t.world.number({ kind: 'call', name: 'toBeat', args: ['inn_thumb'] }))
+      .toBeLessThan(t.world.number({ kind: 'call', name: 'toBeat', args: ['inn_hands'] }));
+    await WindowTable.move(t, /^Watch her thumb on the pack/);
+    expect(said(t)).toMatch(/So that's what it does|Thought you'd seen that/);
+    while (WindowTable.dealt(t)) { await trick(t); }
+    await WindowTable.move(t, sit);
+    expect(t.campaign.history.at(-1)?.response).toContain('Best of three tricks. I cheat.');
+    expect(row(t, /^Watch her hands/)).toBeDefined();
+    expect(row(t, /^Watch her thumb/)).toBeUndefined();
+  });
 });

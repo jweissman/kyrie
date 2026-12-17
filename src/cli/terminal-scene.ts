@@ -135,8 +135,9 @@ export class TerminalScene {
   // The company's instruments (see Instruments): every one it can read on a look; otherwise one that bears on the
   // moment, and only when what it reads has changed. Quiet, each by its emblem's character where it has one.
   private instruments(leaf: Leaf, whole: boolean): string[] {
-    if (this.o.instruments === false && !whole) { return []; }
-    const shown = (leaf.instruments ?? []).filter(i => whole || i.relevant)
+    // One the act just done opened (the sky, watched) is said whatever the mode.
+    const quiet = this.o.instruments === false && !whole;
+    const shown = (leaf.instruments ?? []).filter(i => i.open || (!quiet && (whole || i.relevant)))
       .map(i => `${i.emblem ? `${Signs.emblem(i.emblem) ?? ''} ` : ''}${i.label}: ${i.said}`);
     const said = this.fresh('instruments', shown.join(' | ') || undefined, whole);
     return said ? shown.map(l => TerminalColour.dim(l, this.depth)) : [];

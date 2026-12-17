@@ -330,3 +330,18 @@
     On discuss { Spend {s}_ws_sketch_kind from actor. Assert {s}_ws_hung(actor). Set {s}_ws_hung_at(actor) to watch(clock). }
   }
   Observe {s}_ws_sketch_hung at {inn} when {s}_ws_hung(party) and watch(clock) >= {s}_ws_hung_at(party) + 144 "Your drawing of the waterside hangs over the fire. Two carters stand under it, arguing over which boat is which.".
+--- ws_lead
+  // A lead to the waterside nearest the reference game's first town (Fun Friday, 24 December; fun-friday-review.md:
+  // the waterside's three were a map journey off and nothing in the first town spoke of them). Found, not handed out:
+  // of an afternoon a girl rows in to the first town's landing and away along the shore, and one who has seen her may
+  // ask Trader 2 where she comes from. The answer names the place and why to go, and leads there (leadsTo) as a thing
+  // known, never as gold. Besides {s}, {town} and {r} (the waterside's): {t} the first town, {home} its name, {dealer}
+  // Trader 2.
+  Entity {t}_ws_seen: fact "Of an afternoon a girl rows in to {home} with a basket of eels, and pulls away along the shore.".
+  Observe {t}_ws_rowing at {t}_green as feature when not dark() and hour(clock) >= 14 and not knows(party, {t}_ws_seen) "A little boat comes in to the quay with a girl at the oars. She hands a basket of eels ashore and pulls away along the shore." teaches {t}_ws_seen.
+  Entity {t}_ws_heard: fact "At {town}, {{r}} lends a boat to anyone who will bail it, and the children chalk riddles on the shed doors.".
+  Initially Assert leadsTo({t}_ws_heard, {s}_waterside).
+  Topic {t}_ws_asked with {dealer} "Ask {{dealer}} where the girl with the eels rows in from" when knows(actor, {t}_ws_seen) once {
+    Says "'{town},' says {{dealer}}. '{{r}} keeps the boats there, and lends one to anyone who'll bail. The children chalk riddles on the shed doors for strangers.'".
+    On discuss { Assert knows(actor, {t}_ws_heard). }
+  }

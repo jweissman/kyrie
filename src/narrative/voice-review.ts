@@ -9,7 +9,7 @@ export interface Reviewed { id: string; kind: string; when: string; readings: st
 export class VoiceReview {
   // The night sky's own blanks, as the sky instrument fills them (NightSkies).
   private static readonly night = { sign: 'the Hearth', signline: 'Where they sit, people gather and stay.', who: 'Wenna',
-    moon: 'a waxing moon' };
+    moon: 'a waxing moon', star: 'the Ember' };
   static readonly contexts: Speaking[] = [
     { actor: 'Tobu', pronoun: 'he', target: 'the boar', place: 'the green',
       values: { from: 'Merscheald', to: 'Meósdael', way: 'road', behind: 'fen', ahead: 'forest', ...this.night } },

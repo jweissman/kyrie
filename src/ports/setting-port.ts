@@ -9,8 +9,9 @@ export interface SettingMonth { name: string; season: string }
 // begins: the day a new life's year begins on, where the setting keeps one (else a day of the world's own draw).
 export interface SettingReckoning { months: SettingMonth[]; weekdays: string[]; era: string;
   begins?: { month: number; day: number } }
+// star: its brightest star by the name everyone knows it by, seen by anyone on a clear night of its month.
 export interface SettingSign { id: string; name: string; month: string; line: string; gifts: string[];
-  stars: number[][]; lines: number[][]; figure: string }
+  stars: number[][]; lines: number[][]; figure: string; star?: string }
 export interface SettingSky { signs: SettingSign[] }
 // What a foe's declared blow looks like, by its kind and its body and what it holds (see Telegraph), and what kind of
 // creature a body is (beast, undead, giant), none for a person.
