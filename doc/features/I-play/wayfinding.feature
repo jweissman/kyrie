@@ -238,3 +238,16 @@ Feature: Wayfinding and bearings
     How: LastingTold's lines by the surface, from the act's own change (+ earned(company, surface)); a fragment for each
       in test/small/surfaces-earned
     When: M22-beta, Game
+
+  @OR-9911 @P2 @requirement
+  Scenario: Healing and rest are marked on their rows by a glyph
+    Wanted: A place's services are marked by a small glyph on their rows: a cross where someone heals, a campfire
+      where one may rest or sleep, so that healing and rest are found at a glance. The owner, 24 December: "we really
+      need to be much clearer in the interface that something is healing with a little cross; similar for somewhere to
+      rest with a little campfire glyph". The glyph sits where a row's icon group lives today, to the right of the
+      label, never between the label and the Atlas indicator on the left, and never beside the Atlas colour (the
+      owner, the same evening: "any new icons should be where the icon group currently lives today"). From the act's
+      own kind (services.kyr's servicekinds, rest and camp), drawn by every client from one projection | the owner's
+      play, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Game
