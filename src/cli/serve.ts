@@ -8,9 +8,7 @@ import { LandCrossing } from '../presentation/land-crossing';
 import { MapWays } from '../presentation/map-ways';
 import { Itineraries } from '../presentation/itinerary';
 import { Narrator, type Told } from '../presentation/narrator';
-import { ActionFeedbackView } from '../presentation/action-feedback';
-import { PlayerView } from '../presentation/player-view';
-import { PlayerFrame } from '../presentation/player-frame';
+import type { Commanded } from '../session/command-coordinator';
 import { EntityCard } from '../ui/entity-card';
 import { Doable, type Row } from '../presentation/doable';
 import type { Promoted } from '../presentation/glance-types';
@@ -30,12 +28,14 @@ export class Serve {
   private session?: PlaySession;
   // What came of the last act, which the view is told from until the next (as the runner's turn is: MT-18, serve's
   // four had been the glance's of no act, where the runner's and the page's were of what had just come of one).
-  private told?: Told;
+  // And the last act's own result (OR-9503), whose projection the view is built on (PlaySession.framed).
+  private told?: Told; private commanded?: Commanded;
   // What the company has before it: the screen and the glance the page draws from, as ids and typed reasons.
-  view() { return Serve.of(this.session!, this.told); }
+  view() { return Serve.of(this.session!, this.told, this.commanded); }
   // The view of a session, as one is answered (and as the parity measure reads it: scripts/client-parity.ts).
-  static of(session: PlaySession, told?: Told) {
-    const c = session.campaign, screen = ScreenModel.build(c), glance = Narrator.leaf(c, screen, told).glance;
+  static of(session: PlaySession, told?: Told, done?: Commanded) {
+    const c = session.campaign, frame = session.framed(done), screen = ScreenModel.of(frame);
+    const glance = Narrator.leaf(c, screen, told).glance;
     const rows = glance ? Doable.flat(Doable.of(glance, screen)) : [];
     // An act by its own row's words; a talk led for it is the four's, not the act's (its label, not what it is called).
     // And what a row is led for (a talk led for a question asks it: TB-01).
@@ -53,7 +53,7 @@ export class Serve {
       // Each said in the engine's words (MT-18: one wording, Doable's); only those the engine offers a row doing, where
       // it offers any (MT-18: serve had offered the world's every choice, a talk with someone who has nothing to say
       // and a gather "for Carlin" beside "for Wenna", which Doable leaves out).
-      choices: [...PlayerFrame.of(c).rows.filter(r => !rows.length || words.has(r.choice.id) || led.has(r.choice.id))
+      choices: [...frame.rows.filter(r => !rows.length || words.has(r.choice.id) || led.has(r.choice.id))
         .map(r => ({
         id: r.choice.id, label: words.get(r.choice.id) ?? r.choice.name })),
         ...(glance?.acts ?? []).filter(a => a.command?.startsWith('follow:')).map(a => ({ id: a.command!, label: a.label })),
@@ -92,11 +92,11 @@ export class Serve {
       const [raceId = 'human', classId = 'warrior', name = 'Wren'] = (r.as ?? '').split('/');
       this.session = await DrawnWorld.start(r.world ?? 'kahitude', { origin: r.origin ?? 'debt',
         party: [{ name, raceId, classId }], lazy: true }, NodeBundleSource.shared);
-      this.told = undefined;
+      this.told = this.commanded = undefined;
       return { view: this.view() };
     }
     if (r.op === 'resume') {
-      this.session = Session.resume(r.checkpoint!); this.told = undefined;
+      this.session = Session.resume(r.checkpoint!); this.told = this.commanded = undefined;
       return { view: this.view() };
     }
     if (!this.session) { throw new Error('No game: start one first'); }
@@ -105,10 +105,9 @@ export class Serve {
       case 'act': {
         const to = /^view:map(?::(.+))?$/.exec(r.id ?? '');
         if (to) { return { map: Serve.charted(this.session, to[1] ?? ''), view: this.view() }; }
-        const c = this.session.campaign, before = PlayerView.observe(c);
-        const e = await this.session.leg(r.id!);
-        this.told = { event: e, feedback: ActionFeedbackView.read(c, e, before), said: r.id!,
-          moved: before.location?.id !== c.world.one('at', c.playerActor ?? 'party') };
+        // What came of it is the command's own telling (OR-9503), never read again from the campaign here.
+        const done = this.commanded = await this.session.command({ key: r.id! }), e = done.result;
+        this.told = done.telling().told(r.id!);
         return { result: e.result, told: Serve.told(e), view: this.view() };
       }
       case 'card': return { card: EntityCard.of(this.session.campaign, r.id!, r.mode === 'author' ? 'author' : 'player') };

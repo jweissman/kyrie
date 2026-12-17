@@ -32,7 +32,7 @@ import { PlayerView } from '../presentation/player-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { ScreenModel } from '../ui/screen-model';
 import { Narrator, type Told } from '../presentation/narrator';
-import { ActionFeedbackView } from '../presentation/action-feedback';
+import type { Commanded } from '../session/command-coordinator';
 import type { Screen } from '../presentation/screen-types';
 import { SceneModel } from '../presentation/scene';
 import { Focusing } from '../session/focus';
@@ -74,7 +74,9 @@ interface Played { scene?: TerminalScene; profile?: boolean; saveAs?: boolean }
 // What was last told, the scene, and the question asked of it (whom the company speaks with is the session's focus:
 // OR-1451).
 interface Turn {
-  told?: Told; current?: { screen: Screen; leaf: ReturnType<typeof Narrator.leaf>; question?: Question };
+  // commanded: the last command's own result (OR-9503), whose projection the scene's screen is built on.
+  told?: Told; commanded?: Commanded;
+  current?: { screen: Screen; leaf: ReturnType<typeof Narrator.leaf>; question?: Question };
   scene?: TerminalScene; helped?: boolean; attended?: boolean; profile?: { world?: number }; lens?: Lens;
   // The page of the lens the turn stands on (LensQuestion.key), turned by its rows (TerminalLens); none, its first.
   lensAt?: string;
@@ -121,7 +123,8 @@ export class Terminal {
   // TerminalScene: what has not changed is not said again).
   private static scene(session: PlaySession, turn: Turn, whole = false) {
     const began = performance.now();
-    const c = session.campaign, screen = ScreenModel.build(c), scene = turn.scene ??= new TerminalScene();
+    const c = session.campaign, screen = ScreenModel.of(session.framed(turn.commanded));
+    const scene = turn.scene ??= new TerminalScene();
     // The terminal lists the map's journeys among its choices, so it asks the map's question (TravelQuestion) of the
     // screen as the page's frame is (Itineraries.framed: charted where the map is earned).
     const leaf = TravelQuestion.on(scene.leaf(c, screen, turn.told), Itineraries.framed(c, screen), c);
@@ -421,13 +424,12 @@ export class Terminal {
     // Asked to go on, what is said next is told, a paragraph of its own (SpeechOwed).
     if (Focusing.is(choice.id)) {
       try {
-        const said = (await session.leg(choice.id)).response;
+        const done = turn.commanded = await session.command({ key: choice.id }), said = done.result.response;
         if (said) { console.log(TerminalColour.italic(Typography.plain(said), TerminalColour.depth())); }
       } catch (error) { console.log(Terminal.refused(error, choice.id)); }
       turn.told = undefined; turn.attended = true; turn.current = undefined;
       return true;
     }
-    const before = PlayerView.observe(session.campaign);
     try {
       const began = performance.now();
       // A foregone fight is one act, fought through by the company's tactics unless it turns, as the page's host
@@ -439,7 +441,8 @@ export class Terminal {
       // What came of each exchange since the company's last turn, told before it chooses again, as the page's fight
       // tells it (CombatTelling): only the hurts had shown between turns, the blows told after the fight.
       const told = new Map<Battle, number>(), rounds = new Map<Battle, number>();
-      const event = await session.leg(choice.id, async battle => {
+      // What was perceived before it and after it, and what came of it, are the command's own telling (OR-9503).
+      const done = turn.commanded = await session.command({ key: choice.id }, async battle => {
         const press = pressed.next(battle, pressing, BandNames.of(session.campaign));
         if (press.command) { return press.command; }
         if (press.halted) { console.log(`${press.halted} Choose again.`); pressing = false; }
@@ -454,11 +457,8 @@ export class Terminal {
       if (turn.profile) { turn.profile.world = performance.now() - began; }
       turn.last = { label: choice.name, command: choice.id, timing: { engine: Math.round(performance.now() - began) } };
       if (choice.id.startsWith('travel:')) { TerminalBooks.legs(session); }
-      const after = PlayerView.observe(session.campaign);
-      const feedback = ActionFeedbackView.read(session.campaign, event, before);
-      const moved = before.location?.id !== after.location?.id;
-      turn.told = { event, feedback, said: choice.name, moved };
-      if (moved) { turn.lens = undefined; turn.lensAt = undefined; }
+      turn.told = done.telling().told(choice.name);
+      if (turn.told.moved) { turn.lens = undefined; turn.lensAt = undefined; }
       turn.current = undefined;
     } catch (error) {
       if (error instanceof Error && error.message === quitPlay) { return false; }

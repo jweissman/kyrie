@@ -94,10 +94,10 @@ export class TerminalBooks {
     const n = Number(answer.slice(6).trim()) - 1;
     if (answer.startsWith('follow')) {
       if (!aims[n]) { console.log('Follow which? (see aims)'); return; }
-      await session.leg(`follow:${aims[n].id}`);
+      await session.command({ key: `follow:${aims[n].id}` });
       return;
     }
-    if (answer === 'unfollow') { await session.leg('follow:'); return; }
+    if (answer === 'unfollow') { await session.command({ key: 'follow:' }); return; }
     // Under the story each is part of, then the rest (see Stories), numbered as they are followed by.
     aims.forEach((a, i) => {
       const under = a.story?.title ?? 'Besides', was = aims[i - 1]?.story?.title ?? (i ? 'Besides' : undefined);

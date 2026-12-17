@@ -1,17 +1,17 @@
-import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { Campaign } from '../campaign/campaign';
 import type { Screen } from '../presentation/screen-types';
-import type { PlayerSnapshot } from '../presentation/player-view';
 import { Narrator } from '../presentation/narrator';
 import { Narration } from '../presentation/narration';
-import { ActionFeedbackView } from '../presentation/action-feedback';
+import type { CommandTelling } from './command-telling';
 import type { Taken } from './journey';
 
 // What a step's page is: the narrator's lines, and the chapter it opened, if it opened one.
 export interface Paged { page: string; chapter?: string }
-// The journey a page is told on, and the step: what the company perceived before it, what came of it, its label.
+// The journey a page is told on, and the step: its command's own telling (Commanded.telling: what the company
+// perceived before it and after, what came of it), and its label.
 export interface Telling {
   journey: { readonly campaign: Campaign; screen(): Screen; at(who: string): string | undefined; moment(): Moment };
-  before: PlayerSnapshot; event: CampaignEvent; label: string;
+  telling: () => CommandTelling; label: string;
 }
 type Step = Omit<Taken, 'page' | 'chapter'>;
 // The world and log as a journey stands at them: what it shows is the same until either changes.
@@ -37,10 +37,9 @@ export class StepPage {
   // What the page told of a step, from the world as it left it: the way there, a chapter opened, then as the stage
   // sets it: coming somewhere, the place and what has changed in it and then what happened there; staying, what
   // happened (see Narration.placeFirst).
-  static told({ journey, before, event, label }: Telling): Paged {
-    const campaign = journey.campaign, moved = before.location?.id !== journey.at(campaign.playerActor ?? 'party');
-    const leaf = Narrator.leaf(campaign, journey.screen(),
-      { event, feedback: ActionFeedbackView.read(campaign, event, before), said: label, moved });
+  static told({ journey, telling, label }: Telling): Paged {
+    const campaign = journey.campaign, told = telling(), moved = told.moved;
+    const leaf = Narrator.leaf(campaign, journey.screen(), told.told(label));
     const lines = leaf.exchange?.lines ?? [], opening = lines.filter(l => l.kind === 'opening').map(l => l.text);
     // A speaker's turn is three sentences (SpeechOwed, OR-2103): a journey reads as a player who asks them to go on, so
     // the rest of what they say follows their turn on its page, as the page tells it at each asking.

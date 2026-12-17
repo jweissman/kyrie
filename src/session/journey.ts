@@ -7,12 +7,13 @@ import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText
 import type { Screen } from '../presentation/screen-types';
 import { ChoiceList } from '../presentation/choice-list';
 import { JourneyChoices } from './journey-choices';
-import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
+import { PlayerView } from '../presentation/player-view';
 import { Consequences } from '../campaign/consequences';
 import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
 import { Itineraries } from '../presentation/itinerary';
 import { StepPage, type Moment } from './step-page';
+import type { Commanded, Given } from './command-coordinator';
 import { JourneyScreens } from './journey-screens';
 
 // A choice the page offers, as an author names it in a step: its label ("Push and pull at it", "Pack › A torch ›
@@ -87,19 +88,7 @@ export class Journey {
     }
   }
   // The choices a screen offers, its rows' leaves each with its heading (see choices).
-  static listed(screen: Screen): Offered[] {
-    const out: Offered[] = [];
-    for (const section of ChoiceList.explore(screen)) {
-      for (const c of JourneyChoices.leaves(section.choices)) { out.push({ ...c, full: `${section.title}: ${c.label}` }); }
-    }
-    for (const section of ChoiceList.pack(screen)) {
-      for (const c of JourneyChoices.leaves(section.choices, 'Pack › ')) { out.push({ ...c, full: c.label }); }
-    }
-    for (const item of screen.items) {
-      for (const c of JourneyChoices.acts(item.acts, `${item.name}: `)) { out.push({ ...c, full: c.label }); }
-    }
-    return out;
-  }
+  static listed(screen: Screen): Offered[] { return JourneyChoices.listed(screen); }
   find(pattern: string): Offered | undefined { return this.matches(pattern)[0]; }
   // The choices a pattern matches: by label, else by label under its heading, else by a thing's name and what is done
   // with it.
@@ -240,16 +229,24 @@ export class Journey {
     return this.offer({ command, label, ...grave ? { grave } : {} }, how);
   }
   // A choice offered, done with the act its row carries (OR-8750), so the session need not find it again.
+  // Through the session's one lifecycle (OR-9503), carried as a step is played (Movement's 'kept'), its page told from
+  // the command's own telling, read before the next step (unsealed); told nothing where no page is kept (quiet).
   async offer(c: Pick<Offered, 'command' | 'label' | 'act' | 'grave'>, how?: CombatController): Promise<string> {
-    const before = PlayerView.observe(this.campaign), { command, label, grave } = c;
-    return this.paged(before, await this.session.leg(command, how, c.act), { label, command, grave });
+    const { command, label, grave } = c;
+    return this.paged(await this.commanded({ key: command, ...c.act ? { act: c.act } : {} }, how),
+      { label, command, grave });
+  }
+  private commanded(given: Given, how?: CombatController): Promise<Commanded> {
+    const as: Given = { ...given, movement: 'kept', unsealed: true, ...this.unpaged ? { quiet: true } : {} };
+    return this.session.command(as, how);
   }
   // What the page told of a command done, from what the company perceived before it: built now where the journey keeps
   // its pages, or owed until it is read where it reads them only as they are told (see pagesAre).
-  private paged(before: PlayerSnapshot, event: CampaignEvent, { command, label, grave }: Omit<Offered, 'full'>) {
+  private paged(done: Commanded, { command, label, grave }: Omit<Offered, 'full'>) {
+    const event = done.result;
     if (this.unpaged) { return this.told(event, { label, command, grave }); }
     const told = JourneyChoices.told(event), step = { label, command, told, event, ...grave ? { grave } : {} };
-    const telling = { journey: this, before, event, label };
+    const telling = { journey: this, telling: done.telling, label };
     if (this.keeping === 'read' && !Config.current.journeyTrace) { this.taken.push(StepPage.owed(step, telling)); } else {
       const { page, chapter } = StepPage.told(telling);
       this.taken.push({ ...step, page, ...chapter ? { chapter } : {} });
@@ -406,13 +403,15 @@ export class Journey {
   // hour's raw words). What the company perceived before each hour is kept for it (an observe, a fifth of a page's
   // cost).
   private async untold(hour: Offered): Promise<string | undefined> {
-    let event: CampaignEvent; const before = PlayerView.observe(this.campaign);
-    try { event = await this.session.leg(hour.command); } catch (error) {
+    let done: Commanded;
+    try { done = await this.commanded({ key: hour.command }); } catch (error) {
       if (error instanceof Error && error.message.startsWith('Unavailable command')) { return undefined; }
       throw error;
     }
-    const paged = !this.campaign.running || Chapters.opened(this.campaign.module, event.perceptions);
-    if (paged) { return this.paged(before, event, hour); }
+    const event = done.result;
+    if (!this.campaign.running || Chapters.opened(this.campaign.module, event.perceptions)) {
+      return this.paged(done, hour);
+    }
     const told = ' ' + [...(event.perceptions ?? []).map(p => p.text), event.response ?? ''].join(' ');
     this.taken.push({ label: hour.label, command: hour.command, told, page: told.trim(), event, untold: true });
     this.contests(event);

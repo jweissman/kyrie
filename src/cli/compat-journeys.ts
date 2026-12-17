@@ -77,7 +77,10 @@ export class CompatJourneys {
     const steps: StepShot[] = [];
     for (const step of t.steps) {
       let error: string | undefined;
-      try { await s.leg(step.command, PlaySession.scripted([...step.combat ?? []])); }
+      try {
+        await s.command({ key: step.command, movement: 'kept', quiet: true, unsealed: true },
+          PlaySession.scripted([...step.combat ?? []]));
+      }
       catch (e) { error = e instanceof Error ? e.message.split('\n')[0] : String(e); }
       steps.push(this.step(step.command, new Runner(s).said(), s, error));
       if (error) { break; }
