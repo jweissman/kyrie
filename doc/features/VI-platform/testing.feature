@@ -641,3 +641,16 @@ Feature: Testing instruments
     How: a fixture generator that plays a life forward headless (OR-8473's advance) or composes a plausible history
       under the world's invariants, levels 5, 10, 15 and 20; a census of what high-level play offers
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-9697 @P3 @direction
+  Scenario: Telemetry, a play server and a play API, for smoke-testing production directly
+    Wanted: "I was thinking we could add telemetry but maybe overkill while it's just me? It's maybe a good argument for
+      a tiny neon db and a fledgling play server on fly as the production environment (incidentally a play API would
+      make smoke-testing prod more direct possibly?)" Read by the lead the same day: not on Beta's critical path. The
+      flight recorder (OR-9661) keeps its record on the device; a one-endpoint report sink becomes worth it when copying
+      by hand is the bottleneck; the play server, a tiny Neon database and a play API belong with Gamma's platform work.
+      Acceptance: a production smoke walk played through the play API against the deployed build | the owner, 23
+      December (asks/2026-12-23-design-threads.md), the first message
+    Status: open (23 Dec)
+    How: M25 at the earliest; the runner's protocol the play API's first shape
+    When: M25, Instruments

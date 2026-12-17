@@ -544,3 +544,19 @@ Feature: The title and Play
     Spec: test/features/interface/first-seconds.pin.test.ts
     In: Interface › The first five seconds
     Test: answers a rail press during the reveal as its own way, so one click opens the encyclopedia
+
+  @OR-9684 @P2 @direction
+  Scenario: The title's choreography: the atmospheric field first, then the identity and the choices together
+    Wanted: "Revisit the title's choreography explicitly. The existing specification cuts to a fully composed title
+      before its embers fade in; the owner's new preferred experiment establishes the atmospheric field first, then
+      reveals the identity and choices together. The embers should appear intentional and alive from the earliest
+      drawable frames, without waiting for world initialization. Presentation must never obstruct command readiness or
+      produce a long mandatory transition. Retain an excellent static composition where motion is unavailable." Tried
+      beside the standing cut (OR-4852, closed 30 November) as an experiment, compared on contact sheets and in motion;
+      the ruling amended only when the owner chooses. Acceptance: the embers drawn on the first frame the page can draw,
+      before the engine has answered; a row pressable as soon as the engine is ready, whatever the reveal is doing; the
+      reduced-motion composition looked at | the owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: the embers' field (OR-8372, OR-8654) drawn by the page shell before the worker boots; the reveal an engine
+      hint, so every client times it alike; no light behind the title
+    When: M22-gamma, Game

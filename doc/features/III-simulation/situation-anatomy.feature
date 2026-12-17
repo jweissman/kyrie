@@ -12,3 +12,22 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Sources: the owner, 20 Nov (doc/design/directions-2026-11-20.md), §3, a proving experiment of the seven programs
       (kept whole, not commissioned; filed by the asks audit of 29 Nov)
     When: a direction kept whole
+
+  @OR-9689 @P2 @direction
+  Scenario: Situations from a universal table of stakes, realised by terrain and culture, composed by their dimensions
+    Wanted: "Establish a universal table of stakes: subsistence, safety, liberty, belonging, livelihood, possession,
+      passage, legitimacy, truth, preservation, transformation and discovery. Develop terrain-specific and culturally
+      specific realizations of those stakes, grounded in the region's actual resources, ecology, places, professions and
+      institutions. Decompose situations into composable dimensions: stakes, participants, incidents, pressures,
+      opposition, clocks, evidence, opportunities, complications, consequences and rewards. Prefer constrained Deem
+      draws and reusable situation grammars to independent scenario implementations. Draws establish persistent world
+      facts, not transient page content. Preserve the authorially necessary elements of distinctive stories. Variation
+      must change the actual circumstances, available strategies and consequences of play, not merely names and
+      descriptive prose." And: "Prefer a small set of intelligible scenario grammars realized through these material and
+      cultural differences to dozens of cosmetically renamed fetchquests." Acceptance: the stakes table and two
+      terrains' realizations as Deem tables; a situation drawn across seeds differing in its strategies and
+      consequences, measured, not in its names | the owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: Deem's compositional generation (OR-9515); the varied repertoire of OR-310 and OR-311; the corpus decomposed
+      into situations and kits (OR-9211)
+    When: M22-gamma, World

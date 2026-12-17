@@ -415,3 +415,20 @@ Feature: Narration
       what was gained and spent, what was beaten, who joined or parted, and what waits on the morrow (a deadline met or
       not); the session's end-of-chapter beat, durable in history, the same on every client | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md)
     Status: open (9 Dec)
+
+  @OR-9681 @P2 @requirement
+  Scenario: Toasts derived from typed command results, never moving the rows or asking acknowledgment
+    Wanted: "Separate fictional speech and narration from mechanical reporting. A resource transaction should produce an
+      authoritative typed result that can be presented as a restrained, ephemeral indication. Authors should not have to
+      narrate routine mechanical consequences manually." A minimal vocabulary of toasts derived from what a command
+      actually did (its receipt): resources, acquisitions, checks, knowledge, relationships, conditions and growth. A
+      toast never moves the action rows and never asks to be acknowledged; durable knowledge and consequential state
+      stay reachable apart from it (the journal, the sheet). Narration is left to the fiction: an author writes no "you
+      pay 3 coin". Acceptance: a coin spent, a thing taken, a check rolled and a fact learnt in one walk each produce
+      one toast from the receipt alone, the same on every client, no author line naming the mechanic; the rows'
+      positions unmoved (OR-9680) | the owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec): Beta-adjacent, outside the exit's scope
+    How: the session's receipt (Receipt, OR-7634) typed by kind, one derivation for every client; OR-5140's lesson kept
+      (a notice is not narration): nothing fades in as if it were the story; no Atlas colour on a toast (text is just
+      text)
+    When: M22-beta, Game

@@ -125,3 +125,27 @@ Beta's six proving cases (the direction's §11), each in the sprint it belongs t
 | 4. One optional nested First Aims undertaking, recognizing independent progress (the dungeon found and explored, help gained, a distant destination learned of) | Sprint 5, situation continuity | OR-443 |
 | 5. Variable opening situations, tested across seeds by cold play, not judged by one | Sprint 3 | OR-310 |
 | 6. The minimum asset metadata and placement interfaces: a painting's terrain, subject, place-or-archetype, season, weather and light as data, read by the one projection, so that gamma fills the atlas without rewriting presentation or assembly | Rides with sprint 3; the World stream | OR-442 |
+
+## 6. The owner's design threads (23 December)
+
+Saved verbatim in [asks/2026-12-23-design-threads.md](../beta/asks/2026-12-23-design-threads.md) and filed as rows the
+same day, in the owner's order. Three are Beta-adjacent (M22-beta, Game) and outside the exit's scope; the rest are
+gamma's. Beta's critical path is not lengthened by any of them: "The broader directions are to be championed and
+prepared coherently for Gamma, not used to postpone beta closure through another expansion of its scope."
+
+| Thread | Rows | When |
+|---|---|---|
+| One dependable visual composition | OR-9680 (the action area anchored, never bouncing); OR-9683 (conversation one composition, few components, the lookbook to compare); OR-8374 and OR-1095 extended (the hero and interlocutor in one field; dark-field portraits curated from what we have) | OR-9680 Beta-adjacent; the rest gamma |
+| Structured consequences and information lifetimes | OR-9681 (toasts from typed command results, never moving the rows); OR-9682 (the coin balance always to hand, a proving case for the five-resource economy) | Beta-adjacent |
+| Atmospheric surface and product identity | OR-9684 (the title's choreography: the field first, then the identity and choices together); OR-9685 (a vocabulary of atmospheric fields, the Spectrum's translation) | gamma |
+| The heroic attributes | OR-9686 (the six-attribute histogram); OR-8651 extended (the Atlas's stakes apart from the attribute tested); OR-9687 (environmental, social, intellectual and endurance challenges) | gamma |
+| Civilization and embeddedness | OR-450, OR-453 and OR-454 preserved and extended (scenario grammars; demonyms of places and correspondences that generate); OR-9688 (a character begins embedded) | gamma |
+| Gamma's creative purpose, situation generation and corpus coverage | OR-9211 and OR-9514 extended (prune and decompose before commissioning; saturate with authorable types); OR-9689 (a universal table of stakes and composable situations); OR-9690 (the five levels of integration, the census and its sampling policy); OR-454 extended (the visual corpus) | gamma |
+| Spells as traditions and the compositional catalogue | OR-9691 (families worked back from their summits; Wish atop oneiromancy); OR-9692 (medium, form and operation apart; the dimensions as coverage instruments); OR-9693 (archetypes extracted; the architectural dividend) | gamma |
+| Builds, challenge and proving | OR-9694 (a viable build at every stage of a life); OR-9695 (encounter-pressure tables); OR-9696 (a proving-ground dungeon and the census of meaningful exercise) | gamma |
+| Telemetry and a play server | OR-9697 (a play API for smoke-testing production) | M25 at the earliest |
+
+**The governing objective,** in the owner's words: "Gamma is not primarily a commission for additional authored
+adventures. It is a commission to prune and decompose the existing corpus, integrate dormant material, enrich the
+repertoire of playable content, and create meaningful variation through composable tables." The civilizational atlas
+of §2 stands: OR-450, OR-453 and OR-454 carry it, deepened, never replaced by a parallel plan.

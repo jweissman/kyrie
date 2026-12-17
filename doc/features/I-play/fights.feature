@@ -699,3 +699,20 @@ Feature: Fights that cost
     Status: open (13 Dec)
     How: OR-8477 (a fast combat simulation) then OR-8489; the reference fights read against the encounter budget (OR-8129)
     When: M22-beta, Game
+
+  @OR-9695 @P2 @direction
+  Scenario: Challenge density and tactical diversity: encounter-pressure tables, not only monster tables
+    Wanted: "The present combat and adventuring experience offers too little opportunity for character formation and too
+      little reason to employ the available tactical repertoire. Ordinary melee attacks too often suffice. Develop
+      encounter-pressure tables, not merely monster tables. Vary formations, numbers, enemy purposes, positioning,
+      terrain, visibility, environmental hazards, protected objectives, reinforcement clocks, retreat, negotiation and
+      other conditions of engagement. Each spell family must be exercised against situations in which its characteristic
+      capabilities can matter. Use cross-cutting systemic problems with multiple legitimate solutions rather than
+      arbitrary spell-specific locks. The dungeon's ordinary physical and social properties should provide opportunities
+      for spells outside combat as well as within combat." Acceptance: the pressure tables in Deem, drawn by the
+      reference dungeon; a census of the acts that won its fights by the cheap players, plain melee's share falling |
+      the owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: the fast combat simulation (OR-8477) reads each pressure's effect on the acts that win; the spell families'
+      laws (OR-9692) are what a pressure tests
+    When: M22-gamma, Game

@@ -219,6 +219,9 @@ Feature: Conversation held to its focus
   Scenario: The hero's own portrait large in conversation, subject and field composed
     Wanted: In a conversation the hero's portrait drawn large beside the speaker's, composed by what the TV prototype taught (a clean subject against its field), so the content is shown off. Acceptance: the conversation page looked at with both portraits at 1280 and 390 | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md)
     Status: open (12 Dec)
+    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Explore the hero and interlocutor as figures
+      composed within the same field, drawing on the TV prototype, without requiring two equally large portraits in
+      every conversation"; the composition one field, not two plates (OR-9683)
     When: M23, Game
 
   @OR-8692 @P1 @requirement
@@ -226,3 +229,17 @@ Feature: Conversation held to its focus
     Wanted: "Tethys still doesn't come close to working as a game ... it's not obvious how to do anything ... Is it able to reuse canned situations from the adventuring pool? We should try to create at least one standing pattern -- eg go out on patrol, find an Incident, resolve it, return to hq ... this much should work in Westernesse too, ie it seems like the core game engine motion still isn't working anywhere": go out from the base on an errand of the place's kind (a patrol), meet an incident drawn from the situations pool, resolve it by the acts it offers, come back and be told what came of it; the same pattern in Westernesse and in Tethys, held by a walk of each that a gold-follower and a wanderer finish | the owner's play, 17 December, evening (asks/2026-12-17-playtest-title-tethys.md)
     Status: open (17 Dec)
     When: M22-beta, Game
+
+  @OR-9683 @P2 @direction
+  Scenario: Conversation as one composition: portraiture, darkness, typography and choices in one field
+    Wanted: "Make conversation a unified composition of portraiture, darkness, typography and choices rather than a
+      rectangular picture pasted beside a separate application panel." And: "Preserve a very small vocabulary of
+      presentational components. Use the lookbook to examine and compare compositions. The interface itself should
+      become quieter and more spatially dependable as the fiction becomes richer." Continue ratcheting toward the global
+      page frame. Acceptance: two or three compositions of one conversation in the lookbook, compared on contact sheets
+      at 1280 and 390, one chosen, and the presentational components it uses counted, their number only falling | the
+      owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: builds on OR-149 (talking to someone), OR-8374 (the hero's figure, extended the same day) and OR-8557 (big
+      heads while speaking); dark-field portraits from OR-1095; the frame census of OR-2540
+    When: M22-gamma, Game

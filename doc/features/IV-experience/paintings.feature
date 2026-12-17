@@ -293,6 +293,10 @@ Feature: Paintings and portraits
       corpus)
     Status: open (26 Nov): acceptance: the measure kept as a field of the registry (scripts/paintings.ts), the chooser
       preferring a dark-field portrait among equals, and the conversation page composed for a light ground
+    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Curate dark-field portraits; prepare suitable
+      variants of existing assets before commissioning replacements. Preserve contextual paintings for other uses": a
+      dark-field variant of a portrait made from the painting we have (its ground darkened, its subject kept), the
+      original kept for its scenes
     When: M22-beta, Game
 
   @OR-1096 @P3 @requirement
@@ -396,3 +400,18 @@ Feature: Paintings and portraits
     How: a commission (the corpus lacks the setting, not a named person): a sheet of Tethys's callings and peoples, after
       OR-9210's top-down design, read by a likeness family of the setting's own
     When: M23, art
+
+  @OR-9685 @P3 @direction
+  Scenario: A small vocabulary of atmospheric fields: embers, mist, rain, dust, dancing lights, refraction
+    Wanted: "Build toward a small reusable vocabulary of atmospheric fields: embers, mist, rain, dust, dancing lights
+      and refraction. Distinguish the background field, the depicted subject, foreground atmosphere and effects on the
+      virtual glass. Experiment with restrained use during conversation and other appropriate scenes. Explore how these
+      phenomena can be translated into the Spectrum client's palette, contrast and displacement effects. This is an art
+      direction exercise, not authorization to add independent animation systems to every page." Acceptance: each field
+      a lookbook specimen in both clients, its four layers named, its cost per frame measured; one tried in a
+      conversation and judged on a contact sheet | the owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: one field engine hinted (as the weather and the title's embers are), drawn by one shared drawer per client;
+      nothing flashes a colour (test/small/no-flash); the weather a field reads where the outside is seen (paintings
+      answer the weather)
+    When: M22-gamma, Game

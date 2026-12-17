@@ -233,6 +233,10 @@ Feature: The Atlas: marks and their witnesses
       constitution, a colour of their own only if extraordinary ones earn it. Each colour later its own lifestyle and
       day-flow | the owner, 15 December (asks/2026-12-15-atlas-attributes.md)
     Status: open (15 Dec)
+    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Extend OR-8651's design direction thoughtfully.
+      Distinguish the Atlas's indication of stakes and opportunities from the attribute or skill genuinely tested by an
+      action. Experiment with related palettes before changing established operational meanings"; the attributes' own
+      presentation is OR-9686, the repertoire of challenges that makes them felt OR-9687; M22-gamma
     When: after M22-beta
 
   @OR-8752 @P1 @requirement

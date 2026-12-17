@@ -201,3 +201,18 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       the sheet held to a floor that only rises | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
     Status: open (18 Dec)
     When: M22-beta, World
+
+  @OR-9686 @P2 @direction
+  Scenario: The heroic attributes as a compact, coloured histogram of six
+    Wanted: "Restore the compact, colorized six-attribute histogram from the original Orsino design as a shared
+      presentation of character capabilities. Make the characteristic distribution of each character's attributes
+      immediately recognizable. Explore its use in creation, the character sheet and party comparisons through the
+      lookbook. Do not merely recolor the existing excessive numerical displays. Compress repeated information. Preserve
+      actual values and meaningful changes." Acceptance: one presentation of the six, drawn from one derivation, in
+      creation, the sheet and a company of three side by side, compared in the lookbook at 1280 and 390; the repeated
+      numbers it replaces counted and removed; a change of a value (a level, a drain) seen on it | the owner, 23
+      December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: the colours tried against OR-8651's (each colour a challenge to a heroic attribute) before any operational
+      meaning moves; the attributes' colours a palette of their own beside the Atlas's, never on words
+    When: M22-gamma, Game

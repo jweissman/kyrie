@@ -823,6 +823,12 @@ Feature: Architecture and layers
   Scenario: The catalogue of authorable types: what an author can make
     Wanted: For each authorable kind (spell, ability, feat, perk, creature, ancestry, profession, material, plant, item, institution, environment, encounter, situation, mechanism, wonder), its declaration form, properties, references, compositional dimensions, effects, examples, validation and limits, derived from the language and the installed definitions, never a second account kept by hand; one canonical semantic representation of each kind for the setting, generation, the rules, tools and presentation. Acceptance: the catalogue generated, and a person adds a plant, a spell, a monster family or a perk without reading TypeScript | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
     Status: open (21 Dec)
+    Note: 23 December, the owner (asks/2026-12-23-design-threads.md), Gamma's creative purpose: "Develop the uniform
+      catalogue of authorable types. Saturate the surviving stories and world with spells, monsters, items, feats,
+      perks, abilities, checks, meaningful rewards and structured variations in situations. The objective is not more
+      words. It is more possibilities for action, more distinct forms of life, greater variation between playthroughs,
+      and a higher density of interesting consequences within the existing world"; its integration read by five levels
+      (OR-9690)
     When: M22-gamma, Instruments
 
   @OR-9515 @P2 @direction

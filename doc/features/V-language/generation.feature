@@ -653,3 +653,23 @@ Feature: Generation and tables
     Status: open (7 Dec, register-1207)
     How: beside OR-7480
     When: M22-beta, World
+
+  @OR-9690 @P2 @direction
+  Scenario: Corpus coverage: how each authorable thing enters the world, by five levels of integration
+    Wanted: "Build on the existing SRD fidelity and generation censuses. Introduce a common conception of integration
+      across the catalogues of spells, monsters, feats, perks, items, professions, adventures, paintings and other
+      authorable types. Distinguish: 1. Material catalogued. 2. Material implemented or usable. 3. Material connected to
+      a legitimate world context. 4. Material reachable through ordinary play. 5. Material exercised in meaningful
+      play." Provenance and integration reports for the Orsino and SRD corpora kept apart; deliberate transformations,
+      supersessions and exclusions recorded; every newly retained playable definition with a legitimate integration
+      path; orphaned and unreachable material ratcheted down; selection distributions from targeted and ordinary
+      headless play reported apart; rare or unique material not required in every world. "Measure the extent to which
+      authored material participates in the game, rather than merely the extent to which it has been written or
+      imported." Acceptance: the census says for each definition how it enters the world, why it is selected or
+      excluded, which ordinary actions reach it and whether its effects were exercised; variation measured across seeds
+      and builds; a development sampling policy that favours underexercised content without distorting the ordinary
+      game's distributions | the owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: the catalogue of authorable types (OR-9514) its rows; the SRD fidelity census and the generation census its
+      first two levels; the visual atlas (OR-454) the paintings' column
+    When: M22-gamma, Instruments

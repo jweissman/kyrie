@@ -546,3 +546,20 @@ Feature: Dungeons and sites
       first find, the census (shapes2-1219): the second level led by the deep's own two leaders of that depth, or a band
       of its creatures (15 kinds across the hundred starts: spirits 16, tide-callers 12, mud elementals 11)
     When: M22-beta, World
+
+  @OR-9696 @P2 @direction
+  Scenario: A compact proving-ground dungeon, played by martial, magical and mixed companies, and the census of meaningful exercise
+    Wanted: "Establish a compact representative dungeon containing several different kinds of challenge. Play the same
+      dungeon with distinct martial, magical and mixed-company builds, recording their different approaches and
+      consequential uses of capabilities. Extend the corpus saturation census beyond implementation and acquisition to
+      meaningful exercise. Identify spells, feats, items and conditions that are technically available but rarely
+      useful, and determine what is missing from the world or its encounter repertoire. A new spell family is not
+      demonstrated merely by implementing its catalogue. Demonstrate the difference it makes to actual play. Retain the
+      ambitious epic and prestige designs as the long-range horizon. Continue closing beta rather than expanding its
+      critical path to encompass all of this immediately." Acceptance: the proving ground as a small world (a fragment
+      where it can be); three companies' walks through it kept, their uses of capabilities counted; the rarely-useful
+      list generated | the owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: the integration census's fifth level (OR-9690); the reference dungeon's floors the source of its challenges;
+      the encounter-pressure tables (OR-9695)
+    When: M22-gamma, Game
