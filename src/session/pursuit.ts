@@ -3,6 +3,7 @@ import { Undertakings } from '../presentation/undertakings';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
+import { ContestedOpening } from '../campaign/contested-opening';
 
 // The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
 // command into its next part or a job taken up, and gone back to once the command that set it aside has ended. Moved
@@ -36,6 +37,13 @@ export class Pursuit {
     // fall (Gesk at the windlass had told of the road-wood's writing, and the gold had gone off the sea-gate: CL-33);
     // nor over a story's aim the player follows (a lead, an opening's drama: the monk following Captain Morrow, asked
     // for work at Finnan's, had gone round between the stair and the stones), which the Follow rows turn from.
+    // A contested opening let go of (the mill's yard left behind, OR-9648): its drama had been followed unchosen
+    // (ContestedLead) and kept the life's own errand out of the aims held, so every aim held before is gone, and
+    // nothing chosen was followed past it: the yard had led nothing and said nothing. The origin's errand is the
+    // company's again, followed on as the drama was.
+    const own = !kept?.chosen && before.length > 0 && gone.length === before.length
+      && !ContestedOpening.holds(campaign) ? arisen.find(o => Undertakings.background(o)) : undefined;
+    if (own) { current.following = { id: own.id, chosen: true }; return; }
     const job = asked && arisen.length === 1 && Undertakings.part(arisen[0]!.id, asked) ? arisen[0] : undefined;
     const errand = followed && then.find(o => o.id === followed);
     if (job && errand && !gone.includes(errand.id) && Undertakings.background(errand)) {
