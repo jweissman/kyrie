@@ -50,8 +50,9 @@ describe('a command given as its act (OR-8696)', () => {
     expect(await framed(() => PlayerView.resolve(s.campaign, act))).toEqual({ value: act, frames: 1 });
     expect(PlayerFrame.of(s.campaign).row('wait')!.action.id).toBe(act);
     expect(act).not.toBe('wait');
-    const done = await framed(() => s.command({ key: 'wait', act }));
-    // Nor anywhere in the command: its frame is asked only as a client reads the projection after it.
+    // Nor anywhere in the command: its frame is asked only as a client reads the projection after it. A client that
+    // tells the act reads what was perceived before it (Given.quiet, OR-9503), the frame it chose its row from.
+    const done = await framed(() => s.command({ key: 'wait', act, quiet: true }));
     expect(done.frames).toBe(0);
     expect(done.value.result.action).toBe(act);
     expect(done.value.receipt).toMatchObject({ id: 'wait', outcome: 'success' });

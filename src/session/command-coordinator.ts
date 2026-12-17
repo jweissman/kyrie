@@ -12,16 +12,31 @@ import { Pursuit } from './pursuit';
 import type { OpenCommand, Receipt } from './open-command';
 import type { Ahead } from './session-focus';
 import { CommandProjection } from './command-projection';
+import type { Before, CommandTelling } from './command-telling';
 
+// How a command is carried (Crossing's ExecutionContext, OR-9503): 'local' (the default), an act of the scene, which
+// goes into no other hex; { leg: to }, a leg of a journey set out on from the map toward `to`, the one way into another
+// hex, its act the way's (a leg is no hand's press: the repeat guard and the talk's follow-on are not its); 'kept', a
+// step of a kept transcript played again as it was played (a way into the next hex kept was a journey's leg).
+export type Movement = 'local' | 'kept' | { leg: string };
 // A command as a client gives it (OR-8696, with OR-8695): its key, the row's id the page and the kept transcript know
-// it by, and, where the client has it, the grounded act itself (every row carries it: row.action.id), done as it is.
-export interface Given { key: string; act?: string }
+// it by, and, where the client has it, the grounded act itself (every row carries it: row.action.id), done as it is;
+// and how it is carried (Movement). quiet: a client that tells nothing of it (an automated player, a replay, a spec):
+// nothing is perceived before it, and it has no telling. unsealed: one that reads its frame, if at all, before its next
+// command (see CommandProjection): nothing is worked out for it unasked.
+export interface Given { key: string; act?: string; movement?: Movement; quiet?: true; unsealed?: true }
 // digest: what the game was after it (see Digest).
 export interface TranscriptStep { command: string; combat?: Command[]; digest?: string }
 // A command done: what it meant (the event), its receipt, its step in the transcript, and the projection after it,
 // worked out once, when a client first asks for it and never before (one projection per command: OR-8695's carrier).
+// And what the client tells of it (CommandTelling: what was perceived before and after it, whether the company moved,
+// and its feedback), worked out with the projection, once (OR-9503: no client reads them from the campaign itself).
 export interface Commanded {
-  result: CampaignEvent; receipt: Receipt | undefined; step?: TranscriptStep; projection: () => PlayerFrame }
+  result: CampaignEvent; receipt: Receipt | undefined; step?: TranscriptStep; projection: () => PlayerFrame;
+  telling: () => CommandTelling; seal: () => void }
+// What a Commanded is made of beyond its result: its receipt and step, what was perceived before it (none, quiet), and,
+// unsealed, whether the session still stands where it left it.
+export interface Made { receipt?: Receipt; step?: TranscriptStep; before?: Before; still?: () => boolean }
 // What the session keeps that a command's transaction works with, given to it rather than reached for (the reframe of
 // 19 December): what the company attends to, before and after the act; the player's own choice in a fight; what
 // comes of a command beyond the world's act (the country beyond drawn); and how many steps the transcript holds.
@@ -56,9 +71,10 @@ export class CommandCoordinator {
     const act = PlayerFrame.of(campaign).row(command)?.action.id;
     return act === undefined ? undefined : { act };
   }
-  static done(campaign: Campaign, result: CampaignEvent, receipt?: Receipt, step?: TranscriptStep): Commanded {
-    const once = new CommandProjection(campaign);
-    return { result, receipt, ...step ? { step } : {}, projection: once.of.bind(once) };
+  static done(campaign: Campaign, result: CampaignEvent, made: Made = {}): Commanded {
+    const { receipt, step, before, still } = made, once = new CommandProjection(campaign, result, before, still);
+    return { result, receipt, ...step ? { step } : {}, projection: once.of.bind(once), telling: once.told.bind(once),
+      seal: once.seal.bind(once) };
   }
   // Open from resolved to committed: no save, no frame meanwhile. The caller holds the command open (OpenCommand), for
   // whoever asks how far it went, and closes the campaign's command after.
@@ -88,7 +104,8 @@ export class CommandCoordinator {
     hands.attending.after(campaign, { command: step.command, event, ahead, fought: fights.length > 0 });
     if (voiced.length || unsaid.length) { event.voiced = voiced; }
     if (unsaid.length) { event.unsaid = unsaid; }
-    return CommandCoordinator.done(campaign, event, open.receipt(hands.steps + 1, event.result, event.act), step);
+    return CommandCoordinator.done(campaign, event, { receipt: open.receipt(hands.steps + 1, event.result, event.act),
+      step });
   }
   // Everything that comes of the command after the world's own act is one with it: what comes after (the country
   // beyond drawn and installed), what the company is told of it, its undertakings, its step in the transcript and the

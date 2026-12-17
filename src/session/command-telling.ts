@@ -1,0 +1,27 @@
+import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
+import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
+import type { Told } from '../presentation/narrator';
+
+// What the company perceived before a command, read before the act: as a journey's leg perceives (a glimpse, which
+// reads no more than the leg's ways: PlayerView.glimpse), or as any other act does.
+export interface Before { seen: PlayerSnapshot; leg: boolean }
+
+// What a client tells of a command (Commanded.telling, OR-9503): what the company perceived before it and after it,
+// whether it moved, and what the player is told came of it (ActionFeedback), worked out once, from the perception read
+// before the act and the world just after it. Every client (the page's host, the terminal, the runner, serve) tells
+// the act from this one telling, and none reads the before and after again from the campaign for itself.
+export class CommandTelling {
+  private constructor(readonly event: CampaignEvent, readonly before: PlayerSnapshot, readonly after: PlayerSnapshot,
+    readonly feedback: ActionFeedback) {}
+  static of(campaign: Campaign, event: CampaignEvent, before: Before): CommandTelling {
+    const after = PlayerView.seen(campaign, before.leg);
+    return new CommandTelling(event, before.seen, after, ActionFeedbackView.read(campaign, event, before.seen, after));
+  }
+  // Whether the company is somewhere else after it.
+  get moved(): boolean { return this.before.location?.id !== this.after.location?.id; }
+  // The command as the narrator tells it (Narrator.leaf), echoed in the client's words for what was chosen (said).
+  told(said?: string): Told {
+    return { event: this.event, feedback: this.feedback, ...said === undefined ? {} : { said }, moved: this.moved };
+  }
+}

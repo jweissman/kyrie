@@ -28,6 +28,7 @@ import type { Owed } from '../presentation/speech-turns';
 import type { TalkLine } from '../frame/talk-lines';
 import { Pursuit } from './pursuit';
 import { CommandCoordinator, type Given, type Commanded, type Hands, type TranscriptStep } from './command-coordinator';
+import { CommandCarrier, type Carrying, type CombatController, type Known } from './command-carrier';
 
 export type { TranscriptStep } from './command-coordinator';
 export interface Transcript {
@@ -46,8 +47,7 @@ export interface Drawn { party: CreatureGenerationContext[]; terrain?: string; o
   // Its far placements held back until first neared (see PendingPlacements): a replay draws it so again; 'frame', and
   // those nearer held through the first frame (PendingPlacements.soon).
   lazy?: boolean | 'frame' }
-// Chooses the next command for the player's side. Must return one of battle.legalCommands().
-export type CombatController = (battle: Battle) => Promise<Command>;
+export type { CombatController } from './command-carrier';
 // Version 2 carries the focus and the conversation under way (OR-1451), so that a game taken up again mid-talk opens on
 // the same talk, its questions put and its new replies as they were; version 1 resumes at the place. said: what the
 // player was told of each command, by its turn (SaidRecord, OR-2501).
@@ -55,9 +55,6 @@ export interface SessionCheckpoint {
   version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation;
   said?: [number, Said][] }
 
-// The act a command is of where the one who asks has it: a journey's leg's way (OR-1361), or the act a client sent
-// with the row's id as its key (CommandCoordinator, OR-8696).
-type Known = string | { act: string };
 // The game between commands, as a host marks it before an act it will tell (see PlaySession.mark).
 export interface SessionMark {
   campaign: ReturnType<Campaign['mark']>; steps: number; receipts: number; focus: ReturnType<SessionFocus['mark']>;
@@ -241,64 +238,47 @@ export class PlaySession {
     this.repeats.back(mark.repeats);
     this.receipts.push({ id: command, revision: mark.steps, outcome: 'undone', timings: { ...OpenCommand.none } });
   }
-  // A step as a player takes it, for a scripted journey (a spec's, a driver's) and for the terminal, which plays every
-  // choice through it (a 1:1 player of the same system: workflow-parity.md): a way into the next hex is set out on
-  // from the map, a leg of a journey there (Campaign.travelling), and anything else is done as it is. The page's own
-  // path is perform, which has no such leave (the architecture review §7.3: this had said it was never a player's).
-  // A journey (travel:place), as the page sets out on one from the map: leg by leg (Travel.go), its last told.
-  // act: the grounded act the command's row carries, where the client sends it (see CommandCoordinator).
+  // A step as a player takes it, as a kept transcript plays it again (see Movement's 'kept'): a way into the next hex
+  // kept was a journey's leg, and is again. The scripted journeys' and the specs' way in until they give commands
+  // (OR-9503's last step).
   async leg(command: string, controller: CombatController = PlaySession.auto, act?: string): Promise<CampaignEvent> {
-    if (!PlaySession.taking(command)) { await this.soon(); }
-    if (command.startsWith('travel:')) {
-      // Each leg's fight is the player's, as on the page: the terminal's journeys had fought it for them (Wynn struck
-      // at Tenebraetumulo's door with no choice put: M21's playability investigation).
-      const done = await Travel.go({ campaign: this.campaign, perform: this.travelled.bind(this, controller) },
-        command.slice('travel:'.length));
-      this.journeyed = done;
-      // None taken: a wait, where the company can wait; else what was last told (one held where it lies cannot).
-      const held = !PlayerView.only(this.campaign, PlaySession.waits).some(c => c.choice.id === 'wait');
-      const last = done.legs.at(-1)?.event ?? (held ? this.campaign.history.at(-1) : undefined);
-      // Told with what its legs before brought (see Travel.way): a copy, not the campaign's record.
-      const way = Travel.way(done);
-      return last ? way.length ? { ...last, way } : last : this.perform('wait', controller);
-    }
-    if (command.startsWith('follow:') || Focusing.is(command) || PlaySession.taking(command)) {
-      return this.perform(command, controller);
-    }
-    // Resolved once, here: where it goes and the command itself read from the same act (a row's id had been found
-    // again through the frame twice a command, OR-8750's census).
-    const given = { act: CommandCoordinator.act(this.campaign, command, act) }, to = this.whither(command, given.act);
-    return to ? this.campaign.crossing.travelling(to, () => this.perform(command, controller, given))
-      : this.perform(command, controller, given);
-  }
-  // Whether the company can wait: the wait's rows alone, not the whole frame (PlayerView.only).
-  private static readonly waits: ReadonlySet<string> = new Set(['wait']);
-  // A leg of a journey, as Travel.go takes it (its words aside), its fight the controller's.
-  private travelled(controller: CombatController, command: string, _said: string, id: string): Promise<CampaignEvent> {
-    return this.perform(command, controller, id);
+    const given: Given = { key: command, ...act ? { act } : {}, movement: 'kept', quiet: true, unsealed: true };
+    return (await this.command(given, controller)).result;
   }
   // Where an offered command goes, if it goes anywhere; and, for a driver of the page's engine, where it goes if that
   // is into another hex, which the page sets out on as a journey (a travel request), never as the command itself.
   whither(command: string, act?: string): string | undefined {
-    const id = CommandCoordinator.act(this.campaign, command, act);
-    const action = this.campaign.offered().find(a => a.id === id);
-    return action && Crossing.whither(action);
+    return CommandCarrier.whither(this.campaign, command, act);
   }
   crosses(command: string): string | undefined {
     const to = this.whither(command), from = this.campaign.world.one('at', this.campaign.playerActor ?? 'party');
     return to && from && HexBoundary.crosses(this.campaign.module, from, to) ? to : undefined;
   }
-  // A command as a client gives it, its key and the act (see Given), done and returned with its receipt and the
-  // projection after it, read only when asked (OR-8696).
+  // What of the session a command is carried with (CommandCarrier's Carrying).
+  private get carrying(): Carrying {
+    return { campaign: this.campaign, soon: this.soon.bind(this), performed: this.perform.bind(this),
+      journeyed: this.went.bind(this) };
+  }
+  private went(done: Journeyed): void { this.journeyed = done; }
+  // A command as a client gives it (Given: its key, the act, how it is carried), done and returned whole: its result,
+  // receipt and step, and the projection and telling after it, each worked out once (OR-8696, OR-9503). The one way a
+  // client acts: a row of the scene, a journey's leg, a journey set out on from the map, an aim followed, the focus.
+  // What was perceived before it is read before anything of it is done (what the world held taken up included).
   async command(given: Given, controller = PlaySession.auto): Promise<Commanded> {
-    const result = await this.leg(given.key, controller, given.act);
-    const done = CommandCoordinator.done(this.campaign, result, this.receipts.at(-1), this.steps.at(-1));
-    this.sealing = done.projection;
+    const leg = typeof given.movement === 'object';
+    const before = given.quiet || this.busy ? undefined : { seen: PlayerView.seen(this.campaign, leg), leg };
+    const result = await CommandCarrier.carried(this.carrying, given, controller);
+    const at = this.receipts.length, step = this.steps.at(-1);
+    const done = CommandCoordinator.done(this.campaign, result, { receipt: this.receipts.at(-1), step,
+      ...before ? { before } : {}, ...given.unsealed ? { still: this.still.bind(this, at) } : {} });
+    if (!given.unsealed) { this.sealing = done.seal; }
     return done;
   }
   // The frame after the command a client was last given, worked out before the campaign moves on where no one has
   // asked for it yet, so that asked for later it is still that command's (the architecture review of 21 December).
   private sealing?: () => unknown;
+  // Whether the session stands where a command left it (at: its receipts then): none since, and none open.
+  private still(at: number): boolean { return this.receipts.length === at && !this.busy; }
   private seal(): void { const s = this.sealing; this.sealing = undefined; s?.(); }
   // id: the act the command is of, where the one who asks has it already (a journey's leg, its way's row: OR-1361); or
   // { act }, the act a client sent with the row's id as the command's key (CommandCoordinator), done as any command.
@@ -312,7 +292,7 @@ export class PlaySession {
   // session's own command (an aim followed, the focus, a take-up) with the receipt and the step it keeps.
   async enact(command: string, controller = PlaySession.auto, id?: Known): Promise<Commanded> {
     const done = await this.enacting(command, controller, id);
-    this.sealing = done.projection;
+    this.sealing = done.seal;
     return done;
   }
   private async enacting(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
@@ -354,7 +334,7 @@ export class PlaySession {
   }
   // A session's own command whole, with the receipt and the step it kept.
   private own(event: CampaignEvent): Commanded {
-    return CommandCoordinator.done(this.campaign, event, this.receipts.at(-1), this.steps.at(-1));
+    return CommandCoordinator.done(this.campaign, event, { receipt: this.receipts.at(-1), step: this.steps.at(-1) });
   }
   // What of the session the command's transaction works with (CommandCoordinator's Hands).
   private hands(controller: CombatController): Hands {
@@ -396,7 +376,7 @@ export class PlaySession {
     PlayerView.observe(this.campaign);
     return true;
   }
-  static taking(command: string): boolean { return command.startsWith('take-up:'); }
+  static taking(command: string): boolean { return CommandCarrier.taking(command); }
   // Whether the world holds anything through the first frame (PendingPlacements.soon) that this session can take up;
   // holding: and could take it up now, no command open.
   private held(): boolean { return !!this.taker && PendingPlacements.soon(this.campaign).length > 0; }
