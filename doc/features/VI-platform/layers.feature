@@ -834,7 +834,16 @@ Feature: Architecture and layers
   @OR-9516 @P1 @direction
   Scenario: The creative dividend measured
     Wanted: The marginal cost of authoring a spell, a build, a conversation, an institution, an opening or a scenario: the native code it changes, the bespoke control machinery it needs, how fast it is verified and revised, read for each change of creative material and reported beside the performance measures. Acceptance: an instrument (scripts/health or planning-instruments) that reads, for the commits that add or change creative material, the share of them that touch no native code, trending, never a gate | the owner, 21 December (asks/2026-12-21-expressivity-authorability.md)
-    Status: open (21 Dec)
+    Spec: test/small/creative-dividend.test.ts
+    In: the creative dividend (OR-9516)
+    Test: trends the share data alone by week, from its Monday
+    Status: closed (21 Dec, guard-1221): `bun scripts/planning-instruments.ts dividend [--weeks=N]`
+      (scripts/health/dividend.ts): of the commits on main changing data/ (not a README or NOTES), the share touching
+      no file of src/, packages/*/src/ or web/, by week and by kind of material (scene, spell, creature, item,
+      situation, generation, rules, adventure, catalog, world). Its first reading, the four weeks to 16 December by
+      the clock: 388 creative commits 22% data alone, 176 20%, 126 49%, 65 54% (755, 29%); rules 13%, catalog 9%,
+      generation 19%, adventure 43%, scene 41%. The marginal cost's other parts (bespoke control machinery, time to
+      verify and revise) are not read
     When: M22-beta, Instruments
 
   @OR-9517 @P2 @direction

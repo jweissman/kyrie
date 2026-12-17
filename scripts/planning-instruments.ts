@@ -13,7 +13,9 @@
 //             in full, the ratchets, gains and trend; --sources: the evidence), recorded unless --no-record.
 //   exit:     M22-beta's exit conditions (BRIEF.md §11), each from the instruments that measure it, at its four
 //             levels (scripts/health/exit.ts; --write: doc/architecture/mission-22/beta/exit.md).
-//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|exit [--write]
+//   dividend: the creative dividend (OR-9516): the share of creative commits that touch no native code, by week and
+//             by kind of material (scripts/health/dividend.ts; --weeks=N). Reported, never a gate.
+//   bun scripts/planning-instruments.ts [defects|atlas|roadmap|trend|next|dividend [--weeks=N]|exit [--write]
 //     |health [--no-record] [--full | --sources]]
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -106,6 +108,9 @@ export class PlanningInstruments {
   static async run(args: string[]): Promise<number> {
     const view = args.find(a => !a.startsWith('--')) ?? 'defects';
     if (view === 'trend') { console.log(this.trend().join('\n')); return 0; }
+    if (view === 'dividend') {
+      return (await import('./health/dividend')).CreativeDividend.run(RegisterTickets.root, args);
+    }
     if (view === 'exit') { return (await import('./health/exit')).MissionExit.run(args.includes('--write')); }
     if (view === 'health') {
       const { HealthReport } = await import('./health/report');
@@ -119,7 +124,7 @@ export class PlanningInstruments {
     const rows = this.placed();
     const out = view === 'defects' ? this.defects(rows) : view === 'atlas' ? this.atlas(rows)
       : view === 'roadmap' ? this.roadmap(rows) : view === 'next' ? this.next(rows) : undefined;
-    if (!out) { console.error(`no view ${view}: defects, atlas, roadmap, trend, next, exit, health`); return 1; }
+    if (!out) { console.error(`no view ${view}: defects, atlas, roadmap, trend, next, dividend, exit, health`); return 1; }
     if (view === 'next') {
       const { HealthRead } = await import('./health/read'), { HealthReport } = await import('./health/report');
       const today = new Date().toISOString().slice(0, 10);

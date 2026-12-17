@@ -1445,6 +1445,7 @@
     "test/small/creation-step-apart.test.ts": 479,
     "test/small/creation-unsuggested.test.ts": 1988,
     "test/small/creation-ways.test.ts": 1789,
+    "test/small/creative-dividend.test.ts": 380,
     "test/small/creature-presence.test.ts": 1199,
     "test/small/creatures-port.test.ts": 432,
     "test/small/cross-hex-act.test.ts": 782,
