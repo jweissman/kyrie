@@ -596,7 +596,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // and a choice chosen once that asks again before it is done.
       ...frame?.leaf.glance && menu.sheets && s.view === 'here' && this.attention.kind === 'place' && !frame.combat
         ? { glance: { arrival: frame.leaf.glance.arrival, sight: frame.leaf.glance.sight?.id,
-          acts: frame.leaf.glance.acts.map(a => ({ choice: a.choice, why: a.why, marks: a.marks.map(m => m.kind) })),
+          acts: frame.leaf.glance.acts.map(a => ({ choice: a.choice, why: a.why, marks: a.marks.map(m => m.kind),
+            ...a.continues ? { continues: true } : {} })),
           ways: frame.leaf.glance.ways, ...ReaderApp.frontier(frame.leaf.glance) }, sheets: menu.sheets } : {},
       ...armed ? { armed: armed.id } : {}, lensing: Explorer.lensing(this),
       // The aims as the journal draws them, which is followed and by what (GR-24: a page cold play wrote none down).

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { GoldRounds } from './support/gold-rounds';
-import type { MonoDriver, MonoInspection } from './support/mono-driver';
+import { MonoDriver, type MonoInspection } from './support/mono-driver';
 
 // The owner's kind of life on the deployed page (OR-8094; the owner, 9 December: "there were golden paths that seemed
 // to lead in circles or else just peter out"): a fresh life begun by Set out now, as the deployed page begins one (no
@@ -24,10 +24,19 @@ class GoldOnThePage {
   static mark(s: MonoInspection): string {
     return JSON.stringify((s.aims ?? []).map(a => [a.id, a.text, !!a.followed]));
   }
-  // The gold row's choice, where one is drawn and visible.
-  static async gold(d: MonoDriver): Promise<string | undefined> {
+  // The gold row's choice, where one is drawn and visible. Where the engine's glance leads (its act that continues the
+  // aim), the page is given a moment to draw it: a page that settled and drew no gold row at once had been read as a
+  // stop (the branch lanes of 17 December, after Morrow's check: OR-9648).
+  static async gold(d: MonoDriver, s: MonoInspection): Promise<string | undefined> {
     const row = d.page.locator('li[data-continues] [data-choice] >> visible=true').first();
+    if (s.glance?.acts.some(a => a.continues)) { await row.waitFor({ timeout: 3000 }).catch(() => undefined); }
     return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
+  }
+  // A stop said with what the engine led and what the page drew in its place.
+  static async stop(d: MonoDriver, s: MonoInspection, n: number): Promise<string> {
+    const led = s.glance?.acts.find(a => a.continues)?.choice;
+    return `move ${n} at ${s.place?.id ?? s.mode} (${s.mode}): nothing gold, nothing said; the engine led `
+      + `${led ?? 'nothing'}; ${await MonoDriver.missing(d.page, 'li[data-continues]')}`;
   }
 }
 describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from a fresh life (OR-8094)', () => {
@@ -54,14 +63,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
       await d.settle();
       let s = await d.inspect();
       if (s.mode === 'combat') { await d.fight(); continue; }
-      let gold = await GoldOnThePage.gold(d);
-      if (!gold && ['talk', 'examine'].includes(s.mode)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d); }
+      let gold = await GoldOnThePage.gold(d, s);
+      if (!gold && ['talk', 'examine'].includes(s.mode)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
       const mark = GoldOnThePage.mark(s);
       if (!seen.has(mark)) { seen.set(mark, seen.size); }
       places.push(s.place?.id ?? s.mode); marks.push(seen.get(mark)!);
       if (!gold) {
         // Nothing gold: true only where the page says what stands (a frontier), never silent.
-        if (!s.glance?.frontier) { stopped = `move ${n} at ${s.place?.id ?? s.mode} (${s.mode}): nothing gold, nothing said`; }
+        if (!s.glance?.frontier) { stopped = await GoldOnThePage.stop(d, s, n); }
         break;
       }
       const how = await d.act(gold);
