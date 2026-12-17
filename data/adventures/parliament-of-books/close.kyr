@@ -117,7 +117,6 @@ Module calamy "A Parliament of Books" {
   }
   Topic dunnock_hithe with dunnock "Ask Alderwoman Dunnock how she will vote" when true once {
     Says "'For, probably,' says Dunnock. 'But the mills sell to Doble, and the mills have been at each other's throats three weeks, losing the night tide.' She turns her tally-stick. 'Settle that and I'll think with a clear head.'".
-    On discuss { Assert knows(actor, sluice_quarrel). }
   }
   Topic baines_corvell with baines "Ask Alderman Baines who told him how to vote" when true once {
     Says "'Sir Gideon Corvell,' says Baines. 'I sit for the Gardens, and Sir Gideon is the Gardens. He wants every book Sewn and registered, so he knows where they all are.' He touches his wig. 'Since his library was stolen he is very anxious to know where books are.'".
