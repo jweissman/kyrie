@@ -1,6 +1,5 @@
 import type { Skill } from '../rules/catalog-schema';
 import { Canon } from '../canon/canon';
-import { Traits } from '../ports/traits';
 import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { Formations } from '../rules/formations';
@@ -18,7 +17,9 @@ import { ReferenceSettlement } from '../world/reference-settlement';
 // The Player's Handbook, first part: who can be in a company and what they bring. Every line is read from the
 // catalog the game plays from.
 export class CompanyChapters {
-  private static traitName(trait: string): string { return Traits.of(trait)?.name ?? trait; }
+  // A trait by its name, read from the canon (never the installation in scope: the page's worker builds these entries
+  // for creation while a campaign may be installing, OR-9870).
+  private static traitName(trait: string): string { return Canon.traits[trait]?.name ?? trait; }
   static ancestries(): Section {
     const peoples = Object.entries(Canon.ancestries), named = CompanyChapters.traitName.bind(CompanyChapters);
     const every = peoples[0]?.[1].traits.filter(t => peoples.every(([, a]) => a.traits.includes(t))) ?? [];
@@ -29,8 +30,8 @@ export class CompanyChapters {
         // choose, had stood among the birdfolk's callings in creation).
         ['Callings', a.classes.filter(c => !a.playable || Canon.classes[c]?.playable).map(c => Canon.classes[c]?.name ?? c)
           .join(', ')],
-        ...a.traits.length ? [['Born with', a.traits.map(t => Canon.traits[t]?.name ?? t).join(', ')] as [string, string]] : [],
-        ...a.forbiddenTraits?.length ? [['May not take', a.forbiddenTraits.map(t => Canon.traits[t]?.name ?? t).join(', ')] as [string, string]] : []],
+        ...a.traits.length ? [['Born with', a.traits.map(named).join(', ')] as [string, string]] : [],
+        ...a.forbiddenTraits?.length ? [['May not take', a.forbiddenTraits.map(named).join(', ')] as [string, string]] : []],
       // What each trait it is born with does, by its name; one every people is born with is said once, above.
       rules: a.traits.filter(t => !every.includes(t))
         .flatMap(t => HandbookText.trait(t).map(line => line.startsWith(`${named(t)}:`) ? line : `${named(t)}: ${line}`)),
