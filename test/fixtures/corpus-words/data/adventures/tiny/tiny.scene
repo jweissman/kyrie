@@ -1,0 +1,10 @@
+---
+id: tiny
+title: The Tiny Bridge
+cast: ned (Ned)
+---
+SCENE tiny-talk with ned
+> [id tiny_ask] Ask Ned about the bridge
+*Ned looks up from the brake.*
+NED (CONT'D). The bridge was free once.
+(tinyAsked) (Increase quantity(actor, rations) by 1.)

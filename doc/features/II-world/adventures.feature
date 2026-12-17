@@ -1373,6 +1373,35 @@ Feature: Adventures and their endings
     Status: open (17 Dec)
     When: M22-beta, World
 
+  @OR-9584 @P1 @requirement
+  Scenario: One count of the corpus, read from what a player reads: Kyr, templates and scene scripts alike
+    Spec: test/small/corpus-words.test.ts
+    In: the one count reads what a player reads
+    Test: counts a scene's label, told line and speech, and neither its direction nor its effects
+    Sources: gamma-prep.md's step 1 (OR-9509): scripts/corpus-words.ts lowers each work's scene scripts by the
+      compiler (SceneModules, DeclaredLines.text) and counts its Kyr's string literals, specs and module titles out;
+      the world gate's words reads it. 1,605,967 on 22 December (corpus.read, re-pinned once from corpus.words'
+      1,055,181: the 687 scene scripts were uncounted); the budget half a million (OR-9211)
+
+  @OR-9585 @P1 @requirement
+  Scenario: A ledger a scenario: its words, its reach, its open rows, its friction and its last cold play
+    Spec: test/small/corpus-ledger.test.ts
+    In: the corpus ledger
+    Test: holds a row for every adventure, going-on and opening
+    Sources: gamma-prep.md's step 2 (OR-9509): bun scripts/corpus-ledger.ts --write generates
+      doc/architecture/mission-22/beta/corpus-ledger.md; entered read by name from the world gate's readings, which
+      keep the provinces each seed's life entered (QuantityProvinces.names)
+
+  @OR-9586 @P2 @requirement
+  Scenario: The world gate's words and texts read every night
+    Wanted: The nightly's world gate runs `--only walks,delve,expeditions,callings,leads,origins,countries,stranded`,
+      without `texts`, so its measures `words` and `texts` are never read on CI; and its readings artifact is where
+      the corpus ledger reads entered by name. Acceptance: the nightly reads `texts` (the one count is about a second;
+      the compiled texts are cached by CorpusWorks), and the ledger regenerated from a night's quantity-readings.json
+      names the provinces entered | the variation helper, 22 December (corpus-1222)
+    Status: open (22 Dec)
+    When: M22-beta, Instruments
+
   @OR-8699 @P2 @requirement
   Scenario: A cast the assembler places only where a role is asked
     Wanted: People of decomposed adventures kept as a cast, each with the roles and hooks it can fill (keeper, witness,

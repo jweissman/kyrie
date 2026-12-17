@@ -1,0 +1,4 @@
+Module tiny "The Tiny Bridge" {
+  // A comment's "quoted words" are read by no player.
+  Place yard "the toll yard" is room within nowhere at 0, 0 outdoors.
+}

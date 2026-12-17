@@ -19,6 +19,8 @@ export class QuantityProvinces {
   static readonly most = 16;
   static readonly leads = 3;
   static heap: Record<string, number> = {};
+  // The provinces each seed's life entered, by id (the corpus ledger reads them: scripts/corpus-ledger.ts).
+  static names: Record<string, string[]> = {};
   static async enter(s: PlaySession, seed = ''): Promise<number> {
     const entered = new Set<string>();
     for (let n = 0; n < this.leads && s.campaign.running && this.standing(s); n++) {
@@ -30,6 +32,7 @@ export class QuantityProvinces {
     }
     Bun.gc(true);
     this.heap[seed] = Math.round(process.memoryUsage().heapUsed / 1e6);
+    this.names[seed] = [...entered];
     return entered.size;
   }
   // Home to the first town's green by the shortest way the world joins them, a way at a time, what bars it fought.

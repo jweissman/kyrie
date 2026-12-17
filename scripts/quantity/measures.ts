@@ -11,7 +11,8 @@ import type { Start } from './starts';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
-  // The adventures' prose and dialogue texts (CorpusWorks, as `kyrie stats` counts them).
+  // The adventures' prose and dialogue texts (CorpusWorks, as `kyrie stats` counts them), and the corpus's words (the
+  // one count, scripts/corpus-words.ts).
   texts?: { prose: number; dialogue: number; words: number };
   delved?: Delved[]; expeditions?: Trip[]; ladder?: Ladder; leads?: Led[]; origins?: Found[];
   // The five expeditions of each reference life (QuantityExpeditions.lives), the first's also as expeditions.
@@ -20,6 +21,8 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   entered?: Record<string, number>;
   // And the heap each of those lives keeps at its end, in MB (about 6 MB a module installed).
   heap?: Record<string, number>;
+  // And the provinces each entered, by id.
+  enteredBy?: Record<string, string[]>;
   // The five expeditions on s0 made as each of the core's callings beside the warrior (QuantityExpeditions.callings).
   callings?: Record<string, Trip[]>;
   takes?: { id: string; take: number }[]; painted?: Painted[];
@@ -156,12 +159,15 @@ export class QuantityMeasures {
       why: 'the corpus had grown to 21,159 texts and 1.17 million words, most of it met by no walk; held to fall, '
         + 'toward ten thousand (targets.json), by cutting and by stories decomposed into reusable situations',
       read: 'texts' },
-    // The same corpus in words (the owner, 14 December: "1 million words overall does seem like a reasonable upper
-    // limit, for a ratchet but also maybe for Kyrie itself? We could balk on anything larger"): held to fall toward a
-    // million, the balk armed once under it (OR-8602).
-    { id: 'words', label: '10. Words of the adventures, prose and dialogue', kind: 'down',
-      why: 'a million words is the upper limit of the corpus and, once under it, of what Kyrie will install: the start '
-        + 'and the heap pay for every word installed, and most of the corpus is met by no walk', read: 'words' },
+    // The corpus in words, the one count (scripts/corpus-words.ts, OR-9584): what a player reads in data's Kyr,
+    // templates and scene scripts alike, the scripts lowered by the compiler. Re-pinned once, 22 December, from
+    // 1,165,193 (the adventures' compiled prose and dialogue, which counted neither choices' labels, the situations,
+    // the generation nor the scene scripts' Person pages) to the one count; the owner's budget is half a million (21
+    // December, OR-9211), superseding the million of 14 December.
+    { id: 'words', label: '10. Words of the corpus a player reads (the one count)', kind: 'down',
+      why: 'half a million words is the corpus\'s budget (the owner, 21 December): the start and the heap pay for every '
+        + 'word installed, and most of the corpus is met by no walk; re-pinned once when the scene scripts were counted',
+      read: 'words' },
     { id: 'stranded', label: '10. Authored content no played world reaches', kind: 'down',
       why: 'an executable spell offered by an installed calling’s SpellSelection plan is reachable without an authored '
         + 'text mention; other content no world reaches is cost without return, so this may only fall', read: 'stranded' },

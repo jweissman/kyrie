@@ -33,6 +33,7 @@ import { QuantityEarnings } from './earnings';
 import { Reckon } from './reckon';
 import { CorpusWorks } from '../../src/cli/corpus-works';
 import { StatsTool } from '../../src/cli/stats-tool';
+import { CorpusWords } from '../corpus-words';
 import { QuantityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
@@ -68,6 +69,7 @@ export class Quantity {
       r.lives = lives.lives;
       r.entered = lives.entered;
       r.heap = { ...QuantityProvinces.heap };
+      r.enteredBy = { ...QuantityProvinces.names };
       console.error('expeditions');
     }
     if (groups.includes('callings')) { r.callings = await QuantityCallings.run(); console.error('callings'); }
@@ -79,7 +81,9 @@ export class Quantity {
     if (groups.includes('stranded')) { r.stranded = await ActivationCensus.stranded(seeds); }
     if (groups.includes('texts')) {
       const all = StatsTool.total((await CorpusWorks.all(() => undefined)).filter(w => w.counts)).counts!;
-      r.texts = { prose: all.prose.lines, dialogue: all.dialogue.lines, words: all.prose.words + all.dialogue.words };
+      // The words are the one count of the corpus (OR-9584), the texts the compiled modules' prose and dialogue lines.
+      const words = (await CorpusWords.count(join(import.meta.dir, '../..'))).words;
+      r.texts = { prose: all.prose.lines, dialogue: all.dialogue.lines, words };
     }
     if (groups.includes('economy')) { r.earnings = await QuantityEarnings.run(); console.error('economy'); }
     if (groups.includes('paintings')) { r.painted = await QuantityPainted.run(lives); console.error('paintings'); }
@@ -134,7 +138,9 @@ export class Quantity {
   // gate's own verdicts (scripts/health/acceptance.ts); each row with its kind, so that a report is not counted held.
   static keep(rows: { m: Measure; read: Reading; ok: boolean }[]): void {
     const kept = JSON.stringify({ at: new Date().toISOString(), rows: rows.map(({ m, read, ok }) =>
-      ({ id: m.id, label: m.label, kind: m.kind, value: read.value, ok })) });
+      ({ id: m.id, label: m.label, kind: m.kind, value: read.value, ok,
+        // The provinces entered by name, which the corpus ledger reads (scripts/corpus-ledger.ts).
+        ...m.id === 'entered' ? { note: read.note } : {} })) });
     for (const path of [this.kept, process.env.QUANTITY_READINGS].filter(p => !!p) as string[]) {
       try {
         mkdirSync(dirname(path), { recursive: true });

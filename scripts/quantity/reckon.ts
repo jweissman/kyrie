@@ -309,11 +309,11 @@ export class Reckon {
   static texts(r: Readings): Reading {
     const t = r.texts;
     if (!t) { return { value: null, note: 'not read' }; }
-    return { value: t.prose + t.dialogue, note: `${t.prose} prose, ${t.dialogue} dialogue; ${t.words} words` };
+    return { value: t.prose + t.dialogue, note: `${t.prose} prose, ${t.dialogue} dialogue` };
   }
   static words(r: Readings): Reading {
     const t = r.texts;
-    return t ? { value: t.words, note: `goal 1,000,000; ${t.prose + t.dialogue} texts` } : { value: null, note: 'not read' };
+    return t ? { value: t.words, note: 'the budget 500,000 (scripts/corpus-words.ts)' } : { value: null, note: 'not read' };
   }
   static stranded(r: Readings): Reading {
     const s = r.stranded;
@@ -327,7 +327,8 @@ export class Reckon {
     const e = r.entered;
     if (!e) { return { value: null, note: 'not read' }; }
     return { value: Object.values(e).reduce((t, n) => t + n, 0), each: e,
-      note: Object.entries(e).map(([k, n]) => `${k} ${n}${r.heap?.[k] ? ` (${r.heap[k]} MB kept)` : ''}`).join(', ') };
+      note: Object.entries(e).map(([k, n]) => `${k} ${n}${r.enteredBy?.[k]?.length ? ` [${r.enteredBy[k].join(' ')}]` : ''}`
+        + `${r.heap?.[k] ? ` (${r.heap[k]} MB kept)` : ''}`).join(', ') };
   }
   static dungeon(r: Readings, f: (d: NonNullable<Read['dungeon']>) => number): Reading {
     const each = this.each(r.countries, c => c.seed, c => c.dungeon ? f(c.dungeon) : Infinity);

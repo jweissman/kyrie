@@ -113,15 +113,9 @@ export class ProjectStats {
     }
     return folders.size;
   }
-  // The words bin/kyrie stats last counted, from its cache; nothing where it has not been run.
+  // The corpus's words as last kept: the one count (scripts/corpus-words.ts, OR-9584), ratchets.json's corpus.read.
   static words(): number {
-    type Kept = { counts: { prose: { words: number }; dialogue: { words: number } } };
-    let n = 0;
-    for (const f of new Bun.Glob('node_modules/.cache/kyrie-stats/works/*.json').scanSync(Recorded.root)) {
-      const c = Recorded.json<Kept>(f)?.counts;
-      n += c ? c.prose.words + c.dialogue.words : 0;
-    }
-    return n;
+    return Recorded.json<Record<string, { value: number }>>('ratchets.json')?.['corpus.read']?.value ?? 0;
   }
   static specs(): CountGroup {
     const specs = StatsCounts.specs();
@@ -137,6 +131,7 @@ export class ProjectStats {
     return { title: 'The corpus (bin/kyrie stats for the rest)', counts: [
       { label: 'adventures', value: adventures }, { label: '.kyr files under data/', value: files.length },
       { label: 'lines of Kyr', value: lines },
-      ...words ? [{ label: 'words of prose and dialogue', value: words, note: 'bin/kyrie stats\' last count' }] : []] };
+      ...words ? [{ label: 'words a player reads', value: words, note: 'the one count, as kept (scripts/corpus-words.ts)' }]
+        : []] };
   }
 }
