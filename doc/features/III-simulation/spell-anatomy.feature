@@ -50,15 +50,16 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/srd-spell-structure.test.ts
     In: the spells' structure, as the SRD has it
     Test: stands each spell of the pass at the SRD's school, and at its level where that moves no draw
-    Status: closed (24 Dec, spells-1224): 39 spells mended in data, 27 to the SRD's school and 19 to its level, where no
-      draw a life begins with moves and no creature casts it; structure passing 48 of 123 to 75. What each does is
+    Status: closed (24 Dec, spells-1224): 39 spells mended in data, 27 to the SRD's school and 18 to its level, where no
+      draw a life begins with moves and no creature casts it; structure passing 48 of 123 to 74. What each does is
       Orsino's still (OR-9887)
     When: M22-beta, Game
 
   @OR-9875 @P2 @requirement
   Scenario: The spells' levels and schools the SRD's where they move draws
-    Wanted: 28 spells stand at a level other than the SRD's, and 8 in another school, where moving them moves the draws
-      a life begins with (spells of the first three levels and cantrips) or what a creature casts: Haste (5 to 3),
+    Wanted: 29 spells stand at a level other than the SRD's, and 8 in another school, where moving them moves the draws
+      a life begins with (spells of the first three levels and cantrips), what a creature casts or what a company does
+      (Raise Dead, 4 to 5, would put a company's raising afield off from the seventh level to the ninth): Haste (5 to 3),
       Invisibility (6 to 2), Enlarge (4 to 1), False Life (4 to 2), Prismatic Spray (2 to 7), Mind Blank (2 to 8), Curse
       (0 to 3, sixteen creatures), Heal (5 to 6, five creatures), Dancing Lights (an illusionist's cantrip, evocation) …
       (spells-orsino.md). How: measure each move's draws (the creation pins, SpellSelection's ranked draw) and its
