@@ -154,8 +154,8 @@ export class WalkTimings {
   // what a turn keeps: held, one taken up on the way had moved its install from the start's heap to the turns'
   // (OR-9513: 150 KB a turn more, the start 8 MB lower, the walk's last heap the same). The page takes them later;
   // the world is the same either way (test/lazy-placements-s0), and no turn ever paid for their taking up. Taken up
-  // late they keep more (19.7 MB at turn 13 against 8 at the start): that cost is OR-9569's, read by its interleaved
-  // replay, never by this gate.
+  // late they keep what they keep at the start (OR-9569: the 19.7 MB once read at turn 13 was the world before the
+  // take-up, held a turn by what had read it; test/taken-up-lets-go).
   private static async past(session: PlaySession): Promise<void> {
     const due = PendingPlacements.held(session.campaign).filter(p => p.due !== undefined).map(p => p.id);
     if (due.length) { await session.leg(`take-up:${due.join(',')}`); }

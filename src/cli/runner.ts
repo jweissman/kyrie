@@ -131,9 +131,11 @@ export class Runner {
   // The turn as it stands: its frame, its screen and its leaf are readings of the player's revision, worked out once
   // for it and read by every client alike (OR-2060; OR-91: the screen had been built up to five times a turn), never
   // kept here. What the runner keeps is only the glance it told the turn with (its opening's, or a journey's end said
-  // over it: see said), for as long as the campaign's reading it was told of stands.
+  // over it: see said), for as long as the campaign's reading it was told of stands. That reading is held weakly: it
+  // holds its world, and a placement taken up between turns joins the world to a new module, so that holding the
+  // reading kept the world before it, with its whole module, until the next turn (OR-9569: 20 MB on the golden walk).
   // Its rows are the frame's, read by the screen, the glance and the runner's own account alike (see PlayerFrame).
-  private now?: { read: object; glance?: { of: Leaf['glance'] } };
+  private now?: { read: WeakRef<object>; glance?: { of: Leaf['glance'] } };
   // The narrator's leaf the last turn said was told from, for a review of the journey (src/cli/journey-review.ts).
   private leafed?: Leaf;
   // The lens's page last offered, by the rows on it that turn it (RunnerLens): one taken next turns the lens.
@@ -260,7 +262,7 @@ export class Runner {
   }
   private get standing(): { frame: PlayerFrame; screen: Screen; told: NonNullable<Runner['now']> } {
     const c = this.campaign, frame = PlayerFrame.of(c);
-    if (this.now?.read !== frame.revision.read) { this.now = { read: frame.revision.read }; }
+    if (this.now?.read.deref() !== frame.revision.read) { this.now = { read: new WeakRef(frame.revision.read) }; }
     return { frame, screen: ScreenModel.build(c), told: this.now };
   }
   // The turn as the map has it: its screen charted, glanced at as the page's map is (both the revision's readings:

@@ -2266,6 +2266,7 @@
     "test/summoning.test.ts": 400,
     "test/tailrace-placed.test.ts": 34000,
     "test/tailrace.test.ts": 50000,
+    "test/taken-up-lets-go.test.ts": 1100,
     "test/talk-focus.test.ts": 20,
     "test/talk-lines.test.ts": 249,
     "test/talk-numbers.test.ts": 2,
