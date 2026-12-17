@@ -52,7 +52,13 @@ export class ScreenModel {
   // Never changed by a reader (a client's own, the map's journeys laid on it, is a new object: Itineraries.charted).
   static build(c: Campaign): Screen {
     if (c.command && !c.fighting) { return this.refused(c); }
-    const frame = PlayerFrame.of(c);
+    return this.of(PlayerFrame.of(c));
+  }
+  // The screen of a frame given (a command's projection: Commanded.projection, OR-9503), never another asked of the
+  // campaign; only while the campaign stands as the frame read it (PlayerFrame.current).
+  static of(frame: PlayerFrame): Screen {
+    const c = frame.campaign;
+    if ((c.command && !c.fighting) || !frame.current) { return this.refused(c); }
     return frame.revision.reading(`screen ${c.command ?? ''}`,
       () => Costs.time('screen', () => c.within(() => this.built(c, frame))));
   }
@@ -64,7 +70,10 @@ export class ScreenModel {
     return frame.revision.reading(`rows ${c.command ?? ''}`,
       () => Costs.time('screen', () => c.within(() => this.built(c, frame, true))));
   }
-  private static refused(c: Campaign): never { throw new Error(`Frame only between commands (${c.command} is under way)`); }
+  private static refused(c: Campaign): never {
+    throw new Error(c.command ? `Frame only between commands (${c.command} is under way)`
+      : 'A frame is screened only while the campaign stands as it read it');
+  }
   private static built(campaign: Campaign, frame = PlayerFrame.of(campaign), bare = false): Screen {
     const view = PlayerView.observe(campaign), world = campaign.world, entities = ObservationText.presented(world);
     const names = new KnownNames(campaign), prices = ScreenPrices.items(world), knowing = frame.knowing;

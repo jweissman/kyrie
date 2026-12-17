@@ -1,9 +1,9 @@
-import { Narration, type Tidied } from '../../src/presentation/narration';
-import { Narrator } from '../../src/presentation/narrator';
-import type { ActionFeedback } from '../../src/presentation/action-feedback';
-import type { CampaignEvent } from '../../src/campaign/campaign';
-import type { Entry } from '../../src/creation/protocol';
-import { Voice } from '../../src/narrative/voice';
+import { Narration, type Tidied } from '../presentation/narration';
+import { Narrator } from '../presentation/narrator';
+import type { ActionFeedback } from '../presentation/action-feedback';
+import type { CampaignEvent } from '../campaign/campaign';
+import type { Entry } from '../creation/protocol';
+import { Voice } from '../narrative/voice';
 
 export interface Said {
   id: number; said: string; move: boolean; moved: boolean; place: string; placeName: string; elapsed: number;

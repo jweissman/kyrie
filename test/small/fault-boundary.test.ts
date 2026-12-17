@@ -94,7 +94,7 @@ describe('a command that throws partway, at the page\'s engine', () => {
     await Faults.fail({ target: ActionFeedbackView, key: 'read' });
   });
   it('commits nothing when the screen built after it throws, and the next command works', async () => {
-    await Faults.fail({ target: ScreenModel, key: 'build' });
+    await Faults.fail({ target: ScreenModel, key: 'of' });
   });
   it('commits nothing when the telling of it throws, and the next command works', async () => {
     await Faults.fail({ target: Narrator, key: 'leaf' });

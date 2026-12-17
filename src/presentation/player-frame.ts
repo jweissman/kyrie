@@ -26,6 +26,8 @@ export class PlayerFrame {
   get campaign(): Campaign { return this.revision.campaign; }
   get world(): Campaign['world'] { return this.revision.world; }
   get offered(): readonly Operator[] { return this.revision.offered; }
+  // Whether the campaign still stands as this frame read it (a command's projection, read after: ScreenModel.of).
+  get current(): boolean { return this.revision.read.holds; }
   // The frame of the campaign as it is now: its revision's.
   static of(campaign: Campaign): PlayerFrame {
     const revision = PlayerRevision.of(campaign);
