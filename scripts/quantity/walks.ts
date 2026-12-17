@@ -199,11 +199,13 @@ export class QuantityWalks {
     return { tones, none: !fight && !Object.keys(tones).length && !iconed, unwitnessed, fight };
   }
   // The ids a row's witness may stand under: its own, its command's, the choice it was made of (an exit's way, a
-  // journey on the map), and the one it is inside.
-  private static keys(o: { id: string; does?: string }): string[] {
+  // journey on the map), the one it is inside, and those its mark was made of (Offered.witnessed: a talk's leave bears
+  // the aim's step, witnessed under the step's id, OR-9501; read under the row's own keys alone, it had counted as
+  // unwitnessed, the measure's reading and not the mark unsound).
+  private static keys(o: { id: string; does?: string; witnessed?: string[] }): string[] {
     const id = o.id.replace(/\/\d+:.*$/, ''), does = o.does ?? '';
     return [o.id, id, does, does.replace(/^view:map:/, 'travel:'), id.replace(/^map:/, 'travel:'),
-      `subject:${id.replace(/#.*$/, '')}`, ...does ? [does.replace(/\(.*$/, '')] : []].filter(Boolean);
+      `subject:${id.replace(/#.*$/, '')}`, ...does ? [does.replace(/\(.*$/, '')] : [], ...o.witnessed ?? []].filter(Boolean);
   }
   // What an aim's condition asks, by the relations it reads: to kill, to fetch or bring, to tell or learn, to reach
   // or find, to see someone through, or a story's own stage (a relation of its own, none of these).

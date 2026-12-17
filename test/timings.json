@@ -2011,6 +2011,7 @@
     "test/small/rule-words.test.ts": 1571,
     "test/small/rules-fragment.test.ts": 284,
     "test/small/runner-changed.test.ts": 2,
+    "test/small/runner-witnessed.test.ts": 489,
     "test/small/runner-labels.test.ts": 1213,
     "test/small/runner-opener.test.ts": 781,
     "test/small/runner-talk-own-aspects.test.ts": 900,

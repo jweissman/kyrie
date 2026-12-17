@@ -56,6 +56,9 @@ export interface Offered { id: string; label: string; does?: string; aspects: st
   marks: string[]; bearing?: Bearing; opens?: Offered[]; says?: string; aside?: string; note?: string;
   // Done here with nothing new to give, for now (Spent, OR-6700): what the page draws grey.
   spent?: true; leaves?: true /* a site's way out added as a journey (Row.leaves), last of all (Leaving) */;
+  // The witnesses its mark was made of, where the frame's fold marks it (Fold: each issued by the glance, Attest), by
+  // id: a mark borne toward where it leads (a talk's leave bearing the aim's step: OR-9501) is witnessed by the step's.
+  witnessed?: string[];
   // A row of a lens's page that turns the lens (a thing gathered by focus, More…, Leave it for now: RunnerLens): taken
   // (by its id, or as {"lens", "page"}), the lens is looked through at that page; no time.
   turns?: { lens: Lens; page: string } }
