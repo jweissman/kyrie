@@ -106,6 +106,32 @@ Feature: Conversation held to its focus
     Sources: OR-2324 (P1; the blind phone cold round of 7 December, every led talk two presses, seven times in 146):
       "Ask Owain how many head came down" had opened Owain's talk, which offered the same question again, gold
 
+  Scenario: is counted where an act says it outside their talk, and the rules' own outside it each say why
+    Spec: test/small/speech-in-talk.test.ts
+    In: what is said to someone
+    Test: is counted where an act says it outside their talk, and the rules' own outside it each say why
+
+  Scenario: asks someone to join in their talk, spoken with them, the talk going on
+    Spec: test/small/speech-in-talk.test.ts
+    In: what is said to someone
+    Test: asks someone to join in their talk, spoken with them, the talk going on
+
+  Scenario: counts no word of the rules said outside a talk without a reason, and no more said outside one than it did
+    Spec: test/consequence-census.test.ts
+    In: the consequence census over the reference country
+    Test: counts no word of the rules said outside a talk without a reason, and no more said outside one than it did
+
+  @OR-9642 @P2 @direction
+  Scenario: A conversation holds more than one speaker where a scene has them
+    Wanted: "I'd rather expand conversation to handle multiple speakers than have conversation that isn't semantically
+      conversation in the engine!" A talk with two or more people at once (Wenna and Kell in the pit, Pell and Fell,
+      the hobs' parley): each topic said by its own speaker within the one conversation, its turn theirs, the page's
+      likeness the one speaking; so that an act now said to several people outside a talk (OR-9641) can be made
+      conversation rather than kept a deed | the owner, 21 December (asks/2026-12-21-dialogue-and-review2.md), split
+      from OR-9500 (speech-1223)
+    Status: open (23 Dec)
+    When: M22-beta, Game
+
   @OR-1463 @P2 @requirement
   Scenario: Stopped for, the old woman's riddle is the engaged frame (OR-177), but since a thing's acts…
     Wanted: Stopped for, the old woman's riddle is the engaged frame (OR-177), but since a thing's acts are its own
