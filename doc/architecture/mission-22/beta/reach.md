@@ -79,13 +79,16 @@ topology for it to map onto the hex's space, never a second model of the hex:
 
 1. **Done (this branch):** a way in within the hex for every led province, found by the town's lead, entered at either
    way; census inHex 0 → 59.
-2. **A second entry of another kind** (OR-9520): a sign noticed by a check at the way's open place, or an Explore find,
-   so that a way is found without the lead. One at a time per place: a search that turns up a dozen tracks at once
-   would flood the wild's rows (Spatial.addSearches reveals every discovery of a place in one search).
-3. **The bearing as data** (OR-9521), for the hex view.
-4. **Present from the start** (OR-8125's acceptance, the absent ratchet): each adventure's key place and faces in the
-   world as it starts, its interior when first neared. The ways placed here are the topology it hangs on. The
-   adventure's own key place is in its module and is still installed only when entered.
+2. **Each aim true to its way** (OR-9540, reach2-1221): the engine's words, the track from its place ("Take the north
+   track from the old ride toward the Lull."), in place of the 59 aims written for the gates; aims astray 59 → 0.
+3. **A second entry of another kind** (OR-9520; held on reach2-sign-1221): a sign at the way's place, noticed by the
+   watch against an easy difficulty, only for the way the town leads to now, until reached or asked, as its sign on the
+   green. One in the hex at a time: per place it had marched a gold walk through fifteen ways in thirty turns. Blocked by
+   OR-9542: found so, the way leaves the company without the lead's map, and the province's own aim loops.
+4. **The bearing as data** (OR-9521), for the hex view.
+5. **Present from the start** (OR-8125's acceptance, the absent ratchet; OR-9541): each adventure's key place and
+   faces in the world as it starts, its interior when first neared. The ways placed here are the topology it hangs on.
+   The adventure's own key place is in its module and is still installed only when entered.
 
 ## What was not checked here
 
