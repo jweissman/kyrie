@@ -8,6 +8,7 @@ import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';
 import { MapPlay } from './support/map-play';
 import { WorldDrawings } from '../src/world/world-drawings';
+import { Played } from './support/played';
 
 // The four provinces placed by integrate3-1201, each as the others are placed: their own specs are their folders'
 // (data/adventures/<id>/specs); where each stands in a world that goes on is the world's, read here.
@@ -37,7 +38,7 @@ describe('The Sea Is Late, placed', () => {
     expect(j.campaign.installed).toContain('pdryfleet');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',pdryfleet__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('pdryfleet__road');
     expect(j.campaign.module.entities.some(e => e.id === 'pdryfleet__ketil')).toBe(true);
   }, 900000);
@@ -68,7 +69,7 @@ describe('Rejoinder, placed', () => {
     expect(j.campaign.installed).toContain('prejoinder');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',prejoinder__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('prejoinder__road');
     expect(j.campaign.module.entities.some(e => e.id === 'prejoinder__ines')).toBe(true);
   }, 900000);
@@ -99,7 +100,7 @@ describe('The Still Hours, placed', () => {
     expect(j.campaign.installed).toContain('pstillhours');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',pstillhours__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('pstillhours__road');
     expect(j.campaign.module.entities.some(e => e.id === 'pstillhours__edda')).toBe(true);
   }, 900000);
@@ -130,7 +131,7 @@ describe('The Fair on Old Winnard, placed', () => {
     expect(j.campaign.installed).toContain('pwinnard');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',pwinnard__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('pwinnard__road');
     expect(j.campaign.module.entities.some(e => e.id === 'pwinnard__thorne')).toBe(true);
   }, 900000);
@@ -170,7 +171,7 @@ describe('The provinces of integrate4-1201, placed', () => {
       expect(j.campaign.installed).toContain(`p${id}`);
       const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(`,p${id}__road)`));
       expect(road?.choice.id).toBeDefined();
-      await j.session.leg(road!.choice.id);
+      await Played.leg(j.session, road!.choice.id);
       expect(MapPlay.at(j)).toBe(`p${id}__road`);
       expect(j.campaign.module.entities.some(e => e.id === `p${id}__${placed4[id]![1]}`)).toBe(true);
     }, 900000);

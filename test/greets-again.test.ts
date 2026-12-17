@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // Someone greets a company that comes back in their own words for it (What Tessary Owes' W18): with a Greets of their
 // own and none for a return, they said nothing at all the second time, the tables' lines being kept from them.
@@ -21,7 +22,7 @@ class Again {
     return PlaySession.start(source.resolve('ga.campaign.json'), 'ga', source);
   }
   static async choose(s: PlaySession, name: RegExp) {
-    const event = await s.leg(PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
+    const event = await Played.leg(s, PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
     return (event.voiced ?? []).map(v => v.text).join(' ');
   }
 }

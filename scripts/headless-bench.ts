@@ -7,6 +7,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
+import { Played } from '../test/support/played';
 
 const seed = process.argv[2] ?? 'wren';
 const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
@@ -29,7 +30,7 @@ const screen = await Bench.timed('screen projection', () => ScreenModel.build(se
 await Bench.timed('narrative + opportunities', () => Narrator.leaf(session.campaign, screen),
   leaf => `${leaf.glance?.acts.length ?? 0} promoted`);
 const command = view.choices.find(c => !session.crosses(c.id) && !c.encounter)?.id ?? view.choices[0]!.id;
-await Bench.timed('ordinary action', () => session.leg(command), () => command);
+await Bench.timed('ordinary action', () => Played.leg(session, command), () => command);
 const checkpoint = await Bench.timed('checkpoint object', () => session.checkpoint());
 const text = await Bench.timed('serialize checkpoint', () => JSON.stringify(checkpoint), value => `${value.length} bytes`);
 const parsed = await Bench.timed('parse checkpoint', () => JSON.parse(text));

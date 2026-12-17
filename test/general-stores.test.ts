@@ -8,6 +8,7 @@ import { GeneralStores } from '../src/world/general-stores';
 import { Foundings } from '../src/world/founding';
 import { GeneratedWorld } from './support/generated';
 import type { Region, Settlement } from '../src/world/region-writer';
+import { Played } from './support/played';
 
 // Market towns should make ordinary gear and clothing reasonably purchasable, through suitable shops and tradespeople,
 // and what they stock should answer to the settlement's size, its economy and its circumstances, rather than be the
@@ -86,12 +87,12 @@ describe("a country's general stores and clothiers", () => {
     const region = w.report.region as Region, i = Country.market(region)[0]!, s = region.settlements[i]!;
     const session = await PlaySession.start(w.path, seed, w.source);
     GeneratedWorld.put(session, `${s.id}_clothier`);
-    await session.leg('wait');
+    await Played.leg(session, 'wait');
     const buy = PlayerView.choices(session.campaign)
       .find(c => c.choice.id.startsWith(`buy_item(region__${s.id}_clothier_keeper_`) && c.choice.id.includes('cloak'));
     expect(buy).toBeDefined();
     const gold = session.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    await session.leg(buy!.choice.id);
+    await Played.leg(session, buy!.choice.id);
     expect(session.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBeLessThan(gold);
   }, 180000);
 });

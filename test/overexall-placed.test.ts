@@ -7,6 +7,7 @@ import { Provinces } from '../src/world/provinces';
 import { Terrain } from '../src/world/land/terrain';
 import { RegionGeography } from '../src/world/region-geography';
 import { MapPlay } from './support/map-play';
+import { Played } from './support/played';
 
 // Over Exall in a world that goes on: a province of the first country, as every adventure is
 // (test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in
@@ -34,7 +35,7 @@ describe('Over Exall, placed', () => {
     expect(j.campaign.installed).toContain('poverexall');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',poverexall__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('poverexall__road');
     expect(j.campaign.module.entities.some(e => e.id === 'poverexall__dorcas')).toBe(true);
   }, 900000);

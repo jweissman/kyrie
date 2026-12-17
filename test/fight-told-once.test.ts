@@ -8,6 +8,7 @@ import { Narrator } from '../src/presentation/narrator';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ScreenModel } from '../src/ui/screen-model';
 import type { BattleState, CombatEvent } from '../src/model';
+import { Played } from './support/played';
 
 // A fight's end is told once (the owner, 11 November late: the rats' last blow was told, then told again with its
 // rolls, its rat falling and the fight won; then "The fight is over"; and back at the place, "You attack the rats",
@@ -46,7 +47,7 @@ describe('a fight ended', () => {
     const c = s.campaign, warren = 'region__s1_u_warren';
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', c.world.one('at', 'party')!) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', warren) }]));
-    const before = PlayerView.observe(c), event = await s.leg('attack(region__s1_u_rats)');
+    const before = PlayerView.observe(c), event = await Played.leg(s, 'attack(region__s1_u_rats)');
     const leaf = Narrator.leaf(c, ScreenModel.build(c), { event, feedback: ActionFeedbackView.read(c, event, before),
       said: 'Attack the rats', moved: false });
     const won = leaf.exchange!.lines.find(l => /^The fight is won\b/.test(l.text));

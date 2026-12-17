@@ -15,6 +15,7 @@
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Costs, type Stage, type Tally } from '../src/costs';
+import type { CampaignEvent } from '../src/campaign/campaign';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { DrawnWorld } from '../src/composition/drawn-world';
@@ -33,6 +34,7 @@ import { WorldReads } from 'kyr-lang';
 interface Row { n: number; act: string; moment: string; ms: number; cpu: number; stages: Tally; said: string;
   fight?: number }
 type Inner = { session?: PlaySession; saving: () => void };
+type Performed = (...a: unknown[]) => Promise<CampaignEvent>;
 const shown: Stage[] = ['act', 'screen', 'itinerary', 'observe', 'leaf', 'glance'];
 export class ActCosts {
   private readonly rows: Row[] = [];
@@ -40,11 +42,13 @@ export class ActCosts {
   static never() { /* the profile keeps nothing */ }
   static fresh<T>(read: () => T): { value: T; reads?: string[] } { return { value: read() }; }
   // The engine's own act timed as the session does it (each leg of a journey its own).
+  // The session's own perform, below its one public lifecycle (OR-9503), reached as the instrument's hook it is.
   static timing(s: PlaySession): PlaySession {
-    s.perform = ActCosts.perform.bind(ActCosts, s.perform.bind(s));
+    const inner = s as unknown as { perform: Performed };
+    inner.perform = ActCosts.perform.bind(ActCosts, inner.perform.bind(s));
     return s;
   }
-  private static perform(perform: PlaySession['perform'], ...a: Parameters<PlaySession['perform']>) {
+  private static perform(perform: Performed, ...a: unknown[]) {
     return Costs.timed('act', () => perform(...a));
   }
   // What each act was answered with, as a hash: the same with anything kept from one world to the next as without.

@@ -8,6 +8,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { CityResidents } from '../src/world/city-residents';
 import { Countries } from '../src/world/countries';
 import { Quarters } from '../src/presentation/quarters';
+import { Played } from './support/played';
 
 // One city shared by two adventures (the owner, 6 November: one persistent metropolis, never a copy). The quarrel
 // over the boundary stones, a goings-on any generated town may have, is set in Hessel by naming it (city:hessel,
@@ -52,7 +53,7 @@ describe('one city, two adventures', () => {
     const take = async (part: string) => {
       const row = PlayerView.choices(c).find(x => x.choice.id.includes(part));
       if (!row) { throw new Error(`No ${part} among ${PlayerView.choices(c).map(x => x.choice.id).join(' ')}`); }
-      return s.leg(row.choice.id);
+      return Played.leg(s, row.choice.id);
     };
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', k('two_poles')) }]));
     // What the matter is, asked first: a town's particular questions are told only after it (OR-423, OR-771).

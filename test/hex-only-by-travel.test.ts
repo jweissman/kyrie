@@ -10,6 +10,7 @@ import { Crossing } from '../src/campaign/crossing';
 import { CrossingRefused } from '../src/campaign/crossing-refused';
 import { Travel } from '../src/session/travel';
 import type { Campaign } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 // Cross-hex travel only as travel (TR-20; the owner, 19 November: "I got from my quest destination back to town
 // without the map"): on walks through the drawn worlds, every act the engine offers that is not its travel leaves the
@@ -52,7 +53,7 @@ class Walk {
     const screen = Charted.screen(c);
     const d = [...screen.destinations ?? [], ...screen.roads ?? []][0];
     expect(d).toBeDefined();
-    await Travel.go({ campaign: c, perform: (x: string) => j.session.perform(x) }, d!.id);
+    await Travel.go({ campaign: c, perform: (x: string) => Played.perform(j.session, x) }, d!.id);
     return this.crossed(c);
   }
 }

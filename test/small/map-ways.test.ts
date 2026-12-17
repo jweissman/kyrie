@@ -5,6 +5,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Serve } from '../../src/cli/serve';
 import { MapView } from '../../web/reader/map-view';
+import { Played } from '../support/played';
 
 // The map's ways across country are the engine's rows, never composed by the page (OR-7610): a hex crossed into, the
 // country walked across, a hex not made out struck toward, and setting out from a town said as leaving it. The page's
@@ -33,7 +34,7 @@ const chart = { width: 5, height: 1, cover: '.....', rivers: [], roads: {}, part
   places: { t0: 0, t1: 1, t2: 2, t3: 3, t4: 4, hythe: 1, barrow: 0 } };
 const glance = (t: Tiny) => Narrator.leaf(t.campaign, t.screen).glance;
 const walk = async (t: Tiny, way: string) => {
-  await t.session.leg(PlayerView.choices(t.campaign).find(r => r.choice.id.includes(way))!.choice.id);
+  await Played.leg(t.session, PlayerView.choices(t.campaign).find(r => r.choice.id.includes(way))!.choice.id);
   t.look();
 };
 describe('the map\'s ways across country', () => {

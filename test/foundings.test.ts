@@ -7,6 +7,7 @@ import { Communities } from '../src/world/community/community';
 import { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
 import type { Region } from '../src/world/region-writer';
+import { Played } from './support/played';
 
 // A settlement is what made it. Thorn's country (Faennmeós, a fen) has a harbour town, a village built round the
 // makers' well, a village at a ford, a reed-yard and a house of brothers; b2's (Coldedge, mountains) a fort holding
@@ -52,7 +53,7 @@ describe('a settlement is what made it', () => {
     const { w } = await Founded.region('thorn');
     const s = await PlaySession.start(w.path, 'thorn', w.source);
     const into = ScreenModel.build(s.campaign).exits.find(e => e.destination.id.endsWith('_green'))!;
-    await s.leg(into.acts[0]!.command!);
+    await Played.leg(s, into.acts[0]!.command!);
     const screen = ScreenModel.build(s.campaign);
     expect(screen.place.id).toMatch(/_green$/);
     expect(screen.place.name).not.toMatch(/ green$/);

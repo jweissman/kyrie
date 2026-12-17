@@ -1,4 +1,5 @@
-import type { PlaySession } from '../../src/session/play-session';
+import type { CombatController, PlaySession } from '../../src/session/play-session';
+type Performed = (command: string, controller?: CombatController, id?: unknown) => Promise<CampaignEvent>;
 import type { CampaignEvent } from '../../src/campaign/campaign';
 import { Invariants, type Violation } from '../../src/autoplay/invariants';
 import { AutoplayRun } from '../../src/autoplay/run';
@@ -34,7 +35,10 @@ export class SoakWatch implements Watch {
   constructor(readonly cap: Cap, readonly began = Date.now()) {}
   start(s: PlaySession): void {
     this.s = s; this.clock = QuantityDays.clock(s);
-    s.perform = this.performed.bind(this, s.perform.bind(s));
+    // The session's own perform, below its one public lifecycle (OR-9503): every act, each leg of a journey its own,
+    // reached as the watch's hook it is.
+    const inner = s as unknown as { perform: Performed };
+    inner.perform = this.performed.bind(this, inner.perform.bind(s));
   }
   on(s: PlaySession, done: readonly Trip[]): boolean {
     this.trips = done;
@@ -60,8 +64,8 @@ export class SoakWatch implements Watch {
     return r.creatures.find(k => r.partyIds.includes(k.id) && /member_party_1$/.test(k.id))
       ?? r.creatures.find(k => k.id === r.partyIds[0]);
   }
-  private async performed(perform: PlaySession['perform'], command: string,
-    controller?: Parameters<PlaySession['perform']>[1], id?: string): Promise<CampaignEvent> {
+  private async performed(perform: Performed, command: string, controller?: CombatController, id?: unknown):
+    Promise<CampaignEvent> {
     const s = this.s!, n = ++this.turn, said = this.said(command), from = AutoplayRun.minutes(s);
     let event: CampaignEvent;
     try { event = await perform(command, controller, id); } catch (error) {

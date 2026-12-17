@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
+import { Played } from './support/played';
 
 // The same commands give the same world, past the march too. Found by an architecture review: the country beyond a
 // march-stone was drawn by the browser after each command, outside the record of it, so the same transcript replayed
@@ -20,7 +21,7 @@ class March {
       const way = this.next(s);
       const go = PlayerView.choices(s.campaign).find(c => c.choice.id === `go(${way[0]},${way[1]})`);
       if (!go) { throw new Error(`No way on to ${way[1]}`); }
-      await s.leg(go.choice.id);
+      await Played.leg(s, go.choice.id);
     }
   }
   private static next(s: PlaySession): [string, string] {
@@ -47,7 +48,7 @@ describe('the country beyond the march', () => {
     const before = played.campaign.installed.length;
     await March.walk(played);
     // One more command, at the march-stone, draws the country beyond it.
-    await played.perform('wait');
+    await Played.perform(played, 'wait');
     expect(played.campaign.installed.length).toBeGreaterThan(before);
     const replayed = await March.start('thorn');
     await replayed.replay(played.transcript.steps);

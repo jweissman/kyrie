@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
 import type { CreatureStore } from '../src/creature-store';
+import { Played } from './support/played';
 
 // Phase A §8's tiny proof: a protagonist generated into a household that was there before them, kite's drover's
 // family (a mother, a brother, a father three days gone), named by one tradition, with a past they share (the letter,
@@ -34,7 +35,7 @@ class Household {
   static async act(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name) || pattern.test(x.choice.id));
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
 }
 
@@ -54,7 +55,7 @@ describe('a protagonist born into a household', () => {
       'knows(party, drover__missing)']);
     // The brother comes along: a relation made in play, not declared.
     GeneratedWorld.put(s, `${town}_green`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await Household.act(s, /^talk_to\(drover__son\)$/);
     await Household.act(s, /what he means to do$/);
     await Household.act(s, /to join the company$/);

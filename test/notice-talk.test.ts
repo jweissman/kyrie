@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The notices of the countries beyond, nailed up where travellers are kept, to be read, and not talked of in the
 // room's own words (the fresh playtest of 7 November: five of them, every evening, had stood between a company and
@@ -12,7 +13,7 @@ import { GeneratedWorld } from './support/generated';
 class Inn {
   // What a wait there tells, and what the place shows after it.
   static async said(s: PlaySession): Promise<string[]> {
-    const event = await s.leg('wait') as { perceptions?: { text: string }[] };
+    const event = await Played.leg(s, 'wait') as { perceptions?: { text: string }[] };
     const now = PlayerView.observe(s.campaign).observations.map(o => o.text);
     return [...(event.perceptions ?? []).map(p => p.text), ...now].filter(t => /nailed up where travellers/.test(t));
   }
@@ -28,7 +29,7 @@ describe('the talk of the notices at an inn', () => {
     expect(await Inn.said(s)).toEqual([]);
     expect(await Inn.said(s)).toEqual([]);
     GeneratedWorld.put(s, room.replace(/taproom$/, 'green'));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     GeneratedWorld.put(s, room);
     expect(await Inn.said(s)).toEqual([]);
     expect(PlayerView.choices(s.campaign).some(c => /^Read /.test(c.choice.name))).toBe(true);

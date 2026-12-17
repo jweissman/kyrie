@@ -8,6 +8,7 @@ import type { Frame } from '../../../src/creation/protocol';
 import { SpeechMeasure } from '../../../src/presentation/speech-measure';
 import { SpeechTurns } from '../../../src/presentation/speech-turns';
 import { Typography } from '../../../src/presentation/typography';
+import { Played } from '../../support/played';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › A turn says three things or fills five
 // lines, whichever comes first (OR-2500, the owner's play of 29 November: "Orym told me five different things … if
@@ -36,7 +37,7 @@ async function heard(id: string, name: string, line: string): Promise<string[]> 
   await t.perform(t.campaign.offered().find(o => o.id.startsWith(`t__${id}_woods(`))!.id);
   const turns = t.leaf.exchange!.lines.filter(l => l.kind === 'speech').map(l => l.text);
   QuestionAsked.settle(t.session, framed(t));
-  for (let i = 0; i < 8 && t.session.focus.owed; i++) { turns.push((await t.session.perform('focus:on')).response!); }
+  for (let i = 0; i < 8 && t.session.focus.owed; i++) { turns.push((await Played.perform(t.session, 'focus:on')).response!); }
   return turns;
 }
 describe('Interface › A turn says three things or fills five lines, whichever first', () => {

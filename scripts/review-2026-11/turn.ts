@@ -10,6 +10,7 @@ import { ReviewScales } from './scales';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { PlayerView } from '../../src/presentation/player-view';
+import { Played } from '../../test/support/played';
 
 const scale = process.argv[2] ?? 'full';
 const session = await ReviewScales.start(scale);
@@ -38,7 +39,7 @@ out['restore'] = Turn.ms(() => PlaySession.resume(JSON.parse(text), {}));
 const mark = Costs.mark();
 const wait = ReviewScales.wait(session);
 const t = performance.now();
-await session.perform(wait);
+await Played.perform(session, wait);
 out[`perform ${wait}`] = Math.round(performance.now() - t);
 out['screen after'] = Turn.ms(() => ScreenModel.build(c));
 out['leaf after'] = Turn.ms(() => Narrator.leaf(c, ScreenModel.build(c)));

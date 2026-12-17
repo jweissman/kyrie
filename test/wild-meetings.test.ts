@@ -14,6 +14,7 @@ import { RegionSites } from '../src/world/region-sites';
 import type { Region } from '../src/world/region-writer';
 import { GeneratedWorld } from './support/generated';
 import { Glanced } from './support/glanced';
+import { Played } from './support/played';
 
 // What is met with in the open country (the owner's OWN-27): a few dozen stretches of each country hold something,
 // drawn by their land from data/generation/wild/meetings.kyrt, one near each town at the edge of what it knows; a
@@ -35,7 +36,7 @@ class Wild {
   static async said(s: PlaySession, name: RegExp): Promise<string> {
     const c = PlayerView.choices(s.campaign).find(x => name.test(x.choice.name));
     if (!c) { throw new Error(`Nothing to do like ${name}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.observations, ...f.events, ...f.immediate.map(l => l.text)].join(' ');
   }
@@ -76,7 +77,7 @@ describe('the open country\'s meetings', () => {
     // Tracks seen are a way toward the site they go to; followed, the way to it (REV-08).
     const tracks = meetings.find(m => m.section.option === 'tracks')!;
     GeneratedWorld.put(s, RegionTracts.id(tracks.cell));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Wild.knows(s, `wm${tracks.cell}_trail`)).toBe(true);
     for (let k = 0; k < 8 && !Wild.knows(s, `${tracks.lead!.site.id}_found`); k++) {
       await Wild.said(s, /^Follow the tracks/);
@@ -85,7 +86,7 @@ describe('the open country\'s meetings', () => {
     // A cache: its sign first, then found by searching, then there to take.
     const cache = meetings.find(m => m.section.option === 'cache')!;
     GeneratedWorld.put(s, RegionTracts.id(cache.cell));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Wild.seen(s)).toContain('Three stones are set one on another');
     expect(Wild.led(s)).toContainEqual([`search(region__t${cache.cell})`, 'sign']);
     expect(await Wild.said(s, /^Search /)).toContain('a bundle done up in oilcloth');
@@ -95,7 +96,7 @@ describe('the open country\'s meetings', () => {
     const plain = RegionTracts.cells(region).find(c => !standing.has(c)
       && meetings.every(m => Terrain.distance(land, m.cell, c) > 3))!;
     GeneratedWorld.put(s, RegionTracts.id(plain));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Wild.led(s).filter(([c]) => c.startsWith('search('))).toEqual([]);
     expect(PlayerView.choices(s.campaign).some(c => /^Search /.test(c.choice.name))).toBe(false);
     // Crossing the country past a meeting not yet come to, the journey notices it there, on the leg that comes to it:
@@ -106,10 +107,10 @@ describe('the open country\'s meetings', () => {
     const from = about[0]!, to = about.find(c => c !== from && !RegionTracts.neighbours(from, land.width, land.height)
       .includes(c))!;
     GeneratedWorld.put(s, RegionTracts.id(from));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     let weighty: boolean | undefined;
     const done = await Travel.go({ campaign: s.campaign, perform: async (c: string) => {
-      const event = await s.leg(c);
+      const event = await Played.leg(s, c);
       if (s.campaign.world.one('at', 'party') === `region__t${other.cell}`) { weighty = Travel.weighty(s.campaign); }
       return event;
     } }, `region__t${to}`);

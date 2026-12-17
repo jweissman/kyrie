@@ -7,6 +7,7 @@ import { Journey } from '../src/session/journey';
 import { Frontier } from '../src/world/frontier';
 import { GeneratedWorld } from './support/generated';
 import { Kept } from './support/kept';
+import { Played } from './support/played';
 
 // The Founders' Exchange as an opponent (doc/imbar/10-exchange.md): a Deem-cast organisation whose factor knows what is
 // said at her table and what her carter and hands see, and answers by what she has: a lot got out of the way, a hand
@@ -30,7 +31,7 @@ class Ring {
       const { s, j, frontier, town } = await this.world(seed, terrain, ['longman', ...extra]);
       await GeneratedWorld.travel(s, 'gate_longman'); await frontier.expand(s.campaign);
       const c = PlayerView.choices(s.campaign).find(x => /^Take the road on into Merrowdale/.test(x.choice.name))!;
-      await s.leg(c.choice.id);
+      await Played.leg(s, c.choice.id);
       const t0 = s.campaign.state.elapsed;
       await j.play(`==${t0 + 330}`);
       await GeneratedWorld.travel(s, `${town}_taproom`);
@@ -78,7 +79,7 @@ describe('the Exchange answers being asked', () => {
     // Low Water, entered later, finds no lot and a bare cloth; Halm says why.
     await GeneratedWorld.travel(s, 'gate_lowwater'); await frontier.expand(s.campaign);
     await GeneratedWorld.travel(s, 'plowwater__dig');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).toContain('there is nothing. A tin tag lies on it');
     expect(j.holds('keeps', 'plowwater__halm', 'plongman__teeth')).toBe(false);
     // The island's agent has lost his buyer: the Dorothea, entered later, brings it to Skerrow.
@@ -126,7 +127,7 @@ describe('what the Exchange\'s fall does on an island', () => {
     expect(j.holds('routed', 'factors__hands')).toBe(true);
     await GeneratedWorld.travel(s, 'gate_tolleth'); await frontier.expand(s.campaign);
     const c = PlayerView.choices(s.campaign).find(x => /^Take the road on into/.test(x.choice.name))!;
-    await s.leg(c.choice.id);
+    await Played.leg(s, c.choice.id);
     const t0 = Math.ceil(s.campaign.state.elapsed / 144) * 144;
     await j.play('^To Tolleth quay', 'Ask Captain Bascom for passage', 'Pay Captain Bascom six', "^To the Dorothea's waist");
     j.assert('ptolleth__seaQuiet', 'ptolleth__hull'); // fixed timeline: the sea table (weather.kyr) is off

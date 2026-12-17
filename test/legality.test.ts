@@ -6,6 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { CombatProjection } from '../src/combat-projection';
 import type { Fighter } from '../src/model';
+import { Played } from './support/played';
 
 // What is offered is what the rules allow, for every ability in the catalogs: nothing that needs its user prepared
 // (a charge, hidden for a backstab) before it is, nothing aimed at a creature it cannot touch (charm on a wolf,
@@ -61,7 +62,7 @@ describe('what is offered', () => {
   it('ends with the fight what lasts a fight: a charge prepared and not made is not carried away', async () => {
     const s = await PlaySession.start('test/fixtures/wolf-yard/campaign.json', 'legality', NodeBundleSource.shared);
     let prepared = false;
-    await s.leg('attack(world__grey)', battle => {
+    await Played.leg(s, 'attack(world__grey)', battle => {
       const legal = battle.legalCommands(), prepare = legal.find(c => c.ability === 'prepare_charge');
       if (prepare && !prepared) { prepared = true; return Promise.resolve(prepare); }
       return Promise.resolve(legal.find(c => c.ability === 'charge') ?? legal.find(c => c.ability === 'melee') ?? legal[0]!);

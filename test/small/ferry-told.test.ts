@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // A way by water is told in water's words (OR-7225): crossing Ostrel Mere by its ferry (A Face for the Whale), the
 // company had "set out from the still water off the quay in the full of the afternoon, the road pale with dust", the
@@ -14,8 +15,8 @@ const mere = (kind: string) => `
 const hours: Record<string, number> = { morning: 0, afternoon: 5, evening: 10 };
 const told = async (kind: string, at: string) => {
   const t = await Tiny.start(mere(kind), { horizon: [] });
-  for (let i = 0; i < hours[at]!; i++) { await t.session.leg('wait_hour'); }
-  const event = await t.session.leg('go(t__crossing,t__far)');
+  for (let i = 0; i < hours[at]!; i++) { await Played.leg(t.session, 'wait_hour'); }
+  const event = await Played.leg(t.session, 'go(t__crossing,t__far)');
   return (event.voiced ?? []).filter(v => v.kind === 'journey-depart').map(v => v.text).join(' ');
 };
 describe('a way by water', () => {

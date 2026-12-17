@@ -15,6 +15,7 @@ import { ItemCatalog } from '../src/item-catalog';
 import { Outfitters } from '../src/world/outfitters';
 import { WorldAssembler } from '../src/world/world-assembler';
 import snares from '../data/generation/scenes/snares.json';
+import { Played } from './support/played';
 
 // The novice covenant (Mission 18's audit, W2: "A lone novice who can live"): danger stays real, but a novice is told
 // of it before it falls. Every ambush can be read on the approach; the page's word for a fight is the fight the
@@ -67,14 +68,14 @@ class Covenant {
 describe('what lies in wait can be read on the approach', () => {
   it('a sign is told next door, once; going on in, it springs', async () => {
     const s = await Covenant.start('lurk');
-    const near = await s.leg('go(p__climb,p__mouth)');
+    const near = await Played.leg(s, 'go(p__climb,p__mouth)');
     expect(Covenant.said(near)).toMatch(/On the way into the low gallery the ground is scuffed/);
     expect(near.combat).toEqual([]);
     expect(Covenant.holds(s, 'betrayed', 'p__spider', 'party')).toBe(true);
-    const again = await s.leg('wait_hour');
+    const again = await Played.leg(s, 'wait_hour');
     expect(Covenant.said(again)).not.toMatch(/lying in wait/);
     let opening: string | undefined;
-    const sprung = await s.leg('go(p__crawl,p__gallery)', battle => {
+    const sprung = await Played.leg(s, 'go(p__crawl,p__gallery)', battle => {
       opening ??= battle.opening;
       return Promise.resolve(battle.chosen());
     });

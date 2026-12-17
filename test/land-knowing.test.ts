@@ -10,6 +10,7 @@ import type { Knowing as Known, RegionChart } from '../src/presentation/screen-t
 import { HexLand } from '../web/reader/hex-land';
 import { BoardField } from '../web/reader/board-field';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 type Land = NonNullable<RegionChart['land']>;
 interface Shown { region: RegionChart; land: Land; states: Record<string, Known> }
@@ -51,7 +52,7 @@ class Knowing {
     return [cell, ...HexLand.neighbours(cell, land.width, land.height)];
   }
   static async take(s: PlaySession, name: RegExp): Promise<void> {
-    await s.leg(PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
   }
   // Each place not made out: its hex, with no name or id of its own; seen by its shape where it is a site of a kind
   // (a tower, a barrow: the owner, 4 November, not a "?"), and a question only where it is not.
@@ -115,7 +116,7 @@ describe('what the map knows of a place', () => {
       .toEqual([true, true, 'cave']);
     // Set out for it by the way the page plans, and come to it: known whole, by the name cut over its door, the land
     // about it with it.
-    const done = await Travel.go({ campaign: s.campaign, perform: (c: string) => s.leg(c) }, ruin.id);
+    const done = await Travel.go({ campaign: s.campaign, perform: (c: string) => Played.leg(s, c) }, ruin.id);
     expect(done.arrived).toBe(true);
     const been = Knowing.of(s);
     Knowing.kept(high, been);

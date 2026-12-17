@@ -5,6 +5,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { Journey } from '../../src/session/journey';
 import type { Battle } from '../../src/arena';
 import { Tactics } from '../../src/tactics';
+import { Played } from './played';
 
 // Generated worlds are laid out by their seed, and a new dimension in the generator lays them out differently. A
 // test about what happens in one reads where things are from the world's report instead of walking a fixed route.
@@ -25,7 +26,7 @@ export class GeneratedWorld {
     for (const [passage, to] of this.path(s, place)) {
       // Tried, not asked after first: every leg lists the choices already, and a third listing a step had run every
       // province in one world past its twenty-five minutes (CI on 13441a49).
-      try { await s.leg(`go(${passage},${to})`, flee); } catch (e) {
+      try { await Played.leg(s, `go(${passage},${to})`, flee); } catch (e) {
         if (!(e as Error).message.startsWith('Unavailable command')) { throw e; }
       }
       if (s.campaign.world.one('at', 'party') !== to) { this.put(s, to.replace(/^region__/, '')); }
@@ -48,12 +49,12 @@ export class GeneratedWorld {
   static async hear(s: PlaySession, placement: Placement, n: number) {
     const { id, room } = this.carrier(s, placement), c = s.campaign;
     this.put(s, room);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const asks = PlayerView.choices(c).map(x => x.choice.id).filter(x => x.startsWith(`ask(region__${id},word`));
     const ours = (x: string) => c.world.related('reveals', /,(.+)\)$/.exec(x)?.[1] ?? '')
       .some(r => placement.modules.some(m => r.args[1]!.startsWith(`${m}__`)));
     const ask = asks.find(x => x.startsWith(`ask(region__${id},word${n}__`) && ours(x)) ?? asks.find(ours);
     if (!ask) { throw new Error(`No one at ${room} to ask about ${placement.scenario}`); }
-    return s.leg(ask);
+    return Played.leg(s, ask);
   }
 }

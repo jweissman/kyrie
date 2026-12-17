@@ -5,6 +5,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { CombatPresenter } from '../src/presentation/combat-presenter';
 import type { Battle } from '../src/battle';
+import { Played } from './support/played';
 
 class Rout {
   // The company only guards; the hound tries to flee whenever it can.
@@ -22,7 +23,7 @@ it('an opponent that flees is reported as fleeing, is routed, and no longer hold
   const s = await PlaySession.start('test/fixtures/march/serewater-march.campaign.json', 'rout', NodeBundleSource.shared);
   for (const c of ['go(march__causeway_path,march__causeway)', 'change_thing(hill__boar_pass)',
     'go(hill__low_path,hill__drain_mouth)', 'go(hill__culvert,hill__workshop)', 'go(hill__gallery_steps,hill__gallery)']) {
-    await s.leg(c);
+    await Played.leg(s, c);
   }
   const blocked = () => s.campaign.world.test(ModuleWriter.call('obstructed', 'hill__hoist_passage'));
   expect(blocked()).toBe(true);

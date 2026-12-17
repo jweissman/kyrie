@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 class Worlds {
   // The country's files, its manifest among them, without who comes into it (the company's part, company.json and its
@@ -29,7 +30,7 @@ describe('a generated region with situated scenarios', () => {
     const flooded = async (terrain: string) => {
       const world = await Worlds.assemble('m1', terrain);
       const s = await PlaySession.start(world.path, 'm1', world.source);
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       return s.campaign.world.test(ModuleWriter.call('state', 'tower__well_water', 'tower__flooded'));
     };
     expect([await flooded('marsh'), await flooded('mountain')]).toEqual([true, false]);
@@ -77,12 +78,12 @@ describe('a generated region with situated scenarios', () => {
     const way = 'go(sink__sink_path,sink__lip)', brood = world.report.placements.find(p => p.scenario === 'brood-hollow')!;
     // At the sinkhole before anyone has said a word of it: the way down is not there to be taken.
     GeneratedWorld.put(s, brood.bindings.approach!);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Worlds.ids(s)).not.toContain(way);
     await GeneratedWorld.hear(s, brood, 1);
     expect(s.campaign.world.test(ModuleWriter.call('knows', 'party', 'brood__ewes'))).toBe(true);
     GeneratedWorld.put(s, brood.bindings.approach!);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Worlds.ids(s)).toContain(way);
   }, 60000);
   it('assembles and loads across seeds and terrains', async () => {
@@ -119,7 +120,7 @@ describe('backgrounds in a generated region', () => {
     const start = s.campaign.world.related('connects').find(r => r.args[0] === `region__${den}_track`
       && r.args[2] === `region__${den}`)!.args[1]!;
     GeneratedWorld.put(s, start.replace('region__', ''));
-    for (const c of [`go(region__${den}_track,region__${den})`, `den__smoke_out(party,region__${den})`]) { await s.leg(c); }
+    for (const c of [`go(region__${den}_track,region__${den})`, `den__smoke_out(party,region__${den})`]) { await Played.leg(s, c); }
     expect(s.campaign.world.test(ModuleWriter.call('dead', 'den__beasts'))).toBe(false);
     expect(Worlds.ids(s)).toContain(`den__plunder(party,region__${den})`);
     // The den seen through (300), and found (10: every place is worth experience the first time it is reached).

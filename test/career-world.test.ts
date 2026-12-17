@@ -8,6 +8,7 @@ import { ModuleParser } from 'kyr-lang';
 import { Frontier } from '../src/world/frontier';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The hunter's career in a generated world (CR-01, phase 2: career-phase1.md). The Rì's commission is found by
 // searching beneath the first town's notice, after the town's own jobs; the world has one named dragon, laired in the
@@ -49,7 +50,7 @@ describe('the hunter\'s career in a world', () => {
     // march, green, march a dozen times): the high country lies beyond it, and nothing leads on to it from the town.
     const march = toward('career__dragon')![0]!.replace(/^region__/, '');
     GeneratedWorld.put(j.session, march);
-    await j.session.leg('wait');
+    await Played.leg(j.session, 'wait');
     GeneratedWorld.put(j.session, 's1_green');
     const held = (PlayerView.observe(j.campaign).objectives ?? []).filter(o => /^career__dragon/.test(o.id));
     expect(held.map(o => o.id)).toEqual(['career__dragon_beyond']);

@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // A scenario's way in stays hidden until someone hears of the trouble, or until the company looks about where it
 // starts. Found by the follow-up independent review: a company that came on cov7's pit by itself searched it and
@@ -18,7 +19,7 @@ describe('a hidden way in', () => {
     const names = () => PlayerView.choices(s.campaign).map(c => c.choice.name);
     expect(names().some(n => n.startsWith('Take the sink path'))).toBe(false);
     const search = PlayerView.choices(s.campaign).find(c => c.choice.name.startsWith('Search'))!;
-    const e = await s.leg(search.choice.id);
+    const e = await Played.leg(s, search.choice.id);
     expect((e.perceptions ?? []).map(p => p.text).join(' ')).toContain('trodden into a path going down');
     expect(names().some(n => n.startsWith('Take the sink path'))).toBe(true);
   }, 120000);

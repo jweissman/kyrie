@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { Frontier } from '../src/world/frontier';
+import { Played } from './support/played';
 
 // A game opened from its save is the game played on, in every order a rule or a receipt can read (the architecture
 // review's A11, from its probe persist-world-diverge): a relation or measure the world had emptied kept its place,
@@ -23,12 +24,12 @@ describe('a game opened from its save', () => {
   it('is the game played on, step for step', async () => {
     const drawn = { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] as never, origin: 'wanderer' };
     const live = await DrawnWorld.start('thorn', drawn, NodeBundleSource.shared);
-    for (let i = 0; i < 10; i++) { await live.leg(Lockstep.pick(live, i), PlaySession.auto); }
+    for (let i = 0; i < 10; i++) { await Played.leg(live, Lockstep.pick(live, i), PlaySession.auto); }
     const opened = PlaySession.resume(JSON.parse(JSON.stringify(live.checkpoint())) as SessionCheckpoint,
       { trusted: false }).extend(new Frontier('thorn', NodeBundleSource.shared));
     for (let i = 10; i < 16; i++) {
       const c = Lockstep.pick(live, i);
-      await live.leg(c, PlaySession.auto); await opened.leg(c, PlaySession.auto);
+      await Played.leg(live, c, PlaySession.auto); await Played.leg(opened, c, PlaySession.auto);
       expect(opened.canonical()).toBe(live.canonical());
     }
   }, 240000);

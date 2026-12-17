@@ -5,6 +5,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ChoiceList } from '../src/presentation/choice-list';
+import { Played } from './support/played';
 
 // Quittance's ll 10 (QTC-A21): a topic had been offered under "Talk to Hob" and again, once met, at the top level of
 // the page. It is offered once, under the one it is said to, in the talk and out of it; asked from outside a talk, it
@@ -28,7 +29,7 @@ class Topics {
       .filter(c => /what he is doing/.test(c.label)).map(() => x.title));
   }
   static async choose(s: PlaySession, name: RegExp) {
-    return s.leg(PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
+    return Played.leg(s, PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
   }
   static labels(s: PlaySession): string[] { return PlayerView.choices(s.campaign).map(c => c.choice.name); }
 }

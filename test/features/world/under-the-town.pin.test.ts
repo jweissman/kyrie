@@ -8,6 +8,7 @@ import { PlayerView } from '../../../src/presentation/player-view';
 import { ScreenModel } from '../../../src/ui/screen-model';
 import { FirstQuarter } from '../../../scripts/first-quarter';
 import { Pursuit } from '../../../src/session/pursuit';
+import { Played } from '../../support/played';
 
 // Under the town (doc/design/first-hour-beats.md, 15–35 minutes): fewer, stranger things below, and one sight of awe
 // at the bottom. The warrior walks by the gold from the corn-store's rats job down through the cellar, the runs, the
@@ -24,7 +25,7 @@ describe('under the town, by the gold', () => {
       protagonist: { name: 'Wenna', raceId: 'human', classId: 'warrior', level: 4 } };
     const metrics = AutoplayRun.empty(), s = await AutoplayRun.start(spec, metrics), c = s.campaign;
     for (const act of ['region__s1_u_notice_read(party,region__s1_green)', 'go(region__s1_shop_door,region__s1_shop)',
-      'region__s1_u_rats_job_ask']) { for (const a of KnownWays.quarterFirst(c, act)) { await s.leg(a); } }
+      'region__s1_u_rats_job_ask']) { for (const a of KnownWays.quarterFirst(c, act)) { await Played.leg(s, a); } }
     const player = new AutoPlayer('gold', new Draw('iscoed:under:gold'));
     for (let step = 0; step < spec.steps && c.running && !c.world.test({ kind: 'call', name: 'region__s1_ud_beheld',
       args: ['party'] } as never); step++) {

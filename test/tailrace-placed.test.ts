@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { Countries } from '../src/world/countries';
 import { MapPlay } from './support/map-play';
+import { Played } from './support/played';
 
 // The Calf in the Tail-Race in a world that goes on: a province of the first country, as every adventure is (Mission
 // 18's Gate B; test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its
@@ -25,7 +26,7 @@ describe('The Calf in the Tail-Race, placed', () => {
     expect(j.campaign.installed).toContain('ptailrace');
     const road = PlayerView.choices(j.campaign).find(x => x.choice.id.endsWith(',ptailrace__road)'));
     expect(road?.choice.id).toBeDefined();
-    await j.session.leg(road!.choice.id);
+    await Played.leg(j.session, road!.choice.id);
     expect(MapPlay.at(j)).toBe('ptailrace__road');
     expect(j.campaign.module.entities.some(e => e.id === 'ptailrace__mabet')).toBe(true);
   }, 900000);

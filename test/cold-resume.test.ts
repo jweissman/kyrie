@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // A game carrying a thing of its own kind is taken up again in a page that has played nothing yet. Found by the
 // follow-up independent review: two saves from the singing halls would not load in a fresh browser ("Unknown item
@@ -13,7 +14,7 @@ describe('a kept game with a thing of its own kind', () => {
     const s = await PlaySession.start(resolve(import.meta.dir, 'fixtures/probes/local-kind/probe.campaign.json'),
       'cold', NodeBundleSource.shared);
     const take = PlayerView.choices(s.campaign).find(c => /^Collect a little ox of dreg/.test(c.choice.name))!;
-    await s.leg(take.choice.id);
+    await Played.leg(s, take.choice.id);
     const kept = JSON.parse(JSON.stringify(s.checkpoint()));
     // A fresh page: no kinds but the catalog's.
     const again = PlaySession.resume(kept);

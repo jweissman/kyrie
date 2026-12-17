@@ -4,6 +4,7 @@ import { QuestionAsked } from '../../src/frame/question-asked';
 import { Prologue, type Told } from '../../src/presentation/prologue';
 import { Focusing } from '../../src/session/focus';
 import type { Frame } from '../../src/creation/protocol';
+import { Played } from '../support/played';
 
 // Which page of a new game's opening is up is the engine's (OR-2412): the session holds it as its focus while the
 // opening is told apart (PlaySession.open, the host's as it tells it), turns it by its own commands (focus:opening:<n>,
@@ -34,13 +35,13 @@ describe('a new game\'s opening', () => {
     let q = asked(t);
     expect(q.opening?.page).toEqual({ kind: 'beat', at: 0, last: false });
     expect(q.opening?.rows).toEqual([{ id: 'go-on', label: told.on.label, tone: 'way', command: 'focus:opening:1' }]);
-    await t.session.perform(q.opening!.rows[0]!.command!);
+    await Played.perform(t.session, q.opening!.rows[0]!.command!);
     q = asked(t);
     expect(q.opening?.page).toEqual({ kind: 'beat', at: 1, last: true });
     expect(q.opening?.rows[0]?.command).toBe('focus:place');
     expect(t.campaign.tickState.current.elapsed).toBe(elapsed);
     expect(t.session.transcript.steps.at(-1)?.command).toBe('focus:opening:1');
-    await t.session.perform('focus:place');
+    await Played.perform(t.session, 'focus:place');
     q = asked(t);
     expect(q.opening).toBeUndefined();
     expect(q.focus.kind).toBe('place');
@@ -48,23 +49,23 @@ describe('a new game\'s opening', () => {
   });
   it('asks whoever is met on the road, and then what came of the answer, the answer an act of the world', async () => {
     const { t, answer } = await opening(true);
-    await t.session.perform('focus:opening:1');
+    await Played.perform(t.session, 'focus:opening:1');
     expect(asked(t).opening?.page).toEqual({ kind: 'beat', at: 1, last: false });
-    await t.session.perform('focus:opening:2');
+    await Played.perform(t.session, 'focus:opening:2');
     let q = asked(t);
     expect(q.opening?.page).toEqual({ kind: 'meeting' });
     expect(q.opening?.rows.map(r => r.command)).toEqual([answer.command]);
-    await t.session.perform(answer.command!);
+    await Played.perform(t.session, answer.command!);
     q = asked(t);
     expect(q.opening?.page).toEqual({ kind: 'after' });
     expect(q.opening?.rows[0]?.command).toBe('focus:place');
     // Turned again once answered, nothing: what came of it stays up until the place is gone on to.
-    await t.session.perform('focus:opening:0');
+    await Played.perform(t.session, 'focus:opening:0');
     expect(asked(t).opening?.page).toEqual({ kind: 'after' });
   });
   it('is told only by the host that tells it apart: replayed with no opening, its commands change nothing', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: [] });
-    await t.session.perform('focus:opening:1');
+    await Played.perform(t.session, 'focus:opening:1');
     expect(t.session.focus).toEqual({ kind: 'place' });
     expect(asked(t).opening).toBeUndefined();
   });

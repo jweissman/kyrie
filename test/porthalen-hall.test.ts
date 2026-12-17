@@ -6,6 +6,7 @@ import { Pursuit } from '../src/session/pursuit';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import type { Quarter } from '../scripts/first-quarter';
+import { Played } from './support/played';
 
 // Gold that leads where nothing is gold (OR-171), on the first quarter hour's walk (iscoed, a warrior, the kin life):
 // the reeve's receipt read, its aim (hold it up against the Hall's seal, in the muniment room) went to Porthalen
@@ -46,7 +47,7 @@ describe('Porthalen Hall, by the gold', () => {
       'push(region__s1_manor_press)', 'go(region__s1_manor_libdoor,region__s1_manor_hall)',
       'go(region__s1_manor_door,region__s1_manor_front)']) {
       // (The Hall's avenue off the home fields, its quarter: KnownWays.quarterFirst, OR-8098.)
-      for (const a of KnownWays.quarterFirst(c, x)) { await s.leg(a); }
+      for (const a of KnownWays.quarterFirst(c, x)) { await Played.leg(s, a); }
     }
     Pursuit.follow(c, 'region__s1_rooke_aim_seal');
     const screen = ScreenModel.build(c), g = Narrator.leaf(c, screen).glance!;

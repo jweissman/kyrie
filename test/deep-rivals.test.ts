@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
+import { Played } from './support/played';
 
 // Someone else is after the deep site's prize (data/generation/deep/powers.json, data/rules/ambitions.kyr). In wren
 // the kingdom after the Delvers was an order of monks, and their brothers are still at Highburgh: the prior wants the
@@ -47,7 +48,7 @@ class Rivals {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.immediate.map(l => l.text), ...(event.perceptions ?? []).map(p => p.text)].join(' ');
   }
@@ -94,10 +95,10 @@ describe('rivals for a deep site\'s prize', () => {
     const s = await Rivals.start(), bottom = Rivals.where(s, 'fallen');
     Rivals.stage(s, 5);
     Rivals.put(s, bottom);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Rivals.test(s, 'foiled', Rivals.id)).toBe(false);
     Rivals.put(s, 'region__s1_green');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Rivals.test(s, 'foiled', Rivals.id)).toBe(true);
     expect(Rivals.pays(s)).toBe(230);
     expect(await Rivals.take(s, /^Ask the prior what became of the brothers$/)).toContain('find 230 coin for it');
@@ -111,7 +112,7 @@ describe('rivals for a deep site\'s prize', () => {
     Rivals.slay(s, 'region__w9_keeper_person');
     Rivals.stage(s, 5);
     Rivals.put(s, 'region__s1_green');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect([Rivals.test(s, 'won', Rivals.id), Rivals.test(s, 'keeps', 'region__w9_head', 'region__w9_heart'),
       Rivals.test(s, 'region__w9_raised')]).toEqual([true, true, true]);
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Highburgh is Brookvillage).

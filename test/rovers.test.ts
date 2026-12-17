@@ -3,6 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Glanced } from './support/glanced';
+import { Played } from './support/played';
 
 // Who goes about the open country comes upon a company crossing it (the owner's blocking report of 11 November:
 // ordinary exploration felt empty; seventy of eighty stretches round Thornhaven held nothing, and nothing came to
@@ -30,7 +31,7 @@ describe('the rovers of a country', () => {
       && fortune(r.args[0]!, r.args[1]!) <= 10)!.args as [string, string];
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', c.world.one('at', 'party')!) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', there) }]));
-    for (let i = 0; i < 30 && c.world.one('at', rover) !== there; i++) { await s.perform('wait'); }
+    for (let i = 0; i < 30 && c.world.one('at', rover) !== there; i++) { await Played.perform(s, 'wait'); }
     expect(c.world.one('at', rover)).toBe(there);
     const g = Glanced.of(s), who = g.screen.people.find(p => p.id === rover);
     expect(who).toBeDefined();

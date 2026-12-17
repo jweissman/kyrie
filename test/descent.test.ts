@@ -8,6 +8,7 @@ import { Earned, ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { Quartered } from './support/quartered';
 import { WrenRecord } from './support/wren-record';
+import { Played } from './support/played';
 
 // The principal demonstration, kept four times over: deep sites played to their hearts by the page's own choices
 // (test/fixtures/descent/<seed>.choices, one choice's words a line, matched as test/long-expedition matches them). In
@@ -70,7 +71,7 @@ class Descent {
       const c = await Quartered.choice(s, new RegExp(step, 'i'));
       const offered = () => PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ');
       if (!c) { throw new Error(`Choice ${i + 1}, ${step}, is not offered: ${offered()}`); }
-      await s.leg(c.choice.id);
+      await Played.leg(s, c.choice.id);
     }
     return s;
   }

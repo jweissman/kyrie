@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import type { CampaignEvent } from '../../src/campaign/campaign';
+import { Played } from '../support/played';
 
 // An answer asked for again is told as given again, not word for word, while nothing it bears on has changed and it
 // was given within the day (the boredom census, BO-10: Honoria's tea-shop, Hulda's work, "Ask … again" offered,
@@ -60,7 +61,7 @@ describe('an answer asked for again', () => {
     await t.perform('talk_to(party,t__hon,t__yard)');
     await asking(t, /^Ask Honoria what/);
     const resumed = kept(t.session), id = resumed.campaign.offered().find(a => /again what/.test(a.name))!.id;
-    const [a, b] = [await resumed.leg(id), await t.session.leg(id)];
+    const [a, b] = [await Played.leg(resumed, id), await Played.leg(t.session, id)];
     expect(again(a)).toBeDefined();
     expect(again(a)).toBe(again(b));
   });

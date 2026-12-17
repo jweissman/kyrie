@@ -4,6 +4,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Canon } from '../src/canon/canon';
+import { Played } from './support/played';
 
 // What grows, made into remedies by what it is good for (the owner, 6 November: the plants' uses, without a second
 // item system): bay, good for healing, medicine and purification, laid on with a bandage makes a herb poultice,
@@ -23,10 +24,10 @@ class Herbs {
       'herbs.campaign.json': JSON.stringify({ version: 1, name: 'herbs', modules: [{ id: 'h', bundle: 'herbs/module.json' }],
         party: [{ name: 'Ama', raceId: 'human', classId: 'cleric' }] }) });
     const s = await PlaySession.start(src.resolve('herbs.campaign.json'), 'herbs', src);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     for (const thing of ['bay', 'bandages', 'healing herbs']) {
       const take = PlayerView.choices(s.campaign).find(c => c.choice.name.startsWith('Collect') && c.choice.name.includes(thing));
-      if (take) { await s.leg(take.choice.id); }
+      if (take) { await Played.leg(s, take.choice.id); }
     }
     return s;
   }

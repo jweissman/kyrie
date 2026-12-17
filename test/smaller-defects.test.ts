@@ -13,6 +13,7 @@ import { Membership } from '../src/campaign/membership';
 import { CreatureStore } from '../src/creature-store';
 import { ModuleParser, World } from 'kyr-lang';
 import { ModuleAssembly } from '../src/campaign/module-assembly';
+import { Played } from './support/played';
 
 // The architecture review's A22, its smaller defects: a summon called after the oldest was sent away took the id of one
 // still fighting (its probe combat-summon-ids), and a milestone met by others far from the company was worth the
@@ -63,10 +64,10 @@ describe('the smaller defects', () => {
   it('a milestone met by others far from the company is not the company\'s', async () => {
     const source = new OverlayBundleSource(NodeBundleSource.shared, Smaller.files());
     const s = await PlaySession.start(source.resolve('ms.campaign.json'), 'seed', source);
-    await s.leg(PlayerView.choices(s.campaign).find(c => c.choice.name === 'Do the deed')!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(c => c.choice.name === 'Do the deed')!.choice.id);
     // Both humans, Fast Learners: a tenth more of the milestone's hundred (FieldUse.learned).
     expect(Smaller.xp(s)).toEqual([110, 110]);
-    for (let i = 0; i < 4; i++) { await s.leg('wait'); }
+    for (let i = 0; i < 4; i++) { await Played.leg(s, 'wait'); }
     expect(s.campaign.world.test({ kind: 'call', name: 'achieved', args: ['b__far_off'] })).toBe(true);
     expect(Smaller.xp(s)).toEqual([110, 110]);
   }, 60000);

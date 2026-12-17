@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
+import { Played } from './support/played';
 
 // A third purpose from the same generator (data/generation/deep/waterworks.json): where a country's first makers were
 // the Water-Wardens, its deep site is their cisterns under a hill. A bronze gate on a seized wheel across the stair;
@@ -43,7 +44,7 @@ class Cisterns {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.observations, ...f.events].join(' ');
   }

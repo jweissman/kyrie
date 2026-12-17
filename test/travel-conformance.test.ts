@@ -13,6 +13,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Terminal } from '../src/cli/terminal';
 import { TerminalPlay } from '../src/cli/terminal-play';
 import { Digest } from '../src/session/digest';
+import { Played } from './support/played';
 
 // TB-09's first activity: travel as an engine question. The browser's engine host and the terminal's session, from
 // one world and checkpoint, are asked the same travel question (Leaf.travel: its words, a row a place, each with its
@@ -33,7 +34,7 @@ const session = (host: EngineHost) => (host as unknown as { session: PlaySession
 // The terminal's leaf, as it tells a command done (see Terminal.play).
 const leafAfter = async (s: PlaySession, command: string) => {
   const name = PlayerView.choices(s.campaign).find(r => r.choice.id === command)?.choice.name ?? command;
-  const before = PlayerView.observe(s.campaign), event = await s.leg(command);
+  const before = PlayerView.observe(s.campaign), event = await Played.leg(s, command);
   const told: Told = { event, feedback: ActionFeedbackView.read(s.campaign, event, before), said: name,
     moved: before.location?.id !== PlayerView.observe(s.campaign).location?.id };
   // Charted and asked the map's question, as Terminal.scene asks it.

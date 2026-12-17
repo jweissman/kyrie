@@ -7,6 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { VoiceContext } from '../src/narrative/voice-context';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The brothers' errand out in the country (s12, a mountain country: heron's frost country now begins in the coast's
 // first town, whose errand is the deep beside it, test/errand-teaches; OR-7590), as a newcomer met it in Mission 13's
@@ -23,7 +24,7 @@ class Errand {
   static async act(s: PlaySession, name: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => name.test(x.choice.name));
     if (!c) { throw new Error(`Nothing like ${name}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   // The site whose way the company has been told: the place its revealed track leads to.
   static told(s: PlaySession): string {

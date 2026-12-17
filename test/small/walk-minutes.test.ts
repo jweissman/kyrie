@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { ModuleWriter } from 'kyr-lang';
 import { Itineraries } from '../../src/presentation/itinerary';
 import type { Campaign } from '../../src/campaign/campaign';
+import { Played } from '../support/played';
 
 // A walk about the town is said to take what it takes: the town's walks had counted every step as ten minutes, and
 // said twenty to the quarry pit by the green, a minute and five off (round 7: "everything is 20 minutes"; the
@@ -29,12 +30,12 @@ describe('a walk about the town', () => {
     const t = await Tiny.start(town, { horizon: [] }), c = t.campaign;
     // The town walked once, its rooms known, and back on the green.
     for (const [way, to] of [['a', 'lane'], ['b', 'quay'], ['c', 'mill'], ['d', 'smithy'], ['d', 'mill'], ['c', 'quay'],
-      ['b', 'lane'], ['a', 'green']]) { await t.session.leg(`go(t__${way},t__${to})`); }
+      ['b', 'lane'], ['a', 'green']]) { await Played.leg(t.session, `go(t__${way},t__${to})`); }
     const around = Itineraries.around(c);
     expect(new Set(around.map(p => p.minutes)).size).toBeGreaterThan(2);
     const plan = around[0]!, before = spent(c);
     expect(plan.minutes).toBeLessThan(20);
-    await t.session.leg(`travel:${plan.id}`);
+    await Played.leg(t.session, `travel:${plan.id}`);
     expect(c.world.one('at', 'party')).toBe(plan.id);
     expect(spent(c) - before).toBe(plan.minutes);
   });

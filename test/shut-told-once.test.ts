@@ -5,6 +5,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Tiny } from './support/tiny';
+import { Played } from './support/played';
 
 // Why a way is shut is told the first time the company sees it shut; after that, the way itself says it (A Winter in
 // Carth's friction 12: "The gaol door is shut. The Consistory's gaol admits visitors between ten and four" was told
@@ -24,7 +25,7 @@ class Shut {
   static async through(s: PlaySession, to: string): Promise<string[]> {
     const c = s.campaign, before = PlayerView.observe(c);
     const go = PlayerView.choices(c).find(x => x.choice.id.startsWith('go(p__gate') && x.choice.id.endsWith(`${to})`))!;
-    const event = await s.leg(go.choice.id), feedback = ActionFeedbackView.read(c, event, before);
+    const event = await Played.leg(s, go.choice.id), feedback = ActionFeedbackView.read(c, event, before);
     return Narrator.leaf(c, ScreenModel.build(c), { event, feedback, said: go.choice.name, moved: true }).situation;
   }
 }

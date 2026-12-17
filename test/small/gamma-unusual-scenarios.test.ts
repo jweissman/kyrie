@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Outcome } from '../../src/presentation/outcome';
 import { Tiny } from '../support/tiny';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -111,7 +112,7 @@ describe('Gamma unusual situations', () => {
       /^(t__persuade|t__intimidate|t__reason)\(/.test(choice.command)).map(choice => choice.command.split('(')[0]!);
     expect(approaches().sort()).toEqual(['t__intimidate', 't__persuade', 't__reason']);
     const reasoning = all.journey.choices().find(choice => choice.command.startsWith('t__reason('))!;
-    const result = await all.session.leg(reasoning.command);
+    const result = await Played.leg(all.session, reasoning.command);
     expect(['success', 'failure']).toContain(result.result);
 
     const uninformed = await start(social(['seal_oath']), { party: threeSkilled });

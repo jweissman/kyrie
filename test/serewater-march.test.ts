@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from './support/played';
 
 class March {
   static readonly manifest = 'test/fixtures/march/serewater-march.campaign.json';
@@ -20,9 +21,9 @@ class March {
   static async perform(s: PlaySession, command: string) {
     if (!this.legal(s).includes(command) && this.fact(s, 'benighted', 'party')) {
       const torch = this.legal(s).find(c => c.startsWith('light_item(march__nera_torch_'));
-      if (torch) { await s.leg(torch); }
+      if (torch) { await Played.leg(s, torch); }
     }
-    return s.leg(command);
+    return Played.leg(s, command);
   }
   static legal(s: PlaySession) { return PlayerView.choices(s.campaign).map(c => c.choice.id); }
   static fact(s: PlaySession, name: string, ...args: string[]) {
@@ -63,7 +64,7 @@ describe('Censer Hill, reconstructed', () => {
     await March.perform(dark, March.lantern[0]!); await March.perform(dark, March.lantern[1]!);
     expect(March.legal(dark)).toContain('examine(hill__lantern_letters)');
     expect(March.legal(dark).some(c => c.includes('hidden_stair'))).toBe(false);
-    await dark.perform('examine(hill__lantern_letters)');
+    await Played.perform(dark, 'examine(hill__lantern_letters)');
     expect(March.legal(dark)).toContain('go(hill__hidden_stair,hill__crypt)');
   }, 60000);
   it('opens the vault lawfully: the register persuades the keeper, whose writ the Custodian honours', async () => {
@@ -74,7 +75,7 @@ describe('Censer Hill, reconstructed', () => {
     await March.perform(s, 'go(hill__court_arch,hill__crypt)');
     for (const c of March.outByChalk.slice(2)) { await March.perform(s, c); }
     expect(March.legal(s)).toContain('keepers__writ');
-    await s.leg('keepers__writ');
+    await Played.leg(s, 'keepers__writ');
     expect(March.fact(s, 'knows', 'party', 'keepers__custody_writ')).toBe(true);
     expect(March.fact(s, 'assumesFalse', 'keepers__keeper', 'keepers__register_survives')).toBe(false);
     for (const c of ['go(march__shrine_door,march__quay)', 'go(march__causeway_path,march__causeway)',
@@ -112,18 +113,18 @@ describe('salvage against the dead', () => {
       'go(world__ladder_shaft,world__lower_gallery)', 'go(world__drift_seal,world__drowned_drift)',
       'take_item(salvage__offering,world__member_party_2)');
     const expires = s.campaign.world.number(ModuleWriter.call('salvage__expiresAt', 'salvage__permit'));
-    for (let i = 0; i < 80 && !March.fact(s, 'salvage__departed', 'salvage__salvager'); i++) { await s.leg('wait'); }
+    for (let i = 0; i < 80 && !March.fact(s, 'salvage__departed', 'salvage__salvager'); i++) { await Played.leg(s, 'wait'); }
     expect(s.campaign.state.elapsed).toBeGreaterThanOrEqual(expires);
     expect(March.where(s, 'salvage__salvager')).toBe('world__green');
     for (const c of ['go(world__drift_seal,world__lower_gallery)', 'go(world__ladder_shaft,world__upper_gallery)',
       'go(world__gallery_way,world__adit)', 'go(world__adit_mouth,world__quarry_floor)',
       // Snow has closed the beck lane by now (Caught Below's closing way); the fell track is the long way round.
-      'go(world__fell_descent,world__fell_track)', 'go(world__fell_climb,world__green)']) { await s.leg(c); }
+      'go(world__fell_descent,world__fell_track)', 'go(world__fell_climb,world__green)']) { await Played.leg(s, c); }
     const gold = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    await s.leg('sell(salvage__offering,salvage__salvager)');
+    await Played.leg(s, 'sell(salvage__offering,salvage__salvager)');
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold + 10);
     expect(March.legal(s)).not.toContain('sell(salvage__prize,salvage__salvager)');
-    await s.leg('go(world__chapel_door,world__chapel)');
+    await Played.leg(s, 'go(world__chapel_door,world__chapel)');
     expect(March.fact(s, 'refusesService', 'world__sexton', 'party')).toBe(true);
     expect(March.legal(s).some(c => c.startsWith('take_healing(world__sexton'))).toBe(false);
   }, 180000);

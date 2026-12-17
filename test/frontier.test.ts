@@ -14,6 +14,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import recurrent from '../data/scenarios/recurrent.json';
 import { Countries } from '../src/world/countries';
 import { Provinces } from '../src/world/provinces';
+import { Played } from './support/played';
 
 // A generated world goes on past the edges of its first region: an old road runs out to a march-stone on every side,
 // and the first time the company stands at one the country beyond is drawn from the world's seed and where it lies,
@@ -28,7 +29,7 @@ class March {
   static choose(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   // How the way from where the company stands to a place is told: across country, or through a planar threshold.
   static way(s: PlaySession, to: string) {
@@ -44,7 +45,7 @@ describe('the world beyond a region', () => {
     const west = region.beyond!.west!;
     expect(west.terrain).toBe(WorldGrid.drawn('a1', -1, 0).terrain);
     GeneratedWorld.put(s, 'edge_west');
-    const seen = await s.leg('wait') as { perceptions?: { text: string }[] };
+    const seen = await Played.leg(s, 'wait') as { perceptions?: { text: string }[] };
     expect(seen.perceptions!.some(p => p.text.includes(`into ${west.name}`))).toBe(true);
   }, 60000);
   it('draws the country beyond the first time the company comes to the march, and joins it by the road', async () => {

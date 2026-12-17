@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // A question put once can be put again, for the same answer and nothing more: Mission 16's play found that a topic
 // once asked was gone, and what had been said with it (NAR-03). The Long Man's people at the well, about the barrow,
@@ -20,11 +21,11 @@ describe('a question asked again', () => {
     const named = (pattern: RegExp) => PlayerView.choices(c).find(x => pattern.test(x.choice.name));
     await t.journey.play('Talk to the people of Merrow');
     expect(named(/^Ask the people at the well again about the Long Man/)).toBeUndefined();
-    const first = await s.leg(named(/^Ask the people at the well about the Long Man/)!.choice.id);
+    const first = await Played.leg(s, named(/^Ask the people at the well about the Long Man/)!.choice.id);
     expect(c.world.test({ kind: 'call', name: 'knows', args: ['party', 'aa__barrow_heard'] })).toBe(true);
     expect(named(/^Ask the people at the well about the Long Man/)).toBeUndefined();
     const again = named(/^Ask the people at the well again about the Long Man/)!;
-    const before = c.world.key(), second = await s.leg(again.choice.id);
+    const before = c.world.key(), second = await Played.leg(s, again.choice.id);
     expect(second.response).toBe(first.response);
     expect(second.response).toContain('The Mower walks');
     // Nothing is done again: no fact learned, nothing set, not even the time it takes (a topic takes none).

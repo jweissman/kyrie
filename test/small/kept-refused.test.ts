@@ -10,6 +10,7 @@ import { KeptRecord } from '../../src/session/kept-record';
 import { CheckpointStore, type KeyValueStorage } from '../../src/session/checkpoint-store';
 import { Traces } from '../../src/cli/traces';
 import { KeptGame } from '../../web/engine/kept-game';
+import { Played } from '../support/played';
 
 // Incompatible versions (BRIEF §5C: "clear incompatible-version diagnostics";
 // doc/features/VI-platform/state-refused.feature):
@@ -21,7 +22,7 @@ import { KeptGame } from '../../web/engine/kept-game';
 const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }, { name: 'Bran', raceId: 'elf', classId: 'ranger' }];
 const kept = async (): Promise<SessionCheckpoint> => {
   const s = await PlaySession.start('test/fixtures/ford-road/campaign.json', 'refused', NodeBundleSource.shared, party);
-  await s.leg('wait');
+  await Played.leg(s, 'wait');
   return JSON.parse(JSON.stringify(s.checkpoint())) as SessionCheckpoint;
 };
 type Bent = Record<string, any>;

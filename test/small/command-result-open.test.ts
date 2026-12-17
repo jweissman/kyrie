@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PendingPlacements } from '../../src/campaign/pending-placements';
 import type { Happening } from '../../src/campaign/campaign-tick';
+import { Played } from '../support/played';
 
 // What comes of a command after the world's act is kept with it by its result's hand while the command is open
 // (OR-8739): what a placement taken up after it said, heard into the record and told with the act; what the company
@@ -20,7 +21,7 @@ describe('a command\'s result, open until the command closes', () => {
     t.session.extend({ expand: c => {
       open.push(!!c.result); PendingPlacements.heard(c, [bell]); return Promise.resolve([]);
     } });
-    const event = await t.session.perform(t.campaign.offered().find(o => o.id.includes('drive'))!.id);
+    const event = await Played.perform(t.session, t.campaign.offered().find(o => o.id.includes('drive'))!.id);
     expect(open).toEqual([true]);
     expect(t.campaign.result).toBeUndefined();
     expect(event.perceptions?.map(p => p.text)).toContain(bell.text);

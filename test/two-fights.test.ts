@@ -8,6 +8,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Narration } from '../src/presentation/narration';
+import { Played } from './support/played';
 
 // A fight the company chose, then one that came at it straight after, told as one: found in cov2's mine, where the
 // company attacked the mud in the haulage way and the Delvers' bone hounds, who had stood their ground, came at it
@@ -32,7 +33,7 @@ describe('two fights in one', () => {
       { kind: 'set', call: ModuleWriter.call('patience', hounds), value: ModuleWriter.number(0) }]));
     const before = PlayerView.observe(s.campaign);
     const attack = PlayerView.choices(s.campaign).find(x => x.choice.name === 'Attack the rats')!;
-    const event = await s.leg(attack.choice.id);
+    const event = await Played.leg(s, attack.choice.id);
     const told = { event, feedback: ActionFeedbackView.read(s.campaign, event, before), said: attack.choice.name,
       moved: false };
     const leaf = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), told);

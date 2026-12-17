@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
 import { Countries } from '../src/world/countries';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The Going Bank in a world that goes on: a province of the first country, as every adventure is (Mission 18's Gate B;
 // test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in
@@ -28,7 +29,7 @@ describe('The Going Bank, placed', () => {
     expect(s.campaign.installed).toContain('pgoingbank');
     const road = PlayerView.choices(s.campaign).find(x => x.choice.id.endsWith(',pgoingbank__road)'));
     expect(road?.choice.id).toBeDefined();
-    await s.leg(road!.choice.id);
+    await Played.leg(s, road!.choice.id);
     expect(s.campaign.world.one('at', 'party')).toBe('pgoingbank__road');
     expect(s.campaign.module.entities.some(e => e.id === 'pgoingbank__varnish')).toBe(true);
   }, 900000);

@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from './support/played';
 
 // Containers, things hidden until found, traps that spring on what they guard, and trying things: the cartographer's
 // strongroom (test/fixtures/strongroom) played by commands.
@@ -20,10 +21,10 @@ class Strongroom {
   }
   static hurt(s: PlaySession) { return s.campaign.state.party.filter(f => f.hp < f.maxHp).map(f => f.name); }
   static present(s: PlaySession) { return PlayerView.observe(s.campaign).present.map(p => p.id); }
-  static async walk(s: PlaySession, commands: string[]) { for (const c of commands) { await s.leg(c); } }
+  static async walk(s: PlaySession, commands: string[]) { for (const c of commands) { await Played.leg(s, c); } }
   // Says what the player would read after a command.
   static async said(s: PlaySession, command: string) {
-    const before = PlayerView.observe(s.campaign), event = await s.leg(command);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, command);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.observations, ...f.events, ...f.immediate.map(l => l.text)].join(' ');
   }
@@ -32,24 +33,24 @@ class Strongroom {
 describe('containers and what is inside them', () => {
   it('shows what an open chest holds, and lets it be taken out; a shut chest shows nothing', async () => {
     const s = await Strongroom.start();
-    await s.leg('go(world__study_door,world__study)');
+    await Played.leg(s, 'go(world__study_door,world__study)');
     expect(Strongroom.present(s)).not.toContain('world__chart');
     // Nell eases the needle out once she has seen the tell, then picks the lock and lifts the lid.
-    await s.leg('look_closely(world__chest)');
+    await Played.leg(s, 'look_closely(world__chest)');
     expect(Strongroom.fact(s, 'knows', 'party', 'world__needle_known')).toBe(true);
     await Strongroom.walk(s, ['change_thing(world__lock_disarm)', 'change_thing(world__chest_pick)',
       'change_thing(world__chest_lift)']);
     expect(Strongroom.hurt(s)).toEqual([]);
     expect(Strongroom.present(s)).toEqual(expect.arrayContaining(['world__chart', 'world__vial']));
     const take = Strongroom.legal(s).find(c => c.startsWith('take_out(world__chart'))!;
-    await s.leg(take);
+    await Played.leg(s, take);
     expect(Strongroom.fact(s, 'inside', 'world__chart', 'world__chest')).toBe(false);
     expect(s.campaign.state.creatures.some(c => c.state.inventory?.some(i => i.id === 'world__chart'))).toBe(true);
   }, 60000);
   it('springs the needle on whoever opens the lock without dealing with it', async () => {
     const s = await Strongroom.start();
-    await s.leg('go(world__study_door,world__study)');
-    const picked = await s.leg('change_thing(world__chest_pick)');
+    await Played.leg(s, 'go(world__study_door,world__study)');
+    const picked = await Played.leg(s, 'change_thing(world__chest_pick)');
     expect(Strongroom.state(s, 'world__lock')).toBe('world__sprung');
     // It goes for one of them; whether it gets into a hand is the hand's quickness, rolled.
     const pricked = picked.combat.filter(c => c.type === 'action' && c.source?.kind === 'trap');
@@ -71,12 +72,12 @@ describe('containers and what is inside them', () => {
 describe('things hidden until found', () => {
   it('keeps the alcove and what is in it out of reach until the study is searched', async () => {
     const s = await Strongroom.start();
-    await s.leg('go(world__study_door,world__study)');
+    await Played.leg(s, 'go(world__study_door,world__study)');
     expect(Strongroom.legal(s).some(c => c.includes('alcove'))).toBe(false);
     const said = await Strongroom.said(s, 'search(world__study)');
     expect(said).toContain('Behind the hanging map');
     expect(Strongroom.fact(s, 'knows', 'party', 'world__alcove_known')).toBe(true);
-    await s.leg('go(world__alcove_way,world__alcove)');
+    await Played.leg(s, 'go(world__alcove_way,world__alcove)');
     expect(Strongroom.present(s)).toContain('world__rings');
   }, 60000);
   it('says so when a search or a try finds nothing', async () => {
@@ -85,7 +86,7 @@ describe('things hidden until found', () => {
     const searched = await Strongroom.said(s, 'search(world__hall)');
     expect(searched).toContain('Nothing is hidden here but what you can already see.');
     expect(searched).not.toContain('nothing is hidden here');
-    await s.leg('go(world__study_door,world__study)');
+    await Played.leg(s, 'go(world__study_door,world__study)');
     expect(await Strongroom.said(s, 'push(world__wall_map)')).toContain('It does not shift, either way.');
   }, 60000);
 });
@@ -94,7 +95,7 @@ describe('trying things', () => {
   it('shows the pit under the flagstone to a pole, after which the way can be walked round it', async () => {
     const s = await Strongroom.start();
     expect(Strongroom.legal(s)).not.toContain('go(world__vault_way,world__vault)');
-    await s.leg(Strongroom.legal(s).find(c => c.startsWith('take_item(world__long_pole'))!);
+    await Played.leg(s, Strongroom.legal(s).find(c => c.startsWith('take_item(world__long_pole'))!);
     expect(await Strongroom.said(s, 'prod(world__flagstone)')).toContain('a pit bristles with stakes');
     expect(Strongroom.legal(s)).toContain('go(world__vault_way,world__vault)');
     expect(Strongroom.hurt(s)).toEqual([]);
@@ -106,21 +107,21 @@ describe('a pressure plate', () => {
     'go(world__vault_way,world__vault)'];
   async function vault() {
     const s = await Strongroom.start();
-    for (const prefix of into) { await s.leg(Strongroom.legal(s).find(c => c.startsWith(prefix))!); }
-    await s.leg(Strongroom.legal(s).find(c => c.startsWith('light_item(world__brand'))!);
+    for (const prefix of into) { await Played.leg(s, Strongroom.legal(s).find(c => c.startsWith(prefix))!); }
+    await Played.leg(s, Strongroom.legal(s).find(c => c.startsWith('light_item(world__brand'))!);
     return s;
   }
   it('brings the ceiling down on someone when the idol is lifted off it', async () => {
     const s = await vault();
-    const event = await s.leg(Strongroom.legal(s).find(c => c.startsWith('take_out(world__idol'))!);
+    const event = await Played.leg(s, Strongroom.legal(s).find(c => c.startsWith('take_out(world__idol'))!);
     expect(Strongroom.state(s, 'world__ceiling')).toBe('world__fallen');
     // The falling stone is turned on one member, who may dodge it (a save) or not.
     expect(event.combat.some(e => e.type === 'save' || e.type === 'damage')).toBe(true);
   }, 60000);
   it('stays down while something else weighs it', async () => {
     const s = await vault();
-    await s.leg(Strongroom.legal(s).find(c => c.startsWith('put_in(world__sand'))!);
-    await s.leg(Strongroom.legal(s).find(c => c.startsWith('take_out(world__idol'))!);
+    await Played.leg(s, Strongroom.legal(s).find(c => c.startsWith('put_in(world__sand'))!);
+    await Played.leg(s, Strongroom.legal(s).find(c => c.startsWith('take_out(world__idol'))!);
     expect([Strongroom.state(s, 'world__ceiling'), Strongroom.hurt(s)]).toEqual(['world__poised', []]);
   }, 60000);
 });

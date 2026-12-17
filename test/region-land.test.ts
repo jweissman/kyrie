@@ -12,6 +12,7 @@ import { RegionGeography } from '../src/world/region-geography';
 import { Histories } from '../src/world/history/histories';
 import { Atlases } from '../src/world/land/atlas';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { Played } from './support/played';
 
 // A generated region's names and land: no two places so alike a traveller could take one for the other, and a river,
 // a pass and a peak that are places on the way, not words in a description.
@@ -120,7 +121,7 @@ describe('a generated region lies on real land', () => {
     Land.put(s, `region__${pass.way}`);
     let said = '';
     while (s.campaign.state.elapsed < 90) {
-      const e = await s.leg('wait_hour');
+      const e = await Played.leg(s, 'wait_hour');
       said += ` ${(e.perceptions ?? []).map(p => p.text).join(' ')}`;
     }
     expect(said.match(/Night comes down on the/g)?.length).toBe(1);
@@ -141,7 +142,7 @@ describe('a generated region keeps a calendar and weather', () => {
       // To the morning after first light: 6 a.m. is the watch 144 n - 12 of day n.
       while (s.campaign.state.elapsed < 144 * (day + 1) - 11) {
         const ids = PlayerView.choices(s.campaign).map(c => c.choice.id);
-        await s.leg(['wait_for_light', 'wait_for_dark', 'wait_hour'].find(id => ids.includes(id))!);
+        await Played.leg(s, ['wait_for_light', 'wait_for_dark', 'wait_hour'].find(id => ids.includes(id))!);
       }
       const names = PlayerView.choices(s.campaign).map(c => c.choice.name).filter(n => n.includes(river));
       days.push({ sky: sky(), up: up(), risk: names.some(n => n.startsWith(`Risk the ${river}`)) });

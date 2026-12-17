@@ -5,6 +5,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import type { CampaignEvent } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 // What an author can now say in a few words, played: a clerk's key in his coat; the clerk bought and the key left
 // on his desk, lent; that key and no other opening the strongroom; a porter who notices a key taken unlent; a bar
@@ -17,7 +18,7 @@ class House {
   static async act(s: PlaySession, prefix: string): Promise<CampaignEvent> {
     const id = this.legal(s).find(c => c.startsWith(prefix));
     if (!id) { throw new Error(`Not offered: ${prefix} among ${this.legal(s).join(', ')}`); }
-    return s.leg(id);
+    return Played.leg(s, id);
   }
   static holds(s: PlaySession, name: string, ...args: string[]) {
     return s.campaign.world.test(ModuleWriter.call(name, ...args));

@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // One who comes alone knows, wherever in the town they begin, who at its inn would come with them, by name: said only
 // on the town's green, it was never heard by one who began at its shrine (play 7), and alone a mage, a thief or a bard
@@ -29,7 +30,7 @@ describe('one who comes alone', () => {
       const told = () => Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).situation.join(' ');
       expect(told()).toContain(`${town.traveller} there is looking for work`);
       const ask = PlayerView.choices(s.campaign).find(c => c.choice.id.includes(`${traveller}_brings`))!;
-      await s.leg(ask.choice.id);
+      await Played.leg(s, ask.choice.id);
       expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('looking for work');
     }, 120000);
 });

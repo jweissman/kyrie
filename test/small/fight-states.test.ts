@@ -6,6 +6,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { CombatModel } from '../../src/ui/combat-model';
 import type { CombatScreen } from '../../src/presentation/screen-types';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
@@ -27,7 +28,7 @@ class Fought {
     const t = await start(den(level)), c = t.campaign, screens: CombatScreen[] = [];
     await t.play('the den');
     const before = PlayerView.observe(c);
-    const event = await t.session.leg('attack(t__rats)', async (b: unknown) => {
+    const event = await Played.leg(t.session, 'attack(t__rats)', async (b: unknown) => {
       const battle = b as Parameters<typeof CombatModel.build>[0];
       screens.push(CombatModel.build(battle));
       return choose(battle.legalCommands() as unknown as Step[]) as never;

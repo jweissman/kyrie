@@ -21,6 +21,7 @@ import { QuantityDungeon } from './dungeon';
 import { QuantityTwins } from './twins';
 import { RegionUndertown } from '../../src/world/region-undertown';
 import type { Reading } from './measures';
+import { Played } from '../../test/support/played';
 
 // A hundred starts rolled and sampled (the owner, 19 December: "roll 100 random starting environments and sample them;
 // you should have starts in every terrain. Once we have more openings you should hit every opening type. The town you
@@ -107,7 +108,7 @@ export class QuantityStarts {
     // the toll until they are come to), in the world as much, taken up the same way: held, the census had lost them
     // from what a life begins with (OR-9513: 20 to 17).
     const due = PendingPlacements.held(session.campaign).filter(p => p.due !== undefined).map(p => p.id);
-    if (due.length) { await session.leg(`take-up:${due.join(',')}`); }
+    if (due.length) { await Played.leg(session, `take-up:${due.join(',')}`); }
     const { region, placements } = await WorldDrawings.of(seed, Scenarios.source(), {});
     const c = session.campaign, first = region.settlements[0];
     const town = first ? c.module.entities.find(e => e.id === `region__${first.id}`) : undefined;

@@ -12,6 +12,7 @@ import type { AppState, ReaderApp } from '../web/reader/reader-app';
 import { Glanced } from './support/glanced';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { Journey } from '../src/session/journey';
+import { Played } from './support/played';
 
 // The page as Go… sees it, where the company stands now.
 class Page {
@@ -50,7 +51,7 @@ async function taken(level: number): Promise<Glanced> {
   // givers, on the market-place, and this spec is of the one aim's ways.
   await g.to('region__s1_u_yard');
   await g.to(g.s.campaign.world.one('at', 'region__s1_priest')!);
-  await g.s.leg('region__s1_u_pickers_job_ask');
+  await Played.leg(g.s, 'region__s1_u_pickers_job_ask');
   await g.to('region__s1_chandlery');
   // Followed, as the playtester followed it in the Notes.
   Pursuit.follow(g.s.campaign, 'region__s1_u_pickers_job_aim');

@@ -1847,6 +1847,7 @@
     "test/small/one-coordinator.test.ts": 34,
     "test/small/one-flat-level.test.ts": 811,
     "test/small/one-lens-on.test.ts": 1090,
+    "test/small/one-lifecycle.test.ts": 360,
     "test/small/one-map-row.test.ts": 925,
     "test/small/one-menu.test.ts": 1389,
     "test/small/one-offer-a-revision.test.ts": 1250,

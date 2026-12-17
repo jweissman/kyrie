@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Arrivals } from '../support/arrivals';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerView } from '../../src/presentation/player-view';
+import { Played } from '../support/played';
 
 // What the company perceives reads the frame's rows, the one row set of the revision (platform-separation.md's
 // immediate queue, step 4), not a copy of its own: the choices it holds are the frame's own choices, the same objects,
@@ -13,7 +14,7 @@ describe('what the company perceives', () => {
       const rows = PlayerFrame.of(c).rows, seen = PlayerView.observe(c).choices;
       expect(seen.length).toBe(rows.length);
       expect(seen.every((choice, i) => choice === rows[i]!.choice)).toBe(true);
-      await s.leg(Arrivals.way(s, passage));
+      await Played.leg(s, Arrivals.way(s, passage));
     }
   });
 });

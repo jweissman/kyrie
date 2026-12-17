@@ -6,6 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { WrenRecord } from './support/wren-record';
+import { Played } from './support/played';
 
 // A whole first expedition, as it was played by the words on the page (doc/history/missions/14/expedition.md):
 // from the road into Highburgh, the inn and the smith, out over the fell to the mine; the adit level's riddles, its
@@ -55,10 +56,10 @@ class Expedition {
       // A door off a quarter's heart, taken from where the way to that heart is (ways follow topology, OR-8098).
       const via = all().some(x => re.test(x.choice.name)) ? undefined
         : KnownWays.quarterWay(s.campaign, step, all().map(x => ({ command: x.choice.id })));
-      if (via) { await s.leg(via.command); }
+      if (via) { await Played.leg(s, via.command); }
       const c = all().find(x => re.test(x.choice.name));
       if (!c) { throw new Error(`No choice ${step}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-      await s.leg(c.choice.id);
+      await Played.leg(s, c.choice.id);
     }
   }
 }

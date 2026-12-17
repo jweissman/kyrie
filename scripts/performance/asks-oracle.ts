@@ -10,6 +10,7 @@ import { StockOpenings } from '../../src/world/stock-openings';
 import { AsMeant } from '../../test/support/as-meant';
 import { GoldenWalk } from '../../test/support/golden-walk';
 import { HonestPlayer } from '../../test/support/honest-player';
+import { Played } from '../../test/support/played';
 
 // The oracle for a cut in the world's questions (OR-8596): the record after every command, byte for byte, over the
 // golden walk and the lazy placements' walks (eager and lazy), and the glance's continuance and gold over walks by the
@@ -35,7 +36,7 @@ class AsksOracle {
     const walk = [...Array<string>(64).fill('wait_hour(party)'), 'go(party,home__green_road,home__green,home__road)',
       'wait_hour(party)', 'go(party,home__road_far,home__road,home__far_green)', 'wait_hour(party)'];
     const out: string[] = [];
-    for (const c of walk) { await s.perform(c); out.push(`lazy ${lazy} ${this.hash(s.campaign.history)}`); }
+    for (const c of walk) { await Played.perform(s, c); out.push(`lazy ${lazy} ${this.hash(s.campaign.history)}`); }
     return out;
   }
   // As test/lazy-placements extends its sessions.

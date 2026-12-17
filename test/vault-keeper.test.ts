@@ -6,6 +6,7 @@ import { Pursuit } from '../src/session/pursuit';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // The keeper of the sealed vault, on the first quarter hour's walk (the World agent's, 21 November: iscoed, the debt,
 // a warrior). At the vault the keeper warns; the gold is the answer to it (the attack), not the way out; drawn back to
@@ -24,8 +25,8 @@ describe('the keeper of the vault', () => {
     const opened = q.steps.findIndex(x => x.command === 'region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
     expect(opened).toBeGreaterThan(0);
     const s = await AutoplayRun.start(spec, AutoplayRun.empty()), c = s.campaign;
-    for (const a of asked) { for (const x of KnownWays.quarterFirst(s.campaign, a)) { await s.leg(x); } }
-    for (const x of q.steps.slice(0, opened + 1)) { await s.leg(x.command); }
+    for (const a of asked) { for (const x of KnownWays.quarterFirst(s.campaign, a)) { await Played.leg(s, x); } }
+    for (const x of q.steps.slice(0, opened + 1)) { await Played.leg(s, x.command); }
     const look = () => {
       Pursuit.follow(c, 'region__s1_u_vault_sought');
       const screen = ScreenModel.build(c), g = Narrator.leaf(c, screen).glance!;
@@ -34,14 +35,14 @@ describe('the keeper of the vault', () => {
     };
     // At the vault the keeper would end a lone first-level warrior: the page leads away from it, never into it
     // (OR-412), and the attack is still there to be chosen, asked.
-    await s.leg('go(region__s1_u_vault_stair,region__s1_u_vault)');
+    await Played.leg(s, 'go(region__s1_u_vault_stair,region__s1_u_vault)');
     const vault = look();
     expect(vault.place).toBe('the sealed vault');
     expect(vault.led).not.toContain('region__s1_u_keeper/0:Attack');
     expect(vault.gold).not.toContain('region__s1_u_keeper/0:Attack');
     expect(PlayerView.choices(c).some(x => x.choice.id.startsWith('attack(region__s1_u_keeper'))).toBe(true);
     // Back in the undercroft, the stair down is no step of the aim's, and the need says why.
-    await s.leg('go(region__s1_u_vault_stair,region__s1_u_undercroft)');
+    await Played.leg(s, 'go(region__s1_u_vault_stair,region__s1_u_undercroft)');
     const undercroft = look();
     expect(undercroft.place).toBe('the undercroft');
     expect(undercroft.gold).toEqual([]);

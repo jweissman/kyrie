@@ -6,6 +6,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Frontier } from '../src/world/frontier';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The Dorothea (doc/imbar/07-voyage.md): a real passage between separated landmasses on the existing travel system.
 // The ship is a thing that is somewhere; the company walks her decks; the clock moves her through five stations.
@@ -192,7 +193,7 @@ describe('The Dorothea, in the ordinary world', () => {
     await GeneratedWorld.travel(s, 'gate_tolleth');
     await frontier.expand(s.campaign);
     const c = PlayerView.choices(s.campaign).find(x => /^Take the road on into/.test(x.choice.name))!;
-    await s.leg(c.choice.id);
+    await Played.leg(s, c.choice.id);
     const t0 = Math.ceil(s.campaign.state.elapsed / 144) * 144;
     await j.play('^To Tolleth quay', 'Ask Captain Bascom for passage', 'Pay Captain Bascom six', "^To the Dorothea's waist");
     j.assert('ptolleth__seaQuiet', 'ptolleth__hull'); // a fixed timeline: the sea table is off here

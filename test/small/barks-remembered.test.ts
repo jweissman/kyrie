@@ -5,6 +5,7 @@ import { Journey } from '../../src/session/journey';
 import { Barks } from '../../src/narrative/barks';
 import { Battle } from '../../src/battle';
 import { CombatTelling } from '../../src/ui/combat-telling';
+import { Played } from '../support/played';
 
 // What a companion says in a fight is remembered past it (CL-37: "Gesk sneers: 'Pathetic.'" in three fights running):
 // the lines said are kept in the campaign's record of what has been told (CampaignEvent.voiced, kind bark), and a
@@ -34,13 +35,13 @@ async function fights(remember = true, seed = 'tiny'): Promise<Fight[]> {
       const choices = () => Journey.of(session, true).choices();
       let battle: Battle | undefined;
       const attack = choices().find(c => /^attack\(/.test(c.command))!.command;
-      const event = await session.leg(attack, b => { battle = b; return PlaySession.auto(b); });
+      const event = await Played.leg(session, attack, b => { battle = b; return PlaySession.auto(b); });
       const barks = (event.voiced ?? []).filter(v => v.kind === 'bark');
       const told = battle ? CombatTelling.exchanges(battle.events, battle.state).map(t => t.text).join(' ') : '';
       out.push({ ids: barks.map(v => v.id), texts: barks.map(v => v.text), told });
       session = PlaySession.resume(JSON.parse(JSON.stringify(session.checkpoint())) as ReturnType<PlaySession['checkpoint']>);
       const on = choices().find(c => c.command.includes(`den${i + 1})`));
-      if (on) { await session.leg(on.command); }
+      if (on) { await Played.leg(session, on.command); }
     }
     return out;
   } finally { Battle.prototype.heard = heard; }

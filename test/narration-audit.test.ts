@@ -8,6 +8,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator, type Leaf } from '../src/presentation/narrator';
 import { ObservationText } from 'kyr-lang';
 import { Expressions } from '../src/rules/expressions';
+import { Played } from './support/played';
 
 // What the page tells, checked over a seeded walk through fresh countries, as a player would read it: nothing said
 // twice on one page; nobody speaking who is not there; no animal speaking; no id or unfilled blank; no true name of a
@@ -59,7 +60,7 @@ class Audit {
         .flatMap(c => this.favoured.test(c.choice.id) ? [c, c, c] : [c]);
       if (!choices.length) { break; }
       const c = choices[rng.number(`1d${choices.length}`) - 1]!, before = PlayerView.observe(s.campaign);
-      const was = this.present(s), event = await s.leg(c.choice.id);
+      const was = this.present(s), event = await Played.leg(s, c.choice.id);
       const feedback = ActionFeedbackView.read(s.campaign, event, before), now = this.present(s);
       const moved = before.location?.id !== s.campaign.world.one('at', 'party');
       const told = { event, feedback, said: c.choice.name, moved };

@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { ModuleWriter, type Change } from 'kyr-lang';
+import { Played } from './support/played';
 
 // Generated worlds are held to what an author's adventure is: they lint without an error. Linting them as the
 // architecture review asked of hazards found that a1's and wren's arcane symbols, an Orsino wonder, applied a focus
@@ -32,6 +33,6 @@ describe('a generated world', () => {
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) },
       { kind: 'retract', call: ModuleWriter.call('unlit', room) }]));
     const meet = PlayerView.choices(s.campaign).find(x => /the glowing symbols$/.test(x.choice.name))!;
-    expect((await s.leg(meet.choice.id)).result).toBe('success');
+    expect((await Played.leg(s, meet.choice.id)).result).toBe('success');
   }, 360000);
 });

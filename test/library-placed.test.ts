@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
 import { Countries } from '../src/world/countries';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The last five adventures no world reached (OR-420), placed together as provinces of the first country, as every
 // adventure is (Mission 18's Gate B): the Eel Bell and the Rain-Gourd by the sea to the east, A Voice for Hexworth on
@@ -34,7 +35,7 @@ describe('the last of the library, placed', () => {
     expect(s.campaign.installed).toContain('praingourd');
     const road = PlayerView.choices(s.campaign).find(x => x.choice.id.endsWith(',praingourd__headland)'));
     expect(road?.choice.id).toBeDefined();
-    await s.leg(road!.choice.id);
+    await Played.leg(s, road!.choice.id);
     expect(s.campaign.world.one('at', 'party')).toBe('praingourd__headland');
     expect(s.campaign.module.entities.some(e => e.id === 'praingourd__oyelle')).toBe(true);
   }, 900000);

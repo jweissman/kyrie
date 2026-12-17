@@ -9,6 +9,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import { MapMenu } from '../web/reader/map-menu';
 import { GoldenWalk } from './support/golden-walk';
 import { Heard } from './support/heard';
+import { Played } from './support/played';
 
 // The map's menu is the engine's journeys of the map (OR-152; MT-18): every place Doable sets out for from the map is
 // one row (MapRows), ranked by the engine, and each is reached by a row a page at a time (MapMenu.paged), where the
@@ -42,7 +43,7 @@ describe('the map\'s rows', () => {
   // first page had been steps alone).
   it('enter the town on the company\'s own stretch first, then journeys before steps', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Wenna', '--earned']));
-    for (const go of ['travel:region__s2_green', 'travel:region__t90', 'travel:region__t89']) { await journey.session.leg(go); }
+    for (const go of ['travel:region__s2_green', 'travel:region__t90', 'travel:region__t89']) { await Played.leg(journey.session, go); }
     const r = new Runner(journey.session);
     r.said();
     const c = r.session.campaign, rows = MapRows.of(r.leaf!.glance!, Itineraries.charted(c, ScreenModel.build(c)));

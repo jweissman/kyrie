@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import { RuleWords } from '../../src/narrative/rule-words';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -31,7 +32,7 @@ async function mornings(session: PlaySession, n: number): Promise<string[][]> {
     const day: string[] = [];
     for (const wait of ['wait_for_dark', 'wait_for_light', ...Array(7).fill('wait_hour')] as string[]) {
       if (!session.campaign.offered().some(a => a.id === `${wait}(party)`)) { continue; }
-      day.push(...RuleWords.said(await session.leg(`${wait}(party)`)).map(p => p.text));
+      day.push(...RuleWords.said(await Played.leg(session, `${wait}(party)`)).map(p => p.text));
     }
     out.push(day);
   }

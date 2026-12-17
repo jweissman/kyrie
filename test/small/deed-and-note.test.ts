@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { PlayTranscript } from '../../src/session/play-transcript';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
+import { Played } from '../support/played';
 
 // One act that is both a deed and a note (NP-03: Notes and Story as two projections over different records), asserted
 // alike in both: the Story tells the company's act and puts what it knows by it in the margin; the Notes keep the
@@ -31,7 +32,7 @@ const verge = `
   Goal false.`;
 // The act done as the page does it, and the Story's entry for it (see EngineHost.perform).
 const act = async (t: Tiny, command: string) => {
-  const c = t.campaign, before = PlayerView.observe(c), event = await t.session.leg(command);
+  const c = t.campaign, before = PlayerView.observe(c), event = await Played.leg(t.session, command);
   const entry = PlayTranscript.entry(event, ActionFeedbackView.read(c, event, before), { id: c.history.length,
     said: '', move: false, moved: false, place: 'verge', placeName: 'the verge', elapsed: event.elapsed, named: true });
   t.look();

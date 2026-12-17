@@ -7,6 +7,7 @@ import { GeneratedWorld } from './support/generated';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 // A module installed after a campaign began counts its days from the first morning after it was installed (see
 // placed-days.test.ts for why a morning). Eighteen days in, the country beyond a march is drawn when the company
@@ -22,7 +23,7 @@ class Late {
     const s = await PlaySession.start(w.path, seed, w.source);
     (s.campaign as unknown as { current: { elapsed: number } }).current.elapsed = 18 * 144;
     GeneratedWorld.put(s, `edge_${side}`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await new Frontier(seed, NodeBundleSource.shared).expand(s.campaign);
     return s;
   }
@@ -63,7 +64,7 @@ describe('a module installed late', () => {
     for (const rule of timed) {
       expect(Number(Late.fixed.exec(JSON.stringify(rule.when))![1])).toBeGreaterThan(18 * 144);
     }
-    const said = await s.leg('wait') as { perceptions?: { text: string }[] };
+    const said = await Played.leg(s, 'wait') as { perceptions?: { text: string }[] };
     expect(said.perceptions?.some(p => /has died/.test(p.text)) ?? false).toBe(false);
   }, 120000);
   it('counts its own time from when it was installed', async () => {
@@ -83,7 +84,7 @@ describe('a module installed late', () => {
     for (const rule of running) {
       expect(Number(Late.own.exec(JSON.stringify(rule.when))![1])).toBeGreaterThanOrEqual(18 * 144);
     }
-    const said = await s.leg('wait') as { perceptions?: { text: string }[] };
+    const said = await Played.leg(s, 'wait') as { perceptions?: { text: string }[] };
     expect(said.perceptions?.some(p => /has died|gone out on the road alone/.test(p.text)) ?? false).toBe(false);
   }, 120000);
 });

@@ -12,6 +12,7 @@ import { Glanced } from './support/glanced';
 import { MapView } from '../web/reader/map-view';
 import { Travel } from '../src/session/travel';
 import { Itineraries } from '../src/presentation/itinerary';
+import { Played } from './support/played';
 
 // What the page shows is what the engine can do (the architecture review's P0): every choice drawn either executes, its
 // command one the engine offers now, or is an explicit refusal, saying why; each says what kind of act it is, and the
@@ -60,7 +61,7 @@ describe('the choices on the page', () => {
     // And one is set out on, as the map does: a plan alone would not find a journey the campaign refuses. It may be
     // met on the way (a road's meeting stops it); it is never refused.
     const to = offered[0]!.command!.slice('travel:'.length), from = s.campaign.world.one('at', 'party');
-    const done = await Travel.go({ campaign: s.campaign, perform: (c: string) => s.perform(c) }, to);
+    const done = await Travel.go({ campaign: s.campaign, perform: (c: string) => Played.perform(s, c) }, to);
     expect(done.legs.length).toBeGreaterThan(0);
     expect(s.campaign.world.one('at', 'party')).not.toBe(from);
   }, 120000);

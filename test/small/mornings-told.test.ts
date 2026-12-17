@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import type { CampaignEvent } from '../../src/campaign/campaign';
 import { Voice } from '../../src/narrative/voice';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -27,7 +28,7 @@ async function days(session: PlaySession, n: number): Promise<{ dawns: string[];
   for (let i = 0; i < n; i++) {
     for (const [wait, into] of [['wait_for_dark', out.dusks], ['wait_for_light', out.dawns]] as const) {
       const act = `${wait}(party)`;
-      if (session.campaign.offered().some(a => a.id === act)) { into.push(day(await session.leg(act))?.text ?? ''); }
+      if (session.campaign.offered().some(a => a.id === act)) { into.push(day(await Played.leg(session, act))?.text ?? ''); }
     }
   }
   return out;

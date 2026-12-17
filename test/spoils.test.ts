@@ -4,6 +4,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { Journey } from '../src/session/journey';
 import { PlayerView } from '../src/presentation/player-view';
 import type { CreatureStore } from '../src/creature-store';
+import { Played } from './support/played';
 
 // What the slain leave (M19-92, G12): a footpad cut down on the lane leaves there what he carried, his arms and his
 // jerkin, to be taken as anything lying there is; nothing had been left by the slain, and a person's gear was no
@@ -29,7 +30,7 @@ describe('what the slain leave', () => {
     const take = PlayerView.choices(s.campaign).filter(c => /^Collect /.test(c.choice.name));
     expect(take.length).toBe(carried.length);
     const first = take[0]!.choice.id.split(',')[1]!;
-    await s.leg(take[0]!.choice.id);
+    await Played.leg(s, take[0]!.choice.id);
     expect(s.campaign.world.one('at', first)).toBeUndefined();
   }, 60000);
 });

@@ -17,6 +17,7 @@ import { CostScope } from './cost-scope';
 import type { Screen } from '../../src/presentation/screen-types';
 import { Horizon } from './horizon';
 import { KyrOracle } from './kyr-oracle';
+import { Played } from './played';
 
 // The smallest world a rule can be proved in (Mission 21, Phase 0): one Kyr module written in the spec (see
 // SingleModule), on the shared rules, started in a tenth of a second in a process that has started one (0.22 s warm
@@ -104,7 +105,8 @@ export class Tiny {
   }
   // A command by its id, as the page sends it, told as the page tells it.
   async perform(command: string): Promise<this> {
-    const c = this.campaign, before = PlayerView.observe(c), event = await this.within(() => this.session.leg(command));
+    const c = this.campaign, before = PlayerView.observe(c);
+    const event = await this.within(() => Played.leg(this.session, command));
     this.oracle?.performed(command, this.world, this.came);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     // Charted, as the page's frame is (Itineraries.charted): the page draws the map from it.

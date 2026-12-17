@@ -7,6 +7,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { KyrLint } from '../src/cli/kyr-lint';
+import { Played } from './support/played';
 
 // The authoring guide's example, extracted from its code blocks, installed beside the real rules and played.
 class Guide {
@@ -38,22 +39,22 @@ describe('the authoring guide', () => {
   it('plays: the inn and the chandlery trade, the ford takes time, the grille yields to the locksmith', async () => {
     const s = await PlaySession.start(campaign, 'guide', NodeBundleSource.shared);
     expect(Guide.legal(s).some(c => c.startsWith('camp'))).toBe(false);
-    await s.leg('go(world__chandlery_door,world__counter)');
+    await Played.leg(s, 'go(world__chandlery_door,world__counter)');
     expect(Guide.legal(s)).toContain('buy_item(world__osk_rope_1,world__member_party_1)');
     expect(Guide.legal(s)).toContain('buy_goods(rations,world__osk)');
     expect(Guide.legal(s)).toContain('take_healing(world__osk,world__osk_healing)');
-    for (const c of ['go(world__chandlery_door,world__green)', 'go(world__heron_door,world__taproom)']) { await s.leg(c); }
+    for (const c of ['go(world__chandlery_door,world__green)', 'go(world__heron_door,world__taproom)']) { await Played.leg(s, c); }
     expect(Guide.legal(s)).toContain('take_lodging(world__wenna_lodging,world__wenna)');
     const start = s.campaign.state.elapsed;
-    for (const c of ['go(world__heron_door,world__green)', 'go(world__shore_path,world__strand)']) { await s.leg(c); }
+    for (const c of ['go(world__heron_door,world__green)', 'go(world__shore_path,world__strand)']) { await Played.leg(s, c); }
     // A minute through the door, an hour on the shore path.
     expect(s.campaign.state.elapsed - start).toBe(6);
     expect(Guide.legal(s)).toContain('camp(world__strand)');
     for (const c of ['go(world__ford,world__porch)', 'go(world__chapel_door,world__nave)',
-      'go(world__crypt_stair,world__stair_foot)']) { await s.leg(c); }
+      'go(world__crypt_stair,world__stair_foot)']) { await Played.leg(s, c); }
     expect(Guide.legal(s)).toContain('change_thing(world__grille_pick)');
-    await s.leg('change_thing(world__grille_pick)');
-    await s.leg('go(world__ossuary_arch,world__ossuary)');
+    await Played.leg(s, 'change_thing(world__grille_pick)');
+    await Played.leg(s, 'go(world__ossuary_arch,world__ossuary)');
     expect(s.campaign.world.test({ kind: 'call', name: 'state', args: ['rescue__guest', 'rescue__pinned'] })).toBe(true);
   }, 60000);
   it('gives authored people the mechanics their ancestry, class, traits and equipment name', async () => {

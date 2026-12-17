@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The kingdom that came after the makers left works of its own, in its own letters, which the folk can read: an
 // abbey (a1), whose brothers copied the makers' inscriptions and wrote a glossary of the old script; a keep (ash),
@@ -17,7 +18,7 @@ class Later {
   static async choose(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   static has(s: PlaySession, pattern: RegExp) {
     return PlayerView.choices(s.campaign).some(x => pattern.test(x.choice.name));
@@ -31,11 +32,11 @@ describe('the later kingdom\'s works', () => {
   it('an abbey\'s glossary lets a company with no scholar read the old script', async () => {
     const { w, s } = await Later.start('a1'), abbey = w.report.region.sites.find(x => x.work?.plan === 'abbey')!;
     GeneratedWorld.put(s, `${abbey.id}_chapter`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await Later.choose(s, /^Blow the dust off the chronicle/);
     expect(Later.knows(s, 'history_successors')).toBe(true);
     GeneratedWorld.put(s, `${abbey.id}_scriptorium`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     // Without the old script the copies cannot be read.
     expect(Later.has(s, /^Read the copied inscriptions/)).toBe(false);
     await Later.choose(s, /^Pick the book-press's lock/);
@@ -46,26 +47,26 @@ describe('the later kingdom\'s works', () => {
     // The copies say who the old people were; how they ended is cut in the oldest stone, which the brothers made
     // their altar.
     expect([Later.knows(s, `history_${first}`), Later.knows(s, `history_${first}_fate`)]).toEqual([true, false]);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Later.knows(s, `${great.id}_found`)).toBe(false);
     GeneratedWorld.put(s, `${abbey.id}_church`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await Later.choose(s, /^Read the old script on the back of the altar/);
     expect(Later.knows(s, `history_${first}_fate`)).toBe(true);
     // The whole story of the first makers shows the way to the greatest of their works, which no one told of.
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Later.knows(s, `${great.id}_found`)).toBe(true);
   }, 60000);
   it('a keep\'s roll tells how the kingdom fell, and its wall shows the way to another site', async () => {
     const { w, s } = await Later.start('ash'), keep = w.report.region.sites.find(x => x.work?.plan === 'keep')!;
     GeneratedWorld.put(s, `${keep.id}_solar`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const read = await Later.choose(s, /^Untie the castle roll/) as { perceptions?: { text: string }[] };
     const fell = /eleven times|horses, one by one|cut in two|ships in sight/;
     expect(read.perceptions!.some(p => fell.test(p.text))).toBe(true);
     expect(Later.knows(s, 'history_successors')).toBe(true);
     GeneratedWorld.put(s, `${keep.id}_walk`);
-    const seen = await s.leg('wait') as { perceptions?: { text: string }[] };
+    const seen = await Played.leg(s, 'wait') as { perceptions?: { text: string }[] };
     expect(seen.perceptions!.some(p => /Far off to the .* the lord's men would have seen/.test(p.text))).toBe(true);
     expect(w.report.region.sites.some(x => x !== keep && Later.knows(s, `${x.id}_found`))).toBe(true);
   }, 60000);

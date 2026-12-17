@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Played } from './support/played';
 
 // A transcript keeps what the game was after each step, and a replay or a game opened is held to it (the architecture
 // review's H6: determinism was asserted, not verified, and a replay that came out otherwise went on as if it had not).
@@ -9,7 +10,7 @@ class Steps {
   static async played() {
     const s = await this.start();
     for (const command of ['go(world__byre_door,world__byre)', 'wait', 'go(world__byre_door,world__yard)']) {
-      await s.leg(command);
+      await Played.leg(s, command);
     }
     return s;
   }

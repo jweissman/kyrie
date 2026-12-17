@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter, type Change } from 'kyr-lang';
+import { Played } from './support/played';
 
 // A makers' work holds more than its plan's one keeper and two treasures: a den of its country's beasts in one of its
 // rooms, and in another something put by later, found only by searching there (the owner, 31 October: interiors
@@ -22,9 +23,9 @@ describe('a makers\' work, stocked', () => {
     expect(takes()).toEqual([]);
     // The barrow is dark: a light first, as anyone going down would.
     const light = PlayerView.choices(c).find(x => /^Light /.test(x.choice.name));
-    if (light) { await s.leg(light.choice.id); }
+    if (light) { await Played.leg(s, light.choice.id); }
     const search = PlayerView.choices(c).find(x => x.choice.id.startsWith('search('))!;
-    const said = (await s.leg(search.choice.id)).response ?? '';
+    const said = (await Played.leg(s, search.choice.id)).response ?? '';
     expect(c.world.test(ModuleWriter.call('knows', 'party', 'region__w1_cache_found'))).toBe(true);
     expect(said + JSON.stringify(PlayerView.observe(c))).toMatch(/loose/);
     expect(takes().length).toBeGreaterThan(0);
@@ -41,7 +42,7 @@ describe('a makers\' work, stocked', () => {
     await GeneratedWorld.travel(s, site.id);
     const after = xp();
     expect(after - before).toBeGreaterThanOrEqual(20);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await GeneratedWorld.travel(s, w.report.region.settlements[0]!.id + '_green');
     await GeneratedWorld.travel(s, site.id);
     expect(xp()).toBe(after);

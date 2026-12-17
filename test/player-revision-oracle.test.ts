@@ -15,6 +15,7 @@ import { TravelCensus } from '../scripts/travel-census';
 import { AsMeant } from './support/as-meant';
 import { GoldenWalk } from './support/golden-walk';
 import type { Campaign } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 // What a player revision keeps is what would be worked out afresh (OR-740's first slice): with PlayerRevision.keeping
 // off, every reading (the frame's rows, what is perceived and its chronicle, the knowledge door, what is withheld) is
@@ -58,7 +59,7 @@ describe('a player revision, kept or afresh', () => {
     let stops = 0;
     for (const to of TravelCensus.far(s.campaign, 2).slice(0, 3)) {
       for (let tries = 0; tries < 4; tries++) {
-        await s.leg(`travel:${to.id}`);
+        await Played.leg(s, `travel:${to.id}`);
         await same(s.campaign); stops++;
         const done = s.journeyed!;
         if (done.arrived || !done.legs.length) { break; }

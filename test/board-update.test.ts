@@ -5,6 +5,7 @@ import { BoardField } from '../web/reader/board-field';
 import { BoardModel } from '../web/reader/board/board-model';
 import { Glanced } from './support/glanced';
 import { Heard } from './support/heard';
+import { Played } from './support/played';
 
 // The map updated in place at a journey's end, not made again (OR-91's rest: a board made again whole held the page
 // 1.3-1.6 s without a GPU). Each of a1's first journeys, the land the board is given before and after: the same
@@ -25,7 +26,7 @@ describe('the map at a journey\'s end', () => {
     let changed = 0, made = 0;
     for (const way of ways) {
       const before = land();
-      await Travel.go({ campaign: journey.campaign, perform: (c: string) => journey.session.leg(c) },
+      await Travel.go({ campaign: journey.campaign, perform: (c: string) => Played.leg(journey.session, c) },
         way.id);
       const after = land(), [a, b] = [BoardModel.of(before), BoardModel.of(after)], change = BoardModel.change(a, b);
       // The same country: never a new board, whatever roads and places come to be known.

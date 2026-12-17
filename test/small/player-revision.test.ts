@@ -13,6 +13,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import { Costs, type Stage } from '../../src/costs';
 import { Runner } from '../../src/cli/runner';
 import type { Campaign } from '../../src/campaign/campaign';
+import { Played } from '../support/played';
 
 // One player revision (OR-740's first slice): one value for a campaign as it stands, which the frame, what is
 // perceived, the knowledge door and what is withheld (a skill lacked, coin short, a service refused) each read, in
@@ -57,7 +58,7 @@ describe('a player revision', () => {
     const world = PlayerRevision.of(c), after = readings(c);
     expect(world).not.toBe(revision);
     for (const k of Object.keys(before) as (keyof typeof before)[]) { expect(after[k]).not.toBe(before[k] as never); }
-    await s.leg(Arrivals.way(s, 'p1'));
+    await Played.leg(s, Arrivals.way(s, 'p1'));
     const moved = PlayerRevision.of(c);
     expect(moved).not.toBe(world);
     // The log's last entry written again, the world as it was: what is perceived (the chronicle) turns on it.
@@ -74,7 +75,7 @@ describe('a player revision', () => {
     const s = await Arrivals.start(), c = s.campaign, revision = PlayerRevision.of(c), frame = PlayerFrame.of(c);
     expect(revision.question).toEqual({ kind: 'place', focus: { kind: 'place' } });
     expect(revision.session.focus).toBe(s.focus);
-    await s.perform('focus:page:1');
+    await Played.perform(s, 'focus:page:1');
     const turned = PlayerRevision.of(c);
     expect(turned).not.toBe(revision);
     expect(turned.question).toEqual({ kind: 'place', focus: { kind: 'place', page: 1 } });
@@ -82,7 +83,7 @@ describe('a player revision', () => {
     expect(PlayerFrame.of(c)).not.toBe(frame);
     expect(PlayerFrame.of(c).rows).toBe(frame.rows);
     expect(PlayerRevision.of(c)).toBe(turned);
-    await s.perform('focus:place');
+    await Played.perform(s, 'focus:place');
     expect(PlayerRevision.of(c)).not.toBe(turned);
     expect(PlayerRevision.of(c).question.focus).toEqual({ kind: 'place' });
   });
@@ -102,7 +103,7 @@ describe('a player revision', () => {
       const kept = plain(c), fresh = afresh(() => plain(c));
       expect(fresh).toEqual(kept);
       expect(afresh(() => PlayerRevision.of(c))).not.toBe(afresh(() => PlayerRevision.of(c)));
-      await s.leg(Arrivals.way(s, passage));
+      await Played.leg(s, Arrivals.way(s, passage));
     }
   });
   // The sixth review's third step (OR-2060): the screen, the narrator's leaf (and its glance) and the menu tree are
@@ -146,7 +147,7 @@ describe('a player revision', () => {
   it('works out again only what turns on the question where the question alone changes', async () => {
     const s = await Arrivals.start(), c = s.campaign, before = read(c), frame = PlayerFrame.of(c);
     let after!: ReturnType<typeof read>;
-    await s.perform('focus:page:1');
+    await Played.perform(s, 'focus:page:1');
     expect(built(['screen', 'leaf', 'menu', 'rows', 'observe'], () => { after = read(c); }))
       .toEqual({ screen: 0, leaf: 0, menu: 0, rows: 0, observe: 0 });
     expect(PlayerRevision.of(c).question.focus).toEqual({ kind: 'place', page: 1 });

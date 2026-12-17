@@ -7,6 +7,7 @@ import { Frontier } from '../src/world/frontier';
 import { WorldGrid } from '../src/world/world-grid';
 import { RegionGeography } from '../src/world/region-geography';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The road across a march is told by the two countries it runs between, what falls behind and what begins, not by
 // the far country's land alone (the register's NAV-07). a1: Marshfen, a fen; west of it, whatever the seed makes.
@@ -17,7 +18,7 @@ describe('the road across a march', () => {
     await GeneratedWorld.travel(s, 'edge_west');
     await frontier.expand(s.campaign);
     const road = PlayerView.choices(s.campaign).find(c => /^Take the road across the march/.test(c.choice.name))!;
-    const event = await s.leg(road.choice.id);
+    const event = await Played.leg(s, road.choice.id);
     const land = (event.voiced ?? []).find(v => v.kind === 'journey-land');
     const behind = RegionGeography.terrain(w.report.region.terrain), ahead = RegionGeography.terrain(WorldGrid.drawn('a1', -1, 0).terrain);
     expect(land?.id).toMatch(/^journey-land\.march\./);

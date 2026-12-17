@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Calamy, C } from './support/calamy';
 import type { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from './support/played';
 
 // The Road and the company's voices (doc/imbar/adventures/parliament-of-books.md), played by the labels a player sees:
 // the dead-letter hook at the Hithe stairs, the post-house under the drowned ridge at dead low water, the Undelivered
@@ -82,7 +83,7 @@ describe('A Parliament of Books: the Road', () => {
       const legal = b.legalCommands();
       return Promise.resolve(legal.find(c => c.ability === 'melee') ?? legal.find(c => c.ability !== 'flee') ?? legal[0]!);
     };
-    const event = await j.session.leg(attack.command, fighter as never);
+    const event = await Played.leg(j.session, attack.command, fighter as never);
     expect(event.combat.some(e => e.type === 'end')).toBe(true);
     const r = j.campaign.readout;
     const fallen = r.creatures.filter(c => r.partyIds.includes(c.id) && !c.state.hp).length;

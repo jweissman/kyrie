@@ -8,6 +8,7 @@ import { RegionZones } from '../src/world/region-zones';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
 import { Intentions } from '../src/ui/intentions';
+import { Played } from './support/played';
 
 // Wild country is ground, not a list of rooms. a1's Oakhurst: landmarks where they stand on the land, joined by
 // trails; a way into it from every road and settlement it borders, so it can be crossed and come out somewhere else;
@@ -27,7 +28,7 @@ class Wood {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern}: ${this.ways(s).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
 }
 
@@ -71,7 +72,7 @@ describe('wild country', () => {
   it('can be crossed: its edge leads to more than one road or settlement', async () => {
     const { s } = await Wood.start();
     GeneratedWorld.put(s, 'z3_edge');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const out = PlayerView.choices(s.campaign)
       .filter(c => /_green\)$/.test(c.choice.id) || /^Take .* to the ([\w-]+ )?road /.test(c.choice.name));
     expect(out.length).toBeGreaterThanOrEqual(2);
@@ -79,7 +80,7 @@ describe('wild country', () => {
   it('can be struck across between places the company has been, can lose it, and lets it find its way again', async () => {
     const { s } = await Wood.start();
     GeneratedWorld.put(s, 'z3_edge');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await Wood.take(s, /to the charcoal-burners' clearing in Oakwood$/);
     await Wood.take(s, /to the old bank( in Oakwood)?$/);
     expect(s.campaign.world.one('at', 'party')).toBe('region__z3_deep');
@@ -108,7 +109,7 @@ describe('wild country', () => {
     const view = zone && RegionZones.landmarks(region, zone).find(l => l.view);
     expect(view).toBeDefined();
     GeneratedWorld.put(s, view!.id);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await Wood.take(s, /^Climb up and look out over/);
     expect(s.campaign.world.test(ModuleWriter.call('knows', 'party', `region__${zone!.id}_mapped`))).toBe(true);
   }, 60000);
