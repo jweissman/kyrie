@@ -22,7 +22,8 @@ class Counter {
     const plate = Counter.buy('Plate mail', 100, { disabled: 'It costs 100 coin, and you have 12.' });
     delete plate.command;
     const spear = Counter.buy('A spear', 3, { command: undefined, children: [
-      { id: 's:wenna', label: 'for Wenna · better than your club', tone: 'person', command: 'buy_item(spear,wenna)' },
+      { id: 's:wenna', label: 'for Wenna · better than your club', tone: 'person', command: 'buy_item(spear,wenna)',
+        versus: 'better than your club' },
       { id: 's:bran', label: 'for Bran', tone: 'person', command: 'buy_item(spear,bran)' }] });
     const rest = Array.from({ length: spikes }, (_, i) => Counter.buy(`A spike ${i + 1}`, 1));
     const wares: Ware[] = [{ name: 'torch', price: 1, stock: 8, kind: 'torch', buy: torch },

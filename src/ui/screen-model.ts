@@ -33,6 +33,8 @@ import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation
 import { ScreenKnowledge } from './screen-knowledge';
 import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
+import { WaresStacked } from './wares-stacked';
+import { ChoiceWording } from '../presentation/choice-wording';
 
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
@@ -83,6 +85,7 @@ export class ScreenModel {
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
       tell: ScreenModel.tell, bearer, ...Exposure.of(world), ...view.party.length === 1 ? { solo: true } : {},
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
+      odds: ChoiceWording.of.bind(ChoiceWording, campaign),
       ...bare ? { rows: true as const } : { ground, ...foresight },
       catalog, ...(view.actor ? { carrier: Carriers.carrier.bind(null, catalog, world, view.actor) } : {}) });
     const here = view.location?.id ?? '', passages = new Passages(entities, world, view.actor);
@@ -98,7 +101,7 @@ export class ScreenModel {
     // A word of the rules said to them (OR-9500: asking them to join) is not something to ask them.
     const asked = new Set(frame.offered.flatMap(a => a.speaker && !a.addressee ? [a.speaker] : []));
     // Each person in the one painting they are met in wherever they are (see Portraits).
-    const rows = this.stack(view.present.map(p => ({ ...this.target(p, grouped, world, { dark, campaign }),
+    const rows = WaresStacked.of(view.present.map(p => ({ ...this.target(p, grouped, world, { dark, campaign }),
       ...this.marks(p.id, { along, stakes, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
       ...scene.says.has(p.id) ? { says: scene.says.get(p.id)! } : {},
       ...CharacterSheets.recruit(campaign, p.id, grouped.targets.get(p.id) ?? []) })));
@@ -271,17 +274,6 @@ export class ScreenModel {
       + (ItemUses.dry(items) ? ' · a lamp, and no oil for it' : '') };
   }
   private static count(items: ItemRow[], kind: string): number { return items.filter(i => i.kind === kind).length; }
-  // Identical wares on one shelf read as one row with a count; acting on the row acts on one of them.
-  private static stack(rows: TargetRow[]): TargetRow[] {
-    const out: TargetRow[] = [];
-    for (const row of rows) {
-      const twin = row.kind === 'thing' && row.note === 'for sale' ? out.find(o => o.name === row.name && o.note?.startsWith('for sale')) : undefined;
-      if (!twin) { out.push(row); continue; }
-      const count = Number(/×(\d+)/.exec(twin.note!)?.[1] ?? 1) + 1;
-      twin.note = `for sale ×${count}`;
-    }
-    return out;
-  }
   private static look(catalog: ItemCatalog,
     members: NonNullable<PlayerSnapshot['present'][number]['members']>): string | undefined {
     const standing = members.filter(m => m.hp > 0);

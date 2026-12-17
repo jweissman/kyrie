@@ -22,7 +22,7 @@ export interface Choice {
   // at the corn-store padlock"), set where the engine joins them, never cut out of the label (OR-5201).
   alone?: string; apart?: string;
   // What it is done in place of (see Act.instead).
-  instead?: string;
+  instead?: string; versus?: string;
   // One question standing for many it folds (see Act.folds).
   // opens: turning to talk to someone, or to look at a thing, the opener of it (Attending.opener), never its id's
   // spelling (OR-5200).
@@ -322,7 +322,7 @@ export class ChoiceList {
       ...(a.does ? { does: a.does } : {}), ...(a.targets ? { targets: a.targets } : {}),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
-      ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}),
+      ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}), ...a.versus ? { versus: a.versus } : {},
       ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}),
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
       ...(a.folds ? { folds: true } : {}), ...(a.lesson ? { lesson: a.lesson } : {}),
