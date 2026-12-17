@@ -116,7 +116,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       await contents.getByRole('link', { name: 'Spells by calling and level' }).click();
       expect(new URL(page.url()).hash).toBe('#spells-by-calling');
       const spell = page.locator('#spells-by-calling').getByRole('link', { name: 'Charm Person', exact: true }).last();
+      // The chapter is long (magic.html, 440 KB): its entry is read out of it once the page has loaded, not while
+      // its chapter is still being read in (nightly 50006601706 had read the chapter's h1 mid-load).
       await spell.click();
+      await page.waitForURL(u => u.searchParams.get('entry') === 'ability-charm', { waitUntil: 'load' });
       expect(await page.locator('main h1').innerText()).toBe('Charm Person');
       expect(new URL(page.url()).searchParams.get('entry')).toBe('ability-charm');
     } finally { await page.close(); }

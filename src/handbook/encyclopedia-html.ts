@@ -30,7 +30,9 @@ export class EncyclopediaHtml {
     + 'const leave = () => parent.postMessage({ kyrie: \'encyclopedia-away\' }, \'*\'); '
     + 'document.addEventListener(\'click\', e => { const a = e.target.closest && e.target.closest(\'.back-to\'); '
     + 'if (a) { e.preventDefault(); leave(); } }); '
-    + 'document.addEventListener(\'keydown\', e => { if (e.key === \'Escape\') { e.preventDefault(); leave(); } }); }';
+    + 'document.addEventListener(\'keydown\', e => { if (e.key === \'Escape\') { e.preventDefault(); leave(); } }); }'
+    // An entry asked for opens as its own article at once: the chapter it is read out of is never shown first.
+    + ' if (/[?&]entry=/.test(location.search)) { document.documentElement.classList.add(\'entry-asked\'); }';
   private readonly where: ReturnType<Encyclopedia['where']>;
   private readonly ruleNames: Set<string>;
   private readonly contents: EncyclopediaContents;
@@ -324,6 +326,7 @@ th { color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--rule); 
 @media (max-width: 560px) {
   .creature-entry .painting { float: none; display: block; width: min(60%, 220px); margin: 8px 0 14px; } }
 ${EncyclopediaManual.css}
+.entry-asked #book { visibility: hidden; }
 `;
   // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
   static readonly script = `
@@ -338,6 +341,7 @@ ${EncyclopediaManual.css}
   const find = document.getElementById('find');
   const asked = new URLSearchParams(location.search);
   const entry = document.getElementById(asked.get('entry') || '');
+  document.documentElement.classList.remove('entry-asked');
   if (entry && readEntry(entry)) { return; }
   if (find) { find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let any = false;
     document.querySelectorAll('.item').forEach(el => { const on = !q || el.textContent.toLowerCase().includes(q);
