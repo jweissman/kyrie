@@ -246,7 +246,7 @@ export class KnownWays {
     return true;
   }
   private static key(o: Over): string {
-    return [o.clear, o.roam, o.barred, o.able].map(Number).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`
+    return [o.clear, o.roam, o.barred, o.able].map(x => Number(!!x)).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`
       + [...o.first ?? []].sort().join(',');
   }
   private static search(campaign: Campaign, from: string, over: Over): Tree {

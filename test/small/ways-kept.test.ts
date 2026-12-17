@@ -3,6 +3,7 @@ import { PlaySession } from '../../src/session/play-session';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PassageModel } from '../../src/presentation/passage-model';
+import { KnownWays } from '../../src/presentation/known-ways';
 import { ObservationText, ModuleWriter, WorldReads, type Change } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
 
@@ -27,6 +28,14 @@ class Ford {
   static call(name: string, ...args: string[]) { return ModuleWriter.call(name, ...args); }
 }
 describe('the ways from a place, kept from one world to the next', () => {
+  // A search asked with an option unset and with it false is the one search, kept once (OR-9572): the key had told
+  // them apart (undefined a NaN, false a 0), so that the same tree was searched and kept twice.
+  it('keep one search for an option unset and the same option false', async () => {
+    const c = await Ford.start(), green = 'world__green';
+    expect(KnownWays.tree(c, green, { clear: false, roam: false, barred: false, able: false }))
+      .toBe(KnownWays.tree(c, green, {}));
+    expect(KnownWays.tree(c, green, { barred: true })).not.toBe(KnownWays.tree(c, green, {}));
+  }, 60000);
   it('are the same ways where nothing they read was written, and read again where it was', async () => {
     const c = await Ford.start(), green = 'world__green', ways = Ford.ways(c, green);
     expect(Ford.lane(c)).toBe('open');
