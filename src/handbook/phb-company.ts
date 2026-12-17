@@ -1,5 +1,6 @@
 import type { Skill } from '../rules/catalog-schema';
 import { Canon } from '../canon/canon';
+import { Traits } from '../ports/traits';
 import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { Formations } from '../rules/formations';
@@ -17,8 +18,11 @@ import { ReferenceSettlement } from '../world/reference-settlement';
 // The Player's Handbook, first part: who can be in a company and what they bring. Every line is read from the
 // catalog the game plays from.
 export class CompanyChapters {
+  private static traitName(trait: string): string { return Traits.of(trait)?.name ?? trait; }
   static ancestries(): Section {
-    const entries = Object.entries(Canon.ancestries).map(([id, a]): Entry => ({
+    const peoples = Object.entries(Canon.ancestries), named = CompanyChapters.traitName.bind(CompanyChapters);
+    const every = peoples[0]?.[1].traits.filter(t => peoples.every(([, a]) => a.traits.includes(t))) ?? [];
+    const entries = peoples.map(([id, a]): Entry => ({
       id: `ancestry:${id}`, title: a.name, status: HandbookStatus.of(a), kind: a.playable ? 'playable ancestry' : 'not chosen by players',
       abilities: a.attributes, facts: [...PeopleFacts.of(id),
         // A people a player may be is said by the callings a player may take (OR-256: the commoner, no one's to
@@ -27,15 +31,20 @@ export class CompanyChapters {
           .join(', ')],
         ...a.traits.length ? [['Born with', a.traits.map(t => Canon.traits[t]?.name ?? t).join(', ')] as [string, string]] : [],
         ...a.forbiddenTraits?.length ? [['May not take', a.forbiddenTraits.map(t => Canon.traits[t]?.name ?? t).join(', ')] as [string, string]] : []],
-      rules: a.traits.flatMap(t => HandbookText.trait(t)),
+      // What each trait it is born with does, by its name; one every people is born with is said once, above.
+      rules: a.traits.filter(t => !every.includes(t))
+        .flatMap(t => HandbookText.trait(t).map(line => line.startsWith(`${named(t)}:`) ? line : `${named(t)}: ${line}`)),
       // One continuous account after its description, never under heads (OR-8552).
       text: [a.description, ...a.account ?? []],
       // And what more its records tell, each under its head, after the account (OR-9721).
       ...PeopleFacts.parts(id).length ? { parts: PeopleFacts.parts(id) } : {},
       notes: HandbookStatus.notes(a),
       refs: [...a.classes.filter(c => Canon.classes[c]?.playable).map(c => `class:${c}`), ...a.traits.map(t => `trait:${t}`)] }));
+    const born = every.map(t => `${named(t)} (${HandbookText.trait(t).join(' ').replace(/\.$/, '')
+      .toLowerCase()})`);
     return { id: 'ancestries', title: 'Ancestries', intro: ['A companion\'s ancestry adds to their qualities, decides which '
-      + 'callings are open to them, and gives the traits they are born with.'], entries };
+      + 'callings are open to them, and gives the traits they are born with.',
+    ...born.length ? [`Every people is born with ${born.join(' and ')}.`] : []], entries };
   }
   // A calling's page (CallingPage, OR-2513): its statbox (its six as a stat block's row, then its lines), its levels
   // and its ways; what it is in play in a sentence; its definition, then its place among folk under their heads. Its

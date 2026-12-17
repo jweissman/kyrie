@@ -10,9 +10,14 @@ export class PerkText {
   static of(perk: Perk): string {
     const parts = [...MechanicsText.modifiers(perk.modifiers), ...this.bonuses(perk), ...this.triggers(perk)];
     const where = [perk.environment ? this.places[perk.environment] ?? `in ${perk.environment}` : '',
-      perk.weapon ? `with a ${[perk.weapon.weight, perk.weapon.type].filter(Boolean).join(' ')} weapon` : '']
+      perk.weapon ? this.weapon(perk.weapon) : '']
       .filter(Boolean).join(', ');
     return `${perk.name}: ${parts.join(', ') || 'no effect Kyr plays'}${where ? `, ${where}` : ''}.`;
+  }
+  // "with a light slashing weapon", or by its kind, "with an axe" (a focus: the kind alone had said "with a  weapon").
+  private static weapon(w: NonNullable<Perk['weapon']>): string {
+    const said = [w.weight, w.kind ?? w.type].filter(Boolean).join(' '), named = w.kind && !w.type;
+    return `with ${MechanicsText.an(said)}${named ? '' : ' weapon'}`;
   }
   private static bonuses(perk: Perk): string[] {
     const b = perk.bonuses ?? {}, out: string[] = [];

@@ -45,7 +45,7 @@ export class MonsterManual {
     return { id: 'species', title: 'Creatures', intro: ['Each kind, with what it fights with, by type. Habitat says where '
       + 'it is met. Temperament says how it meets a company that comes where it lives (the inhabitants rules in the '
       + 'Dungeon Master\'s Guide): it warns, bargains, keeps its post, strikes from hiding, falls on you at once, or '
-      + 'slinks away, in the words the place gives it.'], sections };
+      + 'slinks away, in the words the place gives it.', CreatureKin.common()], sections };
   }
   // What fights without being a creature (data/catalog/devices.json).
   devices(): Section {

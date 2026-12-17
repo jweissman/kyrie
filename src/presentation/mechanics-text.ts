@@ -16,6 +16,15 @@ import type { Modifiers } from '../rules/modifiers';
 type Expression = Parameters<Deem['explain']>[0] & object;
 type Interval = { min: number; max: number };
 export interface AbilityText { summary: string; details: string[] }
+// How a book tells an ability (the owner, 24 December: "we don't need to explain every condition every time in every
+// spell; conditions can just be a wikilink"; OR-9870): each condition it names a link to the condition's own entry
+// (link: the wikilink, or none where the book holds no entry for it), never its definition again, and what its page
+// says already left out: its kind and slot (the kind line), how soon again (its facts), its save's difficulty and how
+// long it lasts (its stat line, where that says one of each).
+export interface Told {
+  link(status: string): string | undefined;
+  elsewhere?: { kind?: boolean; again?: boolean; dc?: boolean; lasting?: boolean };
+}
 
 // Player-facing text derived from typed mechanics, so what an ability is said to do is what it does. With an actor's
 // statistics, formulas are specialized to that actor (statMod(#strength) + 1d6 becomes 1d6 + 2).
@@ -35,7 +44,7 @@ export class MechanicsText {
   // What an ability does, in words a player would use (Mission 16 found "You gain defending for 1 turn", "a will
   // save against 19" and costs in brackets mid-sentence): what it does, then what each condition it gives does, then
   // what kind of spell it is, what it takes and when it can be used again.
-  static ability(ability: ArenaAbility, actor?: Record<string, number>): AbilityText {
+  static ability(ability: ArenaAbility, actor?: Record<string, number>, told?: Told): AbilityText {
     // Enemies drawn at random are drawn once: a later effect falls on the same ones; one enemy or ally, named once, is
     // "it" after.
     const area = Positions.area(ability);
@@ -43,19 +52,21 @@ export class MechanicsText {
       const before = ability.effects.slice(0, i).some(p => p.target === e.target);
       return this.effect(e, actor, area && Positions.spread(e) ? before ? 'each caught' : MechanicsText.areas[area]
         : e.target === 'random enemies' ? before
-          : before && e.target === 'enemy' ? 'it' : before && e.target === 'ally' ? 'that ally' : false);
+          : before && e.target === 'enemy' ? 'it' : before && e.target === 'ally' ? 'that ally' : false, told);
     });
+    const elsewhere = told?.elsewhere ?? {};
     const level = ability.spell?.level ?? 0;
-    const costs = [level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
+    const costs = [elsewhere.kind ? '' : level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
       : ability.spell ? `${/^[aeiou]/.test(ability.spell.tradition) ? 'An' : 'A'} ${ability.spell.tradition} cantrip, cast at will.`
         : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
-    ability.cooldown ? `${this.capitalize(this.again(ability.cooldown))}.` : '',
+    ability.cooldown && !elsewhere.again ? `${this.capitalize(this.again(ability.cooldown))}.` : '',
     ability.uses ? `${ability.uses === 1 ? 'Once' : ability.uses === 2 ? 'Twice' : `${ability.uses} times`} a day, until a night's rest.` : '']
       .filter(Boolean);
     const details = [...new Set(ability.effects.flatMap(e => e.kind === 'apply' ? [e.status]
-      : this.triggered(e).map(([id]) => id)))].map(id => this.condition(id, actor)).filter((d): d is string => !!d);
+      : this.triggered(e).map(([id]) => id)))].filter(id => !told?.link(id)).map(id => this.condition(id, actor))
+      .filter((d): d is string => !!d);
     const kind = ability.spell?.tradition ?? '', an = /^[aeiou]/.test(kind) ? 'An' : 'A';
-    const spell = !ability.spell ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
+    const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
       : [];
     // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
     const summary = parts.length ? `${this.capitalize(parts.join('; '))}.` : ability.description ?? ability.name;
@@ -86,11 +97,11 @@ export class MechanicsText {
       : ability.cost ? MechanicsText.points(ability.cost) : '';
   }
   // The summary followed by what each condition it applies does.
-  static full(ability: ArenaAbility, actor?: Record<string, number>): string {
-    const t = this.ability(ability, actor);
+  static full(ability: ArenaAbility, actor?: Record<string, number>, told?: Told): string {
+    const t = this.ability(ability, actor, told);
     return [t.summary, ...t.details].join(' ');
   }
-  static effect(e: Effect, actor?: Record<string, number>, again: boolean | string = false): string {
+  static effect(e: Effect, actor?: Record<string, number>, again: boolean | string = false, told?: Told): string {
     const to = typeof again === 'string' ? again : again ? 'each of them' : e.target === 'random enemies' && e.count
       ? e.count.kind === 'literal' && e.count.value === 1 ? 'a random enemy'
         : `${this.amount(e.count, actor)} different enemies, drawn at random` : this.targets[e.target];
@@ -102,18 +113,17 @@ export class MechanicsText {
         case 'heal': return `heal ${to} for ${amount}`;
         case 'revive': return `raise ${to} with ${e.percent ? `${e.percent}% of their health` : `${amount} health`}`
           + `${e.traits?.length ? `, ${e.traits.map(t => Traits.table()[t]?.name.toLowerCase() ?? t).join(' and ')} now` : ''}`;
-        case 'random': return `on ${to}, one of these, drawn at random: ${MechanicsText.inner(e.effects, actor)}`;
-        case 'cycle': return `on ${to}, each the next of these in turn: ${MechanicsText.inner(e.effects, actor)}`;
+        case 'random': return `on ${to}, one of these, drawn at random: ${MechanicsText.inner(e.effects, actor, told)}`;
+        case 'cycle': return `on ${to}, each the next of these in turn: ${MechanicsText.inner(e.effects, actor, told)}`;
         case 'cast': return `${Abilities.of(e.ability)?.name ?? e.ability}, at no cost`;
         case 'drain': return `drain ${amount} health from ${to}`;
         case 'enervate': return `take ${amount === '1' ? 'a level' : `${amount} levels`} from ${to}, until a restoration`;
         case 'defend': return 'guard until your next turn';
         case 'flee': return `try to get away from the fight (${MechanicsText.flight()})`;
         case 'apply': return `${this.holds(e.target === 'self' ? 'you' : to, e.status)} `
-          + `${this.conditionName(e.status)}${amount ? ` by ${amount}` : ''} ${this.duration(e.duration, e.clock)
-            .replace(/^(\d)/, 'for $1')
-            .replace(/^a /, 'for a ')}`;
-        case 'remove': return `end ${e.status ? this.conditionName(e.status)
+          + `${this.named(e.status, told)}${amount ? ` by ${amount}` : ''}${told?.elsewhere?.lasting ? ''
+            : ` ${this.duration(e.duration, e.clock).replace(/^(\d)/, 'for $1').replace(/^a /, 'for a ')}`}`;
+        case 'remove': return `end ${e.status ? this.named(e.status, told)
           : (e.pattern ?? 'what holds them').toLowerCase().split('|').join(', ').replace(/, ([^,]*)$/, ' or $1')} on ${to}`;
         case 'kill': return `slay ${to}`;
         case 'gain': return `give ${to} ${amount} ${e.resource}`;
@@ -127,9 +137,11 @@ export class MechanicsText {
       e.hitDice !== undefined ? `${e.hitDice} Hit Dice of them, the fewest first, and none of more` : '',
       e.touch ? `only if ${e.touch === 'ranged' ? 'a ranged' : 'a'} touch attack lands, worn armour not counting` : '',
       e.chain ? `leaping from them to ${this.amount(e.chain.count, actor)} other foes, each struck once, each taking ${e.chain.ratio === 0.5 ? 'half' : `${e.chain.ratio} of`} what the first took` : '',
-      e.save ? this.save(e.save, actor) : '', e.onResist ? `${e.onResist === 'half' ? 'halved' : 'none'} if resisted` : '',
-      ...this.triggered(e).map(([id, c]) => `may leave whoever it hurts ${this.conditionName(id)}: ${this.an(this.quality(c.saveKind ?? 'magic'))} `
-        + 'save against 15 avoids it')]
+      e.save ? this.save(e.save, told?.elsewhere?.dc ? null : actor) : '',
+      e.onResist ? `${e.onResist === 'half' ? 'halved' : 'none'} if resisted` : '',
+      // Where the condition has an entry of its own, its save is told there (MechanicsText.setOff), not here again.
+      ...this.triggered(e).map(([id]) => told?.link(id) ? `may leave whoever it hurts ${told.link(id)!}`
+        : `may leave whoever it hurts ${this.conditionName(id)}: ${this.setOff(id)}`)]
       .filter(Boolean);
     return qualifiers.length ? `${text} (${qualifiers.join('; ')})` : text;
   }
@@ -150,14 +162,22 @@ export class MechanicsText {
     breath: 'breath', bleed: 'bleeding', magic: 'magic', charm: 'charms', fear: 'fear', sleep: 'sleep',
     insanity: 'madness', paralyze: 'paralysis', reflex: 'what can be dodged', drain: 'the draining of levels' };
   // A save by the quality it rests on, as the character sheet says it: "a Wisdom save against 19 avoids it".
-  static save(save: Save, actor?: Record<string, number>): string {
+  // With null for the actor, the save its page's stat line names, which says which and against what.
+  static save(save: Save, actor?: Record<string, number> | null): string {
     const outcome = save.success === 'half' ? 'halves it' : save.lesser
       ? `shortens it to ${save.lesser === 1 ? 'a round' : `${save.lesser} rounds`}` : 'avoids it';
     const quality = this.quality(save.stat ?? save.kind ?? 'magic');
     const again = save.again ? ', and is made again on each turn it holds, a success ending it' : '';
+    if (actor === null) { return `the save ${outcome}${again}`; }
     return `${this.an(quality)} save against ${this.amount(save.difficulty, actor)} ${outcome}${again}`;
   }
-  private static an(word: string): string { return `${/^[aeiouAEIOU]/.test(word) ? 'an' : 'a'} ${word}`; }
+  // How a condition a damage type sets off is warded off (Orsino's status triggers: one save, against 15).
+  static setOff(id: string): string {
+    return `${this.an(this.quality(Content.statuses[id]?.saveKind ?? 'magic'))} save against 15 avoids it`;
+  }
+  // A condition by name, or by its link where a book holds its entry.
+  private static named(id: string, told?: Told): string { return told?.link(id) ?? this.conditionName(id); }
+  static an(word: string): string { return `${/^[aeiouAEIOU]/.test(word) ? 'an' : 'a'} ${word}`; }
   static quality(kind: string): string {
     const q = (RuleConstants.saveKinds as Record<string, string>)[kind] ?? kind;
     return /^(strength|dexterity|constitution|intelligence|wisdom|charisma)$/.test(q) ? this.capitalize(q) : q;
@@ -285,8 +305,8 @@ export class MechanicsText {
       + `${e.level && e.level > 1 ? `, of level ${e.level}` : ''}, to fight for you until the fight ends`;
   }
   // Effects inside another that chose their target already: "4d6 fire damage to it / 3d12 cold damage to it".
-  static inner(effects: Effect[], actor?: Record<string, number>): string {
-    return effects.map(x => this.effect(x, actor, x.target === 'self' ? 'yourself' : 'it')).join(' / ');
+  static inner(effects: Effect[], actor?: Record<string, number>, told?: Told): string {
+    return effects.map(x => this.effect(x, actor, x.target === 'self' ? 'yourself' : 'it', told)).join(' / ');
   }
   static species(ids: string[]): string[] {
     return ids.map(id => Bodies.isCreature(id) ? Bestiary.creature(id).name.toLowerCase() : id);

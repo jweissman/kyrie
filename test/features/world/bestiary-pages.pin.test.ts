@@ -47,7 +47,8 @@ describe('World › The bestiary read as a design instrument', () => {
     expect(discerner).toContain('<b class="rule-name">Spells a day.</b>');
     expect(discerner).toContain('<a class="wikilink" href="magic.html?entry=ability-charm">Charm Person</a>');
     // What is its own stays told whole: its scream.
-    expect(discerner).toContain('<b class="rule-name">Scream.</b> Every enemy is frightened');
+    expect(discerner).toContain('<b class="rule-name">Scream.</b> Every enemy is <a class="wikilink" '
+      + 'href="conditions.html?entry=condition-fear">frightened</a>');
   });
   it('heads a creature\'s traits "Feats", each still a link, in the book apart and in the frame (OR-9725)', () => {
     const discerner = article(html.chapter(chapter('creatures')), 'species-discerner');
