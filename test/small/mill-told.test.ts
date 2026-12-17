@@ -36,7 +36,7 @@ describe('the mill told as it is', () => {
   it('arms its people as the script says, in words (OR-9900)', () => {
     expect(script).toMatch(/^ {4}a human warrior, with a light flail; he;/m);
     expect(lowered).toMatch(/Person miller "Aled Hale"[^}]*Carries light_flail\./);
-    expect(lowered).toMatch(/Person wenna "Wenna Hale"[^}]*Carries club\./);
+    expect(lowered).toMatch(/Person wenna "Wenna Hale"[^}]*Carries handaxe\./);
     expect(lowered).toMatch(/Person captain "Captain Morrow"[^}]*Carries battleaxe\./);
   });
   it('gives Wenna, once free, something new to say of what has just happened (OR-9937)', () => {

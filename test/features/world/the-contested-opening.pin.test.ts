@@ -71,7 +71,7 @@ const armed = async (j: Journey): Promise<void> => {
 // came of it had been told nowhere after Go on.
 const told = (raw: Frame): string[] => (MenuTree.question(raw, { kind: 'place' }).told ?? [])
   .flatMap(p => p.kind === 'happened' ? p.lines.map(l => l.text) : []);
-// Each fights with what the script says they hold (OR-9900): Aled his flail, Wenna the club she took from the wall,
+// Each fights with what the script says they hold (OR-9900): Aled his flail, Wenna the handaxe she took from the wall,
 // never a warrior's battleaxe drawn over it.
 // ended: what the fights' last frames told, where Morrow was fought.
 const arms = (c: Campaign, ended?: string[]): void => {
@@ -79,7 +79,7 @@ const arms = (c: Campaign, ended?: string[]): void => {
   const held = (name: string) => c.readout.creatures.find(x => x.name === name)?.state.inventory
     ?.filter(i => i.equipped).map(i => i.definition) ?? [];
   expect([held('Aled Hale'), held('Wenna Hale')]).toEqual([expect.arrayContaining(['light_flail']),
-    expect.arrayContaining(['club'])]);
+    expect.arrayContaining(['handaxe'])]);
   expect([...held('Aled Hale'), ...held('Wenna Hale')]).not.toContain('battleaxe');
 };
 const opened = async (world: string): Promise<void> => {
@@ -515,7 +515,8 @@ const census = async (j: Journey, stays: RegExp): Promise<string[]> => {
       taken.add(c.command);
       if (!j.choices().some(x => x.command === c.command)) { continue; }
       await j.perform(c.command, c.label);
-      const told = j.latest, fought = !!j.taken.at(-1)?.event.combat.length;
+      // A fight's record, not a thing gained (the straw rope taken, OR-9933, is a gain in the same record).
+      const told = j.latest, fought = !!j.taken.at(-1)?.event.combat.some(e => e.type !== 'gain');
       expect({ c: c.label, rolled: / check \(d20 /.test(told), fought })
         .toEqual({ c: c.label, rolled: false, fought: false });
       if (!stays.test(whereAt(j))) { out.push(`${c.label} → ${whereAt(j)}`); }

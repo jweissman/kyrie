@@ -67,7 +67,7 @@ describe('The voice of the household', () => {
 });
 
 describe('The voice tables', () => {
-  const keys = ['bond', 'manner', 'pronoun', 'kind', 'species', 'time', 'shelter', 'moment', 'cause', 'side', 'role', 'slain',
+  const keys = ['sight', 'bond', 'manner', 'pronoun', 'kind', 'species', 'time', 'shelter', 'moment', 'cause', 'side', 'role', 'slain',
     'sky', 'land', 'crossing', 'size', 'temper', 'mood', 'light', 'number', 'present', 'capability', 'owing',
     // The night sky as the sky instrument reads it (NightSkies): a sign rising, whose sign it is, and the month's
     // bright star known by its common name.
