@@ -8,7 +8,8 @@
 // kWorkerMaxStackSize).
 //   bun scripts/stack-rehearsal.ts [--stack=512000] [--seeds=s0,s1,…|--count=8] [--rounds=4]
 // Each seed in a process of its own: begun as the health page begins it (HealthWalk), then walked by its rounds of the
-// health page's walk (six acts each). Prints a line a seed and exits 1 if any overflowed or failed.
+// health page's walk (six acts each). Prints a line a seed and exits 1 if any overflowed or failed; with each, the
+// engine's heap as it ends (heap, MB in use; held, MB after a full collection; peak, the process's resident MB).
 import { HealthWalk } from '../src/frame/health-walk';
 
 class StackRehearsal {
@@ -20,6 +21,7 @@ class StackRehearsal {
     return `
       import { EngineGuard } from './web/engine/engine-guard';
       import { HealthWalk } from './src/frame/health-walk';
+      import { heapStats } from 'bun:jsc';
       import { PlayCensus } from './src/presentation/play-census';
       import { SaveCodec } from './web/engine/save-codec';
       ${spread ? `SaveCodec.spread = ${spread}; SaveCodec.run = 3 * ${spread};` : ''}
@@ -42,7 +44,8 @@ class StackRehearsal {
       if (caught.length || unkept.length) { error = [error, ...caught, ...unkept].filter(Boolean).join(' | '); }
       console.log(JSON.stringify({ place: frame.screen.place.name, start: Math.round(start), acts: acts.length,
         slowest: Math.round(times.reduce((a, t) => Math.max(a, t), 0)), error, saved,
-        heap: Math.round(process.memoryUsage().heapUsed / 1e6) }));
+        heap: Math.round(process.memoryUsage().heapUsed / 1e6), peak: Math.round(process.memoryUsage().rss / 1e6),
+        held: (Bun.gc(true), Math.round(heapStats().heapSize / 1e6)) }));
       process.exit(0);`;
   }
   static run() {

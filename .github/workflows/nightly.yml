@@ -545,6 +545,38 @@ jobs:
         env: { KYRIE_BROWSER: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 6" --none-skipped
+  # The first hour in Playwright's WebKit (OR-9664): set out, played to the first act, the gold walked on the page. A
+  # rehearsal of Safari's engine for the owner's iPad hang (OR-9660), never the iPad itself: WebKit's APIs and its
+  # JavaScriptCore, on Linux's threads and memory. Evidence, not yet a gate: asked by name (-f only=webkit), and on
+  # main's night.
+  webkit:
+    if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' webkit ') }}
+    name: "4 · the first hour in WebKit"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      # The parse store across runs, as ci.yml keeps it.
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bunx playwright-core install --with-deps webkit
+      - run: bun test test/set-out-now-browser.test.ts test/play-first-act-browser.test.ts test/gold-on-the-page-browser.test.ts --reporter=junit --reporter-outfile=junit.xml
+        env: { KYRIE_BROWSER: "1", KYRIE_ENGINE: webkit }
+      - if: always()
+        run: bun scripts/test-summary.ts junit.xml --title "The first hour in WebKit" --none-skipped
   # The reference first hour played through the page by its leads alone, a picture of every step kept as the run's
   # artifact (test/reference-hour.test.ts): evidence of where the page stops leading, read by a person, not a gate.
   tour:
@@ -582,7 +614,7 @@ jobs:
   funnel:
     name: the funnel
     if: always()
-    needs: [suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, tour]
+    needs: [suite, quality, quantity, paintings, earnings, starts, kyr-lint, play, long, browser, webkit, tour]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults: { run: { working-directory: . } }
@@ -590,6 +622,6 @@ jobs:
       - name: Read the stages
         env: { NEEDS: "${{ toJSON(needs) }}", ONLY: "${{ inputs.only }}" }
         run: |
-          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif .key == "tour" then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
-          bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
+          echo "$NEEDS" | jq -r '"| Stage | Job | Result |", "|---|---|---|", (to_entries[] | "| \(if .key == "suite" then "1" elif (.key | IN("quality","quantity","paintings","earnings","starts","kyr-lint")) then "2" elif .key == "play" then "3 (evidence)" elif (.key | IN("tour","webkit")) then "4 (evidence)" else "4" end) | \(.key) | \(.value.result) |")' >> "$GITHUB_STEP_SUMMARY"
+          bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select((.key | IN("play","tour","webkit")) | not) | select(.value.result != "success") | select(env.ONLY == "" or .value.result != "skipped") | .key')
           test -z "$bad" || { echo "red at: $bad"; exit 1; }

@@ -29,6 +29,13 @@ export class FlightWatch {
     if (typeof document !== 'undefined' && document.hidden) { return; }
     if (late >= FlightRecorder.gap) { FlightRecorder.record({ e: 'gap', ms: late }, now); }
     if (++FlightWatch.ticks % 10 === 0) { FlightRecorder.alive(); }
+    if (FlightWatch.ticks % 60 === 0) { FlightWatch.heap(); }
+  }
+  // The page's heap each half minute, where the browser tells it (Chromium's performance.memory; WebKit tells none,
+  // nor does any browser tell a worker's): MB used, k its kind.
+  private static heap() {
+    const memory = (performance as { memory?: { usedJSHeapSize: number } }).memory;
+    if (memory) { FlightRecorder.record({ e: 'heap', k: 'page', ms: memory.usedJSHeapSize / 1048576 }); }
   }
   private static longTasks() {
     try {
