@@ -89,7 +89,9 @@ export class Drainage {
           if (hollow[n] && !seen.has(n)) { seen.add(n); cells.push(n); }
         }
       }
-      const deep = new Map(cells.map(x => [x, filled[x]! - heights[x]!])), deepest = Math.max(...deep.values());
+      // Its deepest folded, never spread as one call's arguments: a hollow's cells may run to thousands (OR-9662).
+      const deep = new Map(cells.map(x => [x, filled[x]! - heights[x]!]));
+      const deepest = [...deep.values()].reduce((a, d) => Math.max(a, d), -Infinity);
       if (deepest < depth) { continue; }
       const water = this.pool(cells.filter(x => deep.get(x)! >= deepest * 0.45)
         .sort((a, b) => deep.get(b)! - deep.get(a)! || a - b),

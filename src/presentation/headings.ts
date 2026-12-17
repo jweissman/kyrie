@@ -43,7 +43,7 @@ export class Headings {
   // How far a cell is from the nearest of some, hex middle to hex middle.
   private static far(a: number, cells: number[], W: number): number {
     const p = this.at(a, W);
-    return Math.min(...cells.map(b => this.at(b, W)).map(q => Math.hypot(p[0] - q[0], p[1] - q[1])));
+    return cells.map(b => this.at(b, W)).reduce((a, q) => Math.min(a, Math.hypot(p[0] - q[0], p[1] - q[1])), Infinity);
   }
   // A cell's middle, a hex's width to a column, every other row shifted half.
   private static at(cell: number, W: number): [number, number] {

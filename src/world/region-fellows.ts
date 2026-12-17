@@ -130,7 +130,7 @@ export class RegionFellows {
   }
   private static apart(region: Region, zone: Wilds, cell: number): number {
     const land = RegionGeography.atlas(region).land;
-    return Math.min(...zone.cells.map(c => Terrain.distance(land, c, cell)));
+    return zone.cells.reduce((a, c) => Math.min(a, Terrain.distance(land, c, cell)), Infinity);
   }
   // A site that can be heard of (not the makers' greatest work, which is found another way), of the kind a calling
   // would know (a holy place, a fort), if there is one; else the nearest.

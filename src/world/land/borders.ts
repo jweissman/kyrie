@@ -44,7 +44,7 @@ export class Borders {
   private static edge(land: Land, side: Side, from: number, slack = 1): number[] {
     const dry = land.cover.map((cover, c) => ({ c, dry: cover !== 'sea' && cover !== 'lake' })).filter(x => x.dry)
       .map(x => x.c);
-    const least = Math.min(...dry.map(c => this.depth(land, side, c)));
+    const least = dry.reduce((a, c) => Math.min(a, this.depth(land, side, c)), Infinity);
     return dry.filter(c => this.depth(land, side, c) <= least + slack)
       .sort((a, b) => this.depth(land, side, a) - this.depth(land, side, b)
         || Terrain.distance(land, a, from) - Terrain.distance(land, b, from));

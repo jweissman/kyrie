@@ -214,7 +214,7 @@ export class RegionZones {
   }
   // How far a cell is from the nearest cell of the country.
   private static gap(zone: Wilds, land: Land, c: number): number {
-    return Math.min(...zone.cells.map(z => Terrain.distance(land, z, c)));
+    return zone.cells.reduce((a, z) => Math.min(a, Terrain.distance(land, z, c)), Infinity);
   }
   // Where the ways in start: every road that runs within a cell of the country, and every settlement within two; at
   // least the nearest settlement.

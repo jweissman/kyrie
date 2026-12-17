@@ -57,7 +57,7 @@ export class Zones {
     return { wild, cells, parts, centres };
   }
   private static reach(land: Land, c: number, reached: Set<number>): number {
-    return Math.min(99, ...[...reached].map(r => Terrain.distance(land, r, c)));
+    return [...reached].reduce((a, r) => Math.min(a, Terrain.distance(land, r, c)), 99);
   }
   // How many steps each cell is from the nearest of the centres, walking within the zone.
   private static distances(land: Land, cells: number[], centres: number[]): Map<number, number> {
