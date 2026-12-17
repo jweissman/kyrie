@@ -58,6 +58,11 @@ Feature: Adventures and their endings
     In: World › The town leads out
     Test: after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
 
+  Scenario: after the first return, the old ride shows one track, found without asking the lead, and it leads into the Lull
+    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    In: World › The town leads out
+    Test: after the first return, the old ride shows one track, found without asking the lead, and it leads into the Lull
+
   Scenario: on s0 writes one for each province that has one, nearest first, each read only after the first return
     Spec: test/small/town-leads.test.ts
     In: the town's leads

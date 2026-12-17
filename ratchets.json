@@ -1,11 +1,13 @@
 {
   "adventure-census.s0.absent": {"direction":"min","value":59},
+  "adventure-census.s0.astray": {"direction":"min","value":0},
   "adventure-census.s0.entered": {"direction":"max","value":0},
   "adventure-census.s0.findable": {"direction":"max","value":59},
   "adventure-census.s0.inHex": {"direction":"max","value":59},
   "adventure-census.s0.near": {"direction":"max","value":59},
   "adventure-census.s0.open": {"direction":"max","value":1},
   "adventure-census.s0.placed": {"direction":"max","value":59},
+  "adventure-census.s0.signed": {"direction":"max","value":59},
   "adventure-census.s4.entered": {"direction":"max","value":0},
   "adventure-census.s4.findable": {"direction":"max","value":59},
   "adventure-census.s4.inHex": {"direction":"max","value":59},

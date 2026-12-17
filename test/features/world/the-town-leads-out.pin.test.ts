@@ -9,7 +9,7 @@ import { TwoExpeditions } from '../../support/two-expeditions';
 // company a map of the district, and its aim is the way in, which a gold-follower is led to, where the Lull is
 // installed (Frontier.province): its way within the first town's own hex, a track off the old woods hidden until she
 // tells of it (OR-8125), not its gate hexes off. Before the first return the green shows nothing of it. The trust
-// contracts hold at every turn (MarkTruth, TrustCensus). About eighteen seconds, CI's suite.
+// contracts hold at every turn (MarkTruth, TrustCensus). Two lives, under a minute, CI's suite.
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
 // Streamhold).
 describe('World › The town leads out', () => {
@@ -27,7 +27,7 @@ describe('World › The town leads out', () => {
       const told = w.steps.at(-1)!.told.join(' ');
       expect(told).toMatch(/[‘']Lull cloth,[’'] says Finnan/);
       expect(w.holds('knows', 'party', 'region__gate_lull_beyond')).toBe(true);
-      expect(w.s.aim).toBe('Go north past Sixways, to the way into the Lull.');
+      expect(w.s.aim).toBe('Take the north track from the old ride toward the Lull.');
       // A gold-follower: the one row in the aim's gold, else out of the talk; nothing chosen for its words.
       // Its way in is in the town's own hex (OR-8125): a track off the old woods, hidden until Finnan told of it.
       for (let i = 0; i < 12 && w.at() !== 'region__way_lull' && !w.wiped(); i++) {
@@ -41,5 +41,26 @@ describe('World › The town leads out', () => {
       expect(w.campaign.installed).toContain('plull');
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);
+    }, 600000);
+  // Found without its lead too (OR-9520): a sign at the wild's place its track leaves, noticed by the watch against an
+  // easy difficulty, after the first return, one at a time a place. The first trip by the same ride sees none of it.
+  it('after the first return, the old ride shows one track, found without asking the lead, and it leads into the Lull',
+    async () => {
+      const w = await TwoExpeditions.start({ follow: true, census: true });
+      await w.first();
+      expect(w.steps.filter(x => /trodden track/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
+      await w.back('main');
+      w.trip = 'sign';
+      await w.to('green'); await w.to('wood_edge'); await w.to('wood_ride');
+      const told = w.steps.at(-1)!.told.join(' ');
+      expect(told).toMatch(/A trodden track goes off north\./);
+      // One at a time: the Lull's, the first of the ride's, and no other.
+      expect(told.match(/trodden track/g)?.length).toBe(1);
+      expect(w.holds('knows', 'party', 'region__way_lull_known')).toBe(true);
+      expect(w.holds('region__gate_lull_lead_led', 'party')).toBe(false);
+      await w.say('exit:region__way_lull', 'To the way to the Lull');
+      expect(w.at()).toBe('region__way_lull');
+      expect(w.campaign.installed).toContain('plull');
+      expect(w.breaches).toEqual([]);
     }, 600000);
 });
