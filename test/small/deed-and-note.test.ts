@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { PlayTranscript } from '../../web/engine/transcript';
+import { PlayTranscript } from '../../src/session/play-transcript';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 

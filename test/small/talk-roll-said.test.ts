@@ -4,7 +4,7 @@ import { RunnerOffer } from '../../src/cli/runner-offer';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
-import { PlayTranscript } from '../../web/engine/transcript';
+import { PlayTranscript } from '../../src/session/play-transcript';
 
 // A check made in a conversation is told alike by every client (One projection): by what came of it, its dice never a
 // line of what was said nor a fold of the page's own (OR-2081: the page had folded them under "How it fell", and the

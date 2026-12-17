@@ -73,6 +73,11 @@ export class CampaignReading {
   static same(a: readonly unknown[], b: readonly unknown[]): boolean {
     return a.length === b.length && a.every((x, i) => x === b[i]);
   }
+  // Whether the campaign still stands as this reading read it (its world and parts the same): a reading kept past a
+  // command (Commanded.projection) is read only while it does (ScreenModel.of).
+  get holds(): boolean {
+    return this.world === this.campaign.world && CampaignReading.same(this.parts, CampaignReading.parts(this.campaign));
+  }
   reading<T>(name: string, derive: () => T): T {
     if (!this.readings.has(name)) { this.readings.set(name, derive()); return this.readings.get(name) as T; }
     WorldReads.all();
