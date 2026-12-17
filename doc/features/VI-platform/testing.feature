@@ -693,3 +693,15 @@ Feature: Testing instruments
       one playtesting" | the owner, 24 December (asks/2026-12-24-cold-play.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-9970 @P2 @requirement
+  Scenario: The register merged by row id, by hs, only where it is no slower
+    Wanted: hs's register merge driver (hs register merge BASE OURS THEIRS: the register merged by row id, a conflict
+      only where both sides changed one row) tried as the merge driver of doc/architecture/bugs.md and the feature
+      files on a branch for a few days, against scripts/landing/resolve-register.py: the hand resolutions of register
+      files counted before and after (24 December: about six by hand, and twice the resolver said it had resolved and
+      left markers). Adopted only if it is never slower and never needs more hands; else left, and hs register similar
+      tried the same way for duplicate rows. The owner: "As long as it doesn't slow us down … I don't want it to be
+      something we stumble on adopting" | the owner, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
