@@ -121,3 +121,32 @@ where the owner placed them: the play of 9 December ("not quite a game yet") und
 scores land elsewhere is re-briefed, and the version is not used until it agrees.
 
 Rounds on version 1 stand as they were. The spin-down rule (three reports in a row at 100) applies to version 2 only.
+
+## The reference loop, version 3: a failed run, then no caps
+
+**Accepted · id `reference-loop` · version `3`** (the owner, 24 December: "I'd say 'no caps' and I'd rather count any
+test that fails the basic elements or hits p0s/gamebreakers as a 'failed run' and immediately patch any issues from it
+and run it again. We need clean data here"; asks/2026-12-24-cold-play.md). Version 2's caps mixed two questions, whether
+the game works and whether it is good, into one number that a single defect pinned. Version 3 asks them in turn.
+
+**1. Passed or failed.** The judge first reads the run for the basic elements. A run **fails** if it meets even once:
+- a softlock, a hang, a crash or an error said on the page;
+- a lost or false state: the world tells something that is no longer so (a freed man still roped, fled rats still here),
+  or forgets what was so;
+- an act that lies: what a row or a line says happened is not what the world did;
+- a control that does nothing, or a consequence of note left untold (coin, things, people, a place);
+- the gold going round between places, or stopping without a word;
+- a death or a loss the player could not have seen coming;
+- any defect the register holds at P0.
+
+A failed run carries **no score**. The judge writes `FAILED RUN` with each failure and its press. The lead files each one
+(P0 or P1, against the slice), has it patched at once by the cheapest rung that reproduces it, and runs the same run again
+(world, kind, size) on the patched main. A failed run is counted only as failed, never averaged with scored runs.
+
+**2. Scored, with no caps.** A run that passes is scored on version 1's fourteen criteria by version 2's anchored levels
+(4 is the first hour of a polished commercial role-playing game; with no complaint and nothing remarkable, 2), the judge
+scoring and the player only playing, as in version 2. No failure caps a criterion or the total: what remains are lesser
+faults (a line told twice, a page that has to be read twice, a dull stretch), each named against its criterion.
+
+**3. Counts and calibration** are as in version 2. The rate of failed runs is read beside the scores: a round of runs
+that pass is the data the owner asked for, and a run that fails is a defect found and mended, not a low score.

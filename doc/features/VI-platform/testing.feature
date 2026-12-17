@@ -674,3 +674,22 @@ Feature: Testing instruments
     Status: open (23 Dec): the lane built on hang-1223, not yet run
     When: M22-beta, Instruments
 
+  @OR-9866 @P1 @requirement
+  Scenario: A cold run that fails the basic elements is a failed run, patched and run again
+    Wanted: A cold run that fails the basic elements (a softlock, a hang, a lost or false state, an act that lies, a
+      control that does nothing, a consequence untold, the gold round or silent, an unforeseeable death, a P0) is a
+      failed run: no score, each failure filed P0 or P1 and patched at once by the cheapest rung, the same run (world,
+      kind, size) run again on the patched main; a run that passes is scored with no caps (doc/cold-play/rubric.md,
+      the reference loop's version 3). The health page reads failed runs and scored runs apart | the owner, 24
+      December (asks/2026-12-24-cold-play.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9867 @P1 @requirement
+  Scenario: Cold runs on version 3 until three pass in a row
+    Wanted: Cold runs on the reference loop's version 3, one kind at a time on today's main (careful-reader,
+      impatient-presser, gold-ignorer, a phone's size among them), each failed run mended and run again, until three
+      runs in a row pass: the clean data the owner asked for. The owner: "We need clean data here, I can't be the only
+      one playtesting" | the owner, 24 December (asks/2026-12-24-cold-play.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments

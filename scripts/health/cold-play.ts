@@ -33,7 +33,7 @@ export class ColdPlay {
   static readonly loop = [...ColdPlay.versions[2]!, 'return', 'variety', 'responsiveness', 'danger', 'prose', 'memory'];
   static readonly rubrics: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
     'first-hour': ColdPlay.versions,
-    'reference-loop': { 1: ColdPlay.loop, 2: ColdPlay.loop },
+    'reference-loop': { 1: ColdPlay.loop, 2: ColdPlay.loop, 3: ColdPlay.loop },
   };
 
   static date(value: string): number {
