@@ -471,3 +471,21 @@ Feature: Spellcasting
     Status: open (14 Dec)
     When: M23, Game
 
+  @OR-9691 @P2 @direction
+  Scenario: Spells as traditions: families worked backward from their summits
+    Wanted: "Generalize the successful design method of the December 12 light and sonic magic commissions (OR-8334–8338,
+      OR-8348–8350), including the Hologram Mage conjunction (OR-8573). Review the entire Orsino and adopted SRD spell
+      corpora through the lens of magical families. Retain the schools, domains and existing character classes as
+      distinct dimensions. Families are cross-cutting traditions of practice and specialization. In particular, work
+      backward from the high-level spells. Treat an extraordinary upper-level power as a possible summit of a magical
+      tradition, and identify the lower-level powers, intermediate developments, equipment, teachers, feats, perks and
+      world interactions that make it intelligible as the culmination of a character's life. Explore Wish as a possible
+      summit of oneiromancy, with an initial cantrip concerning attention or consciousness, then dream-divination,
+      shared dreams, dreamwalking, dream voyages and the eventual navigation of possibility." Acceptance: the families'
+      map over the catalogue (each spell's family or none, said); oneiromancy written as the lights were
+      (doc/design/lights-2026-12-12.md), its ladder from cantrip to Wish | the owner, 23 December
+      (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: the light and sonic families' method: a design document, a first slice, a start perk, a secret school, a
+      prestige conjunction; families a dimension beside the school (OR-9692)
+    When: M22-gamma, Game

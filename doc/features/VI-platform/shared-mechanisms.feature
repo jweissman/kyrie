@@ -36,3 +36,20 @@ Feature: Shared rules and mechanisms over one-off scripts
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P13).
     Status: open (18 Dec)
     When: M22-beta, Instruments
+
+  @OR-9693 @P2 @direction
+  Scenario: Archetypes extracted from working examples: lances, walls, fields, motes, wards; then loot, creatures and enchantments
+    Wanted: "Then extract archetypes from working examples: lances, walls, fields, motes, wards and other recurring
+      structures. Parameterize their authentic commonalities through typed values, defaults and constrained variations.
+      Preserve distinctive authored behavior. Apply the same method to loot, treasure, equipment, creatures and
+      enchantments. The long-term implication is player-facing composition through enchanting and other crafts, but do
+      not make a universal generator or spell-design interface a condition of initial Gamma content expansion. Measure
+      the architectural dividend: new authored material should become easier to express, integrate, vary and verify
+      without equivalent growth in native implementation." Acceptance: one archetype (the lance, say) written once with
+      typed parameters and three spells of different media made from it, each keeping what is distinctive; the creative
+      dividend's reading (OR-9516) rising for the kinds the archetypes cover | the owner, 23 December
+      (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec)
+    How: Kyr's templates and Deem's typed values (OR-9515); the catalogue of authorable types (OR-9514) names each
+      archetype's parameters
+    When: M22-gamma, Instruments

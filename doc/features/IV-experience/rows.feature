@@ -1320,3 +1320,29 @@ Feature: Rows, lenses and the frame
     Wanted: Who acts and whom they aim at drawn plainly, the order of turns shown, the life bars in the page's warm palette, and the larger company's stack holding at 16:9 and 16:10 (a Steam Deck) without overflow | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md)
     Status: open (17 Dec)
     When: M22-beta, Game
+
+  @OR-9680 @P2 @requirement
+  Scenario: The action area anchored: the rows never bounce as the words above them change length
+    Wanted: "Anchor the action area in a predictable position; it must not bounce as dialogue or narration changes
+      length." The four rows (and the More… and Back among them) held at one place in the frame on every page: a long
+      narration or a short line of speech scrolls or is laid out above them, and never moves the first row's top.
+      Acceptance: a walk of the reference loop at 1280 and 390 reading the first row's position on every frame, held
+      within a few pixels across talk, narration, a fight's telling and a store; the contact sheet looked at | the
+      owner, 23 December (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec): Beta-adjacent, outside the exit's scope
+    How: the frame's slots (PageFrame, OR-2540): the menu slot a fixed region of the frame, the told column scrolling
+      within its own; the Spectrum's menu already never moves (OR-2550), the reference
+    When: M22-beta, Game
+
+  @OR-9682 @P2 @requirement
+  Scenario: The coin balance always to hand
+    Wanted: "Show the player's current coin balance in a consistent, readily accessible place. This is a proving case
+      for the later five-resource economy, not a reason to implement that whole economy during beta." The company's coin
+      shown in one place every page keeps (as the Spectrum's status line shows the purse), quiet and neutral, changing
+      as a receipt changes it. Acceptance: the coin read on the resting scene, a talk, a store and a fight at 1280 and
+      390, the same number as the world's quantity(party, gold), and the same on every client | the owner, 23 December
+      (asks/2026-12-23-design-threads.md)
+    Status: open (23 Dec): Beta-adjacent, outside the exit's scope
+    How: an engine hint in the frame (the place the Spectrum's status line already gives it), never a page's own count;
+      the five-resource economy kept a hypothesis (topic-economy), not begun here
+    When: M22-beta, Game

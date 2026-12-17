@@ -32,6 +32,12 @@ Feature: Paintings by terrain, subject, season, weather and light
       direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
+    Note: 23 December, the owner (asks/2026-12-23-design-threads.md), the visual corpus: every retained active painting
+      with at least one meaningful consuming context (portrait, environment, canonical place, wonder, encyclopedia,
+      tarot, book, vision, memory); the visual atlas and portrait censuses extended both ways, reporting unillustrated
+      fiction and unconsumed artwork; distinctive paintings as creative seeds, generation able to begin from an asset's
+      requirements, not only to choose one after a place is made; relationships between existing assets and fiction
+      found before commissioning generic material. The paintings' column of the integration census (OR-9690)
     When: M22-gamma, World
 
   @OR-7203 @P1 @requirement
