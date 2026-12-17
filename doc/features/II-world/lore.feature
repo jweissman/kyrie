@@ -450,8 +450,64 @@ Feature: Lore, history and the codex
       breath weapon's shape, save and recharge), its family (the chromatic and metallic dragons, their ages), and a
       variants section from the catalog's variations; where the engine does not model what the SRD says, a row of its
       own | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md)
-    Status: open (15 Dec)
+    Spec: test/handbook.test.ts
+    In: the handbooks
+    Test: say on a creature's page its kinds, their breath and its variants
+    Status: closed (16 Dec, bestiary-1216): a creature's page has three run-in parts derived from the catalog's
+      variations alone (src/handbook/mm-kin.ts), with nothing declared for the book. Kinds: what it is always met as
+      (a dragon's ten lineages, an elemental's seventeen elements, a golem's materials), each with what it gives,
+      plainly ("Red: fire breath; resists fire."). Breath: the power its kinds share, as their own entries tell it.
+      Variants: every variation that may be laid on it, by axis ("by age, young or old; by size, runt or great").
+      Its kinds' powers are told in its body (OR-7785), and each kind altered from it (the hound's dog) is linked
+      under See also. What the SRD says and the engine does not model (the chromatic and metallic families, a
+      breath's cone or line, its save, the metallic dragons' second breath, a recharge on a die, the ages as stat
+      blocks): OR-9610
     When: M22-beta, World
+
+  @OR-9610 @P2 @requirement
+  Scenario: A dragon's breath and family as the SRD has them
+    Wanted: Split from OR-8604, whose pages now say what the engine holds. Where the engine departs from the SRD's
+      dragons: (1) no family: the SRD's chromatic (black, blue, green, red, white) and metallic (brass, bronze, copper,
+      gold, silver) dragons are not told apart, in the lineages or their temperament; (2) one shape: every breath falls
+      on everyone between the dragon and its aim, where the SRD gives a cone (red, white, green, gold, silver) or a
+      line (black, blue, brass, bronze, copper); (3) one save: a Constitution save halves every breath, where the SRD
+      asks Dexterity against fire, acid and lightning, and Constitution against cold and poison; (4) the metallic
+      breaths are Orsino's (disintegrating, deafening, blinding, holy, maddening), not the SRD's pair of breaths each
+      (brass fire and sleep, bronze lightning and repulsion, copper acid and slowing, gold fire and weakening, silver
+      cold and paralysis); (5) the recharge is three turns and three times a day, not a 5–6 on a d6 each turn; (6) the
+      ages (wyrmling, young, adult, ancient) are a separate Wyrmling and Wyrm and the young and old variations, not
+      one colour's four stat blocks. Each a decision: take the SRD's, or keep Kyr's and say why in its source note |
+      the bestiary builder, 16 December (from OR-8604)
+    Status: open (16 Dec)
+    How: the lineage's family and breath shape as variation data (data/catalog/variations.json), read by the fight
+      engine's breath and by CreatureKin; a fragment spec of a line against a cone
+    When: M22-beta, World
+
+  @OR-9611 @P3 @direction
+  Scenario: A creature's entry opens on the old manuals' stat line
+    Wanted: The early manuals set each monster on one compact run of figures before its prose (Armour Class, Hit Dice,
+      Move, Attacks, Damage, No. Appearing, Save As, Morale, Treasure Type, Alignment, XP), so that a referee reads a
+      monster at a glance and every monster is read the same way; ours sets a table of facts whose rows differ from one
+      creature to the next, and says nothing of how many are met or what they keep. Each figure derived from what the
+      world holds (its armour and hide, its hit points, its routine, its den's numbers, its den's Deem treasure table,
+      its temperament, its worth), never declared for the book; where the world holds none (move, morale), the line
+      leaves it out rather than inventing it | the bestiary builder, 16 December (design pass after OR-8604)
+    Status: open (16 Dec)
+    How: a StatLine read from the species and its dens' generation, drawn by the creature's entry above its text;
+      after OR-9610, so that a dragon's line is right
+    When: M23, World
+
+  @OR-9612 @P3 @direction
+  Scenario: The bestiary closes on the encounter tables the world rolls
+    Wanted: The early manuals close their monster books on tables of what is met where (by terrain, by dungeon level),
+      which a referee rolls on and a reader browses as a map of danger. Ours lists Found in on each creature but never
+      gathers it. A table a habitat, each row a creature with its chance, read from the same tables the world draws its
+      dens and wanderers from (Deem), so that the book and the world can never disagree; nothing kept for the book
+      alone | the bestiary builder, 16 December (design pass after OR-8604)
+    Status: open (16 Dec)
+    How: an encounters section of the Monster Manual from the habitats and each species' abundance, as generation
+      weighs them; a spec that the book's chances equal the generator's
+    When: M23, World
 
   @OR-8605 @P2 @requirement
   Scenario: The book of magic opens on the spells by calling and level, each a link, not on the slots table
