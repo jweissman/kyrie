@@ -1,20 +1,16 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { PlayTool } from '../src/cli/play-tool';
-import { Runner } from '../src/cli/runner';
 import { QuietWatches } from '../src/campaign/quiet-watches';
 import { FreshSeeds } from '../src/world/fresh-seeds';
 import { AutoplayRun } from '../src/autoplay/run';
 import type { WatchHost } from '../src/campaign/watch-loop';
-import type { Campaign } from '../src/campaign/campaign';
-import { AsMeant } from './support/as-meant';
-import { GoldenWalk } from './support/golden-walk';
 
 // A watch on a route computes only what something written since could change (OR-721: QuietWatches), held to the old
 // way: the same journeys played with every watch computed whole (QuietWatches.afresh), and played as the game plays
 // them. After every act's watches (every leg of every journey among them) the world holds the same facts and measures,
 // every creature's record is the same and so is the campaign's own state; at the end the log is the same; and every
-// stop, every line the runner says and every step the automated player takes, is the same. Over the warrior's golden
-// walk, two seeded worlds (a1, b2) and two of the reference game's (s0, and a new life's fresh seed): 67 legs in all.
+// stop, every line the runner says and every step the automated player takes, is the same. Over two seeded worlds (a1,
+// b2) and two of the reference game's (s0, and a new life's fresh seed); with the warrior's golden walk, 67 legs in
+// all. The golden walk is held in test/rule-wakes-watches, on the play of it the rules' checks read too (OR-9510).
 interface Played { lines: string[]; acts: string[] }
 class Watched {
   static acts: string[] = [];
@@ -28,15 +24,6 @@ class Watched {
   static begin(afresh: boolean) {
     QuietWatches.afresh = afresh; this.acts = [];
     QuietWatches.witness = host => this.record(host);
-  }
-  static log(c: Campaign): string { return String(Bun.hash(JSON.stringify(c.history))); }
-  static async walk(afresh: boolean): Promise<Played> {
-    this.begin(afresh);
-    const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
-    const r = new Runner(journey.session), lines: string[] = [];
-    for (const line of GoldenWalk.lines()) { lines.push(JSON.stringify(await AsMeant.ask(r, line))); }
-    lines.push(this.log(journey.session.campaign));
-    return { lines, acts: this.acts };
   }
   static async seeded(seed: string, policy: 'expedition' | 'gold', afresh: boolean): Promise<Played> {
     this.begin(afresh);
@@ -54,11 +41,6 @@ const same = (kept: Played, whole: Played) => {
 };
 describe('a quiet watch, passed over where nothing it reads was written', () => {
   afterEach(() => { QuietWatches.afresh = false; QuietWatches.witness = undefined; });
-  it('leaves the world as every watch computed whole leaves it, at every act of the golden walk', async () => {
-    const whole = await Watched.walk(true), kept = await Watched.walk(false);
-    same(kept, whole);
-    expect(kept.acts.length).toBeGreaterThan(GoldenWalk.lines().length);
-  }, 300000);
   it('leaves it so over seeded worlds and the reference game\'s, played by the automated player', async () => {
     let n = 0;
     // An expedition's temper over a1 and b2 (6 and 18 legs of journeys); the gold followed in the reference game's
