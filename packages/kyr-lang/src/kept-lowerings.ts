@@ -7,6 +7,10 @@ import { ParseCache } from './parse-cache';
 import { SceneMap } from './scene-map';
 import { TextHash } from './text-hash';
 import { ModuleSource } from './module-source';
+import { KeptFiles } from './kept-files';
+
+// A lowering as it is kept: the files it was lowered from, as their reader gave them, and what they lowered to.
+interface Lowered { files: string[]; lowered: SceneLowered }
 
 // A folder's scene scripts lowered, kept by their texts' hash (OR-8072), as a Kyr text's parse is (ParseCache): in the
 // process under the caches' budget, and in the parse store between processes, where the process has one. Lowering is
@@ -17,24 +21,29 @@ import { ModuleSource } from './module-source';
 // its own copy of the arrays, and each lowered module's lines are given SceneMap again, so that what is said of its Kyr
 // is said at the script's line.
 export class KeptLowerings {
-  private static readonly kept = Caches.make<string, SceneLowered>({ name: 'scene lowerings', layer: 'kyr',
+  private static readonly kept = Caches.make<string, Lowered>({ name: 'scene lowerings', layer: 'kyr',
     scope: 'process', weigh: KeptLowerings.weight });
-  private static weight(this: void, key: string, value: SceneLowered): number {
-    return Caches.parse(key.length + value.modules.reduce((n, m) => n + m.kyr.length, 0));
+  private static weight(this: void, key: string, value: Lowered): number {
+    return Caches.parse(key.length + value.lowered.modules.reduce((n, m) => n + m.kyr.length, 0));
   }
   static of(texts: readonly SceneText[], at: { phrases: MercyPhrases; links?: WikiIndex; kyr?: readonly string[] },
     lower: () => SceneLowered): SceneLowered {
     const key = this.key(texts, at.phrases, at.links, at.kyr);
-    let kept = this.kept.get(key) ?? ParseCache.store?.get(key) as SceneLowered | undefined;
-    if (kept) { this.kept.set(key, kept); this.mapped(kept, texts); return this.copy(kept); }
-    kept = lower();
-    this.kept.set(key, kept);
-    ParseCache.store?.set(key, kept as unknown as Module);
-    return this.copy(kept);
+    const found = this.kept.get(key) ?? ParseCache.store?.get(key) as unknown as Lowered | undefined;
+    if (found) {
+      this.kept.set(key, found);
+      // Kept by the files within the root (KeptFiles): handed back naming the reader's own.
+      const kept = KeptFiles.rebased(found.lowered, new Map(found.files.map((f, i) => [f, texts[i]!.file])));
+      this.mapped(kept, texts); return this.copy(kept);
+    }
+    const lowered = lower(), made: Lowered = { files: texts.map(t => t.file), lowered };
+    this.kept.set(key, made);
+    ParseCache.store?.set(key, made as unknown as Module);
+    return this.copy(lowered);
   }
   private static key(texts: readonly SceneText[], phrases: MercyPhrases, links?: WikiIndex,
     kyr: readonly string[] = []): string {
-    const written = TextHash.of(texts.map(t => `${t.file}\u0000${t.text}`).join('\u0001'));
+    const written = TextHash.of(texts.map(t => `${KeptFiles.within(t.file)}\u0000${t.text}`).join('\u0001'));
     // And the edition of the language that lowered it (ParseStorage.edition): a change to the dialect's code lowers
     // every script afresh, never handed a module the old code made (the dialect's slices changed what a script
     // lowers to).
