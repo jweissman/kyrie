@@ -12,19 +12,25 @@ export class PageBall {
   // The page it was opened from is kept as it opens (OpeningPages.ball's Back, OR-7620), before the report comes.
   static open(app: ReaderApp) {
     const from: BallFrom = app.state.phase === 'options' ? 'options' : 'game';
-    // The flight record after the engine's report (OR-9661): how the last session ended, read after a reload, and the
-    // record whole, copied with it. Opened though the engine does not answer (a few seconds given it): a page that
-    // hung is what the record is for.
-    const flight = FlightRecorder.told().split('\n'), head = `page ${Build.commit} · client ${
-      app.state.options.render === 'painted' ? 'mono' : 'spec'}`;
-    void Promise.race([app.engine.request<OracleReport>({ kind: 'about' }), PageBall.late()])
-      .then(report => Oracle.text(report, OracleMark.page()).split('\n'))
-      .catch((e: unknown) => [`the engine did not answer: ${e instanceof Error ? e.message : String(e)}`])
-      .then(engine => { app.setState({ phase: 'ball', ball: { report: [head, ...engine, '', ...flight], from } }); });
+    // The flight record with the engine's report (OR-9661): how the last session ended first, read after a reload, and
+    // the record whole after the report, all of it copied. Opened at once, the engine's part filled in when it answers:
+    // a page whose engine never answers is what the record is for.
+    const head = `page ${Build.commit} · client ${app.state.options.render === 'painted' ? 'mono' : 'spec'}`;
+    app.setState({ phase: 'ball', ball: { report: PageBall.drawn(head, [PageBall.asking]), from } });
+    void app.engine.request<OracleReport>({ kind: 'about' }).then(report => {
+      if (app.state.phase !== 'ball') { return; }
+      app.setState({ ball: { ...app.state.ball, report: PageBall.drawn(head, Oracle.text(report, OracleMark.page()).split('\n')),
+        from } });
+    }).catch((e: unknown) => {
+      if (app.state.phase === 'ball') {
+        app.setState({ ball: { ...app.state.ball, report: PageBall.drawn(head, [`the engine did not answer: ${String(e)}`]), from } });
+      }
+    });
   }
-  private static late(): Promise<never> {
-    return new Promise((_, fail) => setTimeout(() => { fail(new Error('no answer in 3 s')); }, 3000));
+  private static drawn(head: string, engine: string[]): string[] {
+    return [head, ...FlightRecorder.summary(), '', ...engine, ...FlightRecorder.whole()];
   }
+  static readonly asking = 'asking the engine for its report…';
   static copy(app: ReaderApp) {
     const report = app.state.ball?.report ?? [];
     void OracleMark.copy(report.join('\n')).then(done => { if (done) { app.setState({ ball: { ...app.state.ball, report, done: 'copy' } }); } });

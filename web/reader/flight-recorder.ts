@@ -129,16 +129,23 @@ export class FlightRecorder {
   }
   // What the crystal ball says: how the session before ended, the last that hung where it was another, and the record
   // of each whole, with this session's own so far.
-  static told(): string {
+  static told(): string { return [...FlightRecorder.summary(), ...FlightRecorder.whole()].join('\n'); }
+  // How the session before ended, and the last that hung where it was another: what is read first.
+  static summary(): string[] {
     const { previous, hung } = FlightRecorder, parts: string[] = ['flight record (OR-9661)'];
     if (previous) { parts.push(`the last ${FlightLog.ended(previous)}`); }
     if (hung && hung.s !== previous?.s) { parts.push(`the last that hung: ${FlightLog.ended(hung)}`); }
     if (!previous && !hung) { parts.push('no session before this one was recorded in this browser'); }
+    return parts;
+  }
+  // Each of those sessions whole, and this one's own so far.
+  static whole(): string[] {
+    const { previous, hung } = FlightRecorder, parts: string[] = [];
     for (const s of [hung && hung.s !== previous?.s ? hung : undefined, previous]) {
       if (s) { parts.push('', ...FlightLog.lines(s)); }
     }
     parts.push('', ...FlightLog.lines({ s: FlightRecorder.head.s, began: FlightRecorder.current.began,
       events: FlightRecorder.events.slice(-FlightRecorder.size * 2) }));
-    return parts.join('\n');
+    return parts;
   }
 }
