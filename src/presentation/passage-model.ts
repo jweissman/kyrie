@@ -1,6 +1,7 @@
 import { Harm } from '../rules/harm';
-import { ModuleWriter, KeptPredicates, ObservationText, ItemNames, type Entity, type Module, type Predicate,
-  WorldReads, KeptReading, type Kept, type World, QueryIndex, KyrObservations } from 'kyr-lang';
+import { ModuleWriter, KeptPredicates, ObservationText, ItemNames, type Entity, type Predicate,
+  WorldReads, KeptReading, type Kept, type World, QueryIndex, KyrObservations, Caches } from 'kyr-lang';
+import { KeptParts } from './kept-parts';
 
 // The ways from a place as read, and what they read (nothing where they read everything: see WorldReads).
 type Read = Kept<readonly WayInfo[]>;
@@ -86,7 +87,11 @@ export class PassageModel {
   // every way is still called what it was (see WorldReads): the ways of the whole open country, which a journey plans
   // over, had been read again for every act, though an act changes few of them (OR-91: about 50 ms of an act's 245).
   private static readonly read = new WeakMap<World, Map<string, { value: readonly WayInfo[]; kept?: Read }>>();
-  private static readonly lasting = new WeakMap<Module, Map<string, Read>>();
+  // Under the caches' one budget (Caches, OR-7971), by the module's token and the key, each weighed by what it holds:
+  // a place's ways read for every place a journey was planned over had been kept for good, two thousand by a walk's
+  // end (entered-1223).
+  private static readonly lasting = Caches.make<string, Read>({ name: 'ways lasting', layer: 'player', scope: 'life',
+    most: 1024, weigh: (key, read) => Caches.text(key) + KeptReading.weight(read) });
   ways(from: string): readonly WayInfo[] {
     if (!this.supported()) { return []; }
     let kept = PassageModel.read.get(this.world);
@@ -102,15 +107,14 @@ export class PassageModel {
       .filter(r => this.visible(r.args[0]!)).map(r => this.way(r.args[0]!, from, r.args[2]!)));
     kept.set(key, read);
     if (read.kept) {
-      const lasting = PassageModel.lasting.get(this.world.module) ?? new Map<string, Read>();
-      PassageModel.lasting.set(this.world.module, lasting.set(key, read.kept));
+      PassageModel.lasting.set(`${KeptParts.token(this.world.module)}\u0000${key}`, read.kept);
     }
     return read.value;
   }
   // The ways read in an earlier world of this one's line, if nothing they read has been written since (or nothing of
   // what they picked).
   private lasted(key: string): Read | undefined {
-    const was = PassageModel.lasting.get(this.world.module)?.get(key);
+    const was = PassageModel.lasting.get(`${KeptParts.token(this.world.module)}\u0000${key}`);
     return was && this.named(was.value) && KeptReading.holds(this.world, was) ? was : undefined;
   }
   // Whether each way is called as these entities call it (the company's names for things: see ObservationText).

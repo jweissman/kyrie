@@ -262,7 +262,7 @@ export class Operators {
   // has moved. Compiled where every way of the query's body joins through what is given (QueryProposals: the
   // company's reach, from where it stands and what it carries, 2.8 ms -> about 0.4 a world after a move, OR-1700),
   // else Candidates'.
-  private static readonly proposals = new WorldMemo<Binding[]>(true);
+  private static readonly proposals = new WorldMemo<Binding[]>(true, 'proposals carried');
   private static proposed(world: World, query: Call): Binding[] {
     const open = [...new Set(query.args.filter(a => a.startsWith('?')))];
     const plain = { ...query, args: query.args.map(a => a.startsWith('?') ? `?$${open.indexOf(a)}` : a) };

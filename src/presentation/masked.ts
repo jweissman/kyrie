@@ -23,7 +23,7 @@ export class Masked {
         .filter(u => u.called !== u.name).sort((a, b) => b.name.length - a.name.length);
     });
   }
-  private static readonly kept = new WorldMemo<readonly Unnamed[]>(true);
+  private static readonly kept = new WorldMemo<readonly Unnamed[]>(true, 'unnamed carried');
   // A choice's words, each name the company does not know said as it is known; but a name that what the choice is
   // done to or with has come to be called by is left as it is, though another of that name is still unknown (two
   // traps alike in one barrow, one understood: CB-19; UNT-121, names matched as strings).

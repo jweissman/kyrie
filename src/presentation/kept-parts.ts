@@ -1,4 +1,4 @@
-import { type Module, type World, KeptReading, type Kept, ObservationText, type Asked } from 'kyr-lang';
+import { type Module, type World, KeptReading, type Kept, ObservationText, type Asked, Caches } from 'kyr-lang';
 import { AskedNames } from './asked-names';
 import type { Names } from './known-names';
 
@@ -14,9 +14,13 @@ type Part = Kept<unknown> & { from: string; shape: string; asked?: ReadonlyMap<s
 // walk had planned from had kept its whole search for good (some 200 by step 80 of iscoed, each with its every way and
 // the two thousand picks it read: 25 November). A part is asked again within a step or two or not at all, and a page
 // asks for at most a score, so the last `lately` asked for are kept.
+// Kept under the caches' one budget (Caches, OR-7971), each part weighed by what it holds (Caches.sized), by its
+// module's token and its key: the parts of a module let go are the least lately used, and go first.
 export class KeptParts {
-  private static readonly by = new WeakMap<Module, Map<string, Part>>();
   static readonly lately = 64;
+  private static readonly kept = Caches.make<string, Part>({ name: 'page parts', layer: 'player', scope: 'life',
+    weigh: (key, part) => Caches.text(key) + KeptReading.weight(part)
+      + Caches.sized([part.from, part.shape, part.asked, part.entities]), most: KeptParts.lately * 2 });
   // Off, every part is worked out afresh at every ask, as if none were kept (the screen's oracle: test/screen-oracle).
   static keeping = true;
   // Told of every part worked out, and why where one was kept (a census's or a profile's: scripts/screen-parts).
@@ -35,21 +39,19 @@ export class KeptParts {
   // them read (who someone is now turns on where everyone is and the hour), and asked again as it is held.
   private static part<T>(world: World, key: string, from: string,
     by: { read: () => T; names?: Names; asking?: AskedNames }): T {
-    const kept = this.by.get(world.module) ?? new Map<string, Part>();
-    this.by.set(world.module, kept);
-    const was = kept.get(key), shape = this.shape(world.module);
+    const at = `${this.token(world.module)}\u0000${key}`, was = this.kept.peek(at), shape = this.shape(world.module);
     if (was && was.from === from && was.shape === shape && (!by.names || AskedNames.same(was.asked!, by.names))
       && KeptReading.holds(world, was) && ObservationText.held(world, was.entities)) {
-      return this.keep(kept, key, was).value as T;
+      return this.kept.get(at)!.value as T;
     }
     this.told?.(key, was && this.why(world, was, from, shape));
     const now = KeptReading.read(world, () => ObservationText.lent(world, by.read)), { value, asked } = now.value;
     // What it asked, asked again outside it (see ObservationText.held).
     ObservationText.held(world, asked);
     if (now.kept) {
-      this.keep(kept, key, { ...now.kept, value, from, shape, ...by.asking ? { asked: by.asking.asked } : {},
+      this.kept.set(at, { ...now.kept, value, from, shape, ...by.asking ? { asked: by.asking.asked } : {},
         ...asked ? { entities: asked } : {} });
-    } else { kept.delete(key); }
+    } else { this.kept.delete(at); }
     return value;
   }
   // A module's entities, actions and observations as they stand: an install adds to them, and a part that went
@@ -64,12 +66,6 @@ export class KeptParts {
     const written = was.reads.filter((n, i) => world.stamp(n) !== was.stamped[i + 1])
       .map(n => was.picks?.has(n) ? `${n}(${was.picks.get(n)!.size} picked)` : n).join(' ');
     return written ? `written ${written}` : 'renamed';
-  }
-  // A part kept as the one last asked for, and the one asked for longest ago let go past `lately`.
-  private static keep(kept: Map<string, Part>, key: string, part: Part): Part {
-    kept.delete(key); kept.set(key, part);
-    if (kept.size > this.lately) { kept.delete(kept.keys().next().value!); }
-    return part;
   }
   // An object said by a token of its own: the same object, the same token; another, another.
   private static readonly tokens = new WeakMap<object, number>();

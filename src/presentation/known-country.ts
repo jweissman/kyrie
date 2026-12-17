@@ -23,7 +23,7 @@ export class KnownCountry {
   // (OR-8596). Carried on to the next world of the line while what each read stands: the ways told and the places
   // told of had been read again for every world, each fact that tells one asked whether the company knows it (some
   // 400 questions a still turn of the golden walk).
-  private static readonly parts = new WorldMemo<unknown>(true);
+  private static readonly parts = new WorldMemo<unknown>(true, 'country known carried');
   private keep<T>(part: string, read: () => T): T {
     return KnownCountry.parts.of(this.world, `${this.actor}\u0000${part}`, read) as T;
   }

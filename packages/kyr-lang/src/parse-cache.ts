@@ -34,8 +34,10 @@ export class ParseCache {
   // length (its key is its hash, which says nothing of it).
   private static readonly parsed = Caches.make<string, { variants: ReadAmong<Module>[]; size: number }>({
     name: 'parses', layer: 'kyr', scope: 'process', weigh: ParseCache.weight });
+  // Weighed by what each parse holds (Caches.sized): by its text's length (Caches.parse) the walk's parses had been
+  // weighed at 0.9 MB and let go 13 MB when cleared (entered-1223), a scene's few lines read into many entities.
   private static weight(this: void, _: string, kept: { variants: ReadAmong<Module>[]; size: number }): number {
-    return Caches.parse(kept.size) * kept.variants.length;
+    return Caches.sized(kept.variants);
   }
   // Where a process keeps what it parsed between runs, when its composition root gives one (see ParseStorage).
   static store?: ParseStorage;

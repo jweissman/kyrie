@@ -27,7 +27,7 @@ type Cache = [label: string, owner: object, ...fields: string[]];
 export class WorldMemoryPeel {
   // The process's own, kept between lives (each held strongly, or by the shared bundle source, which lives as long).
   static readonly caches: Cache[] = [
-    ['KeptParts (the frame\'s parts)', KeptParts, 'by', 'tokens'],
+    ['KeptParts (the frame\'s parts)', KeptParts, 'kept', 'tokens'],
     ['KeptReading (readings kept by world)', KeptReading, 'memoed', 'diffs'],
     ['Agency.fruitless (plans that came to nothing, by their module)', Agency, 'fruitless'],
     ['Campaign.loads (the loaded campaign each life is a fork of)', Campaign, 'loads'],

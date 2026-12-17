@@ -38,7 +38,7 @@ export class QueryProposals {
       return out;
     });
   }
-  private static readonly found = new WorldMemo<string[][]>(true);
+  private static readonly found = new WorldMemo<string[][]>(true, 'queries carried');
   private static joined(world: World, plan: Plan, args: readonly string[]): string[][] {
     const given: Binding = {};
     args.forEach((a, i) => { if (!a.startsWith('?')) { given[`?@${i}`] = a; } });

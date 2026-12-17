@@ -2,6 +2,7 @@ import type { World } from './world';
 import { WorldReads, type Picks } from './world-reads';
 import { AskedEntities } from './asked-entities';
 import { FactLineage } from './fact-lineage';
+import { Caches } from './caches';
 
 type Held = ReturnType<World['held']>;
 // A reading of the world kept with what it read (see WorldReads): the names, their stamps (and the line) of the world
@@ -18,6 +19,13 @@ export interface Kept<T> { value: T; reads: string[]; stamped: number[]; picks?:
 // this world, so the next is compared with it; and what it read is noted in any reading under way (see
 // WorldReads.note).
 export class KeptReading {
+  // What a reading kept holds of its own (Caches.sized: its value, the names it read, their stamps and its picks),
+  // for the caches' one budget (OR-7971): never what the world held of each name picked (was), the world's own
+  // relations, shared with every world of its line, a reference each.
+  static weight(kept: Kept<unknown>): number {
+    const { value, reads, stamped, picks } = kept;
+    return Caches.sized({ value, reads, stamped, picks }) + 8 * (kept.was?.size ?? 0);
+  }
   private static readonly memoed = new WeakMap<object,
     WeakMap<object, { module: World['module']; kept: Kept<unknown> }>>();
   // A keyed view kept only while its world reads hold; a non-World dependency must be part of the key or unkeepable.
