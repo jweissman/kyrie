@@ -5,6 +5,10 @@ import type { Campaign } from './campaign';
 // (the oubliette's pit had been headed "The brothers' errand" and offered "Take up this aim" from the flint on).
 export class ContestedOpening {
   static holds(campaign: Pick<Campaign, 'world'>): boolean { return !!this.room(campaign); }
+  // Whether the life began in a contested opening (its rooms asserted contested at the start), held or let go of.
+  static began(campaign: Pick<Campaign, 'module'>): boolean {
+    return campaign.module.initial.some(c => c.kind === 'assert' && c.call.name === 'contested');
+  }
   // The contested room the company stands in, if any.
   static room(campaign: Pick<Campaign, 'world'>): string | undefined {
     const w = campaign.world;
