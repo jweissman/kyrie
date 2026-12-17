@@ -74,7 +74,7 @@ export class WorldStage {
         <div className="world-body">
           <section className="surface" aria-label="Where you are" {...PageFrame.slot('background')}>
             {overworld ? <WorldStage.Board app={app} screen={screen} chosen={focus} choose={pick} />
-              : <><SceneSurface.View screen={screen} />
+              : <><SceneSurface.View screen={screen} instruments={frame.leaf.instruments} />
                 {frame.leaf.glance && SceneRail.talking(app) && <WorldStage.Portraits app={app} draw={draw} />}
                 </>}
           </section>
