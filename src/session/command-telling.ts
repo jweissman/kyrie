@@ -2,6 +2,8 @@ import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
 import type { Told } from '../presentation/narrator';
+import { PlayTranscript, type Said } from './play-transcript';
+import type { Entry } from '../creation/protocol';
 
 // What the company perceived before a command, read before the act: as a journey's leg perceives (a glimpse, which
 // reads no more than the leg's ways: PlayerView.glimpse), or as any other act does.
@@ -20,6 +22,13 @@ export class CommandTelling {
   }
   // Whether the company is somewhere else after it.
   get moved(): boolean { return this.before.location?.id !== this.after.location?.id; }
+  // The story's entry for it (PlayTranscript), with the client's own: its number in the story and its words for what
+  // was chosen; where the company came, when, from this telling.
+  entry(said: Pick<Said, 'id' | 'said' | 'move' | 'named'>): Entry {
+    const at = this.after.location;
+    return PlayTranscript.entry(this.event, this.feedback, { ...said, moved: this.moved, place: at?.id ?? '',
+      placeName: at?.name ?? '', elapsed: this.event.elapsed });
+  }
   // The command as the narrator tells it (Narrator.leaf), echoed in the client's words for what was chosen (said).
   told(said?: string): Told {
     return { event: this.event, feedback: this.feedback, ...said === undefined ? {} : { said }, moved: this.moved };

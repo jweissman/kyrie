@@ -3,14 +3,14 @@ import { CompanyPortraits } from '../../src/paintings/company-portraits';
 import { PlaySession } from '../../src/session/play-session';
 import { SessionAttention } from '../../src/session/session-attention';
 import { PlayerView } from '../../src/presentation/player-view'; import { PlayerFrame } from '../../src/presentation/player-frame';
-import { CommandCoordinator, type Commanded } from '../../src/session/command-coordinator';
-import { ActionFeedbackView, type ActionFeedback } from '../../src/presentation/action-feedback';
+import type { Commanded, Given } from '../../src/session/command-coordinator';
+import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { FictionalTime } from '../../src/campaign/fictional-time';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { ScreenModel } from '../../src/ui/screen-model'; import { CombatModel } from '../../src/ui/combat-model';
 import { Tactics } from '../../src/tactics'; import { Pressing } from '../../src/pressing'; import { FoeIntents } from '../../src/foe-intents';
 import type { Battle } from '../../src/battle'; import { Travel } from '../../src/session/travel';
-import type { Command } from '../../src/model'; import { PlayTranscript } from './transcript';
+import type { Command } from '../../src/model';
 import type { Screen } from '../../src/presentation/screen-types';
 import { Creation } from './creation'; import { EngineRepeat } from './engine-repeat';
 import { EngineCreation, type CreationState } from './engine-creation';
@@ -32,7 +32,7 @@ import { BandNames } from '../../src/narrative/band-names';
 import { Itineraries } from '../../src/presentation/itinerary'; import { TravelQuestion } from '../../src/presentation/travel-question';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
-import { ChoiceList } from '../../src/presentation/choice-list'; import { EngineAside } from './engine-aside';
+import { EngineAside } from './engine-aside';
 import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
 import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery';
@@ -40,6 +40,8 @@ import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bo
 // A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
 // last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
 interface Trail { legs: NonNullable<Frame['travel']>['legs']; last?: Frame; passed?: { country?: string; recap: boolean } }
+// What the page said was done (EngineAside.said); for a journey's leg, the act of the way taken and where the leg goes.
+interface Context { said: string; move: boolean; named: boolean; way?: string; to?: string }
 
 // The engine's side of play. It holds the one PlaySession, carries out what the player chose, and answers with a
 // frame: everything the page draws. A fight pauses on each of the company's turns until the page sends a choice.
@@ -190,13 +192,7 @@ export class EngineHost {
     this.crossed = !fresh; this.resumed = !fresh; this.apart = fresh && !!apart;
     return this.settled();
   }
-  // What was done, as the engine words it: a way by the label the screen it last sent gave it, anything else by what
-  // the action was (see PlayTranscript.entry).
-  private said(command: string): { said: string; move: boolean; named: boolean } {
-    const way = ChoiceList.command(ChoiceList.ways(this.screen?.exits ?? []).choices, command);
-    return way ? { said: way.label, move: true, named: false } : { said: '', move: false, named: true };
-  }
-  private async perform(command: string, context = this.said(command)): Promise<Frame> {
+  private async perform(command: string, context: Context = EngineAside.said(this.screen, command)): Promise<Frame> {
     const session = this.session; if (!session) { throw new Error('No game is under way'); }
     // An aim chosen to follow is the session's command like any other, no event of the world, but told in a line: the
     // first act of play had told nothing, the rows only reshuffling and one turning gold (M22's second review, OR-41).
@@ -206,9 +202,9 @@ export class EngineHost {
     // aim taken up as the first act after an opening with no act of its own, the order's and the debt's, put the whole
     // opening back up, prologue and all; "I genuinely thought the game was broken").
     if (command.startsWith('follow:')) {
-      const event = await session.perform(command); this.told = undefined; this.crossed = true; this.saving();
+      const done = await session.command({ key: command }); this.kept(done); this.told = undefined; this.crossed = true;
       // Its question asked again over the line (what the scene tells: SceneTold, OR-2413).
-      return this.asked(EngineAside.followed(this.settled(), event.response));
+      return this.asked(EngineAside.followed(this.settled(), done.result.response));
     }
     // A command of the focus (turning to someone, a page of the talk, the wares): the session's, no world act, so the
     // frame last told is told again with its question asked anew (EngineAside).
@@ -218,31 +214,35 @@ export class EngineHost {
   // The command done and kept as told, its frame not yet built: what the company perceives after it.
   // A journey's leg (way: the act of the way taken) is read as its receipt tells it (PlayerView.glimpse: OR-1361), its
   // frame built only where the journey ends; the row it was offered in is the way Travel chose, said in its own words.
-  private async act(command: string, context: { said: string; move: boolean; named: boolean; way?: string }) {
-    const session = this.session!, game = this.game;
-    const campaign = session.campaign, before = PlayerView.seen(campaign, !!context.way), started = performance.now();
+  // What came of it is the command's own telling (Commanded.telling, OR-9503): what was perceived before and after,
+  // whether the company moved, its feedback and its entry in the story, never read again from the campaign here.
+  private async act(command: string, context: Context) {
+    const session = this.session!, game = this.game, campaign = session.campaign, started = performance.now();
     // Pressing on is for the fight it was pressed in: carried on, the next two fights at the hobs' hold, their chief's
     // among them, were fought out with no page at all (Mission 20's fourth round, F 144, 147).
     // A foregone fight (easily won) is one act: begun pressing, fought through unless it turns (see Foregone).
     this.fought = undefined; this.began = campaign.history.length; this.pressing = Foregone.is(this.screen, command);
-    this.doing = context.way ? context.said : PlayerFrame.of(campaign).row(command)?.choice.name;
+    const row = context.way ? undefined : PlayerFrame.of(campaign).row(command);
+    this.doing = context.way ? context.said : row?.choice.name;
     try {
-      // The row's grounded act sent with its id, as the runner's (OR-8696); a journey's leg the act of the way taken.
-      FlightMarks.mark('enact'); const done = this.commanded = await session.enact(command, this.controlling(game),
-        context.way ?? CommandCoordinator.given(campaign, command)), event = done.result;
-      FlightMarks.mark('enacted'); if (game !== this.game) { throw new Error('That game is no longer under way.'); }
-      const after = PlayerView.seen(campaign, !!context.way), moved = before.location?.id !== after.location?.id;
-      const feedback = ActionFeedbackView.read(campaign, event, before, after);
-      this.log.push(PlayTranscript.entry(event, feedback, { ...context, id: this.next(), moved,
-        place: after.location?.id ?? '', placeName: after.location?.name ?? '', elapsed: event.elapsed }));
+      // The row's grounded act sent with its id, as the runner's (OR-8696); a journey's leg the act of the way taken,
+      // carried toward where the leg goes (Given.movement).
+      const given: Given = context.way ? { key: command, act: context.way, movement: { leg: context.to! } }
+        : { key: command, ...row ? { act: row.action.id } : {} };
+      FlightMarks.mark('enact'); const done = this.commanded = await session.command(given, this.controlling(game));
+      const telling = done.telling(); FlightMarks.mark('enacted');
+      if (game !== this.game) { throw new Error('That game is no longer under way.'); }
+      const { feedback, moved } = telling;
+      this.log.push(telling.entry({ ...context, id: this.next() }));
       // A choice made from an opened list is echoed as the action it was ("You buy a torch for Bran").
       const said = context.named || context.said.includes(' › ') ? feedback.attempt : context.said;
       // What the fight opened on as it began, not read again after it, which took what a rule said as it ended for it
       // (OR-6402: the robbers' running, untold).
-      const told = this.fought ? EngineHost.unfought(feedback, this.opening) : feedback;
-      this.told = { event, feedback: told, said, moved };
+      // A fought act told after its fight: what the fight opened on is not told again (GR-05).
+      const told = this.fought ? ActionFeedbackView.fought(feedback, [], [], this.opening) : feedback;
+      this.told = { event: done.result, feedback: told, said, moved };
       this.last = { label: said || this.doing || command, command };
-      return after;
+      return telling.after;
     } finally {
       if (game === this.game) { this.turn = undefined; this.opening = []; this.spent = performance.now() - started; }
     }
@@ -280,18 +280,19 @@ export class EngineHost {
   // owner's interim report: a destination set out for was forgotten as soon as the journey stopped). boundFor: the aim
   // followed when it was set out on: a journey set out on for another aim is not gone on with once the aim followed has
   // changed (after the father's cart was found, the page led on to Mistshaw "where you set out for").
-  private bound?: string; private boundFor?: string; private travelling = false;
+  private bound?: string; private boundFor?: string; private travelling = false; private trail?: Trail;
   private async travel(destination: string): Promise<Frame> {
     const session = this.session; if (!session) { throw new Error('No game is under way'); }
-    const trail: Trail = { legs: [] };
+    const trail: Trail = this.trail = { legs: [] };
     this.bound = destination;
     this.boundFor = Undertakings.aimedAt(session.campaign, destination);
     // Kept once it ends, not after every leg (each a whole game written out: AX-05, a journey of four legs had kept
     // the game five times).
     this.travelling = true;
     // Its frame built where it ends, before what it was bound for is let go, as the last leg's had been.
-    const done = await Travel.go({ campaign: session.campaign, perform: this.leg.bind(this, trail) }, destination)
-      .then(d => { this.ended(trail); return d; }).finally(() => { this.travelling = false; this.saving(); });
+    const done = await Travel.go({ campaign: session.campaign, perform: this.leg.bind(this) }, destination)
+      .then(d => { this.ended(trail); return d; })
+      .finally(() => { this.travelling = false; this.trail = undefined; this.saving(); });
     const plan = Itineraries.plan(session.campaign, destination);
     // Come there, or with no way on known from where it stopped, nothing is held: the page had said "Go on to …
     // (0 minutes)" after a set-out that found no way, and going on only said so again (the navigation review).
@@ -311,8 +312,10 @@ export class EngineHost {
   // it tells all the page tells of it; else by its frame, built whole. wholeLegs: every leg by its frame, as before
   // the receipt (AX-05), the oracle the receipt is held equal to (test/journey-receipt).
   wholeLegs = false;
-  private async leg(trail: Trail, command: string, said: string, id: string): Promise<CampaignEvent> {
-    const view = await this.act(command, { said, move: true, named: false, ...this.wholeLegs ? {} : { way: id } });
+  // to: where the leg goes, the one hex it may come into (Given.movement).
+  private async leg(command: string, said: string, id: string, to: string): Promise<CampaignEvent> {
+    const trail = this.trail!;
+    const view = await this.act(command, { said, move: true, named: false, ...this.wholeLegs ? {} : { way: id, to } });
     const passed = this.wholeLegs ? undefined : LegTold.of(this.session!.campaign, this.told!, view);
     if (passed) { this.passed(trail, passed); } else { this.framed(trail, this.settled()); }
     return this.session!.campaign.history.at(-1)!;
@@ -337,11 +340,6 @@ export class EngineHost {
     const passed = trail.passed; if (!passed) { return; }
     this.country = passed.country; this.resumed = passed.recap;
     this.framed(trail, this.settled(), trail.legs.length - 1);
-  }
-  // A fight held on its own page is not told again at the place it was fought in (see ActionFeedbackView.fought).
-  // A fought act told after its fight: what the fight opened on is not told again (GR-05).
-  private static unfought(feedback: ActionFeedback, opened: string[]): ActionFeedback {
-    return ActionFeedbackView.fought(feedback, [], [], opened);
   }
   private next(): number { return this.log.reduce((n, e) => Math.max(n, e.id + 1), 0); }
   // Coming to a march-stone draws the country beyond it, the first time: some seconds, once, said while it lasts. It
@@ -395,7 +393,7 @@ export class EngineHost {
   protected settled(): Frame { return this.session!.spend('project', () => this.framing()); }
   private framing(): Frame {
     const started = performance.now();
-    this.screen = ScreenModel.build(this.session!.campaign);
+    this.screen = ScreenModel.of(this.session!.framed(this.commanded));
     const built = performance.now(), frame = this.frame(), told = performance.now();
     this.fought = undefined;
     frame.timing = { engine: Math.round(this.spent - this.choosing), screen: Math.round(built - started),
@@ -538,7 +536,9 @@ export class EngineHost {
       ...going, transcript: session.transcript });
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
-  protected readonly aside = new EngineAside(); private readonly keeping = () => { this.saving(); };
+  protected readonly aside = new EngineAside(); private readonly keeping = this.kept.bind(this);
+  // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
+  private kept(done: Commanded) { this.commanded = done; this.saving(); }
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }
   // The journey held, as the page shows it: where to, the way on from here leg by leg and how long; or, come to it
   // (by whatever way), none.

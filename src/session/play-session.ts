@@ -8,6 +8,7 @@ import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Tactics } from '../tactics';
 import { PlayerView } from '../presentation/player-view';
+import { PlayerFrame } from '../presentation/player-frame';
 import type { Memorial } from '../memorial';
 import { Crossing } from '../campaign/crossing';
 import { PendingPlacements } from '../campaign/pending-placements';
@@ -274,6 +275,13 @@ export class PlaySession {
     if (!given.unsealed) { this.sealing = done.seal; }
     return done;
   }
+  // The frame a client's screen is built on (ScreenModel.of): its last command's own projection, while that is the
+  // session's last and the campaign stands as it left it; else (a game begun or opened, what the world held taken up
+  // between frames, a surface earned) the campaign's as it stands.
+  framed(done?: Commanded): PlayerFrame {
+    const last = this.receipts.at(-1), frame = last && done?.receipt === last ? done.projection() : undefined;
+    return frame?.current ? frame : PlayerFrame.of(this.campaign);
+  }
   // The frame after the command a client was last given, worked out before the campaign moves on where no one has
   // asked for it yet, so that asked for later it is still that command's (the architecture review of 21 December).
   private sealing?: () => unknown;
@@ -286,14 +294,6 @@ export class PlaySession {
   // it, each a step of its own, at one press; a replay plays its steps as they were kept, saying nothing after.
   async perform(command: string, controller = PlaySession.auto, id?: Known): Promise<CampaignEvent> {
     return (await this.enacting(command, controller, id)).result;
-  }
-  // The command done as perform does it, returned whole as its transaction made it (Commanded: the event, its receipt,
-  // its step and the projection after it), for a client that keeps it (the page's host: OR-9503's first step). A
-  // session's own command (an aim followed, the focus, a take-up) with the receipt and the step it keeps.
-  async enact(command: string, controller = PlaySession.auto, id?: Known): Promise<Commanded> {
-    const done = await this.enacting(command, controller, id);
-    this.sealing = done.seal;
-    return done;
   }
   private async enacting(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     const then = typeof id !== 'string' && !this.replaying ? this.attending.then(command) : undefined;

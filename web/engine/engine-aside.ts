@@ -1,8 +1,11 @@
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
+import type { Commanded } from '../../src/session/command-coordinator';
 import { Focusing } from '../../src/session/focus';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { SceneBudget } from '../../src/presentation/scene-budget';
+import { ChoiceList } from '../../src/presentation/choice-list';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // What the host answers to a command of the session's own, no act of the world (an aim followed, the focus), and the
 // question asked of each frame it tells, from the session's focus (OR-1451, engine-focus.md §4). The frame last told is
@@ -21,8 +24,10 @@ export class EngineAside {
   // conversation's lines.
   // Gone on from the opening into the place, what came of the answer on the road was told on its last page, and is
   // not told again under the place (OR-2412: the page had cleared it itself).
-  async again(session: PlaySession, command: string, keep: () => void): Promise<Frame | undefined> {
-    const opening = session.focus.kind === 'opening', said = (await session.perform(command)).response; keep();
+  // keep: the command done (Commanded), held by the host as its last, and the game kept.
+  async again(session: PlaySession, command: string, keep: (done: Commanded) => void): Promise<Frame | undefined> {
+    const opening = session.focus.kind === 'opening', done = await session.command({ key: command });
+    const said = done.result.response; keep(done);
     const shown = EngineAside.over(this.shown);
     const left = opening && session.focus.kind !== 'opening' && shown
       ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } } : shown;
@@ -45,6 +50,12 @@ export class EngineAside {
       exchange: { lines: [{ kind: 'speech', text }], notes: [], tone: 'act' } } };
   }
   forget() { this.shown = undefined; }
+  // What was done, as the engine words it: a way by the label the screen it last sent gave it, anything else by what
+  // the action was (see PlayTranscript.entry).
+  static said(screen: Screen | undefined, command: string): { said: string; move: boolean; named: boolean } {
+    const way = ChoiceList.command(ChoiceList.ways(screen?.exits ?? []).choices, command);
+    return way ? { said: way.label, move: true, named: false } : { said: '', move: false, named: true };
+  }
   // The frame last told, if any (EngineHost.guarded: an act refused where no frame can be built).
   get last(): Frame | undefined { return this.shown; }
   // A grave move of a fight chosen once (focus:arm, OR-2802), armed within the battle's turn, where the session's
