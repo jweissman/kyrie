@@ -68,7 +68,7 @@
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last field the old woods come down, dark under the hill." teaches {t}_wood_seen.
   // Asked, the one who buys what the woods give asks back, and tells what they know of the woods.
   Topic {t}_wood_asked with {dealer} "Ask {{dealer}} about the old woods" when knows(actor, {t}_wood_seen) or been(actor, {t}_wood_edge) once {
-    Says "'{advice},' says {{dealer}}. 'Bring back woundwort: there's a price for it here. Keep out of the holly, where a boar has had two dogs this year.'".
+    Says "'{advice},' says {{dealer}}. 'Woundwort sells here, and a boar has the holly.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). }
   }
   // The one who buys what the woods give asks the company in turn (OR-850; packages/kyr-lang/src/put-questions.ts):

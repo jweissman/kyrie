@@ -124,15 +124,29 @@ export class Quality {
     for (const l of ContinuityCensus.coverage()) { console.log(`consequence coverage, ${l}`); }
     return { value: total, note: counts.join(', ') };
   }
+  // A push's CI by the time its jobs ran (the union of their spans): the run's start to its end had counted the time
+  // its jobs waited for a runner behind other branches' runs (24 December: run 50102484256 read 11.2 minutes, its
+  // longest job three, the runs either side three and four).
   static ci(): Reading {
     try {
       const out = execSync('gh run list --workflow CI --branch main --event push --status success --limit 1 '
-        + '--json startedAt,updatedAt,databaseId', { stdio: ['ignore', 'pipe', 'ignore'] }).toString();
-      const [run] = JSON.parse(out) as { startedAt: string; updatedAt: string; databaseId: number }[];
+        + '--json databaseId', { stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+      const [run] = JSON.parse(out) as { databaseId: number }[];
       if (!run) { return { value: null, note: 'no run found' }; }
-      const minutes = (Date.parse(run.updatedAt) - Date.parse(run.startedAt)) / 60000;
-      return { value: Math.round(minutes * 10) / 10, note: `run ${run.databaseId}` };
+      const jobs = JSON.parse(execSync(`gh run view ${run.databaseId} --json jobs`, { stdio: ['ignore', 'pipe', 'ignore'] })
+        .toString()) as { jobs: { startedAt: string; completedAt: string }[] };
+      const minutes = Quality.busy(jobs.jobs.map(j => [Date.parse(j.startedAt), Date.parse(j.completedAt)])) / 60000;
+      return { value: Math.round(minutes * 10) / 10, note: `run ${run.databaseId}, by its jobs' running time` };
     } catch { return { value: null, note: 'gh unavailable' }; }
+  }
+  // The length of the union of spans, in their unit.
+  static busy(spans: [number, number][]): number {
+    let total = 0, end = -Infinity;
+    for (const [a, b] of spans.filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0])) {
+      if (b <= end) { continue; }
+      total += b - Math.max(a, end); end = b;
+    }
+    return total;
   }
   // Whether a reading holds against its baseline: a count may not rise; a time may not pass it by its slack.
   static holds(m: Measure, value: number | null, base: number | undefined): boolean {
