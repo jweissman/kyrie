@@ -3,6 +3,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import { Costs } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
+import { PendingPlacements } from '../../src/campaign/pending-placements';
 import { Runner } from '../../src/cli/runner';
 import { Travel } from '../../src/session/travel';
 import { AsMeant } from '../../test/support/as-meant';
@@ -103,6 +104,7 @@ export class WalkTimings {
     // the player reads (EngineTakeUp, PlaySession.soon; OR-7850), counted with the reading, not with a turn.
     const between = performance.now();
     await journey.session.soon();
+    await this.past(journey.session);
     EngineTakeUp.read(journey.session);
     const taken = performance.now() - between;
     this.reading += taken;
@@ -146,6 +148,15 @@ export class WalkTimings {
     const t = performance.now();
     if (await r.session.takeUp()) { EngineTakeUp.read(r.session); }
     this.reading += performance.now() - t;
+  }
+  // And what it holds past the first act (PendingPlacement.due: the howe and the arcology to their day, the price on
+  // the raiders until it is come to), taken up with it by the session's own step, so that the heap a turn keeps is
+  // what a turn keeps: held, one taken up on the way had moved its install from the start's heap to the turns'
+  // (OR-9513: 150 KB a turn more, the start 8 MB lower, the walk's last heap the same). The page takes them later;
+  // the world is the same either way (test/lazy-placements-s0), and no turn ever paid for their taking up.
+  private static async past(session: PlaySession): Promise<void> {
+    const due = PendingPlacements.held(session.campaign).filter(p => p.due !== undefined).map(p => p.id);
+    if (due.length) { await session.leg(`take-up:${due.join(',')}`); }
   }
   private static session?: PlaySession;
   private static asked = new ReadingsAsked();
