@@ -57,6 +57,17 @@ export class AdventureCensus {
     return new Map((region.provinces ?? []).map(p => [p.country,
       within.has(p.country) ? 0 : Terrain.hexes(atlas.land, town, p.gate.cell)]));
   }
+  // The aims astray (OR-9540): of the leads written into the world (RegionWriter.source), each whose aim does not name
+  // the track to its way in by the place it leaves, or names a place other than its province. Of every aim read: all.
+  static aims(text: string): { all: number; astray: string[] } {
+    const read = [...text.matchAll(/Objective \w+_lead_aim when [^"]* toward (way_(\w+)) "([^"]*)"/g)];
+    return { all: read.length, astray: read.filter(([, way, id, said]) => {
+      const host = new RegExp(`Passage ${way}_track "[^"]*" is path between (\\w+) and ${way} `).exec(text)?.[1];
+      const name = Countries.provinces.find(c => c.id === id)?.name ?? '';
+      const names = said!.replace(/\{[^}]*\}/g, '').split(/\s+/).slice(1).filter(w => /^[A-Z]/.test(w));
+      return !host || !said!.includes(`{${host}}`) || names.some(w => !name.includes(w.replace(/[^\w]+$/, '')));
+    }).map(([, , id]) => id!) };
+  }
   // The provinces a life has entered: each installed the first time the company stands at its way in
   // (Frontier.province), by its installation's id.
   static entered(installed: readonly { id: string }[]): string[] {

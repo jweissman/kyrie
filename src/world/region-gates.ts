@@ -68,7 +68,7 @@ export class RegionGates {
       const way = Provinces.way(p.country), host = `${t}_wood_${this.host(country)}`;
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
         after, gives: i ? '' : ' Give map to actor.', seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
-        says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(lead.aim ?? `Take the road to ${p.name}.`),
+        says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
         way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
         track: q(`the ${country.side} track toward ${p.name}`),
         wayfact: q(`A track goes ${country.side} from {${host}}, toward ${p.name}.`),
@@ -76,6 +76,9 @@ export class RegionGates {
       'town leads');
     });
   }
+  // The aim a lead gives (OR-9540): its track from the open place it leaves, in the world's own words, never a road
+  // across the map.
+  static aim(c: Country, host: string, name: string): string { return `Take the ${c.side} track from {${host}} toward ${name}.`; }
   // Whether a province's way in has been reached by the company (who): its gate, or its way within the hex.
   private static reached(p: Province, who: string): string {
     return `(been(${who}, ${Provinces.room(p.country)}) or been(${who}, ${Provinces.way(p.country)}))`;

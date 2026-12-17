@@ -8,6 +8,10 @@ import { Countries } from '../../src/world/countries';
 import { ClauseLoad } from '../../src/presentation/clause-load';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { AdventureCensus } from '../../scripts/adventure-census';
+import kept from '../../ratchets.json';
+
+const ledger = kept as unknown as Record<string, { value: number }>;
 
 // What the reference game's town gives of the country's provinces (the owner, 1 December: one grounded lead per
 // province, seen in town, asked of one person, only after the company's first return from the deep;
@@ -49,6 +53,10 @@ describe('the town\'s leads', () => {
     }
     // Nowhere else, and nothing of it before the first return: every lead line reads the meeting or what it set.
     expect(text.match(/_lead_sign at /g)?.length).toBe(led.length);
+    // Each aim says where its way lies: the track from the place it leaves, naming no place but its province (OR-9540).
+    const aims = AdventureCensus.aims(text);
+    expect([aims.all, aims.astray]).toEqual([led.length, []]);
+    expect(aims.astray.length).toBeLessThanOrEqual(ledger['adventure-census.s0.astray']!.value);
   });
   it('gives every province of the country a lead', () => {
     expect(Countries.provinces.filter(c => !c.lead).map(c => c.id)).toEqual([]);

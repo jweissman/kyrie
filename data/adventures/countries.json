@@ -41,8 +41,7 @@
     "seen": "Two dalesmen are loading a cart on {heart} with lamp-oil, all the store will sell them.",
     "ask": "merchant",
     "about": "the dalesmen's lamp-oil",
-    "says": "'For Merrowdale, up the north road,' says {who}. 'They keep lamps lit all night under the ridge there, against the thing that walks its crest. The steward has posted forty crowns to have it laid.'",
-    "aim": "Take the north road to Merrowdale."
+    "says": "'For Merrowdale, up the north road,' says {who}. 'They keep lamps lit all night under the ridge there, against the thing that walks its crest. The steward has posted forty crowns to have it laid.'"
    }
   },
   {
@@ -73,8 +72,7 @@
     "seen": "A salt-carter on {heart} sleeps sitting up on his load. His mate says he paid for a bed in Saltgrave and came home worse.",
     "ask": "innkeeper",
     "about": "the sleeping salt-carter",
-    "says": "'Saltgrave, east under the fells,' says {who}. 'They sell sleep there in dream-houses, and some who buy it do not wake. The giants have come down off the mountain too.'",
-    "aim": "Go east under the fells, to Saltgrave."
+    "says": "'Saltgrave, east under the fells,' says {who}. 'They sell sleep there in dream-houses, and some who buy it do not wake. The giants have come down off the mountain too.'"
    }
   },
   {
@@ -121,8 +119,7 @@
     "seen": "A barley farmer on {heart} is buying every stool in the shop. He says his village sits up all night now.",
     "ask": "merchant",
     "about": "the farmer's stools",
-    "says": "'For Cobble Ring, south in the Strewnfield,' says {who}. 'A room of glass fell into their barley. It grows wherever nobody is watching it, so they watch it in turns.'",
-    "aim": "Go south into the Strewnfield, to Cobble Ring."
+    "says": "'For Cobble Ring, south in the Strewnfield,' says {who}. 'A room of glass fell into their barley. It grows wherever nobody is watching it, so they watch it in turns.'"
    }
   },
   {
@@ -173,8 +170,7 @@
     "seen": "A length of rusted chain lies on {heart}, each link as long as a forearm. A drover dragged it here on a sledge.",
     "ask": "innkeeper",
     "about": "the rusted chain",
-    "says": "'A link off the Corrow chain, out west,' says {who}. 'A mountain hangs over the Corrow on that chain, in the sky. They say the chain is giving and the mountain is drifting.'",
-    "aim": "Go west into the Corrow."
+    "says": "'A link off the Corrow chain, out west,' says {who}. 'A mountain hangs over the Corrow on that chain, in the sky. They say the chain is giving and the mountain is drifting.'"
    }
   },
   {
@@ -227,8 +223,7 @@
     "seen": "A shepherd on {heart} holds a lamb that has not grown since autumn. He wants it blessed.",
     "ask": "priest",
     "about": "the shepherd's lamb",
-    "says": "'It drank on the Ghessil Uplands, out west,' says {who}. 'A light lies on the glass there and slows anything that drinks it. People walked into it last autumn and stand in it yet, alive.'",
-    "aim": "Go west up onto the Ghessil Uplands, to Quell."
+    "says": "'It drank on the Ghessil Uplands, out west,' says {who}. 'A light lies on the glass there and slows anything that drinks it. People walked into it last autumn and stand in it yet, alive.'"
    }
   },
   {
@@ -275,8 +270,7 @@
     "seen": "A clerk with a surveyor's chain over her shoulder is asking at the store for anyone who can count.",
     "ask": "merchant",
     "about": "the clerk with the chain",
-    "says": "'She is from the Office of Measures at Ammerlin, in the south,' says {who}. 'The lake in their crater has been going down three years. Nobody there believes anybody else about why, so they pay an outsider to measure it.'",
-    "aim": "Go south to the Bowl of Ammerlin."
+    "says": "'She is from the Office of Measures at Ammerlin, in the south,' says {who}. 'The lake in their crater has been going down three years. Nobody there believes anybody else about why, so they pay an outsider to measure it.'"
    }
   },
   {
@@ -303,8 +297,7 @@
     "seen": "A pair of soldier's boots stands on the shrine's step, set neatly side by side.",
     "ask": "priest",
     "about": "the boots on the shrine's step",
-    "says": "'A woman from Tessary left them,' says {who}. 'Her son came home from the war and walked barefoot into the sea, in step with eleven others. She asked the gods where he went.'",
-    "aim": "Take the east road to Tessary on the Ossel."
+    "says": "'A woman from Tessary left them,' says {who}. 'Her son came home from the war and walked barefoot into the sea, in step with eleven others. She asked the gods where he went.'"
    }
   },
   {
@@ -332,8 +325,7 @@
     "seen": "Three empty carts stand on {heart} with nobody to drive them. Drovers have left a sprig of rowan on each seat.",
     "ask": "innkeeper",
     "about": "the empty carts",
-    "says": "'Their carters were hanged at Wrayford, down the south road,' says {who}. 'They rose against the bridge toll, and the lord's riders hanged three off the gatehouse. They hang there yet.'",
-    "aim": "Take the south road to Wrayford, on the Wray."
+    "says": "'Their carters were hanged at Wrayford, down the south road,' says {who}. 'They rose against the bridge toll, and the lord's riders hanged three off the gatehouse. They hang there yet.'"
    }
   },
   {
@@ -367,8 +359,7 @@
     "seen": "A broadside is pasted to the shrine's doorpost. Its print has moved since the morning.",
     "ask": "priest",
     "about": "the broadside on the doorpost",
-    "says": "'It came up from Calamy in a binder's bale,' says {who}. 'The books there have begun to talk. They burn the old almanacks at the Kindling, and this year nobody knows whether they should.'",
-    "aim": "Go east to Calamy, at the mouth of the Calam."
+    "says": "'It came up from Calamy in a binder's bale,' says {who}. 'The books there have begun to talk. They burn the old almanacks at the Kindling, and this year nobody knows whether they should.'"
    }
   },
   {
@@ -411,8 +402,7 @@
     "seen": "Two players on {heart} are rehearsing a quarrel from a handcart. The crowd is enjoying it.",
     "ask": "innkeeper",
     "about": "the players on the handcart",
-    "says": "'They are bound for Pentrice, out west where the Ise falls into the Arle,' says {who}. 'Three companies play three nights there for a house of their own. Old Absalom Gosse is going back, forty years after his riot.'",
-    "aim": "Go west to Pentrice, where the Ise falls into the Arle."
+    "says": "'They are bound for Pentrice, out west where the Ise falls into the Arle,' says {who}. 'Three companies play three nights there for a house of their own. Old Absalom Gosse is going back, forty years after his riot.'"
    }
   },
   {
@@ -452,8 +442,7 @@
     "seen": "A wool-carter on {heart} is selling skates. He says the Lisk is frozen bank to bank.",
     "ask": "merchant",
     "about": "the wool-carter's skates",
-    "says": "'At Pellam, the wool city up the North Road,' says {who}. 'They hold a Frost Fair on the river while the ice lasts. On the ice a lie is no crime, and a handshake is the Court's.'",
-    "aim": "Go west up the North Road, to Pellam on the Lisk."
+    "says": "'At Pellam, the wool city up the North Road,' says {who}. 'They hold a Frost Fair on the river while the ice lasts. On the ice a lie is no crime, and a handshake is the Court's.'"
    }
   },
   {
@@ -491,8 +480,7 @@
     "seen": "A girl on {heart} is having her hair dressed in the street for a journey north. Her mother says there are husbands at Hessel.",
     "ask": "merchant",
     "about": "the girl bound for Hessel",
-    "says": "'Hessel, down in the Lim valley,' says {who}. 'The water comes up hot out of the hill, and it is the end of their Season. A rich old woman there is buying husbands for all her family.'",
-    "aim": "Go north to Hessel, in the Lim valley."
+    "says": "'Hessel, down in the Lim valley,' says {who}. 'The water comes up hot out of the hill, and it is the end of their Season. A rich old woman there is buying husbands for all her family.'"
    }
   },
   {
@@ -521,8 +509,7 @@
     "seen": "A barefoot man in a penitent's grey kneels on the shrine's step. He says the prayers of a stranger, by the day.",
     "ask": "priest",
     "about": "the barefoot penitent",
-    "says": "'He is from Gaunt, on the Levels,' says {who}. 'They sell penance by the day there. On Ash Day they try a heretic who did it for half the Guildhall.'",
-    "aim": "Go north over Carth Fell, to Gaunt."
+    "says": "'He is from Gaunt, on the Levels,' says {who}. 'They sell penance by the day there. On Ash Day they try a heretic who did it for half the Guildhall.'"
    }
   },
   {
@@ -552,8 +539,7 @@
     "seen": "A brass ship's bell lies on the store's counter, crusted with sand. The store's keeper has written a price on it in chalk.",
     "ask": "merchant",
     "about": "the ship's bell",
-    "says": "'Off a wreck on the Gannet Reach,' says {who}. 'A big ship went onto the sands by Skeel in fair weather, which ships do not. The Wreck Court sits on her soon, and they say a dog came ashore.'",
-    "aim": "Go north up the coast road, to Skeel on the Gannet Reach."
+    "says": "'Off a wreck on the Gannet Reach,' says {who}. 'A big ship went onto the sands by Skeel in fair weather, which ships do not. The Wreck Court sits on her soon, and they say a dog came ashore.'"
    }
   },
   {
@@ -581,8 +567,7 @@
     "seen": "A chandler on {heart} is selling tall yellow candles, a coin apiece. She says they burn three nights.",
     "ask": "merchant",
     "about": "the three-night candles",
-    "says": "'Hume wax,' says {who}. 'They live in a honeycomb under a cliff up on the Wold, with bees as big as hounds. The word is that their old queen will swarm, and half the town will walk off after her.'",
-    "aim": "Go south onto the Wold of Hume."
+    "says": "'Hume wax,' says {who}. 'They live in a honeycomb under a cliff up on the Wold, with bees as big as hounds. The word is that their old queen will swarm, and half the town will walk off after her.'"
    }
   },
   {
@@ -612,8 +597,7 @@
     "seen": "A pedlar's handcart stands on {heart}. On it is a bolt of good cloth, half of it unravelled into loose thread.",
     "ask": "innkeeper",
     "about": "the unravelled cloth",
-    "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Anything made there without meaning it comes apart at sunset.'",
-    "aim": "Go north past Sixways, to the way into the Lull."
+    "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Anything made there without meaning it comes apart at sunset.'"
    }
   },
   {
@@ -648,8 +632,7 @@
     "seen": "A ballad-seller on {heart} cannot sell her ballads of Larum. She says the fight they tell of has stopped.",
     "ask": "innkeeper",
     "about": "the ballads of Larum",
-    "says": "'Larum, under the high pass out west,' says {who}. 'For nine hundred years you could hear the dead fighting in the snow up there. Forty days ago it stopped, and Larum cannot sleep for the quiet.'",
-    "aim": "Go west up the long valley, to Larum."
+    "says": "'Larum, under the high pass out west,' says {who}. 'For nine hundred years you could hear the dead fighting in the snow up there. Forty days ago it stopped, and Larum cannot sleep for the quiet.'"
    }
   },
   {
@@ -684,8 +667,7 @@
     "seen": "A carter on {heart} is buying rat-traps by the dozen. He says they are for a house as big as a hill.",
     "ask": "merchant",
     "about": "the carter's rat-traps",
-    "says": "'For Bootscrape, up in the north hills,' says {who}. 'A giantess has come home there to die, and her woman pays two crowns a day for a ratcatcher. The carters say there is more than rats in the walls.'",
-    "aim": "Go north into the hills, to Bootscrape."
+    "says": "'For Bootscrape, up in the north hills,' says {who}. 'A giantess has come home there to die, and her woman pays two crowns a day for a ratcatcher. The carters say there is more than rats in the walls.'"
    }
   },
   {
@@ -736,8 +718,7 @@
     "seen": "A glazier's cart crosses {heart} with one pane uncrated, painted with a rose of four petals.",
     "ask": "merchant",
     "about": "the painted pane",
-    "says": "'Sennet glass,' says {who}. 'The Rector there has proclaimed a Grand Tour, the first in two hundred years. Whoever brings her the four petals of the Rose goes first through a door that opens on anywhere.'",
-    "aim": "Go east to Sennet, on the coast."
+    "says": "'Sennet glass,' says {who}. 'The Rector there has proclaimed a Grand Tour, the first in two hundred years. Whoever brings her the four petals of the Rose goes first through a door that opens on anywhere.'"
    }
   },
   {
@@ -773,8 +754,7 @@
     "seen": "A tin plate is nailed over the inn door, stamped with a sun. The innkeeper says it came from Quittance.",
     "ask": "innkeeper",
     "about": "the tin plate",
-    "says": "'A fire-plate, from Quittance up the north road,' says {who}. 'Every house there wears one, to say which Office will put out its fire. The Offices take on adjusters, if you can add.'",
-    "aim": "Take the north road to Quittance."
+    "says": "'A fire-plate, from Quittance up the north road,' says {who}. 'Every house there wears one, to say which Office will put out its fire. The Offices take on adjusters, if you can add.'"
    }
   },
   {
@@ -816,8 +796,7 @@
     "seen": "A masked courier on {heart} is asking after strangers only. She will not give her name.",
     "ask": "innkeeper",
     "about": "the masked courier",
-    "says": "'She is from Ombra, in the delta out west,' says {who}. 'Their Registrar is dead, and a stranger must read the Drawing on the ninth night. If nobody does, every Office in the city ends at midnight.'",
-    "aim": "Go west down to Ombra, in the delta."
+    "says": "'She is from Ombra, in the delta out west,' says {who}. 'Their Registrar is dead, and a stranger must read the Drawing on the ninth night. If nobody does, every Office in the city ends at midnight.'"
    }
   },
   {
@@ -872,8 +851,7 @@
     "seen": "A sea-chest stands on {heart} with the name Dorothea burned into its lid. Its owner is looking for hands.",
     "ask": "innkeeper",
     "about": "the Dorothea's sea-chest",
-    "says": "'The Dorothea sails from Tolleth, down the coast, for Skerrow,' says {who}. 'It is a night and a morning out, past a reef they call the Combs. There is a lamp on the island older than the roads.'",
-    "aim": "Go down the coast to Tolleth."
+    "says": "'The Dorothea sails from Tolleth, down the coast, for Skerrow,' says {who}. 'It is a night and a morning out, past a reef they call the Combs. There is a lamp on the island older than the roads.'"
    }
   },
   {
@@ -909,8 +887,7 @@
     "seen": "A packman on {heart} has white mud dried to the knee. He came by Swallet and will not say which way.",
     "ask": "innkeeper",
     "about": "the packman's white mud",
-    "says": "'Swallet, at the foot of Tallow Edge out west,' says {who}. 'A river goes into the ridge there and comes out the other end. Ask for Lowen Pook at the Chandler's Arms.'",
-    "aim": "Go west to Swallet, under Tallow Edge."
+    "says": "'Swallet, at the foot of Tallow Edge out west,' says {who}. 'A river goes into the ridge there and comes out the other end. Ask for Lowen Pook at the Chandler's Arms.'"
    }
   },
   {
@@ -940,8 +917,7 @@
     "seen": "An old soldier on {heart} carries an unlit lamp tied to his pack. He asks the way east.",
     "ask": "priest",
     "about": "the soldier's lamp",
-    "says": "'He is walking to Kell Ford, up in the Hesper Fells,' says {who}. 'A soldiers' road begins there that nobody has finished walking. It goes sixty miles over the fells, to a place where the lamps are still lit.'",
-    "aim": "Go east into the Hesper Fells, to Kell Ford."
+    "says": "'He is walking to Kell Ford, up in the Hesper Fells,' says {who}. 'A soldiers' road begins there that nobody has finished walking. It goes sixty miles over the fells, to a place where the lamps are still lit.'"
    }
   },
   {
@@ -972,8 +948,7 @@
     "seen": "A bargeman on {heart} is painting his barge's name larger. He says he will not be taken for the other one.",
     "ask": "innkeeper",
     "about": "the bargeman's paint",
-    "says": "'He works out of Staithe quay, on the Aldwater,' says {who}. 'Two barges lie there that nobody can tell apart, the Maud and the Mary. A man once took the wrong one, and the river has never forgiven him.'",
-    "aim": "Go south to Staithe quay, on the Aldwater."
+    "says": "'He works out of Staithe quay, on the Aldwater,' says {who}. 'Two barges lie there that nobody can tell apart, the Maud and the Mary. A man once took the wrong one, and the river has never forgiven him.'"
    }
   },
   {
@@ -1009,8 +984,7 @@
     "seen": "A woman on {heart} has wet sand to her knees and a tea-caddy under her arm. She came off the Scarth sands at dawn.",
     "ask": "innkeeper",
     "about": "the woman off the sands",
-    "says": "'There is a light at the end of the Scarth sands,' says {who}. 'The causeway dries for three hours at noon. Cross late and you sleep out there with Seddon the keeper.'",
-    "aim": "Go out to the Scarth sands, to the light on Scarth Holm."
+    "says": "'There is a light at the end of the Scarth sands,' says {who}. 'The causeway dries for three hours at noon. Cross late and you sleep out there with Seddon the keeper.'"
    }
   },
   {
@@ -1045,8 +1019,7 @@
     "seen": "A coach-guard on {heart} is asking the price of a new axle. His coach lies broken at a ford down the vale.",
     "ask": "merchant",
     "about": "the coach-guard's axle",
-    "says": "'At Sallowfield, on the Brimble,' says {who}. 'The smith there says three days for the axle. The Margrave's unpaid soldiers are coming down the east road, and they will be quicker.'",
-    "aim": "Go down the vale of the Brimble, to Sallowfield."
+    "says": "'At Sallowfield, on the Brimble,' says {who}. 'The smith there says three days for the axle. The Margrave's unpaid soldiers are coming down the east road, and they will be quicker.'"
    }
   },
   {
@@ -1079,8 +1052,7 @@
     "seen": "A drover on {heart} is buying smoke-pots and whistles. She says the Widow has not come to Wickering.",
     "ask": "merchant",
     "about": "the drover's smoke-pots",
-    "says": "'Wickering, south at the edge of the sand,' says {who}. 'They drive a cloud in over their salt-pans every year to rain on the town. This year it has not come.'",
-    "aim": "Go south to Wickering, at the edge of the sand."
+    "says": "'Wickering, south at the edge of the sand,' says {who}. 'They drive a cloud in over their salt-pans every year to rain on the town. This year it has not come.'"
    }
   },
   {
@@ -1122,8 +1094,7 @@
     "seen": "A bell-founder's wagon stands on {heart} with an empty mould on it. Its driver is asking at every door for old bronze.",
     "ask": "merchant",
     "about": "the bell-founder's wagon",
-    "says": "'She is bound for Quillet on the washes,' says {who}. 'Their church tower has lost its bell, and she has no metal to cast another. I sold her two candlesticks.'",
-    "aim": "Go east along the sea-bank to Quillet."
+    "says": "'She is bound for Quillet on the washes,' says {who}. 'Their church tower has lost its bell, and she has no metal to cast another. I sold her two candlesticks.'"
    }
   },
   {
@@ -1156,8 +1127,7 @@
     "seen": "A peat-cutter's cart stands on {heart} with a broken bell-rope coiled on its load.",
     "ask": "innkeeper",
     "about": "the broken bell-rope",
-    "says": "'From Hexworth, on the lip of the Sour Edge,' says {who}. 'Their dusk bell brings the cutters in off the moor. It cracked this week with nobody near it.'",
-    "aim": "Go north to Hexworth, on the Sour Edge."
+    "says": "'From Hexworth, on the lip of the Sour Edge,' says {who}. 'Their dusk bell brings the cutters in off the moor. It cracked this week with nobody near it.'"
    }
   },
   {
@@ -1190,8 +1160,7 @@
     "seen": "A drover on {heart} smells of sulphur and hot stone. He has come down the drove road from Seethe.",
     "ask": "innkeeper",
     "about": "the drover from Seethe",
-    "says": "'Seethe is up on the fell west, where the drove road ends in steam,' says {who}. 'Its bath-house is one long roof with a brick wall through it. There is a door at each end, the Hot Side's and the Cold Side's.'",
-    "aim": "Go west up the drove road, to Seethe."
+    "says": "'Seethe is up on the fell west, where the drove road ends in steam,' says {who}. 'Its bath-house is one long roof with a brick wall through it. There is a door at each end, the Hot Side's and the Cold Side's.'"
    }
   },
   {
@@ -1224,8 +1193,7 @@
     "seen": "A reeve's man on {heart} is buying every spice in the shop. He says a captain at Haddle Cross must be fed right.",
     "ask": "merchant",
     "about": "the reeve's man's spices",
-    "says": "'For Haddle Cross, down the south road,' says {who}. 'Sixty soldiers camp on their glebe and will not march until the captain eats a supper she thinks right. The town is down to four days of grain.'",
-    "aim": "Go south to Haddle Cross."
+    "says": "'For Haddle Cross, down the south road,' says {who}. 'Sixty soldiers camp on their glebe and will not march until the captain eats a supper she thinks right. The town is down to four days of grain.'"
    }
   },
   {
@@ -1259,8 +1227,7 @@
     "seen": "A coaster's boy sits on the shrine's step with an empty gourd in his lap, waiting for rain.",
     "ask": "priest",
     "about": "the boy with the gourd",
-    "says": "'He is from Palla, out past the point,' says {who}. 'At the end of the dry they carry a gourd up to the falls, and then it rains. This year the gourd has not gone up.'",
-    "aim": "Go out past the point, to Palla."
+    "says": "'He is from Palla, out past the point,' says {who}. 'At the end of the dry they carry a gourd up to the falls, and then it rains. This year the gourd has not gone up.'"
    }
   },
   {
@@ -1294,8 +1261,7 @@
     "seen": "A bailiff's man is sharpening a felling axe at the trough on {heart}.",
     "ask": "innkeeper",
     "about": "the bailiff's man",
-    "says": "'He is bound for Hythe, out on the Saltings,' says {who}. 'The Wardens' orchard there walks toward the churchyard, a step a night. The Reeve wants it felled before it gets there.'",
-    "aim": "Go east onto the Saltings, to Hythe."
+    "says": "'He is bound for Hythe, out on the Saltings,' says {who}. 'The Wardens' orchard there walks toward the churchyard, a step a night. The Reeve wants it felled before it gets there.'"
    }
   },
   {
@@ -1328,8 +1294,7 @@
     "seen": "A plait of dry grass hangs on the shrine's door, tied in a wedding knot.",
     "ask": "priest",
     "about": "the plait of grass",
-    "says": "'From Tarrow Lip, up north,' says {who}. 'They plait a bridge of grass across the Gape each spring, to Ketter. This year it came out nine paces short, with a wedding due in the middle of it.'",
-    "aim": "Go north to Tarrow Lip, on the Gape."
+    "says": "'From Tarrow Lip, up north,' says {who}. 'They plait a bridge of grass across the Gape each spring, to Ketter. This year it came out nine paces short, with a wedding due in the middle of it.'"
    }
   },
   {
@@ -1362,8 +1327,7 @@
     "seen": "A dray stands at the trough on {heart} with a copper on it, big enough to boil a cow in.",
     "ask": "innkeeper",
     "about": "the copper on the dray",
-    "says": "'The Rì's gauger's, bound for Tolt on the sea-loch,' says {who}. 'A whale calf is wedged in the tide-mill's race there. The gauger means to boil it for lamp-oil, and the miller would sooner see it swim.'",
-    "aim": "Go east to Tolt, on the sea-loch."
+    "says": "'The Rì's gauger's, bound for Tolt on the sea-loch,' says {who}. 'A whale calf is wedged in the tide-mill's race there. The gauger means to boil it for lamp-oil, and the miller would sooner see it swim.'"
    }
   },
   {
@@ -1392,8 +1356,7 @@
     "seen": "A sand-sailor on {heart} is asking for hands. Her ship, the Contrary Mary, sails from Dryquay at two.",
     "ask": "innkeeper",
     "about": "the sand-sailor",
-    "says": "'Dryquay is south, where the road gives out into white sand,' says {who}. 'The Mary carries Wet Drusilla's ashes two days out across the Ebb, to be sung over. The Captain is short of hands.'",
-    "aim": "Go south to Dryquay, on the Ebb."
+    "says": "'Dryquay is south, where the road gives out into white sand,' says {who}. 'The Mary carries Wet Drusilla's ashes two days out across the Ebb, to be sung over. The Captain is short of hands.'"
    }
   },
   {
@@ -1426,8 +1389,7 @@
     "seen": "A carter on {heart} is selling whale-oil by the jug. He says it came off a whale that fell out of the sky.",
     "ask": "merchant",
     "about": "the carter's whale-oil",
-    "says": "'From Exall, up on the Brackmoor,' says {who}. 'A drift-whale came down out of the cloud there and hangs by its lip from the church steeple. It sinks a house-height every dusk.'",
-    "aim": "Go north onto the Brackmoor, to Exall."
+    "says": "'From Exall, up on the Brackmoor,' says {who}. 'A drift-whale came down out of the cloud there and hangs by its lip from the church steeple. It sinks a house-height every dusk.'"
    }
   },
   {
@@ -1459,8 +1421,7 @@
     "seen": "A woman on {heart} asks every traveller from the south after her son. He went up a hill after a dragon.",
     "ask": "priest",
     "about": "the woman's son",
-    "says": "'Orlane, in the Summermark to the south,' says {who}. 'A red dragon took their abbey bell at midsummer. Three young fools went up the hill after it, and were heard singing.'",
-    "aim": "Go south into the Summermark, to Orlane."
+    "says": "'Orlane, in the Summermark to the south,' says {who}. 'A red dragon took their abbey bell at midsummer. Three young fools went up the hill after it, and were heard singing.'"
    }
   },
   {
@@ -1491,8 +1452,7 @@
     "seen": "A coil of grey silk as thick as a rope hangs from the shrine's door-ring.",
     "ask": "priest",
     "about": "the grey silk",
-    "says": "'Spiders' silk, from the Cleave out west,' says {who}. 'Their bridge has gone dead, and the old midwife cannot get over. A woman on the far side is near her time.'",
-    "aim": "Go west to the Cleave."
+    "says": "'Spiders' silk, from the Cleave out west,' says {who}. 'Their bridge has gone dead, and the old midwife cannot get over. A woman on the far side is near her time.'"
    }
   },
   {
@@ -1525,8 +1485,7 @@
     "seen": "A mule-driver on {heart} is buying fleeces, sixty of them. She says they are for packing a mirror.",
     "ask": "merchant",
     "about": "the mule-driver's fleeces",
-    "says": "'For Stairfoot, up north where the carriers' road gives up,' says {who}. 'Marta Vellacott takes a mirror over the Organ Stair from there, for the Star-Readers. She wants hands, and they say the crate hums.'",
-    "aim": "Go north to Stairfoot, under the Organ Stair."
+    "says": "'For Stairfoot, up north where the carriers' road gives up,' says {who}. 'Marta Vellacott takes a mirror over the Organ Stair from there, for the Star-Readers. She wants hands, and they say the crate hums.'"
    }
   },
   {
@@ -1559,8 +1518,7 @@
     "seen": "A cloth-buyer on {heart} is unrolling a bolt of grey. He says it was paid for as blue.",
     "ask": "merchant",
     "about": "the cloth-buyer's grey bolt",
-    "says": "'Woadsel cloth, from under the Candle Ice out west,' says {who}. 'Their dyers live on one hour of blue light at dusk. For twelve days the hour has come up grey.'",
-    "aim": "Go west to Woadsel, under the Candle Ice."
+    "says": "'Woadsel cloth, from under the Candle Ice out west,' says {who}. 'Their dyers live on one hour of blue light at dusk. For twelve days the hour has come up grey.'"
    }
   },
   {
@@ -1593,8 +1551,7 @@
     "seen": "A blind man on {heart} is selling places at what he calls the Dimming. He takes the coin by its weight.",
     "ask": "priest",
     "about": "the blind man's Dimming",
-    "says": "'At Selve, beside a black mere out west,' says {who}. 'Once in seven years they put out every light so the moths can rise. The blind lead strangers through the dark, and this is the year.'",
-    "aim": "Go west to Selve, by the black mere."
+    "says": "'At Selve, beside a black mere out west,' says {who}. 'Once in seven years they put out every light so the moths can rise. The blind lead strangers through the dark, and this is the year.'"
    }
   },
   {
@@ -1627,8 +1584,7 @@
     "seen": "A star-chart is pinned inside the shrine's door, dated a year from now.",
     "ask": "priest",
     "about": "the star-chart",
-    "says": "'It was read at Sennow, up under the pass,' says {who}. 'One night a year their tarn goes flat and shows the sky a year on. Tegwen Corvane reads it, and the Rì is building a lamp over it.'",
-    "aim": "Go up past the last farm, to Sennow under the pass."
+    "says": "'It was read at Sennow, up under the pass,' says {who}. 'One night a year their tarn goes flat and shows the sky a year on. Tegwen Corvane reads it, and the Rì is building a lamp over it.'"
    }
   },
   {
@@ -1665,8 +1621,7 @@
     "seen": "A clerk from Dun Rì on {heart} is buying lamp-dust at any price. The merchant has none to sell.",
     "ask": "merchant",
     "about": "the clerk's lamp-dust",
-    "says": "'It comes from Ombry Steps, up in the hills,' says {who}. 'Once in seven years the lampmoths come down into their thorn. Their old Caller died at midwinter, and nobody knows how to ask them down.'",
-    "aim": "Go up into the hills, to Ombry Steps."
+    "says": "'It comes from Ombry Steps, up in the hills,' says {who}. 'Once in seven years the lampmoths come down into their thorn. Their old Caller died at midwinter, and nobody knows how to ask them down.'"
    }
   },
   {
@@ -1699,8 +1654,7 @@
     "seen": "A carter on {heart} is selling loaves at a price nobody here will pay. He says they are going south, to a town that has no bread.",
     "ask": "merchant",
     "about": "the carter's dear loaves",
-    "says": "'For Corsey, over the Pan,' says {who}. 'Their bread died nineteen days ago. Their Master Baker waits at Maing with new starter, for a land-sloop and good ears.'",
-    "aim": "Go south to Maing, on the Pan."
+    "says": "'For Corsey, over the Pan,' says {who}. 'Their bread died nineteen days ago. Their Master Baker waits at Maing with new starter, for a land-sloop and good ears.'"
    }
   },
   {
@@ -1734,8 +1688,7 @@
     "seen": "A carter on {heart} has a bucket of grey mud. He says it is from the bottom of a harbour.",
     "ask": "merchant",
     "about": "the bucket of harbour mud",
-    "says": "'Landfall mud,' says {who}. 'East, on the coast. The sea left that harbour nineteen years ago, and now the mud has gone wet with salt again.'",
-    "aim": "Go east to Landfall, where the sea went out."
+    "says": "'Landfall mud,' says {who}. 'East, on the coast. The sea left that harbour nineteen years ago, and now the mud has gone wet with salt again.'"
    }
   },
   {
@@ -1768,8 +1721,7 @@
     "seen": "A twist of grey wool is tied to a post on {heart}. A carter says it is a refusal, in a village far to the west.",
     "ask": "priest",
     "about": "the twist of grey wool",
-    "says": "'Rejoinder wool,' says {who}. 'West, on the Reply, a canyon that gives back what is shouted into it a year late. A twist on a cairn means the holder will not hear it.'",
-    "aim": "Go west to Rejoinder, on the Reply."
+    "says": "'Rejoinder wool,' says {who}. 'West, on the Reply, a canyon that gives back what is shouted into it a year late. A twist on a cairn means the holder will not hear it.'"
    }
   },
   {
@@ -1799,8 +1751,7 @@
     "seen": "A pedlar on {heart} sells seedlings in a bread-crock. Each has four leaves, all facing one way.",
     "ask": "priest",
     "about": "the seedlings in the crock",
-    "says": "'Sellow seedlings,' says {who}. 'From Haywad, down the south road, where the wood walks through the village once in thirty-one years. They are hiring anyone who can stand still.'",
-    "aim": "Go south to Haywad, on the edge of the Sellow Wood."
+    "says": "'Sellow seedlings,' says {who}. 'From Haywad, down the south road, where the wood walks through the village once in thirty-one years. They are hiring anyone who can stand still.'"
    }
   },
   {
@@ -1833,8 +1784,7 @@
     "seen": "A boy on {heart} is selling pale pearls off a tray. He says they are warm, and one of them ticked.",
     "ask": "merchant",
     "about": "the warm pearls",
-    "says": "'Winnard pearls,' says {who}. 'From Ebbscar, south on the coast, where a hill of shell comes up out of the mud for a fair. They call them sleeper-pearls.'",
-    "aim": "Go south to Ebbscar, for the fair on Old Winnard."
+    "says": "'Winnard pearls,' says {who}. 'From Ebbscar, south on the coast, where a hill of shell comes up out of the mud for a fair. They call them sleeper-pearls.'"
    }
   },
   {
@@ -1865,8 +1815,7 @@
     "seen": "A pedlar on {heart} sells plugs of tallow-coloured wax off a tray. His placard says: STAND IN THE PRESENCE OF NOTHING.",
     "ask": "innkeeper",
     "about": "the hush-wax",
-    "says": "'Hush-wax,' says {who}. 'From Brattle, up the north road, where a thunder is eleven years late. It is walking down a field to the green, and the village stops its ears.'",
-    "aim": "Go north to Brattle, where the thunder is late."
+    "says": "'Hush-wax,' says {who}. 'From Brattle, up the north road, where a thunder is eleven years late. It is walking down a field to the green, and the village stops its ears.'"
    },
    "shore": true
   },
@@ -1900,8 +1849,7 @@
     "seen": "A bill is pasted on {heart}: THE RIDGE RACE AT THACKROW. ROOFS ONLY. THE WINNER ASKS THE TOWN FOR ONE THING.",
     "ask": "merchant",
     "about": "the Ridge Race bill",
-    "says": "'Thackrow,' says {who}. 'South, where the roofs touch end to end, and they race along the tops of them at the fair. The winner asks the town for one thing, and the town has never said no.'",
-    "aim": "Go south to Thackrow, for the Ridge Race."
+    "says": "'Thackrow,' says {who}. 'South, where the roofs touch end to end, and they race along the tops of them at the fair. The winner asks the town for one thing, and the town has never said no.'"
    }
   },
   {
@@ -1934,8 +1882,7 @@
     "seen": "A playbill is pasted on {heart}, salt-stained: THE SALT WIFE, A MASQUE IN THREE ACTS. ONE NIGHT ONLY.",
     "ask": "innkeeper",
     "about": "the salt-stained playbill",
-    "says": "'From Samphire Stair, south on the coast,' says {who}. 'The sea goes out there once in thirty-one years, and a drowned theatre stands open on the sand. The play has never had its third act.'",
-    "aim": "Go south to Samphire Stair, for the Long Ebb."
+    "says": "'From Samphire Stair, south on the coast,' says {who}. 'The sea goes out there once in thirty-one years, and a drowned theatre stands open on the sand. The play has never had its third act.'"
    }
   },
   {
@@ -1969,8 +1916,7 @@
     "seen": "A woman on {heart} is selling bolts of quilted felt. Her sign says: THE FALL IS TONIGHT, GET UNDER COVER.",
     "ask": "merchant",
     "about": "the felt for the Fall",
-    "says": "'Cullet felt,' says {who}. 'From the glass-town downwind of the Strewnfield, where once in thirty-one years the sky drops glass that talks. Out in the open it cuts you to ribbons.'",
-    "aim": "Go to Cullet, for the Night of the Glassfall."
+    "says": "'Cullet felt,' says {who}. 'From the glass-town downwind of the Strewnfield, where once in thirty-one years the sky drops glass that talks. Out in the open it cuts you to ribbons.'"
    }
   },
   {
@@ -2003,8 +1949,7 @@
     "seen": "A pedlar on {heart} sells combs cut from grey baleen. His tray says: FROM THE DOWAGER'S MOUTH, STRANDING.",
     "ask": "innkeeper",
     "about": "the baleen combs",
-    "says": "'Stranding baleen,' says {who}. 'A sky-whale came down on Skelder Moor eleven years ago, and a village built itself against her. They comb their hair with her and burn blue lamps off her.'",
-    "aim": "Go to Stranding, on Skelder Moor, where the whale lies."
+    "says": "'Stranding baleen,' says {who}. 'A sky-whale came down on Skelder Moor eleven years ago, and a village built itself against her. They comb their hair with her and burn blue lamps off her.'"
    }
   },
   {
@@ -2038,8 +1983,7 @@
     "seen": "A dyer on {heart} has hung a skein of silk to dry, yellow as a lit window. His board says: CANDLE-GOLD, FROM WENNOCK.",
     "ask": "merchant",
     "about": "the candle-gold silk",
-    "says": "'Candle-gold,' says {who}. 'The dust off a moth's wing, from Wennock in the Candlewood. Once a year the moths rise out of the oaks like glow-worms, and the dyers go up with jars.'",
-    "aim": "Go west to Wennock, in the Candlewood, before the moths rise."
+    "says": "'Candle-gold,' says {who}. 'The dust off a moth's wing, from Wennock in the Candlewood. Once a year the moths rise out of the oaks like glow-worms, and the dyers go up with jars.'"
    }
   },
   {
@@ -2074,8 +2018,7 @@
     "seen": "A carter on {heart} has a crate of grey glass jars, each with a cold glow at the bottom. The crate is stencilled: OSTREL MOONLIGHT, UNSOLD.",
     "ask": "priest",
     "about": "the moonlight jars",
-    "says": "'Ostrel moonlight,' says {who}. 'One of the netters on Ostrel Mere has caught a whale by its face in the water. It hangs over the village and will not go.'",
-    "aim": "Go east to Ostrel, on the mere, where the whale hangs."
+    "says": "'Ostrel moonlight,' says {who}. 'One of the netters on Ostrel Mere has caught a whale by its face in the water. It hangs over the village and will not go.'"
    }
   },
   {
@@ -2109,8 +2052,7 @@
     "seen": "A carter on {heart} is selling a cask of perry cheap. Chalked on it: FOR THE PAUNCEFOOT WEDDING, IF THE SPAN HOLDS.",
     "ask": "innkeeper",
     "about": "the wedding perry",
-    "says": "'Gorsedown perry,' says {who}. 'There is a wedding over the Skirl. The only bridge is one the cantor sings up out of the wind, and this year it came up thin.'",
-    "aim": "Go south to Gorsedown, on the lip of the Skirl."
+    "says": "'Gorsedown perry,' says {who}. 'There is a wedding over the Skirl. The only bridge is one the cantor sings up out of the wind, and this year it came up thin.'"
    }
   },
   {
@@ -2154,8 +2096,7 @@
     "seen": "A copyist's wet rubbing hangs on the shrine's rail: one curved tooth and a seven-pointed star, marked EAST.",
     "ask": "priest",
     "about": "the bell-mark rubbing",
-    "says": "'Bell Landing, on the alder way east,' says {who}. 'Mara Venn has gone there to name every piece of a bell her priory lent.'",
-    "aim": "Follow the old priory way east to Bell Landing."
+    "says": "'Bell Landing, on the alder way east,' says {who}. 'Mara Venn has gone there to name every piece of a bell her priory lent.'"
    }
   }
  ]
