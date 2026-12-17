@@ -128,10 +128,11 @@ export class MenuTree {
     const on = asked.focus.page ?? 0;
     const place = menu && (asked.focus.asking && PlaceQuestion.asking({ ...frame, menu }, asked.focus.asking, on)
       || PlaceQuestion.of({ ...frame, menu }, asked.focus.page ?? 0, asked.focus.owed));
-    // What the scene tells, in order (OR-2413: SceneTold), for every client alike; asked with a fight's last frame too,
-    // so that gone on from the fight, the place tells what came after it (OR-9892: the toll-silver's thirty coin,
-    // Aled's words and Morrow's going had been on no page, the telling asked only once the fight was gone).
-    const told = menu ? { told: SceneTold.of({ ...frame, subjects: menu.scene.subjects }, asked.focus) } : {};
+    // What the scene tells, in order (OR-2413: SceneTold), for every client alike; asked of a fight's last frame too,
+    // which the page goes on from (OR-9892, OR-9932: the toll-silver's coin, Morrow's yield, his riders' going and Aled
+    // staying by his mill had been told nowhere after Go on), never of a fight still under way.
+    const told = menu && !(frame.combat && !frame.combat.outcome)
+      ? { told: SceneTold.of({ ...frame, subjects: menu.scene.subjects }, asked.focus) } : {};
     // The lenses are the resting menu's (worked out with it), asked wherever the place is, whether or not its four are:
     // the page draws a lens from the question alone, and at the corn-store, its four not asked, had drawn none.
     const lenses = menu ? menu.lenses ?? {} : {}, lensed = Object.keys(lenses).length ? { lenses } : {};

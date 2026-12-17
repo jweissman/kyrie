@@ -1817,6 +1817,7 @@
     "test/small/met-by-answer.test.ts": 629,
     "test/small/milestone-earned.test.ts": 433,
     "test/small/milestones-seen.test.ts": 317,
+    "test/small/mill-told.test.ts": 412,
     "test/small/mill-why.test.ts": 439,
     "test/small/mission-exit.test.ts": 957,
     "test/small/module-extension.test.ts": 2241,

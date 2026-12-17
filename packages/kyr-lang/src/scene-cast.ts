@@ -9,7 +9,8 @@ import type { Beat, SceneFile } from './scene-types';
 // who comes on later), its parts on the lines below in words, `;` and `,` apart:
 //   a human warrior of the second level · two rats of the first level · six human warriors   (who, how many, how good)
 //   two midden rats   (a breed before its kind: Variant midden)
-//   in leather   (what they carry)   · he, she, they   · peaceable · territorial, wary, tame… (temper) · grim (manner)
+//   in leather · with a light flail   (what they carry)   · he, she, they   · peaceable · territorial, wary… (temper)
+//   · grim (manner)
 //   keeps the yard (their lair) · yields (beaten, never killed) · worth 60 experience · beside Morrow
 // and their lines (`joins: …`, `warns: …`, `comes: …`, `pleads: …`, `arrives: …`), and when they come
 // (`arrives in the cellar when <words>`). Each lowers to the Person the engine holds, and what is so of them at the
@@ -103,7 +104,10 @@ export class SceneCast {
       if (level > 0) { SceneCast.add(parts, `Level ${level}.`, PersonFields.level(level)); }
       return;
     }
-    const m = /^(in)\s+(\w+)$|^keeps\s+(.+)$|^worth\s+(\d+)\s+experience$|^beside\s+(.+)$|^holds\s+(.+)$/.exec(part);
+    // What they carry, in words: `in chainmail`, `with a light flail` (OR-9900: what they hold is what they fight with,
+    // never their calling's kit drawn over it; Aled's flail had been "Attack with the battleaxe").
+    const m = new RegExp(String.raw`^(in|with)\s+(?:an?\s+)?([a-z][\w ]*)$|^keeps\s+(.+)$|^worth\s+(\d+)\s+experience$|`
+      + String.raw`^beside\s+(.+)$|^holds\s+(.+)$`).exec(part);
     if (/^(he|she|they|it)$/.test(part)) { SceneCast.add(parts, `Pronouns ${part}.`, PersonFields.pronouns(part)); }
     else if (part === 'peaceable') { SceneCast.add(parts, 'Peaceable.', PersonFields.peaceable()); }
     else if (this.tempers.has(part)) { SceneCast.add(parts, `Temperament ${part}.`, PersonFields.temperament(part)); }
@@ -120,7 +124,10 @@ export class SceneCast {
     else if (m?.[6]) {
       initially.push(SceneValues.initially(SceneValues.assert('holds', e.id, this.placed(m[6], e, by))));
     }
-    else if (m?.[1]) { SceneCast.add(parts, `Carries ${m[2]}.`, PersonFields.carries(m[2]!)); }
+    else if (m?.[1]) {
+      const kind = SceneNames.ident(m[2]!);
+      SceneCast.add(parts, `Carries ${kind}.`, PersonFields.carries(kind));
+    }
     else if (m?.[3]) { SceneCast.add(parts, `Lair ${SceneNames.ident(m[3])}.`, PersonFields.haunt('Lair', SceneNames.ident(m[3]))); }
     else if (m?.[4]) { initially.push(SceneValues.initially(SceneValues.set('encounterXp', [e.id], Number(m[4])))); }
     else if (m?.[5]) { initially.push(SceneValues.initially(SceneValues.assert('beside', e.id, this.someone(m[5], by)))); }

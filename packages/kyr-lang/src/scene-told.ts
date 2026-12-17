@@ -78,7 +78,8 @@ export class SceneTold {
   // The protagonist named as the engine names the company; a member of theirs it does not yet hold (a nickname), and
   // the sidekick, whom it does not yet bind, are seams (the names and members are PartyNames', bound by the lint).
   private static names(text: string, at: SceneWhere, line: number): string {
-    return text.replace(/\{\{\s*(Protagonist|Sidekick)(?:\.(\w+))?\s*\}\}/gi, (all, who: string, part?: string) => {
+    const party = /\{\{\s*(Protagonist|Sidekick)(?:\.(\w+))?\s*\}\}/gi;
+    return this.yours(text).replace(party, (all, who: string, part?: string) => {
       const sidekick = who.toLowerCase() === 'sidekick';
       if (sidekick || (part && part !== 'name')) {
         at.seams.push({ file: at.file, line, kind: 'name', text: all,
@@ -88,4 +89,7 @@ export class SceneTold {
       return sidekick ? 'your companion' : '{party}';
     });
   }
+  // The company's pronoun as the life chose it (`{them you}`: "her" of a woman, OR-9930), never one the script fixes:
+  // Wenna's "since you threw him" had been said of a life made a woman.
+  static yours(text: string): string { return text.replace(/\{(they|them|their|They|Them|Their) you\}/g, '{$1 party}'); }
 }

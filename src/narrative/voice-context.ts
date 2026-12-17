@@ -1,6 +1,7 @@
 import { Bestiary } from '../ports/bestiary';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
+import { Interruption } from '../campaign/interruption';
 import { Owed } from './owed';
 import type { Campaign } from '../campaign/campaign';
 import type { Happening } from './happening';
@@ -25,6 +26,9 @@ export class VoiceContext {
       time: world.test(ModuleWriter.call('dark')) && shelter !== 'underground' ? 'night' : 'day',
       // Whether they are where the company is, or have it from someone who was (Venn, in his study, told by Dunnet).
       present: !actor || world.one('at', actor) === place ? 'here' : 'away',
+      // Whether the company can see them: in the pitch dark they are a voice, never a look or a turned back (OR-9931:
+      // Wenna "looks at you for longer than is comfortable" in the oubliette's dark).
+      ...Interruption.dark(world, company) ? { sight: 'dark' } : {},
       shelter,
       // A greeting is the first only to someone the company has not had to do with before (see Telling.met).
       moment: pairs.has(`${h.kind}:${actor}`) || (['greet', 'address'].includes(h.kind) && pairs.has(`met:${actor}`))

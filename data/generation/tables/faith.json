@@ -76,7 +76,7 @@
     "discriminator": "form",
     "groups": {
       "altar": [
-        "[stone|altar]a long stone under a roof of shingles",
+        "[stone|altar]a long stone under a low roof",
         "[stone|altar]a slab of the old stone, worn hollow in the middle"
       ],
       "statue": [

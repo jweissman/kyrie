@@ -1,3 +1,4 @@
+import { SceneTold } from './scene-told';
 import { SceneActs } from './scene-acts';
 import { SceneValues } from './scene-values';
 import { SceneHeads, type Head } from './scene-heads';
@@ -280,9 +281,9 @@ export class SceneOptions {
   private static told(beats: readonly Beat[], at: PageWhere): { text: string; acts: { text: string; line: number }[] } {
     const parts: string[] = [], acts: { text: string; line: number }[] = [];
     for (const b of beats) {
-      if (b.kind === 'speech') { parts.push(`'${b.words}'`, ...b.directions); acts.push(...b.acts); }
-      else if (b.kind === 'narration') { parts.push(b.text); acts.push(...b.acts); }
-      else if (b.kind === 'plain') { parts.push(b.text); }
+      if (b.kind === 'speech') { parts.push(`'${SceneTold.yours(b.words)}'`, ...b.directions); acts.push(...b.acts); }
+      else if (b.kind === 'narration') { parts.push(SceneTold.yours(b.text)); acts.push(...b.acts); }
+      else if (b.kind === 'plain') { parts.push(SceneTold.yours(b.text)); }
       else if (b.kind === 'acts') { acts.push(...b.acts); }
       else if (b.kind === 'fence' || b.kind === 'branch' || b.kind === 'option') { continue; }
       else { throw new Error(`${at.file}:${b.line}: a ${b.kind} line is not read under a choice`); }

@@ -142,6 +142,14 @@
       "text": "‘Back again!’ [say|says] {actor}. ‘I hoped you would be.’"
     },
     {
+      "id": "address.dark",
+      "when": {
+        "sight": "dark",
+        "kind": "person"
+      },
+      "text": "‘Well?’ [say|says] {actor}, out of the dark."
+    },
+    {
       "id": "address.first.grim",
       "when": {
         "moment": "first",

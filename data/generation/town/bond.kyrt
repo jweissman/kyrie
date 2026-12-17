@@ -54,7 +54,7 @@
   Entity {t}_bell_lost: fact "The shrine's bell went down under the fallen stones with the keeper before {{t}_priest}, and did not come up.".
   Relation {t}_shrine_roofed(). Relation {t}_shrine_lamp_lit(). Relation {t}_shrine_bell_hung().
   Relation {t}_lack_told(group). Relation {t}_gave(group). Measure {t}_roof_due(group).
-  Observe {t}_drip at {t}_shrine as fixture when not {t}_shrine_roofed() "Rain has come in through the thatch, and a bucket stands under the drip." teaches {t}_shrine_lacks.
+  Observe {t}_drip at {t}_shrine as fixture when not {t}_shrine_roofed() "The thatch lets the rain in, and a bucket stands under the drip." teaches {t}_shrine_lacks.
   Observe {t}_dry at {t}_shrine as fixture when {t}_shrine_roofed() "The thatch over the shrine is new, and the floor under it is dry.".
   Observe {t}_dark_lamp at {t}_shrine as fixture when not {t}_shrine_lamp_lit() "The lamp before {called} is dark.".
   Observe {t}_lit_lamp at {t}_shrine as fixture when {t}_shrine_lamp_lit() "A lamp burns before {called}.".

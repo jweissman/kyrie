@@ -14,11 +14,14 @@ import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
 import { Presses } from '../../../src/presentation/press';
 import { ChoiceList } from '../../../src/presentation/choice-list';
+import { MenuTree } from '../../../src/frame/menu-tree';
 
 // A walker's act through the page's host, a fight it opens fought by the company's tactics (Walked.fought); a fight
 // ended, the place drawn again once its page is let go.
-const fought = async (host: EngineHost, command: string): Promise<Frame> => {
+// seen: the fight's last frame, before it is let go.
+const fought = async (host: EngineHost, command: string, seen?: (raw: Frame) => void): Promise<Frame> => {
   const f = await Walked.fought(host, command);
+  seen?.(f);
   return GoldFollower.rows(f).length ? f : await host.handle({ kind: 'unbind' }) as Frame;
 };
 
@@ -64,6 +67,21 @@ const armed = async (j: Journey): Promise<void> => {
   await j.play('Take the iron bar off the wheel-shaft', 'Lever up the race-grating');
 };
 
+// The fight's last frame, the page's to go on from, asks the scene's telling too (OR-9932): Morrow's yield and what
+// came of it had been told nowhere after Go on.
+const told = (raw: Frame): string[] => (MenuTree.question(raw, { kind: 'place' }).told ?? [])
+  .flatMap(p => p.kind === 'happened' ? p.lines.map(l => l.text) : []);
+// Each fights with what the script says they hold (OR-9900): Aled his flail, Wenna the club she took from the wall,
+// never a warrior's battleaxe drawn over it.
+// ended: what the fights' last frames told, where Morrow was fought.
+const arms = (c: Campaign, ended?: string[]): void => {
+  if (ended) { expect(ended.join(' ')).toMatch(/Take your mill.*splash away over the ford/); }
+  const held = (name: string) => c.readout.creatures.find(x => x.name === name)?.state.inventory
+    ?.filter(i => i.equipped).map(i => i.definition) ?? [];
+  expect([held('Aled Hale'), held('Wenna Hale')]).toEqual([expect.arrayContaining(['light_flail']),
+    expect.arrayContaining(['club'])]);
+  expect([...held('Aled Hale'), ...held('Wenna Hale')]).not.toContain('battleaxe');
+};
 const opened = async (world: string): Promise<void> => {
   const j = await begin(world);
   expect(pit(j)).toBe(true);
@@ -198,7 +216,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: world, origin: 'order', opening: 'oubliette',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const aims: string[] = [], labels: string[] = [], c = () => host.played!.campaign, w = () => c().world;
-    const under: [string, string][] = [];
+    const under: [string, string][] = [], ended: string[] = [];
     let forecast: ReturnType<typeof morrow> | undefined;
     for (let acts = 0; acts < 30; acts++) {
       const aim = f.screen.aims?.find(a => a.followed)?.id;
@@ -212,15 +230,14 @@ describe('the contested opening, the oubliette under the mill', () => {
       labels.push(gold!.label); under.push([step, gold!.command!]);
       // The ambush by the outcome asked, the climb made; the rest as the die falls.
       c().forced = step === 'o_climb' ? 'pass' : step === 'o_kell' || step === 'o_parley' ? take : undefined;
-      f = await fought(host, gold!.command!);
+      f = await fought(host, gold!.command!, raw => ended.push(...raw.combat?.outcome ? told(raw) : []));
       c().forced = undefined;
     }
     // Never gold on a strike the engine reads beyond the company while the back turned to the draught would bring it
     // within reach (OR-7924): the shelter first, then the match.
     expect(labels[0]).toMatch(/^Turn your back to the draught/);
     expect(labels.filter(l => / · beyond you/.test(l))).toEqual([]);
-    const out = take === 'pass' ? ['o_pit'] : ['o_climb', 'o_pit'];
-    const yard = take === 'pass' ? ['o_parley'] : ['o_parley', 'o_morrow'];
+    const [out, yard] = take === 'pass' ? [['o_pit'], ['o_parley']] : [['o_climb', 'o_pit'], ['o_parley', 'o_morrow']];
     // Wenna asked how to get out once the pit is lit (OR-8721): her plan is hers to tell when asked.
     // Aled cut loose under the aim that says so, o_miller, the cellar's first (OR-9180: on s0 the gold had led to him
     // first under the aim to take the gear back, the help the yard's fight wants led under words that named something
@@ -247,6 +264,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       expect(['slight', 'fair', 'hard']).toContain(forecast!.danger);
     }
     expect(f.screen.aims?.some(a => a.id.startsWith('oubliette__'))).toBeFalsy();
+    arms(c(), take === 'fail' ? ended : undefined);
     // The origin's errand the company's again, followed on, and the gold with it (OR-9648: see released).
     expect(released(f)).toEqual([expect.stringMatching(/^origin__/), true]);
   };
