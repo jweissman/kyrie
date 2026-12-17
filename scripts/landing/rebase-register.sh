@@ -38,6 +38,13 @@ for i in $(seq 1 80); do
       # Kyr's corpus digest (test/fixtures/kyr-corpus-digest.json): generated from the corpus as it stands; either side,
       # written again below (arch1's landing of 12 December stopped here on a file no person writes).
       test/fixtures/kyr-corpus-digest.json) git checkout --theirs "$f" && digest=1 ;;
+      # A kept trace's checksums (OR-9561): main's side, and the trace played again once rebased (traces-repin.sh),
+      # its checksums written where it comes where it came, the rebase stopped where play goes elsewhere. Its spec's
+      # header, where each branch noted its re-pin, both sides' lines kept (a union).
+      test/fixtures/traces/*.transcript.json) git checkout --ours "$f" && git add "$f" \
+        && traces="${traces:-} $(basename "$f" .transcript.json)" ;;
+      test/traces.test.ts) d=$(mktemp -d) && git show ":1:$f" > "$d/b" && git show ":2:$f" > "$d/o" \
+        && git show ":3:$f" > "$d/t" && git merge-file --union "$d/o" "$d/b" "$d/t" && cp "$d/o" "$f" && git add "$f" ;;
       # Generated (fold.sh's mechanical set): either side, written again below from the tree as it stands.
       web/bundles.generated.json) git rm -f --cached "$f" ;;
       doc/handbook/*|doc/architecture/capability-audit.md) git rm -f --cached "$f" ;;
@@ -58,6 +65,12 @@ for i in $(seq 1 80); do
     -c 'merge.features.driver=bun scripts/landing/features-merge.ts %O %A %B' rebase --continue > /dev/null 2>&1 || true
 done
 git merge-base --is-ancestor origin/main HEAD || { echo "NOT REBASED (a dirty tree, or a stop)"; exit 4; }
+# Each trace whose checksums both sides moved (the conflict above), or either side since the fork (main's re-pin under
+# a branch that moved the world too), played again here and re-pinned where it comes where it came.
+moved=$(git diff --name-only "${fork:-HEAD}" HEAD -- 'test/fixtures/traces/*.transcript.json' | xargs -r -n1 basename \
+  | sed 's/\.transcript\.json$//')
+# shellcheck disable=SC2086
+"$L/traces-repin.sh" $(echo ${traces:-} $moved | tr ' ' '\n' | sort -u) || exit 6
 if [ -f ratchets.json ]; then
   # The censuses it can measure from the code (layers, cycles, canon-reads, canon-ports, kyr-writers, generated-kyr,
   # the knowledge door …) written again from the tree as rebased, so a key both sides lowered holds the code's reading.

@@ -43,6 +43,9 @@ import { Traces, type Kept } from '../src/cli/traces';
 // Re-pinned again, 21 December (typed-1221, OR-5201): the rules' core names what a site is on the land for the map's
 // sign (land_tower, land_barrow, land_shrine, land_grove, land_ford, land_gate), six entities in every world, which
 // moves the world's key at the first step; the three steps read none of them, and it comes where it came.
+// From 22 December (OR-9561) the landing gate re-pins a trace whose checksums moved on either side of a rebase
+// (scripts/landing/traces-repin.sh), only where it comes where it came, and says so in its own commit; a re-pin by hand
+// needs no line here.
 describe('kept traces', () => {
   const kept = readdirSync(Traces.dir).filter(f => f.endsWith('.json') && !f.endsWith('.transcript.json'));
   for (const file of kept) {

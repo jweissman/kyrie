@@ -49,6 +49,10 @@ export class Traces {
     const t = KeptRecord.read(await readFile(file, 'utf8'));
     const s = await this.begun(t);
     await s.replay(t.steps);
+    return this.came(s);
+  }
+  // Where a session has come to: the company's place, the watch, and what the page told at its last step.
+  static came(s: PlaySession): Came {
     const c = s.campaign, last = c.history.at(-1);
     return { at: c.world.one('at', c.playerActor ?? 'party') ?? '', watch: c.world.number(ModuleWriter.call('watch', 'clock')),
       told: [...(last?.perceptions ?? []).map(p => p.text), last?.response ?? ''].join(' ').trim() };
@@ -60,4 +64,12 @@ export class Traces {
       : PlaySession.start(t.scenario, t.seed, NodeBundleSource.shared, t.party);
   }
   static named(file: string): string { return basename(file, '.json'); }
+  // A trace played again, against where it was kept to come (scripts/trace-repin.ts): the same place, watch and words,
+  // or each that differs, said.
+  static verdict(kept: Came, came: Came): { same: boolean; said: string } {
+    const differ = (['at', 'watch', 'told'] as const).filter(k => came[k] !== kept[k])
+      .map(k => `${k}: kept ${JSON.stringify(kept[k])}, comes ${JSON.stringify(came[k])}`);
+    return { same: !differ.length, said: differ.length ? `not re-pinned: it comes elsewhere now (${differ.join('; ')})`
+      : 're-pinned; it comes where it came' };
+  }
 }
