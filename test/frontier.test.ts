@@ -169,4 +169,34 @@ describe('the world beyond a region', () => {
     expect(ends).toContain(way);
     expect(ends).not.toContain(gate);
   }, 60000);
+  // A life that has used both ways in: from the entry the way out is the one within the first town's hex, and the
+  // gate, in another hex, is the map's (OR-9582: the way out to the gate had been a row of the four). The road from the
+  // gate still goes in. Both orders: the way within the hex first, then the gate; and the gate first, then the way.
+  it('leaves the way out to a province\'s gate to the map once both its ways in are used, in either order', async () => {
+    const w = await WorldAssembler.assemble('s0', NodeBundleSource.shared);
+    const c = (await PlaySession.start(w.path, 's0', w.source)).campaign, frontier = new Frontier('s0', NodeBundleSource.shared);
+    const has = (id: string) => c.module.entities.some(e => e.id === id);
+    const [a, b] = Countries.provinces.filter(p => has(`region__${Provinces.way(p.id)}`) && has(`region__${Provinces.room(p.id)}`));
+    expect([!!a, !!b]).toEqual([true, true]);
+    const stand = async (place: string) => {
+      c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', c.world.one('at', 'party')!) },
+        { kind: 'assert', call: ModuleWriter.call('at', 'party', place) }]));
+      await frontier.expand(c);
+    };
+    for (const [country, order] of [[a!, ['way', 'gate']], [b!, ['gate', 'way']]] as const) {
+      const way = `region__${Provinces.way(country.id)}`, gate = `region__${Provinces.room(country.id)}`;
+      for (const at of order) { await stand(at === 'way' ? way : gate); }
+      const entry = `${Provinces.install(country.id)}__${country.entry}`;
+      const from = (place: string) => c.world.related('connects').filter(r => r.args[1] === place).map(r => r.args[2]);
+      expect([country.id, order, from(entry).includes(way), from(entry).includes(gate)])
+        .toEqual([country.id, order, true, false]);
+      expect([country.id, order, from(gate).includes(entry), from(way).includes(entry)])
+        .toEqual([country.id, order, true, true]);
+      // And the page, standing at the entry: a row out to the way within the hex, none to the gate.
+      await stand(entry);
+      const rows = PlayerView.choices(c).map(r => JSON.stringify(r.choice));
+      expect([country.id, order, rows.some(r => r.includes(`"${way}"`)), rows.some(r => r.includes(`"${gate}"`))])
+        .toEqual([country.id, order, true, false]);
+    }
+  }, 60000);
 });

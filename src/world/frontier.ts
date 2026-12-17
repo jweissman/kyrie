@@ -14,7 +14,7 @@ import { CityResidents } from './city-residents';
 import { Renewal } from './renewal';
 import { Sittings } from '../paintings/sittings';
 import type { DeemValue } from 'deem';
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, ModuleWriter } from 'kyr-lang';
 import { KyrTemplates } from './kyr-template';
 import march from '../../data/generation/wild/march.kyrt' with { type: 'text' };
 
@@ -135,15 +135,27 @@ export class Frontier {
       within: `${RegionWriter.id}__region` }, this.base, false, Frontier.oneByOne);
   }
   // The road on from the way in the company stands at, once: its gate on the land (link<install>), or its way within
-  // the hex (link<install>way).
+  // the hex (link<install>way). Once both are joined, the road from the gate goes one way, in: from the entry the way
+  // out is the one within the first town's hex, and the gate, in another hex, is the map's (OR-9582: a life that had
+  // used both saw the way out to the gate as a row of the four).
   private async roadOn(campaign: Campaign, country: Country, install: string) {
     const here = campaign.world.one('at', 'party') ?? '', id = country.id;
-    const way = [{ link: `link${install}`, room: Provinces.room(id) }, { link: `link${install}way`, room: Provinces.way(id) }]
-      .find(w => here === `${RegionWriter.id}__${w.room}`);
+    const gate = { link: `link${install}`, room: Provinces.room(id) }, within = { link: `link${install}way`, room: Provinces.way(id) };
+    const way = [gate, within].find(w => here === `${RegionWriter.id}__${w.room}`);
     if (!way || campaign.installed.includes(way.link)) { return; }
+    const other = way === gate ? within : gate, both = campaign.installed.includes(other.link);
     await campaign.install({ id: way.link, bundle: `${way.link}/module.json`, imports: {
       here: `${RegionWriter.id}.${way.room}`, there: `${install}.${country.entry}` } },
-    new OverlayBundleSource(this.base, this.road(way.link, `the road on into ${country.name}`, '1 hour')));
+    new OverlayBundleSource(this.base, this.road(way.link, `the road on into ${country.name}`, '1 hour',
+      both && way === gate)));
+    if (both && way === within) { this.inward(campaign, gate.link, `${RegionWriter.id}__${gate.room}`, `${install}__${country.entry}`); }
+  }
+  // The road from a gate joined before, made one way in: its way back out from the entry let go.
+  private inward(campaign: Campaign, link: string, gate: string, entry: string) {
+    const out = ModuleWriter.call('connects', `${link}__march`, entry, gate);
+    if (campaign.world.related('connects').some(r => r.args.join() === out.args.join())) {
+      campaign.commitWorld(campaign.world.apply([{ kind: 'retract', call: out }]));
+    }
   }
   // What the first country's towns have going on next, begun as it falls due (see Renewal); one the country has none
   // for is not looked for again.
@@ -282,9 +294,9 @@ export class Frontier {
   static generated(scenario: string): boolean { return /(^|\/)world-[^/]*\.campaign\.json$/.test(scenario); }
   // The road across the march between two regions' march-stones; or on from a province's way in into it: the
   // author's, in data/generation/wild/march.kyrt.
-  private road(id: string, name = 'the road across the march', time = '2 hours'): Record<string, string> {
+  private road(id: string, name = 'the road across the march', time = '2 hours', inward = false): Record<string, string> {
     const source = KyrTemplates.fill(KyrTemplates.met(Frontier.march, 'road', {}),
-      { id, title: name.replace(/^the /, 'The '), name, time });
+      { id, title: name.replace(/^the /, 'The '), name, time, way: inward ? ' one way' : '' });
     return { [`${id}/module.json`]: JSON.stringify({ version: 1, source: 'link.kyr', rules: ['world'],
       imports: ['here', 'there'], roles: { here: { type: 'place' }, there: { type: 'place' } } }),
     [`${id}/link.kyr`]: source.join('\n') };
