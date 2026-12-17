@@ -8,7 +8,7 @@ import { EntityIndex, ItemNames, ModuleWriter, type Entity, Earned, type World, 
 import { Passages } from '../presentation/passages';
 import { KnownNames } from '../presentation/known-names'; import { Engaged } from '../presentation/engaged';
 import { MechanicsText } from '../presentation/mechanics-text';
-import { AbilityRows } from './ability-rows'; import { SpellSchools } from '../presentation/spell-schools';
+import { SpellSchools } from '../presentation/spell-schools';
 import { Portraits } from './portraits'; import { Treasure } from '../presentation/treasure'; import { Owed } from '../narrative/owed'; import { BackgroundCatalog } from '../rules/background-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions'; import { Advancement } from '../rules/advancement';
 import { Bodies } from '../ports/bodies'; import { Content } from '../content';
@@ -24,10 +24,10 @@ import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../presentation/worn-slots';
-import { Overlays } from '../overlays'; import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
+import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
-import { ScreenBeside } from './screen-beside';
+import { ScreenBeside } from './screen-beside'; import { MemberSheets } from './member-sheets';
 import { Stakes } from '../presentation/stakes';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
 import { ScreenKnowledge } from './screen-knowledge';
@@ -72,8 +72,9 @@ export class ScreenModel {
     const passageOf = this.passageOf(world, view.location?.id ?? ''), fees = ScreenPrices.fees(campaign), catalog = campaign.catalog;
     const ground = TopicGrounds.said.bind(TopicGrounds, view, names, view.actor), bearer = knowing.whole.bind(knowing);
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
-      tell: ScreenModel.tell, ground, bearer, ...Exposure.of(world), ...view.party.length === 1 ? { solo: true } : {},
-      world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign), ...foresight,
+      tell: ScreenModel.tell, bearer, ...Exposure.of(world), ...view.party.length === 1 ? { solo: true } : {},
+      world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
+      ...bare ? { rows: true as const } : { ground, ...foresight },
       catalog, ...(view.actor ? { carrier: Carriers.carrier.bind(null, catalog, world, view.actor) } : {}) });
     const here = view.location?.id ?? '', passages = new Passages(entities, world, view.actor);
     const visited = new Set(view.map.places.filter(p => p.visited).map(p => p.id));
@@ -82,7 +83,7 @@ export class ScreenModel {
     const scene = this.scene(campaign, view, present), along = this.along(world, view.actor);
     // Whether where they stand is unlit, read once: the company's light and each member's flame borne say it.
     const unlit = !!here && world.test(ModuleWriter.call('unlit', here));
-    const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped, unlit);
+    const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped, { unlit, bare });
     const dark = view.observations.some(o => o.id === 'darkness'), stakes = Stakes.of(campaign), owed = Owed.of(campaign);
     // Who has something to be asked now, of the revision's one offer (OR-7964): never the campaign asked again.
     // A word of the rules said to them (OR-9500: asking them to join) is not something to ask them.
@@ -364,21 +365,27 @@ export class ScreenModel {
       .map(t => ({ name: t!.name, perks: (t!.perks ?? []).map(p => PerkText.of(p)) }));
   }
   // Where they stand is unlit or not: a flame borne burns there, and is put out and carried elsewhere (OR-8008).
-  private static party(view: PlayerSnapshot, campaign: Campaign, grouped: Grouped, unlit: boolean): MemberRow[] {
-    const entities = campaign.module.entities, taken = new Set<string>();
+  // Of the rows alone (see rows), no member's sheet (MemberSheets) is worked out (OR-9570): a list of the rows reads
+  // only what each can be told to do (ScreenBeside.sheeted).
+  private static party(view: PlayerSnapshot, campaign: Campaign, grouped: Grouped,
+    at: { unlit: boolean; bare: boolean }): MemberRow[] {
+    const entities = campaign.module.entities, taken = new Set<string>(), { unlit, bare } = at;
     return view.party.map(m => {
       const ref = entities.find(e => e.creatureId === m.id)?.id,
         race = Content.race(campaign.catalog, m.raceId)?.name ?? m.raceId;
       const klass = Content.classes[m.classId as keyof typeof Content.classes]?.name ?? m.classId;
       // Their likeness chosen at creation, else the painting they were met in (one of their own people's, for one not
       // of the folk the old masters painted: see Sittings), the same on their page as where they were met.
-      const own = Portraits.own(campaign, campaign.readout.creatures.find(c => c.id === m.id)?.likeness);
+      const creature = campaign.readout.creatures.find(c => c.id === m.id);
+      const own = Portraits.own(campaign, creature?.likeness);
       const met = own ? undefined : Portraits.met(campaign, ref), likeness = own ?? met;
       const portraits = PresentationResources.companyPortraits(), likenesses = PresentationResources.likeness();
       const pronoun = ref ? portraits.said(campaign.world, ref) : undefined, trade = CharacterFacts.given.backgrounds()[m.backgroundId ?? ''];
       const background = trade && BackgroundCatalog.called(trade, pronoun);
       const face = Portraits.face(campaign, m, { pronoun, likeness }, taken);
       const emblems = [m.raceId, m.classId].filter((x): x is string => !!x && Emblems.has(x));
+      const sheets = bare ? undefined
+        : MemberSheets.of(m, campaign, grouped, { unlit, ...ref ? { ref } : {}, creature });
       return { id: m.id, ...(ref ? { ref } : {}), name: m.name, line: `${race} ${klass}`.toLowerCase(), emblems,
         ...Portraits.on(met || (own && likenesses.ids.has(own)) ? likenesses.portrait(likeness!) : undefined, face),
         ...face ? { face } : {}, ...m.classId ? { calling: m.classId } : {},
@@ -391,12 +398,11 @@ export class ScreenModel {
         // A flame put out is carried, not a boon held (the body plan's light cell says it: WornSlots.lit).
         boons: m.conditions.filter(c => this.boon(c) && (unlit || !WornSlots.flames[c]))
           .map(c => `${this.condition(c)}${m.lasting?.[c] ? ` · ${FictionalTime.duration(m.lasting[c])} left` : ''}`),
-        abilities: AbilityRows.of(m),
-        attributes: m.attributes ?? {}, acts: ref ? Wards.mark(Illumination.mark([...grouped.members.get(ref) ?? [],
+        ...sheets && { abilities: sheets.abilities }, attributes: m.attributes ?? {},
+        acts: ref ? Wards.mark(Illumination.mark([...grouped.members.get(ref) ?? [],
           ...this.orders(campaign, ref, grouped)]), member => this.warded(view, campaign, member)) : [],
-        overlays: this.overlays(campaign, m.id), ...CharacterSheets.of(campaign, m.id,
-          { ...ref ? { ref } : {}, unlit, offered: new Set(this.offered(grouped.members.get(ref ?? '') ?? [])) }) };
-    });
+        ...sheets && { overlays: sheets.overlays, ...sheets.sheeted } };
+    }).map(row => bare ? ScreenBeside.sheeted(row) : row as MemberRow);
   }
   // Whether a member of the company (by their member id) bears a lasting ward already (see Wards).
   private static warded(view: PlayerSnapshot, campaign: Campaign, member: string): boolean {
@@ -410,9 +416,7 @@ export class ScreenModel {
     const as = campaign.world.related('joinedAs').find(f => f.args[0] === ref)?.args[1];
     return as ? grouped.targets.get(as) ?? [] : [];
   }
-  private static offered(acts: Act[]): string[] {
-    return acts.flatMap(a => [...a.command ? [a.command] : [], ...this.offered(a.children ?? [])]);
-  }
+
   // How far a companion is from the next level, and what it brings: in a sentence, and as what it is (AR-05).
   private static progress(level: number, have: number, next: string[]): Pick<MemberRow, 'progress' | 'toward'> {
     const need = Advancement.threshold(level + 1), brings = next.length ? `, which brings ${next.join(', ')}` : '';
@@ -430,14 +434,7 @@ export class ScreenModel {
     });
   }
   // Each overlay and what it actually contributed, so a player can see why a companion can do something.
-  private static overlays(campaign: Campaign, id: string) {
-    const c = campaign.readout.creatures.find(x => x.id === id);
-    if (!c) { return []; }
-    const all = Overlays.contributions(c);
-    return Overlays.of(c).map(([oid, o]) => ({ id: oid, name: o.name, role: o.role,
-      grants: all.filter(x => x.source === oid).map(x => x.kind === 'skill' ? `${campaign.module.entities.find(e => e.id === x.value)?.name ?? x.value} (skill)`
-        : x.kind === 'gear' ? campaign.catalog.get(x.value).name : x.kind === 'gold' ? `+${x.value} coin` : x.value) }));
-  }
+
   private static condition(id: string): string { return ConditionSense.name(id); }
   // A condition that helps (a lit torch, a blessing, a ward) is told apart from one that hurts.
   private static boon(id: string): boolean { return ConditionSense.helps(id); }

@@ -1,6 +1,6 @@
 import type { Entity, World } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
-import type { Screen } from '../presentation/screen-types';
+import type { MemberRow, Screen } from '../presentation/screen-types';
 import type { PlayerSnapshot } from '../presentation/player-view';
 import type { PlayerFrame } from '../presentation/player-frame';
 import type { KnownNames } from '../presentation/known-names';
@@ -50,6 +50,13 @@ export class ScreenBeside {
   static unbuilt(screen: Screen): Screen {
     const fields = Object.fromEntries(ScreenBeside.keys.map(k => [k, { enumerable: true, get: ScreenBeside.thrown }]));
     return Object.defineProperties(screen, fields);
+  }
+  // A member of a screen of its rows alone (OR-9570), their sheet, abilities and overlays fields that throw when read:
+  // a list of the rows reads only what each can be told to do (ChoiceList.pack's tending, explore's preparing).
+  static readonly sheets: readonly (keyof MemberRow)[] = ['abilities', 'overlays', 'sheet', 'development'];
+  static sheeted<T extends object>(member: T): T & Pick<MemberRow, 'abilities' | 'overlays'> {
+    const fields = Object.fromEntries(ScreenBeside.sheets.map(k => [k, { enumerable: true, get: this.thrown }]));
+    return Object.defineProperties(member, fields) as T & Pick<MemberRow, 'abilities' | 'overlays'>;
   }
   static thrown(): never { throw Object.assign(new Error('A part of the screen beside its rows was read of a screen '
     + 'of its rows alone (ScreenModel.rows, OR-9567): build the whole screen'), { name: 'Unbuilt' }); }

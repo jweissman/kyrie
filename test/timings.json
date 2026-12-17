@@ -2004,7 +2004,7 @@
     "test/small/row-states.test.ts": 200,
     "test/small/row-words-whole.test.ts": 250,
     "test/small/rows-free.test.ts": 345,
-    "test/small/rows-screen.test.ts": 976,
+    "test/small/rows-screen.test.ts": 1036,
     "test/small/rows-of-schemas.test.ts": 1598,
     "test/small/rule-constants-port.test.ts": 211,
     "test/small/rule-fixed-point.test.ts": 1130,

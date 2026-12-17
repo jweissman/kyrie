@@ -256,18 +256,24 @@ export class ChoiceGrouping {
       ...row.action.movement || ChoiceGrouping.rules[does]?.moves ? { moves: true } : {},
       ...teaches?.(row.action) ? { teaches: true } : {}, ...sways?.(row.action) ? { sways: true } : {} };
   }
+  // How long a row's act takes, and until when a sleep lasts; of the rows alone (see GroupingContext.rows), only where
+  // the row's words say it: a night's camp by day is "Make camp and sleep" (ChoiceList.choice).
+  private static timed(row: Row, context: GroupingContext): { minutes?: number; until?: string } {
+    const { choice, action } = row;
+    if (context.rows && !ActionTime.morning(action)) { return {}; }
+    const minutes = context.world ? ActionTime.minutes(action, context.world) : choice.time * 10;
+    return { minutes, ...ActionTime.until(action, minutes, context.world) };
+  }
   private static place(out: Grouped, row: Row, context: GroupingContext) {
     const { choice, action } = row;
     const bound = Object.entries(action.bindings ?? {}).filter(([k]) => !['actor', 'site'].includes(k))
       .map(([, v]) => context.names.get(v) ?? '').filter(Boolean);
-    const minutes = context.world ? ActionTime.minutes(action, context.world) : choice.time * 10;
-    const leaf = { ...ChoiceGrouping.withheld(row, context), minutes,
-      ...ActionTime.until(action, minutes, context.world),
+    const leaf = { ...ChoiceGrouping.withheld(row, context), ...ChoiceGrouping.timed(row, context),
       ...(action.description ? { about: action.description } : {}),
       ...(row.by?.length && !context.solo ? { by: row.by } : {}),
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
-      ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) };
+      ...context.rows ? {} : { ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) } };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context, choice.name);
     if (action.movement) {

@@ -64,4 +64,7 @@ export interface GroupingContext {
   teaches?: (action: Operator) => boolean; sways?: (action: Operator) => boolean;
   // How the company knows enough to put a topic, in a few words (TopicGrounds, OR-1680).
   ground?: (action: Operator) => string | undefined;
+  // Grouped for a list of the rows alone (ScreenModel.rows, OR-9570): what a row says beside its words (its time but
+  // where its words say it, what it teaches, its grounds, its lesson) is not worked out.
+  rows?: true;
 }
