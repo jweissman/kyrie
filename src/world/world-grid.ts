@@ -23,17 +23,25 @@ export class WorldGrid {
     return [x + dx, y + dy];
   }
   // A region as Deem draws it, before its land is laid: enough to know what it is called and what country it is.
-  // No region is called what a neighbour is called: where its first draw would be, it is drawn again (the same way
-  // on every load, as its neighbours' first draws never change).
+  // No region is called what a region within two marches of it is called: where its first draw would be, it is
+  // drawn again (the same way on every load, as the others' first draws never change). Two marches, so that no two
+  // countries beside one are called alike (taratejo's march-stones of Lilygrove north and south: OR-9583).
   // A cell of a great sea is the sea's, named for it, and drawn once (see WorldShape).
   static drawn(seed: string, x: number, y: number, given: Record<string, DeemValue> = {}): Region {
     if (WorldShape.sea(x, y)) { return this.first(seed, [x, y], 0, given); }
-    const near = Borders.sides.map(side => PlaceNames.regionName(this.first(seed, this.next([x, y], side))));
+    const near = this.near([x, y]).map(at => PlaceNames.regionName(this.first(seed, at)));
     for (let salt = 0; salt < 6; salt++) {
       const region = this.first(seed, [x, y], salt, given);
       if (!near.includes(PlaceNames.regionName(region))) { return region; }
     }
     return this.first(seed, [x, y], 0, given);
+  }
+  // The cells within two marches of one, itself not among them.
+  private static near(at: [number, number]): [number, number][] {
+    const one = Borders.sides.map(side => this.next(at, side));
+    const two = one.flatMap(c => Borders.sides.map(side => this.next(c, side)));
+    return [...new Map([...one, ...two].filter(c => this.id(...c) !== this.id(...at))
+      .map(c => [this.id(...c), c])).values()];
   }
   // A country to be laid on land, and gone into: none at a great sea's cell, which is crossed by ship and never walked
   // into (see Frontier.closed), and whose kind of country Deem's tables, knowing only land, cannot lay.
