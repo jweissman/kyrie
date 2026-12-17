@@ -27,7 +27,7 @@ describe('World › The town leads out', () => {
       const told = w.steps.at(-1)!.told.join(' ');
       expect(told).toMatch(/[‘']Lull cloth,[’'] says Finnan/);
       expect(w.holds('knows', 'party', 'region__gate_lull_beyond')).toBe(true);
-      expect(w.s.aim).toBe('Go north past Sixways, to the way into the Lull.');
+      expect(w.s.aim).toBe('Take the north track from the old ride toward the Lull.');
       // A gold-follower: the one row in the aim's gold, else out of the talk; nothing chosen for its words.
       // Its way in is in the town's own hex (OR-8125): a track off the old woods, hidden until Finnan told of it.
       for (let i = 0; i < 12 && w.at() !== 'region__way_lull' && !w.wiped(); i++) {
