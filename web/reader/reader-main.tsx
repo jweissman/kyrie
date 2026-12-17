@@ -8,6 +8,8 @@ import { Look } from './look';
 import { BoardField } from './board-field';
 import { Tone } from './instrument/tone';
 import { Spectrum } from './spectrum/spectrum';
+import { FlightRecorder } from './flight-recorder';
+import { FlightWatch } from './flight-watch';
 
 // Starts the page and exposes the same semantic state it draws to tests and automation.
 class ReaderMain {
@@ -16,6 +18,8 @@ class ReaderMain {
   static start() {
     const root = document.getElementById('mono');
     if (!root) { return; }
+    // The flight recorder first (OR-9661): what the last session left read, and this one's every request recorded.
+    FlightRecorder.begin(); FlightWatch.start();
     // The tab's name is the game's (the build writes it into the page too), or the one the address asks for.
     const query = new URLSearchParams(location.search);
     document.title = Identity.spoken(Identity.named(query).game);

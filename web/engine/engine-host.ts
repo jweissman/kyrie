@@ -35,7 +35,7 @@ import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { ChoiceList } from '../../src/presentation/choice-list'; import { EngineAside } from './engine-aside';
 import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
-import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery';
+import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery';
 
 // A journey as it goes: each leg as it was told, and the frame the last one left, if it left one. passed: where the
 // last leg was told by its receipt, the host as it was before it (see passed), for the frame built where it ends.
@@ -228,9 +228,9 @@ export class EngineHost {
     this.doing = context.way ? context.said : PlayerFrame.of(campaign).row(command)?.choice.name;
     try {
       // The row's grounded act sent with its id, as the runner's (OR-8696); a journey's leg the act of the way taken.
-      const done = this.commanded = await session.enact(command, this.controlling(game),
+      FlightMarks.mark('enact'); const done = this.commanded = await session.enact(command, this.controlling(game),
         context.way ?? CommandCoordinator.given(campaign, command)), event = done.result;
-      if (game !== this.game) { throw new Error('That game is no longer under way.'); }
+      FlightMarks.mark('enacted'); if (game !== this.game) { throw new Error('That game is no longer under way.'); }
       const after = PlayerView.seen(campaign, !!context.way), moved = before.location?.id !== after.location?.id;
       const feedback = ActionFeedbackView.read(campaign, event, before, after);
       this.log.push(PlayTranscript.entry(event, feedback, { ...context, id: this.next(), moved,

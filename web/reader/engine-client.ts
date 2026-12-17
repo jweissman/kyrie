@@ -1,8 +1,11 @@
 import type { Envelope, Message, Request } from '../../src/creation/protocol';
 import { Timings } from './timings';
+import { FlightRecorder } from './flight-recorder';
+import { EngineWatchdog, type Watched } from './engine-watchdog';
 
-// sent: when the request left the page, on the clock the worker's own times share (timeOrigin + now).
-interface Waiting { resolve: (value: unknown) => void; reject: (error: Error) => void; sent: number }
+// sent: when the request left the page, on the clock the worker's own times share (timeOrigin + now); and what the
+// watchdog reads of it (Watched).
+interface Waiting extends Watched { resolve: (value: unknown) => void; reject: (error: Error) => void; sent: number }
 
 // The page's side of the engine: requests go to the worker and come back as promises; frames, saves and progress
 // the engine sends of its own accord go to the listener.
@@ -15,7 +18,12 @@ export class EngineClient {
   private readonly queued: Envelope[] = [];
   private serial = 0;
   private readonly waiting = new Map<number, Waiting>();
-  constructor(private readonly listener: (message: Message) => void) {
+  // Every request watched until it is answered (OR-9661): a worker silent or a request unanswered is told, never a
+  // stage held for ever.
+  readonly watchdog = new EngineWatchdog(this.waiting);
+  // worker: the engine's, where the caller starts it (a spec of the watchdog's, with the real worker's code).
+  constructor(private readonly listener: (message: Message) => void, worker?: Worker) {
+    if (worker) { this.started(worker); return; }
     const begun = EngineClient.taken();
     if (begun) { this.started(begun); return; }
     try { this.started(new Worker(EngineClient.script)); } catch { EngineClient.drawn(this.read); }
@@ -39,7 +47,9 @@ export class EngineClient {
   request<T>(request: Request): Promise<T> {
     const id = ++this.serial;
     return new Promise<T>((resolve, reject) => {
-      this.waiting.set(id, { resolve: resolve as (value: unknown) => void, reject, sent: EngineClient.now() });
+      this.waiting.set(id, { resolve: resolve as (value: unknown) => void, reject, sent: EngineClient.now(),
+        kind: request.kind, at: performance.now() });
+      FlightRecorder.sent(id, request); this.watchdog.watch();
       const envelope = { id, request } satisfies Envelope;
       if (this.worker) { this.worker.postMessage(envelope); } else { this.queued.push(envelope); }
     });
@@ -50,8 +60,11 @@ export class EngineClient {
     this.worker = worker;
     worker.onmessage = this.receive;
     worker.onerror = this.failed;
+    worker.onmessageerror = EngineClient.unread;
     this.queued.splice(0).forEach(e => worker.postMessage(e));
   }
+  // A message from the worker that could not be read, recorded (OR-9661).
+  private static unread(this: void) { FlightRecorder.record({ e: 'messageerror' }); }
   // From file://: the engine's script read in, which names its body (kyrieEngine) without running it in the page.
   private readonly read = () => {
     const tag = document.createElement('script');
@@ -69,7 +82,12 @@ export class EngineClient {
   private unloaded(message: string) { this.failed(new ErrorEvent('error', { message })); }
   private readonly receive = (event: MessageEvent<Message>) => {
     const message = event.data;
+    this.watchdog.heardFrom(message.kind === 'beat');
+    if (message.kind === 'beat') { return; }
+    if (message.kind === 'flight') { FlightRecorder.worker(message); return; }
+    if (message.kind === 'frame') { this.waiting.forEach(w => { w.framed = true; }); FlightRecorder.record({ e: 'frame' }); }
     if (message.kind !== 'reply') { this.listener(message); return; }
+    FlightRecorder.record({ e: message.error === undefined ? 'answered' : 'failed', id: message.id });
     const waiting = this.waiting.get(message.id);
     this.waiting.delete(message.id);
     // The crossing, apart from the engine's own work (the owner, 13 December: does our profiling capture the
@@ -84,7 +102,10 @@ export class EngineClient {
   // A worker that fails to start or throws outside a request fails whatever is waiting on it.
   private readonly failed = (event: ErrorEvent) => {
     const error = new Error(event.message || 'The engine stopped');
+    FlightRecorder.record({ e: 'worker-error', k: error.message.slice(0, 160) });
     this.waiting.forEach(w => w.reject(error));
     this.waiting.clear();
   };
+  // The worker let go (the player's Begin again, after a stall; a spec's end): nothing more is watched.
+  terminate() { this.watchdog.stop(); this.worker?.terminate(); }
 }

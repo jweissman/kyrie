@@ -47,6 +47,8 @@ import { ArmedRow } from '../../src/frame/armed-row';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
+import { FlightRecorder } from './flight-recorder';
+import type { Stall } from './engine-watchdog';
 
 // begin: how a new game begins, asked over the title (see FirstChoice); closed: the game put away by Quit
 // (OpeningPages.closed); book: a page of the encyclopedia in the frame (BookPages, OR-2514).
@@ -59,6 +61,8 @@ export interface FightMark {
   seen: number; hp: Record<string, number>; first: boolean; began?: Record<string, number>; low?: Record<string, number>;
 }
 export interface AppState {
+  // The engine stalled, as the watchdog tells it (OR-9661): said over the page, with a way to begin again.
+  stalled?: Stall;
   phase: Phase; catalog?: Catalog; saved?: SavedGame; options: Options;
   campaign: string; seed: string; setting?: Setting; party: Member[]; preview?: CompanyView; editing: number;
   origin?: string;
@@ -164,6 +168,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   override componentDidMount() {
     window.addEventListener('keydown', this.keys.press);
+    this.engine.watchdog.onStall = stalled => { this.setState({ stalled }); };
     // The row the hand considers told to the session's attention, and drawn from it (OR-8430).
     SecondLook.considered.tell = ZxAttention.tell = this.engine.request.bind(this.engine);
     // A press taken once, on the screen it was made on (IG-17, IG-18).
@@ -185,7 +190,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   override componentDidUpdate(_props: unknown, prev: AppState) {
     const frame = this.state.frame;
     if (frame && prev.frame !== frame) {
-      performance.mark('page:drawn');
+      performance.mark('page:drawn'); FlightRecorder.presented();
       Timings.painted(frame);
       PressGuard.changed();
       // The keys rest on what the page marks first, not on whatever is drawn first (the owner, 4 November: the first
@@ -557,6 +562,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     });
   };
   readonly dismiss = () => { this.setState({ error: '' }); };
+  // The engine stalled (EngineWatchdog): let go and the page begun again, on the game kept.
+  readonly beginAgain = () => {
+    FlightRecorder.record({ e: 'begin-again' }); FlightRecorder.flush(); this.engine.terminate(); location.reload();
+  };
   // Every action identity in the observation now: what the page may draw a control for, and the host would accept.
   // A control of gameplay that names none of these bypasses the contract (see test/interaction-contract-browser).
   observed(): string[] {
@@ -605,6 +614,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         ...a.follow ? { follow: a.follow } : {} })),
       combat: frame?.combat, log: (frame?.entries ?? []).slice(-5), party: frame?.screen.party.map(m => ({ name: m.name,
         hp: m.hp })), pending: !!s.pending || this.arming || s.phase === 'loading', error: s.error, timings: Timings.list,
+      ...s.stalled ? { stalled: s.stalled } : {},
       begun: s.frame?.timing,
       keeps: Timings.keeps };
   }

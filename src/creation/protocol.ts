@@ -305,4 +305,14 @@ export type Message =
   // while it keeps failing, and tried again (KeepFailure). reason: the error, for the oracle; said: the game's words.
   | { kind: 'unkept'; reason: string; said: string }
   // step: how far through the stage, where it can say (so many of so many parts of the world taken in).
-  | { kind: 'progress'; stage: string; step?: [number, number] };
+  | { kind: 'progress'; stage: string; step?: [number, number] }
+  // The worker alive, each second (the watchdog's, OR-9661): a worker busy or dead sends none.
+  | { kind: 'beat'; at: number }
+  // A request's passage inside the worker, as it goes (the flight recorder's, OR-9661): b the boundary crossed, at its
+  // time on the shared clock; id the request it is of, an act's where several overlap. And what went wrong in the
+  // worker that no request answers for (a promise rejected and never caught, a message that could not be read): note.
+  | { kind: 'flight'; id: number; b: WorkerBoundary; at: number; note?: string };
+// The boundaries a request crosses in the worker (OR-9661): taken up (transport); the host's handling and the session's
+// command (runtime); the frame built (projection); the reply sent (transport back).
+export type WorkerBoundary = 'received' | 'handle' | 'enact' | 'enacted' | 'project' | 'projected' | 'handled'
+  | 'replied' | 'rejection' | 'messageerror';

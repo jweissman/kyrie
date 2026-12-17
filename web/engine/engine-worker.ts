@@ -8,6 +8,7 @@ import { SiteSnapshots } from './site-snapshots';
 import { EngineStarts } from './engine-starts';
 import { ParsePack } from './parse-pack';
 import { ParseCache } from 'kyr-lang';
+import { FlightMarks } from './flight-marks';
 import type { Envelope, Message } from '../../src/creation/protocol';
 
 // The engine's worker: Kyrie runs here, away from the page, so the page answers at once whatever the engine is doing.
@@ -25,14 +26,20 @@ class EngineWorker {
   static post(this: void, message: Message) { EngineWorker.scope.postMessage(message); }
   static async receive(this: void, event: MessageEvent<Envelope>) {
     const { id, request } = event.data, received = EngineWorker.now();
+    // Each boundary crossed said as it is (the flight recorder's, OR-9661): a request that never comes back is known by
+    // the last of them.
+    FlightMarks.received(id, request);
     try {
       await EngineWorker.keeping;
+      FlightMarks.mark('handle', id);
       const value = await EngineWorker.host.handle(request);
+      FlightMarks.mark('handled', id);
       EngineWorker.post({ kind: 'reply', id, value, at: [received, EngineWorker.now()] });
     } catch (error) {
       EngineWorker.post({ kind: 'reply', id, error: error instanceof Error ? error.message : String(error),
         at: [received, EngineWorker.now()] });
     }
+    FlightMarks.mark('replied', id);
   }
   // The shared clock's time (the page's performance.now() plus its own timeOrigin is the same instant).
   static now(this: void): number { return performance.timeOrigin + performance.now(); }
@@ -45,6 +52,9 @@ class EngineWorker {
   static readonly keeping = ParseKeep.open().then(keep => { ParseCache.store = keep; });
 }
 EngineWorker.scope.onmessage = EngineWorker.receive;
+// The worker's beat and what goes wrong in it outside an answer, for the page's watchdog and flight recorder (OR-9661).
+FlightMarks.start(EngineWorker.post);
+FlightMarks.watch(EngineWorker.scope);
 // And the parses every new world asks for, fetched beside them, read only where a world is drawn (ParsePack). Asked
 // once the script has run, from a turn of its own: a fetch made on the script's own stack, where a debugger is attached
 // (the browser lane's), had the 22 MB parsed again for the places of that stack (OR-7110).

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Build } from './build';
 import { Timings } from './timings';
+import { FlightRecorder } from './flight-recorder';
 import { Oracle, type OraclePage, type OracleReport } from '../../src/presentation/oracle';
 
 // Where the page is: the host it is served from, whether it is a dev build, and whether automation drives it.
@@ -35,9 +36,13 @@ export class OracleMark {
     const toggle = () => {
       if (text !== undefined) { setText(undefined); return; }
       setCopied(false);
-      void app.engine.request<OracleReport>({ kind: 'about' })
-        .then(report => setText(Oracle.text(report, OracleMark.page())))
-        .catch((e: unknown) => setText(`The engine did not answer: ${e instanceof Error ? e.message : String(e)}`));
+      // The flight record at once, the page's own (OR-9661): what a hang left is shown though the engine never answers.
+      const flight = FlightRecorder.told();
+      setText(`${OracleMark.waiting}\n\n${flight}`);
+      void Promise.race([app.engine.request<OracleReport>({ kind: 'about' }), OracleMark.late()])
+        .then(report => setText(`${Oracle.text(report, OracleMark.page())}\n\n${flight}`))
+        .catch((e: unknown) => setText(`The engine did not answer: ${e instanceof Error ? e.message : String(e)}`
+          + `\n\n${flight}`));
     };
     const copy = () => { if (text) { void OracleMark.copy(text).then(setCopied); } };
     return <aside className="oracle" data-region="oracle">
@@ -49,6 +54,11 @@ export class OracleMark {
           {copied ? 'Copied' : 'Copy'}</button>
       </div>}
     </aside>;
+  }
+  static readonly waiting = 'Asking the engine…';
+  // The engine given a few seconds to say what it knows, and no more.
+  private static late(): Promise<never> {
+    return new Promise((_, fail) => setTimeout(() => { fail(new Error('no answer in 3 s')); }, 3000));
   }
   // Onto the clipboard; where the browser has none to give (file://, an older one), by a selected field copied.
   static async copy(text: string): Promise<boolean> {
