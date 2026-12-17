@@ -22,6 +22,8 @@ export interface Placement {
   told?: { place: string; says: string };
   // Whether its kit lets it wait until the company nears it (KitManifest.lazy).
   lazy?: true | 'frame';
+  // How long it waits past the first act where it lies near (KitManifest.due): a day, or 'neared'.
+  due?: number | 'neared';
   // Those who tell of it (its word's tellers, KitWord), each of which may wait apart from it until the company nears
   // them: they hold no one and nothing of theirs is read but in their own inn (OR-7850).
   tellers?: string[];
@@ -67,8 +69,13 @@ export class Composer {
     const place = named[kit.manifest.claims?.[0] ?? ''];
     return { kit: kit.manifest.id, id: request.id, bindings: named, choices, entities, modules,
       ...kit.manifest.declines ? { declines: kit.manifest.declines } : {},
-      ...says && place ? { told: { place, says } } : {}, ...kit.manifest.lazy ? { lazy: kit.manifest.lazy === 'frame' ? 'frame' as const : true as const } : {},
-      ...tellers.length ? { tellers } : {} };
+      ...says && place ? { told: { place, says } } : {}, ...Composer.waits(kit), ...tellers.length ? { tellers } : {} };
+  }
+  // Whether a placement of its kit may wait, and how long where it lies near (KitManifest.lazy, KitManifest.due).
+  private static waits(kit: Kit): Pick<Placement, 'lazy' | 'due'> {
+    const { lazy, due } = kit.manifest;
+    if (!lazy) { return {}; }
+    return { lazy: lazy === 'frame' ? 'frame' : true, ...due ? { due: due === 'neared' ? due : due.day } : {} };
   }
   // Deem's proposal for each dimension in turn. A proposal that implies more (a chapel the hobs robbed) is accepted
   // only if what it implies can be bound now; those bindings join the placement's.

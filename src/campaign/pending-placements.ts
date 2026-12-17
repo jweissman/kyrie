@@ -15,18 +15,26 @@ import { Costs } from '../costs';
 // word: it holds no one, only what someone of the world tells of a placement (a teller's word held apart from it).
 // frame: it waits only through the first frame (see soon), never until neared: a first town's goings-on, which its
 // scenario keeps installed from the first command on wherever the company begins (ScenarioManifest.lazy 'frame').
-// due: the day its first hook in a first town may fire (ScenarioManifest.due): see PendingPlacement.due.
-export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true; due?: number }
+// due: the day its first hook in a first town may fire (ScenarioManifest.due, KitManifest.due), or 'neared', none
+// (see Due): see PendingPlacement.due.
+export interface LazyUnit { id: string; modules: string[]; files?: string[]; word?: true; frame?: true; due?: Due }
+// How long a placement nearer than `apart` is held past the first act: to the day its first hook may fire, or, where
+// none of its rules is timed (the toll-road's, the price on the raiders': each fires only where the company is),
+// 'neared': no day, until a place it binds is where the company stands or where an act offered goes (OR-9513). A
+// placement whose places the company has not come to holds no hook that can fire. A word, not Infinity, so that a game
+// kept holds it as it is.
+export type Due = number | 'neared';
 // A placement the world holds back until the company nears it: its requests as the world drew them apart (StoryCasts:
 // so its people are named as they would have been), the places of the world it binds (its sites, its towns' rooms,
 // the carriers of its word) by entity id, and the generated files it is read from, kept with the game so that a game
 // opened again can take it up.
 // soon: one that lies nearer than `apart`, held only through the first frame (see soon).
-// due: one that lies nearer, whose scenario says the day its first hook may fire (OR-9360, the owner's review of 21
-// December, item 5.4): held past the first act, and taken up between frames once that day nears or a place it binds is
-// where the company stands or where an act offered goes, else after the command that brings either (see timed).
+// due: one that lies nearer, whose scenario or kit says the day its first hook may fire (OR-9360, the owner's review of
+// 21 December, item 5.4), or that it has none ('neared', OR-9513): held past the first act, and taken up between frames
+// once that day nears or a place it binds is where the company stands or where an act offered goes, else after the
+// command that brings either (see timed).
 export interface PendingPlacement {
-  id: string; requests: BundleRequest[]; places: string[]; files?: Record<string, string>; soon?: true; due?: number;
+  id: string; requests: BundleRequest[]; places: string[]; files?: Record<string, string>; soon?: true; due?: Due;
 }
 
 // The world's placements held back until first neared (lazy-provinces.md; SP-02): an s0 life began with fifteen stories
@@ -62,8 +70,7 @@ export class PendingPlacements {
     const held = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} });
     if (held.some(h => this.isSoon(h))) { this.assembled = at.source; }
     return Promise.all(held.map(async ({ unit, requests, places, far }) => ({ id: unit.id, places,
-      ...this.isSoon({ unit, far }) ? unit.due !== undefined && !unit.frame ? { due: unit.due }
-        : { soon: true as const } : {},
+      ...this.isSoon({ unit, far }) ? unit.due !== undefined ? { due: unit.due } : { soon: true as const } : {},
       requests: requests.map(r => ({ ...r, bundle: this.kept(r.bundle, at.source) })),
       ...unit.files?.length ? { files: Object.fromEntries(await Promise.all(unit.files.map(async f => {
         const path = at.source.resolve(f, at.path);
@@ -76,11 +83,13 @@ export class PendingPlacements {
   // nearer too where the life holds them through the first frame (frame): their people painted after everyone else,
   // so that no face the first frame shows changes as they are taken up, nor in a world made ahead with them taken up.
   // Not one that waits only through the first frame (LazyUnit.frame): taken up before the first command wherever it
-  // lies, in the world's order (JoinOrder), it is painted where the world installed whole paints it.
+  // lies, in the world's order (JoinOrder), it is painted where the world installed whole paints it. Unless it waits
+  // on past the first act (due: the price on the raiders), when it is painted after everyone else, as one that may
+  // wait.
   static mayWait(campaign: Campaign, units: readonly LazyUnit[], modules: readonly BundleRequest[],
     at: { start?: string; frame?: boolean }) {
     const waits = this.fit(campaign, units, modules, { start: at.start, ...at.frame ? { apart: 0 } : {} })
-      .filter(h => !h.unit.word && !h.unit.frame)
+      .filter(h => !h.unit.word && (!h.unit.frame || h.unit.due !== undefined))
       .map(h => ({ id: h.unit.id, modules: [...h.unit.modules] }));
     if (waits.length) { campaign.tickState.current.waits = waits; }
   }
@@ -292,10 +301,10 @@ export class PendingPlacements {
     return held.filter(p => (p.due === undefined || hexes >= this.ahead)
       && (Crossing.hexes(campaign.module, here, p.places) ?? Infinity) <= hexes);
   }
-  // Those held to the day their first hook may fire (PendingPlacement.due), taken up now: the day is within `ahead`
-  // watches of the clock, or a place each binds (or where one it binds stands: the first town's innkeeper) is where the
-  // company stands or one of `toward` (where an act offered goes). Between frames six hours ahead (dueAhead); after a
-  // command, as it stands (nearing).
+  // Those held to the day their first hook may fire (PendingPlacement.due), taken up now: the day, where it has one,
+  // is within `ahead` watches of the clock, or a place each binds (or where one it binds stands: the first town's
+  // innkeeper) is where the company stands or one of `toward` (where an act offered goes). Between frames six hours
+  // ahead (dueAhead); after a command, as it stands (nearing).
   static readonly dueAhead = 36;
   // Those held to their day that are due now, as between frames (dueAhead): taken up by the session's own step before
   // the next, where nothing took them up between (the runner, the terminal), as the page's host takes them up.
@@ -309,7 +318,7 @@ export class PendingPlacements {
     const w = campaign.world, now = campaign.tickState.current.elapsed;
     const company = new Set(['party', campaign.playerActor ?? 'party']);
     const read = new Set([w.one('at', campaign.playerActor ?? 'party') ?? w.one('at', 'party') ?? '', ...toward]);
-    return held.filter(p => now + ahead >= this.begins(p.due!)
+    return held.filter(p => (p.due !== 'neared' && now + ahead >= this.begins(p.due!))
       || p.places.some(x => !company.has(x) && (read.has(x) || read.has(w.one('at', x) ?? ''))));
   }
   // The watch the day begins at (FictionalTime: the clock's first watch is 8 a.m. on day 1).
