@@ -91,8 +91,9 @@ Feature: Peoples and ancestries
     When: M22-beta, World
 
   @OR-9722 @P2 @requirement
-  Scenario: The xill are an intelligent people a life can set out as
-    Wanted: The xill are an intelligent people with extraplanar traits, and a life can set out as one; today they are
-      only a creature | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+  Scenario: The xill are listed as an intelligent people, not only as a creature
+    Wanted: The xill, an intelligent people with extraplanar traits, are listed among the peoples of the encyclopedia,
+      not purely as monsters; the same for every intelligent kind filed only as a creature. No start as one: every
+      start is human for now | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
     Status: open (24 Dec)
     When: M22-beta, World
