@@ -1,4 +1,5 @@
 import { Journey, type Offered } from '../session/journey';
+import { WaysFound } from '../session/ways-found';
 import { ScreenViews } from '../presentation/screen-views';
 import type { Operator } from 'kyr-lang';
 
@@ -200,12 +201,10 @@ export class Curious {
   }
   private mine(place: string): boolean { return !this.bounds || place.startsWith(this.bounds.within); }
   private toward(all: Offered[], here: string, places: string[], back?: string): Offered | undefined {
+    const ways = WaysFound.of(this.j.campaign.world, here, places);
     let best: [string, string][] | undefined;
-    for (const p of places) {
-      try {
-        const way = Journey.way(this.j.campaign.world, here, p);
-        if (way.length && way[0]![1] !== back && (!best || way.length < best.length)) { best = way; }
-      } catch { /* no way there now */ }
+    for (const way of places.map(p => ways.get(p)).filter(w => !!w)) {
+      if (way.length && way[0]![1] !== back && (!best || way.length < best.length)) { best = way; }
     }
     return best && all.find(c => c.command === `go(${best[0]![0]},${best[0]![1]})`);
   }

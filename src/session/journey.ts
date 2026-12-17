@@ -7,6 +7,7 @@ import { ModuleWriter, ModuleParser, type World, type Predicate, ObservationText
 import type { Screen } from '../presentation/screen-types';
 import { ChoiceList } from '../presentation/choice-list';
 import { JourneyChoices } from './journey-choices';
+import { WaysFound } from './ways-found';
 import { PlayerView } from '../presentation/player-view';
 import { Consequences } from '../campaign/consequences';
 import type { TickHost } from '../campaign/campaign-tick';
@@ -469,33 +470,9 @@ export class Journey {
   // A way that crosses nothing in spate first, where there is one: a ford in flood after rain had stopped a walk the
   // rules would not let through (the adventure branch's silent-lord-turns, its integration notes' AI-02).
   static way(world: World, start: string, target: string, company = 'party'): [string, string][] {
-    try { return Journey.route(world, [start, target], company, true); } catch {
-      return Journey.route(world, [start, target], company, false);
-    }
-  }
-  private static route(world: World, [start, target]: [string, string], company: string,
-    dry: boolean): [string, string][] {
-    const links = world.related('connects'), came = new Map<string, [string, string]>([[start, ['', '']]]);
-    for (const queue = [start]; queue.length && !came.has(target);) {
-      const here = queue.shift()!;
-      for (const l of links.filter(r => r.args[1] === here && !came.has(r.args[2]!)
-        && Journey.usable(world, r.args[0]!, company, r.args[2]!) && !(dry && Journey.wet(world, r.args[0]!)))) {
-        came.set(l.args[2]!, [here, l.args[0]!]); queue.push(l.args[2]!);
-      }
-    }
-    if (!came.has(target)) { throw Journey.unoffered(`No way from ${start} to ${target}`); }
-    const steps: [string, string][] = [];
-    for (let at = target; at !== start; at = came.get(at)![0]) { steps.unshift([came.get(at)![1], at]); }
-    return steps;
-  }
-  private static wet(world: World, way: string): boolean {
-    return world.declares('hazardous') && world.test(ModuleWriter.call('hazardous', way));
-  }
-  private static usable(world: World, way: string, company: string, to: string): boolean {
-    const call = ModuleWriter.call, into = !world.declares('equippedInto') || world.test(call('equippedInto', company, way, to));
-    return into && world.test(call('equippedFor', company, way)) && world.test(call('visibleTo', way, company))
-      && !world.test(call('barredFor', way, company)) && !world.test(call('unopened', way))
-      && !world.test(call('watchedAgainst', way, company));
+    const way = WaysFound.of(world, start, [target], company).get(target);
+    if (!way) { throw Journey.unoffered(`No way from ${start} to ${target}`); }
+    return way;
   }
   // A choice waited for until it is offered and comes off: a way until the company is through it, anything else
   // once it has been done (a purchase written with it was bought again and again: Hessel friction 16).

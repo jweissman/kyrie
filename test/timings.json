@@ -2211,6 +2211,7 @@
     "test/small/way-going.test.ts": 2,
     "test/small/way-labels.test.ts": 780,
     "test/small/way-led-once.test.ts": 1141,
+    "test/small/ways-found.test.ts": 800,
     "test/small/ways-kept.test.ts": 473,
     "test/small/ways-of-a-choice.test.ts": 859,
     "test/small/weary-fights.test.ts": 1990,
