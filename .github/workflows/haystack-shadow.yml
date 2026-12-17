@@ -11,13 +11,14 @@ jobs:
   shadow:
     runs-on: ubuntu-latest
     continue-on-error: true
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun install --global github:jweissman/needlestack#95e6f6fa3c65b4752190abb7fe958d5951a44348   # hs 0.3.3, pinned
+      - run: bun install --global github:jweissman/needlestack#cf428859c4a6a827e6f73016e397a2ea986af0de   # hs 0.3.10, pinned
       - run: hs --version
       # The window's observations, kept between runs (they live in .git/haystack, outside the working tree).
       - uses: actions/cache/restore@v4

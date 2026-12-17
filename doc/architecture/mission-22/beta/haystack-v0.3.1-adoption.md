@@ -2,8 +2,55 @@
 
 Date: 11 December 2026  
 Needlestack first trial: `v0.3.1`, commit `5df7901`
-Current candidate: `v0.3.3`, commit `95e6f6f`
-Kyrie experiment: `experiment/haystack-v031`
+Current candidate: `v0.3.10`, commit `cf42885`
+Kyrie experiment: `experiment/haystack-v037`
+
+## Current decision: approve the passive shadow (17 December 2026)
+
+Needlestack v0.3.10 clears Kyrie's bar for a **non-required, informational CI shadow**. The shadow may observe and
+report; it may not decide a required check, execute support tasks, or participate in landing.
+
+The final acceptance pass used the published Linux binary. It identified as `hs 0.3.10 (cf42885)`, its SHA-256
+matched the release, provider validation held, and intrinsic verification passed. The focused identity-loss check
+confirmed all three reviewed mutations. Full parity then ran all twelve required cases with zero disagreements and
+reported `agreement: true` and `established: true`.
+
+The three identity-loss cases are intentionally stricter than Kyrie's prior oracle:
+
+- a removed buglist row is caught by the register identity census;
+- a removed authored scenario id is caught while its behavioral proof may still pass;
+- a removed feature-map capability is caught while the remaining map may still be represented.
+
+Each transfer is declared with its source locator and reason in `.haystack`; none is inferred silently. The
+capability mutation removes the complete JSON object, leaving valid structured input. All mutations run only in a
+throwaway worktree.
+
+One local shadow observation also held: hs passed, the native oracle passed, the provider held, and the snapshot was
+accepted. Read-side queries and provider integrity therefore report `trial-ready`. The required quasi-static gate
+correctly remains blocked until five compatible revisions have been observed. Active landing remains blocked and no
+support task is declared.
+
+### Evidence
+
+- provider: 3,467 items, 200 authored pins, 322 capabilities;
+- mutation check: 3/3 effective and counted, `confirmed: true`;
+- parity: 12/12 run, zero disagreements, `established: true`;
+- warm local readings from the preceding v0.3.7 pass: show 0.38 s, next 0.31 s, verify 0.65 s;
+- offboarding names exactly the workflow, `.haystack`, the provider census and adapter; Kyrie's Markdown and tests
+  remain;
+- the workflow has `contents: read`, a ten-minute timeout, exact source pin `cf428859…`, job-level
+  `continue-on-error`, and no write permission;
+- parity runs only on pushes to `main`; pull requests perform the cheaper provider/shadow observation;
+- Haystack state is cached outside the working tree and bound by tool/config/provider/oracle identities.
+
+### Boundary after merge
+
+The five-revision window is evidence collection, not an automatic promotion. Reaching five does not alter branch
+protection or edit Kyrie's native gate. Any later required-check proposal is a separate reviewed change. Likewise,
+this trial grants no landing, queue, git-write, remote-write, MCP mutation, or support-task authority.
+
+This supersedes the v0.3.1 and v0.3.3 decisions below; those sections remain as the audit trail for why the shadow
+was delayed.
 
 ## BLUF
 

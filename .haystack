@@ -17,7 +17,17 @@ provider = "native"
 oracle = "bun scripts/haystack.ts verify --json"   # the native gate: migration evidence, not a second authority
 link = ["node_modules"]   # git-ignored paths symlinked from this checkout into each throwaway worktree (hs adopt parity, hs provider check)
 setup = "bash scripts/bootstrap-artifacts.sh"
-# How to remove one identity of each kind, for hs adopt parity (run in a throwaway worktree, never here). hs removes
-# an item by its file and line, and a pin by its proof's test line, when the provider gives them.
-# [adopt.mutations]
-# missing_capability = "…"
+# Reviewed identity-loss cases for adoption parity. These run only in hs's throwaway worktree. They are deliberately
+# stricter than the native oracle: Kyrie's native gate checks structure and proofs, but did not hold the complete
+# authored identity sets before this passive adoption.
+[adopt.mutations.missing_item]
+declared = { file = "doc/architecture/bugs.md", locator = "| AB-03 |" }
+stricter = "hs holds the register identity census; Kyrie's native gate validates planning structure, not every row's continued presence"
+
+[adopt.mutations.missing_pin]
+declared = { file = "doc/features/VI-platform/testing.feature", locator = "@OR-1151 @P1 @requirement" }
+stricter = "hs holds the authored scenario-id census; Kyrie's native gate checks the scenario's proof, not continued presence of its id tag"
+
+[adopt.mutations.missing_capability]
+declared = { file = "doc/architecture/feature-map.json", locator = '"id": "access",', json = true }
+stricter = "hs holds the feature-map capability census; Kyrie's native gate checks representation, not every capability's continued identity"
