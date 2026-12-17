@@ -26,8 +26,9 @@ export class DeclarationParses {
   static readonly kept = new Map<string, Field>();
   static readonly most = 40000;
   // The module's header (through its "{") and each declaration after it, where it is; none where the text is not one
-  // module's declarations and its closing brace, or holds one of the placed.
-  static split(text: string): { head: string; chunks: Chunk[] } | undefined {
+  // module's declarations and its closing brace, or holds one of the placed (unless every one is asked for: all, a
+  // reading that keeps some declarations and lowers none here, as an adventure's head does: AdventureHeads).
+  static split(text: string, all = false): { head: string; chunks: Chunk[] } | undefined {
     const open = this.opening(text);
     if (open < 0) { return undefined; }
     const chunks: Chunk[] = [];
@@ -36,7 +37,7 @@ export class DeclarationParses {
       const end = this.end(text, i);
       if (end < 0) { return undefined; }
       const chunk = text.slice(i, end);
-      if (this.placed.test(chunk)) { return undefined; }
+      if (!all && this.placed.test(chunk)) { return undefined; }
       chunks.push({ text: chunk, at: i });
       i = this.skip(text, end);
     }

@@ -35,6 +35,13 @@ export class ModuleExtension {
     const local = new Set(at.own.entities.map(e => e.id)), named = draft.instance.module.entities;
     draft.own = new Set(at.compiled.entities.flatMap((e, i) => local.has(e.id) ? [named[i]!.id] : []));
     draft.part = at.request.id;
+    if (at.request.whole) { draft.whole = true; }
+  }
+  // Whose gold a draft's own first facts set (Initially Set quantity(x, gold)): of a whole, the head's people it gives
+  // a purse (ModuleInstallations.populate).
+  static purses(draft: ModuleDraft): Set<string> {
+    return new Set(draft.instance.module.initial.filter(c => c.call.name === 'quantity' && c.call.args[1] === 'gold')
+      .map(c => c.call.args[0]!));
   }
   // The header an extension is compiled against: the host's own entities, kinds, relations, measures and queries,
   // named as its files named them. Never what the extension declares itself (a global it completes: the company the
@@ -77,7 +84,9 @@ export class ModuleExtension {
     const declared = new Map(host.entities.map(e => [e.id, JSON.stringify(e)]));
     m.entities = m.entities.filter(e => !entities.has(e.id)
       || (own.has(e.id) && declared.get(e.id) !== JSON.stringify(e)));
-    m.initial = m.initial.filter(c => !initial.has(JSON.stringify(c)) || c.call.args.some(a => own.has(a)));
+    // A whole's, all its own: what its head made alike is the head's already, and the world since may have moved it.
+    m.initial = m.initial.filter(c => !initial.has(JSON.stringify(c))
+      || (!draft.whole && c.call.args.some(a => own.has(a))));
     m.actions = m.actions.filter(a => !actions.has(a.id));
     if (m.rules) { m.rules = m.rules.filter(r => !rules.has(r.id)); }
     if (m.observations) { m.observations = m.observations.filter(o => !observations.has(o.id)); }

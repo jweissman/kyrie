@@ -1534,3 +1534,44 @@ Feature: Adventures and their endings
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep, past a first town's kit
     Test: tells each kit at the house the gold leads to, and begins it there on four starts
+
+  @OR-9820 @P1 @requirement
+  Scenario: The shared rules' declarations installed once, not copied into every installation
+    Wanted: Every installation copies the shared rules' own declarations under its namespace: 46 perks, 11 landkinds,
+      4 trade classes, 3 degrees and the temperaments' words as facts, some 110 entities a module (3,496 perks at an s0
+      start of 18 installations; about 3,800 of the 11,791 entities the 59 adventure heads add). Acceptance: each
+      declared once, the world's, whatever installs; the heap a start keeps and an installation's join fall, and an
+      adventure head (OR-9541) costs a third less | the World/maturity helper, 24 December (heads-1224,
+      doc/architecture/mission-22/beta/adventure-heads.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9821 @P1 @requirement
+  Scenario: An adventure's head compiled ahead, not lowered at each drawing
+    Wanted: AdventureHeads reads each adventure's files and lowers its scripts as the world is drawn: 35 s of a cold s0
+      drawing for the 59, and SceneModules' lowering cache (an unbounded Map, 27 million characters, 29 MB of the heap)
+      kept after. Acceptance: one compiled head module per adventure kept by its texts in the parse store, as compiled
+      modules are; the lowering cache bounded under Caches; the heads' cost to a warm start under a second | the
+      World/maturity helper, 24 December (heads-1224)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9822 @P1 @requirement
+  Scenario: What reads an installation as an adventure entered tells its head from its whole
+    Wanted: With heads drawn (OR-9541), every province is installed from the start, its record `head: true` until its
+      whole joins (AdventureHeads.headOnly). Some 66 reads of campaign.installed take an installation for an adventure
+      entered: CityResidents, a journey by a province's name, the walked census's callers (test/adventures-entered
+      passes ids alone), Endings and chapters. Acceptance: each audited and reading the whole, before the heads are
+      wired | the World/maturity helper, 24 December (heads-1224)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9823 @P2 @requirement
+  Scenario: An adventure's people at odds and in league from the start, not from its first nearing
+    Wanted: The owner, 14 December: "any social network elements and adversariality can start happening from the
+      beginning too". A head declares and does nothing; its whole, with its pursuits and timed rules, joins at the time
+      the company first stands at a way in, its clock shifted to then. Acceptance: the whole taken up as a placement
+      held back is (PendingPlacements: begun at the world's start, caught up through the watches it waited), its
+      people's pursuits run from the start | the World/maturity helper, 24 December (heads-1224)
+    Status: open (24 Dec)
+    When: M22-beta, World

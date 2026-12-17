@@ -133,7 +133,7 @@ export class Campaign implements WatchHost {
       const next = ModuleInstallations.prepare({ module: this.module, world: this.current.world, live: this.world,
         budget: this.current.deadline, campaign: this.definition }, draft, request.begun ?? elapsed, checked);
       const { actors, ...populated } = ModuleInstallations.populate(next, this.creatures, this.current,
-        { part: !!draft.part, prior: this.definition }), was = JoinOrder.joined(this);
+        { part: !!draft.part, prior: this.definition, draft }), was = JoinOrder.joined(this);
       // Taken up after the world was assembled, set where the world installed whole holds it (JoinOrder).
       const { module, definition, world, store } = Costs.time('join', () => this.joins.place(request.id, was, populated,
         { ...next, own: draft.instance.module }));

@@ -42,7 +42,10 @@ export interface BundleRequest {
   stagedBy?: string;
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
-  under?: string;
+  // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no
+  // header, completing what the head declared (ModuleInstallations.completes); head: an adventure's head, standing for
+  // its whole until the whole joins it.
+  under?: string; whole?: true; head?: true;
   // The company chosen for the one that declares the company (CompanyChoices), where a campaign assembles it.
   chosen?: import('../content').CreatureGenerationContext[];
 }
@@ -442,8 +445,8 @@ export class ModuleBundle {
     // A module read before (and kept parsed) puts its own kinds back for the campaign being assembled.
     ModuleBundle.catalogs([vocabulary, options.vocabulary], [combined.catalog, composed.catalog]);
     let draft: ModuleDraft, imports: Record<string, string>;
-    const rolled = { n: 0 }, header = host && ModuleExtension.header(host.module, host.record.id, composed,
-      { rules: combined, globals: bound.globals ?? [] });
+    const rolled = { n: 0 }, header = host && !request.whole ? ModuleExtension.header(host.module, host.record.id,
+      composed, { rules: combined, globals: bound.globals ?? [] }) : undefined;
     try {
       const instance = ModuleAssembly.compose(header?.module ?? composed, combined, generated,
         { seed, kinds: options.kinds, vocabulary, rolled, ...header ? { declared: header.declared } : {} });

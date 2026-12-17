@@ -56,6 +56,7 @@
     "test/action-system.test.ts": 1136,
     "test/activation-census.test.ts": 501,
     "test/advancement.test.ts": 18834,
+    "test/adventure-heads.test.ts": 8300,
     "test/adventure-library.test.ts": 9697,
     "test/adventure-names.test.ts": 11320,
     "test/adventures-entered.test.ts": 254492,

@@ -1,0 +1,17 @@
+{
+ "ghessil": {
+  "drop": [],
+  "facts": [
+   "trowel_paid"
+  ]
+ },
+ "haywad": {
+  "drop": [
+   "place:walk",
+   "passage:tail_path",
+   "passage:flank_ladder",
+   "passage:blowhole_shaft"
+  ],
+  "facts": []
+ }
+}

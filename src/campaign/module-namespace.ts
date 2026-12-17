@@ -21,7 +21,7 @@ export interface ModuleDraft {
   // Installed as a part of the module of its id, already installed (ModuleExtension): joined to it, no installation
   // of its own; its request's own id, for what is said of it; and the entities it declares itself, as named, the
   // rest of what it was compiled with being its host's.
-  part?: string; own?: ReadonlySet<string>;
+  part?: string; own?: ReadonlySet<string>; whole?: true; head?: true;
   // How many dice its lines settled (InstalledModule.rolled).
   rolled?: number;
 }
@@ -289,6 +289,7 @@ export class ModuleNamespace {
       ...(draft.exported ? { exported: { ...draft.exported } } : {}),
       ...(draft.symbols ? { symbols: structuredClone(draft.symbols) } : {}),
       ...(draft.experience ? { experience: draft.experience } : {}), ...(draft.chapter ? { chapter: true } : {}),
+      ...(draft.head ? { head: true } : {}),
       ...(draft.stagedBy ? { stagedBy: draft.stagedBy } : {}), ...draft.rolled ? { rolled: draft.rolled } : {} };
   }
 }

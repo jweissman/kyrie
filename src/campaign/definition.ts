@@ -18,6 +18,8 @@ export interface InstalledModule {
   symbols?: import('./module-symbols').InstalledSymbols;
   // A module installed into a world that goes on (a country beyond a march): its ending closes its chapter only.
   chapter?: boolean;
+  // An adventure's head (AdventureHeads), standing for the whole until the whole joins it (ModuleExtension).
+  head?: boolean;
   // The module that staged it (StagedSituations): what it tells of a place runs on with what that module tells.
   stagedBy?: string;
   // How many dice its lines settled as it was installed ((2d6): Settling), where any: a part installed after it
