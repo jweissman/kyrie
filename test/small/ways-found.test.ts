@@ -15,7 +15,7 @@ describe('the ways to many places, found at once', () => {
       Place isle "the isle" is room at 9, 9.
       Passage arch "the arch" is path between yard and lane. Passage gate "the gate" is path between lane and mill.
       Passage stair "the stair" is path between mill and loft. Passage back "the back way" is path between yard and loft.
-      Company party "You" of 1 at yard.`);
+      Company party "You" of 1 at yard.`, { horizon: [] });
     const w = t.journey.campaign.world, places = ['t__mill', 't__loft', 't__isle', 't__lane'];
     const ways = WaysFound.of(w, 't__yard', places);
     expect(ways.get('t__lane')).toEqual([['t__arch', 't__lane']]);
