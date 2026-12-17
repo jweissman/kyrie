@@ -23,25 +23,32 @@ export class WorldGrid {
     return [x + dx, y + dy];
   }
   // A region as Deem draws it, before its land is laid: enough to know what it is called and what country it is.
-  // No region is called what a region within two marches of it is called: where its first draw would be, it is
-  // drawn again (the same way on every load, as the others' first draws never change). Two marches, so that no two
-  // countries beside one are called alike (taratejo's march-stones of Lilygrove north and south: OR-9583).
+  // No region is called what a neighbour is called: where its first draw would be, it is drawn again (the same way
+  // on every load, as its neighbours' first draws never change). Nor what a region two marches off is called, so that
+  // no two countries beside one are called alike (taratejo's march-stones of Lilygrove north and south: OR-9583): of
+  // two such, the later by id is called otherwise, its draws kept as drawn (RegionKey), only its name told apart.
   // A cell of a great sea is the sea's, named for it, and drawn once (see WorldShape).
   static drawn(seed: string, x: number, y: number, given: Record<string, DeemValue> = {}): Region {
     if (WorldShape.sea(x, y)) { return this.first(seed, [x, y], 0, given); }
-    const near = this.near([x, y]).map(at => PlaceNames.regionName(this.first(seed, at)));
+    const near = Borders.sides.map(side => PlaceNames.regionName(this.first(seed, this.next([x, y], side))));
     for (let salt = 0; salt < 6; salt++) {
       const region = this.first(seed, [x, y], salt, given);
-      if (!near.includes(PlaceNames.regionName(region))) { return region; }
+      if (!near.includes(PlaceNames.regionName(region))) { return this.apart(seed, [x, y], region, near); }
     }
     return this.first(seed, [x, y], 0, given);
   }
-  // The cells within two marches of one, itself not among them.
-  private static near(at: [number, number]): [number, number][] {
-    const one = Borders.sides.map(side => this.next(at, side));
+  // A region called otherwise where a region two marches off, earlier by id, is called as it is.
+  private static apart(seed: string, at: [number, number], region: Region, near: string[]): Region {
+    const far = this.far(at).map(c => ({ id: this.id(...c), name: PlaceNames.regionName(this.first(seed, c)) }));
+    const name = PlaceNames.regionName(region), id = this.id(...at);
+    if (!far.some(f => f.id < id && f.name === name)) { return region; }
+    return PlaceNames.calledApart(region, [...near, ...far.map(f => f.name)], `${this.seed(seed, ...at)}:called`);
+  }
+  // The cells two marches from one, by the roads between: not itself, nor its neighbours.
+  private static far(at: [number, number]): [number, number][] {
+    const one = Borders.sides.map(side => this.next(at, side)), skip = new Set([at, ...one].map(c => this.id(...c)));
     const two = one.flatMap(c => Borders.sides.map(side => this.next(c, side)));
-    return [...new Map([...one, ...two].filter(c => this.id(...c) !== this.id(...at))
-      .map(c => [this.id(...c), c])).values()];
+    return [...new Map(two.filter(c => !skip.has(this.id(...c))).map(c => [this.id(...c), c])).values()];
   }
   // A country to be laid on land, and gone into: none at a great sea's cell, which is crossed by ship and never walked
   // into (see Frontier.closed), and whose kind of country Deem's tables, knowing only land, cannot lay.
