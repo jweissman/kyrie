@@ -3,7 +3,8 @@ import { TwoExpeditions } from '../../support/two-expeditions';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { HonestPlayer } from '../../support/honest-player';
 import { HexBoundary } from '../../../src/hex-boundary';
-import { Earned } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
+import { DoableJourneys } from '../../../src/presentation/doable-journeys';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads out (the owner, 1 December:
 // the reference town may give one grounded lead per adventure province, seen in town, asked of one person, only after
@@ -71,5 +72,29 @@ describe('World › The town leads out', () => {
     expect(out).toEqual([]);
     // The core loop walked: the town, the woods and the deep.
     expect([...been].some(p => /_s1_ud_/.test(p)) && [...been].some(p => /_s1_wood_/.test(p))).toBe(true);
+  }, 240_000);
+  // And with a map of the land carried (OR-9840; the owner, 25 November: "Ways to another hex appear only on the map …
+  // crossing hexes begins by opening the map, and an aim whose way leaves the hex leads, in gold, to the map"). The
+  // same life, the map earned from the start (as a map bought of a surveyor or copied at a library earns it). Before,
+  // the town's glance led the road out to the bridge over the Redwater, the edges of Shadowgrove and Snakesfen and the
+  // woods of Wolvesgrove (leads beyond the hex at seven turns), and the life walked out of the hex (4 of 130 moves).
+  // Now the scene leads with no way beyond the hex but the aim's own gold. About thirty seconds.
+  it('a life on talirawe with the map carried is led by the page to no way beyond the hex', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin', 'lost',
+      '--as', 'human/warrior/Gytha']));
+    const s = journey.session, c = s.campaign, h = new HonestPlayer(s), actor = c.playerActor ?? 'party';
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('earned', actor, 'the_map') }]));
+    c.refreshProjection();
+    expect(Earned.of(c.world, actor)).toContain('the_map');
+    const at = () => c.world.one('at', actor) ?? '';
+    const home = HexBoundary.hex(c.module, at()), out: string[] = [], led: string[] = [];
+    for (let n = 0; n < 130 && c.running && await h.step(); n++) {
+      if (HexBoundary.hex(c.module, at()) !== home) { out.push(`${n}: ${at()}`); }
+      const g = h.glanced;
+      led.push(...g.glance.acts.filter(a => !a.continues && DoableJourneys.beyond(g.screen, a))
+        .map(a => `${n}: ${a.label}`));
+    }
+    expect(led).toEqual([]);
+    expect(out).toEqual([]);
   }, 240_000);
 });
