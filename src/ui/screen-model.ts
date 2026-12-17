@@ -85,7 +85,8 @@ export class ScreenModel {
     const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped, unlit);
     const dark = view.observations.some(o => o.id === 'darkness'), stakes = Stakes.of(campaign), owed = Owed.of(campaign);
     // Who has something to be asked now, of the revision's one offer (OR-7964): never the campaign asked again.
-    const asked = new Set(frame.offered.flatMap(a => a.speaker ? [a.speaker] : []));
+    // A word of the rules said to them (OR-9500: asking them to join) is not something to ask them.
+    const asked = new Set(frame.offered.flatMap(a => a.speaker && !a.addressee ? [a.speaker] : []));
     // Each person in the one painting they are met in wherever they are (see Portraits).
     const rows = this.stack(view.present.map(p => ({ ...this.target(p, grouped, world, { dark, campaign }),
       ...this.marks(p.id, { along, stakes, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),

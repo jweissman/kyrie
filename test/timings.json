@@ -2080,6 +2080,7 @@
     "test/small/species-composed.test.ts": 2337,
     "test/small/species-own-looks.test.ts": 1200,
     "test/small/spectrum-busy-place.test.ts": 771,
+    "test/small/speech-in-talk.test.ts": 1020,
     "test/small/speech-prose.test.ts": 3340,
     "test/small/speech-turns.test.ts": 925,
     "test/small/speech-verbatim.test.ts": 1593,

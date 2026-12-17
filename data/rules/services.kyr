@@ -68,6 +68,7 @@ Module world_services "Lodging, goods and camping" {
     Otherwise "You sing, and the room talks over you. Someone throws a coin, out of pity.".
   }
   Action take_healing(actor: group, healer: group, service: service, site: place) "Ask {healer} for {service}, {fee(service)} coin" {
+    Speaker healer.
     Requires able(actor) and able(healer) and distinct(actor, healer) and at(actor, site) and at(healer, site)
       and not refusesService(healer, actor) and offers(healer, service) and serviceOf(service, healing) and quantity(actor, gold) >= fee(service).
     Time 6. Resolve recover(actor).
@@ -77,6 +78,7 @@ Module world_services "Lodging, goods and camping" {
   // A priest who can call the dead back (Orsino's Raise Dead) does it at the shrine, for a great price, through a
   // night's vigil: the companion comes back weak, with half their health, and what killed them gone.
   Action take_raising(actor: group, healer: group, service: service, lost: member, site: place) "Ask {healer} to raise {lost} from the dead" {
+    Speaker healer.
     Description "A long vigil at the shrine, a night's worth of hours, and the price of it. They come back with half their health.".
     Requires able(actor) and able(healer) and distinct(actor, healer) and at(actor, site) and at(healer, site)
       and not refusesService(healer, actor) and offers(healer, service) and serviceOf(service, raising)
@@ -88,6 +90,7 @@ Module world_services "Lodging, goods and camping" {
   // One the dead have drained of levels (a wraith's touch, a vampire's) has them back by a priest's restoration at the
   // shrine: an hour's prayer, for a price; nothing else gives them back.
   Action take_restoration(actor: group, healer: group, service: service, lost: member, site: place) "Ask {healer} to restore {lost}" {
+    Speaker healer.
     Description "An hour's prayer at the shrine, and the price of it. Every level the dead took comes back.".
     Requires able(actor) and able(healer) and distinct(actor, healer) and at(actor, site) and at(healer, site)
       and not refusesService(healer, actor) and offers(healer, service) and serviceOf(service, restoring)

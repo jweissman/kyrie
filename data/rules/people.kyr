@@ -38,7 +38,11 @@ Module world_people "Company and intention" {
   Relation likeness(group, entity).
   Rule hush_lifts when hushed(?c) and not dark() { Retract hushed(?c). }
   Goal false.
+  // What is asked of someone (to join, to come along, to come on again, not to wait) is said in their talk, spoken with
+  // whoever it binds (Speaker recruit: OR-9500), never a deed of the place. An order to one who has joined (hold_here)
+  // is not: it stands on the company's sheet (TalkFocus.orders).
   Action recruit(actor: group, recruit: group, site: place) "Ask {recruit} to join the company" {
+    Speaker recruit.
     Time 5 minutes.
     Description "They come with you from now on: they fight beside you, and what they can do, you can.".
     Requires able(actor) and company(actor) and able(recruit) and distinct(actor, recruit) and at(actor, site)
@@ -62,6 +66,7 @@ Module world_people "Company and intention" {
     Result "{retainer} stays here, to wait for you.".
   }
   Action call_on(actor: group, retainer: group, site: place) "Ask {retainer} to come on again" {
+    Speaker retainer.
     Time 1 minute.
     Description "They take their place with you again.".
     Requires able(actor) and company(actor) and able(retainer) and at(actor, site) and at(retainer, site) and waitsHere(retainer, actor)
@@ -71,6 +76,7 @@ Module world_people "Company and intention" {
     Result "{retainer} takes up a place beside you again.".
   }
   Action lead(actor: group, companion: group, site: place) "Ask {companion} to come with you" {
+    Speaker companion.
     Time 1 minute.
     Requires able(actor) and able(companion) and distinct(actor, companion) and at(actor, site)
       and at(companion, site) and acceptsEscort(companion, actor) and not following(companion, actor).
@@ -85,6 +91,7 @@ Module world_people "Company and intention" {
   // Someone who would come with you, if you led them, can be told not to wait: they go their own way. (A goat that
   // would follow is not told anything.)
   Action send_off(actor: group, companion: group, site: place) "Tell {companion} not to wait for you" {
+    Speaker companion.
     Time 1 minute.
     Requires able(actor) and able(companion) and at(actor, site) and at(companion, site) and talks(companion)
       and acceptsEscort(companion, actor) and not following(companion, actor) and not dismissed(companion, actor)

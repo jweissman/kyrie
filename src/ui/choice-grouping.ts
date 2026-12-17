@@ -279,8 +279,9 @@ export class ChoiceGrouping {
       return;
     }
     if (action.searchPlace) { this.insert(out.camp, ['Search this place'], leaf); return; }
-    if (by) { this.insert(this.slot(out.targets, by), this.spoken(action, choice.name), leaf); return; }
+    // A word of the rules said to someone (OR-9500) is placed by its rule, under the one it is said to all the same.
     const rule = this.rules[schema];
+    if (by && !rule) { this.insert(this.slot(out.targets, by), this.spoken(action, choice.name), leaf); return; }
     if (!rule) { this.fallback(out, row, context, leaf); return; }
     const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!) : ItemUses.offered(schema, b, context);
     Object.assign(leaf, told ? { about: told } : {});

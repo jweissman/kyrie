@@ -110,7 +110,7 @@ export class Curious {
     }
     for (const c of this.j.choices()) {
       const op = this.op(c);
-      if (op?.speaker) { r.topicsOffered.add(op.id); r.firstAsked ??= clock; }
+      if (op?.speaker && !op.addressee) { r.topicsOffered.add(op.id); r.firstAsked ??= clock; }
       else if (op?.id.includes('__')) { r.actsOffered.add(op.id); }
     }
     return this.known > before;
@@ -134,7 +134,8 @@ export class Curious {
   private converse(all: Offered[]): Offered | undefined {
     const leave = all.find(c => c.command.startsWith('take_leave('));
     if (!leave) { return undefined; }
-    const who = leave.command.slice('take_leave('.length, -1), topics = all.filter(c => this.op(c)?.speaker);
+    const who = leave.command.slice('take_leave('.length, -1);
+    const topics = all.filter(c => this.op(c)?.speaker && !this.op(c)?.addressee);
     if (topics.length) { this.reach.spoken.add(who); }
     else if (!this.reach.spoken.has(who)) { this.reach.mute.add(who); }
     const next = topics.find(c => !this.reach.topicsTaken.has(Curious.named(c.command)));

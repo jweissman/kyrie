@@ -52,6 +52,7 @@ Module discovery_rules "Reliable discovery and trusted reports" {
     }
   }
   Action tell(actor: group, recipient: group, statement: fact, site: place) "Tell {recipient}: {statement}" {
+    Speaker recipient.
     Time 3 minutes.
     Result "{recipient} hears you out, and believes you.".
     Requires able(actor) and able(recipient) and distinct(actor, recipient)
@@ -64,6 +65,7 @@ Module discovery_rules "Reliable discovery and trusted reports" {
     }
   }
   Action ask(actor: group, informant: group, topic: source, statement: fact, site: place) "Ask {informant} about {topic}" {
+    Speaker informant.
     Time 5 minutes.
     Result "{informant} tells you what they have heard about {topic}.".
     Description "They tell you what they know of it.".

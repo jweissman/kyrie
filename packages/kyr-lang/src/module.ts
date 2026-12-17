@@ -56,6 +56,10 @@ export interface Operator {
   identity?: import('./action-identity').ActionIdentity;
   searchPlace?: string;
   report?: string; seen?: string; speaker?: string; movement?: ExitDefinition;
+  // Said to whichever person one of its parameters binds (`Speaker recruit.`, recruit a parameter: OR-9500): a word of
+  // the rules said in that person's talk, its grounding spoken with them (its speaker), as an authored act said to one
+  // person is. The schema names the parameter; only a grounded act has a speaker.
+  addressee?: string;
   // Written as a Topic: something to be asked of its speaker, who is someone to talk to for it. An action merely
   // spoken by someone (Speaker) does not make them so: a dog run down had become "Talk to Admiral" (Fair Weather's
   // friction 14, FWR-14).
