@@ -453,7 +453,7 @@ Feature: Lore, history and the codex
     Spec: test/handbook.test.ts
     In: the handbooks
     Test: say on a creature's page its kinds, their breath and its variants
-    Status: closed (16 Dec, bestiary-1216): a creature's page has three run-in parts derived from the catalog's
+    Status: closed (21 Dec, bestiary-1216): a creature's page has three run-in parts derived from the catalog's
       variations alone (src/handbook/mm-kin.ts), with nothing declared for the book. Kinds: what it is always met as
       (a dragon's ten lineages, an elemental's seventeen elements, a golem's materials), each with what it gives,
       plainly ("Red: fire breath; resists fire."). Breath: the power its kinds share, as their own entries tell it.
@@ -477,8 +477,8 @@ Feature: Lore, history and the codex
       cold and paralysis); (5) the recharge is three turns and three times a day, not a 5–6 on a d6 each turn; (6) the
       ages (wyrmling, young, adult, ancient) are a separate Wyrmling and Wyrm and the young and old variations, not
       one colour's four stat blocks. Each a decision: take the SRD's, or keep Kyr's and say why in its source note |
-      the bestiary builder, 16 December (from OR-8604)
-    Status: open (16 Dec)
+      the bestiary builder, 21 December (from OR-8604)
+    Status: open (21 Dec)
     How: the lineage's family and breath shape as variation data (data/catalog/variations.json), read by the fight
       engine's breath and by CreatureKin; a fragment spec of a line against a cone
     When: M22-beta, World
@@ -491,8 +491,8 @@ Feature: Lore, history and the codex
       creature to the next, and says nothing of how many are met or what they keep. Each figure derived from what the
       world holds (its armour and hide, its hit points, its routine, its den's numbers, its den's Deem treasure table,
       its temperament, its worth), never declared for the book; where the world holds none (move, morale), the line
-      leaves it out rather than inventing it | the bestiary builder, 16 December (design pass after OR-8604)
-    Status: open (16 Dec)
+      leaves it out rather than inventing it | the bestiary builder, 21 December (design pass after OR-8604)
+    Status: open (21 Dec)
     How: a StatLine read from the species and its dens' generation, drawn by the creature's entry above its text;
       after OR-9610, so that a dragon's line is right
     When: M23, World
@@ -503,8 +503,8 @@ Feature: Lore, history and the codex
       which a referee rolls on and a reader browses as a map of danger. Ours lists Found in on each creature but never
       gathers it. A table a habitat, each row a creature with its chance, read from the same tables the world draws its
       dens and wanderers from (Deem), so that the book and the world can never disagree; nothing kept for the book
-      alone | the bestiary builder, 16 December (design pass after OR-8604)
-    Status: open (16 Dec)
+      alone | the bestiary builder, 21 December (design pass after OR-8604)
+    Status: open (21 Dec)
     How: an encounters section of the Monster Manual from the habitats and each species' abundance, as generation
       weighs them; a spec that the book's chances equal the generator's
     When: M23, World
