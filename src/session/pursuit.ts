@@ -42,7 +42,8 @@ export class Pursuit {
     // nothing chosen was followed past it: the yard had led nothing and said nothing. The origin's errand is the
     // company's again, followed on as the drama was.
     const own = !kept?.chosen && before.length > 0 && gone.length === before.length
-      && !ContestedOpening.holds(campaign) ? arisen.find(o => Undertakings.background(o)) : undefined;
+      && !ContestedOpening.holds(campaign) && ContestedOpening.began(campaign)
+      ? arisen.find(o => Undertakings.background(o)) : undefined;
     if (own) { current.following = { id: own.id, chosen: true }; return; }
     const job = asked && arisen.length === 1 && Undertakings.part(arisen[0]!.id, asked) ? arisen[0] : undefined;
     const errand = followed && then.find(o => o.id === followed);
