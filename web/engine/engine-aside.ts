@@ -26,7 +26,8 @@ export class EngineAside {
   // not told again under the place (OR-2412: the page had cleared it itself).
   // keep: the command done (Commanded), held by the host as its last, and the game kept.
   async again(session: PlaySession, command: string, keep: (done: Commanded) => void): Promise<Frame | undefined> {
-    const opening = session.focus.kind === 'opening', done = await session.command({ key: command });
+    // Told nothing of but what is said (Given.quiet): nothing perceived before it, no telling worked out for it.
+    const opening = session.focus.kind === 'opening', done = await session.command({ key: command, quiet: true });
     const said = done.result.response; keep(done);
     const shown = EngineAside.over(this.shown);
     const left = opening && session.focus.kind !== 'opening' && shown

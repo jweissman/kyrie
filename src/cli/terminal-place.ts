@@ -74,7 +74,7 @@ export class TerminalPlace {
     const next = place && (answer === 'next' ? PlaceQuestion.next(place) : answer === 'back'
       ? PlaceQuestion.previous(place) : PlaceQuestion.personal(place));
     if (!next) { return false; }
-    await session.command({ key: next.command });
+    await session.command({ key: next.command, quiet: true });
     turn.current = undefined;
     return true;
   }

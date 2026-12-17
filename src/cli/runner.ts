@@ -393,7 +393,7 @@ export class Runner {
   }
   // A command of the session's own (an aim followed, the focus), held as the last.
   private async own(command: string): Promise<Commanded> {
-    return this.commanded = await this.session.command({ key: command });
+    return this.commanded = await this.session.command({ key: command, quiet: true });
   }
   // The act going on: its next turn of a fight, if one began, else what came of it.
   private async went(): Promise<Said | { error: string }> {
