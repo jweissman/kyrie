@@ -6,6 +6,7 @@ import type { PublicChoice } from './action-presentation';
 import type { ExitActs } from './passages';
 import type { Act, Passage } from './screen-types';
 import type { Names } from './known-names';
+import type { Odds } from '../rules/checks';
 
 export type Slot = 'exit' | 'target' | 'item' | 'member' | 'camp';
 export interface Rule {
@@ -54,6 +55,9 @@ export interface GroupingContext {
   catalog: ItemCatalog;
   // How a fight with a group would go, for a choice that begins one (see DangerSense).
   reckon?: (group: string, assault?: boolean) => NonNullable<Act['reckoned']> | undefined;
+  // How a check looks to the one who would make it, the odds its row says (ChoiceWording.chance), for a choice whose
+  // failure could come to a fight (ChoiceFight.risky).
+  odds?: (action: Operator) => Odds | undefined;
   // What an authored act that can hurt the company is done to (see ChoiceGrouping.hurts).
   struck?: Set<string>;
   // What someone of the company has on or in hand, by the item's id: sold, it is asked about first.

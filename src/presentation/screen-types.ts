@@ -30,6 +30,9 @@ export interface Act {
   // What it is done in place of, by id: the spell a preparing puts out of its slot (prepare_spell's outgoing), by
   // which the character page sets each swap beside its slot, never by "In place of X" in its group's words (OR-5201).
   instead?: string;
+  // What a thing for sale is beside what its buyer has on in the same place ("better than your scale mail"): said in
+  // its label, carried here so that nothing reads it back from the words (PurchaseCompare.of, OR-9547).
+  versus?: string;
   // One question standing for many it folds (NewsFold: someone's news), drawn by its own words, never the act's it
   // does now (CL-67).
   folds?: true;

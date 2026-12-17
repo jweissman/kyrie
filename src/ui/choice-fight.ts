@@ -1,6 +1,7 @@
 import type { Operator } from 'kyr-lang';
 import type { Danger } from '../presentation/danger-sense';
 import type { Act } from '../presentation/screen-types';
+import type { Odds } from '../rules/checks';
 
 export type Reckoned = NonNullable<Act['reckoned']>;
 // The fight a choice begins, as the company reckons it (DangerSense, by the reckon it is given): one its success sets
@@ -27,9 +28,10 @@ export class ChoiceFight {
       : 'Failed, it comes to a fight unless you go at once.'} ${after.text}` };
   }
   // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
-  // and words whose failure could end a life unless the page says they are likely or sure to come off (name: the row's
-  // words, with ChoiceWording's odds: talking a band round "· likely" is led, at "· an even chance" it is not).
-  static risky(r: Reckoned, name: string): boolean { return !r.failed || !/ · (sure|likely)\b/.test(name); }
+  // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the
+  // check's, as its row says them, ChoiceWording.of, never read back from the row's words, OR-9547: talking a band
+  // round "· likely" is led, at "· an even chance" it is not).
+  static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || (odds !== 'sure' && odds !== 'likely'); }
   // Where it could be lost, or fell the one who plays (as Marks.asks has it): any other is the words' own risk.
   private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }
   static readonly heard: Record<Danger, string> = {
