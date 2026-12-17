@@ -12,8 +12,8 @@ export class LastingTold {
       : 'It is a long time since anyone slept. The company is weary, and will fight the worse for it until it sleeps.';
   }
   static readonly mapped = 'You have a map of the land now. The country round about can be read on it.';
-  // delta: the act's world change, as its command carries it (EventDelta); who: the player's company; one: whether it is
-  // one.
+  // delta: the act's world change, as its command carries it (EventDelta); who: the player's company; one: whether
+  // it is one.
   static of(delta: WorldDelta, who: string | undefined, one: boolean): { text: string; kind: 'event' }[] {
     const kind = 'event' as const, by = who ?? '';
     return [...Delta.has(delta, '+', 'weary', [by]) ? [{ text: LastingTold.weary(one), kind }] : [],
