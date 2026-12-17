@@ -748,7 +748,7 @@
     "test/kept-at-receipt.test.ts": 40306,
     "test/kept-browser.test.ts": 452,
     "test/kept-game.test.ts": 37581,
-    "test/kept-journey.test.ts": 1715,
+    "test/kept-journey.test.ts": 2660,
     "test/kept-kinds-browser.test.ts": 315,
     "test/kept-parse-kinds.test.ts": 1104,
     "test/kept-world.test.ts": 40110,
