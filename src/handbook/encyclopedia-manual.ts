@@ -39,7 +39,7 @@ export class EncyclopediaManual {
 .entry dl dt::after { content: ':'; }
 .entries .creature-entry .painting, .entries .entry .painting { float: none; display: block; width: auto;
   max-width: min(100%, 15em); max-height: 13em; margin: 6px auto 10px; }
-table { font: 400 15px/1.4 var(--told); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+table { font: 400 16px/1.4 var(--told); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 th { font: 700 11.5px/1.4 var(--told); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
   border-bottom: 1px solid var(--ink); }
 th, td { padding: 4px 14px 4px 0; }
