@@ -20,4 +20,10 @@ while :; do
   sleep 5
 done
 export KYRIE_HEAVY_HELD=1
+# No user session (WSL restarted with no login: /run/user/$UID absent), so no bus for the ceiling: the lock still
+# holds the machine one heavy run at a time, and the run goes on without its ceiling, said once on stderr.
+if ! systemctl --user show-environment > /dev/null 2>&1; then
+  echo "heavy.sh: no user bus, run under the lock without its memory ceiling (sudo loginctl enable-linger $USER)" >&2
+  exec "$@"
+fi
 exec systemd-run --user --scope -q -p MemoryMax="${KYRIE_HEAVY_MAX:-5G}" -p MemorySwapMax=1G -- "$@"
