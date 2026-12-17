@@ -124,7 +124,7 @@ installs the whole under the head where there is one (`author`), and prepares it
 facts are the same: for all 59, a world given a head and then its whole equals the world given the whole alone, as
 sets. That covers every entity as declared, every fact, every actor, and the number of rules, acts, observations,
 queries, objectives and creatures (the oracle probe). Three of them (the Long Man's purse, Wet Drusilla's staging and
-Haywad's fitted head) are held by test/adventure-heads.test.ts (7.4 s).
+Haywad's fitted head) are held by test/consequence-census.test.ts, beside the consequence census on its world (no world started of its own: test/small/world-starters).
 
 Wholes join the head in 70 ms (Haywad) to 770 ms (Calamy), warm.
 

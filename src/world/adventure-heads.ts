@@ -1,4 +1,4 @@
-import { DeclarationParses, DeclaredLines, SceneModules } from 'kyr-lang';
+import { DeclarationParses, DeclaredLines, ModuleSource, SceneModules } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleManifest, BundleRequest } from '../campaign/module-bundle';
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source';
@@ -15,7 +15,7 @@ import fitted from '../../data/adventures/heads.json';
 // province's installation as the world is drawn (WorldAssembler), its whole joins it later as a part
 // (ModuleExtension, BundleRequest.whole: compiled as itself, named under the head's namespace, drawn on its random
 // identity, completing what the head declared), the first time a company stands at a way in (Frontier.author). A
-// world with its heads and their wholes is the world with the wholes alone (test/adventure-heads).
+// world with its heads and their wholes is the world with the wholes alone (test/consequence-census).
 // Its acts, rules, talk and pursuits are the whole's: a head declares, and does nothing.
 type Read = { file: string; line: number; chunk: string; key?: string }[];
 // What a head leaves out to compile without the rest (by kind:name), and the facts it declares in place of an act's
@@ -23,6 +23,8 @@ type Read = { file: string; line: number; chunk: string; key?: string }[];
 export interface Mends { drop: string[]; facts: string[] }
 export class AdventureHeads {
   static readonly fitted: Readonly<Record<string, Mends>> = fitted;
+  // A fact it declares in place of an act's, as a value (ModuleSource), never Kyr written to be read back.
+  private static readonly made = { generator: 'AdventureHeads', construct: 'Entity' };
   // What a head begins from, and what it takes in besides where they name it: what is declared, never what is done.
   private static readonly words =
     /^(Entity|Relation|Measure|Query|Kind|Item|Thing|Species|Place|Passage|Discovery|Person)\s+(\w+)/;
@@ -85,7 +87,8 @@ export class AdventureHeads {
     }
     const files: Record<string, string> = {}, declared = new Set<string>(), lines: Read = [];
     for (const [i, r] of read.entries()) {
-      const chunks = [...r.chunks.filter(c => taken.has(c)), ...i ? [] : mends.facts.map(f => `Entity ${f}: fact "".`)];
+      const chunks = [...r.chunks.filter(c => taken.has(c)),
+        ...i ? [] : mends.facts.map(f => ModuleSource.entity(this.made, f, 'fact', '').trim())];
       for (const c of chunks) { const d = this.declared(c); if (d) { declared.add(d.name); } }
       let line = r.head.split('\n').length + 1;
       for (const c of chunks) {
