@@ -376,8 +376,8 @@
   // Her tell (Fun Friday, 24 December: a second sitting with something new, archaeology I06): one who has sat a hand
   // out has seen her thumb tap the pack before the queen comes up from the bottom. At the next sitting her hands are
   // watched by it, an easier catch; caught by it or not, she knows it is seen, and drops it.
-  Relation {t}_tell_seen(group). Relation {t}_tell_spent(group).
-  Rule {t}_tell_learnt when ({t}_cards_won(party) or {t}_cards_lost(party) or {t}_cards_laid(party)) and not engaged_in(party, {t}_cards) and not {t}_tell_seen(party) and not {t}_tell_spent(party) { Assert {t}_tell_seen(party). }
+  Relation {t}_tell_spent(group).
+  Query {t}_tell_seen(c: group) means ({t}_cards_won(c) or {t}_cards_lost(c) or {t}_cards_laid(c)) and not {t}_tell_spent(c).
   Action {t}_cards_fool "Play Morwen Ashlock for her Fool, three pennies against the card" at {t}_taproom {
     Description "She has one card she does not play patience with: the Fool, soft as a rag, a traveller stepping off a cliff. Three pennies against it, best of three tricks.".
     Requires at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and {t}_cards_won(actor) and not {t}_fool_won(actor) and quantity(actor, gold) >= 3.
@@ -419,8 +419,8 @@
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not {t}_cards_watched(actor) and {t}_tell_seen(actor).
     Time 1.
     Resolve check(actor, insight, {t}_thumb).
-    On success { Assert {t}_cards_watched(actor). Increase tricksMine({t}_cards) by 1. Retract {t}_tell_seen(actor). Assert {t}_tell_spent(actor). }
-    On failure { Increase tricksHers({t}_cards) by 1. Retract {t}_tell_seen(actor). Assert {t}_tell_spent(actor). }
+    On success { Assert {t}_cards_watched(actor). Increase tricksMine({t}_cards) by 1. Assert {t}_tell_spent(actor). }
+    On failure { Increase tricksHers({t}_cards) by 1. Assert {t}_tell_spent(actor). }
     Result "Her thumb taps the pack twice, and you put one finger on the queen as it comes up from the bottom. Morwen Ashlock frowns at her own thumb. 'So that's what it does,' she says, and plays the rest of the hand straight.".
     Otherwise "Her thumb taps the pack twice, but the queen comes off the top. 'Thought you'd seen that,' says Morwen Ashlock, and takes the trick.".
   }
