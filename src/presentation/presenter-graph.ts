@@ -4,7 +4,11 @@ import { KeptParts } from './kept-parts';
 // What a node's value was worked out from: its own reads of the world (KeptReading's names, stamps and picks) and the
 // nodes it asked, each at the version it was given.
 interface Dep { node: PresenterNode<never, unknown>; args: unknown; version: number }
-interface Entry<A, T> { args: A; value: T; version: number; kept?: Kept<unknown>; asked?: Asked; deps: Dep[] }
+// checked: the last world it held in, or was worked out in. A world is never changed, so what held in it holds for
+// every ask of it, and is not checked again (Salsa's verified-at, the world its revision): a search asked some forty
+// times a step had checked every node under it each time (OR-9743). Held weakly: an entry keeps no world.
+interface Entry<A, T> { args: A; value: T; version: number; kept?: Kept<unknown>; asked?: Asked; deps: Dep[];
+  checked?: WeakRef<World> }
 // A node being worked out: the nodes it has asked, and the depth of its own reading (WorldReads.depth).
 interface Asking { deps: Dep[]; depth: number }
 
@@ -54,7 +58,11 @@ export class PresenterNode<A, T> {
     const key = this.by.key(args), entries = this.kept.get(world.module) ?? new Map<string, Entry<A, T>>();
     this.kept.set(world.module, entries);
     const was = entries.get(key);
-    if (was?.kept && WorldReads.apart(() => this.holds(world, was)).value) { return this.keep(entries, key, was); }
+    if (was?.kept && was.checked?.deref() === world) { return this.keep(entries, key, was); }
+    if (was?.kept && WorldReads.apart(() => this.holds(world, was)).value) {
+      was.checked = new WeakRef(world);
+      return this.keep(entries, key, was);
+    }
     PresenterNode.told?.(this.name, key, was && PresenterNode.why(world, was));
     const asking: Asking = { deps: [], depth: -1 };
     PresenterNode.asking.push(asking);
@@ -67,8 +75,10 @@ export class PresenterNode<A, T> {
     } finally { PresenterNode.asking.pop(); }
     const { value, asked } = now.value, same = !!was && PresenterNode.equal(was.value, value);
     const kept = now.kept && asking.deps.every(d => !Number.isNaN(d.version)) ? { kept: now.kept } : {};
-    return this.keep(entries, key, { args, value: same ? was.value : value,
+    const entry = this.keep(entries, key, { args, value: same ? was.value : value,
       version: same ? was.version : ++PresenterNode.versions, deps: asking.deps, ...kept, ...asked ? { asked } : {} });
+    entry.checked = new WeakRef(world);
+    return entry;
   }
   // Whether a kept entry holds in this world: its own reads, the names it asked, and every node it asked at the version
   // it was given (each checked, and worked out again where it does not hold: early cutoff).
