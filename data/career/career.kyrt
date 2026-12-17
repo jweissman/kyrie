@@ -9,6 +9,11 @@ Module career "The Rì's commission" {
   Entity notice: fact "The town's notice".
 --- commission hunt 1 if hunt
   Place hunt "the march" is room.
+  // Stood at the march on the dragon's side, the company has gone as far as the first country leads it: the high
+  // country lies beyond, in a country not yet drawn (OR-9581: led back out to the march from the green each time,
+  // thorn's company had gone back and forth a dozen times).
+  Rule marched_out when been(party, hunt) and not marched(party) { Assert marched(party). }
+  Objective dragon_beyond when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and marched(party) "Slay {name}, beyond the march.".
 --- commission city 1 if city
   Place city "the march" is room.
 --- commission facts
@@ -20,17 +25,18 @@ Module career "The Rì's commission" {
   // jobs opens, which leads with them (test/decision-frame); and never by a commoner (station.kyr's lowly), who is not
   // the Rì's to commission until vouched for.
   Relation passed(group) private.
+  Relation marched(group) private.
   Rule passed_by when knows(party, notice) and not at(party, green) and not passed(party) { Assert passed(party). }
   Action read_commission(actor: group, site: place) "Search under the notices for the Rì's commission" {
     Requires able(actor) and at(actor, site) and at(actor, green) and knows(actor, notice) and passed(actor) and not knows(actor, commission)
       and not lowly(actor).
     Time 1. Resolve rummage(actor). On success { Assert knows(actor, commission). }
     Result "Under the town's notices, a sheet under the Rì's seal. {said}".
-    Otherwise "You search beneath the town's notices, but find only the papers already posted.".
+    Otherwise "You find only the papers already posted.".
   }
   // The aim, toward the first step the company knows of each half of it (MT-12): the march on the dragon's side until
   // it is slain, then the march toward Dun Rìerdan; the lair and the warden are in countries not yet drawn.
-  Objective dragon when knows(party, commission) and not knows(party, slain) and not knows(party, paid){!huntward} "Slay {name}, the dragon of the high country {bearing} of here, and bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
+  Objective dragon when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and not marched(party){!huntward} "Slay {name}, the dragon of the high country {bearing} of here, and bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
   Objective dragon_told when knows(party, slain) and not knows(party, paid){!cityward} "{name} is dead. Bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
   Goal false.
 }

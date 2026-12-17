@@ -45,6 +45,16 @@ describe('the hunter\'s career in a world', () => {
     const toward = (id: string) => j.campaign.module.objectives?.find(o => o.id === id)?.toward;
     expect(toward('career__dragon')).toEqual([expect.stringMatching(/^region__edge_(north|west)$/)]);
     expect(toward('career__dragon_told')).toEqual(['region__edge_north']);
+    // Stood at that march, the aim no longer sends the company there (OR-9581: thorn's gold-follower had gone green,
+    // march, green, march a dozen times): the high country lies beyond it, and nothing leads on to it from the town.
+    const march = toward('career__dragon')![0]!.replace(/^region__/, '');
+    GeneratedWorld.put(j.session, march);
+    await j.session.leg('wait');
+    GeneratedWorld.put(j.session, 's1_green');
+    const held = (PlayerView.observe(j.campaign).objectives ?? []).filter(o => /^career__dragon/.test(o.id));
+    expect(held.map(o => o.id)).toEqual(['career__dragon_beyond']);
+    expect(held[0]!.text).toMatch(/^Slay .*, beyond the march\.$/);
+    expect(toward('career__dragon_beyond')).toBeUndefined();
   }, 120000);
   it('places one dragon in each world, in the nearest mountain country beyond the first', () => {
     for (const seed of ['a1', 'kite', 'thorn']) {
