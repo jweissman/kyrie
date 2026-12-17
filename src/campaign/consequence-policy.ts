@@ -45,6 +45,13 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // What a member can wield, said only of the kinds they carry (belongings.kyr; OR-9360): the rules' reckoning of a
   // calling against a thing held, shown on the sheet, changed as a thing is taken, lit, eaten or bought, never news.
   'proficient',
+  // What a member may train or take at a level gained (care.kyr), as canTrain: the projection's reckoning, the level's
+  // own page telling what it opens (OR-9518's guard, test/small/kernel-relations-classified).
+  'improvable', 'learnable', 'skillOpen', 'featOpen', 'perkOpen',
+  // Who each of the company is and what work they have done (core.kyr, inhabitants.kyr), as persona, and the
+  // company's watch (keenness, the SRD's passive Perception), as capable: the projection's, read by what notices them,
+  // never news.
+  'hasCalling', 'hasAncestry', 'craft', 'temperament', 'keenness',
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
   'stageDue', 'tolerates', 'peaceable', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
   'arrivedAt', 'toldMatter', 'toldBy', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able', 'awake',

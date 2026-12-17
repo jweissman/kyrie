@@ -1712,6 +1712,7 @@
     "test/small/journey-ledger.test.ts": 420,
     "test/small/journey-reader.test.ts": 2463,
     "test/small/journeys-ranked.test.ts": 652,
+    "test/small/kernel-relations-classified.test.ts": 450,
     "test/small/keep-failed.test.ts": 2686,
     "test/small/keeper-in-no-site.test.ts": 961,
     "test/small/kept-holds-no-world.test.ts": 330,
