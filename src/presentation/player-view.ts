@@ -226,16 +226,21 @@ export class PlayerView {
   // frame (OR-1361).
   static chronicle(campaign: Campaign): readonly ChronicleEntry[] {
     const actor = this.actor(campaign), log = campaign.history, { creatures } = campaign.tickState;
-    const key = [campaign.world, log.length, log.at(-1), campaign.installations.length, creatures, creatures.version,
-      actor];
+    const key = [log.length, log.at(-1), campaign.installations.length, creatures, creatures.version, actor];
     const kept = PlayerRevision.keeping ? this.chronicled.get(campaign) : undefined;
     // Used again inside a reading under way, read there as everything is (see CampaignReading).
-    if (kept && kept.key.every((x, i) => x === key[i])) { WorldReads.all(); return kept.entries; }
+    if (kept && kept.world.deref() === campaign.world && kept.key.every((x, i) => x === key[i])) {
+      WorldReads.all(); return kept.entries;
+    }
     const entries = Frozen.deep(Chronicle.of(campaign, actor, this.labels(campaign)));
-    this.chronicled.set(campaign, { key, entries });
+    this.chronicled.set(campaign, { world: new WeakRef(campaign.world), key, entries });
     return entries;
   }
-  private static readonly chronicled = new WeakMap<Campaign, { key: unknown[]; entries: readonly ChronicleEntry[] }>();
+  // Kept by the world it was read of held weakly: a placement taken up joins the world to a new module, and the world
+  // before it, held here, had kept its whole module until the next chronicle was read (OR-9569: 20 MB on the golden
+  // walk, a turn after each take-up).
+  private static readonly chronicled = new WeakMap<Campaign,
+    { world: WeakRef<World>; key: unknown[]; entries: readonly ChronicleEntry[] }>();
   // What the company perceives as a journey's leg is told by its receipt (OR-1361; LegTold): its rows only the ways
   // (as Travel reads them), and who is here not read (what they are about is a planner's reading), so that neither the
   // whole frame nor the revision it is kept by (PlayerRevision, which asks for every act on offer) is worked out for a
