@@ -129,7 +129,9 @@ export class DoableJourneys {
   // reasons (the aim's step, its journey, what it names, the way toward it), a lead once it is gold (continues).
   static within<T extends { command?: string; exit?: string; whys?: readonly string[]; continues?: true }>(
     screen: Screen, rows: T[], gold = false): T[] {
-    return rows.filter(r => this.aims(r, gold) || !this.beyond(screen, r));
+    const kept = rows.filter(r => this.aims(r, gold) || !this.beyond(screen, r));
+    // The leads (gold): where all of them go beyond, they are the map's lead, kept (see Glance.of).
+    return gold && !kept.length ? rows : kept;
   }
   private static aims(r: { whys?: readonly string[]; continues?: true }, gold: boolean): boolean {
     return !!r.continues || (!gold && !!r.whys?.some(w => DoableJourneys.aim.has(w)));

@@ -26,8 +26,7 @@ import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimRepeats } from './aim-repeats';
-import { TellingPoints } from './telling-points';
+import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -81,13 +80,16 @@ export class Glance {
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
     // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
     // And hurt in a town with still nothing led: a rest here, or the way out it came by (HurtRest).
-    const free = near.filter(c => !c.held), on = [picked, AimContinuity.townward(campaign, { acts: picked, cands: free,
-      ...out ? { out } : {} }), CompanyLodging.rest(free, reading.needs, Promotion)].find(x => x.length) ?? [];
+    // Only where nothing within the hex leads at all (a site hexes off, the aim seen through), a way beyond it, which
+    // every client draws as the map opened on it (DoableJourneys.mapped): never nothing.
+    const on = [picked, ...[near, led].map(l => l.filter(c => !c.held)).flatMap(f => [AimContinuity.townward(campaign,
+      { acts: picked, cands: f, ...out ? { out } : {} }), CompanyLodging.rest(f, reading.needs, Promotion)])]
+      .find(x => x.length) ?? [];
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
     const acts = DoableJourneys.within(screen, Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts,
       folded.pull, screen)), Charge.stands(arrival, campaign) && Charge.of(screen).size > 0), true);
-    const ways = Promotion.ways(DoableJourneys.within(screen, cands), acts, s);
+    const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
     // the aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).
     const turned = !!told?.feedback.aims?.length || !!told?.feedback.amended?.length;

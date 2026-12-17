@@ -71,9 +71,10 @@ export class MenuModel {
     // agree (see MenuModel.placed): the keys had followed the glance's order while the page drew another.
     // No lead across the hex while the map is hidden (Surfaces, OR-1242): it would be a row with nothing to draw. Once
     // it is carried, only the aim's, in gold to the map (OR-9840: the owner, 25 November).
-    const mapped = Surfaces.has(screen, 'the_map'), far = new Set([...[...overland, ...journeys].map(c => c.id),
-      ...(screen.destinations ?? []).filter(d => d.crosses).map(d => `travel:${d.id}`)]);
-    const shown = (glance?.acts ?? []).filter(a => !far.has(a.choice) || (mapped && a.continues));
+    const mapped = Surfaces.has(screen, 'the_map'), far = new Set([...overland, ...journeys].map(c => c.id));
+    const across = new Set([...overland.map(c => c.id), ...[...screen.destinations ?? [], ...screen.roads ?? []]
+      .filter(d => d.crosses).map(d => `travel:${d.id}`)]);
+    const shown = (glance?.acts ?? []).filter(a => mapped ? a.continues || !across.has(a.choice) : !far.has(a.choice));
     const leads = MenuModel.placed(shown);
     const talked = new Set(scene.subjects.filter(x => x.kind === 'person' && !x.danger)
       .flatMap(x => x.choices.filter(c => c.opens === 'talk').map(c => c.id)));
@@ -97,7 +98,7 @@ export class MenuModel {
     { aimed, overland: mapped ? far : new Set() }), screen, glance), destinations: going,
     around: about, ...glance ? { sheets, leads, leading, said: new Map([...glance.acts,
       ...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []].map(a => [a.choice, a.label])) } : {},
-    ...country ? { overland: far } : {} };
+    ...country ? { overland: new Set([...overland, ...journeys].map(c => c.id)) } : {} };
   }
   // The continuation first, ahead of what will not wait (the owner, 18 November: "If a golden option exists, it should
   // be first"; it had been set among the rest by a hash of the place, so that the first button was not always the right
@@ -205,13 +206,14 @@ export class MenuModel {
   // by where (the first legs' places). A place whose way is not known is set out toward, as far as the known ways go
   // (the edge of the wood it is said to be in). Past the nearest few, the map, which has them all.
   static destinations(screen: Frame['screen'], bound?: string, aimed: string[] = []): Choice[] {
-    // None across the hex, the map carried or not (Surfaces, OR-1242): a climb's far sights had each been a journey;
-    // with the map, the map has them (OR-9840: the owner, 25 November, ways to another hex only on the map).
-    const mapped = Surfaces.has(screen, 'the_map'), known = (screen.destinations ?? []).filter(d => d.id !== bound);
-    const all = known.filter(d => !d.crosses);
+    // While the map is hidden, none across the hex (Surfaces, OR-1242): a climb's far sights had each been a journey.
+    // With it, these are the map's own journeys too (the Spectrum's map draws them); in a country drawn in hexes the
+    // scene draws none of them (MenuModel.resting: inside), only the aim's, led in gold to the map (OR-9840).
+    const mapped = Surfaces.has(screen, 'the_map');
+    const all = (screen.destinations ?? []).filter(d => d.id !== bound && (mapped || !d.crosses));
     // The nearest, and the place your aims name, near or far: the engine says which (see Glance.aimed).
     const named = all.slice(this.near).find(d => aimed.includes(`travel:${d.id}`));
-    const shown = [...all.slice(0, this.near), ...named ? [named] : []], rest = known.length - shown.length;
+    const shown = [...all.slice(0, this.near), ...named ? [named] : []], rest = all.length - shown.length;
     return [...shown.map(d => ({ ...this.journey(d), note: [d.scale, this.by(d), Hours.dark(screen.elapsed, d.minutes)]
       .filter(Boolean).join(' · ') })), ...mapped ? this.roads(screen, bound, this.near - shown.length) : [],
       // The map's row says no number of places (the owner, 25 November: "Why is the map sending you a notification?").
@@ -225,7 +227,7 @@ export class MenuModel {
   // page already.
   private static roads(screen: Frame['screen'], bound: string | undefined, few: number): Choice[] {
     if (few <= 0) { return []; }
-    return (screen.roads ?? []).filter(d => d.id !== bound && d.legs.length > 1 && !d.crosses).slice(0, few)
+    return (screen.roads ?? []).filter(d => d.id !== bound && d.legs.length > 1).slice(0, few)
       .map(d => ({ ...this.journey(d), note: [`${Words.span(d.minutes)} by the roads`, Hours.dark(screen.elapsed, d.minutes)]
         .filter(Boolean).join(' · ') }));
   }
