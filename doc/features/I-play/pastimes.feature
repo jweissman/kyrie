@@ -129,6 +129,16 @@ Feature: Pastimes and pleasures
     In: Pleasure › Fog in the first town
     Test: is dealt at the fire in the house where the woods' finds are sold, through the four
 
+  Scenario: has a tell at the second sitting, watched by it once, and dropped
+    Spec: test/features/pleasure/fog.pin.test.ts
+    In: Pleasure › Fog at the window table
+    Test: has a tell at the second sitting, watched by it once, and dropped
+
+  Scenario: has a tell at the second sitting; is walked out on and remembered; and a caught cheat is never dealt in again
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: Pleasure › Fog in the first town, sat at again
+    Test: has a tell at the second sitting; is walked out on and remembered; and a caught cheat is never dealt in again
+
   Scenario: shifts the share won by each card carried within its band
     Spec: test/features/pleasure/fog-odds.pin.test.ts
     In: Pleasure › Fog's odds, by play
@@ -147,6 +157,11 @@ Feature: Pastimes and pleasures
       strategies and rewards, so that a second and a third game are played by choice | the owner's archaeology, 21
       December (asks/2026-12-21-archaeology.md, I06).
 
+  Scenario: tells a thief on s0 the moon and the weather in the sky's own terms, and opens the sky
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: Pleasure › The night sky, for every life
+    Test: tells a thief on s0 the moon and the weather in the sky's own terms, and opens the sky
+
   Scenario: is played from the four, every row doing something, and left where the way out says (OR-6160)
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
     In: Pleasure › Fog in the first town
@@ -156,6 +171,11 @@ Feature: Pastimes and pleasures
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
     In: Pleasure › The antler tavern (a Fun Friday)
     Test: asks the room made over one way, keeps it, and takes the company after the elk next morning
+
+  Scenario: is seen at the landing, asked of Finnan, named, and opens the map toward the boats
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: Pleasure › A lead to the waterside
+    Test: is seen at the landing, asked of Finnan, named, and opens the map toward the boats
 
   Scenario: is a boat lent, rowed out in the mist and at sunset, and a fish brought home
     Spec: test/features/pleasure/rowing-out.pin.test.ts

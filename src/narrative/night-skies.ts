@@ -10,6 +10,8 @@ import type { Voiced } from './telling';
 // doc/design/fun-fridays.md), read from the sky instrument and nothing else (NightSky.of): the moon by its phase,
 // the sign rising this month only where one of the company reads the stars, and whose sign it is. So the telling and
 // the instrument the page shows never disagree (the owner, 20 November: does the night sky use our sky instrument?).
+// Anyone sees the moon by its phase and the month's bright star by its common name (Fun Friday, 24 December: a thief
+// had been told only "The stars come out one at a time, then all at once").
 // Written once in data/voice/day.json (kind sky) and chosen by what is so, the weather too (Journeys.sky); not the
 // same line twice running while another fits (see Days).
 export class NightSkies {
@@ -20,14 +22,17 @@ export class NightSkies {
     const at = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '';
     const night = NightSky.of(campaign, { place: at, daylight: 'night' });
     if (!night) { return []; }
-    const context = { sky: Journeys.sky(campaign, at, event.elapsed), ...night.sign ? { riding: 'yes' } : {},
+    // Who does not read the stars still sees the moon and the month's bright star, by the name everyone knows it by.
+    const context = { sky: Journeys.sky(campaign, at, event.elapsed), riding: night.sign ? 'yes' : 'no',
+      ...night.star ? { known: 'yes' } : {},
       ...night.own ? { own: night.own.alone ? 'mine' : 'yes' } : {} };
     const tiers = Voice.tiers(this.kind, context);
     const pool = tiers.find(t => t.some(l => !used.has(l.id))) ?? tiers[0] ?? [];
     const line = Editor.choose(pool, `${campaign.readout.seed}:${event.elapsed}:${this.kind}`, used);
     if (!line) { return []; }
     Editor.said(used, line.id);
-    const values = { moon: night.moon, ...night.sign ? { sign: night.sign.name, signline: night.sign.line } : {},
+    const values = { moon: night.moon, ...night.star ? { star: night.star } : {},
+      ...night.sign ? { sign: night.sign.name, signline: night.sign.line } : {},
       ...night.own ? { who: night.own.name } : {} };
     return [{ id: line.id, kind: this.kind, text: Voice.render(line.text, { actor: '', values }) }];
   }

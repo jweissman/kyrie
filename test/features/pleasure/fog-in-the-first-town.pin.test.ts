@@ -8,6 +8,8 @@ import { Glanced } from '../../support/glanced';
 import { MenuTree } from '../../../src/frame/menu-tree';
 import { EngagedRows } from '../../support/engaged-rows';
 import { ModuleWriter } from 'kyr-lang';
+import { Instruments } from '../../../src/presentation/instruments';
+import { NightSky } from '../../../src/campaign/night-sky';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog in the first town (the arcana's first
 // proof: "one table at the first town's inn"; register OR-2582; doc/design/arcana-2026-11-29.md). In the reference
@@ -49,6 +51,46 @@ describe('Pleasure › Fog in the first town', () => {
     s = await RunnerFind.act(r, s, /^To the landing at Streamhold/);
     expect(ScreenModel.build(c).engaged).toBeUndefined();
     expect(ScreenModel.build(c).place.id).toBe('region__s1_green');
+  }, 120000);
+});
+// The window table's endings (the-window-table, written in Iscoed, the kept world no life is given), played on the s0
+// table every life sits at (Fun Friday, 24 December; fun-friday-review.md): a hand laid down, then a second sitting
+// with her tell; a hand walked out on, and remembered; a cheat caught, and never dealt in again. One world, as played.
+describe('Pleasure › Fog in the first town, sat at again', () => {
+  const said = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");
+  const sit = /^Sit down across from Morwen Ashlock/;
+  it('has a tell at the second sitting; is walked out on and remembered; and a caught cheat is never dealt in again',
+    async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    const engaged = () => ScreenModel.build(c).engaged?.id;
+    let s = await RunnerFind.act(r, r.said(), /^To Finnan's house/);
+    s = await RunnerFind.act(r, s, sit);
+    s = await RunnerFind.act(r, s, /^Lay your cards down/);
+    expect(said(s)).toContain('Knowing when is most of it');
+    // The second sitting: her tell, and the hand's four watched by it.
+    s = await RunnerFind.act(r, s, sit);
+    expect(said(s)).toContain('Her thumb taps the pack twice');
+    expect(s.offer.primary.map(o => o.label).filter(l => /^(Play the trick|Watch her thumb|Cheat back|Lay your cards)/
+      .test(l))).toHaveLength(4);
+    s = await RunnerFind.act(r, s, /^Watch her thumb on the pack/);
+    expect(said(s)).toMatch(/So that's what it does|Thought you'd seen that/);
+    // Walked out on, mid-hand, to the landing; come back, she remembers.
+    s = await RunnerFind.act(r, s, /^To the landing at Streamhold/);
+    expect(engaged()).toBeUndefined();
+    s = await RunnerFind.act(r, s, /^To Finnan's house/);
+    s = await RunnerFind.act(r, s, /^Talk to Morwen Ashlock/);
+    expect(said(s)).toContain('You left your cards on my table');
+    s = await RunnerFind.act(r, s, /^Take your leave of Morwen Ashlock/);
+    // Cheated at, hand after hand, until she catches it: then never dealt in again.
+    for (let hands = 0; hands < 8 && rows(s).some(l => sit.test(l)); hands++) {
+      s = await RunnerFind.act(r, s, sit);
+      for (let tricks = 0; tricks < 2 && engaged(); tricks++) { s = await RunnerFind.act(r, s, /^Cheat back/); }
+      if (/At my table, I cheat/.test(said(s))) { break; }
+    }
+    expect(said(s)).toContain('At my table, I cheat');
+    expect(engaged()).toBeUndefined();
+    expect(rows(s).some(l => sit.test(l))).toBe(false);
   }, 120000);
 });
 // The owner's town encounters of 6 December (uneasy.kyrt; doc/design/teleplays/town-antlers.md),
@@ -146,4 +188,91 @@ describe('World › The Wizard of the Wicks', () => {
     expect(text(s)).toContain('the mother of them all');
     expect(c.world.test(ModuleWriter.call('holding', 'party', 'the_wick'))).toBe(true);
   }, 180000);
+});
+// Pleasure › The night sky, for every life (Fun Friday, 24 December; the Fun Friday review of 23 December). A thief in
+// the reference game, who cannot read the stars, had been told only "The stars come out one at a time, then all at
+// once." Anyone sees the moon by its phase, the weather in the sky, and the month's bright star by the name everyone
+// knows it by: all read from the sky instrument (NightSky.of), which lying back opens.
+describe('Pleasure › The night sky, for every life', () => {
+  const told = (s: Said) => s.scene.lines.join(' ');
+  it('tells a thief on s0 the moon and the weather in the sky\'s own terms, and opens the sky', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    let s = await RunnerFind.act(r, r.said() as Said, /^To the landing at Streamhold/);
+    for (let i = 0; i < 4 && !c.world.test(ModuleWriter.call('dark')); i++) {
+      s = await RunnerFind.act(r, s, /^Wait until dark/);
+    }
+    const weather = (kind: string) => {
+      const was = c.world.related('state').find(x => x.args[0] === 'region__sky')!.args[1]!;
+      c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('state', 'region__sky', was) },
+        { kind: 'assert', call: ModuleWriter.call('state', 'region__sky', `region__weather_${kind}`) }]));
+    };
+    const sky = () => Instruments.of(c, ScreenModel.build(c)).find(i => i.id === 'sky')!;
+    const screen = ScreenModel.build(c);
+    const night = NightSky.of(c, { place: screen.place.id, daylight: screen.expedition.daylight })!;
+    // No sign for one who cannot read the stars; the moon and the month's bright star for anyone.
+    expect(night.sign).toBeUndefined();
+    expect(night.star).toBeDefined();
+    expect(sky().said).toBe(`${night.moon[0]!.toUpperCase()}${night.moon.slice(1)}, and ${night.star} in the south.`);
+    expect(sky().open).toBeUndefined();
+    // Windy: the cloud going over the moon, and the star between.
+    weather('windy');
+    s = await RunnerFind.act(r, s, /^Lie back and watch the sky/);
+    expect(told(s)).toContain(night.moon);
+    expect(told(s)).toMatch(/wind|cloud/);
+    expect(told(s)).toContain(night.star!);
+    expect(told(s)).not.toMatch(/The stars come out one at a time, then all at once\./);
+    // Lying back opens the sky instrument, which reads the same moon the telling told.
+    expect(sky()).toMatchObject({ open: true, relevant: true });
+    // Rain: the moon unseen behind it, still by its phase.
+    weather('rainy');
+    s = await RunnerFind.act(r, s, /^Lie back and watch the sky/);
+    expect(told(s)).toContain(night.moon);
+    expect(told(s)).toMatch(/[Rr]ain/);
+    // The next act puts it away.
+    s = await RunnerFind.act(r, s, /^Wait a while/);
+    expect(sky().open).toBeUndefined();
+  }, 120000);
+});
+// Pleasure › A lead to the waterside (Fun Friday, 24 December; the Fun Friday review of 23 December: the waterside's
+// boat, riddle and drawing were a map journey from the first town, and nobody there spoke of them). Of an afternoon a
+// girl rows in to the landing at Streamhold; one who has seen her asks Finnan where she comes from, and is told the
+// village by name and why to go (RegionWaterside.lead). Known, it is on the map once a map is bought: a reason to open
+// it that is not a fight. Never among the four on arrival, and never gold.
+describe('Pleasure › A lead to the waterside', () => {
+  const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");
+  const all = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
+  it('is seen at the landing, asked of Finnan, named, and opens the map toward the boats', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/thief/Wenna']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    const knows = (fact: string) => c.world.test(ModuleWriter.call('knows', 'party', fact));
+    // Not asked on grounds the character has not got: Finnan has nothing to say of it before the boat is seen.
+    let s = await RunnerFind.act(r, r.said() as Said, /^To Finnan's house/);
+    expect(all(s).some(o => /girl with the eels/.test(o.label))).toBe(false);
+    s = await RunnerFind.act(r, s, /^To the landing at Streamhold/);
+    for (let i = 0; i < 10 && !knows('region__s1_ws_seen'); i++) { s = await RunnerFind.act(r, s, /^Wait an hour/); }
+    expect(text(s)).toContain('A little boat comes in to the quay with a girl at the oars.');
+    // Found, not handed out: not among the four on coming back to the house.
+    s = await RunnerFind.act(r, s, /^To Finnan's house/);
+    expect(s.offer.primary.some(o => /girl with the eels/.test(o.label))).toBe(false);
+    s = await RunnerFind.act(r, s, /^Ask Finnan where the girl with the eels rows in from/);
+    expect(text(s)).toMatch(/^'Brookfast,' says Finnan\. 'Nan keeps the boats there/);
+    expect(knows('region__s1_ws_heard')).toBe(true);
+    // A lead, not an aim: no gold toward it.
+    expect(all(s).filter(o => o.aspects.includes('undertaking')).some(o => /Brookfast/.test(o.label))).toBe(false);
+    // The map bought of the one who draws them, and opened: the boats are somewhere to set out for.
+    s = await RunnerFind.act(r, s, /^Ask Finnan who drew the map by the door/);
+    s = await RunnerFind.act(r, s, /^Take your leave/);
+    s = await RunnerFind.act(r, s, /^To the landing at Streamhold/);
+    s = await RunnerFind.act(r, s, /^To Aldred Tolley's loft/);
+    s = await RunnerFind.act(r, s, /^Buy a map of the country/);
+    s = await RunnerFind.act(r, s, /^Open the world map/);
+    expect(all(s).map(o => o.label)).toContain('Set out for the waterside at Brookfast');
+    // Gone to, the boat is lent and rowed out in the evening.
+    s = await RunnerFind.act(r, s, /^Set out for the waterside at Brookfast/);
+    expect(c.world.one('at', 'party')).toBe('region__s3_waterside');
+    s = await RunnerFind.act(r, s, /^Ask Nan for the loan of a boat/);
+    s = await RunnerFind.act(r, s, /^Row out from the jetty/);
+    expect(text(s)).toMatch(/You pull out/);
+  }, 120000);
 });

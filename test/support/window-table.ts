@@ -43,7 +43,7 @@ export class WindowTable {
       tally.played++;
       for (let trick = 0; trick < 3 && this.dealt(t); trick++) {
         if (!await this.move(t, /^Play the trick straight, now she has stopped/)) {
-          await this.move(t, /^Watch her hands this trick/);
+          await this.move(t, /^Watch her (hands|thumb)/);
         }
       }
       // A hand won with a black card she saw: won, and the card taken (the share counts it won).

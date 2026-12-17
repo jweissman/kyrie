@@ -5,6 +5,9 @@ import { RegionPleasures } from './region-pleasures';
 import { RegionKey } from './region-key';
 import { RegionRiddles } from './region-riddles';
 import { SettlementWriter } from './settlement-writer';
+import { ReferenceSettlement } from './reference-settlement';
+import { RegionGeography } from './region-geography';
+import { Terrain } from './land/terrain';
 import type { Region, Settlement } from './region-writer';
 
 // What a riddle chalked on a shed door asks: its question, its answer, and the three words offered in their order.
@@ -41,6 +44,22 @@ export class RegionWaterside {
     if (!r) { return []; }
     return this.written({ s: s.id, town: s.name, r, inn: SettlementWriter.standing(region, s, 'innkeeper') },
       this.chalked(region, s));
+  }
+  // Every settlement's but the reference town's, and the lead to the nearest from it.
+  static all(region: Region): string[] {
+    return [...ReferenceSettlement.others(region).flatMap(t => this.lines(region, t)), ...this.lead(region)];
+  }
+  // A lead to the waterside nearest the reference game's first town, where it has one and the country has a waterside
+  // (Fun Friday, 24 December): a girl seen rowing in to its landing, and Trader 2 asked where she comes from.
+  static lead(region: Region): string[] {
+    const home = ReferenceSettlement.of(region), land = RegionGeography.atlas(region).land;
+    if (!home || home.cell === undefined) { return []; }
+    const near = ReferenceSettlement.others(region).filter(s => this.worker(region, s) && s.cell !== undefined)
+      .sort((a, b) => Terrain.distance(land, home.cell!, a.cell!) - Terrain.distance(land, home.cell!, b.cell!))[0];
+    const r = near && this.worker(region, near);
+    if (!near || !r) { return []; }
+    return this.section('lead', { s: near.id, town: near.name, r, t: home.id, home: home.name,
+      dealer: `${home.id}_innkeeper` });
   }
   // The template filled for a waterside: its values and its riddle (a spec's fragment writes its own).
   static written(values: { s: string; town: string; r: string; inn: string }, riddle: Chalked): string[] {

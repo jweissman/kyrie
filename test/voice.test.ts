@@ -68,8 +68,9 @@ describe('The voice of the household', () => {
 describe('The voice tables', () => {
   const keys = ['bond', 'manner', 'pronoun', 'kind', 'species', 'time', 'shelter', 'moment', 'cause', 'side', 'role', 'slain',
     'sky', 'land', 'crossing', 'size', 'temper', 'mood', 'light', 'number', 'present', 'capability', 'owing',
-    // The night sky as the sky instrument reads it (NightSkies): a sign rising, and whose sign it is.
-    'riding', 'own',
+    // The night sky as the sky instrument reads it (NightSkies): a sign rising, whose sign it is, and the month's
+    // bright star known by its common name.
+    'riding', 'own', 'known',
     // Who did a skilled act, you or a companion (feat: GR-19).
     'by'];
   it('every line has its own id, names only circumstances the narrator knows, and says where it came from', () => {
@@ -93,7 +94,8 @@ describe('The voice tables', () => {
       for (const pronoun of ['he', 'she', 'they', 'it']) {
         const text = Voice.render(line.text, { actor: 'Wat', target: 'the boar', pronoun, place: 'the yard',
           values: { from: 'Hollin', to: 'Brough', way: 'path', behind: 'fen', ahead: 'forest', sign: 'the Hearth',
-            signline: 'Where they sit, people gather and stay.', who: 'Wenna', moon: 'a waxing moon' } });
+            signline: 'Where they sit, people gather and stay.', who: 'Wenna', moon: 'a waxing moon',
+            star: 'the Ember' } });
         expect(text).not.toMatch(/[{}[\]|]/);
       }
     }

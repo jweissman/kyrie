@@ -481,6 +481,8 @@
     "test/features/pleasure/a-letter-home.pin.test.ts": 37413,
     "test/features/pleasure/drawing-the-waterside.pin.test.ts": 1423,
     "test/features/pleasure/evening-at-the-inn.pin.test.ts": 12548,
+    "test/features/pleasure/fog-in-the-first-town.pin.test.ts": 36090,
+    "test/features/pleasure/fog-odds.pin.test.ts": 12710,
     "test/features/pleasure/fog.pin.test.ts": 4421,
     "test/features/pleasure/pleasures-in-town.pin.test.ts": 12321,
     "test/features/pleasure/rowing-out.pin.test.ts": 1708,

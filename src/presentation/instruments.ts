@@ -9,8 +9,10 @@ import { NightSky } from '../campaign/night-sky';
 // camp, and any the player has pinned; the rest stay out of sight). Its value and what the company may know of it are
 // the engine's; a client draws it and estimates nothing.
 // Its label and gloss say what it reports (data/voice/instruments.json), and what the sign named means where one is.
+// open: opened by the act just done (the sky by lying back to watch it: Fun Friday, 24 December), for a client to
+// draw it whole, as the stars page does at creation, rather than as a quiet line.
 export interface Instrument { id: 'sky' | 'provisions'; label: string; gloss: string; said: string; emblem?: string;
-  name?: string; relevant: boolean }
+  name?: string; relevant: boolean; open?: true }
 // Two instruments that are earned differently. The sky is seen only in the open, its moon by anyone; the sign
 // rising this month is named only by someone who reads the stars (wayfinding, or lore), and is otherwise just stars.
 // The provisions are known exactly, for the company can count its own pack; they bear on the moment when they run
@@ -28,12 +30,19 @@ export class Instruments {
     const n = NightSky.of(campaign, { place: screen.place.id, daylight: screen.expedition.daylight });
     if (!n) { return []; }
     const whose = n.own && (n.own.alone ? 'your own sign' : `${n.own.name}'s own sign`);
+    // Anyone sees the moon and the month's bright star (by its common name); one who reads the stars names the sign.
     const said = !n.dark ? 'Daylight.'
       : `${n.moon[0]!.toUpperCase()}${n.moon.slice(1)}${n.sign ? `, and ${n.sign.name} rising${whose ? `, ${whose}` : ''}`
-        : ''}.`;
+        : n.star ? `, and ${n.star} in the south` : ''}.`;
     const told = n.dark && n.sign ? `${n.sign.name}: ${n.sign.line}` : undefined;
     return [{ id: 'sky', ...this.named('sky', told), said, ...n.dark && n.sign
-      ? { emblem: n.sign.id, name: n.sign.name.replace(/^the /i, '') } : {}, relevant: n.dark }];
+      ? { emblem: n.sign.id, name: n.sign.name.replace(/^the /i, '') } : {}, relevant: n.dark,
+      ...n.dark && this.watched(campaign) ? { open: true as const } : {} }];
+  }
+  // Whether the act just done was lying back to watch the sky: it opens the instrument.
+  private static watched(campaign: Campaign): boolean {
+    const last = campaign.history.at(-1);
+    return !!last && last.result === 'success' && campaign.operator(last.action)?.schema === 'watch_sky';
   }
   private static provisions(screen: Screen): Instrument {
     const e = screen.expedition, days = e.rations;
