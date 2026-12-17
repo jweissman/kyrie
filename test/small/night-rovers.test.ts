@@ -29,3 +29,23 @@ describe('the night\'s band', () => {
     });
   }
 });
+
+// A little danger off the deep (OR-9580; the owner, 1 December: one or two combats a game day off the core loop;
+// AGENTS.md: roads carry a little): the road's footpads go up and down the country's roads and its marches, where its
+// roads go out, by day, and come again on another day while they stand; they warn first. Generator lines only.
+describe('the road\'s band', () => {
+  for (const seed of ['iscoed', 'thorn']) {
+    it(`goes about ${seed}'s roads and marches by day, warns first, and comes again on another day`, () => {
+      const region = WorldAssembler.region(seed, [0, 0]), lines = ModuleSource.text(RegionRovers.lines(region));
+      const comes = lines.filter(l => /Rule wr\d+r_comes when /.test(l));
+      expect(comes).toHaveLength(1);
+      const id = /Rule (wr\d+r)_comes/.exec(comes[0]!)![1]!;
+      expect(comes[0]).toContain(`rovedDay(${id}) < day(clock) and not dark()`);
+      const person = lines.join('\n').split(`Person ${id} `)[1]!.split('\n  }')[0]!;
+      expect(person).toContain('Temperament territorial.');
+      expect(person).toContain('Warns "');
+      expect(lines.some(l => l.includes(`haunts(${id}, edge_`))).toBe(true);
+      expect(lines.some(l => l.includes(`roams(${id}, edge_`))).toBe(false);
+    });
+  }
+});

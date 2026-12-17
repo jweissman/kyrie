@@ -10,6 +10,7 @@ import { RegionMeetings } from './region-meetings';
 import { Vantage } from './vantage';
 import type { Region } from './region-writer';
 import { RegionKey } from './region-key';
+import { RegionBorders } from './region-borders';
 
 // Who goes about the open country of a generated region, and comes upon a company crossing it (the owner's blocking
 // report of 11 November: ordinary exploration felt empty; a meeting holds one stretch in ten, an animal one in eight of
@@ -48,7 +49,9 @@ export class RegionRovers {
       .sort((a, b) => Terrain.distance(land, a.cell!, home) - Terrain.distance(land, b.cell!, home))[0];
     const values = { r: `wr${home}r`, home: RegionTracts.id(home), folk: region.ancestry, town: town?.name ?? region.name };
     const ranges = road.filter(c => Terrain.distance(land, home, c) <= this.range);
-    return [...KyrTemplates.declared(section.lines, values, 'roving'), ...ranges.map(c => this.roams(values.r, c))];
+    // And the marches, where the roads go out of the country: as far from any town as a road goes (OR-9580).
+    return [...KyrTemplates.declared(section.lines, values, 'roving'), ...ranges.map(c => this.roams(values.r, c)),
+      ...this.marches(region).map(e => this.declared('haunts', values.r, e))];
   }
   // One band besides that goes about by night (roving.kyrt's night group: a pack, or the hungry dead), over a stretch
   // of the country away from its towns, roads and all: met only in the dark, once (the owner, 26 November: danger at
@@ -65,10 +68,14 @@ export class RegionRovers {
     return [...KyrTemplates.declared(section.lines, values, 'roving'),
       ...ranges.map(c => this.roams(values.r, c))];
   }
+  // The country's marches: the places at its edges where its roads go out (RegionBorders).
+  private static marches(region: Region): string[] {
+    return (RegionGeography.atlas(region).borders ?? []).map(b => RegionBorders.room(b));
+  }
   // Where a rover goes about, declared as a value (ModuleSource: AX-04), its Kyr beside.
-  private static roams(rover: string, c: number): string {
-    return ModuleSource.asserted({ generator: 'region-rovers', construct: 'Initially' }, 'roams', rover,
-      RegionTracts.id(c));
+  private static roams(rover: string, c: number): string { return this.declared('roams', rover, RegionTracts.id(c)); }
+  private static declared(relation: string, rover: string, place: string): string {
+    return ModuleSource.asserted({ generator: 'region-rovers', construct: 'Initially' }, relation, rover, place);
   }
   // Two stretches or more from any road or town (busy).
   private static away(land: Land, busy: number[], c: number): boolean {

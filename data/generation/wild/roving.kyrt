@@ -15,6 +15,10 @@
 --- country
   // Where each rover goes about, and which have come upon the company already.
   Relation roams(group, place). Relation roved(group). Relation roverDone(entity).
+  // The marches a road's band keeps to, where the country's roads go out, far from any town (OR-9580).
+  Relation haunts(group, place).
+  // The day the road's band last came on the company: it may come again on another (OR-9580).
+  Measure rovedDay(group).
 --- any pedlar 3
   // A pedlar on the drove-ways, with a pack and the news: asked, tells of a place off the roads, and the way to it.
   Person {r} "a pedlar" at {home} {
@@ -70,16 +74,18 @@
 --- road footpads
   // On a long road, now and then, footpads (the owner, 24 November: "I'm fine with roads having a little more danger;
   // the world is starved for genuine danger as it is"). One such band to a country, going up and down a stretch of its
-  // roads; met by day, once, on the die of a leg there, as a rover is. They warn first: walked on past, they let you
-  // go; stood up to, or turned on, they fight.
+  // roads; met by day, on the die of a leg there, as a rover is; and they keep to the marches, where the country's
+  // roads go out far from any town, and are met there one day in four. They come again on another day while they stand
+  // (OR-9580: met once a life over a few stretches, they had left thorn's 36 hours of road without a fight). They warn
+  // first: walked on past, they let you go; stood up to, waited out, or turned on, they fight.
   Person {r} "two footpads" at {home} {
     Role "two hard-faced men with cudgels, who live off the road between the farms". Ancestry {folk}. Numbers 2. Level 1. Temperament territorial. Lair {home}.
     Warns "Two men with cudgels step out of the hedge ahead and stand in the road. 'Far enough,' says one. 'Turn about, or come on and see.'".
   }
   Initially Set encounterXp({r}) to 50.
-  Rule {r}_comes when at(party, ?p) and roams({r}, ?p) and not roved({r}) and not dark() and fortune({r}, ?p) <= 12 and able({r})
+  Rule {r}_comes when at(party, ?p) and (roams({r}, ?p) and fortune({r}, ?p) <= 12 or haunts({r}, ?p) and fortune({r}, ?p) <= 25) and rovedDay({r}) < day(clock) and not dark() and able({r})
     says "Ahead on the road two men are sitting on a field gate with cudgels across their knees, watching you come." {
-    Assert at({r}, ?p). Assert roved({r}).
+    Assert at({r}, ?p). Set rovedDay({r}) to day(clock).
   }
 --- night wolves 2
   // By night, now and then, a pack (the owner, 26 November: danger at night, a little, as on the roads): one band to a
