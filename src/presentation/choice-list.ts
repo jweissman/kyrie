@@ -49,8 +49,9 @@ export interface Choice {
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
   // And its price, the act's (Act.price), never its words'; in a trade, how many are left, how it compares, dear, a
-  // sale's (TradeQuestion).
+  // sale's (TradeQuestion). costs: what doing it takes from the purse (Act.costs), drawn by no client (OR-9890).
   emblem?: string; priced?: { coin: number; left?: number; versus?: string; dear?: true; fetches?: true };
+  costs?: number;
 }
 // What the choices are about: a person, a creature, a thing, the ways out, the company itself.
 export interface Section {
@@ -314,7 +315,7 @@ export class ChoiceList {
     const note = a.disabled ? '' : [priced, span, a.by?.join(', '), odds, a.ground].filter(Boolean).join(' · ');
     const about = [a.about, a.reckoned?.text].filter(Boolean).join(' ');
     return { id, label, tone, ...(a.command ? { command: a.command } : {}), ...a.act ? { act: a.act } : {},
-      ...(note ? { note } : {}),
+      ...(note ? { note } : {}), ...a.costs ? { costs: a.costs } : {},
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
       ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),

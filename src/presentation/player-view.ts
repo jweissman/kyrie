@@ -152,13 +152,15 @@ export class PlayerView {
     const rows = ActionPresentation.choices(visible, campaign.schemaList).flatMap(row => PlayCensus.row(() => {
       row.choice.time = ActionTime.of(row.action, world);
       // A measure its label says ("Ask {healer} for {service}, {fee(service)} coin") is said by what it is bound to.
-      if (/\{[^}]*\(/.test(row.choice.name)) {
-        row.choice.name = ObservationText.render(row.choice.name, world, false, row.action.bindings ?? {});
-      }
+      row.choice.name = PlayerView.measured(world, row.choice.name, row.action.bindings);
       // Choices are grounded with every name; a place the company has not learned is said as it is seen, someone known
       // as something while that holds as that (the Book of Faces' BOF-01: "Talk to Tibb" beside "an old man").
       row.choice.name = Masked.choice(world, row.choice.name, row.action.bindings, unnamed);
       row.choice.name = ChoiceWording.word(campaign, row.action, { name: row.choice.name, ...here ? { here } : {} });
+      // No row reaches a client with a slot unfilled (OR-9895): one that would is pruned, and counted (PlayCensus.row).
+      if (PlayerView.slot.test(row.choice.name)) { throw new Error(`Unfilled slot in a row: ${row.choice.name}`); }
+      const fee = ChoiceWording.costs(world, row.action, campaign.playerActor);
+      if (fee > 0) { row.choice.fee = fee; }
       return [row];
     }, 'word', row.action.id) ?? []);
     // The same thing done with either of two things alike (one torch of three, a candle of the two on the shelf), or by
@@ -166,6 +168,13 @@ export class PlayerView {
     // plate, each drawn with a stylus: The Patient Star's P4, the audit's F7) it is two.
     const said = new Set<string>();
     return rows.filter(row => { const key = this.alike(world, row); return !said.has(key) && !!said.add(key); });
+  }
+  // A measure an act's words say ("Ask {healer} for {service}, {fee(service)} coin"), said by what it is bound to: the
+  // one way every row and every telling of an act names it (OR-9895: the story's entry for a healing taken twice had
+  // kept "{fee(service)} coin", named by the act's own words where its row was no longer offered).
+  static readonly slot = /\{[A-Za-z_][\w.]*(?:\([^)]*\))?\}/;
+  static measured(world: World, name: string, bindings: Record<string, string> | undefined): string {
+    return /\{[^}]*\(/.test(name) ? ObservationText.render(name, world, false, bindings ?? {}) : name;
   }
   private static alike(world: World, row: { action: Operator; choice: { name: string } }): string {
     const types = EntityIndex.of(world.module.entities).byId;

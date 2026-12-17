@@ -27,10 +27,10 @@
       "line": "Your calling's kit, a little coin, and the road.",
       "say": "You have come for the work no one else will do. Every undertaking is open to you, and no one owns your time.",
       "facts": [
-        ["Purse", "5 coin"],
+        ["Purse", "Your trade's, your errand's"],
         ["Carries", "Your calling's arms and armour"],
         ["Known to", "Nobody"],
-        ["Owes", "Nothing"],
+        ["Owes", "Your errand's debt"],
         ["Reaches", "Every undertaking"]
       ]
     },

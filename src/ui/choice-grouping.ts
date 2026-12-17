@@ -273,6 +273,7 @@ export class ChoiceGrouping {
       ...(row.by?.length && !context.solo ? { by: row.by } : {}),
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
+      ...(choice.fee ? { costs: choice.fee } : {}),
       ...context.rows ? {} : { ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) } };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context);

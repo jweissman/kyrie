@@ -40,7 +40,7 @@ export class LookbookSite {
   }
   // Drawn as a page already open draws it: once, then again from the same rows anew, and kept as drawn the second
   // time, so that what a page says only the first time (the title's studio mark, the Spectrum's console booting, the
-  // hour said as news: Stage.fresh, which remembers the last hour said in the process) is never the record's, whatever
+  // like) is never the record's, whatever
   // the process drew before it (the push lane draws many pages in one).
   static drawn(rows: LookbookRowSet, draw: (rows: LookbookRowSet) => ReactNode): string {
     renderToStaticMarkup(createElement('div', null, draw(structuredClone(rows))));

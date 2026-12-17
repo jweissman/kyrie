@@ -109,26 +109,12 @@ export class Stage {
         <span className="at">{Typography.curl(where.join(', '))}</span>
         {/* How deep under the ground the company is (the owner, 4 November), in levels (Depth.said). */}
         {frame.screen.place.depth && <span className="depth" data-id="depth">{Depth.said(frame.screen.place.depth)}</span>}
-        {/* Said where it is news; after, it fades where it stood, its room kept, so the heading neither blinks nor
-            moves (M22's third review, OR-53: the weather line appeared and then vanished). */}
-        <span className={`hour${Stage.fresh(frame) ? '' : ' stale'}`} aria-hidden={!Stage.fresh(frame) || undefined}>
+        {/* The hour, the weather and the date, kept in the heading once said, where they stood (OR-9898: a careful
+            reader saw the date drop out of the heading after an act). */}
+        <span className="hour">
           {Stage.when(frame).join(', ')}</span>
       </p>
     );
-  }
-  // The hour, the weather and the day are said where they are news (the owner's doctrine, 14 November: "Don't
-  // continually repeat the date, time, location, and other unchanged facts"): on coming to a place, and when they have
-  // changed since they were last said; not again under every act done where the company stands. Decided once a frame,
-  // so that the page drawn again says the same.
-  private static said?: string;
-  private static readonly fresher = new WeakMap<Frame, boolean>();
-  static fresh(frame: Frame): boolean {
-    if (!Stage.fresher.has(frame)) {
-      const hour = Stage.when(frame).join(', ');
-      Stage.fresher.set(frame, !!frame.leaf.moved || hour !== Stage.said);
-      Stage.said = hour;
-    }
-    return Stage.fresher.get(frame)!;
   }
   // What the company has to spend and to eat, said quietly under where and when, on every page of play (CL-66: it had
   // been drawn only by PlaceStage.You, which nothing rendered, so the purse was in the Book alone). A reading, not a

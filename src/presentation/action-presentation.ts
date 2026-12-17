@@ -6,6 +6,8 @@ export interface PublicChoice {
   interaction?: 'inventory' | 'training' | 'spell' | 'door' | 'search';
   id: string; name: string; time: number; encounter: boolean;
   description?: string; speaker?: string; category?: string; targets?: string[]; movement?: ExitDefinition;
+  // What doing it takes from the purse (ChoiceWording.costs): a talk opened never says it as it opens (OR-9890).
+  fee?: number;
 }
 // Author label templates name the parameters a player may see; the rest stay implied by the situation.
 export class ActionPresentation {

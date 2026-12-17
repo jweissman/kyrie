@@ -26,7 +26,9 @@ export interface Telling { text: string; detail: string; round: number; actor?: 
   parted?: { told: string; logged: string } }
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
-interface Blow { attack: Extract<CombatEvent, { type: 'attack' }>; damage?: Harm }
+// folded: where the blow's landing brought on harm besides its own (a mark's hook, OR-9894), each harm told in its one
+// number (damage, their sum).
+interface Blow { attack: Extract<CombatEvent, { type: 'attack' }>; damage?: Harm; folded?: Harm[] }
 
 // A fight as the company sees it: each exchange (someone acts, and what follows from it) told in a sentence or two,
 // "Elen hits the boar with the spear, for 4. The boar is knocked flat." The dice stay with the exchange, for whoever
@@ -90,7 +92,7 @@ export class CombatTelling {
     // told by its first alone, and the harm of the others taken as told, so that a turn said "for 6" and cost 10, or
     // "miss" and cost 2 (cold play 3, CL-13).
     const blows = CombatTelling.blows(rest);
-    const dealt = new Set<CombatEvent>(blows.flatMap(b => b.damage ? [b.damage] : []));
+    const dealt = new Set<CombatEvent>(blows.flatMap(b => [...b.damage ? [b.damage] : [], ...b.folded ?? []]));
     const acted = first?.type === 'action';
     const cause = CombatTelling.joined([...stepped, ...acted ? told.act(first, rest, blows) : []]);
     // Its target, where it is another than the actor (one fleeing is no "it").
@@ -277,14 +279,27 @@ export class CombatTelling {
       && !['bleed', 'physical', 'true'].includes(e.damageType) : CombatPresenter.update(e);
   }
   // Each attack of an act, and the harm it did: the first damage to its target after it, before the next attack.
+  // Harm that came of the blow besides its own, plain harm to the same target (a mark's hook: Hunter's Mark's prey
+  // takes 1d8 more of every attack), is the blow's: one number, the one the world applied, never "hits for 3 … is
+  // hurt, for 1" (the careful reader's cold run of 24 December, OR-9894). Harm of a kind of its own (fire, a bleed)
+  // is still told by its kind.
   private static blows(events: CombatEvent[]): Blow[] {
     return events.flatMap((e, i) => {
       if (e.type !== 'attack') { return []; }
       const next = events.findIndex((f, j) => j > i && f.type === 'attack');
-      const damage = e.success ? events.slice(i + 1, next < 0 ? undefined : next)
-        .find((d): d is Harm => d.type === 'damage' && d.target === e.target) : undefined;
-      return [{ attack: e, ...damage ? { damage } : {} }];
+      const own = e.success ? events.slice(i + 1, next < 0 ? undefined : next)
+        .filter((d): d is Harm => d.type === 'damage' && d.target === e.target) : [];
+      const [first, ...rest] = own, folded = rest.filter(d => CombatTelling.plain(d) && d.amount > 0);
+      if (!first) { return [{ attack: e }]; }
+      const last = folded.at(-1) ?? first;
+      const damage = folded.length ? { ...first, amount: first.amount + folded.reduce((n, d) => n + d.amount, 0),
+        rolled: first.rolled + folded.reduce((n, d) => n + d.rolled, 0), hp: last.hp } : first;
+      return [{ attack: e, damage, ...folded.length ? { folded: [first, ...folded] } : {} }];
     });
+  }
+  // Harm told as no more than being hurt (no kind of its own, never a bleed, nothing turned aside whole).
+  private static plain(d: Harm): boolean {
+    return d.modifiers?.resistance !== 1 && (!d.damageType || ['physical', 'true'].includes(d.damageType));
   }
   private consequence(e: CombatEvent): string | undefined {
     switch (e.type) {
@@ -338,7 +353,8 @@ export class CombatTelling {
     // Not "is not bleeding", which reads as news of how they are (the cold evaluation).
     if (e.against === 'bleed') { return `${who} does not bleed from it.`; }
     // In the condition's own words where it has them: "Wenna shrugs off the armor shred" had named a rule the player
-    // was never told (cold play 4, CL-48); "The blow does not tear Wenna's armour."
+    // was never told (cold play 4, CL-48); "Wenna's armour is cut, but holds." ("does not tear" beside a hit for 9
+    // had read as no harm done: OR-9894).
     const held = e.against ? CombatPresenter.told(e.against, 'held') : undefined;
     if (held) { return held.replaceAll('{target}', who); }
     // A state held off is said of the blow that would have laid it, as the bleeding is: "The old buck rat is not

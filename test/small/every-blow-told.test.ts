@@ -48,5 +48,17 @@ describe('every blow of a turn told', () => {
       against: 'stunned' } as unknown as CombatEvent;
     expect(told([...blow('claws', true, { amount: 3, hp: 6 }), save])).toContain('Wenna is not stunned by it.');
   });
+  // A blow on one marked as prey (Hunter's Mark: 1d8 more, its hook's own harm) is one number, the one the world
+  // applied: the careful reader's cold run of 24 December read "hits for 3 … is hurt, for 1" and could not tell what
+  // the world did (OR-9894).
+  it('tells a blow and the harm its landing brought on as one number', () => {
+    const hook = { type: 'damage', turn: 2, actor: 'w', target: 'w', rolled: 8, amount: 8, hp: 0,
+      damageType: 'true' } as const;
+    const text = told([...blow('claws', true, { amount: 4, hp: 8 }), hook]);
+    expect(text).toBe('The claws of the keeper of the vault catch Wenna, for 12.');
+    expect(text).not.toMatch(/is hurt/);
+    // Harm of a kind of its own is still told by its kind.
+    const fire = { ...hook, damageType: 'fire', amount: 3, rolled: 3, hp: 5 } as const;
+    expect(told([...blow('claws', true, { amount: 4, hp: 8 }), fire])).toMatch(/for 4\. Wenna takes 3 fire damage\./);
+  });
 });
-

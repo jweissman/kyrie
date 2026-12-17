@@ -18,6 +18,10 @@ export class Presses {
   // a wait: the fill says how long while it is held.
   static readonly ms = 650;
   static readonly tap: Press = { kind: 'tap' };
+  // What a held control says once a press has armed it, for every client that draws one: a second press takes it, as a
+  // hold does (OR-9898: a gold row held by its act, "Turn your back to the draught", had done nothing at a second press
+  // and said nothing of a hold).
+  static readonly armed = 'Hold it, or press again';
   static hold(take: string): Held { return { kind: 'hold', ms: Presses.ms, take }; }
   // The long one, held three to five seconds, for a commitment made once and celebrated (the owner, 28 November,
   // evening: "one final celebratory 'ultralong' press for 3-5 seconds or so to finalize our character"; OR-2228): the

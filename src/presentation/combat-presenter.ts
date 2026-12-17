@@ -14,7 +14,7 @@ export class CombatPresenter {
   // A condition's own words for starting or running out ("{target} holds up a light."), if it has them.
   // In the condition's own words, else the voice table's (data/voice/conditions.json): never its name and duration
   // ("Hild gains inspired for 3h": the cold playtest, CO-10).
-  // held: what is said where a save held it off ("The blow does not tear {target}'s armour."), where the voice has it.
+  // held: what is said where a save held it off ("{target}'s armour is cut, but holds."), where the voice has it.
   static told(id: string, when: 'begins' | 'ends' | 'held'): string | undefined {
     const resolved = Conditions.resolve(id);
     const voice = PresentationResources.voice<{ conditions: Record<string, Record<string, string>> }>('conditions')

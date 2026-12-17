@@ -1,0 +1,148 @@
+> look
+> look
+> shot
+> press A woman
+> press The Fox
+> press The Lantern
+> press The Lantern
+> press Hero
+> press Aristocrat
+> press Prince
+> press Hero
+> press Hero
+> press #13
+> shot
+> press #13
+> press Gytha
+> press Gytha
+> hold Set out into Greengrove
+> look
+> shot
+> press Talk to Wenna
+> press Ask Wenna how you came
+> press Ask Wenna who she is
+> press Take your leave
+> press Feel through the straw
+> press Turn your back
+> press Turn your back
+> shot
+> hold Turn your back
+> press Strike a match
+> shot
+> press Ask Wenna how to get out
+> press Ask Wenna Hale to go on
+> press toll-silver
+> press about Morrow
+> press Ask Wenna Hale to go on
+> press Take your leave
+> press Your character
+> press #1
+> press Bank the fire
+> press Take Kell
+> press To the wheel-race cellar
+> shot
+> press Cut Aled
+> press Gather up
+> press Your character
+> press #1
+> press Attack the race rats
+> shot
+> press Shoot with the shortbow
+> press Rat 1 — 3 in 4
+> press Attack with the battleaxe
+> press Attack with the battleaxe
+> press Go on
+> press Cut the bell-rope
+> press Take the iron bar
+> press Lever up
+> press The lenses
+> press Search: look closely
+> press Search here
+> look
+> press Talk: who is here
+> press Wenna Hale
+> press Ask again
+> press Take your leave
+> press Up to the mill yard
+> shot
+> press Tell Morrow he has no right
+> press Abilities
+> press Ensnare
+> look
+> press Attack with the battleaxe
+> press Attack with the battleaxe
+> press Attack with the battleaxe
+> press Shoot with the shortbow
+> press Attack with the battleaxe
+> look
+> press Shoot with the shortbow
+> press Attack with the battleaxe
+> press Attack with the battleaxe
+> press Abilities
+> press Hunter
+> look
+> press Attack with the battleaxe
+> press Attack with the battleaxe
+> press Shoot with the shortbow
+> press Go on
+> press The lenses
+> press Talk: who is here
+> press Wenna Hale
+> press Take your leave
+> press To Myriil
+> press The lenses
+> press Talk: who is here
+> look
+> press #2
+> press Ask what the matter
+> press Ask Myriil to go on
+> press Ask how the store keeps
+> press Trade
+> press Back
+> press Take your leave
+> press Talk: put away
+> press The compass
+> press More…
+> press More…
+> press To the market-place
+> shot
+> press To Arannis
+> press Talk to Arannis
+> press Say you are going up to the old stones
+> press Ask what work there is
+> press Ask whose boots
+> press Ask about the old woods
+> press Ask who drew the map
+> press Ask about the Company
+> press Ask Arannis to go on
+> press Take your leave
+> press Thamior
+> press Ask Thamior to go on
+> press Take your leave
+> press Watch Garrick
+> press Garrick Thorne: his hand
+> press Ask why he will not
+> press Take your leave
+> press Take up this aim
+> press To the market-place
+> press To the shrine of Arawn
+> press Talk to Dayereth
+> press Take your leave
+> press To the fallen stones
+> shot
+> press The lenses
+> press Look
+> look
+> press #5
+> press Put an ear
+> press Down to the stair
+> press light your candle
+> press Fill and light
+> press Talk to Laucian
+> press Take your leave
+> press Resolve to tell Arannis
+> press Up to the fallen stones
+> press To Arannis
+> press Tell Arannis the lamp
+> press Ask what work there is
+> press Take your leave

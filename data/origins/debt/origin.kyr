@@ -12,7 +12,11 @@ Module origin "What is owed" {
   // Once answered, the creditor's greeting is not said again.
   Relation spoke(group).
   Initially Set owed(loan) to 50. Initially Assert inDebtTo(party, creditor).
-  Observe owed at shop as feature when owed(loan) > 0 and watch(clock) < 2 "You owe {creditor} fifty coin, for {lost} and the oxen that went into the river at the ford last spring. {creditor} wrote to say so: by market day, ten days from now.".
+  // Told as the life begins wherever it begins (OR-9891: begun in the oubliette under the mill, a debt nobody had
+  // spoken of was first named when it was called in, fifty coin owed to the one who had paid for the ride): what is
+  // owed, to whom and for what, said once and kept in the journal.
+  Entity owing: fact "Fifty coin owed to {creditor}, by market day.".
+  Rule owed_said when owed(loan) > 0 and not knows(party, owing) says "You owe {creditor} fifty coin for {lost}, by market day." teaches owing { }
   // Come in off the road, the town named: the opening had told what was owed and never where (its critique).
   Observe arrival at shop as feature when watch(clock) < 1 "{homename} has not changed. You come in with your head down, past faces that knew you once, and go straight to {creditor}'s door.".
   Observe sees near creditor when owed(loan) > 0 and watch(clock) < 2 and not spoke(party) "'{protagonist},' says {creditor}, and does not get up. 'Fifty coin, by market day. You'll have heard I said so.'".
@@ -49,7 +53,15 @@ Module origin "What is owed" {
     Says "'Done,' says {creditor}. The tally says five days on, and five coin more.".
     On discuss { Assert extended(actor). Increase owed(loan) by 5. }
   }
-  Topic pay with creditor "Pay {creditor} your debt" when owed(loan) > 0 and quantity(actor, gold) >= owed(loan) once {
+  // Paid by one {creditor} will not deal with for something else (Morrow's ride, the oubliette's), the debt is square
+  // and the rest is not: no smile (OR-9897: "We're square", a smile, and then nothing served).
+  Topic pay_cold with creditor "Pay {creditor} your debt" when owed(loan) > 0 and quantity(actor, gold) >= owed(loan)
+    and refusesService(creditor, actor) and not called(actor) once {
+    Says "'That is the debt,' says {creditor}, without a smile.".
+    On discuss { Decrease quantity(actor, gold) by owed(loan). Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor). }
+  }
+  Topic pay with creditor "Pay {creditor} your debt" when owed(loan) > 0 and quantity(actor, gold) >= owed(loan)
+    and not refusesService(creditor, actor) once {
     Says "{creditor} counts it twice, and sweeps it into the drawer. 'We're square.' For the first time, a smile.{after}".
     On discuss { Decrease quantity(actor, gold) by owed(loan). Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor).
       Assert knows(actor, named). Assert knows(actor, found). }

@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import type { Choice } from '../../../src/presentation/choice-list';
 import type { Mark } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
@@ -53,7 +53,11 @@ export class Act {
     const repeat = Presses.again(s.frame?.repeat, c.command);
     // Or one its act says is held (Press: the oubliette's shelter from the draught, its last match held long).
     const press = repeat?.press ?? (Presses.held(c.press) ? c.press : undefined);
-    const held = HeldPress.use(press, { read: Act.none, take: () => draw.app.choose(c, !!repeat) });
+    // A press arms it and says so; a second press while armed takes it, as a hold does (Press: OR-9898).
+    const [armedBy, arm] = useState<string>(), primed = !!press && armedBy === (press ? `${c.id}:${press.take}` : '');
+    const take = () => { arm(undefined); draw.app.choose(c, !!repeat); };
+    const held = HeldPress.use(press, { read: () => { if (primed) { take(); } else { arm(`${c.id}:${press!.take}`); } },
+      take });
     // Words a player can read, or the row is not drawn (RowWords; the owner, 20 November, P0): a row's own, else its
     // choice's whole words; a glyph (a likeness, the fight's reticle on its card) the words of the act it is the face
     // of, or what it is said to be.
@@ -68,7 +72,8 @@ export class Act {
         aria-expanded={opens ? draw.open.has(c.id) : undefined} data-taken={taken} aria-label={said}
         onClick={i >= 0 ? Act.click.bind(null, draw.app) : Act.direct.bind(null, draw.app, c)}
         {...press ? held : {}}>
-        {children ?? <><span className="row-label">{Typography.curl(words)}</span>{repeat && !warned
+        {children ?? <><span className="row-label">{Typography.curl(words)}</span>{primed && !warned
+          ? <RowAside.View note>{Presses.armed}</RowAside.View> : repeat && !warned
           ? <RowAside.View note>{repeat.press.take}</RowAside.View> : c.note
           && !warned && <RowAside.View note>{Typography.curl(c.note)}</RowAside.View>}</>}
         {tags.map(m => <span key={m.kind} className={`mark-tag mark-${m.kind}${m.danger ? ` danger-${m.danger}` : ''}`}>
@@ -140,6 +145,5 @@ export class Act {
     if (choice) { app.setState({ cursor: i, keyed: false }); app.choose(choice); }
   }
   private static direct(app: ReaderApp, c: Choice) { app.choose(c); }
-  private static none(): void { /* a press of a repeat reads nothing: it is held to be done again */ }
   private static open(app: ReaderApp, e: MouseEvent<HTMLButtonElement>) { app.show(e.currentTarget.dataset.view as View); }
 }

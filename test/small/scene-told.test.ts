@@ -75,4 +75,16 @@ describe('what the scene tells', () => {
     expect(t.leaf.glanced?.stayed).toBe(true);
     expect(part(told, 'setting')!.look).toBe(true);
   });
+  // Gone on from a fight's page, the place tells what came after the fight: its frame's telling is asked with the fight
+  // still on it, so that the page, which goes on from the fight by that frame, has it (the careful reader's cold run of
+  // 24 December, OR-9892: the toll-silver's thirty coin and Aled's words, after Morrow yielded, were on no page).
+  it('is asked with a fight\'s last frame, and tells what came after the fight, its blows left to its page', async () => {
+    const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
+    t.look();
+    const leaf = { ...t.leaf, exchange: { lines: [{ kind: 'fight', text: 'The fight is won over Captain Morrow.' },
+      { kind: 'event', text: 'You gain 30 coin.' }], notes: [], tone: 'fight', held: true } } as unknown as Frame['leaf'];
+    const told = QuestionAsked.settle(t.session, { screen: t.screen, leaf, combat: { outcome: 'won' } } as Frame).told;
+    const happened = part(told, 'happened')!;
+    expect(happened.lines.map(l => l.text)).toEqual(['You gain 30 coin.']);
+  });
 });

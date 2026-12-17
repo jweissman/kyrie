@@ -200,7 +200,8 @@ export class TownTally {
     const w = words[j.kind], up = TownTally.up;
     return { j: j.id, tier: String(j.tier), pay, room: j.room, fact: up(w.fact!), offer: w.offer!, aim: up(w.aim!),
       owed: `Tell ${K} at the board: ${pay} coin are owed.`, told: w.told!,
-      paid: `'${pay} coin,' says ${K}, and chalks a mark by your name.`,
+      // The coin counted out where it is paid (OR-9896: "chalks a mark" had left it to the next page's purse to say).
+      paid: `'${pay} coin,' says ${K}, counting them into your hand.`,
       closed: j.tier === 1 ? 'Ten to join.' : j.tier === 2 ? 'A delver\'s work, that.' : 'A warden\'s work, that.',
       given: w.given ?? '', spent: w.spent ?? '',
       unfit: j.kind === 'lamp' ? `'Not work for one of your house,' says ${K}.`

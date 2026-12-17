@@ -1,3 +1,4 @@
+import { ChoicePrice } from '../presentation/choice-price';
 import type { Choice } from '../presentation/choice-list';
 import type { Counter } from '../presentation/trade-model';
 import { Words } from '../presentation/words';
@@ -67,7 +68,9 @@ export class TradeQuestion {
       const versus = k.versus;
       const priced: Priced = { coin: w.price, left: w.stock, ...versus ? { versus } : {},
         ...!k.command && w.price > purse ? { dear: true as const } : {} };
-      return { ...k, label: each ? `${w.buy!.label} ${k.label}` : k.label, priced,
+      // Its price said once, beside it (OR-9897: a ware that could not be had now read "A torch — 1 coin — 1 coin").
+      const label = ChoicePrice.unsaid(each ? `${w.buy!.label} ${k.label}` : k.label, `${w.price} coin`);
+      return { ...k, label, priced,
         ...w.use && !k.note ? { note: w.use } : {} };
     });
   }

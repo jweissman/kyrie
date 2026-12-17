@@ -501,10 +501,10 @@ export class ActionFeedbackView {
   // mother", she had been left with "You take your leave of Jassin Galanodel" (M17-93).
   private static attempt(campaign: Campaign, event: CampaignEvent, before: PlayerSnapshot): string {
     const action = campaign.operator(event.action)!, offered = before.choices.filter(c => c.id === event.action);
-    const said = offered.length === 1 ? offered[0]!.name
-      : PlayerView.aliased(campaign.world, action.name, new Set(before.knowledge.map(k => k.id)));
+    const world = campaign.world, said = offered.length === 1 ? offered[0]!.name : PlayerView.aliased(world,
+      PlayerView.measured(world, action.name, action.bindings), new Set(before.knowledge.map(k => k.id)));
     const kin = Object.values(action.bindings ?? {})
-      .map(id => [ObservationText.label(campaign.world, id), Telling.called(campaign, id)] as const)
+      .map(id => [ObservationText.label(world, id), Telling.called(campaign, id)] as const)
       .filter(([name, word]) => name !== word);
     const told = this.own(campaign, action, kin.reduce((t, [name, word]) => t.replaceAll(name, word), said));
     return told === said ? said : `${told.charAt(0).toUpperCase()}${told.slice(1)}`;

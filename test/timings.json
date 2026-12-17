@@ -2131,6 +2131,7 @@
     "test/small/talk-digit-settle.test.ts": 2,
     "test/small/talk-how.test.ts": 271,
     "test/small/talk-learned.test.ts": 740,
+    "test/small/talk-opened-pays-nothing.test.ts": 847,
     "test/small/talk-roll-said.test.ts": 1524,
     "test/small/talk-typed.test.ts": 733,
     "test/small/talk-weight.test.ts": 636,

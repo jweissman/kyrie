@@ -54,6 +54,9 @@ export interface Act {
   // What it costs, or a sale fetches, in coin, where its words say so ("— 2 coin"): read by every client from here,
   // never from the words (AR-05).
   price?: number;
+  // What doing it takes from the purse, whatever its words say (ChoiceWording.costs): a talk opened never says such a
+  // word as it opens (OR-9890).
+  costs?: number;
   // A question asked once more (the language's copy of a topic, its `again`: WorldConstructs.recall), which tells only
   // what was told: drawn spent, never led with (AR-05: it had been known by its command's spelling).
   again?: true;

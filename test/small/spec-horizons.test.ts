@@ -184,6 +184,7 @@ import kept from '../../ratchets.json';
 // world onto a tiny one on the services.
 // +1: the adit's three statements in the script dialect (a member put at risk, the catalog's bread eaten), on the
 // belongings (adit-1224, OR-9162).
+// +1: a talk opened that pays nothing, its payment its own row, on the probing (run1fix-1224, OR-9890).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

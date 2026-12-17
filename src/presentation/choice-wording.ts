@@ -55,6 +55,10 @@ export class ChoiceWording {
     if (theirs) { name += ` · ${theirs}'s, not yours`; }
     return name;
   }
+  // What the act takes from the purse when it comes off, a hire's fee its own row's (see word).
+  static costs(world: World, action: Operator, player?: string): number {
+    return action.schema === 'recruit' ? 0 : this.fee(world, action, player);
+  }
   // What the act takes from the company's coin when it comes off (Decrease quantity(actor, gold) by …).
   private static fee(world: World, action: Operator, player?: string): number {
     const actor = action.bindings?.actor ?? player ?? 'party';

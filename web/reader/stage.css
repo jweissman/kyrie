@@ -12,8 +12,8 @@
   letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
 .when .at { color: var(--ivory); }
 /* The hour said once where it is news, then gone quietly where it stood (see Stage.When). */
-.when .hour { transition: opacity 900ms var(--ease) 1200ms; }
-.when .hour.stale { opacity: 0; }
+/* The hour and the date stay in the heading once said (OR-9898: a careful reader saw the date drop out of it after an
+   act, and the heading move): no longer news, they are still where they stood. */
 .when .depth { color: var(--ivory); }
 /* The purse, quiet under where and when (CL-66). */
 .stage-purse { margin: 2px 0 0; font: 500 11.5px/1.5 var(--do); letter-spacing: .06em; color: var(--dim); }

@@ -115,6 +115,7 @@ export class EngineWordFamilies {
     ['src/presentation/place-facets.ts', /travel:/, 'requests'],
     ['src/presentation/player-view.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/player-view.ts', /\\\{\[\^\}\]\*\\\(/, 'shaping'],
+    ['src/presentation/player-view.ts', /PlayerView\.slot\.test/, 'word-review'],
     ['src/presentation/player-view.ts', /origin__/, 'kind-by-name'],
     ['src/presentation/player-view.ts', /\[a-z0-9_\]\+\$/, 'shaping'],
     ['src/presentation/presence.ts', /this\.test\(world|ModuleWriter\.call/, 'world-query'],

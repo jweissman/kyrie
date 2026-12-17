@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Held } from '../../../src/presentation/press';
+import { Presses, type Held } from '../../../src/presentation/press';
 import { Typography } from '../../../src/presentation/typography';
 import { ChoiceRow } from '../stage/choice-row';
 import { HeldPress } from '../held-press';
@@ -24,7 +24,7 @@ export class SetOut {
     };
     const pressed = HeldPress.use(made?.press, { read: () => { if (armed) { make(); } else { arm(true); } }, take: make });
     return <ChoiceRow.Button className="composed-row set-out" data={{ option: 'set-out' }} label={Typography.curl(name)}
-        aside={armed && !done ? 'Hold it, or press again' : ''} number={1} plain={done ? 'chosen' : 'neutral'}
+        aside={armed && !done ? Presses.armed : ''} number={1} plain={done ? 'chosen' : 'neutral'}
         own={{ 'data-nav': true, 'data-considered': true, ...pressed, ...done ? { 'data-made': true, 'aria-busy': true } : {} }} />;
   }
 }

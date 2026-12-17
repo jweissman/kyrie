@@ -4,6 +4,7 @@ import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-
 import type { Told } from '../presentation/narrator';
 import { PlayTranscript, type Said } from './play-transcript';
 import type { Entry } from '../creation/protocol';
+import { PlayCensus } from '../presentation/play-census';
 
 // What the company perceived before a command, read before the act: as a journey's leg perceives (a glimpse, which
 // reads no more than the leg's ways: PlayerView.glimpse), or as any other act does.
@@ -18,7 +19,15 @@ export class CommandTelling {
     readonly feedback: ActionFeedback) {}
   static of(campaign: Campaign, event: CampaignEvent, before: Before): CommandTelling {
     const after = PlayerView.seen(campaign, before.leg);
-    return new CommandTelling(event, before.seen, after, ActionFeedbackView.read(campaign, event, before.seen, after));
+    const feedback = ActionFeedbackView.read(campaign, event, before.seen, after);
+    CommandTelling.filled([feedback.attempt, feedback.result], event.action);
+    return new CommandTelling(event, before.seen, after, feedback);
+  }
+  // No act is told, nor kept in the story, by words with a slot left unfilled ("{fee(service)} coin": the owner's play
+  // of 24 December, OR-9895): under test the throw is the spec's to see, in play counted and the telling kept.
+  static filled(texts: readonly (string | undefined)[], command: string): void {
+    const unfilled = texts.find(t => t && PlayerView.slot.test(t));
+    if (unfilled) { PlayCensus.refused(new Error(`Unfilled slot in the telling of ${command}: ${unfilled}`), 'telling', command); }
   }
   // Whether the company is somewhere else after it.
   get moved(): boolean { return this.before.location?.id !== this.after.location?.id; }
@@ -26,8 +35,10 @@ export class CommandTelling {
   // was chosen; where the company came, when, from this telling.
   entry(said: Pick<Said, 'id' | 'said' | 'move' | 'named'>): Entry {
     const at = this.after.location;
-    return PlayTranscript.entry(this.event, this.feedback, { ...said, moved: this.moved, place: at?.id ?? '',
+    const entry = PlayTranscript.entry(this.event, this.feedback, { ...said, moved: this.moved, place: at?.id ?? '',
       placeName: at?.name ?? '', elapsed: this.event.elapsed });
+    CommandTelling.filled([entry.title, entry.said], this.event.action);
+    return entry;
   }
   // The command as the narrator tells it (Narrator.leaf), echoed in the client's words for what was chosen (said).
   told(said?: string): Told {

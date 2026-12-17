@@ -350,9 +350,12 @@ export class Doable {
     // A talk led for a question or an act of theirs is called by what it does (TB-01: it does that act), in the world's
     // whole words (LedWords), a stranger's by both, the talk first (CL-45): the act's words from within the talk, else
     // the scene's (MT-18: the runner had said them, the engine nothing).
-    const within = led && at.led !== false && c && (act?.unmet || (!!c.command && c.does === 'talk_to'))
-      ? (Attending.all(c.children ?? []).find(k => k.command === led) ?? [...at.tree.values()]
-        .find(k => k.command === led))?.label : undefined;
+    // Never by a word that costs coin (OR-9890): the talk is called a talk, and the payment is its own row within it.
+    const inner = led && at.led !== false && c && (act?.unmet || (!!c.command && c.does === 'talk_to'))
+      ? Attending.all(c.children ?? []).find(k => k.command === led)
+        ?? [...at.tree.values()].find(k => k.command === led)
+      : undefined;
+    const within = inner && !inner.costs ? inner.label : undefined;
     const asked = within && (act?.unmet ? within : act?.words?.[led!] ?? within);
     const full = c?.alone || label, under = c ?? at.commands?.get(act?.command ?? at.command ?? id);
     const offered = act?.command ?? at.command, journey = offered?.startsWith('travel:') ? offered : undefined;

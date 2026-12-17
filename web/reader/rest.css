@@ -739,8 +739,6 @@
   line-height: 1.2; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .when { gap: 0 8px; font-size: 10.5px; line-height: 1.4;
   letter-spacing: .02em; text-transform: none; }
-/* An hour no longer news keeps no room here (see Stage.When): the head is already drawn otherwise. */
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .when .hour.stale { display: none; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar :is(.stage-purse, .stage-aim) { display: inline;
   margin: 0; font-size: 10.5px; line-height: 1.4; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .stage-purse + .stage-aim::before { content: ' · '; }
