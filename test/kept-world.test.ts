@@ -55,13 +55,21 @@ describe('a game kept in the browser', () => {
     const session = (host as unknown as { session: PlaySession }).session;
     // Out to a march-stone by the ways the page offers, where the country beyond is drawn: the world then grows past
     // what the browser has room for.
-    for (const [, to] of GeneratedWorld.path(session, 'edge_west')) {
+    const path = GeneratedWorld.path(session, 'edge_west');
+    for (const [, to] of path) {
       if (to === 'region__edge_west') { store.limit = store.used + 400_000; }
       await host.handle({ kind: 'travel', destination: to });
       await settle();
     }
     expect(session.campaign.installed.length).toBeGreaterThanOrEqual(18);
-    const wait = () => host.handle({ kind: 'perform', command: 'wait' });
+    // A command more, and another: back down the road from the march and out to it again, not a wait there, where
+    // the road's footpads may stand and fall on a company that waits (OR-9580: they keep to the marches).
+    const back = path.at(-2)?.[1] ?? 'region__s1_green';
+    let out = false;
+    const wait = () => {
+      out = !out;
+      return host.handle({ kind: 'travel', destination: out ? back : 'region__edge_west' });
+    };
     await wait(); await settle();
     // Not kept beside the world before: what the browser has is the game as it last was whole.
     const stale = ReaderStore.read()!, staleState = JSON.parse(await SaveCodec.unpack(stale.text)) as { world: string };
