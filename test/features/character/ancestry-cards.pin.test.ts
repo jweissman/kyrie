@@ -45,9 +45,12 @@ describe('Character › Ancestries as cards beside the menu, each a page of the 
     expect(page).toContain('<span>The Imbarion</span><span>Ancestries</span>');
     expect(page).toMatch(/<h2 class="book-title">Elf<\/h2>/);
     expect(page).toMatch(/<p class="book-lede">Elves of the frontier woods/);
-    // One continuous account, never under heads (OR-8552).
+    // One continuous account, never under heads (OR-8552); what more its records tell after it, each under its own
+    // head (OR-9721).
     expect(page).toMatch(/<p class="book-para">Elves are few, and fewer in the open country\. Pale or nut-brown/);
-    expect(page).not.toContain('run-in');
+    const heads = [...page.matchAll(/<b class="run-in">([^<]+)\. <\/b>/g)].map(m => m[1]);
+    expect(heads).toEqual(['Neighbours', 'As the towns tell it']);
+    expect(page.indexOf('run-in')).toBeGreaterThan(page.indexOf('Humans think them proud'));
     expect(page).toMatch(/<dt>Ages<\/dt><dd>Grown at a hundred/);
     expect(page).toMatch(/<h4>Born with<\/h4>.*Keen Senses/);
     // It takes nothing of its own: no row of the four's look at its foot (OR-8367); the four beside it take it, by a
