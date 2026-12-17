@@ -200,7 +200,7 @@ describe('a placement held near with no day', () => {
   // takes it up; the bell and the fold are held on past the first act, through the sixty-four hours on Lowmouth green,
   // until a way offered goes to a place each binds; taken up between frames then, what the world installed whole
   // holds, step by step; a game kept meanwhile holds them as they are, and its record replays.
-  it('waits until it is come to, and is what the world whole holds, waits until it is come to, and is what the world whole holds', async () => {
+  it('waits until it is come to, and is what the world whole holds', async () => {
     const file = source.resolve(`${root}/world.campaign.json`);
     const manifest = JSON.parse(await source.read(file)) as { lazy: { id: string }[] };
     const near = new OverlayBundleSource(source, { [file]: JSON.stringify({ ...manifest, start: 'home__far_green',
