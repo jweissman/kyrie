@@ -53,8 +53,8 @@ describe('a field nothing reads', () => {
 describe('a reference-only ability', () => {
   const referenceOnly = Object.keys(Canon.abilities).filter(id => CanonRuntime.referenceOnly(id)).sort();
   it('is every ability with no effect but the moves the rules resolve themselves', () => {
-    expect(referenceOnly).toEqual(['create_poison', 'dispel_magic', 'goodberry', 'image', 'minor_image', 'weird',
-      'zephyrwild']);
+    // Zephyrwild plays since its caster and allies are read as the whole company (OR-9873).
+    expect(referenceOnly).toEqual(['create_poison', 'dispel_magic', 'goodberry', 'image', 'minor_image', 'weird']);
     expect(CanonRuntime.referenceOnly('wait')).toBe(false);
   });
   it('is not offered in a fight, learned, granted or prepared', () => {
