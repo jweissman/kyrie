@@ -54,3 +54,16 @@ Feature: Generated stories that play authored patterns with local people, places
     How: a census first, file by file and kind by kind; then codemods where the change is mechanical and a reading
       where it is not; the reference adventures first
     When: M23, World
+
+  @OR-9742 @P1 @requirement
+  Scenario: A command carries its authored lineage into history
+    Wanted: A command carries its authored lineage into history: the conformed action names its authored semantic
+      record, source span and role or phase within the construct (stable identities only, resolved against the
+      installed module), so that one causal spine runs Kyr → command → history, where ActionIdentity holds only
+      installation and declaration and scene lowering keeps a separate origin map. Acceptance: one oubliette command
+      of each kind (an incident opened, a talk choice, an incident resolved, the situation's turn or end), from whose
+      command result inspect answers where it was authored, which situation or incident it served, who was bound, what
+      changed, which phase advanced and what was told | the owner's architecture review, 24 December
+      (asks/2026-12-24-arch-review.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments

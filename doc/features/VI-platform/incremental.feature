@@ -944,3 +944,13 @@ Feature: Incremental computation
       lists are replaced whenever who is in a group changes (Membership), never changed where they lie, so the
       checkpoint copies the record and shares the lists. Held by asks-oracle's 589 lines byte for byte with every list
       frozen at each of its walks' 692 checkpoints (none written in place)
+
+  @OR-9743 @P2 @direction
+  Scenario: The presenter graph takes the expensive stable queries one at a time
+    Wanted: The presenter graph (src/presentation/presenter-graph.ts, used today by ChartModel alone) takes the
+      presenter's expensive stable queries one at a time, by the timing profile: cast seating, known ways and journey
+      planning, aim leads and continuity, legal-action grouping, then broader frame components; invalidated by
+      connecting WorldReads to the structured command delta (OR-9505), never by another invalidation framework; never
+      a wholesale conversion | the owner's architecture review, 24 December (asks/2026-12-24-arch-review.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments

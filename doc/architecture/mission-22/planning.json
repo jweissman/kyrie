@@ -312,8 +312,31 @@
    "OR-8570",
    "OR-8578",
    "OR-8574",
-   "OR-8575", "OR-8659", "OR-8660", "OR-8700", "OR-8701", "OR-8715", "OR-8716", "OR-8718", "OR-8721", "OR-9160", "OR-8722", "OR-8726", "OR-8730", "OR-8731", "OR-8744", "OR-8770",
-   "OR-8823", "OR-8825", "OR-8827", "OR-8860", "OR-8923", "OR-8924", "OR-8980", "OR-8981", "OR-9574",
+   "OR-8575",
+   "OR-8659",
+   "OR-8660",
+   "OR-8700",
+   "OR-8701",
+   "OR-8715",
+   "OR-8716",
+   "OR-8718",
+   "OR-8721",
+   "OR-9160",
+   "OR-8722",
+   "OR-8726",
+   "OR-8730",
+   "OR-8731",
+   "OR-8744",
+   "OR-8770",
+   "OR-8823",
+   "OR-8825",
+   "OR-8827",
+   "OR-8860",
+   "OR-8923",
+   "OR-8924",
+   "OR-8980",
+   "OR-8981",
+   "OR-9574",
    "OR-9575"
   ],
   "outside": {
@@ -430,6 +453,16 @@
     "id": "OR-8672",
     "owner": "The lead (Instruments), first in the next revision: the nightly is the slice's own walks",
     "accept": "main's nightly green, or each spec still red named with its row and moved out of the gating jobs with why"
+   },
+   {
+    "id": "OR-9660",
+    "owner": "The lead, with the defects helper (hang-1223): the owner's P0 of 23 December",
+    "accept": "the owner's record from the device names the boundary the hang stops at, and the mend at that boundary is proved by the cheapest rung that reproduces it; the flight recorder and watchdog (OR-9661) are its instruments"
+   },
+   {
+    "id": "OR-9503",
+    "owner": "The maturity helper (commanded-1224), first: the architecture review of 24 December (asks/2026-12-24-arch-review.md); OR-9505 next, then OR-9162 and OR-9506 in the World stream",
+    "accept": "one submitted value, one committed command, one receipt, one transcript step, one sealed projection for every client (page, terminal, runner, serve, autoplay); perform and leg private or gone, a source gate that no client calls them; no client rebuilds feedback from campaign state"
    }
   ],
   "platform": [
@@ -442,9 +475,18 @@
     "id": "OR-8706",
     "owner": "The lead (Instruments), the owner's urgent ask of 18 December: the inner loop one programme",
     "accept": "what check:fast and test:small prove and cost, measured; the tests tiered by what they start, each tier's cost held by a ratchet; the slow specs made cheaper at the lowest tier that proves their claim"
+   },
+   {
+    "id": "OR-9547",
+    "owner": "The maturity helper, beside OR-9503",
+    "accept": "the complete census of the engine's reads of words, each classed (semantic inference, formatting, diagnostics, catalog); every semantic read replaced by an explicit field at the layer that knows the meaning, family by family"
    }
   ],
   "urgent": [
+   {
+    "id": "OR-9660",
+    "why": "P0 and a beta exit blocker (the owner, 23 December)"
+   }
   ]
  }
 }
