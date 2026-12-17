@@ -9,6 +9,7 @@ import { PlayerFrame } from './player-frame';
 import { Aspects } from './aspects';
 import { PileLead } from './pile-lead';
 import { HeldActs } from './held-acts';
+import { DoableJourneys } from './doable-journeys';
 import type { Aspect, Mark, Promoted, Why } from './glance-types';
 
 // The kinds of act a player is offered, few enough to read at a glance (the owner, 14 November: a taxonomy of ten or
@@ -52,6 +53,13 @@ export class Offers {
   // shouldn't be three 'light a torch' items unless there's really nothing else to do"): of the lights led, the first
   // alone (the best means at hand, as the reasons rank it), the others the rest's, a lens away, wherever something
   // other than lighting is to be done here (the dark stair had offered three ways to make light and no way in).
+  // The ways into another hex, and the journeys whose way leaves it, the map carried or not (DoableJourneys.beyond,
+  // OR-9840).
+  private static crossing(live: Candidate[], screen?: Screen): Set<string> {
+    if (!screen) { return new Set(); }
+    return new Set([...screen.exits.filter(e => e.crosses).map(e => e.id),
+      ...live.filter(c => DoableJourneys.beyond(screen, c)).map(c => c.choice)]);
+  }
   private static distinct(led: Offered[], live: Candidate[]): Offered[] {
     const lit = led.filter(o => o.type === 'light');
     if (lit.length < 2 || !live.some(c => this.types[c.kind] !== 'light')) { return led; }
@@ -92,7 +100,7 @@ export class Offers {
     const bare = !led.length && !live.some(c => c.whys.length);
     // A way into another hex is the map's (the owner, 25 November): never a filler of the four, which would open the
     // map beside the map's own row ("Open the map" and "Open the world map" on one landing); only what leads there.
-    const crossing = new Set(screen?.exits.filter(e => e.crosses).map(e => e.id) ?? []);
+    const crossing = this.crossing(live, screen);
     // Nor a way the aim to take up leads by, beside it (OR-6901: HeldActs.with).
     const taking = HeldActs.taken(led, screen);
     // Of a kind not yet shown first; and where the scene has fewer than four kinds, the next of any (four waits in a

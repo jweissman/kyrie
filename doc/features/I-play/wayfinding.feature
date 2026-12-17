@@ -149,6 +149,21 @@ Feature: Wayfinding and bearings
     In: a row no client draws
     Test: leads in gold to the map once the map is carried
 
+  Scenario: is never led by the scene with no aim of it: the causeway west is the map's
+    Spec: test/small/beyond-the-hex.test.ts
+    In: a way beyond the hex, the map carried
+    Test: is never led by the scene with no aim of it: the causeway west is the map's
+
+  Scenario: is led only as the aim's step, in gold to the map
+    Spec: test/small/beyond-the-hex.test.ts
+    In: a way beyond the hex, the map carried
+    Test: is led only as the aim's step, in gold to the map
+
+  Scenario: a life on talirawe with the map carried is led by the page to no way beyond the hex
+    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    In: World › The town leads out
+    Test: a life on talirawe with the map carried is led by the page to no way beyond the hex
+
   Scenario: leads a son come home to a map within the hex he began in, by drawn rows alone, then across it
     Spec: test/features/world/openings-in-the-hex.pin.test.ts
     In: World › Openings in the hex

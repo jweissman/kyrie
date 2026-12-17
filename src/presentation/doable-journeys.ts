@@ -97,8 +97,12 @@ export class DoableJourneys {
   // carried): one across a country drawn in hexes, which is the map's alone (the owner, 25 November). The aim's step
   // that is such a journey is said, not gold (AimContinuity: OR-7112): gold on a row no client draws is dead gold.
   static unmapped(screen: Screen, command?: string): boolean {
+    return !Surfaces.has(screen, 'the_map') && this.leaves(screen, command);
+  }
+  // Whether a journey leaves the hex, the map carried or not (in a country drawn in hexes).
+  private static leaves(screen: Screen, command?: string): boolean {
     const to = /^travel:(.+)$/.exec(command ?? '')?.[1];
-    if (!to || !screen.region?.land?.tracts || Surfaces.has(screen, 'the_map')) { return false; }
+    if (!to || !screen.region?.land?.tracts) { return false; }
     // By the journey's own word where the screen lays it (Destination.crosses, by the hexes its stops lie in).
     const laid = [...screen.around ?? [], ...screen.destinations ?? []].find(d => d.id === to);
     return laid ? !!laid.crosses : this.crosses(screen, to);
@@ -108,12 +112,29 @@ export class DoableJourneys {
   // the four, the ways or the lenses, and never what a walker takes (the owner, 2 December: "openings stay in the
   // hex"; one projection): its gold had been dead, and the walkers had walked it where a player could not (OR-7280).
   static undrawn(screen: Screen, row: { command?: string; exit?: string }): boolean {
-    if (!screen.region?.land?.tracts || Surfaces.has(screen, 'the_map')) { return false; }
-    if (this.unmapped(screen, row.command)) { return true; }
+    return !Surfaces.has(screen, 'the_map') && this.beyond(screen, row);
+  }
+  // Whether a row of the glance goes beyond the hex, the map carried or not: a journey across it, or a way walked into
+  // another hex. Once the map is carried such a row is still the map's alone, never a lead of the scene's, but where it
+  // is the aim's step, which leads in gold to the map (the owner, 25 November; OR-9840: the town's glance on talirawe
+  // had led the road out, the edge of the country and Icelake hexes off once a map was carried).
+  static beyond(screen: Screen, row: { command?: string; exit?: string }): boolean {
+    if (!screen.region?.land?.tracts) { return false; }
+    if (this.leaves(screen, row.command)) { return true; }
     const exit = row.exit ? screen.exits.find(e => e.id === row.exit) : undefined;
     return !!exit?.crosses
       || (!!row.command && screen.exits.some(e => e.crosses && e.acts.some(a => a.command === row.command)));
   }
+  // The rows the scene may lead with: none beyond the hex (see beyond) but the aim's own way, a candidate for its
+  // reasons (the aim's step, its journey, what it names, the way toward it), a lead once it is gold (continues).
+  static within<T extends { command?: string; exit?: string; whys?: readonly string[]; continues?: true }>(
+    screen: Screen, rows: T[], gold = false): T[] {
+    return rows.filter(r => this.aims(r, gold) || !this.beyond(screen, r));
+  }
+  private static aims(r: { whys?: readonly string[]; continues?: true }, gold: boolean): boolean {
+    return !!r.continues || (!gold && !!r.whys?.some(w => DoableJourneys.aim.has(w)));
+  }
+  private static readonly aim: ReadonlySet<string> = new Set(['advance', 'bound', 'named', 'toward']);
   // The rows a client draws (none undrawn).
   static drawn<T extends { command?: string; exit?: string }>(screen: Screen, rows: T[]): T[] {
     return rows.some(r => this.undrawn(screen, r)) ? rows.filter(r => !this.undrawn(screen, r)) : rows;
