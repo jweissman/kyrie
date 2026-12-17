@@ -466,3 +466,8 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep
     Test: leads the Spectrum's walk to the stair under the fallen stones, and to a fight below it
+
+  Scenario: says what stands, never gold, once the sister's cloak-pin is found and nothing is followed
+    Spec: test/features/world/gold-past-the-errand.pin.test.ts
+    In: World › Gold past the errand
+    Test: says what stands, never gold, once the sister's cloak-pin is found and nothing is followed
