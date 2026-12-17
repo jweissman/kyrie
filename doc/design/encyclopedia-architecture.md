@@ -43,7 +43,7 @@ a title, a description even on a phone, and a quiet line of detail. The Callings
 not in place of its emblem. Below the subject cards is the whole book's index: its parts, chapters and their entry
 counts, and every major heading and group linked to its place.
 
-**Set as an early manual** (OR-9570, EncyclopediaManual). Every listing, creatures and peoples included, runs in two
+**Set as an early manual** (OR-9620, EncyclopediaManual). Every listing, creatures and peoples included, runs in two
 hyphenated columns ruled between, the handbooks of 1978 to 1981 its model. The columns are ragged right, not justified
 as the old manuals' were: the page's rule against rivers (OR-7500) holds in the books too. On a phone, one column. A
 listing is set in spreads of about a screen and a half (EncyclopediaManual.spreads), each balanced on its own and ruled

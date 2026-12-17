@@ -88,7 +88,7 @@ export class EncyclopediaHtml {
     return this.entry(e).replace(/<h3>([\s\S]*?)<\/h3>/, (_, named: string) =>
       `<h3><a class="entry-name" href="${href}">${named}</a></h3>`);
   }
-  // A listing in the manual's spreads (EncyclopediaManual.spreads, OR-9570), a long entry's run on.
+  // A listing in the manual's spreads (EncyclopediaManual.spreads, OR-9620), a long entry's run on.
   private spread(entries: readonly Entry[]): string {
     return `<div class="spread${EncyclopediaManual.runs(entries) ? ' runs' : ''}">${
       entries.map(e => this.listed(e)).join('')}</div>`;
