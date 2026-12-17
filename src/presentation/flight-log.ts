@@ -45,10 +45,12 @@ export class FlightLog {
     if (!open) {
       return `session ${session.s} ended with every request answered; its last event ${last.e} at ${FlightLog.ms(last.t)}`;
     }
-    const passage = events.filter(e => e.id === open.id && e.t >= open.t), at = passage.at(-1) ?? open;
+    // Its passage in the order it was recorded, never by its stamps: the worker's are its own clock's, brought to the
+    // page's, and a skew or a coarse timer (a slow machine; a device's) had set them before the send and lost them.
+    const passage = events.slice(events.indexOf(open) + 1).filter(e => e.id === open.id), at = passage.at(-1) ?? open;
     const stall = events.filter(e => e.e === 'stalled').at(-1);
     return `session ${session.s} ended with request ${open.id} (${open.k ?? '?'}) unanswered, at the ${
-      FlightLog.boundaries[at.e] ?? at.e} boundary (${at.e}), ${FlightLog.ms(at.t - open.t)} after it was sent; `
+      FlightLog.boundaries[at.e] ?? at.e} boundary (${at.e}), ${FlightLog.ms(Math.max(0, at.t - open.t))} after it was sent; `
       + `the page's last sign of life ${FlightLog.ms(last.t - open.t)} after it (${last.e})`
       + `${stall ? `; stalled ${stall.k ?? ''} at ${FlightLog.ms(stall.t - open.t)}` : ''}`;
   }

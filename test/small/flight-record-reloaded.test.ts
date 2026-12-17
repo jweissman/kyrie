@@ -29,6 +29,20 @@ describe('the flight recorder, read after a reload', () => {
     FlightRecorder.begin('iPad'); // and again: the session that hung kept apart
     expect(FlightRecorder.told()).toContain('the last that hung: session 1 ended with request 7');
   });
+  it("follows a request's passage in the order it was recorded, though the worker's clock reads before the send", () => {
+    // The worker's stamps are its clock's, brought to the page's: a skew (or a slow machine between the page's stamp
+    // and the worker's) had read them as before the send, and the passage stopped at "sent", not "enact".
+    const shelf = new Shelf(); FlightRecorder.storage = shelf;
+    FlightRecorder.begin('iPad');
+    const at = performance.now() + 50;
+    FlightRecorder.sent(9, { kind: 'perform', command: 'wait' });
+    FlightRecorder.worker({ kind: 'flight', id: 9, b: 'received', at: performance.timeOrigin + at - 60 });
+    FlightRecorder.worker({ kind: 'flight', id: 9, b: 'enact', at: performance.timeOrigin + at - 58 });
+    FlightRecorder.flush();
+    FlightRecorder.begin('iPad');
+    expect(FlightRecorder.told())
+      .toContain('request 9 (perform wait) unanswered, at the runtime boundary (enact), 0 ms after');
+  });
   it('keeps its ring within ten segments of thirty-two, the oldest let go', () => {
     const shelf = new Shelf(); FlightRecorder.storage = shelf;
     FlightRecorder.begin('');
