@@ -1,0 +1,33 @@
+# Written by hs adopt provider (issue #5). native is the authority: hs reads what it prints, judges it, and keeps
+# the census of its IDs. hs provider check --name native checks it; hs adopt parity compares it with the native gate.
+[register]
+sources = ["provider:native"]
+
+[atlas]
+source = "provider:native"
+
+[provider.native]
+description = "the repository's own control plane, read as a provider"
+command = "bun scripts/haystack-provider.ts"
+inputs = ["doc/**", "scripts/haystack*.ts", "scripts/feature-map.ts", "scripts/features/**", "scripts/register-*.ts", "test/**"]
+census = "ratchets/haystack-census.json"
+
+[adopt]
+provider = "native"
+oracle = "bun scripts/haystack.ts verify --json"   # the native gate: migration evidence, not a second authority
+link = ["node_modules"]   # git-ignored paths symlinked from this checkout into each throwaway worktree (hs adopt parity, hs provider check)
+setup = "bash scripts/bootstrap-artifacts.sh"
+# Reviewed identity-loss cases for adoption parity. These run only in hs's throwaway worktree. They are deliberately
+# stricter than the native oracle: Kyrie's native gate checks structure and proofs, but did not hold the complete
+# authored identity sets before this passive adoption.
+[adopt.mutations.missing_item]
+declared = { file = "doc/architecture/bugs.md", locator = "| AB-03 |" }
+stricter = "hs holds the register identity census; Kyrie's native gate validates planning structure, not every row's continued presence"
+
+[adopt.mutations.missing_pin]
+declared = { file = "doc/features/VI-platform/testing.feature", locator = "@OR-1151 @P1 @requirement" }
+stricter = "hs holds the authored scenario-id census; Kyrie's native gate checks the scenario's proof, not continued presence of its id tag"
+
+[adopt.mutations.missing_capability]
+declared = { file = "doc/architecture/feature-map.json", locator = '"id": "access",', json = true }
+stricter = "hs holds the feature-map capability census; Kyrie's native gate checks representation, not every capability's continued identity"

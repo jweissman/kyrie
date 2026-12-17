@@ -463,7 +463,8 @@ Feature: Dungeons and sites
       every life led by gold into the deep within twelve acts, a first expedition home; test/first-deep-held: the first
       dungeon's guarantees)
 
-  Scenario: The marsh has a first town of its own, the fen beside it and the deep under its island (OR-7591)
+  @OR-7591 @P2 @direction
+  Scenario: The marsh has a first town of its own, the fen beside it and the deep under its island
     Spec: test/fresh-seeds.test.ts
     In: the marsh's first town, over a pool of seeds
     Test: shows its dungeon from the town, one way out into the fen and down, within the town's hex
