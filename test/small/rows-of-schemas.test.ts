@@ -4,6 +4,7 @@ import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ChoiceIds } from '../../src/presentation/choice-ids';
 import type { Campaign } from '../../src/campaign/campaign';
+import { Played } from '../support/played';
 
 // The rows of a few schemas alone (PlayerView.only), as a journey's leg asks for them: its way, whether the company is
 // held where it lies, and who here would fight. Each is the frame's own rows of those schemas, in the frame's order and
@@ -31,7 +32,7 @@ describe('the rows of a few schemas alone', () => {
         seen.push([passage, row.choice.id, PlayerView.resolve(c, row.choice.id)]);
         expected.push([passage, row.choice.id, resolved(c, row.choice.id)]);
       }
-      await s.leg(Arrivals.way(s, passage));
+      await Played.leg(s, Arrivals.way(s, passage));
     }
     expect(seen).toEqual(expected);
     // Something was there to compare: the ways at every place, and the rats and the footpads to fight.

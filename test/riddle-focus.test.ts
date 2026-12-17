@@ -22,6 +22,7 @@ import { Terminal } from '../src/cli/terminal';
 import { TerminalScene } from '../src/cli/terminal-scene';
 import { ScreenModel } from '../src/ui/screen-model';
 import type { Frame } from '../src/creation/protocol';
+import { Played } from './support/played';
 
 // The speaking door, focused (the owner, 18 November, P0, CL-34): "I don't see the questions; I only see two answers
 // and 'Look at the speaking door' … it won't let me select it, it seems to be warning me (the text is cut off)". The
@@ -127,14 +128,14 @@ describe('the speaking door, focused', () => {
     expect(TerminalDoable.heading({ opened: o.name, says: o.says }).join('\n')).toContain(question);
     expect(o.opens.filter(id => /_word\d\(/.test(id))).toHaveLength(4);
     // Taken, the engine's question: the riddle said, its four words the first rows (OR-1301).
-    await session.leg(`focus:ask:${door}`);
+    await Played.leg(session, `focus:ask:${door}`);
     const screen = ScreenModel.build(session.campaign), leaf = new TerminalScene().leaf(session.campaign, screen);
     const asked = QuestionAsked.settle(session, MenuTree.framed({ screen, leaf } as unknown as Frame));
     const f = Terminal.foreground(session, leaf.glance, screen, { question: asked });
     expect(TerminalDoable.heading(f).join('\n')).toContain(question);
     expect(f.first.filter(l => /_word\d\(/.test(l.id))).toHaveLength(2);
     expect(f.back?.command).toBe('focus:place');
-    await session.leg('focus:place');
+    await Played.leg(session, 'focus:place');
     expect(session.focus).toEqual({ kind: 'place' });
   });
   it('in the runner: opened, the riddle is on the screen, every word a row, and the right one opens the door', async () => {

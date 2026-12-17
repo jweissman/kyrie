@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import type { CreatureStore } from '../../src/creature-store';
+import { Played } from '../support/played';
 
 // A remedy the world gives the company later, by its kind (`Give antidote to actor.`), is a remedy: the undertown's
 // antidote for the spiders' bite had been offered to be handed round and set down, and never used on the companion
@@ -19,14 +20,14 @@ describe('a remedy given', () => {
   it('is offered for the companion it would help', async () => {
     const t = await Tiny.start(taproom, { horizon: ['belongings'] });
     await t.play('^Ask Ysolde to come along');
-    await t.session.leg(t.journey.choices().find(c => /^recruit\(/.test(c.command))!.command);
+    await Played.leg(t.session, t.journey.choices().find(c => /^recruit\(/.test(c.command))!.command);
     const her = t.campaign.readout.partyIds[1]!, lease = (t.campaign as unknown as { creatures: CreatureStore })
       .creatures.acquire([her]);
     try {
       lease.creatures[0]!.state.conditions = [{ id: 'poisoned', remaining: 600, clock: 'world-time' }];
       lease.commit(lease.creatures);
     } finally { lease.release(); }
-    await t.session.leg('wait');
+    await Played.leg(t.session, 'wait');
     expect(t.look().journey.choices().map(c => c.command)).toContainEqual(expect.stringMatching(/^use_item\(.*ysolde/));
   });
 });

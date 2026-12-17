@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Environment } from '../src/campaign/environment';
+import { Played } from './support/played';
 
 // The shared world rules at work with nothing in a place's own rules naming them: a power takes a stronghold that
 // stands empty, by night, with the men it posts (dominion); and a place's law holds every creature fighting there.
@@ -22,7 +23,7 @@ class Proving {
 describe('powers and laws', () => {
   it('lets a power that covets an empty stronghold take it by night, with the men it posts', async () => {
     const s = await Proving.start();
-    for (let i = 0; i < 30 && !Proving.holds(s, 'holds', 'world__thane', 'world__gatehouse'); i++) { await s.leg('wait_hour'); }
+    for (let i = 0; i < 30 && !Proving.holds(s, 'holds', 'world__thane', 'world__gatehouse'); i++) { await Played.leg(s, 'wait_hour'); }
     expect(Proving.holds(s, 'holds', 'world__thane', 'world__gatehouse')).toBe(true);
     expect(Proving.holds(s, 'at', 'world__men', 'world__gatehouse')).toBe(true);
     expect(Proving.holds(s, 'vacant', 'world__gatehouse')).toBe(false);

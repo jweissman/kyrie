@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Played } from './support/played';
 
 // The philosopher's capstone (Proof B): on the green at Harrehes (seed b2) a philosopher of the One and one of the
 // Flow dispute, and a sophist argues for whoever pays. Belief is the world's own (data/rules/belief.kyr): who holds
@@ -43,7 +44,7 @@ class Green {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(this.said(x.choice.name)));
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return this.said([f.result, ...f.immediate.map(l => l.text)].join(' '));
   }

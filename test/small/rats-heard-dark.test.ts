@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Laboratory } from '../../scripts/laboratory';
 import { PlayTool } from '../../src/cli/play-tool';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { Played } from '../support/played';
 
 // Where the rats get in is heard in the dark (OR-423's re-landing, seed c3 of test/no-lead-round): a company whose
 // candle had burned out on the long way round under the town came up into the rat-runs in the dark, killed the rats
@@ -15,7 +16,7 @@ describe('the rats\' run', () => {
       .some(r => r.args[0] === 'party' && r.args[1] === 'lab__low_u_rats_source');
     j.put('party', 'lab__low_u_cellar');
     expect(knows()).toBe(false);
-    await j.session.perform('go(party,lab__low_u_runs,lab__low_u_cellar,lab__low_u_warren)');
+    await Played.perform(j.session, 'go(party,lab__low_u_runs,lab__low_u_cellar,lab__low_u_warren)');
     expect(ScreenModel.build(c).dark).toBeTruthy();
     expect(knows()).toBe(true);
   }, 10000);

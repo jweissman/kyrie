@@ -7,6 +7,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter, type World } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { RegionRumours } from '../src/world/region-rumours';
+import { Played } from './support/played';
 
 // An origin's ending leaves a successor (the play-structure investigation's PT-01: a resolution had ended in "Nothing
 // more is asked of you"). The drover's child is pointed on by the oxen's trail (test/oxen.test.ts); the debtor, square,
@@ -22,12 +23,12 @@ class Ended {
   static async purse(s: PlaySession, gold: number) {
     const lease = (s.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(s.campaign.state.partyIds);
     try { lease.creatures[0]!.state.gold = gold; lease.commit(lease.creatures); } finally { lease.release(); }
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
   }
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   static knows(s: PlaySession, fact: string) { return s.campaign.world.test(ModuleWriter.call('knows', 'party', fact)); }
 }
@@ -59,7 +60,7 @@ describe('an origin\'s ending', () => {
     const c = s.campaign as unknown as { world: World; commit(w: World): void };
     c.commit(c.world.apply([`history_${art}`, `history_${art}_fate`].map(f =>
       ({ kind: 'assert' as const, call: ModuleWriter.call('knows', 'party', `region__${f}`) }))));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Ended.knows(s, `region__${great.id}_found`)).toBe(true);
   }, 120000);
 });

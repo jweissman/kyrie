@@ -5,6 +5,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { MapView } from '../web/reader/map-view';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // Inside a site in wild country the company is on the map at the site's hex, and the site is where it is. Underground
 // in Lapisrecs's long gallery the map had put the company nowhere and offered "Journey to Lapisrecs, 22 minutes", which
@@ -14,7 +15,8 @@ describe('the map from inside a site', () => {
     const s = await DrawnWorld.start('kahitude', { origin: 'order', party: [{ name: 'R', raceId: 'human', classId: 'warrior' }] },
       NodeBundleSource.shared);
     // The brothers' letter read: the priestess tells the way to the barrow.
-    await s.leg(PlayerView.choices(s.campaign).find(c => /the brothers' letter/.test(c.choice.name))!.choice.id);
+    await Played.leg(s,
+      PlayerView.choices(s.campaign).find(c => /the brothers' letter/.test(c.choice.name))!.choice.id);
     GeneratedWorld.put(s, 'w9');
     const outside = ScreenModel.build(s.campaign).region!.land!.here;
     expect(outside).toBeDefined();

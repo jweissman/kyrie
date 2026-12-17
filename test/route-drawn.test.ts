@@ -9,6 +9,7 @@ import { Travel } from '../src/session/travel';
 import { Itineraries } from '../src/presentation/itinerary';
 import type { Frame } from '../src/creation/protocol';
 import { AutoplayRun } from '../src/autoplay/run';
+import { Played } from './support/played';
 
 // The way the map draws before setting out is the way the journey goes (the owner, 10 November: the journey had not
 // followed the route shown): the map had drawn its own shortest way over the hexes, and the journey went by the
@@ -56,7 +57,7 @@ describe('a way drawn on the map', () => {
     let arrived = 0;
     for (const d of plans) {
       const s = await start(), before = { screen: Charted.screen(s.campaign) } as Frame;
-      const made = await Travel.go({ campaign: s.campaign, perform: c => s.perform(c) }, d.id);
+      const made = await Travel.go({ campaign: s.campaign, perform: c => Played.perform(s, c) }, d.id);
       const went = made.legs.map(l => /,([^,)]+)\)$/.exec(l.command)?.[1] ?? l.command);
       if (!made.arrived) {
         expect(made.stopped).toBeTruthy();
@@ -84,7 +85,7 @@ describe('a way drawn on the map', () => {
     const north = land.here! - land.width, to = land.goes![north]!;
     const laid = JourneyCourse.along(before.screen, Itineraries.plan(s.campaign, to)!.legs.map(l => l.to));
     expect(laid).toEqual([land.here!, north]);
-    const made = await Travel.go({ campaign: s.campaign, perform: c => s.perform(c) }, to);
+    const made = await Travel.go({ campaign: s.campaign, perform: c => Played.perform(s, c) }, to);
     expect(made.arrived).toBe(true);
     const went = made.legs.map(l => ({ id: /,([^,)]+)\)$/.exec(l.command)?.[1] }));
     const after = { screen: Charted.screen(s.campaign), travel: { legs: went } } as unknown as Frame;

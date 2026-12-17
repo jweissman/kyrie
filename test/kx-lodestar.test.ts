@@ -6,6 +6,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import type { BundleSource } from '../src/campaign/bundle-source';
+import { Played } from './support/played';
 
 // The kx-1 authorability experiment (KX-01, packages/kyr-lang/doc/reviews/2026-11-19-authorability.md), its boundary
 // crossed by typed exports (KX-03): a kind of thing of no kind the catalog has, the lodestar chip, declared in Kyr
@@ -35,7 +36,7 @@ class Lodestar {
   static async play(s: PlaySession, pattern: RegExp) {
     const [id] = this.offered(s, pattern);
     if (!id) { throw new Error(`Nothing offered like ${pattern}`); }
-    return s.leg(id);
+    return Played.leg(s, id);
   }
   static name(s: PlaySession, id: string) { return s.campaign.world.module.entities.find(e => e.id === id)?.name; }
   static holder(s: PlaySession, id: string) {

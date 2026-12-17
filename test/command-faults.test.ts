@@ -9,6 +9,7 @@ import { Digest } from '../src/session/digest';
 import { CampaignTick } from '../src/campaign/campaign-tick';
 import { Consequences } from '../src/campaign/consequences';
 import { Arrivals } from '../src/campaign/arrivals';
+import { Played } from './support/played';
 
 // One command, one history (MT-24; BRIEF §5C; the architectural review's Finding C): a command commits exactly once or
 // fails without changing anything, whichever of its phases fails. Each phase after the world's own act (what comes of
@@ -46,15 +47,15 @@ describe('a command that fails at any phase changes nothing', () => {
     it(`when ${phase.name} fails`, async () => {
       const s = await PlaySession.start(ordinary, 'faults', source), before = s.canonical();
       const seen = failOnce(phase);
-      await expect(s.leg(command)).rejects.toThrow(/injected/);
+      await expect(Played.leg(s, command)).rejects.toThrow(/injected/);
       expect(seen.failed).toBe(true);
       expect(s.canonical()).toBe(before);
       expect([s.transcript.steps.length, s.campaign.history.length]).toEqual([0, 0]);
       expect(s.receipts).toMatchObject([{ id: command, revision: 0, outcome: 'undone' }]);
       // Done again, it is the game the failure never happened in.
-      await s.leg(command);
+      await Played.leg(s, command);
       const plain = await PlaySession.start(ordinary, 'faults', source);
-      await plain.perform(command);
+      await Played.perform(plain, command);
       expect(s.canonical()).toBe(plain.canonical());
     }, 60000);
   }
@@ -74,13 +75,13 @@ describe('a command that fails within its watches changes nothing', () => {
     it(`when ${phase.name} fails on a later watch`, async () => {
       const s = await PlaySession.start(ordinary, 'faults', source), before = s.canonical();
       const seen = failOnce(phase, 3);
-      await expect(s.leg('wait_hour')).rejects.toThrow(/injected/);
+      await expect(Played.leg(s, 'wait_hour')).rejects.toThrow(/injected/);
       expect(seen.failed).toBe(true);
       expect(s.canonical()).toBe(before);
       expect(s.receipts).toMatchObject([{ id: 'wait_hour', revision: 0, outcome: 'undone' }]);
-      await s.leg('wait_hour');
+      await Played.leg(s, 'wait_hour');
       const plain = await PlaySession.start(ordinary, 'faults', source);
-      await plain.perform('wait_hour');
+      await Played.perform(plain, 'wait_hour');
       expect(s.canonical()).toBe(plain.canonical());
     }, 60000);
   }

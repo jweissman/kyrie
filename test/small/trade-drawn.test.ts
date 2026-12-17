@@ -6,6 +6,7 @@ import { TradeModel } from '../../src/presentation/trade-model';
 import { Services } from '../../src/presentation/services';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // The counters where the company stands are a view (OR-8587; ply-framework-2026-12-14.md), worked out only where a
 // step draws them: a talk, whose wares are its keeper's (TalkQuestion), never the place's own page, which every still
@@ -35,7 +36,7 @@ describe('the counters here, drawn by a talk', () => {
       expect([placed.screen.trade, placed.question.views]).toEqual([undefined, undefined]);
     })).toBe(0);
     const halm = t.screen.people.find(p => /Halm/.test(p.name))!.id;
-    await t.session.perform(`focus:talk:${halm}`);
+    await Played.perform(t.session, `focus:talk:${halm}`);
     const talked = asked(t);
     expect(talked.question.views).toEqual(['trade']);
     expect(talked.screen.trade?.find(c => c.id === halm)?.sells.map(s => s.name))
@@ -49,7 +50,7 @@ describe('the counters here, drawn by a talk', () => {
   it('are held by the oracle to the counters read whole, and a kept counter not the whole is caught', async () => {
     const t = await start();
     const halm = t.screen.people.find(p => /Halm/.test(p.name))!.id;
-    await t.session.perform(`focus:talk:${halm}`);
+    await Played.perform(t.session, `focus:talk:${halm}`);
     ScreenViews.oracle = true;
     expect(() => asked(t)).not.toThrow();
     const stale = asked(t).screen.trade!;

@@ -6,6 +6,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Voice } from '../src/narrative/voice';
 import { VoiceReview } from '../src/narrative/voice-review';
 import type { CampaignEvent } from '../src/campaign/campaign-types';
+import { Played } from './support/played';
 
 // The household: you come home to the farm; the dog meets you in the yard; your brother is in the kitchen and will
 // come with you when you ask. What the voice tables say of each, and that it is said as a narrator should say it.
@@ -14,7 +15,7 @@ class Household {
   static async act(s: PlaySession, label: string): Promise<CampaignEvent> {
     const c = PlayerView.choices(s.campaign).find(x => new RegExp(label, 'i').test(x.choice.name));
     if (!c) { throw new Error(`No /${label}/ among ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
 }
 
@@ -112,7 +113,8 @@ describe('a way across country, told as it goes', () => {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'thorn', w.source);
     const go = async (re: RegExp) =>
-      s.leg(PlayerView.choices(s.campaign).find(c => re.test(c.choice.name) || re.test(c.choice.id))!.choice.id);
+      Played.leg(s,
+        PlayerView.choices(s.campaign).find(c => re.test(c.choice.name) || re.test(c.choice.id))!.choice.id);
     await go(/_green\)$/);
     // No bar across the road: this is the telling of the way, not a toll on it.
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
@@ -126,7 +128,7 @@ describe('a way across country, told as it goes', () => {
     // On to the town at the far end, not back to the one it left.
     const left = out.action.split(',')[1]!, onward = PlayerView.choices(s.campaign)
       .find(c => /_green\)$/.test(c.choice.id) && !c.choice.id.startsWith(`go(${left},`))!;
-    const on = await s.leg(onward.choice.id);
+    const on = await Played.leg(s, onward.choice.id);
     expect((on.voiced ?? []).some(v => v.kind === 'journey-arrive')).toBe(true);
     // Never the same sentence twice in a row of journeys.
     const said = [...out.voiced ?? [], ...on.voiced ?? []].map(v => v.id);
@@ -135,7 +137,7 @@ describe('a way across country, told as it goes', () => {
     // in sight (the follow-up review read familiar journeys in full).
     const back = (e: { action: string }) => {
       const [, way, from] = /^go\((.+)\)$/.exec(e.action)![1]!.split(',');
-      return s.leg(`go(${way},${from})`);
+      return Played.leg(s, `go(${way},${from})`);
     };
     for (const e of [await back(on), await back(out)]) {
       expect((e.voiced ?? []).map(v => v.kind).filter(k => k === 'journey-land' || k === 'journey-arrive')).toEqual([]);
@@ -188,7 +190,7 @@ describe('the hour, as the voice tables have it', () => {
     const w = await WorldAssembler.assemble('wren', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }], standing: [] });
     const s = await PlaySession.start(w.path, 'wren', w.source);
-    await s.leg('wait_for_dark');
+    await Played.leg(s, 'wait_for_dark');
     const hour = () => { const v = VoiceContext.of(s.campaign, { kind: 'farewell' } as never, new Set()); return [v.time, v.shelter]; };
     expect(hour()).toEqual(['night', 'outdoors']);
     GeneratedWorld.put(s, 'w9_adit_crossing');

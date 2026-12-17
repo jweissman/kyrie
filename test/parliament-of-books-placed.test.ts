@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // Calamy in a world that goes on: one of the independent adventures, of which a world holds the one its seed
 // chooses; beyond the east march of a cold country, where the river runs out through the reeds and the estuary
@@ -21,7 +22,7 @@ describe('Calamy in the one country', () => {
     expect(s.campaign.module.entities.some(e => e.id === L('sewing_beam'))).toBe(true);
     // No ending is installed in a world that goes on.
     expect(s.campaign.module.entities.some(e => e.id === L('lending'))).toBe(false);
-    const go = async (re: RegExp) => { const c = PlayerView.choices(s.campaign).find(x => re.test(x.choice.name)); if (!c) { throw new Error(`No ${re} among ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); } return s.leg(c.choice.id); };
+    const go = async (re: RegExp) => { const c = PlayerView.choices(s.campaign).find(x => re.test(x.choice.name)); if (!c) { throw new Error(`No ${re} among ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); } return Played.leg(s, c.choice.id); };
     await go(/road on into Calamy/);
     expect(s.campaign.world.one('at', 'party')).toBe(L('causey'));
     await go(/causeway into the Hithe/);

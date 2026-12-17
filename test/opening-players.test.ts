@@ -12,6 +12,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { StockOpenings } from '../src/world/stock-openings';
 import { readFileSync } from 'node:fs';
+import { Played } from './support/played';
 
 // The opening's successive revelations (OR-441) played by the cheap players of the acceptance ladder, out of the adit:
 // the gold-follower (the autoplay laboratory's gold temper, every step checked by its invariants), and a cold walk that
@@ -25,7 +26,7 @@ describe('the opening, played cold', () => {
     expect(result.failure).toBeUndefined();
     const s = await AutoplayRun.start({ seed: 'iscoed', origin: 'drove', opening: 'adit', policy: 'gold', steps: 0,
       protagonist: { name: 'Wenna', raceId: 'human', classId: 'warrior' }, frontier: false });
-    for (const step of result.steps) { await s.leg(step.command); }
+    for (const step of result.steps) { await Played.leg(s, step.command); }
     expect(VisitedPlaces.of(s.campaign, s.campaign.playerActor!).has(mouth)).toBe(true);
   }, 240000);
   it('is walked out of by taking the first row the page leads with, each turn', async () => {

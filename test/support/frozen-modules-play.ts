@@ -7,6 +7,7 @@ import { ParseCache } from 'kyr-lang';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { PlaySession } from '../../src/session/play-session';
 import { Creation } from '../../web/engine/creation';
+import { Played } from './played';
 
 // The shared rules and the compiled modules kept between campaigns, frozen whole once a world has made them, and the
 // world begun again (every module from what is kept) and played, then another begun (test/frozen-modules): each
@@ -33,7 +34,7 @@ const again = await DrawnWorld.start('frozen-a', party, NodeBundleSource.shared)
 for (let i = 0; i < 6; i++) {
   const c = PlayerView.choices(again.campaign).find(x => !/^travel:/.test(x.choice.id));
   if (!c) { break; }
-  await again.leg(c.choice.id);
+  await Played.leg(again, c.choice.id);
 }
 await DrawnWorld.start('frozen-b', party, NodeBundleSource.shared);
 // And the golden route's country, begun twice (the second from what the first kept) and played.
@@ -43,7 +44,7 @@ const iscoed = await DrawnWorld.start('iscoed', party, NodeBundleSource.shared);
 for (let i = 0; i < 8; i++) {
   const c = PlayerView.choices(iscoed.campaign).find(x => !/^travel:/.test(x.choice.id));
   if (!c) { break; }
-  await iscoed.leg(c.choice.id);
+  await Played.leg(iscoed, c.choice.id);
 }
 // And the parses kept uncopied (KeptParses: OR-144's clones), frozen too: a country drawn (the composer reading its
 // region's places from them), read ahead as the page reads it while the title shows, and begun from them.
@@ -62,7 +63,7 @@ const third = await PlaySession.start(drawn.path, 'frozen-c', drawn.source);
 for (let i = 0; i < 4; i++) {
   const c = PlayerView.choices(third.campaign).find(x => !/^travel:/.test(x.choice.id));
   if (!c) { break; }
-  await third.leg(c.choice.id);
+  await Played.leg(third, c.choice.id);
 }
 console.log(JSON.stringify({ kept: kept.size, rules: rules.size, parses: parses.size,
   same: first.canonical() !== '' && again.campaign.history.length }));

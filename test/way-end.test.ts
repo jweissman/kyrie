@@ -5,6 +5,7 @@ import { KyrObservations } from 'kyr-lang';
 import { Nearby } from '../src/campaign/nearby';
 import { PlaySession } from '../src/session/play-session';
 import { Journey } from '../src/session/journey';
+import { Played } from './support/played';
 
 // A thing on a way, or a line beside it, told only at the end it is seen from (the Grand Tour's friction 8, the Third
 // Night's 18, Behind the Wainscot's F5: a guard's line, and the deep step on the ford, told on both banks).
@@ -24,7 +25,7 @@ describe('one end of a way', () => {
     const told = () => KyrObservations.read(s.campaign.world, s.campaign.playerActor!, false, Nearby).map(o => o.text).join(' ');
     expect(told()).toContain('FORD');
     expect(told()).not.toContain('deep step');
-    await s.leg('go(p__ford,p__far)');
+    await Played.leg(s, 'go(p__ford,p__far)');
     expect(told()).toContain('deep step');
     expect(told()).not.toContain('FORD');
   }, 60000);

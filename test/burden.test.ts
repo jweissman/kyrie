@@ -7,6 +7,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Burden } from '../src/rules/burden';
+import { Played } from './support/played';
 
 // What a company carries weighs on it: each member carries what their gear and finds weigh (a lump of ore 2, a ring
 // nothing, scale mail 8, the heart of the vein 30) against ten and twice their strength; carrying more, the company
@@ -30,7 +31,7 @@ class Load {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return { said: [f.result, ...f.events, ...f.observations].join(' '), time: f.time };
   }

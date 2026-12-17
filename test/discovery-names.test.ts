@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ObservationText, ModuleParser, ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { RegionGeography } from '../src/world/region-geography';
+import { Played } from './support/played';
 
 // A place is called what a stranger would call it (a lone tower, a grassed mound) until the company learns its name:
 // from the people who live near it, or from the name cut over the door of an old site. Thorn: w1 is one of the
@@ -33,22 +34,22 @@ describe('a place the company has not learned the name of', () => {
     const rooms = Named.world!.report.region.settlements.flatMap(t => ['taproom', 'shrine', 'shop'].map(r => `${t.id}_${r}`));
     for (const room of rooms) {
       GeneratedWorld.put(s, room);
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       // Asked what the matter is first, as a stranger asks (OR-423).
       const matters = PlayerView.choices(s.campaign).filter(c => /_matter$/.test(c.choice.id));
-      for (const m of matters) { await s.leg(m.choice.id); }
+      for (const m of matters) { await Played.leg(s, m.choice.id); }
       if (PlayerView.choices(s.campaign).some(c => c.choice.id === 'region__w1_hook')) { break; }
     }
     expect(ObservationText.label(s.campaign.world, 'region__w1')).toBe(seen);
     expect(Named.names(s).some(n => n.includes(site.name))).toBe(false);
-    const e = await s.leg('region__w1_hook');
+    const e = await Played.leg(s, 'region__w1_hook');
     expect([e.response ?? '', ...(e.perceptions ?? []).map(p => p.text)].join(' ')).toContain(site.name);
     expect(ObservationText.label(s.campaign.world, 'region__w1')).toBe(site.name);
   }, 60000);
   it('is named by what is cut over the door of an old site, on arrival', async () => {
     const s = await Named.start();
     GeneratedWorld.put(s, 'w1');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(ObservationText.label(s.campaign.world, 'region__w1')).toBe(Named.site().name);
   }, 60000);
   it('is written as authored', () => {

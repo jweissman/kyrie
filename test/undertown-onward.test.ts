@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter } from 'kyr-lang';
 import { Undertakings } from '../src/presentation/undertakings';
+import { Played } from './support/played';
 
 // The owner, 8 November: a dungeon is more than one or two rooms. Under the first town the three jobs' ways meet in
 // the undercroft and go on down through the vault into a deep site of several levels; each step is said as an aim,
@@ -18,7 +19,7 @@ describe('the old ways under a town', () => {
     const change = (...x: unknown[]) => held.commit(held.world.apply(x));
     const put = (p: string) => change({ kind: 'retract', call: ModuleWriter.call('at', 'party', held.world.one('at', 'party')) },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', p) });
-    const aims = async () => { await s.leg('wait'); return Undertakings.held(c).map(o => o.id); };
+    const aims = async () => { await Played.leg(s, 'wait'); return Undertakings.held(c).map(o => o.id); };
     expect(await aims()).not.toContain('region__s1_u_onward_sought');
     change({ kind: 'assert', call: ModuleWriter.call('region__s1_u_done', 'region__s1_u_rats_job') });
     expect(await aims()).toContain('region__s1_u_onward_sought');

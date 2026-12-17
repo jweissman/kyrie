@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -22,7 +23,7 @@ describe('a unicorn met in a glade', () => {
       const t = await start(glade, { seed: `g${n}`,
         party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level: 3 }] });
       expect(t.campaign.readout.creatures.find(c => c.raceId === 'unicorn')!.base.maxHp).toBe(42);
-      const leg = await t.session.leg(t.journey.choices().find(c => /^attack\(/.test(c.command))!.command);
+      const leg = await Played.leg(t.session, t.journey.choices().find(c => /^attack\(/.test(c.command))!.command);
       const blow = leg.combat.find(e => e.type === 'damage' && e.target === 't__u_person');
       if (blow?.type === 'damage') { first = blow; }
     }

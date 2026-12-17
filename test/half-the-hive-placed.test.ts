@@ -4,6 +4,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Countries } from '../src/world/countries';
 import { GeneratedWorld } from './support/generated';
 import { ProvincePlay } from './support/province-play';
+import { Played } from './support/played';
 
 // Half the Hive in a generated world, a province of its first country (Gate B: one country, every adventure in it):
 // an ordinary wanderer hears of the Wold of Hume from whoever keeps travellers in a town of the country, walks the road
@@ -39,7 +40,7 @@ describe('Half the Hive in the world', () => {
     // And down the road, whoever keeps travellers has heard, and says so.
     const back = c.module.actions.find(a => a.id.startsWith('region__gate_hume_beyond_back_'))!;
     await GeneratedWorld.travel(s, c.world.one('at', back.speaker!)!.replace(/^region__/, ''));
-    const heard = (await s.leg(PlayerView.choices(c).find(x => x.choice.id.includes(back.id))!.choice.id)).response ?? '';
+    const heard = (await Played.leg(s, PlayerView.choices(c).find(x => x.choice.id.includes(back.id))!.choice.id)).response ?? '';
     expect(heard).toContain('You smell of honey');
   }, 900000);
 });

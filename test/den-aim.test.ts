@@ -7,6 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
 import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // A den heard of is a den of something, until the company has been there: play 10 was told "Something has made its
 // den there" and its aim said "The spiders have a den at the north-western cave" (NAR-12, notes knowing what nobody
@@ -21,18 +22,18 @@ describe('a den in the wild, heard of', () => {
     const placement = world.report.placements.find(p => p.scenario === 'den')!, den = placement.bindings.den!;
     // The innkeeper asked of the place can be asked again, for the way, until the company has been there (WM-04).
     const taproom = s.campaign.world.one('at', `region__${carrier(world, den)}_innkeeper`)!.replace(/^region__/, '');
-    const asked = async () => { GeneratedWorld.put(s, taproom); await s.leg('wait');
+    const asked = async () => { GeneratedWorld.put(s, taproom); await Played.leg(s, 'wait');
       return PlayerView.choices(s.campaign).map(c => c.choice.id).filter(x => x.startsWith(`region__${den}_asked`)); };
     // Asked what the matter is first, as a stranger asks (OR-423).
-    GeneratedWorld.put(s, taproom); await s.leg(`region__${carrier(world, den)}_innkeeper_matter`);
+    GeneratedWorld.put(s, taproom); await Played.leg(s, `region__${carrier(world, den)}_innkeeper_matter`);
     expect(await asked()).toEqual([`region__${den}_asked`]);
-    await s.leg(`region__${den}_asked`);
+    await Played.leg(s, `region__${den}_asked`);
     expect(await asked()).toEqual([`region__${den}_asked_again`]);
     await GeneratedWorld.hear(s, placement, world.report.placements.indexOf(placement) + 1);
     const aims = () => ScreenModel.build(s.campaign).objectives.filter(a => / den at /.test(a));
     expect(aims()).toEqual([expect.stringMatching(/^Something has made its den at /)]);
     GeneratedWorld.put(s, den);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(aims()).toHaveLength(1);
     expect(aims()[0]).not.toMatch(/^Something/);
     expect(aims()[0]).toMatch(/ have a den at /);
@@ -41,7 +42,7 @@ describe('a den in the wild, heard of', () => {
     const beasts = `${placement.instance}__beasts`, rumour = `${placement.instance}__rumour`;
     expect(s.campaign.world.test(ModuleWriter.call('stale', rumour))).toBe(false);
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call(`${placement.instance}__driven`, beasts) }]));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(s.campaign.world.test(ModuleWriter.call('stale', rumour))).toBe(true);
     expect(await asked()).toEqual([]);
   }, 60000);

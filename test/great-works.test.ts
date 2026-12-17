@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The greatest of a region's first makers' works is hidden from the folk. a1: the Water-Wardens' dam, holding a
 // black mere over the valley they drowned or left; opening its gates drains the mere and lets the company down to
@@ -20,7 +21,7 @@ class GreatWork {
   }
   // Takes the first choice offered whose name matches.
   static take(s: PlaySession, pattern: RegExp) {
-    return s.leg(PlayerView.choices(s.campaign).find(c => pattern.test(c.choice.name))!.choice.id);
+    return Played.leg(s, PlayerView.choices(s.campaign).find(c => pattern.test(c.choice.name))!.choice.id);
   }
 }
 
@@ -30,16 +31,16 @@ describe('the greatest of the makers\' works', () => {
     expect(great.work!.plan).toBe('great_cistern');
     const track = s.campaign.world.related('connects').find(c => c.args[0] === `region__${great.id}_track`)!;
     GeneratedWorld.put(s, track.args[1]!.replace('region__', ''));
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(PlayerView.choices(s.campaign).some(c => c.choice.id.includes(`region__${great.id}_track`))).toBe(false);
     GeneratedWorld.put(s, `${great.id}_tower`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(GreatWork.has(s, /^Take the bottom of the stair/)).toBe(false);
     const wind = PlayerView.choices(s.campaign).find(c => /^Wind the three great wheels/.test(c.choice.name))!;
-    const opened = await s.leg(wind.choice.id) as { perceptions?: { text: string }[] };
+    const opened = await Played.leg(s, wind.choice.id) as { perceptions?: { text: string }[] };
     expect(opened.perceptions!.some(p => /there are houses where the water was/.test(p.text))).toBe(true);
     GeneratedWorld.put(s, `${great.id}_face`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(GreatWork.has(s, /^Take the bottom of the stair to the drowned street$/)).toBe(true);
     expect(s.campaign.world.test(ModuleWriter.call('knows', 'party', `region__${great.id}_found`))).toBe(false);
   }, 60000);
@@ -52,7 +53,7 @@ describe('the greatest of the makers\' works', () => {
     const lease = store.acquire(s.campaign.state.partyIds);
     try { lease.creatures[0]!.state.gold = 100; lease.commit(lease.creatures); } finally { lease.release(); }
     GeneratedWorld.put(s, `${w.report.region.settlements.find(t => t.size === 'town')!.id}_shrine`);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     await GreatWork.take(s, /^Buy a glossary of the old script for Bran/);
     await GreatWork.take(s, /^Equip a glossary of the old script on Bran$/);
     const galleries = sites.find(x => x.work?.plan === 'galleries')!;

@@ -7,6 +7,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
+import { Played } from './support/played';
 
 // A fourth purpose from the same generator (data/generation/deep/singing.json): where a country's first makers were
 // the Stone-Singers, its deep site is their hall, cut whole out of the hill by song. A pivot-door settled on its stone
@@ -49,7 +50,7 @@ class Hall {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.observations, ...f.events].join(' ');
   }

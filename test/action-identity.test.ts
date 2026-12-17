@@ -7,6 +7,7 @@ import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Digest } from '../src/session/digest';
 import type { Offer } from '../src/presentation/offer';
+import { Played } from './support/played';
 
 // One action identity across clients (the owner, 15 November: audit the projection chain; the same action identities
 // and the same authoritative outcomes in the browser, the terminal and a headless run). The offer is the glance's,
@@ -38,7 +39,7 @@ describe('one action identity across clients', () => {
     const follow = term?.acts.find(a => a.choice.startsWith('follow:'));
     if (follow) {
       const done = await host.handle({ kind: 'perform', command: follow.command! }) as Frame;
-      await terminal.leg(follow.command!);
+      await Played.leg(terminal, follow.command!);
       const kept = (host as unknown as { session: PlaySession }).session.campaign;
       expect(Digest.of(terminal.campaign)).toBe(Digest.of(kept));
       expect(Identity.offer(done.leaf.glance?.offer)).toEqual(Identity.offer(Identity.terminal(terminal)?.offer));
@@ -54,12 +55,12 @@ describe('an absent or stale action', () => {
     const { host, terminal } = await Identity.pair();
     for (const command of ['follow:no-such-aim', 'no_such_act(x)', 'go(nowhere,nowhere)']) {
       await expect(host.handle({ kind: 'perform', command })).rejects.toThrow();
-      await expect(terminal.leg(command)).rejects.toThrow();
+      await expect(Played.leg(terminal, command)).rejects.toThrow();
     }
     // An aim followed is not offered again; asked again it is simply followed (no change), never a new one invented.
     const aim = ScreenModel.build(terminal.campaign).aims?.[0]?.follow;
     if (aim) {
-      await terminal.leg(aim);
+      await Played.leg(terminal, aim);
       expect(ScreenModel.build(terminal.campaign).aims?.some(a => a.follow === aim)).toBe(false);
     }
   }, 300000);

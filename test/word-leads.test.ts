@@ -7,6 +7,7 @@ import { ModuleWriter, ObservationText } from 'kyr-lang';
 import { Itineraries } from '../src/presentation/itinerary';
 import { Travel } from '../src/session/travel';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // What a starting town tells leads somewhere (the M16 deepening). Before, wren's first town told of seventeen things
 // and only two march-stones could be set out for: word of a lone tower or a pit in the ground named a place that no
@@ -19,7 +20,7 @@ describe('word that leads somewhere', () => {
   }, 120000);
   const start = async () => {
     const s = await PlaySession.start(built.path, 'wren', built.source);
-    await s.leg(PlayerView.choices(s.campaign).find(x => /^go\(/.test(x.choice.id))!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(x => /^go\(/.test(x.choice.id))!.choice.id);
     return s;
   };
   // Told something, as a tale or a topic would tell it.
@@ -28,7 +29,7 @@ describe('word that leads somewhere', () => {
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', fact) }]));
   };
   const go = (s: PlaySession, to: string) => Travel.go({ campaign: s.campaign,
-    perform: command => s.leg(command) }, to);
+    perform: command => Played.leg(s, command) }, to);
   const zone = (s: PlaySession, id: string) => s.campaign.module.entities.find(e => e.id === id)!.space!.parent!;
 
   it('makes the place a trouble is at somewhere to set out for, called by the name the word gives', async () => {

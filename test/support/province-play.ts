@@ -6,6 +6,7 @@ import { Frontier } from '../../src/world/frontier';
 import type { DeemValue } from 'deem';
 import type { CreatureGenerationContext } from '../../src/content';
 import { GeneratedWorld } from './generated';
+import { Played } from './played';
 
 // An authored adventure in a drawn world, as a province of its first country (Mission 18's Gate B: one country, every
 // adventure in it): the world begun, the company told of the adventure by whoever keeps travellers in one of its
@@ -20,7 +21,7 @@ export class ProvincePlay {
     await new Frontier(seed, NodeBundleSource.shared).expand(c);
     const rid = `p${id}`, entry = PlayerView.choices(c).find(x => x.choice.id.startsWith('go(')
       && x.choice.id.includes(`,${rid}__`));
-    const went = entry ? await s.leg(entry.choice.id) : undefined;
+    const went = entry ? await Played.leg(s, entry.choice.id) : undefined;
     // What coming in told: the place's own lines and whatever else was perceived on arriving.
     const came = [went?.response ?? '', ...(went?.perceptions ?? []).map(p => p.text)].join(' ');
     return { w, s, c, told, came, rid, k: (x: string) => `${rid}__${x}` };
@@ -31,6 +32,6 @@ export class ProvincePlay {
     if (!topic) { return ''; }
     await GeneratedWorld.travel(s, c.world.one('at', topic.speaker!)!.replace(/^region__/, ''));
     const choice = PlayerView.choices(c).find(x => x.choice.id.includes(topic.id));
-    return choice ? (await s.leg(choice.choice.id)).response ?? '' : '';
+    return choice ? (await Played.leg(s, choice.choice.id)).response ?? '' : '';
   }
 }

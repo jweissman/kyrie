@@ -6,6 +6,7 @@ import type { Journey } from '../../src/session/journey';
 import type { PlaySession } from '../../src/session/play-session';
 import { EngagedRows } from './engaged-rows';
 import { Glanced } from './glanced';
+import { Played } from './played';
 
 // The hard scan: no reachable act throws (the owner, 30 November: "a hard CI scan, in some phase, that no world
 // contains an action that would throw"; doc/architecture/rca/2026-11-30-ambiguous-command.md). In a kept world
@@ -42,7 +43,7 @@ export class ActScan {
   // (benighted), and the scan would not see what a lit company is offered there.
   static async lit(j: Journey, found: ScanFound[] = []) {
     const light = PlayerView.choices(j.campaign).find(r => r.choice.id.startsWith('light_item('));
-    try { if (light) { await j.session.perform(light.choice.id); } } catch (error) {
+    try { if (light) { await Played.perform(j.session, light.choice.id); } } catch (error) {
       found.push({ kind: 'thrown', at: j.at('party') ?? '', act: light!.choice.id, said: `performing: ${
         PlayCensus.said(error)}` });
     }
@@ -118,7 +119,7 @@ export class ActScan {
     let begun: unknown;
     c.closeCommand = () => { begun = c.begun; close(); };
     try {
-      await s.perform(act, undefined);
+      await Played.perform(s, act, undefined);
       delete (c as Partial<Undoable>).closeCommand;
       this.present(j, at, found, act);
       this.engaged(j, at, act, found);

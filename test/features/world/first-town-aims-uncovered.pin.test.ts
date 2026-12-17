@@ -6,6 +6,7 @@ import { Journey } from '../../../src/session/journey';
 import { DrawnWorld } from '../../../src/composition/drawn-world';
 import { Placed } from '../../support/placed';
 import type { PlaySession } from '../../../src/session/play-session';
+import { Played } from '../../support/played';
 
 const start = async () => Journey.of(await DrawnWorld.start('thorn', {
   origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }]
@@ -51,12 +52,14 @@ describe('World › First-town aims uncovered by investigation', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }, NodeBundleSource.shared);
     const price = () => s.campaign.world.test(ModuleWriter.call('knows', 'party', 'pricePatron__price'));
     knows(s, 'retract', 'pricePatron__price', s.campaign.world.one('at', 'pricePatron__widow')!);
-    await s.leg('talk_to(pricePatron__widow)');
+    await Played.leg(s, 'talk_to(pricePatron__widow)');
     expect(names(s)).toContainEqual(expect.stringMatching(/^Sit a while on the step with the woman in black/));
-    const asked = await s.leg(PlayerView.choices(s.campaign).find(c => /what she is waiting for/.test(c.choice.name))!
+    const asked = await Played.leg(s, PlayerView.choices(s.campaign)
+      .find(c => /what she is waiting for/.test(c.choice.name))!
       .choice.id);
     expect([asked.response, price()]).toEqual([expect.stringContaining('For my boy'), false]);
-    const sat = await s.leg(PlayerView.choices(s.campaign).find(c => /^Sit a while on the step/.test(c.choice.name))!
+    const sat = await Played.leg(s, PlayerView.choices(s.campaign)
+      .find(c => /^Sit a while on the step/.test(c.choice.name))!
       .choice.id);
     expect([sat.response, price()]).toEqual([expect.stringContaining('Dead or run'), true]);
     // Her price known, the step is not sat on again for it, nor the question asked.
@@ -71,11 +74,11 @@ describe('World › First-town aims uncovered by investigation', () => {
     Placed.move(j, 'gate__reeve', 'region__s1_taproom');
     knows(s, 'retract', 'gate__gate_posted', 'region__s1_taproom');
     Placed.at(j, 'region__s1_taproom');
-    await s.leg('talk_to(gate__reeve)');
+    await Played.leg(s, 'talk_to(gate__reeve)');
     expect(names(s).filter(n => /^Ask the reeve about the sea-gate/.test(n))).toEqual([]);
     knows(s, 'assert', 'gate__gate_seen');
     expect(names(s)).toContain('Ask the reeve about the sea-gate at Gatesend');
-    await s.leg('gate__reeve_gate');
+    await Played.leg(s, 'gate__reeve_gate');
     expect([hasAim(j, 'gate__gate_aim'), s.campaign.world.test(ModuleWriter.call('knows', 'party', 'gate__gate_seen'))])
       .toEqual([true, false]);
   }, 60000);

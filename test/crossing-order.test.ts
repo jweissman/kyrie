@@ -7,6 +7,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import type { Campaign } from '../src/campaign/campaign';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The long half of Mission 21's progressive-commitment demonstration (doc/history/missions/21/world/
 // construction.md §4; the short half is test/small/lazy-neighbours). a1's first country and the two countries beyond
@@ -35,7 +36,7 @@ class Orders {
       if (!site || world.one('at', f.args[1]!) !== site) { continue; }
       GeneratedWorld.put(s, site.replace(/^region__/, ''));
       const buy = PlayerView.choices(s.campaign).find(c => c.choice.id.startsWith(`buy_item(${f.args[0]!},`));
-      if (buy) { await s.leg(buy.choice.id); return f.args[0]!; }
+      if (buy) { await Played.leg(s, buy.choice.id); return f.args[0]!; }
     }
     throw new Error('Nothing at home the company can buy');
   }

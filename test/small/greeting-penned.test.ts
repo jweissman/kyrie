@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // Someone held against their will is not a host (the second blind playtest, BL-10: a shepherd's boy penned among stolen
 // sheep, his hands tied, greeted the company "Now then! A new face. What can I do for you?").
@@ -11,7 +12,7 @@ describe('a greeting', () => {
         State penned "A boy sits among the stolen sheep with his hands tied, trying not to cry.".
         State loose "The boy rubs his wrists.". Change untie "Untie the boy" from penned to loose. }`,
     { horizon: [] });
-    const e = await t.session.leg('talk_to(t__boy)');
+    const e = await Played.leg(t.session, 'talk_to(t__boy)');
     expect((e.voiced ?? []).find(v => v.kind === 'address')?.id).toMatch(/^address\.troubled\./);
   });
 });

@@ -15,6 +15,7 @@ import { CreatureStore } from '../src/creature-store';
 import { FieldUse } from '../src/campaign/field-use';
 import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Played } from './support/played';
 
 class ContractProbe {
   static context(): EffectContext {
@@ -111,7 +112,7 @@ it('advances world-time wards during ordinary campaign actions, saves their cloc
     checkpoint.save.definition!.actors, new CreatureStore(ItemCatalog.of(checkpoint.save.module.catalog),
       checkpoint.save.creatures)).snapshot;
   const restored = PlaySession.resume(checkpoint);
-  const event = await restored.leg('go(march__causeway_path,march__causeway)');
+  const event = await Played.leg(restored, 'go(march__causeway_path,march__causeway)');
   expect(event.resolution?.outcome).toBe('success');
   expect(event.resolution?.bodies.some(c => c.id === id)).toBe(true);
   expect(event.resolution?.world.some(c => c.call.name === 'at')).toBe(true);
@@ -123,14 +124,14 @@ it('advances world-time wards during ordinary campaign actions, saves their cloc
 it('commits a fatal hazard as failure without crossing, and rejects later invalid commands atomically', async () => {
   const s = await ContractProbe.start();
   for (const command of ['go(march__causeway_path,march__causeway)', 'change_thing(hill__boar_pass)', 'go(hill__low_path,hill__drain_mouth)',
-    'go(hill__culvert,hill__workshop)']) { await s.leg(command); }
+    'go(hill__culvert,hill__workshop)']) { await Played.leg(s, command); }
   const checkpoint = s.checkpoint();
   checkpoint.save.creatures.find(c => c.id === checkpoint.save.state.partyIds[1])!.state.hp = 1;
   checkpoint.save.state.world = CreatureFacts.project(new World(checkpoint.save.module, checkpoint.save.state.world),
     checkpoint.save.definition!.actors, new CreatureStore(ItemCatalog.of(checkpoint.save.module.catalog),
       checkpoint.save.creatures)).snapshot;
   const resumed = PlaySession.resume(checkpoint);
-  const event = await resumed.perform('risk(hill__steam_pipe,march__member_party_2)');
+  const event = await Played.perform(resumed, 'risk(hill__steam_pipe,march__member_party_2)');
   expect(event.result).toBe('failure'); expect(event.resolution?.outcome).toBe('failure');
   expect(event.combat.some(e => e.type === 'death')).toBe(true);
   const save = event.combat.find(e => e.type === 'save');
@@ -139,7 +140,7 @@ it('commits a fatal hazard as failure without crossing, and rejects later invali
   expect(resumed.campaign.world.test(ModuleWriter.call('at', 'party', 'hill__workshop'))).toBe(true);
   expect(resumed.campaign.world.test(ModuleWriter.call('state', 'hill__steam_pipe', 'hill__vented'))).toBe(true);
   const before = resumed.canonical();
-  await expect(resumed.perform('not-a-command')).rejects.toThrow();
+  await expect(Played.perform(resumed, 'not-a-command')).rejects.toThrow();
   expect(resumed.canonical()).toBe(before);
 }, 30000);
 
@@ -176,7 +177,7 @@ it('keeps offscreen ongoing effects in the canonical receipt without leaking the
   const initialHp = npc.state.hp;
   cp.save.state.world = CreatureFacts.project(new World(cp.save.module, cp.save.state.world),
     cp.save.definition!.actors, new CreatureStore(ItemCatalog.of(cp.save.module.catalog), cp.save.creatures)).snapshot;
-  const s = PlaySession.resume(cp), event = await s.leg('wait');
+  const s = PlaySession.resume(cp), event = await Played.leg(s, 'wait');
   expect(s.campaign.state.creatures.find(c => c.id === npc.id)!.state.hp).toBe(initialHp - 2);
   expect(event.combat.some(e => 'actor' in e && e.actor === 'private-needle')).toBe(false);
   expect(event.resolution?.events.some(e => 'actor' in e && e.actor === 'private-needle'
@@ -235,7 +236,7 @@ it('keeps world clocks separate from owner-turn clocks across encounter projecti
 });
 
 it('commits deaths during delayed recovery instead of throwing and rolling back the fatal clock', async () => {
-  const initial = await ContractProbe.start(); await initial.leg('go(march__oar_door,march__taproom)');
+  const initial = await ContractProbe.start(); await Played.leg(initial, 'go(march__oar_door,march__taproom)');
   const cp = initial.checkpoint();
   for (const c of cp.save.creatures.filter(c => cp.save.state.partyIds.includes(c.id))) {
     c.state.hp = 1;
@@ -245,7 +246,7 @@ it('commits deaths during delayed recovery instead of throwing and rolling back 
     cp.save.definition!.actors, new CreatureStore(ItemCatalog.of(cp.save.module.catalog), cp.save.creatures)).snapshot;
   const s = PlaySession.resume(cp), command = PlayerView.observe(s.campaign).choices
     .find(c => c.id.startsWith('take_lodging'))!.id;
-  const before = s.campaign.state.elapsed, event = await s.leg(command);
+  const before = s.campaign.state.elapsed, event = await Played.leg(s, command);
   expect(event.result).toBe('failure'); expect(event.resolution?.outcome).toBe('failure');
   expect(s.campaign.state.elapsed).toBeGreaterThan(before);
   expect(s.campaign.state.creatures.filter(c => s.campaign.state.partyIds.includes(c.id)).every(c => c.state.hp === 0))

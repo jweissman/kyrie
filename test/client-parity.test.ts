@@ -9,6 +9,7 @@ import { Narrator, type Told } from '../src/presentation/narrator';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Digest } from '../src/session/digest';
 import { PendingPlacements } from '../src/campaign/pending-placements';
+import { Played } from './support/played';
 
 // The browser's engine host and the terminal's session, from one generated world and checkpoint, given the same
 // public commands, come to the same world, the same place, and the same opportunities led with, for the same reasons
@@ -57,7 +58,7 @@ describe('the browser and the terminal', () => {
       const frame = await host.handle({ kind: 'perform', command }) as Frame;
       // As the terminal tells it (see Terminal.play): what came of it, read against the view before.
       const name = PlayerView.choices(terminal.campaign).find(r => r.choice.id === command)?.choice.name ?? command;
-      const before = PlayerView.observe(terminal.campaign), event = await terminal.leg(command);
+      const before = PlayerView.observe(terminal.campaign), event = await Played.leg(terminal, command);
       const told: Told = { event, feedback: ActionFeedbackView.read(terminal.campaign, event, before), said: name,
         moved: before.location?.id !== PlayerView.observe(terminal.campaign).location?.id };
       expect(Pair.said(terminal, undefined, told)).toEqual(Pair.said(Pair.session(host), frame));
@@ -65,7 +66,7 @@ describe('the browser and the terminal', () => {
     const away = ScreenModel.build(terminal.campaign).destinations?.[0];
     if (away) {
       const frame = await host.handle({ kind: 'travel', destination: away.id }) as Frame;
-      await terminal.leg(`travel:${away.id}`);
+      await Played.leg(terminal, `travel:${away.id}`);
       expect(Pair.said(terminal).at).toBe(frame.screen.place.id);
       expect(Pair.said(terminal).digest).toBe(Pair.said(Pair.session(host)).digest);
     }

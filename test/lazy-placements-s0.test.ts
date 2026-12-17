@@ -6,6 +6,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { PlaySession } from '../src/session/play-session';
 import { LazyProof } from './support/lazy-proof';
 import { WalkedFaces } from './support/walked-faces';
+import { Played } from './support/played';
 
 // s0 begun eagerly and lazily (PendingPlacements, lazy-provinces.md's proof on a world): the lazy life installs none of
 // the first country's placements its scenarios let wait (the factors, the players, the brood, the tower, the
@@ -49,7 +50,7 @@ describe('s0, its far placements held back', () => {
     for (let h = 0; h <= marks.at(-1)!; h++) {
       if (marks.includes(h)) { await LazyS0.taken(eager, lazy, h); }
       if (h === marks.at(-1)) { break; }
-      const a = await eager.perform('wait_hour(party)'), b = await lazy.perform('wait_hour(party)');
+      const a = await Played.perform(eager, 'wait_hour(party)'), b = await Played.perform(lazy, 'wait_hour(party)');
       expect([h, LazyProof.seen(lazy, b)]).toEqual([h, LazyProof.seen(eager, a)]);
     }
     expect(PendingPlacements.held(lazy.campaign).map(p => p.id)).toEqual(held);

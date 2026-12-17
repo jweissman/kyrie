@@ -3,6 +3,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // The Book of Faces' counting 2 (BOF-37): a hazard struck a company on whichever member the stream chose, so a lesson
 // taught by one could go to the warrior. One that strikes a member strikes that one: here the one who picks locks.
@@ -21,7 +22,7 @@ describe('a hazard that strikes a member', () => {
         party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }, { name: 'Bel', raceId: 'human', classId: 'thief' }] }) });
     for (const seed of ['a', 'b', 'c']) {
       const s = await PlaySession.start(source.resolve('sm.campaign.json'), seed, source);
-      await s.leg(PlayerView.choices(s.campaign).find(c => c.choice.name === 'Pick the lock')!.choice.id);
+      await Played.leg(s, PlayerView.choices(s.campaign).find(c => c.choice.name === 'Pick the lock')!.choice.id);
       expect(s.campaign.readout.creatures.map(c => c.base.maxHp - c.state.hp), seed).toEqual([0, 3]);
     }
   }, 60000);

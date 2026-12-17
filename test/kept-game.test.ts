@@ -5,6 +5,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { KeptGame } from '../web/engine/kept-game';
+import { Played } from './support/played';
 
 // A game kept in the browser is its state, kept after every command, and the world it is played in, kept once. Put
 // back together, it is the game it was: every fact in the order the world held it, and the same things happen next.
@@ -22,7 +23,7 @@ class Kept {
     for (let i = from; i < from + steps; i++) {
       const ids = PlayerView.choices(s.campaign).map(c => c.choice.id)
         .filter(id => /^(go|wait|talk_to|take_leave|ask)/.test(id));
-      const event = await s.leg(ids[(i * 7) % ids.length]!);
+      const event = await Played.leg(s, ids[(i * 7) % ids.length]!);
       done.push(JSON.stringify([event.action, event.changes]));
     }
     return done;
@@ -59,9 +60,9 @@ describe('a game kept in the browser', () => {
     // apprentice: each job's ask gives its key): by the topic's id, not its words.
     // The notice read first: a job is asked after only by one who has heard of it (OR-370); read, it has told the
     // company what the matter is with the merchant (OR-423).
-    await s.leg('region__s1_u_notice_read(party,region__s1_green)');
-    await s.leg((await Quartered.choice(s, /^Take Falkor's door/))!.choice.id);
-    await s.leg(PlayerView.choices(s.campaign).find(x => /^region__s1_u_(rats|runaway|apprentice)_job_ask$/
+    await Played.leg(s, 'region__s1_u_notice_read(party,region__s1_green)');
+    await Played.leg(s, (await Quartered.choice(s, /^Take Falkor's door/))!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(x => /^region__s1_u_(rats|runaway|apprentice)_job_ask$/
       .test(x.choice.id))!.choice.id);
     const checkpoint = s.checkpoint(true);
     expect(KeptGame.still(first, checkpoint)).toBe(false);

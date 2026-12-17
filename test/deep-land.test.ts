@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
+import { Played } from './support/played';
 
 // The land round a deep site shows what keeps its bottom (data/generation/deep, land): a blight anyone sees at its
 // door while the keeper is there; what a skill reads in it, which says something of what the keeper cannot bear (in
@@ -33,7 +34,7 @@ describe('the land at a deep site\'s door', () => {
     const s = await Door.start('warrior');
     const lease = (s.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(['region__w9_keeper_person']);
     try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Door.seen(s)).toContain('a wheatear has a nest in the spoil');
     expect(Door.seen(s)).not.toContain('The heather stops a long stride short');
   }, 60000);

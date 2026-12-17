@@ -4,6 +4,7 @@ import { EngineHost } from '../../web/engine/engine-host';
 import { Runner } from '../../src/cli/runner';
 import { Costs } from '../../src/costs';
 import type { PlaySession, Spent } from '../../src/session/play-session';
+import { Played } from '../support/played';
 
 // Every command's receipt says where its time went (the architecture review of 1 December): resolved, executed,
 // expanded, narrated (and of the narrator's leaf, its glance apart: OR-8474), settled, checkpointed, projected and in
@@ -56,7 +57,7 @@ describe('a receipt\'s timings', () => {
   });
   it('are a fresh account for a command undone by a host', async () => {
     const s = (await Tiny.start(yard, { party })).session, mark = s.mark();
-    await s.perform('wait');
+    await Played.perform(s, 'wait');
     s.retract(mark, 'wait');
     expect(sum(s.receipts.at(-1)!.timings)).toBe(0);
   });

@@ -12,6 +12,7 @@ import { Borders } from '../src/world/land/borders';
 import { Terrain } from '../src/world/land/terrain';
 import { Settling } from '../src/world/land/settling';
 import { Roads } from '../src/world/land/roads';
+import { Played } from './support/played';
 
 // Failures the autoplay laboratory found (scripts/autoplay.ts), kept as it made them small: each is the seed, the
 // company and the fewest commands that brought it, played again through the game's own offered commands.
@@ -47,7 +48,7 @@ describe('what the autoplay laboratory found', () => {
       ['assert', 'at', 'raidersFolk__band', road], ['assert', 'raidersFolk__demanding', 'raidersFolk__band'],
       ['assert', 'halts', 'raidersFolk__band', 'party']].map(([kind, name, ...args]) =>
       ({ kind, call: ModuleWriter.call(name!, ...args) }))));
-    const waited = await s.leg('wait');
+    const waited = await Played.leg(s, 'wait');
     expect(waited.combat).toEqual([]);
     expect(PlayerView.choices(c).some(x => /pay_road_money\(/.test(x.choice.id))).toBe(true);
   }, 180000);

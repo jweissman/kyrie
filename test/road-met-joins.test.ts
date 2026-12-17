@@ -3,6 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // The very first choices (the owner, 19 November, AT-08): help someone or not, and go with companions or alone. The
 // one met on the way into the first town, helped, would come along: at the inn, asked, willing, and taken on; not
@@ -21,10 +22,10 @@ describe('the one met on the way in', () => {
     expect(ask()).toBeUndefined();
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('origin__wayIn', 'origin__cart_righted') }]));
     expect(ask()).toBeDefined();
-    await s.leg(ask()!.choice.id);
+    await Played.leg(s, ask()!.choice.id);
     const take = PlayerView.choices(c).find(x => /^Ask the wagoner to join the company/.test(x.choice.name));
     expect(take).toBeDefined();
-    await s.leg(take!.choice.id);
+    await Played.leg(s, take!.choice.id);
     expect(c.world.test(ModuleWriter.call('travelsWith', 'origin__carter', 'party'))).toBe(true);
   }, 120000);
   // The pedlar comes along with one who saved his pack or bought it back, never with one who helped themselves to it

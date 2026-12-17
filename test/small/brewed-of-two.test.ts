@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
+import { Played } from '../support/played';
 
 // A thing is made of two things carried, never of one taken twice (OR-695, cold play 3, T2: "make Minor Potion of
 // Healing of healing herbs and healing herbs", one twist of herbs carried, which stands for the willow bark as for
@@ -11,7 +12,7 @@ const made = async (kinds: string[]) => {
   { horizon: ['making', 'canon'], party: [{ name: 'Hild', raceId: 'dwarf', classId: 'cleric' }] });
   for (let n = 0; n < kinds.length; n++) {
     const take = PlayerView.choices(t.campaign).find(r => /^take_item\(/.test(r.choice.id) && r.choice.id.includes(`t__i${n}`));
-    await t.session.leg(take!.choice.id);
+    await Played.leg(t.session, take!.choice.id);
   }
   return PlayerView.choices(t.campaign).filter(r => /^(make_remedy|make_plain|experiment)\(/.test(r.choice.id))
     .map(r => r.choice.id.replace(/^\w+\(.*,(t__i\d),(t__i\d)\)$/, '$1 $2'));

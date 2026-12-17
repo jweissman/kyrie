@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
 import type { CampaignEvent } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 // The House That Grows, played by the labels a player sees. Cobble Ring watches the room in Haddo's barley from its
 // stools; a door of the house opens only behind your back, onto the less-watched copy of the room beyond it. Each
@@ -25,7 +26,7 @@ class Ring {
   static async tryOn(s: PlaySession, thing: string, label: string): Promise<CampaignEvent> {
     const c = this.choices(s).find(x => new RegExp(label, 'i').test(x.label) && x.command.includes(thing));
     if (!c) { throw new Error(`No /${label}/ on ${thing}`); }
-    return s.leg(c.command);
+    return Played.leg(s, c.command);
   }
   static async until(s: PlaySession, watch: number): Promise<string> {
     let said = '';

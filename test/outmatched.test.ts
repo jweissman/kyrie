@@ -4,6 +4,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { RunnerFind } from './support/runner-find';
+import { Played } from './support/played';
 
 // A job whose fight is beyond a company alone, by its own reckoning (OR-64, the owner, 17 November: "way too easy
 // for a starting mage to die … the initial quest-giver could hint 'you need to get some friends'"): the one who
@@ -29,7 +30,7 @@ class Quarry {
   static async led(calling: string): Promise<string[]> {
     await Quarry.asked(calling);
     const s = Quarry.session!, aim = ScreenModel.build(s.campaign).aims?.find(a => /quarry/i.test(a.text));
-    if (aim?.follow) { await s.perform(aim.follow); }
+    if (aim?.follow) { await Played.perform(s, aim.follow); }
     return (Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).glance?.acts ?? []).map(a => `${a.why}:${a.choice}`);
   }
 }

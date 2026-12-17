@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Openings } from '../src/presentation/openings';
 import { Obituary } from '../src/narrative/obituary';
 import { InformationView } from '../src/presentation/information-view';
+import { Played } from './support/played';
 
 // A place the company knows only by what it looks like is called that everywhere the player reads it, not by its
 // real name (the architecture review's A13, from its probe know-alias-leaks: the journey's going, the character
@@ -36,7 +37,7 @@ describe('a place known only by its look', () => {
     const info = InformationView.observe(c);
     expect(told([info.location?.name ?? '', ...info.choices.map(x => x.name)])).not.toMatch(/Grimwater|Hollis/);
     const go = PlayerView.choices(c).find(r => r.action.schema === 'go')!;
-    const e = await s.leg(go.choice.id);
+    const e = await Played.leg(s, go.choice.id);
     expect(told((e.voiced ?? []).map(v => v.text))).not.toMatch(/Grimwater/);
   }, 60000);
 });

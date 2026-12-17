@@ -5,6 +5,7 @@ import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { SceneModel } from '../src/presentation/scene';
+import { Played } from './support/played';
 
 // Someone known as something until their name is learned is called that everywhere the page names them: in "Talk
 // to …", in an author's own labels, in a {who} in their words (the Book of Faces' BOF-01, BOF-35: in a book about
@@ -31,7 +32,7 @@ class Masked {
     return PlayerView.choices(s.campaign).map(c => c.choice.name).filter(n => /Tibb|old man|stove/.test(n));
   }
   static async choose(s: PlaySession, name: RegExp): Promise<string> {
-    const event = await s.leg(PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
+    const event = await Played.leg(s, PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
     return (event.voiced ?? []).map(v => v.text).join(' ');
   }
 }

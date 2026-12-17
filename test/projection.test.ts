@@ -7,6 +7,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
 import type { CampaignActor } from '../src/campaign/definition';
+import { Played } from './support/played';
 
 // The creatures' facts are projected again only for the actors whose part has changed (see Projection), and the world
 // comes out as if every actor's had been: projecting everyone's afresh changes nothing.
@@ -22,7 +23,7 @@ describe('the projection of creatures into the world', () => {
     try {
       for (const name of [/^Wait an hour/, /^Take /, /^Wait an hour/]) {
         const c = PlayerView.choices(s.campaign).find(x => name.test(x.choice.name))!;
-        await s.leg(c.choice.id);
+        await Played.leg(s, c.choice.id);
       }
     } finally { project.mockRestore(); }
     // Everyone's at first where the campaign's projection is new, or, carried over from the session's fork (OR-91's

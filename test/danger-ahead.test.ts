@@ -4,6 +4,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { DangerSense } from '../src/presentation/danger-sense';
 import { Outmatched } from '../src/presentation/outmatched';
 import { DangerAhead } from '../web/engine/danger-ahead';
+import { Played } from './support/played';
 
 // The danger of what an act here could lead to, reckoned while the player reads (OR-145 (b)): at a1's Lucky Phoenix,
 // where asking Eamon about the king-barrow gives an aim whose giver warns of its band, the band is reckoned a fight
@@ -16,7 +17,7 @@ describe('the danger ahead', () => {
     const s = journey.session;
     for (const re of [/^Take the causeway/, /^Take the door of the Lucky Phoenix/,
     /^Ask Eamon what the matter is/]) {
-      await s.leg(PlayerView.choices(s.campaign).find(c => re.test(c.choice.name))!.choice.id);
+      await Played.leg(s, PlayerView.choices(s.campaign).find(c => re.test(c.choice.name))!.choice.id);
     }
     const bands = Outmatched.ahead(s.campaign);
     expect(bands.length).toBeGreaterThan(0);

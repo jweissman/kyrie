@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaySession } from '../../src/session/play-session';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from '../support/played';
 
 // What a fight is fought under (a company's weariness) is the fight's, and goes with it (Battle.held): before, a weary
 // fight wrote the weariness onto whoever fought, for good, and the next weary fight added it again: "Invalid creature
@@ -35,7 +36,7 @@ describe('a weary company\'s fights, in two galleries', () => {
     expect(weary(t.session)).toEqual([]);
     await t.perform('light_item(t__party_1__torch)');
     await t.perform('go(t__crossing,t__second)');
-    const second = await t.session.leg(attack(t));
+    const second = await Played.leg(t.session, attack(t));
     expect(second.combat.some(e => e.type === 'end')).toBe(true);
     expect(weary(t.session)).toEqual([]);
     expect(PlaySession.resume(t.session.checkpoint()).canonical()).toBe(t.session.canonical());

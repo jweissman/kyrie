@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // The makers' works of a country are not one plan stamped again and again: of several of one plan, no two are laid
 // out alike (f6's three barrows: a long barrow, a passage grave, a cairn on two levels). And the greatest of them is
@@ -24,12 +25,12 @@ class Works {
   // Stands in a room of a work with a light, and does the one thing there that matches.
   static async there(s: PlaySession, room: string, pattern: RegExp) {
     GeneratedWorld.put(s, room);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const torch = PlayerView.choices(s.campaign).find(c => /^Light a torch$/.test(c.choice.name));
-    if (torch) { await s.leg(torch.choice.id); }
+    if (torch) { await Played.leg(s, torch.choice.id); }
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern} at ${room}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   static knows(s: PlaySession, fact: string) { return s.campaign.world.test(ModuleWriter.call('knows', 'party', fact)); }
 }

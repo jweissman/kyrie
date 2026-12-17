@@ -8,6 +8,7 @@ import { ModuleWriter, World } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CreatureStore } from '../src/creature-store';
 import { Digest } from '../src/session/digest';
+import { Played } from './support/played';
 
 // The browser and the terminal through a fight (PR-05: client parity had covered no fight). From one checkpoint, a
 // company in the barrow's mourners' hall with the ghouls there, the page answering each turn with no choice of its own
@@ -51,7 +52,7 @@ describe('the browser and the terminal, through a fight', () => {
     await fought;
     // A fight it was, the page asked turn after turn.
     expect(turns()).toBeGreaterThan(1);
-    await terminal.leg(attack);
+    await Played.leg(terminal, attack);
     expect(terminal.campaign.history.length).toBe(page.session.campaign.history.length);
     expect(Digest.of(terminal.campaign)).toBe(Digest.of(page.session.campaign));
     const kept = JSON.parse(await host.handle({ kind: 'checkpoint' }) as string) as { checkpoint: SessionCheckpoint };

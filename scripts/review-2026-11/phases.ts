@@ -35,6 +35,7 @@ import { Perceptions } from '../../src/campaign/perceptions';
 import { Telling } from '../../src/narrative/telling';
 import { Digest } from '../../src/session/digest';
 import { Pursuit } from '../../src/session/pursuit';
+import { Played } from '../../test/support/played';
 
 interface Row { n: number; ms: number; depth: number; bytes: number; each: number[] }
 type Fn = (...a: unknown[]) => unknown;
@@ -130,7 +131,7 @@ if (turns) {
   rows.clear();
   const t = performance.now();
   for (let i = 0; i < turns; i++) {
-    await session.perform(ReviewScales.wait(session));
+    await Played.perform(session, ReviewScales.wait(session));
     Narrator.leaf(session.campaign, ScreenModel.build(session.campaign));
   }
   console.log(`\n${scale}: ${turns} turns of waiting, ${Math.round((performance.now() - t) / turns)} ms a turn with its screen and leaf`);

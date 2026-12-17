@@ -6,6 +6,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // A door someone told of and the ruin behind it, once gone into, are one place to set out for: back in town, a fresh
 // play was offered "Streampool" twice, its door and the stair inside it (play 7).
@@ -20,9 +21,9 @@ describe('places to set out for', () => {
     told.commit(told.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', lead) }]));
     GeneratedWorld.put(s, 'w2');
     const into = PlayerView.choices(c).find(x => /^go\(/.test(x.choice.id) && !/track/.test(x.choice.name))!;
-    await s.leg(into.choice.id);
+    await Played.leg(s, into.choice.id);
     GeneratedWorld.put(s, start);
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Itineraries.destinations(c).map(d => d.name).filter(n => n === 'Bellhill')).toEqual(['Bellhill']);
   }, 120000);
 });

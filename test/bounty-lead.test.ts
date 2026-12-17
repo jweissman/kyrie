@@ -14,6 +14,7 @@ import type { Choice } from '../src/presentation/choice-list';
 import { AimContinuity } from '../src/presentation/aim-continuity';
 import { GoldFollower } from './support/gold-follower';
 import { Walked } from './support/walked';
+import { Played } from './support/played';
 
 // A price on the raiders' chief says where the raiders are: the widow on her town's green looks toward their hold as
 // she offers it, and her word puts it on the company's map, somewhere to set out toward (a fresh play of Mission 17
@@ -27,9 +28,9 @@ describe('a price on a power', () => {
     await GeneratedWorld.travel(s, c.world.one('at', 'pricePatron__widow')!.replace(/^region__/, ''));
     // Her price told to one who, turned to her, sits with her on her step and reads her right (OR-9001), not to a
     // stranger's question.
-    await s.leg(PlayerView.choices(c).find(x => /^Talk to the woman in black/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => /^Talk to the woman in black/.test(x.choice.name))!.choice.id);
     const sit = PlayerView.choices(c).find(x => /^Sit a while on the step/.test(x.choice.name))!;
-    expect((await s.leg(sit.choice.id)).response).toContain('looking toward a toll-house by the water');
+    expect((await Played.leg(s, sit.choice.id)).response).toContain('looking toward a toll-house by the water');
     // Laid across the country to where she looks, not only as far as the wood it stands in (OR-35; it had been
     // "toward Thornholt", one leg).
     const hold = Itineraries.destinations(c).find(d => d.name === 'a toll-house by the water')!;
@@ -42,15 +43,15 @@ describe('a price on a power', () => {
       party: [{ name: 'Aud', raceId: 'elf', classId: 'ranger' }] });
     const s = await PlaySession.start(w.path, 'ember', w.source), c = s.campaign;
     GeneratedWorld.put(s, 'w6');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const acts: Act[] = [], screen = ScreenModel.build(c);
     for (const a of [...screen.people, ...screen.things].flatMap(r => r.acts)) { acts.push(a, ...a.children ?? []); }
     expect(acts.find(a => /^Call Sir Hamo out/.test(a.label))?.reckoned)
       .toEqual({ danger: 'deadly', text: 'Sir Hamo Ashdown is more than you can take.', mortal: true });
-    await s.leg(PlayerView.choices(c).find(x => /^Call Sir Hamo out/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => /^Call Sir Hamo out/.test(x.choice.name))!.choice.id);
     for (let i = 0; i < 12 && c.running; i++) {
       const strike = PlayerView.choices(c).find(x => /Strike/.test(x.choice.name)) ?? PlayerView.choices(c)[0]!;
-      await s.leg(strike.choice.id);
+      await Played.leg(s, strike.choice.id);
     }
     expect(Obituary.of(c).lines).toContain('It began when you chose to call Sir Hamo out to fight.');
   }, 120000);
@@ -72,7 +73,7 @@ describe('a price on a power', () => {
     const notes: string[] = [];
     for (const [n, ask] of asks.entries()) {
       const s = n ? await arrive() : first;
-      told.push((await s.leg(ask.choice.id)).response ?? '');
+      told.push((await Played.leg(s, ask.choice.id)).response ?? '');
       notes.push(...ScreenModel.build(s.campaign).knowledge.map(k => k.text));
     }
     // Each place told of by its name, as the note of it (its Discovery) names it: never a name nobody has.

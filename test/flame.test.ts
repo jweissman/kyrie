@@ -8,6 +8,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Flame } from '../web/reader/stage/flame';
+import { Played } from './support/played';
 
 // The flame you carry: somewhere unlit, the stage is lit from its foot by the flame the company goes by, and draws
 // in as it runs down (the cold review's best moment, a torch expiring at the casket, felt in every descent and not
@@ -21,7 +22,7 @@ describe('the flame the company carries', () => {
     const c = s.campaign as unknown as { world: { apply(c: Change[]): unknown }; commit(w: unknown): void };
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__w8_barrow_chamber') }]));
     expect(ScreenModel.build(s.campaign).expedition.flame).toBeUndefined();
-    await s.leg(PlayerView.choices(s.campaign).find(x => x.choice.name === 'Light a torch')!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(x => x.choice.name === 'Light a torch')!.choice.id);
     const lit = ScreenModel.build(s.campaign).expedition.flame;
     expect(lit).toMatchObject({ kind: 'torch', who: 'Wenna' });
     expect(lit!.left).toBeGreaterThan(Flame.low);

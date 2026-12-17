@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
 
 // A journey set upon on the way is stopped there and told so ("You were set upon on the way": Travel.attention), the
 // fight fought on the leg. The witness of that stop since a road's roll became a band's fortune for the day (OR-1345,
@@ -31,7 +32,7 @@ describe('a journey set upon on the way', () => {
     // band is watching once the company has come to the near end.
     await t.perform('go(t__second,t__mid)');
     await t.perform('go(t__first,t__near)');
-    await t.session.leg('travel:t__far');
+    await Played.leg(t.session, 'travel:t__far');
     expect(t.session.journeyed?.stopped).toBe('You were set upon on the way');
     expect(t.where()).toBe('t__mid');
     expect(t.campaign.history.some(e => e.combat.some(x => x.type === 'initiative'))).toBe(true);

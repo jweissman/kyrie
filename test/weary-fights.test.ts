@@ -11,6 +11,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // What a fight is fought under (a company's weariness, its readiness for what it waited for, the place's laws) is the
 // fight's, and goes with it (Battle.held). Before, a fight wrote a weary company's weariness onto whoever fought, for
@@ -60,14 +61,14 @@ describe('a weary company\'s fights', () => {
   // fights there; and the game is the same kept, opened again, and played again from its commands.
   it('fights in one cave gallery, walks on into the next, and fights again, kept and replayed alike', async () => {
     const s = await Weary.start();
-    for (const wait of ['wait_for_dark', 'wait_watch']) { await s.leg(wait); }
+    for (const wait of ['wait_for_dark', 'wait_watch']) { await Played.leg(s, wait); }
     expect(s.campaign.world.test(ModuleWriter.call('weary', 'party'))).toBe(true);
     await GeneratedWorld.travel(s, 'w9_adit_mouth');
-    await s.leg(Weary.attack(s));
+    await Played.leg(s, Weary.attack(s));
     expect(Weary.party(s).filter(id => id === 'weary')).toEqual([]);
-    await s.leg('light_item(region__party_1__torch)');
+    await Played.leg(s, 'light_item(region__party_1__torch)');
     await GeneratedWorld.travel(s, 'w9_adit_crossing');
-    const second = await s.leg(Weary.attack(s));
+    const second = await Played.leg(s, Weary.attack(s));
     expect(second.combat.some(e => e.type === 'end')).toBe(true);
     expect(PlaySession.resume(s.checkpoint()).canonical()).toBe(s.canonical());
     const replay = await Weary.start();

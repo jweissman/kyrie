@@ -2,6 +2,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { Campaign, type CampaignSave } from '../src/campaign/campaign';
+import { Played } from '../test/support/played';
 
 // Reproducible timings for representative engine workloads. Usage: bun scripts/bench.ts [--json]
 class Bench {
@@ -17,10 +18,10 @@ class Bench {
     const s = await this.time('load (warm)', () => PlaySession.start(campaign, 'bench', NodeBundleSource.shared));
     const choices = await this.time('choices', () => PlayerView.choices(s.campaign));
     await this.time('observe', () => PlayerView.observe(s.campaign));
-    await this.time('go causeway (6 ticks)', () => s.leg('go(march__causeway_path,march__causeway)'));
-    await this.time('wait x1', () => s.perform('wait'));
-    await this.time('wait x6', async () => { for (let i = 0; i < 6; i++) { await s.perform('wait'); } });
-    await this.time('camp', () => s.perform('camp(march__causeway)'));
+    await this.time('go causeway (6 ticks)', () => Played.leg(s, 'go(march__causeway_path,march__causeway)'));
+    await this.time('wait x1', () => Played.perform(s, 'wait'));
+    await this.time('wait x6', async () => { for (let i = 0; i < 6; i++) { await Played.perform(s, 'wait'); } });
+    await this.time('camp', () => Played.perform(s, 'camp(march__causeway)'));
     const save = await this.time('save + restore', () => {
       const saved = JSON.stringify(s.campaign.save());
       Campaign.restore(JSON.parse(saved) as CampaignSave);

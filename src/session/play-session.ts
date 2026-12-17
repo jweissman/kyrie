@@ -239,13 +239,6 @@ export class PlaySession {
     this.repeats.back(mark.repeats);
     this.receipts.push({ id: command, revision: mark.steps, outcome: 'undone', timings: { ...OpenCommand.none } });
   }
-  // A step as a player takes it, as a kept transcript plays it again (see Movement's 'kept'): a way into the next hex
-  // kept was a journey's leg, and is again. The scripted journeys' and the specs' way in until they give commands
-  // (OR-9503's last step).
-  async leg(command: string, controller: CombatController = PlaySession.auto, act?: string): Promise<CampaignEvent> {
-    const given: Given = { key: command, ...act ? { act } : {}, movement: 'kept', quiet: true, unsealed: true };
-    return (await this.command(given, controller)).result;
-  }
   // Where an offered command goes, if it goes anywhere; and, for a driver of the page's engine, where it goes if that
   // is into another hex, which the page sets out on as a journey (a travel request), never as the command itself.
   whither(command: string, act?: string): string | undefined {
@@ -293,7 +286,8 @@ export class PlaySession {
   // { act }, the act a client sent with the row's id as the command's key (CommandCoordinator), done as any command.
   // One of the four titled by a word within someone's talk (FourAsks, OR-2324): the talk opened, then the word said in
   // it, each a step of its own, at one press; a replay plays its steps as they were kept, saying nothing after.
-  async perform(command: string, controller = PlaySession.auto, id?: Known): Promise<CampaignEvent> {
+  // The session's own, once a command is carried (CommandCarrier): no client's (OR-9503; test/small/one-lifecycle).
+  private async perform(command: string, controller = PlaySession.auto, id?: Known): Promise<CampaignEvent> {
     return (await this.enacting(command, controller, id)).result;
   }
   private async enacting(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
@@ -490,7 +484,7 @@ export class PlaySession {
       const controller = PlaySession.scripted(step.combat ?? []);
       // A step kept was done when it was played: a way into the next hex kept was a journey's leg, and is again (a
       // game kept before the campaign held the rule replays as it was played).
-      await this.leg(step.command, controller);
+      await this.command({ key: step.command, movement: 'kept', quiet: true, unsealed: true }, controller);
       const recorded = this.steps[this.steps.length - 1]!;
       if ((recorded.combat?.length ?? 0) !== (step.combat?.length ?? 0)) {
         throw new Error(`Transcript combat for ${step.command} did not match the encounter`);

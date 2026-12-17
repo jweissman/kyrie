@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { Runner } from '../src/cli/runner';
 import { PlayerView } from '../src/presentation/player-view';
 import { EngineTakeUp } from '../web/engine/engine-take-up';
+import { Played } from './support/played';
 
 // A placement taken up between turns lets go of the world before it (OR-9569). Taking one up joins the world to a new
 // module; what a turn kept of the world it was told from (the runner's reading of it, the chronicle kept by the world
@@ -35,7 +36,7 @@ describe('a placement taken up between turns', () => {
     PlayerView.chronicle(s.campaign);
     const held = PendingPlacements.held(s.campaign).map(p => p.id), was = Late.before(s);
     expect(held.length).toBeGreaterThan(0);
-    await s.leg(`take-up:${held.join(',')}`);
+    await Played.leg(s, `take-up:${held.join(',')}`);
     // What the next frame reads, worked out while the player still reads, as the page's host does.
     EngineTakeUp.read(s);
     expect(PendingPlacements.held(s.campaign)).toEqual([]);

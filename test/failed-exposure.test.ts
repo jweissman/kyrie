@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { WorkPlans } from '../src/world/history/work-plans';
+import { Played } from './support/played';
 
 // What a failed exposure says (the architecture review's L1): fixed English that the company "does not cross" was said
 // of a rack heaved off a guest, and over an author's own Otherwise. And a work's words go into its Kyr as words (its
@@ -26,7 +27,7 @@ class Exposed {
     return PlaySession.start(source.resolve('fx.campaign.json'), 'fx', source);
   }
   static async choose(s: PlaySession, name: RegExp) {
-    return s.leg(PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
+    return Played.leg(s, PlayerView.choices(s.campaign).find(c => name.test(c.choice.name))!.choice.id);
   }
 }
 describe('a failed exposure', () => {

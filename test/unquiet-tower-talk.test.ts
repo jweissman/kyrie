@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Played } from './support/played';
 
 // The unquiet tower, for a company that would sooner talk than fight (play 8: a bard at the tower found the
 // necromancer with nothing to say, and his drowned sister among the animals, with nothing to say either). Asked
@@ -28,7 +29,7 @@ class Tower {
   static say(s: PlaySession, words: RegExp): Promise<unknown> {
     const choice = PlayerView.choices(s.campaign).find(c => words.test(c.choice.name));
     if (!choice) { throw new Error(`Nothing to say like ${words}: ${PlayerView.choices(s.campaign).map(c => c.choice.name).join('; ')}`); }
-    return s.leg(choice.choice.id);
+    return Played.leg(s, choice.choice.id);
   }
 }
 

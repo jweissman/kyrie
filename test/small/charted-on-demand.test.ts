@@ -8,6 +8,7 @@ import { Doable } from '../../src/presentation/doable';
 import { TravelQuestion } from '../../src/presentation/travel-question';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { Campaign } from '../../src/campaign/campaign';
+import { Played } from '../support/played';
 
 // Routes on demand (platform-separation.md's immediate queue, step 3; OR-632, OR-633): in a country drawn in hexes the
 // map's journeys, every lead and road a plan to each (Screen.destinations, roads) and every other place it draws
@@ -77,7 +78,7 @@ const aimed = `${fen}
   Relation looked(entity). Objective mound when not looked(barrow) toward barrow "Look into the long mound.".`;
 const out = async (world: string) => {
   const t = await Tiny.start(world, { horizon: [], chart, earned: true }), c = t.campaign;
-  await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
+  await Played.leg(t.session, PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
   return { c, t };
 };
 
@@ -121,7 +122,7 @@ describe('the map\'s journeys, planned on demand', () => {
       // offers, and neither the roads nor the places only the map reaches, which no row shows; route planning had
       // been 13% of every frame. The map asked for (charted) is laid whole all the same, and travel plans for itself.
       const t = await Tiny.start(fen, { horizon: [], chart }), c = t.campaign;
-      await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
+      await Played.leg(t.session, PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
       const s = ScreenModel.build(c);
       const { out: framed, n } = counted('mapped', () => Itineraries.framed(c, s));
       expect(n).toBe(0);
@@ -136,7 +137,7 @@ describe('the map\'s journeys, planned on demand', () => {
         .toEqual(expect.arrayContaining(['t__barrow']));
       // And earned, the frame is the map's chart.
       const e = await Tiny.start(fen, { horizon: [], chart, earned: true });
-      await e.session.leg(PlayerView.choices(e.campaign).find(r => r.choice.id.includes('green_out'))!.choice.id);
+      await Played.leg(e.session, PlayerView.choices(e.campaign).find(r => r.choice.id.includes('green_out'))!.choice.id);
       const es = ScreenModel.build(e.campaign);
       expect(Itineraries.framed(e.campaign, es)).toBe(Itineraries.charted(e.campaign, es));
     });
@@ -147,7 +148,7 @@ describe('the map\'s journeys, planned on demand', () => {
     const t = await Tiny.start(`${fen}
       Entity yard_heard: fact "a tanyard behind the lane". Initially Assert established(yard_heard).
       Initially Assert leadsTo(yard_heard, yard). Initially Assert knows(party, yard_heard).`, { horizon: [], chart }), c = t.campaign;
-    await t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
+    await Played.leg(t.session, PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
     const s = ScreenModel.build(c);
     const { out: framed, planned } = plans(() => Itineraries.framed(c, s));
     const within = framed.destinations!.filter(d => !d.crosses), across = framed.destinations!.filter(d => d.crosses);
@@ -159,13 +160,14 @@ describe('the map\'s journeys, planned on demand', () => {
     const rows = (x: Screen) => Doable.of(Narrator.leaf(c, x).glance!, x);
     expect(scene(rows(framed))).toEqual(scene(rows(s)));
     // Set out on all the same, the journey plans for itself and comes there.
-    await t.session.leg('travel:t__barrow');
+    await Played.leg(t.session, 'travel:t__barrow');
     expect(c.world.one('at', 'party')).toBe('t__mouth');
   });
   it('walk about the town by its own ways, as a search across the open country walks it', async () => {
     const t = await Tiny.start(fen, { horizon: [], chart, earned: true }), c = t.campaign;
     // Down the lane and back to the green: the yard gate known, the tanyard a walk of two ways from the green.
-    const go = (to: string) => t.session.leg(PlayerView.choices(c).find(r => r.choice.id.includes(to))!.choice.id);
+    const go = (to: string) =>
+      Played.leg(t.session, PlayerView.choices(c).find(r => r.choice.id.includes(to))!.choice.id);
     await go('green_lane'); await go('green_lane');
     const s = ScreenModel.build(c);
     // The oracle: each walk by a search that roams the open country too, as a walk about the town had been searched.
@@ -178,7 +180,7 @@ describe('the map\'s journeys, planned on demand', () => {
   });
   it('lay for an aim across the hex only that its way leaves it: the gold opens the map there', async () => {
     const { c, t } = await out(aimed);
-    await t.session.leg('follow:t__mound');
+    await Played.leg(t.session, 'follow:t__mound');
     const { out: s, n } = counted('plan', () => ScreenModel.build(c));
     // The mound lies in the next hex: no itinerary laid, only the aim's journey known to be had, leaving the hex.
     expect(n).toBe(0);

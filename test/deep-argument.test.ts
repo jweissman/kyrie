@@ -11,6 +11,7 @@ import { DeepArgument } from '../src/world/deep/deep-argument';
 import { TopicGrounds } from '../src/ui/topic-grounds';
 import { Journey } from '../src/session/journey';
 import { Kept } from './support/kept';
+import { Played } from './support/played';
 
 // An argument with consequences (Proof B): Highburgh's priest holds that the Delvers' wall must stay shut, and will not
 // pray for, heal or raise whoever opens it. The company can argue it out, each way once, at odds the page states:
@@ -48,7 +49,7 @@ class Shrine {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.observations, ...f.events, ...f.immediate.map(l => l.text), ...f.discoveries].join(' ');
   }
@@ -69,7 +70,7 @@ class Shrine {
 describe('the walled stair, argued at the shrine', () => {
   it('tells the dice of a check apart from what came of it, so that a reader may leave them untold', async () => {
     const s = await Shrine.start(), c = PlayerView.choices(s.campaign).find(x => /^Watch Baern/.test(x.choice.name))!;
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     const lines = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign),
       { event, feedback, said: c.choice.name, moved: false }).exchange!.lines;
@@ -92,7 +93,7 @@ describe('the walled stair, argued at the shrine', () => {
     const s = await Shrine.start();
     expect(await Shrine.take(s, /^Watch Baern for a grief left unsaid/)).toContain('insight check');
     const c = PlayerView.choices(s.campaign).find(x => /^Speak to Baern of the lost brother/.test(x.choice.name))!;
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     const told = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign),
       { event, feedback, said: c.choice.name, moved: false }).exchange!;

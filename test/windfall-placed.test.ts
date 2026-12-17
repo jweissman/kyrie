@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Frontier } from '../src/world/frontier';
 import { Countries } from '../src/world/countries';
 import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 
 // Windfall in a world that goes on: a province of the first country, as every adventure is (Mission 18's Gate B;
 // test/small/every-adventure-placed), placed after the others so that no way in placed before moves. Its way in stands
@@ -28,7 +29,7 @@ describe('Windfall, placed', () => {
     expect(s.campaign.installed).toContain('pwindfall');
     const road = PlayerView.choices(s.campaign).find(x => x.choice.id.endsWith(',pwindfall__road)'));
     expect(road?.choice.id).toBeDefined();
-    await s.leg(road!.choice.id);
+    await Played.leg(s, road!.choice.id);
     expect(s.campaign.world.one('at', 'party')).toBe('pwindfall__road');
     expect(s.campaign.module.entities.some(e => e.id === 'pwindfall__harrowby')).toBe(true);
   }, 900000);

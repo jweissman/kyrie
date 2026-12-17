@@ -12,6 +12,7 @@ import { Narration, type Tidied } from '../src/presentation/narration';
 import { CombatPresenter } from '../src/presentation/combat-presenter';
 import type { BattleState, CombatEvent } from '../src/model';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Played } from './support/played';
 
 // What a place says is what is so. Found by an independent review of the deployed game, in a tin-miners' galleries
 // (data/generation/works/galleries.kyrt): the crowbar taken still lay where a miner left it, and winding the
@@ -33,7 +34,7 @@ class Galleries {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.observations, ...f.events].join(' ');
   }
@@ -61,7 +62,7 @@ describe('a place says what is so', () => {
         checkpoint.save.creatures)).snapshot;
     const after = PlaySession.resume(checkpoint);
     Galleries.put(after, post);
-    const event = await after.perform('wait');
+    const event = await Played.perform(after, 'wait');
     expect(after.campaign.world.test(ModuleWriter.call('at', 'tollKeepers__keepers', post))).toBe(false);
     // What it was worth is said as what it was for, not taken for a fight's.
     expect(event.combat.filter(e => e.type === 'gain').map(e => e.type === 'gain' && e.detail))

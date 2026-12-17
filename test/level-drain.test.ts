@@ -17,6 +17,7 @@ import { ModuleWriter, World, type Change } from 'kyr-lang';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import type { Creature } from '../src/creature';
 import type { SessionCheckpoint } from '../src/session/play-session';
+import { Played } from './support/played';
 
 // Level drain (the owner, 7 November): the touch of a wraith takes a level, as the old games' does, and it matters:
 // the one drained fights, saves and casts as the level they now stand at, with the hit points of it, beyond the fight
@@ -102,10 +103,10 @@ describe('level drain', () => {
     expect(kept.state.conditions.find(x => x.id === 'drained')).toMatchObject({ remaining: 1, clock: 'until-removed' });
     const camp = resumed.campaign as unknown as { world: { apply(c: Change[]): unknown }; commit(w: unknown): void };
     camp.commit(camp.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', shrine) }]));
-    await resumed.perform('wait');
+    await Played.perform(resumed, 'wait');
     const ask = PlayerView.choices(resumed.campaign).find(x => x.choice.id.startsWith('take_restoration('));
     expect(ask?.choice.id).toBeDefined();
-    await resumed.perform(ask!.choice.id);
+    await Played.perform(resumed, ask!.choice.id);
     const after = resumed.campaign.readout.creatures.find(x => x.id === member)!;
     expect(after.state.conditions.some(x => x.id === 'drained')).toBe(false);
   }, 120000);

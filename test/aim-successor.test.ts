@@ -5,6 +5,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Undertakings } from '../src/presentation/undertakings';
 import { Glanced } from './support/glanced';
 import { Pursuit } from '../src/session/pursuit';
+import { Played } from './support/played';
 
 // The aim chosen goes on into its own next part, whatever else arises beside it (the owner's play of 11 November: the
 // rats chosen and killed, two aims arose, the nest and the old ways beyond, and the page had fallen back to the
@@ -32,7 +33,7 @@ describe('a chosen aim, its part done', () => {
     expect(Undertakings.chosen(c)).toBe(true);
     // In the dark of the cellar, a light first; then the way down the run is the aim's, and carries it on.
     const light = Glanced.of(s).glance.acts.find(a => a.why === 'dark')!;
-    await s.perform(light.command ?? light.choice);
+    await Played.perform(s, light.command ?? light.choice);
     const g = Glanced.of(s);
     expect(g.glance.following ?? []).toContain('exit:region__s1_u_warren');
     expect(g.glance.acts.some(a => a.continues)).toBe(true);

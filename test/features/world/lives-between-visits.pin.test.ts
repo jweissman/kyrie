@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner } from '../../../src/cli/runner';
 import { RunnerFind } from '../../support/runner-find';
+import { Played } from '../../support/played';
 
 // Three of the first town's own going on with their lives between the company's visits (the first-hour beat
 // sheet's checkpoint 9: people who act on their own and remember; data/generation/town/neighbours.kyrt). Porthalen on
@@ -16,7 +17,7 @@ describe('the first town\'s people, between visits', () => {
     // turn (its voiced greeting): the four no longer leads every one of them by their talk since OR-6901 (the way to
     // the customs-house not beside the drove's aim), and turning to someone greets no one.
     const talk = async (who: string) => {
-      const e = await journey.session.leg(`talk_to(${who})`);
+      const e = await Played.leg(journey.session, `talk_to(${who})`);
       return curl((e.voiced ?? []).map(v => v.text).join(' '));
     };
     const act = async (label: RegExp) => curl((await RunnerFind.act(r, r.said(), label)).scene.lines.join(' '));

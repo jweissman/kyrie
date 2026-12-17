@@ -13,6 +13,7 @@ import { loadavg } from 'node:os';
 import { Costs, type Tally } from '../src/costs';
 import type { SingleModule as SingleModuleT } from '../src/campaign/single-module';
 import type { PlaySession as PlaySessionT } from '../src/session/play-session';
+import { Played } from '../test/support/played';
 
 interface Measure { size: number; facts: number; ms: Record<string, number>; heapMB: number; tally: Tally }
 interface Median {
@@ -51,7 +52,7 @@ export class ScaleCosts {
     await this.time(ms, 'observe', () => Narrator.leaf(c, ScreenModel.build(c)));
     const choices = await this.time(ms, 'choices', () => PlayerView.choices(c));
     const tap = choices.find(r => /^Tap the barrel/.test(r.choice.name))!;
-    await this.time(ms, 'act', () => session.leg(tap.choice.id));
+    await this.time(ms, 'act', () => Played.leg(session, tap.choice.id));
     await this.time(ms, 'observe again', () => Narrator.leaf(c, ScreenModel.build(c)));
     await this.time(ms, 'choices again', () => PlayerView.choices(c));
     const save = await this.time(ms, 'save', () => c.save());

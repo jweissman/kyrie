@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { PlayerView } from '../src/presentation/player-view';
 import { Endings } from 'kyr-lang';
+import { Played } from './support/played';
 
 // Text with variables in it says what its condition bound (the architecture review's A17, from its probe
 // lang-compiler-gaps): "Ann counts 0 coins" was said when she had 7; an ending's closing page printed "?g leaves
@@ -29,9 +30,9 @@ describe('text with variables', () => {
       Rule counts when at(?g, yard) and purse(?g) > 5 and not told(?g) says "{?g} counts {purse(?g)} coins." { Assert told(?g). }
       Ending wealth "Wealth" when rich(?g) "{?g} leaves rich.".
       Action enrich(actor: group) "Make Ann rich" { Requires company(actor). Time 1. On success { Assert rich(ann). } }`);
-    const first = await s.leg('wait');
+    const first = await Played.leg(s, 'wait');
     expect((first.perceptions ?? []).map(p => p.text)).toContain('Ann counts 7 coins.');
-    await s.leg(PlayerView.choices(s.campaign).find(c => c.choice.name === 'Make Ann rich')!.choice.id);
+    await Played.leg(s, PlayerView.choices(s.campaign).find(c => c.choice.name === 'Make Ann rich')!.choice.id);
     expect(Endings.reached(s.campaign.world, [])?.lines).toEqual(['Ann leaves rich.']);
   }, 60000);
   it('is refused where it speaks of what nothing binds', async () => {

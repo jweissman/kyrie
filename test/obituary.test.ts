@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { Obituary } from '../src/narrative/obituary';
 import { ModuleWriter, type Change } from 'kyr-lang';
+import { Played } from './support/played';
 
 // How it came to this, when nobody is left standing, as the company would tell it: what it was doing when it was
 // set upon, and who struck the last blow, by what the company knew them as. Found when a1's company was killed by
@@ -19,7 +20,7 @@ describe('the ending', () => {
     c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', hall) },
       { kind: 'retract', call: ModuleWriter.call('unlit', hall) }]));
     for (let i = 0; i < 30 && s.campaign.readout.creatures.some(x => s.campaign.readout.partyIds.includes(x.id)
-      && x.state.hp > 0); i++) { await s.leg('wait'); }
+      && x.state.hp > 0); i++) { await Played.leg(s, 'wait'); }
     const told = Obituary.of(s.campaign);
     expect(told.title).toBe('Wenna is dead');
     expect(told.lines).toContain('You were set upon as you went to wait a while.');

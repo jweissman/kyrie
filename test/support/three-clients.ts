@@ -19,6 +19,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { Digest } from '../../src/session/digest';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
+import { Played } from './played';
 
 // What one client shows at a step (OR-1450, engine-focus.md §6): the world (its digest) and where the company is;
 // whom it attends to (the focus: "place", "person:<id>", "thing:<id>"); and the question's rows, each by the command
@@ -64,7 +65,7 @@ export class ThreeClients {
       this.page = { frame: await this.host.handle({ kind: 'perform', command: choice.command }) as Frame };
       // As the terminal does it (Terminal.act): what came of it, told on its next turn (a focus command tells nothing).
       const c = this.terminal.campaign, before = PlayerView.observe(c);
-      const event = await this.terminal.leg(choice.command);
+      const event = await Played.leg(this.terminal, choice.command);
       const moved = before.location?.id !== PlayerView.observe(c).location?.id;
       this.told = choice.command.startsWith('focus:') ? undefined
         : { event, said: choice.label, feedback: ActionFeedbackView.read(c, event, before), moved };

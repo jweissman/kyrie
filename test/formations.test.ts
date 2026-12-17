@@ -15,6 +15,7 @@ import { PlaySession } from '../src/session/play-session';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // Orsino's party traits as one mechanism: the classes or ancestries of a company's members make a formation (three
 // clerics a Clerical Synod), every member holds it, and its perks act where they should: on a heal, at a level, on a
@@ -37,7 +38,7 @@ class Party {
   static async choose(s: PlaySession, prefix: string) {
     const id = PlayerView.choices(s.campaign).map(c => c.choice.id).find(c => c.startsWith(prefix));
     if (!id) { throw new Error(`Not offered: ${prefix}`); }
-    return s.leg(id);
+    return Played.leg(s, id);
   }
 }
 
@@ -79,7 +80,7 @@ describe('a formation in play', () => {
       const s = await Party.start(party);
       expect(PartyCapabilities.has(ItemCatalog.canon, 'woodcraft', Party.members(s))).toBe(false);
       Party.change(s, 'assert', 'at', 'party', 'world__switchbacks');
-      await s.leg('search(world__switchbacks)');
+      await Played.leg(s, 'search(world__switchbacks)');
       return s.campaign.world.test(ModuleWriter.call('knows', 'party', 'world__goat_path_known'));
     };
     const plain = Party.of(['human', 'thief'], ['human', 'mage'], ['dwarf', 'warrior']);

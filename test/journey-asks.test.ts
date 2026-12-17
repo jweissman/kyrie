@@ -5,6 +5,7 @@ import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter } from 'kyr-lang';
 import { Travel } from '../src/session/travel';
 import { Itineraries } from '../src/presentation/itinerary';
+import { Played } from './support/played';
 
 // A journey goes by ways: the roads, tracks and paths the company has walked or been told of, and across the open
 // country where that is the quicker. Toward a place in wild country whose way in it does not know, it had gone as far
@@ -20,7 +21,7 @@ describe('a journey toward a place in wild country', () => {
     const s = await PlaySession.start(w.path, 'kite', w.source), c = s.campaign;
     const held = c as unknown as { world: { apply(c: unknown[]): unknown }; commit(x: unknown): void };
     held.commit(held.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', 'region__w3_named') }]));
-    const traveller = { campaign: c, perform: (command: string) => s.leg(command) }, commands: string[] = [];
+    const traveller = { campaign: c, perform: (command: string) => Played.leg(s, command) }, commands: string[] = [];
     let arrived = false;
     for (let tries = 0; tries < 6 && !arrived; tries++) {
       const laid = Itineraries.plan(c, 'region__w3')!.legs.map(l => l.passage);
@@ -29,7 +30,7 @@ describe('a journey toward a place in wild country', () => {
       expect(done.stopped ?? '').not.toMatch(/^You know no way/);
       commands.push(...done.legs.map(l => l.command));
       arrived = done.arrived;
-      if (!arrived) { await s.leg('wait_hour'); }
+      if (!arrived) { await Played.leg(s, 'wait_hour'); }
     }
     expect(arrived).toBe(true);
     expect(commands.some(x => x.includes('__tw'))).toBe(true);

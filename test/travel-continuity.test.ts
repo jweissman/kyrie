@@ -5,6 +5,7 @@ import { Itineraries, type Leg } from '../src/presentation/itinerary';
 import { ScreenModel } from '../src/ui/screen-model';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
 import { TravelCensus } from '../scripts/travel-census';
+import { Played } from './support/played';
 
 // Travel continuity (the owner's trust contracts, 18 November, E and G): a journey is a sequence of real steps. Each
 // leg travelled moves the company from where it was to where the leg goes, spends the leg's time, has the company know
@@ -37,7 +38,7 @@ describe('a journey travelled', () => {
     let n = 0;
     const done = await Travel.go({ campaign: c, perform: async (command: string) => {
       const leg: Leg = plan.legs[n++]!, was = c.world.one('at', c.playerActor!), from = c.readout.elapsed;
-      const before = Walked.land(s), event = await s.perform(command), after = Walked.land(s);
+      const before = Walked.land(s), event = await Played.perform(s, command), after = Walked.land(s);
       const here = c.world.one('at', c.playerActor!), spent = (c.readout.elapsed - from) * 10;
       if (here === was || here !== leg.to) { broken.push(`leg ${n}: at ${here}, not ${leg.to}`); }
       if (spent < leg.minutes - 10 || spent <= 0) { broken.push(`leg ${n}: ${spent} minutes of ${leg.minutes}`); }
@@ -60,7 +61,7 @@ describe('a journey travelled', () => {
     const s = await Walked.start(), c = s.campaign, to = Walked.far(s);
     let n = 0;
     const done = await Travel.go({ campaign: c, perform: async (command: string) => {
-      const event = await s.perform(command);
+      const event = await Played.perform(s, command);
       if (++n === 3) { c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.state.hp -= 1; }
       return event;
     } }, to);
@@ -76,7 +77,7 @@ describe('a journey travelled', () => {
   it('goes on past what asks nothing of the player, and tells it with the leg', async () => {
     const s = await Walked.start(), c = s.campaign;
     const stone = c.module.entities.find(e => e.space && /Cloudreach/.test(e.name))!;
-    const done = await Travel.go({ campaign: c, perform: (command: string) => s.perform(command) }, stone.id);
+    const done = await Travel.go({ campaign: c, perform: (command: string) => Played.perform(s, command) }, stone.id);
     const met = done.legs.find(l => /pedlar/.test(l.passed ?? ''));
     expect(met).toBeDefined();
     expect(done.arrived).toBe(true);
@@ -89,7 +90,7 @@ describe('a journey travelled', () => {
   it.failing('knows nothing new far from where each leg comes', async () => {
     const s = await Walked.start(), c = s.campaign, far: string[] = [];
     await Travel.go({ campaign: c, perform: async (command: string) => {
-      const before = Walked.land(s), event = await s.perform(command), after = Walked.land(s);
+      const before = Walked.land(s), event = await Played.perform(s, command), after = Walked.land(s);
       far.push(...after.known.filter(x => !before.known.includes(x) && Walked.hexes(after.width, x, after.here!) > 3)
         .map(x => `${command}: ${x}`));
       return event;
@@ -103,7 +104,7 @@ describe('a journey travelled', () => {
     const s = (await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']))).journey.session;
     const c = s.campaign, road = TravelCensus.far(c, 1)[0]!, spans: number[] = [];
     await Travel.go({ campaign: c, perform: async (command: string) => {
-      const before = Walked.land(s), event = await s.perform(command), after = Walked.land(s);
+      const before = Walked.land(s), event = await Played.perform(s, command), after = Walked.land(s);
       spans.push(Walked.hexes(after.width, before.here!, after.here!));
       return event;
     } }, road.id);

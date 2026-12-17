@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Endings } from 'kyr-lang';
 import { Tiny } from './support/tiny';
+import { Played } from './support/played';
 
 // The names the language writes for its constructs (the architecture review's A16, from its probe lang-compiler-gaps
 // G15): a module's own `concluded` was merged with an Ending's, and the Ending could never be reached. It is refused;
@@ -17,7 +18,7 @@ describe('the names the language writes', () => {
     await expect(Reserved.start('Relation concluded(). Ending won "Won" when watch(clock) >= 1 "It is done.".'))
       .rejects.toThrow('concluded');
     const s = await Reserved.start('Relation reached(group). Ending won "Won" when watch(clock) >= 1 "It is done.".');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(Endings.reached(s.campaign.world, [])?.title).toBe('Won');
   }, 60000);
 });

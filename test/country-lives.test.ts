@@ -4,6 +4,7 @@ import { ModuleBundle } from '../src/campaign/module-bundle';
 import { Digest } from '../src/session/digest';
 import type { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // Lives begun one after another by one page's engine, each into the country it keeps (CountryCache, OR-4544): a life
 // comes in as a fresh company over the same country, sees nothing of the life before it, and is the very life begun
@@ -20,7 +21,7 @@ const kept = (host: EngineHost) => ({ digest: Digest.of(session(host).campaign),
 async function act(host: EngineHost): Promise<string> {
   const choices = PlayerView.choices(session(host).campaign);
   const c = choices.find(x => /^Talk to /.test(x.choice.name)) ?? choices.find(x => x.choice.name === 'Wait a while')!;
-  await session(host).leg(c.choice.id);
+  await Played.leg(session(host), c.choice.id);
   return c.choice.id;
 }
 async function whole(name: string, classId = 'warrior') {
@@ -62,7 +63,7 @@ describe('lives begun into a country kept', () => {
       for (let i = 0; i < 2; i++) { on.push(await act(host)); }
       const again = new EngineHost(() => undefined);
       await again.handle({ kind: 'resume', saved });
-      for (const id of on) { await session(again).leg(id); }
+      for (const id of on) { await Played.leg(session(again), id); }
       expect(Digest.of(session(again).campaign)).toBe(Digest.of(session(host).campaign));
     } finally { installs.mockRestore(); }
   }, 300000);

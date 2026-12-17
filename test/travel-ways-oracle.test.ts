@@ -8,6 +8,7 @@ import { TravelCensus } from '../scripts/travel-census';
 import { AsMeant } from './support/as-meant';
 import { GoldenWalk } from './support/golden-walk';
 import type { PlaySession } from '../src/session/play-session';
+import { Played } from './support/played';
 
 // A journey's leg grounds and words only the rows it asks for (PlayerView.only: its way, whether the company is held
 // where it lies, who here would fight), not the whole frame. The oracle is the old path: the whole frame built on
@@ -36,7 +37,7 @@ async function journeys(world: string): Promise<string[]> {
   const s = journey.session, out: string[] = [];
   for (const to of TravelCensus.far(s.campaign, 2).slice(0, 3)) {
     for (let tries = 0; tries < 4; tries++) {
-      await s.leg(`travel:${to.id}`);
+      await Played.leg(s, `travel:${to.id}`);
       const done = s.journeyed!;
       out.push(JSON.stringify({ to: to.id, arrived: done.arrived, stopped: done.stopped,
         legs: done.legs.map(l => [l.command, l.said, l.passed ?? '']) }), Digest.of(s.campaign));

@@ -5,6 +5,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import type { CampaignEvent } from '../src/campaign/campaign';
+import { Played } from './support/played';
 
 // The Long Man, played by the labels a player sees: the wall, the keeper that walks it, the steward's bronze, and the
 // storm on the third night. Each test is one way the three days can go.
@@ -22,7 +23,7 @@ class Dale {
       const all = this.leaves(ChoiceList.all(ChoiceList.explore(ScreenModel.build(s.campaign))));
       const c = all.find(x => x.command && new RegExp(label, 'i').test(x.label));
       if (!c) { throw new Error(`No /${label}/ among ${all.map(x => x.label).join(' | ')}`); }
-      events.push(await s.leg(c.command!));
+      events.push(await Played.leg(s, c.command!));
     }
     return events;
   }

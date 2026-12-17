@@ -6,6 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from './support/played';
 
 // Under the town the company begins in, an adventure a step from its door: three ways down, each with a trouble and
 // someone in the town who pays to be rid of it, the three joined below in an undercroft, and under that a vault found
@@ -22,7 +23,7 @@ class Town {
     for (const re of steps) {
       const c = PlayerView.choices(s.campaign).find(x => re.test(x.choice.name));
       if (!c) { throw new Error(`No ${re} at ${s.campaign.world.one('at', 'party')}`); }
-      said = (await s.leg(c.choice.id)).response ?? '';
+      said = (await Played.leg(s, c.choice.id)).response ?? '';
     }
     return said;
   }

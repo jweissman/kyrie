@@ -5,6 +5,7 @@ import { PlaceShelter } from '../src/campaign/place-shelter';
 import { ObservationText } from 'kyr-lang';
 import { Operators } from '../src/campaign/operators';
 import { PlayerView } from '../src/presentation/player-view';
+import { Played } from './support/played';
 
 // A screen names what it shows, not the world (performance-report.md §3): the cellar's screen asks after as many names
 // with two thousand rooms elsewhere as with twenty. Naming every entity before building a screen had been a fifth of
@@ -18,7 +19,7 @@ describe('a screen in a large world', () => {
     const labels: number[] = [], shelter: number[] = [], tested: number[] = [];
     for (const rooms of [20, 2000]) {
       const s = await ScaleCosts.start(rooms), c = s.campaign;
-      await s.leg(PlayerView.choices(c).find(r => /^Tap the barrel/.test(r.choice.name))!.choice.id);
+      await Played.leg(s, PlayerView.choices(c).find(r => /^Tap the barrel/.test(r.choice.name))!.choice.id);
       const fits = spyOn(Operators.prototype as unknown as { fits: () => boolean }, 'fits');
       PlayerView.choices(c);
       tested.push(fits.mock.calls.length);

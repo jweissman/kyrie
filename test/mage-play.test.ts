@@ -11,6 +11,7 @@ import { Voice } from '../src/narrative/voice';
 import { GeneratedWorld } from './support/generated';
 import type { CreatureGenerationContext } from '../src/content';
 import { ModuleWriter, type Change } from 'kyr-lang';
+import { Played } from './support/played';
 
 // What a mage's first afternoon in cov7's king-barrow found. Tharash, a warrior, saw off three beetles that "were no
 // match for you" while they bit Wenna, at seven hit points, down; her conjured light went out as she fell; she died
@@ -24,7 +25,7 @@ class Barrow {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}`); }
-    return s.leg(c.choice.id);
+    return Played.leg(s, c.choice.id);
   }
   // Into a room, with light to see by.
   static put(s: PlaySession, room: string) {
@@ -96,7 +97,7 @@ describe('a mage in the king-barrow', () => {
     for (let n = 0; n < 8; n++) {
       const ask = PlayerView.choices(s.campaign).find(c => question.test(c.choice.name));
       if (!ask) { break; }
-      await s.leg(ask.choice.id);
+      await Played.leg(s, ask.choice.id);
     }
     expect(PlayerView.choices(s.campaign).some(c => question.test(c.choice.name))).toBe(false);
     expect(ScreenModel.build(s.campaign).people.filter(p => p.companion).map(p => p.name.split(',')[0])).toEqual(['Tharash']);

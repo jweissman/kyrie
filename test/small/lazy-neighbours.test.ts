@@ -6,6 +6,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
+import { Played } from '../support/played';
 
 // Progressive commitment on the smallest bed (Mission 21's world-construction investigation, construction.md §4): a
 // country committed at the start, and two neighbours not yet realised, each installed the first time the company
@@ -67,7 +68,7 @@ class Crossing {
   static async take(s: PlaySession, words: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => words.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${words}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(', ')}`); }
-    await s.leg(c.choice.id);
+    await Played.leg(s, c.choice.id);
   }
   // Out to a march-stone and its country's ford, a rope bought in the east, and back home.
   static async visit(s: PlaySession, side: 'east' | 'north') {

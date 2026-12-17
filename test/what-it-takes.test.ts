@@ -12,6 +12,7 @@ import type { Choice } from '../src/presentation/choice-list';
 import { Narrator } from '../src/presentation/narrator';
 import { ObservationText, ModuleWriter, type Change } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
+import { Played } from './support/played';
 
 // What the page tells a company of what it cannot do yet, and what something would do to it: found playing a1's
 // king-barrow with a cleric and a pedlar, who have no brawn, no rope, no pole and no eye for traps. A thing that
@@ -48,7 +49,7 @@ class Barrow {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const f = ActionFeedbackView.read(s.campaign, event, before);
     return [f.result, ...f.events].join(' ');
   }
@@ -128,7 +129,7 @@ describe('what it takes, as the page tells it', () => {
     expect(draws).toEqual(['Draw out what is in the long gallery, and wait for it here',
       'Draw out what is in the ossuary, and wait for it here']);
     const draw = PlayerView.choices(s.campaign).find(x => /^Draw out what is in the long gallery/.test(x.choice.name))!;
-    const e = await s.leg(draw.choice.id);
+    const e = await Played.leg(s, draw.choice.id);
     expect(s.campaign.world.one('at', 'region__w8_halls_gallery_dwellers')).toBe('region__w8_halls_bone_hall');
     const first = e.combat.find(x => x.type === 'initiative');
     expect(first?.type === 'initiative' && first.order[0]!.id).toBe('region__party_1');
@@ -142,7 +143,7 @@ describe('what it takes, as the page tells it', () => {
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire([s.campaign.readout.partyIds[0]!]);
     try { lease.creatures[0]!.state.hp -= 3; lease.commit(lease.creatures); } finally { lease.release(); }
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     expect(offered()).toBe(true);
   }, 60000);
   it('goes on from a question into who asked it', () => {

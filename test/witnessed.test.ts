@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
 import { PlayerView } from '../src/presentation/player-view';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
+import { Played } from './support/played';
 
 // The company is told only what it saw, as it happened (the architecture review's A6, from its probe
 // know-witness-offscreen): on a two-hour road it was told "You witness: Old Bede sweeps the camp clean" of what was
@@ -32,7 +33,7 @@ describe('what the company witnesses', () => {
 }`;
     const t = await Tiny.start(kyr, { seed: 'witness', horizon: [] }), s = t.session, c = s.campaign;
     const go = PlayerView.choices(c).find(r => r.action.schema === 'go')!, before = PlayerView.observe(c);
-    const e = await s.leg(go.choice.id);
+    const e = await Played.leg(s, go.choice.id);
     // Both were done, as the road began; the company saw neither.
     expect((e.npc ?? []).length).toBe(2);
     expect((e.npc ?? []).map(n => [n.actor, n.goal])).toEqual([['m__bede', 'tidy'], ['m__hermit', 'spite']]);

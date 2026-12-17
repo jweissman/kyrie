@@ -5,6 +5,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Journey } from '../src/session/journey';
 import type { Battle } from '../src/battle';
 import type { Command } from '../src/model';
+import { Played } from './support/played';
 
 // Thrume's second pass (doc/imbar/adventures/thrume.md), played by the labels a player sees: the Paymasters' hall and
 // its
@@ -170,7 +171,7 @@ describe('Thrume: the Paymasters\' hall', () => {
     await j.play(...toWages);
     const attack = j.choices().find(c => c.label === 'Attack')!;
     expect(T.measure(s, 'thrume__stirring', 'thrume__fells')).toBe(2);
-    const event = await s.leg(attack.command, T.fighter);
+    const event = await Played.leg(s, attack.command, T.fighter);
     expect(event.combat.some(e => e.type === 'end')).toBe(true);
     expect(T.holds(s, 'dead', 'thrume__paid')).toBe(true);
     expect(T.measure(s, 'thrume__stirring', 'thrume__fells')).toBe(3);

@@ -6,6 +6,7 @@ import { CanonRuntime } from '../../src/canon/canon-runtime';
 import { ItemOverlays } from '../../src/canon/item-overlays';
 import { Canon } from '../../src/canon/canon';
 import { PlayerView } from '../../src/presentation/player-view';
+import { Played } from '../support/played';
 
 // Every piece of a creature's gear has an id Kyr can read (OR-4703, P0, found by guard-1130's escape walkers: a fallen
 // small foe's bow, shortbow/small, could not be taken; "Invalid predicate", its id keeping the composed kind's slash).
@@ -46,10 +47,10 @@ describe('the gear a creature carries', () => {
       Goal false.`, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 5 }],
       horizon: ['belongings', 'inhabitants'] });
     const ids = () => PlayerView.choices(t.campaign).map(c => c.choice.id);
-    await t.session.perform(ids().find(i => i.startsWith('attack('))!);
+    await Played.perform(t.session, ids().find(i => i.startsWith('attack('))!);
     const take = ids().find(i => /^take_item\([^,]*_small,/.test(i))!;
     expect(take).toBeDefined();
-    await t.session.perform(take);
+    await Played.perform(t.session, take);
     expect(ids()).not.toContain(take);
   });
 });

@@ -5,6 +5,7 @@ import { EngineRepeat } from '../../web/engine/engine-repeat';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Choice } from '../../src/presentation/choice-list';
+import { Played } from '../support/played';
 
 // The engine refuses a duplicate (the owner, 28 November, evening, OR-2226: "the engine itself should also reject
 // duplicate back to back commands within a certain timeframe (could be hinted to presentation layer as 'this must be
@@ -26,7 +27,7 @@ describe('the same act twice by a hand, back to back', () => {
     expect([t.session.repeats.refuses(whistle), t.session.repeats.refuses(whistle, true),
       t.session.repeats.refuses(pat)]).toEqual([true, false, false]);
     // A command of no hand is never weighed: the session does it again at once.
-    await t.session.perform(whistle);
+    await Played.perform(t.session, whistle);
     expect(t.session.transcript.steps.slice(-2).map(s => s.command)).toEqual([whistle, whistle]);
     await Bun.sleep(RepeatGuard.window + 20);
     expect(t.session.repeats.refuses(whistle)).toBe(false);

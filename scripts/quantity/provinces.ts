@@ -5,6 +5,7 @@ import { Countries } from '../../src/world/countries';
 import { Provinces } from '../../src/world/provinces';
 import { TalkWay } from '../../test/support/talk-way';
 import { Journey } from '../../src/session/journey';
+import { Played } from '../../test/support/played';
 
 // The authored adventures a life enters (the owner, 1 December: all of them are provinces of the first country,
 // reachable on foot, and nothing had led an aim-following life to one; the reference town's leads, RegionGates.leads).
@@ -40,7 +41,7 @@ export class QuantityProvinces {
     const green = 'region__s1_green';
     try {
       for (const [passage, to] of Journey.way(s.campaign.world, s.campaign.world.one('at', 'party')!, green)) {
-        await s.leg(`go(${passage},${to})`);
+        await Played.leg(s, `go(${passage},${to})`);
         if (!this.standing(s) || s.campaign.world.one('at', 'party') !== to) { return false; }
       }
     } catch (e) { console.error(`provinces home: ${(e as Error).message}`); return false; }

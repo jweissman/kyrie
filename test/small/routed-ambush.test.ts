@@ -4,6 +4,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Travel } from '../../src/session/travel';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import type { DeepLayout } from '../../src/world/deep/deep-layout';
+import { Played } from '../support/played';
 
 // A journey through a deep site into what lies in wait (register SI-01): the careful walks died on the second level by
 // a routed move into an ambush, the sign at the way's mouth told and walked past, the journey taking the way for the
@@ -28,10 +29,10 @@ ${lines}
   Goal false.`;
 const go = async () => {
   const t = await Tiny.start(world, { horizon: ['inhabitants'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
-  const traveller = { campaign: t.campaign, perform: (command: string) => t.session.leg(command) };
+  const traveller = { campaign: t.campaign, perform: (command: string) => Played.leg(t.session, command) };
   // The way walked once, out and back, before anything had come to lie in wait there.
   for (const leg of ['go(t__steps,t__hall)', 'go(t__arch,t__lair)', 'go(t__gallery,t__far)', 'go(t__gallery,t__lair)',
-    'go(t__arch,t__hall)', 'go(t__steps,t__stair)']) { await t.session.leg(leg); }
+    'go(t__arch,t__hall)', 'go(t__steps,t__stair)']) { await Played.leg(t.session, leg); }
   const c = t.campaign;
   c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__spiders', 't__den') },
     { kind: 'assert', call: ModuleWriter.call('at', 't__spiders', 't__lair') }]));
@@ -47,7 +48,7 @@ describe('a journey toward a way into an ambush', () => {
   });
   it('keeps the ambush: the way taken by hand still leads into it', async () => {
     const { t } = await go();
-    const event = await t.session.leg('go(t__arch,t__lair)');
+    const event = await Played.leg(t.session, 'go(t__arch,t__lair)');
     expect(!!event.prelude || event.combat.length > 0).toBe(true);
   });
 });

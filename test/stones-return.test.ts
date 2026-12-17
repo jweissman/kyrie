@@ -6,6 +6,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import type { PlaySession } from '../src/session/play-session';
 import { Pursuit } from '../src/session/pursuit';
+import { Played } from './support/played';
 
 // Where what the aim waits on is found by searching, the place it is searched for is never idle until it has been: a
 // company that came to the inn's back garden over the boundary stones and wandered off to the shrine unsearched had
@@ -14,7 +15,7 @@ class Offered {
   static of(s: PlaySession) { return Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).glance!.offer!; }
   static async take(s: PlaySession, label: RegExp) {
     const o = [...this.of(s).primary, ...this.of(s).rest].find(x => label.test(x.label))!;
-    await s.leg(o.command ?? o.choice);
+    await Played.leg(s, o.command ?? o.choice);
   }
 }
 describe('the boundary stones', () => {

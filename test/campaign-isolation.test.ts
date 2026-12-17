@@ -6,6 +6,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleParser } from 'kyr-lang';
 import { Canon } from '../src/canon/canon';
 import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { Played } from './support/played';
 
 // A campaign's own kinds of thing are its own: a second game begun in the same process does not take them from the
 // first, a kind refused takes nothing of the catalog's with it, and two modules cannot give one kind two meanings.
@@ -19,7 +20,7 @@ describe('the kinds a campaign declares for itself', () => {
     // The first game's ox is still a kind of thing to it, and it can be taken up.
     first.campaign.world.test({ kind: 'boolean', value: true });
     expect(first.campaign.catalog.find('dreg_ox')).toBeDefined();
-    const event = await first.perform(take);
+    const event = await Played.perform(first, take);
     expect(event.result).toBe('success');
   });
   it('are the campaign\'s again when it is begun again after another, before its creatures are read', async () => {
@@ -71,7 +72,7 @@ describe('two campaigns of one start in one process', () => {
     const before = facts(two);
     expect(facts(one)).toBe(before);
     const take = PlayerView.choices(one.campaign).find(c => c.choice.id.startsWith('take_item(p__ox'))!.choice.id;
-    expect((await one.perform(take)).result).toBe('success');
+    expect((await Played.perform(one, take)).result).toBe('success');
     expect(facts(one)).not.toBe(before);
     expect(facts(two)).toBe(before);
     expect(facts(await PlaySession.start(path, 'twins', source))).toBe(before);

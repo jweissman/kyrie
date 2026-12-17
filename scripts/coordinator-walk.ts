@@ -11,14 +11,15 @@ import { CommandCoordinator } from '../src/session/command-coordinator';
 import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 
-const leg = PlaySession.prototype.leg;
+const command = PlaySession.prototype.command;
 class CoordinatorWalk {
   static sending = true;
-  static leg(this: PlaySession, ...[c, ctl, act]: Parameters<PlaySession['leg']>) {
-    return leg.call(this, c, ctl, CoordinatorWalk.sending ? act : undefined);
+  static command(this: PlaySession, ...[given, ctl]: Parameters<PlaySession['command']>) {
+    const { act, ...rest } = given;
+    return command.call(this, CoordinatorWalk.sending && act ? { ...rest, act } : rest, ctl);
   }
 static async walk(sending: boolean, n: number) {
-  CoordinatorWalk.sending = sending; PlaySession.prototype.leg = CoordinatorWalk.leg;
+  CoordinatorWalk.sending = sending; PlaySession.prototype.command = CoordinatorWalk.command;
   const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
   const r = new Runner(journey.session), said: string[] = [];
   let rows = 0, collide = 0, frame = 0, act = 0, viaFrame = 0;
@@ -36,7 +37,7 @@ static async walk(sending: boolean, n: number) {
     }
     said.push(JSON.stringify(await AsMeant.ask(r, line)));
   }
-  PlaySession.prototype.leg = leg;
+  PlaySession.prototype.command = command;
   const resolve = journey.session.receipts.map(x => x.timings.resolve).filter(x => x > 0).sort((x, y) => x - y);
   return { steps: journey.session.transcript.steps, said, rows, collide, frame, act, viaFrame, resolve };
 }

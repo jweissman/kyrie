@@ -9,6 +9,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { Spoken } from '../src/presentation/spoken';
 import { ModuleParser, ModuleWriter } from 'kyr-lang';
+import { Played } from './support/played';
 
 // The narrator chooses what to tell. What someone says when asked is said in their words, where they say it; the sky
 // is told when the company comes out under it, not at every step under the same sky, and never under a roof as if it
@@ -23,7 +24,7 @@ class Telling {
   static async take(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name) || pattern.test(x.choice.id));
     if (!c) { throw new Error(`No choice like ${pattern}`); }
-    const before = PlayerView.observe(s.campaign), event = await s.leg(c.choice.id);
+    const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     const moved = before.location?.id !== s.campaign.world.one('at', 'party');
     return Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), { event, feedback, said: c.choice.name, moved });
@@ -38,7 +39,7 @@ describe('the narrator', () => {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'b2', w.source);
     GeneratedWorld.put(s, 's4_green');
-    await s.leg('wait');
+    await Played.leg(s, 'wait');
     const presence = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).presence.join(' ');
     expect(presence).toContain('Gale, who speaks for Brookborough');
     expect(presence).not.toContain('a who');
@@ -53,7 +54,7 @@ describe('the narrator', () => {
     // Whoever keeps the inn where the drover's story is set has heard of him.
     for (const n of [1, 2, 3, 4, 5]) {
       GeneratedWorld.put(s, s.campaign.world.one('at', `region__s${n}_innkeeper`)!.replace(/^region__/, ''));
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       if (PlayerView.choices(s.campaign).some(c => / about the drover/.test(c.choice.name))) { break; }
     }
     const asked = await Telling.take(s, /^Ask (\w+) about the drover/);
@@ -143,7 +144,7 @@ describe('the narrator', () => {
     const willows = world.related('grows').map(r => r.args[0]!).filter(id => id.endsWith('_willow'));
     const told = async (stand: string) => {
       GeneratedWorld.put(s, world.one('at', stand)!.replace(/^region__/, ''));
-      await s.leg('wait');
+      await Played.leg(s, 'wait');
       const screen = ScreenModel.build(s.campaign);
       return { said: Narrator.leaf(s.campaign, screen).presence.some(p => p.startsWith('Willows lean out')),
         there: screen.things.some(t => t.id === stand) };

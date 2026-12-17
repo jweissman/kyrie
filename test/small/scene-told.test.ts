@@ -4,6 +4,7 @@ import { QuestionAsked } from '../../src/frame/question-asked';
 import type { ToldPart } from '../../src/frame/scene-told';
 import { Prologue, type Told } from '../../src/presentation/prologue';
 import type { Frame } from '../../src/creation/protocol';
+import { Played } from '../support/played';
 
 // What the scene tells is the engine's, composed once and in order (OR-2413): the painted page had ordered what came of
 // an act before or after the place, recalled the place by its first sentence, added the dark's note and left out who
@@ -36,7 +37,7 @@ describe('what the scene tells', () => {
   it('is asked only at the place: in a talk, none', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing', 'inhabitants'] });
     t.look();
-    await t.session.perform(`focus:talk:${t.screen.people[0]!.id}`);
+    await Played.perform(t.session, `focus:talk:${t.screen.people[0]!.id}`);
     expect(asked(t).told).toBeUndefined();
   });
   it('leaves out what the opening told, never the first goal, which no page of the opening says (OR-5140)', async () => {
@@ -46,8 +47,8 @@ describe('what the scene tells', () => {
     const told: Told = { title: 'Coming home', beats: ['The letter is in your coat.', place], aim: 'Find the miller.',
       on: Prologue.onward };
     t.session.open(told);
-    await t.session.perform('focus:opening:1');
-    await t.session.perform('focus:place');
+    await Played.perform(t.session, 'focus:opening:1');
+    await Played.perform(t.session, 'focus:place');
     expect(t.session.focus).toEqual({ kind: 'place', opened: { beats: told.beats } });
     const after = asked(t).told!;
     // The yard says nothing but the one line the opening told: told again rather than a scene told empty (the lead's
@@ -57,7 +58,7 @@ describe('what the scene tells', () => {
     expect(part(after, 'goal')).toEqual(goal);
     // Gone straight on from the first page (Esc), the same.
     t.session.open({ ...told, title: 'Again' });
-    await t.session.perform('focus:place');
+    await Played.perform(t.session, 'focus:place');
     expect(t.session.focus).toEqual({ kind: 'place', opened: { beats: told.beats } });
   });
   it('tells what came of an act done where the company stands after the place, the place then only looked about', async () => {
