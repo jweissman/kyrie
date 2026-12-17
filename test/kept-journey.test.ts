@@ -50,4 +50,20 @@ describe('a kept journey', () => {
     await forced.play(...steps);
     expect(Kept.hits).toBe(hits);
   }, 60000);
+  // A journey that reads its pages only as they are told (Journey.pagesAre, OR-9510) never built most of them: it is
+  // resumed as one, and one that keeps its pages, to read them later, is never resumed from it.
+  it('resumes a journey that reads its pages only as told as one, never one that keeps them', async () => {
+    const read = await Kept.journey(campaign, 'kept-pages', { pages: 'read' });
+    await read.play(...steps);
+    const hits = Kept.hits, kept = await Kept.journey(campaign, 'kept-pages');
+    await kept.play(...steps);
+    expect(Kept.hits).toBe(hits);
+    expect(kept.taken.every(t => typeof t.page === 'string')).toBe(true);
+    const again = await Kept.journey(campaign, 'kept-pages', { pages: 'read' });
+    await again.play(...steps);
+    expect(Kept.hits).toBe(hits + 1);
+    expect(again.pagesKept).toBe('read');
+    expect(() => again.taken[0]!.page).toThrow(/was not kept/);
+    expect(seen(again)).toEqual(seen(kept));
+  }, 60000);
 });

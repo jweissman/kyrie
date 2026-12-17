@@ -36,8 +36,16 @@ export class SpecPlay {
       if (!begun) { await play.journey.play(...play.walk(f)); continue; }
       for (const step of begun.steps) { await play.step(step); }
     }
+    // A spec that claims nothing told reads no page: its own steps' pages are built only if read (Journey.pagesAre,
+    // OR-9510), its walks' kept as every spec's are, so that specs begun alike still share them (Kept.journey).
+    if (!play.reads()) { play.journey.pagesAre('read'); }
     for (const step of spec.steps) { await play.step(step); }
     return play.journey;
+  }
+  // Whether anything it says reads a page: a claim of what was told, or a mark of the page to read one from.
+  private reads(): boolean {
+    const begun = this.spec.from.flatMap(f => this.ground.openings?.[f]?.steps ?? []);
+    return [...begun, ...this.spec.steps].some(s => s.kind === 'page' || (s.kind === 'expect' && s.claim.kind === 'told'));
   }
   private walk(name: string): string[] {
     const steps = this.ground.walks[name];
