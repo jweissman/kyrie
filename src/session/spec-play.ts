@@ -8,6 +8,9 @@ import { Journey } from './journey';
 // end. A spec begun `from` an opening of its folder (OR-5760) takes its company, unless it says its own, and its plays.
 export interface SpecGround {
   campaign: string; walks: Record<string, string[]>; file: string; openings?: Record<string, SpecOpening>;
+  // How the journey is begun, where the runner keeps what specs begun alike share (the adventures' runner:
+  // Kept.journey, OR-9510); begun afresh otherwise.
+  start?: (campaign: string, seed: string, options: Parameters<typeof Journey.start>[2]) => Promise<Journey>;
 }
 export class SpecPlay {
   // Each measure's figure as it was marked.
@@ -21,7 +24,9 @@ export class SpecPlay {
     const party = (spec.party ?? opening?.party)?.map((m, i) => ({ name: `${m.classId}${i}`, raceId: m.raceId,
       classId: m.classId, ...m.level !== undefined ? { level: m.level } : {},
       ...m.backgroundId ? { backgroundId: m.backgroundId } : {} }));
-    return SpecPlay.on(spec, ground, await Journey.start(ground.campaign, spec.seed, party ? { party } : {}));
+    const options = party ? { party } : {};
+    return SpecPlay.on(spec, ground, await (ground.start ? ground.start(ground.campaign, spec.seed, options)
+      : Journey.start(ground.campaign, spec.seed, options)));
   }
   // A spec's openings, walks and statements played on a journey already begun.
   static async on(spec: AdventureSpec, ground: SpecGround, journey: Journey): Promise<Journey> {

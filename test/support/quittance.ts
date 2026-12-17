@@ -1,4 +1,5 @@
 import { Journey } from '../../src/session/journey';
+import { Kept } from './kept';
 
 // Quittance, played by the labels a player sees (doc/adventures/quittance). Every id a module declares is prefixed
 // quittance__ in the world; Q('d_bell_rule') is the world's name for it.
@@ -6,6 +7,8 @@ export const campaign = 'data/campaigns/quittance.campaign.json';
 export const Q = (id: string) => `quittance__${id}`;
 export class City {
   static start(seed = 'quittance', party?: Parameters<typeof Journey.start>[2]) { return Journey.start(campaign, seed, party); }
+  // Begun alike once in the file, and the steps played alike resumed (Kept.journey, OR-9510).
+  static kept(seed = 'quittance', party?: Parameters<typeof Journey.start>[2]) { return Kept.journey(campaign, seed, party); }
   static knows(j: Journey, fact: string) { return j.holds('knows', 'party', Q(fact)); }
   static state(j: Journey, thing: string, state: string) { return j.holds('state', Q(thing), Q(state)); }
   static has(j: Journey, relation: string, ...args: string[]) { return j.holds(Q(relation), ...args.map(a => a === 'party' ? a : Q(a))); }

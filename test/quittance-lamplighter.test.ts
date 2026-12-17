@@ -18,7 +18,7 @@ const done = (j: any, ...rels: string[]) => rels.forEach(r => expect(City.has(j,
 describe('Quittance: the Lamplighter\'s Round', () => {
 
   it('walks the round with Hob, lights all four, and the company sees the pilots breathe in step', async () => {
-    const j = await City.start();
+    const j = await City.kept();
     await j.play(...row, '=day 2 17:00', ...walk);
     expect(City.has(j, 'll_walking', 'hob')).toBe(true);
     await j.play(...round);
@@ -35,7 +35,7 @@ describe('Quittance: the Lamplighter\'s Round', () => {
   describe('the lamps, each its own kind of problem', () => {
     it('Stokers\' Steps: for the widow, for the pawnbroker, or two lamps at five coin', async () => {
       for (const [label, rel] of [['Swing the Steps lamp to light the stair', 'll_sideSteps'], ['Swing the Steps lamp to light the pawnbroker', 'll_sideShop'], ['Pay the Company for a second bracket', 'll_sideBoth']] as [string, string][]) {
-        const j = await City.start();
+        const j = await City.kept();
         await j.play(...row, '>quittance__round_steps', 'Talk to Mrs Strood', 'what the quarrel is', '?Take your leave', 'Talk to Mr Beadle', 'what the quarrel is', '?Take your leave');
         const gold = City.gold(j), gasco = City.regard(j, 'gasco');
         await j.play(label);
@@ -48,7 +48,7 @@ describe('Quittance: the Lamplighter\'s Round', () => {
       }
     }, 240000);
     it('Stokers\' Steps: sharing the lamp-rate is a hard persuasion with one try, and a failure leaves the quarrel', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '>quittance__round_steps');
       expect(j.find('Talk both of them into sharing')).toBeDefined();
       await j.play('?Talk both of them into sharing');
@@ -59,7 +59,7 @@ describe('Quittance: the Lamplighter\'s Round', () => {
     }, 120000);
     it('Furnace Wharf: the child is found, and four ways bring her down', async () => {
       for (const step of ['Coax Nan down', 'Climb the ladder', 'Sit by the lamp-house', 'Ask Hob to tell Nan']) {
-        const j = await City.start();
+        const j = await City.kept();
         await j.play(...row, '=day 2 17:00', ...walk);
         if (step.startsWith('Ask Hob')) { await j.play(...tinkers, ...steps, '>quittance__round_furnace'); } else { await j.play('>quittance__round_furnace'); }
         expect(City.knows(j, 'll_nan_hid')).toBe(true);
@@ -78,7 +78,7 @@ describe('Quittance: the Lamplighter\'s Round', () => {
 describe("Quittance: the Lamplighter's Round, continued", () => {
   describe('how an old man is retired', () => {
     const lit = async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 2 17:00', ...meet, '?Take your leave', '>quittance__gas_yard', 'Talk to Foreman Gudgeon', 'pays a lamplighter anything', '?Take your leave',
         '>quittance__foundry_row', 'Offer to walk', '?Take your leave', ...round, ...breath);
       return j;
@@ -107,7 +107,7 @@ describe("Quittance: the Lamplighter's Round, continued", () => {
       expect(City.said(j)).toContain('It\'s a good chair');
     }, 240000);
     it('left to finish: he lights the Steps by smell and breaks his wrist on the fiftieth; and says what he knows', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 5 17:00', ...walk, ...tinkers, '>quittance__round_steps', 'Give Hob the taper, step back');
       done(j, 'll_ended', 'll_howFinish', 'll_hurt', 'll_moved');
       expect(City.has(j, 'keeper', 'glass')).toBe(false);
@@ -115,7 +115,7 @@ describe("Quittance: the Lamplighter's Round, continued", () => {
       expect(City.pages(j)).toContain('splinted');
     }, 240000);
     it('told plainly: he hands over the taper and the Round; the Hall shuts its book; the Gas Company is slighted', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 2 17:00', 'Talk to Hob Tansy', 'what he is doing with that pole', 'Tell Hob plainly');
       done(j, 'll_handed', 'll_howPlain', 'll_hallClosed', 'll_told');
       expect(City.has(j, 'll_slighted_gasco', 'party')).toBe(true);
@@ -150,7 +150,7 @@ describe("Quittance: the Lamplighter's Round, continued", () => {
 
   describe('the world without the company', () => {
     it('on the last night Hob walks the Round alone and falls on the Steps', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 5 22:00');
       done(j, 'll_ended', 'll_howFell', 'll_hurt');
       expect(City.said(j)).toContain('misses the fiftieth step');
@@ -159,14 +159,14 @@ describe("Quittance: the Lamplighter's Round, continued", () => {
       expect(City.regard(j, 'gasco')).toBe(0);
     }, 240000);
     it('a company that began the Round and let it lapse is marked by the Gas Company', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 5 17:00', ...walk, '=day 5 22:00');
       done(j, 'll_ended');
       expect(City.has(j, 'll_slighted_gasco', 'party')).toBe(true);
       expect(City.regard(j, 'gasco')).toBe(0);
     }, 240000);
     it('a Round done early and never decided is closed by the notice, and Hob is bitter', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 2 17:00', ...walk, ...round, '=day 5 22:00');
       done(j, 'll_ended', 'll_howDrift', 'll_bitter');
     }, 300000);
