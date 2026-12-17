@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'bun:test';
+import { Ratchets } from '../../scripts/ratchet-ledger';
+import { ItemPipeline } from '../../scripts/census/item-pipeline';
+
+// The catalog's things through their pipeline (the owner, 24 December: defined, usable, aligned, placed, useful,
+// integrated; OR-9860): each stage's count only rises (ratchets.json's item-pipeline.<stage>), and the census reads
+// what it says of the owner's own examples.
+describe('the things of the catalog, defined to integrated', () => {
+  const readings = ItemPipeline.read(), of = (id: string) => readings.find(r => r.id === id)!.stages;
+  it('holds each stage at its count or above', () => {
+    const kept = Ratchets.read('ratchets.json'), counts = ItemPipeline.counts(readings);
+    for (const stage of ItemPipeline.stages) { expect(counts[stage]).toBeGreaterThanOrEqual(kept[`item-pipeline.${stage}`]!.value); }
+  });
+  it("reads the owner's examples as they stand", () => {
+    // Sold and named, and nothing in the rules does anything with them.
+    for (const id of ['manacles', 'flint_and_steel', 'waterskin', 'boots', 'gloves', 'cloak']) {
+      expect(of(id)).toEqual(['defined', 'placed']);
+    }
+    // A ladder aids a climb and is asked for; an instrument is played: integrated.
+    expect(of('ladder')).toContain('integrated');
+    expect(of('musical_instrument')).toContain('integrated');
+    // A story's flag named like the thing is not the thing (sallowfield's caltrops(party)).
+    expect(of('caltrops')).not.toContain('usable');
+  });
+});

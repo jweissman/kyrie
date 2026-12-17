@@ -299,3 +299,13 @@ Feature: Companions and hirelings
       senses of your party members", companions exemplifying by training what instruments train magically | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
     Status: open (18 Dec)
     When: M22-beta, Game
+
+  @OR-9863 @P2 @requirement
+  Scenario: The pack mule is a living member of the retinue
+    Wanted: The pack mule is a living member of the extended retinue, not gear: a creature of the world that ages,
+      sickens, is fed and can die, and does something crunchy for the company (carries thirty more, a pace on the road
+      it sets or slows, a care it asks); bought from a drover, never from a shelf. The owner: "why is 'pack mule'
+      listed as gear, perhaps it's something a bit more abstract like a member of your extended retinue. Certainly it
+      should be modelled as a living thing in the simulation" | the owner, 24 December (asks/2026-12-24-gear.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
