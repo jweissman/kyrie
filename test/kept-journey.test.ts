@@ -5,10 +5,11 @@ import { Kept } from './support/kept';
 // A kept journey (Kept.journey, OR-9510): the adventures' specs played alike resumed from the longest prefix played
 // before, each case still its own game. Campaign isolation is an invariant: what a case does after its resume never
 // reaches another case, and a journey changed by anything but its steps is no longer kept or resumed.
-const campaign = 'data/campaigns/hollins.campaign.json', seed = 'kept-journey';
+// The circus's host of three small towns (test/fixtures/circus), not a world.
+const campaign = 'test/fixtures/circus/circus.campaign.json', seed = 'kept-journey';
 const steps = ['Wait an hour', 'Wait an hour', 'Wait an hour'];
-// A fact the steps never teach (the ledger at Pye's), given by hand.
-const fact = ['knows', 'party', 'hollins__pye_ledger'] as const;
+// A fact the steps never teach (the shoes given), given by hand.
+const fact = ['knows', 'party', 'circus__shoes_given'] as const;
 const seen = (j: Journey) => ({ watch: j.watch(), told: j.taken.map(t => t.told), at: j.at('party') });
 let worth = 0;
 beforeAll(() => { worth = Kept.worth; Kept.worth = 0; });
