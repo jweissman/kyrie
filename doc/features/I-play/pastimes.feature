@@ -213,15 +213,41 @@ Feature: Pastimes and pleasures
     Test: is drawn, kept, noticed, given and hung, and talked about the next day
 
   @OR-9700 @P2 @requirement
-  Scenario: The page draws the sky instrument opened by lying back to watch the sky
-    Wanted: Lying back to watch the sky opens the sky instrument (Instrument.open, Fun Friday 24 December): the
-      terminal says it whatever its mode, and the page does not yet draw it. The page draws the open sky whole, as the
-      stars page does at creation (the moon by its phase, the month's bright star where it stands, the sign only for
-      one who reads the stars), from the instrument's own reading and nothing of its own; put away by the next act |
-      the owner, 20 November: "does the night sky use our sky instrument?"; the Fun Friday review of 23 December
+  Scenario: is drawn where the engine opens it, by its own reading, and put away by the next act
+    Spec: test/small/sky-open-drawn.test.ts
+    In: the sky instrument, opened
+    Test: is drawn where the engine opens it, by its own reading, and put away by the next act
+    Status: closed (24 Dec, defects21-1224): lying back to watch the sky opens the sky instrument for the next frame
+      (Instrument.open), and the page drew nothing of it. Now the page draws it where the engine's frame says it is
+      open, and nowhere else (SkyOpen): Imbar's one night sky (NightSky, the catalogue the stars page at creation
+      draws) as the scene's surface for that frame, in place of the painting (nothing set over a painting), drawn once
+      and still; the moon by the age the engine reads (Instrument.phase, a share of the month, carried only when open);
+      its reading in the head as the engine says it (SkySense), the sign's emblem only for one who reads the stars;
+      put away by the next act. test/small/sky-open-drawn renders the scene's surface and the head from a fragment's
+      frames (a thief and a mage on a field at dark), red before; the contact sheet's sky walk (scripts/contact-sheet-
+      sky.ts, --walks sky) pictures it at 1280 and 390. The month's bright star where it stands and the sign's figure
+      in the open sky are OR-9790; the Spectrum's open sky is OR-9791 · before: open (24 Dec) | the owner, 20
+      November: "does the night sky use our sky instrument?"; the Fun Friday review of 23 December
+
+  @OR-9790 @P3 @requirement
+  Scenario: The open sky shows the month's bright star where it stands, and the sign's figure to one who reads it
+    Wanted: The sky opened by lying back (OR-9700) draws the moon by the engine's age of it, and says the month's
+      bright star ("the Whetstone in the south") and the sign only in its reading. The engine hints where each stands
+      in the open sky, as creation's stars page is told where the signs stand (PageHints.sky), and the page marks the
+      star there for anyone and draws the sign's figure from its own stars and lines (data/imbar/sky.json) for one who
+      reads the stars, reckoning nothing of its own | the defects helper (defects21-1224), the remainder of OR-9700
     Status: open (24 Dec)
-    How: web/reader draws the leaf's open sky instrument with the creation sky's canvas; a contact sheet at 1280 and
-      390
+    How: Instrument carries the star's and the sign's places when open; SkyOpen draws them on NightSky's sky
+    When: M22-beta, Game
+
+  @OR-9791 @P3 @requirement
+  Scenario: The Spectrum draws the sky opened by lying back, as the painted page does
+    Wanted: One projection: the painted page draws the open sky instrument (OR-9700) and the terminal says it, but
+      the Spectrum (?render=spectrum) draws no instrument in play, the sky sense nor the open sky. It draws the open
+      sky in its own cells from the same Instrument (open, phase, said, emblem), put away by the next act | the defects
+      helper (defects21-1224), from OR-9700
+    Status: open (24 Dec)
+    How: web/reader/spectrum draws the leaf's open sky instrument; a contact sheet of the sky walk with render=spectrum
     When: M22-beta, Game
 
   @OR-9701 @P3 @requirement

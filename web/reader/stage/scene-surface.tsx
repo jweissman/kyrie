@@ -4,6 +4,8 @@ import { Scenery } from '../../../src/ui/scenery';
 import type { ReaderApp } from '../reader-app';
 import { PlaceStage } from './place-stage';
 import { PlaceWays } from '../../../src/frame/place-ways';
+import type { Instrument } from '../../../src/presentation/instruments';
+import { SkyOpen } from './sky-open';
 
 // A place as it is seen, the play's surface wherever the company is not out in the wild (the owner, 4 November,
 // evening: the painting is the place; a graph of rooms is not a map). Its painting, always (the owner, 6 November:
@@ -14,7 +16,13 @@ import { PlaceWays } from '../../../src/frame/place-ways';
 // Nothing is set over the picture (it is sacrosanct); what is said of the place is beside it (see Told.Setting), and how
 // deep it is at the page's head.
 export class SceneSurface {
-  static View({ screen }: { screen: Screen }) {
+  // instruments: the engine's. The sky the act just done opened (lying back to watch it: SkyOpen, OR-9700) is the
+  // surface for that frame, as the map is when it is open: in place of the painting, never set over it.
+  static View({ screen, instruments }: { screen: Screen; instruments?: Instrument[] }) {
+    if (SkyOpen.of(instruments)) {
+      return <div className="scene-surface sky-up" data-region="scene-surface">
+        <SkyOpen.View instruments={instruments} /></div>;
+    }
     const view = Scenery.seen(screen);
     // Out of doors, the painting goes the way of the day: dimmed at night, warmer and lower toward evening (every round
     // since the ninth: sunny paintings under "night" and "evening" in the heading).

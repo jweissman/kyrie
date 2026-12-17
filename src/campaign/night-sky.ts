@@ -12,7 +12,9 @@ const phases = ['a new moon', 'a thin crescent moon', 'the moon at its first qua
 // The night sky as the company reads it (see NightSky.of).
 // star: the bright star of the month's sign by the name everyone knows it by, seen by anyone (the sign is named only by
 // one who reads the stars).
-export interface Night { dark: boolean; moon: string; star?: string; sign?: { id: string; name: string; line: string };
+// phase: the moon's age as a share of its month, 0 new and .5 full, for an instrument that draws it (OR-9700).
+export interface Night { dark: boolean; moon: string; phase: number; star?: string;
+  sign?: { id: string; name: string; line: string };
   own?: { name: string; alone: boolean } }
 // The sky instrument's reading (presentation/instruments.ts) and the night's telling (narrative/night-skies.ts) both
 // ask it, beneath both: it had been Instruments.night, and the narrative folder reached up into presentation for it
@@ -34,9 +36,9 @@ export class NightSky {
     const dark = ['night', 'evening'].includes(at.daylight);
     const rising = SettingPort.sky.signs.find(s => s.month === date.name);
     const sign = this.reader(campaign) ? rising : undefined;
-    const moon = phases[Math.floor(((date.day - 1) / 30) * phases.length) % phases.length]!;
+    const age = Math.floor(((date.day - 1) / 30) * phases.length) % phases.length, moon = phases[age]!;
     const own = sign && this.born(campaign, sign.id);
-    return { dark, moon, ...rising?.star ? { star: rising.star } : {},
+    return { dark, moon, phase: age / phases.length, ...rising?.star ? { star: rising.star } : {},
       ...sign ? { sign: { id: sign.id, name: sign.name, line: sign.line } } : {},
       ...own ? { own } : {} };
   }

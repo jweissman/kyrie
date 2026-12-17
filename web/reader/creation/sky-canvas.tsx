@@ -50,8 +50,9 @@ export class SkyCanvas {
     return this.haze = c;
   }
 
-  // The haze where a layer of the band's depth stands, slid as its stars are: twice, to cover the tile's seam.
-  private static hazeAt(g: CanvasRenderingContext2D, slide: number, frame: { ox: number; oy: number; scale: number; dpr: number }) {
+  // The haze where a layer of the band's depth stands, slid as its stars are: twice, to cover the tile's seam. The open
+  // sky in play draws it too (SkyOpen), the one sky.
+  static hazeAt(g: CanvasRenderingContext2D, slide: number, frame: { ox: number; oy: number; scale: number; dpr: number }) {
     const { ox, oy, scale, dpr } = frame, c = this.mist(), base = ((-slide % this.tile) + this.tile) % this.tile - 200;
     g.globalAlpha = 1; g.imageSmoothingQuality = 'high';
     for (const at of [base - this.tile, base]) {
