@@ -115,3 +115,59 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       cards; in the frame, a subject's page leads with the same gathering and a plate. Nothing written that the entries
       do not say
     When: M22-beta, World
+
+  @OR-9990 @P2 @requirement
+  Scenario: A wikilink hovered shows its entry in a small modal
+    Wanted: A wikilink hovered (or held, by touch) shows its entry's head in a small modal over the page, as the
+      play's own words will: "an interaction design element we want in the main app flow"; never floating over the
+      text it came from in a way that hides what is read | the owner, 24 December (asks/2026-12-24-encyclopedia-
+      design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9992 @P2 @requirement
+  Scenario: Everything that can be a wikilink is one
+    Wanted: Almost anything that can be a wikilink is one (a tongue named under a people, Quenya under the Elves,
+      links to Tongues), found by a census of the books' words that name an entry and are not linked, held by a
+      ratchet that only falls | the owner, 24 December (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9993 @P2 @requirement
+  Scenario: The two columns keep things together without gaping white space
+    Wanted: The books' two-column layout keeps an entry's parts together without the little cells that leave huge
+      gaping white space; looked at on the contact sheets at 1280 and 390 | the owner, 24 December
+      (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9995 @P2 @direction
+  Scenario: The parchment a fourth theme, and each world its own encyclopedia
+    Wanted: The parchment becomes a theme of the player of its own, a fourth experience beside Westernesse's Mono,
+      Tethys's Spectrum and Cosmoplite's untheme; and the encyclopedia is projected from the present simulation's
+      data, so that each world has its own (Tethys's drawn with its own components) | the owner, 24 December
+      (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-gamma, Game
+
+  @OR-9996 @P2 @requirement
+  Scenario: Paintings the game gives no role shown in the encyclopedia
+    Wanted: A painting the game gives no role is shown in the encyclopedia, treated as the library's plates are (the
+      monochrome ink), so that the corpus is used | the owner, 24 December (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9997 @P2 @requirement
+  Scenario: The tarot in the DMG, and the cartomancer's deck
+    Wanted: The tarot is listed in the DMG; the cartomancer is built out and joined to the tarot and the Deck of
+      Multiplicity, and the books show how a deck is made once twelve cards are held | the owner, 24 December
+      (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9998 @P2 @requirement
+  Scenario: Every section says what it holds
+    Wanted: Every section of the books says, at its head, what it describes and what it includes | the owner, 24
+      December (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game

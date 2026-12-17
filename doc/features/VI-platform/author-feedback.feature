@@ -32,3 +32,12 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       repeated on each gamma commission, its numbers kept beside it, read by the next mission; BRIEF.md §11's
       authorial leverage the condition it informs
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-9994 @P1 @direction
+  Scenario: From an entry to the line it is read from, edited and reloaded
+    Wanted: From an encyclopedia entry to the line of data or script it is read from, edited and reloaded at once: the
+      owner's "rope-works so that I can help you help me", the inner loop of authoring shortened; with the data
+      folder's housecleaning and reorganisation (OR-8329, OR-9211) as its ground | the owner, 24 December
+      (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
