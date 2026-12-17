@@ -5,6 +5,7 @@ import type { BookChapter, BookData, BookEntry, BookSection } from '../presentat
 import { HandbookHtml } from './render-html';
 import { EncyclopediaWords } from './encyclopedia-words';
 import { EncyclopediaPlates } from './encyclopedia-plates';
+import type { EncyclopediaOrigins } from './encyclopedia-origins';
 
 // The encyclopedia's content for the book in the frame (OR-8504; the owner, 13 December: "you still can't see an
 // individual entity's entries"): every chapter, section and entry of the book apart, and every row of its tables as an
@@ -12,7 +13,10 @@ import { EncyclopediaPlates } from './encyclopedia-plates';
 // its own. Written beside the book apart (HandbookPublisher.encyclopedia: encyclopedia/book.js).
 export class EncyclopediaData {
   private readonly where: ReturnType<Encyclopedia['where']>;
-  constructor(private readonly book: Encyclopedia) { this.where = book.where(); }
+  // origins: where each entry is read from (OR-9994), carried on the model for an author's page; none, none carried.
+  constructor(private readonly book: Encyclopedia, private readonly origins?: EncyclopediaOrigins) {
+    this.where = book.where();
+  }
   data(): BookData { return { chapters: this.book.chapters.map(c => this.chapter(c)) }; }
   private chapter(c: Encyclopedia['chapters'][number]): BookChapter {
     return { id: c.id, title: c.title, lede: c.lede, sections: c.sections.map(s => this.section(s)) };
@@ -34,7 +38,14 @@ export class EncyclopediaData {
       ...e.parts?.length ? { parts: e.parts.map(([h, p]) => [h, this.plain(p).text] as [string, string]) } : {},
       ...e.facts?.length ? { facts: e.facts } : {}, ...rules.length ? { rules: rules.map(x => x.text) } : {},
       ...refs.length ? { refs } : {}, ...e.painting ? { plate: EncyclopediaPlates.ink(e.painting) } : {},
-      ...e.figure ? { figure: e.figure } : {} };
+      ...e.figure ? { figure: e.figure } : {}, ...this.from(e) };
+  }
+  // Where an entry is read from, and each of its rules that is an entry of its own (OR-9994).
+  private from(e: Entry): Pick<BookEntry, 'origin' | 'rulesFrom'> {
+    const origin = this.origins?.of(e.id);
+    const rulesFrom = e.rules?.length && e.rulesOf?.length
+      ? e.rules.map((_, i) => (e.rulesOf![i] && this.origins?.of(e.rulesOf![i]!)) || null) : [];
+    return { ...origin ? { origin } : {}, ...rulesFrom.some(Boolean) ? { rulesFrom } : {} };
   }
   // A table's rows, each an entry: its first cell its name, the rest its facts under the table's heads.
   private rows(t: Table): BookEntry[] {
@@ -43,8 +54,9 @@ export class EncyclopediaData {
       if (!id) { return []; }
       const facts = t.head.slice(1).map((h, j) => [h, r[j + 1] ?? ''] as [string, string]).filter(([, v]) => v);
       const category = t.categories?.[i];
+      const origin = this.origins?.of(id);
       return [{ id: HandbookHtml.anchor(id), title: r[0] ?? id, ...category ? { category } : {},
-        ...facts.length ? { facts } : {} }];
+        ...facts.length ? { facts } : {}, ...origin ? { origin } : {} }];
     });
   }
   // A paragraph's words plain, each wikilink its label, and the entries it named.

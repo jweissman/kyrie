@@ -7,18 +7,24 @@ import { Books as EncyclopediaBooks, type Book, type BookData } from '../present
 import { BookEntries } from './book-entries';
 import { Identity } from '../presentation/identity';
 import { BookFeats } from '../presentation/book-feats';
+import type { Authoring } from '../presentation/source-links';
 
 // A page of the encyclopedia in the frame (BookPages.page): a calling's, a people's or a perk's, its figure by its
 // name, its line in play, and its page a page deep (CreationEntries: a calling's statbox, its levels, its account and
 // its ways, OR-2513; a people's six, what it is born with and its account, as creation's book draws it).
 // An entry of the book's content (BookEntries) adds what it is (kind), its category's emblem and its plate in ink.
 export interface BookLeaf { figure?: Figure; play?: string; entry: CreationEntry; kind?: string; emblem?: string;
-  plate?: string }
+  plate?: string;
+  // For an author (OR-9994): each rule's way to the line it is read from in the editor, by the rule, where it has one.
+  rulesFrom?: (string | null)[] }
 // What the book's pages are read from: the catalog of a life's making, and the encyclopedia's content (BookData),
 // each as it has come (OR-8504).
 // within: the place the books were opened over in play (EncyclopediaOverlay), which every page then offers the way
 // back to as its own row, the frame's, never a control of the page's (OR-8545).
-export interface BookSources { catalog?: Catalog | undefined; book?: BookData | undefined; within?: string }
+// authoring: where the author's checkout is, given only where the page is served by the author's own server and
+// Options shows the sources (OR-9994): every entry then offers the way to its line.
+export interface BookSources { catalog?: Catalog | undefined; book?: BookData | undefined; within?: string;
+  authoring?: Authoring | undefined }
 // A chapter the book opens in the frame: its things, each by its name, its line and its page.
 interface Item { id: string; name: string; line: string; figure?: Figure; entry: CreationEntry | undefined }
 interface Chapter { name: string; line: string; items: Item[] }
@@ -73,7 +79,7 @@ export class BookPages {
     const hints = BookPages.hints(now), book = BookPages.bookAt(at, seasoned), catalog = from.catalog;
     if (book) { return { ...BookPages.book(book, from), hints: { ...hints, present: 'cards' } }; }
     // Every subject, section and entry of the book's content its own page (OR-8504), its cards as cards.
-    const entries = BookEntries.page(at, from.book);
+    const entries = BookEntries.page(at, from.book, from.authoring);
     const carded = entries?.rows.some(r => r.group && !BookFeats.heads.has(r.group));
     if (entries) { return { ...entries, hints: { ...hints, ...carded
       ? { present: 'cards' as const } : {} } }; }

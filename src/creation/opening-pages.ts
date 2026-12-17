@@ -90,10 +90,14 @@ export interface Settings {
   music?: 'off' | 'on'; sound?: 'off' | 'on';
   // The Spectrum's colour (OR-3051): what its paintings' ink is read from, in its dress alone (ZxColour).
   colour?: 'world' | 'plain' | 'light' | 'land';
+  // An author's (OR-9994): whether the books offer the way to each entry's line in the editor. Offered only where the
+  // page is served by the author's own server (scripts/author-serve.ts), which tells where the checkout is.
+  sources?: 'hidden' | 'shown';
 }
 type Value = { id: string; label: string; note: string };
-// only: shown under that rendering alone.
-type Setting = { key: keyof Settings; label: string; glyph?: string; values: Value[]; only?: Settings['render'] };
+// only: shown under that rendering alone. local: shown only where the page is served by the author's own server.
+type Setting = { key: keyof Settings; label: string; glyph?: string; values: Value[]; only?: Settings['render'];
+  local?: true };
 
 // What the page knows as it is first painted, before its script: whether the engine is starting with it (a page
 // loaded, not the title come back to with the engine running), whether the stab was played already this session,
@@ -249,7 +253,10 @@ export class OpeningPages {
       { id: 'light', label: 'By the sky', note: 'a lamp\'s yellow, the rain\'s cyan' },
       { id: 'land', label: 'By the land', note: 'the woods green, the marsh cyan' },
       { id: 'plain', label: 'Plain', note: 'white on black' }],
-    only: 'spectrum' }];
+    only: 'spectrum' },
+    // The owner's rope-works (24 December, OR-9994): the encyclopedia taking its author to the line it reads.
+    { key: 'sources', label: 'Sources', values: [{ id: 'hidden', label: 'Hidden', note: '' },
+      { id: 'shown', label: 'Shown', note: 'each entry of the books opens its line in the editor' }], local: true }];
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
   // applies to every page (OR-2222); else none, and each page's own hints stand.
   static theme(now: Partial<Settings>): Theme | undefined {
@@ -259,8 +266,10 @@ export class OpeningPages {
   // a save file opened; the encyclopedia, which opens apart (the title's row until OR-1072); and from a game paused its
   // two ways (FirstChoice.paused), else Back to the title. A page of the backstage's folio (OR-1073). The encyclopedia
   // only once the game in play has earned it, by a library stood in (compactification, OR-1243): never before a game.
-  static options(now: Settings, paused: boolean, read = false): EnginePage {
-    const set = OpeningPages.settings.filter(s => !s.only || s.only === (now.render ?? 'spectrum')).map(s => {
+  // local: the page is served by the author's own server, where an author's settings are offered too.
+  static options(now: Settings, paused: boolean, read = false, local = false): EnginePage {
+    const set = OpeningPages.settings.filter(s => (!s.only || s.only === (now.render ?? 'spectrum'))
+      && (!s.local || local)).map(s => {
       const at = s.values.findIndex(v => v.id === (now[s.key] ?? s.values[0]!.id)), value = s.values[Math.max(0, at)]!;
       const next = s.values[(Math.max(0, at) + 1) % s.values.length]!;
       return { id: `option:${s.key}:${next.id}`, label: s.label, ...s.glyph ? { glyph: s.glyph } : {}, group: 'Reading',

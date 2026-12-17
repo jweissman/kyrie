@@ -76,9 +76,14 @@ export class BookPage {
         : (e.scores || e.groups?.length || e.gives?.length) && <CreationCards.Gives entry={e} />}
       <CreationCards.Words entry={e} />
       {!e.statbox && e.rules.length > 0 && <section className="book-rules" aria-label="In play" data-region="rules">
-        <h3>In play</h3>{e.rules.map((r, i) => <p key={i}>{Typography.curl(r)}</p>)}</section>}
+        <h3>In play</h3>{e.rules.map((r, i) => <p key={i}>{Typography.curl(r)}{BookPage.source(leaf.rulesFrom?.[i])}
+        </p>)}</section>}
       <CreationCards.Ways entry={e} />
     </div>;
+  }
+  // For an author (OR-9994): a rule's quiet way to the line it is read from, where the engine gives one.
+  private static source(href: string | null | undefined) {
+    return href ? <a className="book-source" href={href} aria-label="Open its source in the editor">source</a> : null;
   }
   // A row drawn as a card, as the engine's hint says: its category's drawn emblem, its words, the figures it holds up,
   // what it is for and how many, sending its act.

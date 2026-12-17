@@ -65,7 +65,8 @@
     "docs:build": "bun scripts/feature-map.ts --write",
     "web:bundle": "bash scripts/bootstrap-artifacts.sh",
     "web:build": "bun run web:bundle && bun run scripts/build-web.ts",
-    "web:dev": "bun run web:bundle && bun run scripts/build-web.ts --serve"
+    "web:dev": "bun run web:bundle && bun run scripts/build-web.ts --serve",
+    "author": "bun run web:bundle && bun scripts/author-serve.ts"
   },
   "bin": {
     "kyrie": "./bin/kyrie"

@@ -34,15 +34,16 @@ export class EncyclopediaSpells {
   // Its rules with every spell Magic tells of let go, and one line in their place: the spells it casts, each linked.
   static entry(e: Entry, magic: ReadonlySet<string>): Entry {
     const { rulesOf, ...rest } = e;
-    if (!e.id.startsWith('species:') || !rulesOf || !e.rules) { return rest; }
+    if (!e.id.startsWith('species:') || !rulesOf || !e.rules) { return e; }
     const linked = rulesOf.flatMap((of, i) => this.spell(of, magic) ? [i] : []);
-    if (!linked.length) { return rest; }
+    if (!linked.length) { return e; }
     const spells = linked.map(i => this.link(rulesOf[i]!));
     const rules = e.rules.filter((_, i) => !linked.includes(i));
     // The count is said once, here, never again among its facts.
     const facts = e.facts?.filter(([k]) => k !== this.daily);
+    // Each rule still knows the entry it tells of (the spells' line none), for where it is read from (OR-9994).
     return { ...rest, ...facts ? { facts } : {}, rules: [`${this.daily}: ${this.castings()}, from among `
-      + `${spells.join(', ')}.`, ...rules] };
+      + `${spells.join(', ')}.`, ...rules], rulesOf: ['', ...rulesOf.filter((_, i) => !linked.includes(i))] };
   }
   // How many it casts a day, all told, and what gives them back.
   static castings(): string {

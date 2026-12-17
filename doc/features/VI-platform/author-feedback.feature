@@ -13,6 +13,32 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       Rules, Situations, and Worlds That Compose): "Fast feedback loops while shaping content"
     Note: crosses V forms (kyrie lint)
 
+  Scenario: The books' rope-works: every entry knows the file and line it is read from
+    Spec: test/small/book-sources.test.ts
+    In: where each entry of the books is read from
+    Test: knows the file and line of every entry but a few, and the few only fall
+    Sources: the owner, 24 Dec (asks/2026-12-24-encyclopedia-design.md): "the encyclopedia itself can take you to the
+      line it's referencing so you can edit it and hot-reload … give me a rope-works"; OR-9994
+    Note: the census of entries without a source is held by ratchets.json's book-sources.untraced (43 of 2366 on
+      24 December), which only falls
+
+  Scenario: The books' rope-works: an entry opens its line in the editor, for an author alone
+    Spec: test/small/source-links.test.ts
+    In: the way to the line
+    Test: opens a line in VS Code, in WSL by the distribution's remote form
+    Sources: the owner, 24 Dec; OR-9994
+    Note: offered only where the page is served by scripts/author-serve.ts on this machine (Options' Sources row is
+      absent elsewhere); the checkout's path and the WSL distribution are read by the server at run time, never built
+      into the site
+
+  Scenario: The books' rope-works: a changed record is rebuilt and the open book reads it again
+    Spec: test/small/author-serve.test.ts
+    In: the author's server
+    Test: builds the books again when a record changes, and serves the change under a new stamp
+    Sources: the owner, 24 Dec; OR-9994
+    Note: measured on 24 December, the real books: a save of data/catalog/animals.json to the rebuilt book served in
+      2.2–2.4 s (median 2.3 s), the page polling every half second and reading book.js again where it stands
+
   @OR-7958 @P3 @direction
   Scenario: Deem's callbacks gathered back into Kyr
     Wanted: Deem aggregates callbacks back into Kyr for later evaluation (how is open), on the language and maturity
@@ -41,3 +67,63 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       (asks/2026-12-24-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-10000 @P3 @requirement
+  Scenario: The rope-works in the book apart and the Spectrum's parts
+    Wanted: The source marks drawn in the book apart (encyclopedia/*.html, the search's pages) and beside each rule in
+      the Spectrum's leaf, as the frame's book draws them (the Spectrum offers the entry's Source row alone) | OR-9994's
+      remainder, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10001 @P3 @direction
+  Scenario: Kyr's declared things keep their source span
+    Wanted: An Entity (a place, a recipe, a plane) parsed by kyr-lang keeps the file, line and column it is declared at,
+      as occasions and promises keep theirs, so that the books' origins read a Kyr declaration's span rather than
+      finding it by its text (EncyclopediaOrigins.read) | OR-9994's remainder, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10002 @P3 @requirement
+  Scenario: The books' untraced entries given a source
+    Wanted: The 43 entries with no file and line (ratchets.json book-sources.untraced): the weapon-focus perks and the
+      favours of the gods, made in code; the tongues, read from the languages package outside the checkout; a draught
+      named in camel case. Each led to the record or the code that makes it, the ratchet lowered | OR-9994's
+      remainder, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10003 @P3 @direction
+  Scenario: The books rebuilt only where a change reaches
+    Wanted: The author's server rebuilds the whole encyclopedia on a save, in a fresh process (1.5–2.2 s: the process
+      and its imports some 0.5 s, the catalog lowered for the handbooks some 0.85 s, the book 0.15 s, its content and
+      origins 0.3 s, the pages written). A warm builder that reads again only the changed file, and remakes only the
+      chapters it feeds, toward an edit redrawn in under a second | OR-9994's remainder, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10004 @P2 @requirement
+  Scenario: The author's server rebuilds the engine on a change
+    Wanted: A save under data/ or src/ rebuilds the engine the page plays (a life's making: the callings', peoples' and
+      perks' pages; play) as well as the books, and the page says the new engine is ready rather than reloading under
+      the author; today the engine is built once, as the server starts, and a change to it wants a restart | OR-9994's
+      remainder, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10005 @P3 @requirement
+  Scenario: Each part of an entry traced to its line
+    Wanted: Beyond a creature's abilities (BookEntry.rulesFrom), each part of an entry its own line: a calling's level
+      row, a spell's text in data/catalog/abilities.json, a people's gifts, a weapon's row | OR-9994's remainder, 24
+      December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10006 @P3 @requirement
+  Scenario: A generated record's source leads to where it is authored
+    Wanted: An entry read from data/catalog/orsino/ (generated by bin/kyrie orsino catalog) leads to where an author
+      changes it: the hand entry that would replace it (naming the same source.orsino) or the adaptation ledger, not the
+      generated line that the next generation overwrites | OR-9994's remainder, 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+

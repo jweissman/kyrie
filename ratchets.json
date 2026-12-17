@@ -36,6 +36,7 @@
   "book-repetition.plants": {"direction":"min","value":24},
   "book-repetition.tongues": {"direction":"min","value":0},
   "book-repetition.wonders": {"direction":"min","value":0},
+  "book-sources.untraced": {"direction":"min","value":43},
   "canon-ports.character ontology": {"direction":"min","value":0},
   "canon-ports.fantasy rules": {"direction":"min","value":0},
   "canon-ports.resolution": {"direction":"min","value":0},
