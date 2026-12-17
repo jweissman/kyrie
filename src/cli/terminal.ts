@@ -424,7 +424,8 @@ export class Terminal {
     // Asked to go on, what is said next is told, a paragraph of its own (SpeechOwed).
     if (Focusing.is(choice.id)) {
       try {
-        const done = turn.commanded = await session.command({ key: choice.id }), said = done.result.response;
+        const done = turn.commanded = await session.command({ key: choice.id, quiet: true });
+        const said = done.result.response;
         if (said) { console.log(TerminalColour.italic(Typography.plain(said), TerminalColour.depth())); }
       } catch (error) { console.log(Terminal.refused(error, choice.id)); }
       turn.told = undefined; turn.attended = true; turn.current = undefined;
