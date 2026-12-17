@@ -30,3 +30,12 @@ Feature: Senses with their reach, keenness and limits
       December (asks/2026-12-24-encyclopedia-notes.md)
     Status: open (24 Dec)
     When: M22-beta, World
+
+  @OR-9748 @P2 @direction
+  Scenario: Coin on the resting page is a sense of the economy, drawn only where there is coin
+    Wanted: Coin on the resting page is a sense of the economy, drawn only where the life holds currency: no purse, no
+      figure; those born to more and better currency (the aristocrats) read it more finely, with richer instruments of
+      it. The owner: "I'm tempted to avoid this but it seems important sometimes" | The owner's playtest, 24 December
+      (asks/2026-12-24-playtest.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
