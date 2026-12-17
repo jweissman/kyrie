@@ -47,13 +47,13 @@ SITUATION read-hornbook
 (time 2) (Assert hornbookRead(hornbook).) (Assert favours(hornbook, read_asked).)
 ---
 SCENE hornbook-children with hornbook
-> [id hornbook_children] [once] [when heardStance(hornbook) and readToChildren(children) and not favours(hornbook, sew_leave)] Tell the Primer you read its copy to the children on the bridge
+> [id hornbook_children] [once] [when heardStance(hornbook) and readToChildren(children) and not favours(hornbook, sew_leave)] Tell the Primer you read its copy to the children on the bridge, who have no school
 DAME (says the Primer). On the bridge? With the rope? I felt that, a day since, like a warm hand.
 *The faint voices round it grow louder: A, B, C, and a child arguing about Q.*
 DAME. If the small ones can learn on me on a bridge, they can learn on the Quick. Let the new books wake and be read. I will not vote them asleep.
 *It could vote the Sleep by leave.*
 (Assert favours(hornbook, sew_leave).)
-> [id hornbook_unwritten] [once] [if readAloudHere] [when heardStance(hornbook) and not favours(hornbook, door_open)] Tell the Primer of the Unwritten, whom nobody has ever read
+> [id hornbook_unwritten] [once] [if readAloudHere] [when heardStance(hornbook) and not favours(hornbook, door_open)] Tell the Primer about the Unwritten in the Remainder Market, whom nobody has ever read
 *'Nobody? Not once?' You tell it: the pencil people of the Draft-Fields, the one you read to for an hour, the beam that came and stayed. 'Then the doors must be open wide. A thing never read should not have to ask a man at a gate.' It could vote the Door open.*
 (Assert favours(hornbook, door_open).)
 ---
@@ -98,7 +98,7 @@ MOTHER (she says). Two hundred years in a drawer, (beat) and the first time it's
 MOTHER. Like a herbal only in the apothecary's, and not in the kitchen. Open, then. Let whoever needs a road have it.
 *She could vote the Door open.*
 (Assert favours(physick, door_open).)
-> [id physick_oath] [once] [when heardStance(physick) and craft(actor, craft_arms) and not favours(physick, fire_plea)] Swear to the Physick to stand between the books and any mob with a torch
+> [id physick_oath] [once] [when heardStance(physick) and craft(actor, craft_arms) and not favours(physick, fire_plea)] Swear to the Physick to stand between the books of Calamy and any mob with a torch
 *You swear it standing, as a soldier: you have seen a street with a fire in it, and if the Imprimatur's knives are broken a body must stand in the street, and you will.*
 MOTHER. A sword for a herbal. That's new. If there's a body in the street, there needn't be a knife in a back room. Judgment, then, out in the light.
 *She could vote the Fire by judgment.*
@@ -108,7 +108,7 @@ SCENE catalogue-stance with catalogue
 > [id catalogue_stance] [once] Ask the Catalogue how it would vote
 CATALOGUE (says the Catalogue). The clerk does not vote; the clerk breaks ties, for what the Colophon already says: the Bound Sewn, no burning but by leave, the Rounds, no door but the Founders'. The clerk is not asked whether it likes this. It is in order.
 (Assert heardStance(catalogue).)
-> [id catalogue_ledger] [once] [if you know remainder_ledger] [when heardStance(catalogue) and not favours(catalogue, door_licensed)] "Tell the Catalogue of Crake's green ledger: eleven hundred and four, unentered"
+> [id catalogue_ledger] [once] [if you know remainder_ledger] [when heardStance(catalogue) and not favours(catalogue, door_licensed)] "Tell the Catalogue what is in Crake's green ledger: eleven hundred and four, walked in, unentered"
 *A great many drawers slam at once, and index cards whirl off the cliff like startled birds.*
 CATALOGUE (says the Catalogue). Eleven hundred and four, unentered, through an unlicensed door. And how many before, out into bodies in the city?
 *A long rattling silence.*

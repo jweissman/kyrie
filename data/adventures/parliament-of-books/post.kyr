@@ -53,7 +53,7 @@ Module calamy "A Parliament of Books" {
     Says "'The Road,' says the courier, with the patience of nine unasked centuries. 'Eleven stages from the Hills to the Ford: sealed, sent, read once at each, not opened, left alone. Ambery, the last master here, made the last stage a petition and the year's book a rider of its own leave; a rider who has not consented is a theft.' Wet paper settles. 'The rite was the relay. They forgot, and began to burn things.'".
     On discuss { Assert knows(actor, post_known). Assert knows(actor, kindling_is_rite). }
   }
-  Discovery post_known "The Colophon is a relay. Ambery, last Master of the Posts, made the last stage a petition: each year one willing book carries the city's word to the twelfth stage.".
+  Discovery post_known "The Colophon is a relay: each year one willing book carries the city's word to the twelfth stage.".
   Topic runner_twelfth with runner "Ask the Undelivered where the twelfth stage is" when runnerEased(runner) and knows(actor, post_known) once {
     Says "'You are going there,' says the courier. 'The twelfth was never a place, for a place can be besieged: it is the Chamber of the Parliament of the Bound. The Master's die is in the third pigeon-hole from the end, for whoever brings the year's book.'".
     On discuss { Assert knows(actor, die_known). }

@@ -15,7 +15,7 @@ Module calamy "A Parliament of Books" {
   Discovery coal_hatch "A coal hatch by Corvell's hearth is bolted from inside, and a torn bookplate of his is caught in its hinge.".
   Discovery hatch_search "A coal hatch is set low in the panelling by the hearth." { Found by searching corvell_library "Low in the panelling by the hearth a seam marks a coal hatch a foot and a half square, onto the lane behind. Its bolt is drawn back, from the inside, and a torn bookplate is caught in the hinge: EX LIBRIS G. CORVELL.". }
   Rule hatch_is_hatch when knows(party, hatch_search) and not knows(party, coal_hatch) says "Nobody came in. Everything went out, by a hole a cat would think twice about." teaches coal_hatch { }
-  Discovery collection_emigrated "Corvell's library was not stolen. It walked out through the coal hatch by night, down to Crake's shop.".
+  Discovery collection_emigrated "Corvell's library was not stolen. It walked out through the coal hatch to Crake's shop.".
   Rule emigration_seen when knows(party, coal_hatch) and knows(party, books_walked) and knows(party, lane_ghost) and not knows(party, collection_emigrated)
     says "Put together: a room bolted from inside, a crowd of tracks in the dust, and a lamplighter's flock of ducks going down Gutter Lane in the small hours, toward the bookseller's." teaches collection_emigrated { }
   Discovery housebook_gone "The Annery Housebook was on Corvell's shelves, and went where they went.".

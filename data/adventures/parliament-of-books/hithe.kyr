@@ -17,7 +17,7 @@ Module calamy "A Parliament of Books" {
     Greets "'Herring, dab, eel, a nice bit of skate,' says the fishwife, not looking up. 'And if you're from that school on the hill, walk back up it.'".
   }
   Relation fishLost(group). Relation heronSeen(group). Relation heronFollowed(group). Relation heronSettled(group).
-  Discovery heron_suspected "Bet Kettering loses fish every morning at the turn of the tide, and blames the Lyceum students.".
+  Discovery heron_suspected "Bet Kettering loses fish every morning, and blames the Lyceum students.".
   // The heron comes for its breakfast at the turn of the morning tide: from ten to eleven.
   Person heron "a grey heron" at gannet_steps {
     Role "a heron with a brass ring on one leg". Species heron_kind. Peaceable.
@@ -80,7 +80,7 @@ Module calamy "A Parliament of Books" {
   Discovery jonquil_known "Jonquil Annery, the last of a once-great Hithe family, is dying of a consumption in a garret at the top of Pudding Lane.".
   Initially Assert leadsTo(jonquil_known, jonquil_garret).
   Observe garret_scene at jonquil_garret when true "A garret under the leads, a window on the whole river, a heap of very good clothes gone shabby. On the sill stands a row of empty bottles sorted by colour, like a rag market.".
-  Discovery housebook_sold "Jonquil Annery sold his family's Housebook to Sir Gideon Corvell for forty crowns, to pay a gambling debt.".
+  Discovery housebook_sold "Jonquil Annery sold his family's Housebook to Sir Gideon Corvell for forty crowns.".
   Relation wantsBook(group).
   // When the company knows the Housebook has gone where Corvell's books went, Jonquil writes to it.
   Item jonquil_letter "Jonquil Annery's letter to his mother's book" is calamy_letter at jonquil_garret hidden until letter_given.

@@ -14,7 +14,7 @@ Module calamy "A Parliament of Books" {
   Event almanack_tides at taproom when true "From the nail by the chimney a small voice tells nobody in particular: 'High water at the Hithe, twenty past eleven. Saint Ambery's Eve in nine days. Bring in your washing.' Nobody looks round.".
   Discovery almanack_one "The penny almanack is one voice in all its three thousand copies: whatever is said in front of any of them, it hears.".
   Discovery almanack_woke "The penny almanacks woke all at once at Candlemas. Like all Doble's books, they were never Sewn.".
-  Discovery poems_rumour "Absalom Gallon's printed poems have woken, and know they are not good.".
+  Discovery poems_rumour "Absalom Gallon's printed poems have woken, and know they are bad.".
   Initially Assert leadsTo(poems_rumour, gallon_attic).
   Relation hintedSecret(group).
   // Its mortality.

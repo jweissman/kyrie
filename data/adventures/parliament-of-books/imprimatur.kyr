@@ -45,8 +45,8 @@ Module calamy "A Parliament of Books" {
   Discovery rhule_reads "Hester Rhule sits up at night in the Imprimatur's kitchen reading the excisions she is sworn to keep locked away unread.".
   Observe rhule_caught at imp_kitchen when at(rhule, imp_kitchen) "She is reading the pages the Imprimatur cut." teaches rhule_reads.
   Observe excisions_scene at excisions when true "A narrow room of shallow drawers to the ceiling, each carded with a book, its chapters, a year, a censor's initials: VARNE, LANTERN-BEARERS, CANTO II LINES 1-40, 1206, R.T. ORME, PHYSICK, CAPP. XIV-XVII, 1131, PARDOE. The air smells of old paper and of a room where a woman has been crying. One drawer stands a little open.".
-  Discovery orme_cut "The ORME drawer in the Cupboard of Excisions holds the four chapters Pardoe cut in 1131. The fifteenth is the cure for the marsh ague; the seventeenth teaches a poison.".
-  Discovery canto_cut "The Cupboard of Excisions holds forty lines of the second canto of Varne's Lantern-Bearers. The canto was begun.".
+  Discovery orme_cut "The Cupboard's ORME drawer holds Pardoe's four cut chapters. The fifteenth cures the marsh ague; the seventeenth teaches a poison.".
+  Discovery canto_cut "The Cupboard of Excisions holds forty lines of the second canto of Varne's Lantern-Bearers.".
   Item orme_pages "Orme's cut chapters" is pages_kind at excisions owned by rhule.
   Item canto_lines "the forty cut lines of Varne's second canto" is pages_kind at excisions owned by rhule.
   Observe orme_drawer at excisions when at(orme_pages, excisions) "In the open ORME drawer, a taped bundle of pages, a slip in a crabbed old hand pinned on top." teaches orme_cut.

@@ -36,7 +36,7 @@ SITUATION post-eased at post_house
 [when runnerEased(runner)] *The courier stands silent by its peg, and the room is warmer.*
 ---
 SCENE roll-posted with roll
-> [id roll_posted] [once] [when heardStance(roll) and almanackPosted(almanack) and not favours(roll, sew_leave)] Tell the Great Roll a book has come to the twelfth stage, by its own leave
+> [id roll_posted] [once] [when heardStance(roll) and almanackPosted(almanack) and not favours(roll, sew_leave)] Tell the Great Roll that a book has come to the twelfth stage by post, of its own leave
 *The floor is silent a long time. Then from near the clerk's table a small papery voice says, with great care:*
 GREAT. High water at the Chamber, a quarter past never. Fair.
 *The Roll clears its throat like a whole library.*
@@ -46,7 +46,7 @@ GREAT. I have heard the Colophon read as a decree, and as a petition, and never 
 *The floor trembles.*
 GREAT. A book come by the old Road of its own leave, to be delivered: the Colophon's first word, unsaid to my face nine hundred years. The chair could accept the Sleep by leave.
 (Assert favours(roll, sew_leave).)
-> [id roll_post] [once] [if you hold post_stamp] [when heardStance(roll) and not favours(roll, door_licensed)] "Lay the post-house die before the Great Roll: the Road was a licensed passage"
+> [id roll_post] [once] [if you hold post_stamp] [when heardStance(roll) and not favours(roll, door_licensed)] "Lay before the Great Roll the die of the post-house: the Road was a licensed passage with a keeper and a ledger"
 *You set the die on the floor, and the Roll reads it slowly with its capitals.*
 GREAT. Eleven stages and a twelfth unfilled, a keeper and a ledger at each, and a stamp that says RECEIVED.
 *The red letters round your feet go still.*
