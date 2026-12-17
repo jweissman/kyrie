@@ -106,11 +106,10 @@ const opened = async (world: string): Promise<void> => {
 
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
 // Streamhold).
-// Once the mill lets the company go nothing is followed (the drama was followed unchosen), and the yard had led nothing
-// and said nothing: the gold walk on the deployed page stopped there (OR-9648). The life's own errand, taken up by its
-// row, is the gold, the player choosing it still: the gold row's command and the glance's continuance.
-const released = (f: Frame) => [GoldFollower.rows(f).find(x => x.tone === 'gold')?.row.command,
-  f.leaf.glance?.continuance?.kind];
+// Once the mill lets the company go, its drama followed unchosen, nothing had been followed, and the yard had led
+// nothing and said nothing: the gold walk on the deployed page stopped there (OR-9648). The life's own errand is
+// followed on, and the gold goes on with it: the aim followed and the glance's continuance.
+const released = (f: Frame) => [f.screen.aims?.find(a => a.followed)?.id, !!f.leaf.glance?.continuance];
 describe('the contested opening, the oubliette under the mill', () => {
   it('on s0: the threat in the dark, light first, and Wenna won by rescue', () => opened('s0'), 60000);
   it('on fresh1: the threat in the dark, light first, and Wenna won by rescue', () => opened('fresh1'), 60000);
@@ -248,8 +247,8 @@ describe('the contested opening, the oubliette under the mill', () => {
       expect(['slight', 'fair', 'hard']).toContain(forecast!.danger);
     }
     expect(f.screen.aims?.some(a => a.id.startsWith('oubliette__'))).toBeFalsy();
-    // The origin's errand offered again, and its row the gold (OR-9648: see released).
-    expect(released(f)).toEqual([expect.stringMatching(/^follow:origin__/), 'gilded']);
+    // The origin's errand the company's again, followed on, and the gold with it (OR-9648: see released).
+    expect(released(f)).toEqual([expect.stringMatching(/^origin__/), true]);
   };
   it('leads every step by gold on s0, Kell taken off the ladder, to Morrow talked round and the release',
     () => led('s0', 'pass'), 120000);
