@@ -8,6 +8,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator, type Told } from '../src/presentation/narrator';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Digest } from '../src/session/digest';
+import { PendingPlacements } from '../src/campaign/pending-placements';
 
 // The browser's engine host and the terminal's session, from one generated world and checkpoint, given the same
 // public commands, come to the same world, the same place, and the same opportunities led with, for the same reasons
@@ -19,7 +20,12 @@ class Pair {
     const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }];
     await host.handle({ kind: 'begin', campaign: Creation.generated, seed: 'wren', party, origin: 'wanderer' });
     const kept = JSON.parse(await host.handle({ kind: 'checkpoint' }) as string) as { checkpoint: SessionCheckpoint };
-    return { host, terminal: PlaySession.resume(kept.checkpoint) };
+    // What the world holds back taken up after the command that comes to it, as the host's frontier and the terminal's
+    // take it (Frontier.expand: PendingPlacements.nearing): the price on the raiders, held until the company comes to
+    // the green (OR-9513).
+    const terminal = PlaySession.resume(kept.checkpoint);
+    terminal.extend({ expand: c => PendingPlacements.nearing(c, PendingPlacements.assembled!) });
+    return { host, terminal };
   }
   static session(host: EngineHost): PlaySession { return (host as unknown as { session: PlaySession }).session; }
   // What each says now: the world's digest, where the company is, and what is led with and why.
