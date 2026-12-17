@@ -8,7 +8,8 @@ import steps from './fixtures/skerrow/journey.json';
 // The Light on Scarth Holm, played from the road end by the labels a player sees: no teleports. Each journey is a
 // different night, and each ends in a different place (doc/adventures/anthology/skerrow.md).
 const campaign = 'data/campaigns/skerrow.campaign.json';
-const start = () => Journey.start(campaign, 'skerrow');
+// A night's pages are built only where its spec reads them (Journey.pagesAre, OR-9510): kept for those that do.
+const start = (pages: 'kept' | 'read' = 'read') => Journey.start(campaign, 'skerrow', { pages });
 const reached = (j: Journey) => Endings.reached(j.campaign.world)?.title;
 const fill = 'Fill the lamp from a flask out of the store';
 // The lamp goes out at three. One flask then keeps it from the dark rooms and still lets the calls come; the second
@@ -33,7 +34,7 @@ describe('The Light on Scarth Holm', () => {
   }, 120000);
 
   it('is a hunt, not a button: the thing cannot be fought, only knocks while the lamp is bright, and answers to the lamp when it sinks', async () => {
-    const j = await start();
+    const j = await start('kept');
     await j.play(...steps.cross_in, ...steps.talk);
     expect(j.find('Answer the voice by your own name')).toBeUndefined();
     expect(j.find('Throw holy water where the hands are opening')).toBeUndefined();
@@ -187,7 +188,7 @@ describe('The Light on Scarth Holm', () => {
 
 describe('The Light on Scarth Holm', () => {
   it('has the sound of every call on the page, by the hour it is made', async () => {
-    const j = await start();
+    const j = await start('kept');
     await j.play(...steps.cross_in, ...steps.talk, ...steps.to_lamp, '=05:00');
     for (const text of ['shouts', 'Is anyone there', 'calls a boy', 'foot of the tower']) { expect(j.page).toContain(text); }
   }, 200000);
@@ -400,7 +401,7 @@ describe('The Light on Scarth Holm', () => {
   it('plays the full romance route on unforced dice and always reaches some ending, by more than one road', async () => {
     const titles = new Set<string>();
     for (const seed of ['s1', 's2', 's3', 's4', 's5', 's6']) {
-      const j = await Journey.start(campaign, seed);
+      const j = await Journey.start(campaign, seed, { pages: 'read' });
       const soft = (xs: string[]) => xs.map(x => x.startsWith('=') ? x : '?' + x);
       await j.play(...steps.cross_in, ...steps.talk, ...soft(steps.lovers), ...soft(night),
         ...soft(steps.morning_comes), ...soft(steps.cross_out));
