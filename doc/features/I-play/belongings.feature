@@ -449,3 +449,40 @@ Feature: Belongings with a history
     Status: open (7 Dec, register-1207)
     How: a spec over an opening that holds the gear
     When: M22-beta, Game
+
+  Scenario: holds each stage at its count or above
+    Spec: test/small/item-pipeline.test.ts
+    In: the things of the catalog, defined to integrated
+    Test: holds each stage at its count or above
+    Sources: OR-9860 (the owner, 24 December: defined, usable, aligned, placed, useful, integrated)
+
+  @OR-9862 @P1 @requirement
+  Scenario: Every kind of gear does what it is for, somewhere it matters
+    Wanted: Every kind of gear does what it is for, somewhere it matters: of the catalog's 75, 41 are sold, given or
+      carried and nothing in the rules does anything with them (scripts/census/item-pipeline.ts). The owner's
+      examples, each a mechanic the world reads and a place in play that asks for it: caltrops scattered to slow
+      pursuers; flint and steel to start a fire; a flask or waterskin drunk from and filled again; a ladder set up
+      that changes a place's topology; a hand mirror to see one's own face; a musical instrument played; manacles to
+      walk a prisoner to gaol. Each as a capability or need (OR-9741), never one flag; held by item-pipeline.usable
+      and useful rising | the owner, 24 December (asks/2026-12-24-gear.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9864 @P2 @requirement
+  Scenario: Every kind of thing defined is one a life can come by
+    Wanted: Every kind of thing defined is one a life can come by: 21 of the catalog's kinds are named by no shop,
+      kit, table or story (8 consumables, the elixirs and the physic of actaea; 6 valuables, the philosopher's stone
+      and the diviner's eye among them; 7 wonders, the wand of wonder and the necromancer's staff among them): each
+      placed by a table or a story, or shelved with its reason; held by item-pipeline.placed rising | the owner, 24
+      December (asks/2026-12-24-gear.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9865 @P2 @direction
+  Scenario: Spells, creatures and abilities read through the same pipeline
+    Wanted: Spells, creatures and abilities read through the same pipeline as things (defined, usable, aligned,
+      placed, useful, integrated), each stage a ratchet that only rises: a spell castable and cast somewhere it
+      matters, a creature placed and met, an ability that changes a fight or a check; the encyclopedia's likeness
+      census (OR-9726) is the creatures' first reading | the owner, 24 December (asks/2026-12-24-gear.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
