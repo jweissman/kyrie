@@ -4,6 +4,7 @@ import { EngineAside } from './engine-aside';
 import { EngineHost } from './engine-host';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleDecision, type OracleReport } from '../../src/presentation/oracle';
+import { FlightMarks } from './flight-marks';
 
 export interface EngineHealth { commit: string; stamp: string; counts: typeof PlayCensus.counts; last: Caught[] }
 
@@ -54,6 +55,8 @@ export class EngineGuard extends EngineHost {
         : `travel:${(request as { destination?: string }).destination ?? ''}`);
     }
   }
+  // The frame built, its projection marked for the flight recorder (OR-9661).
+  protected override settled(): Frame { return FlightMarks.projected(() => super.settled()); }
   // A decision as the crystal ball tells it: its act and its frame's parts (Frame.timing).
   private static decision(request: Request, done: unknown, ms: number): OracleDecision {
     const act = 'command' in request ? request.command : `travel:${(request as { destination?: string }).destination ?? ''}`;
