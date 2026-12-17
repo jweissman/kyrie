@@ -66,15 +66,13 @@ export class RegionGates {
       const country = Provinces.country(p.country), lead = country.lead!, room = Provinces.room(p.country);
       const who = `${t}_${lead.ask}`, prev = led[i - 1], after = prev ? ` and ${this.reached(prev, 'party')}` : '';
       const way = Provinces.way(p.country), host = `${t}_wood_${this.host(country)}`;
-      const sib = led.slice(0, i).findLast(o => this.host(Provinces.country(o.country)) === this.host(country));
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
         after, gives: i ? '' : ' Give map to actor.', seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
         way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
         track: q(`the ${country.side} track toward ${p.name}`),
         wayfact: q(`A track goes ${country.side} from {${host}}, toward ${p.name}.`),
-        wayscene: q(`The track goes on ${country.side} into ${p.name}.`), spoor: q(`A trodden track goes off ${country.side}.`),
-        before: sib ? ` and been(party, ${Provinces.way(sib.country)})` : '' },
+        wayscene: q(`The track goes on ${country.side} into ${p.name}.`) },
       'town leads');
     });
   }

@@ -43,19 +43,20 @@ describe('World › The town leads out', () => {
       expect(w.path.breaches).toEqual([]);
     }, 600000);
   // Found without its lead too (OR-9520): a sign at the wild's place its track leaves, noticed by the watch against an
-  // easy difficulty, after the first return, one at a time a place. The first trip by the same ride sees none of it.
+  // easy difficulty, after the first return, only for the way the town leads to now (the scene's prose). The first trip
+  // by the same ride sees none of it.
   it('after the first return, the old ride shows one track, found without asking the lead, and it leads into the Lull',
     async () => {
       const w = await TwoExpeditions.start({ follow: true, census: true });
       await w.first();
-      expect(w.steps.filter(x => /trodden track/.test(x.told.join(' '))).map(x => x.label)).toEqual([]);
+      expect(w.holds('knows', 'party', 'region__way_lull_known')).toBe(false);
       await w.back('main');
       w.trip = 'sign';
       await w.to('green'); await w.to('wood_edge'); await w.to('wood_ride');
-      const told = w.steps.at(-1)!.told.join(' ');
-      expect(told).toMatch(/A trodden track goes off north\./);
-      // One at a time: the Lull's, the first of the ride's, and no other.
-      expect(told.match(/trodden track/g)?.length).toBe(1);
+      const told = w.s.scene.prose.join(' '), found = /A track goes (north|east|south|west) from/;
+      expect(told).toMatch(/A track goes north from the old ride, toward the Lull\./);
+      // One at a time: the Lull's, the first the town leads to, and no other.
+      expect(told.match(new RegExp(found, 'g'))?.length).toBe(1);
       expect(w.holds('knows', 'party', 'region__way_lull_known')).toBe(true);
       expect(w.holds('region__gate_lull_lead_led', 'party')).toBe(false);
       await w.say('exit:region__way_lull', 'To the way to the Lull');

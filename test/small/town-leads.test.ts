@@ -57,18 +57,16 @@ describe('the town\'s leads', () => {
     const aims = AdventureCensus.aims(text);
     expect([aims.all, aims.astray]).toEqual([led.length, []]);
     expect(aims.astray.length).toBeLessThanOrEqual(ledger['adventure-census.s0.astray']!.value);
-    // And each found without its lead (OR-9520): a sign at that place, after the first return, noticed against a
-    // difficulty, one at a time a place (each once the way before it there has been walked to).
-    const sign = new RegExp('Observe (way_\\w+)_spoor at (\\w+) as sign against dc_\\w+ when \\S+_hail\\(party\\) '
-      + 'and not been\\(party, \\1\\)( and been\\(party, (way_\\w+)\\))?', 'g');
-    const signs = [...text.matchAll(sign)];
+    // And each found without its lead (OR-9520): a sign at that place, noticed against a difficulty, only for the
+    // way the town leads to now and until reached or asked (as its sign on the green), so one in the hex at a time.
+    const signs = led.filter((p, i) => {
+      const way = Provinces.way(p.country), host = `${t}_wood_${RegionGates.host(Provinces.country(p.country))}`;
+      const before = led[i - 1] && ` and (been(party, ${Provinces.room(led[i - 1]!.country)}) or been(party, ${Provinces.way(led[i - 1]!.country)}))`;
+      return text.includes(`Observe ${way}_spoor at ${host} as sign against dc_easy when ${t}_hail(party)${before ?? ''} `
+        + `and not (been(party, ${Provinces.room(p.country)}) or been(party, ${way})) and not ${Provinces.room(p.country)}_lead_led(party) "A track goes `);
+    });
+    expect(signs.length).toBe(led.length);
     expect(signs.length).toBeGreaterThanOrEqual(ledger['adventure-census.s0.signed']!.value);
-    const hosts = new Map<string, string[]>();
-    for (const [, way, host, , before] of signs) {
-      const at = hosts.get(host!) ?? [];
-      expect([way, before]).toEqual([way, at.at(-1)]);
-      hosts.set(host!, [...at, way!]);
-    }
   });
   it('gives every province of the country a lead', () => {
     expect(Countries.provinces.filter(c => !c.lead).map(c => c.id)).toEqual([]);
