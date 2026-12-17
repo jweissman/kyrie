@@ -2260,6 +2260,7 @@
     "test/srd-routine-prototype.test.ts": 945,
     "test/srd-scroll-protection-from-evil.test.ts": 728,
     "test/srd-slices.test.ts": 759,
+    "test/srd-spell-structure.test.ts": 392,
     "test/srd-variations.test.ts": 304,
     "test/stakes.test.ts": 794,
     "test/standing-chosen.test.ts": 1730,
