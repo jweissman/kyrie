@@ -61,7 +61,7 @@ export class SceneValuesCensus {
         continue;
       }
       // And what it declares read alone as its lowering declares it (SceneLowering.declarations, OR-8411), but the
-      // difficulties its pages' checks declare.
+      // difficulties its pages' checks declare and the hazards their risks do (dc_, risk_: OR-9162).
       const own = this.declares(values.map(m => m.kyr), true), only = this.declares(SceneLowering.declarations(files,
         phrases).map(m => m.kyr), false);
       if (own !== only) { out.declared.push(`${relative(this.root, dir)}: ${own} | ${only}`); }
@@ -78,7 +78,7 @@ export class SceneValuesCensus {
   private static declares(kyr: string[], checks: boolean): string {
     const declared = /^\s*(?:Person|Place|Thing|Item|Entity|Company|Hazard|Passage|Discovery)\s+(\w+)\b/gm;
     const ids = kyr.flatMap(k => [...DeclaredLines.text(k).matchAll(declared)].map(m => m[1]!));
-    return [...new Set(ids.filter(id => !checks || !id.startsWith('dc_')))].sort().join(' ');
+    return [...new Set(ids.filter(id => !checks || !/^(dc|risk)_/.test(id)))].sort().join(' ');
   }
   private static lowered(files: { file: string; text: string }[], phrases: ReturnType<typeof SceneTexts.phrases>,
     asText: boolean) {

@@ -229,15 +229,16 @@ the store-keeper will not deal with you: refusesService(storekeeper, you)
 the store-keeper deals with you again: not refusesService(storekeeper, you)
 ---
 ## Stakes
-// The knot (OR-8733, OR-8734): its incidents interlock, each held by the acts' own conditions: the grate before the
-// cellar; the rats before the bar; the bar before Wenna; Morrow before the ford road. The script cannot yet say one
-// incident waits on another (OR-8776).
+// The knot (OR-8733, OR-8734): its incidents interlock: the rats before the means, the means before Wenna, said here
+// (OR-9506: each act that serves a stake waits on what the stake is after, unsaid in its conditions); the grate before
+// the cellar and Morrow before the ford road, by the ways' own conditions. The aims still say the order in their
+// words: an aim reading a stake's phase names the yard of its done (OR-9773).
 MILL HELD: The mill at the ford (at the pit)
     dark: the dark of the oubliette: a light made; of you; resolved when you can see
     grate: the grate bolted over the toll-pit, with Kell's key in it; of Kell; resolved when the grate is forced
     rats: the rats of the wheel-race; of the race rats; resolved when the rats are down or the rats are routed or you yielded to the rats
-    means: Aled's iron bar on the wheel-shaft, past the rats; of you; resolved when you have the iron bar
-    wenna will: Wenna Hale, behind the leaded grille in the wet pen; of Wenna; resolved when Wenna is with you or Wenna is willing
+    means: Aled's iron bar on the wheel-shaft, past the rats; of you; after the rats; resolved when you have the iron bar
+    wenna will: Wenna Hale, behind the leaded grille in the wet pen; of Wenna; after means; resolved when Wenna is with you or Wenna is willing
     bell: the alarm-bell rope that runs up to the yard; of the alarm-bell rope; resolved when the bell-rope is cut
     miller: Aled Hale, roped to his own wheel-shaft; of Aled; resolved when Aled is free
     core captain: Captain Morrow in the mill yard, talked round, outwitted, paid or fought; of Morrow; resolved when Morrow is gone
@@ -390,7 +391,7 @@ SCENE THE PIT, LIT at pit when the pit is lit
         *The ladder goes up after him. The bolt slams home.*
         MORROW (through the grate). Clever. Then stay down there and rot.
         *Boots go off across the boards, and the grate is left unwatched.*
-* Climb to the grate and wrench at its rusted bar [when Kell got away and the grate still holds and you are not caged; brawn against the grate 16, or 12 when you have the straw rope; 10 minutes; cost: Wet stone up to the grate. A fall is a bruise, and the hour runs on.]
+* Climb to the grate and wrench at its rusted bar [when Kell got away and the grate still holds and you are not caged; brawn against the grate 16, or 12 when you have the straw rope; 10 minutes; cost: Wet stone up to the grate. A fall costs the hour.]
     success: *The rusted bar comes out of the stone. You lift the grate on your shoulders and roll out onto the cellar boards.* (the grate is forced) -> back
     failure: *Your fingers slip on the wet stone. You drop back into the straw, and the bar is looser for it.* (the grate easier by 2) -> again
 ---
@@ -445,9 +446,9 @@ SCENE THE CELLAR at cellar
     WENNA (through the grating). They had the better of you. Lie up on the dry straw in the pit till you're whole, if Father can wait that long.
 * when you yielded to the rats and you are in the cellar and Wenna is in the pit and Aled is dead:
     WENNA (through the grating). They had the better of you. Lie up on the dry straw in the pit till you're whole.
-* Take the iron bar off the wheel-shaft [when the rats are dealt with and the bar is still on the shaft; 1 minute; about: Aled's millwright's bar, as long as your arm.]
+* Take the iron bar off the wheel-shaft [when the bar is still on the shaft; 1 minute; about: Aled's millwright's bar, as long as your arm.]
     *The bar is cold and heavy, long enough to lever with.* (you have the iron bar) -> back
-* Lever up the race-grating, and pull Wenna out [when you have the iron bar and Wenna is in the pit and you are without Wenna and the company has room; 10 minutes]
+* Lever up the race-grating, and pull Wenna out [when Wenna is in the pit and you are without Wenna and the company has room; 10 minutes]
     *The grating comes up out of the black water on the bar. Wenna comes after it, gasping, and drags herself onto the cellar floor.* (Wenna joins you) (Wenna is out of the pit) -> back
     WENNA. Took you long enough.
 * when you are in the cellar and the rats are dealt with and Aled is still bound and Aled is roped in the cellar and you are without Wenna:

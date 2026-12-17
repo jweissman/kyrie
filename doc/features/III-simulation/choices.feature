@@ -142,13 +142,24 @@ Feature: Choices that change what follows
 
   @OR-8776 @P3 @direction
   Scenario: A situation's incident that waits on another, said where it is declared
+    Spec: test/small/situations.test.ts
+    In: a Situation of Incidents
+    Test: opens an incident after another only once that one is resolved, and its acts wait on it unsaid
     Wanted: Kyr's Situation names its incidents and its core, but not their order: the oubliette's knot (OR-8733) holds
       "the means before Wenna, the grate before the cellar" only in the acts' own conditions, so the semantic record, the
       lint and a tool cannot show which incident is open now and which waits. A form such as `Incident wenna … after
       means resolved when …` (and in the script, `wenna will: …; after means; …`), lowered to nothing the runtime runs,
       its phases said over the facts (open only once what it waits on is resolved), and the lint refusing an order that
       cannot be met | split from OR-8734 by knot-1219, 19 December
-    Status: open (19 Dec)
+    Status: closed (24 Dec, adit-1224, with OR-9506): `Incident … after <incidents> resolved when …` (Kyr.ohm's
+      IncidentAfter; the script's `after means;`), lowered by SituationOrder to nothing the runtime runs: its phase open
+      only once each it waits on is resolved (the current phase, the gold's cores), and each act of the module found to
+      serve it (its success writes a fact its resolution reads) waits on what it waits on, named in the phase it serves
+      (inspect --why process says both); an order that cannot be met refused as the module is made (an incident not of
+      the situation, itself, a ring), and the lint says where a wait has no act to hold it. Proved on the oubliette
+      (means after the rats, Wenna after the means) and the adit (Ivor after the badger, the prop after Ivor), their
+      repeated conditions gone (test/small/opening-scene, test/opening-players' knot, under-the-fall.pin) · before:
+      open (19 Dec)
     How: packages/kyr-lang/src/situations.ts and scene-stakes.ts; the oubliette its first user
     When: M22-beta, Instruments
 

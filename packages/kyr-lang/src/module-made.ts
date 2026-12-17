@@ -5,6 +5,7 @@ import type { Module } from './module';
 import { CatalogParser } from './catalog-parser';
 import { DeclaredValues } from './declared-values';
 import { RecordPhases } from './record-phases';
+import { SituationOrder } from './situation-order';
 import { ModuleDeclarations } from './module-declarations';
 import { Discovery, type DiscoveryDefinition } from './discovery';
 import { Spatial } from './spatial';
@@ -61,7 +62,7 @@ export class ModuleMade {
     module.entities.push(...expanded.entities); module.initial.push(...expanded.initial);
     if (expanded.observations.length) { (module.observations ??= []).push(...expanded.observations); }
     Spatial.addEscorts(module); Spatial.addSearches(module); Endings.rank(module, fields);
-    Superseded.lower(module, false); Bringing.lower(module); RecordPhases.lower(module);
+    Superseded.lower(module, false); Bringing.lower(module); SituationOrder.serve(module); RecordPhases.lower(module);
     if (module.settles) { module.rules = module.rules?.map(r => ({ ...r, settles: true })); }
     const calls = new Map<Call, { field: string; start: number; spans: CallSpans }>();
     fields.forEach((f, i) => f.callSpans?.forEach(spans =>

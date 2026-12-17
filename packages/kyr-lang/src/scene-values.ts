@@ -134,8 +134,10 @@ export class SceneValues {
     failure: string[]; speaker?: string; about?: string; press?: string; time?: string; resolve?: string;
     result?: string; otherwise?: string; values?: { success: Change[]; failure: Change[] };
     // A predicament's choice (ScenePages' situation, OR-8395): at the place it stands, and what it does said always.
-    site?: boolean }): string {
-    const kyr = [`Action ${a.id}(actor: group${a.site ? ', site: place' : ''}) ${JSON.stringify(a.label)}`
+    // member: one of the company the act takes, the player choosing whom (a risk's, SceneRisks).
+    site?: boolean; member?: string }): string {
+    const kyr = [`Action ${a.id}(actor: group${a.site ? ', site: place' : ''}${a.member ? `, ${a.member}: member` : ''}) `
+      + `${JSON.stringify(a.label)}`
       + `${a.once ? ' once' : ''} {`,
     ...a.speaker ? [`  Speaker ${a.speaker}.`] : [], ...a.about ? [`  Description ${JSON.stringify(a.about)}.`] : [],
     ...a.press ? [`  ${a.press}`] : [], `  Requires ${this.words(a.requires)}.`, ...a.time ? [`  ${a.time}`] : [],
@@ -152,13 +154,14 @@ export class SceneValues {
       || (a.press && !press)) { return kyr; }
     const action: Record<string, unknown> = { id: a.id, name: a.label, description: '', requires: { kind: 'boolean',
       value: true }, success: [], failure: [], cost: 1, time: 1 };
-    action.parameters = [{ name: 'actor', type: 'group' }, ...a.site ? [{ name: 'site', type: 'place' }] : []];
+    action.parameters = [{ name: 'actor', type: 'group' }, ...a.site ? [{ name: 'site', type: 'place' }] : [],
+      ...a.member ? [{ name: a.member, type: 'member' }] : []];
     if (a.speaker) { action.speaker = a.speaker; }
     if (a.about) { action.description = a.about; }
     if (press) { action.press = press; }
     action.requires = this.condition(a.requires);
     for (const [field, value] of parts as [string, unknown][]) { action[field] = value; }
-    const bound = new Set(['actor', ...a.site ? ['site'] : []]);
+    const bound = new Set(['actor', ...a.site ? ['site'] : [], ...a.member ? [a.member] : []]);
     if (a.values.success.length || a.site) { action.success = Guards.read(`Action ${a.id}`, a.values.success, bound); }
     if (a.values.failure.length) { action.failure = Guards.read(`Action ${a.id}`, a.values.failure, bound); }
     if (a.result) { action.report = a.result; }
@@ -167,6 +170,9 @@ export class SceneValues {
     return DeclaredLines.padded(ModuleSource.value({ field: { field: 'action', value: action as unknown as Operator & {
       once: true } }, kyr, provenance: this.of('Action') }), kyr);
   }
+  // What an act resolves by (a check, a hazard exposed: `Resolve expose(knock, whoever).`), as the line its part is
+  // read from (part, below): the twin of the call the parser makes of it.
+  static resolved(name: string, ...args: string[]): string { return `Resolve ${name}(${args.join(', ')}).`; }
   // A part of an act as the parser's field for its line: its minutes (`Time 10 minutes.`), or a call it resolves
   // (`Resolve check(actor, woodcraft, dc_draught).`, a phrase's `Resolve enlist(wenna, actor).`), the call as its line
   // reads it: a call the dialect writes, not a name the engine reads (test/engine-names). None for any other.

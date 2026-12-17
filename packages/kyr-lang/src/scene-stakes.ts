@@ -8,6 +8,7 @@ import type { SceneFile } from './scene-types';
 //   MILL HELD: The mill at the ford (at the pit)                (the situation, called mill_held, where it begins)
 //       dark: the dark of the oubliette, a light made; of you; resolved when you can see
 //       core captain: Captain Morrow in the mill yard; of Morrow; resolved when you have beaten Morrow or …
+//       wenna will: Wenna Hale, behind the grille; of Wenna; after means; resolved when Wenna is with you   (OR-9506)
 //       turn: Morrow is gone from the mill; when you have beaten Morrow or you have paid Morrow
 //       done when you slipped out or you were thrown out or …
 // Each lowers to the Situation the engine holds (an Incident each, the core's Core, its Turn and its Done); every
@@ -32,18 +33,20 @@ export class SceneStakes {
     if (done) { return `Done when ${this.said(done[1]!, at)}.`; }
     const turn = /^turn:\s*(.+?);\s*when\s+(.+)$/.exec(text);
     if (turn) { return `Turn ${JSON.stringify(turn[1]!.trim())} when ${this.said(turn[2]!, at)}.`; }
-    const m = /^(core\s+)?([\w ]+?):\s*(.+?);\s*of\s+(.+?);\s*resolved\s+when\s+(.+)$/.exec(text);
+    const m = /^(core\s+)?([\w ]+?):\s*(.+?);\s*of\s+(.+?);\s*(?:after\s+(.+?);\s*)?resolved\s+when\s+(.+)$/.exec(text);
     if (!m) {
-      throw new Error(`${at.file.file}:${at.line}: a stake is <its name>: <what it is>; of <who>; resolved when <words> `
-        + '(or core <name>: …, turn: <what>; when <words>, done when <words>)');
+      throw new Error(`${at.file.file}:${at.line}: a stake is <its name>: <what it is>; of <who>; [after <stakes>;] `
+        + 'resolved when <words> (or core <name>: …, turn: <what>; when <words>, done when <words>)');
     }
     const of = m[4]!.split(/\s*(?:,|\band\b)\s*/).filter(Boolean).map(w => {
       const who = w === 'you' ? 'party' : at.names.person(w) ?? at.names.thing(w);
       if (!who) { throw new Error(`${at.file.file}:${at.line}: ${w}: no one the front matter's cast names`); }
       return who;
     });
+    // What it waits on (OR-9506): other stakes, by their names (`after means`, `after the rats and the grate`).
+    const after = m[5] ? m[5].split(/\s*(?:,|\band\b)\s*/).filter(Boolean).map(w => SceneNames.ident(w)) : [];
     return `${m[1] ? 'Core' : 'Incident'} ${SceneNames.ident(m[2]!)} ${JSON.stringify(m[3]!.trim())} of ${of.join(', ')} `
-      + `resolved when ${this.said(m[5]!, at)}.`;
+      + `${after.length ? `after ${after.join(', ')} ` : ''}resolved when ${this.said(m[6]!, at)}.`;
   }
   private static said(words: string, at: { file: SceneFile; line: number }): string {
     return SceneHeads.said(words, at.file.file, at.line).replace(/\byou\b/g, 'party');

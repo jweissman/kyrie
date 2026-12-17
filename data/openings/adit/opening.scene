@@ -2,67 +2,206 @@
 id: adit
 title: Under the fall
 description: A life that begins in the dark: the roof of an old adit above {town} has come down behind you. Ahead are a frightened boy, a badger standing its ground in the old drift and a fallen prop across the way out, with a coal-thief sitting on its far end.
+cast: dai (Dai Probert), badger (the badger), ivor (Ivor Lloyd)
+things: seam (the seam of starstone), prop (the fallen prop), bait (your bread and cheese), old_bar (the old bar)
+facts: ivor_home (Ivor Lloyd lifted the prop off the old drift and went home with his cart. He will cut no more coal there.), ivor_fled (Ivor Lloyd ran with his cart, sure the reeve's men were on the road.), ivor_paid (Ivor Lloyd levered the prop up with the old pinch-bar, and went off with it.)
+flags: ivorDeaf, ivorWise
+company: You
+---
+// The design of the opening (kept from its Kyr as it moved into this script, OR-9162). What it is, before how it works
+// (BRIEF §6; AU-55), and in the order a life meets it (the owner's direction of 24 November, §7, OR-441: darkness,
+// perception, personhood, cooperation, danger, consequence, discovery): the dark, and a light made; Dai found by it,
+// and asked along; the badger in the drift, fought by the two of you; the old bar its scrapings turned up, kept; the
+// seam of starstone in the drift wall, a wonder (OR-440); and the prop lifted, the way out.
+// The knot (the owner, 19 December, OR-8733; OR-8801): Ivor Lloyd, who cuts the lord's coal out of the old drift by
+// night, sits on the prop's far end to keep in the boy who saw his cart. He is heard once the badger no longer stands
+// between the company and the prop, and resolved four ways, each a change the world keeps (Ivor off the prop): talked
+// round, he lifts it and goes home; hailed by Dai, whose father he owes, he lifts it for the boy (with Dai along, the
+// one word said over the prop, so that the prop's own row stays one); tricked, he runs with his cart, the prop left
+// down; or paid with the old pinch-bar, he levers the prop up with it and goes off with it. A failed talk or trick is
+// met, and the other ways stand. The badger, two ways past it (fought, or fed the bread into its sett), is the first
+// fight, met looking for the way out.
+## Glossary
+you can see: not benighted(you)
+you cannot see: benighted(you)
+you have been in the gallery: been(you, gallery)
+you are in the gallery: at(you, gallery)
+you are at the mouth: at(you, mouth)
+Dai can call out: able(dai)
+Dai is unasked: not willing(dai, you) and not travelsWith(dai, you)
+Dai is with you: travelsWith(dai, you)
+you are without Dai: not travelsWith(dai, you)
+Dai is grateful: grateful(dai, you)
+Dai goes home: not travelsWith(dai, you) and grateful(dai, you) and not at(dai, mouth)
+clear(you): not able(badger) or routed(badger) or yielded(you, badger) or not at(badger, drift)
+the drift is clear: clear(you)
+the badger stands its ground: not clear(you)
+the badger goes into its sett: not at(badger, drift)
+the badger yields: yields(badger)
+the badger fights to the end: not yields(badger)
+the bread lies where it fell: at(bait, fall)
+the bread is taken up: not at(bait, fall)
+the old bar lies in the drift: at(old_bar, drift)
+you carry a crowbar: holding(you, crowbar)
+you carry no crowbar: not holding(you, crowbar)
+the seam is kindled: state(seam, kindled)
+the drift is dark: unlit(drift)
+the drift is lit: not unlit(drift)
+the prop is down: state(prop, down)
+the prop is raised: state(prop, raised)
+Ivor is on the prop: at(ivor, mouth)
+Ivor is off the prop: not at(ivor, mouth)
+Ivor lifts the prop: state(prop, raised) and not at(ivor, mouth)
+Ivor is deaf to you: ivorDeaf(you)
+Ivor will still hear you: not ivorDeaf(you)
+Ivor sees through you: ivorWise(you)
+Ivor has yet to see through you: not ivorWise(you)
+---
+## Stakes
+// The knot in order (OR-9506): the badger before Ivor, Ivor before the prop. Each act that serves a stake (writes what
+// resolves it) waits on what that stake is after, said here once and never again in the acts' own conditions.
+UNDER THE FALL: Under the fall (at the fall)
+    dark: the dark the roof left you in: a light made, or the wall felt along; of you; resolved when you can see or you have been in the gallery
+    bread: the bread and cheese dropped where the roof came in; of the bait; resolved when the bread is taken up
+    boy: Dai Probert, afraid of the beast in the drift, to be got out; of Dai; resolved when Dai is with you or Dai is grateful
+    badger: an old boar badger standing its ground in the drift; of the badger; resolved when the drift is clear
+    prop: the fallen prop across the old drift: the way out; of the fallen prop; after ivor; resolved when the prop is raised
+    core ivor: Ivor Lloyd on the prop's far end: talked off, hailed by Dai, tricked or paid; of Ivor; after badger; resolved when Ivor is off the prop
+    turn: the prop comes up, and beyond it the dark is grey; when the prop is raised
+    done when you are at the mouth
+---
+## Places
+// The rooms are the region's (see StockOpenings: written as the town's way in is), bound here.
+THE FALL: The fall
+THE GALLERY: The gallery
+THE DRIFT: The old drift
+THE MOUTH: The drift's mouth
+---
+## Ways
+the adit: a passage from the fall to the gallery, open when you can see
+    shut: It is black as a pocket. You cannot see where to put your feet.
+the old drift: a passage from the gallery to the drift
+the end of the old drift: a passage from the drift to the mouth, open when the prop is raised
+    shut: A pit-prop lies across the end of the drift, its end wedged in the floor. It has to be lifted first.
+---
+## Things
+// Food: the bread you carried, dropped where the roof came in; found by a light, eaten when wanted (eat_item). Its
+// kind is the catalog's (a day's food carried from home), never one of the script's own.
+YOUR BREAD AND CHEESE: your bread and cheese, bread and cheese (at the fall)
+    seen when the bread lies where it fell: Your bait-bag lies where you dropped it, by a prop that held, the bread and cheese still in it.
+// Consequence: where the badger stood, its scrapings turn up an old miner's bar, kept from then on, which shifts a
+// weight one pair of hands could not. A sign of it, new until seen, so that what the fight turned up is led with among
+// the four (OR-461).
+THE OLD BAR: an old miner's pinch-bar, a crowbar (nowhere)
+    seen as a sign when the old bar lies in the drift: The old pinch-bar lies in the badger's scrapings, red with rust, its point still true.
+// Discovery: in the drift wall, bared by the badger's digging, a seam of starstone that takes in light and gives it
+// back slowly, further into the hill than can be followed (OR-440): no one's errand leads to it, and held to a light
+// it keeps the drift lit of itself, by the ordinary rule of a place's light.
+THE SEAM OF STARSTONE: the seam of starstone (in the drift)
+    dull: A seam of pale, glassy stone a hand's width across runs through the shale of the drift wall.
+    kindled: The seam of starstone glows of itself, blue-white, along the drift wall and on into the hill further than you can follow: the light you gave it, given back slowly.
+    * Hold your light to the seam [dull to kindled; when you can see; refused: It is too dark to see what is in the wall.]
+    a wonder, natural and rare, for aesthetic and scientific: In the drift wall, where the badger's digging has bared it, runs a seam of pale, glassy stone. Your light sinks into it as into still water, and for a moment the stone around the light is brighter than the light.
+THE FALLEN PROP: the fallen prop (in the drift)
+    down: A pit-prop has come down across the end of the old drift, one end wedged in the floor. Beyond it the dark is grey.
+    raised: The fallen prop is wedged up on a lump of shale. There is room to get by under it.
+---
+## Cast
+// Personhood: Dai, who went in out of the rain to sleep and has not moved since the roof came down, met by the light
+// in the gallery, before the beast he is afraid of, so that he can be asked along and stand with you against it. What
+// he is afraid of is said only while it holds (OR-249).
+DAI: Dai Probert, a charcoal-burner's boy from the ridge above {town} (in the gallery)
+    he; peaceable, grim
+    seen when you can see and you are without Dai and the badger stands its ground: Dai Probert is crouched against the wall with his knees up: a boy of twelve in a sacking hood, white to the lips. 'There's a beast in the old drift,' he whispers. 'It went for me when I tried to get by.'
+    seen after when you can see and you are without Dai and the drift is clear: Dai Probert is still crouched against the wall, a boy of twelve in a sacking hood, watching the way into the drift. 'Is it gone?' he whispers.
+// Danger: the badger whose sett the fall woke, standing its ground in the old drift, fought by the ordinary combat;
+// with Dai asked along, by the two of you.
+THE BADGER: an old boar badger, a grey boar badger, waked by the fall, whose sett runs back under the drift wall (in the drift)
+    a badger of the fourth level; territorial; keeps the drift; worth 25 experience
+    warns: Low by the drift wall something chatters at you and stamps: a badger, by the rank smell of it, standing its ground.
+    comes: The badger comes at your legs, quick and low.
+    pleads: The badger backs into its sett, chattering, and does not come out again.
+IVOR LLOYD: Ivor Lloyd, a coal-cutter who works the old drift by night, with no leave from the lord (at the mouth)
+    a human; he; peaceable
+---
+// Seen by a light, the badger's is a bout: whoever goes down first is beaten, not killed, and the badger, beaten, keeps
+// to its sett. Met in the dark it is a fight to the end, struck at by sound (the dark's own cost, Environment.dark).
+SCENE AS THE DAY GOES ON
+* when you can see and the badger fights to the end: [id badger_seen]
+    (the badger yields)
+* when you cannot see and the badger yields: [id badger_unseen]
+    (the badger fights to the end)
 ---
 // Darkness: the fall is black until the company makes a light, and the way on is not walked blind.
-SITUATION fall-dark at fall
-[id fall_dark] [if benighted] [as felt] *Black. Grit is still pattering down behind you where the roof came in. At first light, a mile above {town}, you heard a boy calling from the old adit by the road. You went in after the sound without a light, and the props gave behind you. Water drips somewhere ahead. The air moves a little on your face.*
-[id fall_lit] [unless benighted] *In the light the fall is a slope of broken shale and split timber, packed to the roof. The adit runs on ahead into the hill, low and wet.*
-[id voice] [when able(dai) and not travelsWith(dai, party) and not willing(dai, party)] [as sound] *From further in comes a boy's voice, cracked with fright: 'Who's there? Is it still coming down?'*
+SCENE THE FALL at fall
+[id fall_dark] [as felt] [when you cannot see] *Black. Grit is still pattering down behind you where the roof came in. At first light, a mile above {town}, you heard a boy calling from the old adit by the road. You went in after the sound without a light, and the props gave behind you. Water drips somewhere ahead. The air moves a little on your face.*
+[id fall_lit] [when you can see] *In the light the fall is a slope of broken shale and split timber, packed to the roof. The adit runs on ahead into the hill, low and wet.*
+[id voice] [as sound] [when Dai can call out and Dai is unasked] *From further in comes a boy's voice, cracked with fright: 'Who's there? Is it still coming down?'*
+* Feel along the wall in the dark [when you cannot see; 5 minutes; about: No light: a hand on the wet wall, a foot feeling for the floor.; whoever goes first risks a knock in the dark: 1d4 unless a dexterity save against 11]
+    *On hands and knees over the wet stone, a shin barked on a fallen prop, until the wall turns away under your hand.*
+    (you are in the gallery) -> back
 ---
-// Personhood: Dai, who went in out of the rain to sleep and has not moved since the roof came down, met by the light
-// in the gallery, before the beast he is afraid of, so that he can be asked along and stand with you against it.
-PERSON dai: Dai Probert, at gallery
-Role "a charcoal-burner's boy from the ridge above {town}". Pronouns he. Peaceable. Manner grim.
+SCENE THE GALLERY at gallery
+[id gallery_dark] [as felt] [when you cannot see] *The wall turns away under your hand. The floor is wet. Further in, something chatters and stamps.*
+[id gallery_lit] [when you can see] *The gallery is wider, cut square, its roof held on black props. At its far end the old drift goes on into the hill, lower and narrower.*
 ---
 SCENE dai-help with dai
-> [id dai_help] [once] [when not willing(dai, party) and not travelsWith(dai, party)] Tell Dai you will get him out
+> [id dai_help] [once] [when Dai is unasked] Tell Dai you will get him out
 DAI (Dai says). The old drift comes out on the hill above the road. There's a beast in it, and a prop down across the end. I couldn't get by the one or shift the other on my own.
 *He gets up, keeping the wall at his back, and picks up a stick of pit-prop.*
 DAI. There's two of us now.
 (you can recruit dai)
 ---
-PERSON badger: an old boar badger, at drift
-Role "a grey boar badger, waked by the fall, whose sett runs back under the drift wall". Species badger.
-Numbers 1. Level 4. Temperament territorial. Lair drift.
-WARNS:
-*Low by the drift wall something chatters at you and stamps: a badger, by the rank smell of it, standing its ground.*
-COMES:
-*The badger comes at your legs, quick and low.*
-PLEADS:
-*The badger backs into its sett, chattering, and does not come out again.*
+SCENE THE DRIFT at drift
+[id drift_dark] [as felt] [when you cannot see] *The drift is low and close. Close by, something breathes.*
+[id drift_lit] [when you can see] *The old drift is low, its props grey with age. An old sett runs back under the wall, the earth at its mouth fresh-scraped.*
+// The second way past the badger: the bread and cheese thrown into its sett, and it goes in after them.
+* Throw your bread and cheese into the badger's sett [when you can see and the badger stands its ground; 2 minutes; about: A badger will eat anything. It might go in after it, and stay in.]
+    *The cloth lands in the sett's mouth. The badger stops its chattering, sniffs, and backs in after it. Crunching, then nothing.*
+    (-1 bread_and_cheese) (the badger goes into its sett) -> back
+// And with the drift clear, the man on the prop's far end is heard (OR-8801): why the company is held, said in the
+// scene and kept by the world (Ivor on the prop at the mouth), not a note on the first day.
+* when the drift is clear: [id sett_opens]
+    *Where the badger stood, its scrapings have turned up something long and red with rust: an old miner's pinch-bar, its point still true. Over the fallen prop the dark is grey, and a pipe glows in it. 'That you, Probert's boy?' a man says. 'You stay in there and forget my cart.'*
+    (the old bar lies in the drift)
+* when the seam is kindled and the drift is dark: [id seam_lights]
+    *The light runs out along the seam into the hill, and stays.*
+    (the drift is lit)
 ---
-// Seen by a light, it is a bout: whoever goes down first is beaten, not killed, and the badger, beaten, keeps to its
-// sett. Met in the dark it is a fight to the end, struck at by sound (the dark's own cost, Environment.dark).
-EVENT badger_seen when not benighted(party) and not yields(badger)
-(Assert yields(badger).)
+// Why the company is held: the man on the prop's far end, heard once the badger no longer stands between it and the
+// prop (his stake is after the badger's). Each way with him is offered while he sits there.
+SCENE IVOR ON THE PROP at drift when Ivor is on the prop
+* Tell Ivor over the fallen prop that nobody will hear of his coal [when you are without Dai and Ivor will still hear you; persuasion against his fear of the reeve 15; 5 minutes; cost: Talked round, he lifts the prop and goes home. Fail, and he has heard enough.]
+    success: *The pipe glows twice. 'Nobody,' Ivor says. 'Nor the boy.' The prop comes up on his shoulder, a lump of shale kicked under it, and his cart goes off down the hill.* (Ivor lifts the prop) (learn ivor_home) -> back
+    failure: *'That's what they all say,' says Ivor, and settles his weight on the prop.* (Ivor is deaf to you) -> back
+* Let Dai call Ivor off the prop [when Dai is with you; 2 minutes; about: Dai's father cut coal beside Ivor for twenty years.]
+    *'Ivor Lloyd,' Dai calls, 'my da carried you home from the Plough twice this winter.' A long quiet. Then the prop comes up on Ivor's shoulder, and his cart goes off down the hill.*
+    (Ivor lifts the prop) -> back
+* Shout that the reeve's men come [when Ivor has yet to see through you; deception against his wits 14; 3 minutes; cost: Believed, he runs with his cart and leaves the prop down. Seen through, he will hear no more.]
+    success: *The pipe drops. Boots, a horse cursed, and cart-wheels going off down the hill fast. The prop is still down.* (Ivor is off the prop) (learn ivor_fled) -> back
+    failure: *Ivor laughs. 'The reeve's abed till noon.'* (Ivor sees through you) -> back
+* Push the old pinch-bar out under the fallen prop to Ivor [when you are without Dai; 3 minutes; about: A good bar, and a coal-cutter's want.]
+    *A hand takes the bar. Its point goes in under the prop from outside, and the prop comes up groaning. Ivor goes off down the hill with his cart and the bar.*
+    (-1 crowbar) (Ivor lifts the prop) (learn ivor_paid) -> back
 ---
-EVENT badger_unseen when benighted(party) and yields(badger)
-(Retract yields(badger).)
+// The way out once Ivor is off it (its stake is after his): the prop lifted by two, levered by one with the old bar,
+// or heaved by one at a cost. In the dark it is found by feel, and heaved blind: it costs more.
+SCENE THE PROP, DOWN at drift when the prop is down
+* Lift the fallen prop with Dai [when Dai is with you; 2 minutes]
+    *Dai takes one end and you the other. On three it comes up, and he kicks a lump of shale under it.*
+    (the prop is raised) -> back
+* Lever the fallen prop up with the old bar [when you can see and you are without Dai and you carry a crowbar; 2 minutes]
+    *The bar's point under the prop, your weight on the end of it, and the prop comes up groaning: enough to kick a lump of shale under it.*
+    (the prop is raised) -> back
+* Heave the fallen prop up alone [when you can see and you are without Dai and you carry no crowbar; 2 minutes; whoever takes the weight risks the weight of the prop: 1d4 unless a strength save against 12]
+    *A shoulder under the prop, a long breath, and it comes up a hand's breadth: enough to kick a lump of shale under it.*
+    (the prop is raised) -> back
+* Feel along the fallen prop in the dark and heave [when you cannot see; 5 minutes; whoever takes the weight risks the prop's weight in the dark: 1d6 unless a strength save against 13]
+    *A barked knee finds the prop. A shoulder under it, blind, and it comes up; a lump of shale kicked under it by feel holds it there. Beyond it the dark is grey.*
+    (the prop is raised) -> back
 ---
-SITUATION gallery-dark at gallery
-[id gallery_dark] [if benighted] [as felt] *The wall turns away under your hand. The floor is wet. Further in, something chatters and stamps.*
-[id gallery_lit] [unless benighted] *The gallery is wider, cut square, its roof held on black props. At its far end the old drift goes on into the hill, lower and narrower.*
----
-SITUATION drift-dark at drift
-[id drift_dark] [if benighted] [as felt] *The drift is low and close. Close by, something breathes.*
-[id drift_lit] [unless benighted] *The old drift is low, its props grey with age. An old sett runs back under the wall, the earth at its mouth fresh-scraped.*
----
-// Discovery: in the drift wall, bared by the badger's digging, a seam of starstone that takes in light and gives it
-// back slowly, further into the hill than can be followed (OR-440): no one's errand leads to it, and held to a light
-// it keeps the drift lit of itself, by the ordinary rule of a place's light.
-THING seam: the seam of starstone, at drift
-DULL. A seam of pale, glassy stone a hand's width across runs through the shale of the drift wall.
-KINDLED. The seam of starstone glows of itself, blue-white, along the drift wall and on into the hill further than you can follow: the light you gave it, given back slowly.
-Change kindle "Hold your light to the seam" from dull to kindled when not benighted(party) "It is too dark to see what is in the wall.".
-Wonder natural rare for aesthetic, scientific "In the drift wall, where the badger's digging has bared it, runs a seam of pale, glassy stone. Your light sinks into it as into still water, and for a moment the stone around the light is brighter than the light.".
----
-EVENT seam_lights when state(seam, kindled) and unlit(drift)
-*The light runs out along the seam into the hill, and stays.*
-(Retract unlit(drift).)
----
-THING prop: the fallen prop, at drift
-DOWN. A pit-prop has come down across the end of the old drift, one end wedged in the floor. Beyond it the dark is grey.
-RAISED. The fallen prop is wedged up on a lump of shale. There is room to get by under it.
----
-SITUATION mouth-out at mouth
-*The old drift comes out in a bank of bracken above the road, cart-ruts black with coal-dust going off down the hill. Rain is coming in. Below lies {town}.*
+SCENE THE MOUTH at mouth
+[id mouth_out] *The old drift comes out in a bank of bracken above the road, cart-ruts black with coal-dust going off down the hill. Rain is coming in. Below lies {town}.*
+* when you are at the mouth and Dai is with you: [id dai_parts]
+    *Dai stands blinking in the rain. 'I'm away up to my father's clamps on the ridge,' he says. 'Ask for Probert's fire, if you're ever up there. There'll be a hot potato in it for you.' He goes off up the hill at a run.*
+    (Dai goes home)

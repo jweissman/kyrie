@@ -2,9 +2,12 @@ import type * as ohm from 'ohm-js';
 import type { Module, Predicate } from './module';
 import { SemanticRecords as S, type Span } from './semantic-record';
 import { EngineOwned } from './engine-owned';
+import { SituationOrder } from './situation-order';
 
 type Node = ohm.Node;
-export interface IncidentSpec { id: string; text: string; of: string[]; core: boolean; resolved: Predicate }
+export interface IncidentSpec { id: string; text: string; of: string[]; core: boolean; resolved: Predicate;
+  // The incidents of its situation it waits on (`after means`, OR-9506): open only once each is resolved.
+  after?: string[] }
 export interface SituationSpec {
   id: string; title: string; at?: string; begins?: Predicate; incidents: IncidentSpec[];
   turn?: { text: string; when: Predicate };
@@ -27,7 +30,7 @@ export class Situations {
     SituationParts: Situations.parts, SituationHead: Situations.head, SituationAt: Situations.at,
     SituationBegins: Situations.begins,
     SituationIncident: Situations.incident, IncidentTail: Situations.tail, IncidentResolved: Situations.resolved,
-    IncidentOf: Situations.of, SituationTurn: Situations.turn, TurnWhen: Situations.when,
+    IncidentOf: Situations.of, IncidentAfter: Situations.of, SituationTurn: Situations.turn, TurnWhen: Situations.when,
     SituationDone: Situations.done };
   // Situation = "Situation" SituationHead SituationBody
   static parse(word: Node, head: Node, body: Node) {
@@ -54,13 +57,15 @@ export class Situations {
     return { id: id.sourceString, text: Situations.ast(text) as string, core: word.sourceString === 'Core',
       ...Situations.ast(tail) as Pick<IncidentSpec, 'of' | 'resolved'> };
   }
-  // IncidentTail = IncidentOf? IncidentResolved "."
-  static tail(of: Node, resolved: Node, _dot: Node) {
-    return { of: of.children.flatMap(o => Situations.ast(o) as string[]), resolved: Situations.ast(resolved) };
+  // IncidentTail = IncidentOf? IncidentAfter? IncidentResolved "."
+  static tail(of: Node, after: Node, resolved: Node, _dot: Node) {
+    const waits = after.children.flatMap(a => Situations.ast(a) as string[]);
+    return { of: of.children.flatMap(o => Situations.ast(o) as string[]), ...waits.length ? { after: waits } : {},
+      resolved: Situations.ast(resolved) };
   }
   // IncidentResolved = "resolved" "when" Predicate
   static resolved(_r: Node, _w: Node, when: Node): unknown { return Situations.ast(when); }
-  // IncidentOf = "of" NonemptyListOf<ident, ",">
+  // IncidentOf = "of" NonemptyListOf<ident, ","> (and IncidentAfter, "after" and its incidents)
   static of(_of: Node, list: Node): string[] { return list.asIteration().children.map(c => c.sourceString); }
   // SituationTurn = "Turn" string TurnWhen; TurnWhen = "when" Predicate "."
   static turn(_t: Node, text: Node, when: Node) {
@@ -77,13 +82,15 @@ export class Situations {
       ...s.incidents.map(i => ({ id: `${s.id}_${i.id}`, type: 'incident', name: i.text })));
     const begun = s.at ? S.call('been', 'party', s.at) : s.begins, done = s.done;
     const incidents = [...s.incidents.filter(i => i.core), ...s.incidents.filter(i => !i.core)];
+    const waits = SituationOrder.waits(s);
     S.add(module, { kind: 'situation', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},
       participants: [...s.at ? [{ role: 'at', id: s.at }] : [],
         ...s.incidents.flatMap(i => i.of.map(id => ({ role: `in ${i.id}`, id })))],
       phases: [{ id: 'done', said: 'done', holds: done },
         ...s.turn ? [{ id: 'turned', said: s.turn.text, holds: S.all(s.turn.when, S.not(done)) }] : [],
         ...incidents.map(i => ({ id: i.id, said: `${i.core ? 'core' : 'open'}: ${i.text}`,
-          holds: S.all(...begun ? [begun] : [], S.not(i.resolved), S.not(done)) })),
+          holds: S.all(...begun ? [begun] : [], ...waits.get(i.id) ?? [], S.not(i.resolved), S.not(done)),
+          ...i.after?.length ? { after: [...i.after] } : {} })),
         ...begun ? [{ id: 'before', said: s.at ? 'not yet come to' : 'not yet begun', holds: S.not(begun) }] : []],
       requires: [...s.incidents.map(i => i.resolved), ...s.turn ? [s.turn.when] : [], done,
         ...s.begins ? [s.begins] : []], effects: [],
@@ -100,6 +107,12 @@ export class Situations {
       if (!r.phases.some(p => p.id === 'turned')) { out.push(`Situation ${r.name} has no Turn: say where something significant changes.`); }
       if (!r.phases.some(p => p.said.startsWith('core:'))) {
         out.push(`Situation ${r.name} has no Core: say what must be resolved before it is done.`);
+      }
+      // An incident that waits on another, where no act of the module serves it (none writes what resolves it): its
+      // order is said by its phase alone, and nothing the player does waits on it (OR-9506).
+      for (const p of r.phases.filter(x => x.after?.length && !x.serves?.length)) {
+        out.push(`Situation ${r.name}'s incident ${p.id} waits on ${p.after!.join(', ')}, but no act serves it: `
+          + 'none writes what resolves it, so no act waits.');
       }
       const incidents = r.lowered.entities.slice(1);
       incidents.forEach((id, n) => {

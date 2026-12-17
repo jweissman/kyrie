@@ -10,8 +10,10 @@ import type { Provenance } from './module-source';
 export type SemanticKind = 'route' | 'promise' | 'occasion' | 'situation' | 'staging' | 'expansion' | 'riddle';
 // Where it is written: the file (set as a module's files are joined), its line and column; or, generated, by whom.
 export interface Span { file?: string; line: number; column: number }
-// A state of the process, in the author's words, and the condition over the lowered facts that says it holds.
-export interface Phase { id: string; said: string; holds: Predicate }
+// A state of the process, in the author's words, and the condition over the lowered facts that says it holds. An
+// incident's (a Situation's) names the incidents it waits on (after), and the module's acts found to serve it (serves:
+// each writes a fact its resolution reads, OR-9506).
+export interface Phase { id: string; said: string; holds: Predicate; after?: string[]; serves?: string[] }
 export interface SemanticRecord {
   // kind:name as written (occasion:hearing); installed, kind:installation/name (occasion:quittance/hearing).
   id: string; kind: SemanticKind; name: string; words: string;

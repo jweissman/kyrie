@@ -50,4 +50,37 @@ describe('a Situation of Incidents', () => {
       + ' changes.', 'Situation leaving has no Core: say what must be resolved before it is done.',
     'Situation leaving\'s incident leaving_dog can never be resolved: nothing makes asleep hold.']);
   });
+  // One incident after another (OR-9506; the architecture review of 24 December, item 6): said where it is declared,
+  // never in the acts' own conditions. The gate is after the dog: its phase opens only once the dog is quiet, so the
+  // phase now is the dog's; the act that serves the gate (it writes what resolves it) waits on the dog as if it had
+  // said so, and is named in the gate's phase, as the hush is in the dog's; the order said by the tools.
+  it('opens an incident after another only once that one is resolved, and its acts wait on it unsaid', async () => {
+    const t = await Tiny.start(yard.replace('Core gate "the gate onto the lane" of gate resolved',
+      'Core gate "the gate onto the lane" of gate after dog resolved'), { horizon: [] });
+    const r = t.campaign.module.semantic!.find(x => x.kind === 'situation')!;
+    expect(r.phases.filter(p => p.after || p.serves).map(p => [p.id, p.after ?? [], p.serves ?? []]))
+      .toEqual([['gate', ['dog'], ['unlatch']], ['dog', [], ['hush']]]);
+    expect(phase(t)).toBe('dog');
+    expect(t.journey.offers('Lift the latch')).toBe(false);
+    await t.play('Hush the dog');
+    expect([phase(t), t.journey.offers('Lift the latch')]).toEqual(['gate', true]);
+    expect(Situations.lint(t.campaign.module)).toEqual([]);
+    const said = WhyProcess.report(t.journey, r, []).join('\n');
+    expect(said).toContain('  gate waits on dog');
+    expect(said).toContain('  gate served by unlatch');
+  });
+  it('refuses an order that cannot be met, and says where a wait has no act to hold', async () => {
+    const after = (from: string, to: string) => yard.replace(`${from} resolved`, `${from} after ${to} resolved`);
+    const refused = async (text: string) => Tiny.start(text, { horizon: [] }).then(() => 'made', (e: Error) => e.message);
+    expect(await refused(after('of gate', 'cat'))).toMatch(/incident gate waits on cat, which is no incident of it/);
+    expect(await refused(after('of gate', 'gate'))).toMatch(/incident gate waits on itself/);
+    expect(await refused(after('of gate', 'dog').replace('of dog resolved', 'of dog after gate resolved')))
+      .toMatch(/incidents wait on each other, and none can open: (gate after dog after gate|dog after gate after dog)/);
+    // The dog after the gate, and nothing the player does writes what quietens it: its order is its phase's alone.
+    const unserved = yard.replace('of dog resolved when quiet(dog)', 'of dog after gate resolved when quiet(dog)')
+      .replace('On success { Assert quiet(dog). }', 'On success { }');
+    const t = await Tiny.start(unserved, { horizon: [] });
+    expect(Situations.lint(t.campaign.module)).toContain('Situation leaving\'s incident dog waits on gate, but no act '
+      + 'serves it: none writes what resolves it, so no act waits.');
+  });
 });

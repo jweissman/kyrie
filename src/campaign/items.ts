@@ -47,7 +47,9 @@ export class Items {
     const searcher = Searching.searcher(members.map(id => store.get(id)), options.at);
     const finds = searcher && Searching.finds(searcher, options.at) ? Perks.bonus(searcher.traits, 'loot', options.at) : 0;
     if (!finds) { return []; }
-    const pool = store.catalog.ids.filter(id => store.catalog.find(id)?.category === 'consumable').sort();
+    // Food carried from home (bread and cheese) is no find of a stash.
+    const pool = store.catalog.ids.filter(id => store.catalog.find(id)?.category === 'consumable'
+      && !store.catalog.find(id)?.food).sort();
     const roll = new Expressions(options.seed), events: CombatEvent[] = [];
     for (let n = 0; n < finds; n++) {
       const definition = pool[roll.number(`1d${pool.length}`) - 1]!;

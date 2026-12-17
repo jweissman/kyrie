@@ -231,7 +231,9 @@ Kyr <: KyrEffect {
   SituationBegins = "when" Predicate
   SituationIncident = IncidentWord ident string IncidentTail
   IncidentWord = "Incident" | "Core"
-  IncidentTail = IncidentOf? IncidentResolved "."
+  IncidentTail = IncidentOf? IncidentAfter? IncidentResolved "."
+  // What it waits on (OR-9506): other incidents of its situation, each resolved before it is open.
+  IncidentAfter = "after" NonemptyListOf<ident, ",">
   IncidentResolved = "resolved" "when" Predicate
   IncidentOf = "of" NonemptyListOf<ident, ",">
   SituationTurn = "Turn" string TurnWhen

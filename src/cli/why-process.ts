@@ -53,6 +53,10 @@ export class WhyProcess {
     const m = j.campaign.module, now = this.phase(j, r);
     return [`${r.kind} ${r.name} "${r.words}" (${r.id}), written at ${this.where(r)}`,
       ...this.happening(m, r), `  phases: ${r.phases.map(p => p.id).join(', ')}`,
+      // A situation's order (OR-9506): what each incident waits on, and the acts found to serve it.
+      ...r.phases.filter(p => p.after?.length).map(p => `  ${p.id} waits on ${p.after!.join(', ')}`),
+      ...r.phases.filter(p => p.serves?.length).map(p => `  ${p.id} served by ${p.serves!.map(a => this.authored(r, a))
+        .join(', ')}`),
       `  phase now: ${now ? `${now.id}: ${now.said}` : 'none of its phases holds'}`,
       ...advances.length ? ['  advanced:', ...advances.map(a => `    "${a.step}" (watch ${a.watch}): ${a.from} -> `
         + `${a.to}, by ${a.by}`)] : ['  advanced: not in the steps played'],
