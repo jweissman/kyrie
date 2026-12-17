@@ -641,3 +641,23 @@ Feature: Testing instruments
     How: a fixture generator that plays a life forward headless (OR-8473's advance) or composes a plausible history
       under the world's invariants, levels 5, 10, 15 and 20; a census of what high-level play offers
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-9663 @P1 @requirement
+  Scenario: Arrays spread as one call's arguments are counted, and their count only falls
+    Spec: test/small/spread-arguments.test.ts
+    In: arrays spread as the arguments of one call
+    Test: are no more than they were (23 December, OR-9662), by form
+    Status: closed (23 Dec, hang-1223): the cheapest rung for the class of the iPad hang (OR-9660) and of OR-9640 and
+      OR-5351: push, unshift, splice, Math.max, Math.min, String.fromCharCode and apply with a spread argument,
+      counted in src/, web/ and packages/, the ceiling lowered as each is folded (Math.min 46 to 39 on 23 December)
+    When: M22-beta, Instruments
+
+  @OR-9664 @P1 @requirement
+  Scenario: The first hour played in WebKit
+    Wanted: The first hour played in Playwright's WebKit each night (nightly.yml's webkit job, -f only=webkit): set
+      out, played to the first act, the gold walked on the page (KYRIE_ENGINE=webkit in MonoBrowser.launch). A
+      rehearsal of Safari's engine for the iPad hang (OR-9660), never the iPad: JavaScriptCore on Linux's threads and
+      memory. Evidence until it has run green, then a gate | the owner, 23 December (asks/2026-12-23-ipad-hang.md)
+    Status: open (23 Dec): the lane built on hang-1223, not yet run
+    When: M22-beta, Instruments
+

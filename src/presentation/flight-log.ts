@@ -3,7 +3,7 @@
 // long task or a gap on its thread, the worker's beat missed, an error), as the page keeps it in the browser's storage
 // and the crystal ball tells it after a reload. Pure: the page keeps it (web/reader/flight-recorder.ts), this reads it.
 // t: milliseconds since the page's session began; e: the event; id: the request's; k: its kind, or what is said of the
-// event; ms: a length (a gap's, a stall's).
+// event; ms: a length (a gap's, a stall's), or a heap's size in MB.
 export interface FlightEvent { t: number; e: string; id?: number; k?: string; ms?: number }
 // A session as kept: its number, when it began (wall clock, ms), and its events in order.
 export interface FlightSession { s: number; began: number; events: FlightEvent[] }
@@ -56,7 +56,7 @@ export class FlightLog {
   static lines(session: FlightSession): string[] {
     return [`session ${session.s} began ${new Date(session.began).toISOString()}`, ...session.events.map(e =>
       `${String(Math.round(e.t)).padStart(8)} ${e.e}${e.id ? ` #${e.id}` : ''}${e.k ? ` ${e.k}` : ''}`
-      + `${e.ms !== undefined ? ` ${Math.round(e.ms)} ms` : ''}`)];
+      + `${e.ms !== undefined ? ` ${Math.round(e.ms)} ${e.e === 'heap' ? 'MB' : 'ms'}` : ''}`)];
   }
   static ms(ms: number): string { return `${Math.round(ms)} ms`; }
 }

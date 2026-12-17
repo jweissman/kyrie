@@ -1,12 +1,15 @@
 /// <reference lib="dom" />
-import { chromium, type Page } from 'playwright-core';
+import { chromium, webkit, type Page } from 'playwright-core';
 import { join, resolve } from 'node:path';
 import { MonoDriver } from './mono-driver';
 
 // Opens the built Mono client in a real browser for tests and recorders. Requires `bun run web:build` and a
-// Playwright Chromium (KYRIE_CHROMIUM may name the executable).
+// Playwright Chromium (KYRIE_CHROMIUM may name the executable); or Playwright's WebKit where KYRIE_ENGINE=webkit
+// (nightly's webkit lane, OR-9664): a rehearsal of Safari's engine for the iPad hang (OR-9660), never the iPad: its
+// JavaScriptCore runs on Linux threads with Linux's stacks, and Chromium's switches are not its.
 export class MonoBrowser {
   static async launch(args: string[] = []) {
+    if (process.env.KYRIE_ENGINE === 'webkit') { return webkit.launch(); }
     const path = process.env.KYRIE_CHROMIUM;
     return chromium.launch({ ...path ? { executablePath: path } : {}, args });
   }
