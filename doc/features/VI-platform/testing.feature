@@ -705,3 +705,13 @@ Feature: Testing instruments
       something we stumble on adopting" | the owner, 24 December
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-9999 @P1 @direction
+  Scenario: Completeness in the exit, and the content pipeline's bottlenecks seen
+    Wanted: Some small share of the exit's criteria is completeness (paintings and backgrounds used), and the content
+      pipeline's bottlenecks are seen: where content waits between defined, usable, aligned, placed, useful and
+      integrated (scripts/census/item-pipeline.ts and its kin for spells, creatures, paintings, backgrounds), so that
+      a hold on content is a choice read off the pipeline, never an accident | the owner, 24 December
+      (asks/2026-12-24-encyclopedia-design.md)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
