@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { LedAgain } from '../../src/presentation/led-again';
+import type { Promoted } from '../../src/presentation/glance-types';
+
+// A journey led goes round as any lead does (OR-417, OR-9574): taken twice from one place for the same reason, nothing
+// happened since, it is not led a third time. On s7 the page had led a commoner from Garret's store to the fallen
+// stones for one held aim and from the stones back to the store for another, for good: the journey back began with the
+// step up the slope that the place led beside it as "onward", and its first leg had been counted as that step, so the
+// journey was never counted at all. A journey's first leg, gone on with by its next with nothing led between, is the
+// journey led.
+const row = `
+  Place stones "the fallen stones" is room at 0, 0 outdoors.
+  Place ride "the old ride" is room at 1, 0 outdoors.
+  Place store "the store" is room at 2, 0 indoors.
+  Passage slope "the slope" is path between stones and ride.
+  Passage door "the door" is doorway between ride and store.
+  Company party "You" of 1 at stones.
+  Initially Assert been(party, stones). Initially Assert been(party, ride). Initially Assert been(party, store).
+  Goal false.`;
+const lead = (command: string, why: string) =>
+  ({ choice: command, command, label: command, why }) as unknown as Promoted;
+describe('a journey led', () => {
+  it('is counted as the journey, not as the step of the place it begins with', async () => {
+    const t = await Tiny.start(row, { horizon: ['inhabitants'] });
+    const up = 'go(t__slope,t__ride)';
+    // The ways walked once, so that each journey is planned over ways known (Itineraries.plan).
+    for (const step of [up, 'go(t__door,t__store)', 'go(t__door,t__ride)', 'go(t__slope,t__stones)']) {
+      await t.perform(step);
+    }
+    for (let round = 0; round < 2; round++) {
+      // At the stones the journey to the store, and the step up the slope beside it; the journey taken, leg by leg.
+      LedAgain.led(t.campaign, [lead('travel:t__store', 'held'), lead(up, 'onward')], []);
+      await t.perform('travel:t__store');
+      expect(t.where()).toBe('t__store');
+      LedAgain.led(t.campaign, [lead('travel:t__stones', 'held')], []);
+      await t.perform('travel:t__stones');
+    }
+    const led = LedAgain.of(t.campaign);
+    expect(t.where()).toBe('t__stones');
+    expect(led.again('t__stones', 'travel:t__store', ['held'])).toBe(true);
+    // The step up the slope was never taken for itself: it may still be led.
+    expect(led.again('t__stones', up, ['onward'])).toBe(false);
+  });
+});

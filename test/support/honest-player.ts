@@ -44,6 +44,11 @@ export class HonestPlayer {
       if (lead.for && (/^(sell|buy)_/.test(lead.for) || MapEarned.earns(lead.for))) {
         this.log.push(`  trades: ${lead.for}`); await this.perform(lead.for); return true;
       }
+      // A talk led for spoils is never led for the sale (OR-7530), which is drawn inside it in the payoff it is led
+      // with (Promotion.inside, borne): made, as a player who opens the talk sees it marked. Taken for any other row,
+      // s7's commoner had bought a torch at Garret's twenty-eight times over, the box and the shield-boss unsold.
+      const sale = lead.why === 'spoils' ? lead.inside?.find(i => i.borne && /^sell_/.test(i.command))?.command : undefined;
+      if (sale) { this.log.push(`  trades: ${sale}`); await this.perform(sale); return true; }
       // An act on them led for itself (an ask past a danger, an arm-wrestle), as it is led; a talk, for what it is led
       // for: never another of their rows in its place (the man with the black candle had been talked to, and left).
       const want = lead.for ?? (lead.command && !/^talk_to\(/.test(lead.command) ? lead.command : undefined);

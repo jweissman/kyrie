@@ -1710,6 +1710,7 @@
     "test/small/journey-fight.test.ts": 683,
     "test/small/journey-fold.test.ts": 2,
     "test/small/journey-land-once.test.ts": 161,
+    "test/small/journey-led-round.test.ts": 1136,
     "test/small/journey-ledger.test.ts": 420,
     "test/small/journey-reader.test.ts": 2463,
     "test/small/journeys-ranked.test.ts": 652,
