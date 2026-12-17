@@ -18,6 +18,10 @@ describe('the spec files that start a whole world', () => {
     expect(w.starts('test/no-lead-round.test.ts')).toBe(true);
     expect(w.starts('test/one-menu-census.test.ts')).toBe(true);
   });
+  it('are read where the automated player or a reach walk begins one (OR-9565)', () => {
+    const w = new WorldStarters();
+    expect([w.starts('test/rule-wakeups.test.ts'), w.starts('test/quiet-watches.test.ts')]).toEqual([true, true]);
+  });
   it('are read by a helper’s code, not its comments: the howe’s own module starts no world (OR-9510)', () => {
     // HoweAlone's note of the drawn country's `Howe.town` had marked every spec on the situation alone.
     expect(new WorldStarters().starts('test/bound-howe-week.test.ts')).toBe(false);

@@ -11,7 +11,9 @@ import { readFileSync } from 'node:fs';
 export class WorldStarters {
   static readonly starters = new RegExp([/DrawnWorld\.start\(|WorldAssembler\.assemble\(|Kept\.drawn\(/,
     /handle\(\{ kind: '(?:begin|set-out|resume)'|'--world'|'data\/[^']*campaign\.json'/,
-    /\.start\(\s*\w+\.path\b|QuantityStaging\.|MarkedLeft\.measure\(|import \{ campaign \} from/]
+    /\.start\(\s*\w+\.path\b|QuantityStaging\.|MarkedLeft\.measure\(|import \{ campaign \} from/,
+    // A world begun by the automated player or by an adventure's reach walk (OR-9565: five files had gone uncounted).
+    /AutoplayRun\.run\(|ReachTool\.run\(/]
     .map(r => r.source).join('|'));
   private calls?: RegExp;
   // The `Class.method` of test/support whose bodies start a whole world, to a fixed point over their calls.

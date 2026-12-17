@@ -704,5 +704,5 @@
   "untimed-specs": {"direction":"min","value":55},
   "world-caches.byHand": {"direction":"min","value":19},
   "world-caches.hidden": {"direction":"min","value":0},
-  "world-starters": {"direction":"min","value":691}
+  "world-starters": {"direction":"min","value":696}
 }
