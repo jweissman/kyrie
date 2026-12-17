@@ -65,3 +65,27 @@ Feature: Creatures with lore
       drowned", as a plesiosaur that hunts by mimicry), the encyclopedia's pages and the corpus's uses kept true | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md)
     Status: open (15 Dec)
     When: M22-beta, World
+
+  @OR-9724 @P2 @requirement
+  Scenario: A creature's page cross-links its common spells
+    Wanted: A creature's page cross-links its common spells and says how often it casts each (at will, so many a day,
+      once a long rest), never spelling a common spell out; only an ability truly its own is written out, and the room
+      freed goes to the creature: its habitat, behaviour and society | The owner, 24 December
+      (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9725 @P2 @requirement
+  Scenario: A creature's feats are headed Feats
+    Wanted: The creature page's section listing its feats is headed "Feats", not "See also", its wikilinks to the
+      traits kept | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9726 @P2 @direction
+  Scenario: Creatures differ from one another
+    Wanted: Creatures want more unique behaviour, profile and abilities, differentiated more broadly: some will come
+      with the SRD made accurate; the encyclopedia is read as the design instrument that shows where kinds blur | The
+      owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World

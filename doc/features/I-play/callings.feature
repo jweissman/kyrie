@@ -180,3 +180,11 @@ Feature: Each calling with something of its own
     Status: closed (15 Dec, mystic-1215): reconciled by the owner the same hour, "the original mapping is fine": the
       record of 10 December stands (OR-8166, OR-8168, OR-8169), the Master's own casting added to OR-8169
     When: M22-beta, Game
+
+  @OR-9720 @P2 @requirement
+  Scenario: A calling's page carries its progression to level 20
+    Wanted: A calling's page carries its progression to level 20: the experience for each level and the feats or perks
+      taken at each, read from the rules' own tables, never written by hand | The owner, 24 December
+      (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
