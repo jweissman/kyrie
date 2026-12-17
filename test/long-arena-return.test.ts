@@ -7,7 +7,7 @@ import { campaign } from './support/long-road';
 
 describe('the field of the returning', () => {
   it('restores its fallen fighters only after a delay and while the company is away', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     for (let cycle = 0; cycle < 2; cycle++) {
       Placed.at(j, 'tallow__lc_battlefield');
       j.assert('struckDead', 'lc_shades');

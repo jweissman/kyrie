@@ -6,7 +6,7 @@ import type { Battle } from '../src/battle';
 // is by their own short name, what the company sees where it stands, and a fight fought as the spec says.
 describe('a journey, as authors write one', () => {
   it('finds someone by a short name, sees the place, and fights as it is told', async () => {
-    const j = await Journey.start('test/fixtures/wolf-yard/campaign.json', 'slice');
+    const j = await Journey.start('test/fixtures/wolf-yard/campaign.json', 'slice', { pages: 'read' });
     expect(j.at('grey')).toBe(j.at('world__grey'));
     expect(j.at('grey')).toBeDefined();
     expect(j.seen().length).toBeGreaterThan(0);

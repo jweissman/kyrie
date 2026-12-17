@@ -4,7 +4,7 @@ import { Placed } from './support/placed';
 
 const campaign = 'data/campaigns/the-patient-star.campaign.json';
 const factor = async (seed: string) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.assert('befell', 'ash_count_begun');
   Placed.at(j, 'season__weighing');
   await j.play('=+1');
@@ -14,7 +14,7 @@ const factor = async (seed: string) => {
 
 describe('The Patient Star, under the count', () => {
   it('keeps a coin under the loose step in Old Quell', async () => {
-    const j = await Journey.start(campaign, 'reach-star-coin');
+    const j = await Journey.start(campaign, 'reach-star-coin', { pages: 'read' });
     Placed.at(j, 'season__old_quell');
     for (let i = 0; i < 4 && !j.holds('holding', 'party', 'count_coin'); i++) {
       await j.play('Dig under the loose step');

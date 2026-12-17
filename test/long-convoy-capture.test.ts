@@ -27,7 +27,7 @@ describe('The Ferryman provisions the road', () => {
   }, 10000);
 
   it('does not send a supply party killed before its departure', async () => {
-    const j = await Journey.start(campaign, 'convoy-dead-before-departure');
+    const j = await Journey.start(campaign, 'convoy-dead-before-departure', { pages: 'read' });
     j.put('lc_vanguard', 'calx_portal');
     j.assert('lcVanguardArrived', 'party');
     await j.play('Wait a while');

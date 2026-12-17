@@ -7,7 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 // thing's name as well: the M16 free play read "worn" under the steward's key, and "hung" (PRE-07).
 describe('a thing\'s state on the page', () => {
   it('is told in its own words, not as its identifier beside its name', async () => {
-    const j = await Journey.start('test/fixtures/probes/state-note/probe.campaign.json', 'note');
+    const j = await Journey.start('test/fixtures/probes/state-note/probe.campaign.json', 'note', { pages: 'read' });
     const screen = () => ScreenModel.build(j.campaign);
     const told = () => [screen().things.find(t => t.name === 'the sluice')?.note, screen().observed.map(o => o.text)];
     expect(told()).toEqual([undefined, expect.arrayContaining(['The sluice is wound down.'])]);

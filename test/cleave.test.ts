@@ -11,7 +11,7 @@ const campaign = 'data/campaigns/cleave.campaign.json';
 const S: typeof steps & Record<string, string[]> = steps;
 const title = (j: Journey) => Endings.reached(j.campaign.world)?.title;
 const start = async (...parts: string[]) => {
-  const j = await Journey.start(campaign, 'cleave');
+  const j = await Journey.start(campaign, 'cleave', { pages: 'read' });
   await j.play(...S.arrive!);
   for (const p of parts) { await j.play(...S[p]!); }
   return j;
@@ -62,7 +62,7 @@ describe('The Cradle Across the Cleave', () => {
   }, 60000);
 
   it('the flitter way, taught: the company alone brings the child by Hesper\'s three rules (Three Rules)', async () => {
-    const j = await Journey.start(campaign, 'cleave');
+    const j = await Journey.start(campaign, 'cleave', { pages: 'read' });
     await j.play("Take Hesper's second bag", ...S.arrive!, ...S.lessons!, '^To the Stub', '^To Toop\'s ledge', 'Take the flitter off the ledge');
     await j.play(...farm, 'Bring the child yourself');
     expect(title(j)).toBe('Three Rules');
@@ -104,7 +104,7 @@ describe('The Cradle Across the Cleave', () => {
   }, 120000);
 
   it("Dov's story points the company down to the hen-woman who reads the lamps", async () => {
-    const j = await Journey.start(campaign, 'cleave');
+    const j = await Journey.start(campaign, 'cleave', { pages: 'read' });
     await j.play('Ask Dov what has happened');
     expect(j.holds('knows', 'party', 'ledge_known')).toBe(true);
   }, 60000);

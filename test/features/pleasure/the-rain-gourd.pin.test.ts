@@ -11,7 +11,7 @@ import { Scenery } from '../../../src/ui/scenery';
 // by one's own climbing, or from the goats' pool), and poured on the rain-stone, the rains come: the waterfront is
 // painted in rain, the turtle comes into the cove, and supper goes round under the eaves. Nothing is paid.
 const campaign = 'data/campaigns/raingourd.campaign.json';
-const start = () => Journey.start(campaign, 'raingourd');
+const start = () => Journey.start(campaign, 'raingourd', { pages: 'read' });
 const painted = (j: Journey) => Scenery.of(j.screen());
 const ended = (j: Journey) => j.campaign.world.related('reached').map(r => r.args[0]);
 describe('the rain-gourd at Palla', () => {

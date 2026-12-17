@@ -6,7 +6,7 @@ import steps from './fixtures/leaving/journey.json';
 // The Leaving Supper, by the labels a player sees: the right pot and the Captain's four answers, and each other ending.
 describe("The Leaving Supper", () => {
   const campaign = 'data/campaigns/leaving.campaign.json';
-  const start = async () => Journey.start(campaign, "leaving");
+  const start = async () => Journey.start(campaign, "leaving", { pages: 'read' });
   const reached = (j: Journey, e: string) => j.holds('reached', 'leaving__' + e);
   const run = async (...parts: string[][]) => { const j = await start(); await j.play(...parts.flat()); return j; };
 

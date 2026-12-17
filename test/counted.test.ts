@@ -6,7 +6,7 @@ import { ModuleParser, ModuleWriter } from 'kyr-lang';
 // count(…) is how many ways a condition holds as it is read (test/fixtures/probes/counted).
 describe('a count of what holds', () => {
   it('counts the lamps lit, in a requirement, a rule and a query', async () => {
-    const j = await Journey.start('test/fixtures/probes/counted/probe.campaign.json', 'c');
+    const j = await Journey.start('test/fixtures/probes/counted/probe.campaign.json', 'c', { pages: 'read' });
     await j.play('Light a lamp here');
     expect(j.measure('lamps')).toBe(1);
     expect(j.screen().observed.map(o => o.text).join(' ')).not.toMatch(/Two lamps/);

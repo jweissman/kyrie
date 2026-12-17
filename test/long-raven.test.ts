@@ -8,7 +8,7 @@ import { campaign, reflectedLanding } from './support/long-road';
 
 describe('the raven among the panes', () => {
   it('brings the drawing news to Merren after a two-hour flight', async () => {
-    const j = await Journey.start(campaign, 'mirror-message');
+    const j = await Journey.start(campaign, 'mirror-message', { pages: 'read' });
     j.assert('knows', 'party', 'lc_drawing_risk');
     Placed.at(j, 'tallow__green');
     await j.play('Sell the buyer a drawing of the entrances');

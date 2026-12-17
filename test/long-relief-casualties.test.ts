@@ -5,7 +5,7 @@ import { Journey } from '../src/session/journey';
 import { Placed } from './support/placed';
 
 it('cannot give relief to Tib after he dies', async () => {
-  const j = await Journey.start('data/adventures/tallow/long-ford.campaign.json', 'long-road');
+  const j = await Journey.start('data/adventures/tallow/long-ford.campaign.json', 'long-road', { pages: 'read' });
   j.put('elland', 'tallow__green');
   j.assert('knows', 'party', 'relief_need');
   Placed.at(j, 'tallow__green');

@@ -4,7 +4,7 @@ import { campaign } from './support/long-road';
 
 describe('the Ferryman\'s generated supply cell', () => {
   it('waits with its food for a late guard and hands it over at the portal', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     // Keep the guard offstage until after the independently ordered cell arrives.
     j.assert('lcRoadTold', 'party');
     j.assert('lcVanguardArrived', 'party');

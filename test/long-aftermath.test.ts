@@ -7,7 +7,7 @@ const campaign = 'data/adventures/tallow/long-campaign.campaign.json';
 
 describe('The road under the hill: a breathing-space', () => {
   it('lets the company buy a withdrawal with food, without killing or respawning the raiders', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
       'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
       'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',
@@ -34,7 +34,7 @@ describe('The road under the hill: a breathing-space', () => {
   }, 120000);
 
   it('withdraws the road guard and lets interrupted work resume', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
       'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
       'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',
@@ -64,7 +64,7 @@ describe('The road under the hill: a breathing-space', () => {
   }, 120000);
 
   it('cancels a road guard ordered before the withdrawal but not yet arrived', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
       'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
       'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',
@@ -82,7 +82,7 @@ describe('The road under the hill: a breathing-space', () => {
   }, 120000);
 
   it('lets Merren bargain over her old acquaintance without changing his allegiance', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
       'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
       'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',

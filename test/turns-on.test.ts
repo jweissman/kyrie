@@ -7,7 +7,7 @@ import { Journey } from '../src/session/journey';
 // form for one who falls on at once (test/fixtures/probes/turns-on).
 describe('someone turned against the company', () => {
   it('warns before they strike, and the company has its turn', async () => {
-    const j = await Journey.start('test/fixtures/probes/turns-on/probe.campaign.json', 't');
+    const j = await Journey.start('test/fixtures/probes/turns-on/probe.campaign.json', 't', { pages: 'read' });
     const told = await j.play('Tell Ruff his cattle are thin');
     expect(told).toContain("'Say that again,' he says, 'and see.'");
     expect([j.holds('warned', 'ruff', 'party'), j.holds('assails', 'ruff', 'party')]).toEqual([true, false]);

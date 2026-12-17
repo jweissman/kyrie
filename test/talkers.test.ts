@@ -6,7 +6,7 @@ import { Journey } from '../src/session/journey';
 // Admiral" (Fair Weather's friction 14).
 describe('who can be talked to', () => {
   it('is whoever has a topic, not whoever an action is spoken by', async () => {
-    const j = await Journey.start('test/fixtures/probes/talkers/probe.campaign.json', 'k');
+    const j = await Journey.start('test/fixtures/probes/talkers/probe.campaign.json', 'k', { pages: 'read' });
     expect(j.holds('talks', 'p__admiral')).toBe(false);
     expect(j.offers('Talk to Admiral')).toBe(false);
     expect(j.offers('Run the black dog down')).toBe(true);

@@ -4,7 +4,7 @@ import { Placed } from './support/placed';
 
 const campaign = 'data/campaigns/sallowfield.campaign.json';
 const purser = async (seed: string) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.assert('befell', 'ash_count_begun');
   await j.play('=day 1 16:30');
   expect(j.holds('at', 'sallowfield__sf_purser', 'sallowfield__parley_stone')).toBe(true);
@@ -14,7 +14,7 @@ const purser = async (seed: string) => {
 
 describe('Sallowfield, under the count', () => {
   it('keeps a coin pegged into the oldest beam of the bell-frame', async () => {
-    const j = await Journey.start(campaign, 'reach-sallowfield-coin');
+    const j = await Journey.start(campaign, 'reach-sallowfield-coin', { pages: 'read' });
     Placed.at(j, 'sallowfield__bell_loft');
     for (let i = 0; i < 4 && !j.holds('holding', 'party', 'count_coin'); i++) {
       await j.play('Feel along the oldest beam');

@@ -12,7 +12,7 @@ describe('a journey step that waits to a named time', () => {
     expect(Journey.watchAt(12, [undefined, '09', '00'])).toBe(150);
   });
   it('waits there', async () => {
-    const j = await Journey.start('test/fixtures/probes/pains/probe.campaign.json', 'k');
+    const j = await Journey.start('test/fixtures/probes/pains/probe.campaign.json', 'k', { pages: 'read' });
     await j.play('=21:00');
     expect(j.watch()).toBe(78);
     await j.play('=day 2 09:30');

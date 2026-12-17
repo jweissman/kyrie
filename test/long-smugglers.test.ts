@@ -7,7 +7,7 @@ import { Placed } from './support/placed';
 import { campaign } from './support/long-road';
 
 const ordered = async () => {
-  const j = await Journey.start(campaign, 'cador-factor');
+  const j = await Journey.start(campaign, 'cador-factor', { pages: 'read' });
   j.put('lc_ferryman', 'green');
   j.put('lc_vanguard', 'calx_portal');
   j.assert('lcVanguardArrived', 'party');
@@ -59,7 +59,7 @@ describe('the Ferryman buys from Cador', () => {
   }, 10000);
 
   it('can reach Cador from the green in time to outbid the factor', async () => {
-    const j = await Journey.start(campaign, 'cador-natural-route');
+    const j = await Journey.start(campaign, 'cador-natural-route', { pages: 'read' });
     j.put('lc_ferryman', 'green');
     j.assert('lcRoadTold', 'party');
     Placed.at(j, 'tallow__green');

@@ -17,7 +17,7 @@ describe("The Long Muster's Road", () => {
   }, 60000);
 
   it('is crossed by one set of ways, a choice kept, and come home by another', async () => {
-    const j = await Journey.start(campaign, 'muster');
+    const j = await Journey.start(campaign, 'muster', { pages: 'read' });
     await j.play(...steps.prepare_light);
     // Hire the goatherd, stock up, and go by her track and the Ledge.
     await j.play(...steps.hire, ...steps.stock);

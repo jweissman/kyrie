@@ -4,12 +4,12 @@ import { Placed } from './support/placed';
 
 describe('The Lull, under the count', () => {
   it('finds the wheel coin before the war and lets the old stones correct Aeleth', async () => {
-    const quiet = await Journey.start('data/campaigns/the-lull.campaign.json', 'reach-lull');
+    const quiet = await Journey.start('data/campaigns/the-lull.campaign.json', 'reach-lull', { pages: 'read' });
     Placed.at(quiet, 'lull__wheel_pit');
     await quiet.play('Pry up the pale mortar under the wheel’s lowest spoke');
     expect(quiet.holds('lull__lulCoinFound', 'party')).toBe(true);
 
-    const j = await Journey.start('data/campaigns/the-lull.campaign.json', 'reach-lull-war');
+    const j = await Journey.start('data/campaigns/the-lull.campaign.json', 'reach-lull-war', { pages: 'read' });
     j.assert('befell', 'ash_count_begun');
     Placed.at(j, 'lull__strike_post');
     await j.play('=+1');

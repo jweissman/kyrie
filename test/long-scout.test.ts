@@ -7,7 +7,7 @@ import { campaign, prepared } from './support/long-road';
 import { Placed } from './support/placed';
 
 const start = async () => {
-  const j = await Journey.start(campaign, 'long-road');
+  const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
   Placed.at(j, 'tallow__green');
   j.put('lc_ferryman', 'tallow__green');
   j.assert('lcScoutArrived', 'party');
@@ -22,7 +22,7 @@ const toPortal = async (j: Journey) => {
 
 describe('the Ferryman scouts the road', () => {
   it('comes into the village after the drawing decision without a special setup', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
       'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
       'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',

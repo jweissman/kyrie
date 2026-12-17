@@ -7,7 +7,7 @@ import { ModuleParser, Superseded } from 'kyr-lang';
 // another of the module's files as well (test/fixtures/probes/instead).
 describe('a line told instead of another', () => {
   it('replaces the scene while it holds, and not before', async () => {
-    const j = await Journey.start('test/fixtures/probes/instead/probe.campaign.json', 'i');
+    const j = await Journey.start('test/fixtures/probes/instead/probe.campaign.json', 'i', { pages: 'read' });
     const seen = () => j.screen().observed.map(o => o.text).join(' ');
     expect(seen()).toMatch(/banked and breathing/);
     await j.play('Rake out the coals');

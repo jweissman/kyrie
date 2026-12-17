@@ -50,7 +50,7 @@ describe('counted conversation', () => {
   // R57's own reproduction: A Winter in Carth's return greetings were all true of every case. Annis Scaife's now reads
   // the hearth: lit, she says so; dark, she asks after the road as she did.
   it('A Winter in Carth: Annis Scaife greets a company come back by whether the hearth is lit', async () => {
-    const w = (await Journey.start('data/campaigns/a-winter-in-carth.campaign.json', 'g1')).campaign.world;
+    const w = (await Journey.start('data/campaigns/a-winter-in-carth.campaign.json', 'g1', { pages: 'read' })).campaign.world;
     const again = w.related('regreeting').filter(r => r.args[0]!.endsWith('__annis')).map(r => r.args[1]!);
     expect(again.length).toBe(2);
     expect(w.module.queries.find(q => q.name === `${again[0]}_when`)?.body).toMatchObject({ kind: 'call',

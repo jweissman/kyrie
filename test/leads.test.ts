@@ -7,7 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 // way; and not before it is told. Old Wyn names the Grey Barrow, east in the heather; the track to it is hidden.
 describe('a place heard of', () => {
   it('is on the company\'s map once it is told of, and not before', async () => {
-    const j = await Journey.start('test/fixtures/probes/leads/probe.campaign.json', 'leads');
+    const j = await Journey.start('test/fixtures/probes/leads/probe.campaign.json', 'leads', { pages: 'read' });
     const seen = () => {
       const screen = ScreenModel.build(j.campaign);
       return { chart: (screen.region?.areas ?? []).map(a => [a.name, a.visited]),

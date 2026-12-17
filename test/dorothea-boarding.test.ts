@@ -9,7 +9,7 @@ const k = (id: string) => `dorothea__${id}`;
 const gold = (j: Journey) => j.measure('quantity', 'party', 'gold');
 const cargo = (j: Journey) => j.measure(k('cargo'), k('hull'));
 const aboardAtHail = async (seed = 's1') => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.assert(k('seaQuiet'), k('hull'));
   await j.play('^To Tolleth quay', 'Ask Captain Bascom for passage', 'Pay Captain Bascom six', "^To the Dorothea's waist", '=until at(dorothea__jago, dorothea__deck)');
   expect(j.holds(k('hailed'), k('hull'))).toBe(true);

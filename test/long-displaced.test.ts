@@ -80,7 +80,7 @@ describe('Mab after the bank is occupied', () => {
   }, 10000);
 
   it('does not summon a carter killed before the bank is occupied', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     j.put('lc_raiders', 'bank');
     j.assert('struckDead', 'lc_carter');
     Consequences.slay(j.campaign as unknown as TickHost);

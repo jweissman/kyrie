@@ -10,7 +10,7 @@ const k = (id: string) => `dorothea__${id}`;
 class Reach {
   // The sea table is off (as the-dorothea.test.ts's first pass): a fixed timeline, station by station.
   static async start(seed = 's1') {
-    const j = await Journey.start(campaign, seed);
+    const j = await Journey.start(campaign, seed, { pages: 'read' });
     j.assert(k('seaQuiet'), k('hull'));
     return j;
   }

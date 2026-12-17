@@ -7,7 +7,7 @@ import { Campaign } from '../src/campaign/campaign';
 // once, its epilogue told as it happens, and play stops on its title.
 describe('an ending', () => {
   it('is reached when its condition first holds, told, and the book closes on it', async () => {
-    const j = await Journey.start('test/fixtures/probes/ending/probe.campaign.json', 'ending');
+    const j = await Journey.start('test/fixtures/probes/ending/probe.campaign.json', 'ending', { pages: 'read' });
     expect([j.campaign.running, Endings.reached(j.campaign.world)]).toEqual([true, undefined]);
     expect(await j.play('Haul the lever')).toContain('Here the story ends.');
     expect(j.campaign.running).toBe(false);
@@ -23,12 +23,12 @@ describe('an ending', () => {
 // the module's own ending on dead(party), and the page closed on the shared words.
 describe('an ending on the company dead', () => {
   it('is reached when the company falls, before the shared words', async () => {
-    const j = await Journey.start('test/fixtures/probes/fallen/probe.campaign.json', 'fallen');
+    const j = await Journey.start('test/fixtures/probes/fallen/probe.campaign.json', 'fallen', { pages: 'read' });
     await j.play('Lie down in the snow');
     expect([j.campaign.running, Endings.reached(j.campaign.world)?.title]).toEqual([false, 'The Hour']);
   }, 60000);
   it('is reached when the company is killed in a fight', async () => {
-    const j = await Journey.start('test/fixtures/probes/fallen/probe.campaign.json', 'fallen');
+    const j = await Journey.start('test/fixtures/probes/fallen/probe.campaign.json', 'fallen', { pages: 'read' });
     await j.play('>hollow', '?Attack');
     expect([j.campaign.running, Endings.reached(j.campaign.world)?.lines]).toEqual([false,
       ['And then you are walking in snow, and your breath does not steam.']]);

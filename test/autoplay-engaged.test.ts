@@ -7,7 +7,7 @@ import { AutoplayRun } from '../src/autoplay/run';
 // offer, which had kept every wait and the search under Ruff's eye; and no journey. Where nothing warns, as it was.
 describe('an autoplay policy, engaged', () => {
   it('is offered only the answers to the one warning it off, and no journey', async () => {
-    const j = await Journey.start('test/fixtures/probes/turns-on/probe.campaign.json', 't');
+    const j = await Journey.start('test/fixtures/probes/turns-on/probe.campaign.json', 't', { pages: 'read' });
     const before = AutoplayRun.situation(j.session, 0).offered.map(o => o.id);
     expect(before.some(id => id.startsWith('wait_'))).toBe(true);
     await j.play('Tell Ruff his cattle are thin');

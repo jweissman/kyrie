@@ -9,8 +9,8 @@ import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 // Liberty of the Ice's winter fair is dusk at four (its 15). A campaign may keep its own hours.
 describe('a campaign\'s own night', () => {
   it('falls and lifts when the campaign says', async () => {
-    const own = await Journey.start('test/fixtures/probes/give/night.campaign.json', 'k');
-    const plain = await Journey.start('test/fixtures/probes/give/probe.campaign.json', 'k');
+    const own = await Journey.start('test/fixtures/probes/give/night.campaign.json', 'k', { pages: 'read' });
+    const plain = await Journey.start('test/fixtures/probes/give/probe.campaign.json', 'k', { pages: 'read' });
     expect([own.measure('untilDark', 'clock'), plain.measure('untilDark', 'clock')]).toEqual([54, 78]);
     await own.play('=55');
     await plain.play('=55');

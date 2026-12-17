@@ -7,7 +7,7 @@ import { ModuleParser, ModuleCompiler, ModuleWriter } from 'kyr-lang';
 // written out at every use (Gosse's Company's second pass, GOS-12).
 describe('numbers of a quest, and a query given one', () => {
   it('keeps a measure of nothing, and asks a query of a figure', async () => {
-    const j = await Journey.start('test/fixtures/probes/scalar/probe.campaign.json', 's');
+    const j = await Journey.start('test/fixtures/probes/scalar/probe.campaign.json', 's', { pages: 'read' });
     expect(j.measure('ruling')).toBe(1);
     expect(j.offers('Thank the bench')).toBe(false);
     expect(await j.play('Plead before')).toMatch(/2 in your favour/);

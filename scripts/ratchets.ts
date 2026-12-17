@@ -2,6 +2,7 @@ import { SpecHorizons } from './spec-horizons';
 import { RatchetMerge, type RatchetLedger } from './ratchet-merge';
 import { Ratchets } from './ratchet-ledger';
 import { WorldStarters } from './world-starters';
+import { PagesUnread } from './pages-unread';
 import { CreationPresses } from './census/creation-presses';
 import { CanonPorts } from './canon-ports';
 import { CanonReads } from './canon-reads';
@@ -77,6 +78,7 @@ if (import.meta.main) {
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },
+      'pages-unread': { direction: 'min' as const, value: PagesUnread.list().length },
       'creation.presses': { direction: 'min' as const, value: CreationPresses.total() },
       'presences.handwritten': { direction: 'min' as const, value: KyrWith.count() },
       'prices.handwritten': { direction: 'min' as const, value: KyrPrice.count() } };

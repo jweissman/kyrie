@@ -7,7 +7,7 @@ import { Placed } from './support/placed';
 // lieutenants, broken or served. Each case plays one adventure's campaign with the world events asserted as the
 // long campaign would assert them.
 const arrive = async (adventure: string, place: string, events: string[] = [], seed = 'reach') => {
-  const j = await Journey.start(`data/campaigns/${adventure}.campaign.json`, seed);
+  const j = await Journey.start(`data/campaigns/${adventure}.campaign.json`, seed, { pages: 'read' });
   for (const e of events) { j.assert('befell', e); }
   Placed.at(j, `${adventure}__${place}`);
   await j.play('=+1');

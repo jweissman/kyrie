@@ -5,7 +5,7 @@ import { Placed } from './support/placed';
 const campaign = 'data/campaigns/the-quiet-in-the-sky.campaign.json';
 // Up on the Field a day, waiting it out by the Oven, then out to the banner lanes where the herald stands.
 const herald = async (seed: string) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.assert('befell', 'ash_count_begun');
   Placed.at(j, 'larum__oven');
   await j.play('=+150');
@@ -17,7 +17,7 @@ const herald = async (seed: string) => {
 
 describe('The Quiet in the Sky, under the count', () => {
   it('keeps a coin under the top stones of the cairn on the highest Tooth', async () => {
-    const j = await Journey.start(campaign, 'reach-quiet-coin');
+    const j = await Journey.start(campaign, 'reach-quiet-coin', { pages: 'read' });
     Placed.at(j, 'larum__high_cairn');
     for (let i = 0; i < 4 && !j.holds('holding', 'party', 'count_coin'); i++) {
       await j.play('Lift the top stones');

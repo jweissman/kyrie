@@ -9,7 +9,7 @@ const campaign = 'data/campaigns/pitchpass.campaign.json';
 const S: typeof steps & Record<string, string[]> = steps;
 describe("The Pitch of the Glass", () => {
   const start = async (...parts: string[]) => {
-    const j = await Journey.start(campaign, "pitchpass");
+    const j = await Journey.start(campaign, "pitchpass", { pages: 'read' });
     await j.play(...S.arrive);
     for (const p of parts) { await j.play(...S[p]!); }
     return j;

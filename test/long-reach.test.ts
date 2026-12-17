@@ -5,7 +5,7 @@ import { Placed } from './support/placed';
 import { campaign } from './support/long-road';
 
 const atWar = async (seed: string) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.assert('lcMerrenCounted', 'party');
   Placed.at(j, 'tallow__taproom');
   await j.play('Wait a while');
@@ -64,7 +64,7 @@ describe('the war\'s reach', () => {
 
 describe('the First Count, in a bowl', () => {
   it('finds a coin under the trough, weighs eleven, and leaves the twelfth place empty', async () => {
-    const j = await Journey.start(campaign, 'reach-coins');
+    const j = await Journey.start(campaign, 'reach-coins', { pages: 'read' });
     Placed.at(j, 'tallow__green');
     await j.play('Feel along the underside of the trough\'s lip');
     for (let i = 0; i < 10; i++) { j.give('count_coin'); }

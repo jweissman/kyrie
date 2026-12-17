@@ -7,7 +7,7 @@ import { ModuleParser, ModuleWriter } from 'kyr-lang';
 // action simply never appeared (A Winter in Carth's friction 2). A Decrease may say it stops at nothing.
 describe('a count taken by so much, or to nothing', () => {
   it('is offered when there is less than so much, and leaves nothing', async () => {
-    const j = await Journey.start('test/fixtures/probes/pains/probe.campaign.json', 'k');
+    const j = await Journey.start('test/fixtures/probes/pains/probe.campaign.json', 'k', { pages: 'read' });
     expect(j.offers('Kneel a night on the Steps')).toBe(true);
     expect(j.offers('Fast for six')).toBe(false);
     await j.play('Kneel a night on the Steps');

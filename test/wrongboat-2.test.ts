@@ -207,7 +207,7 @@ describe('The Wrong Boat', () => {
     let found = 0;
     let missed = 0;
     for (const seed of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8']) {
-      const j = wrap(await Journey.start(campaign, seed));
+      const j = wrap(await Journey.start(campaign, seed, { pages: 'read' }));
       await j.play(...start, 'To the Mary\'s hold');
       await exactly(j, 56);
       await j.play('Go down into the hold and pull the onion-sacks over you');

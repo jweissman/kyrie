@@ -8,7 +8,7 @@ import { campaign } from './support/long-road';
 
 describe('Linnet prepares the bank', () => {
   it('only credits the work after an uninterrupted hour', async () => {
-    const j = await Journey.start(campaign, 'rival-work');
+    const j = await Journey.start(campaign, 'rival-work', { pages: 'read' });
     j.assert('lcStarted', 'party');
     j.assert('lcRivalWorking', 'party');
     const due = j.watch() + 6;
@@ -31,7 +31,7 @@ describe('Linnet prepares the bank', () => {
   }, 10000);
 
   it('does not finish work after Linnet is killed', async () => {
-    const j = await Journey.start(campaign, 'rival-work-death');
+    const j = await Journey.start(campaign, 'rival-work-death', { pages: 'read' });
     j.assert('lcStarted', 'party');
     j.assert('lcRivalWorking', 'party');
     j.assert('struckDead', 'lc_rival');

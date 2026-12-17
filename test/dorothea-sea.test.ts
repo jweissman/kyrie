@@ -15,7 +15,7 @@ const exits: Record<string, string[]> = {
 };
 
 async function sail(seed: string) {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   await j.play('^To Tolleth quay', 'Ask Captain Bascom for passage', 'Pay Captain Bascom six', "^To the Dorothea's waist");
   await j.play('=25');
   const drawn: string[] = [];

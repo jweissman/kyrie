@@ -7,7 +7,7 @@ import { campaign } from './support/long-road';
 
 describe('the way through the ring', () => {
   it('lets the old champion yield and leaves the ring with a real purse to pay', async () => {
-    const j = await Journey.start(campaign, 'long-champion');
+    const j = await Journey.start(campaign, 'long-champion', { pages: 'read' });
     Placed.at(j, 'tallow__lc_ring');
     j.assert('lcArenaWon', 'party');
     await j.play('Wait a while', 'Ask the keeper how Brack wants to be fought');
@@ -15,7 +15,7 @@ describe('the way through the ring', () => {
     await j.play('Call Champion Edda Brack into the ring');
     expect(j.holds('lcChampionStarted', 'party')).toBe(true);
 
-    const yielded = await Journey.start(campaign, 'long-champion-yield');
+    const yielded = await Journey.start(campaign, 'long-champion-yield', { pages: 'read' });
     Placed.at(yielded, 'tallow__lc_ring');
     yielded.assert('lcChampionStarted', 'party');
     yielded.assert('routed', 'lc_ring_champion');
@@ -30,7 +30,7 @@ describe('the way through the ring', () => {
   }, 10000);
 
   it('opens after the fighters fall and leads to the field and back', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     Placed.at(j, 'tallow__lc_ring');
     // Isolate passage and victory mechanics from the independently exercised fights.
     j.assert('lcArenaStarted', 'party');

@@ -7,7 +7,7 @@ import { Placed } from './support/placed';
 import { campaign } from './support/long-road';
 
 const game = async (seed: string) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.put('lc_ferryman', 'green');
   j.put('lc_vanguard', 'calx_portal');
   j.assert('lcVanguardArrived', 'party');
@@ -69,7 +69,7 @@ describe("Cador's stones", () => {
   }, 10000);
 
   it('can be reached from Swallet green while the factor is still waiting', async () => {
-    const j = await Journey.start(campaign, 'cador-stones-road');
+    const j = await Journey.start(campaign, 'cador-stones-road', { pages: 'read' });
     j.put('lc_ferryman', 'green');
     j.assert('lcRoadTold', 'party');
     Placed.at(j, 'tallow__green');

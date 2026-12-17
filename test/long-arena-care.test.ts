@@ -6,7 +6,7 @@ import { campaign } from './support/long-road';
 
 describe('the keeper of the ring', () => {
   it('takes payment and treats an actual wound', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     Placed.at(j, 'tallow__lc_ring');
     const host = j.campaign as unknown as TickHost;
     const member = host.tickState.definition.actors.find(a => a.id === j.campaign.playerActor)!.members[0]!;

@@ -5,7 +5,7 @@ import { campaign, prepared } from './support/long-road';
 
 describe('The road under the hill: the gate and the bank', () => {
   it('lets a rival return food after the raid without surrendering her rivalry', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
       'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
       'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',
@@ -42,7 +42,7 @@ describe('The road under the hill: the gate and the bank', () => {
   }, 120000);
 
   it('does not replace a departed negotiated garrison with raiders who never arrived', async () => {
-    const j = await Journey.start(campaign, 'long-road');
+    const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
     await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
       'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
       'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',

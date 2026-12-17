@@ -7,7 +7,7 @@ import { Placed } from './support/placed';
 import { campaign } from './support/long-road';
 
 const sold = async (seed: string) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.assert('knows', 'party', 'lc_drawing_risk');
   Placed.at(j, 'tallow__green');
   await j.play('Sell the buyer a drawing of the entrances');

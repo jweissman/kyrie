@@ -10,7 +10,7 @@ const campaign = 'data/campaigns/sennow.campaign.json';
 const S: typeof steps & Record<string, string[]> = steps;
 describe("The Looking-Water", () => {
   const start = async (...parts: string[]) => {
-    const j = await Journey.start(campaign, "sennow");
+    const j = await Journey.start(campaign, "sennow", { pages: 'read' });
     await j.play(...S.arrive);
     for (const p of parts) { await j.play(...S[p]!); }
     return j;

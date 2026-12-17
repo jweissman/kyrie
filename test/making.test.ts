@@ -11,7 +11,7 @@ import type { CreatureStore } from '../src/creature-store';
 // (test/fixtures/probes/making). A thing given the company had been in no action's domain, and could not be sold.
 class Making {
   static async start(seed: string) {
-    const j = await Journey.start('test/fixtures/probes/making/probe.campaign.json', seed);
+    const j = await Journey.start('test/fixtures/probes/making/probe.campaign.json', seed, { pages: 'read' });
     for (const k of ['bark,willow_bark', 'sweet,herbs', 'oil,lamp_oil', 'rag,bandages']) {
       const [item, kind] = k.split(',');
       await j.session.leg(`take_item(party,p__${item},${kind},p__member_party_1,p__bank)`);

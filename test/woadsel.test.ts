@@ -7,7 +7,7 @@ import steps from './fixtures/woadsel/journey.json';
 describe("The Blue Hour at Woadsel", () => {
   const campaign = 'data/campaigns/woadsel.campaign.json';
   const play = async (...parts: string[][]) => {
-    const j = await Journey.start(campaign, "woadsel");
+    const j = await Journey.start(campaign, "woadsel", { pages: 'read' });
     await j.play(...parts.flat());
     return j;
   };
@@ -60,7 +60,7 @@ describe("The Blue Hour at Woadsel", () => {
   describe('mended at integration', () => {
     it('pays the rest of Hester\'s purse once there is blue to show for it', async () => {
       // As a placed world plays it, a chapter: reaching an ending lets the world go on.
-      const j = await Journey.start('test/fixtures/woadsel/chapter.campaign.json', 'woadsel-chapter');
+      const j = await Journey.start('test/fixtures/woadsel/chapter.campaign.json', 'woadsel-chapter', { pages: 'read' });
       await j.play(...steps.settled.slice(0, -1));
       expect(ended(j, 'overruled')).toBe(true);
       const before = j.measure('quantity', 'party', 'gold');

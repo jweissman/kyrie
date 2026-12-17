@@ -6,7 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 
 const campaign = 'data/adventures/tallow/long-campaign.campaign.json';
 const returned = async () => {
-  const j = await Journey.start(campaign, 'long-road');
+  const j = await Journey.start(campaign, 'long-road', { pages: 'read' });
   await j.play('To Swallet lane', 'To Swallet green', 'To the Brasiers\' garden',
     'To the Day-Level portal', 'To the adit', 'To the Day-Level portal',
     'To the Brasiers\' garden', 'To Swallet green', 'Into the Chandler\'s Arms',
@@ -20,8 +20,8 @@ describe('The road under the hill', () => {
   }, 60000);
 
   it('adds no inert acts or topics to the inherited adventure', async () => {
-    const base = await Journey.start('data/campaigns/tallow.campaign.json', 'long-road');
-    const extended = await Journey.start(campaign, 'long-road');
+    const base = await Journey.start('data/campaigns/tallow.campaign.json', 'long-road', { pages: 'read' });
+    const extended = await Journey.start(campaign, 'long-road', { pages: 'read' });
     const census = (j: Journey) => Consequence.census(j.campaign.module).map(x => `${x.topic ? 'topic' : 'act'} ${x.why} ${x.id}`);
     const before = census(base);
     expect(census(extended).filter(x => !before.includes(x))).toEqual([]);

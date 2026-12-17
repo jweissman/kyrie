@@ -18,7 +18,7 @@ const random = (seed: string) => {
 describe('What Tessary Owes, wandered', () => {
   for (const seed of seeds) {
     it(`a random walk of ${steps} offered choices from seed ${seed} leaves a coherent world`, async () => {
-      const j = await Journey.start(campaign, seed), next = random(seed), taken: string[] = [];
+      const j = await Journey.start(campaign, seed, { pages: 'read' }), next = random(seed), taken: string[] = [];
       try {
         for (let i = 0; i < steps && j.campaign.running; i++) {
           // Mostly what the place offers; sometimes a long wait, so that the fortnight's clocks are walked too.

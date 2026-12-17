@@ -5,7 +5,7 @@ import { Journey } from '../src/session/journey';
 // written. `Restore x.` makes whoever it names whole again, risen if they had died (test/fixtures/probes/made-whole).
 describe('made whole', () => {
   it('heals at sunset what the bramble did', async () => {
-    const j = await Journey.start('test/fixtures/probes/made-whole/probe.campaign.json', 'w');
+    const j = await Journey.start('test/fixtures/probes/made-whole/probe.campaign.json', 'w', { pages: 'read' });
     const body = () => j.campaign.readout.creatures.find(c => j.campaign.readout.partyIds.includes(c.id))!;
     await j.play('Push through the bramble');
     expect(body().state.hp).toBeLessThan(body().base.maxHp);

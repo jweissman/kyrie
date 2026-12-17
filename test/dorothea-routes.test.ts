@@ -9,7 +9,7 @@ const k = (id: string) => `dorothea__${id}`;
 const at = (j: Journey, id: string) => j.campaign.world.one('at', k(id));
 const party = (j: Journey) => j.campaign.world.one('at', 'party');
 const start = async (seed = 's1', quiet = true) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   if (quiet) { j.assert(k('seaQuiet'), k('hull')); }
   return j;
 };

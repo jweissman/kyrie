@@ -4,7 +4,7 @@ import { Placed } from './support/placed';
 
 const campaign = 'data/campaigns/low-water.campaign.json';
 const reader = async (seed: string) => {
-  const j = await Journey.start(campaign, seed);
+  const j = await Journey.start(campaign, seed, { pages: 'read' });
   j.assert('befell', 'ash_count_begun');
   Placed.at(j, 'lowwater__taproom');
   await j.play('=+40');
@@ -16,7 +16,7 @@ const reader = async (seed: string) => {
 
 describe('Low Water, under the count', () => {
   it('keeps a coin under the brass line of the oldest pot in the Full Measure', async () => {
-    const j = await Journey.start(campaign, 'reach-low-water-coin');
+    const j = await Journey.start(campaign, 'reach-low-water-coin', { pages: 'read' });
     Placed.at(j, 'lowwater__taproom');
     for (let i = 0; i < 4 && !j.holds('holding', 'party', 'count_coin'); i++) {
       await j.play('Look inside the oldest pot');

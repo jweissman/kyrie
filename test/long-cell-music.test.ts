@@ -5,7 +5,7 @@ import { Placed } from './support/placed';
 import { campaign } from './support/long-road';
 
 const meeting = async () => {
-  const j = await Journey.start(campaign, 'cell-approach-0');
+  const j = await Journey.start(campaign, 'cell-approach-0', { pages: 'read' });
   j.assert('lcRoadTold', 'party');
   j.assert('lcVanguardArrived', 'party');
   Placed.at(j, 'tallow__green');

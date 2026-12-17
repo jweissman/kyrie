@@ -27,11 +27,11 @@ const cases: Case[] = [
 describe('the Ash\'s lesser forces, on thirteen ways in', () => {
   for (const [campaign, mod, p, coinRoom, coinAct, road] of cases) {
     it(`${mod}: a coin, and a force a sworn company walks past`, async () => {
-      const j = await Journey.start(`data/campaigns/${campaign}.campaign.json`, `reach-${mod}`);
+      const j = await Journey.start(`data/campaigns/${campaign}.campaign.json`, `reach-${mod}`, { pages: 'read' });
       Placed.at(j, `${mod}__${coinRoom}`);
       await j.play('=+1', coinAct);
       expect(j.holds(`${mod}count__found`, 'party')).toBe(true);
-      const sworn = await Journey.start(`data/campaigns/${campaign}.campaign.json`, `reach-${mod}-ash`);
+      const sworn = await Journey.start(`data/campaigns/${campaign}.campaign.json`, `reach-${mod}-ash`, { pages: 'read' });
       sworn.assert('befell', 'ash_count_begun');
       sworn.assert('befell', 'company_sworn_ash');
       Placed.at(sworn, `${mod}__${road}`);
@@ -44,7 +44,7 @@ describe('the Ash\'s lesser forces, on thirteen ways in', () => {
   }
 
   it('skeel: Mother Jago\'s pie, for a company sworn to the Rì, gets the hounds off the coast road', async () => {
-    const aid = await Journey.start('data/campaigns/skeel.campaign.json', 'reach-skeel-ri-aid');
+    const aid = await Journey.start('data/campaigns/skeel.campaign.json', 'reach-skeel-ri-aid', { pages: 'read' });
     aid.assert('befell', 'ash_count_begun');
     aid.assert('befell', 'company_sworn_ri');
     Placed.at(aid, 'skeel__taproom');

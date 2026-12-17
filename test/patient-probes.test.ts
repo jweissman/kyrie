@@ -81,7 +81,7 @@ describe('The Patient Star probes', () => {
     expect(plays.map(c => c.label)).toEqual(['a granary plate: Draw a stylus along the plate',
       'a song plate: Draw a stylus along the plate']);
     // Things alike are still one choice: of two flasks of lamp oil bought, one is used, or set down.
-    const j = await Journey.start('data/campaigns/hold-one-season.campaign.json', 'p');
+    const j = await Journey.start('data/campaigns/hold-one-season.campaign.json', 'p', { pages: 'read' });
     await j.play('Rusk.*Buy › A flask', 'Rusk.*Buy › A flask');
     expect(PlayerView.choices(j.campaign).filter(c => /^(Use|Set down) a flask of lamp oil/.test(c.choice.name))
       .map(c => c.choice.name)).toEqual(['Use a flask of lamp oil on Tamsin', 'Set down a flask of lamp oil']);

@@ -5,7 +5,7 @@ import { Journey } from '../src/session/journey';
 // when the company came. lingered(party) is how many watches it has stood where it is (test/fixtures/probes/lingering).
 describe('after a while at a place', () => {
   it('counts the watches stood there, from naught on coming', async () => {
-    const j = await Journey.start('test/fixtures/probes/lingering/probe.campaign.json', 'l');
+    const j = await Journey.start('test/fixtures/probes/lingering/probe.campaign.json', 'l', { pages: 'read' });
     await j.play('Wait a while', 'Wait a while');
     expect(j.measure('lingered', 'party')).toBeGreaterThanOrEqual(2);
     await j.play('To the platform under the rail');

@@ -7,7 +7,7 @@ import { CompanyRecall } from '../src/presentation/company-recall';
 // (test/fixtures/probes/refused).
 describe('a service refused', () => {
   it('is shown, saying who refuses it, and offered once they serve the company again', async () => {
-    const j = await Journey.start('test/fixtures/probes/refused/probe.campaign.json', 'r');
+    const j = await Journey.start('test/fixtures/probes/refused/probe.campaign.json', 'r', { pages: 'read' });
     const bed = () => j.screen().people.find(p => p.name.startsWith('Joan'))!.acts.flatMap(a => a.children ?? [a])
       .find(a => /^Take a bed/.test(a.label));
     expect([bed()?.command, bed()?.disabled]).toEqual([undefined, 'Joan will not serve you.']);
@@ -22,7 +22,7 @@ describe('a service refused', () => {
 // name on the place where it spoke with them, not where they are now.
 describe('where the company spoke with someone', () => {
   it('is kept, by the place it was', async () => {
-    const j = await Journey.start('test/fixtures/probes/refused/probe.campaign.json', 'r');
+    const j = await Journey.start('test/fixtures/probes/refused/probe.campaign.json', 'r', { pages: 'read' });
     await j.play('Pay Joan for the broken window');
     await j.play('Wait');
     expect(CompanyRecall.of(j.campaign).spokeAt('p__taproom')).toEqual(['p__joan']);
