@@ -13,6 +13,7 @@ import kept from '../ratchets.json';
 import { TownCensus } from './support/town-census';
 import { PageCensus, type Kind, type Page } from './support/page-census';
 import { PageWalks } from './support/page-walks';
+import { MarkedLeft } from '../scripts/marked-left';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): on every resting page of the census's
 // walks (the warrior's golden walk, which is the first hour, the cold mage's, eighty steps of the gold-follower), on a
@@ -30,6 +31,8 @@ import { PageWalks } from './support/page-walks';
 // What the walks met of the hex's edge (OR-652): the acts across it the world held open, by walk, and any the menu
 // offered (MenuCensus.crossing), read after every walk.
 const met = new Map<string, number>(), crossings: string[] = [];
+// And marked acts left out of a full four, read of the same pages as the walks play (MarkedLeft.page), by walk.
+const marked = new Map<string, ReturnType<typeof MarkedLeft.sum>>();
 describe('every resting page of the census walks', () => {
   for (const w of ContinuityCensus.walks) {
     it(`${w.name}: one menu, the engine's rows, four promoted at most, the lenses' acts reached`, async () => {
@@ -38,10 +41,12 @@ describe('every resting page of the census walks', () => {
       const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
       const pages: Counted[] = [], paged: { of: number; top: number }[] = [];
       let across = 0;
+      const left: (string[] | undefined)[] = [];
       for (const [turn, line] of turns.entries()) {
         if (w.lines) { await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
         if (!w.lines) { r.said(); }
         const leaf = r.leaf;
+        left.push(MarkedLeft.page(s, leaf?.glance));
         if (!leaf?.glance || !s.campaign.running || s.focus.kind !== 'place') { continue; }
         const screen = Itineraries.charted(s.campaign, ScreenModel.build(s.campaign)), at = { screen, leaf };
         const framed = MenuTree.framed(at as unknown as Frame);
@@ -82,6 +87,7 @@ describe('every resting page of the census walks', () => {
       expect(Number(mean(paged.map(p => p.of)))).toBeLessThanOrEqual(ceiling);
       console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
       met.set(w.name, across);
+      marked.set(w.name, MarkedLeft.sum(left));
       expect(wrong).toEqual([]);
     }, 900000);
   }
@@ -92,6 +98,25 @@ describe('every resting page of the census walks', () => {
     expect([...met.keys()]).toEqual(ContinuityCensus.walks.map(w => w.name));
     expect([...met.values()].every(n => n > 0)).toBe(true);
     expect(crossings).toEqual([]);
+  });
+});
+// Marked acts preferred for the four as a general matter (the owner, 1 December): on every resting page of the census
+// walks whose four are full, a marked act left under a lens while an unmarked one leads is counted, by the unmarked
+// one's reason, and the count only falls. 19 on main before the company's needs were weighed with what is here to be
+// done (15 of them a need, "Tend Gesk" for the mage's last twenty turns), 13 after: what is left is the talk had, the
+// held aims, and needs beside marked ways the two-ways rule holds back (a column of ways is no choice). 4 once the
+// four are read as a page draws them: an aim's journey across the hex with no map carried is on no page, and had
+// counted for "Set out for Reedbridge" over the dues-receipt once it was said rather than gold (OR-7112: 14).
+// Read of the census walks above as they play (OR-9510), where test/marked-left had played the same three again.
+describe('marked acts left out of a full four', () => {
+  it('fall, over the census walks', () => {
+    expect([...marked.keys()]).toEqual(ContinuityCensus.walks.map(w => w.name));
+    // Held over the walks played by their lines: test/marked-left had read the gold-follower's walk off a runner
+    // never asked, its leaf none, so that walk had never counted. Read now, it is printed and not yet held (OR-9564).
+    const held = ContinuityCensus.walks.filter(w => w.lines).map(w => marked.get(w.name)!);
+    const breaches = held.reduce((n, r) => n + r.breaches, 0);
+    console.log('marked left out of a full four', JSON.stringify({ breaches, walks: Object.fromEntries(marked) }));
+    expect(breaches).toBeLessThanOrEqual(kept['marked-left.breaches'].value);
   });
 });
 // And the town's ways themselves (OR-8098, ways follow topology): see TownCensus. The heart's ways within the town

@@ -254,11 +254,46 @@ check forced, a field set) is no longer kept or resumed (test/kept-journey).
 So the adventure suites' 127 minutes are mostly steps no other case plays. What lowers them is cheaper steps (the
 engine's own work, OR-9508's direction) and fewer cases at the world's scale (the ladder above), not keeping.
 
+## The three merges (merge-1222, 22 December)
+
+**The census's estimate was wrong again: the groups share one walk each, not all their walks.** About 1,150 s had
+been read off the files' names; what the files play, measured on this machine (paired runs, main's tree then this
+branch's, file by file, under the other helpers' load; seconds):
+
+- **The differential walks.** rule-wakes-watches, rule-wakeups and quiet-watches share only the warrior's golden walk.
+  rule-wakeups' seeded worlds are played by the mixed temper, quiet-watches' by the expedition's and the gold's, and
+  the reach walks and the mage's and the gold-follower's walks are each one file's own. The golden walk is now played
+  three times, not six: kept once (every check of the kept side read off it), with every rule afresh once, and with
+  every watch whole once (test/rule-wakes-watches, each check its own case under its own name; rule-wakeups and
+  quiet-watches keep their seeded and reach cases). The kept play is held against the fresh one as it plays, each
+  fresh entry let go once compared, so that a walk's two plays are never held whole at once: the first fold, holding
+  both, was killed at heavy.sh's 5 GB ceiling (the file had peaked at 4.2 GB alone). The golden walk's cases: 34.1 +
+  23.8 + 24.7 = 82.6 on main against 51.1 here (44.5 + 34.2 + 26.6 = 105.3 against 51.9 in the second pair). The three
+  files: 298.5, 358.7 on main; 293.5, 282.7 and 270.7 here: about 35 s a run, a tenth, the seeded worlds' noise
+  aside. Kept: 515.5 -> 480.1.
+- **The page censuses.** marked-left played exactly one-menu-census's three census walks, and is read off them now
+  (MarkedLeft.page, its case 'fall, over the census walks' in test/one-menu-census). one-menu-census and
+  marked-left: 131.9, 128.5 and 153.7 on main; 106.3, 107.6 and 99.0 here: the whole of marked-left, about 27 s.
+  Folding it found the measure had read two walks of three: the gold-follower's walk is played by the honest player
+  and marked-left read each page off a runner never asked (OR-9564). The ratchet is held over the two it always held
+  (4: the same reasons, talking 2 and held 2); the gold walk's 4 are printed, not yet held. mark-truth-walk is not
+  the census's walk: it plays the golden walk in its opening, earned (as test/rule-wakes-watches does), and tries
+  each person's talk on a copy whose rules would fire into the differential's witness; left as it is.
+- **The gold walks and adventures-entered.** They share the helper (GoldRounds.walk), and one life of sixteen: life 0
+  of gold-rounds (she, a hero warrior, s0) is the first 80 moves of adventures-entered's s0 hero warrior (the same
+  places; 34.6 s for the 80 moves, 57.1 for the 200). gold-rounds is CI's suite and adventures-entered the night's
+  alone: folded either way, CI pays 120 moves more each run or loses a life of its census. Not merged.
+
+World-starters: 694 -> 693 (marked-left gone). rule-wakeups and quiet-watches fall out of the census's count too,
+but only because it does not see a world begun by AutoplayRun.run or ReachTool.run (OR-9565: five files uncounted),
+so the ratchet is lowered by one, not three.
+
 ## What comes next, in order
 
 1. **Kept prefixes in the adventure suites** (rung c): done where it pays (above), a sixth of the five files kept; the
    ombra seed searches remain (forced rolls in place of seed loops).
-2. **The three merges** (rung e): the differential walks, the page censuses, the gold walks. About 1,150 s.
+2. **The three merges** (rung e): done where they pay (above): the golden walk's six plays three, marked-left read off
+   the census walks; about 60 s a run of 1,150 hoped for. The gold walks not merged.
 3. **The standing scenarios' rule cases to their own modules** (rung a): the howe's seven, the lord's talk, the walk's
    danger and endings, the goings-on. These lower world-starters.
 4. **The two layer folders** and their lint, then the rule and projection cases into them as they are lowered.
