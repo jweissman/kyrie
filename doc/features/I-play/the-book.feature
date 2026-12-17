@@ -99,3 +99,11 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     In: a quality said by its modifier, its word the caption
     Test: draws the modifier large and the word under it, never the score beside the word
     Sources: OR-8189 (slice 1 of doc/design/character-page-2026-12-11.md), reversing OR-7410 for the sheet alone
+
+  @OR-9723 @P2 @direction
+  Scenario: The encyclopedia's entrance pages invite
+    Wanted: The encyclopedia's entrance pages (the bestiary's, and every page that opens a part) are largely empty:
+      each gathers what its part holds and invites a reader in, an opportunity for content | The owner, 24 December
+      (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World

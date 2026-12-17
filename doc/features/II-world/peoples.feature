@@ -81,3 +81,18 @@ Feature: Peoples and ancestries
       its use; the pins: the same talk with and without the tongue differing in what it opens, the ward named in
       Vyrmál, an interpreter and a lesson each opening it
     When: M23, world
+
+  @OR-9721 @P2 @requirement
+  Scenario: An ancestry's page has more to say
+    Wanted: An ancestry's page has more to say: a few more sections (homeland, society, bearing, relations, names),
+      each read from the people's records, so that the page is the design view of the people | The owner, 24 December
+      (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-9722 @P2 @requirement
+  Scenario: The xill are an intelligent people a life can set out as
+    Wanted: The xill are an intelligent people with extraplanar traits, and a life can set out as one; today they are
+      only a creature | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+    Status: open (24 Dec)
+    When: M22-beta, World
