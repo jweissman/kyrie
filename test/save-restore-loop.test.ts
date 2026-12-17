@@ -49,9 +49,9 @@ describe('the reference loop saved and opened again', () => {
         question: question(s), place: new EngineHost(() => undefined).adopt(s.copy()).screen.place.id });
     };
     // Saved as the life goes: before its first act, after it, the first time it stands in the deep.
-    const leg = s.leg.bind(s), deep = TwoExpeditions.P('ud');
-    s.leg = async (...a: Parameters<PlaySession['leg']>) => {
-      const done = await leg(...a);
+    const command = s.command.bind(s), deep = TwoExpeditions.P('ud');
+    s.command = async (...a: Parameters<PlaySession['command']>) => {
+      const done = await command(...a);
       if (saves.length === 1) { save('after the first act'); }
       if (saves.length === 2 && w.at()?.startsWith(deep)) { save('in the deep'); }
       return done;

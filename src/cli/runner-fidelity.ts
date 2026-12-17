@@ -94,9 +94,11 @@ export class RunnerFidelity {
   // (Unless it was said at the press already: a word a talk is titled by is, OR-2324.)
   private static async done(session: PlaySession, act: Promoted, aspect: Aspect): Promise<string[]> {
     const log = session.campaign.history, from = log.length;
-    await session.leg(act.command!);
+    await session.command({ key: act.command!, quiet: true, unsealed: true });
     const inside = act.inside?.find(i => i.aspects.includes(aspect) && i.command !== act.command);
-    if (inside && !this.said(log.slice(from), inside.command)) { await session.leg(inside.command); }
+    if (inside && !this.said(log.slice(from), inside.command)) {
+      await session.command({ key: inside.command, quiet: true, unsealed: true });
+    }
     return log.slice(from).flatMap(e => e.changes ?? []);
   }
   private static said(events: readonly { action: string }[], c: string): boolean {
