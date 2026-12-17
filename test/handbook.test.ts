@@ -64,15 +64,17 @@ describe('the handbooks', () => {
     expect(phb.filter(e => e.id.startsWith('ability:') && e.status === 'faithful' && !e.rules?.length)).toEqual([]);
   });
   // OR-8604: a creature's page says its kinds (a dragon's lineages, each its breath), the breath they share and the
-  // variations it may be met with, and links each kind altered from it.
+  // variations of its own type it may be met with, and links each kind altered from it.
   it('say on a creature\'s page its kinds, their breath and its variants', () => {
     const mm = Handbooks.all(handbooks.books.find(b => b.id === 'mm')!.sections);
     const dragon = mm.find(e => e.id === 'species:dragon')!, parts = Object.fromEntries(dragon.parts ?? []);
     expect(parts.Kinds).toContain('A dragon is always of one lineage.');
     expect(parts.Kinds).toContain('Red: fire breath; resists fire.');
     expect(parts.Breath).toContain('everyone before the dragon');
-    expect(parts.Variants).toMatch(/by age, young or old;.*by undeath, skeletal/);
-    expect(parts.Variants).not.toContain('lineage');
+    // What every kind may be met changed by is the bestiary's to say once, at its head, never each page's (OR-9871).
+    expect(parts.Variants).toBeUndefined();
+    const head = handbooks.books.find(b => b.id === 'mm')!.sections.find(s => s.id === 'species')!.intro!.join(' ');
+    expect(head).toMatch(/Any kind may be met changed by age, young or old;.*by undeath, skeletal/);
     expect(Object.fromEntries(mm.find(e => e.id === 'species:golem')!.parts ?? []).Kinds).toMatch(/one material: clay, /);
     expect(mm.find(e => e.id === 'species:hound')!.refs).toContain('species:dog');
   });

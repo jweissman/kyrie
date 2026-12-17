@@ -61,18 +61,26 @@ export class CreatureKin {
     return count >= 2 && head ? [[HandbookText.capital(head), text.replace(/\bthe creature\b/g, `the ${s.name.toLowerCase()}`)]]
       : [];
   }
-  // "It may be met changed by age, young or old; by size, runt or great": every variation that fits its kind and type,
-  // its kinds' axis apart and none met only where an author names it.
+  // "It may be met changed by material, clay, stone or iron": every variation of its own type that fits it, its kinds'
+  // axis apart and none met only where an author names it. One that fits every type of its kind is the bestiary's to
+  // say once (CreatureKin.common, OR-9871), never each page's.
   private static variants(s: Species): [string, string][] {
+    const by = this.axes(([, v]) => !!v.types?.includes(s.type ?? '') && v.axis !== s.requires
+      && v.kinds.includes(s.kind ?? 'animal'));
+    return by.length ? [['Variants', `It may be met changed ${by.join('; ')}.`]] : [];
+  }
+  // What every kind may be met changed by, and what every beast besides: said once at the head of the bestiary.
+  static common(): string {
+    const all = this.axes(([, v]) => !v.types && v.kinds.includes('monster') && v.kinds.includes('animal'));
+    const beasts = this.axes(([, v]) => !v.types && !v.kinds.includes('monster') && v.kinds.includes('animal'));
+    return `Any kind may be met changed ${all.join('; ')}${beasts.length ? `; and a beast ${beasts.join('; ')}` : ''}.`;
+  }
+  private static axes(fits: (entry: [string, Variation]) => boolean): string[] {
     const axes = new Map<string, string[]>();
-    for (const [id, v] of Object.entries(CreatureVariants.variations)) {
-      if (v.unplaced || v.axis === s.requires || !v.kinds.includes(s.kind ?? 'animal')
-        || (v.types && !v.types.includes(s.type ?? ''))) { continue; }
+    for (const [id, v] of Object.entries(CreatureVariants.variations).filter(x => !x[1].unplaced && fits(x))) {
       axes.set(v.axis, [...axes.get(v.axis) ?? [], (v.word || id).replaceAll('_', ' ')]);
     }
-    if (!axes.size) { return []; }
-    const by = [...axes].map(([axis, words]) => `by ${axis.replaceAll('_', ' ')}, ${this.or([...new Set(words)])}`);
-    return [['Variants', `It may be met changed ${by.join('; ')}.`]];
+    return [...axes].map(([axis, words]) => `by ${axis.replaceAll('_', ' ')}, ${this.or([...new Set(words)])}`);
   }
   private static or(words: string[]): string {
     return words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words.at(-1)}` : words[0]!;

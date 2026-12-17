@@ -4,6 +4,8 @@ import { Content } from '../content';
 import { Fighting } from '../rules/fighting';
 import { Advancement } from '../rules/advancement';
 import { MechanicsText } from '../presentation/mechanics-text';
+import { Lasting, type Duration } from '../rules/lasting';
+import { Conditions } from '../ports/conditions';
 import { HandbookStatus, type Entry, type Section, type Status } from './model';
 import { HandbookText } from './text';
 import { CompanyChapters } from './phb-company';
@@ -79,7 +81,7 @@ export class PlayChapters {
     const touches = [...new Set(effects.flatMap(effect => effect.touch
       ? [effect.touch === 'melee' ? 'Melee' : 'Ranged'] : []))];
     const durations = [...new Set(effects.flatMap(effect => effect.kind === 'apply'
-      ? [MechanicsText.duration(effect.duration, effect.clock)] : []))];
+      ? [this.lasting(effect.status, effect.duration, effect.clock)] : []))];
     const facts: [string, string][] = [
       ['Saving throw', saves.size ? [...saves].join('; ') : 'None'],
       ['Spell resistance', (runtime?.spell?.resistance ?? a.spell!.resistance) ? 'Yes' : 'No'],
@@ -93,6 +95,16 @@ export class PlayChapters {
       ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { text: [a.description] } : {},
       notes: [...HandbookStatus.notes(a), ...status === 'unreachable' ? [`No calling has a slot of level ${level} yet.`] : []] };
   }
+  // How long what a spell lays lasts: its turns, or the rest of the fight where the condition ends with the fight and
+  // its turns could never run out in one (Flesh to Stone's thousand).
+  private static lasting(status: string, duration: Duration, clock?: string): string {
+    const fought = Conditions.exact(status)?.lifetime === 'encounter' && clock !== 'world-time'
+      && clock !== 'until-removed' && !Lasting.grows(duration);
+    return fought && Lasting.at(duration, 1) >= PlayChapters.fight ? 'the rest of the fight'
+      : MechanicsText.duration(duration, clock);
+  }
+  // Turns no fight lasts.
+  static readonly fight = 100;
   static techniques(): Section {
     const entries = Object.entries(Canon.abilities).filter(([, a]) => !a.spell && a.kind === 'technique')
       .sort(([, a], [, b]) => a.name.localeCompare(b.name)).map(([id, a]): Entry => {
@@ -138,7 +150,9 @@ export class PlayChapters {
       const effects = MechanicsText.modifiers(c.modifiers ?? {});
       return { id: `condition:${id}`, title: c.name, status: HandbookStatus.of(c),
         kind: c.lifetime === 'persistent' ? 'lasts beyond a fight' : 'lasts the fight at most',
-        facts: [...c.saveKind ? [['Resisted by', `a ${c.saveKind} save`] as [string, string]] : [],
+        // What sets it off is told here, once, never again on each blow or spell whose harm may (OR-9870).
+        facts: [...c.trigger ? [['Set off by', `${c.trigger} damage (${MechanicsText.setOff(id)})`] as [string, string]]
+          : c.saveKind ? [['Resisted by', `a ${c.saveKind} save`] as [string, string]] : [],
           ...c.compel ? [['Compels', HandbookText.ability(c.compel)] as [string, string]] : []],
         rules: [...effects.length ? [`${HandbookText.capital(effects.join(', '))}.`] : []],
         ...c.description ? { text: [c.description] } : {}, notes: HandbookStatus.notes(c) };

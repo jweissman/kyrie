@@ -10,6 +10,7 @@ import { EncyclopediaBooks } from './encyclopedia-books';
 import { EncyclopediaEmblems } from './encyclopedia-emblems';
 import { EncyclopediaMagic } from './encyclopedia-magic';
 import { EncyclopediaSpells } from './encyclopedia-spells';
+import { EncyclopediaProse } from './encyclopedia-prose';
 import { Canon } from '../canon/canon';
 import { CharacterFacts } from '../rules/character-facts';
 
@@ -95,7 +96,7 @@ export class Encyclopedia {
       .filter(c => c.sections.length);
     const magic = this.chapters.find(c => c.id === 'magic');
     if (magic) { magic.sections = EncyclopediaMagic.open(magic.sections); }
-    Encyclopedia.peoples(EncyclopediaSpells.cast(this.chapters));
+    Encyclopedia.peoples(EncyclopediaSpells.cast(EncyclopediaProse.slim(this.chapters)));
   }
   // A section with its weapons as base weapons and their variants (OR-7783), all the way down.
   private static filed(s: Section): Section {

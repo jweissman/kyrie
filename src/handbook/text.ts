@@ -2,7 +2,7 @@ import { Canon } from '../canon/canon';
 import { parseAbility } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import { Content } from '../content';
-import { MechanicsText } from '../presentation/mechanics-text';
+import { MechanicsText, type Told } from '../presentation/mechanics-text';
 import { PerkText } from '../presentation/perk-text';
 import type { Proficiencies } from '../rules/catalog-schema';
 
@@ -24,9 +24,9 @@ export class HandbookText {
     return a.unsupported ? `${a.name} (not playable)` : a.name;
   }
   // What an executable ability does, from its typed effects.
-  static mechanics(id: string): string | undefined {
+  static mechanics(id: string, told?: Told): string | undefined {
     const runtime = Content.abilities.find(a => a.id === id);
-    return runtime ? MechanicsText.full(runtime) : undefined;
+    return runtime ? MechanicsText.full(runtime, undefined, told) : undefined;
   }
   static trait(id: string): string[] {
     const t = Canon.traits[Canon.resolve('traits', id)];
