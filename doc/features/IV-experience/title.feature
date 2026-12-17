@@ -539,3 +539,8 @@ Feature: The title and Play
       prism-mage shown only for Westernesse, each world its own sigil or none | the owner's playtest, 18 December, night (asks/2026-12-18-playtest-night.md)
     Status: open (18 Dec)
     When: M22-beta, Game
+
+  Scenario: answers a rail press during the reveal as its own way, so one click opens the encyclopedia
+    Spec: test/features/interface/first-seconds.pin.test.ts
+    In: Interface › The first five seconds
+    Test: answers a rail press during the reveal as its own way, so one click opens the encyclopedia
