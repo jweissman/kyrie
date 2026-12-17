@@ -28,7 +28,7 @@ import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
 import { AimRepeats } from './aim-repeats';
-import { TellingPoints } from './telling-points';
+import { TellingPoints } from './telling-points'; import { AimHandover } from './aim-handover';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -75,7 +75,7 @@ export class Glance {
     // What is held is no step of the aim's either: never gilded back in (OR-417). What is passed over (LedUnchosen) is
     // not led, but is still the aim's way where it is one.
     const leadable = LedUnchosen.led4(led);
-    const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
+    const { acts: picked, continuance: k } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
       cands: led.filter(c => !c.held), s,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
     // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.
@@ -84,8 +84,9 @@ export class Glance {
       ...out ? { out } : {} }), CompanyLodging.rest(free, reading.needs, Promotion)].find(x => x.length) ?? [];
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
-    const acts = Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts, folded.pull, screen)),
-      Charge.stands(arrival, campaign) && Charge.of(screen).size > 0);
+    // Nothing followed, the life's own errand taken up is the gold (AimHandover, OR-9648).
+    const { acts, continuance } = AimHandover.led(screen, Charge.once(LedWords.with(campaign, HeldActs.with(
+      folded.acts, folded.pull, screen)), Charge.stands(arrival, campaign) && Charge.of(screen).size > 0), k, s);
     const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
     // the aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).
