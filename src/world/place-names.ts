@@ -141,10 +141,19 @@ export class PlaceNames {
   // affixes that does neither, in the folk's tongue when it has the words and as Deem would say it when not.
   private static distinct<T extends Named>(place: T, tongue: string, at: Distinction): Partial<Named> {
     const own = { ...place, ...this.named(place, tongue, !!at.kind) };
-    return this.take(this.free(own, at) ? own : RegionLand.order(at.features, at.rng)
+    if (this.free(own, at)) { return this.take(own, at); }
+    const others = RegionLand.order(at.features, at.rng)
       .flatMap(f => RegionLand.order(at.affixes, at.rng).map(a => ({ feature: f, affix: a })))
-      .map(c => ({ ...c, name: at.english(c.feature, c.affix), ...this.named(c, tongue, !!at.kind) }))
-      .find(c => this.free(c, at)) ?? own, at);
+      .map(c => ({ ...c, name: at.english(c.feature, c.affix), ...this.named(c, tongue, !!at.kind) }));
+    // Where every other says something already said (a second cave in Common, its words all said as "cave"), its own
+    // is kept unless a place is already called so; then the first that no place is called (suvivuza's two Iron Caves:
+    // OR-9583).
+    return this.take(others.find(c => this.free(c, at))
+      ?? (this.unnamed(own, at) ? own : others.find(c => this.unnamed(c, at))) ?? own, at);
+  }
+  // Whether no place is yet called by a name.
+  private static unnamed(c: Partial<Named>, at: Distinction): boolean {
+    return !!c.name && !at.taken.some(t => t.toLowerCase() === c.name!.toLowerCase());
   }
   // A settlement of a tongue whose place names are chained (TongueNames.placed: Vyrmál's, one in three) may take a
   // name in the manner of the tongue's place names, drawn by the chain that learnt them, apart from every name given

@@ -15,7 +15,9 @@ export class OldPlaces {
   // be called alike, or like a town, keep their old names (no traveller could tell Moonwatch from Moonwatch).
   static called(region: Region): Site[] {
     const said = region.sites.map(s => this.old(s) ? this.common(s) : undefined);
-    const towns = new Set(region.settlements.map(t => t.name));
+    // A town's name, or another site's that keeps its own (a cave called Iron Cave beside an old place meaning it).
+    const towns = new Set([...region.settlements.map(t => t.name),
+      ...region.sites.filter((_, i) => !said[i]).map(s => s.name)]);
     return region.sites.map((s, i) => {
       const common = said[i];
       // One of an old kind the old tongue had no words for kept what Deem drew it to mean, in English: said in
