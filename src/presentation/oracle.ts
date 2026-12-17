@@ -8,8 +8,9 @@ import { PlayCensus } from './play-census';
 // `oracle`). Only the page's own facts are the page's: its size, its browser, how long it took to draw the last act.
 export interface OracleAct {
   label: string; command: string;
-  // The engine's share, in milliseconds: the act settled, the screen built, the telling (Frame.timing).
-  timing?: { engine: number; screen?: number; narrative?: number };
+  // The engine's share, in milliseconds: the act settled, the screen built, the telling (Frame.timing); and waited,
+  // the act held behind what the world was being taken up between frames, before its own work began.
+  timing?: { engine: number; screen?: number; narrative?: number; waited?: number };
 }
 // One decision as the host saw it (EngineGuard): how long, which act, and its frame's parts (Frame.timing).
 export interface OracleDecision { ms: number; act: string; parts?: Record<string, number> }
@@ -35,7 +36,10 @@ export interface OracleReport {
   save: { checkpoint: number; kept: number };
 }
 // The page's facts beside the engine's: its viewport, its browser, and how long the last act took it to draw.
-export interface OraclePage { viewport: string; agent: string; draw?: number; total?: number }
+// crossing: the act's request to the worker (sent, cloned, queued behind whatever the worker was doing), its time
+// there whole (the engine's share and anything it waited on), and the answer back (EngineClient's reply times).
+export interface OraclePage { viewport: string; agent: string; draw?: number; total?: number;
+  crossing?: { to: number; worker: number; back: number } }
 export class Oracle {
   // The checkpoint's version (SessionCheckpoint) and the browser's kept game's (KeptGame's version 2).
   static readonly versions = { checkpoint: 1, kept: 2 } as const;
@@ -93,7 +97,8 @@ export class Oracle {
   // The last act's engine timings, once its frame is built (Frame.timing); kept as they were until another act.
   static timed(last: OracleAct | undefined, timing: OracleAct['timing']): OracleAct | undefined {
     return !last || last.timing || !timing ? last
-      : { ...last, timing: { engine: timing.engine, screen: timing.screen, narrative: timing.narrative } };
+      : { ...last, timing: { engine: timing.engine, screen: timing.screen, narrative: timing.narrative,
+        ...timing.waited ? { waited: timing.waited } : {} } };
   }
   // The report as plain text, a fact a line, as it is copied: what the page shows and what the terminal prints.
   static text(report: OracleReport, page?: OraclePage): string {
@@ -118,7 +123,9 @@ export class Oracle {
       lines.push(`last ${last.label || '(unnamed)'} · ${last.command}`
         + `${t ? ` · engine ${t.engine} ms` : ''}${t?.screen !== undefined ? `, screen ${t.screen} ms` : ''}`
         + `${t?.narrative !== undefined ? `, telling ${t.narrative} ms` : ''}`
-        + `${page?.draw !== undefined ? ` · page ${page.draw} ms` : ''}${page?.total !== undefined ? ` · total ${page.total} ms` : ''}`);
+        + `${t?.waited ? ` · waited ${t.waited} ms on what was being taken up` : ''}`
+        + `${page?.draw !== undefined ? ` · page ${page.draw} ms` : ''}${page?.total !== undefined ? ` · total ${page.total} ms` : ''}`
+        + `${page?.crossing ? ` · to the engine ${page.crossing.to} ms, in it ${page.crossing.worker} ms, back ${page.crossing.back} ms` : ''}`);
     }
     if (report.acts) { lines.push(`last ${report.acts.length} acts: ${report.acts.join(' | ') || '(none yet)'}`); }
     const c = report.census, t = report.timings;
