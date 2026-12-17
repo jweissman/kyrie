@@ -39,7 +39,7 @@ export class OracleMark {
       // The flight record at once, the page's own (OR-9661): what a hang left is shown though the engine never answers.
       const flight = FlightRecorder.told();
       setText(`${OracleMark.waiting}\n\n${flight}`);
-      void Promise.race([app.engine.request<OracleReport>({ kind: 'about' }), OracleMark.late()])
+      void app.engine.request<OracleReport>({ kind: 'about' })
         .then(report => setText(`${Oracle.text(report, OracleMark.page())}\n\n${flight}`))
         .catch((e: unknown) => setText(`The engine did not answer: ${e instanceof Error ? e.message : String(e)}`
           + `\n\n${flight}`));
@@ -56,10 +56,6 @@ export class OracleMark {
     </aside>;
   }
   static readonly waiting = 'Asking the engine…';
-  // The engine given a few seconds to say what it knows, and no more.
-  private static late(): Promise<never> {
-    return new Promise((_, fail) => setTimeout(() => { fail(new Error('no answer in 3 s')); }, 3000));
-  }
   // Onto the clipboard; where the browser has none to give (file://, an older one), by a selected field copied.
   static async copy(text: string): Promise<boolean> {
     try { await navigator.clipboard.writeText(text); return true; } catch { /* the field below */ }
