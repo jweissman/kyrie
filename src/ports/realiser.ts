@@ -18,9 +18,11 @@ export type ManifestEntry = BundleRequest | KitEntry;
 // kept of its composition (its ledger, its trace, its placements) the runtime never reads; the setting reads it back
 // (Composition.of); and what of it may wait until the company nears it (its kits' placements that say so: OR-7850),
 // which PendingPlacements holds back as it holds a scenario's; word: a teller of one held apart from it; frame: one
-// that waits only through the first frame (LazyUnit.frame)
+// that waits only through the first frame (LazyUnit.frame); due: how long one near waits past the first act
+// (LazyUnit.due)
 export interface Realised {
-  modules: BundleRequest[]; lazy?: { id: string; modules: string[]; word?: true; frame?: true }[];
+  modules: BundleRequest[];
+  lazy?: { id: string; modules: string[]; word?: true; frame?: true; due?: number | 'neared' }[];
 }
 export interface RealiseAt { seed: string; source: BundleSource; vocabulary: VocabularyContext }
 export interface RealiserDomain {

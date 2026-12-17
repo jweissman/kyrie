@@ -102,14 +102,15 @@ describe('the golden walk held back and whole', () => {
   // world's order; the walk the same life, what the company could know at every step and its record byte for byte.
   // Its people are painted after everyone else, as a far placement's (PendingPlacements.mayWait), so the faces are
   // its own, and no one's changes on the way. With them the first town's goings-on (the pans, the sea-gate, the
-  // evening, the shore) and the raiders' hold and the price on them, which wait only through the first frame
-  // (LazyUnit.frame), their tellers apart. The howe and the arcology wait on past the first act to the day their first
-  // hook may fire (ScenarioManifest.due, OR-9360), or until a place each binds is where the company stands or an act
-  // offered goes.
+  // evening, the shore) and the raiders' hold, which wait only through the first frame (LazyUnit.frame), their
+  // tellers apart. The howe and the arcology wait on past the first act to the day their first hook may fire
+  // (ScenarioManifest.due, OR-9360), or until a place each binds is where the company stands or an act offered goes;
+  // and the price on the raiders, whose rules fire only where the company is, until that alone (KitManifest.due
+  // 'neared', OR-9513).
   it('holds what is near through the first frame, and is the same life', async () => {
     const lazy = await heldBack(), framed = await WalkedFaces.of('frame');
-    const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'raiders', 'price',
-      'tinker4'], due = ['arcology', 'boundhowe'];
+    const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'raiders', 'tinker4'],
+      due = ['arcology', 'boundhowe', 'price'];
     expect(framed.held).toEqual(expect.arrayContaining([...near, ...due, ...lazy.held]));
     expect(framed.session.transcript.steps[0]!.command).toBe(`take-up:${near.join(',')}`);
     // The howe and the arcology held to their day (OR-9360), each taken up by a step of its own before the command

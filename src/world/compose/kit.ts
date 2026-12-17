@@ -44,6 +44,11 @@ export interface KitManifest {
   // where all it binds lies two hexes or more from the start and nothing installed imports it; OR-7850); or, 'frame',
   // only through the first frame, those who tell of it apart (LazyUnit.frame).
   lazy?: boolean | 'frame';
+  // Where it may wait, how long one nearer than two hexes waits past the first act, where the life holds what is near
+  // through the first frame (PendingPlacement.due): to the day its first hook may fire, or, where none of its rules is
+  // timed and each fires only where the company is, 'neared' (OR-9513). Said only where it is so: the oracle holds the
+  // record.
+  due?: { day: number } | 'neared';
 }
 export interface Kit { path: string; manifest: KitManifest; tables: Record<string, DeemValue> }
 

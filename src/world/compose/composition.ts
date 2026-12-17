@@ -90,10 +90,12 @@ export class Composition {
   // One that waits only through the first frame waits so without those who tell of it, who wait each on its own.
   static waiting(placements: readonly Placement[]): Pick<Realised, 'lazy'> {
     const lazy = placements.flatMap(p => p.lazy === 'frame' ? [{ id: p.id, frame: true as const,
-      modules: p.modules.map(m => m.id).filter(id => !p.tellers?.includes(id)) }, ...this.tellers(p)]
-      : p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id) }] : this.tellers(p));
+      modules: p.modules.map(m => m.id).filter(id => !p.tellers?.includes(id)), ...Composition.due(p) },
+    ...this.tellers(p)]
+      : p.lazy ? [{ id: p.id, modules: p.modules.map(m => m.id), ...Composition.due(p) }] : this.tellers(p));
     return lazy.length ? { lazy } : {};
   }
+  private static due(p: Placement): { due?: number | 'neared' } { return p.due !== undefined ? { due: p.due } : {}; }
   private static tellers(p: Placement): NonNullable<Realised['lazy']> {
     return (p.tellers ?? []).map(id => ({ id, modules: [id], word: true as const }));
   }

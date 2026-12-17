@@ -21,5 +21,6 @@
     { "id": "patron", "when": { "patron": "elders" }, "bundle": "elders/module.json",
       "imports": { "party": "@party", "town": "?victim", "chief": "?chief", "band": "?band", "lair": "?lair" } }
   ],
-  "lazy": "frame"
+  "lazy": "frame",
+  "due": "neared"
 }

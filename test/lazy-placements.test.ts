@@ -9,6 +9,7 @@ import { Digest } from '../src/session/digest';
 import { ReadsOracle } from '../src/campaign/reads-oracle';
 import { RuleWakes } from '../src/campaign/rule-wakes';
 import { Costs } from '../src/costs';
+import { Composition } from '../src/world/compose/composition';
 
 // A placement held back until the company nears it reaches, as it is first neared, the state the same world installed
 // whole has there (PendingPlacements; lazy-provinces.md's proof, on its cheapest rung). Lowmouth and Farholm, ten hexes
@@ -190,5 +191,53 @@ describe('a placement held back until it is neared', () => {
     expect(PendingPlacements.unfit(s.campaign, ['bell'])).toEqual(['bell__tolls is heard anywhere']);
     const found = await KyrLint.campaign(twin.resolve(`${root}/world.campaign.json`), twin);
     expect(found.filter(f => f.check === 'everywhere').map(f => f.message.split(' ')[0])).toEqual(['bell__tolls']);
+  }, 30000);
+});
+describe('a placement held near with no day', () => {
+  // Held near past the first act, no day given ('neared', OR-9513: the toll-road's and the price on the raiders', whose
+  // rules fire only where the company is): the world begun as if on Farholm green (its manifest's start), so the fever,
+  // the bell and the fold lie near. The fever binds the road a way from Lowmouth green goes to, so the first frame
+  // takes it up; the bell and the fold are held on past the first act, through the sixty-four hours on Lowmouth green,
+  // until a way offered goes to a place each binds; taken up between frames then, what the world installed whole
+  // holds, step by step; a game kept meanwhile holds them as they are, and its record replays.
+  it('waits until it is come to, and is what the world whole holds, waits until it is come to, and is what the world whole holds', async () => {
+    const file = source.resolve(`${root}/world.campaign.json`);
+    const manifest = JSON.parse(await source.read(file)) as { lazy: { id: string }[] };
+    const near = new OverlayBundleSource(source, { [file]: JSON.stringify({ ...manifest, start: 'home__far_green',
+      lazy: manifest.lazy.filter(u => held.includes(u.id)).map(u => ({ ...u, due: 'neared' })) }) });
+    const start = async (lazy: boolean) => (await PlaySession.start(file, seed, near, lazy ? { lazy: 'frame' } : {}))
+      .extend({ expand: c => PendingPlacements.nearing(c, near), due: (c, toward) => PendingPlacements.due(c, toward),
+        takeUp: (c, ids, stop) => PendingPlacements.takeUp(c, ids, near, stop) });
+    const eager = await start(false), lazy = await start(true);
+    const later = ['bell', 'fold'];
+    expect(PendingPlacements.neared(lazy.campaign)).toEqual([{ id: 'fever', at: 0 }]);
+    expect(PendingPlacements.held(lazy.campaign).map(p => [p.id, p.due])).toEqual(later.map(id => [id, 'neared']));
+    expect(PendingPlacements.soon(lazy.campaign)).toEqual([]);
+    expect(LazyProof.seen(lazy)).toEqual(LazyProof.seen(eager));
+    const taken: [number, string][] = [];
+    for (const [i, command] of walk.entries()) {
+      if (await lazy.takeUp()) { taken.push([i, lazy.transcript.steps.at(-1)!.command]); }
+      const a = await eager.perform(command), b = await lazy.perform(command);
+      expect([command, LazyProof.seen(lazy, b)]).toEqual([command, LazyProof.seen(eager, a)]);
+      if (i === waits.length) {
+        const kept = PlaySession.resume(JSON.parse(JSON.stringify(lazy.checkpoint())) as ReturnType<PlaySession['checkpoint']>);
+        expect(PendingPlacements.held(kept.campaign).map(p => p.due)).toEqual(later.map(() => 'neared'));
+      }
+    }
+    // Held through the sixty-four hours, taken up once a way to Farholm green was offered.
+    expect(taken.map(([, t]) => t)).toEqual([`take-up:${later.join(',')}`]);
+    expect(taken[0]![0]).toBeGreaterThan(waits.length);
+    expect(LazyProof.owned(lazy.campaign, held)).toEqual(LazyProof.owned(eager.campaign, held));
+    const again = await start(true);
+    await again.replay(lazy.transcript.steps);
+    expect(again.transcript.steps.map(x => x.digest)).toEqual(lazy.transcript.steps.map(x => x.digest));
+    // A kit's placement says it as a scenario's does (KitManifest.due): the price on the raiders, waiting only through
+    // the first frame, its teller apart, and the toll.
+    const placed = (id: string, lazy: true | 'frame', tellers: string[] = []) => ({ kit: id, id, bindings: {},
+      choices: {}, entities: {}, modules: [{ id, bundle: '' }, ...tellers.map(t => ({ id: t, bundle: '' }))], lazy,
+      due: 'neared' as const, ...tellers.length ? { tellers } : {} });
+    expect(Composition.waiting([placed('price', 'frame', ['priceWord']), placed('toll', true)]).lazy).toEqual([
+      { id: 'price', frame: true, modules: ['price'], due: 'neared' }, { id: 'priceWord', modules: ['priceWord'], word: true },
+      { id: 'toll', modules: ['toll'], due: 'neared' }]);
   }, 30000);
 });
