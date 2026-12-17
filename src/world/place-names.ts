@@ -48,7 +48,8 @@ export class PlaceNames {
     const tables = GenerationSetting.tables as unknown as Tables;
     const features = tables.placeFeature.groups[region.terrain] ?? [];
     const affixes = tables.placeAffix.groups[region.terrain] ?? [];
-    const named = { ...region, ...this.named(region, this.landTongue(region)) }, parts = new Set<string>();
+    const named = { ...region, ...this.named(this.calling(region), this.landTongue(region)) };
+    const parts = new Set<string>();
     // A country of a great region is called its own name of it (see WorldShape). A heartland country called in
     // Common keeps the Westron name it was drawn under as the key its draws are seeded by (see RegionKey).
     named.name = WorldShape.named(region.great, named.name);
@@ -188,8 +189,24 @@ export class PlaceNames {
   private static prefix(at: Distinction): string { return at.prefix ?? (at.kind ? 'site:' : ''); }
   // What a drawn region will be called, in its own folk's tongue (for the folk of the region next to it).
   static regionName(region: Region): string {
-    return WorldShape.named(region.great, this.named(region, this.landTongue(region)).name
+    return WorldShape.named(region.great, this.named(this.calling(region), this.landTongue(region)).name
       ?? region.name);
+  }
+  // What a region is called by: what it was drawn as, or what it is called apart by (see calledApart).
+  private static calling(region: Region): Region { return region.called ? { ...region, ...region.called } : region; }
+  // A region called apart from names near it (WorldGrid.drawn, OR-9583): the first of its terrain's features and
+  // affixes, in an order of its own, that makes a name none of them is; its draws are seeded as before (RegionKey).
+  static calledApart(region: Region, near: readonly string[], seed: string): Region {
+    const tables = GenerationSetting.tables as unknown as Tables, rng = new Expressions(seed);
+    const features = RegionLand.order(tables.placeFeature.groups[region.terrain] ?? [], rng);
+    const affixes = RegionLand.order(tables.placeAffix.groups[region.terrain] ?? [], rng);
+    for (const feature of features) {
+      for (const affix of affixes) {
+        const called = { ...region, called: { feature, affix } };
+        if (!near.includes(this.regionName(called))) { return called; }
+      }
+    }
+    return region;
   }
   // A place's name in Common, its words apart, from what it means (the Cold Barrow): the starting country's first
   // name for an old place (see OldPlaces).
