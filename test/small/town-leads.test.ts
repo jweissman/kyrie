@@ -39,11 +39,11 @@ describe('the town\'s leads', () => {
       expect([p.country, sign.test(text)]).toEqual([p.country, true]);
       // Asked of one person of the town's three, on the grounds seen.
       expect(text).toContain(`Topic ${id}_ask with ${t}_${l.ask} "Ask {${t}_${l.ask}} about ${l.about}" when knows(actor, ${id}_seen)`);
-      // Told, the province's heard fact is known, and the aim is its way in; the first gives a map of the district,
-      // which the way across the country needs (Earned).
+      // Told, the province's heard fact is known, and the aim is its way in, within the hex: no map is given, which
+      // had earned the world map unsaid and led the life beyond the hex (OR-9746).
       const way = Provinces.way(p.country), reached = `(been(party, ${room}) or been(party, ${way}))`;
       expect(text).toContain(`On discuss { Assert knows(actor, ${room}_beyond). Assert knows(actor, ${way}_known). `
-        + `Assert ${id}_led(actor).${i ? '' : ' Give map to actor.'} }`);
+        + `Assert ${id}_led(actor). }`);
       expect(text).toContain(`Objective ${id}_aim when ${id}_led(party) and not ${reached} toward ${way} `);
       // Its way within the town's own hex (OR-8125): a place of the town's wild, off one of its open places by a track
       // hidden until the lead tells of it.

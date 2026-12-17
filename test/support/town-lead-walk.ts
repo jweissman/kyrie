@@ -37,8 +37,8 @@ export class TownLeadWalk {
     w.r.session.extend((home.r.session as unknown as { expander: Expander }).expander);
     const order = await this.order(), before = order.slice(0, order.indexOf(country));
     w.trip = 'lead';
-    // The first lead asked as a life asks it, for the map of the district it gives, which every way across the country
-    // needs (Earned); its aim, and those of the leads between, stand as walked.
+    // The first lead asked as a life asks it (it gives no map: every way in is within the hex, OR-9746); its aim, and
+    // those of the leads between, stand as walked.
     if (before.length) { await this.ask_(w, order[0]!); }
     w.campaign.commitWorld(w.world.apply(before.map(c => ({ kind: 'assert' as const,
       call: ModuleWriter.call('been', 'party', `region__${Provinces.way(c)}`) }))));

@@ -58,6 +58,11 @@ Feature: Adventures and their endings
     In: World › The town leads out
     Test: after the first return, a sign on the green is asked of one person, and its aim leads a life into the province
 
+  Scenario: a life on talirawe led by the page through the town, the woods and the deep never leaves the hex
+    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    In: World › The town leads out
+    Test: a life on talirawe led by the page through the town, the woods and the deep never leaves the hex
+
   Scenario: on s0 writes one for each province that has one, nearest first, each read only after the first return
     Spec: test/small/town-leads.test.ts
     In: the town's leads

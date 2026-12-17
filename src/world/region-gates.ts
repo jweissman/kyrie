@@ -58,7 +58,9 @@ export class RegionGates {
   // Its way in is in the town's own hex (OR-8125; compactification, the owner, 14 December: "all adventures now create
   // POIs in the single starting hex, organized topologically"): a track off one of the town's wild's open places (see
   // host), placed as the world is made and hidden until the lead tells of it; its gate out on the country's land is
-  // the map's, and either is the province's way in (Frontier.province).
+  // the map's, and either is the province's way in (Frontier.province). It gives no map: the first had given a map of
+  // the district for the gate across the country, which earned the world map unsaid once the way in was in the hex, and
+  // every journey beyond the hex was led after it (the owner's playtest of 24 December, OR-9746).
   static leads(region: Region, s: Settlement): string[] {
     const q = JSON.stringify, t = s.id, heart = Foundings.of(region, region.settlements.indexOf(s)).heart;
     const led = this.led(region, s);
@@ -67,7 +69,7 @@ export class RegionGates {
       const who = `${t}_${lead.ask}`, prev = led[i - 1], after = prev ? ` and ${this.reached(prev, 'party')}` : '';
       const way = Provinces.way(p.country), host = `${t}_wood_${this.host(country)}`;
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
-        after, gives: i ? '' : ' Give map to actor.', seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
+        after, seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
         way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
         track: q(`the ${country.side} track toward ${p.name}`),
