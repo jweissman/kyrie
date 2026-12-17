@@ -1405,6 +1405,7 @@
     "test/small/command-as-act.test.ts": 880,
     "test/small/command-invocation.test.ts": 1832,
     "test/small/command-result-open.test.ts": 700,
+    "test/small/commanded-movement.test.ts": 780,
     "test/small/commanded.test.ts": 760,
     "test/small/commander.test.ts": 920,
     "test/small/companion-priced.test.ts": 724,
