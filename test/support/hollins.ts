@@ -1,4 +1,5 @@
 import { Journey } from '../../src/session/journey';
+import { Kept } from './kept';
 
 // Behind the Wainscot (doc/adventures/behind-the-wainscot), played by the labels a player sees from the steps in
 // test/fixtures/hollins. The company comes down the moor road into Bootscrape at eight on the first morning (watch 0).
@@ -8,6 +9,8 @@ export const k = (id: string) => `hollins__${id}`;
 export class Hollins {
   private constructor(readonly j: Journey) {}
   static async start(campaign = home, seed = 'h1'): Promise<Hollins> { return new Hollins(await Journey.start(campaign, seed)); }
+  // Begun alike once in the file, and the steps played alike resumed (Kept.journey, OR-9510).
+  static async kept(campaign = home, seed = 'h1'): Promise<Hollins> { return new Hollins(await Kept.journey(campaign, seed)); }
   // Every phase of a fixture, in the order written (or only those named).
   async fixture(name: string, ...only: string[]) {
     const file = await Bun.file(`test/fixtures/hollins/${name}.json`).json() as Record<string, string[]>;

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { AdventureSpecLint, type AdventureSpecSet } from '../src/cli/adventure-spec-lint';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { SpecPlay } from '../src/session/spec-play';
+import { Kept } from './support/kept';
 
 // Every adventure's own specs (data/adventures/<id>/specs/*.kyr; doc/design/direction-2026-12-01-authoring.md, "Specs
 // that belong to their adventure"), one describe to an adventure: its campaign lints clean, its specs hold the
@@ -65,8 +66,9 @@ for (const set of sets) {
       for (const spec of specs) {
         // Named by its words alone, as a feature file's scenario names it (Spec: its .kyr, Test: its words).
         it(spec.words, async () => {
+          // Begun and played alike once, each spec resumed from the longest prefix another played (Kept.journey).
           await SpecPlay.run(spec, { campaign: AdventureSpecLint.campaign(set, spec)!, walks: set.walks, file,
-            openings: set.openings });
+            openings: set.openings, start: (c, seed, o) => Kept.journey(c, seed, o) });
         }, 600000);
       }
     }

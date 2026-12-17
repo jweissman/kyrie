@@ -21,7 +21,7 @@ const has = (j: any, r: string, who = 'wynne') => City.has(j, r, who);
 describe('Quittance: the Cold-Lamp Demonstration', () => {
 
   it('shows the lamps sickening, and the demonstration lost by a company that does nothing', async () => {
-    const j = await City.start();
+    const j = await City.kept();
     await j.play(...row, '>quittance__demo_hall');
     expect(City.state(j, 'cl_rack', 'sickening')).toBe(true);
     expect(City.knows(j, 'cl_sickening')).toBe(true);
@@ -37,7 +37,7 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
 
   describe('the venting', () => {
     it('is a night of work for the company with Wynne\'s crate, and the sparks notice', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, ...toWynne, ...crate);
       expect(j.find('Vent the hundred lamps')).toBeUndefined();
       await j.play('>quittance__demo_hall');
@@ -54,7 +54,7 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
 
   describe('the chairman', () => {
     it('is flattered by a performance or an eye for his chandelier, and a failure leaves the other', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, ...gaunt);
       expect(City.arc(j, 'gaunt')).toBe(0);
       await j.play('?Admire the gasometer');
@@ -66,7 +66,7 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
       expect([0, 1]).toContain(City.arc(j, 'gaunt'));
     }, 120000);
     it('is bought in by profit or by a role, and never moved by the stokers\' hours', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, ...flatterAndKey);
       expect(City.arc(j, 'gaunt')).toBe(2);
       await j.play('>quittance__board_room', 'Talk to Lord Gaunt-Halloran', 'Mention the stokers');
@@ -74,7 +74,7 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
       said(j, 'a matter for Mr Gudgeon');
     }, 240000);
     it('bought in, he lifts the Inspectorate\'s notice and the lamps are adopted', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...ventedBy(), ...flatterAndKey, demoAt);
       expect(City.arc(j, 'gaunt')).toBe(2);
       expect(has(j, 'cl_noticeUp')).toBe(false);
@@ -91,7 +91,7 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
 
   describe('the Gas Company\'s notice', () => {
     it('shuts the hall at noon on the fourth day against bright lamps that nobody has defended', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...ventedBy(), '=day 4 13:00');
       expect(has(j, 'cl_noticeUp')).toBe(true);
       expect(City.state(j, 'cl_rack', 'bright')).toBe(true);
@@ -109,7 +109,7 @@ describe('Quittance: the Cold-Lamp Demonstration', () => {
 describe('Quittance: the Cold-Lamp Demonstration, continued', () => {
   describe('the boiler', () => {
     it('stood empty at the whistle, the retort-house takes the jars through a picked padlock', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 3 14:00', ...toWynne, ...crate, '=day 3 19:00', ...vent);
       await j.play('=day 4 05:00', '>quittance__retort_house');
       expect(j.at('quittance__mallow')).not.toBe('quittance__retort_house');
@@ -123,7 +123,7 @@ describe('Quittance: the Cold-Lamp Demonstration, continued', () => {
       expect(has(j, 'cl_noticeUp')).toBe(false);
     }, 400000);
     it('sends the stokers where the whistle puts them, six and six', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row);
       const where = async (t: string, d = 3) => { await j.play(`=day ${d} ${t}`); return [j.at('quittance__mallow'), j.at('quittance__hesketh'), j.at('quittance__gudgeon')].map(x => x?.replace('quittance__', '')); };
       expect(await where('10:00')).toEqual(['retort_house', 'nowhere', 'gas_yard']);
@@ -138,7 +138,7 @@ describe('Quittance: the Cold-Lamp Demonstration, continued', () => {
 describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
   describe('Perpetua Wynne', () => {
     it('realises what her lamps are when told, and will not demonstrate them', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...ventedBy(), ...tell);
       expect(City.arc(j, 'wynne') ?? 0).toBe(0);
       expect(j.measure('quittance__cl_stage', 'quittance__wynne')).toBe(1);
@@ -151,7 +151,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
       expect((City.regard(j, 'phoenix') - 1)).toBe(-1);
     }, 400000);
     it('and what then: shown the flame in the glaziers\' shed after she has refused, she builds a lamp with a door', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...ventedBy(), ...tell, ...flatterAndKey, demoAt);
       await j.play('>quittance__wynne_lab', 'Talk to Perpetua Wynne', 'Ask Wynne to come and look at a flame', '?Take your leave', '>quittance__round_glaziers', 'Show Wynne the flame');
       expect(j.measure('quittance__cl_stage', 'quittance__wynne')).toBe(2);
@@ -161,7 +161,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
       expect(j.holds('holding', 'party', 'salamander_lantern')).toBe(true);
     }, 500000);
     it('shown the flame before the demonstration, she shows the Offices lamps that will have doors', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...ventedBy(), ...tell, '>quittance__wynne_lab', 'Talk to Perpetua Wynne', 'Ask Wynne to come and look at a flame', '?Take your leave',
         '>quittance__round_glaziers', 'Show Wynne the flame', ...flatterAndKey, demoAt);
       expect(has(j, 'cl_adopted')).toBe(true);
@@ -176,7 +176,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
   describe('the freeing of the sparks', () => {
     const freed = () => [...ventedBy(), ...tell, '>quittance__round_furnace', 'Open the catch-jars'];
     it('empties the lamps, and Wynne, who knew, stands up and tells the Offices what they were', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...freed());
       expect(has(j, 'cl_freed')).toBe(true);
       expect(City.state(j, 'cl_rack', 'empty')).toBe(true);
@@ -188,7 +188,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
       said(j, 'referred to a committee');
     }, 500000);
     it('gives a coal from day six, once, to a company that told her it let them go', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...freed(), '>quittance__wynne_lab', 'Talk to Perpetua Wynne', 'Tell Wynne you let the sparks go', '?Take your leave');
       await j.play(demoAt);
       expect(j.find('Ask Wynne for the spark that stayed')).toBeUndefined();
@@ -200,7 +200,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
       expect(j.find('Ask Wynne for the spark that stayed')).toBeUndefined();
     }, 500000);
     it('shows nothing to a company that freed them without a word: the lamps are dark and she is ruined', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...ventedBy(), '>quittance__round_furnace', 'Open the catch-jars', demoAt);
       expect(has(j, 'cl_gaswon')).toBe(true);
       expect(has(j, 'cl_ruined')).toBe(true);
@@ -213,7 +213,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
 
   describe('the stokers\' steward', () => {
     it('takes the company\'s side once it has seen the pilots breathe, and then the Inspectorate\'s notice is lost and the lamps are adopted', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       const round = ['>quittance__round_tinkers', 'Buy a gas mantle', 'Knot a new mantle', 'Light the Tinkers', '>quittance__round_steps', 'Swing the Steps lamp to light the stair', 'Light the Stokers',
         '>quittance__round_glaziers', "Hold Hob's taper", 'Light the Glaziers', '>quittance__round_furnace', 'Sit by the lamp-house', 'Light the Furnace Wharf lamp', 'Wait a while', 'Wait a while', 'Wait a while'];
       await j.play(...row, '=day 2 17:00', 'Talk to Hob Tansy', 'what he is doing with that pole', 'about the four lamps', 'Offer to walk', '?Take your leave', ...round);
@@ -225,7 +225,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
       expect(has(j, 'cl_adopted')).toBe(true);
     }, 600000);
     it('lets the stokers\' men turn their backs at the boiler once he is the company\'s', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       const lamps = ['>quittance__round_tinkers', 'Buy a gas mantle', 'Knot a new mantle', 'Light the Tinkers', '>quittance__round_steps', 'Swing the Steps lamp to light the stair', 'Light the Stokers',
         '>quittance__round_glaziers', "Hold Hob's taper", 'Light the Glaziers', '>quittance__round_furnace', 'Sit by the lamp-house', 'Light the Furnace Wharf lamp', 'Wait a while', 'Wait a while', 'Wait a while'];
       await j.play(...row, '=day 2 17:00', 'Talk to Hob Tansy', 'what he is doing with that pole', 'about the four lamps', 'Offer to walk', '?Take your leave', ...lamps);
@@ -236,7 +236,7 @@ describe('Quittance: the Cold-Lamp Demonstration, concluded', () => {
       expect(has(j, 'cl_boiled')).toBe(true);
     }, 600000);
     it('names his grievance, and takes the company\'s side only when it has seen the pilots breathe in step', async () => {
-      const j = await City.start();
+      const j = await City.kept();
       await j.play(...row, '=day 2 10:00', '>quittance__round_steps', 'Talk to Amos Threlfall', 'what ails the stokers');
       said(j, 'Half a day');
       expect(j.find('Tell Threlfall the pilots go out in step')).toBeUndefined();

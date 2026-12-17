@@ -53,6 +53,63 @@ export class Kept {
     Kept.keep(key, journey);
     return journey;
   }
+  // A journey played alike resumed (OR-9510): the journey a spec holds, its plays going through the steps kept, so that
+  // a spec written on a journey keeps its every line. The adventures' specs each played the same prefixes again (45
+  // files, 127 kept minutes). What the spec holds is always the game as the last play left it (a resumed journey where
+  // a kept prefix was found). Begun afresh (a campaign's second start in a process is some 20 ms, its resume 150), and
+  // kept only where what was played since the last kept point is worth a resume (Kept.worth). Kept only while the
+  // steps say what the game is: once anything else changes it (a fact given, someone put, a check forced other than it
+  // began, a field of the journey set), every play after is played on the journey as it stands, nothing kept or
+  // resumed. forced: every check from the start comes out so (Journey.roll), part of what it began from.
+  static async journey(campaign: string, seed: string,
+    options: Parameters<typeof Journey.start>[2] & { forced?: 'pass' | 'fail' } = {}): Promise<Journey> {
+    const { forced, ...rest } = options;
+    const key = JSON.stringify(['journey', campaign, seed, rest.party ?? null, forced ?? null]);
+    const kept = new Kept(await Journey.start(campaign, seed, rest), rest.source ? `${key}|${Math.random()}` : key);
+    kept.forced = forced; kept.journey.campaign.forced = forced;
+    return kept.live();
+  }
+  // What is played since the last point kept or resumed before it is worth keeping, in milliseconds: a checkpoint is
+  // some 100 ms to take and 150 to resume (quittance's 212 specs: 346 s afresh, 319 kept at 1.5 s, 312 at 0.3 s).
+  static worth = 1000;
+  private forced?: 'pass' | 'fail';
+  private since = 0;
+  private live(): Journey {
+    let off = false;
+    const play = async (...steps: string[]): Promise<string> => {
+      const was = this.journey, from = was.taken.length;
+      off ||= was.campaign.forced !== this.forced || was.campaign.world !== this.left;
+      if (off) { return was.play(...steps); }
+      const now = await this.worthy(steps);
+      // A journey resumed has played the steps of this play too: what they told, and where the play began (latest).
+      if (now !== was) { Reflect.set(now, 'played', from); }
+      return now.taken.slice(from).map(t => t.told).join('');
+    };
+    return new Proxy(this.journey, {
+      get: (_, name) => {
+        if (name === 'play') { return play; }
+        const j = this.journey, value = Reflect.get(j, name, j) as unknown;
+        return typeof value === 'function' ? (value as (...a: unknown[]) => unknown).bind(j) : value;
+      },
+      set: (_, name, value) => { off = true; return Reflect.set(this.journey, name, value); },
+    });
+  }
+  // As play, but each point kept only where what was played since the last is worth it.
+  private async worthy(steps: string[]): Promise<Journey> {
+    let from = 0;
+    for (let n = steps.length; n > 0 && !from; n--) {
+      const again = Kept.resumed(this.at(steps, n), Kept.trusted);
+      if (again) { this.journey = again; again.campaign.forced = this.forced; from = n; this.since = 0; }
+    }
+    for (let i = from; i < steps.length; i++) {
+      const began = performance.now();
+      await this.journey.play(steps[i]!);
+      this.since += performance.now() - began;
+      if (this.since >= Kept.worth) { Kept.keep(this.at(steps, i + 1), this.journey); this.since = 0; }
+    }
+    this.key = this.at(steps, steps.length); this.left = this.journey.campaign.world;
+    return this.journey;
+  }
   // The steps played, from where the longest of their beginnings was played before, if it was; kept again after any
   // step that took a while (a wait of days, a long walk) and at the end.
   async play(...steps: string[]): Promise<Journey> {
@@ -74,14 +131,17 @@ export class Kept {
   // A step slower than this is worth keeping where it leaves the game, in milliseconds.
   static slow = 250;
   private at(steps: string[], n: number): string { return `${this.key}|${JSON.stringify(steps.slice(0, n))}`; }
-  private static resumed(key: string): Journey | undefined {
+  // A checkpoint this process kept is resumed as the engine resumes the starts it keeps (StartSnapshots): its module
+  // not validated again, its facts as it kept them, and held to its record's last checksum (PlaySession.resume).
+  private static readonly trusted = { trusted: true, settled: true };
+  private static resumed(key: string, handed: Parameters<typeof PlaySession.resume>[1] = {}): Journey | undefined {
     const kept = this.kept.get(key);
     if (!kept) { return undefined; }
     this.kept.delete(key); this.kept.set(key, kept);
     this.hits++;
     // A drawn world's frontier (what it held back, drawn when the company goes there) is the world's again, as a
     // save resumed in the terminal has it (Kyrie.resume).
-    const session = PlaySession.resume(kept.checkpoint), drawn = session.transcript.drawn;
+    const session = PlaySession.resume(kept.checkpoint, handed), drawn = session.transcript.drawn;
     if (drawn) { session.extend(new Frontier(session.seed, NodeBundleSource.shared, DrawnWorld.options(drawn))); }
     const journey = Journey.of(session);
     journey.taken.push(...structuredClone(kept.taken));

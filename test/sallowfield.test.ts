@@ -3,6 +3,7 @@ import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 import { Endings } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
+import { Kept } from './support/kept';
 import steps from './fixtures/sallowfield/journey.json';
 
 // Three Nights at Sallowfield, played by the labels a player sees (see Journey for the steps it takes): a coach with a
@@ -12,11 +13,8 @@ const scoutsSeen =
   /halted opposite the ford|drawn up opposite the bridge|led horses are going round|Archers are being sent/;
 
 const campaign = 'data/campaigns/sallowfield.campaign.json';
-const start = async (forced = true) => {
-  const j = await Journey.start(campaign, "sallowfield");
-  if (forced) { j.roll('pass'); }
-  return j;
-};
+// Begun alike once in the file, its checks forced or not, and the steps played alike resumed (Kept.journey, OR-9510).
+const start = (forced = true) => Kept.journey(campaign, 'sallowfield', forced ? { forced: 'pass' } : {});
 const ending = (j: Journey) => Endings.reached(j.campaign.world)?.title;
 const held = (j: Journey, relation: string, ...args: string[]) => j.holds(relation, ...args);
 const argue = 'Argue with the picked men that there is nothing here worth their dying';
