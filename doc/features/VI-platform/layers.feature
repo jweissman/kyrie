@@ -1363,3 +1363,25 @@ Feature: Architecture and layers
       first steps | the owner, 18 December (asks/2026-12-18-packages-and-inner-loop.md)
     Status: open (18 Dec)
     When: M22-beta, Instruments
+
+  @OR-9750 @P2 @requirement
+  Scenario: Every automated client gives its commands as they are carried
+    Wanted: the automated players (AutoplayRun, the tour, shrink), the kept transcripts replayed (compat-journeys, the
+      session's own replay) and the scripted journey (Journey, every adventure's specs) give each command through
+      PlaySession.command as Movement's 'kept' ("as played": a way that goes somewhere taken as a leg toward it, so a
+      row may cross into another hex as no player's row can). Each gives a row as a local act and a journey's leg as a
+      leg ({ leg: to }), as the page, the terminal, the runner and serve do; 'kept' left to the transcripts kept before
+      the crossing rule, behind a compatibility adapter of their own, held by a census of who gives it | split from
+      OR-9503 (commanded-1224), 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9751 @P3 @requirement
+  Scenario: The instruments read every act's cost from its receipt, not a hook on the session
+    Wanted: scripts/act-costs and the soak's watch time and check every act, each leg of a journey its own, by
+      replacing the session's own perform (reached by a cast, below the one public lifecycle); each reads instead what
+      the session already keeps of every command (its receipts and their timings, PlaySession.receipts) or a seam the
+      session offers for observing commands (the flight recorder's, OR-9661), so that no tool reaches below
+      PlaySession.command | split from OR-9503 (commanded-1224), 24 December
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
