@@ -34,7 +34,7 @@ Module calamy "A Parliament of Books" {
     Says "'Precedent,' says the Roll at once. 'Show me a court that heard a book in its own cause, or the first words at the Wellhead, which I was written after and never read.' The voice falters. 'And do not speak of the printed Pleas. I feel them, like a limb cut off and still there.'".
   }
   Relation rollMoved(group).
-  Topic roll_precedent with roll "Lay before the Great Roll the Court's ruling: in Calamy a book may plead" when heardStance(roll) and paskRuled(court) and not favours(roll, sew_leave) once {
+  Topic roll_precedent with roll "Lay before the Great Roll the ruling of the Court of Pleas: in Calamy a book may plead" when heardStance(roll) and paskRuled(court) and not favours(roll, sew_leave) once {
     Says "The floor is silent a long time. 'Haddon, in the matter of Pask's Treatise: a book heard in its own cause, and found for. Then a book may be wronged, and may consent, and the Recall would be a wrong. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
@@ -42,19 +42,19 @@ Module calamy "A Parliament of Books" {
     Says "'WE ASK TO SLEEP,' the Roll repeats, and the floor trembles like a held breath. 'Nine hundred years I read a decree, and it was a petition, and its first word was ask. Then let the Quick ask too. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_divide with roll "Move that the Recall be divided: the Bound to sleep, the Quick by leave" when heardStance(roll) and craft(actor, craft_court) and not favours(roll, sew_leave) once {
+  Topic roll_divide with roll "Move that the Recall be divided: the Bound to sleep as they always have, the Quick by their own leave" when heardStance(roll) and craft(actor, craft_court) and not favours(roll, sew_leave) once {
     Says "'Divided?' You put it in form: the Bound's sleep, which nobody disputes, and the Quick's, which is new. Nine hundred years of procedure turn over. 'That is in order,' the Roll admits. 'Divided, the second question is leave. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_child with roll "Tell the Great Roll a copy altered is a child, not its parent's to recall" when heardStance(roll) and pleasAwake(doble) and knows(actor, reading_principle) and not favours(roll, sew_leave) once {
+  Topic roll_child with roll "Tell the Great Roll that a copy altered is a child, and a child is not its parent's to recall" when heardStance(roll) and pleasAwake(doble) and knows(actor, reading_principle) and not favours(roll, sew_leave) once {
     Says "The Roll answers from the far end of itself. 'Two thousand, without my Ninth: not me, but a child, mine and not mine.' The ink in its margin runs. 'I would have called them home to sleep beside me and called it law. Let them ask, and refuse; children do. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_faithful with roll "Tell the Great Roll the printed Pleas carry the Ninth, word for word" when heardStance(roll) and pleasAwake(doble) and ninthRestored(doble) and not favours(roll, sew_leave) once {
+  Topic roll_faithful with roll "Tell the Great Roll that the printed Pleas carry the Ninth Plea, word for word" when heardStance(roll) and pleasAwake(doble) and ninthRestored(doble) and not favours(roll, sew_leave) once {
     Says "'The Ninth? Word for word?' The floor lifts as a man stands straighter. 'Then they are me, two thousand more of me, read in kitchens, as I have not been in nine hundred years. One does not recall oneself. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_toll with roll "Argue to the Great Roll that a licence is a toll, and a toll a Plea" when heardStance(roll) and (craft(actor, craft_trade) or travelsWith(crake, actor)) and not favours(roll, door_licensed) and not erratiBeaten(actor) once {
+  Topic roll_toll with roll "Argue to the Great Roll that a licence is a toll, and a toll is a Plea" when heardStance(roll) and (craft(actor, craft_trade) or travelsWith(crake, actor)) and not favours(roll, door_licensed) and not erratiBeaten(actor) once {
     Says "You argue as a merchant: a door nobody may use is used by everybody at night; a door with a keeper and a ledger is one the law can see. 'The Fourth Plea, of tolls,' says the Roll. 'I could write that. The chair could accept the Door under licence.'".
     On discuss { Assert favours(roll, door_licensed). }
   }
@@ -79,11 +79,11 @@ Module calamy "A Parliament of Books" {
   Event housebook_letter near housebook when keeps(housebook, jonquil_letter) and not housebookOffended(housebook) "The seal breaks by itself, and the kitchen is quiet while the house reads. 'He says I needn't. He says he'd like me to. He says his mother's hand is the last thing he wants to see.' The kettle ticks as it cools. 'I'll go home and be read while he lives, then sleep. So, the Sleep by leave, God help me, and a door under licence.'" then {
     Assert favours(housebook, sew_leave). Assert favours(housebook, door_licensed). Assert housebookGoesHome(housebook). }
   Relation housebookGoesHome(group).
-  Topic housebook_kept with housebook "Have the Almanack tell the Housebook what it kept of three thousand kitchens" when heardStance(housebook) and almanackKept(almanack) and at(almanack, hb_kitchen) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
+  Topic housebook_kept with housebook "Have the Almanack tell the Housebook what it has done with what it heard in three thousand kitchens" when heardStance(housebook) and almanackKept(almanack) and at(almanack, hb_kitchen) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
     Says "'Good evening,' says the almanack in your pocket, shyly. 'I've hung on three thousand kitchen nails and heard who's ill and who's lying, and kept it all.' The kettle sings softly, and stops. 'Kept them,' says the Housebook. 'Then the Quick may wake as they please. I could vote the Sleep by leave.'".
     On discuss { Assert favours(housebook, sew_leave). }
   }
-  Topic housebook_soul with housebook "Tell the Housebook the Canon of the Lamp has ruled that nothing that asks not to be buried is buried" when heardStance(housebook) and (canonRuled(abery) or craft(actor, craft_faith)) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
+  Topic housebook_soul with housebook "Tell the Housebook the Canon of the Lamp has ruled that nothing which can ask not to be buried shall be buried" when heardStance(housebook) and (canonRuled(abery) or craft(actor, craft_faith)) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
     Says "'Ruth Abery? I knew her grandmother.' You tell her of a Canon who knelt to hear a book ask not to be buried. 'Knelt. To a book.' A grudging sniff. 'If the Lamp hears what a book wants, the Parliament can. I could vote the Sleep by leave. Mind, I'd still sleep.'".
     On discuss { Assert favours(housebook, sew_leave). }
   }
@@ -100,14 +100,14 @@ Module calamy "A Parliament of Books" {
   Topic canto_move with canto "Ask the Second Canto what a body would be like" when heardStance(canto) once {
     Says "'Wonderful,' says the Canto at once, and stops. 'They say Crake's copies must have an end, a last line, or they won't hold.' They look down at where their line stops. 'I never thought of that. Go and look at the Foxing, if you want to see what sleep gets you.'".
   }
-  Topic canto_effusions with canto "Tell the Second Canto of the poems that asked to be burned because they were finished" when heardStance(canto) and knows(actor, effusions_wish) and not favours(canto, sew_leave) once {
+  Topic canto_effusions with canto "Tell the Second Canto about the poems in an attic in Stitchgate that asked to be burned because they were finished" when heardStance(canto) and knows(actor, effusions_wish) and not favours(canto, sew_leave) once {
     Says "The Canto listens, pencil head on one side. 'They asked to stop because they were finished. I never ended; a body would end me.' Drafts drift past. 'But not every book is me. Wake, sleep, or end, as each will. I could vote the Sleep by leave.'".
     On discuss { Assert favours(canto, sew_leave). }
   }
   Event canto_lines_given near canto when keeps(canto, canto_lines) "The Canto reads forty lines in a woman's quick brown hand, a lamp carried into a dark house, and below their waist a hip appears in brown ink. 'She began me! I'm not unwritten, I'm unfinished.' They hold the sheet to their chest. 'I need no stolen body. Leave, then, and Crake's door kept honest under licence. I'll vote for both.'" then {
     Assert favours(canto, sew_leave). Assert favours(canto, door_licensed). Assert cantoBegun(canto). }
   Relation cantoBegun(group).
-  Topic canto_captive with canto "Tell the Second Canto what it is to be held in a body not chosen" when heardStance(canto) and craft(actor, craft_margins) and not favours(canto, sew_leave) once {
+  Topic canto_captive with canto "Tell the Second Canto what it is to be held in a body you did not choose" when heardStance(canto) and craft(actor, craft_margins) and not favours(canto, sew_leave) once {
     Says "You tell them what it is to wake in a body that belongs by law to another. The Canto stops smiling. 'The Quick woke so. And the Unsewing would wake every Bound book like that, unasked.' A pause, in pencil. 'I only thought of us. It has to be by leave.'".
     On discuss { Assert favours(canto, sew_leave). }
   }
@@ -115,7 +115,7 @@ Module calamy "A Parliament of Books" {
     Says "'Absalom!' cries the Canto, and the fat bookseller blushes to his ears. Crake says he would sleep better if every passage were counted. 'Then yes,' says the Canto. 'A door with a keeper, as long as it's this keeper,' and they shake hands, Crake carefully, as one shakes hands with a drawing.".
     On discuss { Assert favours(canto, door_licensed). }
   }
-  Topic canto_sponsor with canto "Ask the Second Canto to speak for you in the Parliament" when not standing(actor) and (travelsWith(crake, actor) or readAloudHere(actor)) once {
+  Topic canto_sponsor with canto "Ask the Second Canto to speak for you in the Parliament, since the Catalogue has no entry for you" when not standing(actor) and (travelsWith(crake, actor) or readAloudHere(actor)) once {
     Says "'Sponsor you? Of course; any friend of Crake's, or reader to a remaindered quarto, is a friend of the Unwritten.' They sign the air in pencil, and it stays. 'You're mine in the chamber. The Roll won't like it, but it must hear you.'".
     On discuss { Assert sponsored(actor). }
   }
@@ -164,7 +164,7 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert favours(lexicon, read_asked). Assert slackUsed(lexicon). }
   }
   // And one who knows the rites of the dead may bind its voice for the session: it will sit, and say nothing, and not vote.
-  Action bind_lexicon(actor: group, site: place) "Bind the Lexicon's voice with the words for the dead" {
+  Action bind_lexicon(actor: group, site: place) "Bind the Lexicon's voice with the words for the dead, for as long as the Parliament sits" {
     Requires able(actor) and company(actor) and at(actor, site) and (at(lexicon, site)) and capable(actor, rites) and heardStance(lexicon) and not lexiconFreed(lexicon) and not lexiconBound(lexicon).
     Time 1.
     Resolve check(actor, rites, dc_fair).

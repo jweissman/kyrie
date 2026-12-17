@@ -35,7 +35,7 @@ Module calamy "A Parliament of Books" {
     Says "'A heavy man with binder's hands,' says the lamp, 'a paper thing at his heels like a dog. He asked the Concordance one word and it said not found, and he opened it at the spine, saying it lied.' The shade dips. 'He read the quires under me, and the paper thing carried them down toward the mirrors.'".
     On discuss { Assert knows(actor, clue_witness). Assert knows(actor, hask_seen). }
   }
-  Discovery clue_fence "The Remainderman bought the Concordance's quires from a heavy man with binder's hands.".
+  Discovery clue_fence "The Remainderman bought the Concordance's quires from a heavy binder.".
   Topic remainderman_quires with remainderman "Ask the Remainderman where he got the red quires on his stall" when knows(actor, concordance_dead) once {
     Says "The Remainderman's pages flutter. 'Bought fair, for readings, off a big fellow with binder's hands, in a hurry. Said they'd lied to him.' He drops to the rustle of a ledger. 'One of them won't stop talking. Yours for an hour of your reading.'".
     On discuss { Assert knows(actor, clue_fence). }
@@ -78,7 +78,7 @@ Module calamy "A Parliament of Books" {
   // ── Dr. Aurelian Fenwick, lost. ──
   Observe mapmaker_scene at hex_mapmaker when true "Every shelf is papered over with pencil plans of hexagons and stairs, each dated, and none holds still: a line moves, a stair turns the other way. At a desk in the middle a thin man in a dust-grey Lyceum gown draws another with a pencil worn to a stub.".
   Relation fenwickTold(group). Relation fenwickHome(group).
-  Discovery fenwick_met "Dr. Fenwick is in the Hexagon of the Mapmaker, drawing plans that change as he draws. He thinks it has been nine weeks.".
+  Discovery fenwick_met "Dr. Fenwick is in the Hexagon of the Mapmaker, drawing plans that change as he draws.".
   Topic fenwick_who with fenwick "Ask Dr. Fenwick what he is mapping" when true once {
     Says "'The Stacks. A representative sample, extrapolated.' Fenwick shows you a plan dated Tuesday; one gallery has already wandered off the sheet. 'Everything written moves here. I thought if I drew fast enough I could get ahead of it.' He laughs, not happily. 'Nine weeks. They'll have given my rooms away.'".
     On discuss { Assert knows(actor, fenwick_met). }

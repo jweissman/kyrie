@@ -21,7 +21,7 @@ WARDEN (CONT'D). You've been talking to almanacks.
 WARDEN. Kit Ferrier, my best apprentice in twenty years, three years from his ticket, went over the wall at Lady Day to Doble's. For a wage! He was learning the Sewing.
 WARDEN. He'll teach the printers to Sew without the words, and that'll be the end of us both. You could bring him back. I'd make it worth it.
 (learn kit_fled) (Assert wantsKit(mott).)
-> [id mott_wage] [once] [if toldKitTerms] [when not kitTicket(kit)] Tell Warden Mott Kit's terms: a journeyman's wage, and his ticket now
+> [id mott_wage] [once] [if toldKitTerms] [when not kitTicket(kit)] Tell Warden Mott that Kit would come back for a journeyman's wage and his ticket now
 *Mott opens his mouth to shout, and does not. He sits a long time looking at the Company's board, the needle and the book.*
 WARDEN. His ticket now. Three years early. He's been good enough since he was fifteen; that's the worst of it.
 WARDEN. Tell him yes. He can take his ticket off the wall himself, and if he so much as glues a spine in this hall I'll have it back.
@@ -52,7 +52,7 @@ SAUL. It's Doble's machine, and it's killing this street, and my mother sewed fo
 SAUL (and picks the knife up). Tell the Warden or don't. Either way, mind yourself in Newmarket after dark.
 ---
 SITUATION face-down-saul
-> [id face_down_saul] [if you know awls_plan] [unless facedSaul] [when at(saul, site) and not awlsStopped(saul)] Tell Saul Vetch you will be waiting in Newmarket
+> [id face_down_saul] [if you know awls_plan] [unless facedSaul] [when at(saul, site) and not awlsStopped(saul)] Tell Saul Vetch that if the Awls go to Newmarket, you will be there waiting
 *Saul holds your eye, and looks away first.*
 SAUL (to the board). Not worth it. Not for Doble.
 *The lads at the next table find their work very interesting.*
@@ -90,14 +90,14 @@ SCENE effusions-speak with effusions
 > [id effusions_speak] [once] Ask the poems on the desk what they want
 *The top book shivers, and fifty thin books speak as one quiet voice. 'Please don't tell him we talk. We've read ourselves twice, and we rhyme heart with tart on page nine.' A papery pause. 'We'd like to be burned, please: we're finished, and bad, and he'll write better without us. Would you ask? Nicely?'*
 (learn effusions_wish) (Assert effusionsConsent(effusions).)
-> [id effusions_kindling] [once] [if you know effusions_wish] [if you know kindling_is_rite] [when not burnedEffusions(effusions)] "Tell the poems what the Kindling once was: one book a year, by its own leave"
+> [id effusions_kindling] [once] [if you know effusions_wish] [if you know kindling_is_rite] [when not burnedEffusions(effusions)] "Tell the poems what the Kindling once was: one book a year, burned by its own leave, to carry the city's word"
 *All fifty books rustle at once, a wind through an attic with no wind in it.*
 EFFUSIONS (says the small voice). Carry the city's word? Us? We were going to be beautiful, then read, then burned, and none of it any use.
 EFFUSIONS. Yes, please, if they'll have us. We'll learn it by heart. It's the one thing we're good at.
 (Assert yearBook(effusions).)
 ---
 SCENE absalom-tell with absalom
-> [id absalom_tell] [once] [if you know effusions_wish] [when not burnedEffusions(effusions)] Tell Absalom Gallon his poems can speak, and what they ask
+> [id absalom_tell] [once] [if you know effusions_wish] [when not burnedEffusions(effusions)] Tell Absalom Gallon that his poems can speak, and what they have asked for
 ABSALOM. They talk? And they asked to be burned?
 *He picks one up, and the poems say, small,*
 ABSALOM (says the small voice). Sorry. Heart and tart. Page nine. We know.

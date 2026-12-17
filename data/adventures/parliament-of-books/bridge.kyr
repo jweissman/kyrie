@@ -2,7 +2,7 @@ Module calamy "A Parliament of Books" {
   Discovery rhyme_heard "The children's Kindling rhyme: SEW IT UP AND SEND IT HOME, READ IT ONCE AND LEAVE ALONE, BURN IT IF IT ASKS YOU TO.".
   Discovery pepper_verse "The Kindling rhyme has a second verse: DOWN IT GOES AND DOWN IT STAYS, PARDOE READS IT ALL ITS DAYS.".
   Relation readToChildren(group).
-  Discovery ballad_trouble "The Ballad of Alderman Prowse sings itself in every alehouse. Prowse wants it suppressed; the Ballad wants to be sung; Dickon Spry wants to sell it.".
+  Discovery ballad_trouble "The Ballad of Alderman Prowse sings itself in every alehouse, and Prowse wants it suppressed.".
   Relation balladBurned(group). Relation balladRevised(group).
   Relation prowseSatisfied(group).
   Item ballad_bundle "Dickon's whole stock of the Ballad" is ballad_kind at bridge_middle hidden until ballad_bought.

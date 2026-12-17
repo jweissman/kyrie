@@ -17,8 +17,8 @@ Module calamy "A Parliament of Books" {
     Role "a journeyman binder". Ancestry human. Calling warrior. Level 2. Background artisan. Peaceable. Manner grim. Pronouns he.
     Greets "A broad young man with a paring-knife and a scowl looks you over. 'Warden's busy.'".
   }
-  Discovery sewing_secret "The Binders sew every book in Calamy with one stitch, the Sewing, saying the same words with every pull. Mott's father said a book not Sewn will not keep quiet.".
-  Discovery kit_fled "Kit Ferrier, the Binders' best apprentice, ran off to Doble the printer for a wage, the Sewing in his hands.".
+  Discovery sewing_secret "The Binders sew every book in Calamy with one stitch, the Sewing, saying the same words with every pull.".
+  Discovery kit_fled "Kit Ferrier, the Binders' best apprentice, ran off to Doble the printer for a wage.".
   Initially Assert leadsTo(kit_fled, press_room).
   Relation wantsKit(group). Relation kitHome(group). Relation kitAtDoble(group). Relation kitSewsPrint(group). Relation kitTicket(group).
   Initially Assert kitAtDoble(kit).
@@ -59,7 +59,7 @@ Module calamy "A Parliament of Books" {
   Observe primer_close at dame_school of primer_nail when tried(primer_nail, looking) "Inside the horn cover, in brown ink, a child's hand long ago: O. QUARLES HER BOOK. Under it, the same hand grown up and shaky: AND STILL." teaches primer_quarles.
   Discovery primer_quarles "The primer in the shut school was Ottoline Quarles's own as a child; she has written in it twice, sixty years apart.".
   Discovery scribes_quarrel "Orrin Day and Mattea Lusk, married twenty-nine years, are not speaking over one line of the Life of Ambery.".
-  Discovery ambery_variant "The full line of the Life of Ambery says both: the books besought Ambery that they might sleep, and Ambery bound them that they should. Each scribe's copy has half.".
+  Discovery ambery_variant "The full line of the Life of Ambery says both: the books asked Ambery for sleep, and Ambery bound them. Each scribe's copy has half.".
   // A scholar sees it on the page: the eye jumped from one AMBERY to the next.
   Observe eye_skip at scriveners when knows(party, scribes_quarrel) and craft(party, craft_learning) and not knows(party, ambery_variant) "The trouble is old and ordinary: a copyist's eye up the Lyceum's line jumped from the first AMBERY to the second. The full line says both: the books besought Ambery that they might sleep, and Ambery bound them that they should." teaches ambery_variant.
   Relation reconciled(group).

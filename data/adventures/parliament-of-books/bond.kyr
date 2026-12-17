@@ -19,7 +19,7 @@ Module calamy "A Parliament of Books" {
   Rule bond_opens when hour(clock) == 7 and state(bond_bar, barred) { Assert state(bond_bar, open). }
   Initially Assert unlit(bond_floor). Initially Assert unlit(bond_loft).
   Relation bestiaryQuiet(group). Relation bestiaryResewn(group). Relation bestiaryBurned(group). Relation bestiaryStolen(group).
-  Discovery bestiary_unsewn "Thieves cut the Hithe Bestiary's thread for its gold, and it woke after six hundred years Sewn, and cannot get home.".
+  Discovery bestiary_unsewn "Thieves cut the Hithe Bestiary's thread for its gold, and it woke, and cannot get home.".
   Discovery bestiary_pages "Each of the Bestiary's beasts goes home if read its own page aloud: the manticore the third leaf, the bonnacon the ninth, the caladrius the twelfth.".
   Relation inPage(group).
   Query beastsOut() means (hour(clock) >= 21 or hour(clock) < 5) and not bestiaryQuiet(bestiary).
