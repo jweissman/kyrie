@@ -41,6 +41,14 @@ export class ModuleDeclarations {
       { kind: 'not', value: and(call('joinedAs', '?m', s), { kind: 'not', value: call('awake', '?m') }) });
     action.requires = and(action.requires, { kind: 'or', left: here, right: along });
   }
+  // Said to a parameter (`Speaker recruit.`: a word of the rules, said to whoever it binds, OR-9500): its grounding's
+  // speaker, never the schema's; its presence is its own Requires', as the rules write it.
+  private static speaking(action: Operator): boolean {
+    const said = action.parameters?.find(p => p.name === action.speaker);
+    if (!said) { return !!action.speaker; }
+    if (said.type !== 'group') { throw new Error(`Action ${action.id} is said to ${said.name}, who is no one`); }
+    action.addressee = said.name; delete action.speaker; return false;
+  }
   private static call(name: string, ...args: string[]): Predicate { return { kind: 'call', name, args }; }
   // A Rule written `once` happens the first time its condition holds, and never again: it keeps its own latch (262 of
   // 731 rules asserted a fact their own condition denied, a latch each wrote by hand: the architecture review's M2).
@@ -132,7 +140,7 @@ export class ModuleDeclarations {
         if (once && !latched) { WorldConstructs.once(module, action); }
         if (tried) { WorldConstructs.tried(module, action); } if (done) { WorldReceipts.lower(module, action); }
         if (action.answers && !latched) { WorldConstructs.answer(module, action, action.answers); }
-        if (action.speaker && !topic) { ModuleDeclarations.spoken(action, action.speaker); }
+        if (ModuleDeclarations.speaking(action) && !topic) { ModuleDeclarations.spoken(action, action.speaker!); }
         module.actions.push(action, ...again); break;
       }
       case 'localkind': case 'localspecies': case 'localpeople': case 'localcalling': break;

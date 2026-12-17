@@ -133,6 +133,7 @@ export class ActionSchemas {
         || !this.named(action, bindings, labels) ? this.label(action.name, bindings, labels)
         : `${action.name} (${this.named(action, bindings, labels)})`,
       requires: this.predicate(action.requires, bindings),
+      ...action.addressee && bindings[action.addressee] ? { speaker: bindings[action.addressee] } : {},
       ...(action.interrupt ? { interrupt: this.predicate(action.interrupt, bindings) } : {}),
       ...(action.meanwhile ? { meanwhile: action.meanwhile.map(c => this.call(c, bindings)) } : {}),
       ...(action.report ? { report: this.text(action.report, bindings) } : {}),
