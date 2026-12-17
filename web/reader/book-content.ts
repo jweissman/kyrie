@@ -25,8 +25,20 @@ export class BookContent {
   }
   // Not come (offline, a page built without the book): asked again the next time the books open.
   private static failed(script: HTMLScriptElement): void { BookContent.asked = false; script.remove(); }
-  // What the engine's pages of the book read from, as it has come.
+  // Read again, the author's server having rebuilt it from a changed file (AuthorLink, OR-9994): the page drawn anew
+  // where it stands, once the new content has come.
+  static reread(app: ReaderApp, stamp: string): void {
+    if (typeof document === 'undefined') { return; }
+    const script = document.createElement('script');
+    script.src = `${BookContent.src}?${encodeURIComponent(stamp)}`; script.async = true;
+    script.addEventListener('load', () => { script.remove(); BookContent.read(app); });
+    script.addEventListener('error', () => { script.remove(); });
+    document.head.append(script);
+  }
+  // What the engine's pages of the book read from, as it has come; and where the author's checkout is, where the
+  // author's server told it and Options shows the sources.
   static sources(app: ReaderApp): BookSources {
-    return { catalog: app.state.catalog, book: app.state.bookData };
+    return { catalog: app.state.catalog, book: app.state.bookData,
+      ...app.state.authoring && app.state.options.sources === 'shown' ? { authoring: app.state.authoring } : {} };
   }
 }

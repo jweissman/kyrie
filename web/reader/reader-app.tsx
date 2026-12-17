@@ -49,6 +49,8 @@ import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 import { FlightRecorder } from './flight-recorder';
 import type { Stall } from './engine-watchdog';
+import { AuthorLink } from './author-link';
+import type { Authoring } from '../../src/presentation/source-links';
 
 // begin: how a new game begins, asked over the title (see FirstChoice); closed: the game put away by Quit
 // (OpeningPages.closed); book: a page of the encyclopedia in the frame (BookPages, OR-2514).
@@ -80,6 +82,8 @@ export interface AppState {
   book?: string;
   // The encyclopedia's content, every entry a page of its own, once fetched (BookContent, OR-8504).
   bookData?: BookData;
+  // Where the author's checkout is, as the author's own server told it (AuthorLink, OR-9994); never on Pages.
+  authoring?: Authoring;
   // The crystal ball's report, as the engine read it (CrystalBall), and what was last done with it.
   ball?: { report: string[]; done?: 'copy' | 'record'; from?: BallFrom };
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.
@@ -182,6 +186,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // The keys' labels shown to a hand that can press them, on every page (OR-1560).
     KeyLabels.attach();
     ReaderOptions.apply(this.state.options);
+    AuthorLink.probe(this);
     this.booted = this.opening.boot();
   }
   override componentWillUnmount() { window.removeEventListener('keydown', this.keys.press); }

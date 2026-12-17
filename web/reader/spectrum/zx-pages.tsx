@@ -89,7 +89,7 @@ export class ZxPages {
   // encyclopedia where it is earned; the ways back.
   static options(app: ReaderApp): ZxParts {
     const frame = app.state.frame, read = !!frame && Surfaces.has(frame.screen, 'the_encyclopedia');
-    const page = OpeningPages.options(app.state.options, !!frame, read);
+    const page = OpeningPages.options(app.state.options, !!frame, read, !!app.state.authoring);
     const rows = page.rows.map(row => ZxPages.option(app, row));
     const back = frame ? app.pause : () => app.setState({ phase: 'title' });
     return { kind: 'page', id: 'options', title: page.ask, rows, lit: 0, back,

@@ -1,4 +1,5 @@
 import type { Figure } from '../creation/protocol';
+import type { Origin } from './source-links';
 
 // The encyclopedia's whole content as the book in the frame reads it (OR-8504: every entity its own page), written
 // at the site's build beside the book apart (encyclopedia/book.js: EncyclopediaData) and read as the books open.
@@ -6,7 +7,10 @@ import type { Figure } from '../creation/protocol';
 // wikilink's label kept and its entry among its refs; its plate the ink print (EncyclopediaPlates).
 export interface BookEntry { id: string; title: string; kind?: string; category?: string; text?: string[];
   parts?: [string, string][]; facts?: [string, string][]; rules?: string[]; refs?: string[]; plate?: string;
-  figure?: Figure }
+  figure?: Figure;
+  // Where it is read from, and each of its rules where that is an entry of its own (a creature's ability), for an
+  // author's way to the line (SourceLinks, OR-9994): never drawn but where the author's server is.
+  origin?: Origin; rulesFrom?: (Origin | null)[] }
 export interface BookSection { id: string; title: string; category?: string; intro?: string[]; entries?: BookEntry[];
   sections?: BookSection[] }
 export interface BookChapter { id: string; title: string; lede: string[]; sections: BookSection[] }

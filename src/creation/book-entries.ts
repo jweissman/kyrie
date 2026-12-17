@@ -5,6 +5,7 @@ import { Books, type BookChapter, type BookData, type BookEntry, type BookSectio
 import { Identity } from '../presentation/identity';
 import { BookFeats } from '../presentation/book-feats';
 import { BookGathering } from '../presentation/book-gathering';
+import { SourceLinks, type Authoring } from '../presentation/source-links';
 
 // Where an entry stands in the book: its chapter, its section and its place among the section's entries.
 interface Placed { entry: BookEntry; chapter: BookChapter; section: BookSection; at: number }
@@ -18,7 +19,8 @@ export class BookEntries {
   static chapter(id: string): string { return `chapter:${id}`; }
   static entry(id: string): string { return `entry:${id}`; }
   // The page a place in the book names (chapter:, section:, entry:), or none where the book holds no such place.
-  static page(at: string, book: BookData | undefined): Omit<EnginePage, 'hints'> | undefined {
+  // authoring: where the author's checkout is, given only where its sources are asked to be shown (OR-9994).
+  static page(at: string, book: BookData | undefined, authoring?: Authoring): Omit<EnginePage, 'hints'> | undefined {
     const [, kind, id] = /^(chapter|section|entry):(.+)$/.exec(at) ?? [];
     if (!kind || !id) { return undefined; }
     if (!book) { return BookEntries.waiting(); }
@@ -32,7 +34,7 @@ export class BookEntries {
       return s && BookEntries.section(s.section, s.chapter, s.parent);
     }
     const placed = index.entries.get(id) ?? BookEntries.base(id, index.entries);
-    return placed ? BookEntries.leaf(placed, index.entries) : BookEntries.untold();
+    return placed ? BookEntries.leaf(placed, index.entries, authoring) : BookEntries.untold();
   }
   // A thing filed under its kind (a fine longsword under the longsword, OR-7783's variants): the entry the id names
   // with its first words let go, one at a time.
@@ -125,15 +127,15 @@ export class BookEntries {
       rows: [...groups, ...entries, { id: 'back', label: up.label, act: { kind: 'book', at: up.at } }] };
   }
   // An entry's own page: its leaf, the entries either side, those it names, and its section.
-  private static leaf(p: Placed, all: Map<string, Placed>): Omit<EnginePage, 'hints'> {
+  private static leaf(p: Placed, all: Map<string, Placed>, authoring?: Authoring): Omit<EnginePage, 'hints'> {
     const e = p.entry, list = p.section.entries ?? [];
     const named: PageRow[] = (e.refs ?? []).flatMap(id => all.get(id) ? [{ id: `see:${id}`, label: all.get(id)!.entry.title,
       group: BookFeats.head(e.id, id), act: { kind: 'book', at: BookEntries.entry(id) } } as PageRow] : [])
       // A creature's feats first (OR-9725), then what it names besides.
       .sort((a, b) => Number(a.group !== BookFeats.feats) - Number(b.group !== BookFeats.feats));
     return { id: 'book', ask: e.title, chosen: named[0]?.id ?? (list.length > 1 ? 'next' : 'back'), back: 'back',
-      leaf: BookEntries.leafOf(e),
-      rows: [...named, ...BookEntries.turn(p, 1), ...BookEntries.turn(p, -1),
+      leaf: BookEntries.leafOf(e, authoring),
+      rows: [...named, ...BookEntries.source(e, authoring), ...BookEntries.turn(p, 1), ...BookEntries.turn(p, -1),
         BookEntries.lifted(p.section, p.chapter)
           ? { id: 'back', label: p.chapter.title, act: { kind: 'book', at: BookEntries.chapter(p.chapter.id) } }
           : { id: 'back', label: p.section.title, act: { kind: 'book', at: `section:${p.section.id}` } }] };
@@ -145,12 +147,22 @@ export class BookEntries {
     return other ? [{ id: by > 0 ? 'next' : 'before', label: `${by > 0 ? 'Next' : 'Before'}: ${other.title}`,
       act: { kind: 'book', at: BookEntries.entry(other.id) } }] : [];
   }
-  // What the page draws of an entry: its words, its parts under their heads, its facts and what it does in play.
-  static leafOf(e: BookEntry): BookLeaf {
+  // An author's way to the line an entry is read from (OR-9994, the owner's rope-works): a row that opens it in the
+  // editor, where the author's server says where the checkout is and Options shows the sources; else none.
+  static source(e: BookEntry, authoring?: Authoring): PageRow[] {
+    return authoring && e.origin ? [{ id: 'source', label: `Source: ${SourceLinks.label(e.origin)}`,
+      said: `Open ${e.origin.file}, line ${e.origin.line}, in the editor`,
+      act: { kind: 'read', href: SourceLinks.href(e.origin, authoring) } }] : [];
+  }
+  // What the page draws of an entry: its words, its parts under their heads, its facts and what it does in play; and
+  // for an author, where each of its rules is read from.
+  static leafOf(e: BookEntry, authoring?: Authoring): BookLeaf {
     const entry: CreationEntry = { facts: e.facts ?? [], rules: e.rules ?? [],
       text: [...(e.text ?? []).map(text => ({ text })),
         ...(e.parts ?? []).map(([heading, text]) => ({ heading, text }))] };
     return { entry, ...e.kind ? { kind: e.kind } : {}, ...e.category ? { emblem: e.category } : {},
-      ...e.plate ? { plate: e.plate } : {}, ...e.figure ? { figure: e.figure } : {} };
+      ...e.plate ? { plate: e.plate } : {}, ...e.figure ? { figure: e.figure } : {},
+      ...authoring && e.rulesFrom
+        ? { rulesFrom: e.rulesFrom.map(o => o ? SourceLinks.href(o, authoring) : null) } : {} };
   }
 }

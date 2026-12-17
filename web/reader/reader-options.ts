@@ -18,7 +18,7 @@ export class ReaderOptions {
         render: render ?? kept.render ?? this.usual.render, music: kept.music === 'on' ? 'on' : 'off',
         // Kept from before the music had a setting of its own (when Sound was the music): the sound on, the music off.
         sound: kept.music !== undefined && kept.sound === 'off' ? 'off' : 'on',
-        ...ReaderOptions.coloured(query, kept.colour) };
+        ...ReaderOptions.coloured(query, kept.colour), ...kept.sources === 'shown' ? { sources: 'shown' } : {} };
     } catch { return { ...this.usual, ...render ? { render } : {}, ...ReaderOptions.coloured(query) }; }
   }
   // The Spectrum's colour kept, or asked by the address for the visit (?colour=light|land|plain: a sheet's).

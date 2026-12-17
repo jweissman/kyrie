@@ -29,7 +29,7 @@ export class OptionsPage {
   static View({ app }: { app: ReaderApp }) {
     const options = app.state.options, named = Identity.named(app.props.query);
     const frame = app.state.frame, read = !!frame && Surfaces.has(frame.screen, 'the_encyclopedia');
-    const page = OpeningPages.options(options, !!frame, read), groups = [...new Set(page.rows.flatMap(r => r.group ?? []))];
+    const page = OpeningPages.options(options, !!frame, read, !!app.state.authoring), groups = [...new Set(page.rows.flatMap(r => r.group ?? []))];
     const ways = page.rows.filter(r => !r.group);
     return <PageFrame.View kind="options" className="opening options-page" attrs={{ 'data-mode': 'options' }}
       {...page.hints.theme === 'folio' ? { theme: page.hints.theme } : {}}

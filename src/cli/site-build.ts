@@ -148,6 +148,13 @@ export class SiteBuild {
       + 'return r.text();}).then(function(t){if(seen&&t&&t!==seen){location.reload();}seen=t||seen;})'
       + '.catch(function(){});},1000);})();</script>');
   }
+  // The author's page (scripts/author-serve.ts, OR-9994): the reader as the site has it, the console its front page,
+  // and the books beside it, which the author's server builds again as their files change.
+  static async author(out: string) {
+    await mkdir(out, { recursive: true });
+    await this.reader(out, true);
+    await this.page(out, '');
+  }
   // The page's stylesheets, in the order index.html links them: the foundations every phase shares (faces, colours,
   // type, surfaces, the shared controls); the lantern's ground, choices and books; the shell, title and creation; then
   // each composition of play; then the light the company carries, over all of them; last, the Spectrum's dress, which
