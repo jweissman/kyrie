@@ -30,3 +30,144 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     How: the figments' senses (data/rules/figments.kyr, OR-8585) the first shared law; light's level and sound's
       carrying next (OR-8334, OR-8348)
     When: M22-gamma, Game
+
+  @OR-9873 @P2 @requirement
+  Scenario: Zephyrwild brought over from Orsino
+    Wanted: Orsino's high-level spells brought over where the rules can play them: "I feel like we didn't actually bring
+      over all the high-level spells from Orsino" | the owner, 24 December (asks/2026-12-24-spells.md)
+    Spec: test/zephyrwild.test.ts
+    In: Zephyrwild, brought over from Orsino
+    Test: carries the caster and every ally, hasted, flying and enlightened, and no foe
+    Status: closed (24 Dec, spells-1224): the translator reads Orsino's ["self", "allies"] as the whole company
+      (party), and Zephyrwild (divine 8, Ocean) plays; the nineteen still missing are listed by level with what blocks
+      each (doc/architecture/mission-22/beta/spells-orsino.md), their blockers filed by shared mechanic (OR-9877 to
+      OR-9885)
+    When: M22-beta, Game
+
+  @OR-9874 @P2 @requirement
+  Scenario: The spells' structure as the SRD has it
+    Wanted: "a pass on SRD alignment of existing spell corpus" | the owner, 24 December (asks/2026-12-24-spells.md)
+    Spec: test/srd-spell-structure.test.ts
+    In: the spells' structure, as the SRD has it
+    Test: stands each spell of the pass at the SRD's school, and at its level where that moves no draw
+    Status: closed (24 Dec, spells-1224): 39 spells mended in data, 27 to the SRD's school and 19 to its level, where no
+      draw a life begins with moves and no creature casts it; structure passing 48 of 123 to 75. What each does is
+      Orsino's still (OR-9887)
+    When: M22-beta, Game
+
+  @OR-9875 @P2 @requirement
+  Scenario: The spells' levels and schools the SRD's where they move draws
+    Wanted: 28 spells stand at a level other than the SRD's, and 8 in another school, where moving them moves the draws
+      a life begins with (spells of the first three levels and cantrips) or what a creature casts: Haste (5 to 3),
+      Invisibility (6 to 2), Enlarge (4 to 1), False Life (4 to 2), Prismatic Spray (2 to 7), Mind Blank (2 to 8), Curse
+      (0 to 3, sixteen creatures), Heal (5 to 6, five creatures), Dancing Lights (an illusionist's cantrip, evocation) …
+      (spells-orsino.md). How: measure each move's draws (the creation pins, SpellSelection's ranked draw) and its
+      casters (Battle's level gate) first, then land them in one batch with the kept traces re-pinned | spells-1224
+    Status: open (24 Dec); blocked by its generation impact, unmeasured
+    When: M22-beta, Game
+
+  @OR-9876 @P3 @direction
+  Scenario: Two traditions against the SRD's class lists
+    Wanted: 19 spells are on no list of the class their tradition stands for: the druid's prayers (Barkskin, Entangle,
+      Spike Growth, Goodberry, Hold Animal), a wizard's spell Orsino gives to clerics (Cloudkill, Stoneskin, Vampiric
+      Touch, Sunburst …), a cleric's given to mages (Augury, Earthquake, Fire Storm, Silence, Glyph of Warding). Kyr has
+      arcane and divine where the SRD has a list a class; whether a druid's list and the bard's come apart is a
+      direction, not a defect | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-gamma, Game
+
+  @OR-9877 @P2 @requirement
+  Scenario: A spell turned back on its caster
+    Wanted: Spellturning (arcane 7), Shadow Form (divine 8) and Perfect Turning (arcane 9) lay Orsino's spellturn: a
+      spell aimed at the holder is turned back on its caster, one time in two (three in four for the greater). Kyr has
+      the damage reflected (reflect) but no spell turned. Wanted: a spell's aim turned by a condition, three spells
+      brought over by it | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9878 @P2 @requirement
+  Scenario: A creature in another form
+    Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a
+      creature's statistics, blows and hit points with a form's (Orsino's effectiveStats, effectiveWeapon,
+      recalculateHp); Kyr's conditions only add to them. Wanted: a form as a condition that stands in for the body's
+      statistics while it lasts, the three brought over by it | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-gamma, Game
+
+  @OR-9879 @P2 @requirement
+  Scenario: Figments that fight
+    Wanted: Minor Image (arcane 0), Image (arcane 4) and Weird (arcane 9) summon with Orsino's phantasmal aspect: a
+      figure that fights until it is seen through. Kyr's summons are real; its figments deceive the senses
+      (data/rules/figments.kyr, OR-8585) and do not fight. Wanted: a phantasmal summon, its blows those of a figment,
+      the three brought over by it | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-gamma, Game
+
+  @OR-9880 @P3 @requirement
+  Scenario: Riders on every blow, and auras
+    Wanted: Toxicity (divine 4) and Greater Toxicity (divine 8) add poison damage to every blow the holder lands
+      (bonusPoisonDamage), and Electrostatic Field (divine 7) strikes whoever comes near (onEnemyEnter). Kyr's bonus
+      damage is untyped, and it has no moment for an enemy coming near. Wanted: typed bonus damage and that moment, the
+      three brought over by them | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-gamma, Game
+
+  @OR-9881 @P3 @requirement
+  Scenario: A spell that makes a thing
+    Wanted: Goodberry (divine 0) and Create Poison (divine 2) put a thing in the caster's hands (Orsino's acquireItem);
+      Kyr's spells make no item. Wanted: a spell's effect that makes a thing, carried after, the two brought over by it
+      | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9882 @P2 @requirement
+  Scenario: Dispel Magic
+    Wanted: Dispel Magic (arcane 2; the SRD's third) ends every condition on one, friend or foe; Kyr's targets are a
+      side's, never any one. Wanted: a target at any one, and the SRD's dispel (a caster-level check against each
+      spell's), the spell brought over at the SRD's level | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9883 @P3 @requirement
+  Scenario: Time Stop
+    Wanted: Time Stop (arcane 8; the SRD's ninth) gives the caster turns no one else has (extraTurns), with no reaction
+      answering them; Kyr's turns come in order only. Wanted: turns taken outside the order, the spell brought over at
+      the SRD's level | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-gamma, Game
+
+  @OR-9884 @P2 @requirement
+  Scenario: Maze
+    Wanted: Maze (arcane 8) banishes a foe to a labyrinth (its condition, mazed, plays), but never an inanimate one
+      (Orsino's notTrait); the effect language names the creatures an effect touches ("only on undead"), never those it
+      spares. Wanted: an effect barred by a trait ("not on inanimate"), and Maze brought over by it: the cheapest of the
+      missing | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-9885 @P3 @requirement
+  Scenario: Mind Reading
+    Wanted: Mind Reading (arcane 3; the SRD's Detect Thoughts, second) lets the caster read thoughts (readThoughts), a
+      modifier no fight reads. Wanted: it said as what it is, a knowing of a mind in conversation (the insight a talk
+      offers), and brought over there | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-gamma, Game
+
+  @OR-9887 @P2 @requirement
+  Scenario: The spells' resolution as the SRD has it
+    Wanted: Of the 123 spells with an SRD counterpart, 83 fail in what is rolled and what it does: duration 66 differ,
+      the difficulty 54, the target 53, the save 42, spell resistance 35, the dice 26 (bun scripts/srd-fidelity.ts).
+      Each converted as a proof case with its behaviour test (srd-proving-cases.md), as the 39 proved were; the most
+      cast first. Range is not measured: Kyr's field has no distances | spells-1224 (spells-orsino.md)
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  Scenario: carries the caster and every ally, hasted, flying and enlightened, and no foe
+    Spec: test/zephyrwild.test.ts
+    In: Zephyrwild, brought over from Orsino
+    Test: carries the caster and every ally, hasted, flying and enlightened, and no foe
+
+  Scenario: stands each spell of the pass at the SRD's school, and at its level where that moves no draw
+    Spec: test/srd-spell-structure.test.ts
+    In: the spells' structure, as the SRD has it
+    Test: stands each spell of the pass at the SRD's school, and at its level where that moves no draw
