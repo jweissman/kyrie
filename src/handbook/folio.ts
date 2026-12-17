@@ -76,8 +76,8 @@ export class Folio {
   // way back puts it away (the owner, 14 December: the encyclopedia's own rail and front door, never the game's menu),
   // and the book's head starts near the top of its frame.
   static readonly book = `${Folio.fonts}
-:root { --safe-t: max(10vh, calc(env(safe-area-inset-top) + 8px)); --safe-r: max(10vw, calc(env(safe-area-inset-right) + 8px));
-  --safe-l: max(10vw, calc(env(safe-area-inset-left) + 8px)); --folio-x: clamp(18px, 3.4vw, 48px);
+:root { --safe-t: max(clamp(12px, 4vh, 40px), env(safe-area-inset-top)); --folio-x: clamp(18px, 6vw, 96px);
+  --safe-r: max(var(--folio-x), env(safe-area-inset-right)); --safe-l: max(var(--folio-x), env(safe-area-inset-left));
   --ease: cubic-bezier(.2, .7, .2, 1); }
 html, body { margin: 0; height: 100%; background: ${Folio.ink.paper}; }
 /* The paper under the whole page (the owner, 29 November: "it needs to take up the whole page"), its head on it. */
@@ -86,10 +86,7 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0;
   padding: var(--safe-t) var(--safe-r) 12px var(--safe-l); font: 400 13px/1.35 var(--do); }
 .within .head { padding-top: 12px; flex-wrap: nowrap; }
-.within .head .sheets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-/* A line of tabs that scrolls fades at its ends rather than cutting a word at the edge. */
-.within .head .sheets { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.within .head .sheets { flex-wrap: nowrap; overflow-x: auto; }
 .head .back-to { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 0;
   margin-right: 6px; border-right: 1px solid ${Folio.ink.rule}; color: ${Folio.ink.ink}; text-decoration: none; }
 .head .back-sign { font-size: 15px; opacity: .7; }
@@ -122,9 +119,8 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
   }
   static readonly plates = `
 .keys { position: absolute; width: 0; height: 0; overflow: hidden; }
-.entry .painting { float: right; width: 168px; height: 168px; margin: -2px -10px 6px 14px; padding: 0; border: 0;
+.entry .painting { float: right; width: min(44%, 168px); height: auto; margin: 4px 0 12px 16px; padding: 0; border: 0;
   background: none; image-rendering: auto; }
-@media (max-width: 560px) { .entry .painting { width: 112px; height: 112px; margin: 0 -6px 4px 10px; } }
 `;
   // A book built beside the game, the handbooks: on the paper across the whole page, as the encyclopedia is (the owner,
   // 29 November: "it needs to take up the whole page"), its words within a measure in the middle of it.

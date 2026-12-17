@@ -5,13 +5,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
+import { EncyclopediaBooks } from '../src/handbook/encyclopedia-books';
 import { MonoBrowser } from './support/mono-browser';
 
 // The Encyclopedia in parchment and ink (the owner, 14 November, CN-11: "a coherent parchment-and-ink design,
 // harmonize its illustrations with that surface, and check readability on tablet"), at an iPad's size either way up:
 // it opens, its title page and a chapter read (their body text in ink on the paper at a contrast to read by, at a
-// size and a measure to read at), nothing is wider than the screen, and an illustration is a plate printed onto the
-// page (multiplied into it, in sepia, framed). Screenshots to KYRIE_ENCYCLOPEDIA_SHOTS where it is given
+// size and a measure to read at), nothing is wider than the leaf, and an illustration is an unframed ink plate.
+// Screenshots to KYRIE_ENCYCLOPEDIA_SHOTS where it is given
 // (aesthetic/encyclopedia/).
 class Book {
   static async shot(page: Page, name: string) {
@@ -35,9 +36,11 @@ class Book {
       const [a, b] = [lum(style.color), lum(rgb)];
       const ch = p.getBoundingClientRect().width / (parseFloat(style.fontSize) * .5);
       return { contrast: Math.round(((Math.max(a, b) + .05) / (Math.min(a, b) + .05)) * 10) / 10,
-        size: parseFloat(style.fontSize), measure: Math.round(ch),
-        wide: document.documentElement.scrollWidth > innerWidth + 1 };
+        size: parseFloat(style.fontSize), measure: Math.round(ch) };
     }, selector);
+  }
+  static overflow(page: Page) {
+    return page.locator('.leaf').evaluate(leaf => leaf.scrollWidth - leaf.clientWidth);
   }
 }
 
@@ -56,7 +59,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       await page.goto(`file://${join(site, 'encyclopedia', 'wonders.html')}`);
       const article = page.locator('#wonder-celestial-observatory');
       const name = await article.locator('h3').innerText();
-      await article.getByRole('link', { name: `Read ${name}` }).click();
+      await article.locator('h3').getByRole('link', { name, exact: true }).click();
       expect(await page.locator('main h1').innerText()).toBe(name);
       expect(await page.locator('main article').count()).toBe(1);
       expect(await page.getByRole('navigation', { name: 'Chapters' }).count()).toBe(1);
@@ -89,6 +92,49 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     } finally { await page.close(); }
   }, 30000);
 
+  it.each([[1280, 800], [390, 844]] as const)('fits every chapter opening in the leaf at %ix%i', async (width, height) => {
+    const page = await browser.newPage({ viewport: { width, height } });
+    try {
+      for (const id of EncyclopediaBooks.books.flatMap(b => b.chapters)) {
+        await page.goto(`file://${join(site, 'encyclopedia', `${id}.html`)}`);
+        const title = EncyclopediaBooks.title(id);
+        expect(await page.locator('.chapter-head h1').innerText()).toBe(title);
+        expect(await Book.overflow(page), `${title} overflows the leaf at ${width}px`).toBeLessThanOrEqual(1);
+        expect(await page.locator('.sheets [aria-current="page"]').innerText()).toBe(title);
+      }
+    } finally { await page.close(); }
+  }, 60000);
+
+  it('keeps chapter search visible on a phone and opens spells from the contents and the table', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.goto(`file://${join(site, 'encyclopedia', 'magic.html')}`);
+      const contents = page.locator('#chapter-contents');
+      expect(await contents.getAttribute('open')).toBeNull();
+      expect(await page.getByRole('searchbox', { name: 'Search chapter' }).isVisible()).toBe(true);
+      await contents.locator('summary').first().click();
+      await contents.getByRole('link', { name: 'Spells by calling and level' }).click();
+      expect(new URL(page.url()).hash).toBe('#spells-by-calling');
+      const spell = page.locator('#spells-by-calling').getByRole('link', { name: 'Charm Person', exact: true }).last();
+      await spell.click();
+      expect(await page.locator('main h1').innerText()).toBe('Charm Person');
+      expect(new URL(page.url()).searchParams.get('entry')).toBe('ability-charm');
+    } finally { await page.close(); }
+  }, 30000);
+
+  it('lets a creature plate and its facts each take their own line on a phone', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.goto(`file://${join(site, 'encyclopedia', 'creatures.html')}?entry=species-tyrant`);
+      const plate = await page.locator('article .painting').boundingBox();
+      const facts = await page.locator('article .creature-facts').boundingBox();
+      expect(plate).not.toBeNull();
+      expect(facts).not.toBeNull();
+      expect(facts!.y).toBeGreaterThanOrEqual(plate!.y + plate!.height);
+      expect(await Book.overflow(page)).toBeLessThanOrEqual(1);
+    } finally { await page.close(); }
+  }, 30000);
+
   it.each([[820, 1180], [1180, 820]] as const)('at %ix%i reads, and holds to the screen', async (width, height) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -100,7 +146,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       await page.goto(`file://${join(site, 'encyclopedia', `${book}.html`)}`);
       const lede = await Book.read(page, '.landing .lede');
       expect(lede.contrast).toBeGreaterThanOrEqual(7);
-      expect(lede.wide).toBe(false);
+      expect(await Book.overflow(page)).toBeLessThanOrEqual(1);
       chapters.push(...await page.locator('.contents a.chapter').evaluateAll(as => as.map(a => (a as HTMLAnchorElement).href)));
     }
     // A chapter with pictures: the creatures.
@@ -116,7 +162,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     expect(entry.contrast).toBeGreaterThanOrEqual(7);
     expect(entry.size).toBeGreaterThanOrEqual(16);
     expect(entry.measure).toBeLessThanOrEqual(90);
-    expect(entry.wide).toBe(false);
+    expect(await Book.overflow(page)).toBeLessThanOrEqual(1);
     // The plate printed on the paper in its ink (OR-8507: scripts/ink-plates.py), laid as it is: no blend or filter,
     // no frame (the owner, 29 November: "bound off with as few borders as we can"), and never faded or feathered at its
     // edge (the owner, 2 December: "should never be faded out/feathered on top").

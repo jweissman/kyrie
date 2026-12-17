@@ -129,7 +129,7 @@ export class TitlePage {
         // The studio's mark plays whole unless it is skipped on purpose: held at its Skip, or Escape (the owner, 17
         // November: a stray touch had cut it, or landed on New game).
         if (beat === 'ident' && !(e instanceof KeyboardEvent && e.key === 'Escape')) { return; }
-        if (beat === 'reveal' && e.type === 'pointerdown' && (e.target as Element | null)?.closest?.('.way-in')) {
+        if (beat === 'reveal' && e.type === 'pointerdown' && TitlePage.reveals(e)) {
           go('ready'); return;
         }
         // And the keys' Enter or Space on the way they are on, as it comes up: that way's press, as a hand's would be.
@@ -184,6 +184,11 @@ export class TitlePage {
   }
   // How long after the press is let go its click may still come, in milliseconds.
   static readonly swallowed = 350;
+  // The reveal may leave the title's ways under a hand. A rail mark is a way too: let its click answer the mark, rather
+  // than swallowing the first press as though it had only skipped the reveal.
+  static reveals(e: Event): boolean {
+    return !!(e.target as Element | null)?.closest?.('.way-in, .title-mark');
+  }
   private static shown = false;
   // The beat the title begins at, by the engine's rule (OpeningPages.stabbed): the studio's mark where the engine is
   // starting with the page and the mark is to be played; the title coming up where it is starting but the mark was

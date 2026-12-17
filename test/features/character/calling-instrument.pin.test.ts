@@ -65,7 +65,7 @@ describe('Character › The calling as an instrument', () => {
     const step = made().state().steps.find(s => s.id === 'calling')!;
     const note = renderToStaticMarkup(createElement(CallingNote.View, { cards: step.cards, lit: 'monk', section: 'Callings' }));
     expect(note).toMatch(/^<aside class="calling-note" data-region="note" data-note="monk"/);
-    expect(note).toContain('<span>The Encyclopedia of Imbar</span><span>Callings</span>');
+    expect(note).toContain('<span>The Imbarion</span><span>Callings</span>');
     expect(note).toContain('data-region="statbox"');
     // Its six alone, no lines nor levels (OR-8371), and its whole account without heads, as the encyclopedia tells it
     // (the owner, 13 December: "much more encyclopedia content … as notes on the class selection page").

@@ -81,7 +81,8 @@ describe('Character › A calling\'s figure, the design system\'s', () => {
     const book = new Encyclopedia(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon), []);
     const html = new EncyclopediaHtml(book), callings = html.chapter(book.chapters.find(c => c.id === 'callings')!);
     for (const id of making.callings) {
-      const head = new RegExp(`<article class="item entry calling-page" id="class-${id}"><h3>(<svg[^]*?</svg>)`).exec(callings);
+      const head = new RegExp(`<article class="item entry calling-page" id="class-${id}"><h3><a class="entry-name" href="\\?entry=class-${
+        id}">(<svg[^]*?</svg>)`).exec(callings);
       expect([id, drawn(head?.[1] ?? '')]).toEqual([id, [['icon', 32, 32]]]);
       expect(head![1]).toContain(`href="../paintings/figures/callings.png" x="0" y="${-64 * making.figures.cells.indexOf(id)}"`);
     }

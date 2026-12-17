@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import type { CreationCard } from '../../../src/creation/creation-flow';
 import { Typography } from '../../../src/presentation/typography';
 import { CreationCards } from './creation-cards';
+import { Identity } from '../../../src/presentation/identity';
 
 // The encyclopedia's note on what is attended to (the owner, 2 December: "an editorial and intellectual accompaniment
 // to the player's attention … That content should remain stable until the player directs their attention elsewhere.
@@ -20,7 +21,7 @@ export class CallingNote {
     const entry = card.entry;
     return <aside ref={at} className="calling-note" data-region="note" data-note={card.id} aria-live="polite"
       aria-label={`${card.name}, from the encyclopedia`}>
-      <header className="note-running"><span>The Encyclopedia of Imbar</span><span>{section}</span></header>
+      <header className="note-running"><span>{Identity.books}</span><span>{section}</span></header>
       <div className="note-body" key={card.id}>
         <h2 className="note-title">{Typography.curl(card.name)}</h2>
         {/* Its six at a glance (the owner's playtest, 12 December, night, OR-8371), and its whole account beneath

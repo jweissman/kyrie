@@ -94,7 +94,7 @@ export class EncyclopediaContents {
 /* The emblems: ink on nothing at the text's size (OR-7171), multiplied into the paper so that they are its ink. */
 img.mark, .card-emblem { filter: url(#emblem-ink); }
 img.mark { display: inline-block; width: 1.45em; height: 1.45em; margin: 0 .35em 0 0; vertical-align: -.38em; }
-.part-of a { display: inline-flex; align-items: center; gap: 2px; color: var(--dim); }
+.part-of a { color: var(--dim); }
 .part-of img.mark { width: 26px; height: 26px; }
 h2 img.mark, h3 img.mark { width: 1.6em; height: 1.6em; vertical-align: -.45em; }
 .entry .kind img.mark { width: 22px; height: 22px; vertical-align: -7px; margin-right: 6px; }
@@ -105,13 +105,12 @@ td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .book { margin: 0 0 40px; } .book > h2 { margin: 0; font: 400 30px/1.2 var(--told); }
 .book > .lede { margin: 4px 0 12px; font: 400 15px/1.5 var(--do); color: var(--dim); }
 .part-of .sep { color: var(--dim); }
-.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px 44px;
+.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 6px 44px;
   border-top: 1px solid var(--rule); }
 .part { padding: 16px 0 14px; border-bottom: 1px solid var(--hair); }
-.part h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font: 600 15px/1.2 var(--do);
+.part h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 600 15px/1.2 var(--do);
   letter-spacing: .16em; text-transform: uppercase; }
 .part img.part-mark { width: 64px; height: 64px; margin: 0; vertical-align: middle; }
-.part h3 { margin-bottom: 14px; }
 .chapters { list-style: none; padding: 0; margin: 0; } .chapters > li { margin: 0 0 10px; }
 .chapters .chapter { display: flex; align-items: baseline; gap: 10px; font: 400 21px/1.25 var(--told); }
 .chapters .chapter:hover { text-decoration: underline 1px var(--ink); text-underline-offset: 3px; }
@@ -120,13 +119,10 @@ td img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 .heads { list-style: none; margin: 6px 0 0; padding: 0; font: 400 14.5px/1.9 var(--do); color: var(--dim); }
 .heads ol { list-style: none; margin: 0 0 2px; padding-left: 18px; }
 .toc details { margin: 0 0 4px 4px; } .toc summary { cursor: pointer; color: var(--dim); font-size: 13px; }
+#chapter-contents { margin-left: 0; } #chapter-contents > summary { font-size: 16px; margin-bottom: 8px; }
 .toc .members { padding-left: 12px; } .toc .member a { color: var(--dim); }
-.heads a { display: inline-flex; align-items: center; gap: 5px; color: var(--dim); white-space: nowrap; vertical-align: middle; }
+.heads a { color: var(--dim); overflow-wrap: anywhere; }
 .heads .sep { vertical-align: middle; } .heads a:hover { color: var(--ink); }
-.heads img.mark { width: 22px; height: 22px; vertical-align: 0; margin: 0; flex: none; }
-.card.big .card-emblem { width: 88px; height: 88px; margin: -4px 0 10px -6px; }
-@media (max-width: 640px) { .parts { grid-template-columns: 1fr; }
-  .card.big { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; }
-  .card.big .card-emblem { width: 56px; height: 56px; margin: 0; } .card.big :is(.n, .figures) { flex-basis: 100%; } }
+.heads img.mark { width: 22px; height: 22px; vertical-align: -6px; }
 `;
 }

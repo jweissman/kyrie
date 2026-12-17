@@ -124,6 +124,15 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
       expect([s.id, toc.includes(`href="#${HandbookHtml.anchor(s.id)}"`)]).toEqual([s.id, true]);
     }
   });
+  it('signs the front door and each book with the encyclopedia name and the game\'s book glyph', () => {
+    const title = /<p class="over imprint(?: masthead)?">([^]*?)<\/p>/;
+    const front = title.exec(html.landing())?.[1] ?? '';
+    expect(front).toContain(Emblems.svg('the_book'));
+    expect(front).toContain('The Imbarion');
+    for (const book of EncyclopediaBooks.books) {
+      expect(title.exec(html.bookPage(book))?.[1]).toBe(`<a href="index.html">${front}</a>`);
+    }
+  });
   it('heads the creatures\' orders and the wonders\' kinds by their emblems, and an entry\'s kind line by its own', () => {
     const creatures = book.chapters.find(c => c.id === 'creatures')!;
     const orders = Walk.all(creatures.sections).filter(s => s.id.startsWith('species-'));
@@ -146,7 +155,8 @@ describe('the encyclopedia organised by them (OR-7171)', () => {
     // The mystic, one calling with the monk (the owner, 9 December), has no cell of the sheet: its line glyph.
     expect(peoples).not.toMatch(/<a href="callings\.html\?entry=class-(?!mystic)[a-z]+"><svg/);
     // A people has no drawing: its line glyph by its name.
-    expect(peoples).toMatch(/<h3><svg class="emblem"[^>]*><path[^>]*\/><\/svg>Human<\/h3>/);
+    expect(peoples).toMatch(new RegExp('<h3><a class="entry-name" href="\\?entry=ancestry-human">'
+      + '<svg class="emblem"[^>]*><path[^>]*/></svg>Human</a></h3>'));
   });
   // Printed in the book's ink since OR-8507 (scripts/ink-plates.py): laid on the paper as it is, no filter or blend.
   it('prints a creature\'s plate whole in the book\'s ink, never masked, filtered or faded at its edge', () => {

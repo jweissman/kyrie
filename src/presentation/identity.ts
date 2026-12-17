@@ -12,6 +12,10 @@ export class Identity {
   // The line set with the game's name on the title, small, under it: what the game is (the owner, 25 November, OR-529:
   // "some real text there again: 'A History of Emprise' or similar").
   static readonly line = 'A History of Emprise';
+  // The books' own name, wherever they are read (the owner, 5 December: "The Imbarion Cyclopaedia"; 21 December: "a
+  // clearer brand identity … perhaps it's the 'Imbarion'"; OR-7720), and the line set under it.
+  static readonly books = 'The Imbarion';
+  static readonly booksLine = 'A Cyclopaedia of Imbar, in three books';
   // The studio's: Kyr's own (the owner, 28 November, evening: "I like the idea of Kyr having it's own studio stab and
   // then 'Westernesse' having a tiny stab afterwards"), the language the game is written in; its stab the Atlas's
   // indicator rising and its console lit (Ident).
