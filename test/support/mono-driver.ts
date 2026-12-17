@@ -60,12 +60,24 @@ export class MonoDriver {
   static async hold(page: Page, selector: string) {
     const at = page.locator(selector).first();
     await at.evaluate(e => e.scrollIntoView({ block: 'center' }));
-    const b = (await at.boundingBox())!, cdp = await page.context().newCDPSession(page);
+    const b = (await at.boundingBox())!;
+    if (page.context().browser()?.browserType().name() !== 'chromium') { return MonoDriver.pointed(page, at, b); }
+    const cdp = await page.context().newCDPSession(page);
     const point = [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }];
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point });
     await page.waitForTimeout(await MonoDriver.holds(at));
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await cdp.detach();
+  }
+  // The same long press where there is no CDP (WebKit's lane, OR-9664): a touch's pointer events on the control, as a
+  // finger's arrive, then the click that follows its lift.
+  private static async pointed(page: Page, at: ReturnType<Page['locator']>, b: { x: number; y: number; width: number;
+    height: number }) {
+    const point = { pointerType: 'touch', isPrimary: true, button: 0, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 };
+    await at.dispatchEvent('pointerdown', { ...point, buttons: 1 });
+    await page.waitForTimeout(await MonoDriver.holds(at));
+    await at.dispatchEvent('pointerup', { ...point, buttons: 0 });
+    await at.dispatchEvent('click', point);
   }
   private static none(): void { /* nothing to put away */ }
   // A control pressed as a player would: clicked, once (a journey had been held, OR-111, until OR-185); held past the
