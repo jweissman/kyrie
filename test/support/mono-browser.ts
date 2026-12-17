@@ -30,7 +30,20 @@ export class MonoBrowser {
     await page.waitForFunction(() => 'kyrieMono' in window, null, { timeout: 120000 });
     await page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed, ...origin ? { origin } : {},
       party: [{ name: 'Wenna', raceId: 'human', classId }] })})`);
-    await page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
+    await MonoBrowser.entered(page, ['explore'], 180000);
+  }
+  // Play entered (the modes asked: a scene, or a told opening), or the engine's failure as the page says it, at once: a
+  // life whose setting out had failed ("Maximum call stack size exceeded", OR-9640) was waited on for two and three
+  // minutes a spec, its words said nowhere. The mode as the page holds it (kyrieMono.inspect), then as it is drawn.
+  static async entered(page: Page, modes: string[] = ['explore', 'prologue'], timeout = 120000): Promise<void> {
+    type Mono = { kyrieMono?: { inspect(): { mode: string; error: string } } };
+    await page.waitForFunction(m => {
+      const s = (window as unknown as Mono).kyrieMono?.inspect();
+      return !!s && (m.includes(s.mode) || !!s.error);
+    }, modes, { timeout });
+    const error = await page.evaluate(() => (window as unknown as Mono).kyrieMono!.inspect().error);
+    if (error) { throw new Error(`play was not entered: the page says "${error}"`); }
+    await page.waitForSelector(modes.map(m => `[data-mode="${m}"]`).join(', '), { timeout: 30000 });
   }
   // The address with the painted page asked for, where it asks for no rendering: the Spectrum is the default (the
   // owner, 29 November), and these specs test the painted dress.

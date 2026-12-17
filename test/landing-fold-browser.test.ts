@@ -18,7 +18,7 @@ class Fold {
     await page.waitForFunction(() => 'kyrieMono' in window, null, { timeout: 120000 });
     await page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed: 's0',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', backgroundId: 'soldier' }], opening: 'none' })})`);
-    await page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
+    await MonoBrowser.entered(page, ['explore'], 180000);
   }
   static async act(page: Page, command: string) {
     await page.evaluate(`window.kyrieMono.act(${JSON.stringify(command)}, ${JSON.stringify(command)})`);

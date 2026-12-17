@@ -2453,6 +2453,8 @@
     "test/start-census.test.ts": 19800,
     "test/small/town-encounters-drawn.test.ts": 3570,
     "test/small/host-let-go.test.ts": 2620,
-    "test/small/lint-changed.test.ts": 360
+    "test/small/lint-changed.test.ts": 360,
+    "test/small/ledger-many.test.ts": 1230,
+    "test/start-worker-stack.test.ts": 7530
   }
 }
