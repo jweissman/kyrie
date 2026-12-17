@@ -34,7 +34,9 @@ export class MonoBrowser {
   }
   // Play entered (the modes asked: a scene, or a told opening), or the engine's failure as the page says it, at once: a
   // life whose setting out had failed ("Maximum call stack size exceeded", OR-9640) was waited on for two and three
-  // minutes a spec, its words said nowhere. The mode as the page holds it (kyrieMono.inspect), then as it is drawn.
+  // minutes a spec, its words said nowhere. The mode as the page holds it (kyrieMono.inspect), then as it is drawn:
+  // the painted page by its mode (data-mode), the Spectrum by its screen's template (Spectrum.template: the opening a
+  // page, play another), as it draws no data-mode (way-out's Spectrum cases had waited 30 s on one, entered all along).
   static async entered(page: Page, modes: string[] = ['explore', 'prologue'], timeout = 120000): Promise<void> {
     type Mono = { kyrieMono?: { inspect(): { mode: string; error: string } } };
     await page.waitForFunction(m => {
@@ -43,7 +45,12 @@ export class MonoBrowser {
     }, modes, { timeout });
     const error = await page.evaluate(() => (window as unknown as Mono).kyrieMono!.inspect().error);
     if (error) { throw new Error(`play was not entered: the page says "${error}"`); }
-    await page.waitForSelector(modes.map(m => `[data-mode="${m}"]`).join(', '), { timeout: 30000 });
+    await page.waitForSelector(MonoBrowser.drawn(modes), { timeout: 30000 });
+  }
+  // What either client draws in these modes of play.
+  static drawn(modes: string[]): string {
+    const zx: Record<string, string> = { explore: '.zx:not([data-template="page"])', prologue: '.zx[data-template="page"]' };
+    return modes.flatMap(m => [`[data-mode="${m}"]`, ...zx[m] ? [zx[m]] : []]).join(', ');
   }
   // The address with the painted page asked for, where it asks for no rendering: the Spectrum is the default (the
   // owner, 29 November), and these specs test the painted dress.

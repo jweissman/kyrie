@@ -15,6 +15,21 @@ import { MonoBrowser } from './support/mono-browser';
 // for it, and that page had none).
 class Opening {
   static beat(page: Page) { return page.locator('[data-beat]').first().getAttribute('data-beat'); }
+  // The way on pressed, or what the page shows in its place: the nightly of 17 December (50006601706) waited 30 s on
+  // a way on that was not drawn, and said nothing of what was.
+  static async on(page: Page) {
+    const on = page.locator('.prologue-page .go-on').first();
+    if (await on.waitFor({ timeout: 15000 }).then(() => true, () => false)) { await on.click(); return; }
+    const shown = await page.evaluate(() => {
+      const s = (window as unknown as { kyrieMono: { inspect(): { mode: string; pending: boolean; error: string;
+        place?: { id: string }; log: unknown[] } } }).kyrieMono.inspect();
+      const article = document.querySelector('#page');
+      return { mode: s.mode, pending: s.pending, error: s.error, place: s.place?.id, page: article?.getAttribute('data-page'),
+        beat: document.querySelector('[data-beat]')?.getAttribute('data-beat'), log: s.log.slice(-2),
+        words: (article?.textContent ?? '').replace(/\s+/g, ' ').slice(0, 400) };
+    });
+    throw new Error(`the opening's way on is not drawn; the page shows ${JSON.stringify(shown)}`);
+  }
   // From now, each page of the opening as it comes and how long it stood, until the place comes or ms pass.
   static stood(page: Page, ms: number) {
     return page.evaluate(long => new Promise<{ beat: string; ms: number }[]>(done => {
@@ -54,7 +69,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
     // On through the beats by the way on, to the meeting on the road.
     for (let i = 0; i < 8 && await Opening.beat(page) !== 'meeting'; i++) {
       await page.waitForTimeout(1600);
-      await page.locator('.prologue-page .go-on').first().click();
+      await Opening.on(page);
     }
     expect(await Opening.beat(page)).toBe('meeting');
     await page.waitForTimeout(800);
