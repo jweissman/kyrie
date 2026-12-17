@@ -147,7 +147,8 @@ export class OrsinoTranslate {
       return { target: 'random enemies', count: /^\d+$/.test(text) ? { kind: 'literal', value: Number(text) } : { kind: 'deem', expression: text } };
     }
     const map: Record<string, Target> = { enemy: 'enemy', enemies: 'enemies', self: 'self', ally: 'ally',
-      'self,ally': 'ally', allies: 'allies', party: 'party', deadAlly: 'dead ally' };
+      // The caster and every ally is the whole company (Zephyrwild: OR-9873).
+      'self,ally': 'ally', 'self,allies': 'party', allies: 'allies', party: 'party', deadAlly: 'dead ally' };
     const found = map[t.join(',')];
     return found ? { target: found } : { error: `Target ${t.join(', ')} is not a Kyr target.` };
   }
