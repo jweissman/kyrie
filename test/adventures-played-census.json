@@ -2,7 +2,7 @@
  "about": "The adventures played census's ratchet (test/support/adventure-census; test/adventures-played-census-1…4 play it, test/small/adventures-played-held reads it whole): of every province the first town leads to, how many a life led by its lead enters and how many it plays from the way in to one of its endings; each it does not end named with its row in doc/architecture/bugs.md and its stall as last read. The counts only rise: one mended comes off the list, and its count goes up.",
  "adventures": 59,
  "entered": 59,
- "ended": 25,
+ "ended": 29,
  "stalls": {
   "borrowedbell": {
    "row": "OR-8689",
@@ -28,11 +28,6 @@
    "row": "OR-7258",
    "entered": true,
    "stall": "steps at no_gate (To the House of the Waiting | To the market road | To the Shift Market | To the Weirs | a longsword: Set down here)"
-  },
-  "goingbank": {
-   "row": "OR-7255",
-   "entered": true,
-   "stall": "nothing new in 72 hours at road (To the windlass and toll-board | To the way into the Gape country | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
   },
   "hessel": {
    "row": "OR-7230",
@@ -79,10 +74,10 @@
    "entered": true,
    "stall": "steps at green (Take your leave | Ask Quick Nan again how she can sell in the Lull | Carry Quick Nan's tray through the morning on the Green, for a third of the take | Talk to Gurney | Talk to the people of Linger)"
   },
-  "overexall": {
-   "row": "OR-7233",
+  "muster": {
+   "row": "OR-7227",
    "entered": true,
-   "stall": "steps at bell_chamber (To the jaw-ledge | Out to the foot of the steeple | Search here | a longsword: Set down here | chain mail: Set down here)"
+   "stall": "the book closed at Day 6, 12:55 p.m. at octavius_hall"
   },
   "pellam": {
    "row": "OR-7246",
@@ -103,11 +98,6 @@
    "row": "OR-7237",
    "entered": true,
    "stall": "steps at guild_hall (Take your leave | Ask Ianthe about the roofs | Ask Ianthe about the Pargeters' flue | Talk to Mr Tinniswood | Ask Mr Tinniswood about the Pargeters' survey)"
-  },
-  "raingourd": {
-   "row": "OR-7241",
-   "entered": true,
-   "stall": "nothing new in 72 hours at headland (To the waterfront at Palla | To the way into Lantana Cay | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
   },
   "romance": {
    "row": "OR-7256",
@@ -154,20 +144,10 @@
    "entered": true,
    "stall": "nothing new in 72 hours at road_end (To the way into Tolleth and the Skerrow passage | To Tolleth quay | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
   },
-  "weatherdrove": {
-   "row": "OR-7253",
-   "entered": true,
-   "stall": "nothing new in 72 hours at road (To the cistern square | To the way into the Sere country | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
-  },
   "winnard": {
    "row": "OR-7242",
    "entered": true,
    "stall": "nothing new in 72 hours at road (To the Ebbscar hard | To the way into the Hexam Slakes | a longsword: Set down here | chain mail: Set down here | a torch: Light)"
-  },
-  "woadsel": {
-   "row": "OR-7257",
-   "entered": true,
-   "stall": "nothing new in 72 hours at road (To the Dyers' Stair | To the way into the Woadsel vale | Lie back and watch the sky | a longsword: Set down here | chain mail: Set down here)"
   },
   "wrayford": {
    "row": "OR-7244",

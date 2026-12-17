@@ -38,8 +38,14 @@ export interface Bounds { within: string; until: () => boolean; idle?: number }
 export class Curious {
   static readonly refusing = /^(attack|engage|ambush|assail|drop|set_down|prepare|unequip|equip|douse|steal|threaten)/;
   private readonly talked = new Map<string, number>();
+  private readonly spent = new Map<string, number>();
   private readonly been = new Map<string, number>();
   private roamed = -1;
+  private seeking = 0;
+  private seekIdle = -1;
+  static readonly seek = 12;
+  // The hours waited between steps round again.
+  static readonly round = 4;
   private at?: string;
   private came?: string;
   private readonly tried = new Set<string>();
@@ -98,6 +104,7 @@ export class Curious {
     const before = this.known;
     const sc = this.j.screen(), r = this.reach, clock = sc.clock;
     if (this.at !== sc.place.id) { this.came = this.at; this.at = sc.place.id; }
+    if (!r.rooms.has(sc.place.id)) { this.seeking = 0; }
     r.rooms.add(sc.place.id); this.been.set(sc.place.id, this.watch);
     r.crowd.set(sc.place.id, Math.max(r.crowd.get(sc.place.id) ?? 0, sc.people.length));
     for (const p of sc.people) {
@@ -143,11 +150,15 @@ export class Curious {
     else if (!this.reach.spoken.has(who)) { this.reach.mute.add(who); }
     const next = topics.find(c => !this.reach.topicsTaken.has(Curious.named(c.command)));
     if (next) { this.reach.topicsTaken.add(Curious.named(next.command)); return next; }
+    this.spent.set(`talk_to(${who})`, this.known);
     return leave;
   }
   // Someone not talked to in the last two hours.
   private greet(all: Offered[]): Offered | undefined {
-    const c = all.find(x => x.command.startsWith('talk_to(') && (this.talked.get(x.command) ?? -99) < this.watch - 12);
+    // Not one whose talk was spent, while nothing has come to light since and half a day has not passed: met again
+    // round every circuit, they had cost a bounded walk its steps (eelbell's Dyce, OR-9589).
+    const c = all.find(x => x.command.startsWith('talk_to(') && (this.talked.get(x.command) ?? -99) < this.watch - 12
+      && !(this.spent.get(x.command) === this.known && (this.talked.get(x.command) ?? -99) >= this.watch - 72));
     if (c) { this.talked.set(c.command, this.watch); }
     return c;
   }
@@ -174,11 +185,15 @@ export class Curious {
       .sort((a, b) => a[1] - b[1]).map(([p]) => p);
     // Toward a room not yet seen, never straight back where it came from: Journey.way reads only its first leg as open,
     // so two rooms each found the other on the way to a room behind a shut passage (cleave's stub and ledge: OR-9589).
-    const first = this.toward(all, here, unseen, this.came);
-    if (first) { return first; }
-    // One step round again for each hour waited, never a round of steps with no hour between (cleave's stub and
-    // ledge, walked to and fro 200 times in one evening: OR-9589).
-    if (!(this.reach.idle % 2) || this.roamed === this.reach.idle) { return undefined; }
+    // And not for ever: a room behind a passage shut until a tide or an act may be walked toward round a longer loop
+    // (eelbell's gate and weirs), so a dozen steps toward rooms unseen that find none waits for the next hour.
+    if (this.seekIdle !== this.reach.idle) { this.seekIdle = this.reach.idle; this.seeking = 0; }
+    const first = this.seeking < Curious.seek ? this.toward(all, here, unseen, this.came) : undefined;
+    if (first) { this.seeking++; return first; }
+    // One step round again for every `round` hours waited, never a round of steps with no hour between (cleave's stub
+    // and ledge, walked to and fro 200 times in one evening: OR-9589).
+    const due = this.reach.idle % Curious.round === Curious.round - 1;
+    if (!due || this.roamed === this.reach.idle) { return undefined; }
     this.roamed = this.reach.idle;
     return this.toward(all, here, again.slice(0, 6));
   }
