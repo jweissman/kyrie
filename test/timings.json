@@ -2478,6 +2478,7 @@
     "test/engine-watchdog.test.ts": 6600,
     "test/small/flight-record-reloaded.test.ts": 610,
     "test/small/spread-arguments.test.ts": 420,
-    "test/save-codec-stack.test.ts": 900
+    "test/save-codec-stack.test.ts": 900,
+    "test/small/graph-moves.test.ts": 1080
   }
 }

@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex, ItemNames, ModuleWriter, type World, WorldMemo } from 'kyr-lang';
+import { EntityIndex, ItemNames, ModuleWriter, type Operator, type World, WorldMemo } from 'kyr-lang';
 import { Means } from './means';
+import { PresenterNode } from './presenter-graph';
 import { VisitedPlaces } from './visited-places';
 import { Waits } from './waits';
 
@@ -16,6 +17,11 @@ export interface Found { item: string; at?: string; teller?: string; waits?: str
 export interface Shutting {
   bar: string; name: string; needs: string[]; from: { seller: string; kind: string }[]; found?: Found;
 }
+// A thing that bars a way as the world has it, apart from where the company has been: what it needs, and in order each
+// thing of a kind it wants the world holds where the company might find it (`at`: where it lies, or where its teller
+// stands), the first of them somewhere been being the one found (see found).
+interface Finding { item: string; at: string; teller?: string; telling?: string; fact?: string }
+interface Barring { needs: string[]; finds: Finding[] }
 export class Shut {
   // ways: whether a way the company can take reaches the aim's place, and the places on the known way there, barred
   // ways and all (KnownWays, as AimContinuity.shut reads them).
@@ -53,38 +59,75 @@ export class Shut {
   // What the company would need to change it, where it has none: its changes from the state it is in, each asking
   // something the company does not meet.
   private static wanting(campaign: Campaign, party: string, bar: string): Shutting | undefined {
-    const w = campaign.world, state = w.one('state', bar);
+    const barring = Shut.barred.of(campaign.world, { party, bar });
+    if (!barring) { return undefined; }
+    const { needs } = barring, name = EntityIndex.of(campaign.module.entities).byId.get(bar)?.name ?? bar;
+    const been = VisitedPlaces.of(campaign, party), found = Shut.found(campaign, barring, been);
+    return { bar, name, needs, from: Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
+      .map(s => ({ seller: s.seller, kind: s.kind })), ...found ? { found } : {} };
+  }
+  // A thing barring a way, as the world has it (Barring), a node of the presenter graph keyed by the company and the
+  // thing (OR-9743): held from one world to the next while nothing it read is written, where it had been worked out
+  // for every bar at every frame of an aim (Shut.told, a whole search of the module's acts for each teller: some 9 ms
+  // of each of no-lead-round's steps on a1). Where the company has been is read after, by found.
+  private static readonly barred = new PresenterNode<{ party: string; bar: string }, Barring | undefined>('barred',
+    { key: Shut.barKey, read: Shut.bars });
+  private static barKey(this: void, a: { party: string; bar: string }): string { return `${a.party}\u0000${a.bar}`; }
+  private static bars(this: void, w: World, { party, bar }: { party: string; bar: string }): Barring | undefined {
+    const state = w.one('state', bar);
     const changes = w.related('changeOf').filter(r => r.args[1] === bar).map(r => r.args[0]!)
       .filter(c => !state || w.test(ModuleWriter.call('changeFrom', c, state)));
     const needs = [...new Set(changes.flatMap(c => w.related('needs').filter(r => r.args[0] === c).map(r => r.args[1]!)))];
     if (!changes.length || changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c)))) { return undefined; }
-    const name = EntityIndex.of(campaign.module.entities).byId.get(bar)?.name ?? bar;
-    const been = VisitedPlaces.of(campaign, party), found = Shut.found(campaign, party, needs);
-    return { bar, name, needs, from: Means.sources(campaign, needs).filter(s => s.at && been.has(s.at))
-      .map(s => ({ seller: s.seller, kind: s.kind })), ...found ? { found } : {} };
+    return { needs, finds: Shut.finds(w, party, needs) };
   }
-  // A thing of a kind it wants that the world holds, not the company's: where it lies, seen; or, hidden until a fact is
-  // known, whoever tells that fact (an act that asserts toldBy: a topic of theirs). Never one with neither.
-  private static found(campaign: Campaign, party: string, kinds: string[]): Found | undefined {
-    const w = campaign.world, items = w.relates('itemKind') ? w.related('itemKind')
+  // The first thing of a kind it wants found somewhere the company has been: where it lies, seen, or whoever tells
+  // where (OR-172), and what telling waits on (worked out for that one alone, and only where it is asked: Shut.told
+  // asks only whether there is one). Never one with neither.
+  private static found(campaign: Campaign, barring: Barring, been: ReadonlySet<string>, waiting = true):
+    Found | undefined {
+    const first = barring.finds.find(f => been.has(f.at));
+    if (!first?.teller) { return first && { item: first.item, at: first.at }; }
+    const op = waiting ? Shut.tellings(campaign.module).get(first.fact!) : undefined;
+    const waits = op && Waits.on(campaign, op);
+    return { item: first.item, teller: first.teller, telling: first.telling!, ...waits ? { waits } : {} };
+  }
+  // Each thing of a kind it wants that the world holds, not the company's, in order: where it lies, seen; or, hidden
+  // until a fact is known, whoever tells that fact (an act that asserts toldBy: a topic of theirs), and where they
+  // stand.
+  private static finds(w: World, party: string, kinds: string[]): Finding[] {
+    const items = w.relates('itemKind') ? w.related('itemKind')
       .filter(r => kinds.includes(r.args[1]!)).map(r => r.args[0]!) : [];
-    // Not one on a shelf for sale (who sells it is said apart), nor anywhere the company has not been (AR-21).
-    const been = VisitedPlaces.of(campaign, party);
+    // Not one on a shelf for sale (who sells it is said apart), nor anywhere the company has not been (AR-21: found).
+    const out: Finding[] = [], tellings = Shut.tellings(w.module);
     for (const item of items.filter(i => !w.test(ModuleWriter.call('forSale', i)))) {
       const fact = w.relates('revealedBy') ? w.one('revealedBy', item) : undefined, at = w.one('at', item);
       if (!at || at === party) { continue; }
-      if (!fact || w.test(ModuleWriter.call('knows', party, fact))) {
-        if (been.has(at)) { return { item, at }; }
-        continue;
-      }
-      const telling = campaign.module.actions.find(o => (o.success ?? []).some(c => c.call?.name === 'toldBy'
-        && c.call.args[2] === fact && !c.call.args[1]!.startsWith('?')));
+      if (!fact || w.test(ModuleWriter.call('knows', party, fact))) { out.push({ item, at }); continue; }
+      const telling = tellings.get(fact);
       const teller = telling?.success?.flatMap(c => c.call?.name === 'toldBy' ? [c.call.args[1]!] : [])[0];
-      if (!teller || !been.has(w.one('at', teller) ?? '')) { continue; }
-      const waits = Waits.on(campaign, telling!);
-      return { item, teller, telling: telling!.id, ...waits ? { waits } : {} };
+      const stands = teller && w.one('at', teller);
+      if (stands) { out.push({ item, at: stands, teller, telling: telling!.id, fact }); }
     }
-    return undefined;
+    return out;
+  }
+  // The first act of a module that tells each fact (asserts toldBy of someone named), found once a module: each
+  // working out of a bar had gone through every act of the module for each thing hidden.
+  private static readonly tellers = new WeakMap<object, ReadonlyMap<string, Operator>>();
+  private static tellings(module: World['module']): ReadonlyMap<string, Operator> {
+    let kept = Shut.tellers.get(module);
+    if (!kept) {
+      const by = new Map<string, Operator>();
+      for (const o of module.actions) {
+        for (const c of o.success ?? []) {
+          const fact = c.call?.name === 'toldBy' && !c.call.args[1]!.startsWith('?') ? c.call.args[2] : undefined;
+          if (fact !== undefined && !by.has(fact)) { by.set(fact, o); }
+        }
+      }
+      kept = by;
+      Shut.tellers.set(module, kept);
+    }
+    return kept;
   }
   // Whether anything stands on a way in a state that blocks it, anywhere: where nothing does, no way is shut (of,
   // opens), and the ways need not be searched to find so (OR-4881: two searches of the known ways from where a leg
@@ -95,7 +138,12 @@ export class Shut {
   // and the ways need not be searched to find so (AimMeans.opening, at every leg where something is said).
   static told(campaign: Campaign): boolean {
     const party = campaign.playerActor;
-    return !!party && [...Shut.blocks(campaign).things].some(t => !!Shut.wanting(campaign, party, t)?.found?.telling);
+    if (!party) { return false; }
+    const been = VisitedPlaces.of(campaign, party);
+    return [...Shut.blocks(campaign).things].some(bar => {
+      const barring = Shut.barred.of(campaign.world, { party, bar });
+      return !!barring && !!Shut.found(campaign, barring, been, false)?.telling;
+    });
   }
   // The world, and the things in it in a state that blocks a way they are on, once a world: what it read noted again
   // wherever it is used again (WorldMemo), or a keeper that found it kept would hold past a door opened.

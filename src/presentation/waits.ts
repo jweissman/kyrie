@@ -6,8 +6,11 @@ import { type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 // the old press key hangs once her cellar is clear (OR-172): asking her waits on the cellar told clear, and telling it
 // on her rats, still up. Read from the acts' own conditions, never a plan of the whole module: a few steps back, the
 // first such one found.
+// What of the campaign is read: its world, its module and the company (a node of the presenter graph asks it of a
+// world alone: Shut).
+type Reading = Pick<Campaign, 'world' | 'module' | 'playerActor'>;
 export class Waits {
-  static on(campaign: Campaign, op: Operator, depth = 2): string | undefined {
+  static on(campaign: Reading, op: Operator, depth = 2): string | undefined {
     const w = campaign.world, party = campaign.playerActor ?? 'party';
     for (const leaf of Waits.leaves(op.requires)) {
       if (leaf.kind === 'not' && leaf.value.kind === 'call' && leaf.value.name === 'able') {
