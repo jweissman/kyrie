@@ -268,3 +268,13 @@ Feature: Pastimes and pleasures
     Status: open (6 Dec)
     How: once meat is a good of its own, the hunt's success gives it in place of rations
     When: M22-beta, World
+
+  @OR-9792 @P3 @requirement
+  Scenario: The open sky's header leaves the narration its top at 390
+    Wanted: At 390 the open sky's header is a line taller (its reading wraps to two lines) and the narration under it
+      sits flush against it, its first line cut where main's town scene keeps a gap (contact sheets 50098717071
+      against main's 50027036601, the lead's reading of 24 December): the geometry census read no breach, so the
+      reading is a scroll position or a reserve not grown with the header; wanted: the sheet read again on the night's
+      run, and the narration's top shown whole under the header | the lead
+    Status: open (24 Dec)
+    When: M22-beta, Game
