@@ -2,6 +2,7 @@ import * as ohm from 'ohm-js';
 import scene from './Scene.recipe.json';
 import { Caches } from './caches';
 import type { Module } from './module';
+import { KeptFiles } from './kept-files';
 import { ParseCache } from './parse-cache';
 import { PersonaScript } from './persona-script';
 import { TextHash } from './text-hash';
@@ -31,9 +32,13 @@ export class SceneScript {
   // Kept by the file, its words and the language's edition (OR-8665): the grammar's match is about 85 ms a script, and
   // the corpus's readers (the speech census, the lints) read every script again. Each reader is given its own copy.
   static read(text: string, file = 'scene'): SceneFile {
-    const key = `\u0004read:${ParseCache.store?.edition ?? ''}:${TextHash.of(`${file}\u0000${text}`)}`;
+    // The file by its path within the root (KeptFiles), the read handed back naming the reader's.
+    const key = `\u0004read:${ParseCache.store?.edition ?? ''}:${TextHash.of(`${KeptFiles.within(file)}\u0000${text}`)}`;
     const kept = this.reads.get(key) ?? ParseCache.store?.get(key) as unknown as SceneFile | undefined;
-    if (kept) { this.reads.set(key, kept); return structuredClone(kept); }
+    if (kept) {
+      this.reads.set(key, kept);
+      return kept.file === file ? structuredClone(kept) : KeptFiles.rebased(kept, new Map([[kept.file, file]]));
+    }
     const read = this.parse(text, file);
     this.reads.set(key, read);
     ParseCache.store?.set(key, read as unknown as Module);

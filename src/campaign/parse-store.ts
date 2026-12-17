@@ -13,7 +13,7 @@ import type { Module, ParseStorage } from 'kyr-lang';
 // process with a file system; the browser keeps its parses in IndexedDB instead (web/engine/parse-keep.ts), by the
 // build's stamp, so that each deploy reads afresh (AX-09).
 export class ParseStore implements ParseStorage {
-  private constructor(private readonly dir: string, private readonly version: string) {}
+  private constructor(private readonly dir: string, private readonly version: string, readonly root: string) {}
   // The language's edition: the hash of its sources (ParseStorage.edition).
   get edition(): string { return this.version; }
   // Written out as it is given and read back afresh: what it gives is the reader's own (see ParseCache.store).
@@ -38,7 +38,7 @@ export class ParseStore implements ParseStorage {
     // A version opened is in use: its directory's time says so (see prune).
     try { utimesSync(dir, new Date(), new Date()); } catch { /* only that it may be let go sooner */ }
     this.prune(store, dir);
-    return new ParseStore(dir, version);
+    return new ParseStore(dir, version, resolve(root));
   }
   // Each version of the language keeps its parses apart, and those of a version not read for a day are let go (the
   // store had grown to eight gigabytes of parses no version would read again); and the store as it was before, one

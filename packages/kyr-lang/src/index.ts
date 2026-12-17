@@ -97,6 +97,7 @@ export * from './scene-traps';
 export * from './declared-lines';
 export * from './scene-cast';
 export * from './kept-lowerings';
+export * from './kept-files';
 export * from './persona-script';
 export * from './persona-binding';
 export * from './party-names';

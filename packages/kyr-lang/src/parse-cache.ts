@@ -26,6 +26,8 @@ export interface ParseStorage {
   // in the browser (ParseKeep). What is kept under a key computed here (a scene's lowering: KeptLowerings) carries it,
   // so that a change to the code that made it is never handed what the old code made.
   edition?: string;
+  // The root its files lie within (ParseStore's), by which what is kept of a script is keyed (KeptFiles.within).
+  root?: string;
 }
 export class ParseCache {
   // Under the caches' budget (Caches), each text's parses weighed as a parse is held (Caches.parse), by the text's

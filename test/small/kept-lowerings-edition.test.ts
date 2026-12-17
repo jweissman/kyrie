@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { KeptLowerings, MercyPhrases, ParseCache, SceneLowering, type Module, type ParseStorage } from 'kyr-lang';
+import { KeptLowerings, MercyPhrases, ParseCache, SceneLowering, SceneScript, type Module, type ParseStorage }
+  from 'kyr-lang';
 import { ParseStore } from '../../src/campaign/parse-store';
 
 // A scene's lowering is kept by its words, its phrases and the edition of the language that lowered it (OR-8097: the
@@ -13,7 +14,7 @@ const phrases = MercyPhrases.library(readFileSync('data/rules/scene.mercy', 'utf
 const texts = [{ file: 'edition.scene', text: '---\nid: edition\n---\nEVENT rung when true\n*A bell.*\n' }];
 class Kept implements ParseStorage {
   readonly kept = new Map<string, Module>();
-  constructor(public edition: string) {}
+  constructor(public edition: string, public root?: string) {}
   get(key: string) { return this.kept.get(key); }
   set(key: string, module: Module) { this.kept.set(key, module); }
 }
@@ -52,5 +53,24 @@ describe('a scene\'s lowering, kept', () => {
       writeFileSync(join(root, 'packages/kyr-lang/src/Kyr.ohm'), 'Kyr {}');
     }
     expect(ParseStore.open(roots[1])!.edition).toBe(ParseStore.open(roots[0])!.edition);
+  });
+  // OR-9560: two worktrees of one commit keep a script's read and lowering under one key, each handed its own files.
+  it('is kept by each script\'s path within the root, and handed back naming the reader\'s file (OR-9560)', () => {
+    const before = ParseCache.store, store = new Kept('a'), text = texts[0]!.text;
+    const at = (root: string) => [{ file: `${root}/data/adventures/edition/edition.scene`, text }];
+    let lowered = 0;
+    try {
+      ParseCache.store = store;
+      for (const root of ['/var/tmp/one', '/var/tmp/two']) {
+        store.root = root;
+        const lower = () => { lowered++; return SceneLowering.lower(at(root), phrases); };
+        const got = KeptLowerings.of(at(root), { phrases }, lower);
+        expect(got.modules.map(m => m.file)).toEqual([at(root)[0]!.file]);
+        expect(JSON.stringify(got)).not.toContain(root === '/var/tmp/one' ? '/var/tmp/two' : '/var/tmp/one');
+        expect(SceneScript.read(text, at(root)[0]!.file).file).toBe(at(root)[0]!.file);
+      }
+      expect(lowered).toBe(1);
+      expect([...store.kept.keys()].filter(k => k.startsWith('\u0004read:')).length).toBe(1);
+    } finally { ParseCache.store = before; }
   });
 });
