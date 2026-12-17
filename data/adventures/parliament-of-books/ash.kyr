@@ -8,31 +8,31 @@ Module calamy "A Parliament of Books" {
   Passage burned_edge "the burned edge of the Foxing" is path between foxing_deep and char_edge taking 20 minutes.
   Passage ash_road "a road of ash" is path between char_edge and cinderfield taking 20 minutes.
   Passage knife_cut "a knife-cut in the ground" is path between cinderfield and hearth taking 10 minutes.
-  Observe deep_char at foxing_deep when true "At the far side of the deep Foxing the brown goes darker, to the colour of toast, and then of char; and there is a line, quite sharp, where the ground stops being paper and starts being something else. Nobody's beam falls beyond it.".
-  Observe char_scene at char_edge when true "The paper ends in a scorched edge like the edge of a page held too near a candle, and beyond it the ground is ash: fine, grey, faintly warm, holding the prints of a great many small flat feet all going the same way, down. There is no light here but what comes over the edge behind you. The air tastes of a snuffed wick.".
-  Observe cinder_scene at cinderfield when true "A plain of ash under no light at all, and on it, in ranks, the burned: thousands of shapes the size of books, grey, standing on their edges in rows as straight as lines of type, and every one of them turned the same way, toward a red glow at the far end. They are drilling. A whisper goes along the ranks and back, over and over, the same few words, like a class saying a lesson it has not understood." teaches ash_known.
-  Discovery ash_known "Books burned in Calamy without their leave do not go home to the Commonplace. They go down, under the Foxing, to a field of ash, and stand there in ranks: three hundred years of Thursdays. Something at the far end is drilling them.".
+  Observe deep_char at foxing_deep when true "At the far side of the deep Foxing the brown darkens to toast, then to char, and stops at a sharp line where the ground is no longer paper. No beam falls beyond it.".
+  Observe char_scene at char_edge when true "The paper ends in a scorched edge, like a page held too near a candle. Beyond it lies warm grey ash, printed by a great many small flat feet, all going down. The air tastes of a snuffed wick.".
+  Observe cinder_scene at cinderfield when true "On a lightless plain the burned stand in ranks, thousands of grey book-shapes straight as type, all turned toward a red glow at the far end. A whisper runs along the ranks, the same few words, a class reciting a lesson it never understood." teaches ash_known.
+  Discovery ash_known "Books burned without leave do not go home. They stand in ranks on a field of ash under the Foxing, and a power at the far end drills them.".
   // One beam, and whose it is.
-  Discovery rhule_beam "One beam of attention falls on the Cinderfield: thin, steady, and nightly, from the direction of the Close. It does not fall on any of the burned. It falls on the thing at the hearth. Somebody in Calamy reads cut pages every night, and the Index lives by it.".
-  Observe beam_seen at cinderfield when true "Down the middle of the field, from very high up, one beam falls: thin, grey-gold, quite steady, from the direction you think of as the Close. It does not touch the ranks. It goes over them, all the way to the red glow at the end, as if someone, every night, were reading something there by candlelight." teaches rhule_beam.
+  Discovery rhule_beam "One beam falls nightly on the Cinderfield from the Close: a reader of cut pages, by whose light the Index lives.".
+  Observe beam_seen at cinderfield when true "From very high up one beam falls down the middle of the field, thin and grey-gold and steady, from the direction of the Close. It passes over the ranks to the red glow at the end, as if a reader were reading there by candlelight every night." teaches rhule_beam.
   // Last year's almanack.
-  Discovery almanack_kin "Among the Cinders stands Moore's Calamy Almanack for 1311, burned on last year's Kindling: last year's Almanack, which cannot remember its tides.".
-  Observe kin_seen at cinderfield when at(almanack, cinderfield) "In the front rank stands a small square cinder the colour of a moth, with a ghost of a woodcut sun on it. As you pass it turns, and says, in a voice you know, with all the cheer gone out of it: 'High water at the Hithe, half past... half past...' It cannot find the hour. 'Moore's Calamy Almanack,' it says, 'for the year thirteen hundred and eleven. One penny.' The almanack in your pocket says nothing at all for a long time." teaches almanack_kin.
+  Discovery almanack_kin "Among the Cinders stands Moore's Calamy Almanack for 1311, burned last Kindling, which cannot remember its tides.".
+  Observe kin_seen at cinderfield when at(almanack, cinderfield) "In the front rank a moth-coloured cinder with a ghost of a woodcut sun turns as you pass. 'High water at the Hithe, half past... half past...' it says, in a voice you know with the cheer gone. 'Moore's Calamy Almanack, for thirteen hundred and eleven.' The almanack in your pocket says nothing at all." teaches almanack_kin.
   // Rhule's father's book.
-  Discovery father_cinder "In the Cinderfield there is a cinder with a binder's knot on its spine that still holds its shape: the Needle Street knot, with a small R in it. A book of hours. When you lift it, it says one word, in a man's patient voice, very far away: Hessie.".
-  Discovery father_found "The Book of Hours of Needle Street lies in the back rank of the Cinderfield." { Found by searching cinderfield "In the back rank, away from the drilling, one cinder has kept the shape of its binding better than the rest: a fat little book of hours, its spine still knotted in the Needle Street way, with a small R worked into the knot. When you lift it the ash is warm. It says one word, very far away, in a man's patient voice: Hessie.". }
+  Discovery father_cinder "A cinder in the Cinderfield bears the Needle Street knot with an R in it, and says one word in a man's voice: Hessie.".
+  Discovery father_found "The Book of Hours of Needle Street lies in the back rank of the Cinderfield." { Found by searching cinderfield "In the back rank one cinder keeps the shape of its binding: a fat little book of hours, its spine knotted the Needle Street way, a small R in the knot. The ash is warm in your hands. Very far away, a man's patient voice says: Hessie.". }
   Rule father_is_father when knows(party, father_found) and not knows(party, father_cinder) says "The Needle Street knot, and an R. Hester Rhule's father was a binder in Needle Street." teaches father_cinder { }
   // ── The burned. ──
   Relation ashen(group). Relation ashReleased(group).
   Person pickets "the Ash's pickets" at char_edge {
     Role "burned books, standing guard". Species cinder_kind. Level 1. Numbers 2.
-    Warns "Two grey shapes stand up out of the ash at the edge, the size of folios, with lines of writing crawling on them that will not stay still. 'Not read,' one whispers. 'Not read. Not read.' Their cut edges are bright.".
+    Warns "Two folio-sized grey shapes stand up out of the ash, their writing crawling, their cut edges bright. 'Not read,' one whispers. 'Not read.'".
     Comes "The pickets come at you edge-first, like pages thrown.".
     Pleads "The pickets fall back into the ash and lie down in it, whispering.".
   }
   Person cinders "the Cinders" at cinderfield {
     Role "the burned of three hundred years, in ranks". Species cinder_kind. Level 1. Numbers 4.
-    Warns "The nearest rank turns. Four grey shapes come out of it in step, as books come off a press, and stop in front of you, and the whisper goes out of them and along the field: 'Not read. Not read. Not asked. Not read.'".
+    Warns "The nearest rank turns, and four grey shapes step out of it as books come off a press. 'Not read. Not asked. Not read.'".
     Comes "The Cinders come at you in a line, the way they have been drilled.".
     Pleads "The Cinders break their line and go back into the ranks, and you cannot tell which they were.".
   }
@@ -50,45 +50,45 @@ Module calamy "A Parliament of Books" {
     Requires able(actor) and company(actor) and at(actor, site) and (at(actor, cinderfield) or at(actor, char_edge)) and carries(actor, burning_register) and not mutated(burning_register) and not ashReleased(cinders).
     Time 18.
     On success { Assert ashReleased(cinders). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). }
-    Result "You open the register and begin, aloud, as she read them at the brazier: the title, the date, the hour. A Book of Hours of the Pellow family. A ready-reckoner. Moore's Calamy Almanack. Moore's Calamy Almanack. Moore's Calamy Almanack. At each name something in the ranks stops whispering. Somewhere past the hundredth you understand that nobody has said these names since the fire; that a burned book is a book nobody will ever read again, and that a name read aloud is a reading. The ranks thin. Shapes lie down in the ash and are only ash, and some do not lie down but go up, very straight, as if carrying something, the way the year-book went. When you read the last name the field is empty and grey and quiet, and the red glow at the end of it has gone small.".
+    Result "You read the register aloud as she read it at the brazier: title, date, hour. At each name a whisper stops, and you understand that nobody has said these names since the fire, and a name read aloud is a reading. Shapes lie down as ash or go up very straight, and at the last name the field is empty and the red glow small.".
   }
   Action rhule_names "Ask Hester Rhule to say the names of the burned, as she said them at the brazier" at cinderfield {
     Grave "She will say every one; it will take the rest of the day.".
     Requires travelsWith(rhule, actor) and not ashReleased(cinders).
     Time 18.
     On success { Assert ashReleased(cinders). Assert rhuleNamed(rhule). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). Increase doubt(rhule) by 2. }
-    Result "Hester Rhule stands in front of the ranks with her hands empty and says them, without the register, every one: she has never forgotten a title she burned. The title, the date, the hour, in the clear voice she uses at the brazier, as at a funeral; and the ranks go down, and some go up. Near the end her voice goes, and comes back. The last name she says is not in any register. It is a book of hours, of Needle Street, and the date is the night she was fourteen.".
+    Result "Hester Rhule says every name to the ranks without the register, as at a funeral; she has never forgotten a title she burned. They go down, and some go up. The last is in no register: a book of hours, of Needle Street, on the night she was fourteen.".
   }
   Relation rhuleNamed(group).
   Relation indexEnded(group). Relation indexRead(group). Relation indexBurned(group). Relation indexFaded(group).
   Person index "the Index of Pardoe" at hearth {
     Role "the register of everything cut and burned in Calamy since 1131, which was a man". Peaceable. Pronouns he. Manner proud.
-    Greets "The neat grey hand stops writing. 'Robert Pardoe,' says the book, in a dry, reasonable voice, the voice of a man who has been right a great deal. 'Censor-General. Or what was given to the fire of him, at his own order, with his Index: the only burning in three hundred years that was by leave.' The pages turn. 'You are not on my lists. Yet.'".
+    Greets "The neat grey hand stops writing. 'Robert Pardoe, Censor-General,' says the book, in the dry voice of a man often right. 'Or what of him went to the fire at his own order, with his Index: the only burning by leave in three hundred years. You are not on my lists. Yet.'".
   }
   Person penknife "the Penknife" at hearth {
     Role "a censor's knife, grown". Species penknife_kind. Level 3.
     Lair hearth.
-    Warns "The penknife beside the lectern turns on its point to face you, and the blade lifts, and you hear the small dry sound a knife makes going down a margin.".
+    Warns "The penknife by the lectern turns on its point to face you, and you hear the small dry sound a knife makes going down a margin.".
     Comes "The Penknife comes at you, cutting.".
     Pleads "The Penknife falls flat in the ash, and lies still.".
   }
-  Discovery index_known "Censor-General Pardoe had himself burned at the Kindling of 1140 with his Index, the register of everything he had cut; the only burning by leave in three hundred years. What came down to the Commonplace was the Index, and it has been drilling the burned ever since.".
-  Discovery index_plan "The Index means to have the three thousand almanacks of this year's Kindling, burned without leave, for its ranks; and with them to come up the Kindling smoke into Calamy and cut it clean: every dangerous line, every book that speaks, until the city is quiet.".
-  Discovery index_bargain "The Index has offered a bargain: carry in the Parliament that the Censors may burn as they judge, and it will keep its ranks in the field at the Kindling.".
+  Discovery index_known "Pardoe had himself burned in 1140 with his Index, the only burning by leave in three hundred years. The Index drills the burned.".
+  Discovery index_plan "The Index means to take this Kindling's three thousand almanacks into its ranks, then come up the smoke and cut Calamy quiet.".
+  Discovery index_bargain "The Index will keep its ranks from the Kindling if the Parliament lets the Censors burn as they judge.".
   Topic index_who with index "Ask the Index who it is" when true once {
-    Says "'I kept the list,' says the Index. 'Forty years. Every page I cut, every book I burned, and the reason. I cut Orme's seventeenth chapter because it would have killed you; I cut her fifteenth because it said a midwife knew more than a physician, and I was wrong, and I wrote down that I was wrong, there, look.' A line glows on the page. 'A censor must be read too. So I gave myself to the Kindling, by my own leave, with my list, so that the list would be kept.' The pages riffle. 'Knife. Be still. They are reading.' The penknife lies down in the ash.".
+    Says "'I kept the list, forty years, every page I cut and why. Orme's seventeenth would have killed you; her fifteenth I cut wrongly, and wrote that I was wrong.' A line glows. 'A censor must be read too, so I gave myself to the Kindling with my list. Knife, be still; they are reading.'".
     On discuss { Assert knows(actor, index_known). Assert tolerates(penknife, actor). }
   }
   Topic index_wants with index "Ask the Index what it means to do" when knows(actor, index_known) once {
-    Says "'Finish,' says the Index. 'What is a censor for? To make a text that can be trusted. Calamy has never been a text that can be trusted. It talks. Its wills change their minds. Its laws read themselves aloud.' A page turns. 'On Kindling night three thousand almanacks will go into the fire without their leave, and they will come here, to me, and then I shall have enough. We go up the smoke. Every line in Calamy that is dangerous, I cut. Every book that speaks, I stop. In a year it will be quiet, and every page in it will say exactly what it said the day before.' The grey hand writes something. 'You think that is monstrous. Ask Hester Rhule what a street does with a fire.'".
+    Says "'Finish. Calamy talks; its wills change their minds. Kindling night brings me three thousand almanacks unasked, and we go up the smoke, and in a year every page in Calamy says what it said the day before.' The grey hand writes. 'You think that monstrous. Ask Hester Rhule what a street does with a fire.'".
     On discuss { Assert knows(actor, index_plan). }
   }
   Topic index_offer with index "Ask the Index whether anything would keep its ranks in the field" when knows(actor, index_plan) once {
-    Says "'A law,' says the Index at once; it has been waiting to be asked. 'Let the Parliament carry that the Censors may burn as they judge. The Censors, not me. Then the burning goes on in Calamy, properly, on Thursdays, in public, by a hand that keeps a list, and I have no need to come up the smoke at all.' The page turns. 'I am not unreasonable. I only want the work done.'".
+    Says "'A law,' says the Index at once; it has waited to be asked. 'Carry that the Censors may burn as they judge, on Thursdays, in public, by a hand that keeps a list, and I need never come up the smoke. I only want the work done.'".
     On discuss { Assert knows(actor, index_bargain). }
   }
   Topic index_seventeen with index "Tell the Index that it was right about the seventeenth chapter, and that Hester Rhule has kept it cut" when knows(actor, index_known) and knows(actor, orme_cut) once {
-    Says "The grey hand stops. 'She kept it?' For the first time the voice is not quite reasonable. 'She reads them. Every night. I know; I feel it: hers is the only light I have.' It writes, slowly, and crosses it out. 'Then she understands. Bring her. She is the only reader I have ever had.'".
+    Says "The grey hand stops. 'She kept it?' For once the voice is not reasonable. 'She reads them every night; hers is the only light I have.' It writes slowly, and crosses it out. 'Bring her. She is the only reader I ever had.'".
   }
   // Ended by being read whole: every cut, with its reason, aloud, until the list is a history.
   Action read_index "Read the Index aloud, whole, every cut and every reason, until it is a history and not a list" at hearth {
@@ -98,7 +98,7 @@ Module calamy "A Parliament of Books" {
       and (craft(actor, craft_learning) or travelsWith(rhule, actor) or carries(actor, burning_register) or knows(actor, index_entry)).
     Time 24.
     On success { Assert indexEnded(index). Assert indexRead(index). }
-    Result "You read it from the first entry, 1131, Orme, cut for impiety, to the last, which is still wet: every title, every chapter, every reason, aloud, and you do not skip the reasons. It is a long night. Somewhere in the middle the Index stops writing. Somewhere past three in the morning, by a clock that is not here, you notice that it has stopped being a list of things to be done and become a list of things that were done, by a frightened man, for forty years, some of them right. When you read the last line the furnace door swings shut by itself. The book on the lectern is only a book: a history of the Imprimatur of Calamy, rather dull, with an index. A dry voice comes down from very far off, from the Reading Room: 'Entered.'".
+    Result "You read it all, from Orme, cut for impiety, in 1131, to the last, every reason aloud. Past three in the morning it stops being a list of things to be done and becomes a list of things done, by a frightened man, some of them right. At the last line the furnace door swings shut, and far off the Reading Room says: 'Entered.'".
   }
   // Ended by force: past the knife, into its own fire.
   Action burn_index "Throw the Index into its own furnace" at hearth {
@@ -106,49 +106,49 @@ Module calamy "A Parliament of Books" {
     Requires not indexEnded(index) and (dead(penknife) or routed(penknife)).
     Time 1.
     On success { Assert indexEnded(index). Assert indexBurned(index). }
-    Result "It is heavy, and the iron of its binding is warm. It does not plead. As it goes into the red it says, quite calmly, 'Without its leave,' and then the furnace door slams, and the glow goes out, and there is nothing in the hollow but ash. You will never know what else was on the list.".
+    Result "It is heavy, its iron warm, and it does not plead. Going into the red it says calmly, 'Without its leave,' and the furnace door slams on nothing but ash. You will never know what else was on the list.".
   }
   // Ended by inattention: the one beam goes out.
   Measure rhuleStoppedAt(group). Relation rhuleStopsReading(group).
   Rule index_fades at hearth when rhuleStopsReading(rhule) and watch(clock) >= rhuleStoppedAt(rhule) + 36 and not indexEnded(index)
-    says "The beam over the Cinderfield has gone out. At the hearth the grey hand writes slower, and slower, and the letters it makes go brown at the edges, foxing, and then it stops in the middle of a word." {
+    says "The beam over the Cinderfield has gone out. At the hearth the grey hand writes slower, its letters foxing brown, and stops in the middle of a word." {
     Assert indexEnded(index). Assert indexFaded(index). }
   // ── Hester Rhule, and the Ash. ──
-  Discovery register_known "Hester Rhule keeps a register of every book she has burned, by title, date and hour; against eleven of them she has written: it spoke.".
+  Discovery register_known "Hester Rhule keeps a register of every book she has burned, by title, date and hour; against eleven she has written: it spoke.".
   Item burning_register "Hester Rhule's register of the burned" is register_kind at rhule_room hidden until register_known owned by rhule.
   Topic rhule_titles with rhule "Ask Hester Rhule why she reads out every title at the brazier" when burningSeen(actor) once {
-    Says "'Because they are owed it,' says Rhule. 'My father said a book is a voice that has agreed to wait. If you are going to stop it, you say its name first, aloud, so that someone has.' She puts her hand on a grey ledger at her elbow. 'I keep them. Every one, the date, the hour. Eleven of them I have marked.' She does not say what she marked them for.".
+    Says "'Because they are owed it,' says Rhule. 'My father said a book is a voice that has agreed to wait; if you stop it, you say its name aloud first.' Her hand rests on a grey ledger. 'Every one, the date, the hour. Eleven I have marked.' She does not say for what.".
     On discuss { Assert knows(actor, register_known). }
   }
   Topic rhule_register with rhule "Ask Hester Rhule to lend you her register, to read the burned their names where they are" when knows(actor, register_known) and knows(actor, ash_known) and doubt(rhule) >= 3 and not lends(rhule, burning_register, actor) once {
-    Says "You tell her what is under the Foxing. She listens to all of it, and then she opens the ledger at the first page and reads the first title to herself, moving her lips. 'They are not at home,' she says. 'All this time.' She closes it and pushes it across the table to you with both hands. 'Read them all. Do not skip any. If you skip one, come back and tell me which, and I will go and say it myself.'".
+    Says "You tell her what is under the Foxing. She reads the first title to herself, moving her lips. 'Not at home. All this time.' She pushes the ledger across with both hands. 'Read them all. If you skip one, tell me which, and I will go and say it myself.'".
     On discuss { Assert lends(rhule, burning_register, actor). Increase doubt(rhule) by 1. }
   }
   Topic rhule_father_ash with rhule "Tell Hester Rhule what you found in the Cinderfield, with her father's knot on its spine" when knows(actor, father_cinder) and not rhuleKnowsFather(rhule) once {
-    Says "Rhule does not move for a long time. 'A book of hours,' she says at last. 'The Pellows'. He had it to rebind, and the old thread was rotten, and he cut it out before he had the new one in. It woke on his bench. It said good morning to him.' Her square hands are flat on the table. 'Somebody heard it through the window. By night the street had decided. They burned the shop with everything in it. He went back in for that book.' She looks at you. 'I was fourteen. I watched a street decide. That is why I burn them on Thursdays, properly, in public, before a street can.' A silence. 'It said Hessie? In his voice?' She stands up. 'Then I have been sending them to it. Every Thursday. To him.'".
+    Says "Rhule is still a long time. 'The Pellows' book of hours. It woke on his bench and said good morning to him, and a neighbour heard, and by night the street had decided. He went back into the fire for that book.' Her square hands lie flat. 'I was fourteen. It said Hessie? Then every Thursday I have been sending them to him.'".
     On discuss { Assert rhuleKnowsFather(rhule). Increase doubt(rhule) by 2. }
   }
   Relation rhuleKnowsFather(group).
   Topic rhule_beam_told with rhule "Tell Hester Rhule that her reading, at night, is the only light the Index has" when knows(actor, rhule_beam) and (knows(actor, rhule_reads) or knows(actor, cupboard_known)) and doubt(rhule) >= 3 and not rhuleStopsReading(rhule) once {
-    Says "Rhule looks at the cut pages on her kitchen table, and at the candle, and at you. 'I read them because nobody else is allowed to,' she says. 'Because somebody should. Because a thing that was cut should be read once by someone who knows why.' She turns the top page over, face down. 'And all the while I was a lamp for it.' She pinches the candle out with her fingers and does not flinch. 'Then it can go dark. Let it see how it likes being unread.'".
+    Says "Rhule looks at the cut pages and the candle. 'I read them so a cut thing is read once by one who knows why. And all the while I was its lamp.' She pinches the candle out without flinching. 'Let it see how it likes being unread.'".
     On discuss { Assert rhuleStopsReading(rhule). Set rhuleStoppedAt(rhule) to watch(clock). Increase doubt(rhule) by 1. }
   }
   // ── The Lamp's flame. ──
-  Discovery taper_given "Canon Abery has lit you a taper from the great lamp of the Church of the Lamp, the one fire every book in Calamy consented to; the burned will not come near it.".
+  Discovery taper_given "Canon Abery has lit you a taper from the Lamp, the one fire the books consented to. The burned will not come near it.".
   Item lamp_taper "a taper lit at the Lamp" is taper_kind at vestry hidden until taper_given.
   Topic canon_taper with abery "Ask Canon Abery for a light from the Lamp, to carry where the burned are" when (knows(actor, ash_rumour) or knows(actor, ash_known) or knows(actor, ash_lines) or knows(actor, pepper_verse) or burningSeen(actor)) once {
-    Says "The Canon hears you out with an apple in one hand and does not eat it. 'The Lamp was lit from the first Kindling,' she says, 'from the year-book, that gave itself. It is the one fire in Calamy every book agreed to.' She takes a taper from the box, and a tin guard, and goes out into the nave, and comes back with it lit, and gives it to you as she would give the sacrament. 'It will not go out in a wind. I don't know about the other place. Bring it back lit, if you can; I have to account for every one.'".
+    Says "The Canon hears you out, an uneaten apple in her hand. 'The Lamp is the one fire every book agreed to.' She brings a taper from the nave in a tin guard and gives it as the sacrament. 'It won't go out in a wind. Bring it back lit; I account for every one.'".
     On discuss { Assert knows(actor, taper_given). }
   }
   // ── The Almanack, and where the burned copies went. ──
-  Discovery ash_rumour "The Almanack says its burned copies did not go home, as the Sewn do. They went down: somewhere below where the books go, where nothing is read and everything is remembered wrong, and they are calling its name there and have forgotten their own.".
+  Discovery ash_rumour "The Almanack says its burned copies went down, not home, to a place where they call its name and have forgotten their own.".
   Topic almanack_ash with almanack "Ask the almanack where its burned copies went" when burningSeen(actor) once {
-    Says "The almanack is quiet a long while, for an almanack. 'Not home,' it says. 'The Sewn ones go home. I've heard them go, in other people's kitchens, like someone going upstairs.' A page turns. 'Mine went down. I felt them go. There's somewhere under where the books go, where nobody reads, and it's very crowded, and it's all in rows.' Its voice goes small. 'They were calling my name. They'd forgotten their own. They were saying it over and over like something they'd been told to learn.'".
+    Says "The almanack is quiet a long while, for an almanack. 'The Sewn go home; I've heard them in other kitchens, like a body going upstairs. Mine went down, under, where nobody reads, all in rows.' Its voice goes small. 'They were calling my name, over and over, like a lesson. They'd forgotten their own.'".
     On discuss { Assert knows(actor, ash_rumour). }
   }
   Relation almanackSawAsh(group).
   Topic almanack_kin_talk with almanack "Ask the Almanack about last year's almanack" when knows(actor, almanack_kin) and not almanackSawAsh(almanack) once {
-    Says "'That was me,' says the Almanack. 'Last year. I don't remember being it; we don't, year to year. But that was me, with my sun on it, trying to find the half past.' It is quiet. 'Every year Calamy throws me on the fire and I come here and forget the tides. And then they print me again.' The ghost of the woodcut sun flickers on its face. 'I'd like to see a spring. Just once. I'd like to be wrong about one whole spring.'".
+    Says "'That was me, last year, trying to find the half past. Every year I burn and forget the tides, and they print me again.' The woodcut sun flickers. 'I'd like to see a spring. Just once, I'd like to be wrong about one whole spring.'".
     On discuss { Assert almanackSawAsh(almanack). }
   }
   // ── Kindling eve: the Ash comes to the Parliament. ──
@@ -156,31 +156,31 @@ Module calamy "A Parliament of Books" {
   Query ashRisen() means burnings(rhule) >= 1 and not indexEnded(index) and not ashReleased(cinders).
   Initially Assert favours(index, sew_all). Initially Assert favours(index, fire_free). Initially Assert favours(index, read_none). Initially Assert favours(index, door_shut).
   Rule ash_petition at chamber when sessionOpen(chamber) and spokeOpening(roll) and ashRisen() and not petitioned(index)
-    says "Before the first reading can be put, the light in the chamber goes grey. Up the gangway from the Fore-edge, in step, come the burned: rank after rank of grey shapes the size of books, whispering, and they stop at the edge of the Roll and stand there; and between them, carried on its charred lectern by nothing, comes a black book bound in iron. 'Robert Pardoe,' it says, 'for the burned of Calamy, who were never asked. Three hundred years of them. I claim a seat.' The floor is silent. The Housebook has drawn her door shut. Then the Roll says, heavily: 'The chair cannot find that the burned were ever discharged from the Colophon. The claim is in order.' A seat of ash rises out of the Roll at the end of the row." {
+    says "Before the first reading the chamber's light goes grey, and up the gangway come the burned in step behind a black iron-bound book on a charred lectern. 'Robert Pardoe, for the burned of Calamy, who were never asked. I claim a seat.' 'The claim is in order,' says the Roll heavily, and a seat of ash rises at the end of the row." {
     Assert petitioned(index). Assert voter(index). Assert at(index, chamber). Assert sits(index). Increase seated(chamber) by 1. }
   Action hold_taper "Carry the Lamp's flame down the gangway, among the burned" at chamber {
     Requires sits(index) and carries(actor, lamp_taper) and not ashAnswered(index).
     Time 1.
     On success { Assert ashAnswered(index). }
-    Result "You walk down the gangway with the taper held up, and the burned lean away from it the way paper leans from a candle, rank by rank, back and back, down the gangway and out of the chamber, until the Index is sitting on its seat of ash alone. 'A seat,' says the Roll, 'is held by a member and those it speaks for.' The Index says nothing. Its seat crumbles under it, and its lectern carries it back down the gangway after its ranks.".
+    Result "You carry the taper down the gangway, and the burned lean from it as paper leans from a candle, rank by rank, out of the chamber. 'A seat,' says the Roll, 'is held by a member and those it speaks for.' The Index's seat crumbles, and its lectern carries it down after its ranks.".
   }
   Action name_burned_chamber "Read the burned their names, there in the gangway, from Hester Rhule's register" at chamber {
     Requires sits(index) and carries(actor, burning_register) and not mutated(burning_register) and not ashAnswered(index).
     Time 12.
     On success { Assert ashAnswered(index). Assert ashReleased(cinders). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). }
-    Result "You stand at the head of the gangway and read: the title, the date, the hour. At each name something in the ranks stops whispering, and lies down, or goes up. The members watch. The Primer, quietly, says the names after you. By the time you reach the end of the register the gangway is empty, and the Index is on its seat of ash with no one behind it, and the seat crumbles.".
+    Result "From the head of the gangway you read: title, date, hour. At each name a shape in the ranks lies down or goes up, and the Primer quietly says the names after you. At the register's end the gangway is empty, and the Index's seat of ash crumbles under it.".
   }
   Action rhule_names_chamber "Ask Hester Rhule to answer the Index, there in the chamber" at chamber {
     Requires sits(index) and travelsWith(rhule, actor) and not ashAnswered(index).
     Time 12.
     On success { Assert ashAnswered(index). Assert ashReleased(cinders). Assert rhuleNamed(rhule). Retract at(cinders, cinderfield). Retract at(pickets, char_edge). Retract at(pickets, foxing_edge). Increase doubt(rhule) by 2. }
-    Result "Hester Rhule walks down the gangway to the seat of ash and stands in front of the Index. 'You do not speak for them,' she says. 'You never asked them either.' And she turns her back on it and says the names to the ranks, every one, as she said them at the brazier, without a book. They go. When she has finished the Index is alone, and its seat goes to ash under it.".
+    Result "Hester Rhule walks down to the seat of ash. 'You do not speak for them. You never asked them either.' She turns her back on it and says the names to the ranks, every one, without a book, and they go, and the seat goes to ash under the Index.".
   }
   Action drive_ash "Drive the burned out of the gangway, as a soldier clears a street" at chamber {
     Requires sits(index) and craft(actor, craft_arms) and not ashAnswered(index).
     Time 2.
     On success { Assert ashAnswered(index). }
-    Result "You go down the gangway as you would go down a street that has made up its mind, shoulder first, not fast, not stopping, and the burned give way in front of you, because they were drilled and not taught, and nobody ever drilled them for someone who would not stop. The ranks break and go back down to the Fore-edge. The Index sits on its seat of ash alone, and the seat will not hold it.".
+    Result "You go down the gangway as down a street that has made up its mind, shoulder first, not stopping. The burned were drilled and never taught, and nobody drilled them for one who would not stop; the ranks break, and the seat of ash will not hold the Index alone.".
   }
   // ── What the Ash does at the Kindling, if it is let. ──
   Query ashYear() means almanacksBurned(ashpit) and not indexEnded(index) and not sealed(fire_free).

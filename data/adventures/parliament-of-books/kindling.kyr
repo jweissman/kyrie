@@ -1,26 +1,26 @@
 Module calamy "A Parliament of Books" {
   // ── The ways in and home. ──
   Passage stacks_way "the far end of the back stacks" is passage between crake_stacks and remainder_market taking 30 minutes
-    opening when carries(party, place_ribbon) "An aisle of shelving runs off into the dimness, bay after bay; but however far anyone follows it without leave, they come back to where they began.".
+    opening when carries(party, place_ribbon) "An aisle of shelving runs off into the dimness, but whoever follows it without leave comes back to where they began.".
   Action come_home "Ask the Catalogue to let you go home by the Founders' door" at reading_room {
     Requires entered(actor) and not polling(chamber).
     Time 6.
     On success { Assert at(actor, chained_room). }
-    Result "'Going home,' says the Catalogue. 'Noted.' The beams go dim and the floor of paper tilts, gently, like a page being turned, and you are sitting on the cold floor of the Chained Room in Calamy with the Catalogue open in front of you at your own entry, and the bucket by your knee dripping.".
+    Result "'Going home,' says the Catalogue. 'Noted.' The beams dim and the paper floor turns like a page, and you sit on the cold floor of the Chained Room before your own entry, the bucket dripping by your knee.".
   }
   // Called home at the Kindling: every reader in the Commonplace comes back to the fire, as the year-book once went.
   Rule called_home when inCommonplace(party) and kindlingNight() and hour(clock) >= 19
-    says "The light changes. Every beam in the Commonplace goes out at once, and comes back red, the colour of a fire seen through closed eyelids; and the Catalogue's voice says, from everywhere, quite gently, 'It is the Kindling. Readers are called.' The paper under your feet turns like a page, and you come when you are called." {
+    says "Every beam in the Commonplace goes out at once and comes back red, a fire seen through closed eyelids. 'It is the Kindling,' says the Catalogue gently from everywhere. 'Readers are called.' The paper turns under your feet, and you come when you are called." {
     Assert at(party, ashpit). }
   // ── The Kindling. ──
   Relation kindlingBegun(place). Relation almanacksSpared(place). Relation almanacksBurned(place). Relation colophonBroken(place).
   Relation colophonRenewed(place). Relation yearBookBurned(group). Relation spokeAtFire(group). Relation canonKindling(group).
   Relation rhuleAdvocate(group). Relation rhuleBinder(group). Relation rhuleBurner(group).
   Rule kindling_gathers at ashpit when day(clock) == 9 and hour(clock) == 18 and not kindlingBegun(ashpit)
-    says "And still they come: over the bridge and down the Gannet Steps and in from Newmarket and up from the Hithe: whole households, carrying lanterns not yet lit, and under their arms, in their aprons, in their children's hands, last year's almanack." {
+    says "And still they come, over the bridge, down the Gannet Steps, in from Newmarket and up from the Hithe: whole households with unlit lanterns, and last year's almanack under their arms, in aprons, in children's hands." {
     Assert kindlingBegun(ashpit). Assert at(crowd, ashpit). }
   Topic canon_kindling with abery "Tell Canon Abery what the Kindling was, and that the almanacks have not given their leave" when knows(actor, kindling_is_rite) and not canonKindling(abery) once {
-    Says "The Canon hears you out, sitting on her vestment chest, turning an apple she does not eat. 'One book a year,' she says. 'Of its own will. To carry our word.' She puts the apple down. 'We have a prayer for it. The Lamp Kindling prayer. Every year I say, we give the year to the fire as it gives itself. I have said it forty years and never asked what gave itself.' She stands, and takes her surplice from its peg. 'I'll preach. On Kindling eve, from the Stationers' Hall steps. Nobody in Calamy throws a thing on that fire that has not given itself. Not while the Lamp is lit.'".
+    Says "The Canon hears you out, turning an uneaten apple. 'Forty years I've prayed we give the year to the fire as it gives itself, and never asked what gave itself.' She takes her surplice from its peg. 'I'll preach on Kindling eve from the Stationers' Hall steps: nothing goes on that fire that has not given itself.'".
     On discuss { Assert canonKindling(abery). }
   }
   // Hester Rhule, at the hour, according to what she has been shown.
@@ -38,15 +38,15 @@ Module calamy "A Parliament of Books" {
     Resolve check(actor, persuasion, dc_hard).
     On success { Assert spokeAtFire(actor). Assert heardAtFire(actor). }
     On failure { Assert spokeAtFire(actor). }
-    Result "You climb the ladder until you are above the crowd, and you tell them: Ambery, the books that asked to sleep, the Colophon, one book a year of its own leave, nine hundred years; and that the almanacks in their hands have not asked to burn, and have said so in their kitchens all year. The Ashpit goes quiet in waves, from the front back. Somewhere a child says, loudly, 'Burn it if it asks you to,' and somebody else says, 'It's the rhyme. It's the skipping rhyme,' and the quiet spreads to the walls.".
-    Otherwise "You climb the ladder and try to tell them, and the Ashpit is too big and too loud and too sure of what it came for, and only the front rows hear you, and the front rows look at each other and shrug.".
+    Result "From the ladder you tell them: Ambery, one book a year of its own leave, and the almanacks in their hands, which never asked to burn. The Ashpit goes quiet in waves. A child says loudly, 'Burn it if it asks you to,' another, 'It's the skipping rhyme,' and the quiet spreads to the walls.".
+    Otherwise "From the ladder you try to tell them, but the Ashpit is too big and loud and sure of what it came for; the front rows hear, look at each other, and shrug.".
   }
   Action tell_city_sure "Climb the ladder and tell Calamy what the Kindling was, as one who has held a crowd before" at ashpit {
     Requires kindlingBegun(ashpit) and not kindlingDone(ashpit) and knows(actor, kindling_is_rite) and not spokeAtFire(actor)
       and (craft(actor, craft_stage) or craft(actor, craft_faith) or craft(actor, craft_court)).
     Time 1.
     On success { Assert spokeAtFire(actor). Assert heardAtFire(actor). }
-    Result "You climb the ladder and you do not shout. You wait until the front rows notice, and then the next, and you let the quiet do the work, as you have done before in other places with other crowds. Then you tell them: Ambery, the books that asked, the Colophon, one book a year of its own leave. You give them the skipping rhyme, and the whole Ashpit says the last line with you without meaning to: BURN IT IF IT ASKS YOU TO. Then you ask them whether the almanacks in their hands have asked.".
+    Result "You climb the ladder and do not shout, and let the quiet work. Then you give them Ambery and the Colophon and the skipping rhyme, and the whole Ashpit says its last line with you unawares: BURN IT IF IT ASKS YOU TO. Then you ask whether the almanacks in their hands have asked.".
   }
   Relation heardAtFire(group).
   // The year-book: the Effusions, of their own leave.
@@ -54,21 +54,21 @@ Module calamy "A Parliament of Books" {
     Requires kindlingBegun(ashpit) and carries(actor, effusions_stack) and yearBook(effusions) and not mutated(effusions_stack) and not yearBookBurned(effusions) and kindlingLit(ashpit).
     Time 1.
     On success { Assert yearBookBurned(effusions). Assert burnedEffusions(effusions). }
-    Result "You hold the bundle out over the edge of the fire. 'Ready,' says the small voice of fifty thin books. 'We've learned it. The whole thing. Every clause.' And then, very fast: 'Tell him heart and tart was the best thing in us.' You let go. They go up white and quick, all at once, and for one moment the smoke above the Ashpit is full of small bright pages going up very straight, as if carrying something; and then the fire is only a fire, and the Lamp's verger, who has been waiting with a taper, lights it from the place where they burned.".
+    Result "You hold the bundle over the fire. 'Ready,' say fifty thin books. 'We've learned it, every clause.' Then, very fast: 'Tell him heart and tart was the best thing in us.' They go up white and quick, small bright pages rising very straight, as if carrying something; then the fire is only a fire, and the Lamp's verger lights his taper where they burned.".
   }
   Relation kindlingLit(place).
   Rule kindling_lights at ashpit when day(clock) == 9 and hour(clock) == 20 and kindlingBegun(ashpit) and not kindlingLit(ashpit)
-    says "The bell on the chapel pier rings once, far off over the water, and the Lamp's verger carries a taper out of the church on a long pole, and the great pile on the Ashpit takes fire from the bottom up, with a sound like a crowd drawing breath." {
+    says "The chapel bell on the pier rings once over the water, the verger carries a taper out on a long pole, and the great pile takes fire from the bottom up, with a sound like a crowd drawing breath." {
     Assert kindlingLit(ashpit). Assert kindlingCome(ashpit). Set litAt(ashpit) to watch(clock). }
   Measure litAt(place).
   // Spared, or thrown in: an hour after the lighting, Calamy does what it came to do.
   Query spared() means rhuleAdvocate(rhule) or canonKindling(abery) or heardAtFire(party) or ((almanackKept(almanack) or almanackSawAsh(almanack) or askedLeave(almanack)) and almanackPleads(almanack)) or almanackGone(almanack).
   Relation almanackPleads(group).
   Rule kindling_spares at ashpit when kindlingLit(ashpit) and watch(clock) >= litAt(ashpit) + 6 and not kindlingDone(ashpit) and spared()
-    says "And nobody throws an almanack on the fire. It goes round the Ashpit like a draught: people looking at the little paper books in their hands, and at each other, and putting them back in their aprons and pockets. Moll Garrow is the first to light her lantern from the fire with her almanack held against her chest. Then everyone. The Ashpit fills with lit lanterns going home in every direction, and with three thousand small voices saying, all at once, quietly, 'Thank you,' and then, because they cannot help it, 'High water at the Hithe, half past six.'" {
+    says "And nobody throws an almanack on the fire. People look at the little books in their hands and put them back in their aprons, and Moll Garrow lights her lantern first, her almanack held to her chest. Three thousand small voices say, all at once, very quietly, 'Thank you,' and then, because they cannot help it, 'High water at the Hithe, half past six.'" {
     Assert kindlingDone(ashpit). Assert almanacksSpared(ashpit). }
   Rule kindling_burns at ashpit when kindlingLit(ashpit) and watch(clock) >= litAt(ashpit) + 6 and not kindlingDone(ashpit) and not spared()
-    says "And Calamy throws the old year on the fire, as its grandmothers did. Three thousand penny almanacks go into the Kindling, from three thousand hands, and the sound is not the sound of paper burning: it is one voice, small, everywhere at once, crying out, and going on crying out, and then not. People light their lanterns and go home quickly, not looking at each other." {
+    says "And Calamy throws the old year on the fire, as its grandmothers did. Three thousand penny almanacks burn, and the sound is one small voice everywhere at once, crying out, and crying out, and then not. People light their lanterns and go home fast, not looking at each other." {
     Assert kindlingDone(ashpit). Assert almanacksBurned(ashpit). Assert colophonBroken(ashpit). Assert almanackGone(almanack). }
   // What the bargain becomes, in Calamy, the night of the Kindling and after.
   Query recall() means sealed(sew_all) and not colophonBroken(ashpit).

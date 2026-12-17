@@ -18,27 +18,27 @@ GOODY. If you know herbs, say so, because I'm too tired to be sure.
 ---
 SITUATION nance-guess
 > [id nance_guess] [when at(nance, site) and nanceTried(nance) and not nanceHasPages(nance) and (capable(actor, mending) or craft(actor, craft_healing) or craft(actor, craft_wild)) and not cured(nance)] Tell Goody Nance it must be horehound, and why
-*Hellebore and henbane would kill a child, hyssop does nothing for a shaking fever, and horehound is bitter and cooling and every grandmother in the world gives it for a cough. Nance hears you out and nods slowly.*
+*Hellebore and henbane would kill a child, hyssop does nothing for a shaking fever, and every grandmother gives bitter cooling horehound for a cough. Nance nods slowly.*
 GOODY (CONT'D). Horehound. It'll be horehound.
 *She writes it on the wall by the hearth in charcoal, under the other three.*
 (5 minutes) (Assert nanceHasPages(nance).)
 ---
 EVENT nance_cures when nanceHasPages(nance) and nanceHasRoot(nance) and not cured(nance)
-*Goody Nance boils the calamus twice with the rest, the whole kitchen full of a smell like oranges and church, and doses the child in the truckle bed, and then goes up and down Pudding Lane with the jar.*
+*Goody Nance boils the calamus twice with the rest, the kitchen smelling of oranges and church, doses the child in the truckle bed, and carries the jar up and down Pudding Lane.*
 (Assert cured(nance).) (Set curedAt(nance) to watch(clock).)
 ---
 SITUATION ague-mending at pudding_lane
-[when cured(nance) and watch(clock) >= curedAt(nance) + 36] *The girl who was shivering on the step is sitting up in the sun eating bread and dripping, and complaining about it.*
+[when cured(nance) and watch(clock) >= curedAt(nance) + 36] *The girl who shivered on the step sits up in the sun eating bread and dripping, and complains about it.*
 ---
 EVENT orme_bed_planted when cured(nance) and knows(party, orme_bed) and not replanted(orme_board) and watch(clock) >= curedAt(nance) + 72
 (Assert replanted(orme_board).)
 ---
 SCENE rhule-cure with rhule
 > [id rhule_cure] [once] [when cured(nance) and pagesGiven(rhule) and not toldCure(rhule)] Tell Hester Rhule that Orme's chapter has cured the ague in Pudding Lane
-*Rhule closes her eyes. When she opens them she looks at the grey door of the Cupboard.*
-HESTER. Two hundred years. Two hundred years of the ague in the Hithe, and the cure in a drawer in this room.
-*She takes off her grey coat and puts it over the back of her chair, slowly, as if it were heavier than it had been.*
-HESTER. Pardoe was right about seventeen. He was not right about fifteen. And nobody, in two hundred years, came in and opened the drawer and looked.
+*Rhule closes her eyes, and opens them on the Cupboard's grey door.*
+HESTER. Two hundred years of the ague in the Hithe, and the cure in a drawer in this room.
+*She lays her grey coat over her chair slowly, as if it had grown heavier.*
+HESTER. Pardoe was right about seventeen, not fifteen. And in two hundred years nobody opened the drawer and looked.
 *She sits.*
 HESTER. I did. Every night. And I did not take it to the Hithe.
 (Assert toldCure(rhule).) (Increase doubt(rhule) by 1.)

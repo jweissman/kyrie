@@ -119,7 +119,7 @@ Module calamy "A Parliament of Books" {
   Place rhule_room "the Deputy Censor's room" is room within imprimatur at 2, 2.
   Place imp_kitchen "the Imprimatur's kitchen" is room within imprimatur at 1, 3.
   Place excisions "a locked room off the Censor's" is room within imprimatur at 2, 3 seen as "a locked door" until cupboard_known.
-  Discovery cupboard_known "Behind the locked door in the Deputy Censor's room is the Cupboard of Excisions: every page the Imprimatur has cut from a book in three hundred years.".
+  Discovery cupboard_known "The locked door in the Deputy Censor's room hides the Cupboard of Excisions: every page the Imprimatur ever cut.".
   Passage scriveners_close "the Clerks' Gate" is gate between scriveners and close_green taking 4 minutes.
   Passage green_ashpit "the walk across the Close" is path between close_green and ashpit taking 2 minutes.
   Passage ashpit_steps "the way to the Court steps" is road between ashpit and pleas_steps taking 2 minutes.

@@ -1,18 +1,18 @@
 Module calamy "A Parliament of Books" {
-  Observe race_scene at millrace when not dark() "Two mills face each other across a stone race where the river comes in on the flood and goes out on the ebb, and their wheels turn with it. The old mill is timber, black with age, with BRANNOCK painted on it; the new one is brick, with TEAGUE & DAU. painted bigger. Between them at the race's mouth a wooden sluice gate on a winch can shut the race off from the river altogether. Both millers are standing in their doorways not looking at each other.".
-  Observe race_dark at millrace when dark() "The millrace at night: black water going nowhere, the two mills dark on either side, and a smell of pipe-tobacco that belongs to neither.".
-  Observe brannock_scene at brannock_floor when true "A mill floor all dust and thunder: the great stones going round, rag-pulp in the vats, the whole building shaking with the wheel. Sheets of wet paper hang on felts on the racks, and the light comes through them yellow.".
-  Observe teague_scene at teague_floor when true "A brick mill floor with new iron gears painted green, very clean, and vats in a row, and a wall of finished paper in reams wrapped and stacked and marked DOBLE.".
-  Discovery sluice_quarrel "Somebody shuts the sluice gate at the head of the millrace in the small hours, so that neither tide-mill can grind on the night ebb; Brannock blames the Widow Teague, and she blames him. The paper for Doble's Pleas is late because of it.".
+  Observe race_scene at millrace when not dark() "Two mills face each other across a stone race the tide fills and empties, their wheels turning with it: the old one black timber, BRANNOCK; the new one brick, TEAGUE & DAU., painted bigger. At the race's mouth a wooden sluice on a winch can shut out the river. Both millers stand in their doorways, not looking at each other.".
+  Observe race_dark at millrace when dark() "The millrace at night: black water going nowhere, both mills dark, and a smell of pipe-tobacco that belongs to neither.".
+  Observe brannock_scene at brannock_floor when true "A mill floor of dust and thunder, the great stones turning, the building shaking with the wheel. Wet sheets hang on felts, and the light comes through them yellow.".
+  Observe teague_scene at teague_floor when true "A clean brick mill floor, green-painted iron gears, and a wall of finished reams stacked and marked DOBLE.".
+  Discovery sluice_quarrel "The millrace sluice is shut every night, and each miller blames the other. Doble's paper is late because of it.".
   Relation heardBrannock(group). Relation heardTeague(group).
-  Discovery eel_traps "Under the sluice gate, on the race side, someone has staked a row of wicker eel-traps, each with a scrap of red rag tied to it. Every eel-catcher in the Hithe marks his traps; red rag is Coddy Fitch's.".
-  Discovery traps_search "Under the sluice gate there is something staked in the mud." { Found by searching millrace "Down on the slimy stones under the sluice, on the race side where the water stands still when the gate is down, a row of wicker eel-traps is staked into the mud, five of them, each with a scrap of red rag tied to its neck.". }
-  Rule traps_are_coddys when knows(party, traps_search) and not knows(party, eel_traps) says "Red rag. Moll Garrow said it: you want Coddy Fitch out on the flats. You have seen red rag on the eel-baskets at the end of the plank walk under the mills." teaches eel_traps { }
-  Observe hut_scene at coddy_hut when true "A hut of tarred planks on stilts over the mud, with eel-traps stacked against it, nets drying, a smoke-box, a dog, and a view of the whole flat grey estuary going out to the sea. Every trap has a scrap of red rag on it.".
+  Discovery eel_traps "Eel-traps tied with red rag are staked under the sluice. Red rag is Coddy Fitch's mark.".
+  Discovery traps_search "Under the sluice gate, traps are staked in the mud." { Found by searching millrace "On the slimy stones under the sluice, where the water stands still when the gate is down, five wicker eel-traps are staked in the mud, red rag tied to each neck.". }
+  Rule traps_are_coddys when knows(party, traps_search) and not knows(party, eel_traps) says "Red rag. You have seen it on the eel-baskets under the mills, and Moll Garrow said: you want Coddy Fitch out on the flats." teaches eel_traps { }
+  Observe hut_scene at coddy_hut when true "A tarred hut on stilts over the mud, eel-traps stacked against it, nets drying, a dog, the grey estuary going out to the sea. Every trap has its scrap of red rag.".
   Relation sluiceSettled(entity). Relation coddyExposed(group). Relation coddyOwes(group). Relation weddingEels(group).
   Measure eelsCaught(group).
-  Observe coddy_caught at millrace when at(coddy, millrace) and dark() "In the dark at the head of the race a man in waders is leaning on the sluice winch, smoking a pipe, with a lantern hooded down to a slit at his feet. It is Coddy Fitch. When he sees you he takes the pipe out of his mouth and says, quite cheerfully, 'Ah.'" teaches coddy_seen.
-  Discovery coddy_seen "It is Coddy Fitch, the eel-catcher, who shuts the millrace sluice in the small hours: two hours of still water under the gate, for his traps.".
+  Observe coddy_caught at millrace when at(coddy, millrace) and dark() "At the head of the race, in the dark, a man in waders leans on the sluice winch smoking, a lantern hooded to a slit at his feet: Coddy Fitch. He takes out his pipe and says, quite cheerfully, 'Ah.'" teaches coddy_seen.
+  Discovery coddy_seen "Coddy Fitch the eel-catcher shuts the millrace sluice in the small hours: two hours of still water for his traps.".
   Relation coddyWouldTake(group).
   Relation brannockAgrees(group). Relation teagueAgrees(group).
   Query millsRun(p: place) means sluiceSettled(sluice) or ebbHeld(p).

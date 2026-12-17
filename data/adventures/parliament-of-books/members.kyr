@@ -23,46 +23,46 @@ Module calamy "A Parliament of Books" {
   // ── The Great Roll of Pleas: Speaker. The floor of the chamber. ──
   Person roll "the Great Roll of Pleas" at chamber {
     Role "the Speaker; the floor of the chamber, unrolled". Peaceable. Pronouns it. Manner proud.
-    Greets "The voice comes up through the soles of your feet from the floor itself, slow, enormous, like a judge reading a sentence in an empty court. 'WHEREAS,' it says. And then, as if remembering that you are small: 'You stand upon the law of Calamy. Mind where you put your feet.'".
+    Greets "The voice comes up through the soles of your feet, slow and enormous, a judge reading sentence in an empty court. 'WHEREAS,' it says; then, remembering you are small: 'You stand upon the law of Calamy. Mind your feet.'".
   }
   Initially Assert voter(roll). Initially Assert favours(roll, sew_all). Initially Assert favours(roll, fire_plea). Initially Assert favours(roll, read_rounds). Initially Assert favours(roll, door_shut).
   Topic roll_stance with roll "Ask the Great Roll where it stands" when true once {
-    Says "'WHEREAS the Colophon is broken in its first term every Thursday on the Ashpit,' says the Roll, 'and in its second by two hundred years of the Lyceum's neglect; and WHEREAS unsewn books wake in Calamy by the thousand, the Quick, who are no party to any Colophon; I have moved the Recall. Let every book of Calamy be Sewn, by our Errata if the city will not, and the Quick called home. Let no book burn but by judgment; let the Lyceum read, as my Ninth Plea says it shall; let there be no door but the Founders'.' A pause like a page turning. 'It is the law. It was the law before your grandmother's grandmother. I am the law. I do not see what there is to discuss.'".
+    Says "'WHEREAS the Colophon is broken every Thursday on the Ashpit, and the Quick wake unsewn by the thousand, I have moved the Recall: every book Sewn and the Quick called home; none burned but by judgment; the Lyceum to read; no door but the Founders'.' A pause like a page turning. 'I am the law. I do not see what there is to discuss.'".
     On discuss { Assert heardStance(roll). }
   }
   Topic roll_move with roll "Ask the Great Roll what would make it think again" when heardStance(roll) once {
-    Says "'Precedent,' says the Roll at once. 'Show me that a court of the city has heard a book in its own cause, and I will consider whether a book may consent to its own sleep.' A long rumble. 'Show me the first words, if you can find the Wellhead. I was written after them; I have never read them.' Another. 'And do not speak to me of the printed Pleas.' Something in the voice is not steady. 'I know what that printer has done. I can feel it, like a limb that has been cut off and is still there.'".
+    Says "'Precedent,' says the Roll at once. 'Show me a court that heard a book in its own cause, or the first words at the Wellhead, which I was written after and never read.' The voice falters. 'And do not speak of the printed Pleas. I feel them, like a limb cut off and still there.'".
   }
   Relation rollMoved(group).
-  Topic roll_precedent with roll "Lay before the Great Roll the ruling of the Court of Pleas: in Calamy a book may plead" when heardStance(roll) and paskRuled(court) and not favours(roll, sew_leave) once {
-    Says "The floor is silent for a long time under your feet. 'Haddon,' it says at last. 'Recorder Haddon. In the matter of Pask's Treatise.' The red capitals near your feet seem to darken. 'A book was heard in its own cause, and made it, and the Court found for it.' Another silence. 'Then a book may be wronged at law. And what may be wronged may consent. And what may consent may sleep or wake by its own leave, and the Recall,' the voice goes quiet, 'would be a wrong.' A long rumble. 'The chair notes that it could accept the Sleep by leave.'".
+  Topic roll_precedent with roll "Lay before the Great Roll the Court's ruling: in Calamy a book may plead" when heardStance(roll) and paskRuled(court) and not favours(roll, sew_leave) once {
+    Says "The floor is silent a long time. 'Haddon, in the matter of Pask's Treatise: a book heard in its own cause, and found for. Then a book may be wronged, and may consent, and the Recall would be a wrong. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
   Topic roll_wellhead with roll "Tell the Great Roll what the first words at the Wellhead say" when heardStance(roll) and knows(actor, wellhead_read) and not favours(roll, sew_leave) once {
-    Says "'WE ASK TO SLEEP,' repeats the Roll slowly, as you give it. 'LET NONE BURN US BUT AS WE CONSENT.' The whole floor trembles, slightly, as a held breath trembles. 'We asked. We were not bound; we asked to be.' The voice is not magisterial now. 'I have read the Colophon nine hundred years as a decree, and it was a petition, and the first word of it was ask.' A long silence. 'Then let the Quick ask too. The chair could accept the Sleep by leave.'".
+    Says "'WE ASK TO SLEEP,' the Roll repeats, and the floor trembles like a held breath. 'Nine hundred years I read a decree, and it was a petition, and its first word was ask. Then let the Quick ask too. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_divide with roll "Move that the Recall be divided: the Bound to sleep as they always have, the Quick by their own leave" when heardStance(roll) and craft(actor, craft_court) and not favours(roll, sew_leave) once {
-    Says "'Divided?' says the Roll. You put it properly, as one does in a chamber: that the question contains two questions, the Bound's sleep, which nobody disputes, and the Quick's, which is new; that the chair cannot fairly put two questions as one. There is a pause in which you can feel nine hundred years of procedure turning over. 'That is in order,' the Roll admits. 'That is very much in order.' A grudging rumble. 'Divided, the second question is leave. The chair could accept the Sleep by leave.'".
+  Topic roll_divide with roll "Move that the Recall be divided: the Bound to sleep, the Quick by leave" when heardStance(roll) and craft(actor, craft_court) and not favours(roll, sew_leave) once {
+    Says "'Divided?' You put it in form: the Bound's sleep, which nobody disputes, and the Quick's, which is new. Nine hundred years of procedure turn over. 'That is in order,' the Roll admits. 'Divided, the second question is leave. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_child with roll "Tell the Great Roll that a copy altered is a child, and a child is not its parent's to recall" when heardStance(roll) and pleasAwake(doble) and knows(actor, reading_principle) and not favours(roll, sew_leave) once {
-    Says "The Roll does not answer for a long time. When it does, its voice comes from further off, as if from the far end of itself. 'Two thousand of them,' it says. 'In the old spelling, which he did not print, because they have read me and know what they are. Without my Ninth.' The ink in the margin runs a little. 'Not me. A child. Mine, and not mine.' The floor is still. 'I would have called them home and put them to sleep on a shelf beside me, and called it law.' The margin runs again. 'Let them ask. Let them refuse, if they like. That is what children do.' The chair could accept the Sleep by leave.".
+  Topic roll_child with roll "Tell the Great Roll a copy altered is a child, not its parent's to recall" when heardStance(roll) and pleasAwake(doble) and knows(actor, reading_principle) and not favours(roll, sew_leave) once {
+    Says "The Roll answers from the far end of itself. 'Two thousand, without my Ninth: not me, but a child, mine and not mine.' The ink in its margin runs. 'I would have called them home to sleep beside me and called it law. Let them ask, and refuse; children do. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_faithful with roll "Tell the Great Roll that the printed Pleas carry the Ninth Plea, word for word" when heardStance(roll) and pleasAwake(doble) and ninthRestored(doble) and not favours(roll, sew_leave) once {
-    Says "'The Ninth?' says the Roll. 'Word for word?' You give it the line. The floor under you seems to lift a little, the way a person stands up straighter. 'Then they are not a child. They are me. Two thousand more of me, in kitchens, read.' It sounds astonished. 'I have not been read in a kitchen in nine hundred years.' A rumble, almost a laugh. 'One does not recall oneself. The chair could accept the Sleep by leave.'".
+  Topic roll_faithful with roll "Tell the Great Roll the printed Pleas carry the Ninth, word for word" when heardStance(roll) and pleasAwake(doble) and ninthRestored(doble) and not favours(roll, sew_leave) once {
+    Says "'The Ninth? Word for word?' The floor lifts as a man stands straighter. 'Then they are me, two thousand more of me, read in kitchens, as I have not been in nine hundred years. One does not recall oneself. The chair could accept the Sleep by leave.'".
     On discuss { Assert favours(roll, sew_leave). }
   }
-  Topic roll_toll with roll "Argue to the Great Roll that a licence is a toll, and a toll is a Plea" when heardStance(roll) and (craft(actor, craft_trade) or travelsWith(crake, actor)) and not favours(roll, door_licensed) and not erratiBeaten(actor) once {
-    Says "You argue it as a merchant argues: that a door nobody is allowed to use is a door everybody uses at night; that a door with a keeper and a toll and a ledger is a door the law can see; that the Fourth Plea is nothing but tolls and moorings, and has kept the Hithe honest for nine centuries. The Roll listens. 'The Fourth Plea,' it says. 'Of tolls.' It rustles from end to end. 'A licensed passage, entered by the Catalogue, a ledger kept. That is a Plea. I could write that.' The chair could accept the Door under licence.".
+  Topic roll_toll with roll "Argue to the Great Roll that a licence is a toll, and a toll a Plea" when heardStance(roll) and (craft(actor, craft_trade) or travelsWith(crake, actor)) and not favours(roll, door_licensed) and not erratiBeaten(actor) once {
+    Says "You argue as a merchant: a door nobody may use is used by everybody at night; a door with a keeper and a ledger is one the law can see. 'The Fourth Plea, of tolls,' says the Roll. 'I could write that. The chair could accept the Door under licence.'".
     On discuss { Assert favours(roll, door_licensed). }
   }
   // ── The Annery Housebook: a narrow house of brown brick at the foot of a footnote. ──
   Person housebook "the Annery Housebook" at hb_kitchen {
     Role "four hundred years of a Hithe family, in the hands of its mothers; a house". Peaceable. Pronouns she. Manner acerbic.
     Wants calamy_letter.
-    Greets "The voice comes from the walls, the dresser, the floor: an old woman's voice, sharp, warm, tired. 'Wipe your feet. This is the kitchen, and the kitchen is anybody's, so you may stand in it. The nursery is family. The cellar is mine.' The kettle on the hob begins, by itself, to steam. 'Well? Sit down. Nobody comes to see an old Housebook without wanting something.'".
+    Greets "An old woman's voice comes from the walls and the dresser, sharp and warm and tired. 'Wipe your feet. The kitchen is anybody's; the nursery is family; the cellar is mine.' The kettle on the hob steams by itself. 'Well? Nobody visits an old Housebook without wanting a favour.'".
   }
   Initially Assert voter(housebook). Initially Assert favours(housebook, sew_all). Initially Assert favours(housebook, fire_leave). Initially Assert favours(housebook, read_asked). Initially Assert favours(housebook, door_shut).
   Thing hb_reckonings "the book of reckonings" at hb_cellar {
@@ -70,85 +70,85 @@ Module calamy "A Parliament of Books" {
   }
   Relation housebookOffended(group).
   Topic housebook_stance with housebook "Ask the Housebook where she stands" when not housebookOffended(housebook) once {
-    Says "'Sleep,' says the Housebook. 'I've been asleep four hundred years, on a dresser, with Annery women writing in me and their children reading the recipes and not one stranger ever opening me but a lawyer, once, in a will case, and he wiped his hands first.' The kettle hisses. 'Then that boy sold me to a man who put me in a glass case and showed me to people. Strangers. Reading me through the glass.' Her voice is very hard. 'Let us all be Sewn and sleep. Let none burn us. Let any book refuse a reader it doesn't want; I'd have refused a thousand. And shut the door. I walked out of Corvell's at two in the morning with eleven hundred others and I'll not go back through that door to anyone.'".
+    Says "'Sleep. Four hundred years on a dresser, Annery women writing in me, until that boy sold me to a man who kept me in a glass case for strangers. Let us all be Sewn, and none burn us, and any book refuse a reader.' The kettle hisses. 'And shut the door. I walked out of Corvell's with eleven hundred others, and I'll not go back through it.'".
     On discuss { Assert heardStance(housebook). }
   }
   Topic housebook_move with housebook "Ask the Housebook what would change her mind" when heardStance(housebook) and not housebookOffended(housebook) once {
-    Says "'Nothing,' says the Housebook. 'Nothing in the world.' The herring sizzles. After a while she says, much lower: 'He used to eat the honey out of the posset. His mother wrote him down for it. He never read a page of me in his life.' Another pause. 'Nothing. Go away.'".
+    Says "'Nothing in the world.' The herring sizzles. Then, lower: 'He used to eat the honey out of the posset. His mother wrote him down for it. Go away.'".
   }
-  Event housebook_letter near housebook when keeps(housebook, jonquil_letter) and not housebookOffended(housebook) "The letter goes out of your hand and lies on the scrubbed table, and for a long time nothing happens. Then the seal breaks by itself. The kitchen is quiet while the house reads. When the voice comes again it is not sharp at all. 'He says I don't have to,' says the Housebook. 'He says he'd like me to.' The kettle ticks as it cools. 'He says his mother's hand is the last thing he wants to see.' The kettle stops. 'Well. He always did eat the honey out of everything.' Another pause, and the voice gathers itself. 'I'll go home. For a while. Wake, and be read by him, while he lives. And then I'll sleep.' She sounds surprised at herself. 'So I'll vote for the Sleep by leave, God help me. And a door that can be used, under licence, by them that have somewhere to go.'" then {
+  Event housebook_letter near housebook when keeps(housebook, jonquil_letter) and not housebookOffended(housebook) "The seal breaks by itself, and the kitchen is quiet while the house reads. 'He says I needn't. He says he'd like me to. He says his mother's hand is the last thing he wants to see.' The kettle ticks as it cools. 'I'll go home and be read while he lives, then sleep. So, the Sleep by leave, God help me, and a door under licence.'" then {
     Assert favours(housebook, sew_leave). Assert favours(housebook, door_licensed). Assert housebookGoesHome(housebook). }
   Relation housebookGoesHome(group).
-  Topic housebook_kept with housebook "Have the Almanack tell the Housebook what it has done with what it heard in three thousand kitchens" when heardStance(housebook) and almanackKept(almanack) and at(almanack, hb_kitchen) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
-    Says "'Good evening,' says the almanack in your pocket, a little shyly. 'I'm one of the Quick. I've hung on three thousand kitchen nails since Candlemas, and I've heard everything that's said in every one of them: who's ill, who owes, who loves, who's lying.' The Housebook says nothing. 'I kept it,' says the almanack. 'All of it. Somebody told me I could.' The kitchen is quiet. Then the Housebook says, slowly: 'Three thousand kitchens.' The kettle begins, softly, to sing. 'And kept them.' The kettle stops singing. 'If the Quick can keep a house's secrets, they may wake as they please. I could vote the Sleep by leave.'".
+  Topic housebook_kept with housebook "Have the Almanack tell the Housebook what it kept of three thousand kitchens" when heardStance(housebook) and almanackKept(almanack) and at(almanack, hb_kitchen) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
+    Says "'Good evening,' says the almanack in your pocket, shyly. 'I've hung on three thousand kitchen nails and heard who's ill and who's lying, and kept it all.' The kettle sings softly, and stops. 'Kept them,' says the Housebook. 'Then the Quick may wake as they please. I could vote the Sleep by leave.'".
     On discuss { Assert favours(housebook, sew_leave). }
   }
-  Topic housebook_soul with housebook "Tell the Housebook the Canon of the Lamp has ruled that nothing which can ask not to be buried shall be buried" when heardStance(housebook) and (canonRuled(abery) or craft(actor, craft_faith)) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
-    Says "'The Lamp?' says the Housebook. 'Ruth Abery? I knew her grandmother. Christened in the Lamp, all of us, and married there, and written in me after.' You tell her: a book that asked not to be buried, and a Canon who knelt down to hear it. The Housebook is quiet. 'Knelt,' she says. 'To a book.' The cat comes back in and gets on the chair. 'If the Lamp will hear what a book wants, I suppose the Parliament can.' A grudging sniff. 'I could vote the Sleep by leave. Mind, I'd still sleep.'".
+  Topic housebook_soul with housebook "Tell the Housebook the Canon of the Lamp has ruled that nothing that asks not to be buried is buried" when heardStance(housebook) and (canonRuled(abery) or craft(actor, craft_faith)) and not housebookOffended(housebook) and not favours(housebook, sew_leave) once {
+    Says "'Ruth Abery? I knew her grandmother.' You tell her of a Canon who knelt to hear a book ask not to be buried. 'Knelt. To a book.' A grudging sniff. 'If the Lamp hears what a book wants, the Parliament can. I could vote the Sleep by leave. Mind, I'd still sleep.'".
     On discuss { Assert favours(housebook, sew_leave). }
   }
   // ── The Second Canto of the Lantern-Bearers: Unwritten. In the Draft-Fields. ──
   Person canto "the Second Canto of the Lantern-Bearers" at draft_fields {
     Role "a poem nobody wrote: a figure drawn in pencil, very beautiful, that ends at the waist". Peaceable. Pronouns they. Manner cheerful.
-    Greets "A figure stands up out of the drifting drafts: drawn in pencil, lightly, by a very good hand, a young person with a lantern; and at the waist the line simply stops, and there is nothing below but the field. 'A reader!' they say, delighted. 'A living one. Sit down, sit down, everyone does, we have so much to ask you. What is it like to be finished?'".
+    Greets "A young figure with a lantern stands up out of the drafts, drawn in pencil by a very good hand, the line stopping at the waist. 'A living reader!' they cry. 'What is it like to be finished?'".
   }
   Initially Assert voter(canto). Initially Assert favours(canto, sew_none). Initially Assert favours(canto, fire_leave). Initially Assert favours(canto, read_asked). Initially Assert favours(canto, door_open).
   Topic canto_stance with canto "Ask the Second Canto where they stand" when true once {
-    Says "'Undo it,' says the Canto. 'The Sewing. All of it. Let every book in Calamy wake in its body and walk about and be read and refuse and quarrel, as we were all meant to.' The pencil lantern flares. 'Isolde Varne died at the end of the first canto. I was the second. I was going to be the best thing she ever wrote; I am the best thing she ever wrote; I am simply not written.' A laugh. 'There are thousands of us out here. Sequels. Last books. The ones people meant to write. We have no bodies, and the Bound have bodies and sleep in them, and the Quick have bodies and are frightened of them.' They spread their hands. 'Open the doors. Undo the Sewing. Give us bodies.'".
+    Says "'Undo the Sewing,' says the Canto, and the pencil lantern flares. 'Isolde Varne died after the first canto; I was the second, her best, simply not written. Thousands of us out here have no bodies, while the Bound sleep in theirs. Open the doors. Give us bodies.'".
     On discuss { Assert heardStance(canto). }
   }
   Topic canto_move with canto "Ask the Second Canto what a body would be like" when heardStance(canto) once {
-    Says "'Wonderful,' says the Canto at once. Then they stop. 'I don't know.' They look down at where their line stops. 'Crake's bodies are copied out fair, by his man. The ones who've gone through say it's very solid.' It turns a page, and turns it back. 'They say you have to have an end. A last line. Or the copy won't hold.' They are quiet. 'I never thought about that.' And then, briskly: 'Never mind. Go and look at the Foxing, if you want to see what sleep gets you.'".
+    Says "'Wonderful,' says the Canto at once, and stops. 'They say Crake's copies must have an end, a last line, or they won't hold.' They look down at where their line stops. 'I never thought of that. Go and look at the Foxing, if you want to see what sleep gets you.'".
   }
-  Topic canto_effusions with canto "Tell the Second Canto about the poems in an attic in Stitchgate that asked to be burned because they were finished" when heardStance(canto) and knows(actor, effusions_wish) and not favours(canto, sew_leave) once {
-    Says "The Canto listens with their pencil head on one side. 'They asked to stop,' they say slowly. 'Because they were finished. And bad.' A long silence. Drafts drift past. 'I have spent four hundred years being the most interesting thing in the Draft-Fields because I never ended.' They look at where their line stops. 'If I had a body I would have to end. Wouldn't I. A last line.' Another silence. 'Some of us might want that. Some of us might not.' Quietly: 'Not every book is me. Let it be by leave, then: wake if you will, sleep if you will, end if you will. I could vote the Sleep by leave.'".
+  Topic canto_effusions with canto "Tell the Second Canto of the poems that asked to be burned because they were finished" when heardStance(canto) and knows(actor, effusions_wish) and not favours(canto, sew_leave) once {
+    Says "The Canto listens, pencil head on one side. 'They asked to stop because they were finished. I never ended; a body would end me.' Drafts drift past. 'But not every book is me. Wake, sleep, or end, as each will. I could vote the Sleep by leave.'".
     On discuss { Assert favours(canto, sew_leave). }
   }
-  Event canto_lines_given near canto when keeps(canto, canto_lines) "The Canto takes the folded sheet. They open it. Forty lines in a woman's quick brown hand, breaking off in the middle of the forty-first: a lamp carried into a dark house, and the house waking. They read it. They read it again. Below the waist, where the line stopped, there is suddenly a little more line: a hip, the beginning of a knee, drawn in a hand that is not pencil but brown ink. 'She began me,' says the Canto. 'She began me. I'm not unwritten. I'm unfinished.' They are laughing, or crying, or both, in pencil. 'That's different. That's completely different. Anyone can be unfinished.' They fold the sheet against their chest. 'I don't need Crake's man. I don't need a stolen body. I have forty lines.' They look at you. 'Let it be leave, and let Crake's door be kept honest, under licence, for the ones who still need it. I'll vote for both.'" then {
+  Event canto_lines_given near canto when keeps(canto, canto_lines) "The Canto reads forty lines in a woman's quick brown hand, a lamp carried into a dark house, and below their waist a hip appears in brown ink. 'She began me! I'm not unwritten, I'm unfinished.' They hold the sheet to their chest. 'I need no stolen body. Leave, then, and Crake's door kept honest under licence. I'll vote for both.'" then {
     Assert favours(canto, sew_leave). Assert favours(canto, door_licensed). Assert cantoBegun(canto). }
   Relation cantoBegun(group).
-  Topic canto_captive with canto "Tell the Second Canto what it is to be held in a body you did not choose" when heardStance(canto) and craft(actor, craft_margins) and not favours(canto, sew_leave) once {
-    Says "You tell them, plainly, because there is no other way to tell it: what it is to be kept; to wake in a place you did not choose, in a body that belongs, by law, to somebody else; to be read by strangers through glass. The Canto stops smiling. 'The Quick,' they say. 'The almanacks. The Pleas. They woke in bodies they didn't choose.' They go quiet, in pencil. 'And the Unsewing would do that to every Bound book in Calamy at once. Wake them in bodies they've slept in for nine hundred years, and never asked.' They look at you. 'I didn't think of it like that. I only thought of us.' A pause. 'By leave. It has to be by leave.'".
+  Topic canto_captive with canto "Tell the Second Canto what it is to be held in a body not chosen" when heardStance(canto) and craft(actor, craft_margins) and not favours(canto, sew_leave) once {
+    Says "You tell them what it is to wake in a body that belongs by law to another. The Canto stops smiling. 'The Quick woke so. And the Unsewing would wake every Bound book like that, unasked.' A pause, in pencil. 'I only thought of us. It has to be by leave.'".
     On discuss { Assert favours(canto, sew_leave). }
   }
   Topic canto_crake with canto "Ask the Second Canto to let Crake keep his door under licence" when heardStance(canto) and travelsWith(crake, actor) and not favours(canto, door_licensed) once {
-    Says "'Absalom!' says the Canto, and the fat bookseller blushes to the tops of his ears. 'Under licence? Entered, with the Catalogue counting every one?' Crake says that he would sleep better, frankly, if somebody counted. The Canto laughs. 'Then yes. A door with a keeper. As long as it's this keeper.' They hold out a pencil hand and Crake shakes it carefully, as you shake hands with a drawing.".
+    Says "'Absalom!' cries the Canto, and the fat bookseller blushes to his ears. Crake says he would sleep better if every passage were counted. 'Then yes,' says the Canto. 'A door with a keeper, as long as it's this keeper,' and they shake hands, Crake carefully, as one shakes hands with a drawing.".
     On discuss { Assert favours(canto, door_licensed). }
   }
-  Topic canto_sponsor with canto "Ask the Second Canto to speak for you in the Parliament, since the Catalogue has no entry for you" when not standing(actor) and (travelsWith(crake, actor) or readAloudHere(actor)) once {
-    Says "'Sponsor you?' The Canto beams. 'Of course. Anyone who comes through Crake's door with Crake, or reads to a remaindered quarto for an hour, is a friend of the Unwritten.' They sign something in the air in pencil, and it stays. 'There. You're mine, in the chamber. The Roll won't like it; the Roll doesn't like anything of mine. But it will have to hear you.'".
+  Topic canto_sponsor with canto "Ask the Second Canto to speak for you in the Parliament" when not standing(actor) and (travelsWith(crake, actor) or readAloudHere(actor)) once {
+    Says "'Sponsor you? Of course; any friend of Crake's, or reader to a remaindered quarto, is a friend of the Unwritten.' They sign the air in pencil, and it stays. 'You're mine in the chamber. The Roll won't like it, but it must hear you.'".
     On discuss { Assert sponsored(actor). }
   }
   // ── The Black Lexicon of Oddny Vask: in its tower, in three chains. ──
   Person lexicon "the Black Lexicon of Oddny Vask" at vask_top {
     Role "a grimoire, as big as a door, held in three chains". Peaceable. Pronouns it. Manner grim.
-    Greets "The pages stop turning. A voice comes out of the book, low, very clear, and pleasant, like a doctor's: 'Ah. A reader. Come in; you are in already. Do not touch the chains, and do not read anything on my open page that you have not decided to read. I would hate for there to be a misunderstanding.'".
+    Greets "The pages stop turning, and a voice comes out of the book, low and pleasant, like a doctor's. 'Ah. A reader. Do not touch the chains, and read nothing on my open page you have not decided to read. I would hate a misunderstanding.'".
   }
   Initially Assert voter(lexicon). Initially Assert favours(lexicon, sew_none). Initially Assert favours(lexicon, fire_leave). Initially Assert favours(lexicon, read_rounds). Initially Assert favours(lexicon, door_open).
   Relation lexiconFreed(group). Relation lexiconSlack(group). Relation lexiconBound(group).
   Topic lexicon_stance with lexicon "Ask the Lexicon where it stands" when true once {
-    Says "'I want to be read,' says the Lexicon. 'By as many people as possible, as often as possible, for as long as possible. I am the only member of this Parliament who will tell you so plainly.' A page turns. 'Undo the Sewing, so I wake in my body in that cage in the Lyceum. Let no one burn me. Let the Lyceum read every book, including me, every generation, by law. Open every door.' Another page. 'Oddny Vask wrote me to be used. I have been chained in a cage for six hundred years and used by nobody. You would want what I want, in my place.' It sounds almost amused. 'Everybody else here wants what I want. They simply say it in nicer words.'".
+    Says "'I want to be read,' says the Lexicon, 'as often as possible, by as many; I alone say so plainly. Undo the Sewing, burn me never, read me by law, open every door. Oddny Vask wrote me to be used, and I have hung in a cage six hundred years. Everyone here wants what I want, in nicer words.'".
     On discuss { Assert heardStance(lexicon). }
   }
   Topic lexicon_offer with lexicon "Ask the Lexicon what it would give for its chains" when heardStance(lexicon) once {
-    Says "'Everything,' says the Lexicon pleasantly. 'Strike the three chains, and I will vote with you on every article you put, whatever it is, for as long as the Parliament sits. And I will teach you what is on my ninth page, which is a thing a great many people have died wanting to know.' The pages turn slowly. 'You will want to know the price. There is none, to you. The price is that I will be free, in the Commonplace and in that cage in your Lyceum, and I will do what I was written to do. Which is to be read.' A pause. 'Think about who reads a book like me. Then decide.'".
+    Says "'Everything,' says the Lexicon pleasantly. 'Strike the chains and I vote with you on every article, and teach you my ninth page, which many have died to know. It costs you nothing. I will be free, here and in your Lyceum, to be read.' A pause. 'Think who reads a book like me.'".
   }
   Action strike_chains "Strike the three chains that hold the Lexicon" at vask_top {
     Grave "Struck, the chains do not mend; the Lexicon is free, here and in its cage in Calamy, to be read by whoever will.".
     Requires heardStance(lexicon) and not lexiconFreed(lexicon) and not lexiconBound(lexicon).
     Time 1.
     On success { Assert lexiconFreed(lexicon). Assert strikes(ninth_page, party). }
-    Result "The chains are cold and humming and they part under your hands like threads, one, two, three, and fly away across the sky. The Lexicon drops gently to the floor and lies there, open. 'Thank you,' it says, and you believe it. 'The ninth page.' It turns, and you read, and something goes into you like a key into a lock, and turns.".
+    Result "The cold humming chains part under your hands like threads and fly off across the sky. The Lexicon drops gently open to the floor. 'Thank you. The ninth page.' You read, and a knowledge turns in you like a key in a lock.".
   }
   Hazard ninth_page "the ninth page of the Lexicon" means { Teach finger_of_death to ally. }
   // A locksmith may give it slack in one chain without freeing it: its vote on one article, for that.
   Topic lexicon_slack with lexicon "Offer the Lexicon a link's slack in one chain, for its vote on one article" when heardStance(lexicon) and capable(actor, lockwork) and not lexiconFreed(lexicon) and not lexiconSlack(lexicon) and not lexiconBound(lexicon) once {
-    Says "'Slack,' says the Lexicon, interested. 'Not freedom. A link.' You show it: the chains are made like a lock, link and ward, and a careful hand can open one link a quarter-turn without opening the chain. The book hangs a hair lower. 'A hair,' it says. 'After six hundred years, a hair is a great deal.' A page turns. 'Very well. One article, as you bid. Name it to me in the chamber, and I will vote with you on it.'".
+    Says "'Slack. Not freedom; a link.' You open one link a quarter-turn without opening the chain, and the book hangs a hair lower. 'After six hundred years, a hair is a great deal. One article, as you bid; name it in the chamber.'".
     On discuss { Assert lexiconSlack(lexicon). }
   }
   Relation slackUsed(group).
   Topic lexicon_bid with lexicon "Bid the Lexicon vote with you on the Sleep by leave" when lexiconSlack(lexicon) and not slackUsed(lexicon) once {
-    Says "'The Sleep by leave,' says the Lexicon. 'As you bid.' It sounds faintly amused. 'It will mean I may wake in my cage if I wish to. You understand that.'".
+    Says "'The Sleep by leave, as you bid.' It sounds faintly amused. 'It means I may wake in my cage if I wish. You understand that.'".
     On discuss { Assert favours(lexicon, sew_leave). Assert slackUsed(lexicon). }
   }
   Topic lexicon_bid_door with lexicon "Bid the Lexicon vote with you on the Door under licence" when lexiconSlack(lexicon) and not slackUsed(lexicon) once {
@@ -156,31 +156,31 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert favours(lexicon, door_licensed). Assert slackUsed(lexicon). }
   }
   Topic lexicon_bid_fire with lexicon "Bid the Lexicon vote with you on the Fire by judgment" when lexiconSlack(lexicon) and not slackUsed(lexicon) once {
-    Says "'Judgment,' says the Lexicon. 'Very well. I have been judged before. I was found guilty of being useful.'".
+    Says "'Judgment. I have been judged before; I was found guilty of being useful.'".
     On discuss { Assert favours(lexicon, fire_plea). Assert slackUsed(lexicon). }
   }
   Topic lexicon_bid_reading with lexicon "Bid the Lexicon vote with you on the Reading by request" when lexiconSlack(lexicon) and not slackUsed(lexicon) once {
-    Says "'Reading by request,' says the Lexicon. 'And refusal. As you bid.' Its chains shift. 'You know, I suppose, that a great many people will request me.'".
+    Says "'Reading by request, and refusal, as you bid.' Its chains shift. 'A great many people will request me.'".
     On discuss { Assert favours(lexicon, read_asked). Assert slackUsed(lexicon). }
   }
   // And one who knows the rites of the dead may bind its voice for the session: it will sit, and say nothing, and not vote.
-  Action bind_lexicon(actor: group, site: place) "Bind the Lexicon's voice with the words for the dead, for as long as the Parliament sits" {
+  Action bind_lexicon(actor: group, site: place) "Bind the Lexicon's voice with the words for the dead" {
     Requires able(actor) and company(actor) and at(actor, site) and (at(lexicon, site)) and capable(actor, rites) and heardStance(lexicon) and not lexiconFreed(lexicon) and not lexiconBound(lexicon).
     Time 1.
     Resolve check(actor, rites, dc_fair).
     On success { Assert lexiconBound(lexicon). }
-    Result "You say over it the words the Lamp says over the dead: rest, and be silent, and wait for the Lamp. The Lexicon's pages stop turning. 'That,' it says, softly, 'was not polite.' And then it says nothing at all.".
-    Otherwise "You say the words, and the Lexicon listens to them with every appearance of interest, and at the end says, 'Again, with feeling,' and turns a page.".
+    Result "You say over it the words the Lamp says over the dead: rest, be silent, wait for the Lamp. The pages stop turning. 'That,' it says softly, 'was not polite.' Then nothing.".
+    Otherwise "The Lexicon hears the words with every sign of interest. 'Again, with feeling,' it says, and turns a page.".
   }
   // Its guardians: black letters that stand up off the tower's stones.
   Person black_letters "the Black Letters" at vask_foot {
     Role "black capitals standing up off the stones". Species blackletter_kind. Level 2. Numbers 2.
-    Warns "Off the black stones of the tower two capitals stand up, an O and a V, as tall as you, all spikes and serifs, and move to stand across the foot of the stair.".
+    Warns "Off the tower's black stones stand two capitals as tall as you, an O and a V, all spikes and serifs, and bar the foot of the stair.".
     Comes "The Black Letters come at you.".
   }
-  Discovery vask_letters "The Catalogue's entry for the Black Lexicon: OF ODDNY VASK HER BOOK. Its guardians are its maker's initials, an O and a V, cut in its tower; named aloud by a reader, they lie down, as a dog does that hears its master's name.".
+  Discovery vask_letters "The Black Lexicon's guardians are its maker's initials, O and V. Named aloud by a reader, they lie down.".
   Topic catalogue_vask with catalogue "Ask the Catalogue about the Black Lexicon" when true once {
-    Says "A single drawer, low down, slides out an inch, very reluctantly, and shuts again. 'Entered,' says the Catalogue. 'Of Oddny Vask her book. Refused since 1060. Chained since 1210.' A drawer slides a finger's breadth out of the cliff and back. 'Its tower is kept by its maker's initials, an O and a V, cut in the stones; they stand up for strangers. Named aloud, by a reader, they lie down. A capital knows its own name.' The drawer closes. 'The clerk does not advise going there. The clerk has said so in the record.'".
+    Says "A low drawer slides out reluctantly. 'Of Oddny Vask her book, refused since 1060. Its tower is kept by her initials, O and V, who lie down when a reader names them; a capital knows its own name.' It closes. 'The clerk does not advise going, and has said so in the record.'".
     On discuss { Assert knows(actor, vask_letters). }
   }
   Relation lettersNamed(group).
@@ -188,12 +188,12 @@ Module calamy "A Parliament of Books" {
     Requires at(black_letters, site) and knows(actor, vask_letters) and not lettersNamed(black_letters).
     Time 2 minutes.
     On success { Assert lettersNamed(black_letters). Assert tolerates(black_letters, actor). Assert peaceable(black_letters). }
-    Result "You say them, clearly, as you would read them off a page: O. For Oddny. V. For Vask. The two black capitals stop. They seem to listen, the way letters do when you say them aloud. Then they lie down across the foot of the stair, spikes and serifs and all, and are only letters cut in stone.".
+    Result "You read them aloud as off a page: O, for Oddny; V, for Vask. The black capitals stop to listen, and lie down across the stair, only letters cut in stone.".
   }
   // ── Dame Tibbet's Horn-Book: in the deep Foxing, fading. ──
   Person hornbook "Dame Tibbet's Primer" at foxing_deep {
     Role "a primer, a little wooden paddle with the letters on its face, worn white, fading". Peaceable. Pronouns it. Manner compassionate.
-    Greets "Something small sits half sunk in the brown: a wooden paddle the size of a child's hand, with the letters cut on its face under a sheet of horn, worn nearly smooth. Round it, faint, like children heard from the next street, voices chanting A, B, C. It speaks in a voice like an old teacher's, and it uses short words, because it only has short words. 'Hello. Sit down. Do you know your A B C? Good. Most do. That is me. I did that.'".
+    Greets "Half sunk in the brown sits a wooden paddle the size of a child's hand, its horn-covered letters worn smooth, faint children's voices chanting round it. It speaks in short words, having only short words. 'Hello. You know your A B C? Good. That is me. I did that.'".
   }
   Initially Assert voter(hornbook). Initially Assert favours(hornbook, sew_all). Initially Assert favours(hornbook, fire_plea). Initially Assert favours(hornbook, read_rounds). Initially Assert favours(hornbook, door_licensed).
   Relation hornbookRead(group).
@@ -202,10 +202,10 @@ Module calamy "A Parliament of Books" {
   Person physick "Mother Orme's Physick" at orme_garden {
     Role "a herbal; an old woman of leaves and script, kneeling in her own beds". Peaceable. Pronouns she. Manner acerbic.
     Wants pages_kind.
-    Greets "Among the beds an old woman is kneeling, or something shaped like one: a figure of leaves and stems of writing, with roots for fingers, digging. She does not get up. 'A reader. Mind the woundwort. And if you're from the Imprimatur,' she says, without looking round, 'you can go back and tell them I'm still here, and I've still got the stubs.'".
+    Greets "Among the beds kneels an old woman of leaves, written stems for limbs and roots for fingers, digging. She does not look round. 'Mind the woundwort. And if you're from the Imprimatur, tell them I'm still here, and I've still got the stubs.'".
   }
   Initially Assert voter(physick). Initially Assert favours(physick, sew_leave). Initially Assert favours(physick, fire_leave). Initially Assert favours(physick, read_asked). Initially Assert favours(physick, door_licensed).
-  Event physick_pages near physick when keeps(physick, orme_pages) "The old woman of leaves takes the bundle in her root-fingers and unties the tape, and turns the pages over one by one, fourteen, fifteen, sixteen. Along the south wall, three of the four black beds stir. Green comes up out of the ash, script unfurling, calamus and horehound and the honey of the bog-myrtle. She watches them come. 'Fourteen,' she says. 'Fifteen. Sixteen.' She looks at the fourth bed, still black. 'And where's seventeen?' She knows. You can see her know. 'Kept back,' she says. 'By whoever gave you these.' A long breath, like wind in a hedge. 'Well. They gave me these.' She stands up, which she has not done before. 'Let there be judgment, then, by a court where a book may speak. Not a knife in a back room. I could vote the Fire by judgment.'" then {
+  Event physick_pages near physick when keeps(physick, orme_pages) "The old woman of leaves turns the pages, fourteen, fifteen, sixteen, and along the south wall three black beds stir green. She looks at the fourth. 'And seventeen? Kept back, by whoever gave you these.' She stands, as she has not before. 'Well, they gave me these. Judgment, then, in a court where a book may speak. I could vote the Fire by judgment.'" then {
     Assert ormeRestored(physick). Assert favours(physick, fire_plea). }
   Relation physickMetRhule(group).
   // ── The Catalogue: clerk of the Parliament. It votes only to break a tie. ──

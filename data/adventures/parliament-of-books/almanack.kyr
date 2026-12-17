@@ -4,24 +4,24 @@ Module calamy "A Parliament of Books" {
     Role "a penny almanack, one voice in three thousand kitchens". Peaceable. Pronouns it. Manner jovial.
     Joins "'A pocket!' says the Almanack. 'I have never been anywhere but nails. Mind you don't sit on me.'".
     Leaves "'I'll be on the nails,' says the Almanack. 'All of them. Come and see me.'".
-    Greets "'Fair and mild,' says a small papery voice, 'with showers toward evening, and a stranger from the south bringing news.' It rustles on its nail. 'That's you, I expect. I put that in at Candlemas for somebody, and it might as well be you.'".
+    Greets "'Fair and mild,' says a small papery voice, 'with showers toward evening, and a stranger from the south bringing news.' It rustles on its nail. 'I put that in at Candlemas for somebody. It might as well be you.'".
   }
   Relation hasNail(place).
   Initially Assert hasNail(taproom). Initially Assert hasNail(imp_kitchen). Initially Assert hasNail(buttery).
   Initially Assert hasNail(gallon_shop). Initially Assert hasNail(nance_room). Initially Assert hasNail(jonquil_garret).
   Query carriesAlmanack(a: group) means carries(a, ?c) and itemKind(?c, almanack_copy).
   Relation almanackGone(group).
-  Event almanack_tides at taproom when true "From the nail by the chimney a small voice says, to nobody in particular: 'High water at the Hithe, twenty past eleven. Low water, twenty to six. Saint Ambery's Eve in nine days. Bring in your washing.' Nobody in the taproom looks round.".
+  Event almanack_tides at taproom when true "From the nail by the chimney a small voice tells nobody in particular: 'High water at the Hithe, twenty past eleven. Saint Ambery's Eve in nine days. Bring in your washing.' Nobody looks round.".
   Discovery almanack_one "The penny almanack is one voice in all its three thousand copies: whatever is said in front of any of them, it hears.".
-  Discovery almanack_woke "The penny almanacks woke at Candlemas, all at once, in the drying-lines at Doble's press. Like all Doble's books they were never Sewn: glued at the back and stabbed with a wire.".
-  Discovery poems_rumour "Absalom Gallon, the ink-maker's son, had a book of his poems printed at Doble's, and the poems have woken, and are not good, and know it.".
+  Discovery almanack_woke "The penny almanacks woke all at once at Candlemas. Like all Doble's books, they were never Sewn.".
+  Discovery poems_rumour "Absalom Gallon's printed poems have woken, and know they are not good.".
   Initially Assert leadsTo(poems_rumour, gallon_attic).
   Relation hintedSecret(group).
   // Its mortality.
-  Discovery almanack_mortal "The Almanack knows that at the Kindling every household in Calamy will throw it on the fire, all three thousand copies; it is printed on page forty, in its own words. It would like to see next year.".
+  Discovery almanack_mortal "The Almanack knows from its own page forty that the city will burn it at the Kindling. It would like to see next year.".
   Relation askedLeave(group).
   // What it heard in the Imprimatur's kitchen: told, or kept.
-  Discovery almanack_secret "The Almanack has heard Hester Rhule, the Deputy Censor, reading in the Imprimatur's kitchen at night, every night for eight weeks: pages cut from books, out of the locked room off her own, which nobody is meant to read; and some nights she weeps.".
+  Discovery almanack_secret "The Almanack has heard Hester Rhule read cut pages in the Imprimatur's kitchen every night, and weep.".
   Relation almanackTold(group). Relation almanackKept(group).
   Relation askedSecret(group).
   // The Almanack and the Censor, face to face.
