@@ -174,3 +174,23 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
       December (memory: owner-entrypoints-1202); unticketed until the lead's spin-down review of 15 December
     Status: open (15 Dec)
     When: after M22-beta
+
+  @OR-10060 @P1 @requirement
+  Scenario: The aristocrat sets out with a letter of credit, not a purse
+    Wanted: The aristocrat sets out with a letter of credit in place of the wealth chart's ten thousand coin: whatever
+      is bought at any store of the starting region is put on the house's account, free at the counter, the liege-
+      lord's name its collateral, said in the trade's own words ("My accountant handles that"), never a price; beyond
+      the starting region the letter is not honoured; the account read by the aristocrat's own instrument (OR-9748),
+      what the house has spent and never a balance; the house's 100-coin debt paid through the letter. Proved on a
+      level-1 aristocrat on talirawe: no coin figure of ten thousand, a ware taken at the store for nothing and said
+      so, and a store beyond the region asking coin | the owner, 25 December (asks/2026-12-25-letter-of-credit.md)
+    Status: open (25 Dec)
+    When: M22-beta, Game
+
+  @OR-10061 @P2 @direction
+  Scenario: The aristocrat's stake moves to standing and favour
+    Wanted: With the purse no constraint (OR-10060), the aristocrat's stake is the house's name: standing and favour
+      with the liege-lord and the town, which deeds and debts move, and which the letter's honour depends on | the
+      owner, 25 December (asks/2026-12-25-letter-of-credit.md)
+    Status: open (25 Dec)
+    When: M22-beta, Game
