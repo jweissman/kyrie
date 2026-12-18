@@ -625,21 +625,33 @@ Feature: Narration
 
   @OR-10212 @P1 @requirement
   Scenario: An act offered does something or says why not; a told event is never told again as new
+    Spec: test/small/told-identity.test.ts
+    In: an act taken
+    Test: that did nothing and said nothing is marked inert on its receipt, and breaks the contract
     Wanted: At the one lifecycle (PlaySession.command): an offered act yields a nonempty world delta or a told
       refusal with its reason, held as a diagnostic the walks fail on; an event told carries an identity (the
       beginning of OR-9742's lineage) and is never told again as new | the owner, 26 December
       (asks/2026-12-26-structure.md, family 3; careful-reader v3-5 P102, P106)
-    Status: open (26 Dec)
+    Status: closed (26 Dec, close2-1226): at the one lifecycle an act that wrote, said and perceived nothing is
+      marked on its receipt (InertAct, run5pit-1226) and the told walk counts it (inert); an event told again in its
+      first words while it is the same occurrence breaks it (retold, by the rule's identity kept in the history).
+      Words alone counting as something happened is split to OR-10216, which begins as a census
     When: M22-beta, Instruments
 
   @OR-10213 @P1 @requirement
   Scenario: A lead, a place or a time told in the present is a fact the world keeps
+    Spec: test/small/told-places.test.ts
+    In: a place told of
+    Test: that no known way reaches breaks the telling's contract
     Wanted: What the world keeps (29 November) as a contract: a place or a lead named in a told line is reachable by
       a row or the aim, a time told ("in a few minutes") is a scheduled event that happens, a clue's means (a bar
       under the axle) is a capability the world reads (OR-9741); otherwise the line is not said | the owner, 26
       December (asks/2026-12-26-structure.md, family 4; careful-reader v3-5 P114-P119, impatient-presser v3-1
       P68-P85, P145)
-    Status: open (26 Dec)
+    Status: closed (26 Dec, close2-1226): a place named in a told line is kept with the history as a lead the rows
+      lead on to (ToldNames, LeadsOn, run5pit-1226), one no known way reaches a breach of the told walk; a told time
+      kept or let go and said so (ToldTimes, run5world-1226; test/small/a-device-goes-off); what the page draws is
+      what the walk reads (ToldDrawn, drawn-1226). A clue's means as a capability the world reads stays with OR-9741
     When: M22-beta, Instruments
 
   @OR-10216 @P1 @requirement
