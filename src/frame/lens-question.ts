@@ -22,6 +22,8 @@ export interface LensLevel {
   back?: string;
   // What the thing focused is (its subject), where one is.
   subject?: string;
+  // What the lens says it shows, on its first page (Lensed.said: the compass's bearing, OR-10307).
+  says?: string;
 }
 export interface LensAsked { levels: Record<string, LensLevel> }
 export class LensQuestion {
@@ -53,10 +55,10 @@ export class LensQuestion {
     if (!LensDrawn.focused(drawn)) {
       levels[this.first] = { rows: [...kept, ...drawn.all.map(a => this.act(a, lens))], focused: [],
         page: { at: 0, of: 1 }, to: {} };
-      return { levels };
+      return { levels: this.said(levels, lensed.said) };
     }
     this.walk({ lens, drawn, named, part, kept, levels }, [], undefined);
-    return { levels };
+    return { levels: this.said(levels, lensed.said) };
   }
   // Each page of the lens focused so far, and of each thing on it gathered by focus, in turn.
   private static walk(at: { lens: Lens; drawn: Drawn; named: (s: string) => string;
@@ -96,6 +98,11 @@ export class LensQuestion {
         .find(n => Paging.of(view.rows, room, n, { lead: kept.length }).shown.includes(r)) ?? 0;
       this.walk(at, [...focused, r.key], this.key(focused, on));
     }
+  }
+  // What the lens says, on its first page.
+  private static said(levels: Record<string, LensLevel>, says?: string): Record<string, LensLevel> {
+    const first = levels[this.first];
+    return says && first ? { ...levels, [this.first]: { ...first, says } } : levels;
   }
   // An act of the lens as a row of its question: by its choice, its words and its command.
   private static act(a: LensAct | Promoted, lens: Lens): Choice {

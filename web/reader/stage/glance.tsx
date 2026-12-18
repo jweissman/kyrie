@@ -259,6 +259,8 @@ export class GlanceStage {
     const seen = [...new Set(promoted.flatMap(p => p.subject && lensed.subjects?.[p.subject]?.seen ? [p.subject] : []))]
       .map(id => ({ id, lines: lensed.subjects![id]!.seen!.filter(l => !said.has(l)) })).filter(x => x.lines.length);
     return <div {...PageFrame.slot('menu')} className={`lens lens-${lens}`} data-lens={lens}>
+      {/* What the lens says it shows as it opens (the compass's bearing: Lensed.said, OR-10307). */}
+      {lensed.said && <p className="seen lens-said">{Typography.curl(lensed.said)}</p>}
       {seen.map(x => <div key={x.id} className="lens-seen" data-subject={x.id}>
         {x.lines.map((p, i) => <p key={i} className="seen">{Typography.curl(p)}</p>)}</div>)}
       <GlanceStage.Acts app={app} draw={draw} acts={[...kept, ...promoted]} />

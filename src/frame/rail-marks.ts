@@ -81,14 +81,24 @@ export class RailMarks {
     return parts.filter(l => l !== 'talk' || present)
       .map(part => ({ part, kind: 'lens' as const, ...RailMarks.lensed[part] }));
   }
-  // The witnesses of a lens's rows as it draws them over the resting menu, every opener open (LensRows.marks).
+  // The witnesses of a lens's rows as it draws them over the resting menu, every opener open (LensRows.marks), but
+  // those the place's question draws already: a lens's mark says what opening it shows, never a row in view (the
+  // careful reader's seventh run, P35: Look was gold for "Bank the fire", the first of the four over it, and opened on
+  // nothing new; OR-10305).
   static drawn(frame: Framed, lens: Lens): Leaf[] | undefined {
     const lensed = frame.leaf.glance?.lenses?.[lens], resting = frame.question?.resting;
     const marks = frame.question?.marks?.lensed[lens];
     if (!lensed || !resting || !marks) { return undefined; }
     const at = { ...frame.leaf.glance ? { glance: frame.leaf.glance } : {}, screen: frame.screen,
       menu: MenuTree.opened(resting, []) };
-    return LensDrawn.of(at, lens, lensed).all.flatMap(a => marks[a.choice] ?? []);
+    const shown = RailMarks.shown(frame);
+    return LensDrawn.of(at, lens, lensed).all.filter(a => !shown.has(a.choice)).flatMap(a => marks[a.choice] ?? []);
+  }
+  // The rows the place's question draws now: the four on its first page, every row on a page after it.
+  static shown(frame: Framed): Set<string> {
+    const place = frame.question?.place;
+    if (!place) { return new Set(); }
+    return new Set((place.page.at > 0 ? place.rows : place.rows.slice(0, place.promoted)).map(r => r.id));
   }
   // The diamond as every client draws it (OR-1084's ruling; OR-9215, the owner, 21 December: "Diamond doesn't inherit
   // the colors of the lens pips it encloses"): filled with the pips of the lenses folded behind it, each lens's pip as

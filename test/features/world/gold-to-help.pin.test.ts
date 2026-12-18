@@ -8,6 +8,9 @@ import { Attest } from '../../../src/presentation/attest';
 import { Undertakings } from '../../../src/presentation/undertakings';
 import { ModuleWriter } from 'kyr-lang';
 import { ImpatientWalk } from '../../support/impatient-walk';
+import { RailMarks } from '../../../src/frame/rail-marks';
+import { Fold } from '../../../src/presentation/fold';
+import { LensQuestion } from '../../../src/frame/lens-question';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the help (the owner's play of 3
 // December: "I accepted two quests but nothing was giving me gold anywhere"; OR-7350). A lone warrior come with the
@@ -199,4 +202,45 @@ describe('World › The banner said true, back at the shrine', () => {
     expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_adit_adit', back: [ImpatientWalk.unfound, []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
   }, 120000);
+});
+
+// A lens's mark has a witness the lens shows: never a row the page draws already (the careful reader's seventh cold
+// run, P35, OR-10305). In the pit, Wenna's plan heard, "Bank the fire under the straw" stood gold first among the four,
+// and Look, whose rows it is among, was gold for it too: pressed, Look opened on nothing new, the rows reshuffling.
+// Look's mark (and the diamond's, which folds it) is the fold of what Look would open that the question does not draw.
+it('marks Look by what it opens, not by the gold row the four already draw', async () => {
+  const j = await ImpatientWalk.tam();
+  for (const [step, roll] of [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
+    ['Ask Wenna how to get out', 'pass']] as const) { j.roll(roll); await j.play(step); j.roll(); }
+  const host = new EngineHost(() => undefined), frame = host.adopt(j.session), place = frame.question!.place!;
+  const four = place.rows.slice(0, place.promoted).map(r => r.label);
+  expect(four[0]).toMatch(/^Bank the fire/);
+  expect(Fold.mark(place.marks[place.rows[0]!.id] ?? [], true)?.tone).toBe('gold');
+  const look = RailMarks.drawn(frame, 'things') ?? [];
+  expect(look.map(l => l.id).filter(id => four.some(f => id.endsWith(f)))).toEqual([]);
+  expect(Fold.mark(look, true)?.tone).not.toBe('gold');
+  await host.letGo();
+});
+
+// The compass says what it shows as it opens the places lens (impatient-presser-v3-3, P110-P111, OR-10307): pressed
+// twice at the ore bin, it had only changed which rows stood, and nothing said where to go. Its bearing is the way the
+// aim goes on by, where one of the ways from here is the aim's next step; else, with an aim followed, that none of them
+// is. Said by the engine's lens for every client: the glance's lens, and the first page of its question.
+it('says the way the aim goes on by, and says so when none of the ways from here is it', async () => {
+  const j = await ImpatientWalk.tam();
+  for (const [step, roll] of [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
+    ['Ask Wenna how to get out', 'pass'], ['Bank the fire'], ['Take Kell as he steps off the ladder', 'pass']] as const) {
+    j.roll(roll); await j.play(step); j.roll();
+  }
+  const host = new EngineHost(() => undefined);
+  let frame = host.adopt(j.session);
+  const said = frame.leaf.glance?.lenses?.places?.said;
+  expect(said).toBe("The compass points your aim's way: To the wheel-race cellar.");
+  const asked = frame.question?.lenses?.places;
+  expect(asked && LensQuestion.shown(asked)?.says).toBe(frame.leaf.glance?.lenses?.places?.said);
+  await host.letGo();
+  j.put('party', 'region__s1_ud_haulage_chute_foot');
+  frame = new EngineHost(() => undefined).adopt(j.session);
+  const there = frame.leaf.glance?.lenses?.places?.said;
+  expect(there).toMatch(/^The compass (shows the ways from here|points your aim's way)/);
 });
