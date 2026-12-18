@@ -2,7 +2,7 @@ import { ItemCatalog } from '../../src/item-catalog';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
 import { Battle } from '../../src/battle';
-import { Tactics } from '../../src/tactics';
+import { PlainBlows } from '../../src/presentation/plain-blows';
 import type { Creature } from '../../src/creature';
 
 // A company of one against some of one kind: a level-one calling of the human people, `count` of `foe`. The company is
@@ -26,9 +26,12 @@ export class Gauntlet {
     return Battle.encounter(new CreatureStore(ItemCatalog.canon, [...party, ...foes]), [...party.map((_, i) => ({ creatureId: `pc${i}`,
       team: 'fighters' as const })), ...ids.map(creatureId => ({ creatureId, team: 'goblins' as const }))], { seed });
   }
-  // Fought to its end by the company's own tactics: whether the company won, and the rounds it took.
-  static fight(bout: Bout, seed: string): { won: boolean; rounds: number } {
-    return this.fought(this.encounter(bout, seed));
+  // Fought to its end as the game fights it (Battle.chosen: the company by its tactics, as "Whole fight" plays it, the
+  // foes by the blow each has shown it means), or, plain, the company by its plain blows (PlainBlows): whether the
+  // company won, and the rounds it took. The foes had chosen afresh by the company's tactics each turn, unlike the
+  // fight itself and the reckoning's trials, so that the Eye's truth and its forecast were two measures (OR-10310).
+  static fight(bout: Bout, seed: string, plain = false): { won: boolean; rounds: number } {
+    return this.fought(this.encounter(bout, seed), plain);
   }
   // Creatures as they stand in a world (copied: the store copies what it is given), one side against the other.
   static between(catalog: ItemCatalog, ours: readonly Creature[], foes: readonly Creature[], seed: string): Battle {
@@ -36,16 +39,22 @@ export class Gauntlet {
       ...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
       ...foes.map(c => ({ creatureId: c.id, team: 'goblins' as const }))], { seed });
   }
-  static fought(battle: Battle): { won: boolean; rounds: number } {
+  static fought(battle: Battle, plain = false): { won: boolean; rounds: number } {
     let rounds = 0;
+    const ours = new Set(battle.state.combatants.filter(f => f.team === 'fighters').map(f => f.id));
     for (; rounds < 120 && !battle.state.outcome; rounds++) {
-      battle.step(Tactics.choose(battle.state, battle.plain(battle.legalCommands())));
+      const legal = battle.legalCommands();
+      const blow = plain && ours.has(battle.state.actor) ? PlainBlows.turn(battle, legal) : undefined;
+      battle.step(blow ?? battle.chosen());
     }
     return { won: battle.state.outcome === 'fighters', rounds };
   }
-  // The share of `trials` seeded fights the company wins.
-  static wins(bout: Bout, trials: number): number {
-    return Array.from({ length: trials }, (_, i) => this.fight(bout, `g${i}`)).filter(r => r.won).length / trials;
+  // The share of `trials` seeded fights the company wins: by its tactics, or (mixed) by its tactics and its plain blows
+  // by turns, as a reckoning plays its own trials (DangerSense, OR-10310), so that what a forecast is held to is what
+  // it reckons.
+  static wins(bout: Bout, trials: number, play: 'tactics' | 'mixed' = 'tactics'): number {
+    return Array.from({ length: trials }, (_, i) => this.fight(bout, `g${i}`, play === 'mixed' && i % 2 === 1))
+      .filter(r => r.won).length / trials;
   }
   // How far a fight's word beforehand may sit from how often it is won (a forecast held to its fights): deadly is
   // mostly lost, grave not mostly won, hard not mostly lost, fair and slight mostly won. Wide enough for a dozen

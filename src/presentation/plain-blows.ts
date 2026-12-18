@@ -8,18 +8,29 @@ import { Tactics } from '../tactics';
 // own tactics ("Whole fight") won it eight fights in ten from where they stood, plain blows not seven, and the yard's
 // dice, keyed by the fight's identity, are the same in every run, so a plain player lost it every time. A reckoning
 // plays its fights both ways by turns (DangerSense), and a calibration holds its words to each (ForecastCalibration).
+// One who casts plays as the game's tactics do, plainly or not: the obvious row of a calling of spells is a spell, and
+// a sixteenth-level mage striking with a staff had made the Eye's dragon lost where the party wins it eight fights in
+// ten (test/the-eye).
 export class PlainBlows {
   static readonly kinds: ReadonlySet<string> = new Set(['melee', 'ranged', 'attack']);
   static of(legal: readonly Command[]): Command | undefined {
     return legal.find(c => PlainBlows.kinds.has(c.ability));
+  }
+  // The plain blow of whoever acts now, where they strike plainly (none for one who casts: the tactics' turn).
+  static turn(battle: Battle, legal: readonly Command[]): Command | undefined {
+    const f = battle.view.combatants.find(c => c.id === battle.view.actor);
+    return f && PlainBlows.casts(f) ? undefined : PlainBlows.of(legal);
+  }
+  static casts(f: { maxMana?: number; maxSlots?: number[] }): boolean {
+    return (f.maxMana ?? 0) > 0 || (f.maxSlots ?? []).some(n => n > 0);
   }
   // A fight played out until nothing is left to do: the company's every turn its plain blow (plain), else as the game's
   // tactics choose; the foes each by the blow it has shown it means (Battle.chosen).
   static fight(battle: Battle, company: ReadonlySet<string>, plain?: boolean): void {
     for (let legal = battle.legalCommands(); legal.length; legal = battle.legalCommands()) {
       const own = company.has(battle.view.actor);
-      battle.step(own ? (plain ? PlainBlows.of(legal) : undefined) ?? Tactics.choose(battle.view, battle.plain(legal))
-        : battle.chosen());
+      const blow = own && plain ? PlainBlows.turn(battle, legal) : undefined;
+      battle.step(own ? blow ?? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen());
     }
   }
 }

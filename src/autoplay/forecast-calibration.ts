@@ -52,7 +52,7 @@ export class ForecastCalibration {
     const ours = new Set(encounter.participants.filter(x => x.team === 'fighters').map(x => x.creatureId));
     while (!battle.state.outcome) {
       const legal = battle.legalCommands();
-      battle.step(ours.has(battle.view.actor) ? PlainBlows.of(legal) ?? battle.chosen() : battle.chosen());
+      battle.step(ours.has(battle.view.actor) ? PlainBlows.turn(battle, legal) ?? battle.chosen() : battle.chosen());
     }
   }
   // Held to its words as it reckons them (mixed); each way of playing it alone, never more hopeful than either: a

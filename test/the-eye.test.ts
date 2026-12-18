@@ -7,11 +7,12 @@ import { DangerSense } from '../src/presentation/danger-sense';
 // stakes scale with the party's level (lost below the monster's own, won above it), and the forecast tells the truth
 // about each, naming who is frail. Measured, not quota'd: the party of the third rank is lost to the dragon every
 // time, and at the sixteenth wins it five times in six (a discerner, at the fifth, is a coin the party wins more
-// often than not).
+// often than not). The truth is measured as the forecast reckons it (OR-10310): the game's fight, its tactics and plain
+// blows by turns (Gauntlet.wins' mixed); the dragon at the sixteenth is won some four fights in five so, hard.
 const party = (foe: string, level: number): Bout => ({ calling: 'warrior', mates: ['thief', 'mage'], foe, count: 1, level });
 const cells: [string, number][] = [['dragon', 5], ['dragon', 16], ['discerner', 5], ['discerner', 8]];
 const seen = cells.map(([foe, level]) => ({ foe, level, danger: DangerSense.of(Gauntlet.encounter(party(foe, level), 'reckon')),
-  won: Gauntlet.wins(party(foe, level), 8) }));
+  won: Gauntlet.wins(party(foe, level), 8, 'mixed') }));
 describe('the Eye: a mixed party against a high-danger opponent', () => {
   it('is told the truth beforehand, and names who could fall', () => {
     const wrong = seen.filter(s => Gauntlet.contradicts(s.danger.danger, s.won))
