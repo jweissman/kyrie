@@ -652,3 +652,12 @@ Feature: Narration
       §2.2)
     Status: open (26 Dec)
     When: M22-beta, Instruments
+
+  @OR-10308 @P2 @requirement
+  Scenario: What the company says is drawn where it says it
+    Wanted: An act whose words declare that the company says something (a "Tell …" topic: what it means to do, what
+      troubles it, where it came from) draws what was said before the answer, so that the answer answers something the
+      player heard; held by a census over the talk topics, a ratchet that only falls. The shrine keeper's asks are
+      done (OR-10306) | the careful reader's seventh cold run, 26 December, P120
+    Status: open (26 Dec)
+    When: M22-beta, cold play

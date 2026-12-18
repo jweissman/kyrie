@@ -37,13 +37,13 @@
   },
   "asks": {
     "idealist": { "ask": "'You carry a weight,' says {P}. 'What troubles you?'", "truly": "Tell {P} what troubles you",
-      "heard": "{P} listens to the end. 'Then you are not alone with it.'" },
+      "heard": "You tell {P} what has gone down under the stones, and who went after it. {P} listens to the end. 'Then you are not alone with it.'" },
     "guardian": { "ask": "'Have you eaten?' says {P}. 'You have come a long way.'", "truly": "Tell {P} how far you have come",
-      "heard": "'Then warm yourself by the fire,' says {P}." },
+      "heard": "You tell {P} of the road, and the nights on it. 'Then warm yourself by the fire,' says {P}." },
     "rational": { "ask": "'What do you mean to do in {town}?' says {P}. 'Folk do not come here for the thatch.'",
-      "truly": "Tell {P} plainly what you mean to do", "heard": "{P} nods slowly. 'Then take light, and plenty of it.'" },
+      "truly": "Tell {P} plainly what you mean to do", "heard": "You tell {P} you mean to go down under the stones, and come back up with what is there. {P} nods slowly. 'Then take light, and plenty of it.'" },
     "artisan": { "ask": "'Where did you come from?' says {P}. 'Tell it well.'", "truly": "Tell {P} the road you came by",
-      "heard": "{P} laughs in the right places. 'I will tell that one at the fire.'" }
+      "heard": "You tell {P} of every mile of it, the worst first. {P} laughs in the right places. 'I will tell that one at the fire.'" }
   },
   "unheard": "'As you like,' says {P}.",
   "sold": "{P} does not look up from the fire. 'I hear the bell is for sale at {M}'s. You might have brought it here.'",
