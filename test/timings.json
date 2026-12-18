@@ -2527,6 +2527,7 @@
     "test/small/led-through-a-talk.test.ts": 1140,
     "test/small/armour-class-one.test.ts": 670,
     "test/small/forecast-cause.test.ts": 480,
-    "test/small/forecast-yard.test.ts": 6260
+    "test/small/forecast-yard.test.ts": 6260,
+    "test/small/arrival-keeps-consequences.test.ts": 400
   }
 }

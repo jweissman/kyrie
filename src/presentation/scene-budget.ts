@@ -114,11 +114,15 @@ export class SceneBudget {
   // What came of coming here, as the glance may hold it: one who joins or leaves the company on the way is told by the
   // world's words that say so, never held for a look (careful-reader-v3-4, P105: Wenna's parting at the mill had been
   // held behind the store come to, and she was gone from the company without a word; OR-10154).
+  // Nor what the engine tells of what the act did (a line carrying a consequence: ToldConsequences, never an update of
+  // the log's): the last ration eaten on coming into the Delvers' hall had been held behind the hound's warning, and
+  // the rations went from one to none with no word (impatient-presser-v3-3, P115; OR-10302).
   static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[]):
     { text: string; kind: string }[] {
     const kept = (event.consequences ?? []).some(o => o.kind === 'joined' || o.kind === 'parted');
     return lines.filter(l => l.kind !== 'roll' && l.kind !== 'fight')
-      .map(l => kept && l.source?.startsWith('rule:') ? { ...l, kind: 'change' } : l);
+      .map(l => kept && l.source?.startsWith('rule:') || (!l.update && !!l.consequences?.length)
+        ? { ...l, kind: 'change' } : l);
   }
   // Which lines of what came of coming here the glance tells: the first, any that is not the telling of it (a change,
   // a revelation, a turn of a fight), and the rest while room is left.
