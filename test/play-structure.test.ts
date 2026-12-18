@@ -288,7 +288,12 @@ describe('a warning', () => {
     expect(marked.length).toBeGreaterThan(0);
     // What is done toward the wolves themselves (a blow) is no wait to them (play 9: the spiders' Attack was marked).
     const toward = (c: { command?: string }) => c.command!.includes(warned.id!);
-    expect(choices.every(c => marked.includes(c) === ((c.minutes ?? 0) >= warned.left && !toward(c)))).toBe(true);
+    // Nor is a way out (impatient-presser-v3-1, P68): gone, the warning is let go, and "will not wait for it" beside
+    // the way back to the hillside would tell of a charge that never comes.
+    const away = (c: { command?: string }) => /^(go|travel|journey)\(/.test(c.command!);
+    expect(choices.some(c => away(c) && !marked.includes(c))).toBe(true);
+    expect(choices.every(c => marked.includes(c) === ((c.minutes ?? 0) >= warned.left && !toward(c) && !away(c))))
+      .toBe(true);
     expect(choices.some(c => /^attack\(/.test(c.command!) && toward(c) && !marked.includes(c))).toBe(true);
     // And the page says how long they will wait (the Banns at Hessel's friction 23), as beasts do: watching, then on
     // the company (round 10, S).
