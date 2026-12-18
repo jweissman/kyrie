@@ -27,6 +27,7 @@ import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
 import { DoesRows, type DoesRow, type SpellSlots } from './does-rows';
 import { WornSlots, type WornSlot, type Load } from './worn-slots';
+import { WeaponMeasure } from './weapon-measure';
 
 export interface QualityRow {
   id: Attribute; name: string; score: number; base: number;
@@ -245,22 +246,15 @@ export class CharacterSheets {
   // How the member fights and is fought: what they strike with and what a blow does, what they need on the die to
   // land one, and what a common foe needs to land one on them.
   static fighting(catalog: ItemCatalog, c: Creature): Bearing[] {
-    const f = CombatProjection.fighter(catalog, c, 'fighters'), combatant = Effects.combatant(f), weapon = combatant.weapon;
-    const missile = weapon.missile === true, stat = missile ? combatant.dexterity : combatant.strength;
-    const toHit = Fighting.toHit(combatant);
-    const own = weapon.damageBonus ?? (weapon.lesser ? 0 : Math.max(0, Fighting.statMod(stat)));
-    const unarmoured = Fighting.thac0(f.level) - 10 - toHit, ac = Fighting.armorClass(combatant);
-    // And what a blow adds besides (a rage's, a blessing's, a perk's: Effects.dealt): a number into the blow's own, a
-    // die beside it ("1d8 + 3 slashing", "1d8 + 2 + 1d4 slashing").
-    const m = Effects.modifiers(f), extra = [m.bonusDamage, missile ? undefined : m.bonusMeleeDamage];
-    const bonus = own + extra.reduce<number>((n, x) => n + (typeof x === 'number' ? x : 0), 0);
-    const added = extra.filter(x => typeof x === 'string' && x.trim()).map(x => ` + ${String(x)}`).join('');
+    const f = CombatProjection.fighter(catalog, c, 'fighters'), combatant = Effects.combatant(f);
+    const ac = Fighting.armorClass(combatant), blow = WeaponMeasure.of(catalog, c), { bonus } = blow;
     const worn = (c.state.inventory ?? []).find(i => i.equipped && catalog.find(i.definition)?.armor);
     return [
-      { label: 'Strikes with', value: `${weapon.name.toLowerCase()}: ${weapon.damage}`
-        + `${bonus > 0 ? ` + ${bonus}` : bonus < 0 ? ` - ${-bonus}` : ''}${added} ${weapon.type}`
-        + `${weapon.damageBonus !== undefined && bonus < 0 ? ' (minimum 1)' : ''}` },
-      { label: 'To land a blow', value: `${Math.max(2, unarmoured)} or more on the die against someone unarmoured` },
+      // One reckoning of the blow, which the store's comparisons read too (WeaponMeasure).
+      { label: 'Strikes with', value: `${blow.name.toLowerCase()}: ${blow.damage}`
+        + `${bonus > 0 ? ` + ${bonus}` : bonus < 0 ? ` - ${-bonus}` : ''}${blow.added} ${blow.type}`
+        + `${blow.floor ? ' (minimum 1)' : ''}` },
+      { label: 'To land a blow', value: `${blow.need} or more on the die against someone unarmoured` },
       { label: 'Armour', value: `${worn ? catalog.get(worn.definition).name : 'none'} (armour class ${ac}${
         this.armourMade(combatant, worn ? catalog.get(worn.definition).name.toLowerCase() : undefined)})` },
       { label: 'To be struck', value: `a common foe needs ${Math.min(20, Math.max(2, Fighting.thac0(1) - ac))} or more` },

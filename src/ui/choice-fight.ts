@@ -1,6 +1,7 @@
 import type { Operator } from 'kyr-lang';
 import type { Danger } from '../presentation/danger-sense';
 import { ForecastCause } from '../presentation/forecast-cause';
+import { ChoiceList } from '../presentation/choice-list';
 import type { Act } from '../presentation/screen-types';
 import type { Odds } from '../rules/checks';
 
@@ -27,13 +28,18 @@ export class ChoiceFight {
     // attack is the other question, the page's "A fight:" (OR-10211).
     const after = failing && reckon(failing.band, true);
     if (!after || !ChoiceFight.asks(after)) { return undefined; }
-    return { ...after, failed: true, text: `${failing.now ? 'Failed, it comes to a fight.'
-      : 'Failed, it comes to a fight unless you go at once.'} ${after.text}` };
+    // Said as the other fight it is, beside the attack's: theirs, begun by them on the company (impatient-presser-v3-3,
+    // P92: "Should be won" on the attack and "A hard fight … you could fall" on the word, read as one fight reckoned
+    // twice). Its band's word after the failure, never before it (Marks.fight).
+    const chance = ChoiceList.chances[after.danger];
+    return { ...after, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
+    }, unless you go at once.`} ${chance.charAt(0).toUpperCase()}${chance.slice(1)}: ${after.text}` };
   }
   // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
   // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the
   // check's, as its row says them, ChoiceWording.of, never read back from the row's words, OR-9547: talking a band
   // round "· likely" is led, at "· an even chance" it is not).
+  static readonly falls = 'Failed, it comes to a fight: they fall on you first.';
   static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || (odds !== 'sure' && odds !== 'likely'); }
   // Where it could be lost, or fell the one who plays (as Marks.asks has it): any other is the words' own risk.
   private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }

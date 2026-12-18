@@ -74,7 +74,10 @@ export class Marks {
     const reckoning = act?.reckoned ?? (row?.reckoning && c.label === 'Attack' ? row.reckoning : undefined);
     if (!reckoning || !c.command) { return undefined; }
     const help = 'help' in reckoning && reckoning.help ? [reckoning.help] : [];
-    const said = [[ChoiceList.chances[reckoning.danger], reckoning.text].filter(Boolean).join(': '), ...help].join(' ');
+    // A word whose failure is a fight says the failure first, its chances with it (ChoiceFight.falls).
+    const failed = 'failed' in reckoning && reckoning.failed;
+    const said = [failed ? reckoning.text : [ChoiceList.chances[reckoning.danger], reckoning.text].filter(Boolean)
+      .join(': '), ...help].join(' ');
     return { kind: 'fight', said,
       danger: reckoning.danger, ...this.asks(reckoning) ? { ask: true } : {} };
   }

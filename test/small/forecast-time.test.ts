@@ -45,9 +45,12 @@ describe('a fight reckoned before it is joined', () => {
     const campaign = await begun(), from = DangerSense.played;
     const said = ForecastTool.bands(campaign).map(band => DangerSense.reckon(campaign, band)?.text);
     expect(said.filter(Boolean)).toHaveLength(4);
-    // Thirty fights each for the wolf, the dog and the badger, whose odds are far from every line; the owlbear's sit at
-    // three in five, the line between hard and grave for a pair, and it is played to the most (ReckonSample.most).
-    expect(DangerSense.played - from).toBe(30 * 3 + 192);
+    // Thirty fights each for the wolf, the dog and the badger, whose odds are far from every line; the owlbear's had
+    // sat at three in five, the line between hard and grave for a pair, and been played to the most
+    // (ReckonSample.most).
+    // Its fights played by plain blows as well as the game's tactics (PlainBlows, OR-10310), the pair is clear of that
+    // line, under it, in forty-two: grave.
+    expect(DangerSense.played - from).toBe(30 * 3 + 42);
   }, 30000);
 
   // The dog in the copse falls on the company as it comes (its forecast the fight joined's, made ahead: braced); the

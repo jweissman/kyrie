@@ -6,11 +6,13 @@ import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import { DangerSense, type Reckoning } from '../presentation/danger-sense';
 import { ReckonSample } from '../presentation/reckon-sample';
+import { PlainBlows } from '../presentation/plain-blows';
 
 // One fight of a calibration, as it ended: whether the company won it, whether the one who plays fell in it, and how
 // many of the company were down at its end.
 export interface Fought { won: boolean; lead: boolean; fell: number }
-export type Play = 'whole' | 'plain';
+// mixed: by turns, as a reckoning plays its own trials (DangerSense: the game's tactics, then plain blows).
+export type Play = 'whole' | 'plain' | 'mixed';
 // A fight to hold a forecast to: the encounter an act begins (Campaign.encounterOf), its fighters as they stood (a
 // copy: the store copies what it is given), and what the company was told of it beforehand.
 export interface Position { label: string; reckoning: Reckoning; encounter: Encounter; creatures: Creature[];
@@ -44,16 +46,21 @@ export class ForecastCalibration {
     return { won: DangerSense.won(battle), lead: (ours.find(f => f.id === lead)?.hp ?? 0) === 0,
       fell: ours.filter(f => f.hp === 0).length };
   }
+  // Its blows found by what the fight offers (PlainBlows: melee or ranged): asked for an "attack" no fight offers, the
+  // plain play had fallen to the game's tactics on every turn, and read as the whole fight did (OR-10211).
   private static plain(battle: Battle, encounter: Encounter): void {
     const ours = new Set(encounter.participants.filter(x => x.team === 'fighters').map(x => x.creatureId));
     while (!battle.state.outcome) {
       const legal = battle.legalCommands();
-      battle.step(ours.has(battle.view.actor) ? legal.find(c => c.ability === 'attack') ?? battle.chosen()
-        : battle.chosen());
+      battle.step(ours.has(battle.view.actor) ? PlainBlows.of(legal) ?? battle.chosen() : battle.chosen());
     }
   }
-  static read(p: Position, n: number, play: Play = 'whole'): Reading {
-    const fought = Array.from({ length: n }, (_, i) => this.fight(p, `calibrate:${p.label}:${i}`, play));
+  // Held to its words as it reckons them (mixed); each way of playing it alone, never more hopeful than either: a
+  // forecast whose band the game's own tactics beat is no lie to one who plays them (whole), only one a player of plain
+  // blows loses to (OR-10211, careful-reader-v3-7).
+  static read(p: Position, n: number, play: Play = 'mixed'): Reading {
+    const fought = Array.from({ length: n }, (_, i) => this.fight(p, `calibrate:${p.label}:${i}`,
+      play === 'mixed' ? (i % 2 ? 'plain' : 'whole') : play));
     const won = fought.filter(f => f.won), alone = p.encounter.participants.filter(x => x.team === 'fighters').length < 2;
     const stated = DangerSense.stated(p.reckoning, alone), down = won.filter(f => f.fell > 0).length;
     const fell = fought.filter(f => f.lead).length;
@@ -62,7 +69,7 @@ export class ForecastCalibration {
     return { label: p.label, danger: p.reckoning.danger, text: p.reckoning.text,
       ...p.reckoning.falls ? { falls: p.reckoning.falls } : {}, stated, n, won: won.length / n,
       low: said.low, high: said.high, downed: won.length ? down / won.length : 0, lead: fell / n,
-      untrue: this.untrue(p.reckoning, said) };
+      untrue: this.untrue(p.reckoning, said).filter(u => play === 'mixed' || u !== 'won more often than said') };
   }
   // Each way the words are untrue of the fights, beyond what their number leaves in doubt (each bound at 95 in 100):
   // odds whose whole interval lies outside the band's; "not unhurt" or "no match" of a fight won with one of the

@@ -39,6 +39,9 @@ describe('Conflict › Words that could cost a life', () => {
     const ask = fight(t, /^Ask the captain to let you by/);
     expect(ask?.ask).toBe(true);
     expect(ask?.said).toContain('Failed, it comes to a fight');
+    // The other fight it is, theirs, said first, its chances after (impatient-presser-v3-3, P92).
+    expect(ask?.said)
+      .toMatch(/^Failed, it comes to a fight: they fall on you first(, unless you go at once)?\. [A-Z]\w+[^:]*: /);
     expect(row(t, /^Ask the captain to let you by/)?.note).toBe('a fight if it fails');
     expect(t.glance.acts.map(a => a.label).filter(l => /^Ask the captain to let you by/.test(l))).toEqual([]);
     expect(t.glance.acts[0]?.command).toBe('go(t__arch,t__hall)');

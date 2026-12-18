@@ -6,12 +6,11 @@ import { Beside } from '../campaign/beside';
 import { ArrivingBeside } from '../campaign/arriving-beside';
 import { CombatProjection } from '../combat-projection';
 import { CreatureStore } from '../creature-store';
-import { Tactics } from '../tactics';
 import { Effects } from '../effects';
 import { Environment } from '../campaign/environment';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import { FightOdds } from './fight-odds';
-import { ReckonSample } from './reckon-sample';
+import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastKept } from './forecast-kept';
 import { ForecastCause, type Memo } from './forecast-cause';
@@ -60,6 +59,8 @@ interface Trial { won: boolean; fell: string[]; hurt: number; held?: string; blo
 // mortal: whether the one who plays (the first of the company) fell in any fight played, won or lost.
 // mended: what the foes won back in a fight played, on the mean, of their strength (see Trial).
 // doubt: the least odds the fights bear out, where they sit across a line still at the most (ReckonSample.doubt).
+// A trial's seed, and whether the company plays it by plain blows (PlainBlows) or the game's tactics.
+interface Played { seed: string; plain?: boolean }
 interface Fight { odds: number; doubt?: number | undefined; fallen: number; hurt: number; frail?: string; held?: string;
   blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number }
 export class DangerSense {
@@ -351,7 +352,8 @@ export class DangerSense {
     if (kept) { return kept; }
     if (this.budget !== undefined && this.budget-- <= 0) { throw DangerSense.pending; }
     DangerSense.played++;
-    return tried.set(at, set.canon, this.fought(set.ours, set.foes, `${set.key.seed}:${n}`, set.place));
+    return tried.set(at, set.canon, this.fought(set.ours, set.foes, { seed: `${set.key.seed}:${n}`, plain: n % 2 === 1 },
+      set.place));
   }
   // How many fights have been played out, every reckoning's (a count, for what a forecast costs: forecast-time).
   static played = 0;
@@ -411,8 +413,8 @@ export class DangerSense {
     return Beside.near(campaign.world, campaign.playerActor, campaign.readout);
   }
   // One fight played out: whether the company won it, who of it fell, and how hurt it came out.
-  private static fought(ours: Creature[], foes: Creature[], seed: string, place: Place): Trial {
-    const battle = this.foughtOut(ours, foes, seed, place);
+  private static fought(ours: Creature[], foes: Creature[], at: Played, place: Place): Trial {
+    const battle = this.foughtOut(ours, foes, at, place);
     // Read as it ended, uncopied (view, record): each read a copy had been a tenth of a reckoning's fights.
     const bite = this.blows(battle, new Set(ours.map(c => c.id)), new Set(foes.map(f => f.id)));
     const view = battle.view, side = view.combatants.filter(f => f.team === 'fighters');
@@ -437,7 +439,7 @@ export class DangerSense {
     const won = battle.record.reduce((n, e) => n + (e.type === 'heal' && ids.has(e.target) ? e.amount : 0), 0);
     return won && whole ? { mended: won / whole } : {};
   }
-  private static foughtOut(ours: Creature[], foes: Creature[], seed: string, place: Place): Battle {
+  private static foughtOut(ours: Creature[], foes: Creature[], { seed, plain }: Played, place: Place): Battle {
     // (The store copies what it is given.)
     const { catalog, ...where } = place, store = this.store(ours, foes, catalog);
     const battle = Battle.encounter(store, [...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })),
@@ -446,11 +448,9 @@ export class DangerSense {
     // Fought until nothing is left to do, which is when it has ended (its state read, never copied, a turn: view).
     // The foes fight as they do in the fight itself, each by the blow it has shown it means (Battle.chosen): played by
     // the company's tactics instead, two gnolls a warrior and her companion beat one time in two had been reckoned
-    // "you would likely beat them" (OR-4290, the second descent's trials).
-    const company = new Set(ours.map(c => c.id));
-    for (let legal = battle.legalCommands(); legal.length; legal = battle.legalCommands()) {
-      battle.step(company.has(battle.view.actor) ? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen());
-    }
+    // "you would likely beat them" (OR-4290, the second descent's trials). The company by turns as the game's tactics
+    // play it and by plain blows, as a player who only presses Attack does (PlainBlows: the careful readers' yard).
+    PlainBlows.fight(battle, new Set(ours.map(c => c.id)), plain);
     return battle;
   }
   // The rounds a fight with a group would take, played out as the reckoning plays it (the same fighters as they stand,
@@ -460,7 +460,7 @@ export class DangerSense {
     const set = this.setup(campaign, group);
     if (!set) { return undefined; }
     const rounds = Array.from({ length: trials }, (_, n) => this.foughtOut(set.ours, set.foes,
-      `${set.key.seed}:rounds:${n}`, set.place).record.filter(e => e.type === 'initiative').length);
+      { seed: `${set.key.seed}:rounds:${n}` }, set.place).record.filter(e => e.type === 'initiative').length);
     return { foes: set.foes, rounds };
   }
   // The store a reckoning's fights are fought from, made once for its fighters as they stand: a rehearsal writes

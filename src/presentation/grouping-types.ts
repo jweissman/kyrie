@@ -7,6 +7,7 @@ import type { ExitActs } from './passages';
 import type { Act, Passage } from './screen-types';
 import type { Names } from './known-names';
 import type { Odds } from '../rules/checks';
+import type { Creature } from '../creature';
 
 export type Slot = 'exit' | 'target' | 'item' | 'member' | 'camp';
 export interface Rule {
@@ -62,6 +63,8 @@ export interface GroupingContext {
   struck?: Set<string>;
   // What someone of the company has on or in hand, by the item's id: sold, it is asked about first.
   worn?: Set<string>;
+  // Who of the company holds a thing, by its id: a weapon for sale is weighed as they would wield it (PurchaseCompare).
+  holder?: (item: string) => Creature | undefined;
   // Whether an act would teach the company something it could foresee (Knowing.teaches: the knowledge boundary's
   // door, OR-527): what it would know after it that it does not now.
   // And whether a telling would move whoever hears it to act (Knowing.sways: CL-31).

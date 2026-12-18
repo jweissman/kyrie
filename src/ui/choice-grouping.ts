@@ -413,7 +413,7 @@ export class ChoiceGrouping {
   }
   private static compared({ b, context }: Filling): string {
     return context.world ? PurchaseCompare.of(context.catalog, context.world, b.form ?? '',
-      { recipient: b.recipient ?? '', names: context.names }) : '';
+      { recipient: b.recipient ?? '', names: context.names, ...context.holder ? { holder: context.holder } : {} }) : '';
   }
   // The way a thing stands on, by its name (a door, not where it goes: "Listen at the hall" had been said of a door).
   private static passage({ b, context }: Filling): string {

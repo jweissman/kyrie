@@ -5,6 +5,7 @@ import { ItemUses } from './item-uses';
 import type { Filling, Row } from './grouping-types';
 import type { Act } from './screen-types';
 import type { Campaign } from '../campaign/campaign';
+import type { Creature } from '../creature';
 import { OwnGear } from '../campaign/own-gear';
 
 // Who in the company takes something it picks up or buys, so that taking is one choice rather than a list of hands:
@@ -14,9 +15,16 @@ import { OwnGear } from '../campaign/own-gear';
 export class Carriers {
   // What the company has on or in hand, by item id (see ChoiceGrouping: selling it is asked about first).
   static worn(campaign: Campaign): Set<string> {
-    const party = new Set(campaign.readout.partyIds);
-    return new Set(campaign.readout.creatures.filter(c => party.has(c.id))
+    return new Set(this.company(campaign)
       .flatMap(c => (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.id)));
+  }
+  // Who of the company holds a thing, by its id (a weapon in hand, weighed against one for sale: PurchaseCompare).
+  static holder(campaign: Campaign, item: string): Creature | undefined {
+    return this.company(campaign).find(c => (c.state.inventory ?? []).some(i => i.id === item));
+  }
+  private static company(campaign: Campaign): Creature[] {
+    const party = new Set(campaign.readout.partyIds);
+    return campaign.readout.creatures.filter(c => party.has(c.id));
   }
   static readonly burdened = 6;
   // Read by the world's indexes (it had gone through every fact the world held, for each thing that could be taken).

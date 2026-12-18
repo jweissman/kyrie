@@ -16,6 +16,9 @@ import type { Creature } from '../../src/creature';
 // test/fixtures/forecast): the barn rats at the chute's top, Wenna at three of thirteen (impatient-presser v3-1,
 // P54-P62: "should be won, though not unhurt", and Wenna was downed; the walks' calibration found her downed in 12% of
 // the fights won), and the haulage stores' ghouls. Held at no fight whose words are untrue: a ratchet at its floor.
+// Played by plain blows as well as the game's tactics (PlainBlows, by turns: the careful readers' yard), Wenna is down
+// at the end of four rat fights won in ten, and of six against the ghouls (impatient-presser-v3-3, P57-P68: "should be
+// won … not unhurt", and Wenna was downed, Tam left at four of sixteen): both are hard, and say she could fall.
 type Kept = Omit<Position, 'catalog' | 'reckoning'>;
 class Fights {
   static readonly kept = JSON.parse(readFileSync('test/fixtures/forecast/talirawe-warrior.json', 'utf8')) as Kept[];
@@ -33,11 +36,11 @@ describe('a fight\'s forecast, held to the fights it forecasts', () => {
     const untrue = readings.filter(r => r.untrue.length).map(r => `${r.label}: ${r.text} (won ${
       Math.round(100 * r.won)}%, downed ${Math.round(100 * r.downed)}% of wins): ${r.untrue.join('; ')}`);
     expect(untrue).toEqual([]);
-    expect(readings.map(r => r.danger)).toEqual(['fair', 'fair']);
+    expect(readings.map(r => r.danger)).toEqual(['hard', 'hard']);
   });
   it('says the barn rats could down Wenna, never only "not unhurt"', () => {
     const rats = positions.find(p => /chute_top/.test(p.label))!;
-    expect(rats.reckoning.text).toMatch(/you should beat them, though Wenna Hale could go down\./);
+    expect(rats.reckoning.text).toMatch(/you would likely beat them, but Wenna Hale could fall\./);
     expect(rats.reckoning.falls).toBe('Wenna Hale');
   });
   // The fight joined is reckoned on its own terms (OR-10211): a bout had been played out by the banner's reckoning as a
