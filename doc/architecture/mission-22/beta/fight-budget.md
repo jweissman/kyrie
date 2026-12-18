@@ -123,3 +123,9 @@ barrow's first level comes in a later round, with each moved walk studied and th
 - **Counts by the fragment's budget (part 2).** Three fire beetles beat a warrior and thief pair in 13 of 48 trials,
   and three mound zombies in 29. Two of each come near a quarter for the strong pair, so part 2's counts follow the
   budget rather than the old numbers. The robbers (three human thieves) were never trivial, and stay as they are.
+
+## Part 2 (combat-1226)
+
+The barrow's first level, its halls' ghouls, the old workings' first levels and the oubliette's race rats were placed
+by the SRD's breeds on 26 December, the counts set by the DMG's encounter levels; the audit and its numbers are
+combat-audit-2026-12-26.md, and the quantity gate now holds what the reference bands cost (scripts/quantity/budget.ts).

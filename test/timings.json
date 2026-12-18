@@ -2112,6 +2112,7 @@
     "test/small/sky-lint.test.ts": 783,
     "test/small/sky.test.ts": 732,
     "test/small/sleep-band.test.ts": 1828,
+    "test/small/slice-stat-blocks.test.ts": 442,
     "test/small/soak-reading.test.ts": 370,
     "test/small/soft-prune.test.ts": 1051,
     "test/small/source-links.test.ts": 542,
