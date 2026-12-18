@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { Battle } from '../../src/battle';
+import { Content } from '../../src/content';
+import { CreatureStore } from '../../src/creature-store';
+import { ItemCatalog } from '../../src/item-catalog';
+import { DangerSense } from '../../src/presentation/danger-sense';
+import { ForecastCalibration, type Position } from '../../src/autoplay/forecast-calibration';
+import type { Creature } from '../../src/creature';
+
+// A fight's forecast held to the fights it forecasts (OR-10211, OR-10069, OR-10182). Each fight is reckoned as the
+// page reckons a band met (DangerSense.between), then fought on many seeds by the game's own fight
+// (ForecastCalibration: the very encounter the act begins, from a copy of its fighters, every turn as "Whole fight"
+// chooses it), and the odds its words claim and who they say could fall are held to what came of them. The fights are
+// two the warrior's walk of talirawe meets after the oubliette (scripts/forecast-calibration.ts --keep,
+// test/fixtures/forecast): the barn rats at the chute's top, Wenna at three of thirteen (impatient-presser v3-1,
+// P54-P62: "should be won, though not unhurt", and Wenna was downed; the walks' calibration found her downed in 12% of
+// the fights won), and the haulage stores' ghouls. Held at no fight whose words are untrue: a ratchet at its floor.
+type Kept = Omit<Position, 'catalog' | 'reckoning'>;
+class Fights {
+  static readonly kept = JSON.parse(readFileSync('test/fixtures/forecast/talirawe-warrior.json', 'utf8')) as Kept[];
+  static reckoned(p: Kept): Position {
+    const side = (ours: boolean) => p.encounter.participants.filter(x => (x.team === 'fighters') === ours)
+      .map(x => p.creatures.find(c => c.id === x.creatureId)!);
+    return { ...p, catalog: ItemCatalog.canon,
+      reckoning: DangerSense.between(side(true), side(false), p.encounter.options, ItemCatalog.canon) };
+  }
+}
+describe('a fight\'s forecast, held to the fights it forecasts', () => {
+  const positions = Fights.kept.map(p => Fights.reckoned(p));
+  const readings = positions.map(p => ForecastCalibration.read(p, 100));
+  it('claims the odds the fights bear out, and says who could fall where one of the company is downed', () => {
+    const untrue = readings.filter(r => r.untrue.length).map(r => `${r.label}: ${r.text} (won ${
+      Math.round(100 * r.won)}%, downed ${Math.round(100 * r.downed)}% of wins): ${r.untrue.join('; ')}`);
+    expect(untrue).toEqual([]);
+    expect(readings.map(r => r.danger)).toEqual(['fair', 'fair']);
+  });
+  it('says the barn rats could down Wenna, never only "not unhurt"', () => {
+    const rats = positions.find(p => /chute_top/.test(p.label))!;
+    expect(rats.reckoning.text).toMatch(/you should beat them, though Wenna Hale could go down\./);
+    expect(rats.reckoning.falls).toBe('Wenna Hale');
+  });
+  // The fight joined is reckoned on its own terms (OR-10211): a bout had been played out by the banner's reckoning as a
+  // fight to the death, and its words had dropped that it is a bout, once a blow had changed it from the row's.
+  it('reckons a bout joined as a bout', () => {
+    const content = new Content('bout-joined');
+    const mk = (id: string, asked: object): Creature => content.createCreature(ItemCatalog.canon, id, asked as never);
+    const ours = [mk('gytha', { classId: 'ranger', raceId: 'human' }), mk('wenna', { classId: 'warrior', raceId: 'human' })];
+    const battle = Battle.encounter(new CreatureStore(ItemCatalog.canon,
+      [...ours, mk('captain', { classId: 'warrior', raceId: 'human', level: 2 })]), [
+      ...ours.map(c => ({ creatureId: c.id, team: 'fighters' as const })), { creatureId: 'captain', team: 'goblins' }],
+    { seed: 'bout', laws: [], terms: { yields: true } });
+    expect(DangerSense.of(battle)).toMatchObject({ bout: true, text: expect.stringContaining(DangerSense.bout) });
+  });
+});

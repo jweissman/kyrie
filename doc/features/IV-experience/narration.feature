@@ -460,7 +460,8 @@ Feature: Narration
       matches" with two: #9); a debt in the purse's aim told when it is incurred, by whom and why (#8); and a forecast's
       odds read over the fights the walks fight, not one fight's end (a "likely" lost once is chance; a forecast that
       loses more often than it says is the lie: #17) | the lead, 25 December
-    Status: open (25 Dec)
+    Status: open (25 Dec) · #17, the forecast's odds over the walks' fights, met by OR-10230 (forecast-1226): no band
+      lost more often than its words say over 153 fights; the rest open
     When: M22-beta, Instruments
 
   @OR-10210 @P1 @requirement
@@ -480,6 +481,38 @@ Feature: Narration
       contract that a scene's banner and its rows never disagree; a forecast's odds calibrated against the fight
       engine over the walks' fights (OR-10069) | the owner, 26 December (asks/2026-12-26-structure.md, family 2;
       impatient-presser v3-1 P34-P84, P54-P62, P72)
+    Status: open (26 Dec) · the forecast's calibration landed as OR-10230 (forecast-1226): DangerSense is the one
+      reckoning every surface reads (the row and banner by reckon and assault, the gold and the aim's "more hands" by
+      beyond and there, the fight joined by of), now read on the fight's own terms; open: the contract that a scene's
+      banner and its rows never disagree, and the healer a shrine's banner does not know
+    When: M22-beta, Instruments
+
+  @OR-10230 @P1 @requirement
+  Scenario: A fight's forecast is held to the fights it forecasts
+    Spec: test/small/forecast-calibrated.test.ts
+    In: a fight's forecast, held to the fights it forecasts
+    Test: claims the odds the fights bear out, and says who could fall where one of the company is downed
+    Sources: OR-10211, OR-10069 (#17), OR-10182; impatient-presser v3-1 P54-P62, careful-reader v3-4/5 P89-P91
+    Status: closed (26 Dec, forecast-1226): the instrument (scripts/forecast-calibration.ts over
+      src/autoplay/forecast-calibration.ts) catches every fight an act begins on the walks (HonestPlayer, four worlds by
+      four callings, 153 fights) as Campaign.encounterOf makes it, and fights that very encounter on 200 seeds by the
+      game's own fight, each band's claimed odds (Reckoning.odds) and who it says could fall (Reckoning.falls) held to
+      what came of them. Every band's odds held at every fight before and after (fair 99.8% won of a claimed 90-100%,
+      hard 96.5% of 75-100%, grave 56.8% of 25-60%, deadly 12.8% of 0-25%): the trials are the engine's own fight, a
+      foe's Second Wind and the company's present hit points in them. What lied were the words: "should be won, though
+      not unhurt" of fair fights that downed one of the company in 10-23% of wins (five of 130, the talirawe barn rats
+      at 12% among them); now a fair fight whose trials down someone one win in ten says who could go down
+      (DangerSense.downed). And a fight joined was reckoned without its terms (a bout played to the death, and not
+      said to be one): read on them now. Held at no untrue fight by the spec over two kept positions of the walk
+      (test/fixtures/forecast), red before on the rats' words and the bout joined
+    When: M22-beta, Instruments
+
+  @OR-10231 @P3 @requirement
+  Scenario: Who could go down is said on a line the reckoning is played clear of
+    Wanted: The fair band's "though X could go down" turns at one won fight in ten with one of the company down
+      (DangerSense.downed), which is no line ReckonSample plays its trials clear of, so a fight near it is said by the
+      dice of its few trials: the calibration of 26 December found two fair fights downing someone in 10.5% and 11% of
+      200 wins still told "not unhurt" (within the instrument's doubt, but on the line) | forecast-1226
     Status: open (26 Dec)
     When: M22-beta, Instruments
 

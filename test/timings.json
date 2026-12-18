@@ -1609,6 +1609,7 @@
     "test/small/force-told.test.ts": 293,
     "test/small/ford-in-spate.test.ts": 951,
     "test/small/foreboding.test.ts": 3653,
+    "test/small/forecast-calibrated.test.ts": 5800,
     "test/small/forecast-honest.test.ts": 3010,
     "test/small/forecast-keyed.test.ts": 8025,
     "test/small/forecast-says-doubt.test.ts": 956,
