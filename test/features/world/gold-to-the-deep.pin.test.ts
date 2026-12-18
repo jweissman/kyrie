@@ -144,7 +144,9 @@ describe('World › Gold to the deep', () => {
     const host = new EngineHost(() => undefined), places: string[] = [];
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'tazegoze', origin: 'map', opening: 'none',
       party: [{ name: 'Randal', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    for (let i = 0; i < 12 && !/barrow_passage$/.test(f.screen.place.id); i++) {
+    // Sixteen acts: since the reckoning plays plain blows too (OR-10310), the crown's fight is beyond Randal alone, and
+    // the gold takes him back out of the barrow's mouth to the stair for Hamo, who waits there, then in again.
+    for (let i = 0; i < 16 && !/barrow_passage$/.test(f.screen.place.id); i++) {
       places.push(f.screen.place.id);
       const pick = GoldFollower.pick(f);
       expect(pick?.command, `nothing led at ${f.screen.place.id}`).toBeDefined();
