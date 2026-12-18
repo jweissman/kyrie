@@ -1503,5 +1503,17 @@ Feature: Architecture and layers
     Wanted: A creature's experience, mana, coin and uses a day, changed by a command, in its delta beside its hit
       points, slots, conditions and things (CreatureDelta, OR-10214), so that a level earned or a ration eaten is told
       from the delta by construction (OR-10210) | split from OR-10214 (creatures-1226), 26 December
-    Status: open (26 Dec)
+    Spec: test/small/creature-delta.test.ts
+    In: a command's delta of its creatures
+    Test: reads experience, mana, coin and each use a day by value
+    Status: closed (26 Dec, delta2-1226): CreatureDelta holds, beside hit points and slots, four more measures, each
+      named for the store and by no module (the spec reads every .kyr): creatureXp(creature), creatureMana(creature),
+      creatureGold(creature) (the purse of its own; the company's count stays the world's quantity(actor, gold)) and
+      creatureUses(creature, use) (DailyUses: cast, or an ability by its id; 0 where none); CreatureDelta.moved reads
+      any of them by creature. What reads them: BodyConsequences (OR-10210's first step, OR-10240) and the relevance
+      policy, which now classifies every creature name (experience and mana of the company's told by the body's
+      consequence, a foe's silent; the rest merged into the line or the world's change that tells it already), so
+      that the continuity census reads none unclassified. Measured: CreatureDelta.of 1.8 to 2.4-2.7 us a creature
+      changed (some 0.6-0.9 us more), between some 2.2 to 2.4 us a command with one creature moved. The kept traces
+      play unchanged (their digests read no history text)
     When: M22-beta, Instruments

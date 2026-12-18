@@ -14,12 +14,17 @@ import type { CreatureStore } from '../creature-store';
 // - creatureSlots(creature, level): its spell slots unspent at a spell level (1 the first), a measure as above;
 // - creatureCondition(creature, condition): a condition come on it (+) or gone (-);
 // - creatureCarries(creature, item, kind): a thing it holds, come or gone, by the thing's id and its kind;
-// - creatureWears(creature, item): a thing it holds put on (+) or taken off (-).
+// - creatureWears(creature, item): a thing it holds put on (+) or taken off (-);
+// and, as measures (OR-10221): creatureXp(creature), its experience; creatureMana(creature), its mana (a psion's
+// power points among them); creatureGold(creature), the coin in its own purse (the company's count, quantity(actor,
+// gold), is the world's, projected from these); creatureUses(creature, use), what it has used today of what it can do
+// only so often a day (DailyUses: cast, its kind's own spells; else the ability by its id), 0 where none.
 // A creature come into the store during the command (a module installed, a band drawn) is not among them: its coming
 // is the world's (its facts projected), and it has no before.
+export interface Moved { before: number; after: number }
 export class CreatureDelta {
   static readonly names: readonly string[] = ['creatureHp', 'creatureSlots', 'creatureCondition', 'creatureCarries',
-    'creatureWears'];
+    'creatureWears', 'creatureXp', 'creatureMana', 'creatureGold', 'creatureUses'];
   static readonly named: ReadonlySet<string> = new Set(CreatureDelta.names);
   // Whether a change is a creature's (one of names), not the world's.
   static is(c: Changed): boolean { return CreatureDelta.named.has(c.name); }
@@ -38,12 +43,29 @@ export class CreatureDelta {
         before.state.slots?.[i] ?? 0, after.state.slots?.[i] ?? 0)),
       this.set('creatureCondition', id, this.conditions(before), this.conditions(after)),
       this.set('creatureCarries', id, this.carried(before), this.carried(after)),
-      this.set('creatureWears', id, this.worn(before), this.worn(after))].flat();
+      this.set('creatureWears', id, this.worn(before), this.worn(after)),
+      this.measure('creatureXp', [id], before.state.experience, after.state.experience),
+      this.measure('creatureMana', [id], before.state.mana, after.state.mana),
+      this.measure('creatureGold', [id], before.state.gold, after.state.gold),
+      ...this.uses(before, after)].flat();
+  }
+  // What it has used today, by each use either day has (its spells, then each ability by its id).
+  private static uses(before: Creature, after: Creature): Changed[][] {
+    const was = before.state.daily, now = after.state.daily;
+    if (!was && !now) { return []; }
+    const keys = [...new Set(['cast', ...Object.keys(was?.used ?? {}), ...Object.keys(now?.used ?? {})])];
+    return keys.map(k => this.measure('creatureUses', [after.id, k], this.used(was, k), this.used(now, k)));
+  }
+  private static used(daily: Creature['state']['daily'], use: string): number {
+    return (use === 'cast' ? daily?.cast : daily?.used?.[use]) ?? 0;
   }
   // The hit points of each creature whose hit points the delta moved: before (its value gone) and after (come).
-  static hp(delta: WorldDelta): Map<string, { before: number; after: number }> {
-    const out = new Map<string, { before: number; after: number }>();
-    for (const c of Delta.named(delta, 'creatureHp')) {
+  static hp(delta: WorldDelta): Map<string, Moved> { return this.moved(delta, 'creatureHp'); }
+  // A measure of each creature the delta moved (creatureXp, creatureMana, creatureGold: one argument), by the
+  // creature: before and after.
+  static moved(delta: WorldDelta, name: string): Map<string, Moved> {
+    const out = new Map<string, Moved>();
+    for (const c of Delta.named(delta, name)) {
       const id = c.args[0]!, was = out.get(id) ?? { before: c.value ?? 0, after: c.value ?? 0 };
       out.set(id, c.sign === '-' ? { ...was, before: c.value ?? 0 } : { ...was, after: c.value ?? 0 });
     }

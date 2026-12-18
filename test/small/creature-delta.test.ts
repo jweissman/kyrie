@@ -124,6 +124,22 @@ describe('a command\'s delta of its creatures', () => {
       '- creatureCondition(w, poisoned)', '+ creatureCondition(w, blessed)',
       '+ creatureCarries(w, i2, rope)', '- creatureWears(w, i1)']);
   });
+  // OR-10221: the rest of a creature's state, its experience, mana, coin and uses a day, as measures beside its hit
+  // points, so that what reads the body (BodyConsequences: a level earned) reads it from the delta.
+  it('reads experience, mana, coin and each use a day by value', () => {
+    const body = (state: object) => ({ id: 'w', state: { hp: 9, conditions: [], ...state } }) as unknown as Creature;
+    const before = body({ experience: 10, mana: 3, gold: 5, daily: { cast: 1, used: { roar: 2 } } });
+    const after = body({ experience: 30, mana: 1, gold: 5, daily: { cast: 1, used: { breath: 1 } } });
+    expect(CreatureDelta.of(before, after).map(x => Delta.line(x))).toEqual([
+      '- creatureXp(w) = 10', '+ creatureXp(w) = 30', '- creatureMana(w) = 3', '+ creatureMana(w) = 1',
+      '- creatureUses(w, roar) = 2', '+ creatureUses(w, roar) = 0',
+      '- creatureUses(w, breath) = 0', '+ creatureUses(w, breath) = 1']);
+    expect(CreatureDelta.of(after, body({ experience: 30, mana: 1, gold: 12 })).map(x => Delta.line(x))).toEqual([
+      '- creatureGold(w) = 5', '+ creatureGold(w) = 12', '- creatureUses(w, cast) = 1', '+ creatureUses(w, cast) = 0',
+      '- creatureUses(w, breath) = 1', '+ creatureUses(w, breath) = 0']);
+    expect(CreatureDelta.moved(Delta.made(CreatureDelta.of(before, after)), 'creatureXp'))
+      .toEqual(new Map([['w', { before: 10, after: 30 }]]));
+  });
   it('is named apart from every relation and measure a module declares', () => {
     const names = new RegExp(`\\b(?:${CreatureDelta.names.join('|')})\\b`);
     const found = [...new Bun.Glob('data/**/*.kyr').scanSync(root)]
