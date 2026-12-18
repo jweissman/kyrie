@@ -60,8 +60,10 @@ describe('the way from Set out now to the first scene', () => {
       // The first scene goes on after the line the wait told over the dark, never saying it again (OR-8078): Wenna's
       // waking whisper once, on the wait; the scene's telling begins after it, with what she needs, said by her through
       // the bars in the dark (why the life is down here is hers to tell when asked, OR-8721).
+      // Its origin's premise told first over the dark, then the whisper (OR-9891).
       const said = JSON.stringify(frame.leaf), beats = page.state.setting?.origins?.[0]?.opening?.beats ?? [];
-      expect(beats.length).toBe(1);
+      expect(beats.length).toBeLessThanOrEqual(2);
+      expect(beats.at(-1)).toStartWith('\'Wake up,\'');
       expect(beats.filter(b => said.includes(Typography.curl(b).slice(0, 40)))).toEqual([]);
       expect(said).toContain('says Wenna, through the bars');
       expect(said).toContain('Morrow hangs my father at noon');
@@ -71,10 +73,11 @@ describe('the way from Set out now to the first scene', () => {
       expect(set).toBeGreaterThanOrEqual(0);
       expect(page.seen.slice(set).map(x => x.plate).filter(Boolean)).toEqual([]);
       expect([...new Set(page.seen.slice(set).map(x => x.told).filter(Boolean))]).toEqual(['The mill at the ford']);
-      // The country tells no reason for coming's opening while the world is made, but the stock opening's own lines.
+      // The country tells no reason for coming's opening while the world is made, but the stock opening's own lines
+      // after each reason's own premise.
       const told = page.state.setting?.origins ?? [];
       expect(told.length).toBeGreaterThan(0);
-      expect([...new Set(told.map(o => `${o.opening?.title}: ${o.opening?.beats[0]?.slice(0, 19)} (${o.opening?.dark})`))])
+      expect([...new Set(told.map(o => `${o.opening?.title}: ${o.opening?.beats.at(-1)?.slice(0, 19)} (${o.opening?.dark})`))])
         // Wenna's whisper from the wet pen, as the script tells it (OR-8097: speech as lines).
         .toEqual(["The mill at the ford: 'Wake up,' says Wen (true)"]);
       await page.host.idle();
