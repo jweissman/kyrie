@@ -79,8 +79,9 @@ export class Grounds {
   // A way drawn as leading to someone who might join (the owner, 17 November: the Go mark's companion on its row) is
   // grounded as what is perceived along it is (GroundRules.sensed).
   private static ground(k: Kept, c: Claim, a: Aspect): Ground | undefined {
-    const along = a === 'companionship' && !c.subject
-      ? k.sensed?.find(s => c.choice.endsWith(s.to) || !!c.command?.includes(s.to)) : undefined;
+    const to = a === 'companionship' && !c.subject && c.exit
+      ? k.at.screen.exits.find(e => e.id === c.exit)?.destination.id : undefined;
+    const along = to ? k.sensed?.find(s => s.to === to) : undefined;
     return along ? { aspect: a, ...GroundRules.sensed(k.at, along.who, along.far) } : GroundRules.of(k.at, c, a);
   }
   private static why(c: Claim, a: Aspect): string {

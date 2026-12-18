@@ -80,7 +80,7 @@ technique, a go's destination: wanting the typed role, Act.targets by name); the
 (sell_, look_closely, change_thing: wanting a kind the rules declare); and VoiceContext's bark cause by an action's
 name.
 
-## The third: what an act is done to, by its parameters' names (structure-1226, 11 reads, 20 -> 9)
+## The third: what an act is done to, by its parameters' names (structure-1226, 13 reads, 20 -> 7)
 
 A row now carries its action's bindings by parameter name (`Act.binds`, set by ChoiceGrouping.withheld from
 `row.action.bindings`, carried onto Promotion's candidates and Offers' rows with `does`), so a reader asks for
@@ -88,16 +88,17 @@ A row now carries its action's bindings by parameter name (`Act.binds`, set by C
 wound bound's recipient (Tending), a field spell's caster, technique and recipient (Wards, Illumination), a box's acts
 (Doable.boxed), a pile to take (PileLead), a rest with nothing to eat (AimCare), a dawn's wait (AimContinuity), a look
 that is no meeting (Affordances.wonder), a talk's step (HeldLead), an authored change (Promotion), and a sale known by
-its buyer, a typed role, not by `sell_` (Affordances' talk never led for a sale). Semantic 68 -> 57, act-by-spelling
-20 -> 9. Left: the sales read from a command or a module action (Promotion.inside, AimLeads), the map's go( and
-travel: (MapRows, Doable's rows carry their command as does), a sensed way's target (Grounds), and the bark's cause
-by its action's name (VoiceContext).
+its buyer, a typed role, not by `sell_` (Affordances' talk never led for a sale; AimLeads' coin by an action with a
+buyer among its parameters), and a way sensed toward a companion by its exit's destination (Grounds). Semantic
+68 -> 55, act-by-spelling 20 -> 7. Left: a sale read from an opener's leaf command (Promotion.inside), the map's go(
+and travel: (MapRows: Doable's rows carry their command as does), and the bark's cause by its action's name
+(VoiceContext, wanting the cause inferred from what the action does).
 
 ## The census
 
 | class | reads |
 |---|---|
-| semantic | 57 |
+| semantic | 55 |
 | formatting | 50 |
 | diagnostics | 12 |
 | catalog | 7 |
@@ -119,20 +120,6 @@ narration's lines picked, kept or left out by their words (You witness, You arri
 - src/presentation/action-feedback.ts:407: `...feedback.immediate.filter(l => l.text.startsWith('You witness: ') || lapsed.has(l.text) || keep.includes(l.`
 - src/presentation/narrator.ts:497: `.filter(l => !(told.moved && /^You arrive at /.test(l.text)));`
 - src/presentation/words.ts:69: `if (verb === 'wait' && /^(time|a while|an hour) pass/.test(said.join(' '))) { return true; }`
-
-### semantic: act-by-spelling (9)
-
-an act's kind, what it is done to or where it goes, read from its command's or its schema's spelling (sell_, go(, look_closely, rest_unfed(, wait_for_light, recruit(, light_item(, use_item(, light_lamp(, take_pile(, put_in(, talk_to(, draw_out(, change_thing, bind_wounds(, field_spell(, an action's name for the cause of a bark): wants the row's own does (Act.does, the schema) or a typed role where it is set
-
-- src/presentation/aim-leads.ts:130: `|| (coin && /^sell_/.test(a.schema ?? a.id)) || (a.success ?? []).some(c => c.call && names.has(c.call.name)))`
-- src/presentation/grounds.ts:83: `? k.sensed?.find(s => c.choice.endsWith(s.to) || !!c.command?.includes(s.to)) : undefined;`
-- src/presentation/map-rows.ts:43: `return screen.exits.some(e => e.destination.id === to && !e.crosses && (e.id === row.id || row.does?.startsWit`
-- src/presentation/map-rows.ts:52: `return /^travel:(.+)$/.exec(does ?? '')?.[1] ?? /^go\([^,]+,([^)]+)\)$/.exec(does ?? '')?.[1];`
-- src/presentation/promotion.ts:545: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
-- src/narrative/voice-context.ts:140: `if (/attack|assail|fight/.test(name)) { return 'attack'; }`
-- src/narrative/voice-context.ts:141: `if (/spell|cast/.test(name)) { return 'spell'; }`
-- src/narrative/voice-context.ts:142: `if (/take|steal|pick/.test(name)) { return 'theft'; }`
-- src/narrative/voice-context.ts:143: `if (/toll|run/.test(name)) { return 'toll'; }`
 
 ### semantic: kind-by-name (32)
 
@@ -170,6 +157,18 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
 - src/ui/screen-model.ts:213: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
 - src/ui/screen-model.ts:314: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
+
+### semantic: act-by-spelling (7)
+
+an act's kind, what it is done to or where it goes, read from its command's or its schema's spelling (sell_, go(, look_closely, rest_unfed(, wait_for_light, recruit(, light_item(, use_item(, light_lamp(, take_pile(, put_in(, talk_to(, draw_out(, change_thing, bind_wounds(, field_spell(, an action's name for the cause of a bark): wants the row's own does (Act.does, the schema) or a typed role where it is set
+
+- src/presentation/map-rows.ts:43: `return screen.exits.some(e => e.destination.id === to && !e.crosses && (e.id === row.id || row.does?.startsWit`
+- src/presentation/map-rows.ts:52: `return /^travel:(.+)$/.exec(does ?? '')?.[1] ?? /^go\([^,]+,([^)]+)\)$/.exec(does ?? '')?.[1];`
+- src/presentation/promotion.ts:545: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
+- src/narrative/voice-context.ts:140: `if (/attack|assail|fight/.test(name)) { return 'attack'; }`
+- src/narrative/voice-context.ts:141: `if (/spell|cast/.test(name)) { return 'spell'; }`
+- src/narrative/voice-context.ts:142: `if (/take|steal|pick/.test(name)) { return 'theft'; }`
+- src/narrative/voice-context.ts:143: `if (/toll|run/.test(name)) { return 'toll'; }`
 
 ### semantic: speech-by-words (6)
 

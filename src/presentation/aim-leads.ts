@@ -127,7 +127,7 @@ export class AimLeads {
       // the inn's back garden): left unsearched, the garden had been idle, and nothing led back to it.
       const names = new Set([...AimAdvances.waits(campaign.module, def).map(c => c.name), 'searched']);
       kept.set(def.id, new Set(campaign.module.actions.filter(a => ['combat', 'acquire'].includes(a.resolve?.name ?? '')
-        || (coin && /^sell_/.test(a.schema ?? a.id)) || (a.success ?? []).some(c => c.call && names.has(c.call.name)))
+        || (coin && !!a.parameters?.some(p => p.name === 'buyer')) || (a.success ?? []).some(c => c.call && names.has(c.call.name)))
         .map(a => a.id)));
     }
     return kept.get(def.id)!;
