@@ -1074,13 +1074,70 @@ Feature: Rows, lenses and the frame
   @OR-8558 @P1 @defect
   Scenario: A row's title is one line, on every client
     Wanted: A row's title spilled onto two lines, unreadable on the clients narrower than the page. Acceptance: every row's title one line at 1280 and 390 and on the Spectrum and the terminal, a title too long for its row refused where it is written (a lint, OR-139's) and held by the contact sheets' geometry (a breach of its own) | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
-    Status: open (13 Dec)
+    Status: open (26 Dec, rows-1226): the engine's half done and proved: every row a question asks is drawn by words
+      that hold its line (RowDepth.line: its intent on a phone, its title where it is within the desk's 55 characters,
+      else its intent), a lens's acts given their depths as the four's are (LensAsked.depths) and the four's steps
+      widened for them (a bearing, two acts joined, help without whom, a name by its first, a road by its two places);
+      the page draws one line (menu.css: the row's words nowrap, the phone's 56 px two-line row gone); the census over
+      the golden walk (test/label-length-walk, every row of every turn): the page at 390 (34 characters) 0 over, at 1280 (55)
+      0, the terminal (74) 0, the Spectrum at a desk (36) 0; the contact sheets' geometry names a row's words on two
+      lines a breach (wrap). What remains: the page's proof, the contact sheets at 1280x800 and 390x844 read by the
+      lead with no wrap breach; and the Spectrum on a phone, split as OR-10330
+    When: M22-beta, Game
+
+  Scenario: is the engine's: its intent on a phone, its title where there is room, else its intent
+    Spec: test/small/row-line.test.ts
+    In: a row's title on one line
+    Test: is the engine's: its intent on a phone, its title where there is room, else its intent
+
+  Scenario: is brought within a phone's line from a lens's long acts by their own words (the golden walk's seven)
+    Spec: test/small/row-line.test.ts
+    In: a row's title on one line
+    Test: is brought within a phone's line from a lens's long acts by their own words (the golden walk's seven)
+
+  Scenario: is carried by a lens's every act, as by the four
+    Spec: test/small/row-line.test.ts
+    In: a row's title on one line
+    Test: is carried by a lens's every act, as by the four
+
+  Scenario: is measured against each client's line, from its own style and grid
+    Spec: test/small/row-line.test.ts
+    In: a row's title on one line
+    Test: is measured against each client's line, from its own style and grid
+
+  Scenario: holds one line on every client
+    Spec: test/label-length-walk.test.ts
+    In: a row's title on the warrior's walk
+    Test: holds one line on every client
+
+  Scenario: hold one line, the row one height at every width (OR-8558, OR-8485)
+    Spec: test/small/row-words-whole.test.ts
+    In: a row's words
+    Test: hold one line, the row one height at every width (OR-8558, OR-8485)
+
+  Scenario: names a row's words on two lines, and rows of one list of unequal height, a quiet control apart
+    Spec: test/small/sheet-geometry.test.ts
+    In: the frame's geometry census
+    Test: names a row's words on two lines, and rows of one list of unequal height, a quiet control apart
+
+  @OR-10330 @P1 @defect
+  Scenario: A row's title is one line on the Spectrum on a phone
+    Wanted: Split from OR-8558 (26 Dec, rows-1226): the Spectrum on a phone (390 by 844, three device pixels to one) holds thirty characters a row (its box seventeen cells, two characters each, less its padding, the row's bar and the gap after it), under the four's thirty-four, so that seventeen of the golden walk's intents (31 to 34 characters: "Ask Owain how many head came down", "To the taproom of the Stone Horn") still wrap there by the Spectrum's own rule (zx-rows: its words wrap in the column). Acceptance: every row's words one line on the Spectrum at 390, by the engine's words (a narrower intent where a client's line is narrower, or the Spectrum's measure widened), never cut by the client; test/label-length-walk's held count for spectrum390 at 0 | the lead's brief for OR-8558 (26 Dec)
+    How: test/label-length-walk holds spectrum390 at 17, only falling
+    Status: open (26 Dec)
     When: M22-beta, Game
 
   @OR-8485 @P1 @defect
   Scenario: Every row is one height, its inside composed
     Wanted: Inside a row, a wide empty middle with its title and marks pressed to its edges, sometimes not fitting; a subtitle broken onto two lines made its row taller than the others. Acceptance: every row of a menu one height whatever it bears; a subtitle one line, cut and never broken; the row's parts set by one composition with no empty middle; held by the contact sheets' geometry (rows of one menu of unequal height a breach); seen at 1280 and 390 | the owner's playtest, 13 December, evening (asks/2026-12-13-playtest-evening.md)
-    Status: open (13 Dec)
+    Status: open (26 Dec, rows-1226): the page's half built: one line a row (OR-8558's), so no row grows for its words;
+      what it says of itself beside them one line, given way whole or dropped (RowAside, as before); its parts one
+      composition from the left: the key after its words (no margin-left: auto), a finger's second-look mark after
+      them in the row's flow (it had stood absolute at the far edge), the icon group its own box right of the words
+      (row-icons: never clipped with them, never by the indicator); the phone's row 48 px (one line), every row of a
+      menu min-height --choice-h; the contact sheets' geometry names rows of one list of unequal height a breach
+      (height), a quiet control or move apart (test/small/sheet-geometry). What remains: the page's proof, the contact
+      sheets at 1280x800 and 390x844 read by the lead with no height breach, and looked at for the empty middle
     When: M22-beta, Game
 
   @OR-8486 @P1 @requirement
