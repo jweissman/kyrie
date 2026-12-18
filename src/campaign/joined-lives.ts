@@ -21,8 +21,10 @@ export class JoinedLives {
   // down is not dead (OR-10070): fallen and not slain, they are still to be tended, so the world holds dead only for
   // the killed (a foe at no hit point is; one of the company, when the care rules slay them). An observation reading
   // dead had told Aled Hale hanged from his wheel while he lay down in the company, "Tend Aled Hale" the gold.
-  static alive(actor: CampaignActor, members: readonly Creature[], joined: readonly Creature[]): boolean {
-    const bodies = members.length ? members : joined, tended = !!actor.player || !members.length;
+  static alive(_actor: CampaignActor, members: readonly Creature[], joined: readonly Creature[]): boolean {
+    // The company itself is dead when none of it stands: a company all down has no one to tend it (an ending on the
+    // company dead, test/ending). Who is down within a company that stands is held down, still to be tended.
+    const bodies = members.length ? members : joined, tended = !members.length;
     const slain = RuleConstants.combat.ids.slain;
     return bodies.some(c => c.state.hp > 0 || (tended && !c.state.conditions.some(s => s.id === slain)));
   }
