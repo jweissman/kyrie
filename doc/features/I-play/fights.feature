@@ -741,3 +741,29 @@ Feature: Fights that cost
     Spec: test/features/conflict/fights-foretold.pin.test.ts
     In: Conflict › One fact, one reckoning
     Test: tells a level earned in a command's first fight where the command is told, and counts both fights' cost
+
+  @OR-10324 @P2 @requirement
+  Scenario: The walks' fights hard some of the time, not only what the forecast calls fair
+    Wanted: The walks' fights hard some of the time: over the reference slice's walks (the gold-follower and the
+      careful player on s0 and s4, both openings), the fights an act begins are won 99% of the time on average as the
+      forecast's own fights read them, a first-level life fell in 3%, because the page's player fights only what the
+      page reckons fair and goes round the rest; the outcome distribution of the walks measures the forecast's
+      choosing, not the fights (doc/architecture/mission-22/beta/combat-audit-2026-12-26.md) | the combat builder
+      (combat-1226), 26 December, from OR-8129
+    Status: open (26 Dec)
+    How: an aim of the reference loop that sends the company to a hard band it must meet (the barrow's robbers'
+      captain, the workings' goblin chief), and the walks' fights read for it: a measure of the quantity gate beside
+      'trivial' (scripts/quantity/budget.ts), the share of walked fights whose forecast is hard or worse
+    When: M22-beta, Game
+
+  @OR-10326 @P3 @direction
+  Scenario: The reference company of two warriors in mail meets the SRD's numbers with ease
+    Wanted: The reference company of two warriors in mail meets the SRD's numbers with ease: the warrior's company
+      with Lambert loses a median 10% of its hit points to a reference band at the first level, where a thief's
+      loses 50% and a mage's 26% (the fight budget, scripts/quantity/budget.ts); wolves at +3 need a 15 against
+      chain mail and a shield. The SRD's arithmetic, not the bestiary's: a design call on the first hire (his calling
+      or his gear) or on the bands the warrior's start is sent to | the combat builder (combat-1226), 26 December,
+      from OR-8129
+    Status: open (26 Dec)
+    How: a direction; the call made and written down, then the budget read again by calling
+    When: M22-beta, Game
