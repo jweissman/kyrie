@@ -1,6 +1,6 @@
 import { Nearby } from './nearby';
 import { ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta, type Changed,
-  type WorldDelta } from 'kyr-lang';
+  type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
 import type { CampaignEvent } from './campaign-types';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
 
@@ -14,22 +14,39 @@ export class Perceptions {
     // One near a variable is seen as an instance (glow@iron_lamp): it teaches what its declaration does (audit, F5).
     const ids = new Set(seen.filter(p => p.kind === 'observation').map(p => p.id.split('@')[0]!));
     const heard = new Set(seen.filter(p => p.kind === 'event').map(p => p.id.split('@')[0]!));
-    const teaching = [...(module.observations ?? []).filter(o => o.teaches && ids.has(o.id)),
-      ...(module.rules ?? []).filter(r => r.teaches && heard.has(r.id))]
-      .filter(o => !world.test(ModuleWriter.call('knows', player, o.teaches!)));
-    const facts = [...new Set(teaching.map(o => o.teaches!))];
-    const read = new Set(module.relations.some(r => r.name === 'readIn')
-      ? teaching.filter(o => 'aspect' in o && o.aspect === 'reading').map(o => o.teaches!) : []);
-    // Talk overheard where someone keeps travellers (the brothers gone up the hill) is heard there, not seen.
-    const overheard = new Map(module.relations.some(r => r.name === 'toldBy') ? teaching.filter(o => 'aspect' in o
-      && o.aspect === 'hearsay' && 'place' in o).map(o => [o.teaches!, (o as { place: string }).place]) : []);
+    const observed = (module.observations ?? []).filter(o => o.teaches && ids.has(o.id)),
+      said = (module.rules ?? []).filter(r => r.teaches && heard.has(r.id));
+    const [news, told] = [this.unknown(world, player, observed), this.unknown(world, player, said)];
+    const facts = [...new Set([...news, ...told].map(o => o.teaches!))];
+    const how = this.how(module, news, told);
     return { changes: facts.flatMap(f => [{ kind: 'assert' as const, call: ModuleWriter.call('knows', player, f) },
-      overheard.has(f) ? { kind: 'assert' as const, call: ModuleWriter.call('toldBy', player, overheard.get(f)!, f) }
-        : { kind: 'assert' as const, call: ModuleWriter.call(read.has(f) ? 'readIn' : 'witnessed', player, f) }]),
+      ...how.from.has(f) ? [{ kind: 'assert' as const, call: ModuleWriter.call('toldBy', player, how.from.get(f)!, f) }]
+        : how.heard.has(f) ? []
+        : [{ kind: 'assert' as const, call: ModuleWriter.call(how.read.has(f) ? 'readIn' : 'witnessed', player, f) }]]),
     told: facts.map(f => ({ id: f, kind: 'discovery' as const,
       text: ObservationText.render(module.entities.find(e => e.id === f)!.name, world) })),
     // How the event's changes record it, so the journal can say when it was seen.
     noted: facts.map(f => ({ sign: '+' as const, name: 'knows', args: [player, f] })) };
+  }
+  // What of these teaches something the company does not know yet.
+  private static unknown<T extends { teaches?: string }>(world: World, player: string, lines: T[]): T[] {
+    return lines.filter(x => !world.test(ModuleWriter.call('knows', player, x.teaches!)));
+  }
+  // How each fact taught was come by, where it was not seen. Read, from a writing. Heard from someone: talk overheard
+  // where someone keeps travellers (the brothers gone up the hill), heard there; words said by someone (an Event's
+  // `said by`: Morrow's threat through the grate), heard from them. Heard and from no one: a sound, which is known
+  // and never witnessed where nothing seen taught it too (a whisper in the dark, Wenna's "Morrow hangs my father at
+  // noon", had been "seen for yourself": careful-reader-v3-2, OR-10046).
+  private static how(module: Module, observed: Observation[], said: WorldRule[])
+    : { read: Set<string>; from: Map<string, string>; heard: Set<string> } {
+    const read = new Set(module.relations.some(r => r.name === 'readIn')
+      ? observed.filter(o => o.aspect === 'reading').map(o => o.teaches!) : []);
+    const told = module.relations.some(r => r.name === 'toldBy');
+    const from = new Map(told ? [...said.flatMap(r => r.by ? [[r.teaches!, r.by] as const] : []),
+      ...observed.filter(o => o.aspect === 'hearsay').map(o => [o.teaches!, o.place] as const)] : []);
+    const seen = new Set([...observed.filter(o => o.aspect !== 'sound'), ...said.filter(r => !r.by)].map(o => o.teaches!));
+    return { read, from, heard: new Set(observed.filter(o => o.aspect === 'sound' && !seen.has(o.teaches!))
+      .map(o => o.teaches!)) };
   }
   // What the company perceives after a command, and learns by it, settled: what it learns may show it more (once
   // the cart is found, the brother kneeling by it), and the world's rules answer it (a conclusion drawn from what was

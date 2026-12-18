@@ -25,6 +25,11 @@ Module origin "What is owed" {
     Says "'See that I do,' says {creditor}, going back to the tally. 'There's no shortage of work for someone with nothing to lose. Ask at the inn.'".
     On discuss { Assert spoke(actor). }
   }
+  // What the debt is for, asked of the creditor: a life begun elsewhere first (the oubliette under the mill) had met
+  // only the sum, with no word of why (careful-reader-v3-2, OR-9891).
+  Topic owing_for with creditor "Ask {creditor} what you owe" when owed(loan) > 0 and not called(actor) once {
+    Says "'Fifty coin, for {lost} you lost at the ford,' says {creditor}.".
+  }
   // Asked where fifty coin is to be had, the creditor says what the town holds: day-work that will not pay it, the
   // notice of jobs, and the inn where those who go out are told where; and says it differently to one whose trade is
   // other people's locks (Mission 20's design A: the first conversation an exchange that opens the choices, and one

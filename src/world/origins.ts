@@ -94,8 +94,12 @@ export class Origins {
   // drover", and then the oubliette under the mill came up in the dark (the owner's play, 8 December, OR-8021).
   // In their place, the stock opening's own first lines, where it tells some (StockOpenings.told, OR-8078): the wait
   // while the world is drawn is the life's own first page, over the dark it begins in.
+  // Each still tells its own premise first, why the company came, over the same dark (OR-9891: a debt begun in the
+  // oubliette was first named when it was called in; the dark had told every life the first origin's lines): only the
+  // why, never how it came in, which is the opening's own.
   static told(choices: OriginChoice[], opening?: string, own?: OriginOpening): OriginChoice[] {
-    return opening ? choices.map(c => ({ ...c, opening: own })) : choices;
+    return opening ? choices.map(c => ({ ...c, opening: own && { ...own,
+      beats: [...c.opening?.beats.slice(0, 1) ?? [], ...own.beats] } })) : choices;
   }
   // Where an origin begins a life in this country, if it can.
   static begins(binder: string, region: Region, placements: Placement[]): string | undefined {
