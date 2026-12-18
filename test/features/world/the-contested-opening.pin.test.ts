@@ -12,7 +12,6 @@ import type { Campaign } from '../../../src/campaign/campaign';
 import { ModuleWriter } from 'kyr-lang';
 import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
-import { Presses } from '../../../src/presentation/press';
 import { ChoiceList } from '../../../src/presentation/choice-list';
 import { MenuTree } from '../../../src/frame/menu-tree';
 
@@ -144,7 +143,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.latest).toContain('Not in the open! Kell’s on the grate');
     await j.play('Strike a match, two left');
     expect(j.latest).toContain('That’s two');
-    expect(press(j, 'Strike a match, one left')).toMatchObject({ kind: 'hold', ms: Presses.long });
+    // Taken at a press, the last match too: a hold is asked in play only of a grave act (OR-10023, superseding
+    // OR-7921's taught presses: the careful reader's second run read the held rows as doing nothing).
+    expect(press(j, 'Strike a match, one left')).toBeUndefined();
     await j.play('Strike a match, one left');
     expect(j.holds('benighted', 'party')).toBe(false);
     expect(j.latest).toMatch(/Reach through the bars.*Steel rings on flint/);
@@ -160,9 +161,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(said.some(l => l.by === 'Captain Morrow' && /Hear me, miller.s girl/.test(l.text))).toBe(true);
     expect(said.some(l => !l.by && /Hear me/.test(l.text))).toBe(false);
     const sheltered = await begin('s0');
-    // The presses the three matches teach (OR-7921): a strike a tap, the shelter a hold, the last match the long one.
+    // Every row of the dark taken at a press, the shelter too (OR-10023, superseding OR-7921's hold and long press).
     expect(press(sheltered, 'Strike a match')).toBeUndefined();
-    expect(press(sheltered, 'Turn your back')).toMatchObject({ kind: 'hold', ms: Presses.ms });
+    expect(press(sheltered, 'Turn your back')).toBeUndefined();
     await sheltered.play('Turn your back to the draught');
     expect(sheltered.campaign.world.number(ModuleWriter.call('toBeat', 'dc_draught'))).toBe(12);
   }, 60000);
