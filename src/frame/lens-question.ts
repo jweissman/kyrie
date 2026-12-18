@@ -4,6 +4,7 @@ import type { FourAt } from './four-words';
 import { LensDrawn, type Drawn } from './lens-drawn';
 import { LensFocus, type Row } from './lens-focus';
 import { Paging } from './paging';
+import { RowDepth, type Depth } from './row-depth';
 
 // A lens over the place at rest as the engine's question (OR-8098, doc/design/menu-items.md rule 6: "A lens filters
 // … Its page is still at most four … Where a lens holds more than four, its fourth is a counted More…"): every page a
@@ -25,7 +26,9 @@ export interface LensLevel {
   // What the lens says it shows, on its first page (Lensed.said: the compass's bearing, OR-10307).
   says?: string;
 }
-export interface LensAsked { levels: Record<string, LensLevel> }
+// depths: each act's on its pages, by its id (RowDepth, OR-8558): its intent drawn where its words would not hold one
+// line, as the place's and a talk's rows are, for every client alike.
+export interface LensAsked { levels: Record<string, LensLevel>; depths?: Record<string, Depth> }
 export class LensQuestion {
   static readonly first = LensQuestion.key([], 0);
   static readonly leave = 'Leave it for now';
@@ -55,10 +58,18 @@ export class LensQuestion {
     if (!LensDrawn.focused(drawn)) {
       levels[this.first] = { rows: [...kept, ...drawn.all.map(a => this.act(a, lens))], focused: [],
         page: { at: 0, of: 1 }, to: {} };
-      return { levels: this.said(levels, lensed.said) };
+      return this.deep(this.said(levels, lensed.said));
     }
     this.walk({ lens, drawn, named, part, kept, levels }, [], undefined);
-    return { levels: this.said(levels, lensed.said) };
+    return this.deep(this.said(levels, lensed.said));
+  }
+  // The lens's pages with the depths of the acts on them (a row that turns the lens is the lens's own words, short).
+  private static deep(levels: Record<string, LensLevel>): LensAsked {
+    const depths: Record<string, Depth> = {};
+    for (const l of Object.values(levels)) {
+      for (const r of l.rows) { if (!l.to[r.id] && !depths[r.id]) { depths[r.id] = RowDepth.of(r.label); } }
+    }
+    return { levels, depths };
   }
   // Each page of the lens focused so far, and of each thing on it gathered by focus, in turn.
   private static walk(at: { lens: Lens; drawn: Drawn; named: (s: string) => string;

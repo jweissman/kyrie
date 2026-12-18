@@ -28,6 +28,16 @@ export class RowDepth {
   // November: Source Sans 3 at 15.5 px, the row's words about 270 px; four long titles broke after 28, 34, 34 and 41
   // characters), as the census counts what is wider (scripts/row-depths.ts).
   static readonly width = 34;
+  // And where there is room for its title (OR-8558): at 1280 the menu's column is min(34rem, 42vw) less its insets
+  // (frame.css: about 481 px), its words the row's less its padding and edge (menu.css: about 443 px), at the phone's
+  // measure of about 7.9 px a character, 55 characters; and no less at any width over a phone's (601 px: 80% of it,
+  // the safe zone's, the same 443 px). A title wider than that is drawn by its intent wherever it is drawn.
+  static readonly desk = 55;
+  // The words a row is drawn by, on one line (OR-8558: never two, never cut by a client): its intent on a phone
+  // (narrow), its title where there is room for it, else its intent.
+  static line(depth: Pick<Depth, 'intent' | 'title'>, narrow: boolean): string {
+    return narrow || depth.title.length > this.desk ? depth.intent : depth.title;
+  }
   // press: how the row is taken, where the engine says (Press); none, a press takes it.
   static of(title: string, leaves: readonly Leaf[] = [], press?: Press): Depth {
     const why = this.why(leaves), intent = this.intent(title), says = this.beyond(intent, title);
@@ -88,9 +98,41 @@ export class RowDepth {
     }
     return t;
   }
-  private static readonly steps = ['noted', 'dashed', 'asked', 'clause', 'nameless', 'named', 'told'] as const;
+  // OR-8558 added five, for the lens's rows the four had never held: a bearing's ground ("South-east: open fields"),
+  // the first of two acts joined ("Sit down across from Morwen", of "… and let her deal you in"), the help given
+  // without whom it is given to (as the asking is: "Help take the old pump apart"), one sat with or come from by
+  // the first of their names ("from Morwen Ashlock": "from Morwen"), and a road named by the places it is between.
+  private static readonly steps = ['noted', 'dashed', 'bearing', 'asked', 'clause', 'anded', 'nameless', 'named',
+    'firsted', 'between', 'told'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
+  }
+  // "South-east: open fields south-east of Brookfield" as "South-east: open fields": a bearing and what lies on it,
+  // to its first phrase of place.
+  private static bearing(t: string): string | undefined {
+    const m = /^((?:North|South|East|West)(?:-(?:east|west))?): (.+)$/.exec(t);
+    if (!m) { return undefined; }
+    const ground = m[2]!.split(this.bearings)[0]!;
+    return `${m[1]}: ${ground}`;
+  }
+  private static readonly bearings = new RegExp(' (?=(?:about|of|by|beyond|near|round|past'
+    + '|(?:north|south|east|west)(?:-(?:east|west))?) )');
+  // "Sit down across from Morwen and let her deal you in" as "Sit down across from Morwen": the first of two acts.
+  private static anded(t: string): string | undefined {
+    const m = / and (?=(?:let|say|ask|tell|take|go|come|see|wait|bring|give|try|make|keep|get|show|watch) )/.exec(t);
+    return m ? t.slice(0, m.index) : undefined;
+  }
+  // "from Morwen Ashlock" as "from Morwen": one sat with or come from by the first of their names.
+  // Only where that brings it within the width: else the name stays whole.
+  private static firsted(t: string): string | undefined {
+    const next = t.replace(/\b(from|with) ([A-Z][\w'’-]*)(?: [A-Z][\w'’-]*)+\b/, '$1 $2');
+    return next === t || this.wide(next) ? undefined : next;
+  }
+  // "To the road between Porthalen and Brookfield" as "To the Porthalen–Brookfield road": a way between two places
+  // named by them.
+  private static between(t: string): string | undefined {
+    const m = /^(To|Into|Onto|Along) the ([\w-]+) between ([A-Z][\w'’-]*) and ([A-Z][\w'’-]*)$/.exec(t);
+    return m ? `${m[1]} the ${m[3]}–${m[4]} ${m[2]}` : undefined;
   }
   // Of "X — Y": the act after a talk or a way that leads to it, else the act before what is said of it.
   private static dashed(t: string): string | undefined {
@@ -108,6 +150,7 @@ export class RowDepth {
   }
   // "Ask the reeve about the sea-gate" as "Ask about the sea-gate": whom it is asked of is the page's to show.
   private static nameless(t: string): string | undefined {
+    if (/^Help (?:[A-Z][\w'’-]* ){1,3}(?=[a-z])/.test(t)) { return t.replace(/^Help (?:[A-Z][\w'’-]* ){1,3}/, 'Help '); }
     return /^(Ask|Tell) ((?:\S+ ){1,4}?)(about|how|why|what|whether|where|who|if|when) /.exec(t)
       ? t.replace(/^(Ask|Tell) (?:\S+ ){1,4}?(about|how|why|what|whether|where|who|if|when) /, '$1 $2 ') : undefined;
   }
@@ -127,7 +170,9 @@ export class RowDepth {
   private static readonly phrase = new RegExp(` (?:${['to', 'down', 'for', 'at', 'in', 'on', 'from', 'over', 'behind',
     'under', 'past', 'above', 'below', 'by', 'round', 'through', 'along', 'across', 'toward', 'towards', 'into',
     'before', 'beside', 'with', 'beyond', 'near', 'of'].join('|')})(?= )`, 'g');
-  private static shed(t: string): string | undefined {
+  // A head left on a particle after the thing it is done to ("Hold the boy's kite up") only where no other head is.
+  private static shed(t: string): string | undefined { return this.shedding(t, false) ?? this.shedding(t, true); }
+  private static shedding(t: string, lenient: boolean): string | undefined {
     const at = [...t.matchAll(this.phrase)].map(m => m.index).reverse();
     for (const i of at) {
       const head = t.slice(0, i);
@@ -135,7 +180,7 @@ export class RowDepth {
       if (/^ to /.test(t.slice(i)) && !/^ to (the|a|an|[A-Z])/.test(t.slice(i))) { continue; }
       // Nor "of" within a thing's name ("the jar of day"): only before a place or a person ("of the brothers' house").
       if (/^ of /.test(t.slice(i)) && !/^ of (the|a|an|[A-Z])/.test(t.slice(i))) { continue; }
-      if (this.whole(head) && this.object(head)) { return head; }
+      if (this.whole(head) && this.object(head, lenient)) { return head; }
     }
     return undefined;
   }
@@ -147,9 +192,10 @@ export class RowDepth {
   // A head left by shedding ends on what the act is done to, or where it goes: a thing named after its article or its
   // owner ("Collect the dead man's box", "Take the fiddle"), or a name ("Talk to Finnan"); never on a verb or a
   // particle that wanted what was shed ("Sit down across", "Your sister went", "Ask what is out").
-  private static object(head: string): boolean {
+  private static object(head: string, lenient = false): boolean {
     const words = head.split(/\s+/), last = words.at(-1)!;
     if (this.asking(words)) { return true; }
+    if (lenient && this.parted(words)) { return true; }
     if (this.particles.has(last.toLowerCase()) || this.subject(words)) { return false; }
     if (words.length > 1 && /^[A-Z]/.test(last)) { return !/^(Ask|Tell)$/.test(words[0]!) || words.length > 2; }
     return words.slice(1, -1).some((w, i) => this.articles.test(w) && words.length - (i + 1) <= 5);
@@ -162,11 +208,21 @@ export class RowDepth {
     return k > 0 && rest.length >= 2 && this.articles.test(rest[0]!)
       && !rest.some(w => this.copulas.has(w.toLowerCase()));
   }
+  // A thing named and the particle its act takes after it ("Hold the boy's kite up", "Take the old pump apart"): the
+  // particle after the thing, never after another particle ("Sit down across").
+  private static parted(words: readonly string[]): boolean {
+    const last = words.at(-1)!.toLowerCase(), before = words.at(-2)?.toLowerCase() ?? '';
+    return words.length >= 4 && this.separable.has(last) && !this.particles.has(before)
+      && words.slice(1, -2).some(w => this.articles.test(w));
+  }
+  private static readonly separable = new Set(['up', 'down', 'out', 'off', 'away', 'back', 'apart', 'over']);
   private static readonly openers = /^(why|whether|how|where|when|who|what|if)$/i;
   private static readonly particles = new Set(['down', 'up', 'out', 'in', 'off', 'away', 'back', 'across', 'over',
     'through', 'about', 'around', 'round', 'along', 'there', 'here', 'it', 'them', 'him', 'her', 'you', 'us', 'me', 'went', 'come',
     'came', 'go', 'is', 'are']);
-  private static readonly articles = /^(the|a|an|his|her|their|its|your|our|my|some|any|this|that|[\w-]+['’]s)$/i;
+  // A thing named after its article, its owner or how many there are ("two sacks of charcoal").
+  private static readonly articles = new RegExp('^(the|a|an|his|her|their|its|your|our|my|some|any|this|that|two|three|'
+    + 'four|five|six|seven|eight|nine|ten|\\d+|[\\w-]+[\'’]s)$', 'i');
   private static readonly hanging = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'but', 'is', 'are', 'was',
     'were', 'be', 'will', 'would', 'from', 'with', 'for', 'at', 'in', 'on', 'by', 'his', 'their', 'its', 'my',
     'your', 'our', 'that', 'which', 'who', 'what', 'whether', 'how', 'why', 'where', 'if']);
