@@ -953,4 +953,91 @@ Feature: Incremental computation
       connecting WorldReads to the structured command delta (OR-9505), never by another invalidation framework; never
       a wholesale conversion | the owner's architecture review, 24 December (asks/2026-12-24-arch-review.md)
     Status: open (24 Dec)
+    How: profiled on no-lead-round's a1 walk (scripts/performance/lead-steps, LEDGER=1) and the golden walk
+      (frame-parts, glance-parts, kept-recomputes). Cast seating (PlayerView.present) was under 1 ms a step: not
+      moved. Moved: a thing barring a way (OR-9971, aim leads and continuity), the searches of the known ways
+      (OR-9972, journey planning), each node checked once a world; held by scripts/performance/graph-oracle. What
+      remains, by the profile: OR-9973 (fight forecasts), OR-9974 (the aim's lead), OR-9975 (legal-action grouping),
+      OR-9976 (searches somewhere new), OR-9977 (validation by the command's delta)
+    When: M22-beta, Instruments
+
+  @OR-9971
+  Scenario: A thing barring a way is worked out once and held from one world to the next
+    Spec: test/small/graph-moves.test.ts
+    In: the presenter's queries on the presenter graph
+    Test: works out a thing barring a way once, and holds it across a step somewhere new
+    Sources: OR-9743 (graph-1224): the profile of no-lead-round's honest walk on a1 (scripts/performance/lead-steps,
+      LEDGER=1) had Shut.told at some 9 ms a step, every barring thing's wants worked out again at every frame of an
+      aim with a search of the module's acts for each teller. The node reads the world alone, keyed by the company and
+      the thing; where the company has been is read after it, the tellers found once a module, and what a telling
+      waits on only for the one found. Measured on a1's walk, interleaved with main in six rounds at a load of 2 to 4:
+      Narrator.leaf's median a step 43 -> 36 ms and 55 -> 45 (the frame's, ScreenModel.build and Narrator.leaf, 101 ->
+      90 and 104 -> 88); the golden walk's medians within the machine's noise (a decision 22 to 27 ms either way). The
+      honest walks of a1 and thorn are the same, line for line. Held by the eager oracle (scripts/performance/graph-oracle: the
+      golden walk's 58 turns and a1's 100 steps, every node equal to the whole)
+
+  @OR-9972
+  Scenario: A search of the known ways is held where the ways it went by come out the same
+    Spec: test/small/graph-moves.test.ts
+    In: the presenter's queries on the presenter graph
+    Test: holds a search of the known ways where an act writes nothing it read, and checks it once a world
+    Sources: OR-9743 (graph-1224): the searches had been KeptParts' parts, kept by every read under them, so a thing
+      learnt that the ways told read searched again though the known ways' node held (some 150 of a1's 450 searches
+      in 100 steps). Asking the known ways of their node directly keeps the search by early cutoff. Validation is
+      breadth (the spike's finding 5): asked forty times a step, the node checked every node under it each time (the
+      readings checked rose from 424 to 1,219 a step), so an entry now keeps the world it last held in, weakly, and is
+      not checked again there (Salsa's verified-at): 389 a step. Over a1's 100 steps the searches worked out fell from
+      some 450 to 335 (those for a name written, from about 150 to 32); the frame's time a step did not move beyond the
+      machine's noise (a1's median 90 ms either way), the searches for somewhere new (260) being most of what is left
+      (OR-9976). The oracle found a defect on the way, mended: a search
+      kept to no first place shared its key with one kept to none
+
+  @OR-9973 @P2 @direction
+  Scenario: A fight's forecast is kept by its fighters' own stamps
+    Wanted: The reckoning of a fight (DangerSense: its trials fought out) is the largest part of the frame left on
+      no-lead-round's a1 walk, 12 to 19 ms of a step's own time, kept today by a key of who stands as they stand
+      (the creature store is no part of the world's stamps). The presenter graph's spike named it: the creatures want
+      stamps of their own, a version per creature, before what reads them can be a node | OR-9743's profile
+      (graph-1224)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9974 @P2 @direction
+  Scenario: The aim's lead is carried from one world to the next where what it read holds
+    Wanted: AimLeading.of is worked out once a world (a WorldMemo not carried), and on a1's honest walk it comes out
+      the same as the last nine times in ten, some 4 to 5 ms a step. What it reads of the campaign besides the world
+      (where the company has been and what it recalls: VisitedPlaces, CompanyRecall; the aim followed) is to be said as
+      its args, so that it can be a node of the presenter graph and its world-pure parts (what teaches what the aim
+      waits on, AimAdvances.learned; the observations scanned for it) nodes of their own | OR-9743's profile
+      (graph-1224)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9975 @P2 @direction
+  Scenario: The legal actions are grouped by each row's identity and the company's sight
+    Wanted: ChoiceGrouping (withheld, place) and Withheld.rows are some 10 ms of a1's step, worked out for every row of
+      every frame though four rows in five are of an act asked the step before. A node keyed by a row needs the row's
+      identity (its act and bindings) and the company's sight (Knowing: in view, visited) as its args, the spike's
+      second blocker (presenter-graph-2026-12-15.md) | OR-9743's profile (graph-1224)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9976 @P2 @direction
+  Scenario: A search somewhere new grows from the last, and roams on the graph too
+    Wanted: Of a1's searches of the known ways, most are for somewhere new (a new key: 357 of 405 workings over the
+      graph oracle's two walks), which no node can hold. The search should be derived from the last one and the step
+      (the spike's third need: KnownWays.grown does it by hand for one case), its queue a heap, not a list sorted at
+      every place settled; and the roaming searches (the open country not yet seen, read of the campaign) brought
+      onto the node | OR-9743's profile (graph-1224)
+    Status: open (24 Dec)
+    When: M22-beta, Instruments
+
+  @OR-9977 @P2 @direction
+  Scenario: A node is passed in one test where nothing written since it held is among its reads
+    Wanted: A node checked at one world of a line is checked at the next by each of its reads and each node under it
+      (KeptReading.holds, some 390 calls a step on a1). The command's delta (OR-9505: the relations and measures it
+      wrote) is the names written between two worlds: where none of them is among a node's reads or its nodes', it
+      holds in one test (Salsa's durability), connecting WorldReads to the delta without another framework |
+      OR-9743's profile (graph-1224)
+    Status: open (24 Dec)
     When: M22-beta, Instruments
