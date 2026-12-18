@@ -128,14 +128,14 @@
    touch laptop never, in three rules of three sheets). */
 :root[data-touch] .row-key.row-key.row-key { display: none; }
 /* A row's second look on a touch screen (SecondLook, OR-2270: a tap reads, a long press commits). Where the engine says
-   a row a press takes has something more (Depth.more: 'beside'), a small mark stands after its words while the hand is
-   a finger, in the row's one composition (OR-8485: it had stood at the row's far edge, a wide empty middle between it
-   and short words), never over them, its touch the row's height; its tap opens the look under the row, in
+   a row a press takes has something more (Depth.more: 'beside'), a small mark stands at the row's far edge while the hand
+   is a finger, never over its words, its touch the row's height (after the words it had taken a tap on a short row's
+   middle for the look, not the act: Half the Hive and the Long Man at 390, 26 December); its tap opens the look under the row, in
    the menu's own column, in plain words (the colour named, never the colour on the words), and a second tap or a tap
    elsewhere closes it. A hand with keys or a mouse has its words' title, and no mark. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-more { display: none; }
 :root[data-touch] :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-more {
-  position: static; flex: none; align-self: stretch; width: 34px; margin: -7px -14px -7px -4px; display: flex;
+  position: static; flex: none; align-self: stretch; width: 34px; margin: -7px -14px -7px auto; display: flex;
   align-items: center; justify-content: center; color: var(--dim); opacity: .8; }
 :root[data-touch] .choice-row.choice-row > .row-more > svg { width: 16px; height: 16px; fill: currentColor; }
 :root[data-touch] .choice-row.choice-row > .row-more[data-open] { color: var(--ivory); opacity: 1; }
