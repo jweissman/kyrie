@@ -28,6 +28,7 @@ import { SheetHome } from './contact-sheet-home';
 import { SheetSure } from './contact-sheet-sure';
 import { SheetFight } from './contact-sheet-fight';
 import { SheetUndercroft } from './contact-sheet-undercroft';
+import { SheetDark } from './contact-sheet-dark';
 import { SheetOpenings } from './contact-sheet-openings';
 import { SheetCallings } from './contact-sheet-callings';
 import { SheetClasses } from './contact-sheet-classes';
@@ -62,7 +63,7 @@ export class ContactSheets {
     ['oubliette', SheetOpenings.walkOubliette], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
     ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['encyclopedia', SheetEncyclopedia.walk],
-    ['character', SheetCharacter.walk], ['sky', SheetSky.walk]];
+    ['character', SheetCharacter.walk], ['sky', SheetSky.walk], ['dark', SheetDark.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for
   // a design review (OR-1091: SheetCore); held to no ratchet, the whole run's to hold.
   static readonly core = '1280x800,820x1180,390x844';
