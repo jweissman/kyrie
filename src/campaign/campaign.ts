@@ -21,7 +21,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
+import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -362,8 +362,7 @@ export class Campaign implements WatchHost {
     this.resolutions(combat, false);
     // What the command changed, once (OR-9505): its consequences read from it (OR-9912) and its record written from it.
     const after = this.world, delta = after.delta(before);
-    if (action.resolve) { this.encounter++; }
-    this.updateOutcome();
+    if (action.resolve) { this.encounter++; } this.updateOutcome();
     const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, delta, ...ActConsequences.words(action, success) }),
       changes: EventDelta.written(delta), combat: combat.filter(e => e.visibility !== 'private'),
       ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
@@ -378,7 +377,8 @@ export class Campaign implements WatchHost {
     if (seen.answered) { this.updateOutcome(); }
     // The act's part, made whole once; the record is written by the command's result (see execute).
     return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {},
-      creatures: [checkpoint.was ?? checkpoint.creatures, this.creatures] }, this.module);
+      creatures: [checkpoint.was ?? checkpoint.creatures, this.creatures],
+      lineage: CommandLineage.of(this.module, action, before, this.world) }, this.module);
   }
   // A fight won is worth the foes it defeated, not one that got away (the architecture review's A15); what the
   // command resolves (other than a fight or a rest) happens now.

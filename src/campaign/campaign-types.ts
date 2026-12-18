@@ -78,6 +78,9 @@ export interface CampaignEvent {
   // The act committed, by its one identity (OR-7968): read off the act carried out, never looked up by its name; the
   // same act under whatever name its installation stores it by (action).
   act?: ActionIdentity;
+  // What it was within what its authors wrote, by stable identities: who it bound, the incidents it served and
+  // resolved, the declarations whose phase it moved (CommandLineage, OR-9742).
+  lineage?: import('./command-lineage').Lineage;
   // What it did to the company, typed from its committed writes (ActConsequences, OR-8131): the narration's to tell.
   consequences?: import('./act-consequences').ActConsequence[];
   result: 'success' | 'failure'; combat: CombatEvent[]; npc?: NpcDecision[];

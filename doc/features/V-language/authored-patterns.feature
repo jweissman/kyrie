@@ -57,6 +57,9 @@ Feature: Generated stories that play authored patterns with local people, places
 
   @OR-9742 @P1 @requirement
   Scenario: A command carries its authored lineage into history
+    Spec: test/small/command-lineage.test.ts
+    In: a command's lineage
+    Test: names the incident it served and resolved, who it bound, and no phase where it moved none
     Wanted: A command carries its authored lineage into history: the conformed action names its authored semantic
       record, source span and role or phase within the construct (stable identities only, resolved against the
       installed module), so that one causal spine runs Kyr → command → history, where ActionIdentity holds only
@@ -65,5 +68,20 @@ Feature: Generated stories that play authored patterns with local people, places
       command result inspect answers where it was authored, which situation or incident it served, who was bound, what
       changed, which phase advanced and what was told | the owner's architecture review, 24 December
       (asks/2026-12-24-arch-review.md)
-    Status: open (24 Dec)
+    Status: closed (26 Dec, lineage-1226): CommandLineage on each history entry (bound, served, resolved, advanced;
+      each act serving an incident named in its phase, OR-9506 widened from the waiting incidents to all), read back
+      by `kyrie inspect --why command` with the act's and the situation's places in the Kyr; 0.2 ms a command over
+      the oubliette's five records. The authored script's line for a drawn world's opening, and a talk choice's
+      place, split to OR-10215
+    When: M22-beta, Instruments
+
+  @OR-10215 @P2 @requirement
+  Scenario: A command's authored place is the script line its author wrote
+    Wanted: A command's authored place read to the script line its author wrote: a drawn world's opening
+      (world-<seed>/opening/opening.kyr) is the scene lowered and templated, so SceneMap, kept by the lowered text,
+      no longer finds it, and `inspect --why command` says the lowered Kyr's line (opening.kyr:242 for "Strike a
+      match", where opening.scene has it under the pit's page). Acceptance: one oubliette command of each kind (an
+      incident opened, a talk choice, an incident resolved, the situation's turn or end) told by inspect at its
+      .scene line, the talk choice by its topic | split from OR-9742 (lineage-1226), 26 December
+    Status: open (26 Dec)
     When: M22-beta, Instruments

@@ -6,6 +6,7 @@ import type { CombatEvent } from '../model';
 import { ActConsequences } from './act-consequences';
 import type { CampaignEvent } from './campaign-types';
 import type { CommandResolution } from './command-resolution';
+import type { Lineage } from './command-lineage';
 
 // What a command came to, each phase's part made whole before it is kept, and each written to the record once
 // (OR-8671's first slice): the act's own part, built with what was perceived after it and what the rules did in answer
@@ -24,11 +25,13 @@ export class CommandResult {
   // what it changed of the creatures (CreatureDelta, OR-10214), after the world's: from the store as the part began to
   // the store now.
   static act(done: CampaignEvent, after: { noted: WorldDelta; perceptions: CampaignEvent['perceptions'];
-    answered: CombatEvent[]; resolution?: CommandResolution; creatures?: readonly [CreatureStore, CreatureStore] },
+    answered: CombatEvent[]; resolution?: CommandResolution; creatures?: readonly [CreatureStore, CreatureStore];
+    lineage?: Lineage },
     module: Module): CampaignEvent {
     const bodies = after.creatures ? CreatureDelta.between(...after.creatures) : Delta.none;
     const event: CampaignEvent = { ...done, changes: EventDelta.joined(EventDelta.of(done), after.noted, bodies),
-      combat: [...done.combat, ...after.answered], ...after.resolution ? { resolution: after.resolution } : {} };
+      combat: [...done.combat, ...after.answered], ...after.resolution ? { resolution: after.resolution } : {},
+      ...after.lineage ? { lineage: after.lineage } : {} };
     ActConsequences.perceived(event, after.perceptions, module);
     return event;
   }

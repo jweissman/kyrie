@@ -53,15 +53,15 @@ export class SituationOrder {
     at.done.add(id);
     return undefined;
   }
-  // Each act of the module that serves an incident waiting on another waits on it too, and is named in the phase it
-  // serves. An act that serves the incident waited on as well (Ivor talked off the prop lifts it too) does not wait on
-  // what it does itself. Run as the module is made, after its declarations.
+  // Each act of the module that serves an incident is named in the phase it serves (what a command served is read off
+  // it into the command's lineage, OR-9742); one that serves an incident waiting on another waits on it too. An act
+  // that serves the incident waited on as well (Ivor talked off the prop lifts it too) does not wait on what it does
+  // itself. Run as the module is made, after its declarations.
   static serve(module: Module): void {
     for (const r of (module.semantic ?? []).filter(x => x.kind === 'situation')) {
       const ids = r.lowered.entities.slice(1).map(e => e.slice(r.name.length + 1));
       const resolved = new Map(ids.map((id, n) => [id, r.requires[n]!]));
       const phases = new Map(r.phases.filter(p => resolved.has(p.id)).map(p => [p.id, p]));
-      if (![...phases.values()].some(p => p.after?.length)) { continue; }
       const read = new Map(ids.map(id => [id, this.reads(resolved.get(id)!, module)]));
       for (const a of module.actions) {
         const written = this.written(a), served = ids.filter(id => read.get(id)!.some(c => written.some(w =>
