@@ -71,8 +71,11 @@ describe('the handbooks', () => {
     expect(parts.Kinds).toContain('A dragon is always of one lineage.');
     expect(parts.Kinds).toContain('Red: fire breath; resists fire.');
     expect(parts.Breath).toContain('everyone before the dragon');
-    // What every kind may be met changed by is the bestiary's to say once, at its head, never each page's (OR-9871).
+    // What every kind may be met changed by is the bestiary's to say once, at its head, never each page's (OR-9871);
+    // and no page lists what it could be met changed by (the owner, 25 December), its own type's or any.
     expect(parts.Variants).toBeUndefined();
+    const listed = mm.filter(e => e.id.startsWith('species:') && (e.parts ?? []).some(([k]) => k === 'Variants'));
+    expect(listed).toEqual([]);
     const head = handbooks.books.find(b => b.id === 'mm')!.sections.find(s => s.id === 'species')!.intro!.join(' ');
     expect(head).toMatch(/Any kind may be met changed by age, young or old;.*by undeath, skeletal/);
     expect(Object.fromEntries(mm.find(e => e.id === 'species:golem')!.parts ?? []).Kinds).toMatch(/one material: clay, /);
