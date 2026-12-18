@@ -1414,7 +1414,14 @@ Feature: Architecture and layers
       (World.delta, OR-9505) in place of a second comparison of the same two worlds (after.changesSince(before), which
       looks at every relation's list whose map differs); a measure's before and after are both in the delta, and the
       consequences' order is held by the kept traces | split from OR-9505 (delta-1224), 24 December
-    Status: open (24 Dec)
+    Spec: test/small/act-consequences-told.test.ts
+    In: what an act did, told (OR-8131)
+    Test: reads what the act did from its command's delta
+    Status: closed (26 Dec, run5fight-1226): ActConsequences.of reads the command's delta (Act.delta, the one
+      Campaign.complete writes its record from), a measure's before and after both from it, and no longer compares the
+      two worlds (changesSince); things given are ordered as their gains give them (the delta is sorted), so the
+      kept tellings hold ("You take a lantern and two flasks of lamp oil"); the fight's own sum (its end, what it cost)
+      is read likewise from the fight's record (FightChange: OR-10181) · before: open (24 Dec)
     When: M22-beta, Instruments
 
   @OR-9913 @P3 @direction

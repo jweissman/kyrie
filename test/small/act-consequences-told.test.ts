@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Delta } from 'kyr-lang';
+import { ActConsequences } from '../../src/campaign/act-consequences';
 
 // What an act did is told (OR-8131; the owner, 9 December: "we can't tell the consequences or outcome of an action very
 // clearly"): the act's committed writes typed as consequences on its event (ActConsequences), and told after the act's
@@ -89,5 +91,16 @@ describe('what an act did, told (OR-8131)', () => {
     // The coin an update, the log's (OR-8822), the things the flow's.
     expect(t.leaf.exchange?.lines.filter(l => l.update).map(l => l.text)).toEqual(['You gain 10 coin.']);
   });
+  // Read from the command's own delta (OR-9912), not a second comparison of its two worlds: given the same world twice
+  // and a delta that moved the purse and brought a thing, the consequences are the delta's; and a command played says
+  // what its delta has (the coin above, its record written from the same delta: OR-9505).
+  it('reads what the act did from its command\'s delta', async () => {
+    const t = await Tiny.start(yard, { horizon: ['belongings'] }), w = t.world;
+    const delta = Delta.made([{ sign: '-', name: 'quantity', args: ['party', 'gold'], value: 4 },
+      { sign: '+', name: 'quantity', args: ['party', 'gold'], value: 9 },
+      { sign: '+', name: 'ownedItem', args: ['t__comb', 'party'] }]);
+    expect(ActConsequences.of('party', w, w, { delta }).map(c => [c.kind, 'of' in c ? c.quantity : 'item' in c ? c.item : '']))
+      .toEqual([['acquired', 't__comb'], ['acquired', 5]]);
+    expect(ActConsequences.of('party', w, w)).toEqual([]);
+  });
 });
-

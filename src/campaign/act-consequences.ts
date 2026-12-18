@@ -1,4 +1,4 @@
-import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World } from 'kyr-lang';
+import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 
 // What an act did to the company, typed, from its committed change set and its events (OR-8131, OR-5203; the owner, 9
@@ -37,19 +37,36 @@ export type Person = Extract<ActConsequence, { kind: 'joined' | 'parted' }>;
 export type Held = Extract<ActConsequence, { of: string }>;
 // What of the act is read beside its writes: its events, the things its own words name (said), and the relations it
 // wrote where it said words of its own (wrote: a topic's "Sib stays at the tally room" retracting travelsWith).
-export interface Act { combat?: readonly CombatEvent[]; said?: readonly string[]; wrote?: readonly string[] }
+// delta: the command's own (World.delta, OR-9505), carried live with it: what the act did is read from it, never from
+// a second comparison of the two worlds (OR-9912).
+export interface Act { combat?: readonly CombatEvent[]; said?: readonly string[]; wrote?: readonly string[];
+  delta?: WorldDelta }
+// A measure's value before the act and after it, as the delta holds them (its fact gone, its fact come).
+type Measured = Map<string, { before: number; after: number }>;
 export class ActConsequences {
   static of(company: string | undefined, before: World, after: World, act: Act = {}): ActConsequence[] {
     if (!company) { return []; }
-    const changes = after.changesSince(before), members = this.members(company, before, after);
+    const delta = act.delta ?? after.delta(before), { changes, measured } = this.read(delta);
+    const members = this.members(company, before, after);
     const combat = act.combat ?? [], said = new Set(act.said ?? []), worded = act.wrote?.includes('travelsWith');
-    return [...this.things(changes, members, before, after).map(c => 'item' in c && said.has(c.item)
-      ? { ...c, handled: 'covered' as const } : c), ...this.counted(changes, members, before, after),
+    return [...this.given(this.things(changes, members, before, after), combat).map(c => 'item' in c && said.has(c.item)
+      ? { ...c, handled: 'covered' as const } : c), ...this.counted(measured, members, after),
       ...this.people(changes, company, before, after).map(c => worded || said.has(c.who)
         ? { ...c, handled: 'covered' as const } : c),
       ...this.opened(changes, company, before, after),
       ...this.conditions(changes, members, combat), ...this.learned(changes, members, after, { combat, said }),
       ...this.moved(changes, company), ...this.ended(combat)];
+  }
+  // Things in the order they were given, where a gain says so (the lantern, then the flasks: "You take a lantern and
+  // two flasks of lamp oil"), the rest after them as the delta has them.
+  private static given(things: ActConsequence[], combat: readonly CombatEvent[]): ActConsequence[] {
+    const order = combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []);
+    return things.map((c, i) => ({ c, i, at: this.at(order, c) })).sort((a, b) => a.at - b.at || a.i - b.i)
+      .map(x => x.c);
+  }
+  private static at(order: readonly string[], c: ActConsequence): number {
+    const i = 'item' in c ? order.indexOf(c.item) : -1;
+    return i < 0 ? order.length : i;
   }
   // As the committed event carries them: none, where the act did nothing to the company.
   static on(company: string | undefined, before: World, after: World,
@@ -124,13 +141,27 @@ export class ActConsequences {
       name: ObservationText.label(before, item), by, owner: ObservationText.label(before, by),
       handled: 'told' as const }))];
   }
-  private static counted(changes: readonly Change[], members: Set<string>, before: World,
-    after: World): ActConsequence[] {
+  // The delta as the readers below take it: each fact come or gone, each measure moved once, with its values.
+  private static read(delta: WorldDelta): { changes: Change[]; measured: Measured } {
+    const changes: Change[] = [], measured: Measured = new Map();
+    for (const c of delta.changes) {
+      const call = ModuleWriter.call(c.name, ...c.args);
+      if (c.value === undefined) { changes.push({ kind: c.sign === '+' ? 'assert' : 'retract', call }); continue; }
+      const key = JSON.stringify([c.name, ...c.args]), was = measured.get(key);
+      if (!was) { changes.push({ kind: 'set', call, value: { kind: 'number', value: 0 } }); }
+      const m = was ?? { before: 0, after: 0 };
+      if (c.sign === '+') { m.after = c.value; } else { m.before = c.value; }
+      measured.set(key, m);
+    }
+    return { changes, measured };
+  }
+  // What the company holds of a kind risen or fallen, by the delta's values before and after (OR-9912).
+  private static counted(measured: Measured, members: Set<string>, after: World): ActConsequence[] {
     const by = new Map<string, number>();
-    for (const c of changes) {
-      if (c.kind !== 'set' || c.call.name !== 'quantity' || !members.has(c.call.args[0]!)) { continue; }
-      const of = c.call.args[1]!, delta = after.number(c.call) - before.number(c.call);
-      by.set(of, (by.get(of) ?? 0) + delta);
+    for (const [key, m] of measured) {
+      const [name, who, of] = JSON.parse(key) as string[];
+      if (name !== 'quantity' || !who || !of || !members.has(who)) { continue; }
+      by.set(of, (by.get(of) ?? 0) + m.after - m.before);
     }
     // left: what the company holds of it now, all of its members together.
     return [...by].filter(([, delta]) => delta !== 0).map(([of, delta]) => ({

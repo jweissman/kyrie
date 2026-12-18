@@ -359,11 +359,12 @@ export class Campaign implements WatchHost {
       this.module.entities);
     if (success && !standing) { success = false; response = 'The company can no longer act. Injuries and deaths remain; the attempt has failed.'; }
     this.resolutions(combat, false);
-    const after = this.world;
+    // What the command changed, once (OR-9505): its consequences read from it (OR-9912) and its record written from it.
+    const after = this.world, delta = after.delta(before);
     if (action.resolve) { this.encounter++; }
     this.updateOutcome();
-    const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, ...ActConsequences.words(action, success) }),
-      changes: CampaignTick.diff(before, after), combat: combat.filter(e => e.visibility !== 'private'),
+    const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure', ...ActConsequences.on(this.playerActor, before, after, { combat, delta, ...ActConsequences.words(action, success) }),
+      changes: EventDelta.written(delta), combat: combat.filter(e => e.visibility !== 'private'),
       ...(response ? { response } : {}), ...(interrupted ? { cut: true as const } : {}),
       ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
     const resolution = causal ? CommandResolutions.receipt(action,
