@@ -45,16 +45,18 @@ class LeadSteps {
   private static step = new Map<string, number>();
   private static measure(owner: object, method: string, part: string): void {
     const methods = owner as Record<string, Method>, original = methods[method]!;
-    methods[method] = new Proxy(original, { apply: (target, receiver, args) => {
-      if (this.depth) { return target.apply(receiver, args); }
-      this.depth++;
-      const start = performance.now(), cpu = process.cpuUsage();
-      try { return target.apply(receiver, args); } finally {
-        this.depth--;
-        this.step.set(part, (this.step.get(part) ?? 0) + performance.now() - start);
-        this.step.set('cpu', (this.step.get('cpu') ?? 0) + process.cpuUsage(cpu).user / 1000);
-      }
-    } });
+    methods[method] = new Proxy(original, { apply: this.timed.bind(this, part) });
+  }
+  // A call timed where it is the outermost of those measured, its span and its CPU time added to the step's.
+  private static timed(part: string, target: Method, receiver: unknown, args: unknown[]): unknown {
+    if (this.depth) { return target.apply(receiver, args); }
+    this.depth++;
+    const start = performance.now(), cpu = process.cpuUsage();
+    try { return target.apply(receiver, args); } finally {
+      this.depth--;
+      this.step.set(part, (this.step.get(part) ?? 0) + performance.now() - start);
+      this.step.set('cpu', (this.step.get('cpu') ?? 0) + process.cpuUsage(cpu).user / 1000);
+    }
   }
   private static at(values: number[], q: number): number {
     const sorted = [...values].sort((a, b) => a - b);
