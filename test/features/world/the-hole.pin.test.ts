@@ -92,6 +92,10 @@ ${given}  }
     for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await act('Attack'); }
     expect(t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] } as never)).toBe(coin + 5);
     expect(t.journey.holds('knows', 'party', id('head_mark'))).toBe(true);
+    // Hurt by the bout, the company rests before it goes on into what it has not seen (OR-10194, AimHurt): the gold
+    // leads the camp first, then the ruts.
+    expect(t.gold.map(a => a.command)).toEqual(['camp(t__yard)']);
+    await act(t.gold[0]!.label);
     expect(t.gold.map(a => a.command)).toEqual([`go(${id('ruts')},t__ridge)`]);
     await act('To the ridge road');
     await act('Take');
@@ -102,7 +106,7 @@ ${given}  }
     expect(t.journey.holds('state', id('standard'), id('raised'))).toBe(true);
     expect(t.world.test({ kind: 'call', name: 'capable', args: ['party', 'wayfinding'] } as never)).toBe(true);
     expect(t.journey.holds('knows', 'party', id('beyond'))).toBe(true);
-    expect(acts.length).toBe(11);
+    expect(acts.length).toBe(12);
   }, 10000);
 
   // Hob a bout (yields, OR-7913), the fight cannot fell the one who plays, and is led (OR-2091's ground is gone); the
