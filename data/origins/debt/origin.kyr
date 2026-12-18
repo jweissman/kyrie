@@ -29,6 +29,7 @@ Module origin "What is owed" {
   // only the sum, with no word of why (careful-reader-v3-2, OR-9891).
   Topic owing_for with creditor "Ask {creditor} what you owe" when owed(loan) > 0 and not called(actor) once {
     Says "'Fifty coin, for {lost} you lost at the ford,' says {creditor}.".
+    On discuss { Assert spoke(actor). }
   }
   // Asked where fifty coin is to be had, the creditor says what the town holds: day-work that will not pay it, the
   // notice of jobs, and the inn where those who go out are told where; and says it differently to one whose trade is

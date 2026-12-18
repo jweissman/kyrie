@@ -212,6 +212,7 @@ Morrow has no right to the mill: knows(you, lawless)
 you have grounds against Morrow: knows(you, lawless) or knows(you, charter)
 you have the iron bar: carries(you, bar)
 you take the iron bar: barTaken(you) and handed(bar, you)
+the bar is off the shaft: barTaken(you)
 the bar is still on the shaft: not barTaken(you)
 Wenna is out of the pit: not at(wenna, pit)
 you talked Morrow round: talked(you)
@@ -243,7 +244,7 @@ MILL HELD: The mill at the ford (at the pit)
     dark: the dark of the oubliette: a light made; of you; resolved when you can see
     grate: the grate bolted over the toll-pit, with Kell's key in it; of Kell; resolved when the grate is forced
     rats: the rats of the wheel-race; of the race rats; resolved when the rats are down or the rats are routed or you yielded to the rats
-    means: Aled's iron bar on the wheel-shaft, past the rats; of you; after the rats; resolved when you have the iron bar
+    means: Aled's iron bar on the wheel-shaft, past the rats; of you; after the rats; resolved when the bar is off the shaft
     wenna will: Wenna Hale, behind the leaded grille in the wet pen; of Wenna; after means; resolved when Wenna is with you or Wenna is willing
     bell: the alarm-bell rope that runs up to the yard; of the alarm-bell rope; resolved when the bell-rope is cut
     miller: Aled Hale, roped to his own wheel-shaft; of Aled; resolved when Aled is free
