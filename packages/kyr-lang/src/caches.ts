@@ -36,6 +36,8 @@ export class Caches {
   static clear(scope?: CacheScope): void {
     for (const c of Caches.all) { if (!scope || c.scope === scope) { c.clear(); } }
   }
+  // Every cache made, for a spec of what they hold (test/small/kept-holds-no-world: no key a module).
+  static each(): readonly Cache<unknown, unknown>[] { return Caches.all; }
   static report(): CacheStats[] { return Caches.all.map(c => c.stats()).sort((a, b) => b.bytes - a.bytes); }
   // A text's weight as the engine holds it (two bytes a character, and its header).
   static text(s: string): number { return 16 + s.length * 2; }
