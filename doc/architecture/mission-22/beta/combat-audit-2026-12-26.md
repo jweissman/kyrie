@@ -62,7 +62,14 @@ armour and its rolled scores. Against the SRD, that made the rat a tenth of a di
 of two or three hit points, and the zombie a 1d4 clawer of eight. The SRD's blocks exist as breeds. Promoting a breed
 to its kind's base moves every country at once (fight-budget.md's call), so the slice's own tables name the breeds.
 
-## What changed
+## What was tried, and held back (OR-10327)
+
+This was the change tried on combat-1226. Measured locally it read as below. CI's own run (50383632932) then read 44
+specs red across 13 of 16 suites, because the barrow's and the mine's tables are the first dungeon of every country
+that draws them. The owner wanted r4 closed the same day, so the placement was held back whole, as OR-10327. What
+landed is the audit and the two instruments that hold it (below). The first walk read, the contested opening, moves
+as a fight met by the SRD's numbers should: the dire rats' bites leave the lead hurt, so Wenna speaks to Morrow in
+her place ("Wenna tries it").
 
 - **The oubliette's race rats** are two midden rats, the SRD's dire rats (1d8+1, AC 15, a bite at +4 for 1d4). They
   are still a bout: a life that loses comes round (data/openings/oubliette/opening.scene).
@@ -87,7 +94,7 @@ average fight at about EL 1. Three dire rats (CR 1/3), three fire beetles (CR 1/
 (CR 1) and the old boar (CR 2, a hard fight, warned) all sit there or a step above. Two ghouls (CR 1, paralysing) on
 the second level are hard for the first level and average for the second, as a deeper level should be.
 
-## What the fights come to
+## What the fights came to, as tried
 
 ### The fight budget (s0, the first level, 24 trials a band)
 
@@ -156,12 +163,16 @@ budget instead (below).
 - **The quantity gate's budget group** (scripts/quantity/budget.ts, `bun run quantity -- --only budget`, about a
   minute, in the nightly's quantity job). It runs the fight budget at the first level, 12 trials a band, over the
   oubliette, the woods and the barrow's first two levels.
-  - `trivial`, the share of bands under a tenth: a ratchet that may only fall, read 24%.
-  - `costs`, the median share lost: a band of 15% to 60%, read 21% (the warrior 10%, the thief 50%, the mage 26%).
-- **test/first-fights:** each of the eight first fights leaves something the world keeps.
+  - `trivial`, the share of bands under a tenth: a ratchet that may only fall, read 29% on the data as it stands (24%
+    with the placement tried).
+  - `costs`, the median share lost: a band of 15% to 60%, read 21% (the warrior 10%, the thief 32%, the mage 26%).
+
+The data's own base kinds in the slice (rat, beetle, zombie, ghoul, the workings' wolf) are owed in
+test/small/slice-stat-blocks by OR-10327.
 
 ## What is left (filed)
 
+- **OR-10327** the placement tried here, each moved walk to be read and mended, one place at a time;
 - **OR-10320** the bats, no fight by the SRD or by Orsino;
 - **OR-10321** the workings' cave spiders and cave hounds, the halls' bone hounds, the wraith and the mephits;
 - **OR-10322** the woods' old bear of the crag and the young boar after the old one;

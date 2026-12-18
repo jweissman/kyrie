@@ -107,10 +107,8 @@ describe('an opening in scene form', () => {
     expect(told).toMatch(/state\(bellrope, taut\)/);
   });
   it('reads a breed before its kind in a cast entry', async () => {
-    // The race rats are the SRD's dire rats (OR-8129): the scene as written, and as it reads without the breed.
-    const path = 'data/openings/oubliette/opening.scene', bred = readFileSync(path, 'utf8');
-    const text = bred.replace('two midden rats of the first level', 'two rats of the first level');
-    expect(text).not.toBe(bred);
+    const path = 'data/openings/oubliette/opening.scene', text = readFileSync(path, 'utf8');
+    const bred = text.replace('two rats of the first level', 'two midden rats of the first level');
     const [plain, breed] = await Promise.all([text, bred].map(async t =>
       DeclaredLines.text((await SceneModules.lower([path], [t], NodeBundleSource.shared))[0]!)));
     expect(breed).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Variant midden\./);

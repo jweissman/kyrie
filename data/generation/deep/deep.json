@@ -533,11 +533,11 @@
       "depth": 0,
       "groups": [
         {
-          "species": "rat/midden",
-          "count": 3,
+          "species": "rat",
+          "count": 4,
           "label": "the rats",
-          "role": "rats as big as dogs, gone bold in the dark",
-          "temperament": "territorial"
+          "role": "rats gone bold in the dark",
+          "temperament": "wary"
         },
         {
           "species": "spider/great/cave",
@@ -562,10 +562,10 @@
           "temperament": "wary"
         },
         {
-          "species": "wolf/grey",
-          "count": 1,
-          "label": "the wolf",
-          "role": "a lone grey wolf that has made the old workings its den",
+          "species": "wolf",
+          "count": 2,
+          "label": "the wolves",
+          "role": "a pair of wolves that have made the old workings their den",
           "temperament": "territorial"
         }
       ]
@@ -574,8 +574,8 @@
       "depth": 1,
       "groups": [
         {
-          "species": "ghoul/barrow",
-          "count": 2,
+          "species": "ghoul",
+          "count": 3,
           "label": "the ghouls",
           "role": "things that were miners once, and still go down to work",
           "temperament": "savage"

@@ -126,6 +126,7 @@ barrow's first level comes in a later round, with each moved walk studied and th
 
 ## Part 2 (combat-1226)
 
-The barrow's first level, its halls' ghouls, the old workings' first levels and the oubliette's race rats were placed
-by the SRD's breeds on 26 December, the counts set by the DMG's encounter levels; the audit and its numbers are
-combat-audit-2026-12-26.md, and the quantity gate now holds what the reference bands cost (scripts/quantity/budget.ts).
+The barrow's first level, its halls' ghouls, the old workings' first levels and the oubliette's race rats were tried
+by the SRD's breeds on 26 December, the counts set by the DMG's encounter levels, and held back on CI's reading of the
+world walks (OR-10327); the audit and its numbers are combat-audit-2026-12-26.md, and the quantity gate now holds what
+the reference bands cost (scripts/quantity/budget.ts).

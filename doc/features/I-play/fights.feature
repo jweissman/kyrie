@@ -760,7 +760,7 @@ Feature: Fights that cost
   Scenario: The reference company of two warriors in mail meets the SRD's numbers with ease
     Wanted: The reference company of two warriors in mail meets the SRD's numbers with ease: the warrior's company
       with Lambert loses a median 10% of its hit points to a reference band at the first level, where a thief's
-      loses 50% and a mage's 26% (the fight budget, scripts/quantity/budget.ts); wolves at +3 need a 15 against
+      loses 32% and a mage's 26% (the fight budget, scripts/quantity/budget.ts); wolves at +3 need a 15 against
       chain mail and a shield. The SRD's arithmetic, not the bestiary's: a design call on the first hire (his calling
       or his gear) or on the bands the warrior's start is sent to | the combat builder (combat-1226), 26 December,
       from OR-8129

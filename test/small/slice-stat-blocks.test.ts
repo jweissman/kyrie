@@ -23,11 +23,11 @@ class Slice {
   static cast(file: string, pattern: RegExp): string {
     const m = pattern.exec(readFileSync(file, 'utf8'));
     if (!m) { throw new Error(`${file}: no band ${pattern}`); }
-    return `${m.groups!.kind}/${m.groups!.breed}`;
+    return m.groups!.breed ? `${m.groups!.kind}/${m.groups!.breed}` : m.groups!.kind!;
   }
   static kinds(): string[] {
     const outside = [
-      this.cast('data/openings/oubliette/opening.scene', /THE RACE RATS:.*\n\s+two (?<breed>\w+) (?<kind>rat)s of/),
+      this.cast('data/openings/oubliette/opening.scene', /THE RACE RATS:.*\n\s+two (?:(?<breed>\w+) )?(?<kind>rat)s of/),
       this.cast('data/generation/town/uneasy.kyrt', /grey wolves come down.*Species (?<kind>wolf)\. Variant (?<breed>\w+)\./),
       this.cast('data/generation/town/woods.kyrt', /Species (?<kind>boar)\. Variant (?<breed>\w+)\./)];
     return [...new Set([...outside, ...this.deep(barrow as Table), ...this.deep(mine as Table)])].sort();
@@ -35,6 +35,13 @@ class Slice {
 }
 // The slice's kinds not yet by the SRD's numbers, each with the row that owes it, or why it has no block to meet.
 const owed: Record<string, string> = {
+  // The SRD's breeds placed in their stead (rat/midden, beetle/fire, zombie/mound, ghoul/barrow, wolf/grey) moved
+  // 44 of CI's world walks on 26 December, and were held back (OR-10327).
+  'rat': 'OR-10327: the dire rat (rat/midden)',
+  'beetle': 'OR-10327: the giant fire beetle (beetle/fire)',
+  'zombie': 'OR-10327: the SRD zombie (zombie/mound)',
+  'ghoul': 'OR-10327: the SRD ghoul (ghoul/barrow)',
+  'wolf': 'OR-10327: the SRD wolf (wolf/grey), as in the woods',
   'bat': 'OR-10320: the SRD bat is no fighter (no attack, a quarter Hit Die)',
   'spider/great/cave': 'OR-10321: the SRD Medium monstrous spider',
   'hound/skeletal': 'OR-10321: the SRD wolf skeleton',
@@ -49,10 +56,8 @@ const owed: Record<string, string> = {
 };
 describe('the reference slice\'s fights, by the SRD\'s stat blocks', () => {
   const kinds = Slice.kinds();
-  it('fields the SRD\'s breeds at the oubliette, in the woods and on the first dungeons\' first levels', () => {
-    expect(kinds).toEqual(expect.arrayContaining(['rat/midden', 'wolf/grey', 'boar/wild', 'beetle/fire',
-      'zombie/mound', 'ghoul/barrow']));
-    expect(kinds.filter(k => ['rat', 'wolf', 'beetle', 'zombie', 'ghoul'].includes(k))).toEqual([]);
+  it('fields the SRD\'s breeds in the woods: the wolves of the hollow and the old boar', () => {
+    expect(kinds).toEqual(expect.arrayContaining(['wolf/grey', 'boar/wild']));
   });
   it('meets each kind\'s SRD block in structure and resolution, or owes it by a row', () => {
     const faithful = (k: string) => !!CreatureFidelity.map[k] && CreatureFidelity.faithful(CreatureFidelity.row(k));
