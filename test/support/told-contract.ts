@@ -12,6 +12,7 @@ import { FightBegun } from '../../src/presentation/fight-begun';
 import { Interruption } from '../../src/campaign/interruption';
 import { Typography } from '../../src/presentation/typography';
 import { ToldFight } from './told-fight';
+import { ToldIdentity } from './told-identity';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -43,8 +44,9 @@ import { ToldFight } from './told-fight';
 // the pit, the bolt shot).
 // And from the impatient presser's (impatient-presser-v3-1), the fight and the body by their record (ToldFight): a
 // fight said won without a wound that wounded the company, an onslaught told that came to nothing, a level earned
-// unsaid, and goods spent told only in the log.
-export type ToldKind = 'untold' | 'false' | 'lie';
+// unsaid, and goods spent told only in the log. And from the fifth (careful-reader-v3-5): an act that did nothing
+// (inert), and an event told again as new (retold), each by identity (ToldIdentity).
+export type ToldKind = 'untold' | 'false' | 'lie' | 'inert' | 'retold';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
 interface Fight { act: string; label: string; reckoned?: NonNullable<Act['reckoned']>; fell: boolean; after: boolean }
@@ -53,6 +55,8 @@ const blows: ReadonlySet<CombatEvent['type']> = new Set(['attack', 'damage']);
 export class ToldContract {
   private fight?: Fight;
   private rows = new Map<string, Act>();
+  // The events told so far, by their identity (ToldIdentity: inert, retold).
+  readonly identity = new ToldIdentity();
   // The page after the turn: a false state counted as it begins, not again each turn it stands (standing).
   private standing = new Set<string>();
   // The changes of note (the continuity census's consequential classes): coin and what is carried, a person's place
@@ -68,7 +72,8 @@ export class ToldContract {
     noted?: ReadonlySet<string>; held?: ReadonlySet<string> }): ToldBreach[] {
     const { lines, screen, noted = new Set<string>(), held } = told;
     const untold = ToldContract.untold(c, event, { lines, observed: screen.observed, noted, ...held ? { held } : {} });
-    return [...untold, ...ToldContract.bargains(c, event, screen), ...this.lies(c, event, lines)];
+    return [...untold, ...ToldContract.bargains(c, event, screen), ...this.lies(c, event, lines),
+      ...ToldIdentity.inert(event), ...this.identity.retold(c, event), ...ToldIdentity.unreached(c, event)];
   }
   after(c: Campaign, screen: Screen): ToldBreach[] {
     const now = ToldContract.present(c, screen), was = this.standing;

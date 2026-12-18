@@ -2189,6 +2189,8 @@
     "test/small/told-budget.test.ts": 729,
     "test/small/told-contract.test.ts": 1300,
     "test/small/told-fight.test.ts": 1660,
+    "test/small/told-identity.test.ts": 900,
+    "test/small/told-places.test.ts": 1000,
     "test/small/told-once-light.test.ts": 366,
     "test/small/told-typed.test.ts": 945,
     "test/small/toll-stops-once.test.ts": 1494,

@@ -345,7 +345,8 @@ EVENT noon_hangs when it is noon and Morrow holds the mill and Aled is still ali
 (Aled dies) (Aled is off the rope) (Aled is taken from the cellar) (Aled is taken from the yard)
 ---
 SCENE IN THE PIT at pit
-* Sit in the straw and wait [when you are caged and the grate is still bolted; 60 minutes; about: Morrow's men bolted the grate. Nothing to do but listen to the yard.]
+// Waited out until something comes of it (OR-10200).
+* Sit in the straw and wait [when you are caged and the grate is still bolted; 6 hours; watchful; about: Morrow's men bolted the grate. Nothing to do but listen to the yard.]
     *You sit in the straw and listen to the yard overhead.*
 * Climb out past Kell [when you are caged and the grate is unbolted and Kell was never taken; 20 minutes]
     *Kell walks you up through the cellar and out of the gate, his knife at your back, and leaves you at {road}.*
@@ -635,8 +636,13 @@ MORROW (CONT'D). Back in your hole. You can listen to him swing.
 EVENT dragged_back when you are caged and Aled is with you
 *Morrow's men haul Aled Hale back down to his wheel-shaft in the cellar.* (Aled is dragged back to the cellar)
 ---
-EVENT grate_opened when you are caged and Aled is dead and you are in the pit and the grate is still bolted
+EVENT grate_opened when you are caged and Aled is dead and you are in the pit and the grate is still bolted and Kell was never taken
 *The bolt scrapes back, and the ladder comes down. Kell climbs down it, a knife in his fist. 'Captain says you've seen enough. Out, and don't come back.'*
+(the grate is opened for you)
+---
+// Kell bound, the rider comes down (OR-10203).
+EVENT grate_opened_rider when you are caged and Aled is dead and you are in the pit and the grate is still bolted and Kell is taken
+*The bolt scrapes back, and one of Morrow's riders comes down the ladder, knife out. 'Seen enough? Out.'*
 (the grate is opened for you)
 ---
 EVENT buried when you were thrown out and Aled is dead and Wenna is with you

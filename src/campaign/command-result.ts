@@ -56,4 +56,6 @@ export class CommandResult {
   tell(voiced: NonNullable<CampaignEvent['voiced']>, unsaid: string[] = []) {
     if (this.last) { Object.assign(this.last, { voiced }, unsaid.length ? { unsaid } : {}); }
   }
+  // The places its telling named (ToldNames), kept with it: the leads it gave.
+  named(places: string[]) { if (this.last && places.length) { this.last.places = places; } }
 }

@@ -103,7 +103,9 @@ export class Offers {
     // A way into another hex is the map's (the owner, 25 November): never a filler of the four, which would open the
     // map beside the map's own row ("Open the map" and "Open the world map" on one landing); only what leads there.
     const crossing = this.crossing(live, screen);
-    // Nor a way the aim to take up leads by, beside it (OR-6901: HeldActs.with).
+    // Nor a way the aim to take up leads by, beside it (OR-6901: HeldActs.with); but a way on to where the company was
+    // told to go is that lead's own row (ToldPlaces, OR-10202: Myriil named Arannis's house, and the market's four had
+    // held its way back for an aim to take up that never named it).
     const taking = HeldActs.taken(led, screen);
     // Of a kind not yet shown first; and where the scene has fewer than four kinds, the next of any (four waits in a
     // bare loft are four choices, not one).
@@ -130,8 +132,8 @@ export class Offers {
         // leading way is the glance's own (Glance.ways: the way on, or back in, PL-26).
         const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait') && !ways.includes(c.choice);
         if (shown.has(c.choice) || (distinct && types.has(type)) || upkeep || again || idle || reasonless
-          || crossing.has(c.choice) || c.passed || c.spent || beside.has(c.choice)
-          || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.places))
+          || crossing.has(c.choice) || c.passed || c.spent || (beside.has(c.choice) && !c.whys.includes('leads'))
+          || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.places) && !c.whys.includes('leads'))
           || held.has(c.command ?? '')) { continue; }
         // The ways of one choice side by side, or none of them (OR-242; see Alternatives).
         const choice = this.together(c, byChoice);

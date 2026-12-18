@@ -23,7 +23,8 @@ import { Perception } from './perception'; import { Companions } from './compani
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
 import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { DoableJourneys } from './doable-journeys'; import { Grounds } from './grounds';
-import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides'; import { LeadsOn } from './leads-on';
+import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides';
+import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
@@ -439,7 +440,10 @@ export class Glance {
     // And no way back out of a site beside it (OR-8094: at the fallen stones the way out up the ride had gone round to
     // the green, which led back down to them toward the workings unseen).
     for (const id of on.on?.size ? [...inward] : []) { if (!on.on!.has(id.slice(1)) && id[0] === '^') { inward.delete(id); } }
-    return { toward, inward, within, ...on };
+    // And the way to each place the company was told of and has not been (LeadsOn.told, OR-10202): the words said it
+    // is there, so the way there leads on.
+    const told = LeadsOn.told(campaign, screen);
+    return { toward, inward, within, ...on.on || told.size ? { on: new Map([...told, ...on.on ?? []]) } : {} };
   }
   // The first way toward the nearest place where something the aim waits on lies hidden (see AimAdvances.sought), from
   // anywhere but there, by the ways the world joins: a site's way back out included, which is otherwise never led.

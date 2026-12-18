@@ -1,6 +1,8 @@
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
-import { EntityIndex } from 'kyr-lang';
+import { Delta, EntityIndex } from 'kyr-lang';
+import { EventDelta } from '../campaign/event-delta';
+import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { AimLeading } from './aim-lead';
 import { SiteOutsides } from './site-outsides';
@@ -47,6 +49,29 @@ export class LeadsOn {
     // past the gate-hall's eels a hurt mage had fled, and up again, round and round).
     const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p));
     return choice && !held ? { on: new Map([[choice, said]]) } : {};
+  }
+  // The way to each place the company was told of and has not been (ToldNames, kept with the history: OR-10202),
+  // told before it came where it stands, so that the four do not move under an act that tells of a way (Pointed leads
+  // the rest with that one): the words said the place is there, so the way there leads on, saying who told of it. Near
+  // alone: a walk about the town to it, or a way out of here straight to it; never across the hex (the map's).
+  static told(campaign: Campaign, screen: Screen): Map<string, string> {
+    const out = new Map<string, string>(), here = screen.place.id, log = campaign.history;
+    const company = campaign.playerActor ?? 'party', been = VisitedPlaces.of(campaign, company);
+    let came = log.length - 1;
+    while (came > 0 && !Delta.facts(EventDelta.of(log[came]!), 'at').some(([who]) => who === company)) { came--; }
+    const told = new Map<string, string | undefined>();
+    for (const e of log.slice(0, Math.max(0, came))) {
+      for (const p of e.places ?? []) { if (!told.has(p)) { told.set(p, e.speaker); } }
+    }
+    const around = new Set((screen.around ?? []).map(d => d.id));
+    for (const [place, by] of told) {
+      if (been.has(place) || place === here || Passages.leaves(campaign.module, here, [place])) { continue; }
+      const exit = screen.exits.find(e => e.destination.id === place && !e.crosses && !e.blocked && !e.bearing);
+      const choice = around.has(place) ? `travel:${place}` : exit?.id;
+      const name = by && EntityIndex.of(campaign.module.entities).byId.get(by)?.name.split(', ')[0];
+      if (choice && !out.has(choice)) { out.set(choice, name ? `as ${name} told you` : 'as you were told'); }
+    }
+    return out;
   }
   // The places on the way on, the first first. In a site whose way on is the way toward the rest of it (Glance.inward's
   // `~`), on toward that rest (AimLeading.rest), not the nearest place unseen: the south recess of the barrow under

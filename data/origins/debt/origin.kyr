@@ -27,7 +27,7 @@ Module origin "What is owed" {
   Observe arrival at shop as feature when watch(clock) < 1 "{homename} has not changed. You come in with your head down, and go straight to {creditor}'s door.".
   Observe sees near creditor when owed(loan) > 0 and watch(clock) < 2 and not spoke(party) "'{protagonist},' says {creditor}, and does not get up. 'Fifty coin, by market day. You'll have heard I said so.'".
   Topic promise with creditor "Tell {creditor} you will have it by market day" when owed(loan) > 0 and not called(actor) once {
-    Says "'See that I do,' says {creditor}, going back to the tally. 'There's no shortage of work for someone with nothing to lose. Ask at the inn.'".
+    Says "'See that I do,' says {creditor}, going back to the tally. 'There's no shortage of work for someone with nothing to lose. Ask at {inn}.'".
     On discuss { Assert spoke(actor). }
   }
   // What the debt is for, asked of the creditor: a life begun elsewhere first (the oubliette under the mill) had met
@@ -36,19 +36,19 @@ Module origin "What is owed" {
     Says "'Fifty coin, for {lost} you lost at the ford,' says {creditor}.".
     On discuss { Assert spoke(actor). }
   }
-  // Asked where fifty coin is to be had, the creditor says what the town holds: day-work that will not pay it, the
-  // notice of jobs, and the inn where those who go out are told where; and says it differently to one whose trade is
+  // Asked where fifty coin is to be had, the creditor says what the town holds: day-work that will not pay it, and
+  // the house where work is told of, by its name (OR-10202: no notice, no inn); and says it differently to one whose trade is
   // other people's locks (Mission 20's design A: the first conversation an exchange that opens the choices, and one
   // that knows who it is talking to).
   Relation sized(group).
   Topic where_coin with creditor "Ask {creditor} where a person finds fifty coin" when owed(loan) > 0 and not called(actor)
     and not sized(actor) and not capable(actor, lockwork) once {
-    Says "{creditor} snorts. 'Not by honest work, in ten days: the notice by the well has jobs to keep you fed. For fifty, you go out where nobody else will go, and {keeper} at {inn} hears where.'".
+    Says "{creditor} snorts. 'Not by honest work, in ten days. For fifty, you go out where nobody else will go, and {keeper} at {inn} hears where.'".
     On discuss { Assert sized(actor). Assert spoke(actor). }
   }
   Topic where_coin_thief with creditor "Ask {creditor} where a person finds fifty coin" when owed(loan) > 0 and not called(actor)
     and not sized(actor) and capable(actor, lockwork) once {
-    Says "{creditor} looks at your hands, then at the drawer. 'Not in my shop: the notice by the well, if you like your work honest. At {inn}, {keeper} knows places where nobody minds what you take.'".
+    Says "{creditor} looks at your hands, then at the drawer. 'Not in my shop. At {inn}, {keeper} knows places where nobody minds what you take.'".
     On discuss { Assert sized(actor). Assert spoke(actor). }
   }
   // Gone out of the shop, the creditor has been heard: the aim does not go back to the shop on coming in again (the owner,

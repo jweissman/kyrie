@@ -347,6 +347,19 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect([pit(j), has(j, 'caged'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
     // Kell, taken and bound with his own belt on the way out, lets no one out: one of Morrow's riders does (OR-8902).
     const out = 'Climb out past Morrow\'s rider';
+    // Sat in the straw, the company waits until something comes of it, told as what broke the wait off: noon, and
+    // Aled dragged up to the wheel; again, the hanging and the grate opened. Never an hour gone by untold, nothing
+    // changed (careful-reader-v3-5, P102, OR-10200), and never noon told again as new (OR-10201).
+    await j.play('Sit in the straw and wait');
+    expect(j.latest).toMatch(/Noon![\s\S]*drag Aled Hale up to his wheel/);
+    expect(j.check('hour(clock) >= 12')).toBe(true);
+    await j.play('Sit in the straw and wait');
+    expect(j.latest).toMatch(/creaks once under a weight[\s\S]*The bolt scrapes back/);
+    expect(j.latest).not.toMatch(/Noon!/);
+    // Kell, bound, comes down for no one: the rider who walks the company out does (OR-10203).
+    expect(j.latest).toMatch(/one of Morrow.s riders comes down the ladder/);
+    expect(j.latest).not.toMatch(/Kell climbs down/);
+    expect(j.session.receipts.some(r => r.inert)).toBe(false);
     for (let n = 0; n < 8 && !j.offers(out); n++) { await j.play('Sit in the straw and wait'); }
     expect(j.campaign.world.test(ModuleWriter.call('dead', 'oubliette__miller'))).toBe(true);
     expect(j.offers('Climb out past Kell')).toBe(false);

@@ -105,8 +105,7 @@ class Yard {
 }
 describe('the oubliette\'s yard', () => {
   it('offers Morrow no generic parley, and goes on by the fight or the wheel-slot', async () => {
-    const yard = await Yard.reached();
-    expect(yard).toBeDefined();
+    const yard = await Yard.reached(); expect(yard).toBeDefined();
     expect(yard!.filter(r => Yard.parley.test(r.does ?? r.id)).map(r => r.label)).toEqual([]);
     expect(yard!.some(r => /Morrow/.test(r.label))).toBe(true);
   }, 120_000);
@@ -145,11 +144,9 @@ describe('the oubliette\'s yard, run from', () => {
     let s = r.said('look'), met = false;
     for (let n = 0; n < 40 && !met; n++) {
       s = await ask(r, s.led?.[0] ?? s.offer.primary[0]!.id);
-      met = s.moment === 'fight' && at() === yard;
-      s = await fought(r, s, met);
+      met = s.moment === 'fight' && at() === yard; s = await fought(r, s, met);
     }
-    expect(met).toBe(true);
-    expect(at()).toBe('region__s1_oubliette_cellar');
+    expect(met).toBe(true); expect(at()).toBe('region__s1_oubliette_cellar');
     expect(s.scene.lines.join(' ')).toMatch(/You are clear of the fight\. \w[\w ]* (is|are) down\./);
     // Then as the run stood after its rout (made so, not fought for: its dice are the page's): Gytha at 4 of 12 and
     // Aled down. Aled tended, the gold never leads up into a Morrow the company reckons it could lose to (grave, or
@@ -160,8 +157,7 @@ describe('the oubliette\'s yard, run from', () => {
       for (const m of lease.creatures) { m.state.hp = m.name === 'Gytha' ? 4 : /Aled/.test(m.name) ? 0 : m.state.hp; }
       lease.commit(lease.creatures);
     } finally { lease.release(); }
-    c.refreshProjection();
-    s = r.said('look');
+    c.refreshProjection(); s = r.said('look');
     expect(DangerSense.grave.has(DangerSense.there(c, 'oubliette__captain')!.danger)).toBe(true);
     for (let n = 0; n < 4 && s.going?.kind === 'gilded' && s.going.act !== `exit:${yard}`; n++) {
       s = await ask(r, s.led![0]!);
@@ -205,8 +201,7 @@ const begin = async (): Promise<Journey> =>
 const has = (j: Journey, flag: string, ...args: string[]) => j.holds(`oubliette__${flag}`, ...args.length ? args : ['party']);
 const at = (j: Journey, who: string) => j.campaign.world.one('at', who);
 const breach = (j: Journey) => {
-  const g = Glanced.of(j.session);
-  return GoldRounds.breach(j.campaign, g.glance, g.screen);
+  const g = Glanced.of(j.session); return GoldRounds.breach(j.campaign, g.glance, g.screen);
 };
 // Each step played by its words, a check's outcome forced where one is given, the gold's contract read after it.
 const played = async (j: Journey, steps: (string | [string, 'pass' | 'fail'])[], broken: string[]) => {
@@ -214,8 +209,7 @@ const played = async (j: Journey, steps: (string | [string, 'pass' | 'fail'])[],
     const [words, roll] = typeof step === 'string' ? [step, undefined] : step;
     j.roll(roll);
     try { await j.play(words); } finally { j.roll(); }
-    const b = breach(j);
-    if (b) { broken.push(`${words}: ${b}`); }
+    const b = breach(j); if (b) { broken.push(`${words}: ${b}`); }
   }
 };
 const fight = async (j: Journey, broken: string[]) => {
@@ -606,7 +600,8 @@ describe('the careful reader\'s third run, replayed', () => {
 
 // The fourth (2026-12-26-careful-reader-v3-4: Gytha again, born under the Lantern), replayed on the branch no run had
 // reached: the bout with Morrow lost, the company dropped back in the pit, Aled hanged at noon, Kell's release. Each
-// failure it met (OR-10150..OR-10159) said where it was mended, and the telling's contract held at every turn.
+// failure it met (OR-10150..OR-10159) said where it was mended, and the telling's contract held at every turn; and
+// the fifth's (careful-reader-v3-5) told leads, on the same road.
 describe("the careful reader's fourth run, replayed", () => {
   it('keeps the pit, Aled, Wenna, the hanging and the release true, the telling\'s contract held', async () => {
     const j = await ToldWalk.gytha(), walk = new ToldWalk(j), saw = walk.saw.bind(walk);
@@ -629,9 +624,18 @@ describe("the careful reader's fourth run, replayed", () => {
     saw(/Nothing\. We listen\./, /Father!/, /Your rest is broken\./, /Wenna turns her face/, !/Late in the day/
       .test(j.page), /leaves you at Myriil.s store/, /You owe Myriil fifty coin/, /I paid for silver/,
       j.at('party') === 'region__s1_shop', !j.takes('To the mill yard'));
+    // And the fifth run's (careful-reader-v3-5, OR-10202): Myriil names only the house where work is heard of, and come
+    // into the market the way there is among the four, beside the aim to take up; no act did nothing (OR-10200).
+    await walk.played('Talk to Myriil', 'Ask Myriil what you owe', 'Ask Myriil where a person finds fifty coin',
+      'Tell Myriil you will have it by market day');
+    saw(!/notice by the well|the inn\b/.test(j.page), /Ask at Arannis.s house/);
+    await walk.played('Take your leave', 'To the market-place');
+    const four = (new Runner(j.session).said() as Said).offer.primary.map(o => o.label);
+    saw(four.includes('To Arannis\'s house'), !j.session.receipts.some(r => r.inert));
     // Told not to come back, the company is turned back at the ford (OR-10152); Wenna is never in the water there.
     j.put('party', 'oubliette__yard');
     saw(!/black water/.test(j.seen()));
-    expect([walk.seen.length, walk.seen.every(Boolean) || walk.seen.join(), walk.breaches]).toEqual([18, true, []]);
+    expect([walk.seen.length, walk.seen.every(Boolean) || walk.seen.join(), walk.breaches]).toEqual([22, true, []]);
   }, 120000);
 });
+

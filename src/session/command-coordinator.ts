@@ -1,3 +1,5 @@
+import { InertAct } from '../campaign/inert-act';
+import { ToldNames } from '../campaign/told-names';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { Battle } from '../battle';
 import type { Command } from '../model';
@@ -108,8 +110,11 @@ export class CommandCoordinator {
     hands.attending.after(campaign, { command: step.command, event, ahead, fought: fights.length > 0 });
     if (voiced.length || unsaid.length) { event.voiced = voiced; }
     if (unsaid.length) { event.unsaid = unsaid; }
-    return CommandCoordinator.done(campaign, event, { receipt: open.receipt(hands.steps + 1, event.result, event.act),
-      step });
+    const receipt = open.receipt(hands.steps + 1, event.result, event.act);
+    // An act offered and taken does something told, or says why it cannot (InertAct, OR-10200): one that did neither
+    // is marked on its receipt, for every walk and the telling's contract to read.
+    if (InertAct.of(event)) { receipt.inert = true; }
+    return CommandCoordinator.done(campaign, event, { receipt, step });
   }
   // Everything that comes of the command after the world's own act is one with it: what comes after (the country
   // beyond drawn and installed), what the company is told of it, its undertakings, its step in the transcript and the
@@ -120,7 +125,7 @@ export class CommandCoordinator {
     const { event, resolved: { aims, asked }, barked, combat } = done;
     try {
       if (expander) { await open.timed('expand', () => Costs.timed('expand', () => expander.expand(campaign))); }
-      CommandCoordinator.recorded(campaign, event);
+      CommandCoordinator.recorded(campaign, event); ToldNames.keep(campaign, event);
       open.reach('expanded');
       // What the company is told of it, in the voice tables' words, kept with the command so it is not said again.
       const { words, voiced } = open.time('narrate', () => Costs.time('tell', () => {

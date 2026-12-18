@@ -176,7 +176,11 @@ export class SceneValues {
   // A part of an act as the parser's field for its line: its minutes (`Time 10 minutes.`), or a call it resolves
   // (`Resolve check(actor, woodcraft, dc_draught).`, a phrase's `Resolve enlist(wenna, actor).`), the call as its line
   // reads it: a call the dialect writes, not a name the engine reads (test/engine-names). None for any other.
+  // A wait watched as it runs (`watchful` in a choice's bracket): broken off by what comes or happens, as Wait and
+  // watch is (careful-reader-v3-5, OR-10200: sat in the straw of the pit, an hour had gone by untold, nothing changed).
+  static readonly watchful = 'Watchful.';
   private static part(text: string): [string, unknown] | undefined {
+    if (text === this.watchful) { return ['watchful', true]; }
     const minutes = /^Time (\d+) minutes?\.$/.exec(text)?.[1], hours = /^Time (\d+) hours?\.$/.exec(text)?.[1];
     if (minutes) { return ['minutes', Number(minutes)]; }
     // An hour is six watches, as the parser counts one (`Time 1 hour.`: LATER. in a predicament).

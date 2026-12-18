@@ -25,6 +25,8 @@ export type Timings = Record<Spent, number>;
 // what a receipt is keyed by, whatever the command's words or the name its installation stores the act by.
 export interface Receipt {
   id: string; revision: number; outcome: 'success' | 'failure' | 'undone'; timings: Timings; act?: ActionIdentity;
+  // The lifecycle's diagnostic: an act committed that did nothing, wrote nothing and said nothing (InertAct, OR-10200).
+  inert?: true;
 }
 export class OpenCommand {
   // The phases each may follow: expanded only where something is drawn beyond (else told follows executed), and an aim
