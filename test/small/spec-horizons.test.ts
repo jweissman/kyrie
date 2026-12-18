@@ -191,6 +191,8 @@ import kept from '../../ratchets.json';
 // +1: what was only heard, never seen, on a tiny world of its own horizon (run2b-1225, OR-10046).
 // +1: the telling's contract, its changes told, its presence and a row's promise, on the belongings (told-1225,
 // OR-10066).
+// +1: one of the company down never carried into a band that would fall on it, on the care and the inhabitants
+// (run2c-1225, OR-10022).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {

@@ -25,7 +25,7 @@ import type { Stage } from '../../src/presentation/stages';
 type At = CreationStepId | 'go';
 export interface CreationState {
   steps: CreationStep[]; member: Member; origin?: string; country: string; at: At; on: At; back?: At; life: string[];
-  hints: PageHints; review: Reviewed[]; made: { press: Held; how: string };
+  hints: PageHints; review: Reviewed[]; made: { press: Held; how: string; taken: string };
   // The ways out of setting out's own page, the review (CreationPages.edges, OR-2411): each step carries its own.
   edges: CreationEdge[];
   // The life made so far, an instrument beside the making; its stages, a rail apart from the menu; and setting out's
@@ -64,7 +64,8 @@ export class EngineCreation {
       // start made ready at an earlier choice left behind: the page and the terminal had told two origins for a life.
       member: structuredClone(flow.member), ...origin ? { origin } : {},
       country: this.at!.seed, at: flow.current(), on: flow.next(), life: flow.life(), hints: CreationFlow.hints,
-      review: flow.review(), made: { press: CreationReview.made, how: CreationReview.hows.made },
+      review: flow.review(),
+      made: { press: CreationReview.made, how: CreationReview.hows.made, taken: CreationReview.setting },
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
   }

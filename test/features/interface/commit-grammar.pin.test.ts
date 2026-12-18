@@ -53,7 +53,7 @@ describe('Interface › Creation teaches how a choice is committed', () => {
     expect(made.ms).toBeGreaterThanOrEqual(3000);
     expect(made.ms).toBeLessThanOrEqual(5000);
     const html = renderToStaticMarkup(createElement(SetOut.View, { name: 'Set out into Marshfen',
-      made: { press: made, how: CreationReview.hows.made }, go: () => undefined }));
+      made: { press: made, how: CreationReview.hows.made, taken: CreationReview.setting }, go: () => undefined }));
     expect(html).toContain('data-option="set-out"');
     expect(html).toContain('data-press="hold"');
     expect(html).toContain(`--hold:${made.ms}ms`);

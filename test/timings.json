@@ -1373,6 +1373,7 @@
     "test/small/canonical-names.test.ts": 636,
     "test/small/capstones.test.ts": 2325,
     "test/small/card-faces.test.ts": 390,
+    "test/small/care-past-a-keeper.test.ts": 1050,
     "test/small/care.test.ts": 739,
     "test/small/career-proof.test.ts": 2203,
     "test/small/carried-together.test.ts": 1892,

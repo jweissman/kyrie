@@ -7,6 +7,8 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
 import { Creation } from '../web/engine/creation';
+import { CreationReview } from '../src/creation/creation-review';
+import { Presses } from '../src/presentation/press';
 
 // Creation as the owner asked for it (15 November, the playback notes): one press is enough to choose, and the page
 // goes on (no Continue, no second click); never more than four cards at once (ancestry and calling page on); no
@@ -75,7 +77,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation, composed', () => {
     expect(seen.length).toBeLessThanOrEqual(10);
     expect(Math.max(...most)).toBeLessThanOrEqual(4);
     expect(await page.locator('button:has-text("Details")').count()).toBe(0);
-    await MonoDriver.enter(page, '[data-option="set-out"]');
+    // Set out by a press and a second press, for one who cannot hold: taken, it stays lit and says so until the life's
+    // first page (OR-10027: the careful reader's second run, P16-18, saw its words go blank, which read as undone).
+    const go = '[data-option="set-out"]';
+    await page.click(go);
+    await page.waitForFunction(([s, w]) => document.querySelector(s!)?.textContent?.includes(w!), [go, Presses.armed]);
+    await page.click(go);
+    await page.waitForSelector(`${go}[data-taken][data-committed]`, { timeout: 5000 });
+    expect(await page.locator(go).innerText()).toContain(CreationReview.setting);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 90000 });
     expect(errors).toEqual([]);
     await page.close();

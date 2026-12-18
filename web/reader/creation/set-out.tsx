@@ -10,10 +10,14 @@ import { HeldPress } from '../held-press';
 // Held to its end, the life is made: the row stays full and taken, the name over it comes forward (no light crosses it:
 // the owner, 29 November, "No wavey lights/spotlights/etc"; OR-2510), and a moment after, the life sets out (SetOut.moment). A press arms it, and a second press while armed takes it, for
 // one who cannot hold (as ReadTwice's second press). It is the engine's choice, taken as the engine says it is taken.
+// Taken either way, it is drawn taken as every row a press guard has taken is (data-taken, data-committed) and says so
+// in the engine's words until the life's first page comes (OR-10027: taken by a second press, its words had gone blank
+// and only attributes said it, which the careful reader's second run read as undone).
 export class SetOut {
   // How long the made life is shown before it sets out, in milliseconds.
   static readonly moment = 900;
-  static View({ name, made, go }: { name: string; made?: { press: Held; how: string }; go: () => void }) {
+  static View({ name, made, go }: { name: string; made?: { press: Held; how: string; taken: string };
+    go: () => void }) {
     const [armed, arm] = useState(false), [done, celebrate] = useState(false), timer = useRef(0);
     useEffect(() => () => window.clearTimeout(timer.current), []);
     const make = () => {
@@ -24,7 +28,8 @@ export class SetOut {
     };
     const pressed = HeldPress.use(made?.press, { read: () => { if (armed) { make(); } else { arm(true); } }, take: make });
     return <ChoiceRow.Button className="composed-row set-out" data={{ option: 'set-out' }} label={Typography.curl(name)}
-        aside={armed && !done ? Presses.armed : ''} number={1} plain={done ? 'chosen' : 'neutral'}
-        own={{ 'data-nav': true, 'data-considered': true, ...pressed, ...done ? { 'data-made': true, 'aria-busy': true } : {} }} />;
+        aside={done ? made?.taken ?? '' : armed ? Presses.armed : ''} number={1} plain={done ? 'chosen' : 'neutral'}
+        own={{ 'data-nav': true, 'data-considered': true, ...pressed,
+          ...done ? { 'data-made': true, 'data-taken': true, 'data-committed': true, 'aria-busy': true } : {} }} />;
   }
 }

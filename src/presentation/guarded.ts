@@ -64,7 +64,11 @@ export class Guarded {
   // it be (the goblins at the adit's crossing, a fight that should be won). What the aim's lead weighs before an act
   // done in place there (AimLeading.weighed).
   static fallOn(campaign: Campaign, place: string): boolean {
-    return Guarded.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g));
+    return !!Guarded.fallsOn(campaign, place);
+  }
+  // The first such band there, by id.
+  static fallsOn(campaign: Campaign, place: string): string | undefined {
+    return Guarded.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g));
   }
   // A fight asked before it is begun, as Marks.asks reads one at a way's door: one that could be lost, or end the one
   // who plays.

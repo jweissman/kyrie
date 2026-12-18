@@ -41,6 +41,9 @@ export class CreationReview {
   static readonly how = CreationReview.hows.hold;
   // Setting out, the making's last: the long hold (Presses.made).
   static readonly made: Held = Presses.made('Make this life');
+  // What the row says once it is taken, held lit until the life's first page comes (OR-10027: the careful reader's
+  // second run, P16-18, pressed it again and saw its words go blank, which read as undone).
+  static readonly setting = 'Made: setting out';
   // What each step is called in the review.
   static readonly heads: Record<CreationStepId, string> = { you: 'Ancestry', presenting: 'Presents', sign: 'Born under',
     standing: 'Standing',

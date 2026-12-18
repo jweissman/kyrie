@@ -106,6 +106,57 @@ describe('the oubliette\'s yard', () => {
   }, 120_000);
 });
 
+// The careful reader's second run (2026-12-24-careful-reader-v3-2: talirawe, Gytha, a ranger of the debt), walked as
+// the gold leads to Morrow in the yard, his talk failed and the fight taken, the company running once one of it falls.
+// OR-10028: a flight goes back the way the company came, down the steps to the cellar, and says who of it is down. A
+// replay had stood the company in the pit: that was the bout lost (the opening's own end of a yielded yard), not a
+// flight. OR-10022: then, one of it down and bound, the gold had led up into the yard to Morrow ("A fight: beyond you")
+// toward the town past him, back down, and up again (P94, P104-109). It leads into no band that would fall on the
+// company; what stands is said.
+describe('the oubliette\'s yard, run from', () => {
+  const ask = async (r: Runner, act: string): Promise<Said> => {
+    const s = await r.ask(JSON.stringify({ act }));
+    if ('error' in s) { throw new Error(`${act}: ${s.error}`); }
+    return s;
+  };
+  // A fight: the company's blows until one of it falls, then away (run), else fought through.
+  const fought = async (r: Runner, said: Said, run: boolean): Promise<Said> => {
+    let s = said;
+    for (let n = 0; n < 200 && s.moment === 'fight'; n++) {
+      const rows = [...s.offer.primary, ...s.offer.rest];
+      const fallen = s.scene.lines.some(l => / 0\/\d+/.test(l.split('|')[0]!));
+      const row = run && fallen ? rows.find(o => o.id.startsWith('fight:flee'))
+        : rows.find(o => /^fight:(melee|ranged|shoot)/.test(o.id));
+      s = await ask(r, row?.id ?? 'fight:auto');
+    }
+    return s;
+  };
+  const down = (s: Said) => (s.need ?? []).some(n => /: down\b/.test(n));
+  it('goes back to the cellar, says who is down, and leads no one down into Morrow', async () => {
+    const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--as', 'human/ranger/Gytha',
+      '--origin', 'debt', '--opening', 'oubliette']));
+    const r = new Runner(journey.session), c = journey.session.campaign;
+    const at = () => c.world.one('at', c.playerActor!);
+    let s = r.said('look'), met = false;
+    for (let n = 0; n < 40 && !met; n++) {
+      s = await ask(r, s.led?.[0] ?? s.offer.primary[0]!.id);
+      met = s.moment === 'fight' && at() === 'region__s1_oubliette_yard';
+      s = await fought(r, s, met);
+    }
+    expect(met).toBe(true);
+    expect(at()).toBe('region__s1_oubliette_cellar');
+    expect(s.scene.lines.join(' ')).toMatch(/You are clear of the fight\. \w[\w ]* (is|are) down\./);
+    // The care while one of it is down: never up into the yard.
+    for (let n = 0; n < 6 && down(s) && s.going?.kind === 'gilded'; n++) {
+      s = await ask(r, s.led![0]!);
+      expect(at()).not.toBe('region__s1_oubliette_yard');
+    }
+    expect(down(s)).toBe(true);
+    expect(s.going).toMatchObject({ kind: 'frontier',
+      said: expect.stringMatching(/the way to a healer lies through the mill yard.*, past Captain Morrow\.$/) });
+  }, 240000);
+});
+
 // The constrained opening's promises measured (the owner's playtest, 12 December, night, OR-8377: "a fight within 5
 // acts, a companion within 10, the open world within 20"): acts from the oubliette's first page, the gold followed, to
 // the first fight, to the first companion, and out into the open country. Each held at what it is (13 December: the

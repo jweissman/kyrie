@@ -1,4 +1,5 @@
 import { CompanySenses } from './company-senses';
+import { Guarded } from './guarded';
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
@@ -37,10 +38,22 @@ export class AimCare {
     const rest = down.every(d => d.bound) && open.find(c => (c.kind === 'rest' || c.kind === 'camp')
       && !/^rest_unfed\(/.test(c.command ?? ''));
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
+    // Never carried into a band that would fall on the company (Guarded.fallsOn): the careful reader's second run
+    // (OR-10022), Aled down and bound in the mill's cellar, was led up into the yard to Captain Morrow, "A fight:
+    // beyond you", toward the town past him, and back, and up again. What stands is said.
+    const past = at.bed && this.past(campaign, screen, at.bed);
+    if (past) { return { said: `${who} ${is} down, and the way to a healer lies through ${past}.` }; }
     if (at.bed) {
       return { step: at.bed, said: `${who} ${is} down, and nothing here mends them: carried to a healer, first.` };
     }
     return { said: `${who} ${is} down, and no way to a bed or a healer is known from here.` };
+  }
+  // The place a way to a bed goes into and who there bars it ("the mill yard, past Captain Morrow"), where a band
+  // stands there that does not let the company be.
+  private static past(campaign: Campaign, screen: Screen, bed: Candidate): string | undefined {
+    const to = bed.exit ? screen.exits.find(e => e.id === bed.exit)?.destination : undefined;
+    const band = to && Guarded.fallsOn(campaign, to.id);
+    return band && `${to.name}, past ${Guarded.named(campaign, band)}`;
   }
   private static names(names: string[]): string {
     return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]!;
