@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { FightEnd } from '../../src/fight-end';
+import type { CombatEvent, Fighter } from '../../src/model';
 
 // A fight won told in its own words (the lead's ruling on OR-8133, 21 December): "The fight is won." had been told
 // word for word at the end of every fight, nine times over the repetition census's gold walk. Its end now says over
@@ -14,5 +15,15 @@ describe('a fight won', () => {
     expect(FightEnd.won({ beaten: ['a wolf'] })).toBe('The fight is won over the wolf.');
     expect(FightEnd.won({ beaten: ['the grave-warden', 'Rat 1'] })).toBe('The fight is won over the grave-warden and the rest.');
     expect(FightEnd.won({ beaten: ['Morrow'] })).toBe('The fight is won over Morrow.');
+  });
+  // A wound healed before the end is a wound still (impatient-presser-v3-1, P42, OR-10181): Tam bitten for 5 by the
+  // wolves, healed whole by his second wind, had been told "won … without a wound".
+  it('never says without a wound of a company wounded in it, healed or not', () => {
+    const f = (id: string, team: string, hp: number): Fighter =>
+      ({ id, name: id, team, hp, maxHp: 16 }) as unknown as Fighter;
+    const fighters = [f('tam', 'fighters', 16), f('Wolf 1', 'monsters', 0)];
+    const bite: CombatEvent = { type: 'damage', turn: 2, actor: 'Wolf 1', target: 'tam', rolled: 5, amount: 5, hp: 11 };
+    const end = (h: CombatEvent[]) => FightEnd.ended(fighters, { turn: 4, outcome: 'fighters', reason: 'elimination' }, h);
+    expect([end([]).unhurt, end([bite]).unhurt, end([{ ...bite, target: 'Wolf 1' }]).unhurt]).toEqual([true, undefined, true]);
   });
 });

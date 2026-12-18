@@ -471,6 +471,9 @@ export interface CombatScreen {
     missed?: string[] }[];
   // A fight that has ended: how it ended, and what was gained by it, held on its page until the player goes on.
   after?: string[];
+  // And what it cost each of the company, from the fight's own record (FightChange): how they stand, the harm taken
+  // and the mending had, every client drawing these words (OR-10181).
+  cost?: string[];
 }
 export interface CombatantRow {
   id: string; name: string; line: string; hp: number; maxHp: number; mana: number; maxMana: number;

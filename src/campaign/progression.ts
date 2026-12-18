@@ -48,7 +48,7 @@ export class Progression {
           const from = award.events.length;
           FieldUse.grant(award.store, award.party, m.experience, award.events);
           for (const e of award.events.slice(from)) {
-            if (e.type === 'gain') { e.detail = `experience: ${this.called(m.name)}, seen through`; e.seen = this.called(m.name); }
+            if (e.type === 'gain' && e.detail === 'experience') { e.detail = `experience: ${this.called(m.name)}, seen through`; e.seen = this.called(m.name); }
           }
         }
       }
@@ -80,7 +80,7 @@ export class Progression {
       // burning", not "kept {region__s1_merchant}'s pans burning" (the cold pans, 19 November).
       const title = ObservationText.render(m.title, world, false);
       for (const e of award.events.slice(from)) {
-        if (e.type === 'gain') { e.detail = `experience: ${title}`; e.milestone = m.id; }
+        if (e.type === 'gain' && e.detail === 'experience') { e.detail = `experience: ${title}`; e.milestone = m.id; }
       }
     }
   }

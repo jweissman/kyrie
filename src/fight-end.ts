@@ -1,5 +1,6 @@
 import type { CombatEvent, Fighter, Outcome } from './model';
 import { Counted } from './counted';
+import { FightChange } from './fight-change';
 
 // A fight won told in its own words, by how it went (the lead's ruling on OR-8133, 21 December: "The fight is won."
 // told nine times over one walk where it had been six, the repetition census's told-again over its ratchet): over
@@ -10,15 +11,20 @@ import { Counted } from './counted';
 type Ended = Extract<CombatEvent, { type: 'end' }>;
 export class FightEnd {
   // What a fight's end records of itself, won by the company: the other side, strongest first, and whether every one
-  // of the company is whole (Battle.finish).
-  static ended(fighters: readonly Fighter[], end: Omit<Ended, 'type' | 'beaten' | 'unhurt'>): Ended {
-    return { type: 'end', ...end, ...this.of(fighters, end.outcome) };
+  // of the company is whole (Battle.finish) and was never wounded in it: a wound healed before the end is a wound still
+  // (Tam bitten for 5 by the wolves and healed by his second wind had been told "won … without a wound":
+  // impatient-presser-v3-1, P42, OR-10181).
+  static ended(fighters: readonly Fighter[], end: Omit<Ended, 'type' | 'beaten' | 'unhurt'>,
+    history: readonly CombatEvent[] = []): Ended {
+    return { type: 'end', ...end, ...this.of(fighters, end.outcome, history) };
   }
-  private static of(fighters: readonly Fighter[], outcome: Outcome): Pick<Ended, 'beaten' | 'unhurt'> {
+  private static of(fighters: readonly Fighter[], outcome: Outcome, history: readonly CombatEvent[]):
+    Pick<Ended, 'beaten' | 'unhurt'> {
     if (outcome !== 'fighters') { return {}; }
     const beaten = fighters.filter(f => f.team !== outcome).sort((a, b) => b.maxHp - a.maxHp).map(f => f.name);
     const ours = fighters.filter(f => f.team === outcome);
-    const whole = ours.length > 0 && ours.every(f => f.hp >= f.maxHp);
+    const wounded = FightChange.wounded(history, ours.map(f => f.id));
+    const whole = ours.length > 0 && !wounded && ours.every(f => f.hp >= f.maxHp);
     return { ...beaten.length ? { beaten } : {}, ...whole ? { unhurt: true } : {} };
   }
   static won(end: Pick<Ended, 'beaten' | 'unhurt'>): string {

@@ -28,9 +28,13 @@ export class ToldConsequences {
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
       ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
-    const held = left.filter(ActConsequences.held), rest = left.filter(c => !ActConsequences.held(c));
+    const counts = left.filter(ActConsequences.held), eaten = ToldConsequences.eaten(campaign, event, counts);
+    const held = counts.filter(c => !eaten.includes(c)), rest = left.filter(c => !ActConsequences.held(c));
     const told = { told: [...folded, ...rest], folds: folded.map(c => c.item) };
     return [...parts.length ? [{ text: this.sentence(parts), ...told }] : [],
+      ...eaten.map(c => ({ text: this.sentence([`you eat ${c.quantity === 1 ? 'a ration' : Words.many(c.quantity, 'ration')} (${
+        c.left ? `${c.left} left` : 'none left'})`]),
+        told: [c], folds: [] })),
       ...held.length ? [{ text: this.sentence(this.held(held)), told: held, folds: [], update: true as const }] : []];
   }
   // As lines of the act's telling, after its own (Narrator.exchange): events, with what each tells and folds.
@@ -78,6 +82,13 @@ export class ToldConsequences {
       const you = solo || campaign.module.entities.find(e => e.id === who)?.creatureId === first;
       return `${you ? 'you learn' : `${owner} learns`} ${Words.listed(names)}`;
     });
+  }
+  // A ration eaten is the flow's, not the purse's count (the owner's update, ScreenEconomy): it is the company's meal,
+  // and the last of them eaten unremarked had left it with nothing for a rest (impatient-presser-v3-1, P68, P134,
+  // OR-10184). Eaten: rations gone by anything but their sale or gift.
+  static eaten(campaign: Campaign, event: CampaignEvent, held: readonly Held[]): Held[] {
+    const given = ['realize', 'drop', 'transfer_item', 'give'].includes(campaign.operator(event.action)?.resolve?.name ?? '');
+    return given ? [] : held.filter(c => c.kind === 'spent' && /(^|__)rations$/.test(c.of));
   }
   private static ways(left: readonly ActConsequence[]): string[] {
     const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);

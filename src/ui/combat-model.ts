@@ -25,6 +25,8 @@ import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
 import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
+import { FightChange } from '../fight-change';
+import { FightRecord } from './fight-record';
 
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
@@ -84,9 +86,15 @@ export class CombatModel {
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
       round: battle.events.filter(e => e.type === 'initiative').length,
       head: RoundsTold.head(battle.events.filter(e => e.type === 'initiative').length),
-      exchanges: CombatTelling.exchanges(battle.events, state, said).map((t, n) => ({ n, ...t,
-        ...t.struck ? { struck: this.struck(t.struck, state) } : {} })),
+      exchanges: FightRecord.kept(battle, CombatTelling.exchanges(battle.events, state, said).map((t, n) => ({ n, ...t,
+        ...t.struck ? { struck: this.struck(t.struck, state) } : {} }))),
+      ...state.outcome ? { cost: this.cost(battle.events, state) } : {},
     };
+  }
+  // What the fight cost each of the company, from its record (FightChange), never a client's memory of how they stood.
+  private static cost(events: readonly CombatEvent[], state: BattleState): string[] {
+    const ours = state.combatants.filter(f => f.team === 'fighters'), changed = FightChange.of(events, ours);
+    return ours.map(f => FightChange.cost(changed.get(f.id)!, f));
   }
   // Who an exchange hurt, and whether heavily: a quarter of their health or more at a blow, or felled (OR-3052); and
   // whether it felled them.

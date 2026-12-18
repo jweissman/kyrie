@@ -166,7 +166,7 @@ export class FieldResolver {
     const worth = world.number(ModuleWriter.call('worth', definition)), from = events.length;
     FieldUse.grant(host.creatures, company?.members ?? [owner],
       Math.floor(worth / 4), events);
-    for (const e of events.slice(from)) { if (e.type === 'gain') { e.detail = `experience: found ${label}`; } }
+    for (const e of events.slice(from)) { if (e.type === 'gain' && e.detail === 'experience') { e.detail = `experience: found ${label}`; } }
     return events;
   }
 }

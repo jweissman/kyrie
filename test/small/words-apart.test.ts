@@ -12,7 +12,7 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&#x27;/g, '\'');
 describe('the page\'s words, read as text', () => {
   it('keep a label a word apart from what it labels', () => {
-    const app = { state: { frame: { combat: { allies: [{ id: 'g', name: 'Gytha', hp: 12, maxHp: 12 }] },
+    const app = { state: { frame: { combat: { allies: [{ id: 'g', name: 'Gytha', hp: 12, maxHp: 12 }], cost: ['Gytha unhurt'] },
       screen: { objectives: [], aims: [] } }, fight: { began: {} } } } as unknown as ReaderApp;
     expect(text(renderToStaticMarkup(createElement(FightStage.Aftermath, { app })))).toContain('What it cost Gytha unhurt');
   });

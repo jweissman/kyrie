@@ -11,6 +11,7 @@ import { PlayerView, type PlayerSnapshot } from '../../src/presentation/player-v
 import { FightBegun } from '../../src/presentation/fight-begun';
 import { Interruption } from '../../src/campaign/interruption';
 import { Typography } from '../../src/presentation/typography';
+import { ToldFight } from './told-fight';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -40,6 +41,9 @@ import { Typography } from '../../src/presentation/typography';
 // glance holds for a look is not drawn (untold: Wenna's parting at the mill, held behind the store); a rest broken off
 // never said so (lie); and an aim that leads elsewhere where no way out of here is open (false: the gold stopped in
 // the pit, the bolt shot).
+// And from the impatient presser's (impatient-presser-v3-1), the fight and the body by their record (ToldFight): a
+// fight said won without a wound that wounded the company, an onslaught told that came to nothing, a level earned
+// unsaid, and goods spent told only in the log.
 export type ToldKind = 'untold' | 'false' | 'lie';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
@@ -77,11 +81,12 @@ export class ToldContract {
   turn(c: Campaign, at: { from: number; snapshot: PlayerSnapshot; screen: Screen }): ToldBreach[] {
     const known = new Set(at.snapshot.knowledge.map(k => k.id)), screen = at.screen;
     const noted = new Set(PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id));
-    const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id;
+    const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id, after = PlayerView.observe(c);
     return [...c.history.slice(at.from).flatMap((event, i) => {
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);
       const { lines, held } = ToldContract.glanced(Narrator.leaf(c, screen, { event, feedback, moved }));
       return [...this.event(c, event, { lines, screen, noted, held }), ...ToldContract.rested(c, event, lines),
+        ...ToldFight.breaches(c, event, lines, { snapshot: at.snapshot, after }),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
     }), ...this.after(c, screen)];
   }

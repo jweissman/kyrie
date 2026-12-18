@@ -18,13 +18,15 @@ export interface EngagementHost extends TickHost {
 // choose, fought there and then. Afterwards the assault is spent, and a company that ran is back where it came from.
 export class Engagement {
   // The group falling on the company now, if any.
-  static foe(host: TickHost): string | undefined {
+  static foe(host: TickHost): string | undefined { return this.foes(host)[0]; }
+  // Every group falling on the company where it stands.
+  static foes(host: TickHost): string[] {
     const player = host.playerActor, world = host.world;
-    if (!player || !world.module.relations.some(r => r.name === 'assails')) { return undefined; }
+    if (!player || !world.module.relations.some(r => r.name === 'assails')) { return []; }
     const here = world.one('at', player);
-    return world.related('assails').find(r => r.args[1] === player
+    return world.related('assails').filter(r => r.args[1] === player
       && world.test(ModuleWriter.call('able', r.args[0]!)) && world.test(ModuleWriter.call('at', r.args[0]!, here ?? '')))
-      ?.args[0];
+      .map(r => r.args[0]!);
   }
   // The moment the company has before what falls on it closes (PT-10: a five-hit-point mage died before acting, and
   // most bands fell on a company with no turn to back away): seen as it moves, the company acts first; sprung on it
@@ -113,6 +115,13 @@ export class Engagement {
     const player = host.playerActor!, world = host.world, foe = assault.bindings!.opponent!, first = result.event;
     const changes: Change[] = [{ kind: 'retract', call: ModuleWriter.call('assails', foe, player) }];
     const ran = this.ran(fight);
+    // Run from, it is run from whoever else fell on the company there as it fought (see withdraw): not come at again,
+    // and not said to (OR-10185).
+    const others = ran ? this.foes(host).filter(f => f !== foe) : [];
+    // Its own coming, told as the fight opened, is not said again over the place the company ran to.
+    const gone = new Set([...others.map(f => this.announced(host, f, (fight.perceptions ?? []).filter(p => p.kind === 'event'))),
+      ...ran ? [this.told(host, foe)] : []]);
+    for (const f of others) { changes.push({ kind: 'retract', call: ModuleWriter.call('assails', f, player) }); }
     const here = world.one('at', player);
     const back = ran ? this.cameFrom([...host.history, fight], player, here) : undefined;
     if (back && here) {
@@ -130,8 +139,10 @@ export class Engagement {
       .filter(p => p.kind === 'event' && this.coming(p.id, foe));
     const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && !first.response?.includes(p.text)
       && !came.includes(p));
-    const told: CampaignEvent = { ...fight, combat: [...first.combat, ...fight.combat],
-      perceptions: [...before, ...fight.perceptions ?? []],
+    const { response, ...kept } = fight;
+    const told: CampaignEvent = { ...kept, ...response && !gone.has(response) ? { response } : {},
+      combat: [...first.combat, ...fight.combat],
+      perceptions: [...before, ...(fight.perceptions ?? []).filter(p => !gone.has(p.text))],
       changes: EventDelta.joined(EventDelta.of(fight), after.delta(world)),
       prelude: first.prelude ? this.onset(first.prelude, first, came)
         : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
@@ -156,15 +167,18 @@ export class Engagement {
     if (!event || !player || !this.ran(event)) { return; }
     const here = world.one('at', player), back = this.cameFrom(host.history, player, here);
     if (!back || !here) { return; }
-    // Whoever would have come at it where it stood does not, and is not said to: the company has gone.
-    const foe = this.foe(host), gone = foe && this.announced(host, foe, (event.perceptions ?? []).filter(p => p.kind === 'event'));
+    // Whoever would have come at it where it stood does not, and is not said to: the company has gone. Every one of
+    // them: of two that fell on it as it ran (the hollow-stalker and the bear at the foot of the winze), the second's
+    // charge had been told over the place it ran to, and nothing came of it (impatient-presser-v3-1, P141, OR-10185).
+    const foes = this.foes(host), heard = (event.perceptions ?? []).filter(p => p.kind === 'event');
+    const gone = new Set(foes.map(foe => this.announced(host, foe, heard)));
     const after = world.apply([{ kind: 'retract', call: ModuleWriter.call('at', player, here) },
       { kind: 'assert', call: ModuleWriter.call('at', player, back) },
-      ...foe ? [{ kind: 'retract' as const, call: ModuleWriter.call('assails', foe, player) }] : []]);
+      ...foes.map(foe => ({ kind: 'retract' as const, call: ModuleWriter.call('assails', foe, player) }))]);
     host.commitWorld(after);
     const { response, ...rest } = event;
-    result.keep({ ...rest, ...response && response !== gone ? { response } : {},
-      perceptions: event.perceptions?.filter(p => p.text !== gone),
+    result.keep({ ...rest, ...response && !gone.has(response) ? { response } : {},
+      perceptions: event.perceptions?.filter(p => !gone.has(p.text)),
       changes: EventDelta.joined(EventDelta.of(event), after.delta(world)), fledTo: back });
   }
   private static ran(event: CampaignEvent): boolean {

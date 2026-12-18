@@ -60,6 +60,14 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     const fresh = html.slice(turn, html.indexOf('<p class="now"', turn));
     expect((fresh.match(/class="told latest"/g) ?? []).length).toBe(2);
   });
+  // The whole fight read, its newest lines are the log's alone (impatient-presser-v3-1, P17, OR-10180): said again
+  // under it, a bite of the round before had read as a second account of a blow in the round that had none.
+  it('says the newest lines once while the whole fight is read', () => {
+    const app = { state: { frame: long() }, menu: { choices: [], sections: [] } } as unknown as ReaderApp;
+    const fresh = (reading: boolean) => renderToStaticMarkup(createElement(FightStage.Fresh, { app, reading }));
+    expect([(fresh(false).match(/told latest/g) ?? []).length, (fresh(true).match(/told latest/g) ?? []).length])
+      .toEqual([2, 0]);
+  });
   it('keeps the heading\'s height, and scrolls Fresh within the turn\'s fixed region, faded at its head', () => {
     // The heading never shrinks (the telling as tall as its heading, whatever the page lacks room for).
     expect(narrow).toContain('.fight:not(.reading) > .slot > .telling { flex-shrink: 0; }');

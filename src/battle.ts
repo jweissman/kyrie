@@ -462,7 +462,7 @@ export class Battle {
     if (teams.size < 2) { this.finish(teams.values().next().value ?? 'draw', this.broke ? 'routed' : 'elimination'); }
   }
   private finish(outcome: Outcome, reason: Extract<CombatEvent, { type: 'end' }>['reason'], fled?: { actor: string; team: Team }) {
-    this.outcome = outcome;
-    this.history.push(FightEnd.ended(this.fighters, { turn: this.turn, outcome, reason, ...fled ? { fled } : {} }));
+    this.outcome = outcome; const end = { turn: this.turn, outcome, reason, ...fled ? { fled } : {} };
+    this.history.push(FightEnd.ended(this.fighters, end, this.history));
   }
 }

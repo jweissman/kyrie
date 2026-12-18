@@ -140,7 +140,9 @@ export class FightStage {
             {!recent.length && !first && !after.length && <p className="quiet">Nothing has changed.</p>}
           </>}</div>
         </div>
-        <div className="turn">{asField && <FightStage.Fresh app={app} />}<p className="now">{turn}
+        {/* Fresh's newest lines not while the whole fight is read: they are the log's own, and said twice beside it
+            they had read as a blow told again in a round that had none (impatient-presser-v3-1, P17, OR-10180). */}
+        <div className="turn">{asField && <FightStage.Fresh app={app} reading={log} />}<p className="now">{turn}
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
           {/* The fight's turn (see FightTurn: OR-1971), over the rows that answer it, the way out beside the blow, while
               it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}
@@ -214,17 +216,12 @@ export class FightStage {
   // review's PD-13: an end that told what was won, never what it cost or what remained).
   // fresh: drawn again in Fresh on a phone, so the log's own copy is not drawn there (data-fresh: fight.css).
   static Aftermath({ app, fresh }: { app: ReaderApp; fresh?: boolean }) {
-    const frame = app.state.frame!, combat = frame.combat!, began = app.state.fight?.began ?? {};
-    // Hurt and healed in it is said so (a warrior brought to 6 of 16 by the goblin chief, his second wind taken, had
-    // been "unhurt": Mission 20's first cold round).
-    const cost = combat.allies.map(f => {
-      const was = began[f.id] ?? f.hp, low = Math.min(f.hp, app.state.fight?.low?.[f.id] ?? was);
-      return f.hp === 0 ? `${f.name} down` : f.hp < was ? `${f.name} ${f.hp} of ${f.maxHp}, ${was - f.hp} lost`
-        : low < was ? `${f.name} brought to ${low} of ${f.maxHp}, now ${f.hp}`
-          // Unhurt only at full strength: a bite before the page first showed the fight was not counted as lost, and
-          // Xyn at 10 of 14, bleeding, had been "unhurt" (Mission 20's fourth round, F 74).
-          : f.hp < f.maxHp ? `${f.name} ${f.hp} of ${f.maxHp}` : `${f.name} unhurt`;
-    });
+    const frame = app.state.frame!, combat = frame.combat!;
+    // The engine's words, from the fight's own record (FightChange): hurt and healed in it said so (a warrior brought
+    // to 6 of 16 by the goblin chief, his second wind taken, had been "unhurt": Mission 20's first cold round), never
+    // from the page's memory of how each stood as it first drew the fight (OR-10181: "Tam 5 of 16, 1 lost" of a fight
+    // he had come into at 6, been mended to 16 in, and left at 5).
+    const cost = combat.cost ?? [];
     // Still to do only as it stood when the fight began: an aim come of what followed the fight (the half of the
     // toll-silver counted out, untold until Go on) is told with its cause on the page after, never here before it
     // ("You have the 50 coin you owe Myriil" over a purse of 21: careful-reader-v3-3, P75, OR-10122).
@@ -287,9 +284,10 @@ export class FightStage {
   // a phone or an upright screen (fight.css: not on a wide screen, where the log stands in its own column at its
   // newest), and there the log's own copies of these lines are not drawn (data-fresh, OR-8004), so each is told once:
   // the log the fight before, this its newest, read (and said to a reader) here.
-  static Fresh({ app }: { app: ReaderApp }) {
+  static Fresh({ app, reading }: { app: ReaderApp; reading?: boolean }) {
     const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
-    const lines = RoundsTold.lines(combat.exchanges, ours), latest = [...FightStage.fresh(lines)].map(i => lines[i]!);
+    const lines = RoundsTold.lines(combat.exchanges, ours);
+    const latest = reading ? [] : [...FightStage.fresh(lines)].map(i => lines[i]!);
     const reckoning = FightStage.unacted(combat) ? combat.standing : undefined, at = useRef(null);
     // How the fight began (the foe come on in its own words), until the company first acts: the log is a touch away on
     // a phone, and its onset had been told only there (OR-8772: The Long Man's thing in the floor at 390 by 844).
