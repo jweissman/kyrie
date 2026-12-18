@@ -23,7 +23,7 @@ import { CompanyRecall } from './company-recall';
 import { AimDemand } from './aim-demand';
 import { AimCare } from './aim-care';
 import { CompanyBed } from './company-bed';
-import { AimStandoff } from './aim-standoff';
+import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hurt';
 import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { AimKindle } from './aim-kindle';
@@ -211,6 +211,7 @@ export class AimContinuity {
     const map = at.world.across ? MapEarned.here(campaign, cands) : undefined;
     // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
     return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at)
+      ?? AimHurt.rested(campaign.playerActor, screen, at)
       ?? this.early(campaign, at)
       ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.mapped(at.acts, map))
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
@@ -269,10 +270,15 @@ export class AimContinuity {
   // toward the town (as townward).
   // Never one past a band that would fall on the company in a fight it could lose (AimCare.past, OR-10022): another
   // way toward the town, else what stands.
+  // Never by a way at a risk (a trap risked, a way with no coming back: the grave marks), which the gold never carries:
+  // the way round it, else what stands said (impatient-presser-v3-3, P73: Wenna down and Tam at four, the way to a
+  // healer had been gold on "Risk the humming thing … it could kill").
   private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): { bed?: Candidate; past?: string } {
     const healer = CompanyBed.way(campaign, screen, cands), bed = healer ?? this.homeward(campaign, cands);
-    const town = this.townly(campaign), past = bed && AimCare.past(campaign, screen, bed, healer ? undefined : town);
-    const around = past && !healer ? AimCare.around(campaign, cands, town) : undefined;
+    const town = this.townly(campaign), risky = AimCare.risky(bed, screen, this.grave);
+    const past = risky ?? (bed && AimCare.past(campaign, screen, bed, healer ? undefined : town));
+    const avoid = AimCare.risks(cands, screen, this.grave);
+    const around = past && (!healer || risky) ? AimCare.around(campaign, cands, town, avoid) : undefined;
     return around ? { bed: around } : past ? { past } : bed ? { bed } : {};
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).

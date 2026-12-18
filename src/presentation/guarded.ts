@@ -41,7 +41,7 @@ export class Guarded {
   // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
   // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
   // questions a still turn of the golden walk: OR-8596).
-  private static bands(campaign: Campaign, place: string): string[] {
+  static bands(campaign: Campaign, place: string): string[] {
     const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
     const there = Nearby.standing(w, place);
     return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place

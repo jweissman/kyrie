@@ -30,7 +30,7 @@ describe('the gold while a threat stands the company off', () => {
     const word = cand('boar/0:Calm', 'act', { subject: 'boar' });
     expect(of([on, attack, word, stand])?.step?.choice).toBe('boar/0:Calm');
     const round = cand('exit:round', 'way', { whys: ['toward'], exit: 'exit:round' });
-    expect(of([on, attack, round, stand])).toEqual({ step: round, said: 'A boar stands in your aim\'s way.' });
+    expect(of([on, attack, round, stand])).toEqual({ step: round, said: 'A boar warns you off.' });
     const back = cand('exit:back', 'way', { whys: ['retreat'], exit: 'exit:back' });
     expect(of([on, attack, back, stand])?.step).toBeUndefined();
   });
@@ -38,5 +38,13 @@ describe('the gold while a threat stands the company off', () => {
     const way = cand('exit:on', 'way', { whys: ['toward'], exit: 'exit:on' });
     expect(of([way, attack, stand], [gilt(way)])).toBeUndefined();
     expect(of([on, attack, stand], [gilt(on)], {} as Screen)).toBeUndefined();
+  });
+  // Met safely it is not said to stand in the aim's way, and the words agree with a band (impatient-presser-v3-3,
+  // P143: "The sacred beetles stands in your aim's way", the way on going by them, gold).
+  it('says a band as many, and never that what is met safely stands in the aim\'s way', () => {
+    const beetles = { warned: { by: 'the sacred beetles', left: 1, id: 'beetles' } } as unknown as Screen;
+    expect(of([on, attack, stand], [gilt(on)], beetles)?.said).toBe('The sacred beetles stand in your aim\'s way, and will not let you by.');
+    const round = cand('exit:round', 'way', { whys: ['toward'], exit: 'exit:round' });
+    expect(of([on, attack, round, stand], [gilt(on)], beetles)?.said).toBe('The sacred beetles warn you off.');
   });
 });

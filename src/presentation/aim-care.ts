@@ -71,20 +71,41 @@ export class AimCare {
   }
   // A way toward the town past no such band, taken where the nearest goes past one: its first room's way from here,
   // by the fewest legs, or none.
-  static around(campaign: Campaign, cands: Candidate[], town: (id: string) => boolean): Candidate | undefined {
+  // avoid: the places a way from here goes to only at a risk (risks).
+  static around(campaign: Campaign, cands: Candidate[], town: (id: string) => boolean,
+    avoid: ReadonlySet<string> = new Set()): Candidate | undefined {
     const here = Knowing.here(campaign);
     if (!here) { return undefined; }
     const graph = KnownWays.graph(campaign), first = new Map<string, string>([[here, here]]);
+    const safe = cands.filter(c => !c.barred && !!c.exit && !c.marks.some(m => AimCare.graves.includes(m.kind)));
     for (const open = [here]; open.length;) {
       const at = open.shift()!;
-      if (at !== here && town(at)) { return cands.find(c => !c.barred && !!c.exit && c.exit.endsWith(first.get(at)!)); }
+      if (at !== here && town(at)) { return safe.find(c => c.exit!.endsWith(first.get(at)!)); }
       for (const w of graph.get(at) ?? []) {
-        if (w.status === 'needs' || first.has(w.to) || Guarded.dreading(campaign, w.to)) { continue; }
+        if (w.status === 'needs' || first.has(w.to) || Guarded.dreading(campaign, w.to)
+          || (at === here && avoid.has(w.to))) { continue; }
         first.set(w.to, at === here ? w.to : first.get(at)!);
         open.push(w.to);
       }
     }
     return undefined;
+  }
+  // The marks of a way at a risk, never the way to a bed (AimContinuity.grave's, but a fight: one met on the way is
+  // the band's to say, past).
+  static readonly graves = ['grave', 'trap', 'one-way'];
+  // A way toward a bed taken only at a risk: what stands, said by the place it goes to ("the air shaft, at a risk").
+  static risky(bed: Candidate | undefined, screen: Screen, grave: readonly string[]): string | undefined {
+    const risk = bed?.marks.some(m => grave.includes(m.kind) && this.graves.includes(m.kind));
+    const to = risk ? screen.exits.find(e => e.id === bed!.exit)?.destination.name : undefined;
+    return risk ? `${to ?? bed!.label.split(' — ')[0]}, at a risk` : undefined;
+  }
+  // The places the ways from here reach only at a risk.
+  static risks(cands: Candidate[], screen: Screen, grave: readonly string[]): Set<string> {
+    return new Set(cands.filter(c => c.exit && this.atRisk(c, grave))
+      .flatMap(c => screen.exits.filter(e => e.id === c.exit).map(e => e.destination.id)));
+  }
+  private static atRisk(c: Candidate, grave: readonly string[]): boolean {
+    return c.marks.some(m => grave.includes(m.kind) && this.graves.includes(m.kind));
   }
   private static names(names: string[]): string {
     return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]!;

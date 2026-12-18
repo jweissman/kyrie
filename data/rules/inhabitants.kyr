@@ -42,7 +42,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Plain words for a creature whose place gives it none, by temperament: temper_words_<temperament>_<what>.
   Entity temper_words_territorial_warning: fact "{?g} stands its ground and watches you. It will not wait long.".
   Entity temper_words_territorial_onslaught: fact "{?g} comes at you.".
-  Entity temper_words_defensive_warning: fact "{?g} will not let you come any nearer.".
+  // A defensive one comes on only where it stays in its lair (temper_defends), and lets a company that keeps its
+  // distance go by: said so (impatient-presser-v3-3, P95 and P116: "will not let you come any nearer" had read as a
+  // way barred, and the gold went on past the bear and the beetles, as the world allows).
+  Entity temper_words_defensive_warning: fact "{?g} will let you pass, but no nearer.".
   Entity temper_words_defensive_onslaught: fact "{?g} comes at you to drive you off.".
   Entity temper_words_savage_onslaught: fact "{?g} comes at you without a sound.".
   Entity temper_words_ambush_warning: fact "{?g} lies in wait here, and you see it before it moves.".

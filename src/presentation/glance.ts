@@ -28,7 +28,7 @@ import { LeadsOn } from './leads-on';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points';
+import { AimRepeats } from './aim-repeats'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -103,7 +103,7 @@ export class Glance {
       && (['opening', 'resume'].includes(arrival) || bearing || turned);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred), !!reading.needs.dark),
       ...Threshold.barred(screen, reading.named, campaign),
-      ...continuance?.said && (continuance.need || helped) ? [continuance.said] : []],
+      ...GoldSaid.drawn(continuance, helped, acts)],
       after = told && this.after(campaign, told, { screen, acts, scene });
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;

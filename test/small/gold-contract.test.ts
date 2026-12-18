@@ -29,6 +29,37 @@ describe('the gold\'s contract', () => {
     expect(breach({ ...g, acts: plain, continuance: { kind: 'led', witness } })).toBeUndefined();
     expect(breach({ ...g, continuance: { kind: 'frontier', said: ' ' } })).toMatch(/says nothing/);
   });
+  // And the trust it carries (the impatient presser's third cold run, P73-P153; OR-8094): never gold on a row whose
+  // own words say it risks the one who goes, never a journey on past one who warns the company off, and never a stop
+  // the page does not draw.
+  it('is broken by gold on a risk, a journey past a warning, or a frontier undrawn', async () => {
+    const t = (await Tiny.start(country, { horizon: ['inhabitants'] })).follow('tower'), seen = t.glance;
+    const breach = (x: Glance, screen = t.screen) => GoldRounds.breach(t.campaign, x, screen);
+    // Its first row gilded by hand, a witnessed gold step: whole.
+    const g: Glance = { ...seen, acts: seen.acts.map((a, i) => ({ ...a, continues: i ? undefined : true as const })),
+      continuance: { kind: 'gilded', witness: seen.acts[0]!.choice } };
+    expect(breach(g)).toBeUndefined();
+    const risked = g.acts.map(a => !a.continues ? a : { ...a, marks: [{ kind: 'trap' as const,
+      said: 'If it goes off: about 11 harm to whoever goes first. Tam has 4 left: it could kill.', ask: true }] });
+    expect(breach({ ...g, acts: risked })).toMatch(/^gold on .*it could kill/);
+    const asked = g.acts.map(a => !a.continues ? a : { ...a, marks: [{ kind: 'fight' as const, said: 'Could be lost', ask: true }] });
+    expect(breach({ ...g, acts: asked })).toMatch(/^gold on /);
+    const journey = g.acts.map(a => !a.continues ? a : { ...a, command: 'travel:far' });
+    expect(breach({ ...g, acts: journey }, { ...t.screen, warned: { by: 'a boar', left: 5, id: 'boar' } }))
+      .toMatch(/a journey past a boar/);
+    const said = 'Nothing here is known to hold what your aim waits on.';
+    expect(breach({ ...g, acts: g.acts.map(a => ({ ...a, continues: undefined })),
+      continuance: { kind: 'frontier', said } })).toMatch(/a frontier the page does not draw/);
+    expect(breach({ ...g, acts: g.acts.map(a => ({ ...a, continues: undefined })), need: [said],
+      continuance: { kind: 'frontier', said } })).toBeUndefined();
+  });
+  // Round a longer cycle (impatient-presser-v3-3, P112: the haulage way, the shaft bottom, the ore bin, and back).
+  it('is broken by the same move taken a third time round, the story unmoved', () => {
+    const round = ['haulage', 'bottom', 'bin', 'bottom', 'haulage'];
+    const places = [...round, ...round.slice(1), ...round.slice(1)];
+    expect(GoldRounds.rounds(places, places.map(() => 1))).toContain('haulage > bottom, a third time round');
+    expect(GoldRounds.rounds(places, places.map((_, i) => i))).toEqual([]);
+  });
   // And over turns (OR-8840): a frontier standing a long run while nothing done changes the story is a stall.
   it('is broken by a frontier that stands a long run of turns, the story unmoved', () => {
     const n = GoldRounds.stall, said = 'The road-grant: it wants lore, and the company has none of it.';

@@ -110,7 +110,10 @@ export class CompanyRecall {
       if (!r.stay) { r.idle.set(here, { at: r.acts, times: CompanyRecall.times(r, here) + 1 }); }
       r.stay = 0;
     } else {
-      r.stay++;
+      // A wait is no stay: done nothing there, it leaves a place as idle as it found it (OR-9575: the pause on arrival
+      // after each journey had kept Garret's store and the fallen stones from ever going idle, and the two aims held
+      // led to each other's places five times running on s7).
+      if (!/^wait\(/.test(event.action)) { r.stay++; }
       if (CompanyRecall.news(event)) { r.acts++; }
     }
     if (here && there && there !== here) { r.came = here; }

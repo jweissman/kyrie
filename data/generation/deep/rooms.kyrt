@@ -22,7 +22,7 @@
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
     On failure { Assert {id}_picked(). Assert strikes({id}_cold, actor). }
     Result "Under the lip of the lid your fingers find a catch no word was needed for. It turns over, and the lid swings up on its pivot.".
-    Otherwise "The catch is there, under the lip, but it will not turn for you. The casket breathes out cold as a well in winter. Its lid stays shut.".
+    Otherwise "The catch is there, but it will not turn for you. The casket breathes out cold as a well in winter. Its lid stays shut.".
   }
 --- right
   // A word on the casket, the right one: {n} its place in the row, {word} the word, {unit} "letter" or "word".
@@ -57,7 +57,7 @@
   Observe {room}_camp at {room} when true "{scene}".
   Entity {room}_journal: fact "{journal}".
   Thing {room}_notebook "a damp notebook" at {room} {
-    State shut "A notebook lies by the dead fire, swollen with damp, its cover held shut with a strap.".
+    State shut "A notebook lies by the dead fire, swollen with damp, its cover strapped shut.".
     State read "The damp notebook lies open where you left it.".
     Change read "Unstrap the notebook and read it" from shut to read.
   }
@@ -144,6 +144,9 @@
   Action {id}_force "{forcelabel}" at {room} {
     Requires state({id}, sealed) and (capable(actor, brawn) or holding(actor, crowbar)).
     Time 6.
+    // What it breaks is said on its row before it is done (impatient-presser-v3-3, P150: the noon-jar the wall's clue
+    // names, broken by a prising no row warned of; test/small/destroyed-grave).
+    Grave "It breaks what is inside.".
     On success { Retract state({id}, sealed). Assert state({id}, open). Retract inside({id}_gift, {id}). }
     Result "{force}".
   }

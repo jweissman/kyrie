@@ -2,6 +2,7 @@ import { EngineHost } from '../../web/engine/engine-host';
 import type { CreationChoice } from '../../src/creation/creation-flow';
 import { HonestPlayer } from './honest-player';
 import { LedAgain } from '../../src/presentation/led-again';
+import { GoldSaid } from '../../src/presentation/gold-said';
 import type { Glance } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
 import { GoldBreach } from './gold-breach';
@@ -72,7 +73,9 @@ export class GoldRounds {
         told.push(...contract.turn(c, { from, snapshot, screen: ScreenModel.build(c) })
           .map(b => ({ move: n, kind: b.kind, said: ToldContract.said(b) })));
         if (!going) {
-          stopped = h.glanced.glance.continuance?.kind === 'frontier' ? undefined : h.log.at(-1);
+          // Said, where the page says what stands (a frontier) or that nothing is left to lead (GoldSaid.quiet).
+          const g = h.glanced.glance, said = g.continuance?.kind === 'frontier' || !!g.need?.includes(GoldSaid.quiet);
+          stopped = said ? undefined : h.log.at(-1);
           break;
         }
       } catch (e) { stopped = (e as Error).message; break; }
@@ -146,6 +149,17 @@ export class GoldRounds {
       const [a, b] = [moves[n - 1], moves[n]!];
       run = a && a.from === b.to && a.to === b.from && a.mark === b.mark ? run + 1 : 1;
       if (run === this.returns + 1) { out.push(`${b.from} <> ${b.to}`); }
+    }
+    return [...out, ...this.cycles(moves)];
+  }
+  // And round a longer cycle (OR-8094; impatient-presser-v3-3, P112: the haulage way, the shaft bottom, the ore bin and
+  // back): the same move, from one place to another, taken a third time with the story unmoved between.
+  static cycles(moves: { from: string; to: string; mark: number }[]): string[] {
+    const taken = new Map<string, number>(), out: string[] = [];
+    for (const m of moves) {
+      const key = `${m.from}>${m.to}@${m.mark}`, n = (taken.get(key) ?? 0) + 1;
+      taken.set(key, n);
+      if (n === this.returns) { out.push(`${m.from} > ${m.to}, a third time round`); }
     }
     return out;
   }

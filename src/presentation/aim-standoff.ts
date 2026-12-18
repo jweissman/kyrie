@@ -1,6 +1,7 @@
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { Engaged } from './engaged';
+import { CreatureFacts } from '../campaign/creature-facts';
 import type { Promoted } from './glance-types';
 
 // The aim's step while a threat warns the company off where it stands (OR-6020; the lead's ruling, 2 December: the
@@ -21,11 +22,14 @@ export class AimStandoff {
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
     if (own ? this.answers(own) : at.acting.some(c => this.answers(c))) { return undefined; }
-    const by = screen.warned.by, said = `${by.charAt(0).toUpperCase()}${by.slice(1)} stands in your aim's way`;
+    const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = CreatureFacts.plural(by);
     const subjects = new Set(Engaged.subjects(screen));
     const safe = at.cands.find(c => this.answers(c) && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
       && !c.marks.some(m => at.grave.includes(m.kind)));
-    return safe ? { step: safe, said: `${said}.` } : { said: `${said}, and will not let you by.` };
+    // Met safely, it does not stand in the aim's way, and is not said to (impatient-presser-v3-3, P143: "The sacred
+    // beetles stands in your aim's way", said of them and of the hound while the way on went by them, gold).
+    return safe ? { step: safe, said: `${who} ${many ? 'warn' : 'warns'} you off.` }
+      : { said: `${who} ${many ? 'stand' : 'stands'} in your aim's way, and will not let you by.` };
   }
   // Offered while engaged: neither a step across the country nor a journey (Engaged.rows).
   private static answers(c: Candidate): boolean {

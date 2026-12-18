@@ -1,7 +1,12 @@
 import { Undertakings } from '../../src/presentation/undertakings';
-import type { Glance } from '../../src/presentation/glance-types';
+import type { Glance, Promoted } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
 import { AimCare } from '../../src/presentation/aim-care';
+import { GoldSaid } from '../../src/presentation/gold-said';
+import { Guarded } from '../../src/presentation/guarded';
+import { Knowing } from '../../src/presentation/knowing';
+import { Stakes } from '../../src/presentation/stakes';
+import { DangerSense } from '../../src/presentation/danger-sense';
 import type { Campaign } from '../../src/campaign/campaign';
 
 // The gold's contract read at one turn, apart from GoldRounds (which begins whole lives), so that a fragment's spec on
@@ -11,11 +16,17 @@ export class GoldBreach {
   // a witnessed gold step (step, gilded: its row drawn, and the one gold), a grave but led step (led: its row drawn,
   // and no gold), or a stated frontier (said); with none followed, none, but where one of the company is down, whose
   // care is gold aim or none (AimContinuity.unaimed, the lead's ruling of 2 December), or an aim is held, whose light
-  // in the dark is (AimKindle, OR-8551). What breaks it, else nothing.
+  // in the dark is (AimKindle, OR-8551). What breaks it, else nothing. And the trust it carries (the impatient
+  // presser's third cold run, families 2 and 5; OR-8094): the gold is never on a row whose own words say it risks the
+  // one who goes (fatal), never a journey on past one who warns the company off where it stands (barred), and a
+  // frontier is drawn, never a stop without a word (unsaid).
   static of(c: Campaign, g: Glance, screen: Screen): string | undefined {
     const k = g.continuance, followed = Undertakings.followed(c), gold = g.acts.filter(a => a.continues);
     const drawn = k && 'witness' in k && g.acts.some(a => a.choice === k.witness);
     const owed = Undertakings.held(c).length > 0 || AimCare.down(c, screen).length > 0;
+    const named = followed ? new Set(Stakes.named(c, followed)) : new Set<string>();
+    const trust = this.fatal(gold) ?? this.barred(c, gold, { screen, named }) ?? this.unsaid(g);
+    if (trust) { return trust; }
     if (!followed) { return k && !owed ? `no aim followed nor held, yet ${k.kind}` : undefined; }
     if (!k) { return `${followed.id} followed, and no step, lead nor frontier`; }
     if (k.kind === 'frontier') { return k.said?.trim() ? undefined : 'a frontier that says nothing'; }
@@ -23,5 +34,34 @@ export class GoldBreach {
     if (k.kind === 'led') { return gold.length ? `led by ${k.witness}, yet ${gold.length} gold` : undefined; }
     return gold.length === 1 && gold[0]!.choice === k.witness ? undefined
       : `${k.kind} by ${k.witness}, gold ${gold.map(a => a.choice).join(', ') || 'none'}`;
+  }
+  // The marks the gold never carries: a trap risked, what cannot be undone, a way with no coming back; and a fight
+  // asked again before it is taken (it could be lost, or could fell the one who plays: Marks.asks).
+  static readonly grave: ReadonlySet<string> = new Set(['trap', 'grave', 'one-way']);
+  private static fatal(gold: Promoted[]): string | undefined {
+    const bad = gold.find(a => a.marks.some(m => this.grave.has(m.kind) || (m.kind === 'fight' && m.ask)));
+    return bad && `gold on ${bad.label}, which says: ${bad.marks.map(m => m.said).join(' ')}`;
+  }
+  // Warned off where it stands, the gold answers the warning (done toward them, a way within the place's hex): never a
+  // journey set out on as though no one stood there (AimStandoff, Engaged.rows). Nor a way into a room held by a band
+  // the company reckons it could lose to (grave or deadly: Guarded, AimAside.guarded; the page leads into none, and
+  // says what stands), but where the aim followed names that room or that band: its confrontation, met there (Morrow's
+  // yard, where words may answer him), is the aim's own.
+  private static barred(c: Campaign, gold: Promoted[], at: { screen: Screen; named: Set<string> }): string | undefined {
+    const { screen, named } = at;
+    const on = screen.warned && gold.find(a => a.command?.startsWith('travel:'));
+    if (on) { return `gold on ${on.label}, a journey past ${screen.warned!.by}, who warns the company off`; }
+    const into = gold.flatMap(a => {
+      const to = /^(go|enter)\(/.test(a.command ?? '') ? screen.exits.find(e => e.id === a.exit)?.destination.id : undefined;
+      const band = to && !named.has(to) && Guarded.bands(c, to).find(g => !Knowing.tolerates(c, g) && !named.has(g)
+        && DangerSense.grave.has(DangerSense.there(c, g)?.danger ?? 'slight'));
+      return band ? [`gold on ${a.label}, into ${Guarded.named(c, band)}, a fight beyond the company`] : [];
+    });
+    return into[0];
+  }
+  private static unsaid(g: Glance): string | undefined {
+    const k = g.continuance;
+    return k?.kind === 'frontier' && GoldSaid.stops(k) && !g.need?.includes(k.said)
+      ? `a frontier the page does not draw: ${k.said}` : undefined;
   }
 }

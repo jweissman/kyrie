@@ -1651,7 +1651,7 @@
     "test/small/gold-at-the-bar.test.ts": 5130,
     "test/small/gold-at-the-place.test.ts": 1043,
     "test/small/gold-care.test.ts": 3849,
-    "test/small/gold-contract.test.ts": 560,
+    "test/small/gold-contract.test.ts": 799,
     "test/small/gold-doors.test.ts": 1143,
     "test/small/gold-fight.test.ts": 1057,
     "test/small/gold-follows-the-job.test.ts": 1780,
@@ -2529,6 +2529,10 @@
     "test/small/forecast-cause.test.ts": 480,
     "test/small/forecast-yard.test.ts": 6616,
     "test/small/arrival-keeps-consequences.test.ts": 400,
-    "test/small/declared-words-drawn.test.ts": 400
+    "test/small/declared-words-drawn.test.ts": 400,
+    "test/small/destroyed-grave.test.ts": 397,
+    "test/small/gold-rests-hurt.test.ts": 852,
+    "test/small/idle-after-wait.test.ts": 745,
+    "test/gold-rounds-c.test.ts": 117878
   }
 }

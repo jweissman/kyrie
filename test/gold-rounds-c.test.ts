@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'bun:test';
+import { GoldRounds } from './support/gold-rounds';
+
+// The gold's contract over the lives the cold runs of 26 December played and the maturity helper walked (OR-8094,
+// OR-9575, OR-10194; the gold's invariants: never gold on a risk its own row says could kill, never a way into a fight
+// beyond the company, never round a cycle, never a stop without a word). Each followed by the page's leads alone for
+// 160 moves; CI's suite and the night's (about four minutes the two).
+// The warrior from the oubliette on talirawe, the impatient presser's life (impatient-presser-v3-3): the way to a
+// healer, Laucian down, had been gold on the crossing's enchanted object with Tam going first, and Tam fell (P73-P75);
+// the ore bin's frontier said nothing on the page (P107); and with no aim left, the spring's head led nothing and said
+// nothing (GoldSaid.quiet).
+describe('the gold on talirawe, a warrior from the oubliette', () => {
+  it('leads round nowhere, into no risk that could kill, and never stops without a word', async () => {
+    const life = { seed: 'talirawe', standing: 'hero', calling: 'warrior', opening: 'oubliette' };
+    const r = await GoldRounds.walk(life, 160);
+    expect([r.stopped, r.rounds, r.breaches]).toEqual([undefined, [], []]);
+    expect(r.places.length).toBeGreaterThan(100);
+  }, 300000);
+});
+// The commoner on s7 (OR-9575, entered-1223): the aim followed waiting on the barrow's crown, the two aims held (the
+// dead man's map at the fallen stones, her living at Garret's store) had led to each other's places five times running:
+// the pause on arriving after each journey counted as a stay, so neither went idle (CompanyRecall;
+// test/small/idle-after-wait).
+describe('the gold on s7, a commoner', () => {
+  it('never leads round between the places of two aims held', async () => {
+    const r = await GoldRounds.walk({ seed: 's7', standing: 'commoner', calling: '' }, 160);
+    expect([r.stopped, r.rounds, r.breaches]).toEqual([undefined, [], []]);
+  }, 300000);
+});
