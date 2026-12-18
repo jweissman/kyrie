@@ -105,8 +105,9 @@ export class AimContinuity {
     if (gold && back && world.lies) {
       return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) });
     }
-    // Nor a risk taken at a snare (OR-7768: the pump-room's enchanted object, Orm going first, had been the step).
-    const off = /^risk\(/.test(gold?.command ?? '') || this.astray(campaign, screen, { lead, gold, back, eligible })
+    // Nor a risk taken at a snare (OR-7768: the pump-room's enchanted object, Orm going first, had been the step), nor
+    // a row whose own words risk the one who goes (risks): the gold never carries one, and the lead decides.
+    const off = /^risk\(/.test(gold?.command ?? '') || this.risks(gold) || this.astray(campaign, screen, { lead, gold, back, eligible })
       || this.aside(campaign, screen, { lead, gold, back, eligible });
     if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }
@@ -340,14 +341,18 @@ export class AimContinuity {
   // The aim's next step is then the help: the way to whoever would go along, or the talk with them, drawn in the aim's
   // gold, and said (the owner's play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the
   // stair drawn plain, and its successor was nowhere; OR-7350).
-  private static helped(campaign: Campaign, at: Pick<Led, 'acts' | 'cands'>, who: string):
+  private static helped(campaign: Campaign, at: Pick<Led, 'acts' | 'cands' | 'out'>, who: string):
     { acts: Promoted[]; continuance: Continuance } {
     const said = `Your aim's fight is beyond ${this.alone(campaign) ? 'you alone' : 'the company as it is'}: `
       + Outmatched.asked(campaign, who);
     const led = at.acts.find(a => a.why === 'help' || at.cands.some(c => c.choice === a.choice && c.whys.includes('help')));
     const cand = led ? undefined : at.cands.find(c => !c.held && !c.barred && c.whys.includes('help'));
     const step = led ? this.asking(led) : cand && Promotion.gild(cand);
-    if (!step) { return { acts: at.acts.map(a => this.plain(a)), continuance: { kind: 'frontier', need: true, said } }; }
+    // With no help here, never the aim's ways on toward the fight beyond the company, even plain: what leads for its
+    // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
+    // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
+    // reckoning, the hounds deadly).
+    if (!step) { return { acts: this.besides(campaign, at), continuance: { kind: 'frontier', need: true, said } }; }
     const rest = at.acts.filter(a => a.choice !== step.choice).map(a => this.plain(a));
     return { acts: Promotion.continued([step, ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: step.choice, said } };
@@ -382,6 +387,13 @@ export class AimContinuity {
     return last?.result === 'failure' ? cands.find(c => !c.barred && c.command === last.action) : undefined;
   }
   // Whether the glance's gold goes off the lead's way: back to a place been to, or where another way here goes on it.
+  // A row whose own words ask a fight again before it is joined, one that could be lost or fell the one who goes
+  // (Marks.asks): the way down from the back-stone, the halls' foot reckoned hard with the monk who could fall there
+  // since the reckoning plays plain blows too (OR-10310), had been gold (GoldBreach's fatal). A drop made safe to go
+  // down (the ore pass, looked down first) stays the step.
+  private static risks(a: Pick<Promoted, 'marks'> | undefined): boolean {
+    return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask);
+  }
   private static aside(campaign: Campaign, screen: Screen,
     at: { lead: AimLead; gold?: Promoted; back?: Screen['exits'][number]; eligible: Candidate[] }): boolean {
     const { lead, gold, back, eligible } = at;
