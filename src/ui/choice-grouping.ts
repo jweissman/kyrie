@@ -251,12 +251,20 @@ export class ChoiceGrouping {
     return n > 0 ? { price: n } : {};
   }
   // The act itself: its command, or why it cannot be done now; and what kind of act it is, either way.
+  // Where a moving act takes the company (Act.to): its movement's destination, else what it binds as its destination
+  // (a way's go), never cut from its command's spelling (OR-9547).
+  private static goesTo(row: Row, does: string): { to?: string } {
+    const moves = !!row.action.movement || !!ChoiceGrouping.rules[does]?.moves;
+    const to = row.action.movement?.destination ?? (moves ? row.action.bindings?.destination : undefined);
+    return to ? { to } : {};
+  }
   private static withheld(row: Row, { teaches, sways }: Pick<GroupingContext, 'teaches' | 'sways'>) {
     const does = row.action.schema ?? row.action.id;
     const targets = Object.entries(row.action.bindings ?? {}).filter(([k]) => !['actor', 'site'].includes(k))
       .map(([, v]) => v);
     return { ...row.wanting ? { disabled: row.wanting } : { command: row.choice.id, act: row.action.id }, does,
       ...targets.length ? { targets } : {}, ...row.action.bindings ? { binds: row.action.bindings } : {},
+      ...ChoiceGrouping.goesTo(row, does),
       ...row.action.movement || ChoiceGrouping.rules[does]?.moves ? { moves: true } : {},
       ...teaches?.(row.action) ? { teaches: true } : {}, ...sways?.(row.action) ? { sways: true } : {} };
   }

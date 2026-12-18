@@ -93,7 +93,7 @@ export class EngineWordFamilies {
     ['src/presentation/leaving.ts', /startsWith\(`\$\{w\}\/`\)/, 'row-ids'],
     ['src/presentation/map-rows.ts', /startsWith\(tracts\)/, 'kind-by-name'],
     ['src/presentation/map-rows.ts', /kind\(row: Row\)/, 'requests'],
-    ['src/presentation/map-rows.ts', /go\(|\^go\\\(/, 'act-by-spelling'],
+    ['src/presentation/map-rows.ts', /travel:/, 'requests'],
     ['src/presentation/marks.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
     ['src/presentation/mechanics-text.ts', /'s\\s|\[aeiou\]/, 'articles'],
     ['src/presentation/moods.ts', /inn\\b|shrine/, 'kind-by-name'],

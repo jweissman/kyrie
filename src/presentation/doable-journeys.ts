@@ -157,7 +157,7 @@ export class DoableJourneys {
   // The id a row led with across the country is drawn by: map:<place> for its journey's own.
   static id(choice: string): string { return choice.replace(/^travel:/, 'map:'); }
   private static mark(r: Row, kept: Set<string>, crossing: Set<string>): Row {
-    const to = /^go\([^,]+,([^)]+)\)$/.exec(r.does ?? '')?.[1];
+    const to = r.to;
     return r.opens ? { ...r, opens: r.opens.map(k => this.mark(k, kept, crossing)) }
       : (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, map: true }
         : r;

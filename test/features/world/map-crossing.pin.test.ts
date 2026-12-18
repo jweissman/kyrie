@@ -33,7 +33,7 @@ describe('a way to another hex', () => {
     const stops = new Map([...screen.destinations ?? [], ...screen.around ?? [], ...screen.roads ?? []]
       .map(d => [d.id, d.stops ?? [d.id]]));
     const away = rows.filter(r => !r.map && r.does).flatMap(r => {
-      const to = MapRows.place(r.does);
+      const to = MapRows.place(r.does, r.to);
       return to && (HexBoundary.crosses(c.module, here, to) || Passages.leaves(c.module, here, stops.get(to) ?? []))
         ? [`${r.id}: ${r.label}`] : [];
     });

@@ -26,7 +26,7 @@ describe('the map\'s rows', () => {
     const screen = Itineraries.charted(r.session.campaign, ScreenModel.build(r.session.campaign)), g = r.leaf!.glance!;
     expect(screen.place.id).toBe('region__s1_green');
     const rows = MapRows.of(g, screen), mapped = new Set(Doable.flat(Doable.of(g, screen))
-      .filter(x => x.map).flatMap(x => MapRows.place(x.does) ?? []));
+      .filter(x => x.map).flatMap(x => MapRows.place(x.does, x.to) ?? []));
     expect(new Set(rows.map(x => x.place))).toEqual(mapped);
     expect(rows.map(x => x.place)).toContain('region__s5');
     // A page at a time in a menu of four with Put away the map: every one is shown on some page.

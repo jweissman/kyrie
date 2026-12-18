@@ -18,7 +18,7 @@ export interface Candidate {
   // The page's own id for it (an opener for what is nested under one: a topic under "Talk to Wat").
   choice: string; label: string; command?: string; for?: string; subject?: string; exit?: string;
   // What kind of act its command does, and what it binds by name (Act.does, Act.binds).
-  kind: Kind; whys: Why[]; does?: string; binds?: Record<string, string>;
+  kind: Kind; whys: Why[]; does?: string; binds?: Record<string, string>; to?: string;
   // Someone the company has not yet met (spoken with, or answered by); a question asked once more (Operator.recalls).
   unmet?: true; again?: true;
   // The reason's words, by reason ("your brother", "the way you came").

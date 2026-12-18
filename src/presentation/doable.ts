@@ -23,6 +23,8 @@ import { QuestionTitle } from './question-title';
 // called: what a row led for an act within it is called where that act's own words would not do (see called).
 export interface Row {
   id: string; label: string; does?: string; opens?: Row[]; for?: string; lens?: Lens; led?: true; only?: true;
+  // Where doing it takes the company (Act.to), by its action's movement: what a map reads, never the command.
+  to?: string;
   says?: string; called?: string; witnesses: Witness[];
   // Its words drawn under what holds it, where those are shorter than its own (a topic under its person's talk, "Ask
   // about her work" for "Ask Sabine about her work"; an act under its thing in the pack, "Light" for "Light a torch"):
@@ -373,7 +375,8 @@ export class Doable {
     // One offered by its command, outside the scene's tree (a light, a set-down, a wait), does that command.
     // A way over into the next stretch of country is set out on as a journey there, as the engine offers it (travel:,
     // HexBoundary) and the page's map does: walked as a way, a cold play's journey had not been offered (cold play 4).
-    if (c?.command || !kids.length) { return this.made({ ...base, ...does ? { does } : {} }, legal); }
+    const to = under?.to ? { to: under.to } : {};
+    if (c?.command || !kids.length) { return this.made({ ...base, ...does ? { does } : {}, ...to }, legal); }
     // An opener opens: what the engine leads it for first, then the rest in the scene's order.
     const first = new Set([act?.for, ...(act?.inside ?? []).map(i => i.command)].filter((x): x is string => !!x));
     const ordered = [...kids.filter(k => first.has(k.command ?? '')), ...kids.filter(k => !first.has(k.command ?? ''))];
@@ -382,7 +385,10 @@ export class Doable {
     // opening it ("the sea-gate's pawl", gold at the gate-well, is collecting it: cold play 5, CL-33).
     const only = this.flat(opens).filter(r => !r.opens);
     const one = only.length === 1 ? only[0] : undefined;
-    if (one?.does && !c?.focus) { return this.made({ ...base, label: one.label, does: one.does, only: true }, legal); }
+    if (one?.does && !c?.focus) {
+      const went = one.to ? { to: one.to } : {};
+      return this.made({ ...base, label: one.label, does: one.does, ...went, only: true }, legal);
+    }
     return this.made({ ...base, opens, ...c?.focus ? { says: c.focus } : {} }, legal);
   }
   // A talk led for a question is called by the question, in a title short enough to be read whole (QuestionTitle).

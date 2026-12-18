@@ -1517,3 +1517,14 @@ Feature: Architecture and layers
       changed (some 0.6-0.9 us more), between some 2.2 to 2.4 us a command with one creature moved. The kept traces
       play unchanged (their digests read no history text)
     When: M22-beta, Instruments
+
+  @OR-10293 @P2 @requirement
+  Scenario: The census of the engine's word reads sees an escaped pattern
+    Wanted: The engine's word-read census (scripts/engine-word-reads.ts) catches an id read by its regex only where
+      the pattern's head is a word and a bare punctuation mark (`/^sell_/`, `/^go(`), never an escaped one
+      (`/^go\(…/.exec(r.does)`): DoableJourneys.mark and .reached read a way's destination out of its command so,
+      uncounted (found moving MapRows onto Act.to, words2-1226). The pattern widened to escaped heads, the reads it
+      then finds classed, the semantic count re-pinned once with its reason, then only falling | the lead, 26
+      December
+    Status: open (26 Dec)
+    When: M22-beta, Instruments

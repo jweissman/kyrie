@@ -97,7 +97,7 @@ export class MapView {
   private static whither(screen: Screen, chosen: string, glance?: Glance): string | undefined {
     if (!screen.region?.land) { return undefined; }
     const way = MapView.way(screen, chosen, glance);
-    return way.d?.id ?? MapRows.place(way.go?.command);
+    return way.d?.id ?? MapRows.place(way.go?.command, way.go?.to);
   }
   // The engine's plan for where the map would set out for that the screen has none of, asked once for each.
   static ask(app: ReaderApp, screen: Screen, at: { chosen?: string; planned: Record<string, string[] | null>;

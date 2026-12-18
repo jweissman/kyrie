@@ -22,7 +22,7 @@ export class MapRows {
     const facets = PlaceFacets.of(screen, glance), every = new Map(JourneyFold.every(screen).map(d => [d.id, d]));
     const seen = new Set<string>(), open = MapRows.open(screen);
     return Doable.flat(Doable.of(glance, screen)).flatMap(row => {
-      const to = MapRows.place(row.does), close = !row.map && open && !!to && MapRows.enters(screen, row, to);
+      const to = MapRows.place(row.does, row.to), close = !row.map && open && !!to && MapRows.enters(screen, row, to);
       const place = row.map || close ? to : undefined;
       if (!place || seen.has(place)) { return []; }
       seen.add(place);
@@ -40,15 +40,15 @@ export class MapRows {
   }
   // A way from here into a place on this stretch (one that does not cross into another).
   private static enters(screen: Screen, row: Row, to: string): boolean {
-    return screen.exits.some(e => e.destination.id === to && !e.crosses && (e.id === row.id || row.does?.startsWith('go(')));
+    return screen.exits.some(e => e.destination.id === to && !e.crosses && (e.id === row.id || !!row.to));
   }
   private static kind(row: Row): number { return row.does?.startsWith('travel:') ? 0 : 1; }
   private static rank(leaves?: Leaf[]): number {
     const i = PlaceFacets.order.findIndex(a => PlaceFacets.aspects(leaves).includes(a));
     return i < 0 ? PlaceFacets.order.length : i;
   }
-  // Where a journey's row goes: travel:<place>, or a way's go(<passage>, <place>).
-  static place(does?: string): string | undefined {
-    return /^travel:(.+)$/.exec(does ?? '')?.[1] ?? /^go\([^,]+,([^)]+)\)$/.exec(does ?? '')?.[1];
+  // Where a journey's row goes: travel:<place> (the engine's own request), or where its action's movement takes it.
+  static place(does?: string, to?: string): string | undefined {
+    return /^travel:(.+)$/.exec(does ?? '')?.[1] ?? to;
   }
 }

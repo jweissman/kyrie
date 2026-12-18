@@ -16,7 +16,9 @@ const screen = {
 } as unknown as Screen;
 function row(id: string, does: string, led?: true, aim?: true): Row {
   const gold = { id, aspects: ['undertaking'], kind: 'act' } as unknown as Witness;
-  return { id, label: id, does, witnesses: aim ? [gold] : [], ...led ? { led } : {} };
+  // A way's row as the engine makes it: where it goes beside its command (Act.to), the fixture's own go(way,place).
+  const to = /^go\([^,]+,([^)]+)\)$/.exec(does)?.[1];
+  return { id, label: id, does, witnesses: aim ? [gold] : [], ...led ? { led } : {}, ...to ? { to } : {} };
 }
 describe('a journey across the country', () => {
   it('led with, opens the map at where it goes, and is set out on from there', () => {
