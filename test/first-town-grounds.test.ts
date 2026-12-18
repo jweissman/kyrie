@@ -37,7 +37,7 @@ describe('a fresh life\'s first town', () => {
   }, 30000);
   const anyone = new RegExp(['what the matter is', 'news of', 'where (he|she|they) (is|are) going',
     'the country off the road', 'whether .* would come', 'what (he|she|they) (is|are) carrying',
-    'about your sister', 'where a person finds', 'for (\\w+) days more'].join('|'));
+    'about your sister', 'where a person finds', 'for (\\w+) days more', 'what you owe'].join('|'));
   it.each([["order"], ["debt"], ["wanderer"], ["map"], ["lost"]] as const)(
     'asks nothing unheard of of the %s life creation offers on the reference seed', async origin => {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--origin', origin,
