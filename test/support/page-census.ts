@@ -1,3 +1,4 @@
+import { RowDepths } from '../../src/frame/row-depths';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
@@ -102,7 +103,11 @@ export class PageCensus {
   // question by a control of its own (Trade, a talk's More…, Back from trading: data-action), by its words.
   static engine(frame: Frame, i: Item): boolean {
     if (this.rows(frame).has(i.id)) { return true; }
-    return this.choices(frame).some(c => !!c.label.trim() && i.label.startsWith(PageCensus.plain(c.label)));
+    const said = (words: string) => i.label.startsWith(PageCensus.plain(words));
+    if (this.choices(frame).some(c => !!c.label.trim() && said(c.label))) { return true; }
+    // Or a row drawn by its intent, the engine's words for its line where its title would not hold one (RowDepth.line,
+    // OR-8558): one of the question's rows still, never a phantom.
+    return [...RowDepths.of(frame.question).values()].some(d => d.intent !== d.title && said(d.intent));
   }
   private static plain(s: string): string { return s.replace(/[\u2018\u2019]/g, '\'').replace(/\s+/g, ' ').trim(); }
   // What a row means to do (rule 5), as the census reads it: its act's operator, so that lighting a torch and a candle
