@@ -736,3 +736,8 @@ Feature: Fights that cost
     Spec: test/features/conflict/fights-foretold.pin.test.ts
     In: Conflict › One fact, one reckoning
     Test: says a light lit changed what is heard beyond the crossing
+
+  Scenario: tells a level earned in a command's first fight where the command is told, and counts both fights' cost
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › One fact, one reckoning
+    Test: tells a level earned in a command's first fight where the command is told, and counts both fights' cost
