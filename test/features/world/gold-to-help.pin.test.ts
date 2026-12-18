@@ -199,7 +199,9 @@ describe('World › The leave carries the aim on', () => {
 // OR-10191): what the banner claims there, of the deep and of a healer, the world bears out.
 describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
-    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_adit_adit', back: [ImpatientWalk.unfound, []],
+    // Ten golds end at the adit's mouth, its wolves met there and fought, not yet in the adit (re-pinned 26 December:
+    // 1dc82d6b7, OR-10211, the mouth's banner the rest lying past the company until it goes on in, as it does after).
+    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_adit_mouth', back: [ImpatientWalk.unfound, []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
   }, 120000);
 });
