@@ -716,3 +716,8 @@ Feature: Fights that cost
     How: the fast combat simulation (OR-8477) reads each pressure's effect on the acts that win; the spell families'
       laws (OR-9692) are what a pressure tests
     When: M22-gamma, Game
+
+  Scenario: says nothing where two blows landed whole, and names one of a people
+    Spec: test/features/conflict/fights-turn.pin.test.ts
+    In: Conflict › A fight blows cannot win has a turn in it
+    Test: says nothing where two blows landed whole, and names one of a people
