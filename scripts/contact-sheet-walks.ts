@@ -98,7 +98,9 @@ export class SheetWalks {
   // OR-1975): the calling a mage's (the first spells' page then comes), the spells the page offers taken as they are,
   // the rest the first card shown; a people's page and a sign read on the way; the review before setting out.
   static async creation(run: SheetRun): Promise<void> {
-    const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=a1', reduced: run.reduced });
+    // The opening told apart (?opening), as a player is told it: its pages over the dark (OR-10160).
+    const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?world=a1&opening',
+      reduced: run.reduced });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, 'make', driver);
     if (!await cam.step('first', 'Creation: its first page', () =>
@@ -125,6 +127,18 @@ export class SheetWalks {
         await page.waitForSelector('[data-option="set-out"][data-taken]', { timeout: 2000 });
       });
     await taken;
+    // The opening's pages, each read and gone on from by its one row (the lines told over the dark while the world was
+    // drawn, held until read: OR-10160).
+    for (let n = 0; n < 4 && !cam.broken; n++) {
+      const up = await page.waitForSelector('.stage[data-mode="prologue"], .stage[data-mode="explore"]',
+        { timeout: 120000 }).then(() => page.locator('.stage[data-mode="prologue"]').count()).catch(() => 0);
+      if (!up) { break; }
+      await cam.step(`dark-${n + 1}`, `The opening over the dark: its page ${n + 1}`, () =>
+        page.waitForSelector('[data-mode="prologue"] .go-on:not([disabled])', { timeout: 30000 }));
+      await page.waitForTimeout(1600);
+      await page.click('[data-mode="prologue"] .go-on');
+      await page.waitForTimeout(400);
+    }
     await cam.step('opening', 'The first place, as the life just made', () =>
       page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }));
     await page.close();
