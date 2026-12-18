@@ -225,7 +225,10 @@ export class FightStage {
           // Xyn at 10 of 14, bleeding, had been "unhurt" (Mission 20's fourth round, F 74).
           : f.hp < f.maxHp ? `${f.name} ${f.hp} of ${f.maxHp}` : `${f.name} unhurt`;
     });
-    const aim = Followed.of(frame.screen);
+    // Still to do only as it stood when the fight began: an aim come of what followed the fight (the half of the
+    // toll-silver counted out, untold until Go on) is told with its cause on the page after, never here before it
+    // ("You have the 50 coin you owe Myriil" over a purse of 21: careful-reader-v3-3, P75, OR-10122).
+    const now = Followed.of(frame.screen), aim = now === app.state.fight?.aim ? now : undefined;
     return <div className="aftermath" data-region="aftermath" data-fresh={fresh || undefined}>
       <p><span className="label">What it cost</span>{Typography.curl(cost.join(' · '))}</p>
       {aim && <p><span className="label">Still to do</span>{Typography.curl(aim)}</p>}

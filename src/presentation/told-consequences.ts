@@ -48,7 +48,10 @@ export class ToldConsequences {
     for (const c of things) { by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] }); }
     return [...by].map(([who, { owner, names }]) => {
       const you = solo || who === campaign.playerActor;
-      return `${you ? 'you' : owner} ${you ? verbs[0] : verbs[1]} ${Words.listed(this.counted(names))}`;
+      // Said of one of the company by name, a thing called "your" is "the": "Gytha gathers your shortbow" had mixed
+      // the persons (careful-reader-v3-3, P41: OR-10129).
+      const named = you ? names : names.map(n => n.replace(/^your /i, 'the '));
+      return `${you ? 'you' : owner} ${you ? verbs[0] : verbs[1]} ${Words.listed(this.counted(named))}`;
     });
   }
   private static held(held: readonly Held[]): string[] {

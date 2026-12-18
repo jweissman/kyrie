@@ -68,6 +68,24 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
     expect(FightTurn.grind([...rounds, swing(0, false, 6), swing(1, false, 6), swing(1, false, 6), swing(2, false, 6),
       swing(2, true, 6), bite(2)], [w, ...foes])).toBeUndefined();
   });
+  // Captain Morrow at the mill (careful-reader-v3-3, P65: OR-10127): two blows landed whole and three missed beside
+  // them had read "Your blows barely bite it" under the reckoning that the company should beat him. Blows landed whole
+  // bite; and one of a people is named, never "it".
+  it('says nothing where two blows landed whole, and names one of a people', () => {
+    const w = warrior(), morrow = warrior('m'), round = (turn: number): CombatEvent => ({ type: 'initiative', turn,
+      order: [] });
+    morrow.team = 'goblins';
+    const swing = (turn: number, success: boolean): CombatEvent => ({ type: 'attack', turn, actor: w.id,
+      target: morrow.id, die: success ? 15 : 3, need: 14, toHit: 0, armorClass: 10, weapon: 'shortbow', success,
+      critical: false });
+    const bite = (turn: number, resistance = 0): CombatEvent => ({ type: 'damage', turn, actor: w.id, target: morrow.id,
+      rolled: 7, amount: 7, hp: morrow.hp, modifiers: { bonus: 0, resistance, reduction: 0 } });
+    const rounds = [round(0), round(1), round(2)];
+    expect(FightTurn.grind([...rounds, swing(0, true), bite(0), swing(1, false), swing(1, true), bite(1),
+      swing(2, false), swing(2, false)], [w, morrow])).toBeUndefined();
+    expect(FightTurn.grind([...rounds, swing(0, true), bite(0, 0.5), swing(1, true), bite(1, 0.5), swing(2, false)],
+      [w, morrow])).toBe(`Your blows barely bite ${morrow.name}: you could fall back.`);
+  });
   it('says nothing of it where the blows bite (zombies), nor before the third round', () => {
     for (const s of seeds) {
       const b = third('zombie', s);

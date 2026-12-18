@@ -197,8 +197,10 @@ you have yet to hear Wenna's plan: not knows(you, plan)
 it is before noon: day(clock) <= 1 and hour(clock) < 12
 the mill is free of Morrow: not holds(captain, yard)
 Aled is still below: not noosed(miller) and not (memberOf(?m, miller) and slain(?m))
-Aled is up: able(miller)
-Aled is down: not able(miller)
+// Gone with the company, Aled is up by his body there (joinedAs), not by his own group, which is empty once he joins
+// (able): he had been laid by his mill standing (careful-reader-v3-3, P76: OR-10123).
+Aled is up: able(miller) or (joinedAs(?m, miller) and awake(?m))
+Aled is down: not able(miller) and not (joinedAs(?m, miller) and awake(?m))
 you face the draught: not sheltered(you)
 Morrow has yet to hear you: not lightSeen(you)
 the mill is not yet won back: not knows(you, freed_mill)
@@ -234,6 +236,7 @@ Morrow was broken by your hand: beaten(you) or penned(you)
 the store-keeper has yet to hear of you: not knows(you, shut)
 the store-keeper will not deal with you: refusesService(storekeeper, you)
 the store-keeper deals with you again: not refusesService(storekeeper, you)
+you are with the store-keeper: at(you, ?p) and at(storekeeper, ?p)
 ---
 ## Stakes
 // The knot (OR-8733, OR-8734): its incidents interlock: the rats before the means, the means before Wenna, said here
@@ -297,7 +300,7 @@ THE TOLL-SILVER: the toll-silver, toll silver (nowhere)
 ## Cast
 // For the world builder: a miller and his daughter as warriors is the old Kyr's choice, kept so that play is the same
 // (OR-8097); a calling of their own (a commoner's) wants the fights at the mill weighed again.
-CAPTAIN MORROW: Captain Morrow, a sell-sword captain who rode all night for the toll-silver, in mail under a red coat gone brown with road dirt (in the yard)
+CAPTAIN MORROW: Captain Morrow, a sell-sword captain in mail under a red coat gone brown with road dirt (in the yard)
     a human warrior of the fourth level, in chainmail, with a battleaxe; he; territorial, keeps the yard; yields; worth 60 experience
     holds the yard; has spoken to you
     warns: Captain Morrow turns from the wheel, his axe already out.
@@ -482,7 +485,7 @@ SCENE THE CELLAR at cellar
 * when the bell-rope is cut and Aled is with you:
     ALED. Now they can sleep till Michaelmas.
 * Lift the wheel-pit flags and dig [when you know where the silver lies and the rats are dealt with and the silver is still under the floor and Morrow holds the mill; 20 minutes; about: The lord's share of forty years of tolls lies under the wheel-pit floor.]
-    *Under the flags, a sack of black pennies, forty years of them.*
+    *Under the flags, a sack of black pennies: the Hales' tolls, forty years of them.*
     (you dig up the toll-silver) -> back
 * Slip out through the wheel-slot to the ford [when your gear is back and Morrow holds the mill and the wheel-slot is untried; stealth against the slip 13; 10 minutes; cost: Morrow stands at the wheel overhead. Seen, you are pitched into the ford. Either way, Aled is left to Morrow's noose.]
     success: *Out on the paddles, down into the race. Over your head Morrow whistles at his noose. The ford takes you to the road below the mill.* (you are on the road below the mill) -> back
@@ -503,7 +506,7 @@ SCENE THE YARD at yard
 * when you are in the yard and Wenna is with you and Morrow holds the mill and the bell-rope is cut:
     WENNA. Shout for your six, Morrow. They're asleep, and the bell-rope's on the cellar floor.
 * when you are in the yard and Aled is with you and the bell-rope is cut and Morrow holds the mill:
-    ALED. Get off my mill, Morrow. Shout all you like. The bell won't ring for you today.
+    ALED. Get off my mill, Morrow.
 * when you are in the yard and Aled is with you and Morrow holds the mill:
     MORROW. Cut loose, miller? Then I'll hang you from the rim myself.
 * when you are in the yard and Morrow holds the mill and your reason is the loft and Kell got away:
@@ -556,7 +559,7 @@ SCENE THE YARD at yard
 * when you have beaten Morrow and you are in the yard and Aled is free and Wenna is with you and the silver is still under the floor:
     ALED. Forty years of tolls.
     *Aled lifts the wheel-pit flags and drags the sack out.*
-    ALED. Half is yours. And Wenna goes where she likes. She always did. (+30 gold)
+    ALED. Half is yours. And Wenna goes where she likes. (+30 gold)
 * when you talked Morrow round and you are in the yard and Aled is free and the silver is still under the floor:
     ALED. You told him it was the lord's share. Then the lord's reeve can count it.
     *Aled presses a purse into your hand.*
@@ -568,10 +571,14 @@ SCENE THE YARD at yard
 * when you have beaten Morrow and you are in the yard and Aled is free and you carry the toll-silver:
 
     ALED. You had it up already, and still fought him for it.
-    *Aled opens the sack.*
+    *Aled counts half the sack into your hand.*
     ALED. Half is yours. (-1 toll_silver) (+30 gold)
 ---
 SCENE AS THE DAY GOES ON
+// The riders' word come to the one who paid for their ride, said as the company stands before him (OR-10125:
+// careful-reader-v3-3, P85: "Myriil will hear of you" had never landed, and the price came with no reason).
+* when the store-keeper will not deal with you and you are with the store-keeper:
+    STOREKEEPER. Morrow's riders came through. Fifteen for his horses, or you buy nothing.
 // The pit's dry straw a bed once the grate is open over it (OR-8805, a cold play: beaten by the race rats, a life had
 // stood at one hit point in the cellar with nowhere to lie up): a rest there mends, at the hours it costs.
 * when the grate is forced and the pit is not yet a bed:
@@ -589,7 +596,7 @@ SCENE AS THE DAY GOES ON
 * when Morrow is gone and Aled is with you and Aled is down:
     *You lay Aled by his mill.* (Aled stays at his mill)
 * when Morrow is gone and Wenna is with you:
-    WENNA. They rode for {town}. I'm coming. I want to see where they stop.
+    WENNA. They rode for {town}. I'm coming.
 * when Aled is dead and you are in the mill and you are not caged and you are out of the yard and Morrow holds the mill: [teaches hanged]
     *Overhead, the wheel creaks once under a weight.*
 * when Aled is dead and you are caged and the grate is still bolted: [teaches hanged]

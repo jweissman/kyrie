@@ -2183,7 +2183,7 @@
     "test/small/tiny-horizon.test.ts": 2013,
     "test/small/title-ways.test.ts": 21,
     "test/small/told-budget.test.ts": 729,
-    "test/small/told-contract.test.ts": 950,
+    "test/small/told-contract.test.ts": 1300,
     "test/small/told-once-light.test.ts": 366,
     "test/small/told-typed.test.ts": 945,
     "test/small/toll-stops-once.test.ts": 1494,
@@ -2496,6 +2496,8 @@
     "test/small/spread-arguments.test.ts": 420,
     "test/save-codec-stack.test.ts": 900,
     "test/small/beyond-the-hex.test.ts": 1100,
-    "test/small/graph-moves.test.ts": 1080
+    "test/small/graph-moves.test.ts": 1080,
+    "test/small/book-put-away-first.test.ts": 410,
+    "test/small/aftermath-aim-held.test.ts": 380
   }
 }

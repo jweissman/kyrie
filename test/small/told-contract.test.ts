@@ -100,3 +100,27 @@ describe("a row's promise", () => {
       'Spar with Tam: forecast fair ("You should beat him."); the fight ended goblins, elimination']);
   });
 });
+
+// A bargain struck with the company is kept in an aim that names the other side (OR-10066; careful-reader-v3-3,
+// P118-121: Garrick Thorne's wolves for twelve coin had been the talk's words alone, in no aim).
+describe('a bargain struck', () => {
+  const deal = (kept: boolean) => `${yard}
+  Action strike(actor: group, site: place) "Shake on it with Tam" {
+    Requires at(actor, site) and at(actor, yard) and not inDebtTo(tam, party).
+    On success { Assert inDebtTo(tam, party). }
+    Result "Tam spits on his palm.".
+  }${kept ? `
+  Objective tam_owed when inDebtTo(tam, party) toward tam "Tam owes you a cart-ride.".` : ''}`;
+  const struck = async (kept: boolean) => {
+    const t = await Tiny.start(deal(kept), { horizon: ['belongings'], party }), c = t.campaign;
+    const event = await Played.leg(t.session, act(t, /strike/));
+    return ToldContract.bargains(c, event, ScreenModel.build(c)).map(b => b.change);
+  };
+  it('is untold where no aim names the other side', async () => {
+    expect(await struck(false)).toEqual(['a bargain struck with t__tam, kept in no aim']);
+  });
+  it('is kept where an aim does', async () => {
+    expect(await struck(true)).toEqual([]);
+  });
+});
+

@@ -1,4 +1,5 @@
 import type { CombatEvent, Fighter } from './model';
+import { CharacterFacts } from './rules/character-facts';
 
 // A fight the company cannot win by blows, seen in the fight itself once it has run a few rounds (OR-1858; cold round
 // D4: three banshees resisting every weapon the company had, some sixteen rounds of misses and blunted blows, the
@@ -22,11 +23,19 @@ export class FightTurn {
     const foes = fighters.filter(f => f.team !== 'fighters' && !f.summoner), against = new Set(foes.map(f => f.id));
     const blows = FightTurn.told(events, ours, against), landed = blows.filter(b => b.landed);
     if (!FightTurn.biting(landed, this.landed) && !FightTurn.biting(blows, this.blows)) { return undefined; }
+    // Blows that landed whole are blows that bite, whatever was missed beside them: Captain Morrow, hit for seven twice
+    // and healed once, had been "barely bitten" under the reckoning "you should beat him" (careful-reader-v3-3, P65:
+    // OR-10127).
+    if (landed.filter(b => b.shrugged < 0.5).length >= this.landed) { return undefined; }
     const standing = foes.filter(f => f.hp > 0), strength = standing.reduce((t, f) => t + f.hp, 0);
     if (!standing.length || strength * 2 <= foes.reduce((t, f) => t + f.maxHp, 0)) { return undefined; }
+    // One of a people is named, as the reckoning names them (DangerSense.judge), never "it".
+    const one = standing.length === 1 && CharacterFacts.given.ancestries()[standing[0]!.raceId]
+      ? standing[0]!.name.split(', ')[0] : undefined;
     return standing.length > 1
       ? 'Your blows barely bite them, and they keep most of their strength: you could fall back.'
-      : 'Your blows barely bite it, and it keeps most of its strength: you could fall back.';
+      : one ? `Your blows barely bite ${one}: you could fall back.`
+        : 'Your blows barely bite it, and it keeps most of its strength: you could fall back.';
   }
   // Each blow of the company's on its foes, by how little of it told: one landed, the share of it shrugged off (a blow
   // that lands is its damage); one turned by the foe's evasion, concealment or an image, nothing; one missed where it

@@ -1,4 +1,6 @@
-import type { Campaign } from '../campaign/campaign';
+import type { Campaign, CampaignEvent } from '../campaign/campaign';
+import type { BattleState } from '../model';
+import { CombatPresenter } from './combat-presenter';
 
 // What a fight opens on, one rule for the page and the runner: what was seen and said in the moment the company was
 // set upon, if it was ("The agile ghouls come at you without a sound."), never what was told before the command that
@@ -10,7 +12,10 @@ import type { Campaign } from '../campaign/campaign';
 export class FightBegun {
   static lines(campaign: Campaign, since: number, doing?: string): string[] {
     const history = campaign.history, last = history.length > since ? history.at(-1) : undefined;
-    const seen = [...(last?.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
+    // A try that failed into the fight is said by its roll first, as a word said is (Spoken.rolled): "Tell Morrow he
+    // has no right · likely" had opened on his laugh and his axe, no roll said (careful-reader-v3-3, OR-10120).
+    const seen = [...last ? this.rolls(campaign, last) : [],
+      ...(last?.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
       ...(last?.response ? [last.response] : [])];
     // A line said within another is said once, in the other: a band drawn out came "at you without a sound" as the
     // world's event, and again as the last words of the draw-out's result under it (OR-2965: cold rounds D1 and D2).
@@ -20,5 +25,18 @@ export class FightBegun {
     const fell = doing && /^(?:Attack|Fight) (.+)$/.exec(doing)?.[1];
     if (fell) { return [`You fall on ${fell.replace(/^(?:a|an) /, 'the ')}.`]; }
     return doing && !/^(Attack|Fight)\b/.test(doing) ? [`You ${doing.charAt(0).toLowerCase()}${doing.slice(1)}.`] : [];
+  }
+  // The checks an act made before any fight of its own, each as its roll is told (CombatPresenter's check).
+  static rolls(campaign: Campaign, event: CampaignEvent): string[] {
+    const combat = event.combat ?? [], fought = combat.findIndex(e => e.type === 'initiative');
+    const checks = combat.slice(0, fought < 0 ? combat.length : fought).filter(e => e.type === 'check');
+    if (!checks.length) { return []; }
+    const ids = checks.flatMap(e => 'actor' in e && e.actor ? [e.actor] : []);
+    const state = { combatants: ids.map(id => ({ id, name: this.named(campaign, id) })) } as unknown as BattleState;
+    return checks.map(e => CombatPresenter.format(e, state));
+  }
+  private static named(campaign: Campaign, id: string): string {
+    return campaign.readout?.creatures.find(c => c.id === id)?.name
+      ?? campaign.module?.entities.find(e => e.id === id)?.name.split(', ')[0] ?? id;
   }
 }

@@ -8,6 +8,7 @@ import { Narrator, type ExchangeLine } from '../../src/presentation/narrator';
 import type { CombatEvent } from '../../src/model';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { PlayerView, type PlayerSnapshot } from '../../src/presentation/player-view';
+import { FightBegun } from '../../src/presentation/fight-begun';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -28,6 +29,11 @@ import { PlayerView, type PlayerSnapshot } from '../../src/presentation/player-v
 //   moved by other than the row's cost; a fight said to be a bout (Reckoning.bout) in which someone is killed, or
 //   fought on past its first fall; and a fight forecast won (slight, fair, or "likely": hard) that the company lost
 //   or fled.
+// And two more untold (the careful reader's third run, careful-reader-v3-3, OR-10066): a roll the act made, not
+// drawn where its fight is told on a page of its own (the fight's opening, FightBegun, and what is told after it, as
+// the page tells them: "Tell Morrow he has no right · likely" had opened on his axe, no roll said); and a bargain
+// struck with the company (inDebtTo, either way), kept in no aim that names the other side (Garrick's wolves, twelve
+// coin, had been the talk's words alone).
 export type ToldKind = 'untold' | 'false' | 'lie';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
@@ -52,7 +58,7 @@ export class ToldContract {
     noted?: ReadonlySet<string> }): ToldBreach[] {
     const { lines, screen, noted = new Set<string>() } = told;
     const untold = ToldContract.untold(c, event, { lines, observed: screen.observed, noted });
-    return [...untold, ...this.lies(c, event, lines)];
+    return [...untold, ...ToldContract.bargains(c, event, screen), ...this.lies(c, event, lines)];
   }
   after(c: Campaign, screen: Screen): ToldBreach[] {
     const now = ToldContract.present(c, screen), was = this.standing;
@@ -64,11 +70,43 @@ export class ToldContract {
   turn(c: Campaign, at: { from: number; snapshot: PlayerSnapshot; screen: Screen }): ToldBreach[] {
     const known = new Set(at.snapshot.knowledge.map(k => k.id)), screen = at.screen;
     const noted = new Set(PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id));
-    return [...c.history.slice(at.from).flatMap(event => {
+    return [...c.history.slice(at.from).flatMap((event, i) => {
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);
       const lines = Narrator.leaf(c, screen, { event, feedback, moved: false }).exchange?.lines ?? [];
-      return this.event(c, event, { lines, screen, noted });
+      return [...this.event(c, event, { lines, screen, noted }),
+        ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
     }), ...this.after(c, screen)];
+  }
+  // Each roll the act made before a fight of its own, drawn: where the fight is told on its own page, in what it opens
+  // on (FightBegun, read as the fight began: the story to the event before it) or in what is told after it (the
+  // telling fought, as the page tells it); else in the act's own telling.
+  static unrolled(c: Campaign, event: CampaignEvent, at: { at: number; screen: Screen;
+    feedback: ReturnType<typeof ActionFeedbackView.read>; lines: readonly ExchangeLine[] }): ToldBreach[] {
+    const rolls = FightBegun.rolls(c, event.prelude ? { ...event, combat: event.combat.slice(0, event.prelude.fought) }
+      : event);
+    if (!rolls.length) { return []; }
+    let telling = at.lines.map(l => l.text);
+    if (event.combat.some(e => e.type === 'initiative')) {
+      const before = { history: c.history.slice(0, at.at), readout: c.readout, module: c.module } as unknown as
+        Campaign;
+      const opened = FightBegun.lines(before, Math.max(0, at.at - 1));
+      const feedback = ActionFeedbackView.fought(at.feedback, [], [], opened);
+      const after = Narrator.leaf(c, at.screen, { event, feedback, moved: false }).exchange?.lines ?? [];
+      telling = [...opened, ...after.map(l => l.text)];
+    }
+    return rolls.filter(r => !telling.some(t => t.includes(r)))
+      .map(r => ({ kind: 'untold' as const, act: event.action, change: `a roll made, not drawn: ${r}`, telling }));
+  }
+  // A bargain struck with the company, either way (inDebtTo), is kept in an aim that names the other side.
+  static bargains(c: Campaign, event: CampaignEvent, screen: Screen): ToldBreach[] {
+    const company = c.playerActor ?? '', ours = new Set([company, ...this.with(c.world, company)]);
+    const aims = (screen.aims ?? []).map(a => a.text).join(' ');
+    return Delta.facts(EventDelta.of(event), 'inDebtTo').flatMap(([a, b]) => {
+      const other = ours.has(a!) ? b : ours.has(b!) ? a : undefined;
+      const name = other && c.module.entities.find(e => e.id === other)?.name.split(', ')[0];
+      return name && !aims.includes(name) ? [{ kind: 'untold' as const, act: event.action,
+        change: `a bargain struck with ${other}, kept in no aim`, telling: [aims] }] : [];
+    });
   }
   // A breach as a walker's log says it: the act, the change, and the telling.
   static said(b: ToldBreach): string {

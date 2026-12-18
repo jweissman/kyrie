@@ -1,0 +1,5 @@
+revision: 2af563c6
+world: talirawe
+viewport: 1280x800
+render: painted
+begun: 2026-12-18T04:06:15.756Z

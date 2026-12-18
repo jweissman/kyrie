@@ -64,7 +64,9 @@ describe('the mill told true again', () => {
     const slain = String.raw`\(memberOf\(\?m, miller\) and slain\(\?m\)\)`;
     expect(lowered).toMatch(new RegExp(`Observe yard_\\d+ at yard when ${slain}[^\\n]*hangs from the rim`));
     expect(lowered).not.toMatch(/dead\(miller\)/);
-    expect(lowered).toMatch(/Event aled_cuts_the_noose[^\n]*\(able\(miller\)\)/);
+    // Up by his own group, or, gone with the company, by his body there (OR-10123: a joined group is never able).
+    expect(lowered).toMatch(
+      /Event aled_cuts_the_noose[^\n]*\(able\(miller\) or \(joinedAs\(\?m, miller\) and awake\(\?m\)\)\)/);
     expect(lowered).not.toMatch(/the riders laugh/);
   });
   it('teaches the threat by what is heard: the whisper in the dark and Morrow at the grate (OR-10046)', () => {

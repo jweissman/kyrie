@@ -1,3 +1,4 @@
+import { Followed } from './followed';
 import type { BookData } from '../../src/presentation/books';
 import { BooksSeasoned } from './books-seasoned';
 import type { BallFrom } from '../../src/creation/opening-pages';
@@ -61,6 +62,8 @@ export type Phase = 'title' | 'begin' | 'closed' | 'game' | 'ball' | 'options' |
 // low: the least each of the company came to in it, so that one hurt and healed is not said to be unhurt.
 export interface FightMark {
   seen: number; hp: Record<string, number>; first: boolean; began?: Record<string, number>; low?: Record<string, number>;
+  // The aim followed as the fight began (see FightStage.Aftermath).
+  aim?: string;
 }
 export interface AppState {
   // The engine stalled, as the watchdog tells it (OR-9661): said over the page, with a way to begin again.
@@ -237,7 +240,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     } else if (message.kind === 'frame') {
       BooksSeasoned.mark(message.frame);
       const combat = message.frame.combat, fight = combat ? this.state.frame?.combat ? this.state.fight
-        : { seen: 0, hp: {}, first: true, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])) } : undefined;
+        : { seen: 0, hp: {}, first: true, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])),
+          ...ReaderApp.aimed(message.frame) } : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
         examined: undefined, charted: undefined,
@@ -246,6 +250,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         void this.earn();
       }
     }
+  }
+  private static aimed(frame: Frame): { aim?: string } {
+    const aim = Followed.of(frame.screen);
+    return aim ? { aim } : {};
   }
   private keeping: Promise<void> = Promise.resolve();
   // Every game the engine sent kept as far as it goes: what Continue opens is the last of them (see carryOn).
@@ -497,25 +505,30 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       .scene?.subjects ?? [];
     return this.state.open.filter(id => subjects.some(s => s.kind !== 'thing' && s.choices.some(c => c.id === id && c.children)));
   }
-  readonly back = () => {
-    const s = this.state;
-    if (s.frame?.combat?.outcome) { this.onward(); }
-    else if (s.help) { this.setState({ help: false }); }
-    else if (s.exploring) { this.setState({ exploring: undefined }); }
-    else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && this.menu.talk) {
-      this.choose(this.menu.choices.find(c => c.id === TalkQuestion.back) ?? this.menu.talk.leave);
+  readonly back = () => { ReaderApp.backOf(this); };
+  // A book page up (the character, the pack, the notes) is put away first, the scene coming back as it stood beneath
+  // it: a row unfolded under the book (the lenses opened before the character was) had been folded by the book's own
+  // way back, out of sight, so that "← the oubliette under the mill" did nothing (careful-reader-v3-3, P35: OR-10121).
+  static backOf(app: ReaderApp): void {
+    const s = app.state;
+    if (s.frame?.combat?.outcome) { app.onward(); }
+    else if (s.help) { app.setState({ help: false }); }
+    else if (s.exploring) { app.setState({ exploring: undefined }); }
+    else if (s.view !== 'here' && s.view !== 'map') { app.setState({ view: 'here', cursor: 0 }); }
+    else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
+      app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? app.menu.talk.leave);
     }
-    else if (s.open.length) { this.setState({ open: s.open.slice(0, -1), cursor: 0 }); }
+    else if (s.open.length) { app.setState({ open: s.open.slice(0, -1), cursor: 0 }); }
     // The map raised over a town or a building: a hex chosen on it let go of, then the map put away (a cold player could
     // not leave it by Escape: Mission 20's third round). Out in the wild country the map is the place itself.
-    else if (s.outdoors && s.frame && !WorldStage.wild(s.frame.screen)) { this.outdoor(false); this.setState({ charted: undefined }); }
-    else if (s.outdoors && s.charted?.id) { this.setState({ charted: undefined }); }
-    else if (s.view !== 'here') { this.setState({ view: 'here', cursor: 0 }); }
-    else if (this.attention.kind === 'person' && this.menu.talk) { this.choose(this.menu.talk.leave); }
-    else if (s.examined) { this.setState({ examined: undefined, cursor: 0 }); }
+    else if (s.outdoors && s.frame && !WorldStage.wild(s.frame.screen)) { app.outdoor(false); app.setState({ charted: undefined }); }
+    else if (s.outdoors && s.charted?.id) { app.setState({ charted: undefined }); }
+    else if (s.view !== 'here') { app.setState({ view: 'here', cursor: 0 }); }
+    else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(app.menu.talk.leave); }
+    else if (s.examined) { app.setState({ examined: undefined, cursor: 0 }); }
     // Nothing nearer to go back to: the game's own page (OpeningPages.game, OR-4480), the way out of play.
-    else { this.pause(); }
-  };
+    else { app.pause(); }
+  }
   // The game's page over play, as its quiet mark and Escape open it (OR-4480); Continue comes back to play as it stood.
   readonly pause = () => { if (this.state.frame) { this.setState({ phase: 'game', help: false }); } };
   show(asked: View, who?: string) {

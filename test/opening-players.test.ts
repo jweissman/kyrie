@@ -17,6 +17,11 @@ import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { DangerSense } from '../src/presentation/danger-sense';
 import type { CreatureStore } from '../src/creature-store';
+import { PlaySession } from '../src/session/play-session';
+import { FightBegun } from '../src/presentation/fight-begun';
+import { PlayerView } from '../src/presentation/player-view';
+import { Creation } from '../web/engine/creation';
+import { ToldContract } from './support/told-contract';
 
 // The opening's successive revelations (OR-441) played by the cheap players of the acceptance ladder, out of the adit:
 // the gold-follower (the autoplay laboratory's gold temper, every step checked by its invariants), and a cold walk that
@@ -552,4 +557,69 @@ describe("World › Wenna's knowledge, paced", () => {
     await sourced(j, 'Ask Wenna about Morrow');
     expect(known(j)).toEqual(['tollpit', 'plan', 'charter', 'band', 'lawless']);
   }, 60000);
+});
+
+// The careful reader's third cold run (2026-12-25-careful-reader-v3-3: talirawe, Gytha, a hero ranger of the Fox, of
+// the debt origin, begun in the oubliette), replayed headless on its path from the yard on, where every failure was:
+// - OR-10122: the debt is told over the dark as the life begins (its premise named the creditor by an import the
+//   world fills, so the origin's opening was never made and the dark told every life Wenna's whisper alone);
+// - OR-10120: the try at Morrow that failed into his fight opens it on its roll ("likely", and no roll said);
+// - OR-10123: Aled, standing, stays at his mill in words that say so (he had been "laid by his mill");
+// - OR-10124: the toll-silver's half counted into the company's hand, the sack Aled's;
+// - OR-10125: the riders' word comes to the one who paid for their ride, and Wenna claims nothing the world keeps not;
+// - OR-10126: Garrick's wolves, twelve coin, kept among the aims; OR-10129: one of the company named gathers "the";
+// and at every turn the telling's contract holds (ToldContract, OR-10066: a roll, a bargain).
+const third = async (): Promise<Journey> => (await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin',
+  'debt', '--as', 'human/ranger/Gytha', '--standing', 'hero', '--opening', 'oubliette']))).journey;
+describe('the careful reader\'s third run, replayed', () => {
+  it('tells the debt over the dark as the life begins', async () => {
+    const debt = (await Creation.origins('talirawe'))?.find(o => o.id === 'debt');
+    expect(debt?.opening?.beats[0]).toMatch(/^You owe Myriil fifty coin, for .+, lost at the ford last spring\./);
+  }, 60000);
+  it('says the roll, the silver, Aled, the riders and Garrick\'s wolves, the telling\'s contract held', async () => {
+    const j = await third(), c = j.campaign, contract = new ToldContract(), breaches: string[] = [];
+    const turn = async (play: () => Promise<unknown>, label: string) => {
+      const from = c.history.length, snapshot = PlayerView.observe(c);
+      contract.before(ScreenModel.build(c));
+      await play();
+      breaches.push(...contract.turn(c, { from, snapshot, screen: ScreenModel.build(c) })
+        .map(b => `${label}: ${ToldContract.said(b)}`));
+    };
+    const played = async (...steps: (string | [string, 'pass' | 'fail'])[]) => {
+      for (const step of steps) {
+        const [words, roll] = typeof step === 'string' ? [step, undefined] : step;
+        j.roll(roll);
+        try { await turn(() => j.play(words), words); } finally { j.roll(); }
+      }
+    };
+    await played(['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
+      ['Ask Wenna how to get out', 'pass'], 'Bank the fire', ['Take Kell as he steps off the ladder', 'pass'],
+      'To the wheel-race cellar', 'Cut Aled Hale loose', 'Gather up what lies here');
+    // One of the company named gathers "the" things, never "your" (OR-10129).
+    expect([/Gytha gathers the \w/.test(j.latest), /gathers your/.test(j.latest)]).toEqual([true, false]);
+    for (let n = 0; n < 12 && j.offers('Attack'); n++) { await played('Attack'); }
+    await played('Take the iron bar off the wheel-shaft', 'Lever up the race-grating', 'Cut the bell-rope',
+      'Lift the wheel-pit flags and dig', 'Up to the mill yard', ['Tell Morrow the silver lies', 'fail']);
+    // Morrow's patience spent by the first try, the second, failed, brings him on: the fight opens on its roll.
+    let opened: string[] | undefined;
+    const since = c.history.length;
+    j.roll('fail');
+    try {
+      await turn(() => j.fight('Tell Morrow he has no right', battle => {
+        opened ??= FightBegun.lines(c, since, 'Tell Morrow he has no right to the mill');
+        return PlaySession.auto(battle);
+      }), 'Tell Morrow he has no right');
+    } finally { j.roll(); }
+    expect(opened?.[0]).toMatch(/fails the persuasion check \(d20 1 /);
+    expect([/Aled cuts the noose down from the wheel and stays by his mill/.test(j.latest),
+      /You lay Aled by his mill/.test(j.latest), j.holds('travelsWith', 'oubliette__miller', 'party'),
+      /Aled counts half the sack into your hand/.test(j.latest), /see where they stop/.test(j.latest)])
+      .toEqual([true, false, false, true, false]);
+    await played("To Myriil's store");
+    expect(j.latest).toMatch(/Morrow’s riders came through\. Fifteen for his horses/);
+    await played('Pay Myriil your debt', 'To the market-place', "To Arannis's house",
+      ["Watch Garrick Thorne's sword hand", 'pass'], 'Ask Garrick Thorne about his hand');
+    expect(j.screen().aims?.map(a => a.text)).toContain("Kill the hollow's wolves for Garrick Thorne: twelve coin.");
+    expect(breaches).toEqual([]);
+  }, 120000);
 });

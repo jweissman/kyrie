@@ -128,6 +128,10 @@
       Assert inDebtTo({t}_th_garrick, actor). Set owes({t}_th_garrick, actor) to 12. Assert knows(actor, {t}_th_wolves_known).
     }
   }
+  // The bargain kept among the aims (OR-10126: careful-reader-v3-3, P118-121: his offer had been the talk's words
+  // alone, the job in no aim and no row to take it up).
+  Objective {t}_th_wolves_aim when inDebtTo({t}_th_garrick, party) and able({t}_th_wolves) toward {t}_th_hollow "Kill the hollow's wolves for Garrick Thorne: twelve coin.".
+  Objective {t}_th_pelts_aim when inDebtTo({t}_th_garrick, party) and not able({t}_th_wolves) toward {t}_th_garrick "Take the pelts to Garrick Thorne.".
   Topic {t}_th_why with {t}_th_garrick "Ask Garrick Thorne why he will not go himself" when knows(actor, {t}_th_wolves_known) once {
     Says "'See this!' says Garrick Thorne, holding up the shaking fist. 'I'd drop the sword at the sight of a wolf. Every child in {town} would see their hero on his back!'".
   }

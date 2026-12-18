@@ -1,0 +1,140 @@
+> look
+> look
+> shot
+> press A woman
+> press The Fox
+> press The Lantern
+> press The Ship
+> press The Fox
+> press The Fox
+> press Hero
+> press Aristocrat
+> press Prince
+> press Hero
+> press Hero
+> press Ranger: what
+> shot
+> press #13
+> press Gytha
+> shot
+> press Gytha
+> hold Set out into Greengrove
+> shot
+> press Talk to Wenna
+> press Ask Wenna about the toll
+> press Ask Wenna Hale to go on
+> press Ask Wenna about Morrow
+> press Ask Wenna who
+> press Ask Wenna how
+> press Ask again
+> press Take your leave
+> press Feel through the straw
+> press Turn your back
+> press Strike a match
+> shot
+> press Ask Wenna how to get out
+> press Ask Wenna Hale to go on
+> press Take your leave
+> press The lenses
+> press #4
+> press Search here
+> press Your character
+> press #1
+> press Bank the fire
+> key Escape
+> press Bank the fire
+> press Take Kell
+> press To the wheel-race
+> press Cut Aled
+> press Gather up
+> press The race rats
+> shot
+> press Turn back
+> press Your character
+> key Escape
+> press Attack the race rats
+> shot
+> press Shoot with the shortbow
+> press #4
+> press Attack with the light flail
+> press Shoot with the shortbow
+> press Go on
+> press Take the iron bar
+> press Lever up
+> press Cut the bell-rope
+> press Your character
+> key Escape
+> press Lift the wheel-pit
+> press Up to the mill yard
+> shot
+> press The lenses
+> press Tell Morrow he has no right
+> press Abilities
+> press Ensnare
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Attack with the handaxe
+> press Shoot with the shortbow
+> press Attack with the light flail
+> press Shoot with the shortbow
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Abilities
+> press Hunter
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Shoot with the shortbow
+> press Go on
+> press Your character
+> key Escape
+> key Escape
+> press Talk: who
+> press CONTINUE
+> press Talk: who is here
+> look
+> press Wenna Hale
+> press Ask Wenna where
+> press Something else
+> press Take your leave
+> press To Myriil
+> press Talk to Myriil
+> shot
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Ask what you owe
+> press Ask what the matter
+> press Ask Myriil to go on
+> press Pay your debt
+> press Take your leave
+> press The compass
+> shot
+> press To the market-place
+> press The lenses
+> press Talk: who is here
+> press Talk to Wat
+> press Ask about the wolf
+> press Take your leave
+> press Talk: who
+> press Wenna Hale
+> press Take your leave
+> press To Arannis
+> press Talk: put away
+> press To Arannis
+> press Talk to Arannis
+> press Say you are going up
+> press Ask what work
+> press Ask whose boots
+> press Ask who drew
+> press Take your leave
+> press Thamior
+> press Ask Thamior to go on
+> press Take your leave
+> press Watch Garrick
+> press Garrick Thorne: his hand
+> press Ask why he will not
+> press Take your leave
+> press Your character
