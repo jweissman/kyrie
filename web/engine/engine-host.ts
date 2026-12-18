@@ -467,12 +467,13 @@ export class EngineHost {
     // tells it apart, before the first place (OWN-17), the chapter heads that, and the place does not say it again,
     // nor why the company came, nor how it came in; the story begins with it, once.
     const chapter = Prologue.title(campaign, screen);
-    const prologue = opening && this.apart ? Prologue.of(campaign, screen, chapter) : undefined;
+    // Or the lines told over the dark while the world was drawn, held as its pages (Prologue.darkly, OR-10160).
+    const prologue = opening && this.apart
+      ? Prologue.of(campaign, screen, chapter) ?? Prologue.darkly(screen, this.made.told()) : undefined;
     // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on the
     // copy its travel question is asked on (TravelQuestion.on).
-    // Or what the wait told over the dark, a stock opening's own first lines: the first place goes on after them.
     const leaf = this.session!.spend('narrate', () => TravelQuestion.on(Narrator.leaf(campaign, screen, this.told,
-      prologue?.opening ?? Prologue.dark(screen, opening && this.apart ? this.made.told() : [])), screen, campaign));
+      prologue?.opening), screen, campaign));
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).
     if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = { ...leaf.exchange, held: true }; }

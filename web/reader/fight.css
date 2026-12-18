@@ -196,7 +196,7 @@
 /* After a fight: what it cost, and what is still to do (PD-13). */
 .fight .aftermath { margin: 14px 0 0; padding: 10px 0 0; border-top: 1px solid var(--edge); display: grid; gap: 6px;
   font: 400 14.5px/1.45 var(--do); color: var(--ivory); }
-.fight .aftermath .label { margin: 0 10px 0 0; display: inline; color: var(--dim); }
+.fight .aftermath .label { margin: 0 6px 0 0; display: inline; color: var(--dim); }
 /* Whom to strike, opened from a card: side by side as the hand's own cards are, not a column that runs under the foot
    of the hand (the owner, 8 November: the second and third rats were out of reach behind "The fight so far"). */
 .fight .moves .opened-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; padding-left: 0; border-left: 0; }

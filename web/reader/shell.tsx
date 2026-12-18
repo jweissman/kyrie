@@ -128,7 +128,8 @@ export class Shell {
   // The way in, as a new game's opening paints it: as its words tell it, and the country the life was chosen over
   // where that is one of its kind (see Scenery.approach); in the dark, none.
   static way(frame: Frame, terrain: string | undefined, seed: string): string | undefined {
-    return frame.screen.dark ? undefined : Scenery.approach(frame.screen, Scenery.country(terrain, seed));
+    return frame.screen.dark || frame.leaf.prologue?.dark || frame.question?.opening?.told.dark ? undefined
+      : Scenery.approach(frame.screen, Scenery.country(terrain, seed));
   }
   // Whether the way in is coming up or is up: the end of setting out, and the opening after it. The painting is then
   // drawn as the opening draws it (stage.css), so that nothing changes under it as the opening's words arrive.

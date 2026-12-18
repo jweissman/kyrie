@@ -19,7 +19,9 @@ export interface Meeting { who: string; name: string; text: string; choices: { l
 // on: the way on from a page read (each beat, and the first aim after), the engine's one row for every client (the
 // owner's play, 27 November, OR-1682: "There's no interaction on the introduction page, even an 'okay…'"): the page
 // had drawn a Continue of its own, and none on the last page while an act was pending.
-export interface Told { title: string; beats: string[]; meeting?: Meeting; aim?: string; pages?: Pages; on: Onward }
+// dark: told over the dark, no painting behind it (a stock opening's own first lines: Prologue.darkly).
+export interface Told { title: string; beats: string[]; meeting?: Meeting; aim?: string; pages?: Pages; on: Onward;
+  dark?: true }
 export interface Onward { id: 'go-on'; label: string }
 // What a page is to the player (the owner, 14 November: a page with one choice and no stakes had been drawn as a
 // webapp button, "Go on" after the road meeting): no act at all, one act that matters, or several.
@@ -56,6 +58,18 @@ export class Prologue {
     const told = new Set(beats.map(b => this.plain(b)));
     const apart = screen.observed.filter(o => told.has(this.plain(o.text))).map(o => o.id);
     return apart.length ? { apart: new Set(apart) } : undefined;
+  }
+  // Those lines held as the opening's own pages, read until gone on from, and kept in the story as its first entry
+  // (OR-10160): told only on the wait, a world drawn ahead passed it in moments and the first place left them out as
+  // told, so that no page and no log had the origin's premise (the debt) nor Wenna's "Wake up" (the careful reader's
+  // fourth cold run). Over the dark, as they were told while the world was drawn; none where none was told.
+  static darkly(screen: Screen, told: { title: string; beats: readonly string[] } | undefined):
+    { told: Told; opening: Opening } | undefined {
+    if (!told?.beats.length) { return undefined; }
+    const aim = screen.objectives[0];
+    return { told: { title: told.title, beats: told.beats.map(b => this.said(b)), ...aim ? { aim: this.said(aim) } : {},
+      pages: this.pages(), on: this.onward, dark: true },
+    opening: this.dark(screen, told.beats) ?? { apart: new Set() } };
   }
   private static plain(t: string): string { return Typography.curl(FictionalTime.prose(t)).trim(); }
   static of(campaign: Campaign, screen: Screen, title: string): { told: Told; opening: Opening } | undefined {

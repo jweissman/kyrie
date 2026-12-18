@@ -53,17 +53,37 @@ describe('the way from Set out now to the first scene', () => {
       page.opening.beginAs('set-out-now');
       await page.until('play');
       const frame = page.state.frame!;
-      // The life is in the oubliette, its pit unlit, and told no opening's pages first.
+      // The life is in the oubliette, its pit unlit.
       expect(frame.screen.place.id).toContain('oubliette');
       expect(frame.screen.dark).toBe(true);
-      expect(frame.question?.opening).toBeUndefined();
-      // The first scene goes on after the line the wait told over the dark, never saying it again (OR-8078): Wenna's
-      // waking whisper once, on the wait; the scene's telling begins after it, with what she needs, said by her through
-      // the bars in the dark (why the life is down here is hers to tell when asked, OR-8721).
-      // Its origin's premise told first over the dark, then the whisper (OR-9891).
-      const said = JSON.stringify(frame.leaf), beats = page.state.setting?.origins?.[0]?.opening?.beats ?? [];
+      // The lines the wait told over the dark are the opening's own pages, read until gone on from, over the dark
+      // (OR-10160: told only while the world was drawn, a world drawn ahead passed them in moments, kept nowhere):
+      // its origin's premise first, then Wenna's whisper (OR-9891), each a page gone on from by the engine's row.
+      const beats = (page.state.setting?.origins?.find(o => o.id === page.state.origin)
+        ?? page.state.setting?.origins?.[0])?.opening?.beats ?? [];
+      expect(beats.length).toBeGreaterThan(0);
       expect(beats.length).toBeLessThanOrEqual(2);
       expect(beats.at(-1)).toStartWith('\'Wake up,\'');
+      const asked = frame.question?.opening;
+      expect([asked?.told.dark, asked?.told.beats, asked?.page?.kind])
+        .toEqual([true, beats.map(b => Typography.curl(b)), 'beat']);
+      // Kept in the story as its first entry.
+      expect((await page.host.handle({ kind: 'story' } as Request) as { lines: string[] }[])[0]?.lines)
+        .toEqual(beats.map(b => Typography.curl(b)));
+      // Each page gone on from by its one row, the last into the first place.
+      let first = frame;
+      const commands: string[] = [];
+      for (let n = 0; n < 4 && first.question?.opening; n++) {
+        const command = first.question.opening.rows[0]!.command!;
+        commands.push(command);
+        first = await page.host.handle({ kind: 'perform', command } as Request) as typeof frame;
+      }
+      expect(commands).toEqual([...beats.slice(1).map((_, i) => `focus:opening:${i + 1}`), 'focus:place']);
+      expect(first.question?.opening).toBeUndefined();
+      // The first scene goes on after the lines the opening told, never saying them again (OR-8078): the scene's
+      // telling begins after the whisper, with what she needs, said by her through the bars in the dark (why the
+      // life is down here is hers to tell when asked, OR-8721).
+      const said = JSON.stringify([{ ...frame.leaf, prologue: undefined }, { ...first.leaf, prologue: undefined }]);
       expect(beats.filter(b => said.includes(Typography.curl(b).slice(0, 40)))).toEqual([]);
       expect(said).toContain('says Wenna, through the bars');
       expect(said).toContain('Morrow hangs my father at noon');

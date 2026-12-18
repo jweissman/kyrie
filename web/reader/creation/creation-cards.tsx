@@ -161,16 +161,21 @@ export class CreationCards {
     if (one) {
       const said = (entry?.text ?? (text ? [{ text }] : []))[0]?.text;
       return said && <section className="book-people" aria-label="The calling">
-        <p className="book-lede">{Typography.curl(said)}</p></section>;
+        <p className="book-lede">{CreationCards.lede(said)}</p></section>;
     }
     return <section className="book-people" aria-label={entry?.statbox ? 'The calling' : 'The people'}>
       {(entry?.text ?? (text ? [{ text }] : [])).map((p, i) => <p key={i}
         className={i === 0 && !p.heading ? 'book-lede' : 'book-para'}>
-        {p.heading && <b className="run-in">{Typography.curl(p.heading)}. </b>}{Typography.curl(p.text)}</p>)}
+        {p.heading && <b className="run-in">{Typography.curl(p.heading)}. </b>}
+        {i === 0 && !p.heading ? CreationCards.lede(p.text) : Typography.curl(p.text)}</p>)}
       {entry && !entry.statbox && entry.facts.length > 0 && <dl className="book-facts">{entry.facts.map(([k, v]) =>
         <div key={k}><dt>{k}</dt><dd>{Typography.curl(v)}</dd></div>)}</dl>}
     </section>;
   }
+  // A lede's words, its initial floated (creation.css: .book-lede::first-letter): a first word of one letter is held to
+  // the next by a space that does not break, since the space after a floated initial begins the line and is dropped
+  // from the text as read ("Awarrior fights for a living", careful-reader-v3-4, OR-10162).
+  static lede(text: string): string { return Typography.curl(text).replace(/^(\p{L}) /u, '$1\u00a0'); }
   // A calling's ways, the small traits chosen at the making, each by its name and what it does (OR-2513).
   static Ways({ entry }: { entry?: CreationCard['entry'] }) {
     return (entry?.ways?.length ?? 0) > 0 && <section className="book-ways" aria-label="Its ways" data-region="ways">

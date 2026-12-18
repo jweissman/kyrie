@@ -157,11 +157,27 @@ export class SceneTold {
   private static setting(at: ToldOf, beats: readonly string[]): Extract<ToldPart, { kind: 'setting' }> {
     const { leaf } = at, glanced = leaf.glanced ?? { situation: leaf.situation, presence: leaf.presence, held: [] };
     const beside = new Set(this.beside(at.subjects));
-    const lines = this.untold(glanced.situation.filter(p => !beside.has(Typography.curl(p))), beats, leaf);
+    // Just after the opening's pages, the place's own line is said only where they told all of it (see untold).
+    const lines = this.untold([...beats.length ? [] : this.sight(leaf, glanced), ...glanced.situation]
+      .filter(p => !beside.has(Typography.curl(p))), beats, leaf);
     const life = leaf.glance?.life?.text, about = life && Typography.curl(life);
     const presence = this.presence(at, glanced.presence
       .filter(l => !about || !about.includes(this.first(Typography.curl(l)))));
     return { kind: 'setting', lines, presence, held: glanced.held, ...this.sure(leaf, [...lines, ...glanced.held]) };
+  }
+  // What the company sees first on coming, where the place's telling does not say it: a line changed since the company
+  // was last here is left out of the place's telling as what has changed, and out of what has changed as the glance's
+  // sight, so that the page and the Spectrum told it nowhere while the terminal, drawing the glance, told it (OR-10163,
+  // the careful reader's fourth cold run: back in the mill yard, "Aled Hale hangs from the rim of his own wheel." on
+  // no page). Not where anything else drawn says it: the telling, whole or for a deliberate look, what came of what
+  // was done, how the company came, what is alive here and what has changed.
+  private static sight(leaf: Leaf, glanced: { situation: string[]; presence: string[]; held: string[] }): string[] {
+    const g = leaf.glance, sight = g?.sight?.text;
+    if (!g || !sight) { return []; }
+    const drawn = [...glanced.situation, ...glanced.presence, ...glanced.held,
+      ...leaf.exchange?.lines.map(l => l.text) ?? [], g.came ?? '', g.life?.text ?? '', ...g.changed]
+      .map(t => Typography.curl(t)).join(' ');
+    return this.sentences(sight).every(s => drawn.includes(s)) ? [] : [sight];
   }
   // The place's lines less each sentence the opening's pages told, the rest of a line kept (a line had been dropped
   // whole for its first sentence). A scene is never told empty (the lead's ruling on OR-6602: the resting scene is its

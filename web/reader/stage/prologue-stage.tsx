@@ -33,7 +33,8 @@ export class PrologueStage {
     // The way in as its words tell it, and the country the life was chosen over where that is one of its kind, now
     // in focus (see Scenery.approach, and Shell.plate, which draws it); one who begins under a roof walked in by it too.
     const country = Scenery.country(s.setting?.terrain, s.seed);
-    const view = frame.screen.dark ? undefined : Scenery.approach(frame.screen, country);
+    // Told over the dark (the lines told while the world was drawn, Told.dark), nothing painted under it.
+    const view = frame.screen.dark || told.dark ? undefined : Scenery.approach(frame.screen, country);
     // A page goes on only when the player says so, by its one held Continue (the owner, 16 November: some sign on the
     // screen that input is wanted; nothing goes on by itself, nor at a touch anywhere); a meeting is answered.
     const credit = view && Likeness.credits[view];
