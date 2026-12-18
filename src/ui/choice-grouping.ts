@@ -256,7 +256,7 @@ export class ChoiceGrouping {
     const targets = Object.entries(row.action.bindings ?? {}).filter(([k]) => !['actor', 'site'].includes(k))
       .map(([, v]) => v);
     return { ...row.wanting ? { disabled: row.wanting } : { command: row.choice.id, act: row.action.id }, does,
-      ...targets.length ? { targets } : {},
+      ...targets.length ? { targets } : {}, ...row.action.bindings ? { binds: row.action.bindings } : {},
       ...row.action.movement || ChoiceGrouping.rules[does]?.moves ? { moves: true } : {},
       ...teaches?.(row.action) ? { teaches: true } : {}, ...sways?.(row.action) ? { sways: true } : {} };
   }

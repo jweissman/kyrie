@@ -23,6 +23,8 @@ export type ActType = 'talk' | 'fight' | 'act' | 'search' | 'go' | 'journey' | '
 // for: of an opener (a talk), what it is led for within it (Promoted.for), which a headless player does by it.
 export interface Offered {
   choice: string; command?: string; for?: string; label: string; type: ActType; aspects: Aspect[]; marks: Mark[];
+  // What kind of act its command does, and what it binds by name (Act.does, Act.binds).
+  does?: string; binds?: Record<string, string>;
   continues?: true; minutes?: number; bearing?: Bearing;
   // A site's way out as the compass adds it (Compass.offered), last of all (Leaving), never known by "Out to".
   leaves?: true;
@@ -223,6 +225,7 @@ export class Offers {
     const toward = warned && new RegExp(`[(,]${warned.id}[,)]`);
     return PlayerFrame.of(campaign).rows.filter(r => !had.has(r.choice.id))
       .map((r, i) => ({ choice: r.choice.id, command: r.choice.id, label: r.choice.name,
+        does: r.action.schema ?? r.action.id, ...r.action.bindings ? { binds: r.action.bindings } : {},
         kind: this.kind(r.action.schema), whys: [], order: cands.length + i,
         marks: [...r.action.grave ? [{ kind: 'grave' as const, said: r.action.grave, ask: true }] : [],
           ...warned && !toward!.test(r.choice.id)
@@ -266,13 +269,15 @@ export class Offers {
       label: a.label,
       type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other', aspects: a.aspects,
       ...a.whys ? { whys: a.whys } : {}, marks: a.marks, ...a.continues ? { continues: true } : {},
-      ...c?.minutes ? { minutes: c.minutes } : {} };
+      ...c?.minutes ? { minutes: c.minutes } : {},
+      ...c?.does && c.command === a.command ? { does: c.does, ...c.binds ? { binds: c.binds } : {} } : {} };
   }
   // A choice offered for no reason the place leads with: what it is to the company is its reasons' aspects, the aim's
   // gold aside (gold is only the followed aim's next step, which is among the acts).
   private static candidate(c: Candidate): Offered {
     const inside = Promotion.inside(c, c.whys);
     return { choice: c.choice, ...c.command ? { command: c.command } : {}, label: c.label, type: this.types[c.kind],
+      ...c.does ? { does: c.does } : {}, ...c.binds ? { binds: c.binds } : {},
       ...inside.length ? { inside } : {},
       aspects: Aspects.of(c.whys, c.marks, c.visited === true, !!c.teaches).filter(a => a !== 'undertaking'),
       whys: c.whys, marks: c.marks,

@@ -528,7 +528,7 @@ export class AimContinuity {
       const id = c.command ?? c.choice, way = c.exit && c.kind === 'way' ? ways.get(c.exit) : undefined;
       const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;
       return (search && c.kind === 'search') || (!way && !far && (bound.get(id) ?? []).some(x => step.has(x)))
-        || (!!way && (step.has(way) || way === first)) || (dawn && /^wait_for_light\b/.test(c.command ?? ''))
+        || (!!way && (step.has(way) || way === first)) || (dawn && c.does === 'wait_for_light')
         || (!!far && [...step].some(x => Itineraries.within(byId, x, far)));
     });
   }

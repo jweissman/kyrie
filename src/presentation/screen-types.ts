@@ -42,6 +42,9 @@ export interface Act {
   // What it is done to or with: the entities its action binds, besides who does it and where (an item, its kind, a
   // merchant), by id.
   targets?: string[];
+  // Each of its action's parameters bound, by name (bind_wounds' fallen_one, put_in's box, field_spell's technique):
+  // what any reader goes by for what the act is done to, never the command's spelling (OR-9547).
+  binds?: Record<string, string>;
   // Whether doing it takes the company somewhere (its action moves it), as against what is done at a way.
   moves?: boolean;
   // Whether doing it teaches the company something (its action's success is that it knows a fact): what is said to

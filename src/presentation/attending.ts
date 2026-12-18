@@ -108,4 +108,10 @@ export class Attending {
   static all(choices: Choice[]): Choice[] {
     return choices.flatMap(c => [c, ...this.all(c.children ?? [])]);
   }
+  // What the act a choice's command does is, and what it binds (an opener's own command is its first act's): never
+  // read back from the command's spelling (OR-9547).
+  static doing(c: Choice, command?: string): { does?: string; binds?: Record<string, string> } {
+    const act = c.command === command ? c : this.all(c.children ?? []).find(x => x.command === command);
+    return { ...act?.does ? { does: act.does } : {}, ...act?.binds ? { binds: act.binds } : {} };
+  }
 }

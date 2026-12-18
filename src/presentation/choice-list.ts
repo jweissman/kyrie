@@ -28,7 +28,7 @@ export interface Choice {
   // spelling (OR-5200).
   folds?: true; opens?: 'talk' | 'look';
   // What kind of act it is, and what it is done to or with (see Act.does, Act.targets).
-  does?: string; targets?: string[];
+  does?: string; targets?: string[]; binds?: Record<string, string>;
   // Whether doing it takes the company somewhere, or teaches it something (see Act.moves, Act.teaches).
   // And whether saying it would move whoever hears it to act, by what the company has learned (see Telling: CL-31).
   moves?: boolean; teaches?: boolean; sways?: boolean;

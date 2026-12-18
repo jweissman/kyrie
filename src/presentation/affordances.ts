@@ -286,7 +286,7 @@ export class Affordances {
       ...person && joining ? this.joins(s.id, r) : []];
     // A talk is never led for a sale (OR-7530); the sale is kept inside it as borne (Promotion.inside), its witness,
     // so that the talk drawn payoff has a row inside that is (Uriel's, the Atlas threads' holds).
-    const needs = this.served(leaves, r), leading = needs.filter(n => !/^sell_/.test(n.choice?.does ?? ''));
+    const needs = this.served(leaves, r), leading = needs.filter(n => !n.choice?.binds?.buyer);
     const asked = named ? serving[0] ?? (talked ? undefined : fresh.find(c => !r.done.has(c.command!)))
       : this.unasked(fresh, r, fresh_);
     // The act within that each reason is for, so that the page finds it again inside (see Promotion.inside).
@@ -457,7 +457,7 @@ export class Affordances {
   // never by its id's spelling: the one producer had been `wonder_…`, which only the generators write, and no authored
   // marvel could be violet (the atlas study: AT-01).
   private static wonder(id: string, at: { person: boolean; leaves: Choice[]; r: Reading }): Why[] {
-    const meets = at.leaves.some(c => c.command && !c.disabled && !/^look_closely/.test(c.command));
+    const meets = at.leaves.some(c => c.command && !c.disabled && c.does !== 'look_closely');
     return !at.person && meets && !!at.r.marvels?.has(id) ? ['wonder'] : [];
   }
   private static fresh(exit: ExitRow, whys: Why[]): Why[] { return exit.visited || whys.includes('unvisited') ? [] : ['unvisited']; }
@@ -635,7 +635,7 @@ export class Affordances {
     // Called as it is standing alone, out of whoever's pane it belongs to: three animals' "Make much of" in one offer
     // had been three rows of the same words (FM-07; Act.alone, as Promotion's other rows are called).
     return { choice: c.id, label: c.alone || c.label, ...command ? { command } : {}, ...at.for ? { for: at.for } : {},
-      ...at.subject ? { subject: at.subject } : {},
+      ...Attending.doing(c, command), ...at.subject ? { subject: at.subject } : {},
       ...at.kind === 'talk' && at.subject && at.r.known && !at.r.known.has(at.subject) ? { unmet: true as const } : {},
       ...at.leaves && Object.keys(at.leaves).length ? { leaves: at.leaves } : {},
       ...at.exit ? { exit: at.exit } : {}, kind: at.kind, whys, ...at.notes ? { notes: at.notes } : {},

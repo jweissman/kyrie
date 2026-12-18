@@ -16,8 +16,8 @@ export class Illumination {
       || screen.party.some(m => m.acts.some(a => !!a.light && !a.disabled));
   }
   private static gives(a: Act): boolean {
-    const command = a.command ?? a.children?.[0]?.command ?? '';
-    const technique = /^field_spell\([^,]*,([^,)]*)/.exec(command)?.[1];
+    const act = a.does === 'field_spell' ? a : a.children?.[0];
+    const technique = act?.does === 'field_spell' ? act.binds?.technique : undefined;
     const ability = technique ? Content.abilities.find(x => x.id === technique) : undefined;
     return !!ability?.effects.some(e => e.kind === 'apply'
       && !!Conditions.of(e.status)?.grants?.includes('light'));

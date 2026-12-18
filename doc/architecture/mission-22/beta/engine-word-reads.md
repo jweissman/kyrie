@@ -80,13 +80,26 @@ technique, a go's destination: wanting the typed role, Act.targets by name); the
 (sell_, look_closely, change_thing: wanting a kind the rules declare); and VoiceContext's bark cause by an action's
 name.
 
+## The third: what an act is done to, by its parameters' names (structure-1226, 11 reads, 20 -> 9)
+
+A row now carries its action's bindings by parameter name (`Act.binds`, set by ChoiceGrouping.withheld from
+`row.action.bindings`, carried onto Promotion's candidates and Offers' rows with `does`), so a reader asks for
+`binds.fallen_one`, `binds.box` or `binds.technique` where it had cut them out of the command's spelling. Moved: a
+wound bound's recipient (Tending), a field spell's caster, technique and recipient (Wards, Illumination), a box's acts
+(Doable.boxed), a pile to take (PileLead), a rest with nothing to eat (AimCare), a dawn's wait (AimContinuity), a look
+that is no meeting (Affordances.wonder), a talk's step (HeldLead), an authored change (Promotion), and a sale known by
+its buyer, a typed role, not by `sell_` (Affordances' talk never led for a sale). Semantic 68 -> 57, act-by-spelling
+20 -> 9. Left: the sales read from a command or a module action (Promotion.inside, AimLeads), the map's go( and
+travel: (MapRows, Doable's rows carry their command as does), a sensed way's target (Grounds), and the bark's cause
+by its action's name (VoiceContext).
+
 ## The census
 
 | class | reads |
 |---|---|
-| semantic | 68 |
+| semantic | 57 |
 | formatting | 50 |
-| diagnostics | 11 |
+| diagnostics | 12 |
 | catalog | 7 |
 | protocol | 40 |
 | query | 16 |
@@ -96,7 +109,7 @@ name.
 whether words name someone, by a name found in them (Acquainted, GroundRules, Telling): wants the line's subjects carried with it
 
 - src/presentation/acquainted.ts:25: `&& new RegExp('\\b${w}\\b').test(words));`
-- src/presentation/ground-rules.ts:150: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
+- src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:204: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
 ### semantic: lines-by-words (3)
@@ -107,30 +120,19 @@ narration's lines picked, kept or left out by their words (You witness, You arri
 - src/presentation/narrator.ts:497: `.filter(l => !(told.moved && /^You arrive at /.test(l.text)));`
 - src/presentation/words.ts:69: `if (verb === 'wait' && /^(time|a while|an hour) pass/.test(said.join(' '))) { return true; }`
 
-### semantic: act-by-spelling (20)
+### semantic: act-by-spelling (9)
 
 an act's kind, what it is done to or where it goes, read from its command's or its schema's spelling (sell_, go(, look_closely, rest_unfed(, wait_for_light, recruit(, light_item(, use_item(, light_lamp(, take_pile(, put_in(, talk_to(, draw_out(, change_thing, bind_wounds(, field_spell(, an action's name for the cause of a bark): wants the row's own does (Act.does, the schema) or a typed role where it is set
 
-- src/presentation/affordances.ts:289: `const needs = this.served(leaves, r), leading = needs.filter(n => !/^sell_/.test(n.choice?.does ?? ''));`
-- src/presentation/affordances.ts:460: `const meets = at.leaves.some(c => c.command && !c.disabled && !/^look_closely/.test(c.command));`
-- src/presentation/aim-care.ts:38: `&& !/^rest_unfed\(/.test(c.command ?? ''));`
-- src/presentation/aim-continuity.ts:526: `|| (!!way && (step.has(way) || way === first)) || (dawn && /^wait_for_light\b/.test(c.command ?? ''))`
 - src/presentation/aim-leads.ts:130: `|| (coin && /^sell_/.test(a.schema ?? a.id)) || (a.success ?? []).some(c => c.call && names.has(c.call.name)))`
-- src/presentation/doable.ts:330: `const id = o.command ?? o.choice, box = /^put_in\([^,]+,([^,()]+)\)$/.exec(id)?.[1];`
 - src/presentation/grounds.ts:83: `? k.sensed?.find(s => c.choice.endsWith(s.to) || !!c.command?.includes(s.to)) : undefined;`
-- src/presentation/held-lead.ts:83: `|| (!!speaker && x.subject === speaker && x.command?.startsWith('talk_to(') === true);`
 - src/presentation/map-rows.ts:43: `return screen.exits.some(e => e.destination.id === to && !e.crosses && (e.id === row.id || row.does?.startsWit`
 - src/presentation/map-rows.ts:52: `return /^travel:(.+)$/.exec(does ?? '')?.[1] ?? /^go\([^,]+,([^)]+)\)$/.exec(does ?? '')?.[1];`
-- src/presentation/pile-lead.ts:16: `const pile = live.find(c => c.command?.startsWith('take_pile('));`
-- src/presentation/promotion.ts:309: `const things = new Map(acts.flatMap(c => c.targets?.[0] && !/^change_thing/.test(c.does ?? '')`
-- src/presentation/promotion.ts:544: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
-- src/presentation/tending.ts:67: `const recipient = /^bind_wounds\((?:[^,)]*,)?([^,)]*)\)$/.exec(act.command!)?.[1];`
-- src/presentation/wards.ts:43: `return /^field_spell\(/.test(command) ? command.slice('field_spell('.length, -1).split(',') : [];`
-- src/narrative/voice-context.ts:136: `if (/attack|assail|fight/.test(name)) { return 'attack'; }`
-- src/narrative/voice-context.ts:137: `if (/spell|cast/.test(name)) { return 'spell'; }`
-- src/narrative/voice-context.ts:138: `if (/take|steal|pick/.test(name)) { return 'theft'; }`
-- src/narrative/voice-context.ts:139: `if (/toll|run/.test(name)) { return 'toll'; }`
-- src/ui/illumination.ts:20: `const technique = /^field_spell\([^,]*,([^,)]*)/.exec(command)?.[1];`
+- src/presentation/promotion.ts:545: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
+- src/narrative/voice-context.ts:140: `if (/attack|assail|fight/.test(name)) { return 'attack'; }`
+- src/narrative/voice-context.ts:141: `if (/spell|cast/.test(name)) { return 'spell'; }`
+- src/narrative/voice-context.ts:142: `if (/take|steal|pick/.test(name)) { return 'theft'; }`
+- src/narrative/voice-context.ts:143: `if (/toll|run/.test(name)) { return 'toll'; }`
 
 ### semantic: kind-by-name (32)
 
@@ -139,7 +141,7 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/aim-placed.ts:22: `&& e.call.name.includes('__')) && this.stands(r, actor));`
 - src/presentation/atmosphere.ts:45: `const wind = sky !== 'under' && Atmospheres.windy.test(said);`
 - src/presentation/charge.ts:35: `const first = (screen.aims ?? []).filter(a => a.id.includes('__')).map(a => a.id.split('__')[0]!)`
-- src/presentation/charge.ts:39: `|| !screen.observed.some(o => o.id.startsWith('${Charge.origin}__'));`
+- src/presentation/charge.ts:45: `|| !(screen.observed.some(o => o.id.startsWith('${Charge.origin}__')) || opening);`
 - src/presentation/company-bed.ts:17: `const post = campaign.module.entities.find(e => /_u_notice_post$/.test(e.id))?.id;`
 - src/presentation/doable.ts:250: `return /_beyond_told_|^ask\(/.test(command) && !commands.has(command);`
 - src/presentation/glance-lines.ts:293: `for (const r of (module.rules ?? []).filter(x => x.id.endsWith('__opens'))) {`
@@ -149,9 +151,9 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/moods.ts:36: `if (/shrine|temple|chapel|church|sanctuary/.test(words)) { return 'shrine'; }`
 - src/presentation/narrator.ts:195: `&& !(/__shut$/.test(o.id) && seenBefore.has(o.id)) && !altered.includes(o)), opening);`
 - src/presentation/narrator.ts:295: `const from = runs && line.id.includes('__') ? line.id.split('__')[0]! : '';`
-- src/presentation/player-view.ts:317: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
-- src/presentation/prologue.ts:65: `const why = (campaign.module.observations ?? []).find(o => o.id.startsWith('origin__') && o.id !== this.arriva`
-- src/presentation/prologue.ts:101: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
+- src/presentation/player-view.ts:326: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
+- src/presentation/prologue.ts:79: `const why = (campaign.module.observations ?? []).find(o => o.id.startsWith('origin__') && o.id !== this.arriva`
+- src/presentation/prologue.ts:115: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
 - src/presentation/scene.ts:136: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
 - src/presentation/site-scale.ts:43: `if (e.space!.kind === 'level') { size.levels++; size.up ||= this.rising.test(e.name); }`
 - src/presentation/spell-kinds.ts:25: `if (/^(dancing )?lights?$/i.test(spell.name)) { return 'light'; }`
@@ -161,7 +163,7 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/undertakings.ts:68: `const is = [...m.objectives ?? [], ...m.observations ?? [], ...m.entities].some(x => /^origin__/.test(x.id));`
 - src/narrative/band-names.ts:33: `const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;`
 - src/narrative/obituary.ts:114: `const spent = (event.prelude.perceptions ?? []).map(p => /^temper_(closes|defends|keeps_post|seizes)@([^,]+),/`
-- src/narrative/voice-context.ts:55: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
+- src/narrative/voice-context.ts:59: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
 - src/ui/intentions.ts:32: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
 - src/ui/news-fold.ts:25: `const far = acts.filter(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
 - src/ui/news-fold.ts:47: `const here = acts.find(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
@@ -177,7 +179,7 @@ speech known by its quotation marks or its verbs (SaidBy, SpeechOwed's tells and
 - src/presentation/said-by.ts:45: `return [['telling', 'event'].includes(line.kind) && /^['‘"“]/.test(line.text) ? { ...line, kind: 'speech' } : `
 - src/presentation/speech-owed.ts:65: `return text.startsWith(by) && !/[‘“'"]/.test(text) && /^\S+(?: \S+)? (?:tells|says|answers|replies|explains)\b`
 - src/presentation/speech-owed.ts:66: `.test(text);`
-- src/narrative/barks.ts:44: `const fit = Voice.fitting(kind, context).filter(l => !['fall', 'flee'].includes(kind) || /['‘"“]/.test(l.text)`
+- src/narrative/barks.ts:48: `const fit = Voice.fitting(kind, context).filter(l => !['fall', 'flee'].includes(kind) || /['‘"“]/.test(l.text)`
 - src/narrative/telling.ts:181: `&& !(beast && /^['‘"“]/.test(l.text))), memory.key, memory.used);`
 
 ### semantic: row-by-label (4)
@@ -197,20 +199,20 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/presentation/aim-said.ts:44: `const asked = / (?:how|what|who|where|whether|why) /.exec(title)?.index ?? Infinity;`
 - src/presentation/aim-words.ts:35: `const e = byId.get(id), town = this.town(world, byId, id), at = o.text.indexOf('{${id}}');`
 - src/presentation/aim-words.ts:41: `return !/^(['’]s\b|, (the|a|an) )/.test(o.text.slice(at + id.length + 2))`
-- src/presentation/choice-list.ts:191: `return ChoiceList.whereabouts.test(label) ? this.upper(room) : '${label.split(' ')[0]} ${room}';`
-- src/presentation/choice-list.ts:238: `const c = ChoiceWords.called(this.choice(a, id, 'way')), going = this.moves(a) || a.label.startsWith('Go by ')`
-- src/presentation/choice-list.ts:239: `const how = this.moves(a) && !a.label.startsWith('Go by ') ? label : a.label.startsWith('Go by ') ? '${label},`
-- src/presentation/choice-list.ts:310: `: /^Make camp/.test(a.label) ? 'until morning' : a.minutes && a.minutes > 10 ? this.minutes(a.minutes) : '';`
+- src/presentation/choice-list.ts:192: `return ChoiceList.whereabouts.test(label) ? this.upper(room) : '${label.split(' ')[0]} ${room}';`
+- src/presentation/choice-list.ts:239: `const c = ChoiceWords.called(this.choice(a, id, 'way')), going = this.moves(a) || a.label.startsWith('Go by ')`
+- src/presentation/choice-list.ts:240: `const how = this.moves(a) && !a.label.startsWith('Go by ') ? label : a.label.startsWith('Go by ') ? '${label},`
+- src/presentation/choice-list.ts:311: `: /^Make camp/.test(a.label) ? 'until morning' : a.minutes && a.minutes > 10 ? this.minutes(a.minutes) : '';`
 - src/presentation/choice-price.ts:21: `const fee = this.coin(c), said = !!fee && c.label.endsWith(fee);`
-- src/presentation/choice-wording.ts:75: `const m = /^(.* to (.+?)) to (.+)$/.exec(name);`
+- src/presentation/choice-wording.ts:79: `const m = /^(.* to (.+?)) to (.+)$/.exec(name);`
 - src/presentation/choice-words.ts:19: `return /\b(on|for|to|with|by|at|from|into)$/i.test(label) || !/^[A-Z]/.test(rest) || /^(A|An|The|Some) /.test(`
 - src/presentation/glance-lines.ts:55: `.filter(t => t !== sight?.text && !passing.has(t) && !life?.text.includes(t)).slice(0, 2);`
 - src/presentation/grave.ts:18: `const whole = '${said.charAt(0).toUpperCase()}${said.slice(1)}${/[.!?]$/.test(said) ? '' : '.'}';`
 - src/presentation/introduced.ts:17: `if (!life.text.startsWith(label)) { return leaf; }`
 - src/presentation/introduced.ts:19: `const lines = leaf.exchange.lines.map(l => l.kind === 'event' && l.text.startsWith(label) && !unsaid.has(l.tex`
 - src/presentation/out-of.ts:7: `const m = /, ([^,]+?) out of ([A-Z][^,]*?)( to |$)/.exec(label);`
-- src/presentation/player-view.ts:155: `if (/\{[^}]*\(/.test(row.choice.name)) {`
-- src/presentation/player-view.ts:396: `return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;`
+- src/presentation/player-view.ts:177: `return /\{[^}]*\(/.test(name) ? ObservationText.render(name, world, false, bindings ?? {}) : name;`
+- src/presentation/player-view.ts:405: `return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;`
 - src/presentation/speech-turns.ts:99: `if ((ch !== '‘' && ch !== '“') || (i > 0 && !/[\s([{—–]/.test(line.charAt(i - 1)))) { continue; }`
 - src/presentation/tending.ts:31: `const [who, what] = one.label.includes(': ') ? one.label.split(/: (.*)/s) : [undefined, one.label.toLowerCase(`
 - src/presentation/tending.ts:101: `return label.includes(name) ? label : /\bthem\b/.test(label) ? label.replace(/\bthem\b/, name) : '${name}: ${l`
@@ -220,22 +222,22 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/presentation/words.ts:99: `const at = /^[Ll]ook at (.+) — Look closely$/.exec(label)?.[1];`
 - src/presentation/words.ts:116: `return '${said}${/[.!?]$/.test(said) ? '' : '.'} ${told}'.trim();`
 - src/frame/four-words.ts:92: `const tried = /^exit:[^/]+\/\d+:/.test(c.id) ? / — (.+)$/.exec(c.label)?.[1] : undefined;`
-- src/frame/menu-model.ts:290: `const ask = /^(Ask|Tell|Show|Offer|Give|Pay) (about|what|why|how|if|for|whether|that|where|who)\b/.exec(label)`
-- src/frame/menu-model.ts:293: `return /^\w+( \w+)?( of| at| to| with)?$/.test(label) ? '${label} ${this.inline(subject.name)}' : label;`
+- src/frame/menu-model.ts:295: `const ask = /^(Ask|Tell|Show|Offer|Give|Pay) (about|what|why|how|if|for|whether|that|where|who)\b/.exec(label)`
+- src/frame/menu-model.ts:298: `return /^\w+( \w+)?( of| at| to| with)?$/.test(label) ? '${label} ${this.inline(subject.name)}' : label;`
 - src/frame/notebook.ts:87: `? 'Someone you know of' : 'Somewhere you know of', ...n.name.includes(', ')`
 - src/frame/scene-told.ts:67: `return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;`
 - src/frame/trade-use.ts:48: `return first && { ...first, label: /^(for|to)\b/i.test(first.label) ? '${buy.label} ${first.label}' : buy.labe`
-- src/ui/choice-grouping.ts:340: `if (!text) { return rule.slot === 'target' && subject && /\S/.test(data.choice) && !data.choice.includes('; ')`
+- src/ui/choice-grouping.ts:345: `if (!text) { return rule.slot === 'target' && subject && /\S/.test(data.choice) && !data.choice.includes('; ')`
 - src/ui/intentions.ts:48: `const label = id === 'look' || !only.label.includes(' ') ? this.with(only.label, name) : only.label;`
 
 ### formatting: articles (6)
 
 an article, a/an, a case or a possessive chosen for a name: grammar
 
-- src/presentation/choice-list.ts:112: `const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name`
+- src/presentation/choice-list.ts:113: `const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name`
 - src/presentation/company-preview.ts:59: `return '${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}';`
-- src/presentation/mechanics-text.ts:172: `const name = this.conditionName(status), being = !/'s\s/.test(name) && name.split(/\s+/).some(w => said.test(w`
-- src/presentation/mechanics-text.ts:282: `: MechanicsText.species([e.from?.[0] ?? e.creature]).map(n => '${/^[aeiou]/.test(n) ? 'an' : 'a'} ${n}')[0];`
+- src/presentation/mechanics-text.ts:192: `const name = this.conditionName(status), being = !/'s\s/.test(name) && name.split(/\s+/).some(w => said.test(w`
+- src/presentation/mechanics-text.ts:302: `: MechanicsText.species([e.from?.[0] ?? e.creature]).map(n => '${/^[aeiou]/.test(n) ? 'an' : 'a'} ${n}')[0];`
 - src/presentation/tending.ts:95: `return /^[A-Z]\w*'s /.test(name) ? name : name.replace(/^(The|A|An|Some) /, m => m.toLowerCase());`
 - src/narrative/band-names.ts:26: `if (!band || !label || !/^(the|a|an) /i.test(label)) { return [c.id, c.name ?? c.id]; }`
 
@@ -249,16 +251,17 @@ a verb or a pronoun agreeing with its subject, a line chosen for its grammar: gr
 - src/narrative/voice.ts:52: `static ofMany(line: VoiceLine): boolean { return /\bone of \{(them|actor|Actor)\}/.test(line.text); }`
 - src/frame/row-depth.ts:154: `if (words.length > 1 && /^[A-Z]/.test(last)) { return !/^(Ask|Tell)$/.test(words[0]!) || words.length > 2; }`
 - src/frame/row-depth.ts:183: `&& /^(what|where|who|how|which)$/i.test(words[1] ?? '') && words.length >= 4;`
-- src/ui/combat-telling.ts:153: `private static many(name: string): boolean { return /s$/.test(name.split(/\s+(?:of|in|under|by)\s+/)[0]!); }`
-- src/ui/combat-telling.ts:351: `if (/^the \w+ of /i.test(name)) { return 'the ${thing} of ${name.charAt(0).toLowerCase()}${name.slice(1)}'; }`
-- src/ui/combat-telling.ts:352: `return /^the /i.test(name) && /[^siuo]s$/.test(name) ? '${name}' ${thing}' : '${name}'s ${thing}';`
-- src/ui/combat-telling.ts:368: `return /(ed|ing|ane|ind|eaf|ick|ble|ous|ful|ent|ant|ive|al|ic|id|y)\b/.test(name.split(' ')[0]!)`
+- src/ui/combat-telling.ts:156: `private static many(name: string): boolean { return /s$/.test(name.split(/\s+(?:of|in|under|by)\s+/)[0]!); }`
+- src/ui/combat-telling.ts:368: `if (/^the \w+ of /i.test(name)) { return 'the ${thing} of ${name.charAt(0).toLowerCase()}${name.slice(1)}'; }`
+- src/ui/combat-telling.ts:369: `return /^the /i.test(name) && /[^siuo]s$/.test(name) ? '${name}' ${thing}' : '${name}'s ${thing}';`
+- src/ui/combat-telling.ts:385: `return /(ed|ing|ane|ind|eaf|ick|ble|ous|ful|ent|ant|ive|al|ic|id|y)\b/.test(name.split(' ')[0]!)`
 
-### diagnostics: word-review (11)
+### diagnostics: word-review (12)
 
 a review or a lint whose purpose is words (the voice tables' review, the prose lint, the asks' census, whether words are readable at all)
 
 - src/presentation/ground-words.ts:26: `for (const c of GroundWords.all(sub.choices).filter(x => x.teaches && x.command && /^Ask /.test(x.label))) {`
+- src/presentation/player-view.ts:161: `if (PlayerView.slot.test(row.choice.name)) { throw new Error('Unfilled slot in a row: ${row.choice.name}'); }`
 - src/presentation/prose-lint.ts:30: `const m = re.exec(text);`
 - src/presentation/worded.ts:15: `static said(words: string | undefined): boolean { return !!words && /[\p{L}\p{N}]/u.test(words); }`
 - src/narrative/voice-review.ts:35: `if (/\{\w+\}/.test(text)) { out.push('a blank left unfilled: ${/\{\w+\}/.exec(text)![0]}'); }`
@@ -290,7 +293,7 @@ a row's id under its way's or group's (<exit>/<key>), and the story's own mark: 
 - src/presentation/affordances.ts:469: `const going = c.id === exit || (c.id.startsWith('${exit}/') && !!c.command && c.does === 'go');`
 - src/presentation/leaving.ts:32: `return [...ways].some(w => row.id === w || row.id.startsWith('${w}/'));`
 - src/presentation/marks.ts:42: `const exit = s.tone === 'way' ? here.exits.find(e => c.id === e.id || c.id.startsWith('${e.id}/')) : undefined`
-- src/presentation/prologue.ts:119: `static kept(entry: { place: string }): boolean { return entry.place.endsWith(this.mark); }`
+- src/presentation/prologue.ts:133: `static kept(entry: { place: string }): boolean { return entry.place.endsWith(this.mark); }`
 - src/frame/place-question.ts:184: `return this.tried(c) && all.some(x => (x.id === of || x.id.startsWith('${of}/')) && !!x.command && !this.tried`
 - src/frame/place-ways.ts:137: `return ways.find(w => w.id === exit || w.id.startsWith('${exit}/'));`
 
@@ -302,31 +305,31 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 - src/presentation/affordances.ts:574: `if (c.id.startsWith('light:')) { return 'light'; }`
 - src/presentation/affordances.ts:575: `if (c.id.startsWith('mend:') || c.id.startsWith('ward:')) { return 'tend'; }`
 - src/presentation/aim-continuity.ts:96: `const going = !gold || !!back || !!gold.command?.startsWith('travel:');`
-- src/presentation/aim-continuity.ts:524: `const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;`
+- src/presentation/aim-continuity.ts:529: `const far = c.choice.startsWith('travel:') ? c.choice.slice('travel:'.length) : undefined;`
 - src/presentation/aim-demand.ts:62: `private static way(c: Candidate): boolean { return !!c.exit || c.kind === 'travel' || c.choice.startsWith('tra`
-- src/presentation/charge.ts:76: `const followed = new Set(acts.filter(a => a.choice.startsWith('follow:')).map(a => a.label));`
-- src/presentation/charge.ts:77: `return acts.filter(a => a.choice.startsWith('follow:')`
+- src/presentation/charge.ts:82: `const followed = new Set(acts.filter(a => a.choice.startsWith('follow:')).map(a => a.label));`
+- src/presentation/charge.ts:83: `return acts.filter(a => a.choice.startsWith('follow:')`
 - src/presentation/choice-ids.ts:10: `static folded(c: { id: string; command?: string }): boolean { return c.id.startsWith(this.fold) && !c.command;`
 - src/presentation/company-bed.ts:40: `return c.exit ? ways.get(c.exit) : /^travel:(.+)$/.exec(c.choice)?.[1];`
 - src/presentation/doable-journeys.ts:82: `const to = /^travel:(.+)$/.exec(r.does ?? '')?.[1];`
-- src/presentation/doable-journeys.ts:100: `const to = /^travel:(.+)$/.exec(command ?? '')?.[1];`
-- src/presentation/doable-journeys.ts:139: `: (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, ma`
+- src/presentation/doable-journeys.ts:104: `const to = /^travel:(.+)$/.exec(command ?? '')?.[1];`
+- src/presentation/doable-journeys.ts:162: `: (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, ma`
 - src/presentation/fold.ts:87: `return (g?.acts ?? []).filter(a => !local || !a.choice.startsWith('travel:'))`
-- src/presentation/glance.ts:148: `const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');`
+- src/presentation/glance.ts:149: `const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');`
 - src/presentation/held-acts.ts:41: `if (!pull.choice.startsWith('follow:')) { return new Set(); }`
 - src/presentation/held-acts.ts:64: `if (a.command?.startsWith('travel:')) { return a.command.slice('travel:'.length); }`
 - src/presentation/held-acts.ts:70: `const row = rows.find(r => r.choice.startsWith('follow:'));`
 - src/presentation/map-rows.ts:45: `private static kind(row: Row): number { return row.does?.startsWith('travel:') ? 0 : 1; }`
-- src/presentation/offer.ts:254: `type: a.command?.startsWith('travel:') ? 'journey' as const : 'go' as const }));`
-- src/presentation/offer.ts:259: `type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other', aspects: a.aspects,`
+- src/presentation/offer.ts:265: `type: a.command?.startsWith('travel:') ? 'journey' as const : 'go' as const }));`
+- src/presentation/offer.ts:270: `type: c ? this.types[c.kind] : a.choice.startsWith('follow:') ? 'act' : 'other', aspects: a.aspects,`
 - src/presentation/place-facets.ts:50: `const to = p.choice.startsWith('travel:') ? whither(p.choice) : exits.get(p.exit ?? p.choice);`
 - src/frame/four-words.ts:54: `const journey = /^travel:/.test(a.command ?? a.choice);`
 - src/frame/health-walk.ts:40: `const more = place && (place.rows.find(r => r.command?.startsWith('focus:page:'))?.command`
 - src/frame/menu-model.ts:55: `you: found.you.map(c => /^advance:/.test(c.id) ? this.developing(c, screen)`
 - src/frame/menu-model.ts:56: `: /^prepare:/.test(c.id) ? this.preparing(c, screen) : c) };`
-- src/frame/menu-model.ts:234: `const m = /^view:(\w+)(?::(.+))?$/.exec(command ?? '');`
-- src/frame/menu-model.ts:246: `const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));`
-- src/frame/menu-tree.ts:233: `const next = g?.acts.find(a => a.continues && a.choice.startsWith('travel:')`
+- src/frame/menu-model.ts:239: `const m = /^view:(\w+)(?::(.+))?$/.exec(command ?? '');`
+- src/frame/menu-model.ts:251: `const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));`
+- src/frame/menu-tree.ts:235: `const next = g?.acts.find(a => a.continues && a.choice.startsWith('travel:')`
 - src/frame/place-question.ts:132: `static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }`
 - src/frame/place-question.ts:489: `return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === place.back?.id ? [] : [`
 - src/frame/place-ways.ts:129: `const walks = ways.filter(c => c.id.startsWith('travel:')).map(c => ({ c, exit: undefined }));`
@@ -336,8 +339,8 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 
 a world query by a relation's name (world.test(ModuleWriter.call(…))), no read of words
 
-- src/presentation/company-knowledge.ts:112: `return !!QueryIndex.of(world.module, name) && world.test(ModuleWriter.call(name, ...args));`
-- src/presentation/company-knowledge.ts:115: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
+- src/presentation/company-knowledge.ts:116: `return !!QueryIndex.of(world.module, name) && world.test(ModuleWriter.call(name, ...args));`
+- src/presentation/company-knowledge.ts:119: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/company-light.ts:41: `private static unlit(w: Campaign['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', `
 - src/presentation/guarded.ts:22: `if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }`
 - src/presentation/information-view.ts:18: `return world.test(ModuleWriter.call(name, ...args));`
@@ -347,8 +350,8 @@ a world query by a relation's name (world.test(ModuleWriter.call(…))), no read
 - src/presentation/player-view.ts:106: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/presence.ts:95: `: this.test(world, 'unlit', place) && !this.test(world, 'capable', actor, 'light');`
 - src/presentation/presence.ts:102: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
-- src/presentation/waits.ts:35: `if (w.test(ModuleWriter.call(leaf.name, ...leaf.args.map(a => (a === 'actor' ? party : a))))) { continue; }`
-- src/narrative/voice-context.ts:71: `&& campaign.world.test(ModuleWriter.call(name, ...args));`
+- src/presentation/waits.ts:38: `if (w.test(ModuleWriter.call(leaf.name, ...leaf.args.map(a => (a === 'actor' ? party : a))))) { continue; }`
+- src/narrative/voice-context.ts:75: `&& campaign.world.test(ModuleWriter.call(name, ...args));`
 
 ### query: id-lists (3)
 

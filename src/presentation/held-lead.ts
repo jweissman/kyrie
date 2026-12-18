@@ -8,7 +8,7 @@ import { HeldActs } from './held-acts';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
 
-type Stepping = Pick<Candidate, 'command' | 'for' | 'subject'> & { inside?: { command: string }[] };
+type Stepping = Pick<Candidate, 'command' | 'for' | 'subject' | 'does'> & { inside?: { command: string }[] };
 // The aim to follow (HeldActs.follow), held and nothing followed, whose next step is an act offered here: that act
 // takes the aim up (OR-466). On the green, "Ask Owain how many head came down" had stood twice, the aim to follow (a
 // decision) beside the question in Owain's talk (an act), and a player could not tell them apart. One row, one act:
@@ -80,6 +80,6 @@ export class HeldLead {
   }
   private static steps(x: Stepping, lead: string, speaker?: string): boolean {
     return x.command === lead || x.for === lead || !!x.inside?.some(i => i.command === lead)
-      || (!!speaker && x.subject === speaker && x.command?.startsWith('talk_to(') === true);
+      || (!!speaker && x.subject === speaker && x.does === 'talk_to');
   }
 }

@@ -327,7 +327,7 @@ export class Doable {
   // page offers them, one flat level, as a thing's acts are its page's (OR-1295).
   private static boxed(glance: Offered, tree: Map<string, Choice>, parents: Map<string, string>): void {
     for (const o of [...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []]) {
-      const id = o.command ?? o.choice, box = /^put_in\([^,]+,([^,()]+)\)$/.exec(id)?.[1];
+      const id = o.command ?? o.choice, box = o.does === 'put_in' ? o.binds?.box : undefined;
       if (box && tree.has(`${box}#look`) && !parents.has(id)) { parents.set(id, `${box}#look`); }
     }
   }

@@ -16,7 +16,8 @@ export type Kind = 'talk' | 'act' | 'attack' | 'way' | 'step' | 'travel' | 'ligh
 export interface Candidate {
   // The page's own id for it (an opener for what is nested under one: a topic under "Talk to Wat").
   choice: string; label: string; command?: string; for?: string; subject?: string; exit?: string;
-  kind: Kind; whys: Why[];
+  // What kind of act its command does, and what it binds by name (Act.does, Act.binds).
+  kind: Kind; whys: Why[]; does?: string; binds?: Record<string, string>;
   // Someone the company has not yet met (spoken with, or answered by); a question asked once more (Operator.recalls).
   unmet?: true; again?: true;
   // The reason's words, by reason ("your brother", "the way you came").
@@ -306,7 +307,7 @@ export class Promotion {
       && !/^(go|enter|travel)\(|^travel:/.test(c.command));
     // Each by the way it is on (its id's head), the thing on it as a look or a try there names it (an authored change
     // names its change, not the thing).
-    const things = new Map(acts.flatMap(c => c.targets?.[0] && !/^change_thing/.test(c.does ?? '')
+    const things = new Map(acts.flatMap(c => c.targets?.[0] && c.does !== 'change_thing'
       ? [[this.wayOf(c), c.targets[0]] as const] : []));
     return acts.map(c => ({ choice: c.id, label: c.alone || c.label, command: c.command!,
       subject: things.get(this.wayOf(c)) ?? c.targets?.[0] ?? this.wayOf(c),

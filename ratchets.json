@@ -157,7 +157,7 @@
   "empty-words.indeterminate": {"direction":"min","value":241},
   "empty-words.similes": {"direction":"min","value":71},
   "empty-words.stock": {"direction":"min","value":9},
-  "engine-word-reads.semantic": {"direction":"min","value":68},
+  "engine-word-reads.semantic": {"direction":"min","value":57},
   "frame-census": {"direction":"min","value":12},
   "generated-kyr.campaign": {"direction":"min","value":1},
   "generated-kyr.kyr-lang": {"direction":"min","value":41},

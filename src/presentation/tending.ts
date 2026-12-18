@@ -64,7 +64,7 @@ export class Tending {
   // senseless, but this does, and it is the one tending they can have (OR-6020: "Tend Wenna" offered, and nothing for
   // Thea, down beside her).
   private static bind(act: Act): { recipient: string; choice: Choice } | undefined {
-    const recipient = /^bind_wounds\((?:[^,)]*,)?([^,)]*)\)$/.exec(act.command!)?.[1];
+    const recipient = act.does === 'bind_wounds' ? act.binds?.fallen_one : undefined;
     if (!recipient) { return undefined; }
     return { recipient, choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
       command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},

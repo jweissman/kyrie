@@ -40,7 +40,7 @@ export class AimCare {
     // and had been the gold 28 times running at Lugh's shrine (the repetition census's s0 gold-follower, Wenna bound
     // and the rations gone): then the way to a bed or a healer, where a ration is to be had.
     const rest = down.every(d => d.bound) && open.find(c => (c.kind === 'rest' || c.kind === 'camp')
-      && !/^rest_unfed\(/.test(c.command ?? ''));
+      && c.does !== 'rest_unfed');
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
     // Never carried past a band that would fall on the company (see past): what stands is said.
     if (at.past) { return { said: `${who} ${is} down, and the way to a healer lies through ${at.past}.` }; }

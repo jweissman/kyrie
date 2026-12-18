@@ -39,7 +39,7 @@ export class Wards {
   private static unseen(e: ExitRow): boolean { return !e.visited && e.transition === 'descend'; }
   // A field spell's caster, technique and recipient (field_spell(caster, technique, recipient)).
   private static parts(a: Act): string[] {
-    const command = a.command ?? '';
-    return /^field_spell\(/.test(command) ? command.slice('field_spell('.length, -1).split(',') : [];
+    const b = a.binds ?? {};
+    return a.does === 'field_spell' ? [b.caster!, b.technique!, b.recipient!] : [];
   }
 }

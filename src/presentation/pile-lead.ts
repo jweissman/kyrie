@@ -13,7 +13,7 @@ export class PileLead {
   static readonly take = /^take_item\(([^,)]+)/;
   static of(promoted: Offered[], live: readonly Candidate[], campaign: Campaign | undefined,
     told: (c: Candidate) => Offered): { promoted: Offered[]; held: string[] } {
-    const pile = live.find(c => c.command?.startsWith('take_pile('));
+    const pile = live.find(c => c.does === 'take_pile');
     if (!pile || !campaign) { return { promoted, held: [] }; }
     const takes = promoted.filter(o => !o.continues && this.loose(campaign, o.command));
     if (takes.length < 2) { return { promoted, held: [] }; }
