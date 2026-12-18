@@ -116,10 +116,17 @@ export class SheetWalks {
       });
     }
     await cam.step('ready', 'Creation: the life made, ready to set out', () => page.waitForSelector('[data-option="set-out"]'));
-    await cam.step('opening', 'The first place, as the life just made', async () => {
-      await MonoDriver.enter(page, '[data-option="set-out"]');
-      await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
-    });
+    // Set out as one who cannot hold does, by a press and a second press: armed, then taken, lit and saying so till the
+    // first page (OR-10027); with the motion reduced the first page follows at once, and is the next shot.
+    await cam.step('armed', 'Creation: setting out, armed by a press', () => page.click('[data-option="set-out"]'));
+    const taken = run.reduced ? page.click('[data-option="set-out"]')
+      : cam.step('taken', 'Creation: setting out, taken by a second press, until the first page', async () => {
+        await page.click('[data-option="set-out"]');
+        await page.waitForSelector('[data-option="set-out"][data-taken]', { timeout: 2000 });
+      });
+    await taken;
+    await cam.step('opening', 'The first place, as the life just made', () =>
+      page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }));
     await page.close();
   }
   // What a press reads before a hold takes it (OR-1975): a people's card turned to its page and the page turned on
