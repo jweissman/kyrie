@@ -476,3 +476,8 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-past-the-errand.pin.test.ts
     In: World › Gold past the errand
     Test: says what stands, never gold, once the sister's cloak-pin is found and nothing is followed
+
+  Scenario: claims no seasoning nor want of a healer the world does not bear out, back at the shrine
+    Spec: test/features/world/gold-to-help.pin.test.ts
+    In: World › The banner said true, back at the shrine
+    Test: claims no seasoning nor want of a healer the world does not bear out, back at the shrine
