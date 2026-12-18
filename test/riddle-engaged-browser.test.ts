@@ -62,8 +62,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the old woman\'s riddle on the page
       const asked = async () => ((await d.inspect()).asked ?? []).map(c => c.label);
       const three = [expect.stringMatching(answers), expect.stringMatching(answers), expect.stringMatching(answers)];
       expect((await asked()).slice(0, 3)).toEqual(three);
-      for (let i = 0; i < 3 && (await d.inspect()).mode !== 'explore'; i++) { await d.key('Escape'); }
-      expect((await d.inspect()).mode).toBe('explore');
+      // Put away, her page and the lens she was stopped for by both, the place's own menu: under a lens, what the
+      // scene leads with that the lens draws nowhere stands above its rows (LensKept, OR-10270: a way off the green,
+      // "To the customs-house", over her answers under Look…), which is the lens's, not the place's menu.
+      const lensed = async () => await page.locator('.glance .lens').count() > 0;
+      for (let i = 0; i < 4 && ((await d.inspect()).mode !== 'explore' || await lensed()); i++) { await d.key('Escape'); }
+      expect([(await d.inspect()).mode, await lensed()]).toEqual(['explore', false]);
       const drawn = () => page.locator('[data-menu] [data-action]').evaluateAll(es => es
         .map(e => (e as HTMLElement).innerText.split('\n')[0]!.trim()));
       const rows = await drawn();

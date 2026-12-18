@@ -32,9 +32,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a lens', () => {
       await Rail.click(page, `.rail-mark.opens-${part} >> nth=0`); await driver.settle();
       await LensPages.every(page, async () => {
         stray.push(...(await page.evaluate(() => [...document.querySelectorAll('.glance .do-col *')].filter(e =>
-          // What is seen of a thing is said once above the acts, never among them (Glance's lens-seen), not stray.
-          !e.children.length && e.textContent?.trim() && !e.closest('[data-act], button, .lens-seen'))
-          .map(e => `${e.className}: ${e.textContent!.trim().slice(0, 60)}`))).map(t => `${part}: ${t}`));
+          // What is seen of a thing is said once above the acts, never among them (Glance's lens-seen), not stray; nor
+          // the second look's reserved line (SecondLook.Line, OR-2557: the considered row's words), which stands at
+          // the foot of the lens's rows.
+          !e.children.length && e.textContent?.trim() && !e.closest('[data-act], button, .lens-seen, .look-line'))
+          .map(e => `${e.className}: ${e.textContent!.trim().slice(0, 60)}`)
+          // The look line under the rows, never between them (OR-8485: between the rows kept above a lens and its own).
+          .concat([...document.querySelectorAll('.glance .do-col .lens .look-line')].filter(l =>
+            [...document.querySelectorAll('.glance .do-col .lens [data-act]')].some(a =>
+              l.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)).map(() => 'a look line above a row'))))
+          .map(t => `${part}: ${t}`));
       });
     }
     expect(stray).toEqual([]);

@@ -66,9 +66,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
       await page.mouse.click(x, y); await page.waitForTimeout(300);
     }
     expect(await Opening.beat(page)).toBe('0');
-    // On through the beats by the way on, to the meeting on the road.
-    for (let i = 0; i < 8 && await Opening.beat(page) !== 'meeting'; i++) {
+    // On through the beats by the way on, to the meeting on the road: each page read before its way on is pressed,
+    // and looked at again once read, its next page drawn from the engine's answer to the press before (the opening's
+    // pages the engine's since OR-10160: the nightly of 18 December read a page before its answer drew the meeting,
+    // and pressed a way on the meeting has none of).
+    for (let i = 0; i < 12 && await Opening.beat(page) !== 'meeting'; i++) {
       await page.waitForTimeout(1600);
+      if (await Opening.beat(page) === 'meeting') { break; }
       await Opening.on(page);
     }
     expect(await Opening.beat(page)).toBe('meeting');
