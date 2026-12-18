@@ -462,3 +462,42 @@ Feature: Narration
       loses more often than it says is the lie: #17) | the lead, 25 December
     Status: open (25 Dec)
     When: M22-beta, Instruments
+
+  @OR-10210 @P1 @requirement
+  Scenario: A fight's lines and its summary are told from what the fight changed
+    Wanted: Each blow's line, a round's log and a fight's summary rendered from the command's structured delta
+      (OR-9505, OR-9912, OR-9913), never composed apart and compared after: a blow told is a change of hit points or
+      a miss; a summary's "without a wound" is false while a wound is in the delta; a heal, a level, a ration eaten
+      in the delta told by construction; a shown log is append-only | the owner, 26 December
+      (asks/2026-12-26-structure.md, family 1; impatient-presser v3-1 P17, P42, P125, P134, P141)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10211 @P1 @requirement
+  Scenario: One fact, one reckoning, read by every surface
+    Wanted: A fact that several surfaces show (a fight's estimate, where the company can be healed or rest) worked
+      out by one query, keyed by what it depends on (OR-9974), that the banner, the rows and the gold all read; a
+      contract that a scene's banner and its rows never disagree; a forecast's odds calibrated against the fight
+      engine over the walks' fights (OR-10069) | the owner, 26 December (asks/2026-12-26-structure.md, family 2;
+      impatient-presser v3-1 P34-P84, P54-P62, P72)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10212 @P1 @requirement
+  Scenario: An act offered does something or says why not; a told event is never told again as new
+    Wanted: At the one lifecycle (PlaySession.command): an offered act yields a nonempty world delta or a told
+      refusal with its reason, held as a diagnostic the walks fail on; an event told carries an identity (the
+      beginning of OR-9742's lineage) and is never told again as new | the owner, 26 December
+      (asks/2026-12-26-structure.md, family 3; careful-reader v3-5 P102, P106)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10213 @P1 @requirement
+  Scenario: A lead, a place or a time told in the present is a fact the world keeps
+    Wanted: What the world keeps (29 November) as a contract: a place or a lead named in a told line is reachable by
+      a row or the aim, a time told ("in a few minutes") is a scheduled event that happens, a clue's means (a bar
+      under the axle) is a capability the world reads (OR-9741); otherwise the line is not said | the owner, 26
+      December (asks/2026-12-26-structure.md, family 4; careful-reader v3-5 P114-P119, impatient-presser v3-1
+      P68-P85, P145)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
