@@ -76,9 +76,11 @@ describe('the interior walk', () => {
     expect(next.to).toBe('region__s1_u_ossuary');
     await g.perform(next.command!);
     expect(g.screen.place.id).toBe('region__s1_u_ossuary');
-    // A thing looked at, by the things lens.
-    const things = g.glance.lenses.things.promoted;
-    expect(things.map(a => a.subject)).toContain('region__s1_u_candle');
+    // A thing looked at, by the things lens: among its rows, the first of them its own where the raiser's danger and
+    // the way out are kept above it, three (OR-10270, LensKept: a lens never leaves the company without the way on).
+    const things = g.glance.lenses.things;
+    expect([...things.promoted, ...things.rest].map(a => a.subject)).toContain('region__s1_u_candle');
+    expect(things.promoted[0]?.choice).toMatch(/^region__s1_u_candle\//);
     // Someone talked to.
     await g.perform('talk_to(region__s1_u_raiser)');
     const talk = Attending.talk(SceneModel.build(g.screen), 'region__s1_u_raiser');
