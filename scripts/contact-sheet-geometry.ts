@@ -14,15 +14,20 @@ import { GeometryKit } from './contact-sheet-geometry-kit';
 // outside: a thing of a slot that can be touched standing outside the safe zone (as test/support/safe-zone measures
 // it);
 // row: a thing drawn as a menu row (.choice-row) anywhere but the menu or the rail (the four axiom made structural:
-// the owner's playtest, 12 December, night, OR-8367).
+// the owner's playtest, 12 December, night, OR-8367);
+// wrap: a row's words drawn on more than one line (the owner's playtest, 13 December, OR-8558: a title on two lines
+// unreadable on a client narrower than the page);
+// height: rows of one menu (one list) of unequal height (OR-8485: a subtitle broken onto two lines had made its row
+// taller than the others), a quiet control or move among them apart.
 // The background's paintings and grounds stand behind every slot by design and are no piece of it; its text and
 // its touches are.
-export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row';
+export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row' | 'wrap' | 'height';
 export type PieceKind = 'text' | 'touch' | 'image' | 'ground';
 // node: a line's text node, by its order in the page (its own line boxes never one over another).
-// row: drawn as a menu row (.choice-row).
+// row: drawn as a menu row (.choice-row); menu: the list it stands in, by its order in the page (a quiet control none).
+// title: a line of a row's words (.choice-row > .row-label).
 export interface Piece { slot: string; kind: PieceKind; rect: [number, number, number, number]; where: string;
-  text?: string; node?: number; row?: true }
+  text?: string; node?: number; row?: true; menu?: number; title?: true }
 export interface GeometryBreach { kind: GeometryKind; slots: string[]; where: string }
 // slots: the slots found on the page (none: a page drawn outside the one frame).
 export interface PageGeometry { slots: string[]; breaches: GeometryBreach[] }
@@ -63,7 +68,25 @@ export class SheetGeometry {
         SheetGeometry.say(found, { kind: 'row', slots: [a.slot], where: SheetGeometry.named(a) });
       }
     }
+    SheetGeometry.rows(m.pieces, found);
     return { slots, breaches: [...found.values()] };
+  }
+  // A row's words on two lines (wrap: a line of its words standing below another of the same words), and rows of one
+  // list of unequal height (height).
+  private static rows(pieces: readonly Piece[], found: Map<string, GeometryBreach>): void {
+    const t = SheetGeometry.tolerance, lines = new Map<number, Piece[]>(), menus = new Map<number, Piece[]>();
+    for (const p of pieces) {
+      if (p.title && p.node !== undefined) { lines.set(p.node, [...lines.get(p.node) ?? [], p]); }
+      if (p.row && p.menu !== undefined) { menus.set(p.menu, [...menus.get(p.menu) ?? [], p]); }
+    }
+    for (const ls of lines.values()) {
+      const top = Math.min(...ls.map(l => l.rect[1])), under = ls.find(l => l.rect[1] - top > l.rect[3] / 2);
+      if (under) { SheetGeometry.say(found, { kind: 'wrap', slots: [under.slot], where: SheetGeometry.named(under) }); }
+    }
+    for (const rs of menus.values()) {
+      const low = Math.min(...rs.map(r => r.rect[3])), tall = rs.find(r => r.rect[3] - low > t);
+      if (tall) { SheetGeometry.say(found, { kind: 'height', slots: [tall.slot], where: SheetGeometry.named(tall) }); }
+    }
   }
   // Two lines of one slot drawn over each other: crossing by more than half the lower one's height (a line's box is
   // its font's, a little taller than its line, so that the lines of one paragraph touch and are not this).
@@ -112,9 +135,10 @@ export class SheetGeometry {
       if (!el || !text || el.closest('script, style, [aria-hidden="true"]') || !kit.shown(el)) { continue; }
       const range = document.createRange(); range.selectNodeContents(n);
       nodes++;
+      const title = !!el.closest('.choice-row > .row-label');
       for (const r of range.getClientRects()) {
         const p = r.width >= 2 && r.height >= 2 ? kit.piece(el, 'text', r, text.slice(0, 40)) : undefined;
-        if (p) { out.push({ ...p, node: nodes }); }
+        if (p) { out.push({ ...p, node: nodes, ...title ? { title: true as const } : {} }); }
       }
     }
     return out;
@@ -123,6 +147,7 @@ export class SheetGeometry {
   // which stand behind every slot by design, nor what is inside a thing that can be touched, which is its own).
   private static readonly drawn = (touched: string): Piece[] => {
     const kit = (window as unknown as { GeometryKit: typeof GeometryKit }).GeometryKit, out: Piece[] = [];
+    const lists = [...document.querySelectorAll('ol, ul')];
     for (const el of document.querySelectorAll('[data-slot] *, [data-slot], .world-bar .title-block')) {
       const s = getComputedStyle(el), r = el.getBoundingClientRect();
       if (s.display === 'contents' || !kit.shown(el) || !r.width || !r.height) { continue; }
@@ -134,7 +159,8 @@ export class SheetGeometry {
         : behind || el.closest(touched) || el.closest('svg:not(:scope)') ? undefined
           : el.matches('img, svg, canvas, video') ? 'image' : ground ? 'ground' : undefined;
       const p = kind && kit.piece(el, kind, r);
-      if (p) { out.push(el.matches('.choice-row') ? { ...p, row: true } : p); }
+      const list = el.matches('.choice-row:not(.quiet-row, .quiet)') ? el.closest('ol, ul') : null;
+      if (p) { out.push(el.matches('.choice-row') ? { ...p, row: true, ...list ? { menu: lists.indexOf(list) } : {} } : p); }
     }
     return out;
   };

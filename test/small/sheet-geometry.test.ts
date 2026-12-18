@@ -37,4 +37,15 @@ describe('the frame\'s geometry census', () => {
       row('header', [128, 600, 400, 36]), row('background', [128, 560, 200, 36])] });
     expect(found.breaches.map(b => `${b.kind} ${b.slots.join('/')}`)).toEqual(['row header', 'row background']);
   });
+  // A row's words one line, and the rows of one menu one height (OR-8558, OR-8485).
+  it('names a row\'s words on two lines, and rows of one list of unequal height, a quiet control apart', () => {
+    const line = (node: number, top: number): Piece => ({ ...piece('menu', 'text', [660, top, 300, 20]), node, title: true });
+    const row = (menu: number | undefined, top: number, h: number): Piece => ({ ...piece('menu', 'touch', [640, top, 480, h]),
+      row: true, ...menu === undefined ? {} : { menu } });
+    const even = SheetGeometry.breaches({ pieces: [line(1, 212), line(2, 258), row(0, 200, 46), row(0, 246, 46),
+      row(undefined, 292, 36)] });
+    expect(even.breaches).toEqual([]);
+    const broken = SheetGeometry.breaches({ pieces: [line(1, 212), line(1, 232), row(0, 200, 46), row(0, 246, 66)] });
+    expect(broken.breaches.map(b => `${b.kind} ${b.slots.join('/')}`)).toEqual(['wrap menu', 'height menu']);
+  });
 });
