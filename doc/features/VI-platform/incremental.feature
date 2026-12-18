@@ -1041,3 +1041,14 @@ Feature: Incremental computation
       OR-9743's profile (graph-1224)
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-10217 @P1 @requirement
+  Scenario: A projection invalidated by what the command changed
+    Wanted: Each derived query of the presenter (a PresenterNode or its like) declares the world relations, creature
+      ids and installation inputs it reads; after a command only the nodes its delta (World.delta, CreatureDelta and
+      the per-creature versions, OR-10214) intersects are worked out again, a cold full recomputation kept as the
+      oracle and the incremental frame proved equal to the cold one. First the legal actions, then the scene's rows,
+      the gold and the place's presentation; the decision, the still turn and the journey leg measured after each
+      family | the owner's architecture review of 26 December (asks/2026-12-26-arch-review.md, §3)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments

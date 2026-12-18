@@ -85,3 +85,13 @@ Feature: Generated stories that play authored patterns with local people, places
       .scene line, the talk choice by its topic | split from OR-9742 (lineage-1226), 26 December
     Status: open (26 Dec)
     When: M22-beta, Instruments
+
+  @OR-10218 @P1 @requirement
+  Scenario: One scenario authored whole through the semantic spine
+    Wanted: The oubliette migrated whole as the vertical proof: its Situation and Incidents authored, its bindings
+      explicit, its acts typed with typed refusals, its lineage in the history, its telling from the delta, `inspect
+      --why command` answering each command at its script line (OR-10215), and no private latch or word inference
+      left in its path (OR-9547); a census of what in its path still falls short, falling to zero | the owner's
+      architecture review of 26 December (asks/2026-12-26-arch-review.md, §4)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments

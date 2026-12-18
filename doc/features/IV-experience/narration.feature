@@ -561,3 +561,14 @@ Feature: Narration
       P68-P85, P145)
     Status: open (26 Dec)
     When: M22-beta, Instruments
+
+  @OR-10216 @P1 @requirement
+  Scenario: Words alone are not something happened
+    Wanted: At the one lifecycle (PlaySession.command), an offered act commits a meaningful delta, advances a named
+      authored process (its lineage), or returns a typed refusal with its reason; a narration string by itself does
+      not count. Begun as a census of the offered acts whose only effect is words, held by a ratchet that only
+      falls, before the lifecycle refuses them; each found made to do what it says, or kept as declared flavour
+      where the doctrine wants it | the owner's architecture review of 26 December (asks/2026-12-26-arch-review.md,
+      §2.2)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
