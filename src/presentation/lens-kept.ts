@@ -31,8 +31,12 @@ export class LensKept {
     const room = this.most - (out ? 1 : 0), chosen = new Set([...kept.slice(0, room), ...out ? [out] : []]);
     return undrawn.filter(a => chosen.has(a));
   }
+  // A way's going, never an act done at it that moves no one: the things lens's "Draw out what is in the foot of the
+  // stair" had stood for its way out, and the barrow's "To the cross-chamber" was on no row of it (s0's thief, the told
+  // walk of 26 December).
   private static way(a: { choice: string }, cands: ReadonlyMap<string, Candidate>): boolean {
-    return this.ways.has(cands.get(a.choice)?.kind ?? 'other');
+    const c = cands.get(a.choice);
+    return !!c && this.ways.has(c.kind) && (!c.exit || c.choice === c.exit || c.kind === 'travel' || c.does === 'go');
   }
   private static keeps(a: Promoted, c: Candidate | undefined): boolean {
     return !!a.continues || a.tier === 0 || this.continuing.includes(a.why) || a.why === 'own' || !!c?.pointed

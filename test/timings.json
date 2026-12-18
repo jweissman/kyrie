@@ -1803,6 +1803,7 @@
     "test/small/lens-kept.test.ts": 1240,
     "test/small/lens-pages-clients.test.ts": 1560,
     "test/small/lens-question.test.ts": 404,
+    "test/small/lens-way-out.test.ts": 1300,
     "test/small/lens-words.test.ts": 873,
     "test/small/lenses.test.ts": 2178,
     "test/small/lesser-arcana.test.ts": 1281,
