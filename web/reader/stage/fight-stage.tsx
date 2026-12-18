@@ -229,9 +229,11 @@ export class FightStage {
     // toll-silver counted out, untold until Go on) is told with its cause on the page after, never here before it
     // ("You have the 50 coin you owe Myriil" over a purse of 21: careful-reader-v3-3, P75, OR-10122).
     const now = Followed.of(frame.screen), aim = now === app.state.fight?.aim ? now : undefined;
+    // Each label a word apart from what it labels, as the text is read (a screen reader, the blind harness): set off
+    // by a margin alone it read "What it costGytha unhurt" (careful-reader-v3-4, OR-10162).
     return <div className="aftermath" data-region="aftermath" data-fresh={fresh || undefined}>
-      <p><span className="label">What it cost</span>{Typography.curl(cost.join(' · '))}</p>
-      {aim && <p><span className="label">Still to do</span>{Typography.curl(aim)}</p>}
+      <p><span className="label">What it cost</span>{' '}{Typography.curl(cost.join(' · '))}</p>
+      {aim && <p><span className="label">Still to do</span>{' '}{Typography.curl(aim)}</p>}
     </div>;
   }
   // The company, a block of its own under the foes (OR-8024: it had been a line of numbers in the head): each by a small
