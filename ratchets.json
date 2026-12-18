@@ -743,7 +743,7 @@
   "thread-census.holds": {"direction":"min","value":0},
   "thread-census.promotion": {"direction":"min","value":0},
   "thread-census.views": {"direction":"min","value":0},
-  "untimed-specs": {"direction":"min","value":52},
+  "untimed-specs": {"direction":"min","value":51},
   "world-caches.byHand": {"direction":"min","value":19},
   "world-caches.hidden": {"direction":"min","value":0},
   "world-starters": {"direction":"min","value":693}

@@ -535,15 +535,63 @@ Feature: Narration
 
   @OR-10211 @P1 @requirement
   Scenario: One fact, one reckoning, read by every surface
-    Wanted: A fact that several surfaces show (a fight's estimate, where the company can be healed or rest) worked
-      out by one query, keyed by what it depends on (OR-9974), that the banner, the rows and the gold all read; a
-      contract that a scene's banner and its rows never disagree; a forecast's odds calibrated against the fight
-      engine over the walks' fights (OR-10069) | the owner, 26 December (asks/2026-12-26-structure.md, family 2;
-      impatient-presser v3-1 P34-P84, P54-P62, P72)
-    Status: open (26 Dec) · the forecast's calibration landed as OR-10230 (forecast-1226): DangerSense is the one
-      reckoning every surface reads (the row and banner by reckon and assault, the gold and the aim's "more hands" by
-      beyond and there, the fight joined by of), now read on the fight's own terms; open: the contract that a scene's
-      banner and its rows never disagree, and the healer a shrine's banner does not know
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › One fact, one reckoning
+    Test: says why the goblins' forecast changed, on every surface that names them, from one reckoning
+    Sources: the owner, 26 December (asks/2026-12-26-structure.md, family 2); impatient-presser v3-1 P34-P84, P54-P62,
+      P72; impatient-presser v3-2 P33/P45-P46, P46/P78/P121, P76-P77, P85/P116; careful-reader v3-6 P30, P50-P76
+    Status: closed (26 Dec, reckon-1226). One reckoning per band, keyed by what it depends on (DangerSense: the row,
+      the glance's "A fight:", the banner's reading (there) and the gold's (beyond) read one forecast; a failed word
+      that comes to a fight now reads the band falling on the company, assault, the fight it begins). A forecast that
+      changes says why, from the change in what it stands on (ForecastCause: the light, who stands, hurt or mended,
+      under what, seasoned or armed otherwise, the band's own): "Now that Wenna Hale is down and you are hurt, they
+      are more than you can take." "Nothing more … is open" is never said beside a way open into a room unvisited
+      (AimAside.spent). The told walk holds both (test/support/reckoned-contract.ts, from ToldContract.turn): a
+      forecast changed with no cause (untold), the banner beside a way on (false), counted in the gate's told measure.
+      Morrow's yard bout, won 79 in 100 by the game's tactics and 74 by plain blows, was told "likely": a word that
+      turns on a line the fights played to the most still sit across is said by its doubt's worse side
+      (ReckonSample.doubt; test/small/forecast-yard.test.ts, the calibration's plain blows). The armour class is one
+      reckoning (Fighting.armorParts) for the sheet, the character page and the fight, and the sheet says what it is
+      made of (test/small/armour-class-one.test.ts: ring mail is 5 on Tam and 3 on Laucian, Dexterity 2 and 3 and an
+      elf's agility); "a common foe needs 14" beside armour class 6 is the die the fight rolls. A fight's cost that
+      felled one and lifted them says so ("felled, and came round": careful-reader v3-6, P76). The healer a shrine's
+      banner did not know is BannerClaims' (OR-10190)
+    When: M22-beta, Instruments
+
+  @OR-10260 @P2 @requirement
+  Scenario: A forecast's trials are seeded by what its fight reads, and no more
+    Wanted: The forecast's random identity (DangerSense.setup's seed) names each fighter's conditions whole, so a
+      torch put out and a candle lit (torchlit, candlelit) reseeds every trial: the spring's goblin chief beyond the
+      crossing went from "you could fall" to "should beat" on that alone (fights-foretold.pin), now told "Now that you go
+      by candlelight", true of the key but a change the fight may not read. Seed by what the fight reads of a light
+      (lit or dark), so a forecast moves only where its fight does | reckon-1226 (impatient-presser v3-2, P76-P77)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10261 @P3 @requirement
+  Scenario: The fight a scene names says its question in the engine's words
+    Wanted: The page writes the scene's danger as "A fight: <chance>." itself (web/reader/stage/glance.tsx, Glance
+      .fight), the question (the company attacking) unsaid beside a failed word's row, which answers the other (the band
+      falling on it). The engine says each question's words, and the page draws them | reckon-1226 (impatient-presser
+      v3-2, P46)
+    Status: open (26 Dec)
+    When: M22-beta, Game
+
+  @OR-10262 @P2 @requirement
+  Scenario: A band whose danger the scene says can be answered from the four
+    Wanted: The adit's goblins stood "(not now)", "A fight: a hard fight" said, and no attack among the four rows, the
+      parley the only answer and only after the coins were taken (impatient-presser v3-2, P46-P49). Where the scene says
+      a fight's chance, the menu offers a way to meet it (attack, parley or a way back) or does not say it | reckon-1226
+    Status: open (26 Dec)
+    When: M22-beta, Game
+
+  @OR-10263 @P3 @direction
+  Scenario: The walks' forecasts held to plain play as well as the game's tactics
+    Wanted: The calibration (scripts/forecast-calibration.ts) fights each caught fight by the game's tactics alone; a
+      player pressing Attack wins fewer (Morrow's yard: 79 against 74 in 100). Read every band both ways
+      (ForecastCalibration.read's play: whole, plain) and hold the words to the worse where they differ across a line
+      | reckon-1226 (careful-reader v3-6, P50-P76)
+    Status: open (26 Dec)
     When: M22-beta, Instruments
 
   @OR-10230 @P1 @requirement

@@ -2508,6 +2508,7 @@
     "test/small/ledger-many.test.ts": 1230,
     "test/start-worker-stack.test.ts": 7530,
     "test/engine-watchdog.test.ts": 6600,
+    "test/features/conflict/fights-foretold.pin.test.ts": 35110,
     "test/small/flight-record-reloaded.test.ts": 610,
     "test/small/spread-arguments.test.ts": 420,
     "test/save-codec-stack.test.ts": 900,
@@ -2519,6 +2520,9 @@
     "test/small/a-device-goes-off.test.ts": 1660,
     "test/small/guarded-said.test.ts": 1410,
     "test/small/check-maker-said.test.ts": 1115,
-    "test/small/led-through-a-talk.test.ts": 1140
+    "test/small/led-through-a-talk.test.ts": 1140,
+    "test/small/armour-class-one.test.ts": 670,
+    "test/small/forecast-cause.test.ts": 480,
+    "test/small/forecast-yard.test.ts": 6260
   }
 }
