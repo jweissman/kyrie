@@ -32,6 +32,17 @@ describe('the same act twice by a hand, back to back', () => {
     await Bun.sleep(RepeatGuard.window + 20);
     expect(t.session.repeats.refuses(whistle)).toBe(false);
   });
+  // Back to back is with nothing between (careful-reader-v3-5, P106; OR-10201): a rest, a talk opened and left, and the
+  // rest pressed again had only armed its hold, the page left standing as it was, read as the rest told again. A
+  // command of the focus between is a command between: the act before it is no longer held to repeat, nor refused.
+  it('holds no act to repeat across a command of the focus between', async () => {
+    const t = await Tiny.start(yard, { horizon: [] });
+    await t.play('Pat the dog');
+    const pat = t.session.transcript.steps.at(-1)!.command;
+    expect(t.session.repeats.again(c => c === pat)).toBe(pat);
+    await t.session.command({ key: 'focus:place', quiet: true });
+    expect([t.session.repeats.again(c => c === pat), t.session.repeats.refuses(pat)]).toEqual([undefined, false]);
+  });
   it('is weighed by its clock: refused until the window from its answer is out', () => {
     let now = 1000;
     const guard = new RepeatGuard(() => now);
