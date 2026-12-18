@@ -37,7 +37,8 @@ export class Battle {
   private readonly moment?: Moment; private readonly rehearsed: boolean;
   private rounds = 0; private held = 0;
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
-  private readonly terms: NonNullable<Scenario['terms']>;
+  // The terms it is fought on (a bout, a band that breaks), read by its reckoning (DangerSense.joining).
+  readonly terms: NonNullable<Scenario['terms']>;
   private readonly upright: Set<string>;
   // And what was said in the fights before this one, so that it is not said again in it (see Barks).
   private broke = false; private readonly tested = new Set<string>(); private barked: string[] = [];

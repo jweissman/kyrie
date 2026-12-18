@@ -47,8 +47,8 @@ describe('a mage in the king-barrow', () => {
     const s = await Barrow.start([Barrow.mage, { name: 'Tharash', raceId: 'human', classId: 'warrior' }], 'a1');
     GeneratedWorld.put(s, 'w4_end');
     const dead = ScreenModel.build(s.campaign).people.find(p => /barrow-dead/.test(p.name))!;
-    expect(dead.reckoning).toEqual({ danger: 'hard', text: 'Tharash reckons you would likely beat them, but you could fall.',
-      mortal: true });
+    expect(dead.reckoning).toMatchObject({ danger: 'hard',
+      text: 'Tharash reckons you would likely beat them, but you could fall.', mortal: true });
   }, 60000);
   // Alone, the one who could fall is the one who plays, and no one would get them up: the laboratory's lone warrior
   // took on hobs reckoned only "someone could fall", and died.

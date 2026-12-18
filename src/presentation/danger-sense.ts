@@ -15,6 +15,7 @@ import { ReckonSample } from './reckon-sample';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastKept } from './forecast-kept';
 import { Engagement } from '../campaign/engagement';
+import type { Encounter } from '../campaign/encounters';
 import type { Campaign } from '../campaign/campaign';
 import type { Creature } from '../creature';
 import type { CombatEvent, Fighter, Moment } from '../model';
@@ -23,7 +24,11 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // mortal: the one who plays fell in a fight played out (OR-322: a fight that can end a life asks before it is begun).
 // bout: said to be a bout, to the first fall, no one killed (the band's terms, yields): what its words promise, carried
 // by value, so that what the fight did is held to it (ToldContract's lies, OR-10066), never read from the words.
-export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true }
+// odds: the share of such fights its words claim the company wins, the band's (stated); falls: who its words say could
+// fall ('you', the one who plays; a name; or someone), none where they say no one would. Carried by value, so that a
+// calibration holds the fights to them (ForecastCalibration, OR-10211).
+export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true;
+  odds?: readonly [number, number]; falls?: string }
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
@@ -76,6 +81,13 @@ export class DangerSense {
       return set.place.terms?.yields ? { ...reckoning, text: `${reckoning.text} ${DangerSense.bout}`, bout: true }
         : reckoning;
     });
+  }
+  // A fight between creatures as they stand, where an encounter would fight it (its options: Campaign.encounterOf),
+  // reckoned as reckon reckons a band met there, with no world to read them from: what a calibration holds to the
+  // fights (ForecastCalibration), kept by who stands as they stand.
+  static between(ours: Creature[], foes: Creature[], where: Encounter['options'], catalog: ItemCatalog): Reckoning {
+    const seed = JSON.stringify(['between', ...[...ours, ...foes].map(c => [c.id, c.state.hp, c.state.mana])]);
+    return this.forecast(this.sides(ours, foes, seed, { ...where, catalog }));
   }
   // How a fight with a group would go were the company where the group is (its light and ground there, as step
   // reckons it ahead): the same from wherever the company stands, as a band's own room is (OR-2430: the band come
@@ -198,8 +210,7 @@ export class DangerSense {
   // opens: seen as it began, the company strikes first.
   static of(battle: Battle): Reckoning {
     const set = this.joining(battle);
-    const reckoning = this.scope.foreseen.get(this.lineup(set.ours, set.foes))
-      ?? this.kept(set, () => this.judge(this.play(set), set.ours, set.foes));
+    const reckoning = this.scope.foreseen.get(this.lineup(set.ours, set.foes)) ?? this.forecast(set);
     this.lately.set(battle, reckoning);
     return reckoning;
   }
@@ -208,7 +219,9 @@ export class DangerSense {
   // ahead (braced).
   private static joining(battle: Battle): Sides {
     const { ours, foes } = this.fighters(battle);
-    const place = { laws: [], ...battle.opening ? { moment: battle.opening } : {}, catalog: battle.catalog };
+    // On its own terms: a bout joined had been played out as a fight to the death, and said to be no bout (OR-10211).
+    const terms = Object.keys(battle.terms).length ? { terms: battle.terms } : {};
+    const place = { laws: [], ...battle.opening ? { moment: battle.opening } : {}, ...terms, catalog: battle.catalog };
     return this.sides(ours, foes, this.joined(battle), place);
   }
   // The reckoning of a fight as it stands where it is known already (foreseen, or played out before), else the one it
@@ -393,17 +406,21 @@ export class DangerSense {
     const battle = this.foughtOut(ours, foes, seed, place);
     // Read as it ended, uncopied (view, record): each read a copy had been a tenth of a reckoning's fights.
     const bite = this.blows(battle, new Set(ours.map(c => c.id)), new Set(foes.map(f => f.id)));
-    // The last foe running off is the company's fight won, not lost (three rats with a flee in them, beaten in play,
-    // had been reckoned "more than you can take": a1's corn-store, 3 November).
-    const view = battle.view, end = battle.record.findLast(e => e.type === 'end'), routed = view.outcome === 'escaped'
-      && end?.type === 'end' && !!end.fled && end.fled.team !== 'fighters';
-    const side = view.combatants.filter(f => f.team === 'fighters');
+    const view = battle.view, side = view.combatants.filter(f => f.team === 'fighters');
     const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0, mended = this.mended(battle, foes);
-    if (view.outcome !== 'fighters' && !routed) { return { won: false, fell: [], hurt: 1, lead, ...bite, ...mended }; }
+    if (!DangerSense.won(battle)) { return { won: false, fell: [], hurt: 1, lead, ...bite, ...mended }; }
     return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead, ...mended,
       harmed: side.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
       hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
       ...this.held(battle.record, new Set(foes.map(f => f.id))), ...bite };
+  }
+  // Whether the company won a fight ended: the foes beaten, or the last of them running off, which is the company's
+  // fight won, not lost (three rats with a flee in them, beaten in play, had been reckoned "more than you can take":
+  // a1's corn-store, 3 November). Read alike of a fight played out and of one fought (ForecastCalibration).
+  static won(battle: Battle): boolean {
+    const end = battle.record.findLast(e => e.type === 'end');
+    return battle.view.outcome === 'fighters' || (battle.view.outcome === 'escaped' && end?.type === 'end'
+      && !!end.fled && end.fled.team !== 'fighters');
   }
   // What the foes won back in a fight, of the strength they came in with (none: nothing kept).
   private static mended(battle: Battle, foes: Creature[]): Pick<Trial, 'mended'> {
@@ -459,8 +476,10 @@ export class DangerSense {
       .flatMap(f => Object.entries(Effects.modifiers(f).resistances ?? {}).filter(([, v]) => v < 0).map(([k]) => k)));
     return { blows: landed.length, blunted: landed.filter(r => r >= 0.5).length, hurtBy: [...hurtBy].sort() };
   }
-  // How many of a company fall, on the mean, in the fights it wins before it is told one of them could (see judge).
+  // How many of a company fall, on the mean, in the fights it wins before it is told one of them could (see judge):
+  // the fight hard at a fifth, and one said to go down in a fight still fair at a tenth (ForecastCalibration.downed).
   static readonly falls = 0.2;
+  static readonly downed = 0.1;
   // Anyone falling in any of the fights played out makes it a hard one: one who falls may not get up. Who would
   // fall is said by name (Wenna, at seven hit points, where the beetles are no match for Tharash).
   private static judge(fight: Fight, ours: Creature[], foes: Creature[]): Reckoning {
@@ -497,13 +516,17 @@ export class DangerSense {
     // Likely only at three in four or better: a company told it would likely beat Morrow won seven fights in ten, and
     // lost the one it fought (OR-10020); under that, the doubt is said.
     const likely = fight.odds >= DangerSense.likely;
+    // A fight won with one of the company down in one in ten or more says who could go down, never only "not unhurt"
+    // (impatient-presser v3-1, P54-P62, OR-10182: the barn rats "should be won, though not unhurt", and Wenna, at nine
+    // of thirteen, was downed; once in two dozen is still not said, BL-08).
+    const downed = danger === 'fair' && fight.fallen >= DangerSense.downed;
     const said: Record<Danger, string> = {
       deadly: `${they} more than ${ours.length === 1 ? 'you' : 'the company'} can take`,
       grave: `a fight with ${them} could be lost`,
       hard: `${likely ? `you would likely beat ${them}, but` : `you could beat ${them}, but it could go against you, and`} ${
         frail ?? 'someone'} could fall${ours.length === 1 ? ', with no one to get you up' : ''}`,
-      fair: `you should beat ${them}${fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0
-        ? ', though not unhurt' : ''}`,
+      fair: `you should beat ${them}${downed ? `, though ${frail ?? 'someone'} could go down`
+        : fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0 ? ', though not unhurt' : ''}`,
       slight: `${they} no match for you`,
     };
     // An easy win that rests on keeping the foe from fighting back says so: the company that does not, or cannot,
@@ -513,7 +536,18 @@ export class DangerSense {
     return { danger, text: (ours.length > 1 ? `${judge.name} reckons ${told}.`
       : `${told.charAt(0).toUpperCase()}${told.slice(1)}.`) + this.grind(fight, them)
       + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
-    ...fight.mortal ? { mortal: true } : {} };
+    ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
+    ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {} };
+  }
+  // The share of fights won a band's words claim (see Reckoning): each word's own line, as judge draws them.
+  private static odds(danger: Danger, likely: boolean, grave: number): readonly [number, number] {
+    const hard = likely ? [DangerSense.likely, 1] : [grave, DangerSense.likely];
+    const odds = { deadly: [0, 0.25], grave: [0.25, grave], hard, fair: [0.9, 1], slight: [0.9, 1] };
+    return odds[danger] as [number, number];
+  }
+  // The odds a reckoning's words claim (its own, else its band's at the widest).
+  static stated(r: Reckoning, alone: boolean): readonly [number, number] {
+    return r.odds ?? this.odds(r.danger, true, alone ? 0.75 : 0.6);
   }
   // The odds a fight is said to be likely won at, or better (OR-10020); a line a reckoning is played clear of
   // (ReckonSample.lines), so that the word does not turn on the dice.
