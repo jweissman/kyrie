@@ -2,6 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
 import type { Ware } from './wares';
+import type { Screen } from '../presentation/screen-types';
 
 // Whether trading with someone is worth leading with (the owner's play, 30 November: "Trade is promoted when nothing
 // useful can be traded … promote one-shots (rope, rations, lanterns) instead, and only when they are useful"). Trade
@@ -33,6 +34,13 @@ export class TradeUse {
       return ware ? [this.leaf(ware.buy)!] : [];
     });
     return { useful, wanted };
+  }
+  // Care had of them where one of the company is hurt (under half) or down and not dead: the first healing they give
+  // that can be had, the act itself (services.kyr's take_healing), else none.
+  static care(party: Screen['party'], services: readonly Choice[]): Choice[] {
+    const hurt = party.some(m => m.hp < m.maxHp / 2 && !m.conditions.includes('slain'));
+    const cure = hurt ? services.find(c => c.does === 'take_healing' && !!c.command && !c.disabled) : undefined;
+    return cure ? [cure] : [];
   }
   // Whether a ware of this kind is one the company is without and needs.
   private static lacks(need: (typeof TradeUse.needs)[number], kind: string,

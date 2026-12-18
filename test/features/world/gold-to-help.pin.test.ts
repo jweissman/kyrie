@@ -7,6 +7,7 @@ import { Walked } from '../../support/walked';
 import { Attest } from '../../../src/presentation/attest';
 import { Undertakings } from '../../../src/presentation/undertakings';
 import { ModuleWriter } from 'kyr-lang';
+import { ImpatientWalk } from '../../support/impatient-walk';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the help (the owner's play of 3
 // December: "I accepted two quests but nothing was giving me gold anywhere"; OR-7350). A lone warrior come with the
@@ -189,4 +190,13 @@ describe('World › The leave carries the aim on', () => {
     expect(talks.filter(t => !t.gold.length)).toEqual([]);
     expect(talks.find(t => t.who === 'Hadrian')!.gold.some(c => /^take_leave\(/.test(c))).toBe(true);
   }, 60000);
+});
+
+// The impatient presser's first run (impatient-presser-v3-1), replayed to the shrine (ImpatientWalk: OR-10190,
+// OR-10191): what the banner claims there, of the deep and of a healer, the world bears out.
+describe('World › The banner said true, back at the shrine', () => {
+  it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
+    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_adit_adit', back: [ImpatientWalk.unfound, []],
+      down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
+  }, 120000);
 });

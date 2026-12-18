@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import type { CreatureStore } from '../../src/creature-store';
+import { QuestionAsked } from '../../src/frame/question-asked';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { Played } from '../support/played';
+import { BannerClaims } from '../support/banner-claims';
+
+// The care to be had where the company stands, one reading for the banner, the gold and the talk's rows (OR-10190;
+// the impatient presser's first run, impatient-presser-v3-1, P72-P75, and the careful reader's fifth, P121): at the
+// shrine, Wenna down and her binding failed, the banner said "no way to a bed or a healer is known from here" while
+// the priestess there sold a pallet and a dressing, two pages deep under Something else… › Trade. Her talk was led for
+// her pallet (weary), and the gold's reading of the care knew only a talk led for a dressing.
+const shrine = `
+  Place shrine "the shrine" is room at 0, 0.
+  Person ruth "Ruth Coll" at shrine {
+    Role "priestess". Ancestry human. Peaceable. Pronouns she. Offers healing "a dressing, and a prayer said over it" for 2 coin.
+    Offers lodging "a pallet by the fire" for 1 coin.
+  }
+  Place far "the far end of the path" is room at 1, 0 outdoors.
+  Passage on_path "the path on" is path between shrine and far taking 10 minutes.
+  Company party "You" of 2 at shrine.
+  Initially Set quantity(party, gold) to 10.
+  Initially Set quantity(party, rations) to 4.
+  Initially Assert weary(party).
+  Objective onward when not been(party, far) toward far "Go on to the far end of the path.".`;
+const party = [{ name: 'Tam', raceId: 'human' as const, classId: 'warrior' as const },
+  { name: 'Wenna', raceId: 'human' as const, classId: 'warrior' as const }];
+const down = async (): Promise<Tiny> => {
+  const t = await Tiny.start(shrine, { party, horizon: ['care', 'needs', 'services', 'belongings'], seed: 'shock0' });
+  const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+  const lease = store.acquire([...t.campaign.readout.partyIds]);
+  try { lease.creatures[1]!.state.hp = 0; lease.creatures[0]!.state.hp = 3; lease.commit(lease.creatures); }
+  finally { lease.release(); }
+  t.campaign.refreshProjection();
+  t.follow('onward');
+  // Her wounds' binding tried, and failed: a bed or a healer, now.
+  t.campaign.forced = 'fail';
+  await t.play(t.gold[0]!.label);
+  t.campaign.forced = undefined;
+  return t.look();
+};
+
+describe('the care to be had here', () => {
+  it('is led to and said as here, never "no way to a bed or a healer", where the priestess here gives it', async () => {
+    const t = await down();
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Ruth Coll']);
+    expect(t.gold[0]!.for).toMatch(/^take_healing\(/);
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: 'Wenna is down, and Ruth Coll here can tend them.' });
+    expect(BannerClaims.breaches(t.campaign, t.glance)).toEqual([]);
+  });
+  it('is a row of its own on her first page, not inside Trade', async () => {
+    const t = await down();
+    const ruth = t.screen.people.find(p => /Ruth/.test(p.name))!.id;
+    await Played.perform(t.session, `focus:talk:${ruth}`);
+    const rows = QuestionAsked.drawn(t.session, { screen: ScreenModel.build(t.campaign), leaf: t.leaf }).question.talk!
+      .rows.map(r => r.label);
+    expect(rows[0]).toMatch(/^Ask for a dressing, and a prayer said over it/);
+  });
+  it('catches a banner that says none where the world has one here', async () => {
+    const t = await down();
+    const lying = { ...t.glance, continuance: { kind: 'frontier' as const, need: true as const,
+      said: 'Wenna is down, and no way to a bed or a healer is known from here.' } };
+    expect(BannerClaims.breaches(t.campaign, lying)).toEqual([
+      'said no bed or healer is known, where Ruth Coll here gives a dressing, and a prayer said over it',
+      'said no bed or healer is known, where Ruth Coll here gives a pallet by the fire']);
+  });
+});

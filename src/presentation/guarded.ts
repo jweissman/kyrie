@@ -106,8 +106,14 @@ export class Guarded {
   }
   // Said as a need, of the way: "The stair under the lettered flag: the keeper of the vault is beyond it, and beyond
   // the company as it is; more hands, or more seasoning, first."
-  static said(way: string, keeper: string): string {
-    return `${Guarded.upper(way)}: ${keeper} is beyond it, and beyond the company as it is; ${Guarded.tail}`;
+  // A band said as many ("the goblins are beyond it": impatient-presser-v3-1, P79 had "the goblins is").
+  static said(way: string, keeper: string, many = false): string {
+    return `${Guarded.upper(way)}: ${keeper} ${many ? 'are' : 'is'} beyond it, and beyond the company as it is; ${Guarded.tail}`;
+  }
+  // Whether the keeper so named is a band of more than one (its members as the world counts them).
+  static many(campaign: Campaign, keeper: string): boolean {
+    const ids = Object.keys(campaign.readout.inhabitants).filter(g => Guarded.named(campaign, g) === keeper);
+    return ids.some(g => (campaign.readout.inhabitants[g]?.length ?? 0) > 1);
   }
   private static readonly tail = 'more hands, or more seasoning, first.';
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }

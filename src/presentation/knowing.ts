@@ -154,6 +154,17 @@ export class Knowing {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';
     return w.relates('warned') && w.test(ModuleWriter.call('warned', group, actor));
   }
+  // Who gives care where the company stands, able, and what (services.kyr's offers: a dressing, a bed): for
+  // CompanyBed.here.
+  static caring(campaign: Campaign): { who: string; service: string; kind: 'healing' | 'lodging' }[] {
+    const w = campaign.world, call = ModuleWriter.call, at = Knowing.here(campaign);
+    if (!at || !w.relates('offers') || !w.relates('serviceOf')) { return []; }
+    return w.related('offers').flatMap(f => {
+      const [who, service] = f.args as [string, string];
+      const kind = (['healing', 'lodging'] as const).find(k => w.test(call('serviceOf', service, k)));
+      return kind && w.one('at', who) === at && w.test(call('able', who)) ? [{ who, service, kind }] : [];
+    });
+  }
   // Whether a thing lying here is spoils to the company: of a valuable kind, and no one else's.
   // Whether a thing lies loose where the company stands, to be gathered up with the rest of what lies there (the
   // rules' loose: seen, no one's, not for sale, not in an unfriendly keeper's lair; OR-1870's pile).

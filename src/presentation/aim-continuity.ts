@@ -158,7 +158,8 @@ export class AimContinuity {
     const acts = gold && back ? this.guarded(at.acts, gold, { cands: at.cands, exit: back.id, screen })
       : this.besides(campaign, at);
     return { acts, continuance: { kind: 'frontier',
-      said: Guarded.said(back ? back.way ?? back.name : name ?? guard.room, guard.keeper), need: true } };
+      said: Guarded.said(back ? back.way ?? back.name : name ?? guard.room, guard.keeper,
+        Guarded.many(campaign, guard.keeper)), need: true } };
   }
   // Where the aim's place is shut to the company from here (Shut): not where the bar itself is the step, or the means.
   // The four without the way into a keeper beyond the company; where that leaves nothing, the way back the company came

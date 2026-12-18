@@ -54,7 +54,7 @@ export class AimAside {
       if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id)) || e.id === screen.place.id
         || (this.off(way, e.id) && SiteOutsides.siteOf(byId, way!.to) === site)) { continue; }
       const keeper = Guarded.beyond(campaign, e.id);
-      if (keeper) { return { said: `Your aim waits: ${Guarded.said(e.name, keeper)}`, room: e.id }; }
+      if (keeper) { return { said: `Your aim waits: ${Guarded.said(e.name, keeper, Guarded.many(campaign, keeper))}`, room: e.id }; }
     }
     return this.room(campaign, rooms, names);
   }
@@ -93,7 +93,8 @@ export class AimAside {
     for (const room of rooms) {
       const keeper = Guarded.keeper(campaign, room);
       if (keeper && !names.has(keeper)) {
-        return { said: `Your aim waits: ${Guarded.said(byId.get(room)?.name ?? room, Guarded.named(campaign, keeper))}`,
+        return { said: `Your aim waits: ${Guarded.said(byId.get(room)?.name ?? room, Guarded.named(campaign, keeper),
+          Guarded.many(campaign, Guarded.named(campaign, keeper)))}`,
           room };
       }
     }
@@ -118,7 +119,8 @@ export class AimAside {
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
-      ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper) : undefined)
+      ?? (guard ? Guarded.said(byId.get(guard.room)?.name ?? guard.room, guard.keeper,
+        Guarded.many(campaign, guard.keeper)) : undefined)
       ?? (across ? AimAside.unmapped : undefined);
   }
   // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351).
@@ -225,7 +227,8 @@ export class AimAside {
     if (!to || to === stand.here) { return undefined; }
     const keeper = Guarded.beyond(campaign, to);
     const shut = !keeper ? AimMeans.shutFrom(campaign, stand.here, to) : undefined;
-    return keeper ? Guarded.said(byId.get(to)?.name ?? to, keeper) : shut && Shut.said(campaign, shut);
+    return keeper ? Guarded.said(byId.get(to)?.name ?? to, keeper, Guarded.many(campaign, keeper))
+      : shut && Shut.said(campaign, shut);
   }
   // The site the aim's step goes to, or is in, with nothing of it left open to the company as it stands
   // (AimLeading.rest): said so. Never where the step is something within it (hidden, to be learned, barred, the
@@ -233,7 +236,7 @@ export class AimAside {
   static spent(campaign: Campaign, stand: Stand, lead: AimLead): string | undefined {
     if (!['toward', 'deeper'].includes(lead.source) || !lead.next[0]) { return undefined; }
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, lead.next[0]);
-    if (!site || !AimLeading.goneInto(campaign, site) || AimLeading.rest(campaign, stand.here, site)) {
+    if (!site || !AimLeading.goneInto(campaign, site) || !AimLeading.dreadedRest(campaign, stand.here, site)) {
       return undefined;
     }
     return AimLeading.spent(byId.get(site)?.name ?? site);

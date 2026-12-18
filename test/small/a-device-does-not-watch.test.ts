@@ -18,7 +18,7 @@ const told = async (who: string) => {
 describe('a warning', () => {
   it('by a device says when it goes off, never that it watches', async () => {
     const said = await told('Person charge "a blasting charge" at yard { Role "a charge". Device bomb. Level 1. Temperament obedient. Lair yard. }');
-    expect(said).toContain('In 10 minutes the blasting charge will go off.');
+    expect(said).toContain('Stay, and in 10 minutes the blasting charge will go off.');
     expect(said).not.toMatch(/watching you|will be on you/);
   });
   it('by a beast still says it watches', async () => {

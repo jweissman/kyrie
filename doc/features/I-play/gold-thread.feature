@@ -408,6 +408,11 @@ Feature: Aims and the gold thread
     In: World › Gold past the snare
     Test: leads the close look at the carved wall on the way to the choir, never the risk
 
+  Scenario: claims no seasoning nor want of a healer the world does not bear out, back at the shrine (OR-10190, OR-10191)
+    Spec: test/features/world/gold-to-help.pin.test.ts
+    In: World › The banner said true, back at the shrine
+    Test: claims no seasoning nor want of a healer the world does not bear out, back at the shrine
+
   Scenario: leads in gold from the widow's word to the raiders' hold, the help hired or not (OR-8002)
     Spec: test/bounty-lead.test.ts
     In: the widow's price on iscoed

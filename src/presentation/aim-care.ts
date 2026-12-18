@@ -44,6 +44,12 @@ export class AimCare {
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
     // Never carried past a band that would fall on the company (see past): what stands is said.
     if (at.past) { return { said: `${who} ${is} down, and the way to a healer lies through ${at.past}.` }; }
+    // Help here, with someone the company stands beside (a priestess's dressing, her pallet): said as here, never as a
+    // healer to be carried to (impatient-presser-v3-1, P72).
+    const by = at.bed && !at.bed.exit && at.bed.subject ? screen.people.find(p => p.id === at.bed!.subject) : undefined;
+    if (at.bed && by) {
+      return { step: at.bed, said: `${who} ${is} down, and ${by.name.split(', ')[0]} here can tend them.` };
+    }
     if (at.bed) {
       return { step: at.bed, said: `${who} ${is} down, and nothing here mends them: carried to a healer, first.` };
     }

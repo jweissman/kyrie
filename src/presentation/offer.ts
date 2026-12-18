@@ -79,7 +79,7 @@ export class Offers {
     { campaign, out, screen, aside = [] }: { campaign?: Campaign; out?: Set<string>; screen?: Screen;
       aside?: readonly Promoted[] } = {}): Offer {
     const beside = new Set(aside.map(a => a.choice));
-    const live = [...cands.filter(c => !c.barred), ...this.besides(cands, campaign, screen?.warned)];
+    const live = [...cands.filter(c => !c.barred), ...this.besides(cands, campaign, screen)];
     const byChoice = new Map(live.map(c => [c.choice, c]));
     // What an opener led with holds (the speaking door's words, read in its focus) is not led loose beside it: two of
     // the riddle's four answers had stood in the four, the riddle nowhere (the owner, 18 November, CL-34).
@@ -219,19 +219,20 @@ export class Offers {
   // act (talking to whoever is here, setting a thing down, lighting a torch by day): kept in the rest, by the kind of
   // its action, so that nothing the company can do is out of reach (and the terminal, which draws no likeness, can
   // offer talk among the four).
-  private static besides(cands: Candidate[], campaign?: Campaign, warned?: Screen['warned']): Candidate[] {
+  private static besides(cands: Candidate[], campaign?: Campaign, screen?: Pick<Screen, 'warned' | 'exits'>): Candidate[] {
     if (!campaign) { return []; }
+    const warned = screen?.warned;
     const had = new Set(cands.flatMap(c => [c.choice, c.command, ...Object.values(c.leaves ?? {})]));
     // Warned off as the page marks it (Marks.warned): whatever spends the last of their patience, a moment's take
     // among it (cold play 3, CL-12: "Collect a moonstone", unmarked in the four, brought the vault's keeper on).
-    const toward = warned && new RegExp(`[(,]${warned.id}[,)]`);
     return PlayerFrame.of(campaign).rows.filter(r => !had.has(r.choice.id))
       .map((r, i) => ({ choice: r.choice.id, command: r.choice.id, label: r.choice.name,
         does: r.action.schema ?? r.action.id, ...r.action.bindings ? { binds: r.action.bindings } : {},
         kind: this.kind(r.action.schema), whys: [], order: cands.length + i,
         marks: [...r.action.grave ? [{ kind: 'grave' as const, said: r.action.grave, ask: true }] : [],
-          ...warned && !toward!.test(r.choice.id)
-            && Math.max(Transitions.takes(r.action).minutes ?? 0, 1) >= warned.left ? [{ kind: 'warned' as const, said: Patience.note(warned.by) }] : []] }));
+          ...warned && Patience.spends(screen!, { id: r.choice.id, command: r.choice.id,
+            minutes: Transitions.takes(r.action).minutes, does: r.action.schema }) ? [{ kind: 'warned' as const, said: Patience.note(warned.by) }]
+            : []] }));
   }
   // The rest in an order by what each is, the scene's own order within: talk and ways and what is done here before
   // the company's own gear (setting a thing down, giving it across, packing it), which a town's rest had led with

@@ -46,6 +46,20 @@ export class Patience {
   private static holds(world: Campaign['world'], name: string, g: string): boolean {
     return world.relates(name) && world.test(ModuleWriter.call(name, g));
   }
+  // Whether an act spends the patience of whoever warns the company, the one reading every client's mark of it ("will
+  // not wait for it") is drawn by: done here, not toward them, over at least the minutes left (anything takes its
+  // minute). A way out is none: gone, the warning is let go (inhabitants.kyr's temper_let_go), and "will not wait for
+  // it" beside the way to the adit had told of a charge going off that never did (impatient-presser-v3-1, P68).
+  static spends(screen: Pick<Screen, 'warned' | 'exits'>,
+    act: { id: string; command?: string; minutes?: number; does?: string }): boolean {
+    const warned = screen.warned;
+    if (!warned || !act.command) { return false; }
+    const toward = !!warned.id && new RegExp(`[(,]${warned.id}[,)]`).test(act.command);
+    const away = Patience.leaving.has(act.does ?? '') || screen.exits.some(e => act.id === e.id);
+    return !toward && !away && Math.max(act.minutes ?? 0, 1) >= warned.left;
+  }
+  // The acts that take the company away from where it was warned, by what they do (Choice.does).
+  static readonly leaving: ReadonlySet<string> = new Set(['go', 'travel', 'journey']);
   // What a choice that takes them past their patience says beside it.
   static note(by: string): string { return `${by.charAt(0).toUpperCase()}${by.slice(1)} will not wait for it`; }
 }

@@ -148,7 +148,10 @@ export class TalkQuestion {
     // December: the gold had led to Falkor for his herbs, and Trade over them bore nothing, the buying gold inside).
     const counted = [...focused.services, ...wares.flatMap(w => w.buy ? [w.buy] : [])];
     const bears = Attending.all(counted).some(bearing), leads = trades && (use.useful || bears);
-    const salient = [...focused.salient, ...trades && !leads ? use.wanted : []];
+    // Their care, for a company with one of it hurt or down, a row of its own before what is said, never only inside
+    // Trade (impatient-presser-v3-1, P73: a shrine's dressing two pages deep behind Something else… and Trade).
+    const care = TradeUse.care(screen.party, Attending.all(focused.services));
+    const salient = [...care, ...focused.salient, ...trades && !leads ? use.wanted : []];
     const order: (Choice | 'trade')[] = leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more];

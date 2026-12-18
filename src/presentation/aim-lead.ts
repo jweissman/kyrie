@@ -132,6 +132,18 @@ export class AimLeading {
   }
   // The places on that way, the room last: what the way on says it leads on to (LeadsOn, OR-2017).
   static restWay(campaign: Campaign, here: string, site: string): string[] | undefined {
+    return this.restOf(campaign, here, site).way;
+  }
+  // Whether nothing of the site is left to go to only because what is left lies past dwellers the company reckons
+  // could end it (Guarded.dreaded): what "more hands, or more seasoning" claims, one reading with the rows'
+  // reckoning of them. Where no known way from here goes into the rest of it at all (from the shrine in the town,
+  // across the hex), nothing is reckoned, and it is no seasoning the company wants (OR-10191; impatient-presser-v3-1,
+  // P72-P79: said at the shrine of goblins the rows reckoned should be won).
+  static dreadedRest(campaign: Campaign, here: string, site: string): boolean {
+    const rest = this.restOf(campaign, here, site);
+    return !rest.way && rest.shunned > 0;
+  }
+  private static restOf(campaign: Campaign, here: string, site: string): { way?: string[]; shunned: number } {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
     // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
@@ -141,13 +153,13 @@ export class AimLeading {
       const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id)
         && SiteOutsides.siteOf(byId, id) === site, over);
       const room = way?.legs.at(-1)?.to;
-      if (!way || !room) { return undefined; }
+      if (!way || !room) { return { shunned: shunned.size }; }
       if (!Guarded.dreaded(campaign, room) && !way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
-        return way.legs.map(l => l.to);
+        return { way: way.legs.map(l => l.to), shunned: shunned.size };
       }
       shunned.add(room);
     }
-    return undefined;
+    return { shunned: shunned.size };
   }
   // Whether the company has been within the site: a site never gone into is still all to be gone to, its way in.
   static goneInto(campaign: Campaign, site: string): boolean {

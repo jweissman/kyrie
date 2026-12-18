@@ -113,8 +113,8 @@ export class Marks {
     const warned = here.screen.warned;
     const toward = !!here.toward && new RegExp(`[(,]${here.toward}[,)]`).test(c.command ?? '');
     // Anything done takes its minute at least: with a minute left, taking a moonstone off the vault's floor had brought
-    // its keeper on, unmarked, and killed the company (cold play 3, CL-12).
-    if (warned && c.command && !toward && Math.max(c.minutes ?? 0, 1) >= warned.left) {
+    // its keeper on, unmarked, and killed the company (cold play 3, CL-12). One reading with every client (Patience).
+    if (warned && !toward && Patience.spends(here.screen, c)) {
       return { kind: 'warned', said: Patience.note(warned.by) };
     }
     if (here.threat && s.tone === 'company' && c.command && (c.minutes ?? 0) >= 10) {

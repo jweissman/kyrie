@@ -513,7 +513,7 @@
     "test/features/world/first-town-aims-uncovered.pin.test.ts": 12700,
     "test/features/world/gold-in-the-barrow.pin.test.ts": 1311,
     "test/features/world/gold-past-the-errand.pin.test.ts": 20162,
-    "test/features/world/gold-to-help.pin.test.ts": 74930,
+    "test/features/world/gold-to-help.pin.test.ts": 44920,
     "test/features/world/gold-to-the-creditor.pin.test.ts": 1319,
     "test/features/world/kings-door.pin.test.ts": 8876,
     "test/features/world/known-way.pin.test.ts": 1985,
@@ -1276,7 +1276,7 @@
     "test/slay.test.ts": 932,
     "test/sleep-warned.test.ts": 7255,
     "test/sleep.test.ts": 579,
-    "test/small/a-device-does-not-watch.test.ts": 1150,
+    "test/small/a-device-does-not-watch.test.ts": 1470,
     "test/small/abilities-said.test.ts": 1543,
     "test/small/abilities-touch-the-world.test.ts": 810,
     "test/small/act-bound-identity.test.ts": 1283,
@@ -2506,6 +2506,9 @@
     "test/small/beyond-the-hex.test.ts": 1100,
     "test/small/graph-moves.test.ts": 1080,
     "test/small/book-put-away-first.test.ts": 410,
-    "test/small/aftermath-aim-held.test.ts": 380
+    "test/small/aftermath-aim-held.test.ts": 380,
+    "test/small/care-here.test.ts": 1910,
+    "test/small/a-device-goes-off.test.ts": 1660,
+    "test/small/guarded-said.test.ts": 1410
   }
 }

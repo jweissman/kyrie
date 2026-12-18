@@ -13,6 +13,8 @@ import { Interruption } from '../../src/campaign/interruption';
 import { Typography } from '../../src/presentation/typography';
 import { ToldFight } from './told-fight';
 import { ToldIdentity } from './told-identity';
+import { BannerClaims } from './banner-claims';
+import { ToldTimes } from './told-times';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -44,8 +46,10 @@ import { ToldIdentity } from './told-identity';
 // the pit, the bolt shot).
 // And from the impatient presser's (impatient-presser-v3-1), the fight and the body by their record (ToldFight): a
 // fight said won without a wound that wounded the company, an onslaught told that came to nothing, a level earned
-// unsaid, and goods spent told only in the log. And from the fifth (careful-reader-v3-5): an act that did nothing
-// (inert), and an event told again as new (retold), each by identity (ToldIdentity).
+// unsaid, and goods spent told only in the log; the banner's care against the world's, no bed or healer said unknown
+// where someone here gives one (false; BannerClaims, OR-10190); and a told time kept, stayed out (lie; ToldTimes,
+// OR-10192). And from the fifth (careful-reader-v3-5): an act that did nothing (inert), and an event told again as
+// new (retold), each by identity (ToldIdentity).
 export type ToldKind = 'untold' | 'false' | 'lie' | 'inert' | 'retold';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
@@ -54,6 +58,7 @@ const won: ReadonlySet<string> = new Set(['slight', 'fair', 'hard']);
 const blows: ReadonlySet<CombatEvent['type']> = new Set(['attack', 'damage']);
 export class ToldContract {
   private fight?: Fight;
+  private readonly times = new ToldTimes();
   private rows = new Map<string, Act>();
   // The events told so far, by their identity (ToldIdentity: inert, retold).
   readonly identity = new ToldIdentity();
@@ -93,7 +98,13 @@ export class ToldContract {
       return [...this.event(c, event, { lines, screen, noted, held }), ...ToldContract.rested(c, event, lines),
         ...ToldFight.breaches(c, event, lines, { snapshot: at.snapshot, after }),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
-    }), ...this.after(c, screen)];
+    }), ...this.after(c, screen), ...ToldContract.cared(c, screen),
+    ...this.times.kept(c, screen).map(change => ({ kind: 'lie' as const, act: 'look', change, telling: [] }))];
+  }
+  // The banner's care held to the world's (CareClaims, OR-10190): no bed or healer said unknown where one is here.
+  static cared(c: Campaign, screen: Screen): ToldBreach[] {
+    const said = BannerClaims.breaches(c, Narrator.leaf(c, screen).glance);
+    return said.map(change => ({ kind: 'false' as const, act: 'look', change, telling: [] }));
   }
   // The lines a leaf draws: its exchange's, but those its glance holds for a deliberate look (careful-reader-v3-4,
   // P105: Wenna's parting, held behind the store come to, had been counted told).
