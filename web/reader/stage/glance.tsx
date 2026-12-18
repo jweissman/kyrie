@@ -267,13 +267,14 @@ export class GlanceStage {
       {lensed.said && <p className="seen lens-said">{Typography.curl(lensed.said)}</p>}
       {seen.map(x => <div key={x.id} className="lens-seen" data-subject={x.id}>
         {x.lines.map((p, i) => <p key={i} className="seen">{Typography.curl(p)}</p>)}</div>)}
-      <GlanceStage.Acts app={app} draw={draw} acts={[...kept, ...promoted]} />
+      <GlanceStage.Acts app={app} draw={draw} acts={[...kept, ...promoted]} line={false} />
       {/* Only the acts, each in words that stand alone: no heading among them (the owner, 15 November: text between
           the acts, a category marker, should never be in the list; "Talk to Wellby" under WELLBY). */}
       {opened.map(o => <ul key={o.choice} className="acts lens-opened" data-subject={o.subject ?? o.choice}>
         {inside(o).map(l => <li key={l.choice}><GlanceStage.LensRow app={app} draw={draw} act={l} lens={lens} /></li>)}</ul>)}
       {flat.length > 0 && <ul className="acts lens-rest">{flat.map(a =>
         <li key={a.choice} data-subject={a.subject}><GlanceStage.LensRow app={app} draw={draw} act={a} lens={lens} /></li>)}</ul>}
+      <ul className="acts lens-look"><SecondLook.Line app={app} /></ul>
     </div>;
   }
   // A lens's rest by what it is done to (see LensRows.grouped).
@@ -532,8 +533,11 @@ export class GlanceStage {
   // What the glance leads with, best first: each as the player would say it, why beside it (your brother, your aim,
   // the way you came), and under it what it risks, in words; whatever it opens, open under it.
   // after: the rows of the place's question drawn under the four in the same list (Something else…).
-  static Acts({ app, draw, acts, top, after = [], controls = [] }: { app: ReaderApp; draw: Draw; acts: Promoted[];
-    top?: string; after?: Choice[]; controls?: Choice[] }) {
+  // line: the reserved line of a second look under the rows; none where they are kept above a lens, whose look line
+  // stands at the foot of the lens's rows (OR-8485: between the kept rows and the lens's own it had pushed the lens's
+  // last row past the frame's foot at 390).
+  static Acts({ app, draw, acts, top, after = [], controls = [], line = true }: { app: ReaderApp; draw: Draw;
+    acts: Promoted[]; top?: string; after?: Choice[]; controls?: Choice[]; line?: boolean }) {
     // An act offered with no choice of the menu's own (talking to someone here, which the page otherwise draws by their
     // likeness) is drawn as its own row and done by its command, so that the four are the engine's four.
     const shown = acts.flatMap(a => {
@@ -588,7 +592,8 @@ export class GlanceStage {
           <PlaceStage.Opened choice={c} draw={draw} />
         </li>;
       })}{after.map((r, i) => <GlanceStage.Asked key={r.id} app={app} draw={draw} row={r} n={shown.length + i + 1}
-        open={open} />)}<GlanceStage.Controls app={app} draw={draw} controls={controls} /><SecondLook.Line app={app} /></ol>
+        open={open} />)}<GlanceStage.Controls app={app} draw={draw} controls={controls} />
+        {line && <SecondLook.Line app={app} />}</ol>
     );
   }
   // What a row says under its words: what it adds (whom it is done with, what it opens); but what kind of thing it is
