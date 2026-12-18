@@ -6,6 +6,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
 import { TravelCensus } from '../scripts/travel-census';
 import { Played } from './support/played';
+import type { CreatureStore } from '../src/creature-store';
 
 // Travel continuity (the owner's trust contracts, 18 November, E and G): a journey is a sequence of real steps. Each
 // leg travelled moves the company from where it was to where the leg goes, spends the leg's time, has the company know
@@ -24,6 +25,11 @@ class Walked {
   static far(s: PlaySession): string {
     const c = s.campaign;
     return TravelCensus.open(c, ScreenModel.build(c), 1)[0]!.id;
+  }
+  static hurt(s: PlaySession) {
+    const c = s.campaign, one = c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.id;
+    const lease = (c as unknown as { creatures: CreatureStore }).creatures.acquire([one]);
+    try { lease.creatures[0]!.state.hp -= 1; lease.commit(lease.creatures); } finally { lease.release(); }
   }
   static land(s: PlaySession) { return ScreenModel.build(s.campaign).region!.land!; }
   static hexes(width: number, a: number, b: number): number {
@@ -62,7 +68,8 @@ describe('a journey travelled', () => {
     let n = 0;
     const done = await Travel.go({ campaign: c, perform: async (command: string) => {
       const event = await Played.perform(s, command);
-      if (++n === 3) { c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.state.hp -= 1; }
+      // The hurt written through the store (a lease committed), never in place: a record lent lies frozen (OR-10220).
+      if (++n === 3) { Walked.hurt(s); }
       return event;
     } }, to);
     expect([done.legs.length, done.stopped]).toEqual([3, 'Someone was hurt on the way']);
