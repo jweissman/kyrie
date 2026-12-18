@@ -7,9 +7,10 @@ import { AimAdvances } from './aim-advances'; import { AimLeads } from './aim-le
 import { Affordances, type Reading } from './affordances';
 import { Knowing } from './knowing';
 import { Attending } from './attending';
+import { GlanceSituation } from './glance-situation';
 import { Itineraries } from './itinerary'; import { Headings } from './headings';
 import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
-import { Promotion, type Situation } from './promotion';
+import { Promotion } from './promotion';
 import { CompanyLodging } from './company-lodging';
 import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';
@@ -50,10 +51,7 @@ export class Glance {
       ...told ? { delta: EventDelta.of(told.event) } : {} }),
       scene = Attending.place(SceneModel.build(screen)), sensed = Perception.sensed(campaign, screen);
     const reading = this.reading(campaign, screen, { recall, life: lines.lived, pointed: lines.pointed, sensed, told });
-    const s: Situation = { threat: scene.subjects.some(x => SceneModel.threat(x)), warned: !!screen.warned,
-      dark: !!screen.dark, settled: reading.needs.settled, open: reading.needs.open,
-      down: screen.party.some(m => m.hp <= 0), dying: AimCare.dying(campaign, screen),
-      aimed: !!screen.aims?.some(a => a.followed) };
+    const s = GlanceSituation.of(screen, scene, reading.needs, AimCare.dying(campaign, screen));
     // What was done here with nothing happened since is held: never led again (OR-417, see LedAgain).
     // And what was led turn after turn and passed over gives its place (OR-5440, see LedUnchosen).
     // Never the page's lead itself, and never leaving the four with nothing (the stair's foot gone back down to).
