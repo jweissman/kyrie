@@ -352,7 +352,7 @@ export class TalkStage {
     draw: Draw; number?: number; asked?: boolean; fresh?: boolean; leaves?: Leaf[]; gilded?: boolean; pays?: boolean;
     depth?: Depth }) {
     const indicator = Fold.mark(leaves ?? [], gilded), bar = indicator?.tone, aimed = bar === 'gold';
-    const words = RowDepths.phone() && depth ? depth.intent : c.label, open = SecondLook.use(draw.app);
+    const words = RowDepths.words(depth, () => c.label), open = SecondLook.use(draw.app);
     const seen = SecondLook.parts(open, draw.app.state.frame, c.id, { depth, drawn: words, gilded });
     return (
       <li className={[asked ? 'asked' : fresh ? 'fresh' : '', aimed ? 'aimed' : '', pays ? 'pays' : '',

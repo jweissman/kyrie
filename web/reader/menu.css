@@ -57,11 +57,13 @@
 
 /* ---- The one choice row (see ChoiceRow): the scene's acts, a place's things that can change the world, a
    conversation's questions, its leave and Trade, a fight's moves. Its one indicator at the left, its words in sentence
-   case, whatever it says of itself beside them on the same line, its key at the right; one line, of one height, and the
-   same ground, everywhere (the owner, 15 November: no jagged list where some rows have a subheader of details; a brief
-   main action and its details, all on one row). Its words are never cut short (the owner's play, 27 November, OR-1681:
-   "I can't tell what any of them actually are because they're cut off"): a row too narrow for them grows a line,
-   at a desk and on a phone alike; what it says of itself beside them gives way first, whole or not at all. ---- */
+   case, its icons and whatever it says of itself beside them on the same line, one composition from the left with no
+   empty middle; one line, of one height, and the same ground, everywhere (the owner, 15 November: no jagged list where
+   some rows have a subheader of details; a brief main action and its details, all on one row; the owner's playtest,
+   13 December, OR-8558 and OR-8485: a title on two lines unreadable, a row grown taller than the others). Its words are
+   never cut short (OR-1681: "I can't tell what any of them actually are because they're cut off"), and never broken:
+   the engine gives words that hold the line (RowDepth.line: its intent on a phone, its title where there is room), and
+   what the row says of itself beside them gives way first, whole or not at all. ---- */
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row {
   all: unset; box-sizing: border-box; position: relative; display: flex; flex-wrap: nowrap; align-items: center;
   column-gap: var(--s2); width: 100%; max-width: 100%; min-width: 0; min-height: var(--choice-h); margin: 0; overflow: hidden;
@@ -86,26 +88,29 @@
      as long as the opportunity does). */ }
 @media (prefers-reduced-motion: reduce) {
   :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-mark { animation: none; background-size: 100% 100%; } }
-/* A row never widens what holds it: its words take another line instead. */
+/* A row never widens what holds it: its words are the engine's for its line (RowDepth.line). */
 :root :is(.shell, .world-page, .talk, .fight, .field-map) :is(li, .led-act):has(> .choice-row) { min-width: 0; max-width: 100%; }
 /* Asked already: its words lowered, still to be chosen. */
 :root .talk .replies .asked .choice-row.choice-row { color: var(--dim); }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.row-aside, .led-mark, .why,
   .about, .grave-said, .mark-tag) { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap !important; display: block; margin: 0; }
-/* Its words keep their room first, wrapped where they must be and never cut; what the act says of itself (why it is
-   shut, what it risks, the question asked again before it is done) gives way before them. */
+/* Its words keep their room first, on one line (OR-8558): what the act says of itself (why it is shut, what it risks,
+   the question asked again before it is done) gives way before them. The engine's words hold the line (the census:
+   test/label-length-walk); a line no words should outrun stays one line, never two. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-label { flex: 0 1 auto; min-width: 0;
-  max-width: 100%; display: block; margin: 0; white-space: normal !important; overflow-wrap: break-word; }
+  max-width: 100%; display: block; margin: 0; white-space: nowrap !important; overflow: hidden; }
+/* Its icon group, right of its words (the owner, 24 December: never by the indicator), at their size, never pushed out. */
+:root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-icons { flex: none; display: flex;
+  align-items: center; margin: 0 0 0 calc(-1 * var(--s2) + 2px); }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.why, .about, .grave-said, .mark-tag) {
   font: var(--t-aside); color: var(--dim); }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-label { font: inherit; }
-/* On a phone a way's whole name can be wider than the row ("Into the old stones above Broadholm by the path up the
-   hill"): every row of a list is a little taller there, room for its words on two lines, so that the list stays even
-   (the owner, 15 November: one height, never a second line of details); a name longer still takes a third. */
+/* On a phone a row is a finger's height, one line as everywhere (OR-8558): a way's whole name wider than the row
+   ("Into the old stones above Broadholm by the path up the hill") is drawn by its intent, the engine's (RowDepth), never
+   by a second line (it had been 56 px, room for two). */
 @media (max-width: 600px) {
-  :root { --choice-h: 56px; }
-  :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-label { line-height: 1.25; }
+  :root { --choice-h: 48px; }
 }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-aside { font: var(--t-aside); color: var(--dim); }
 /* An aside said whole or not at all: dropped where the row has no room for all of it (RowAside), never cut to a stub. */
@@ -113,6 +118,9 @@
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .led-mark { font: var(--t-aside); color: var(--ivory); }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.row-key, .row-opens) { flex: none; margin-left: auto;
   position: static; min-width: 0; padding: 0; border: 0; background: none; font: var(--t-key); color: var(--dim); opacity: .7; }
+/* Nothing pressed to the row's far edge where its words end short (OR-8485: a wide empty middle, the title and marks at
+   either edge): its key follows what the row says, as everything in it does. */
+:root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.row-key, .row-opens) { margin-left: 0; }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:is(.risk, .grave)::after { flex: none; }
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row .row-label small { font: var(--t-aside); color: var(--dim); }
 /* A key's label means nothing to a finger: hidden, on every page, while the last input was a touch (KeyLabels, OR-1560:
@@ -120,16 +128,15 @@
    touch laptop never, in three rules of three sheets). */
 :root[data-touch] .row-key.row-key.row-key { display: none; }
 /* A row's second look on a touch screen (SecondLook, OR-2270: a tap reads, a long press commits). Where the engine says
-   a row a press takes has something more (Depth.more: 'beside'), a small mark stands in its key's slot while the hand is
-   a finger, the row's words kept clear of it (its padding), never over them; its tap opens the look under the row, in
+   a row a press takes has something more (Depth.more: 'beside'), a small mark stands after its words while the hand is
+   a finger, in the row's one composition (OR-8485: it had stood at the row's far edge, a wide empty middle between it
+   and short words), never over them, its touch the row's height; its tap opens the look under the row, in
    the menu's own column, in plain words (the colour named, never the colour on the words), and a second tap or a tap
    elsewhere closes it. A hand with keys or a mouse has its words' title, and no mark. */
 :root :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-more { display: none; }
-:root[data-touch] :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:has(> .row-more) {
-  padding-right: 40px; }
 :root[data-touch] :is(.shell, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .row-more {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 40px; display: flex; align-items: center;
-  justify-content: center; color: var(--dim); opacity: .8; }
+  position: static; flex: none; align-self: stretch; width: 34px; margin: -7px -14px -7px -4px; display: flex;
+  align-items: center; justify-content: center; color: var(--dim); opacity: .8; }
 :root[data-touch] .choice-row.choice-row > .row-more > svg { width: 16px; height: 16px; fill: currentColor; }
 :root[data-touch] .choice-row.choice-row > .row-more[data-open] { color: var(--ivory); opacity: 1; }
 /* The mark's tap is not the row's press: the row is not drawn pressed under it. */
