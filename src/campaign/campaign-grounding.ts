@@ -2,6 +2,8 @@ import { Operators } from './operators';
 import type { CampaignActor } from './definition';
 import type { Module, Operator, World } from 'kyr-lang';
 import { Crossing } from './crossing';
+import { Membership } from './membership';
+import type { Campaign } from './campaign';
 
 // A campaign's actions grounded on demand: its operators, made again only when its module, its actions, its entities
 // or its controllers change; and the actions open to the player, worked out once for each world. A thing given the
@@ -59,6 +61,15 @@ export class CampaignGrounding {
       return memo.actions.filter(a => only.has(a.schema ?? a.id));
     }
     return this.open(world, player, operators, operators.legalOf(world, player?.id, only));
+  }
+  // The oracle (OR-10217, test/small/offered-equals-cold): the player's actions as Campaign.offered gives them between
+  // commands, worked out cold, by a grounding and operators of their own that keep nothing (every schema grounded
+  // afresh, none passed over or held as kept), to hold offered to after every command. Cold across worlds only where
+  // nothing read is carried either (each reading said to read everything, as the spec does it: Twins.afresh).
+  static cold(c: Pick<Campaign, 'world' | 'module' | 'actors' | 'readout'>): readonly Operator[] {
+    const actors = c.actors.length ? [...c.actors] : undefined, player = actors?.find(a => a.player);
+    const all = new CampaignGrounding().offered(c.world, player, new Operators(c.module, actors));
+    return Membership.fitted(all, c.readout) ?? [];
   }
   private open(world: World, player: CampaignActor | undefined, operators: Operators, actions: Operator[]): Operator[] {
     const at = { module: operators.module, world, ...player ? { playerActor: player.id } : {} };
