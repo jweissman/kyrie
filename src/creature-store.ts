@@ -23,6 +23,25 @@ export class CreatureStore {
   // Incremented by every write, so derived views can tell when they are stale.
   private revision = 0;
   get version(): number { return this.revision; }
+  // A version per creature (OR-10214), as the world's facts are stamped: moved by every write to that creature and
+  // by no other, so that what reads a creature (a fight's forecast, OR-9974) can be kept by its fighters' versions,
+  // and a command's delta reads only the creatures whose version moved (CreatureDelta). Drawn from one count for the
+  // process, never repeated: a version is a creature's record as it stood, in whichever store (a checkpoint's copy, a
+  // command undone and done otherwise), and never a value of play (no history, transcript or digest holds one).
+  private static written = 0;
+  private stamps = new Map<string, number>();
+  versionOf(id: string): number { return this.stamps.get(id) ?? 0; }
+  // The creatures whose version is other than in an earlier store of the same campaign (its checkpoint's copy:
+  // with), in the order they were first written: their versions compared, no record read.
+  moved(since: CreatureStore): string[] {
+    const out: string[] = [];
+    for (const [id, v] of this.stamps) { if (since.stamps.get(id) !== v) { out.push(id); } }
+    return out;
+  }
+  // The one write of a record: every path that changes a creature (insert, commit) comes through it.
+  private write(creature: Creature) {
+    this.records.set(creature.id, creature); this.stamps.set(creature.id, ++CreatureStore.written);
+  }
   // The kinds of thing its creatures' things are of: their campaign's (see ItemCatalog).
   constructor(readonly catalog: ItemCatalog, creatures: Creature[] = []) {
     for (const creature of creatures) { this.insert(creature); }
@@ -34,7 +53,7 @@ export class CreatureStore {
     if (this.records.has(creature.id)) { throw new Error(`Duplicate creature ${creature.id}`); }
     const owned = this.owned();
     if (creature.state.inventory?.some(i => owned.has(i.id))) { throw new Error('Item has multiple owners'); }
-    this.records.set(creature.id, creature);
+    this.write(creature);
     for (const i of creature.state.inventory ?? []) { owned.add(i.id); }
     this.revision++;
   }
@@ -54,6 +73,7 @@ export class CreatureStore {
     const next = new CreatureStore(catalog);
     // What they hold carried over where it is known, not gathered again from every record (OR-1363).
     next.records = new Map(this.records); next.items = this.items && new Set(this.items);
+    next.stamps = new Map(this.stamps);
     for (const creature of added) { next.insert(creature); }
     if (order) {
       const listed = order.filter(id => next.records.has(id)), seen = new Set(listed);
@@ -62,6 +82,9 @@ export class CreatureStore {
     }
     return next;
   }
+  has(id: string): boolean { return this.records.has(id); }
+  // A copy as it stands, to be read against after (CreatureDelta): a with of nothing added.
+  held(): CreatureStore { return this.with(this.catalog, []); }
   get(id: string): Creature {
     const creature = this.records.get(id);
     if (!creature) { throw new Error(`Unknown creature ${id}`); }
@@ -127,7 +150,7 @@ export class CreatureStore {
     // under a lasting condition had written every record again, changed or not, and every group's facts were then
     // projected again (CreatureFacts) for every watch of a journey (OR-145, M22-beta's journey leg).
     const changed = next.filter(c => !Equality.deep(c, this.records.get(c.id)));
-    changed.forEach(c => this.records.set(c.id, structuredClone(c)));
+    changed.forEach(c => { this.write(structuredClone(c)); });
     if (changed.length) { this.items = undefined; }
     if (changed.length) { this.revision++; }
   }

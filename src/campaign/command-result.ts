@@ -1,5 +1,7 @@
 import { EventDelta } from './event-delta';
-import type { Module, WorldDelta } from 'kyr-lang';
+import { CreatureDelta } from './creature-delta';
+import type { CreatureStore } from '../creature-store';
+import { Delta, type Module, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { ActConsequences } from './act-consequences';
 import type { CampaignEvent } from './campaign-types';
@@ -18,10 +20,14 @@ export class CommandResult {
   private entry?: CampaignEvent;
   constructor(private readonly log: CampaignEvent[], act: CampaignEvent) { this.told = this.entry = act; }
   // The act's part, built once: what it did, then what was perceived after it and learned (noted among its changes),
-  // what the rules did in answer (a milestone's experience among its combat: OR-8577), and its causal receipt.
+  // what the rules did in answer (a milestone's experience among its combat: OR-8577), and its causal receipt; and
+  // what it changed of the creatures (CreatureDelta, OR-10214), after the world's: from the store as the part began to
+  // the store now.
   static act(done: CampaignEvent, after: { noted: WorldDelta; perceptions: CampaignEvent['perceptions'];
-    answered: CombatEvent[]; resolution?: CommandResolution }, module: Module): CampaignEvent {
-    const event: CampaignEvent = { ...done, changes: EventDelta.joined(EventDelta.of(done), after.noted),
+    answered: CombatEvent[]; resolution?: CommandResolution; creatures?: readonly [CreatureStore, CreatureStore] },
+    module: Module): CampaignEvent {
+    const bodies = after.creatures ? CreatureDelta.between(...after.creatures) : Delta.none;
+    const event: CampaignEvent = { ...done, changes: EventDelta.joined(EventDelta.of(done), after.noted, bodies),
       combat: [...done.combat, ...after.answered], ...after.resolution ? { resolution: after.resolution } : {} };
     ActConsequences.perceived(event, after.perceptions, module);
     return event;

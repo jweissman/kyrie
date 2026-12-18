@@ -272,8 +272,8 @@ export class Campaign implements WatchHost {
         if (battle) { play(battle); }
         const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
-          result.write(); battle = this.encounterBattle(a.id, true); play(battle);
-          result.fought(Engagement.after(this, result, this.complete(a, this.checkpoint(), battle), a)); }
+          result.write(); const was = this.creatures.held(); play(battle = this.encounterBattle(a.id, true));
+          result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
         return this.open(result);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
@@ -286,8 +286,8 @@ export class Campaign implements WatchHost {
         if (battle) { await play(battle); }
         const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
-          result.write(); battle = this.encounterBattle(a.id, true); await play(battle);
-          result.fought(Engagement.after(this, result, this.complete(a, this.checkpoint(), battle), a)); }
+          result.write(); const was = this.creatures.held(); await play(battle = this.encounterBattle(a.id, true));
+          result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
         return this.open(result);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
   }); }
@@ -303,7 +303,7 @@ export class Campaign implements WatchHost {
     return { creatures: this.creatures.with(this.catalog, []), world: this.world, compiled: this.compiled,
       current: Membership.kept({ ...this.current, world: undefined }), definition: this.definition,
       vocabulary: this.vocabulary.fork(), observations: structuredClone(this.observations),
-      events: this.log.length, encounter: this.encounter };
+      events: this.log.length, encounter: this.encounter, was: undefined as CreatureStore | undefined };
   }
   // The last command undone, with all that came of it: a session whose command failed after the campaign had carried
   // it out (drawing the country beyond) keeps nothing of it (Mission 15's independent audit, F3).
@@ -324,13 +324,14 @@ export class Campaign implements WatchHost {
     this.observations = checkpoint.observations; this.log.length = checkpoint.events;
     this.encounter = checkpoint.encounter; this.commit(checkpoint.world);
   }
+  // checkpoint.was: the creatures as the part began (CreatureDelta), where not as the command began: a fight that falls
+  // on the company after the act is the command's next part, its creatures' changes from before it was drawn.
   private complete(given: Operator, checkpoint: ReturnType<Campaign['checkpoint']>, battle?: Battle): CampaignEvent {
     if (battle && !battle.state.outcome) { throw new Error('Encounter must finish before campaign resolution'); }
     const combat = battle?.events ?? [];
     // Its guarded changes read once, as its consequence begins, before any of them is made (Guards.settled).
     this.settle(given, battle, combat); const action = Guards.settled(this.world, given);
-    const held = !battle || battle.state.outcome === 'fighters'
-      || battle.events.some(e => e.type === 'end' && e.fled?.team === 'goblins');
+    const held = !battle || Engagement.held(battle);
     let success = held && Checks.passed(combat) && CommandResolutions.survived(action,
       this.creatures.live, this.definition && this.live, this.module.entities);
     const causal = this.module.relations.some(r => r.name === 'witnessedAttack');
@@ -376,7 +377,8 @@ export class Campaign implements WatchHost {
     const answered = seen.answered ? this.resolutions(combat, false) : [];
     if (seen.answered) { this.updateOutcome(); }
     // The act's part, made whole once; the record is written by the command's result (see execute).
-    return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {} }, this.module);
+    return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {},
+      creatures: [checkpoint.was ?? checkpoint.creatures, this.creatures] }, this.module);
   }
   // A fight won is worth the foes it defeated, not one that got away (the architecture review's A15); what the
   // command resolves (other than a fight or a rest) happens now.

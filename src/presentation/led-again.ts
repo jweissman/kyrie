@@ -1,4 +1,5 @@
 import { EventDelta } from '../campaign/event-delta';
+import { CreatureDelta } from '../campaign/creature-delta';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { Delta, type Changed } from 'kyr-lang';
 import type { Candidate } from './promotion';
@@ -44,9 +45,11 @@ export class LedAgain {
   // And the aim followed then, by the same place (none: '').
   private static readonly aims = new WeakMap<readonly CampaignEvent[], Map<number, string>>();
   // Where the company stands, the attention paid it in passing, and its body's own hours (hungry, weary, slept): no
-  // part of its story (a need come on is a reason of its own, see again).
+  // part of its story (a need come on is a reason of its own, see again). Nor are its creatures' own bodies and packs
+  // (CreatureDelta, OR-10214: a wound, a slot spent, a thing carried), which a command's delta holds beside the
+  // world's: what is led again is read from the world's story, as it was before they were joined to it.
   static readonly passing = new Set(['at', 'stoodAt', 'tookWay', 'arrivedAt', 'lingered', 'warned', 'patience',
-    'hungry', 'weary', 'lastSlept']);
+    'hungry', 'weary', 'lastSlept', ...CreatureDelta.names]);
   // The reasons that are the aim's (see Why).
   private static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
   // What is led for the time it takes (a wait for the day, a night's camp): its time is what changes.

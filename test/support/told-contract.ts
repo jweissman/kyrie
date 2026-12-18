@@ -15,6 +15,7 @@ import { ToldFight } from './told-fight';
 import { ToldIdentity } from './told-identity';
 import { BannerClaims } from './banner-claims';
 import { ToldTimes } from './told-times';
+import { CreatureDelta } from '../../src/campaign/creature-delta';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -50,6 +51,10 @@ import { ToldTimes } from './told-times';
 // where someone here gives one (false; BannerClaims, OR-10190); and a told time kept, stayed out (lie; ToldTimes,
 // OR-10192). And from the fifth (careful-reader-v3-5): an act that did nothing (inert), and an event told again as
 // new (retold), each by identity (ToldIdentity).
+// And a blow told against the hit points the command left (OR-10214): the last blow drawn on a fighter (a damage or a
+// heal of the fight told) leaves it where the command's delta has it (CreatureDelta: its hit points before and
+// after), read by values; a fall told is followed by what comes of a fall (a company spared lifted to one: Mercy),
+// told as its own.
 export type ToldKind = 'untold' | 'false' | 'lie' | 'inert' | 'retold';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
@@ -78,7 +83,8 @@ export class ToldContract {
     const { lines, screen, noted = new Set<string>(), held } = told;
     const untold = ToldContract.untold(c, event, { lines, observed: screen.observed, noted, ...held ? { held } : {} });
     return [...untold, ...ToldContract.bargains(c, event, screen), ...this.lies(c, event, lines),
-      ...ToldIdentity.inert(event), ...this.identity.retold(c, event), ...ToldIdentity.unreached(c, event)];
+      ...ToldIdentity.inert(event), ...this.identity.retold(c, event), ...ToldIdentity.unreached(c, event),
+      ...ToldContract.wounds(event, lines)];
   }
   after(c: Campaign, screen: Screen): ToldBreach[] {
     const now = ToldContract.present(c, screen), was = this.standing;
@@ -140,6 +146,22 @@ export class ToldContract {
     }
     return rolls.filter(r => !telling.some(t => t.includes(r)))
       .map(r => ({ kind: 'untold' as const, act: event.action, change: `a roll made, not drawn: ${r}`, telling }));
+  }
+  // Each fighter's last blow told in this part of the command (after the fights told before it: its prelude's), against
+  // the hit points the command's delta has it at after.
+  static wounds(event: CampaignEvent, lines: readonly ExchangeLine[] = []): ToldBreach[] {
+    const hp = CreatureDelta.hp(EventDelta.of(event)), told = new Map<string, number>();
+    if (!hp.size) { return []; }
+    const from = event.prelude?.onsets?.at(-1)?.fought ?? event.prelude?.fought ?? 0;
+    for (const e of event.combat.slice(from)) {
+      if (e.type === 'damage' || e.type === 'heal') { told.set(e.target, e.hp); }
+    }
+    const telling = lines.map(l => l.text);
+    return [...told].flatMap(([id, left]) => {
+      const after = hp.get(id)?.after;
+      return after === undefined || left === 0 || after === left ? [] : [{ kind: 'lie' as const, act: event.action,
+        change: `a blow told left ${id} at ${left} hp; the command left them at ${after}`, telling }];
+    });
   }
   // A bargain struck with the company, either way (inDebtTo), is kept in an aim that names the other side.
   static bargains(c: Campaign, event: CampaignEvent, screen: Screen): ToldBreach[] {

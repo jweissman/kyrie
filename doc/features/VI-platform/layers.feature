@@ -1460,5 +1460,38 @@ Feature: Architecture and layers
       by its fighters' stamps (OR-9974). Acceptance: a fight's command delta names each fighter's hit points before
       and after; FightChange and the forecast's key read from it; the told contract compares a blow's line with it |
       the lead, 26 December (asks/2026-12-26-structure.md, family 1 and 2; the run5fight builder's finding)
+    Spec: test/small/creature-delta.test.ts
+    In: a command's delta of its creatures
+    Test: names each fighter's hit points before and after a fight, in its history's text too
+    Status: closed (26 Dec, creatures-1226): every write to a creature comes through the store's one write, which
+      moves that creature's version alone (CreatureStore.versionOf, drawn from one count never repeated, so a version
+      names a record in any store, a checkpoint's copy or a command undone; never a value of play); each part of a
+      command joins, after the world's changes and what was learned, what it changed of the creatures whose version
+      moved since the part began (CreatureDelta: creatureHp and creatureSlots as measures, before and after;
+      creatureCondition, creatureCarries and creatureWears come and gone), its history's text written from it and
+      read back to the same values; a fight met after the act is its own part, its creatures' changes from before it
+      was drawn. What is led again and a place's spent rows read the world's story as before (LedAgain.passing), and
+      the kept traces play unchanged. The told contract holds each fighter's last blow told to the hit points the
+      command left them (ToldContract.wounds, a fall excepted: Mercy lifts the spared). FightChange is read inside the
+      battle, before the command's delta exists, and the spec holds its before and after to the delta's; a fight's
+      telling after the command read from the delta is OR-10210's, and the forecast keyed by its fighters' versions is
+      OR-9974's. Split: OR-10220 (no record changed where it lies), OR-10221 (the rest of a creature's state)
+    When: M22-beta, Instruments
+
+  @OR-10220 @P2 @requirement
+  Scenario: No creature's record is changed where it lies
+    Wanted: The live records a creature store lends for reading (CreatureStore.peek, live, a lent lease) are never
+      changed in place, held mechanically (frozen where the store lends them in the specs' lanes, or a census of the
+      writers), so that a creature's version (OR-10214) moves with every change to it: today the store's own writes
+      all come through its one write, but a caller that changed a lent record would change it unseen by its version
+      and by the command's delta | split from OR-10214 (creatures-1226), 26 December
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10221 @P2 @requirement
+  Scenario: The rest of a creature's state is in the command's delta
+    Wanted: A creature's experience, mana, coin and uses a day, changed by a command, in its delta beside its hit
+      points, slots, conditions and things (CreatureDelta, OR-10214), so that a level earned or a ration eaten is told
+      from the delta by construction (OR-10210) | split from OR-10214 (creatures-1226), 26 December
     Status: open (26 Dec)
     When: M22-beta, Instruments

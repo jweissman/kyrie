@@ -105,9 +105,12 @@ export class Engagement {
   // company walked on); not where the company ran from its fight, or fell in it. Four at most in one command, a bound
   // a world that spends each assault never reaches. met: how many it has met.
   static next(host: EngagementHost, result: CommandResult, battle: Battle, met: number): Operator | undefined {
-    const held = battle.state.outcome === 'fighters'
+    return this.held(battle) && met < 4 ? this.assault(host, result) : undefined;
+  }
+  // The company held its ground: it won the fight, or its foes ran from it.
+  static held(battle: Battle): boolean {
+    return battle.state.outcome === 'fighters'
       || battle.events.some(e => e.type === 'end' && e.fled?.team === 'goblins');
-    return held && met < 4 ? this.assault(host, result) : undefined;
   }
   // The assault is over: it no longer stands, and a company that ran from it goes back the way it came. The fight told
   // with all of the command before it (result), the command's next part.
