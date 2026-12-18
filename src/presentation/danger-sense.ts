@@ -43,13 +43,15 @@ interface Scope { owner?: string; reckoned: ForecastKept<Reckoning>; verdicts: F
 // A fight won is held when the foes lost more turns than they took, and by what was laid on them most (prone). The
 // company's blows that landed on the foes, and how many of them the foes mostly shrugged off, and what the foes are
 // hurt by, tell a fight that will be a grind before it is begun (PT-23).
+// mended: how much of their strength the foes won back in it (a captain's Second Wind), of what they came in with.
 interface Trial { won: boolean; fell: string[]; hurt: number; held?: string; blows: number; blunted: number;
-  hurtBy: string[]; harmed?: boolean; lead: boolean }
+  hurtBy: string[]; harmed?: boolean; lead: boolean; mended?: number }
 // worst: the most any fight won took; harmed: whether any left someone poisoned, or otherwise hurt past its end.
 // sure: whether the fights won bear out an easy win, at a confidence the reckoning can be acted on (FightOdds).
 // mortal: whether the one who plays (the first of the company) fell in any fight played, won or lost.
+// mended: what the foes won back in a fight played, on the mean, of their strength (see Trial).
 interface Fight { odds: number; fallen: number; hurt: number; frail?: string; held?: string; blunted: number;
-  hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean }
+  hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number }
 export class DangerSense {
   static readonly trials = 6;
   // How a foe is kept from fighting back, by what keeps it so; anything else, from fighting back.
@@ -182,7 +184,9 @@ export class DangerSense {
       .map(c => [c.id, c.state.hp, c.state.mana, LevelDrain.level(c), (c.state.ready ?? []).flat().length,
         (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.definition).sort()])));
   }
-  static readonly bout = 'It is a bout, to the first fall: no one will be killed.';
+  // What a bout is, as it is fought (Morale.yielded, OR-8531): over once most of a side is down, one alone at its first
+  // fall; "to the first fall" had been said of the yard, and Aled fell and the bout went on (OR-10021).
+  static readonly bout = 'It is a bout, until most of one side is down: no one will be killed.';
   // A fight already joined, as it would go from where everyone stands: what the company reckons in the moment before
   // one that came at it closes, and backs away from if it is beyond it (PT-10). The place's laws are held by the
   // fighters already. Each is built back with what they came in with: built from the fight alone, they had left
@@ -275,7 +279,8 @@ export class DangerSense {
       hurt: won.length ? DangerSense.worse(won.map(t => t.hurt)) : 1, ...frail ? { frail } : {},
       worst: Math.max(0, ...won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
       mortal: ReckonSample.mortal(played, mortality), sure: FightOdds.easy(won.length, played.length),
-      ...held ? { held } : {}, ...this.bite(played) };
+      ...held ? { held } : {}, ...this.bite(played),
+      mended: played.reduce((n, t) => n + (t.mended ?? 0), 0) / (played.length || 1) };
   }
   // How hurt the company could come out of a fight it wins: as it does one time in four, not on average (two great
   // rats were "no match" to a fresh warrior on their mean, and one bit him from fifteen to six: Mission 19's play).
@@ -390,12 +395,18 @@ export class DangerSense {
     const view = battle.view, end = battle.record.findLast(e => e.type === 'end'), routed = view.outcome === 'escaped'
       && end?.type === 'end' && !!end.fled && end.fled.team !== 'fighters';
     const side = view.combatants.filter(f => f.team === 'fighters');
-    const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0;
-    if (view.outcome !== 'fighters' && !routed) { return { won: false, fell: [], hurt: 1, lead, ...bite }; }
-    return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead,
+    const lead = (side.find(f => f.id === ours[0]?.id)?.hp ?? 0) === 0, mended = this.mended(battle, foes);
+    if (view.outcome !== 'fighters' && !routed) { return { won: false, fell: [], hurt: 1, lead, ...bite, ...mended }; }
+    return { won: true, fell: side.filter(f => f.hp === 0).map(f => f.id), lead, ...mended,
       harmed: side.some(f => f.statuses.some(c => ConditionSense.tone(c.id) === 'hurt')),
       hurt: 1 - side.reduce((sum, f) => sum + f.hp, 0) / ours.reduce((sum, c) => sum + c.state.hp, 0),
       ...this.held(battle.record, new Set(foes.map(f => f.id))), ...bite };
+  }
+  // What the foes won back in a fight, of the strength they came in with (none: nothing kept).
+  private static mended(battle: Battle, foes: Creature[]): Pick<Trial, 'mended'> {
+    const ids = new Set(foes.map(f => f.id)), whole = foes.reduce((n, f) => n + f.state.hp, 0);
+    const won = battle.record.reduce((n, e) => n + (e.type === 'heal' && ids.has(e.target) ? e.amount : 0), 0);
+    return won && whole ? { mended: won / whole } : {};
   }
   private static foughtOut(ours: Creature[], foes: Creature[], seed: string, place: Place): Battle {
     // (The store copies what it is given.)
@@ -480,11 +491,14 @@ export class DangerSense {
     // Alone, the one who could fall is you, and no one would get you up (a lone warrior took on hobs reckoned only
     // "someone could fall", and died).
     const frail = ours.length === 1 || fight.mortal ? 'you' : ours.find(c => c.id === fight.frail)?.name;
+    // Likely only at three in four or better: a company told it would likely beat Morrow won seven fights in ten, and
+    // lost the one it fought (OR-10020); under that, the doubt is said.
+    const likely = fight.odds >= DangerSense.likely;
     const said: Record<Danger, string> = {
       deadly: `${they} more than ${ours.length === 1 ? 'you' : 'the company'} can take`,
       grave: `a fight with ${them} could be lost`,
-      hard: `you would likely beat ${them}, but ${frail ?? 'someone'} could fall${ours.length === 1
-        ? ', with no one to get you up' : ''}`,
+      hard: `${likely ? `you would likely beat ${them}, but` : `you could beat ${them}, but it could go against you, and`} ${
+        frail ?? 'someone'} could fall${ours.length === 1 ? ', with no one to get you up' : ''}`,
       fair: `you should beat ${them}${fight.hurt > 0.25 || fight.worst > 0.4 || fight.harmed || fight.fallen > 0
         ? ', though not unhurt' : ''}`,
       slight: `${they} no match for you`,
@@ -494,8 +508,19 @@ export class DangerSense {
     const told = said[danger] + (fight.held && (danger === 'slight' || danger === 'fair')
       ? `, so long as you keep ${one ? 'them' : them} ${this.keeping[fight.held] ?? 'from fighting back'}` : '');
     return { danger, text: (ours.length > 1 ? `${judge.name} reckons ${told}.`
-      : `${told.charAt(0).toUpperCase()}${told.slice(1)}.`) + this.grind(fight, them),
+      : `${told.charAt(0).toUpperCase()}${told.slice(1)}.`) + this.grind(fight, them)
+      + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
     ...fight.mortal ? { mortal: true } : {} };
+  }
+  // The odds a fight is said to be likely won at, or better (OR-10020); a line a reckoning is played clear of
+  // (ReckonSample.lines), so that the word does not turn on the dice.
+  static readonly likely = 0.75;
+  // A fight the company is told it would win, in which the foes win back a quarter of their strength or more on the
+  // mean (a captain's Second Wind, twice in a fight), says so (OR-10020: Morrow came back to unhurt twice, and the
+  // company that was told it would likely beat him fled).
+  static readonly mending = 0.25;
+  private static mends(fight: Fight, who: string): string {
+    return fight.mended >= DangerSense.mending ? ` ${who} can heal in the fight.` : '';
   }
   // Whether one is the one who could fall, and so not the one who says it: the one who plays, in a fight that
   // could fell them.

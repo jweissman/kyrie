@@ -20,9 +20,13 @@ export class Barks {
   private readonly used: Set<string>;
   // said: the words each fighter is spoken of in, where known; else they ("swears under their breath" of a dwarf
   // woman: round 9, P). before: the lines said in the fights before this one, oldest first (see Barks.before).
+  // bout: a fight in which no one is killed (Morale.yielded): one who falls in it falls, and is no kill (OR-10021:
+  // "Gytha stands over what is left a moment" of a rat beaten in a bout).
+  private readonly bout: boolean;
   constructor(private readonly fighters: readonly BarkFighter[], private readonly seed: string,
-    private readonly said?: ReadonlyMap<string, string>, before: readonly string[] = []) {
-    this.used = Editor.recency([...before]);
+    private readonly said?: ReadonlyMap<string, string>, at: { before?: readonly string[]; bout?: boolean } = {}) {
+    this.used = Editor.recency([...at.before ?? []]);
+    this.bout = !!at.bout;
   }
   // Of what the campaign has told (CampaignEvent.voiced, in order), the barks said last: within the interval.
   static before(told: readonly { id: string; kind: string }[]): string[] {
@@ -55,7 +59,7 @@ export class Barks {
     const attack = events.find(e => e.type === 'attack');
     if (death && death.type === 'death') {
       const killer = attack && attack.type === 'attack' && attack.target === death.actor ? attack.actor : undefined;
-      return killer && this.team(killer) === 'fighters' ? ['kill', killer, death.actor] : ['fall', death.actor];
+      return killer && !this.bout && this.team(killer) === 'fighters' ? ['kill', killer, death.actor] : ['fall', death.actor];
     }
     const flee = events.find(e => e.type === 'flee' && e.success);
     if (flee && flee.type === 'flee') { return ['flee', flee.actor]; }

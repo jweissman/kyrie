@@ -1,0 +1,152 @@
+> look
+> look
+> shot
+> press A woman
+> press The Fox
+> press The Lantern
+> press The Lantern
+> press Hero
+> press Aristocrat
+> press Hero
+> press Hero
+> press #13
+> press #12
+> shot
+> press #13
+> press #13
+> press Gytha
+> press Gytha
+> shot
+> press Set out into Greengrove
+> press Set out into Greengrove
+> hold Set out into Greengrove
+> shot
+> press Talk to Wenna
+> press how you came
+> press who she is
+> press Take your leave
+> press Feel through the straw
+> press Strike a match
+> press Turn your back
+> look
+> press Turn your back
+> press Strike a match
+> press Yourself
+> press Your character
+> press #1
+> press Yourself: back to the place
+> press Strike a match
+> press Strike a match
+> shot
+> press Ask Wenna how to get out
+> press Ask Wenna Hale to go on
+> press toll-silver
+> press about Morrow
+> press Ask Wenna Hale to go on
+> press Take your leave
+> press The lenses
+> press Search
+> press Search here
+> press The compass
+> shot
+> press Bank the fire
+> press Take Kell
+> press To the wheel-race cellar
+> press The lenses
+> press Search: look closely
+> press More…
+> press Collect your shortbow
+> press Collect your leather armor
+> press Collect your bedroll
+> look
+> press Collect your candle
+> look
+> shot
+> press Shoot with the shortbow
+> press #4
+> press Shoot with the shortbow
+> press Go on
+> press Cut Aled Hale loose
+> press Gather up
+> press Take the iron bar
+> press Lever up
+> press Cut the bell-rope
+> press Talk: who is here
+> press Wenna Hale
+> press Ask Wenna what now
+> press Take your leave
+> press Up to the mill yard
+> shot
+> press Tell Morrow he has no right
+> press Your character
+> press #1
+> look
+> press Attack Captain Morrow
+> press Abilities
+> press Ensnare
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Attack with the handaxe
+> press Shoot with the shortbow
+> press Attack with the light flail
+> press Shoot with the shortbow
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Shoot with the shortbow
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Abilities
+> press Hunter
+> press Attack with the handaxe
+> press More…
+> press Other
+> press Defend
+> press Attack with the handaxe
+> press Shoot with the shortbow
+> press Flee
+> press Flee
+> press Flee
+> press Go on
+> shot
+> press Tend Aled Hale
+> press Talk: who is here
+> press Wenna Hale
+> press Take your leave
+> press Wait
+> press More…
+> press Wait an hour
+> press Look
+> press Lift the wheel-pit flags
+> press Search here
+> look
+> press Your character
+> press #1
+> press Up to the mill yard
+> press #1
+> press Up to the mill yard
+> press Tell Morrow the silver
+> press Flee
+> press Go on
+> press Up to the mill yard
+> press Give Morrow the toll-silver
+> press Talk to Wenna Hale
+> press Ask Wenna where Morrow went
+> press Something else
+> press Take your leave
+> press To Myriil
+> shot
+> press Talk to Myriil
+> press Ask what the matter is
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Ask Myriil to go on
+> press Something else
+> press Something else
+> press Ask where a person finds fifty coin
+> press Take your leave
+> press To Arannis
+> shot
+> press Ask Arannis about the old woods
+> press Say you have come for herbs

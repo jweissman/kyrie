@@ -30,8 +30,10 @@ export class Surfaces {
   // The diamond is drawn only where it holds a lens that would change the menu (the owner's play of 28 November,
   // OR-2108: "We shouldn't even show the Diamond unless there are (a) lenses available and (b) lenses that change/add
   // an action to the list"): a lens had, one of whose acts is not among the menu's four (offer: the glance's).
-  static rail(screen: Pick<Screen, 'surfaces' | 'party' | 'dark'>, lensed?: Partial<Record<Lens, Lensed>>,
-    offer?: Offer): Rail {
+  // Nor the compass where every way from here is shut (a prison: the oubliette's pit, its grate bolted), whose Go would
+  // open on nothing to press: "The compass" had changed nothing there (OR-10025).
+  static rail(screen: Pick<Screen, 'surfaces' | 'party' | 'dark'> & Partial<Pick<Screen, 'exits'>>,
+    lensed?: Partial<Record<Lens, Lensed>>, offer?: Offer): Rail {
     // Every lens out from the start, folded behind the diamond (the owner, 15 December, OR-8629: "Every lens is out
     // from the start"), none earned by a perk or an act: what the rail holds is what the lenses would add.
     // In the pitch dark none, as nothing else is drawn the company cannot perceive (OR-2321).
@@ -39,7 +41,9 @@ export class Surfaces {
     const held = new Set(lenses.flatMap(l => Surfaces.added(lensed?.[Surfaces.drawn[l]], offer)));
     const diamond = Surfaces.lights.filter(a => held.has(a));
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
-    return { fold: 'folded', lenses, keep: Surfaces.keep, tools: screen.dark ? [] : Surfaces.tools(), diamond,
+    const shut = !!screen.exits?.length && screen.exits.every(e => e.blocked);
+    const tools = screen.dark ? [] : Surfaces.tools().filter(t => t !== 'compass' || !shut);
+    return { fold: 'folded', lenses, keep: Surfaces.keep, tools, diamond,
       unfolded: false, drawn };
   }
   // Whether a lens, turned on, would show an act the menu's four do not: any, where the four are not known.

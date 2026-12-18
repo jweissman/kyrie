@@ -113,9 +113,14 @@ export class GroundRules {
     // A thing said to someone (a topic, or an answer with a check in it, said to whoever asked).
     if (op && (op.speaker || (c.subject && this.knowing(at).asks(c.subject)))) { return this.topic(at, op, c.subject); }
     // A thing before the company to be looked at or read (a notice, a tablet, a sign noticed).
+    // A closer look only of a look (a thing to look at or read); of another act, what doing it would show: "a closer
+    // look" over the match struck in the dark had sent a careful reader to search the pit, which held nothing
+    // (OR-10026).
     const looked = whys.some(w => w === 'sign' || w === 'own' || w === 'unlooked');
     return looked || (c.subject && this.knowing(at).inView.has(c.subject))
-      ? { source: 'perception', signal: 'inferred', said: 'a closer look would tell you something' } : undefined;
+      ? { source: 'perception', signal: 'inferred',
+        said: looked && !whys.includes('advance') ? 'a closer look would tell you something'
+          : 'doing it would show you more' } : undefined;
   }
   private static gained(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {
     const op = this.op(at, c.command ?? c.choice), who = c.subject ?? op?.speaker, name = who && this.name(at, who);
