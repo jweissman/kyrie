@@ -9,6 +9,7 @@ import { GoldFollower } from '../../support/gold-follower';
 import { DangerSense } from '../../../src/presentation/danger-sense';
 import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
+import type { CreatureStore } from '../../../src/creature-store';
 import { ModuleWriter } from 'kyr-lang';
 import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
@@ -65,6 +66,17 @@ const armed = async (j: Journey): Promise<void> => {
   await below(j);
   await j.play('Take the iron bar off the wheel-shaft', 'Lever up the race-grating');
 };
+
+// The company's hit points set, written through the store, a lease committed: a record lent lies frozen (OR-10220).
+const hurt = (j: Journey, hp: number): void => {
+  const ours = j.campaign.readout.creatures.filter(x => j.campaign.readout.partyIds.includes(x.id)).map(x => x.id);
+  const lease = (j.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(ours);
+  try { lease.creatures.forEach(x => { x.state.hp = hp; }); lease.commit(lease.creatures); } finally {
+    lease.release();
+  }
+};
+// The check's row names who of the company makes it (OR-10272, Checks.maker): Wenna on s0, Aled on pufopude.
+const maker = { pass: 'Wenna', fail: 'Aled' } as const;
 
 // The fight's last frame, the page's to go on from, asks the scene's telling too (OR-9932): Morrow's yield and what
 // came of it had been told nowhere after Go on.
@@ -248,7 +260,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(under.filter(([, command]) => command === 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft'))
       .toEqual([['o_miller', 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft']]);
     expect(under.find(([aim]) => aim === 'o_gear')?.[1]).toMatch(/^take_pile\(/);
-    expect(labels).toContain('Tell Morrow he has no right to the mill · likely · one try');
+    expect(labels).toContain(`Tell Morrow he has no right to the mill · ${maker[take]} tries it · likely · one try`);
     // The knots tied by gold alone (OR-7728): Wenna won by rescue, the bell-rope cut, Morrow talked round or beaten;
     // the captain a warrior of the fourth level in mail, a real danger (OR-9160), whose way round is the talk: the gold
     // leads to it first, whatever the yard reads; and where it leads into the fight, the forecast before the yard read
@@ -607,9 +619,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       expect(/oubliette_yard$/.test(whereAt(j))).toBe(true);
       expect(j.offers('Attack')).toBe(true);
       // The bout lost: the company come up at 1 HP, lost once more than half of it is down (a-bout-fall-stands).
-      for (const x of j.campaign.readout.creatures.filter(x => j.campaign.readout.partyIds.includes(x.id))) {
-        x.state.hp = 1;
-      }
+      hurt(j, 1);
       await j.play('Attack');
       expect(j.holds('yielded', 'party', 'oubliette__captain') || j.holds('yielded', 'party', 'oubliette__riders'))
         .toBe(true);
