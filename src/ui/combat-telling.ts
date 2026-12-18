@@ -1,5 +1,5 @@
 import { Content } from '../content';
-import { BlowWeight } from '../blows/blow-weight';
+import { BlowRecords, type BlowRecord } from '../blows/blow-record';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import { CombatPresenter } from '../presentation/combat-presenter';
 import { DefenseTelling } from '../presentation/defense-telling';
@@ -21,14 +21,18 @@ import { ItemNames } from 'kyr-lang';
 // after it keeps of its exchanges (Narration), by its events, never its words (OR-5203).
 // parted: where some of what came of it is an engine update (harm told apart from the blow, a level, a count gained),
 // what the flow says of it (told) and the update's own sentences (logged), as they were made (OR-6306, OR-5203).
+// blows: the record of each blow, harm and mending in it (BlowRecords, OR-10210), which its sentences of them, its
+// struck and every sum of the fight are rendered from, never composed apart.
 export interface Telling { text: string; detail: string; round: number; actor?: string; cause?: string; effect?: string;
   bark?: string; struck?: { id: string; amount: number; hp: number }[]; missed?: string[]; turning?: true;
-  parted?: { told: string; logged: string } }
+  parted?: { told: string; logged: string }; blows?: BlowRecord[] }
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
-// folded: where the blow's landing brought on harm besides its own (a mark's hook, OR-9894), each harm told in its one
-// number (damage, their sum).
-interface Blow { attack: Extract<CombatEvent, { type: 'attack' }>; damage?: Harm; folded?: Harm[] }
+// A blow as the telling says it: its record (every number it says), and its attack (whose weapon, how it missed).
+interface Blow { record: BlowRecord; attack: Of<'attack'> }
+// A group's events and the records of what they did to bodies (BlowRecords), the harm records by their first event.
+interface Group { events: CombatEvent[]; all: readonly CombatEvent[]; records: BlowRecord[];
+  harmed: Map<CombatEvent, BlowRecord> }
 
 // A fight as the company sees it: each exchange (someone acts, and what follows from it) told in a sentence or two,
 // "Elen hits the boar with the spear, for 4. The boar is knocked flat." The dice stay with the exchange, for whoever
@@ -42,8 +46,16 @@ export class CombatTelling {
   // (the owner's headless review, 14 November: never the same line twice in one fight).
   static since(events: CombatEvent[], from: number, state: BattleState, said?: ReadonlyMap<string, string>): Telling[] {
     const barks = this.barker(state, said), told = new CombatTelling(state, CombatTelling.unlasted(events));
-    return this.groups(events).map((g, n) => ({ g, bark: barks.of(g.events, n) })).filter(({ g }) => g.at >= from)
-      .map(({ g, bark }) => this.tell(CombatTelling.unheld(g.events), g.round, told, bark)).filter(t => t.text);
+    const records = BlowRecords.of(events), groups = this.groups(events);
+    return groups.map((g, n) => ({ g, n, bark: barks.of(g.events, n) })).filter(({ g }) => g.at >= from)
+      .map(({ g, n, bark }) => this.tell(CombatTelling.recorded(CombatTelling.unheld(g.events), events,
+        records.filter(r => r.at >= g.at && r.at < (groups[n + 1]?.at ?? events.length))), g.round, told, bark))
+      .filter(t => t.text);
+  }
+  // A group with its records, each record's harm known by its first event (a blow's own, where no act tells it).
+  private static recorded(events: CombatEvent[], all: readonly CombatEvent[], records: BlowRecord[]): Group {
+    return { events, all, records,
+      harmed: new Map(records.filter(r => r.harms.length).map(r => [all[r.harms[0]!]!, r])) };
   }
   // What fighters said in a fight, line by line, as its telling says them: for the campaign's record of what has been
   // told, so that a line said in one fight is not said again in the next (CL-37).
@@ -78,12 +90,10 @@ export class CombatTelling {
     return events.filter((e, i) => e.type !== 'save' || !e.success || !e.against || !events.slice(i + 1)
       .some(f => f.type === 'status' && f.target === e.target && ConditionSense.resolve(f.detail) === e.against));
   }
-  // How hard a blow struck (BlowWeight), as the ending says it too.
-  private static blow(e: { amount?: number; rolled?: number; hp?: number }): number { return BlowWeight.of(e); }
   // What is rolled for, whose numbers say how a blow fell.
   private static readonly rolled = new Set<CombatEvent['type']>(['attack', 'damage', 'save', 'check']);
-  private static tell(group: CombatEvent[], round: number, told: CombatTelling, bark?: string): Telling {
-    const [first, ...rest] = group;
+  private static tell(g: Group, round: number, told: CombatTelling, bark?: string): Telling {
+    const group = g.events, [first, ...rest] = group;
     // One stepping in front of another is told before the blow they stepped into, and the blow as it fell on them:
     // told after it as "steps in front of Carlin and takes it", a miss had read "bite misses Wenna. Wenna steps in
     // front of Carlin and takes it" (cold play 2, CL-11).
@@ -92,13 +102,12 @@ export class CombatTelling {
     // Each blow of an act told with what it did: a routine of several (a ghoul's claws, claws and bite) had been
     // told by its first alone, and the harm of the others taken as told, so that a turn said "for 6" and cost 10, or
     // "miss" and cost 2 (cold play 3, CL-13).
-    const blows = CombatTelling.blows(rest);
-    const dealt = new Set<CombatEvent>(blows.flatMap(b => [...b.damage ? [b.damage] : [], ...b.folded ?? []]));
-    const acted = first?.type === 'action';
+    const acted = first?.type === 'action', blows = acted ? CombatTelling.blows(g) : [];
+    const dealt = new Set<CombatEvent>(blows.flatMap(b => b.record.harms.map(k => g.all[k]!)));
     const cause = CombatTelling.joined([...stepped, ...acted ? told.act(first, rest, blows) : []]);
     // Its target, where it is another than the actor (one fleeing is no "it").
     const target = acted && first.command.target !== first.command.actor ? first.command.target : undefined;
-    const after = acted ? told.after(rest, dealt) : told.after(group, new Set());
+    const after = acted ? told.after(rest, dealt, g.harmed) : told.after(group, new Set(), g.harmed);
     const effects = told.pronouned([...after.map(a => a.text), ...told.guards(group)], target, cause);
     const effect = CombatTelling.joined(effects);
     // What of it is an engine update, by the events its sentences were made from (logged), never by their words.
@@ -112,8 +121,9 @@ export class CombatTelling {
       detail: group.filter(e => CombatTelling.rolled.has(e.type)).map(e => CombatPresenter.format(e, told.state))
         .filter(Boolean)
         .map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`).join(' '),
-      round, ...first?.type === 'action' ? { actor: first.command.actor } : {}, ...CombatTelling.struck(group),
-      ...CombatTelling.missed(group), ...CombatTelling.turned(group) ? { turning: true as const } : {} };
+      round, ...first?.type === 'action' ? { actor: first.command.actor } : {}, ...CombatTelling.struck(g.records),
+      ...CombatTelling.missed(group), ...CombatTelling.turned(group) ? { turning: true as const } : {},
+      ...g.records.length ? { blows: g.records } : {} };
   }
   // An exchange's sentences as one: two conditions that come to the same thing ("cannot act") are said once.
   private static said(cause: string, effect: string, bark?: string): string {
@@ -128,12 +138,12 @@ export class CombatTelling {
   private static turned(group: CombatEvent[]): boolean {
     return group.some(e => LineMoments.turning(e) || (e.type === 'damage' && e.amount > 0 && e.hp === 0));
   }
-  private static struck(group: CombatEvent[]): Pick<Telling, 'struck'> {
+  private static struck(records: readonly BlowRecord[]): Pick<Telling, 'struck'> {
     const by = new Map<string, { id: string; amount: number; hp: number }>();
-    for (const e of group) {
-      if (e.type !== 'damage' || e.amount <= 0) { continue; }
-      const was = by.get(e.target);
-      by.set(e.target, { id: e.target, amount: (was?.amount ?? 0) + e.amount, hp: e.hp });
+    for (const r of records) {
+      if (r.applied <= 0) { continue; }
+      const was = by.get(r.whom);
+      by.set(r.whom, { id: r.whom, amount: (was?.amount ?? 0) + r.applied, hp: r.after! });
     }
     return by.size ? { struck: [...by.values()] } : {};
   }
@@ -202,12 +212,11 @@ export class CombatTelling {
   private act(action: Of<'action'>, rest: CombatEvent[], blows: Blow[]): string[] {
     const c = action.command, actor = this.name(c.actor);
     if (action.source?.kind === 'trap') { return [`${action.source.name ?? 'A trap'} goes off.`]; }
-    const kind = c.ability === 'ranged' ? 'ranged' : 'melee', more = blows.slice(1).map(b => this.blow(kind, b.attack, b.damage));
+    const kind = c.ability === 'ranged' ? 'ranged' : 'melee', more = blows.slice(1).map(b => this.blow(kind, b));
     if ((c.ability === 'melee' || c.ability === 'ranged') && blows.length) {
-      return [this.blow(c.ability, blows[0]!.attack, blows[0]!.damage), ...more];
+      return [this.blow(c.ability, blows[0]!), ...more];
     }
-    const attack = blows[0]?.attack;
-    const damage = attack ? blows[0]!.damage : rest.find((e): e is Harm => e.type === 'damage');
+    const attack = blows[0]?.attack, record = blows[0]?.record;
     const carried = action.source?.kind === 'item' && ItemCatalog.carried(c.ability) ? action.source.name : undefined;
     const ability = carried ? ItemNames.called(carried)
       : Content.abilities.find(a => a.id === c.ability)?.name ?? c.ability;
@@ -216,10 +225,8 @@ export class CombatTelling {
     const target = c.target && c.target !== c.actor ? ` on ${this.name(c.target)}` : '';
     // A blow that brings its target down is told with what it was dealt too, its falling said after (the owner, 18
     // November); a number is what the die gave it, not the little left to take (BP-02).
-    const weight = damage?.amount ? `, for ${CombatTelling.blow(damage)}`
-      : damage && !damage.amount && attack ? ', to no harm' : '';
     const landed = attack?.image ? CombatTelling.imaged(attack)
-      : attack ? attack.success ? `, and it lands${weight}` : ', and misses' : '';
+      : record ? record.landed ? `, and it lands${CombatTelling.weight(record)}` : ', and misses' : '';
     // What came to nothing says so: "Ithil uses Soot Cloud." was all a cloud of soot told, with nothing hidden for it
     // to show (the play-structure investigation's PT-23).
     const nothing = !attack && !rest.some(e => e.type !== 'initiative' && e.type !== 'end') ? ', to no effect' : '';
@@ -229,7 +236,11 @@ export class CombatTelling {
   private static imaged(attack: Of<'attack'>): string {
     return `, and it falls on an image${attack.success ? ', which vanishes' : ' and misses it'}`;
   }
-  private blow(kind: string, attack: Of<'attack'>, damage?: Harm): string {
+  // What a blow that landed did, by its record alone: "for 6", "to no harm" where it was dealt nothing, else nothing.
+  private static weight(r: BlowRecord): string {
+    return r.applied ? `, for ${r.told}` : r.harms.length ? ', to no harm' : '';
+  }
+  private blow(kind: string, { attack, record }: Blow): string {
     const actor = this.name(attack.actor), target = this.name(attack.target);
     if (attack.image) {
       return `${actor} ${kind === 'ranged' ? 'shoots at' : 'strikes at'} ${target}${CombatTelling.imaged(attack)}.`;
@@ -243,7 +254,7 @@ export class CombatTelling {
     // A creature's antlers or claws are many, and miss and catch as many ("Finn's antlers misses": the cold
     // evaluation; "the risen dead's claws catches Maren": play 8).
     const many = natural && /(?<!s)s$/.test(weapon);
-    if (!attack.success) {
+    if (!record.landed) {
       if (attack.concealed) { return `${natural ? how : CombatTelling.whose(actor, weapon || 'blow')} goes wide of ${target}, hard to make out.`; }
       if (attack.evaded) { return `${target} slips aside from ${natural ? how : CombatTelling.whose(actor, weapon || 'blow')}.`; }
       return natural ? `${how} ${many ? 'miss' : 'misses'} ${target}.`
@@ -254,8 +265,7 @@ export class CombatTelling {
     const with_ = natural || !weapon ? '' : ` with the ${weapon}`;
     // A blow that lands and does no harm says so, not "for 0", nor nothing: "Zombie 2's claws catch Wenna." had read
     // as a hit whose number was lost (cold play 3, CL-17; a 1 on the die, a tenth turned aside, floored to nothing).
-    if (damage && !damage.amount) { return `${how} ${verb} ${target}${with_}, to no harm.`; }
-    return `${how} ${verb} ${target}${with_}${damage?.amount ? `, for ${CombatTelling.blow(damage)}` : ''}.`;
+    return `${how} ${verb} ${target}${with_}${CombatTelling.weight(record)}.`;
   }
   // What a creature's defenses did in the exchange: silver passing a unicorn's guard, fire stopping a troll's mending.
   private guards(events: CombatEvent[]): string[] {
@@ -264,10 +274,11 @@ export class CombatTelling {
   }
   // What followed: harm and healing not already told, conditions taken or shaken off, who fell or got away; and
   // whether each is an engine update (logged).
-  private after(events: CombatEvent[], dealt: ReadonlySet<CombatEvent>): { text: string; logged: boolean }[] {
+  private after(events: CombatEvent[], dealt: ReadonlySet<CombatEvent>, harmed: ReadonlyMap<CombatEvent, BlowRecord>):
+    { text: string; logged: boolean }[] {
     return events.filter(e => !dealt.has(e) && !this.unsaid.has(e) && e.type !== 'intercept')
       .flatMap(e => {
-        const text = this.consequence(e);
+        const record = harmed.get(e), text = record ? this.harm(e as Harm, record) : this.consequence(e);
         return text ? [{ text, logged: CombatTelling.logged(e) }] : [];
       });
   }
@@ -279,39 +290,30 @@ export class CombatTelling {
     return e.type === 'damage' ? !!e.amount && e.modifiers?.resistance !== 1 && !!e.damageType
       && !['bleed', 'physical', 'true'].includes(e.damageType) : CombatPresenter.update(e);
   }
-  // Each attack of an act, and the harm it did: the first damage to its target after it, before the next attack.
-  // Harm that came of the blow besides its own, plain harm to the same target (a mark's hook: Hunter's Mark's prey
-  // takes 1d8 more of every attack), is the blow's: one number, the one the world applied, never "hits for 3 … is
-  // hurt, for 1" (the careful reader's cold run of 24 December, OR-9894). Harm of a kind of its own (fire, a bleed)
-  // is still told by its kind.
-  private static blows(events: CombatEvent[]): Blow[] {
-    return events.flatMap((e, i) => {
-      if (e.type !== 'attack') { return []; }
-      const next = events.findIndex((f, j) => j > i && f.type === 'attack');
-      const own = e.success ? events.slice(i + 1, next < 0 ? undefined : next)
-        .filter((d): d is Harm => d.type === 'damage' && d.target === e.target) : [];
-      const [first, ...rest] = own, folded = rest.filter(d => CombatTelling.plain(d) && d.amount > 0);
-      if (!first) { return [{ attack: e }]; }
-      const last = folded.at(-1) ?? first;
-      const damage = folded.length ? { ...first, amount: first.amount + folded.reduce((n, d) => n + d.amount, 0),
-        rolled: first.rolled + folded.reduce((n, d) => n + d.rolled, 0), hp: last.hp } : first;
-      return [{ attack: e, damage, ...folded.length ? { folded: [first, ...folded] } : {} }];
+  // Each attack of an act, by its record (BlowRecords: its own harm, and plain harm that came of it besides, one
+  // number, OR-9894), with the attack that says whose weapon and how it missed.
+  private static blows(g: Group): Blow[] {
+    return g.records.flatMap(record => {
+      const attack = g.all[record.at];
+      return record.attack && attack?.type === 'attack' ? [{ record, attack }] : [];
     });
   }
-  // Harm told as no more than being hurt (no kind of its own, never a bleed, nothing turned aside whole).
-  private static plain(d: Harm): boolean {
-    return d.modifiers?.resistance !== 1 && (!d.damageType || ['physical', 'true'].includes(d.damageType));
+  // Harm or mending that came of no attack, told by its record: who was hurt and by how much, who recovered how much.
+  // Harm that came to nothing (a save halved it away) is not told as harm; a wound bleeding is told as one (it bled
+  // at its own turn's end, after whatever it did: play 8).
+  private harm(e: Harm, r: BlowRecord): string | undefined {
+    const who = this.name(r.whom);
+    if (e.type === 'heal') { return r.healed ? `${who} recovers ${r.healed}.` : undefined; }
+    if (e.modifiers?.resistance === 1) { return `${who} is not harmed by it.`; }
+    if (!r.applied) { return undefined; }
+    return r.kind === 'bleed' ? `${who} bleeds, for ${r.applied}.`
+      : r.kind && r.kind !== 'physical' && r.kind !== 'true' ? `${who} takes ${r.told} ${r.kind} damage.`
+        : `${who} is hurt, for ${r.told}.`;
   }
   private consequence(e: CombatEvent): string | undefined {
     switch (e.type) {
-      // Harm that came to nothing (a save halved it away) is not told as harm.
-      // A wound bleeding is told as one (it bled at its own turn's end, after whatever it did: play 8).
-      case 'damage': if (!e.amount && e.modifiers?.resistance !== 1) { return undefined; }
-        return e.modifiers?.resistance === 1 ? `${this.name(e.target)} is not harmed by it.`
-        : e.damageType === 'bleed' ? `${this.name(e.target)} bleeds, for ${e.amount}.`
-        : e.damageType && e.damageType !== 'physical' && e.damageType !== 'true' ? `${this.name(e.target)} takes ${CombatTelling.blow(e)} ${e.damageType} damage.`
-          : `${this.name(e.target)} is hurt, for ${CombatTelling.blow(e)}.`;
-      case 'heal': return e.amount ? `${this.name(e.target)} recovers ${e.amount}.` : undefined;
+      // Harm and mending are each told by their record (harm), never here: a fold of one blow is the blow's.
+      case 'damage': case 'heal': return undefined;
       case 'save': return this.saved(e);
       // A call to yield, heard (see Parley): what came of it, its dice in how it fell.
       case 'check': if (e.skill !== 'intimidation') { return CombatPresenter.format(e, this.state); }

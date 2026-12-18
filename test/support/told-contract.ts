@@ -13,6 +13,7 @@ import { Interruption } from '../../src/campaign/interruption';
 import { Typography } from '../../src/presentation/typography';
 import { ToldFight } from './told-fight';
 import { BodyContract } from './body-contract';
+import { BlowContract } from './blow-contract';
 import { ToldIdentity } from './told-identity';
 import { BannerClaims } from './banner-claims';
 import { ToldTimes } from './told-times';
@@ -86,7 +87,7 @@ export class ToldContract {
     const untold = ToldContract.untold(c, event, { lines, observed: screen.observed, noted, ...held ? { held } : {} });
     return [...untold, ...ToldContract.bargains(c, event, screen), ...this.lies(c, event, lines),
       ...ToldIdentity.inert(event), ...this.identity.retold(c, event), ...ToldIdentity.unreached(c, event),
-      ...ToldContract.wounds(event, lines)];
+      ...ToldContract.wounds(event, lines), ...BlowContract.breaches(event)];
   }
   after(c: Campaign, screen: Screen): ToldBreach[] {
     const now = ToldContract.present(c, screen), was = this.standing;

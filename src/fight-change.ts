@@ -1,4 +1,5 @@
 import type { CombatEvent } from './model';
+import { BlowRecords } from './blows/blow-record';
 
 // What a fight changed in each who fought in it, read from its record alone (the battle's events, each blow and
 // mending with what it left: OR-10181), never from a page's memory of how they stood: health as it began and as it is,
@@ -12,14 +13,13 @@ export class FightChange {
     const out = new Map<string, Changed>(now.map(f => [f.id, { id: f.id, before: f.hp, after: f.hp, wounded: 0,
       healed: 0 }]));
     const seen = new Set<string>();
-    for (const e of events) {
-      if (e.type !== 'damage' && e.type !== 'heal') { continue; }
-      const c = out.get(e.target);
-      if (!c || e.stoppedBy) { continue; }
-      const harm = e.type === 'damage';
+    // Each blow and mending as the fight's record holds it (BlowRecords, OR-10210), the lines' own record.
+    for (const r of BlowRecords.of(events)) {
+      const c = out.get(r.whom);
+      if (!c || r.before === undefined) { continue; }
       // As it began: what the first blow or mending found, before it fell.
-      if (!seen.has(e.target)) { seen.add(e.target); c.before = harm ? e.hp + e.amount : e.hp - e.amount; }
-      if (harm) { c.wounded += e.amount; } else { c.healed += e.amount; }
+      if (!seen.has(r.whom)) { seen.add(r.whom); c.before = r.before; }
+      c.wounded += r.applied; c.healed += r.healed;
     }
     return out;
   }
