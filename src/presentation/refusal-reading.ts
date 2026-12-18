@@ -3,11 +3,13 @@ import { type Operator, type Predicate, ModuleWriter, EntityIndex } from 'kyr-la
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
+import { RefusalReasons } from '../campaign/refusal-reasons';
 // A full company's offer, read beside a refused service (Withheld reads both from here).
 export { FullReading } from './full-reading';
 
 // A service someone will not give the company: a bed, a cure, goods. What it is, and who refuses.
-export interface Refused { choice: PublicChoice; action: Operator; host: string }
+// reason: why, in the world's terms, where whatever set the refusal taught it and the company knows it (OR-9899).
+export interface Refused { choice: PublicChoice; action: Operator; host: string; reason?: string }
 
 // What is refused the company here, read as CoinReading reads what it cannot afford: the same legal commands grounded
 // once in a world where no one refuses it, keeping those that open there and not here. A refused service had simply
@@ -21,13 +23,16 @@ export class RefusalReading {
     return out;
   }
   // The actions someone may refuse, found once for a module's actions (again where they grow), not for every page.
-  private static readonly gating = new WeakMap<readonly Operator[], { length: number; gated: Set<string> }>();
-  private static gated(actions: readonly Operator[]): Set<string> {
-    const had = this.gating.get(actions);
-    if (had?.length === actions.length) { return had.gated; }
+  // And why each one refuses (RefusalReasons), found with them.
+  private static readonly gating = new WeakMap<readonly Operator[], { length: number; gated: Set<string>;
+    reasons: Map<string, string[]> }>();
+  private static gated(module: Campaign['module']): { gated: Set<string>; reasons: Map<string, string[]> } {
+    const actions = module.actions, had = this.gating.get(actions), length = actions.length;
+    if (had?.length === length) { return had; }
     const gated = new Set(actions.filter(a => this.hosts(a.requires).length).map(a => a.id));
-    this.gating.set(actions, { length: actions.length, gated });
-    return gated;
+    const kept = { length, gated, reasons: RefusalReasons.of(module) };
+    this.gating.set(actions, kept);
+    return kept;
   }
   // Kept for the player's revision it was read in.
   static read(campaign: Campaign): Refused[] {
@@ -36,7 +41,7 @@ export class RefusalReading {
   private static refused(campaign: Campaign): Refused[] {
     const world = campaign.world, actor = campaign.playerActor;
     const refusals = actor ? world.related('refusesService').filter(r => r.args[1] === actor) : [];
-    const gated = this.gated(campaign.module.actions);
+    const { gated, reasons } = this.gated(campaign.module);
     if (!actor || !refusals.length || !gated.size) { return []; }
     const served = world.apply(refusals.map(r => ({ kind: 'retract' as const,
       call: ModuleWriter.call('refusesService', ...r.args) })));
@@ -46,12 +51,16 @@ export class RefusalReading {
     // As the page would offer them, each with the one who refuses it.
     const refused = PlayerView.offer(campaign, opened).flatMap(row => {
       const host = this.hosts(row.action.requires).find(h => refusing.has(h));
-      return host ? [{ ...row, host }] : [];
+      const reason = host && RefusalReasons.known(world, reasons, host, actor);
+      return host ? [{ ...row, host, ...reason ? { reason } : {} }] : [];
     });
     return refused;
   }
-  // Why it cannot be had: "Mother Jago will not serve you."
+  // Why it cannot be had, in the world's terms where the company knows them (OR-9899: Myriil's store had said only
+  // "Myriil will not serve you" while the journal said why): a fact taught by whatever set the refusal, known; else
+  // "Mother Jago will not serve you."
   static why(campaign: Campaign, r: Refused): string {
+    if (r.reason) { return r.reason; }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
     const name = (EntityIndex.of(campaign.module.entities).byId.get(r.host)?.name ?? r.host).split(', ')[0]!;
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.`;

@@ -2009,6 +2009,7 @@
     "test/small/recurrent-arcology.test.ts": 403,
     "test/small/reference-settlement.test.ts": 4013,
     "test/small/reference-start.test.ts": 3604,
+    "test/small/refusal-reason-said.test.ts": 786,
     "test/small/region-untold.test.ts": 7282,
     "test/small/register-archive.test.ts": 100,
     "test/small/register-count.test.ts": 79,
