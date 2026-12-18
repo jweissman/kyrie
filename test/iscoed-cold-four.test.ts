@@ -57,7 +57,9 @@ describe('the golden route, after the fourth cold play', () => {
     // said once, in the other; it had been said alone and again at the end of the asking's result).
     const fights = told.filter(s => s.moment === 'fight'), barrow = told.findIndex(s => s.at === 'region__w8');
     const opened = /^You talk it over with two footpads, and get nowhere.*Two footpads come at you\.$/;
-    expect(fights[0]?.scene.lines[0]).toMatch(opened);
+    // Its roll said first, as a word said is (OR-10120: a try failed into a fight had opened on no roll).
+    expect(fights[0]?.scene.lines.slice(0, 2)).toEqual([expect.stringMatching(/^Wenna fails the persuasion check \(/),
+      expect.stringMatching(opened)]);
     expect(fights[0]?.scene.lines.filter(l => l.includes('Two footpads come at you.'))).toHaveLength(1);
     // The barrow's first now the hall of the bones' lich, what came at the company said as it comes (the long passage
     // is no fight since its way in is secure, OR-7113: the mound's dead drawn there are in the recess, and the
