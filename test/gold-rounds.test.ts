@@ -33,13 +33,17 @@ describe('the gold over twenty lives, the first ten', () => {
 // hero ranger's walk comes to a frontier said at 108 moves, the drowned stair's foot (the same before OR-8850's
 // change), so the old stop at 142 it was walked past is not this life's: what is held is the contract, never a
 // silent stop nor a round.
+// Re-pinned 25 December (run2c-1225, OR-10022), 100 to 70: Wenna down by the pump-room at 55 moves, Aldith at 6, every
+// way out of the haulage goes past a band the company reckons it could lose to (the slump, the swift hound, the bats
+// on the winze's way); the care had carried her up through one of them, and carries her into none now, saying what
+// stands, so the walk comes to that frontier at 73 moves, in the Delvers' hall.
 describe('the gold on seed owner10, a ranger from the oubliette', () => {
   it('leads on for 160 moves, round nowhere and silent nowhere', async () => {
     const r = await GoldRounds.walk({ seed: 'owner10', standing: 'hero', calling: 'ranger',
       opening: 'oubliette' }, 160);
     expect(r.places[0]).toBe('region__s1_oubliette_pit');
     expect([r.stopped, r.rounds, r.breaches]).toEqual([undefined, [], []]);
-    expect(r.places.length).toBeGreaterThan(100);
+    expect(r.places.length).toBeGreaterThan(70);
   }, 240000);
 });
 // A commoner on owner10 (OR-8981): the commoner's own calling since OR-8850, four hit points and a knife, Wenna with

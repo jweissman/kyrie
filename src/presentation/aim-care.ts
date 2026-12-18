@@ -1,6 +1,7 @@
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
+import { Knowing } from './knowing';
 import { EntityIndex } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
 import type { Screen } from './screen-types';
@@ -48,20 +49,34 @@ export class AimCare {
     }
     return { said: `${who} ${is} down, and no way to a bed or a healer is known from here.` };
   }
-  // The first place on a way to a bed, from the way's first room on toward the town, where a band stands that would
-  // fall on the company, and who ("the mill yard, past Captain Morrow"). The careful reader's second run (OR-10022):
-  // Aled down and bound in the mill's cellar, the way to a healer went up into the yard to Captain Morrow, "A fight:
-  // beyond you", and back, and up again; and a way whose first room is clear but whose next holds the band (owner10's
-  // haulage way, the slump at the shaft bottom beyond it) went round the same, a room out.
-  // town: where the way on goes, from the first room; none for a healer's own room, the way's end.
+  // The first room on a way to a bed, from its first on toward the town, where a band would fall on the company in a
+  // fight it could lose (Guarded.dreading: the page leads into none), and who ("the mill yard, past Captain Morrow").
+  // The careful reader's second run (OR-10022): Aled down and bound in the mill's cellar, the way to a healer went up
+  // into the yard to Captain Morrow, "A fight: beyond you", and back, and up again; read a room out too, or the gold
+  // goes round a room further off. town: where the way goes on to; none for a healer's own room, the way's end.
   static past(campaign: Campaign, screen: Screen, bed: Candidate, town?: (id: string) => boolean): string | undefined {
     const to = bed.exit ? screen.exits.find(e => e.id === bed.exit)?.destination.id : undefined;
     if (!to) { return undefined; }
     const on = !town || town(to) ? [] : KnownWays.way(campaign, to, town, { able: true })?.legs.map(l => l.to) ?? [];
-    for (const place of [to, ...on]) {
-      const band = Guarded.fallsOn(campaign, place);
-      const name = EntityIndex.of(campaign.module.entities).byId.get(place)?.name ?? place;
-      if (band) { return `${name}, past ${Guarded.named(campaign, band)}`; }
+    const place = [to, ...on].find(p => Guarded.dreading(campaign, p));
+    const band = place && Guarded.dreading(campaign, place);
+    return band && `${EntityIndex.of(campaign.module.entities).byId.get(place)?.name ?? place}, past ${
+      Guarded.named(campaign, band)}`;
+  }
+  // A way toward the town past no such band, taken where the nearest goes past one: its first room's way from here,
+  // by the fewest legs, or none.
+  static around(campaign: Campaign, cands: Candidate[], town: (id: string) => boolean): Candidate | undefined {
+    const here = Knowing.here(campaign);
+    if (!here) { return undefined; }
+    const graph = KnownWays.graph(campaign), first = new Map<string, string>([[here, here]]);
+    for (const open = [here]; open.length;) {
+      const at = open.shift()!;
+      if (at !== here && town(at)) { return cands.find(c => !c.barred && !!c.exit && c.exit.endsWith(first.get(at)!)); }
+      for (const w of graph.get(at) ?? []) {
+        if (w.status === 'needs' || first.has(w.to) || Guarded.dreading(campaign, w.to)) { continue; }
+        first.set(w.to, at === here ? w.to : first.get(at)!);
+        open.push(w.to);
+      }
     }
     return undefined;
   }

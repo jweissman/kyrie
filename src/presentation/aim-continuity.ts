@@ -266,11 +266,13 @@ export class AimContinuity {
   }
   // The way toward a healer or a bed, for one of the company down (AimCare; see CompanyBed.way), else the first way
   // toward the town (as townward).
-  // Never one whose way on goes past a band that would fall on the company (AimCare.past, OR-10022): what stands then.
+  // Never one past a band that would fall on the company in a fight it could lose (AimCare.past, OR-10022): another
+  // way toward the town, else what stands.
   private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): { bed?: Candidate; past?: string } {
     const healer = CompanyBed.way(campaign, screen, cands), bed = healer ?? this.homeward(campaign, cands);
-    const past = bed && AimCare.past(campaign, screen, bed, healer ? undefined : this.townly(campaign));
-    return past ? { past } : bed ? { bed } : {};
+    const town = this.townly(campaign), past = bed && AimCare.past(campaign, screen, bed, healer ? undefined : town);
+    const around = past && !healer ? AimCare.around(campaign, cands, town) : undefined;
+    return around ? { bed: around } : past ? { past } : bed ? { bed } : {};
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
   private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
