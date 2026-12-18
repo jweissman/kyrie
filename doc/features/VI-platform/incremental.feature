@@ -1075,17 +1075,6 @@ Feature: Incremental computation
     Test: agree after every command of a seeded walk of a small world
     When: M22-beta, Instruments
 
-  @OR-10280 @P1 @requirement
-  Scenario: The chart beside the screen worked out only where what it read was written
-    Wanted: ScreenBeside's chart (ChartModel.part, its regional part above all, PresenterNode 'chart part') is the
-      largest share of a still turn's screen: 17.7 ms of 42 on the golden walk's still turns (incr-1226's profile),
-      worked out again on nearly every turn though the map is hidden under compactification. Its reads made finer
-      (the company's place and what it knows, not every way of the country), or the chart drawn only where a step
-      asks for it (the engine's hint, never the page's), each held to the cold chart (PresenterNode.oracle) after
-      every command of a seeded walk; the still turn measured before and after | OR-10217's profile (incr-1226)
-    Status: open (26 Dec)
-    When: M22-beta, Instruments
-
   @OR-10281 @P2 @requirement
   Scenario: The glance worked out by its parts, each kept by what it read
     Wanted: The glance (Glance.of, within the narrator's leaf) is 26 ms of a still turn on the golden walk, worked out
