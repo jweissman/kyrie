@@ -74,10 +74,23 @@ export class Operators {
     return this.legal(world, actor, this.performed(actor), only);
   }
   // The schemas an actor performs (all of them, for none): schemas whose actor parameter it may bind; of these alone.
+  // Worked out once for each actor (the schemas and who may do what are this grounding's own, never changed): asked
+  // three or four times a still turn, every schema tried against the actor's list of acts had cost a millisecond. The
+  // latest sixteen actors' kept, as KeptGroundings keeps theirs.
   private performed(actor: string | undefined, only?: ReadonlySet<string>): Operator[] {
+    const key = actor ?? '';
+    let all = this.performing.get(key);
+    if (!all) {
+      all = this.performs(actor);
+      this.performing.set(key, all);
+      if (this.performing.size > 16) { this.performing.delete(this.performing.keys().next().value!); }
+    }
+    return only ? all.filter(s => only.has(s.id)) : all;
+  }
+  private readonly performing = new Map<string, Operator[]>();
+  private performs(actor: string | undefined): Operator[] {
     const schemas: Operator[] = [];
     for (const schema of this.schemas.values()) {
-      if (only && !only.has(schema.id)) { continue; }
       const parameters = schema.parameters ?? [];
       if (actor !== undefined && !parameters.some(p => p.name === 'actor')) { continue; }
       if (actor !== undefined && !ActionSchemas.mayAct(schema, actor, this.actors)) { continue; }
