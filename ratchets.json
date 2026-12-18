@@ -24,7 +24,7 @@
   "book-repetition.arms": {"direction":"min","value":114},
   "book-repetition.callings": {"direction":"min","value":0},
   "book-repetition.conditions": {"direction":"min","value":14},
-  "book-repetition.creatures": {"direction":"min","value":215},
+  "book-repetition.creatures": {"direction":"min","value":209},
   "book-repetition.gods": {"direction":"min","value":3},
   "book-repetition.history": {"direction":"min","value":0},
   "book-repetition.lands": {"direction":"min","value":54},

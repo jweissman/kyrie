@@ -9,7 +9,7 @@ import { HandbookText } from './text';
 // power those kinds share (a dragon's breath), and the variations it may be met with besides, by axis.
 export class CreatureKin {
   static parts(s: Species): [string, string][] {
-    return [...this.kinds(s), ...this.shared(s), ...this.variants(s)];
+    return [...this.kinds(s), ...this.shared(s)];
   }
   // The kinds altered from it (the dog from the hound). Its kinds' powers are told in its body, never linked (OR-7785).
   static refs(id: string): string[] {
@@ -61,14 +61,9 @@ export class CreatureKin {
     return count >= 2 && head ? [[HandbookText.capital(head), text.replace(/\bthe creature\b/g, `the ${s.name.toLowerCase()}`)]]
       : [];
   }
-  // "It may be met changed by material, clay, stone or iron": every variation of its own type that fits it, its kinds'
-  // axis apart and none met only where an author names it. One that fits every type of its kind is the bestiary's to
-  // say once (CreatureKin.common, OR-9871), never each page's.
-  private static variants(s: Species): [string, string][] {
-    const by = this.axes(([, v]) => !!v.types?.includes(s.type ?? '') && v.axis !== s.requires
-      && v.kinds.includes(s.kind ?? 'animal'));
-    return by.length ? [['Variants', `It may be met changed ${by.join('; ')}.`]] : [];
-  }
+  // A page names no variations a kind may be met changed by (the owner, 25 December: excessive, and unnecessary):
+  // what every kind may be is said once at the bestiary's head, and a page will link the variants actually met
+  // (OR-10065), never list what could be.
   // What every kind may be met changed by, and what every beast besides: said once at the head of the bestiary.
   static common(): string {
     const all = this.axes(([, v]) => !v.types && v.kinds.includes('monster') && v.kinds.includes('animal'));

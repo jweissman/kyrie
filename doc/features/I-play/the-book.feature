@@ -235,3 +235,16 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Spec: test/small/book-repetition.test.ts
     In: the books' repetition
     Test: tells nothing again more often than it did, chapter by chapter
+
+  @OR-10065 @P2 @requirement
+  Scenario: A creature's page links its actual variants
+    Wanted: A creature's page links its actual variants, never says what it could be met changed by: each variant a
+      world can field (a frost wolf, a skeletal one) its own page or the kind's page read through it (the kind's
+      article with a variation laid on, e.g. ?region=frost), its numbers and words as that variant has them; the per-
+      page "Variants" paragraph is cut (the lead, 25 December: what every kind may be is said once at the bestiary's
+      head). The owner: "it's _interesting_ if we can show actual variations (I imagine a `?region=frost` or similar
+      query-string to modify the article) but the current text for 'Variations.' under seemingly each creature is
+      excessive and unncessary … The idea was to show links to the actual variants; not just that they 'could' appear
+      with a given variation" | the owner, 25 December
+    Status: open (25 Dec)
+    When: M22-beta, Game
