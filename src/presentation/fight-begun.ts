@@ -33,7 +33,8 @@ export class FightBegun {
     if (!checks.length) { return []; }
     const ids = checks.flatMap(e => 'actor' in e && e.actor ? [e.actor] : []);
     const state = { combatants: ids.map(id => ({ id, name: this.named(campaign, id) })) } as unknown as BattleState;
-    return checks.map(e => CombatPresenter.format(e, state));
+    // A sentence, as the narrator draws it: "the pedlar makes …" opens one with "The" (OR-10120).
+    return checks.map(e => CombatPresenter.format(e, state)).map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`);
   }
   private static named(campaign: Campaign, id: string): string {
     return campaign.readout?.creatures.find(c => c.id === id)?.name

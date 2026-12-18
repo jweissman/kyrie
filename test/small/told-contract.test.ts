@@ -3,6 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { Played } from '../support/played';
 import { ToldContract } from '../support/told-contract';
+import { FightBegun } from '../../src/presentation/fight-begun';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
@@ -121,6 +122,19 @@ describe('a bargain struck', () => {
   });
   it('is kept where an aim does', async () => {
     expect(await struck(true)).toEqual([]);
+  });
+});
+
+// A roll drawn is matched as the narrator draws it, a sentence (OR-10120; the quality lane's prince of s0, turn 35:
+// "the pedlar makes the persuasion check" had been read as untold beside the narrator's "The pedlar makes …").
+describe('a roll made', () => {
+  it('is said as a sentence, one of the company named in lower case or not', () => {
+    const c = { readout: { creatures: [{ id: 'p', name: 'the pedlar' }] }, module: { entities: [] } } as unknown as
+      Parameters<typeof FightBegun.rolls>[0];
+    const check = { type: 'check', turn: 0, actor: 'p', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
+      success: true, stat: 'charisma', modifier: 2, trained: 0 };
+    expect(FightBegun.rolls(c, { combat: [check] } as unknown as CampaignEvent))
+      .toEqual(['The pedlar makes the persuasion check (d20 20 + charisma 2 = 22 against 13).']);
   });
 });
 
