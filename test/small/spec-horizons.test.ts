@@ -187,6 +187,7 @@ import kept from '../../ratchets.json';
 // +1: a talk opened that pays nothing, its payment its own row, on the probing (run1fix-1224, OR-9890).
 // +1: a way beyond the hex never led with the map carried but as the aim's gold, on the belongings (maponly-1224,
 // OR-9840).
+// +1: the presenter's queries on the presenter graph, a corn-store's padlock, on the probing (graph-1224, OR-9743).
 describe('the specs by horizon', () => {
   const now = SpecHorizons.census();
   it('moves no spec off its horizon, and starts no new tiny world on the whole of the shared rules', () => {
