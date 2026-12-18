@@ -47,5 +47,8 @@ describe('the frame\'s geometry census', () => {
     expect(even.breaches).toEqual([]);
     const broken = SheetGeometry.breaches({ pieces: [line(1, 212), line(1, 232), row(0, 200, 46), row(0, 246, 66)] });
     expect(broken.breaches.map(b => `${b.kind} ${b.slots.join('/')}`)).toEqual(['wrap menu', 'height menu']);
+    // A row cut by the frame's foot is of its own height still (the go lens at 390: its last row past the foot).
+    const cut = SheetGeometry.breaches({ pieces: [row(0, 700, 46), { ...row(0, 750, 10), tall: 46 }] });
+    expect(cut.breaches).toEqual([]);
   });
 });

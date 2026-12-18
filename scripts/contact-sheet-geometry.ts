@@ -25,9 +25,10 @@ export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row' | 'wrap' | 'he
 export type PieceKind = 'text' | 'touch' | 'image' | 'ground';
 // node: a line's text node, by its order in the page (its own line boxes never one over another).
 // row: drawn as a menu row (.choice-row); menu: the list it stands in, by its order in the page (a quiet control none).
-// title: a line of a row's words (.choice-row > .row-label).
+// title: a line of a row's words (.choice-row > .row-label). tall: a row's whole height, unclipped (a row cut by the
+// frame's foot or a scroller is its own height still: its clipped box had read as a row of another height).
 export interface Piece { slot: string; kind: PieceKind; rect: [number, number, number, number]; where: string;
-  text?: string; node?: number; row?: true; menu?: number; title?: true }
+  text?: string; node?: number; row?: true; menu?: number; title?: true; tall?: number }
 export interface GeometryBreach { kind: GeometryKind; slots: string[]; where: string }
 // slots: the slots found on the page (none: a page drawn outside the one frame).
 export interface PageGeometry { slots: string[]; breaches: GeometryBreach[] }
@@ -84,10 +85,11 @@ export class SheetGeometry {
       if (under) { SheetGeometry.say(found, { kind: 'wrap', slots: [under.slot], where: SheetGeometry.named(under) }); }
     }
     for (const rs of menus.values()) {
-      const low = Math.min(...rs.map(r => r.rect[3])), tall = rs.find(r => r.rect[3] - low > t);
+      const low = Math.min(...rs.map(SheetGeometry.height)), tall = rs.find(r => SheetGeometry.height(r) - low > t);
       if (tall) { SheetGeometry.say(found, { kind: 'height', slots: [tall.slot], where: SheetGeometry.named(tall) }); }
     }
   }
+  static height(this: void, r: Piece): number { return r.tall ?? r.rect[3]; }
   // Two lines of one slot drawn over each other: crossing by more than half the lower one's height (a line's box is
   // its font's, a little taller than its line, so that the lines of one paragraph touch and are not this).
   static overwritten(a: Piece, b: Piece): boolean {
@@ -160,7 +162,10 @@ export class SheetGeometry {
           : el.matches('img, svg, canvas, video') ? 'image' : ground ? 'ground' : undefined;
       const p = kind && kit.piece(el, kind, r);
       const list = el.matches('.choice-row:not(.quiet-row, .quiet)') ? el.closest('ol, ul') : null;
-      if (p) { out.push(el.matches('.choice-row') ? { ...p, row: true, ...list ? { menu: lists.indexOf(list) } : {} } : p); }
+      if (p) {
+        out.push(el.matches('.choice-row') ? { ...p, row: true, tall: r.height, ...list ? { menu: lists.indexOf(list) } : {} }
+          : p);
+      }
     }
     return out;
   };

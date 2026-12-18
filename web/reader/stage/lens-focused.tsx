@@ -11,6 +11,7 @@ import { Guidance } from '../guidance';
 import { PageFrame } from '../page-frame';
 import { Attending } from '../../../src/presentation/attending';
 import { LensRows } from './lens-rows';
+import { SecondLook } from './second-look';
 
 // A lens whose acts do not fit its four, drawn by focus: the engine's question of the lens (LensQuestion, OR-8098
 // rule 6), its pages each at most four rows, played as they are: each thing with more than one act one row, chosen to
@@ -38,7 +39,7 @@ export class LensFocused {
     // (Explorer.key: a kept row lit by the arrows had done nothing on Enter, the Slip's way onto the Strand under Wait…).
     return <div {...PageFrame.slot('menu')} className={`lens lens-${lens} lens-focus`} data-lens={lens}
       data-focus={level.focused.at(-1)}>
-      {level.page.at === 0 && kept.length > 0 && <GlanceStage.Acts app={app} draw={draw} acts={kept} />}
+      {level.page.at === 0 && kept.length > 0 && <GlanceStage.Acts app={app} draw={draw} acts={kept} line={false} />}
       <LensFocused.Said app={app} lensed={lensed} acts={acts} focused={level.focused} />
       <ul className="acts lens-rest">{rows.map(r => {
         const to = level.to[r.id], act = byId.get(r.id);
@@ -54,6 +55,7 @@ export class LensFocused {
             : <LensFocused.Unit row={r} gilded={gilded} focus={() => go(to)}
               leaves={LensFocused.under(app, lens, asked, to, held)} />}</li>;
       })}</ul>
+      <ul className="acts lens-look"><SecondLook.Line app={app} /></ul>
     </div>;
   }
   // A page of the lens's question turned to (a thing focused, More…, Leave it for now): attention, no act.
