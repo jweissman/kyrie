@@ -153,7 +153,7 @@ export class Narrator {
     const chapter = told && Undertakings.chapter(campaign, told.event.perceptions);
     // At a glance, three sentences (Mission 21): typed by what each observation is; what came of coming here counts;
     // at the opening only the company's charge, the rest of the place held (see Charge).
-    const arrival = told?.moved ? (exchange?.lines ?? []).filter(l => l.kind !== 'roll' && l.kind !== 'fight') : [];
+    const arrival = told?.moved ? SceneBudget.arriving(told.event, exchange?.lines ?? []) : [];
     const first = Charge.first({ campaign, told, screen }, credited, presence, l => this.paragraphs(l, defs)),
       budget = first?.budget ?? SceneBudget.typed(paragraphs, presence, gone, arrival);
     // Something done where the company stands is told alone: the place, said when the company came, is not said again
