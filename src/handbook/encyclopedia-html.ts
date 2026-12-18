@@ -329,6 +329,7 @@ th, td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var
 th { color: var(--dim); font-weight: 500; border-bottom: 1px solid var(--rule); }
 #spells-by-calling table { width: 100%; }
 #spells-by-calling td { min-width: 7em; }
+:is(#skills, #means) td:first-child { white-space: nowrap; } :is(#skills, #means) td:nth-child(2) { min-width: 15em; }
 /* On a tablet the contents stand over the chapter, and its tables are set to be read and touched (OR-1085: the stat
    table had been too small to read at 820); the chapters, past the head's width, one line that scrolls. */
 @media (max-width: 1024px) { .layout { grid-template: "head" "toc" "text" / minmax(0, 1fr); }
