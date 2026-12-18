@@ -87,8 +87,10 @@ export class LedUnchosen {
   static run(log: readonly CampaignEvent[], by: Map<number, Drawn>, key: string): number {
     let n = 0;
     for (let i = log.length - 1; i >= Math.max(0, log.length - this.reach); i--) {
-      // A journey's legs after its first are one decision (test/journey-receipt).
-      if (this.leg(log[i]!)) { continue; }
+      // A journey's legs after its first are one decision (test/journey-receipt); and what was said in a talk was
+      // chosen from the talk's own page, the place's four not on it (OR-10273: "To Myriil's store" passed over for
+      // the questions put to Dayereth).
+      if (this.leg(log[i]!) || this.talked(log[i]!)) { continue; }
       if (this.chosen(log[i]!, key)) { return n; }
       const at = by.get(i);
       if (!at?.drawn.has(key)) { continue; }
@@ -102,6 +104,8 @@ export class LedUnchosen {
   static leg(event: CampaignEvent): boolean {
     return !!(event as unknown as Record<symbol, true>)[Symbol.for('kyrie.journey-leg')];
   }
+  // A command chosen from a talk's page: a word put to someone (its speaker), or the leave taken of them.
+  static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
   // Whether a command was this row's: the act itself, or a way taken to where it leads.
   private static chosen(event: CampaignEvent, key: string): boolean {
     if (CompanyRecall.same(key, event.action)) { return true; }

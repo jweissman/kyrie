@@ -2518,6 +2518,7 @@
     "test/small/care-here.test.ts": 1910,
     "test/small/a-device-goes-off.test.ts": 1660,
     "test/small/guarded-said.test.ts": 1410,
-    "test/small/check-maker-said.test.ts": 1115
+    "test/small/check-maker-said.test.ts": 1115,
+    "test/small/led-through-a-talk.test.ts": 1140
   }
 }
