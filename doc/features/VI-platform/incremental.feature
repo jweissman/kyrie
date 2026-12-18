@@ -1050,5 +1050,98 @@ Feature: Incremental computation
       oracle and the incremental frame proved equal to the cold one. First the legal actions, then the scene's rows,
       the gold and the place's presentation; the decision, the still turn and the journey leg measured after each
       family | the owner's architecture review of 26 December (asks/2026-12-26-arch-review.md, §3)
+    Status: closed (26 Dec, incr-1226): the first family, the legal actions, measured and found incremental already:
+      each schema's grounding kept with what it read (KeptGroundings, OR-91, OR-183, OR-1700, OR-5412), filed by the
+      keys the world's writes stamp (LineReads, KeyedReads: the command's delta as the world keeps it) and passed over
+      while none is written, held where nothing written is among what it picked (KeptReading.holds), the list worked
+      out once a world (CampaignGrounding). Its cold oracle now stands at the campaign's door: CampaignGrounding.cold,
+      a grounding and operators of their own keeping nothing, against which Campaign.offered is held after every
+      command of a seeded walk, a Tiny world's (test/small/offered-equals-cold) and Iscoed's adit wandered by a seeded
+      draw (test/groundings-incremental, 30 commands, 6 s), every grounding passed over held to a fresh one besides
+      (ReadsOracle); a stale kept grounding planted fails both. Measured on the golden walk's 50 still turns
+      (a profile by bun:jsc's sampler, each turn alone, and timers): the player's legal actions some 8 ms a still turn
+      (87 groundings taken a turn, held or grounded again; 1,056 schemas found shut by who they need; 115 passed over)
+      and about a third of a decision (the act some 16 to 20 ms); the still turn's frame elsewhere (the screen 42 ms,
+      the narrator's leaf 36 of which the glance 26, the act's telling 18 with what is perceived, the act 16). Each
+      candidate's verdict kept with what it read was tried and measured: 0.8 ms of the 8 a still turn, and keeping
+      them cost more than it saved (1.3 ms against 0.8): not kept. The schemas each actor performs worked out once
+      for each (Operators.performed: 1.07 ms a still turn to 0.52). The quality walk's readings, three alternate runs
+      each on the shared machine: before, decision 26, 28, 38 ms (p95 52, 66, 82), still turn 98, 115, 135 (p95
+      190, 213, 292), leg 24.9, 28.7, 41.9 (p95 110, 132, 159); after, decision 23, 29, 33 (p95 45, 67, 103), still
+      turn 87, 102, 111 (p95 173, 206, 242), leg 19.3, 29, 36.7 (p95 102, 115, 120): the same within the machine's
+      noise. The next families, each with its cold oracle: OR-10280 to OR-10286
+    Spec: test/small/offered-equals-cold.test.ts
+    In: the legal actions, kept from world to world, against the cold computation
+    Test: agree after every command of a seeded walk of a small world
+    When: M22-beta, Instruments
+
+  @OR-10280 @P1 @requirement
+  Scenario: The chart beside the screen worked out only where what it read was written
+    Wanted: ScreenBeside's chart (ChartModel.part, its regional part above all, PresenterNode 'chart part') is the
+      largest share of a still turn's screen: 17.7 ms of 42 on the golden walk's still turns (incr-1226's profile),
+      worked out again on nearly every turn though the map is hidden under compactification. Its reads made finer
+      (the company's place and what it knows, not every way of the country), or the chart drawn only where a step
+      asks for it (the engine's hint, never the page's), each held to the cold chart (PresenterNode.oracle) after
+      every command of a seeded walk; the still turn measured before and after | OR-10217's profile (incr-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10281 @P2 @requirement
+  Scenario: The glance worked out by its parts, each kept by what it read
+    Wanted: The glance (Glance.of, within the narrator's leaf) is 26 ms of a still turn on the golden walk, worked out
+      whole for each new reading of the campaign. Its parts (the lead, the ways, the aims, the people) each a node
+      kept with what it read and the creature versions it read, a cold glance the oracle after every command; the
+      still turn measured before and after. Coordinate with whoever holds Glance's lens filtering | OR-10217's
+      profile (incr-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10282 @P2 @requirement
+  Scenario: A creature's record read as a keyed read, by its version
+    Wanted: A reading that reads the creature store (Campaign.readout, the company's rows, the member sheets, what is
+      perceived of the company) reads everything (WorldReads.all), so nothing over it is kept, and CampaignReading
+      turns on the whole store's version. A creature read noted by its id and version (CreatureStore.versionOf, beside
+      WorldReads' names and picks), a kept reading holding while each creature it read is at the version it read; the
+      company's rows (ScreenModel.party, MemberSheets: 4.4 ms and 2 ms a still turn) the first family kept so, held to
+      the cold rows after every command | OR-10217's profile (incr-1226); the owner's architecture review of 26
+      December, §3 ("creature versioning already provides exactly the right invalidation key")
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10283 @P2 @requirement
+  Scenario: What is perceived worked out once a reading, kept by what it read
+    Wanted: PlayerView.observe is asked some five times a still turn (13.8 ms with the legal actions within it), the
+      act's telling (CommandTelling.of, 17.8 ms) asking it again for the command told. One reading of what is perceived
+      a world, its parts kept by their reads and the creature versions they read, the cold observation the oracle
+      after every command | OR-10217's profile (incr-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10284 @P2 @direction
+  Scenario: The legal actions after a move asked only of what the move changed
+    Wanted: The company's move wakes every schema filed on where it stands (at(party, ·)); of the player's groundings
+      asked again on the golden walk's still turns, 1,344 of 1,571 gave what they had (191 ms against 62 over 50
+      turns), most after a move. Each candidate's verdict kept was measured and is not the cost (OR-10217): the joins
+      and the needs asked (SchemaAsks.met, a fifth of the legal actions) are. A grounding brought up to the new world
+      by the delta's facts alone (semi-naive: only the candidates the facts come or gone add or remove, the rest kept),
+      held to the cold grounding (ReadsOracle, test/small/offered-equals-cold); the decision measured before and after
+      | OR-10217's profile (incr-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10285 @P2 @requirement
+  Scenario: The choices grouped once for each row that changed
+    Wanted: ChoiceGrouping.group lays every row of the frame again for each new reading (5.5 ms a still turn on the
+      golden walk). Each row's grouping kept by the act it is and what the grouping read of the world for it, the cold
+      grouping the oracle after every command of a seeded walk | OR-10217's profile (incr-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10286 @P2 @requirement
+  Scenario: The act's own share of a decision profiled and made incremental
+    Wanted: A decision is the act and the legal actions after it; the act is some 16 to 20 ms of it on the golden walk
+      (the watch's rules fired and passed, the townsfolk's plans grounded, the act's consequences composed). Profiled
+      by its parts as OR-10217 profiled the frame's, its largest family kept with what it read beside its cold oracle;
+      the decision measured before and after (the owner's budget is 15 ms) | OR-10217's profile (incr-1226)
     Status: open (26 Dec)
     When: M22-beta, Instruments
