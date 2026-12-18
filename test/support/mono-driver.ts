@@ -127,9 +127,17 @@ export class MonoDriver {
     if (this.pointer) {
       await this.page.locator(selector).first().evaluate(e => e.scrollIntoView({ block: 'center' }));
       await this.still();
-      if (held) { await MonoDriver.hold(this.page, selector); } else { await this.page.tap(selector); }
+      if (held) { await MonoDriver.hold(this.page, selector); } else { await MonoDriver.tapWords(this.page, selector); }
     } else if (held) { await MonoDriver.enter(this.page, selector); } else { await this.page.click(selector); }
     await this.settle();
+  }
+  // A finger on a row's words, near its start, as a player taps what it says: a row's second-look mark stands in its
+  // flow just after its words (30e978003, OR-8485), and a tap at a short row's middle had come down on the mark and
+  // opened the look, never the act (the nightly of 18 December: Half the Hive, the Long Man and the riddle at 390).
+  static async tapWords(page: Page, selector: string) {
+    const row = page.locator(selector).first(), box = await row.boundingBox();
+    if (!box) { await page.tap(selector); return; }
+    await row.tap({ position: { x: Math.min(28, box.width / 2), y: box.height / 2 } });
   }
   still() {
     return this.page.waitForFunction(() => new Promise<boolean>(done => {
