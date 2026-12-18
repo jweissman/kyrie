@@ -175,22 +175,42 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
     Status: open (15 Dec)
     When: after M22-beta
 
-  @OR-10060 @P1 @requirement
-  Scenario: The aristocrat sets out with a letter of credit, not a purse
-    Wanted: The aristocrat sets out with a letter of credit in place of the wealth chart's ten thousand coin: whatever
-      is bought at any store of the starting region is put on the house's account, free at the counter, the liege-
-      lord's name its collateral, said in the trade's own words ("My accountant handles that"), never a price; beyond
-      the starting region the letter is not honoured; the account read by the aristocrat's own instrument (OR-9748),
-      what the house has spent and never a balance; the house's 100-coin debt paid through the letter. Proved on a
-      level-1 aristocrat on talirawe: no coin figure of ten thousand, a ware taken at the store for nothing and said
-      so, and a store beyond the region asking coin | the owner, 25 December (asks/2026-12-25-letter-of-credit.md)
+  @OR-10060 @P2 @direction
+  Scenario: The aristocrat holds more kinds of wealth, each a sense of its own
+    Wanted: The aristocrat holds more kinds of wealth than coin (jewels, platinum, letters of credit), each read by a
+      wealth sense of its own; the wealth chart's ten thousand coin stands meanwhile, the owner: "we don't need to
+      move on the aristocrat now in any way -- it's fine as is" | the owner, 25 December (asks/2026-12-25-letter-of-
+      credit.md)
+    Status: deferred (25 Dec): the owner's idea, nothing built now
+    When: M22-beta, Game
+
+  @OR-10061 @P3 @direction
+  Scenario: The aristocrat's stake in standing and favour
+    Wanted: The aristocrat's stake is the house's name: standing and favour with the liege-lord and the town, which
+      deeds and debts move (beside OR-10060) | the owner, 25 December (asks/2026-12-25-letter-of-credit.md)
+    Status: deferred (25 Dec): with OR-10060
+    When: M22-beta, Game
+
+  @OR-10062 @P2 @requirement
+  Scenario: Money is a sense of its own, never in the place's head
+    Wanted: Money is a distinct concept on the resting scene: a widget, a money sense, active when the life holds
+      money, never shown just anywhere nor mixed into the title or headline of the place (beside OR-9748) | the owner,
+      25 December (asks/2026-12-25-letter-of-credit.md)
     Status: open (25 Dec)
     When: M22-beta, Game
 
-  @OR-10061 @P2 @direction
-  Scenario: The aristocrat's stake moves to standing and favour
-    Wanted: With the purse no constraint (OR-10060), the aristocrat's stake is the house's name: standing and favour
-      with the liege-lord and the town, which deeds and debts move, and which the letter's honour depends on | the
+  @OR-10063 @P2 @requirement
+  Scenario: A weather sense, shown when it changes outside
+    Wanted: A weather sense: a tiny rounded square with a soft depiction of the weather's state, an optional widget
+      active when the company goes outside and when the weather changes | the owner, 25 December
+      (asks/2026-12-25-letter-of-credit.md)
+    Status: open (25 Dec)
+    When: M22-beta, Game
+
+  @OR-10064 @P1 @direction
+  Scenario: Only meaningful changes are surfaced
+    Wanted: Every surface (the head, the senses, the telling) shows what has changed and matters, never repeats the
+      current state of things: the money, the weather, a place's facts said when they change, not on every page | the
       owner, 25 December (asks/2026-12-25-letter-of-credit.md)
     Status: open (25 Dec)
     When: M22-beta, Game
