@@ -52,7 +52,11 @@ export class EncyclopediaHeads {
     if (!n) { return undefined; }
     const own = [...(s.entries ?? []).map(e => `[[${e.title}|${e.id}]]`),
       ...(s.table?.ids ?? []).map((id, i) => `[[${s.table!.rows[i]![0] ?? id}|${id}]]`)];
-    const grouped = groups.length ? `${groups.length === 1 ? 'a group' : `${this.number(groups.length)} groups`}` : '';
+    // Groups that are its own entries again (each kind of life, then its trades) are not said twice.
+    const titled = new Set([...s.entries ?? []].map(e => e.title));
+    const apart = groups.some(g => !titled.has(g));
+    const grouped = groups.length && (apart || !own.length)
+      ? `${groups.length === 1 ? 'a group' : `${this.number(groups.length)} groups`}` : '';
     if (!own.length) {
       return `${this.entries(n)}${grouped ? ` in ${grouped}: ${this.few(groups)}` : ''}.`;
     }
