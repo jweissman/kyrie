@@ -116,13 +116,27 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       do not say
     When: M22-beta, World
 
+  Scenario: asks every entry it links to (?entry=) of a page that reads it as an entry
+    Spec: test/small/encyclopedia-reading.test.ts
+    In: the book apart's links
+    Test: asks every entry it links to (?entry=) of a page that reads it as an entry
+
   @OR-9990 @P2 @requirement
   Scenario: A wikilink hovered shows its entry in a small modal
     Wanted: A wikilink hovered (or held, by touch) shows its entry's head in a small modal over the page, as the
       play's own words will: "an interaction design element we want in the main app flow"; never floating over the
       text it came from in a way that hides what is read | the owner, 24 December (asks/2026-12-24-encyclopedia-
       design.md)
-    Status: open (24 Dec)
+    Spec: test/small/book-peeks.test.ts
+    In: the books' peeks
+    Test: gives every page of the book apart the heads its wikilinks name, and its card and script
+    Status: closed (25 Dec, books3-1225): an entry's head (its name, what it is, its first sentence cut at thirty
+      words) is the engine's (BookPeek, from BookData), one derivation for both books. The book apart: a wikilink or a
+      see-also hovered (a quarter second), reached by the keyboard, or held by touch (a hold opens the peek, not the
+      link) shows it in a card on the paper itself, opaque, under the line it came from (above only where there is no
+      room), taking no pointer, gone on leaving, a scroll, a touch elsewhere or Escape. The frame: each row to an entry
+      a page names carries that head (its say), drawn under the row in the menu's column while hovered or reached by
+      the keyboard; the terminal prints it beside the row. Held by touch in the frame is OR-10103
     When: M22-beta, Game
 
   @OR-9992 @P2 @requirement
@@ -130,7 +144,15 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Wanted: Almost anything that can be a wikilink is one (a tongue named under a people, Quenya under the Elves,
       links to Tongues), found by a census of the books' words that name an entry and are not linked, held by a
       ratchet that only falls | the owner, 24 December (asks/2026-12-24-encyclopedia-design.md)
-    Status: open (24 Dec)
+    Spec: test/small/book-links.test.ts
+    In: the books' links
+    Test: links a people's tongue to its entry, its gifts to theirs and its callings to theirs
+    Status: closed (25 Dec, books3-1225): EncyclopediaLinks reads every place of the books (a chapter's lede, a
+      section's head, an entry's account, rules, parts and facts, a table's cells) for its entries' titles, and links
+      the first naming of each in each place, in the model both books are drawn from. A name several entries share is
+      settled by the entry's own refs, else by its fact's family (Born with: a gift); one neither settles is left. The
+      census (scripts/book-links.ts) counted 1,779 places naming an entry unlinked before the weave and 6 after (each a
+      name two entries share); book-links.* holds each chapter's count, only falling
     When: M22-beta, Game
 
   @OR-9993 @P2 @requirement
@@ -169,7 +191,13 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   Scenario: Every section says what it holds
     Wanted: Every section of the books says, at its head, what it describes and what it includes | the owner, 24
       December (asks/2026-12-24-encyclopedia-design.md)
-    Status: open (24 Dec)
+    Spec: test/small/book-heads.test.ts
+    In: the books' heads
+    Test: says at every section's head what it holds, its entries by name and its groups
+    Status: closed (25 Dec, books3-1225): EncyclopediaHeads gives every section a line of what it holds, counted
+      from its own entries (the first three by name, each a link) and groups; and where no intro survives for the
+      reader, a terse line of what it describes (fifteen sections and two kinds: a calling's levels, its slots). The
+      humanoids' group the peoples had emptied is gone
     When: M22-beta, Game
 
   @OR-9870 @P2 @requirement
@@ -246,5 +274,13 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       query-string to modify the article) but the current text for 'Variations.' under seemingly each creature is
       excessive and unncessary … The idea was to show links to the actual variants; not just that they 'could' appear
       with a given variation" | the owner, 25 December
+    Status: open (25 Dec)
+    When: M22-beta, Game
+
+  @OR-10103 @P3 @requirement
+  Scenario: A row to an entry in the frame shows its peek when held by touch
+    Wanted: In the book in the frame, a row to an entry shows its peek (BookPeek, the row's say) when held by touch,
+      as the book apart's wikilinks do, without taking the row's act; today it shows on hover and keyboard focus
+      alone | split from OR-9990 (books3-1225, 25 Dec)
     Status: open (25 Dec)
     When: M22-beta, Game

@@ -746,3 +746,12 @@ Feature: Character creation
       | the lead, 16 December, reading the owner's question of what else is hard-coded
     Status: open (16 Dec)
     When: M22-beta, Game
+
+  @OR-10100 @P2 @requirement
+  Scenario: Professions differ from one another
+    Wanted: A background (a profession: a trade of a kind of life) is more than its kind's skill and its qualities:
+      professions specialised and told apart from one another, each with something its own ("professions need a lot
+      more specialization/differentiation") | the owner, 24 December (asks/2026-12-24-encyclopedia-design.md; split
+      from OR-9991)
+    Status: open (25 Dec)
+    When: M22-beta, Game

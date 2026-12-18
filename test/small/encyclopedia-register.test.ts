@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { Folio } from '../../src/handbook/folio';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaManual } from '../../src/handbook/encyclopedia-manual';
+import { EncyclopediaReading } from '../../src/handbook/encyclopedia-reading';
 import type { Encyclopedia } from '../../src/handbook/encyclopedia';
 
 // The encyclopedia in the game's one register (the owner, 27 November: "a UI that actually harmonizes well with
@@ -45,7 +46,7 @@ describe('the encyclopedia in the one register', () => {
     expect(css).toContain(`${listed} { columns: 2 19em;`);
     expect(phone).toContain(`${listed} { columns: 1; }`);
     expect(css).toMatch(/\.entries p, main\.reading p[^{]*\{[^}]*text-align: left; hyphens: auto;/);
-    expect(EncyclopediaHtml.script).toContain('main.className = \'reading\'');
+    expect(EncyclopediaReading.script).toContain('main.className = \'reading\'');
   });
   // Each spread about a screen and a half, so that a long section is never two columns the length of all of it.
   it('sets a long listing in spreads, each balanced on its own, every entry once and in order', () => {

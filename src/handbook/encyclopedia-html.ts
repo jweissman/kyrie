@@ -18,6 +18,8 @@ import { EncyclopediaGathering } from './encyclopedia-gathering';
 import { DrawnEmblems } from '../presentation/drawn-emblems';
 import { Identity } from '../presentation/identity';
 import { EncyclopediaManual } from './encyclopedia-manual';
+import { EncyclopediaPeeks } from './encyclopedia-peeks';
+import { EncyclopediaReading } from './encyclopedia-reading';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
 // entry, and a page for each chapter, its contents beside it, each entry a short article with what it is, what it is
@@ -48,9 +50,14 @@ export class EncyclopediaHtml {
   }
   private gathered?: EncyclopediaGathering;
   private get gathering(): EncyclopediaGathering { return this.gathered ??= new EncyclopediaGathering(this.book); }
+  private peeked?: EncyclopediaPeeks;
+  // Each link's peek at its entry's head (OR-9990), from the same entry data the book in the frame reads.
+  private get peeks(): EncyclopediaPeeks { return this.peeked ??= new EncyclopediaPeeks(this.gathering.data); }
   private readonly shelf: EncyclopediaShelf;
   static readonly title = EncyclopediaShelf.title;
   private static esc(s: string): string { return HandbookHtml.esc(s); }
+  // Words of the book as a page sets them: escaped, each wikilink a link into its entry.
+  private words(text: string): string { return EncyclopediaWords.inline(text, this.where); }
   private link(id: string): string {
     const w = this.where.get(id);
     return w ? `<a href="${EncyclopediaWords.leaf(id, w.chapter)}">${EncyclopediaHtml.named(id, 'emblem inline')}${
@@ -72,12 +79,13 @@ export class EncyclopediaHtml {
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
       + `<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${Folio.ink.table}">`
       + `<title>${EncyclopediaHtml.esc(title)}</title><style>${Folio.book}${Folio.plates}${EncyclopediaHtml.css}${
-        EncyclopediaShelf.css}</style>`
+        EncyclopediaShelf.css}${EncyclopediaPeeks.css}</style>`
       + `<script>${EncyclopediaHtml.within}</script></head><body>${Folio.keys}`
       + `<header class="head"><a class="back-to" href="../index.html"><span class="back-sign" aria-hidden="true">${
         Signs.whither.Out}</span>The game</a><nav class="sheets" aria-label="Chapters">${nav}</nav></header>`
       + `<div class="leaf"><div class="folio">${body}</div></div>`
-      + `<script>${EncyclopediaHtml.script}</script></body></html>\n`;
+      + `${this.peeks.json(body)}<script>${EncyclopediaReading.script}${EncyclopediaHtml.script}${
+        EncyclopediaPeeks.script}</script></body></html>\n`;
   }
   // The opening page asks which book (OR-8503: EncyclopediaShelf), then holds the search over every entry, for
   // whoever would look one thing up; the books' contents are each book's own page.
@@ -108,7 +116,7 @@ export class EncyclopediaHtml {
     return this.page(`${b.title} · ${EncyclopediaHtml.title}`, body, b.id);
   }
   chapter(c: Chapter): string {
-    const lead = c.lede.map(p => `<p class="lede">${EncyclopediaHtml.esc(p)}</p>`).join('');
+    const lead = EncyclopediaWords.html(c.lede, this.where, 'lede');
     const body = `<main class="layout" id="book"><header class="chapter-head">${EncyclopediaContents.over(c)}`
       + `<h1>${EncyclopediaHtml.esc(c.title)}</h1>${lead}${this.gathering.chapter(c.id)}</header>`
       + `<aside class="toc"><input type="search" id="find" placeholder="Search ${
@@ -131,7 +139,7 @@ export class EncyclopediaHtml {
     ].filter((group): group is string => !!group).join(' ');
     return `<section id="${HandbookHtml.anchor(s.id)}" class="sec"><${h}>${EncyclopediaContents.mark(s.category)}${
       EncyclopediaHtml.esc(s.title)}</${h}>`
-      + (s.intro ?? []).map(p => `<p class="intro">${EncyclopediaHtml.esc(p)}</p>`).join('')
+      + EncyclopediaWords.html(s.intro ?? [], this.where, 'intro')
       + (s.table ? this.table(s.table) : '') + (entries.length ? `<div class="entries${groups ? ` ${groups}` : ''}">${
         EncyclopediaManual.spreads(entries).map(spread => this.spread(spread)).join('')}</div>` : '')
       + (s.sections ?? []).map(x => this.section(x, depth + 1)).join('') + '</section>';
@@ -183,7 +191,7 @@ export class EncyclopediaHtml {
     // A calling's, a page deep (OR-2513).
     if (e.levels) {
       // Its figure by its name (OR-2512), its drawn emblem on its kind line.
-      return CallingPage.html(e, EncyclopediaHtml.esc, { see: also, anchor: HandbookHtml.anchor(e.id),
+      return CallingPage.html(e, t => this.words(t), { see: also, anchor: HandbookHtml.anchor(e.id),
         kind: this.kind(e) });
     }
     const creature = e.id.startsWith('species:');
@@ -191,8 +199,8 @@ export class EncyclopediaHtml {
     const spell = e.id.startsWith('ability:') && /\bspell\b/.test(e.kind ?? '');
     const family = creature ? ' creature-entry' : ancestry ? ' ancestry-entry' : spell ? ' spell-entry' : '';
     const factClass = creature ? 'creature-facts' : spell ? 'spell-facts' : '';
-    const facts = StatBlock.html(e, EncyclopediaHtml.esc) ?? (e.facts?.length ? `<dl${factClass ? ` class="${factClass}"` : ''}>${
-      e.facts.map(([k, v]) => `<dt>${EncyclopediaHtml.esc(k)}</dt><dd>${EncyclopediaHtml.esc(v)}</dd>`).join('')}</dl>` : '');
+    const facts = StatBlock.html(e, t => this.words(t)) ?? (e.facts?.length ? `<dl${factClass ? ` class="${factClass}"` : ''}>${
+      e.facts.map(([k, v]) => `<dt>${EncyclopediaHtml.esc(k)}</dt><dd>${this.words(v)}</dd>`).join('')}</dl>` : '');
     const text = EncyclopediaWords.html(e.text ?? [], this.where, 'text');
     const parts = (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${EncyclopediaHtml.esc(h)}.</b> ${
       EncyclopediaWords.inline(p, this.where)}</p>`).join('');
@@ -276,6 +284,10 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; } h4 { font: 500 11.5px/1.
 .entry:target, tr:target td { background: rgba(60, 40, 20, .045); }
 .entry::after { content: ''; display: block; clear: both; }
 .entry h3 { display: flex; align-items: center; gap: 10px; }
+/* A name and its glyph as one line, the glyph centred on the name (OR-9991: the kinds of life had stood their glyphs on
+   the baseline, above their names, the link wrapping both). */
+.entry h3 > a.entry-name { display: inline-flex; align-items: center; gap: 10px; }
+.reading h1 { display: flex; align-items: center; gap: 12px; }
 .emblem.inline { width: 1.05em; height: 1.05em; margin-right: .25em; vertical-align: -.15em; stroke-width: 1.6; }
 .emblem { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--sepia); stroke-width: 1.4; stroke-linecap: round;
   stroke-linejoin: round; }
@@ -349,9 +361,9 @@ ${EncyclopediaManual.css}
   if (contents && matchMedia('(max-width: 1024px)').matches) { contents.open = false; }
   const find = document.getElementById('find');
   const asked = new URLSearchParams(location.search);
-  const entry = document.getElementById(asked.get('entry') || '');
+  const entry = EncyclopediaReading.find(asked.get('entry') || '');
   document.documentElement.classList.remove('entry-asked');
-  if (entry && readEntry(entry)) { return; }
+  if (entry && EncyclopediaReading.read(entry)) { return; }
   if (find) { find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let any = false;
     document.querySelectorAll('.item').forEach(el => { const on = !q || el.textContent.toLowerCase().includes(q);
       el.hidden = !on; any = any || on; }); document.getElementById('nothing').hidden = any; }); }
@@ -375,45 +387,6 @@ ${EncyclopediaManual.css}
     const at = id && index.find(([, , href]) => href.endsWith('?entry=' + encodeURIComponent(id)));
     if (at) { location.replace(at[2]); }
     else if (q || id) { all.value = q || id.replace(/^[a-z]+-/, '').replace(/-/g, ' '); all.dispatchEvent(new Event('input')); }
-  }
-  function readEntry(entry) {
-    const layout = document.getElementById('book'), chapter = layout?.querySelector('h1');
-    const article = entry.matches('article.entry') ? entry : rowEntry(entry);
-    const title = article && article.querySelector('h3');
-    if (!layout || !chapter || !title) { return false; }
-    document.title = title.textContent + ' · ' + document.title;
-    const heading = document.createElement('h1');
-    heading.append(...(title.querySelector('a.entry-name') || title).childNodes);
-    title.replaceWith(heading);
-    const back = document.createElement('a'), line = document.createElement('p');
-    back.href = location.pathname + '#' + encodeURIComponent(entry.id);
-    back.textContent = 'Back to ' + chapter.textContent;
-    line.append(back);
-    const main = document.createElement('main'), kind = article.querySelector(':scope > .kind');
-    if (kind) { heading.after(kind); }
-    main.className = 'reading';
-    main.append(line, article);
-    layout.replaceWith(main);
-    return true;
-  }
-  function rowEntry(row) {
-    if (!row.matches('tr.item')) { return null; }
-    const article = document.createElement('article'), title = document.createElement('h3');
-    const facts = document.createElement('dl'), [name, ...values] = row.cells;
-    const columns = row.closest('table').tHead.rows[0].cells;
-    title.append(...name.childNodes);
-    const link = title.querySelector('a');
-    if (link) { link.replaceWith(...link.childNodes); }
-    values.forEach((cell, i) => {
-      if (!cell.textContent.trim()) { return; }
-      const term = document.createElement('dt'), value = document.createElement('dd');
-      term.textContent = columns[i + 1].textContent;
-      value.append(...cell.childNodes);
-      facts.append(term, value);
-    });
-    article.className = 'entry';
-    article.append(title, facts);
-    return article;
   }
 })();
 `;

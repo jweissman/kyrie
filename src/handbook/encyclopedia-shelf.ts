@@ -1,3 +1,4 @@
+import { Wikilinks } from 'kyr-lang';
 import type { Section } from './model';
 import type { Chapter } from './encyclopedia';
 import { EncyclopediaBooks, type Book } from './encyclopedia-books';
@@ -46,7 +47,7 @@ export class EncyclopediaShelf {
         cards.join('')}</nav>${contents}`;
   }
   private subjectCard(c: Chapter): string {
-    const part = EncyclopediaParts.part(c.id), line = EncyclopediaBooks.subject(c.id)?.line ?? c.lede[0] ?? '';
+    const part = EncyclopediaParts.part(c.id), line = EncyclopediaBooks.subject(c.id)?.line ?? Wikilinks.plain(c.lede[0] ?? '');
     return `<a class="card big" href="${c.id}.html" data-chapter="${c.id}">${
       EncyclopediaShelf.card(c.title, line, part?.emblem, `${this.count(c.sections)} entries`)}${
       c.id === 'callings' ? EncyclopediaShelf.figures(c) : ''}</a>`;

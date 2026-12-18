@@ -27,7 +27,13 @@ export class SheetEncyclopedia {
     ['wonders', 'wonders.html', 'The encyclopedia: the wonders, by their kinds'],
     ['wonder', 'wonders.html?entry=wonder-celestial-observatory', 'The encyclopedia: a wonder, read on its own'],
     ['weapon', 'arms.html?entry=item-battleaxe', 'The encyclopedia: a weapon, read on its own'],
-    ['people', 'peoples.html?entry=species-locatah', 'The encyclopedia: a people met abroad, the Locatah']];
+    ['people', 'peoples.html?entry=species-locatah', 'The encyclopedia: a people met abroad, the Locatah'],
+    ['lives', 'lives.html#backgrounds', 'The encyclopedia: the kinds of life, each glyph on its name (OR-9991)'],
+    ['skills', 'lives.html#skills', 'The encyclopedia: the skills as one table under SKILLS (OR-9991)'],
+    ['dragon', 'creatures.html?entry=species-dragon', 'The encyclopedia: the dragon read, never its group (OR-10101)'],
+    ['peek', 'peoples.html?entry=ancestry-elf', 'The encyclopedia: a wikilink hovered, its entry\'s head (OR-9990)']];
+  // A step whose wikilink is hovered once the page is read, its peek shown under it (OR-9990).
+  static readonly hovered: Record<string, string> = { peek: 'a.wikilink[href*="tongue-quenya"]' };
   private static chapterShots(): [string, string, string][] {
     return EncyclopediaBooks.books.flatMap(b => b.chapters.filter(id => id !== 'wonders').map((id): [string, string, string] =>
       [`chapter-${id}`, `${id}.html`, `The encyclopedia: ${EncyclopediaBooks.title(id)} opens`]));
@@ -44,6 +50,8 @@ export class SheetEncyclopedia {
         if (href.includes('?entry=')) {
           await page.locator('main article h1').waitFor();
         }
+        const hover = SheetEncyclopedia.hovered[id];
+        if (hover) { await page.locator(hover).first().hover(); await page.locator('#peek:not([hidden])').waitFor(); }
         await page.evaluate(() => document.fonts.ready);
       });
     }

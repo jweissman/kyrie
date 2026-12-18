@@ -11,6 +11,8 @@ import { EncyclopediaEmblems } from './encyclopedia-emblems';
 import { EncyclopediaMagic } from './encyclopedia-magic';
 import { EncyclopediaSpells } from './encyclopedia-spells';
 import { EncyclopediaProse } from './encyclopedia-prose';
+import { EncyclopediaHeads } from './encyclopedia-heads';
+import { EncyclopediaLinks } from './encyclopedia-links';
 import { Canon } from '../canon/canon';
 import { CharacterFacts } from '../rules/character-facts';
 
@@ -94,19 +96,41 @@ export class Encyclopedia {
       // And every entry left without one its emblem by what it is, where it stands (OR-8505).
       .map(s => EncyclopediaEmblems.named(s, c.id)) }))
       .filter(c => c.sections.length);
-    const magic = this.chapters.find(c => c.id === 'magic');
+    this.chapters = Encyclopedia.finished(this.chapters);
+  }
+  // The book's words made: the magic opened, the prose slimmed, the spells cast and the peoples met moved; then every
+  // section saying what it describes and holds (OR-9998), and every entry named in the books linked (OR-9992).
+  private static finished(chapters: Chapter[]): Chapter[] {
+    const magic = chapters.find(c => c.id === 'magic');
     if (magic) { magic.sections = EncyclopediaMagic.open(magic.sections); }
-    Encyclopedia.peoples(EncyclopediaSpells.cast(EncyclopediaProse.slim(this.chapters)));
+    Encyclopedia.peoples(EncyclopediaSpells.cast(EncyclopediaProse.slim(chapters)));
+    const headed = EncyclopediaHeads.head(chapters);
+    return EncyclopediaLinks.weave(headed, Encyclopedia.whereOf(headed));
   }
   // A section with its weapons as base weapons and their variants (OR-7783), all the way down.
   private static filed(s: Section): Section {
-    const t = s.id === 'weapons' ? EncyclopediaKinds.weapons(s) : s;
+    const t = s.id === 'weapons' ? EncyclopediaKinds.weapons(s) : s.id === 'skills' || s.id === 'means'
+      ? Encyclopedia.tabled(s) : s;
     return t.sections ? { ...t, sections: t.sections.map(x => this.filed(x)) } : t;
   }
+  // The skills as one table (the owner, 24 December: under SKILLS "should be the global skill table"; OR-9991): each
+  // skill a row, what it is for, who brings it and the tools that help, each row still its own entry to link to.
+  private static tabled(s: Section): Section {
+    const entries = s.entries ?? [];
+    if (!entries.length) { return s; }
+    const cols = ['Brought by', 'Tools of the trade'].filter(k => entries.some(e => Encyclopedia.fact(e, k)));
+    return { id: s.id, title: s.title, ...s.intro ? { intro: s.intro } : {},
+      ...s.category ? { category: s.category } : {}, ...s.sections ? { sections: s.sections } : {}, table: { head: ['Skill', 'What it is for', ...cols],
+        rows: entries.map(e => [e.title, e.rules?.join(' ') ?? '', ...cols.map(k => Encyclopedia.fact(e, k))]),
+        ids: entries.map(e => e.id), statuses: entries.map(e => e.status) } };
+  }
+  private static fact(e: Entry, key: string): string { return e.facts?.find(([k]) => k === key)?.[1] ?? ''; }
   private static strip(s: Section, met: Entry[]): Section {
     return { ...s, ...s.entries ? { entries: s.entries.filter(e =>
       !EncyclopediaKinds.people(e) || !met.push(Encyclopedia.person(e))) } : {},
-    ...s.sections ? { sections: s.sections.map(x => this.strip(x, met)) } : {} };
+    // A group the peoples leave empty (the humanoids) is gone with them.
+    ...s.sections ? { sections: s.sections.map(x => this.strip(x, met)).filter(x => x.entries?.length || x.table
+      || x.sections?.length) } : {} };
   }
   // A creature that is a people, said as one: of the ancestry it is (a people, of the fishfolk), else in its own words
   // (an extraplanar people), never a beast.
@@ -235,9 +259,10 @@ export class Encyclopedia {
     return undefined;
   }
   // Every entry, for the search across the whole book and for cross-references: the chapter it is in.
-  where(): Map<string, Where> {
+  where(): Map<string, Where> { return Encyclopedia.whereOf(this.chapters); }
+  private static whereOf(chapters: readonly Chapter[]): Map<string, Where> {
     const out = new Map<string, Where>();
-    for (const c of this.chapters) { Encyclopedia.walk(c.id, c.sections, out); }
+    for (const c of chapters) { Encyclopedia.walk(c.id, c.sections, out); }
     return out;
   }
   private static walk(chapter: string, sections: Section[], out: Map<string, Where>) {

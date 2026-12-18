@@ -9,7 +9,7 @@ import { HandbookHtml } from './render-html';
 // chapter's head its counts, its largest groups and where its kinds are met, and a frieze of a few of its plates, each
 // to its entry; a book's page, under its subjects' cards, a frieze of plates from across its subjects.
 export class EncyclopediaGathering {
-  private readonly data: BookData;
+  readonly data: BookData;
   constructor(book: Encyclopedia) { this.data = new EncyclopediaData(book).data(); }
   private static esc(s: string): string { return HandbookHtml.esc(s); }
   private chapterOf(id: string): BookChapter | undefined { return this.data.chapters.find(c => c.id === id); }
