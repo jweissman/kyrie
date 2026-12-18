@@ -63,7 +63,9 @@ describe('the act that matters, among the four and gold (CL-33)', () => {
     const { r, s } = await Four.play('elf/mage/Ilse/scholar', weir, 22);
     const at = Four.read(r, s);
     expect([at.kind, at.gold]).toEqual(['step', true]);
-    expect(at.runner?.label).toMatch(/^Set the pawl in its socket and wind the sea-gate shut · an even chance/);
+    // The wind made by Gesk, hired: the row names who of the company makes the check (OR-10272).
+    expect(at.runner?.label)
+      .toMatch(/^Set the pawl in its socket and wind the sea-gate shut · Gesk tries it · an even chance/);
     expect(at.page?.continues).toBe(true);
   }, 240000);
   it('turned to Ianto at the staithe: poling his boat among what is had of him, first', async () => {
