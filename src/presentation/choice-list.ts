@@ -219,7 +219,7 @@ export class ChoiceList {
     if (only) {
       return [{ id, label, tone: 'way', ...(only.command ? { command: only.command } : {}), ...only.act ? { act: only.act } : {},
         ...(only.does ? { does: only.does } : {}), ...(only.targets ? { targets: only.targets } : {}),
-        ...(only.moves ? { moves: true } : {}), about: only.about ?? about,
+        ...only.binds ? { binds: only.binds } : {}, ...(only.moves ? { moves: true } : {}), about: only.about ?? about,
         ...(note ? { note } : {}), ...(only.minutes ? { minutes: only.minutes } : {}),
         ...(only.risk ? { risk: true } : {}), ...(only.gutters ? { gutters: only.gutters } : {}),
         ...(only.roused ? { roused: only.roused } : {}),
@@ -320,6 +320,7 @@ export class ChoiceList {
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),
       ...(a.disabled ? { disabled: a.disabled } : {}), ...(a.press ? { press: a.press } : {}),
       ...(a.does ? { does: a.does } : {}), ...(a.targets ? { targets: a.targets } : {}),
+      ...(a.binds ? { binds: a.binds } : {}),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
       ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}), ...a.versus ? { versus: a.versus } : {},
