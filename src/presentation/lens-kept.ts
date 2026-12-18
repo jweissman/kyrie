@@ -1,0 +1,41 @@
+import type { Promoted, Why } from './glance-types';
+import type { Candidate } from './promotion';
+
+// Of the acts the resting scene led with, those a lens keeps in sight above it where it draws them nowhere (OR-240,
+// OR-10270): a lens only filters rows, and never leaves the company without the way on (AGENTS.md: "Lenses only
+// filter rows; they never change the world"). Kept, in the order the four drew them, three at most, so that the lens
+// keeps a place of its own:
+// - what will not wait (a danger, the dark, an answer owed, a way the last act opened: tier 0);
+// - what carries the aim followed on (its gold, its step: continuing);
+// - the scene's own act (why own: "Sit in the straw and wait", "Climb out past Morrow's rider", the pit's only acts,
+//   had gone with the Wait lens; careful-reader-v3-6, P86, P91-P92);
+// - what the last act opened where the company stayed, what its telling just pointed to (Candidate.opened), and a way
+//   the lines told name (Candidate.pointed);
+// - and a way out of the scene, the first the four led with, where the lens draws no way of its own (the shrine of
+//   Arawn, a bed for one at 1 of 12, had gone with the Talk lens: P105), given a place among the three wherever the
+//   rest would fill them (Morrow's yard: two words to him and the attack, the steps down behind).
+// A row drawn by its opener or its command is drawn.
+export class LensKept {
+  static readonly most = 3;
+  static readonly continuing: readonly Why[] = ['advance', 'named', 'toward', 'bound', 'kin', 'about'];
+  private static readonly ways: ReadonlySet<Candidate['kind']> = new Set(['way', 'step', 'travel']);
+  // led: the scene's four, as drawn; drawn: every act the lens draws; cands: every candidate, by its choice.
+  static of(led: readonly Promoted[], drawn: readonly { choice: string; command?: string }[],
+    cands: ReadonlyMap<string, Candidate>): Promoted[] {
+    const ids = new Set(drawn.flatMap(a => [a.choice, ...a.command ? [a.command] : []]));
+    const undrawn = led.filter(a => !ids.has(a.choice) && !(a.command && ids.has(a.command))
+      && !(a.for && ids.has(a.for)));
+    const out = drawn.some(a => this.way(a, cands)) ? undefined : undrawn.find(a => this.way(a, cands));
+    const kept = undrawn.filter(a => a !== out && this.keeps(a, cands.get(a.choice)));
+    // The way out has a place among them, the last where they are more: the rest stand above it in the four's order.
+    const room = this.most - (out ? 1 : 0), chosen = new Set([...kept.slice(0, room), ...out ? [out] : []]);
+    return undrawn.filter(a => chosen.has(a));
+  }
+  private static way(a: { choice: string }, cands: ReadonlyMap<string, Candidate>): boolean {
+    return this.ways.has(cands.get(a.choice)?.kind ?? 'other');
+  }
+  private static keeps(a: Promoted, c: Candidate | undefined): boolean {
+    return !!a.continues || a.tier === 0 || this.continuing.includes(a.why) || a.why === 'own' || !!c?.pointed
+      || !!c?.opened;
+  }
+}

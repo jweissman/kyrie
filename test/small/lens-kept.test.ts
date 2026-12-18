@@ -10,6 +10,7 @@ import { Act } from '../../web/reader/stage/act';
 import { GlanceStage } from '../../web/reader/stage/glance';
 import { Paging } from '../../src/frame/paging';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { ToldWalk } from '../support/told-walk';
 
 // A lens opened never puts a led act a lens away (OR-240: the first blind cold play of the page, P72-73 and P85-86:
 // the badger's Attack gone with Look, lifting the prop with Dai only once Talk was put away). What the resting scene
@@ -70,5 +71,49 @@ describe('a lens opened', () => {
     expect(Paging.of(items, 4, 2, { lead: 1 })).toEqual({ shown: [5, 6, 7], at: 2, pages: 3 });
     expect(Paging.of(items, 4, 0)).toEqual({ shown: [0, 1, 2], at: 0, pages: 3 });
     expect(Paging.of([0, 1, 2], 4, 0, { lead: 1 })).toEqual({ shown: [0, 1, 2], at: 0, pages: 1 });
+  });
+});
+
+// A lens never leaves the company without the way on (OR-10270; careful-reader-v3-6, P86, P91-P92, P105): under the
+// Wait lens the pit's one act ("Sit in the straw and wait") was gone, then the climb out past the rider his "Out."
+// had just opened, and the player believed the game soft-locked; under the Talk lens the shrine's bed, the way out
+// of the market. Kept above every lens (LensKept): the scene's own act, what the last act opened, and a way out where
+// the lens draws none; held over every turn of the told walk (LensWay), as every client draws a lens.
+const pit = `
+  Place pit "the pit" is room at 0, 0 underground.
+  Place lane "the lane" is room at 1, 0 outdoors.
+  Place shrine "the shrine" is room at 2, 0 outdoors.
+  Passage gate "the shrine gate" is path between lane and shrine.
+  Company party "You" of 1 at pit.
+  Person wenna "Wenna" at pit { Role "a miller's daughter". Ancestry human. Peaceable. Pronouns she. }
+  Person wat "Wat" at lane { Role "a carter". Ancestry human. Peaceable. Pronouns he. }
+  Entity called: fact "The rider's word".
+  Action sit(actor: group) "Sit in the straw and wait" {
+    Requires at(actor, pit) and not knows(party, called).
+    On success { Assert knows(party, called). }
+    Result "A rider looks down over the edge. 'Out.'".
+  }
+  Action climb(actor: group) "Climb out past the rider" {
+    Requires at(actor, pit) and knows(party, called).
+    On success { Retract at(actor, pit). Assert at(actor, lane). }
+    Result "The rider walks you up and out, and leaves you in the lane.".
+  }
+  Goal false.`;
+describe('a lens over a scene with one way on', () => {
+  it('keeps the scene\'s own act, what its last act opened and a way out above every lens', async () => {
+    const t = await Tiny.start(pit, { horizon: [], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    const kept = (lens: Lens) => (t.glance.lenses?.[lens]?.kept ?? []).map(k => k.label);
+    const others = (draws: string) => (['things', 'people', 'places', 'time'] as Lens[])
+      .filter(l => t.glance.lenses?.[l] && !t.glance.lenses[l].promoted.some(p => p.label === draws));
+    expect(others('Sit in the straw and wait').map(kept).every(k => k.includes('Sit in the straw and wait'))).toBe(true);
+    const walk = new ToldWalk(t.journey);
+    await walk.played('Sit in the straw and wait'); t.look(true);
+    expect(t.glance.acts.map(a => a.label)).toContain('Climb out past the rider');
+    expect(others('Climb out past the rider').map(kept).every(k => k.includes('Climb out past the rider'))).toBe(true);
+    expect(kept('time')).toContain('Climb out past the rider');
+    await walk.played('Climb out past the rider'); t.look(true);
+    expect(others('To the shrine').map(kept).every(k => k.includes('To the shrine'))).toBe(true);
+    expect(kept('people')).toContain('To the shrine');
+    expect(walk.breaches).toEqual([]);
   });
 });

@@ -6,6 +6,7 @@ import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
 import { FourWhys } from './four-why';
+import { LensKept } from './lens-kept';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
 // way (a step across the open country apart), a journey about the town, lighting a light, waiting, studying (preparing
@@ -37,6 +38,9 @@ export interface Candidate {
   spent?: true;
   // Doing it teaches the company something (Choice.teaches): the place's own such act (a notice read) is drawn blue.
   teaches?: boolean;
+  // Offered by the last act, the company where it was (ActionFeedback.opened): what its telling just pointed to (the
+  // rider's "Out.", and the climb out past him), kept in sight under any lens (LensKept).
+  opened?: true;
   // Done before, nothing new about it; a way to somewhere been; a way the lines told now name.
   known?: boolean; visited?: boolean; pointed?: boolean;
   // Not to be led with at all: disabled, on a companion, on the dead.
@@ -248,12 +252,13 @@ export class Promotion {
     const at = { cands, scene, s, next: acts.find(a => a.continues)?.choice, led: acts,
       kinds: new Map(scene.subjects.map(x => [x.id, x.kind])),
       // The company's own acts, as the scene has them: not the place's own (a notice read, a word put to someone).
-      company: new Set(scene.you.filter(c => !c.own).map(c => c.id)) };
+      company: new Set(scene.you.filter(c => !c.own).map(c => c.id)),
+      byChoice: new Map(cands.map(c => [c.choice, c])) };
     return { things: this.lensed('things', at), people: this.lensed('people', at), places: this.lensed('places', at),
       time: this.lensed('time', at) };
   }
   private static lensed(lens: Lens, at: { cands: Candidate[]; scene: Scene; s: Situation; next?: string;
-    kinds: Map<string, string>; company: Set<string>; led: Promoted[] }): Lensed {
+    kinds: Map<string, string>; company: Set<string>; led: Promoted[]; byChoice: Map<string, Candidate> }): Lensed {
     const mine = at.cands.filter(c => this.lens(c, at) === lens && !c.barred);
     const ranked = mine.map(c => ({ c, whys: this.allowed(c, at.s) })).filter(x => x.whys.length)
       .map(x => ({ ...x, best: this.best(x.whys) }))
@@ -282,22 +287,13 @@ export class Promotion {
     const shown = new Set([...led, ...fill.map(a => a.choice)]);
     const four = [...promoted, ...fill], others = all.filter(a => !shown.has(a.choice));
     const opened = this.opened([...four, ...others], at.scene);
-    // What the scene led with that this lens does not draw and that will not wait, kept above it (OR-240): its places
-    // are the four's, and what of the lens's own it puts out of them goes first among the rest, drawn still.
-    const kept = this.kept(at.led, [...four, ...others, ...Object.values(opened.leaves ?? {}).flat()]);
+    // What the scene led with that this lens does not draw and that the way on needs, kept above it (LensKept): its
+    // places are the four's, and what of the lens's own it puts out of them goes first among the rest, drawn still.
+    const kept = LensKept.of(at.led, [...four, ...others, ...Object.values(opened.leaves ?? {}).flat()],
+      at.byChoice);
     const out = four.slice(0, this.all - kept.length), rest = [...four.slice(out.length), ...others];
     const aspects = Emphasis.order.filter(a => out.some(p => p.aspects.includes(a)));
     return { promoted: out, rest, ...opened, aspects, ...kept.length ? { kept } : {} };
-  }
-  // Of the acts the resting scene led with, those a lens keeps in sight where it draws them nowhere: what will not wait
-  // (a danger, the dark, an answer owed) and what carries the aim followed on (its gold, its step), two at most, as
-  // the four drew them. What is only worth doing here waits for the lens to be put away: kept too, the lens of whoever
-  // is here would have drawn the four again and none of them (the gatehouse's Talk, the boat's two ways and the ways
-  // out). A row drawn by its opener or its command is drawn.
-  private static kept(led: Promoted[], drawn: { choice: string; command?: string }[]): Promoted[] {
-    const ids = new Set(drawn.flatMap(a => [a.choice, ...a.command ? [a.command] : []]));
-    return led.filter(a => (a.continues || a.tier === 0 || this.continuing.includes(a.why)) && !ids.has(a.choice)
-      && !(a.command && ids.has(a.command)) && !(a.for && ids.has(a.for))).slice(0, 2);
   }
   // What is done at a thing on a way (a tripwire, a portcullis, a riddle door's words), not going by it: the things
   // lens's, with the thing as its subject, or the way where it names none (round 13's lens gap, the aesthetic line's
@@ -401,7 +397,7 @@ export class Promotion {
   // is (the shrine's tower had been marked, and the priest the aim says to ask had not: the owner, 11 November).
   // What the aim waits on, done here, before any way toward it: a reached waypoint is never left for one further on
   // (the owner, 12 November: the dead man's box found, the gold had gone on into the cave).
-  static readonly continuing: Why[] = ['advance', 'named', 'toward', 'bound', 'kin', 'about'];
+  static readonly continuing: Why[] = [...LensKept.continuing];
   private static continuance(a: Promoted): number {
     const i = this.continuing.indexOf(a.advances ? 'advance' : a.why);
     return i < 0 ? this.continuing.length : i;

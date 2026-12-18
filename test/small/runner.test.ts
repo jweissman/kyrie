@@ -42,8 +42,9 @@ describe('the runner', () => {
     const t = await start(yard), r = new Runner(t.session);
     await r.ask(JSON.stringify({ act: r.said().offer.primary.find(o => /kitchen/.test(o.label))!.id }));
     const at = t.campaign.readout.elapsed, lens = said(await r.ask(JSON.stringify({ lens: 'people' })));
+    // The kitchen's way out kept above the lens, which draws no way of its own (OR-10270: LensKept).
     expect([lens.moment, lens.offer.primary.map(o => [o.label, RunnerOffer.act(o)])])
-      .toEqual(['inspect', [['Talk to Wat', 'talk_to(t__wat)']]]);
+      .toEqual(['inspect', [['To the yard', 'go(t__back,t__yard)'], ['Talk to Wat', 'talk_to(t__wat)']]]);
     expect(said(await r.ask(JSON.stringify({ look: true }))).moment).toBe('inspect');
     expect(t.campaign.readout.elapsed).toBe(at);
     expect(await r.ask(JSON.stringify({ act: 'nothing(here)' }))).toEqual({ error: 'not offered: nothing(here)' });

@@ -36,6 +36,13 @@ export class Leaves {
     return choices.find(c => c.command && (c.own || r.authored.has(c.command)) && !r.speakers.has(c.command)
       && !r.done.has(c.command));
   }
+  // Offered by the last act where the company stayed (Reading.opened): its command, or one of the acts it opens
+  // (Candidate.opened, kept in sight under any lens: LensKept).
+  static opened(c: Choice, command: string | undefined, r: Reading): Pick<Candidate, 'opened'> {
+    const by = r.opened;
+    return by?.size && [command, ...Attending.all(c.children ?? []).map(k => k.command)].some(x => !!x && by.has(x))
+      ? { opened: true } : {};
+  }
   static own(choices: Choice[], r: Reading): Candidate['leaves'] {
     const c = this.owned(choices, r);
     return c?.command ? { own: c.command } : {};
