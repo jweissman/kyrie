@@ -1,6 +1,13 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { FirstHourBands, type Banded } from '../../../scripts/first-hour-bands';
+import { ImpatientWalk } from '../../support/impatient-walk';
+import { ReckonedContract } from '../../support/reckoned-contract';
+import { ToldContract } from '../../support/told-contract';
+import { ScreenModel } from '../../../src/ui/screen-model';
+import { DangerSense } from '../../../src/presentation/danger-sense';
+import type { Campaign } from '../../../src/campaign/campaign';
+import type { CreatureStore } from '../../../src/creature-store';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Fights foretold (the economy review,
 // 27 November, OR-1391: difficulty is bimodal, many trivial fights and a sudden lethal one; each dangerous class wants
@@ -28,4 +35,75 @@ describe('Conflict › Fights foretold', () => {
       expect(easy.filter(b => b.fell * 10 > b.trials).map(b => `${b.name}: fell ${b.fell}`)).toEqual([]);
     });
   }
+});
+
+// Conflict › One fact, one reckoning (OR-10211; the
+// owner's family 2 of 26 December, asks/2026-12-26-structure.md; the impatient presser's second run,
+// impatient-presser-v3-2). Tam's life replayed headless into the old workings (ImpatientWalk), the wolves at the adit
+// mouth fought, and the company then set as the run had it there:
+// - P33/P45: "nothing more of the old workings … is open … more hands" stood beside "To the adit", which went on in;
+// - P46/P78/P121: the goblins "a hard fight", then "beyond you" (Tam at four, Wenna down), then "should be won", the
+//   words changing with no word why; and every surface that names them reads one reckoning;
+// - P76/P77: a forecast flipped one press after a light was lit, with no word that the light changed it.
+class Company {
+  static set(c: Campaign, hp: (name: string) => number): void {
+    const store = (c as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([...c.readout.partyIds]);
+    try {
+      for (const m of lease.creatures) { m.state.hp = hp(m.name); }
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    c.refreshProjection();
+  }
+}
+describe('Conflict › One fact, one reckoning', async () => {
+  const j = await ImpatientWalk.tam(), c = j.campaign;
+  await ImpatientWalk.out(j);
+  await ImpatientWalk.gold(j, 9);
+  for (let n = 0; n < 12 && j.offers('Attack'); n++) { await j.fight('Attack'); }
+  it('never says nothing more is open where a way on into the workings is offered', () => {
+    Company.set(c, n => /Wenna/.test(n) ? 13 : 8);
+    const screen = ScreenModel.build(c);
+    expect(screen.exits.some(e => /adit$/.test(e.destination.id) && !e.visited)).toBe(true);
+    expect(ReckonedContract.open(c, screen)).toEqual([]);
+    expect(ImpatientWalk.glance(j).continuance?.said ?? '').not.toMatch(/Nothing more of .* is open/);
+    Company.set(c, n => /Wenna/.test(n) ? 13 : 16);
+  });
+  it('says why the goblins\' forecast changed, on every surface that names them, from one reckoning', async () => {
+    await j.play('To the adit');
+    const contract = new ReckonedContract(), band = 'region__s1_ud_adit_adit_dwellers';
+    const read = () => {
+      const screen = ScreenModel.build(c), row = screen.people.find(p => p.id === band)!.reckoning!;
+      const parley = [...ToldContract.acts(screen).values()].filter(a => a.reckoned?.failed).map(a => a.reckoned!);
+      return { row, parley, there: DangerSense.there(c, band)!.danger, breaches: contract.changed(c, screen) };
+    };
+    const whole = read();
+    Company.set(c, n => /Wenna/.test(n) ? 0 : 4);
+    const hurt = read();
+    expect(hurt.row.danger).not.toBe(whole.row.danger);
+    expect(hurt.row.cause).toBe('Wenna Hale is down and you are hurt');
+    expect(hurt.row.text).toMatch(/^Now that Wenna Hale is down and you are hurt, /);
+    // The parley's failure, the row and the banner's reading: one reckoning, the same words of why.
+    expect(hurt.parley.length).toBeGreaterThan(0);
+    expect(hurt.parley.every(p => p.danger === hurt.row.danger && p.cause === hurt.row.cause)).toBe(true);
+    expect(hurt.there).toBe(hurt.row.danger);
+    expect(read().row.cause).toBe(hurt.row.cause);
+    Company.set(c, n => /Wenna/.test(n) ? 13 : 16);
+    const mended = read();
+    expect(mended.row.danger).toBe(whole.row.danger);
+    expect(mended.row.cause).toBe('Wenna Hale is up again and you are mended');
+    expect([...whole.breaches, ...hurt.breaches, ...mended.breaches]).toEqual([]);
+  });
+  it('says a light lit changed what is heard beyond the crossing', async () => {
+    await j.play('To the crossing');
+    const contract = new ReckonedContract(), drawn = () => [...ToldContract.acts(ScreenModel.build(c)).values()]
+      .find(a => /^Draw out/.test(a.label))?.reckoned;
+    const before = drawn();
+    contract.changed(c, ScreenModel.build(c));
+    await j.play('your candle: Light');
+    const after = drawn();
+    expect(after?.danger).not.toBe(before?.danger);
+    expect(after?.cause).toBe('you go by candlelight');
+    expect(contract.changed(c, ScreenModel.build(c))).toEqual([]);
+  });
 });

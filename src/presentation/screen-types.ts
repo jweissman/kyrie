@@ -94,7 +94,7 @@ export interface Act {
   spoken?: boolean;
   // A fight it begins (a challenge to single combat), weighed up before it is chosen, as an attack is; or, failed, one
   // it brings on (failed: words to a band that talks, OR-2091).
-  reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true };
+  reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true; cause?: string };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
 // how many storeys down (see Depth).
@@ -153,7 +153,7 @@ export interface TargetRow {
   says?: string[];
   // For those the company could fight: how the most seasoned member reckons a fight would go, and, for one it could
   // lose, the help that can be had (FightHelp, CL-52).
-  reckoning?: { danger: Danger; text: string; help?: string; mortal?: boolean };
+  reckoning?: { danger: Danger; text: string; help?: string; mortal?: boolean; cause?: string };
   // Someone who has joined the company: not here so much as with you, and to be talked to wherever you are.
   companion?: boolean;
   // Which member of the company they are (MemberRow.id), whose one face they are drawn by (see ScreenModel.joined).

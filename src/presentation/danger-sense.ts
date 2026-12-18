@@ -14,6 +14,7 @@ import { FightOdds } from './fight-odds';
 import { ReckonSample } from './reckon-sample';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastKept } from './forecast-kept';
+import { ForecastCause, type Memo } from './forecast-cause';
 import { Engagement } from '../campaign/engagement';
 import type { Encounter } from '../campaign/encounters';
 import type { Campaign } from '../campaign/campaign';
@@ -27,8 +28,9 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // odds: the share of such fights its words claim the company wins, the band's (stated); falls: who its words say could
 // fall ('you', the one who plays; a name; or someone), none where they say no one would. Carried by value, so that a
 // calibration holds the fights to them (ForecastCalibration, OR-10211).
+// cause: why it differs from what was reckoned of the same band before, in the world's terms (ForecastCause).
 export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true;
-  odds?: readonly [number, number]; falls?: string }
+  odds?: readonly [number, number]; falls?: string; cause?: string }
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
@@ -41,7 +43,7 @@ interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: stri
 // the game played beside it (a what-if: PlaySession.copy) is the same game, and reads what the game has made ahead.
 interface Scope { owner?: string; reckoned: ForecastKept<Reckoning>; verdicts: ForecastKept<boolean>;
   under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
-  braced: ForecastKept<Sides>;
+  braced: ForecastKept<Sides>; causes: Map<string, Memo>;
   last?: { seen: string; catalog: ItemCatalog; store: CreatureStore } }
 
 // How a fight with a group would likely go, as the company reckons it before it starts: the fight played out a few
@@ -57,13 +59,13 @@ interface Trial { won: boolean; fell: string[]; hurt: number; held?: string; blo
 // sure: whether the fights won bear out an easy win, at a confidence the reckoning can be acted on (FightOdds).
 // mortal: whether the one who plays (the first of the company) fell in any fight played, won or lost.
 // mended: what the foes won back in a fight played, on the mean, of their strength (see Trial).
-interface Fight { odds: number; fallen: number; hurt: number; frail?: string; held?: string; blunted: number;
-  hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number }
+interface Fight { odds: number; fallen: number; hurt: number; frail?: string; held?: string;
+  blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number }
 export class DangerSense {
   static readonly trials = 6;
   // How a foe is kept from fighting back, by what keeps it so; anything else, from fighting back.
   private static readonly keeping: Record<string, string> = { prone: 'down', asleep: 'asleep' };
-  // As the band would fall on the company coming in to it (assault), where it would.
+  // As the band would fall on the company coming in to it (assault), where it would; why it changed said (OR-10211).
   static reckon(campaign: Campaign, group: string, assault = false): Reckoning | undefined {
     if (assault) { return this.assault(campaign, group); }
     const set = this.setup(campaign, group);
@@ -71,7 +73,12 @@ export class DangerSense {
     const reckoning = this.forecast(set), foreseen = this.scope.foreseen;
     foreseen.set(this.lineup(set.ours, set.foes), reckoning);
     if (foreseen.size > 200) { foreseen.delete(foreseen.keys().next().value!); }
-    return reckoning;
+    return this.caused(campaign, `${group}:attack`, set, reckoning);
+  }
+  // With why it changed told, by band and question (ForecastCause), kept with the game's forecasts.
+  private static caused(campaign: Campaign, band: string, set: Sides, reckoning: Reckoning): Reckoning {
+    const party = this.standing(campaign, campaign.readout.partyIds, true);
+    return ForecastCause.on(this.scope.causes, band, set, { reckoning, party });
   }
   // The forecast of a fight, kept by its key (OR-7320): played out where it has not been, read where it has. A bout is
   // reckoned as it will be fought, and said to be one, wherever it is reckoned from.
@@ -181,7 +188,7 @@ export class DangerSense {
   private static fresh(owner?: string): Scope {
     return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
       verdicts: new ForecastKept(200), under: new ForecastKept(200), tried: new ForecastKept(2000), foreseen: new Map(),
-      braced: new ForecastKept(200) };
+      braced: new ForecastKept(200), causes: new Map() };
   }
   private static within(campaign: Campaign): void {
     const owner = JSON.stringify([campaign.module.id, campaign.readout.seed, ForecastKeys.rules(campaign.catalog)]);
@@ -261,9 +268,10 @@ export class DangerSense {
     const reckoned = this.scope.reckoned;
     return reckoned.get(set.id, set.canon) ?? reckoned.set(set.id, set.canon, reckon());
   }
-  private static standing(campaign: Campaign, ids: readonly string[]): Creature[] {
+  // (Or all of them, down or standing.)
+  private static standing(campaign: Campaign, ids: readonly string[], all = false): Creature[] {
     const creatures = campaign.readout.creatures;
-    return ids.map(id => creatures.find(c => c.id === id)).filter((c): c is Creature => !!c && c.state.hp > 0);
+    return ids.map(id => creatures.find(c => c.id === id)).filter((c): c is Creature => !!c && (all || c.state.hp > 0));
   }
   // The fight played out: how often the company wins, and in a win, how many of it fall, how hurt it is, and who fell
   // most often.
@@ -395,7 +403,7 @@ export class DangerSense {
   // should win, and they fell on her and ended her (OR-8981).
   static assault(campaign: Campaign, group: string): Reckoning | undefined {
     const set = this.setup(campaign, group);
-    return set && (this.braced(campaign, group, set) ?? this.forecast(set));
+    return set && this.caused(campaign, `${group}:assault`, set, this.braced(campaign, group, set) ?? this.forecast(set));
   }
   // Those the company could meet a step on (Beside.near): a band with a temper one way from here.
   static near(campaign: Campaign): string[] {

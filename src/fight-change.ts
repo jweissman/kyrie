@@ -33,7 +33,10 @@ export class FightChange {
   static cost(c: Changed, f: { name: string; hp: number; maxHp: number; down?: boolean }): string {
     if (f.hp <= 0 || f.down) { return `${f.name} down`; }
     if (!c.wounded && !c.healed) { return f.hp < f.maxHp ? `${f.name} ${f.hp} of ${f.maxHp}` : `${f.name} unhurt`; }
+    // Felled, and lifted after (a bout's yield, mercy): said, so that the sum adds up (careful-reader-v3-6, P76:
+    // "Sibyl 1 of 12, 12 taken", her twelve all lost and one given back unsaid).
+    const left = c.before - c.wounded + c.healed, rose = left <= 0 && f.hp > 0;
     return [`${f.name} ${f.hp} of ${f.maxHp}`, ...c.wounded ? [`${c.wounded} taken`] : [],
-      ...c.healed ? [`${c.healed} mended`] : []].join(', ');
+      ...c.healed ? [`${c.healed} mended`] : [], ...rose ? ['felled, and came round'] : []].join(', ');
   }
 }

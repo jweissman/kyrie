@@ -239,6 +239,12 @@ export class AimAside {
     if (!site || !AimLeading.goneInto(campaign, site) || !AimLeading.dreadedRest(campaign, stand.here, site)) {
       return undefined;
     }
+    // Never where a way open from here goes on into a room of it not yet been to: the page offers that way, and
+    // "nothing more is open" beside it is untrue (OR-10211; impatient-presser-v3-2, P33/P45: "To the adit" went on in).
+    const recall = CompanyRecall.of(campaign);
+    if (stand.ways.some(w => !w.barred && !recall.been(w.to) && SiteOutsides.siteOf(byId, w.to) === site)) {
+      return undefined;
+    }
     return AimLeading.spent(byId.get(site)?.name ?? site);
   }
   static reading(campaign: Campaign, screen: Screen): { help?: { who: string; at: string } } {

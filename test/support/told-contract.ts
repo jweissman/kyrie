@@ -19,6 +19,7 @@ import { BannerClaims } from './banner-claims';
 import { ToldTimes } from './told-times';
 import { CreatureDelta } from '../../src/campaign/creature-delta';
 import { LensWay } from './lens-way';
+import { ReckonedContract } from './reckoned-contract';
 
 // What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
 // and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
@@ -110,7 +111,8 @@ export class ToldContract {
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
     }), ...this.after(c, screen), ...ToldContract.cared(c, screen),
     ...LensWay.breaches(c, { screen, snapshot: at.snapshot, now: ToldContract.acts(screen), moved }),
-    ...this.times.kept(c, screen).map(change => ({ kind: 'lie' as const, act: 'look', change, telling: [] }))];
+    ...this.times.kept(c, screen).map(change => ({ kind: 'lie' as const, act: 'look', change, telling: [] })),
+    ...ReckonedContract.for(this).turn(c, screen)];
   }
   // The banner's care held to the world's (CareClaims, OR-10190): no bed or healer said unknown where one is here.
   static cared(c: Campaign, screen: Screen): ToldBreach[] {

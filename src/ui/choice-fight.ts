@@ -1,5 +1,6 @@
 import type { Operator } from 'kyr-lang';
 import type { Danger } from '../presentation/danger-sense';
+import { ForecastCause } from '../presentation/forecast-cause';
 import type { Act } from '../presentation/screen-types';
 import type { Odds } from '../rules/checks';
 
@@ -18,11 +19,13 @@ export class ChoiceFight {
     reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
     const { foe, failing, arrival } = at, drawn = (action.schema ?? action.id) === 'draw_out';
     const reckoned = foe ? reckon(foe) : undefined;
-    if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.heard[reckoned.danger] } : reckoned; }
+    if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.hear(reckoned) } : reckoned; }
     // As it falls on the company coming in, on the moment it gives (DangerSense.assault, OR-8981).
     const met = arrival ? reckon(arrival, true) : undefined;
-    if (met && ChoiceFight.asks(met)) { return { ...met, text: ChoiceFight.heard[met.danger] }; }
-    const after = failing && reckon(failing.band);
+    if (met && ChoiceFight.asks(met)) { return { ...met, text: ChoiceFight.hear(met) }; }
+    // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
+    // attack is the other question, the page's "A fight:" (OR-10211).
+    const after = failing && reckon(failing.band, true);
     if (!after || !ChoiceFight.asks(after)) { return undefined; }
     return { ...after, failed: true, text: `${failing.now ? 'Failed, it comes to a fight.'
       : 'Failed, it comes to a fight unless you go at once.'} ${after.text}` };
@@ -34,6 +37,10 @@ export class ChoiceFight {
   static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || (odds !== 'sure' && odds !== 'likely'); }
   // Where it could be lost, or fell the one who plays (as Marks.asks has it): any other is the words' own risk.
   private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }
+  // As heard, with why it changed where it did (ForecastCause).
+  private static hear(r: Reckoned): string {
+    return r.cause ? ForecastCause.told(ChoiceFight.heard[r.danger], r.cause) : ChoiceFight.heard[r.danger];
+  }
   static readonly heard: Record<Danger, string> = {
     deadly: 'By the sound of it, what is in there is more than you can take.',
     grave: 'By the sound of it, a fight with what is in there could be lost.',
