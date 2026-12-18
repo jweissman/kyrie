@@ -204,8 +204,8 @@ export class AimContinuity {
     const cands = at.cands.filter(c => !c.held);
     const stand = AimStandoff.of(screen, { acts: at.acts, cands, grave: this.grave,
       acting: this.acting(campaign, screen, at.lead, cands) });
-    const bed = at.s.down ? this.bed(campaign, screen, cands) : undefined;
-    const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
+    const bed = at.s.down ? this.bed(campaign, screen, cands) : {};
+    const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed });
     // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
     const map = at.world.across ? MapEarned.here(campaign, cands) : undefined;
     // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
@@ -260,14 +260,17 @@ export class AimContinuity {
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
   private static care(campaign: Campaign, screen: Screen, at: Led):
     { acts: Promoted[]; continuance: Continuance } | undefined {
-    const cands = at.cands.filter(c => !c.held), bed = this.bed(campaign, screen, cands);
-    const care = AimCare.of(campaign, screen, { cands, ...bed ? { bed } : {} });
+    const cands = at.cands.filter(c => !c.held);
+    const care = AimCare.of(campaign, screen, { cands, ...this.bed(campaign, screen, cands) });
     return care?.step ? this.interim(at.acts, care) : undefined;
   }
   // The way toward a healer or a bed, for one of the company down (AimCare; see CompanyBed.way), else the first way
   // toward the town (as townward).
-  private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): Candidate | undefined {
-    return CompanyBed.way(campaign, screen, cands) ?? this.homeward(campaign, cands);
+  // Never one whose way on goes past a band that would fall on the company (AimCare.past, OR-10022): what stands then.
+  private static bed(campaign: Campaign, screen: Screen, cands: Candidate[]): { bed?: Candidate; past?: string } {
+    const healer = CompanyBed.way(campaign, screen, cands), bed = healer ?? this.homeward(campaign, cands);
+    const past = bed && AimCare.past(campaign, screen, bed, healer ? undefined : this.townly(campaign));
+    return past ? { past } : bed ? { bed } : {};
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
   private static demand(campaign: Campaign, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
