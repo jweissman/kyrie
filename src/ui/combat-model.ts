@@ -84,12 +84,21 @@ export class CombatModel {
       laws: [...new Set(state.combatants.flatMap(f => f.statuses.map(s => s.id)).filter(id => ConditionSense.law(id)))]
         .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
-      round: battle.events.filter(e => e.type === 'initiative').length,
-      head: RoundsTold.head(battle.events.filter(e => e.type === 'initiative').length),
-      exchanges: FightRecord.kept(battle, CombatTelling.exchanges(battle.events, state, said).map((t, n) => ({ n, ...t,
-        ...t.struck ? { struck: this.struck(t.struck, state) } : {} }))),
+      round: RoundsTold.reached(battle), head: RoundsTold.head(RoundsTold.reached(battle)),
+      exchanges: this.exchanged(battle, called, said),
       ...state.outcome ? { cost: this.cost(battle.events, state) } : {},
     };
+  }
+  // The fight's telling as shown, kept (FightRecord): a fight met after another in the same command goes on from that
+  // one's telling whole, its last blows among it, its rounds counted on (RoundsTold.before, OR-10210), so that what
+  // was shown only grows, across the command's fights, for every client.
+  private static exchanged(battle: Battle, called?: ReadonlyMap<string, string>, said?: ReadonlyMap<string, string>):
+    CombatScreen['exchanges'] {
+    const earlier = battle.earlier ? this.exchanged(battle.earlier, called, said) : [];
+    const state = this.called(battle.state, called), before = RoundsTold.before(battle);
+    const own = CombatTelling.exchanges(battle.events, state, said).map(t => ({ ...t, round: t.round + before,
+      ...t.struck ? { struck: this.struck(t.struck, state) } : {} }));
+    return FightRecord.kept(battle, [...earlier, ...own].map((t, n) => ({ ...t, n })));
   }
   // What the fight cost each of the company, from its record (FightChange), never a client's memory of how they stood.
   private static cost(events: readonly CombatEvent[], state: BattleState): string[] {

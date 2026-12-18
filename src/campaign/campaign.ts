@@ -174,8 +174,10 @@ export class Campaign implements WatchHost {
   // and reading it back (a fork: a kept game's round trip had taken a third of a second, its module checked again).
   copy(): Campaign {
     if (this.executing || this.command || this.creatures.hasActiveLeases) { throw new Error('Copy only between campaign commands'); }
-    return this.fork();
-  }
+    return this.fork(); }
+  // A fight that falls on the company in a command, after the one it met before in it (earlier), whose telling it goes
+  // on from (Battle.after, OR-10210).
+  private assaulted(id: string, earlier?: Battle) { return this.encounterBattle(id, true).after(earlier); }
   // A save holds schemas (operators are grounded on demand); a copy, unless written out at once (live: not to be kept).
   save(_compact = false, live = false): CampaignSave {
     if (this.executing || this.command || this.creatures.hasActiveLeases) { throw new Error('Save only between campaign commands'); }
@@ -272,7 +274,7 @@ export class Campaign implements WatchHost {
         if (battle) { play(battle); }
         const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
-          result.write(); const was = this.creatures.held(); play(battle = this.encounterBattle(a.id, true));
+          result.write(); const was = this.creatures.held(); play(battle = this.assaulted(a.id, battle));
           result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
         return this.open(result);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
@@ -286,7 +288,7 @@ export class Campaign implements WatchHost {
         if (battle) { await play(battle); }
         const result = new CommandResult(this.log, this.complete(action, checkpoint, battle)); let met = 0;
         for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
-          result.write(); const was = this.creatures.held(); await play(battle = this.encounterBattle(a.id, true));
+          result.write(); const was = this.creatures.held(); await play(battle = this.assaulted(a.id, battle));
           result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
         return this.open(result);
       } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }

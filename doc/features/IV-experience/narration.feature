@@ -471,9 +471,41 @@ Feature: Narration
       a miss; a summary's "without a wound" is false while a wound is in the delta; a heal, a level, a ration eaten
       in the delta told by construction; a shown log is append-only | the owner, 26 December
       (asks/2026-12-26-structure.md, family 1; impatient-presser v3-1 P17, P42, P125, P134, P141)
-    Status: open (26 Dec): its first step, the body's changes told from the delta, is OR-10240's (closed); what is
-      left is the fight's own: each blow's line, a round's log and its summary rendered from the delta, a heal by
-      construction, the shown log append-only
+    Spec: test/small/blow-record.test.ts
+    In: each blow told from its record
+    Test: finds each fighter as the blow before left them, and says only what its record holds
+    Status: closed (26 Dec, blows-1226): its first step, the body's changes told from the delta, is OR-10240's; the
+      fight's own: one record per blow, harm and mending (BlowRecords: who, whom, landed, rolled, applied, hit points
+      before and after, mended, fell, and the number its line says by BP-02), built once from the battle's events;
+      each blow's line, its fall, a mending's "recovers N" (a second wind told where it happens, with its amount),
+      what the exchange marks struck and the fight's sum (FightChange) all rendered from it (CombatTelling), so that a
+      line cannot say a number no record holds. A fight that falls on the company as another ends in the same command
+      (Engagement.next) goes on from that one's telling (Battle.after): its rounds counted on, the earlier fight's last
+      blows among its exchanges, for the page (CombatModel), the terminal and the runner (impatient-presser-v3-2,
+      P143-P153: the round went back from two to one, reproduced headless in test/small/fight-told-across, 7 to 1);
+      a phone's fresh lines say a round's head between two lines a round apart (RoundsTold.fresh, P30-P31). The
+      contract holds each blow per blow (test/support/blow-contract.ts, read by ToldContract.event): 24 seeded fights
+      of every calling, 300 and more blows, none found otherwise than the blow before left it; a long fight's 149
+      frames never rewritten (FightRecord.rewritten held at none). Split: OR-10250 (the second fight's own onset on
+      the fight page), OR-10251 (the dice log read from the record)
+    When: M22-beta, Instruments
+
+  @OR-10250 @P2 @requirement
+  Scenario: A fight met after another in the same command opens on its own onset
+    Wanted: The fight page's opening for a fight that falls on the company as another ends (Engagement.next) is its
+      own onset ("The blasting charge goes off", "The barrow-thane comes at you"), told between the two fights'
+      exchanges as the flow tells it after (prelude.onsets), not the first fight's opening kept for the command ("You
+      fall on the slump." over the blasting charge's fight) | split from OR-10210 (blows-1226; impatient-presser-v3-2,
+      P147), 26 December
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10251 @P3 @requirement
+  Scenario: A fight's dice log is read from its blows' record
+    Wanted: The dice behind each blow (CombatScreen.log by CombatModel.said, the chronicle's CombatPresenter.damage and
+      healed) rendered from the fight's BlowRecords, as its lines are, never composed apart from the events: one
+      reading of what each blow rolled, did and left | split from OR-10210 (blows-1226), 26 December
+    Status: open (26 Dec)
     When: M22-beta, Instruments
 
   @OR-10240 @P1 @requirement

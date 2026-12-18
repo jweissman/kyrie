@@ -145,6 +145,10 @@ export class Battle {
       ...this.departed.length ? { departed: this.departed.map(f => ({ id: f.id, name: f.name })) } : {} }; }
   // The lines said in the fights before, as the campaign's record has them (see Barks.before).
   heard(lines: readonly string[]) { this.barked = [...lines]; }
+  // The fight met before this one in the same command (a band come at the company as that fight ended:
+  // Engagement.next), whose telling this one's goes on from, its rounds counted on (OR-10210: a slump's fight gave onto
+  // a blasting charge's, the round going back from two to one, the slump's last blow never shown: impatient-presser).
+  earlier?: Battle; after(earlier?: Battle): this { this.earlier = earlier; return this; }
   get events(): CombatEvent[] { return structuredClone(this.history); }
   // What happened, uncopied, to be read only (three copies of a rehearsal's events had been a tenth of its cost).
   get record(): readonly CombatEvent[] { return this.history; }
@@ -181,9 +185,8 @@ export class Battle {
   // Orsino's control: the company commands its own unless they are turned (charmed); domination hands control to the
   // other side, so a dominated foe is the company's to command and a dominated companion is not.
   playerControls(id: string): boolean {
-    const f = this.fighters.find(x => x.id === id);
-    if (!f) { return false; }
-    const m = Effects.modifiers(f);
+    const f = this.fighters.find(x => x.id === id), m = f && Effects.modifiers(f);
+    if (!f || !m) { return false; }
     return (f.team === 'fighters' && !m.changeAllegiance) !== !!m.controlledActions;
   }
   // A creature acting at random (Orsino's randomActions) falls on one of the things it could do: never on getting away,

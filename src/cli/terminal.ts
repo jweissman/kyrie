@@ -448,7 +448,7 @@ export class Terminal {
         if (press.command) { return press.command; }
         if (press.halted) { console.log(`${press.halted} Choose again.`); pressing = false; }
         const called = BandNames.of(session.campaign);
-        told.set(battle, TerminalFight.told(battle, { from: told.get(battle), rounds, called }));
+        TerminalFight.told(battle, { told, rounds, called });
         const command = await Terminal.command(battle.state, battle.legalCommands(), input, () => {
           pressing = true;
         });

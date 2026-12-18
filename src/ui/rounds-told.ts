@@ -7,6 +7,8 @@ import { Counted } from '../counted';
 // client's page.
 export interface RoundLine { text: string; kind: 'round' | 'blow' | 'latest'; round: number }
 export interface Exchanged { text: string; round: number; actor?: string }
+// A fight as its rounds are counted: its record's rounds begun, and the fight met before it in its command.
+interface Fought { record: readonly { type: string }[]; earlier?: Fought }
 export class RoundsTold {
   // ours: the company's own (by id); what came of the company's last act and everything after it is new.
   static lines(exchanges: readonly Exchanged[], ours: ReadonlySet<string>): RoundLine[] {
@@ -18,12 +20,28 @@ export class RoundsTold {
     });
     return out;
   }
+  // What a phone says again where its eye is (FightStage.Fresh): the newest two lines of what is new, and where a round
+  // begins between them, its head, so that two blows of two rounds are never read as one round's (impatient-presser-
+  // v3-2, P30-P31: "the rat's bite catches Aled, for 3." and "the rat's bite misses Aled." under Round two, a round
+  // apart, read as two bites at once). By place in lines.
+  static fresh(lines: readonly RoundLine[]): Set<number> {
+    const newest = lines.flatMap((l, i) => l.kind === 'latest' ? [i] : []).slice(-2);
+    const from = newest[0] ?? lines.length;
+    return new Set([...newest, ...lines.flatMap((l, i) => l.kind === 'round' && i > from ? [i] : [])]);
+  }
   // Where what is new begins: the company's last act, else the start.
   static since(exchanges: readonly Exchanged[], ours: ReadonlySet<string>): number {
     for (let i = exchanges.length - 1; i >= 0; i--) {
       if (exchanges[i]!.actor && ours.has(exchanges[i]!.actor!)) { return i; }
     }
     return 0;
+  }
+  // The rounds of the fights met before this one in the same command (its earlier, Battle.after), which its own are
+  // counted on from: a fight that fell on the company as another ended had said "Round one" again (OR-10210).
+  static before(fight: Fought): number { return fight.earlier ? RoundsTold.reached(fight.earlier) : 0; }
+  // The round a fight has reached, counted on from the fights before it in its command.
+  static reached(fight: Fought): number {
+    return RoundsTold.before(fight) + fight.record.filter(e => e.type === 'initiative').length;
   }
   // Where a round begins in the telling, in the head's own words ("Round two": OR-8024, the head had said "Round two"
   // over a telling that said "Round 2").

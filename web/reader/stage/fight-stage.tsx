@@ -11,7 +11,7 @@ import { PageFrame } from '../page-frame';
 import { FightMoves, type Aiming } from './fight-moves';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
-import { RoundsTold } from '../../../src/ui/rounds-told';
+import { RoundsTold, type RoundLine } from '../../../src/ui/rounds-told';
 import { Glyphs } from '../creation/glyphs';
 
 // A fight. The company on one side and what it fights on the other, each with how hurt they are, what they are under
@@ -299,7 +299,7 @@ export class FightStage {
       {/* Its first sentence, as the head had said it: the rest is the log's, at its head (the whole fight). */}
       {reckoning && <p className={`reckoning ${reckoning.danger}`}>{Typography.curl(reckoning.text.split(/(?<=\.) /)[0]!)}</p>}
       {began.map((l, i) => <p key={`b${i}`} className="began">{Typography.curl(l)}</p>)}
-      {latest.map((l, i) => <p key={`f${i}`} className="told latest">{Typography.curl(l.text)}</p>)}
+      {latest.map((l, i) => <p key={`f${i}`} className={`told ${l.kind}`}>{Typography.curl(l.text)}</p>)}
       {combat.outcome && (combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
       {combat.outcome && <FightStage.Aftermath app={app} />}
     </div>;
@@ -316,10 +316,9 @@ export class FightStage {
     standing?: unknown }): boolean {
     return !!combat.standing && FightStage.beginning(combat);
   }
-  // Which of the telling's lines Fresh says again on a phone: the newest two of what came since the company last acted.
-  static fresh(lines: readonly { kind: string }[]): Set<number> {
-    return new Set(lines.flatMap((l, i) => l.kind === 'latest' ? [i] : []).slice(-2));
-  }
+  // Which of the telling's lines Fresh says again on a phone: the newest two of what came since the company last acted,
+  // and a round's head between them (RoundsTold.fresh).
+  static fresh(lines: readonly RoundLine[]): Set<number> { return RoundsTold.fresh(lines); }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): its key, to shake once.
   static shaken(combat: { exchanges: { n: number; struck?: { id: string; heavy?: boolean }[] }[];
     allies: { id: string }[]; turn: number }): string | undefined {

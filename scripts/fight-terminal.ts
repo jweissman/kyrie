@@ -27,16 +27,15 @@ export class FightTerminal {
       lead: company[0]!.id, prisoners: false, place: Environment.encounter(c.world, c.playerActor!,
         company.map(k => k.id), band.id) }, `terminal:${band.id}`);
     console.log(`# ${band.name} (${band.where})`);
-    let told = 0;
-    const rounds = new Map<typeof battle, number>();
+    const told = new Map([[battle, 0]]), rounds = new Map<typeof battle, number>();
     // The first move, at the first target: the plain blow, every turn.
     const input = { ask: FightTerminal.first } as unknown as TerminalInput;
     for (let turn = 0; !battle.state.outcome && turn < 120; turn++) {
       if (!battle.playerControls(battle.state.actor)) { battle.step(battle.chosen()); continue; }
-      told = TerminalFight.told(battle, { from: told, rounds });
+      TerminalFight.told(battle, { told, rounds });
       battle.step((await Terminal.command(battle.state, battle.legalCommands(), input))!);
     }
-    TerminalFight.told(battle, { from: told, rounds });
+    TerminalFight.told(battle, { told, rounds });
     console.log(`# ${battle.state.outcome}`);
   }
 }

@@ -16,20 +16,28 @@ import { FoeIntents } from '../foe-intents';
 export class TerminalFight {
   // What came of each exchange since the company's last turn, each round said where it begins (RoundsTold), then what
   // the other side means to do, told before the company chooses again, as the page's fight tells it (CombatTelling).
-  // from: where the last telling of this fight ended (none: the fight's start is told as it stands); rounds: the round
-  // each fight was last told in. Where this telling ends.
-  static told(battle: Battle, at: { from?: number; rounds: Map<Battle, number>; called?: ReadonlyMap<string, string> })
-    : number {
-    const events = battle.events;
-    for (const t of CombatTelling.since(events, at.from ?? events.length, battle.state)) {
+  // told: where the last telling of each fight ended (none: the fight's start is told as it stands); rounds: the round
+  // each fight was last told in. A fight met after another in the same command (Battle.after) tells first what was
+  // left of that one's, and counts its rounds on from it (OR-10210): the terminal's telling only grows, as the page's.
+  static told(battle: Battle, at: { told: Map<Battle, number>; rounds: Map<Battle, number>;
+    called?: ReadonlyMap<string, string> }): void {
+    const earlier = battle.earlier, events = battle.events;
+    if (earlier && at.told.has(earlier) && !at.told.has(battle)) { this.since(earlier, at); }
+    this.since(battle, at, at.told.get(battle) ?? events.length);
+    FoeIntents.lines(battle, at.called).forEach(l => console.log(l));
+  }
+  // A fight's exchanges since from (where it was last told), each round said where it begins.
+  private static since(battle: Battle, at: { told: Map<Battle, number>; rounds: Map<Battle, number> },
+    from = at.told.get(battle) ?? 0): void {
+    const events = battle.events, before = RoundsTold.before(battle);
+    for (const t of CombatTelling.since(events, from, battle.state)) {
       if (t.round !== at.rounds.get(battle)) {
         at.rounds.set(battle, t.round);
-        console.log(RoundsTold.heading(t.round));
+        console.log(RoundsTold.heading(t.round + before));
       }
       console.log(t.text);
     }
-    FoeIntents.lines(battle, at.called).forEach(l => console.log(l));
-    return events.length;
+    at.told.set(battle, events.length);
   }
   // onward: the fight pressed on to its end by the company's tactics, one input, until it turns (the owner's headless
   // review, 14 November: after the first choice, `auto` turn by turn printed the whole table for routine blows).

@@ -35,14 +35,21 @@ export class RunnerFight {
   private halted?: string;
   private opened = false;
   private ground = false;
+  // What was left untold of a fight the command met before this one (Battle.after), told before this one's (OR-10210):
+  // its last blows had been lost, the telling begun again at the next fight's own count of events.
+  private left: Telling[] = [];
   // The controller the session's leg is given: each of the company's turns waits for the agent, unless it said through.
   readonly controller = (battle: Battle): Promise<Command> => {
+    if (this.battle && this.battle !== battle) {
+      const b = this.battle;
+      this.left = this.left.concat(CombatTelling.since(b.events, this.from, b.state)); this.from = 0;
+    }
+    this.battle = battle;
     if (this.rest) {
       this.halted = this.pressed.halt(battle);
       if (!this.halted) { return Promise.resolve(Tactics.choose(battle.state, battle.legalCommands())); }
       this.rest = false;
     }
-    this.battle = battle;
     return new Promise(resolve => { this.pending = { battle, resolve }; this.waking?.(); });
   };
   // The leg's end, or the next turn the agent must choose in, whichever comes first.
@@ -53,7 +60,7 @@ export class RunnerFight {
     const out = await Promise.race([leg.then(done => ({ done })), turn]);
     if ('done' in out) {
       const b = this.battle;
-      this.closing = b && CombatTelling.since(b.events, this.from, b.state);
+      this.closing = b && [...this.left, ...CombatTelling.since(b.events, this.from, b.state)]; this.left = [];
       this.pending = undefined; this.battle = undefined; this.rest = false; this.halted = undefined; this.from = 0;
       this.opened = false; this.ground = false;
     }
@@ -77,7 +84,8 @@ export class RunnerFight {
     const opening = this.opened ? [] : begun?.() ?? [];
     if (!this.opened) { this.opening = opening; }
     this.opened = true;
-    const events = b.events, told = CombatTelling.since(events, this.from, b.state).map(t => t.text);
+    const events = b.events, told = [...this.left, ...CombatTelling.since(events, this.from, b.state)].map(t => t.text);
+    this.left = [];
     this.from = events.length;
     // Each side named as a side (cold play 7, CL-60: "Bryn 10/10 · Nettle 6/6 · …" had read a hob as one of the
     // company).

@@ -1580,6 +1580,7 @@
     "test/small/fight-portraits.test.ts": 1849,
     "test/small/fight-reckoned-after.test.ts": 5160,
     "test/small/fight-record-kept.test.ts": 430,
+    "test/small/fight-told-across.test.ts": 1950,
     "test/small/fight-refresh.test.ts": 2133,
     "test/small/fight-rounds-told.test.ts": 1710,
     "test/small/fight-said-once.test.ts": 329,
