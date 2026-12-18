@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { EntityIndex, ItemNames, ModuleWriter, type Operator, type World, WorldMemo } from 'kyr-lang';
+import { Caches, EntityIndex, ItemNames, ModuleWriter, type Operator, type World, WorldMemo } from 'kyr-lang';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
 import { VisitedPlaces } from './visited-places';
@@ -113,7 +113,12 @@ export class Shut {
   }
   // The first act of a module that tells each fact (asserts toldBy of someone named), found once a module: each
   // working out of a bar had gone through every act of the module for each thing hidden.
-  private static readonly tellers = new WeakMap<object, ReadonlyMap<string, Operator>>();
+  // (In the caches' registry: a module's few, the last lives' modules let go.)
+  private static readonly tellers = Caches.make<World['module'], ReadonlyMap<string, Operator>>({ name: 'tellers',
+    layer: 'player', scope: 'life', weigh: Shut.weigh, most: 4 });
+  private static weigh(this: void, _module: unknown, by: ReadonlyMap<string, Operator>): number {
+    return 64 + 64 * by.size;
+  }
   private static tellings(module: World['module']): ReadonlyMap<string, Operator> {
     let kept = Shut.tellers.get(module);
     if (!kept) {
