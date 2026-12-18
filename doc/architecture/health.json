@@ -1,6 +1,6 @@
 {
- "written": "2026-12-17T08:40:17.066Z",
- "by": "nightly run 50006601706",
+ "written": "2026-12-18T08:31:38.392Z",
+ "by": "nightly run 50253489421",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -15,153 +15,154 @@
    "fresh": 21
   },
   "defects": {
-   "said": "0 P0 and 13 P1 open in the supported slice",
-   "at": "2026-12-17T08:40:17.067Z",
-   "from": "the tree at e983300ea",
+   "said": "1 P0 and 20 P1 open in the supported slice",
+   "at": "2026-12-18T08:31:38.393Z",
+   "from": "the tree at 71c2550fa",
    "fresh": 2
   },
   "features": {
-   "said": "144 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (161 represented, 17 with one open)",
-   "at": "2026-12-17T08:40:17.067Z",
-   "from": "the tree at e983300ea",
+   "said": "142 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (161 represented, 20 with one open)",
+   "at": "2026-12-18T08:31:38.393Z",
+   "from": "the tree at 71c2550fa",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-17T08:40:17.067Z",
-   "from": "the tree at e983300ea",
+   "at": "2026-12-18T08:31:38.393Z",
+   "from": "the tree at 71c2550fa",
    "fresh": 2
   },
   "debt": {
    "said": "closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-17T08:40:17.067Z",
-   "from": "the tree at e983300ea",
+   "at": "2026-12-18T08:31:38.393Z",
+   "from": "the tree at 71c2550fa",
    "fresh": 2
   },
   "exit": {
    "said": "4 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-17T08:40:17.067Z",
-   "from": "the tree at e983300ea",
+   "at": "2026-12-18T08:31:38.393Z",
+   "from": "the tree at 71c2550fa",
    "fresh": 2
   },
   "quality": {
-   "said": "56 of 56 measures within their bands",
-   "at": "2026-12-17T08:40:17.066Z",
-   "from": "experience gate, nightly run 50006601706",
+   "said": "56 of 57 measures within their bands; out: supported slice P0/P1 defects 21 against ≤ 18",
+   "at": "2026-12-18T08:31:38.392Z",
+   "from": "experience gate, nightly run 50253489421",
    "fresh": 2
   },
   "performance": {
-   "said": "0 of 6 of BRIEF.md §4's targets met; new life to first frame 4.7 s against 1 s; new life to first act answered 4.81 s against 1.5 s; new life to first act pressed at once, what was held through the first frame taken up first 5.76 s against 1.5 s; and 3 more",
-   "at": "2026-12-17T08:40:17.066Z",
-   "from": "experience gate, nightly run 50006601706",
+   "said": "0 of 6 of BRIEF.md §4's targets met; new life to first frame 3.53 s against 1 s; new life to first act answered 3.63 s against 1.5 s; new life to first act pressed at once, what was held through the first frame taken up first 5.05 s against 1.5 s; and 3 more",
+   "at": "2026-12-18T08:31:38.392Z",
+   "from": "experience gate, nightly run 50253489421",
    "fresh": 2,
-   "score": 35,
+   "score": 41,
    "numbers": {
-    "slice": 13,
-    "start": 4699,
-    "first": 4814,
-    "ahead": 504,
-    "aheadFirst": 771,
-    "turn": 84,
-    "still": 80,
-    "still95": 142,
-    "decision": 22,
-    "decision95": 48,
-    "leg": 21.5,
-    "leg95": 74.8,
+    "slice": 21,
+    "start": 3534,
+    "first": 3626,
+    "ahead": 379,
+    "aheadFirst": 576,
+    "turn": 74,
+    "still": 71,
+    "still95": 125,
+    "decision": 20,
+    "decision95": 49,
+    "leg": 16.7,
+    "leg95": 85.9,
     "page": 0,
     "page95": 0,
-    "heap": 1375,
+    "heap": 1013,
     "wide": 0,
-    "begun": 248.7,
-    "plateau": 325.3,
-    "toFight": 9,
-    "compile": 1151,
-    "bind": 4.8,
-    "country": 1962,
-    "compose": 2113,
-    "readings": 236,
-    "packless": 5531,
-    "packlessFirst": 5679,
-    "atOnce": 5758,
-    "case": 1409,
-    "case80": 297,
-    "fight": 5.4,
-    "duel": 0.77,
-    "legMove": 0.67,
-    "legRules": 16.24,
-    "legSchedule": 0.49,
-    "legWorld": 3.42,
-    "legDerived": 10.74,
-    "headless": 22.76,
-    "move": 20.98,
-    "commitment": 4.05,
-    "words": 884,
-    "answer": 2.9,
-    "crowded": 13,
+    "begun": 272.2,
+    "plateau": 328.6,
+    "toFight": 7,
+    "compile": 859,
+    "bind": 3,
+    "country": 1576,
+    "compose": 1499,
+    "readings": 222,
+    "packless": 3977,
+    "packlessFirst": 4090,
+    "atOnce": 5052,
+    "case": 1165,
+    "case80": 251,
+    "fight": 4.25,
+    "duel": 0.6,
+    "legMove": 0.65,
+    "legRules": 11.66,
+    "legSchedule": 0.46,
+    "legWorld": 2.74,
+    "legDerived": 8.94,
+    "headless": 16.4,
+    "move": 15.77,
+    "commitment": 3,
+    "words": 889,
+    "answer": 3,
+    "crowded": 9,
     "lines": 8,
     "clauses": 16,
     "doubled": 0,
     "updates": 0,
-    "unsensed": 207,
-    "mixed": 16,
+    "unsensed": 204,
+    "mixed": 18,
     "verbs": 21,
     "surfaces": 4,
     "resources": 2,
     "breaches": 0,
     "tabled": 0,
-    "startRatio": 870,
-    "ci": 3.7,
+    "told": 0,
+    "startRatio": 832,
+    "ci": 3,
     "text": 4
    }
   },
   "world": {
-   "said": "7 world-gate targets at 87 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); aims seen through by arriving alone (%) 20, its goal 0 (80); fights per game hour at combat places, walked 1.68, its goal 2 (84); and 4 more",
-   "at": "2026-12-17T08:14:30.704Z",
-   "from": "world gate, nightly run 50006601706",
+   "said": "7 world-gate targets at 87 of 100 toward their goals; atlas colours met above ground in the first hour (median, of 5) 3, its goal 5 (60); aims seen through by arriving alone (%) 24, its goal 0 (76); fights per game hour at combat places, walked 1.82, its goal 2 (91); and 4 more",
+   "at": "2026-12-18T08:13:59.315Z",
+   "from": "world gate, nightly run 50253489421",
    "fresh": 2,
    "score": 87
   },
   "daily": {
-   "said": "1.66 a game day off the core loop, the census walks pooled (within its band)",
-   "at": "2026-12-17T08:14:30.704Z",
-   "from": "world gate, nightly run 50006601706",
+   "said": "1.5 a game day off the core loop, the census walks pooled (within its band)",
+   "at": "2026-12-18T08:13:59.315Z",
+   "from": "world gate, nightly run 50253489421",
    "fresh": 2
   },
   "exposure": {
    "said": "4 of the five Atlas colours both offered and taken, the median walk (reported, not held)",
-   "at": "2026-12-17T08:14:30.704Z",
-   "from": "world gate, nightly run 50006601706",
+   "at": "2026-12-18T08:13:59.315Z",
+   "from": "world gate, nightly run 50253489421",
    "fresh": 2
   },
   "novelty": {
-   "said": "285 words not seen before in the second hour of play, the median walk (reported, not held)",
-   "at": "2026-12-17T08:14:30.704Z",
-   "from": "world gate, nightly run 50006601706",
+   "said": "672 words not seen before in the second hour of play, the median walk (reported, not held)",
+   "at": "2026-12-18T08:13:59.315Z",
+   "from": "world gate, nightly run 50253489421",
    "fresh": 2
   },
   "atlas": {
    "said": "the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified",
-   "at": "2026-12-17T08:40:17.066Z",
-   "from": "Atlas census, nightly run 50006601706",
+   "at": "2026-12-18T08:31:38.392Z",
+   "from": "Atlas census, nightly run 50253489421",
    "fresh": 2
   },
   "guards": {
-   "said": "43 of 43 world-gate guards hold",
-   "at": "2026-12-17T08:14:30.704Z",
-   "from": "world gate, nightly run 50006601706",
+   "said": "39 of 39 world-gate guards hold",
+   "at": "2026-12-18T08:13:59.315Z",
+   "from": "world gate, nightly run 50253489421",
    "fresh": 2
   },
   "opening": {
    "said": "6 of 6 walks free of gamebreakers in their first 30 presses; 0 found",
-   "at": "2026-12-17T08:23:48.855Z",
-   "from": "the opening walks, nightly run 50006601706",
+   "at": "2026-12-18T08:19:41.340Z",
+   "from": "the opening walks, nightly run 50253489421",
    "fresh": 2
   },
   "soak": {
-   "said": "longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), monk 60 days (alive at the day cap), mystic 38 days (alive at the trip cap), mage 20 days (alive at the trip cap); 336 lives over 56 runs, 25 with a broken invariant",
-   "at": "2026-12-17T06:40:33.307Z",
-   "from": "the soak's runs to run 56",
+   "said": "longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), mystic 60 days (alive at the day cap), monk 60 days (alive at the day cap), mage 20 days (alive at the trip cap); 360 lives over 60 runs, 25 with a broken invariant",
+   "at": "2026-12-18T06:46:11.882Z",
+   "from": "the soak's runs to run 60",
    "fresh": 2
   }
  },
@@ -174,7 +175,7 @@
    "criteria": [
     {
      "name": "P0 and P1 defects live in the supported slice",
-     "reading": "13 (0 P0) of 262 declared",
+     "reading": "21 (1 P0) of 306 declared",
      "target": "0",
      "met": false,
      "blockers": [
@@ -184,13 +185,21 @@
       "OR-7110",
       "OR-9547",
       "OR-8094",
-      "OR-9500",
-      "OR-9503",
+      "OR-9641",
+      "OR-9660",
       "OR-9214",
       "OR-8125",
       "OR-9542",
       "OR-8129",
-      "OR-8672"
+      "OR-8672",
+      "OR-9575",
+      "OR-9665",
+      "OR-9898",
+      "OR-9899",
+      "OR-10027",
+      "OR-10041",
+      "OR-10045",
+      "OR-10070"
      ]
     }
    ],
@@ -257,42 +266,42 @@
    "criteria": [
     {
      "name": "New life to first frame (headless ms)",
-     "reading": "4.7 s",
+     "reading": "3.53 s",
      "target": "< 1 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "New life to first act answered (headless ms)",
-     "reading": "4.81 s",
+     "reading": "3.63 s",
      "target": "< 1.5 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "New life to first act pressed at once, what was held through the first frame taken up first (headless ms)",
-     "reading": "5.76 s",
+     "reading": "5.05 s",
      "target": "< 1.5 s",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median decision, act and legal actions (headless ms)",
-     "reading": "22 ms",
+     "reading": "20 ms",
      "target": "< 15 ms",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median turn setting out on no journey (headless ms)",
-     "reading": "80 ms",
+     "reading": "71 ms",
      "target": "< 30 ms",
      "met": false,
      "blockers": []
     },
     {
      "name": "Median journey leg (headless ms)",
-     "reading": "21.5 ms",
+     "reading": "16.7 ms",
      "target": "< 5 ms",
      "met": false,
      "blockers": []
@@ -320,21 +329,21 @@
     },
     {
      "name": "p95 decision, act and legal actions (headless ms)",
-     "reading": "48 ms",
+     "reading": "49 ms",
      "target": "its ratchet",
      "met": null,
      "blockers": []
     },
     {
      "name": "p95 turn setting out on no journey (headless ms)",
-     "reading": "142 ms",
+     "reading": "125 ms",
      "target": "its ratchet",
      "met": null,
      "blockers": []
     },
     {
      "name": "p95 journey leg (headless ms)",
-     "reading": "74.8 ms",
+     "reading": "85.9 ms",
      "target": "its ratchet",
      "met": null,
      "blockers": []
@@ -729,7 +738,7 @@
    "criteria": [
     {
      "name": "Player's Handbook: entries played faithfully or adapted",
-     "reading": "1171 of 1233 (95%)",
+     "reading": "1172 of 1233 (95%)",
      "target": "none set",
      "met": null,
      "blockers": []
@@ -750,7 +759,7 @@
     },
     {
      "name": "Orsino's entries executable or better",
-     "reading": "1265 of 2651 (48%)",
+     "reading": "1266 of 2651 (48%)",
      "target": "none set",
      "met": null,
      "blockers": []
@@ -767,5 +776,5 @@
    "readiness": null
   }
  ],
- "gatesAt": "2026-12-17T08:40:17.066Z"
+ "gatesAt": "2026-12-18T08:31:38.392Z"
 }
