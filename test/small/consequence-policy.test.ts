@@ -21,6 +21,15 @@ describe('every committed change classified (ConsequencePolicy)', () => {
     expect(ConsequencePolicy.classify('+ engaged_in(party, riddle)', [], 'party')).toBe('deferred');
     expect(ConsequencePolicy.classify('- untilDark(clock) = 78', [], 'party')).toBe('silent');
   });
+  // A creature's own state in the delta (CreatureDelta, OR-10214, OR-10221): experience and mana of the company's by
+  // its body's consequence (OR-10210), a foe's silent; the rest merged into what tells it already.
+  it('tells a member\'s experience by its body\'s consequence, and merges a creature\'s other changes', () => {
+    const xp: ActConsequence = { kind: 'experience', who: 'tam', name: 'Tam', amount: 40, left: 90, handled: 'covered' };
+    expect(ConsequencePolicy.classify('+ creatureXp(tam) = 90', [xp], 'party')).toBe('told');
+    expect(ConsequencePolicy.classify('+ creatureXp(rat) = 5', [xp], 'party')).toBe('silent');
+    expect(['+ creatureHp(tam) = 3', '+ creatureGold(tam) = 4', '+ creatureUses(tam, cast) = 1']
+      .map(l => ConsequencePolicy.classify(l, [], 'party'))).toEqual(['merged', 'merged', 'merged']);
+  });
   it('covers a module\'s fact only by a witness of its telling, and leaves one of none unclassified', () => {
     const authored = { wrote: new Map([['drove__paid', 'act:drove__pay']]), perceived: new Map([['drove__seen', 'drove__o']]),
       kept: new Set(['drove__asked']), elsewhere: new Map() };

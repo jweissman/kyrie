@@ -4,6 +4,7 @@ import type { CreatureStore } from '../creature-store';
 import { Delta, type Module, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { ActConsequences } from './act-consequences';
+import { BodyConsequences } from './body-consequences';
 import type { CampaignEvent } from './campaign-types';
 import type { CommandResolution } from './command-resolution';
 import type { Lineage } from './command-lineage';
@@ -23,15 +24,19 @@ export class CommandResult {
   // The act's part, built once: what it did, then what was perceived after it and learned (noted among its changes),
   // what the rules did in answer (a milestone's experience among its combat: OR-8577), and its causal receipt; and
   // what it changed of the creatures (CreatureDelta, OR-10214), after the world's: from the store as the part began to
-  // the store now.
+  // the store now; and what that did to the company's bodies (party: its creatures), among its consequences
+  // (BodyConsequences, OR-10210).
   static act(done: CampaignEvent, after: { noted: WorldDelta; perceptions: CampaignEvent['perceptions'];
     answered: CombatEvent[]; resolution?: CommandResolution; creatures?: readonly [CreatureStore, CreatureStore];
-    lineage?: Lineage },
-    module: Module): CampaignEvent {
+    lineage?: Lineage; party?: readonly string[] }, module: Module): CampaignEvent {
     const bodies = after.creatures ? CreatureDelta.between(...after.creatures) : Delta.none;
+    const combat = [...done.combat, ...after.answered];
+    const body = after.creatures ? BodyConsequences.of(bodies, after.creatures[1], after.party ?? [],
+      combat.filter(e => e.visibility !== 'private')) : [];
+    const consequences = [...done.consequences ?? [], ...body];
     const event: CampaignEvent = { ...done, changes: EventDelta.joined(EventDelta.of(done), after.noted, bodies),
-      combat: [...done.combat, ...after.answered], ...after.resolution ? { resolution: after.resolution } : {},
-      ...after.lineage ? { lineage: after.lineage } : {} };
+      combat, ...after.resolution ? { resolution: after.resolution } : {},
+      ...consequences.length ? { consequences } : {}, ...after.lineage ? { lineage: after.lineage } : {} };
     ActConsequences.perceived(event, after.perceptions, module);
     return event;
   }

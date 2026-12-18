@@ -377,7 +377,7 @@ export class Campaign implements WatchHost {
     if (seen.answered) { this.updateOutcome(); }
     // The act's part, made whole once; the record is written by the command's result (see execute).
     return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {},
-      creatures: [checkpoint.was ?? checkpoint.creatures, this.creatures],
+      creatures: [checkpoint.was ?? checkpoint.creatures, this.creatures], party: this.current.partyIds,
       lineage: CommandLineage.of(this.module, action, before, this.world) }, this.module);
   }
   // A fight won is worth the foes it defeated, not one that got away (the architecture review's A15); what the

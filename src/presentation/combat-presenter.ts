@@ -53,9 +53,7 @@ export class CombatPresenter {
   private static gained(event: { detail?: string; amount?: number }, target: string): string {
     const what = event.detail ?? '';
     switch (this.gotten(event)) {
-      // A level earned and not yet taken (FieldUse.ready): "Tam is ready for level 2, taken at the next sheltered
-      // rest."
-      case 'none': return what.startsWith('ready for ') ? `${target} is ${what}.` : `${target}: ${what}.`;
+      case 'none': return `${target}: ${what}.`;
       case 'level': return `${target} reaches ${what} (+${event.amount} HP).`;
       case 'taken': return `${target} takes ${what}.`;
       case 'one': return `${target} takes ${Words.article(what.toLowerCase())}.`;

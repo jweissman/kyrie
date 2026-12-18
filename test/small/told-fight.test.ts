@@ -6,7 +6,6 @@ import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
 import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
 import type { ExchangeLine } from '../../src/presentation/narrator';
-import type { PlayerSnapshot } from '../../src/presentation/player-view';
 
 // The fight and the body told true by the record, in tiny worlds, under the telling's contract extended for them
 // (ToldFight, held at every turn of ToldWalk): the impatient presser's run (impatient-presser-v3-1) met each of these.
@@ -46,7 +45,7 @@ describe('the fight and the body, told by the record', () => {
     expect(walk.breaches).toEqual([]);
   }, 20000);
   // The contract catches each family where the telling lies or is silent (each by its record, never the words).
-  it('catches a wound unsaid, a charge to nothing, a level unsaid and goods spent in the log alone', () => {
+  it('catches a wound unsaid, a charge to nothing and goods spent in the log alone', () => {
     const c = { readout: { partyIds: ['tam'] }, playerActor: 'party', history: [],
       world: { one: () => 'hall', test: () => false } } as unknown as Campaign;
     const fought = { action: 'attack(party,wolves,adit)', combat: [
@@ -60,10 +59,7 @@ describe('the fight and the body, told by the record', () => {
       { text: 'You give up 1 ration (0 left).', kind: 'event', update: true,
         consequences: [{ kind: 'spent', of: 'rations', quantity: 1, left: 0, name: 'ration', handled: 'told' }] },
     ] as ExchangeLine[];
-    const m = { id: 'tam', name: 'Tam', level: 1 };
-    const at = { snapshot: { party: [{ ...m, experience: 900 }] }, after: { party: [{ ...m, experience: 1100 }] } } as
-      unknown as { snapshot: PlayerSnapshot; after: PlayerSnapshot };
-    expect(ToldFight.breaches(c, fought, lines, at).map(b => `${b.kind}: ${b.change.split(' ')[0]}`))
-      .toEqual(['lie: the', 'lie: bear\'s', 'untold: Tam\'s', 'untold: 1']);
+    expect(ToldFight.breaches(c, fought, lines).map(b => `${b.kind}: ${b.change.split(' ')[0]}`))
+      .toEqual(['lie: the', 'lie: bear\'s', 'untold: 1']);
   });
 });

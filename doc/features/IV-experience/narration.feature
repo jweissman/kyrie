@@ -471,7 +471,34 @@ Feature: Narration
       a miss; a summary's "without a wound" is false while a wound is in the delta; a heal, a level, a ration eaten
       in the delta told by construction; a shown log is append-only | the owner, 26 December
       (asks/2026-12-26-structure.md, family 1; impatient-presser v3-1 P17, P42, P125, P134, P141)
-    Status: open (26 Dec)
+    Status: open (26 Dec): its first step, the body's changes told from the delta, is OR-10240's (closed); what is
+      left is the fight's own: each blow's line, a round's log and its summary rendered from the delta, a heal by
+      construction, the shown log append-only
+    When: M22-beta, Instruments
+
+  @OR-10240 @P1 @requirement
+  Scenario: What a command did to the company's bodies is told from its delta
+    Wanted: OR-10210's first step: experience gained or spent, mana, a level earned and waiting, a ration eaten and
+      coin spent, each read from the command's delta (CreatureDelta, OR-10221; the world's counts, OR-9912) and told
+      by construction, never by a comparison of its own; and the telling's contract reads each from the delta in
+      general, so that an experience, mana or coin change with no line is untold | split from OR-10210 (delta2-1226),
+      26 December
+    Spec: test/small/body-told-from-delta.test.ts
+    In: the body told from the command's delta
+    Test: tells a level earned in a fight where it is earned, its experience covered by its gain
+    Status: closed (26 Dec, delta2-1226): a command's part reads its company's experience and mana from its delta
+      of the creatures (BodyConsequences, among the act's consequences: experience and mana, by creature and
+      amount, covered where the part's own gains tell them whole or, mana spent, a fight they cast in; else told by
+      the engine as an update, "You gain 40 experience.", "Wenna spends 3 mana (4 left)."), and a level earned by the
+      experience gained, its threshold crossed (level-ready), told in the flow where it is earned (ToldBodies: "You
+      are ready for level 4, taken at the next sheltered rest."), in place of the grant's own comparison of before
+      and after (FieldUse.grant, OR-10183, no longer says it). A ration eaten and coin spent were read from the
+      world's delta already (ActConsequences, OR-9912, OR-10184). The telling's contract reads each from the delta
+      (test/support/body-contract.ts, called from ToldContract.turn in place of ToldFight's snapshots): each of the
+      company's experience or mana moved has its consequence and a line that carries it or the part's events that
+      cover it; a level earned is said in the flow; the coin the purses moved (creatureGold) is the coin its count
+      was told to move. The spec's second case breaks each and the contract names it. The census's three gold lives,
+      eighty moves each, read no breach under it
     When: M22-beta, Instruments
 
   @OR-10211 @P1 @requirement

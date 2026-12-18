@@ -12,6 +12,7 @@ import { FightBegun } from '../../src/presentation/fight-begun';
 import { Interruption } from '../../src/campaign/interruption';
 import { Typography } from '../../src/presentation/typography';
 import { ToldFight } from './told-fight';
+import { BodyContract } from './body-contract';
 import { ToldIdentity } from './told-identity';
 import { BannerClaims } from './banner-claims';
 import { ToldTimes } from './told-times';
@@ -54,7 +55,8 @@ import { CreatureDelta } from '../../src/campaign/creature-delta';
 // And a blow told against the hit points the command left (OR-10214): the last blow drawn on a fighter (a damage or a
 // heal of the fight told) leaves it where the command's delta has it (CreatureDelta: its hit points before and
 // after), read by values; a fall told is followed by what comes of a fall (a company spared lifted to one: Mercy),
-// told as its own.
+// told as its own. And the body by the delta too (BodyContract, OR-10210): experience, mana and coin moved, each told,
+// and a level earned said.
 export type ToldKind = 'untold' | 'false' | 'lie' | 'inert' | 'retold';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
@@ -97,12 +99,12 @@ export class ToldContract {
   turn(c: Campaign, at: { from: number; snapshot: PlayerSnapshot; screen: Screen }): ToldBreach[] {
     const known = new Set(at.snapshot.knowledge.map(k => k.id)), screen = at.screen;
     const noted = new Set(PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id));
-    const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id, after = PlayerView.observe(c);
+    const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id;
     return [...c.history.slice(at.from).flatMap((event, i) => {
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);
       const { lines, held } = ToldContract.glanced(Narrator.leaf(c, screen, { event, feedback, moved }));
       return [...this.event(c, event, { lines, screen, noted, held }), ...ToldContract.rested(c, event, lines),
-        ...ToldFight.breaches(c, event, lines, { snapshot: at.snapshot, after }),
+        ...ToldFight.breaches(c, event, lines), ...BodyContract.breaches(c, event, lines),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
     }), ...this.after(c, screen), ...ToldContract.cared(c, screen),
     ...this.times.kept(c, screen).map(change => ({ kind: 'lie' as const, act: 'look', change, telling: [] }))];

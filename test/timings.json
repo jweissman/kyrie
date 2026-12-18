@@ -1346,6 +1346,7 @@
     "test/small/blue-teaches.test.ts": 961,
     "test/small/blue-truthful.test.ts": 889,
     "test/small/board-lit-along.test.ts": 400,
+    "test/small/body-told-from-delta.test.ts": 960,
     "test/small/book-entries.test.ts": 1471,
     "test/small/book-sources.test.ts": 1210,
     "test/small/book-unread.test.ts": 42,

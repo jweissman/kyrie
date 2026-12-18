@@ -116,20 +116,16 @@ export class FieldUse {
     const lease = store.acquire(party.filter(id => store.get(id).state.hp > 0));
     try {
       for (const c of lease.creatures) {
-        const gained = this.learned(c, amount), next = Advancement.threshold(c.base.level + 1);
-        const was = c.state.experience;
+        const gained = this.learned(c, amount);
         c.state.experience += gained;
+        // The level it earns is told from the command's delta (BodyConsequences: level-ready, OR-10210), as it is
+        // earned, and when it is taken (impatient-presser-v3-1, P96-P125, OR-10183).
         events.push({ type: 'gain', turn: 0, actor: c.id, target: c.id, detail: 'experience', amount: gained });
-        // The level earned told as it is earned, and when it is taken: past a thousand, Tam had heard no word of his
-        // second level, a sheltered rest away (impatient-presser-v3-1, P96-P125, OR-10183).
-        if (was < next && c.state.experience >= next) {
-          events.push({ type: 'gain', turn: 0, actor: c.id, target: c.id, detail: FieldUse.ready(c.base.level + 1) });
-        }
       }
       lease.commit(lease.creatures);
     } finally { lease.release(); }
   }
-  // A level earned, not yet taken: its gain's words (CombatPresenter tells a gain with no amount by its words).
+  // A level earned, not yet taken: its words (ToldBodies).
   static ready(level: number): string { return `ready for level ${level}, taken at the next sheltered rest`; }
   // Experience as one learns it: multiplied by what their traits say of their learning (Orsino's xpMultiplier: a
   // human's Fast Learner, a tenth more), rounded as Orsino's reward rounds it.

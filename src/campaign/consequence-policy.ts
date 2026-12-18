@@ -1,5 +1,6 @@
 import type { Module, Predicate } from 'kyr-lang';
 import { ActConsequences, type ActConsequence } from './act-consequences';
+import { CreatureDelta } from './creature-delta';
 
 // How each change an act committed is told (the relevance policy of the critical path review of 9 December: committed
 // event, typed consequences, relevance, narration): every change in an event's record (CampaignEvent.changes, "+ fact"
@@ -168,6 +169,17 @@ export class ConsequencePolicy {
       default: return [];
     }
   }
+  // A creature's own state (CreatureDelta, OR-10214): its experience and mana, of one of the company, as its body's
+  // consequences tell them (BodyConsequences: told by the engine, or covered by the part's own events), else a foe's
+  // or the world elsewhere (silent); the rest told within another, as the creature's side of a change told already
+  // (merged): its hit points, slots, conditions and uses by the fight's lines and the condition's words (held by
+  // ToldContract.wounds), its coin by the purse's count (quantity(actor, gold)), a thing it holds or wears by the
+  // thing's own (ownedItem).
+  private static bodily(name: string, who: string, consequences: readonly ActConsequence[]): ChangeClass {
+    if (name !== 'creatureXp' && name !== 'creatureMana') { return 'merged'; }
+    const kind = name === 'creatureXp' ? 'experience' : 'mana';
+    return consequences.some(c => c.kind === kind && c.who === who) ? 'told' : 'silent';
+  }
   // The relations the engine tells, as the act's consequences say: a thing, a count, someone, a way, the company's
   // place; of the company's, told (or covered, or merged into a thing taken); of the world elsewhere, silent.
   private static told(name: string, args: string[], consequences: readonly ActConsequence[],
@@ -186,7 +198,7 @@ export class ConsequencePolicy {
         && c.what === args[1]) ? 'told' : undefined;
       case 'state': return consequences.some(c => c.kind === 'opened') ? 'told' : 'covered';
       case 'at': return args[0] === company ? 'covered' : things.some(c => c.item === args[0]) ? 'merged' : 'silent';
-      default: return undefined;
+      default: return CreatureDelta.named.has(name) ? this.bodily(name, args[0]!, consequences) : undefined;
     }
   }
 }

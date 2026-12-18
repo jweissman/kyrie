@@ -1,6 +1,7 @@
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { ActConsequences, type ActConsequence, type Held, type Thing } from '../campaign/act-consequences';
 import { Words } from './words';
+import { ToldBodies } from './told-bodies';
 
 // What an act did to the company, told after the act's own words (OR-8131): its typed consequences (ActConsequences,
 // from its committed writes) that no line of the engine's has told already (a thing a resolution took, told by its
@@ -29,13 +30,15 @@ export class ToldConsequences {
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
       ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
     const counts = left.filter(ActConsequences.held), eaten = ToldConsequences.eaten(campaign, event, counts);
-    const held = counts.filter(c => !eaten.includes(c)), rest = left.filter(c => !ActConsequences.held(c));
+    const held = counts.filter(c => !eaten.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
+    const rest = left.filter(c => !ActConsequences.held(c) && !ToldBodies.is(c));
     const told = { told: [...folded, ...rest], folds: folded.map(c => c.item) };
     return [...parts.length ? [{ text: this.sentence(parts), ...told }] : [],
       ...eaten.map(c => ({ text: this.sentence([`you eat ${c.quantity === 1 ? 'a ration' : Words.many(c.quantity, 'ration')} (${
         c.left ? `${c.left} left` : 'none left'})`]),
         told: [c], folds: [] })),
-      ...held.length ? [{ text: this.sentence(this.held(held)), told: held, folds: [], update: true as const }] : []];
+      ...bodies.ready, ...held.length ? [{ text: this.sentence(this.held(held)), told: held, folds: [],
+        update: true as const }] : [], ...bodies.updates];
   }
   // As lines of the act's telling, after its own (Narrator.exchange): events, with what each tells and folds.
   static lines(campaign: Campaign, event: CampaignEvent):
