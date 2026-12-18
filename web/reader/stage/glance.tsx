@@ -209,7 +209,11 @@ export class GlanceStage {
   }
   // A row's three depths as the engine's question at the place holds them (OR-2223: RowDepths), by its id or, of the
   // four, by the act the glance leads with.
-  static depth(app: ReaderApp, id: string): Depth | undefined { return app.state.frame?.question?.place?.depths?.[id]; }
+  // A lens's acts' where the place's question has none for it (OR-8558: a lens's rows on one line, as the four).
+  static depth(app: ReaderApp, id: string): Depth | undefined {
+    const q = app.state.frame?.question, lens = GlanceStage.lens(app);
+    return q?.place?.depths?.[id] ?? (lens ? q?.lenses?.[lens]?.depths?.[id] : undefined);
+  }
   // The page of the place's question past its four (OR-7989: one flat page, never a page under a page): its rows, each
   // kind under the plain heading the engine gives it (PlaceAsked.groups: the ways from here, who is here, what is at
   // hand, yourself), and its controls (Back).
@@ -308,7 +312,9 @@ export class GlanceStage {
     // What it risks said on it, as the four say theirs (a way with no coming back); and in the time lens what it spends,
     // the engine's note (a camp "until morning", a rest until the hour it ends), said before it is chosen, at one press
     // (OR-185: nothing held; the hold had been the only sign of its cost).
-    const [going, how] = Words.going(a.label);
+    // Its words on one line, as the engine says (OR-8558: RowDepth.line), what it is done by beside them.
+    const [going, how] = Words.going(RowDepths.words(app.state.frame?.question?.lenses?.[lens]?.depths?.[a.choice],
+      () => a.label));
     const spends = lens === 'time' && c?.note && !going.toLowerCase().includes(c.note.toLowerCase()) ? c.note : '';
     const risks = [how ?? '', spends, ...(c?.marks ?? []).map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
     if (c && draw.index.has(c.id)) {
