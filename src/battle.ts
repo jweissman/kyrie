@@ -137,7 +137,7 @@ export class Battle {
   // for every choice had been a fifth of a reckoning (OR-145 (b): a1's "Ask Eamon about the king-barrow", 1.2 s).
   get view(): Readonly<BattleState> { return this.read(this.fighters); }
   private read(combatants: Fighter[]): BattleState {
-    return { combatants, turn: this.turn,
+    return { combatants, turn: this.turn, ...this.terms.yields ? { bout: true as const } : {},
       actor: this.outcome ? '' : this.order[this.cursor]!, outcome: this.outcome,
       ...(this.intents.size ? { intents: Object.fromEntries([...this.intents].map(([id, c]) => [id, { ...c }])) } : {}),
       order: this.order.slice(this.cursor), ...this.barked.length ? { barked: [...this.barked] } : {},

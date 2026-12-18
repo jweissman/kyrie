@@ -187,9 +187,13 @@ export class ChoiceGrouping {
   // company (a challenge to single combat) is a fight, weighed up as an attack is (a fresh play took up Sir Hamo's
   // challenge unwarned, a level-one ranger against a knight, and died in two rounds).
   // How the row is taken, as its act says (Press hold. Press long.): held to be taken, its words what a hold takes.
+  // In play a press takes, and a hold is asked only of a grave act, one that cannot be undone (Grave "…"; OR-1975's
+  // touch that reads and hold that takes are creation's): "Turn your back to the draught" and the last match, held by
+  // their act, had answered a first press with nothing but their aside, and been taken at a second (OR-10023).
   private static press(action: Operator): { press?: Held } {
     const label = typeof action.name === 'string' ? action.name : '';
-    return !action.press ? {} : { press: action.press === 'long' ? Presses.made(label) : Presses.hold(label) };
+    return !action.press || !action.grave ? {}
+      : { press: action.press === 'long' ? Presses.made(label) : Presses.hold(label) };
   }
   private static warn(leaf: object, action: Operator, context: GroupingContext) {
     const b = action.bindings ?? {}, camp = (action.schema ?? action.id) === 'camp';

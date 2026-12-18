@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { Engagement, type EngagementHost } from '../../src/campaign/engagement';
+import { CommandResult } from '../../src/campaign/command-result';
+import type { CampaignEvent } from '../../src/campaign/campaign-types';
+
+// The company that falls on a band is not told the band came at it (OR-10024; the careful reader's second run, P93):
+// Morrow warned the company in the yard, the company attacked him, his warning ran out in the same command, and his
+// onslaught ("Morrow comes at you across the cobbles") was told over the cellar the company had fled down to, no
+// fight following it. The fight's page says how it began. The line had been looked for by the band's name, and
+// Morrow's own words name him without his role ("Captain Morrow"), so it was neither found nor let go: it is found
+// now by the words' own entity, as the rule said them (temper_closes@band,company,its onslaught).
+const yard = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Person sentry "Captain Rook, a sentry" at yard { Role "a sentry". Ancestry human. Calling warrior. Level 1.
+    Temperament territorial. Lair yard. Warns "Rook turns, his spear already out.".
+    Comes "Rook comes at you across the cobbles.". }
+  Company party "You" of 1 at yard.
+  Goal false.`;
+const comes = 'Rook comes at you across the cobbles.';
+describe('a band the company fell on', () => {
+  it('is not told to come at it, whatever its words name it', async () => {
+    const t = await Tiny.start(yard, { horizon: ['inhabitants', 'canon'],
+      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
+    const c = t.campaign, words = c.world.related('onslaught', 't__sentry')[0]!.args[1]!;
+    const said = { id: `temper_closes@t__sentry,party,${words}`, text: comes, kind: 'event' as const };
+    // Found by its words, where the name without its role had found nothing ("Captain Rook comes at you!").
+    expect(Engagement.announced(c, 't__sentry', [said])).toBe(comes);
+    // The company's own attack, its warning run out in the same command: the onslaught is no line of it.
+    const attack = { action: 'attack(party,t__sentry,t__yard)', result: 'success', combat: [{ type: 'end' }],
+      perceptions: [said, { id: 'yard_1', text: 'The yard is swept.', kind: 'observation' }] } as unknown as CampaignEvent;
+    const result = new CommandResult([], attack);
+    Engagement.assault(c as unknown as EngagementHost, result);
+    expect(result.kept!.perceptions!.map(p => p.text)).toEqual(['The yard is swept.']);
+    // Fallen on by the band, the company is told it came.
+    const assailed = { ...attack, action: 'wait(party,t__yard)' } as CampaignEvent, fallen = new CommandResult([], assailed);
+    Engagement.assault(c as unknown as EngagementHost, fallen);
+    expect(fallen.kept!.perceptions!.map(p => p.text)).toContain(comes);
+  });
+});
