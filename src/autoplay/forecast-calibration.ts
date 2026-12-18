@@ -10,6 +10,7 @@ import { ReckonSample } from '../presentation/reckon-sample';
 // One fight of a calibration, as it ended: whether the company won it, whether the one who plays fell in it, and how
 // many of the company were down at its end.
 export interface Fought { won: boolean; lead: boolean; fell: number }
+export type Play = 'whole' | 'plain';
 // A fight to hold a forecast to: the encounter an act begins (Campaign.encounterOf), its fighters as they stood (a
 // copy: the store copies what it is given), and what the company was told of it beforehand.
 export interface Position { label: string; reckoning: Reckoning; encounter: Encounter; creatures: Creature[];
@@ -33,16 +34,26 @@ export class ForecastCalibration {
   // (DangerSense.falls is its line on the mean of the fights it plays; here, of those fought).
   static readonly downed = DangerSense.downed;
   // The position made into a fight: the encounter on a seed of its own, from a copy of its fighters.
-  static fight(p: Pick<Position, 'encounter' | 'creatures' | 'catalog'>, seed: string): Fought {
+  // Played as "Whole fight" plays it (whole), or by plain blows: the company's every turn its first weapon's attack,
+  // as a player who only ever presses Attack plays it (the careful readers at Morrow's yard, careful-reader-v3-6).
+  static fight(p: Pick<Position, 'encounter' | 'creatures' | 'catalog'>, seed: string, play: Play = 'whole'): Fought {
     const store = new CreatureStore(p.catalog, p.creatures);
     const battle = Battle.encounter(store, p.encounter.participants, { ...p.encounter.options, seed });
-    Campaign.autofight(battle);
+    if (play === 'whole') { Campaign.autofight(battle); } else { this.plain(battle, p.encounter); }
     const ours = battle.view.combatants.filter(f => f.team === 'fighters'), lead = p.encounter.participants[0]?.creatureId;
     return { won: DangerSense.won(battle), lead: (ours.find(f => f.id === lead)?.hp ?? 0) === 0,
       fell: ours.filter(f => f.hp === 0).length };
   }
-  static read(p: Position, n: number): Reading {
-    const fought = Array.from({ length: n }, (_, i) => this.fight(p, `calibrate:${p.label}:${i}`));
+  private static plain(battle: Battle, encounter: Encounter): void {
+    const ours = new Set(encounter.participants.filter(x => x.team === 'fighters').map(x => x.creatureId));
+    while (!battle.state.outcome) {
+      const legal = battle.legalCommands();
+      battle.step(ours.has(battle.view.actor) ? legal.find(c => c.ability === 'attack') ?? battle.chosen()
+        : battle.chosen());
+    }
+  }
+  static read(p: Position, n: number, play: Play = 'whole'): Reading {
+    const fought = Array.from({ length: n }, (_, i) => this.fight(p, `calibrate:${p.label}:${i}`, play));
     const won = fought.filter(f => f.won), alone = p.encounter.participants.filter(x => x.team === 'fighters').length < 2;
     const stated = DangerSense.stated(p.reckoning, alone), down = won.filter(f => f.fell > 0).length;
     const fell = fought.filter(f => f.lead).length;

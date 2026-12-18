@@ -34,6 +34,15 @@ export class ReckonSample {
   static mortal(played: readonly { lead: boolean }[], mortality = this.mortality): boolean {
     return played.filter(t => t.lead).length >= mortality * played.length;
   }
+  // The odds the fights played bear out at the least, where they were played to the most and still sit across a line
+  // (none where they settled clear of every line): a word that turns on the line is said by the worse side of its
+  // doubt (OR-10211; careful-reader-v3-6, P50-P76: Morrow's yard bout, won 79 fights in 100 by the game's own tactics
+  // and 74 by plain blows, told "you would likely beat" and lost by three careful readers of four).
+  static doubt(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
+    number | undefined {
+    if (played.length < this.most || this.settled(played, line, mortality)) { return undefined; }
+    return this.bound(played.filter(t => t.won).length, played.length, -1);
+  }
   private static bound(k: number, n: number, side: number): number {
     if (!n) { return side < 0 ? 0 : 1; }
     const p = k / n, z2 = this.z * this.z;

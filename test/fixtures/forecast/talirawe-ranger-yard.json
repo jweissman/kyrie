@@ -1,0 +1,327 @@
+[
+ {
+  "label": "talirawe/ranger oubliette_yard (falls on)",
+  "reckoning": {
+   "danger": "hard",
+   "text": "Gytha reckons you could beat Captain Morrow, but it could go against you, and someone could fall. Captain Morrow can heal in the fight. It is a bout, until most of one side is down: no one will be killed.",
+   "odds": [
+    0.6,
+    0.75
+   ],
+   "falls": "someone",
+   "bout": true
+  },
+  "encounter": {
+   "seed": "[\"talirawe\",\"combat\",\"[\\\"combat\\\",\\\"[\\\\\\\"talirawe\\\\\\\",\\\\\\\"module\\\\\\\",\\\\\\\"oubliette\\\\\\\",\\\\\\\"\\\\\\\"]:captain\\\"]\",0]",
+   "group": "oubliette__captain",
+   "participants": [
+    {
+     "creatureId": "region__party_1",
+     "team": "fighters"
+    },
+    {
+     "creatureId": "oubliette__wenna_person",
+     "team": "fighters"
+    },
+    {
+     "creatureId": "oubliette__miller_person",
+     "team": "fighters"
+    },
+    {
+     "creatureId": "oubliette__captain_person",
+     "team": "goblins"
+    }
+   ],
+   "options": {
+    "environment": "urban",
+    "laws": [],
+    "ground": "stair",
+    "terms": {
+     "yields": true
+    }
+   }
+  },
+  "creatures": [
+   {
+    "traits": [
+     "humanoid",
+     "adaptable",
+     "versatile"
+    ],
+    "backgroundId": "trader",
+    "persona": "43455322253535333343445533",
+    "id": "region__party_1",
+    "name": "Gytha",
+    "raceId": "human",
+    "classId": "ranger",
+    "base": {
+     "strength": 14,
+     "dexterity": 18,
+     "intelligence": 14,
+     "wisdom": 17,
+     "constitution": 14,
+     "charisma": 9,
+     "level": 1,
+     "abilities": [
+      "defend",
+      "summon_animal",
+      "set_spear",
+      "hunters_mark",
+      "ensnare"
+     ],
+     "maxHp": 12,
+     "maxMana": 0,
+     "speed": 4
+    },
+    "state": {
+     "hp": 9,
+     "mana": 0,
+     "gold": 21,
+     "experience": 22,
+     "learnedAbilities": [],
+     "conditions": [],
+     "inventory": [
+      {
+       "id": "oubliette__held_1",
+       "definition": "longsword",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__held_2",
+       "definition": "leather",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__held_3",
+       "definition": "bedroll"
+      },
+      {
+       "id": "oubliette__held_4",
+       "definition": "firewood"
+      },
+      {
+       "id": "oubliette__held_5",
+       "definition": "flask"
+      },
+      {
+       "id": "oubliette__held_6",
+       "definition": "candle"
+      },
+      {
+       "id": "oubliette__bar",
+       "definition": "crowbar"
+      }
+     ]
+    }
+   },
+   {
+    "id": "oubliette__captain_person",
+    "name": "Captain Morrow",
+    "raceId": "human",
+    "classId": "warrior",
+    "persona": "52342542152532321445255553",
+    "base": {
+     "strength": 15,
+     "dexterity": 11,
+     "intelligence": 6,
+     "wisdom": 11,
+     "constitution": 13,
+     "charisma": 9,
+     "level": 4,
+     "abilities": [
+      "defend",
+      "guard",
+      "taunt",
+      "vigor_up",
+      "cleave",
+      "prepare_charge",
+      "charge",
+      "set_spear",
+      "second_wind",
+      "sweep",
+      "dig_in"
+     ],
+     "maxHp": 32,
+     "maxMana": 0,
+     "speed": 1
+    },
+    "state": {
+     "hp": 32,
+     "mana": 0,
+     "gold": 0,
+     "experience": 0,
+     "learnedAbilities": [],
+     "conditions": [],
+     "inventory": [
+      {
+       "id": "oubliette__captain_person__battleaxe",
+       "definition": "battleaxe",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__captain_person__chainmail",
+       "definition": "chainmail",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__captain_person__torch",
+       "definition": "torch"
+      },
+      {
+       "id": "oubliette__captain_person__pole",
+       "definition": "pole"
+      },
+      {
+       "id": "oubliette__captain_person__candle",
+       "definition": "candle"
+      }
+     ]
+    },
+    "traits": [
+     "humanoid",
+     "adaptable",
+     "versatile",
+     "toughness"
+    ]
+   },
+   {
+    "id": "oubliette__wenna_person",
+    "name": "Wenna Hale",
+    "raceId": "human",
+    "classId": "warrior",
+    "persona": "53523224422233444232656552",
+    "base": {
+     "strength": 11,
+     "dexterity": 14,
+     "intelligence": 13,
+     "wisdom": 7,
+     "constitution": 12,
+     "charisma": 14,
+     "level": 1,
+     "abilities": [
+      "defend",
+      "guard",
+      "taunt",
+      "vigor_up",
+      "cleave",
+      "prepare_charge",
+      "charge",
+      "set_spear",
+      "second_wind",
+      "sweep"
+     ],
+     "maxHp": 13,
+     "maxMana": 0,
+     "speed": 2
+    },
+    "state": {
+     "hp": 13,
+     "mana": 0,
+     "gold": 0,
+     "experience": 0,
+     "learnedAbilities": [],
+     "conditions": [],
+     "inventory": [
+      {
+       "id": "oubliette__wenna_person__handaxe",
+       "definition": "handaxe",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__wenna_person__scale",
+       "definition": "scale",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__wenna_person__torch",
+       "definition": "torch"
+      },
+      {
+       "id": "oubliette__wenna_person__pole",
+       "definition": "pole"
+      },
+      {
+       "id": "oubliette__wenna_person__candle",
+       "definition": "candle"
+      }
+     ]
+    },
+    "traits": [
+     "humanoid",
+     "adaptable",
+     "versatile",
+     "strong_willed"
+    ]
+   },
+   {
+    "id": "oubliette__miller_person",
+    "name": "Aled Hale",
+    "raceId": "human",
+    "classId": "warrior",
+    "persona": "23445255333233352234333334",
+    "base": {
+     "strength": 16,
+     "dexterity": 10,
+     "intelligence": 10,
+     "wisdom": 16,
+     "constitution": 16,
+     "charisma": 8,
+     "level": 1,
+     "abilities": [
+      "defend",
+      "guard",
+      "taunt",
+      "vigor_up",
+      "cleave",
+      "prepare_charge",
+      "charge",
+      "set_spear",
+      "second_wind",
+      "sweep"
+     ],
+     "maxHp": 15,
+     "maxMana": 0,
+     "speed": 0
+    },
+    "state": {
+     "hp": 15,
+     "mana": 0,
+     "gold": 0,
+     "experience": 0,
+     "learnedAbilities": [],
+     "conditions": [],
+     "inventory": [
+      {
+       "id": "oubliette__miller_person__light_flail",
+       "definition": "light_flail",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__miller_person__chainmail",
+       "definition": "chainmail",
+       "equipped": true
+      },
+      {
+       "id": "oubliette__miller_person__torch",
+       "definition": "torch"
+      },
+      {
+       "id": "oubliette__miller_person__pole",
+       "definition": "pole"
+      },
+      {
+       "id": "oubliette__miller_person__candle",
+       "definition": "candle"
+      }
+     ]
+    },
+    "traits": [
+     "humanoid",
+     "adaptable",
+     "versatile",
+     "brave"
+    ]
+   }
+  ]
+ }
+]

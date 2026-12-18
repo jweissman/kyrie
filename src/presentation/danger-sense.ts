@@ -59,7 +59,8 @@ interface Trial { won: boolean; fell: string[]; hurt: number; held?: string; blo
 // sure: whether the fights won bear out an easy win, at a confidence the reckoning can be acted on (FightOdds).
 // mortal: whether the one who plays (the first of the company) fell in any fight played, won or lost.
 // mended: what the foes won back in a fight played, on the mean, of their strength (see Trial).
-interface Fight { odds: number; fallen: number; hurt: number; frail?: string; held?: string;
+// doubt: the least odds the fights bear out, where they sit across a line still at the most (ReckonSample.doubt).
+interface Fight { odds: number; doubt?: number | undefined; fallen: number; hurt: number; frail?: string; held?: string;
   blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number }
 export class DangerSense {
   static readonly trials = 6;
@@ -291,7 +292,7 @@ export class DangerSense {
       }
       if (ReckonSample.settled(played, line, mortality)) { break; }
     }
-    return this.sum(played, set.ours, mortality);
+    return { ...this.sum(played, set.ours, mortality), doubt: ReckonSample.doubt(played, line, mortality) };
   }
   // What the fights played say: how often the company won them, and of those won, how it came out of them.
   private static sum(played: readonly Trial[], ours: Creature[], mortality: number): Fight {
@@ -523,7 +524,8 @@ export class DangerSense {
     const frail = ours.length === 1 || fight.mortal ? 'you' : ours.find(c => c.id === fight.frail)?.name;
     // Likely only at three in four or better: a company told it would likely beat Morrow won seven fights in ten, and
     // lost the one it fought (OR-10020); under that, the doubt is said.
-    const likely = fight.odds >= DangerSense.likely;
+    // And where the fights played to the most still sit across that line, likely only at its doubt's worse side.
+    const likely = fight.odds >= DangerSense.likely && (fight.doubt ?? 1) >= DangerSense.likely;
     // A fight won with one of the company down in one in ten or more says who could go down, never only "not unhurt"
     // (impatient-presser v3-1, P54-P62, OR-10182: the barn rats "should be won, though not unhurt", and Wenna, at nine
     // of thirteen, was downed; once in two dozen is still not said, BL-08).
