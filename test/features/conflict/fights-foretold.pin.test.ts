@@ -100,7 +100,7 @@ describe('Conflict › One fact, one reckoning', async () => {
     expect(mended.row.cause).toBe('Wenna Hale is up again and you are mended');
     expect([...whole.breaches, ...hurt.breaches, ...mended.breaches]).toEqual([]);
   });
-  it('says a light lit changed what is heard beyond the crossing', async () => {
+  it('says why, where a light lit changes what is heard beyond the crossing', async () => {
     await j.play('To the crossing');
     const contract = new ReckonedContract(), drawn = () => [...ToldContract.acts(ScreenModel.build(c)).values()]
       .find(a => /^Draw out/.test(a.label))?.reckoned;
@@ -108,8 +108,10 @@ describe('Conflict › One fact, one reckoning', async () => {
     contract.changed(c, ScreenModel.build(c));
     await j.play('your candle: Light');
     const after = drawn();
-    expect(after?.danger).not.toBe(before?.danger);
-    expect(after?.cause).toBe('you go by candlelight');
+    // Re-pinned 26 December (ed170ffa8, OR-10310: the reckoning plays plain blows by turns with the tactics): beyond
+    // the crossing reads "a hard fight … you could fall" by torchlight and by candlelight alike, so the candle changes
+    // nothing to tell; where it changes the forecast, it says so (the clause itself: test/small/forecast-cause).
+    expect(after?.cause).toBe(after?.danger === before?.danger ? undefined : 'you go by candlelight');
     expect(contract.changed(c, ScreenModel.build(c))).toEqual([]);
   });
 });

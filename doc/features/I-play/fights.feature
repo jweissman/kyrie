@@ -732,10 +732,10 @@ Feature: Fights that cost
     In: Conflict › One fact, one reckoning
     Test: says why the goblins' forecast changed, on every surface that names them, from one reckoning
 
-  Scenario: says a light lit changed what is heard beyond the crossing
+  Scenario: says why, where a light lit changes what is heard beyond the crossing
     Spec: test/features/conflict/fights-foretold.pin.test.ts
     In: Conflict › One fact, one reckoning
-    Test: says a light lit changed what is heard beyond the crossing
+    Test: says why, where a light lit changes what is heard beyond the crossing
 
   Scenario: tells a level earned in a command's first fight where the command is told, and counts both fights' cost
     Spec: test/features/conflict/fights-foretold.pin.test.ts
