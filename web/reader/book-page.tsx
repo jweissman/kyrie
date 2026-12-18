@@ -51,7 +51,8 @@ export class BookPage {
       menu={<>
         {cards.length > 0 && <nav className="book-cards" aria-label={cards[0]!.group}>
           {cards.map(row => BookPage.card(row, take))}</nav>}
-        <ul className="rows">{rows.map(row => <li key={row.id}>{BookPage.row(page, row, take)}</li>)}</ul>
+        <ul className="rows">{rows.map(row => <li key={row.id}>{BookPage.row(page, row, take)}{BookPage.peek(row)}</li>)}
+        </ul>
       </>} />;
   }
   // What an entry is, under its name: its category's emblem and what the book calls it.
@@ -102,10 +103,19 @@ export class BookPage {
       : <button key={row.id} type="button" className="book-card" data-control="book-card" {...own}
         {...PressGuard.once(take(row))}>{inside}</button>;
   }
+  // What a row to an entry says of it, shown while the row is hovered or reached by the keyboard (OR-9990): the
+  // entry's head, as the engine gives it (BookPeek), set under the row in the menu's own column, never over the page's
+  // words; no control, it takes no pointer.
+  private static peek(row: PageRow) {
+    return row.say ? <p className="book-peek" role="tooltip" id={BookPage.peekId(row)}>{Typography.curl(row.say)}</p>
+      : null;
+  }
+  private static peekId(row: PageRow): string { return `peek-${row.id.replace(/[^a-zA-Z0-9-]+/g, '-')}`; }
   // A row as the engine gives it: a calling's by its figure, else its words alone; one that opens apart a link saying
   // so; the way back marked as Escape's.
   private static row(page: EnginePage, row: PageRow, take: BookGo) {
     const own = { 'data-nav': true, ...row.said ? { 'aria-label': row.said } : {},
+      ...row.say ? { 'aria-describedby': BookPage.peekId(row) } : {},
       ...page.back === row.id ? { 'data-back': true } : {} };
     if (row.act.kind === 'read') {
       return <ChoiceRow.Link data={{ action: row.id }} href={row.act.href} label={row.label} plain="neutral"

@@ -6,6 +6,7 @@ import { Identity } from '../presentation/identity';
 import { BookFeats } from '../presentation/book-feats';
 import { BookGathering } from '../presentation/book-gathering';
 import { SourceLinks, type Authoring } from '../presentation/source-links';
+import { BookPeek } from '../presentation/book-peek';
 
 // Where an entry stands in the book: its chapter, its section and its place among the section's entries.
 interface Placed { entry: BookEntry; chapter: BookChapter; section: BookSection; at: number }
@@ -129,8 +130,8 @@ export class BookEntries {
   // An entry's own page: its leaf, the entries either side, those it names, and its section.
   private static leaf(p: Placed, all: Map<string, Placed>, authoring?: Authoring): Omit<EnginePage, 'hints'> {
     const e = p.entry, list = p.section.entries ?? [];
-    const named: PageRow[] = (e.refs ?? []).flatMap(id => all.get(id) ? [{ id: `see:${id}`, label: all.get(id)!.entry.title,
-      group: BookFeats.head(e.id, id), act: { kind: 'book', at: BookEntries.entry(id) } } as PageRow] : [])
+    // Each its head besides (BookPeek, OR-9990), the peek a hovered row shows, as a wikilink's in the book apart.
+    const named: PageRow[] = (e.refs ?? []).flatMap(id => all.get(id) ? [BookEntries.named(e, all.get(id)!.entry)] : [])
       // A creature's feats first (OR-9725), then what it names besides.
       .sort((a, b) => Number(a.group !== BookFeats.feats) - Number(b.group !== BookFeats.feats));
     return { id: 'book', ask: e.title, chosen: named[0]?.id ?? (list.length > 1 ? 'next' : 'back'), back: 'back',
@@ -139,6 +140,11 @@ export class BookEntries {
         BookEntries.lifted(p.section, p.chapter)
           ? { id: 'back', label: p.chapter.title, act: { kind: 'book', at: BookEntries.chapter(p.chapter.id) } }
           : { id: 'back', label: p.section.title, act: { kind: 'book', at: `section:${p.section.id}` } }] };
+  }
+  private static named(from: BookEntry, to: BookEntry): PageRow {
+    const say = BookPeek.said(BookPeek.of(to));
+    return { id: `see:${to.id}`, label: to.title, group: BookFeats.head(from.id, to.id),
+      act: { kind: 'book', at: BookEntries.entry(to.id) }, ...say ? { say } : {} };
   }
   // The entry either side of one in its section, by its name.
   private static turn(p: Placed, by: 1 | -1): PageRow[] {

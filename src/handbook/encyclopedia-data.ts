@@ -19,7 +19,8 @@ export class EncyclopediaData {
   }
   data(): BookData { return { chapters: this.book.chapters.map(c => this.chapter(c)) }; }
   private chapter(c: Encyclopedia['chapters'][number]): BookChapter {
-    return { id: c.id, title: c.title, lede: c.lede, sections: c.sections.map(s => this.section(s)) };
+    return { id: c.id, title: c.title, lede: c.lede.map(p => this.plain(p).text),
+      sections: c.sections.map(s => this.section(s)) };
   }
   private section(s: Section): BookSection {
     const entries = [...(s.entries ?? []).map(e => this.entry(e)), ...s.table ? this.rows(s.table) : []];
@@ -30,13 +31,17 @@ export class EncyclopediaData {
   }
   private entry(e: Entry): BookEntry {
     const said = (e.text ?? []).map(p => this.plain(p)), rules = (e.rules ?? []).map(p => this.plain(p));
-    const refs = [...new Set([...e.refs ?? [], ...said.flatMap(x => x.links), ...rules.flatMap(x => x.links)])]
+    const parts = (e.parts ?? []).map(([h, p]) => [h, this.plain(p)] as const);
+    const facts = (e.facts ?? []).map(([k, v]) => [k, this.plain(v)] as const);
+    const told = [...said, ...rules, ...parts.map(([, x]) => x), ...facts.map(([, x]) => x)];
+    const refs = [...new Set([...e.refs ?? [], ...told.flatMap(x => x.links)])]
       .filter(id => id !== e.id && this.where.has(id)).map(id => HandbookHtml.anchor(id));
     return { id: HandbookHtml.anchor(e.id), title: e.title, ...e.kind ? { kind: e.kind } : {},
       ...e.category ? { category: e.category } : {},
       ...said.length ? { text: said.map(x => x.text) } : {},
-      ...e.parts?.length ? { parts: e.parts.map(([h, p]) => [h, this.plain(p).text] as [string, string]) } : {},
-      ...e.facts?.length ? { facts: e.facts } : {}, ...rules.length ? { rules: rules.map(x => x.text) } : {},
+      ...parts.length ? { parts: parts.map(([h, p]) => [h, p.text] as [string, string]) } : {},
+      ...facts.length ? { facts: facts.map(([k, v]) => [k, v.text] as [string, string]) } : {},
+      ...rules.length ? { rules: rules.map(x => x.text) } : {},
       ...refs.length ? { refs } : {}, ...e.painting ? { plate: EncyclopediaPlates.ink(e.painting) } : {},
       ...e.figure ? { figure: e.figure } : {}, ...this.from(e) };
   }
@@ -52,11 +57,14 @@ export class EncyclopediaData {
     return t.rows.flatMap((r, i) => {
       const id = t.ids?.[i];
       if (!id) { return []; }
-      const facts = t.head.slice(1).map((h, j) => [h, r[j + 1] ?? ''] as [string, string]).filter(([, v]) => v);
+      const cells = t.head.slice(1).map((h, j) => [h, this.plain(r[j + 1] ?? '')] as const).filter(([, v]) => v.text);
+      const facts = cells.map(([h, v]) => [h, v.text] as [string, string]);
+      const refs = [...new Set(cells.flatMap(([, v]) => v.links))].filter(x => x !== id && this.where.has(x))
+        .map(x => HandbookHtml.anchor(x));
       const category = t.categories?.[i];
       const origin = this.origins?.of(id);
       return [{ id: HandbookHtml.anchor(id), title: r[0] ?? id, ...category ? { category } : {},
-        ...facts.length ? { facts } : {}, ...origin ? { origin } : {} }];
+        ...facts.length ? { facts } : {}, ...refs.length ? { refs } : {}, ...origin ? { origin } : {} }];
     });
   }
   // A paragraph's words plain, each wikilink its label, and the entries it named.

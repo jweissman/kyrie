@@ -67,3 +67,13 @@
 [data-books].book-page .book-glyph { display: inline-flex; align-items: center; justify-content: center; filter: none; }
 [data-books].book-page .book-glyph svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.6;
   stroke-linecap: round; stroke-linejoin: round; }
+/* A row to an entry its peek (OR-9990): the entry's head, under the row in the menu's own column while the row is
+   hovered or reached by the keyboard, on the paper itself (opaque, never a glass over words), taking no pointer; laid
+   out always and only shown, so that hovering moves no row (test/small/hover-holds-layout). */
+[data-books].book-page .rows > li { position: relative; }
+[data-books].book-page .book-peek { visibility: hidden; position: absolute; z-index: 3; left: 0; right: 0; top: calc(100% + 4px);
+  margin: 0; padding: 10px 14px; background: #E2D3B4; color: var(--ink); border: 1px solid var(--edge-strong);
+  border-radius: 3px; box-shadow: 0 6px 18px rgba(60, 40, 20, .2); font: 400 var(--fs-caption)/1.45 var(--told);
+  pointer-events: none; }
+@media (hover: hover) { [data-books].book-page .rows > li:hover > .book-peek { visibility: visible; } }
+[data-books].book-page .rows > li:has(:focus-visible) > .book-peek { visibility: visible; }
