@@ -75,14 +75,14 @@ export class LensQuestion {
   private static walk(at: { lens: Lens; drawn: Drawn; named: (s: string) => string;
     part: ReturnType<typeof LensDrawn.part>; kept: Choice[]; levels: Record<string, LensLevel> }, focused: string[],
     back: string | undefined) {
-    const { lens, drawn, kept, levels } = at;
+    const { lens, drawn, levels } = at;
     const view = LensFocus.of(drawn.all, focused, at.named, at.part);
     if (view.focused.length < focused.length || levels[this.key(focused, 0)] || focused.length > this.deepest) {
       return;
     }
     // Leave it for now takes a place of the four where it stands (rule 2: everything counted; OR-9020: the census over
     // every page of a lens found a thing focused beside the place's kept rows drawn five).
-    const room = LensDrawn.per - (view.leave && back ? 1 : 0);
+    const room = LensDrawn.per - (view.leave && back ? 1 : 0), kept = this.fit(at.kept, room, view.rows.length);
     const pages = Paging.of(view.rows, room, 0, { lead: kept.length }).pages;
     const thing = focused[0]?.startsWith('thing:') ? focused[0].slice('thing:'.length) : undefined;
     for (let page = 0; page < pages; page++) {
@@ -109,6 +109,14 @@ export class LensQuestion {
         .find(n => Paging.of(view.rows, room, n, { lead: kept.length }).shown.includes(r)) ?? 0;
       this.walk(at, [...focused, r.key], this.key(focused, on));
     }
+  }
+  // The kept rows a page of the room has place for beside the turn of its pages (rule 2: everything counted): all where
+  // the lens's own rows fit beside them, else one fewer than the room, the last kept (the way out, LensKept) among
+  // them. Three kept with Leave it for now and More… had drawn five in the pit (one-menu census, s4's mage; OR-10270).
+  private static fit(kept: Choice[], room: number, rows: number): Choice[] {
+    if (kept.length + rows <= room || kept.length < room) { return kept; }
+    const n = Math.max(0, room - 1);
+    return n ? [...kept.slice(0, n - 1), kept.at(-1)!] : [];
   }
   // What the lens says, on its first page.
   private static said(levels: Record<string, LensLevel>, says?: string): Record<string, LensLevel> {

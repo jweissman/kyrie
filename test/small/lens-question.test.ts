@@ -62,6 +62,17 @@ describe('a lens focused beside the rows it keeps', () => {
     const reached = new Set(levels.flatMap(l => l.rows.map(r => r.id)));
     expect(rest.filter(a => !reached.has(a.choice))).toEqual([]);
   });
+  // Three kept since a lens keeps the way out too (OR-10270, LensKept), a thing focused beside them with Leave it and
+  // More…: the census over s4's mage found five in the pit. The page keeps the room's worth, the way out the last.
+  it('keeps three, the way out last, no more than the four with Leave it and More…', () => {
+    const rest = [...[1, 2, 3].map(n => act('coins', n)), ...[1, 2, 3, 4, 5].map(n => act(`stone${n}`, 1))];
+    const kept = [act('match', 1), act('wenna', 1), act('out', 1)];
+    const asked = LensQuestion.of(at({ promoted: [], rest, aspects: [], kept } as unknown as Lensed), 'things')!;
+    const levels = Object.values(asked.levels);
+    expect(levels.filter(l => l.rows.length > 4).map(l => l.rows.map(r => r.label))).toEqual([]);
+    const focused = levels.find(l => l.focused.length && l.page?.at === 0)!;
+    expect(focused.rows.filter(r => /^(match|wenna|out)\//.test(r.id)).map(r => r.id)).toEqual(['match/1', 'out/1']);
+  });
 });
 const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
 const section = (id: string, choices: Choice[]): Section => ({ id, title: id, tone: 'ability', glyph: '', choices });

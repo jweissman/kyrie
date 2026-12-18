@@ -35,11 +35,14 @@ export class LensFocused {
     const byId = new Map(acts.map(a => [a.choice, a] as const));
     const go = (key: string) => LensFocused.go(app, key);
     const rows = level.rows.filter(r => !held.has(r.id));
+    // The kept rows the level draws, never the whole list kept: where the lens's own rows, Leave it and More… leave no
+    // room, the engine keeps fewer (LensQuestion.fit), and the page had drawn all three, five in the pit (OR-10270).
+    const drawn = new Set(level.rows.map(r => r.id)), shown = kept.filter(k => drawn.has(k.choice));
     // Drawn within the lens, as its unfocused form draws them, so that the keys reach them as they reach its rows
     // (Explorer.key: a kept row lit by the arrows had done nothing on Enter, the Slip's way onto the Strand under Wait…).
     return <div {...PageFrame.slot('menu')} className={`lens lens-${lens} lens-focus`} data-lens={lens}
       data-focus={level.focused.at(-1)}>
-      {level.page.at === 0 && kept.length > 0 && <GlanceStage.Acts app={app} draw={draw} acts={kept} line={false} />}
+      {level.page.at === 0 && shown.length > 0 && <GlanceStage.Acts app={app} draw={draw} acts={shown} line={false} />}
       <LensFocused.Said app={app} lensed={lensed} acts={acts} focused={level.focused} />
       <ul className="acts lens-rest">{rows.map(r => {
         const to = level.to[r.id], act = byId.get(r.id);
