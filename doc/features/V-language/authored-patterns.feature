@@ -95,3 +95,15 @@ Feature: Generated stories that play authored patterns with local people, places
       architecture review of 26 December (asks/2026-12-26-arch-review.md, §4)
     Status: open (26 Dec)
     When: M22-beta, Instruments
+
+  @OR-10294 @P2 @requirement
+  Scenario: A module opened from a save holds every semantic record its lowering made
+    Wanted: A module opened again from a save holds only some of the semantic records its lowering made (a region's
+      riddles are missing, its Situations kept), so a command's lineage, which reads them, would differ between a
+      life played and the same life replayed from a save (the reference loop saved and opened again, the Grand Tour
+      kept mid-Tour: a riddle's phase moved, told live and missing on replay). Lineage reads only Situations
+      meanwhile (mend-lineage-1226); wanted: every record a lowering made present after a restore, read again from
+      source as SemanticRecords.unwritten says, so lineage can name a Route's, a Promise's or a riddle's phase too |
+      the lead, 26 December
+    Status: open (26 Dec)
+    When: M22-beta, Instruments

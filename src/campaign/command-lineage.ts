@@ -28,7 +28,9 @@ export class CommandLineage {
         if (!before.test(r) && after.test(r)) { resolved.push({ record: record.id, incident: id }); }
       }
     }
-    for (const record of module.semantic ?? []) {
+    // Of Situations alone: a module opened again from a save does not hold every record its lowering made (a
+    // region's riddles), and a history must replay to the same record from a save as it was played (OR-10294).
+    for (const record of (module.semantic ?? []).filter(r => r.kind === 'situation')) {
       const from = this.phase(before, record), to = this.phase(after, record);
       if (from !== to) { advanced.push({ record: record.id, from: from ?? 'no phase', to: to ?? 'no phase' }); }
     }
