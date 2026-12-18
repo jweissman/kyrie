@@ -28,17 +28,24 @@ export class RowDepths {
     return { ...place, depths };
   }
   // Each row's depths a question holds, by the row's id and by the command it does (a client that lists acts by their
-  // commands finds them so: the terminal).
+  // commands finds them so: the terminal); a lens's acts' after the place's and a talk's (OR-8558), never over them.
   static of(question: Question | undefined): Map<string, Depth> {
     const out = new Map<string, Depth>();
     for (const q of [question?.place, question?.talk]) {
       for (const [id, d] of Object.entries(q?.depths ?? {})) { out.set(id, d); }
-      for (const r of q?.rows ?? []) {
-        const d = q?.depths?.[r.id];
-        if (d && r.command && !out.has(r.command)) { out.set(r.command, d); }
-      }
+      this.commanded(out, q?.rows ?? [], q?.depths);
+    }
+    for (const l of Object.values(question?.lenses ?? {})) {
+      for (const [id, d] of Object.entries(l.depths ?? {})) { if (!out.has(id)) { out.set(id, d); } }
+      this.commanded(out, Object.values(l.levels).flatMap(v => v.rows), l.depths);
     }
     return out;
+  }
+  private static commanded(out: Map<string, Depth>, rows: readonly Choice[], depths?: Record<string, Depth>): void {
+    for (const r of rows) {
+      const d = depths?.[r.id];
+      if (d && r.command && !out.has(r.command)) { out.set(r.command, d); }
+    }
   }
   static talked(talk: TalkAsked): TalkAsked {
     return { ...talk, depths: this.each(talk.rows, talk.marks) };
