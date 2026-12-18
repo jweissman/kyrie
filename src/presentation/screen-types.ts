@@ -91,7 +91,7 @@ export interface Act {
   spoken?: boolean;
   // A fight it begins (a challenge to single combat), weighed up before it is chosen, as an attack is; or, failed, one
   // it brings on (failed: words to a band that talks, OR-2091).
-  reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true };
+  reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
 // how many storeys down (see Depth).

@@ -78,7 +78,10 @@ export class Portraits {
         across: Math.round(at[0] * 100) });
       const rest = { ...row }; delete rest.portrait; delete rest.emblem;
       const emblem = raceId && emblemed(raceId) ? raceId : undefined;
-      return { ...rest, member: m.id, ...portrait ? { portrait } : emblem ? { emblem } : {} };
+      // One of the company down (no hit points left) is drawn down, never standing beside their own line at nothing
+      // (OR-10068: Wenna and the pedlar Thamior, felled in a fight, were drawn as if unhurt).
+      return { ...rest, member: m.id, ...portrait ? { portrait } : emblem ? { emblem } : {},
+        ...m.hp > 0 || rest.state ? {} : { state: 'down' as const } };
     });
   }
 }

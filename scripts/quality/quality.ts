@@ -48,6 +48,9 @@
 //              commitment, a thousand parties each advanced a leg in one transaction, in µs
 //              (scripts/quality/journey-timings.ts, OR-8443: the simulation's economy apart from the player's leg)
 //   breaches:  the continuity census's opportunity and undertaking breaches over its three walks
+//   told:      the telling's contract's breaches (test/support/told-contract.ts, OR-10066): a change of note untold, a
+//              false state drawn, a row's promise its act broke, over the census's three walks and three lives the gold
+//              follows (ContinuityCensus.lives), each counted as it begins; a count, which may only fall
 //   ci:        main's last successful CI run on a push, wall-clock minutes (from GitHub; skipped without gh)
 //   text:      the generated declarations a world's start on s0 hands the bundle as Kyr text, not values
 //              (scripts/quality/generated-text.ts; the owner's gate for separation, OR-7970), a count to none
@@ -78,7 +81,7 @@ import { type Journeyed, JourneyTimings } from './journey-timings';
 import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
-type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'ci' | 'text'
+type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text'
   | 'startRatio';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
@@ -111,6 +114,13 @@ export class Quality {
   static tabled(): Reading {
     const total = [...ContinuityCensus.tabled.values()].reduce((n, k) => n + k, 0);
     return { value: total, note: [...ContinuityCensus.tabled].map(([k, n]) => `${k} ${n}`).join(', ') || 'none' };
+  }
+  // The telling's contract over the census's walks (read with breaches) and its lives (walked here).
+  static async told(): Promise<Reading> {
+    for (const life of ContinuityCensus.lives) { await ContinuityCensus.lived(life); }
+    const all = ContinuityCensus.contracted, kinds = ['untold', 'false', 'lie'];
+    for (const b of all) { console.log(`telling's contract, ${b.walk} t${b.turn}: ${b.what}`); }
+    return { value: all.length, note: kinds.map(k => `${k} ${all.filter(b => b.invariant === k).length}`).join(', ') };
   }
   static async breaches(): Promise<Reading> {
     const counts: string[] = [];
@@ -184,9 +194,10 @@ export class Quality {
       const held = await SimplicityCensus.played();
       for (const m of this.held.filter(w => this.want(only, w))) { read[m] = held[m]; }
     }
-    if (this.want(only, 'breaches') || this.want(only, 'tabled')) {
+    if (this.want(only, 'breaches') || this.want(only, 'tabled') || this.want(only, 'told')) {
       read.breaches = await this.breaches();
       read.tabled = this.tabled();
+      read.told = await this.told();
     }
     if (read.start && read.fight) { read.startRatio = this.ratio(read.start, read.fight); }
     if (this.want(only, 'ci')) { read.ci = this.ci(); }

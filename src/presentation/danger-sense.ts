@@ -21,7 +21,9 @@ import type { CombatEvent, Fighter, Moment } from '../model';
 
 export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // mortal: the one who plays fell in a fight played out (OR-322: a fight that can end a life asks before it is begun).
-export interface Reckoning { danger: Danger; text: string; mortal?: boolean }
+// bout: said to be a bout, to the first fall, no one killed (the band's terms, yields): what its words promise, carried
+// by value, so that what the fight did is held to it (ToldContract's lies, OR-10066), never read from the words.
+export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true }
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
@@ -71,7 +73,8 @@ export class DangerSense {
   private static forecast(set: Sides): Reckoning {
     return this.kept(set, () => {
       const reckoning = this.judge(this.play(set), set.ours, set.foes);
-      return set.place.terms?.yields ? { ...reckoning, text: `${reckoning.text} ${DangerSense.bout}` } : reckoning;
+      return set.place.terms?.yields ? { ...reckoning, text: `${reckoning.text} ${DangerSense.bout}`, bout: true }
+        : reckoning;
     });
   }
   // How a fight with a group would go were the company where the group is (its light and ground there, as step

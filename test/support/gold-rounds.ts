@@ -10,6 +10,9 @@ import { Undertakings } from '../../src/presentation/undertakings';
 import { Passages } from '../../src/presentation/passages';
 import type { Campaign } from '../../src/campaign/campaign';
 import standings from '../../data/standing/standings.json';
+import { ToldContract, type ToldKind } from './told-contract';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { PlayerView } from '../../src/presentation/player-view';
 
 // The gold followed over many lives (OR-2430): twenty lives on s0 made as creation makes them (test/small/opening-
 // drawn's sample: presenting, standing and calling by turns), each followed by the page's leads alone (HonestPlayer)
@@ -18,9 +21,11 @@ import standings from '../../data/standing/standings.json';
 // saying nothing of why (a frontier said, "Nothing more of the barrow is open to the company as it stands", is true).
 // installed: the modules the life's world holds at its end (an adventure entered is installed: Frontier.province).
 // breaches: each turn where the gold broke its contract (see breach). ended: whether the life ended on the walk.
+// told: each breach of the telling's contract (ToldContract, OR-10066), by the move it came at: reported, held by the
+// experience gate's ratchet over a few lives (Quality's told), not by the gold's specs.
 export interface Rounds {
   life: string; places: string[]; rounds: string[]; stopped?: string; installed: string[]; breaches: string[];
-  ended: boolean }
+  ended: boolean; told: { move: number; kind: ToldKind; said: string }[] }
 // opening: the stock opening asked for, where a life the owner played began in one its seed no longer draws (owner10's
 // oubliette, since the hole is drawn beside it: OR-7913).
 export interface Life { seed: string; standing: string; calling: string; opening?: string }
@@ -52,15 +57,21 @@ export class GoldRounds {
     const places: string[] = [], marks: number[] = [];
     let stopped: string | undefined;
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
+    const contract = new ToldContract(), told: Rounds['told'] = [];
     for (let n = 0; n < moves && c.running; n++) {
       places.push(c.world.one('at', 'party') ?? ''); marks.push(LedAgain.of(c).mark);
+      const from = c.history.length, snapshot = PlayerView.observe(c);
+      contract.before(h.glanced.screen);
       const k = h.glanced.glance.continuance;
       frontiers.push(k?.kind === 'frontier' ? k.said ?? '' : undefined);
       const broke = this.breach(c, h.glanced.glance, h.glanced.screen);
       if (broke) { breaches.push(`move ${n} at ${places.at(-1)}: ${broke}`); }
       try {
         // Nothing led, with no frontier said (what stands, what is needed): a silent stop, never a truthful one.
-        if (!(await h.step())) {
+        const going = await h.step();
+        told.push(...contract.turn(c, { from, snapshot, screen: ScreenModel.build(c) })
+          .map(b => ({ move: n, kind: b.kind, said: ToldContract.said(b) })));
+        if (!going) {
           stopped = h.glanced.glance.continuance?.kind === 'frontier' ? undefined : h.log.at(-1);
           break;
         }
@@ -68,7 +79,7 @@ export class GoldRounds {
     }
     return { life, places, rounds: this.rounds(places, marks), ...stopped ? { stopped } : {},
       installed: c.installations.map(i => i.id), breaches: [...breaches, ...this.stalls(frontiers, marks)],
-      ended: !c.running };
+      ended: !c.running, told };
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads

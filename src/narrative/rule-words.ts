@@ -4,7 +4,10 @@ import { FictionalTime } from '../campaign/fictional-time';
 import type { Voiced } from './telling';
 import type { Module } from 'kyr-lang';
 
-type Line = { text: string; kind: 'event' | 'change'; update?: true };
+// source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
+// relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
+// (OR-10066), never by its words.
+type Line = { text: string; kind: 'event' | 'change'; update?: true; source?: string };
 
 // What the world's rules say where the company hears them, against the record of what has been told: a rule's words
 // told are kept (CampaignEvent.voiced, kind rule), and the same words of the same rule are not told again within a few
@@ -84,17 +87,32 @@ export class RuleWords {
     }
     return out;
   }
+  // A line the voice tables or a rule told, as the act's telling says it, with the rule it was made from (source:
+  // ToldContract, OR-10066).
+  static voiced(v: Voiced): { text: string; kind: 'telling'; source?: string } {
+    const rule = v.kind === 'rule' && v.id ? v.id.replace(/^rule\./, '').split('@')[0] : undefined;
+    return { text: v.text, kind: 'telling', ...rule ? { source: `rule:${rule}` } : {} };
+  }
   // What was told, as event lines: the questions put, and the rest; what came to the purse with the world's words is a
   // change among the rest, said whatever the room (OR-696); and the words of a rule that notes (noting) an update.
-  static parted(module: Module, perceived: readonly { id: string; text: string }[] | undefined, all: string[],
+  static parted(module: Module, perceived: readonly { id: string; text: string; kind?: string }[] | undefined,
+    all: string[],
     told: { besides?: string; paid?: readonly string[] } = {}): [Line[], Line[]] {
     const asked = RuleWords.askers(module, perceived), said = all.filter(t => t !== told.besides);
     const paid = new Set(told.paid ?? []), noting = RuleWords.noting(module);
     const noted = new Set((perceived ?? []).filter(p => noting.has(p.id.split('@')[0]!)).map(p => p.text));
-    return [said.filter(t => asked.has(t)).map(text => RuleWords.line(text, 'event', noted)),
-      said.filter(t => !asked.has(t)).map(text => RuleWords.line(text, paid.has(text) ? 'change' : 'event', noted))];
+    const from = RuleWords.sources(perceived), at = { noted, from };
+    return [said.filter(t => asked.has(t)).map(text => RuleWords.line(text, 'event', at)),
+      said.filter(t => !asked.has(t)).map(text => RuleWords.line(text, paid.has(text) ? 'change' : 'event', at))];
   }
-  private static line(text: string, kind: Line['kind'], noted: ReadonlySet<string>): Line {
-    return { text, kind, ...noted.has(text) ? { update: true } : {} };
+  // What each perceived line was made from, as it was perceived (its id, and its kind): a rule's words (an event),
+  // else an observation's.
+  static sources(perceived: readonly { id: string; text: string; kind?: string }[] = []): Map<string, string> {
+    return new Map(perceived.map(p => [p.text, `${p.kind === 'event' ? 'rule' : 'observation'}:${p.id.split('@')[0]!}`]));
+  }
+  private static line(text: string, kind: Line['kind'], at: { noted: ReadonlySet<string>;
+    from: ReadonlyMap<string, string> }): Line {
+    const source = at.from.get(text);
+    return { text, kind, ...at.noted.has(text) ? { update: true } : {}, ...source ? { source } : {} };
   }
 }

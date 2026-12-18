@@ -54,3 +54,16 @@ describe('a world delta', () => {
     }
   });
 });
+
+// A measure gone to nothing is a change too (OR-10067): the last coin spent had gone untold, the purse's count missing
+// from what an act did, as the measures set were read only of the world after.
+describe('the changes since an earlier world', () => {
+  it('set a measure gone to nothing to nothing', () => {
+    const m = ModuleParser.parse(`Module w "W" { Kind thing. Measure count(thing). Entity a: thing "a". }`);
+    const count = ModuleWriter.call('count', 'a');
+    const before = new World(m).apply([{ kind: 'set', call: count, value: ModuleWriter.number(1) }]);
+    const after = before.apply([{ kind: 'set', call: count, value: ModuleWriter.number(0) }]);
+    expect(after.number(count)).toBe(0);
+    expect(after.changesSince(before)).toEqual([{ kind: 'set', call: count, value: { kind: 'number', value: 0 } }]);
+  });
+});

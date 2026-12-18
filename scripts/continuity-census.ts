@@ -27,6 +27,8 @@ import { ConsequencePolicy } from '../src/campaign/consequence-policy';
 import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import type { PlayerSnapshot } from '../src/presentation/player-view';
+import { ToldContract } from '../test/support/told-contract';
+import type { Life } from '../test/support/gold-rounds';
 
 // The three continuity invariants of the alpha acceptance record (mission-22/alpha-acceptance.md), counted over every
 // turn of the golden walks as shipped, before beta changes anything (mission-22/beta/preparation-report.md, Sprint 0).
@@ -60,9 +62,17 @@ const walks: Walk[] = [
 const occasions: Walk[] = [{ name: 'riddle', as: 'human/warrior/Wenna',
   lines: 'doc/architecture/mission-22/golden/riddle-walk.txt' },
 { name: 'table', as: 'human/warrior/Wenna', world: 's0', lines: 'doc/architecture/mission-22/golden/table-walk.txt' }];
+// And lives begun as creation begins them, followed by the gold (GoldRounds), for the telling's contract alone
+// (ToldContract, OR-10066): the cold runs' world and opening (talirawe, the oubliette: careful-reader v3), and two of
+// the gold's lives on s0 (a thief whose companion falls; a prince's mage), eighty moves each.
+const lives: Life[] = [{ seed: 'talirawe', standing: 'hero', calling: 'ranger', opening: 'oubliette' },
+  { seed: 's0', standing: 'hero', calling: 'thief' }, { seed: 's0', standing: 'prince', calling: 'mage' }];
 export class ContinuityCensus {
   static readonly walks = walks;
   static readonly occasions = occasions;
+  static readonly lives = lives;
+  // The telling's contract's breaches over the walks walked so far (each walk's told), for the experience gate.
+  static readonly contracted: Breach[] = [];
   static lines(path: string): string[] {
     return readFileSync(path, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'));
   }
@@ -138,15 +148,19 @@ export class ContinuityCensus {
     const aims = ScreenModel.build(s.campaign).aims ?? [];
     return { followed: aims.find(a => a.followed)?.id, held: aims.map(a => a.id) };
   }
-  static async walk(w: Walk): Promise<{ breaches: Breach[]; turns: number; engaged: number }> {
+  // told: the telling's contract's breaches (ToldContract, OR-10066), apart from the census's own, which hold at none:
+  // its own ratchet in the experience gate (Quality's told).
+  static async walk(w: Walk): Promise<{ breaches: Breach[]; turns: number; engaged: number; told: Breach[] }> {
     const { journey } = await PlayTool.start(PlayTool.parse(w.world ? ['--world', w.world, '--as', w.as]
       : GoldenWalk.args(w.as, w.lines ?? GoldenWalk.file)));
     const s = journey.session, r = new Runner(s), breaches: Breach[] = [];
     const lines = w.lines ? this.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => ''), honest = new HonestPlayer(s);
     let engaged = 0, played = 0, before = this.aims(s), held = ScreenModel.build(s.campaign);
     let told = s.campaign.history.length, snapshot = PlayerView.observe(s.campaign);
+    const contract = new ToldContract(), contracted: Breach[] = [];
     for (const [turn, line] of lines.entries()) {
       breaches.push(...this.opportunity(s, w.name, turn));
+      contract.before(held);
       let asked: Said | { error: string } | undefined;
       if (w.lines) { asked = await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
       played++;
@@ -161,10 +175,23 @@ export class ContinuityCensus {
       breaches.push(...this.undertaking(before, after, { walk: w.name, turn }));
       breaches.push(...this.company(s, { walk: w.name, turn }));
       breaches.push(...this.told(s, { from: told, snapshot, screen }, { walk: w.name, turn }));
+      contracted.push(...contract.turn(s.campaign, { from: told, snapshot, screen })
+        .map(b => ({ walk: w.name, turn, invariant: b.kind, what: ToldContract.said(b) })));
       told = s.campaign.history.length; snapshot = PlayerView.observe(s.campaign);
       before = after;
     }
-    return { breaches, turns: played, engaged };
+    this.contracted.push(...contracted);
+    return { breaches, turns: played, engaged, told: contracted };
+  }
+  // A life followed by the gold for so many moves, held to the telling's contract alone (GoldRounds.walk's told).
+  static async lived(life: Life, moves = 80): Promise<Breach[]> {
+    const name = `${life.seed} ${life.standing} ${life.calling}${life.opening ? ` ${life.opening}` : ''}`;
+    // Taken in only here: the specs that read the census's walks begin no engine host.
+    const { GoldRounds } = await import('../test/support/gold-rounds');
+    const out = (await GoldRounds.walk(life, moves)).told.map(t => ({ walk: name, turn: t.move, invariant: t.kind,
+      what: t.said }));
+    this.contracted.push(...out);
+    return out;
   }
   // What an act did to the company told (OR-8131): each act committed this turn whose writes gave or took something of
   // the company's (ActConsequences), each such write told in the act's telling as the narrator makes it for every
@@ -307,12 +334,19 @@ export class ContinuityCensus {
   static async main(args: string[]): Promise<number> {
     const all: Breach[] = [];
     for (const w of [...walks, ...occasions]) {
-      const { breaches, turns, engaged } = await this.walk(w);
-      all.push(...breaches);
+      const { breaches, turns, engaged, told } = await this.walk(w);
+      all.push(...breaches, ...told);
       console.log(`${w.name}: ${turns} turns, ${engaged} engaged; opportunity ${this.count(breaches, 'opportunity')}, `
         + `undertaking ${this.count(breaches, 'undertaking')}, focus ${this.count(breaches, 'focus')}, `
         + `company ${this.count(breaches, 'company')}, told ${this.count(breaches, 'told')}, `
-        + `classified ${this.count(breaches, 'classified')}`);
+        + `classified ${this.count(breaches, 'classified')}; the telling's contract: untold ${this.count(told, 'untold')}, `
+        + `false ${this.count(told, 'false')}, lie ${this.count(told, 'lie')}`);
+    }
+    for (const life of lives) {
+      const told = await this.lived(life);
+      all.push(...told);
+      console.log(`${told[0]?.walk ?? life.seed}: the telling's contract: untold ${this.count(told, 'untold')}, `
+        + `false ${this.count(told, 'false')}, lie ${this.count(told, 'lie')}`);
     }
     for (const l of this.coverage()) { console.log(l); }
     for (const b of all) { console.log(`  ${b.walk} t${b.turn} ${b.invariant}: ${b.what}`); }
