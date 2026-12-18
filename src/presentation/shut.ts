@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import { Caches, EntityIndex, ItemNames, ModuleWriter, type Operator, type World, WorldMemo } from 'kyr-lang';
+import { KeptParts } from './kept-parts';
 import { Means } from './means';
 import { PresenterNode } from './presenter-graph';
 import { VisitedPlaces } from './visited-places';
@@ -113,14 +114,18 @@ export class Shut {
   }
   // The first act of a module that tells each fact (asserts toldBy of someone named), found once a module: each
   // working out of a bar had gone through every act of the module for each thing hidden.
-  // (In the caches' registry: a module's few, the last lives' modules let go.)
-  private static readonly tellers = Caches.make<World['module'], ReadonlyMap<string, Operator>>({ name: 'tellers',
+  // (In the caches' registry: a module's few, the last lives' modules let go.) Keyed by a token of the module's acts,
+  // which are all it reads, never by the module: a registered cache holds its keys strongly, and four modules held
+  // kept every memo keyed weakly by them (the presenter graph's entries, the indices), 1.1 MB a turn of the golden
+  // walk (OR-10140).
+  private static readonly tellers = Caches.make<string, ReadonlyMap<string, Operator>>({ name: 'tellers',
     layer: 'player', scope: 'life', weigh: Shut.weigh, most: 4 });
-  private static weigh(this: void, _module: unknown, by: ReadonlyMap<string, Operator>): number {
+  private static weigh(this: void, _acts: string, by: ReadonlyMap<string, Operator>): number {
     return 64 + 64 * by.size;
   }
   private static tellings(module: World['module']): ReadonlyMap<string, Operator> {
-    let kept = Shut.tellers.get(module);
+    const acts = KeptParts.token(module.actions);
+    let kept = Shut.tellers.get(acts);
     if (!kept) {
       const by = new Map<string, Operator>();
       for (const o of module.actions) {
@@ -130,7 +135,7 @@ export class Shut {
         }
       }
       kept = by;
-      Shut.tellers.set(module, kept);
+      Shut.tellers.set(acts, kept);
     }
     return kept;
   }
