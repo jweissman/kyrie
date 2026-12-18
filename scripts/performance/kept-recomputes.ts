@@ -30,23 +30,26 @@ class KeptRecomputes {
   }
   wrap(): void {
     Error.stackTraceLimit = 40;
-    const R = KeptReading as unknown as Record<'read', Fn>, read = R.read.bind(KeptReading);
-    R.read = (...a: unknown[]) => {
-      const label = this.caller(), start = performance.now();
-      this.stack.push(0);
-      try { return read(...a); } finally {
-        const whole = performance.now() - start, inner = this.stack.pop()!;
-        if (this.stack.length) { this.stack[this.stack.length - 1]! += whole; }
-        const o = this.own.get(label) ?? { ms: 0, n: 0 };
-        o.ms += whole - inner; o.n++; this.own.set(label, o);
-      }
-    };
-    const tell = (kind: string) => (key: string, why?: string) => {
-      const said = `${kind} ${key.slice(0, 40)} — ${(why ?? 'none kept').replace(/\(\d+ picked\)/g, '(picked)').slice(0, 90)}`;
-      this.why.set(said, (this.why.get(said) ?? 0) + 1);
-    };
-    KeptParts.told = tell('part');
-    PresenterNode.told = (node, key, why) => tell(`node ${node}`)(key.length > 30 ? '' : key, why);
+    const R = KeptReading as unknown as Record<'read', Fn>;
+    R.read = this.reading.bind(this, R.read.bind(KeptReading));
+    KeptParts.told = this.tell.bind(this, 'part');
+    PresenterNode.told = this.node.bind(this);
+  }
+  // A fresh reading, charged its own time (the readings within it charged to theirs) to who asked it.
+  private reading(read: Fn, ...a: unknown[]): unknown {
+    const label = this.caller(), start = performance.now();
+    this.stack.push(0);
+    try { return read(...a); } finally {
+      const whole = performance.now() - start, inner = this.stack.pop()!;
+      if (this.stack.length) { this.stack[this.stack.length - 1]! += whole; }
+      const o = this.own.get(label) ?? { ms: 0, n: 0 };
+      o.ms += whole - inner; o.n++; this.own.set(label, o);
+    }
+  }
+  private node(node: string, key: string, why?: string): void { this.tell(`node ${node}`, key.length > 30 ? '' : key, why); }
+  private tell(kind: string, key: string, why?: string): void {
+    const said = `${kind} ${key.slice(0, 40)} — ${(why ?? 'none kept').replace(/\(\d+ picked\)/g, '(picked)').slice(0, 90)}`;
+    this.why.set(said, (this.why.get(said) ?? 0) + 1);
   }
   async golden(): Promise<void> {
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
