@@ -147,10 +147,16 @@ export class Engagement {
       combat: [...first.combat, ...fight.combat],
       perceptions: [...before, ...(fight.perceptions ?? []).filter(p => !gone.has(p.text))],
       changes: EventDelta.joined(EventDelta.of(fight), after.delta(world)),
-      prelude: first.prelude ? this.onset(first.prelude, first, came)
+      prelude: { ...first.prelude ? this.onset(first.prelude, first, came)
         : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
-        ...(first.perceptions?.length ? { perceptions: first.perceptions } : {}) }, ...(back ? { fledTo: back } : {}) };
+          ...(first.perceptions?.length ? { perceptions: first.perceptions } : {}) }, ...this.came(first) },
+      ...(back ? { fledTo: back } : {}) };
     return told;
+  }
+  // What the parts before this one came to, carried on to be told with it (OR-10300).
+  private static came(first: CampaignEvent): { consequences?: NonNullable<CampaignEvent['consequences']> } {
+    const all = [...first.prelude?.consequences ?? [], ...first.consequences ?? []];
+    return all.length ? { consequences: all } : {};
   }
   // A fight met after another in one command: what was done before the first is still the prelude, and who came at the
   // company after it is told between the two fights, where the combat parts (see ActionFeedbackView.fights).

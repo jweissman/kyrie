@@ -66,6 +66,16 @@ export class SceneTold {
   static first(text: string): string {
     return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;
   }
+  // What of what came of what was done every client draws: each happened part's lines, less what the glance leaves
+  // to a deliberate look (unsaid). The telling's contract reads this, never the narrator's line list (OR-10304: a
+  // level earned, a ration eaten and a bounty's sum had stood in the engine's lines and on no page).
+  static drawn(parts: readonly ToldPart[]): ExchangeLine[] {
+    return parts.flatMap(p => {
+      if (p.kind !== 'happened') { return []; }
+      const unsaid = new Set((p.unsaid ?? []).map(t => Typography.curl(t)));
+      return p.lines.filter(l => !unsaid.has(Typography.curl(l.text)));
+    });
+  }
   // A leaf of no place (the map open, a card of its own: no situation said) tells nothing here (OR-2413's mend: the
   // map's card had been asked its place's telling, and thrown).
   static of(at: ToldOf, focus?: Focus): ToldPart[] {

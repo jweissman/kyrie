@@ -97,8 +97,11 @@ export interface CampaignEvent {
   // A fight the company was drawn into: what it had been doing when it was fallen on, and where it ran to, if it ran.
   // What the company did before it was set upon, and how many of the combat's events were that first fight's.
   // And each fight met after the first in the same command (OR-8700): where its combat begins, what is told before it.
+  // And what the parts before it came to (their consequences), which the command's telling tells with its own: every
+  // client tells a command by its last part (impatient-presser-v3-3, P107: a level earned at the slump's fall, told
+  // in the part the blasting charge's fight then followed, was on no page; OR-10300).
   prelude?: { action: string; response?: string; perceptions?: CampaignEvent['perceptions']; fought?: number;
-    onsets?: { fought: number; told: string[] }[] };
+    onsets?: { fought: number; told: string[] }[]; consequences?: import('./act-consequences').ActConsequence[] };
   fledTo?: string;
   // What the company was told of what happened, in the voice tables' words (see Telling), and what fighters said in
   // its fights (kind bark: see Barks): which line, of what.

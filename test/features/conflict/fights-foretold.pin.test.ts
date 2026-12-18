@@ -8,6 +8,12 @@ import { ScreenModel } from '../../../src/ui/screen-model';
 import { DangerSense } from '../../../src/presentation/danger-sense';
 import type { Campaign } from '../../../src/campaign/campaign';
 import type { CreatureStore } from '../../../src/creature-store';
+import { ToldWalk } from '../../support/told-walk';
+import { Advancement } from '../../../src/rules/advancement';
+import { PlaySession } from '../../../src/session/play-session';
+import type { Battle } from '../../../src/battle';
+import { CombatModel } from '../../../src/ui/combat-model';
+import { FightChange } from '../../../src/fight-change';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Fights foretold (the economy review,
 // 27 November, OR-1391: difficulty is bimodal, many trivial fights and a sudden lethal one; each dangerous class wants
@@ -107,3 +113,43 @@ describe('Conflict › One fact, one reckoning', async () => {
     expect(contract.changed(c, ScreenModel.build(c))).toEqual([]);
   });
 });
+
+// The told walk reads what every client draws (OR-10304), and what the impatient presser never saw is drawn
+// (impatient-presser-v3-3, at 390 by touch, the fast key pressed through each fight):
+// - P107 (OR-10300): Tam's second level, earned at the slump's fall in the ore bin, was told in that fight's part; the
+//   blasting charge set there fell on the company after it, and the command was told by its last part, so no page
+//   said the level waited. Now each part's consequences go on with the command to be told with its last;
+// - P100-P106 (OR-10301): what that command's fights cost is what both cost: Wenna's second wind against the slump is
+//   counted, never "unhurt" at the charge's end;
+const nearLevel = async () => {
+  const j = await ImpatientWalk.tam(), c = j.campaign;
+  await ImpatientWalk.out(j);
+  const store = (c as unknown as { creatures: CreatureStore }).creatures;
+  const lease = store.acquire([...c.readout.partyIds]);
+  // Out of the pit with Wenna, both near a second level.
+  try {
+    for (const m of lease.creatures) { m.state.experience = Advancement.threshold(2) - 20; }
+    lease.commit(lease.creatures);
+  }
+  finally { lease.release(); }
+  c.refreshProjection();
+  return j;
+};
+it('tells a level earned in a command\'s first fight where the command is told, and counts both fights\' cost', async () => {
+  const j = await nearLevel(), c = j.campaign;
+  j.put('party', 'region__s1_ud_haulage_chute_foot');
+  j.assert('assails', 'region__s1_ud_haulage_chute_foot_device', c.playerActor!);
+  const walk = new ToldWalk(j), slump = j.choices().find(o => /dwellers/.test(o.command))!;
+  let last: Battle | undefined;
+  const how = (b: Battle) => { last = b; return PlaySession.auto(b); };
+  await walk.turn(() => j.perform(slump.command, slump.label, undefined, how), slump.label);
+  // Two fights in one command: the slump's, then the charge's.
+  expect(c.history.at(-1)!.prelude?.action).toMatch(/dwellers/);
+  expect(walk.breaches.filter(b => /drawn by no client/.test(b))).toEqual([]);
+  expect(walk.breaches.filter(b => /level 2/.test(b))).toEqual([]);
+  // The fight's end counts what each fight of the command did: its whole record, Wenna's second wind among it.
+  const told = c.history.at(-1)!.combat, ours = last!.state.combatants.filter(f => f.team === 'fighters');
+  const whole = FightChange.of(told, ours);
+  expect(told.filter(e => e.type === 'initiative').length).toBeGreaterThanOrEqual(2);
+  expect(CombatModel.ended(last!, told).cost).toEqual(ours.map(f => FightChange.cost(whole.get(f.id)!, f)));
+}, 60000);

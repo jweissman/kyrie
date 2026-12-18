@@ -168,8 +168,11 @@ export class CombatModel {
       // Each with what it gained, so that several who each gain the same are said once (Narration.gain).
       if (line) { lines.push({ text: line, ...LineMoments.moment(e, state), ...Narration.gain(e, state) }); }
     }
-    const after = [...new Set(Narration.tidy(lines))];
-    return { ...this.build(battle, called, faces, { said }), after };
+    const after = [...new Set(Narration.tidy(lines))], built = this.build(battle, called, faces, { said });
+    // What it cost is what the command's fights cost (told: each fight's record, the one fought last among them), as
+    // it ends (impatient-presser-v3-3, P100-P106: Wenna's second wind against the slump, 7 to 13, said "unhurt" at the
+    // end of the blasting charge's fight that followed it; OR-10301).
+    return { ...built, after, ...built.cost ? { cost: this.cost(told, battle.state) } : {} };
   }
   // Who was beaten in a bout and yielded (Morale.yielded): left a little life, beaten all the same, and said so on
   // their card rather than as hurt (the owner's playtest, 13 December: "the 'defeated' enemy still shows positive hp",

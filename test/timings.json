@@ -2512,7 +2512,7 @@
     "test/small/ledger-many.test.ts": 1230,
     "test/start-worker-stack.test.ts": 7530,
     "test/engine-watchdog.test.ts": 6600,
-    "test/features/conflict/fights-foretold.pin.test.ts": 35110,
+    "test/features/conflict/fights-foretold.pin.test.ts": 43510,
     "test/small/flight-record-reloaded.test.ts": 610,
     "test/small/spread-arguments.test.ts": 420,
     "test/save-codec-stack.test.ts": 900,

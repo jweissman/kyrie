@@ -15,8 +15,11 @@ import { ToldBodies } from './told-bodies';
 // one where it is made (update), still told with the act and carrying what it tells (OR-8822).
 export interface ToldLine { text: string; told: ActConsequence[]; folds: string[]; update?: true }
 export class ToldConsequences {
+  // A command is told by its last part (a fight met after the act or after another fight: Engagement.after), so what
+  // the parts before it came to is told with it (its prelude's consequences, OR-10300).
   static of(campaign: Campaign, event: CampaignEvent): ToldLine[] {
-    const all = event.consequences ?? [], left = ActConsequences.untold(all, event.combat);
+    const all = [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
+    const left = ActConsequences.untold(all, event.combat);
     const taken = new Set(event.combat.flatMap(e => e.type === 'gain' && e.item ? [e.item] : []));
     const gathered = all.filter(ActConsequences.thing).filter(c => c.kind === 'acquired' && taken.has(c.item));
     const folded = gathered.length > 1 ? gathered : [];
