@@ -8,6 +8,7 @@ import { Knowing } from '../../src/presentation/knowing';
 import { Stakes } from '../../src/presentation/stakes';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import type { Campaign } from '../../src/campaign/campaign';
+import { ModuleWriter } from 'kyr-lang';
 
 // The gold's contract read at one turn, apart from GoldRounds (which begins whole lives), so that a fragment's spec on
 // a declared horizon reads it at every move (the hole's knot, OR-7913).
@@ -53,7 +54,12 @@ export class GoldBreach {
     if (on) { return `gold on ${on.label}, a journey past ${screen.warned!.by}, who warns the company off`; }
     const into = gold.flatMap(a => {
       const to = /^(go|enter)\(/.test(a.command ?? '') ? screen.exits.find(e => e.id === a.exit)?.destination.id : undefined;
-      const band = to && !named.has(to) && Guarded.bands(c, to).find(g => !Knowing.tolerates(c, g) && !named.has(g)
+      // Known to be there: the room been to, or the band heard from its door (the row's heard mark). A room never
+      // entered, nothing heard, is not one the page can lead round (Guarded.keeper reads the room been to):
+      // Cloudtower's ring-room, its wyvern grave since the reckoning plays plain blows too (OR-10310), first gone into.
+      const known = !!to && (a.marks.some(m => m.kind === 'heard')
+        || c.world.test(ModuleWriter.call('been', c.playerActor ?? 'party', to)));
+      const band = known && !named.has(to) && Guarded.bands(c, to).find(g => !Knowing.tolerates(c, g) && !named.has(g)
         && DangerSense.grave.has(DangerSense.there(c, g)?.danger ?? 'slight'));
       return band ? [`gold on ${a.label}, into ${Guarded.named(c, band)}, a fight beyond the company`] : [];
     });
