@@ -229,6 +229,19 @@ export class CharacterSheets {
     return t && access && of && of !== 'all' ? { specialty: { name: t.name, about: t.description ?? '', of,
       prayers: access.tradition === 'divine' } } : {};
   }
+  // What an armour class is made of, from the fight's own reckoning (Fighting.armorParts), lower the harder to strike:
+  // ": 10, less 3 for the ring mail and 3 for Dexterity, 1 for what else they have" (OR-10211: ring mail read 5 on
+  // one sheet and 3 on a hireling's, the wearers' Dexterity and an elf's agility unsaid).
+  private static armourMade(combatant: Parameters<typeof Fighting.armorParts>[0], worn?: string): string {
+    const p = Fighting.armorParts(combatant), less = [p.armour ? `${p.armour} for ${worn ? `the ${worn}` : 'armour'}`
+      : '', p.hide ? `${p.hide} for the hide` : '', p.dexterity > 0 ? `${p.dexterity} for Dexterity` : '',
+    p.effects < 0 ? `${-p.effects} for what else they have` : ''].filter(Boolean);
+    const more = [p.dexterity < 0 ? `${-p.dexterity} for Dexterity` : '', p.effects > 0 ? `${p.effects} for what else`
+      : ''].filter(Boolean);
+    if (!less.length && !more.length) { return ''; }
+    return `: 10${less.length ? `, less ${this.and(less)}` : ''}${more.length ? `, more ${this.and(more)}` : ''}`;
+  }
+  private static and(xs: string[]): string { return xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)!}` : xs[0]!; }
   // How the member fights and is fought: what they strike with and what a blow does, what they need on the die to
   // land one, and what a common foe needs to land one on them.
   static fighting(catalog: ItemCatalog, c: Creature): Bearing[] {
@@ -248,7 +261,8 @@ export class CharacterSheets {
         + `${bonus > 0 ? ` + ${bonus}` : bonus < 0 ? ` - ${-bonus}` : ''}${added} ${weapon.type}`
         + `${weapon.damageBonus !== undefined && bonus < 0 ? ' (minimum 1)' : ''}` },
       { label: 'To land a blow', value: `${Math.max(2, unarmoured)} or more on the die against someone unarmoured` },
-      { label: 'Armour', value: `${worn ? catalog.get(worn.definition).name : 'none'} (armour class ${ac})` },
+      { label: 'Armour', value: `${worn ? catalog.get(worn.definition).name : 'none'} (armour class ${ac}${
+        this.armourMade(combatant, worn ? catalog.get(worn.definition).name.toLowerCase() : undefined)})` },
       { label: 'To be struck', value: `a common foe needs ${Math.min(20, Math.max(2, Fighting.thac0(1) - ac))} or more` },
       ...this.quick(f), ...this.proof(f),
       { label: 'Hit points', value: `${c.state.hp} of ${f.maxHp}` }, ...this.drained(catalog, c, f.level),

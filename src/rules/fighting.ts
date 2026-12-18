@@ -57,11 +57,17 @@ export class Fighting {
   }
   // Descending armour class: 10, less the body armour's ac, plus `ac` effects, less the defender's DEX modifier.
   static armorClass(defender: Combatant): number {
+    const p = this.armorParts(defender);
+    return 10 - p.armour - p.hide + p.effects - p.dexterity;
+  }
+  // What it is made of, one reckoning for the fight and every page that says it (OR-10211: ring mail read armour class
+  // 5 on one sheet and 3 on another, the wearers' Dexterity and an elf's agility unsaid).
+  static armorParts(defender: Combatant): { armour: number; hide: number; effects: number; dexterity: number } {
     // Worn armour, or an armour of force where that is better (never both: the SRD's armour bonus does not stack).
     const armour = Math.max(defender.armorAc, defender.modifiers.force ?? 0);
     // Its hide beside it, or an enhancement of the hide where that is better (Barkskin's: never both).
     const hide = Math.max(defender.hide ?? 0, defender.modifiers.hide ?? 0);
-    return 10 - armour - hide + (defender.modifiers.ac ?? 0) - this.statMod(defender.dexterity);
+    return { armour, hide, effects: defender.modifiers.ac ?? 0, dexterity: this.statMod(defender.dexterity) };
   }
   // Fighting.attack: a d20 at or above THAC0 − AC − to-hit hits; a natural 1 always misses; 20 less the critical range
   // increase is a critical; a defender with evasion then rolls d20 at or above 20 − evasion to cancel the hit.
