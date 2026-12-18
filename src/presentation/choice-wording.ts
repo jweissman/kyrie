@@ -37,11 +37,14 @@ export class ChoiceWording {
     // 2). A hire says its own fee (its row's), and words that say the price already are not said twice.
     const fee = action.schema === 'recruit' ? 0 : this.fee(world, action, campaign.playerActor);
     if (fee > 0 && !name.includes(`${fee} coin`)) { name += ` · ${fee} coin`; }
-    // A check says how it looks to the one who would make it: likely, an even chance, beyond you; and one that cannot
-    // be tried again if it fails says so.
+    // A check says how it looks to the one who would make it: likely, an even chance, beyond you; who of the company
+    // makes it, where it is not the one who plays (OR-10164, OR-10272: "Tell Morrow he has no right" had rolled
+    // Wenna's persuasion, nothing on the row saying she would speak); and one that cannot be tried again if it fails
+    // says so.
     if (resolve?.name === 'check') {
-      const odds = this.odds(campaign, resolve);
-      name += `${odds ? ` · ${odds}` : ''}${this.final(action, campaign.module) ? ' · one try' : ''}`;
+      const odds = this.odds(campaign, resolve), by = this.maker(campaign, resolve);
+      name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
+        + `${this.final(action, campaign.module) ? ' · one try' : ''}`;
     }
     // Risking a hazard says what it would do to whoever goes first, once it is understood.
     const hurt = resolve?.name === 'expose' && action.schema === 'risk' ? this.hurt(campaign, action, resolve) : undefined;
@@ -127,11 +130,23 @@ export class ChoiceWording {
     return action.resolve?.name === 'check' ? this.chance(campaign, action.resolve) : undefined;
   }
   private static chance(campaign: Campaign, check: Call): Odds | undefined {
+    const at = this.made(campaign, check);
+    return at && Checks.odds(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
+  }
+  // Who of the company would make the check (Checks.maker, as the roll finds them), by the first of their names, where
+  // it is not the one who plays and the company is more than one.
+  private static maker(campaign: Campaign, check: Call): string | undefined {
+    const at = this.made(campaign, check), player = campaign.readout.partyIds[0];
+    if (!at || at.company.length < 2) { return undefined; }
+    const c = Checks.maker(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
+    return c && c.id !== player ? c.name.split(/[ ,]/)[0] : undefined;
+  }
+  // What a check is made by and against, as it stands: the company, its skill, how hard, and what it rests on.
+  private static made(campaign: Campaign, check: Call) {
     const read = campaign.readout, company = read.creatures.filter(c => read.partyIds.includes(c.id));
     const hard = Checks.known(check.args[2]!, id => Checks.measured(id,
       { world: campaign.world, catalog: campaign.catalog, creatures: read.creatures, actors: campaign.actors }));
-    const rests = Checks.rests(campaign.world, check.args[1]!);
-    return hard === undefined ? undefined
-      : Checks.odds(campaign.catalog, company, Checks.skill(check.args[1]!), { difficulty: hard, rests });
+    return hard === undefined ? undefined : { company, skill: Checks.skill(check.args[1]!), difficulty: hard,
+      rests: Checks.rests(campaign.world, check.args[1]!) };
   }
 }
