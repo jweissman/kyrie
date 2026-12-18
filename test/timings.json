@@ -1540,7 +1540,7 @@
     "test/small/families-carried.test.ts": 4364,
     "test/small/fate-chain-lint.test.ts": 494,
     "test/small/fault-boundary.test.ts": 5043,
-    "test/small/feat-told.test.ts": 1170,
+    "test/small/feat-told.test.ts": 1600,
     "test/small/feature-census.test.ts": 646,
     "test/small/feature-files.test.ts": 406,
     "test/small/feature-map-page.test.ts": 961,

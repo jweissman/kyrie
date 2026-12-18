@@ -60,6 +60,8 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Query holding(a: group, k: itemkind) means memberOf(?m, a) and ownedItem(?i, ?m) and itemKind(?i, k).
   // Carrying a particular thing: this key, not any key.
   Query carries(a: group, i: entity) means memberOf(?m, a) and ownedItem(i, ?m).
+  // A kind of thing any of the company carries (a crowbar): what a change was done with, told so (OR-10195).
+  Query carriesKind(a: group, k: entity) means memberOf(?m, a) and ownedItem(?i, ?m) and itemKind(?i, k).
   // What a way or a change needs: a skill, a kind of thing, or one particular thing.
   Query meets(a: group, n: entity) means capable(a, n) or holding(a, n) or carries(a, n)
     or (following(a, ?l) and holding(?l, n)).

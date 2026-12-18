@@ -209,7 +209,7 @@
   "knowledge-door.[\"src/narrative/telling.ts\",\"creatures\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/narrative/telling.ts\",\"facts\"]": {"direction":"min","value":11},
   "knowledge-door.[\"src/narrative/telling.ts\",\"rules\"]": {"direction":"min","value":1},
-  "knowledge-door.[\"src/narrative/telling.ts\",\"world\"]": {"direction":"min","value":14},
+  "knowledge-door.[\"src/narrative/telling.ts\",\"world\"]": {"direction":"min","value":12},
   "knowledge-door.[\"src/narrative/voice-context.ts\",\"creatures\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/narrative/voice-context.ts\",\"facts\"]": {"direction":"min","value":14},
   "knowledge-door.[\"src/narrative/voice-context.ts\",\"rules\"]": {"direction":"min","value":2},

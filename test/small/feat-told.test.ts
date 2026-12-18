@@ -63,3 +63,32 @@ describe('a calling\'s own act', () => {
     expect(feat?.text).not.toMatch(/Samwise/);
   });
 });
+
+// A tool the company carries, of those a change could be done with, is what did it, and is told (OR-10195; the
+// impatient presser's first run, impatient-presser-v3-1, P145): the shaft head's wheel "needing brawn or crowbar" was
+// freed "You set your shoulder to it" while Tam carried Aled's iron bar, a crowbar, that a notebook said would free it.
+describe('a change made with a tool carried', () => {
+  const wheel = `
+    Place head "the shaft head" is room at 0, 0.
+    Thing wheel "the winding wheel" at head {
+      State seized "The wheel is seized.".
+      State turning "The wheel turns.".
+      Change free "Work the seized wheel free" from seized to turning needing brawn or crowbar.
+    }
+    Item bar "an iron bar" is crowbar at head.
+    Company party "You" of 1 at head.
+    Goal false.`;
+  it('is told as done with it, not by shoulder', async () => {
+    const t = await start(wheel, { horizon: ['probing', 'belongings'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+    t.journey.give('t__bar');
+    await t.perform('change_thing(t__wheel_free)');
+    const feat = (t.campaign.history.at(-1)?.voiced ?? []).find(v => v.kind === 'feat');
+    expect([feat?.id, feat?.text]).toEqual(['feat.crowbar.1',
+      'You get the bar under it and lean your weight on the end. It gives with a groan that carries.']);
+  });
+  it('is told by shoulder where no tool is carried', async () => {
+    const t = await start(wheel, { horizon: ['probing', 'belongings'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+    await t.perform('change_thing(t__wheel_free)');
+    expect((t.campaign.history.at(-1)?.voiced ?? []).find(v => v.kind === 'feat')?.id).toMatch(/^feat\.brawn\./);
+  });
+});

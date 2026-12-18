@@ -91,13 +91,21 @@ export class Telling {
   // playtest, 13 November: BP-06). Which skill, of those it needs, is the first that is one.
   private static feat(campaign: Campaign, event: CampaignEvent): Happening[] {
     const how = /^change_thing(?:_spending|_paying)?\(([^)]*)\)/.exec(event.action)?.[1]?.split(',')[1]?.trim();
-    if (!how || event.result !== 'success' || !campaign.world.relates('needs')) { return []; }
-    const byId = EntityIndex.of(campaign.world.module.entities).byId;
-    const skill = campaign.world.related('needs').find(r => r.args[0] === how && byId.get(r.args[1]!)?.type === 'capability');
+    const w = campaign.world;
+    if (!how || event.result !== 'success' || !w.declares('needs')) { return []; }
+    const byId = EntityIndex.of(w.module.entities).byId, needs = w.related('needs').filter(r => r.args[0] === how);
+    // A tool the company carries, of those it could be done with, is what did it, and is told: a wheel freed "by
+    // shoulder" while Tam carried the iron bar a notebook said would free it (OR-10195; impatient-presser-v3-1, P145).
+    const tool = w.declares('carriesKind') ? needs.find(r => Telling.tools.has(r.args[1]!)
+      && w.test(ModuleWriter.call('carriesKind', campaign.playerActor ?? 'party', r.args[1]!))) : undefined;
+    if (tool) { return [{ kind: 'feat', object: tool.args[1]!, cause: event.action }]; }
+    const skill = needs.find(r => byId.get(r.args[1]!)?.type === 'capability');
     if (!skill) { return []; }
     const by = this.featBy(campaign, skill.args[1]!);
     return [{ kind: 'feat', object: skill.args[1]!, cause: event.action, ...by ? { actor: by } : {} }];
   }
+  // The tools a feat is told by, where the company carries one (data/voice/feat.json's lines for them).
+  static readonly tools: ReadonlySet<string> = new Set(['crowbar']);
   // Who of the company did it: the one who plays where they bring the skill (or nobody does: a thing carried, a skill
   // granted); else the companion who brings it, told as theirs. The tinker's daughter picked the corn-store's lock and
   // it was told "You take your time over it, by feel" (cold play 9, GR-19).

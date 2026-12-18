@@ -6,6 +6,7 @@
     { "id": "feat.lockwork.2", "when": { "capability": "lockwork", "by": "you" }, "text": "It is an old, stiff lock. You work it by feel, and it turns at last with a crack like a knuckle." },
     { "id": "feat.lockwork.3", "when": { "capability": "lockwork", "by": "you" }, "text": "The wards are crude and the spring tired. A pin, a held breath, and it turns." },
     { "id": "feat.brawn.1", "when": { "capability": "brawn", "by": "you" }, "text": "You set your shoulder to it and heave. It gives with a groan that carries." },
+    { "id": "feat.crowbar.1", "when": { "capability": "crowbar", "by": "you" }, "text": "You get the bar under it and lean your weight on the end. It gives with a groan that carries." },
     { "id": "feat.brawn.2", "when": { "capability": "brawn", "by": "you" }, "text": "It holds, then gives all at once, with a crack anyone near will hear." },
     { "id": "feat.lore.1", "when": { "capability": "lore", "by": "you" }, "text": "The letters are worn shallow, but you know them from older books, and read them." },
     { "id": "feat.lore.2", "when": { "capability": "lore", "by": "you" }, "text": "It takes a finger along each line, but you were taught the old hand, and it gives up its sense." },
