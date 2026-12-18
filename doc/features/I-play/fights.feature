@@ -721,3 +721,18 @@ Feature: Fights that cost
     Spec: test/features/conflict/fights-turn.pin.test.ts
     In: Conflict › A fight blows cannot win has a turn in it
     Test: says nothing where two blows landed whole, and names one of a people
+
+  Scenario: never says nothing more is open where a way on into the workings is offered
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › One fact, one reckoning
+    Test: never says nothing more is open where a way on into the workings is offered
+
+  Scenario: says why the goblins' forecast changed, on every surface that names them, from one reckoning
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › One fact, one reckoning
+    Test: says why the goblins' forecast changed, on every surface that names them, from one reckoning
+
+  Scenario: says a light lit changed what is heard beyond the crossing
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › One fact, one reckoning
+    Test: says a light lit changed what is heard beyond the crossing
