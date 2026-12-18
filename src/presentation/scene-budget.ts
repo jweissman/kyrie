@@ -1,4 +1,5 @@
-import type { Leaf } from './narrator';
+import type { Leaf, ExchangeLine } from './narrator';
+import type { CampaignEvent } from '../campaign/campaign-types';
 import { Sentences } from './sentences';
 
 // What a scene tells at a glance, held to a budget (Mission 21: "a three-sentence initial narration budget, including
@@ -109,6 +110,15 @@ export class SceneBudget {
     const spent = arrival.filter(l => !told.unsaid.includes(l.text)).reduce((n, l) => n + SceneBudget.count(l.text), 0);
     const budget = SceneBudget.compose(lines, Math.max(lead, SceneBudget.sentences - spent - always));
     return { ...budget, held: [...budget.held, ...told.unsaid], ...told.unsaid.length ? { unsaid: told.unsaid } : {} };
+  }
+  // What came of coming here, as the glance may hold it: one who joins or leaves the company on the way is told by the
+  // world's words that say so, never held for a look (careful-reader-v3-4, P105: Wenna's parting at the mill had been
+  // held behind the store come to, and she was gone from the company without a word; OR-10154).
+  static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[]):
+    { text: string; kind: string }[] {
+    const kept = (event.consequences ?? []).some(o => o.kind === 'joined' || o.kind === 'parted');
+    return lines.filter(l => l.kind !== 'roll' && l.kind !== 'fight')
+      .map(l => kept && l.source?.startsWith('rule:') ? { ...l, kind: 'change' } : l);
   }
   // Which lines of what came of coming here the glance tells: the first, any that is not the telling of it (a change,
   // a revelation, a turn of a fight), and the rest while room is left.

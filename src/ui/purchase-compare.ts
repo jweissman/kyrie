@@ -19,9 +19,12 @@ export class PurchaseCompare {
     if (!worn || !had) { return ''; }
     const [mine, theirs] = [this.strength(it), this.strength(had)];
     if (mine === undefined || theirs === undefined) { return ''; }
-    const yours = `your ${names.get(worn) ?? had.name.toLowerCase()}`.replace(/^your (a|an|the) /, 'your ');
+    const yours = this.yours(names.get(worn) ?? had.name.toLowerCase());
     return mine > theirs ? `better than ${yours}` : mine < theirs ? `worse than ${yours}` : `as good as ${yours}`;
   }
+  // A thing worn, as the comparison names it: "your" once, a thing of the company's own named "your shortbow" already
+  // (careful-reader-v3-4, P113: "as good as your your shortbow", OR-10161).
+  static yours(name: string): string { return `your ${name}`.replace(/^your (a|an|the|your) /i, 'your '); }
   // Armour by what it turns; a weapon by its die's average blow.
   private static strength(it: ItemDefinition): number | undefined {
     if (it.armorAc !== undefined || it.armor) { return it.armorAc ?? it.armor?.ac; }

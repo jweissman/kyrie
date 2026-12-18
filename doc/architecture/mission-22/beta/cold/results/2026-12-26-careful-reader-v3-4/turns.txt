@@ -1,0 +1,136 @@
+> look
+> look
+> shot
+> press A woman
+> press The Fox
+> press The Lantern
+> press The Lantern
+> press Hero
+> press Aristocrat
+> press Prince
+> press Hero
+> press Hero
+> press Ranger: what it is
+> press #13
+> press Gytha
+> shot
+> press Gytha
+> hold Set out into Greengrove
+> shot
+> press Talk to Wenna
+> press Ask Wenna about Morrow
+> press Ask Wenna Hale to go on
+> press toll-silver
+> press Ask Wenna Hale to go on
+> press how you came
+> press who she is
+> press Take your leave
+> press Turn your back
+> press Strike a match
+> shot
+> press Feel through the straw
+> press Ask Wenna how to get out
+> look
+> press Ask Wenna Hale to go on
+> press Take your leave
+> press Your character
+> press #1
+> press Bank the fire
+> press Take Kell
+> press The lenses
+> press Search
+> press Search here
+> press To the wheel-race cellar
+> press Cut Aled
+> press Gather up
+> press Your character
+> press #1
+> press Attack the race rats
+> shot
+> press Shoot
+> press #4
+> press Attack with the light flail
+> press Attack with the light flail
+> press Go on
+> press Take the iron bar
+> press Lever up
+> press Cut the bell-rope
+> press The lenses
+> press Talk: who is here
+> press Aled Hale
+> press Take your leave
+> press Talk: who is here
+> press Wenna Hale
+> press Ask Wenna what now
+> press Ask again
+> press Take your leave
+> press Up to the mill yard
+> press The lenses
+> press Tell Morrow he has no right
+> press Abilities
+> press Ensnare
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Attack with the handaxe
+> press Shoot
+> press Attack with the light flail
+> press Shoot
+> press Attack with the handaxe
+> press Attack with the light flail
+> press Shoot
+> press Let Wenna Hale fight
+> press Let Aled Hale fight
+> press Other
+> press Back
+> press Abilities
+> press Ensnare
+> press Attack with the handaxe
+> press Shoot
+> press Attack with the handaxe
+> press Shoot
+> press Attack with the handaxe
+> press More…
+> press Other
+> press Defend
+> press Attack with the handaxe
+> press Shoot
+> press Attack with the handaxe
+> press Go on
+> press The lenses
+> press Talk: who is here
+> look
+> press #1
+> press Take your leave
+> press Look
+> press Your character
+> look
+> press #25
+> press #1
+> press The lenses
+> press Sit in the straw
+> press The lenses
+> press Wait
+> press Wait an hour
+> press Wait and watch
+> press The lenses
+> press Talk to Wenna
+> press Take your leave
+> press Rest six hours
+> press Climb out
+> press Talk to Myriil
+> press Something else
+> press Ask what you owe
+> press Ask what the matter
+> press Ask Myriil to go on
+> press where a person finds
+> press Something else
+> press Trade
+> press Bandages
+> look
+> press Back
+> press Take your leave
+> press Tend Gytha
+> press To the mill yard
+> press Talk to Wenna
+> press Take your leave
+> shot

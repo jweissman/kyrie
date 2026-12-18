@@ -79,6 +79,12 @@ export class Interruption {
       : `${plural ? 'go' : 'goes'} away`;
     return `${who.charAt(0).toUpperCase()}${who.slice(1)} ${said}.`;
   }
+  // A rest broken off says so before what broke it, for what it did not mend (careful-reader-v3-4, P104: broken by the
+  // hanging, a rest had left one hit point and no word why).
+  static readonly unrested = 'Your rest is broken.';
+  static cutShort(action: Operator, why: string): string {
+    return action.resolve?.name === 'recover' ? `${this.unrested} ${why}` : why;
+  }
   // What broke off a long activity is what is told; the time it ran is the clock's to say.
   static told(_watch: Watch, why: string, _elapsed: number): string { return why; }
   // The other groups where the company is.
