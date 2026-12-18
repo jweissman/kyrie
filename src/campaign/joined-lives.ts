@@ -2,6 +2,7 @@ import { EntityIndex, type World } from 'kyr-lang';
 import type { CreatureStore } from '../creature-store';
 import type { Creature } from '../creature';
 import type { CampaignActor } from './definition';
+import { RuleConstants } from '../ports/rule-constants';
 
 // A group with none of its own left whose people joined a company (Membership: joinedAs): their bodies in it, which
 // its life is read by (CreatureFacts.group). Its members gone into the company had left it none, and it was said dead
@@ -15,6 +16,15 @@ export class JoinedLives {
       const body = f.args[1] === actor.id ? index.byId.get(f.args[0]!)?.creatureId : undefined;
       return body ? JoinedLives.peek(store, body) : [];
     });
+  }
+  // Whether the group lives, by its bodies (or, with none of its own, by theirs in the company). One of the company
+  // down is not dead (OR-10070): fallen and not slain, they are still to be tended, so the world holds dead only for
+  // the killed (a foe at no hit point is; one of the company, when the care rules slay them). An observation reading
+  // dead had told Aled Hale hanged from his wheel while he lay down in the company, "Tend Aled Hale" the gold.
+  static alive(actor: CampaignActor, members: readonly Creature[], joined: readonly Creature[]): boolean {
+    const bodies = members.length ? members : joined, tended = !!actor.player || !members.length;
+    const slain = RuleConstants.combat.ids.slain;
+    return bodies.some(c => c.state.hp > 0 || (tended && !c.state.conditions.some(s => s.id === slain)));
   }
   private static peek(store: CreatureStore, id: string): Creature[] {
     try { return [store.peek(id)]; } catch { return []; }

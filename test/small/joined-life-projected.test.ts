@@ -9,11 +9,12 @@ import { CreatureFacts } from '../../src/campaign/creature-facts';
 import type { CampaignActor } from '../../src/campaign/definition';
 
 // A group whose people joined the company lives by their bodies in it (JoinedLives), and dies with them: a recruit
-// killed while travelling with the company leaves their group dead (OR-8744). The kept projection had read such a
-// group again only for its own members, of whom it has none, so its death was never written, and the game kept in the
-// deep did not open again (CreatureFacts.saved: "Inconsistent saved creature facts").
+// killed (slain: down is not dead, OR-10070) while travelling with the company leaves their group dead (OR-8744). The
+// kept projection had read such a group again only for its own members, of whom it has none, so its death was never
+// written, and the game kept in the deep did not open again (CreatureFacts.saved: "Inconsistent saved creature facts").
 describe('a group that joined the company, projected by its bodies there', () => {
-  it('is written dead when its last body in the company dies, as everyone projected again would have it', () => {
+  it('is written dead when its last body in the company is slain, never while it lies down, as projected again',
+    () => {
     const module = ModuleParser.parse(`Module m "M" { Place yard "the yard" is room. Entity party: group "You".
       Relation at(entity, place). Relation memberOf(member, group). Relation joinedAs(member, group).
       Relation travelsWith(group, group). Relation dead(group). Relation able(group). Measure quantity(group, good).
@@ -33,12 +34,22 @@ describe('a group that joined the company, projected by its bodies there', () =>
     const actors = Membership.live(base, current).actors, projection = new Projection();
     world = projection.refresh(world, actors, store);
     expect(world.holds(World.key({ kind: 'call', name: 'dead', args: ['hal'] }))).toBe(false);
-    // Hal falls in the company (as in a fight in the deep): the company's records change, Hal's group's do not.
-    const lease = store.acquire(['hal_body']);
-    try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
-    world = projection.refresh(world, actors, store);
-    expect(Projection.against(world, actors, store)).toMatchObject({ missing: [], extra: [] });
-    expect(world.holds(World.key({ kind: 'call', name: 'dead', args: ['hal'] }))).toBe(true);
-    expect(CreatureFacts.saved(world, actors, store)).toBe('same');
+    // Hal falls in the company (as in a fight in the deep): the company's records change, Hal's group's do not. Down,
+    // he is still to be tended, and not dead (OR-10070); slain, he is.
+    const fall = (slain: boolean) => {
+      const lease = store.acquire(['hal_body']);
+      try {
+        const hal = lease.creatures[0]!;
+        hal.state.hp = 0;
+        if (slain) { hal.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' }); }
+        lease.commit(lease.creatures);
+      } finally { lease.release(); }
+      world = projection.refresh(world, actors, store);
+      expect(Projection.against(world, actors, store)).toMatchObject({ missing: [], extra: [] });
+      expect(CreatureFacts.saved(world, actors, store)).toBe('same');
+      return world.holds(World.key({ kind: 'call', name: 'dead', args: ['hal'] }));
+    };
+    expect(fall(false)).toBe(false);
+    expect(fall(true)).toBe(true);
   });
 });
