@@ -1580,3 +1580,8 @@ Feature: Adventures and their endings
       people's pursuits run from the start | the World/maturity helper, 24 December (heads-1224)
     Status: open (24 Dec)
     When: M22-beta, World
+
+  Scenario: a life on talirawe with the map carried is led by the page to no way beyond the hex
+    Spec: test/features/world/the-town-leads-out.pin.test.ts
+    In: World › The town leads out
+    Test: a life on talirawe with the map carried is led by the page to no way beyond the hex
