@@ -457,7 +457,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "Lusk comes down with a spare quarter-pole and the carrier's back door off its hinges, and you lash them into a sledge, and Billie brings Bucephalus in his harness; and you get the tortoise onto it with a cabbage, and Bucephalus looks round at what he is being asked to pull, and sighs through his nose, and pulls it. Up the street, over the cobbles, in at the gate, in an hour, with Billie walking at his head saying 'Good lad' as if to a duke.".
     Otherwise "Lusk comes down with a spare pole and the carrier's door, and the sledge you lash together comes apart at the first cobble, and the tortoise walks off it in disgust toward the carrier's wife's last row of beans.".
   }
-  Action carry_tortoise "Ask Honoria to carry the tortoise up to the circus" at carrier_c {
+  Action carry_tortoise "Send for Honoria to carry the tortoise home" at carrier_c {
     Time 3.
     Requires at(methuselah, site) and tortoiseBought(actor) and here(tober_c) and regard(honoria) >= 1 and not tortoiseHome(wapshotts) and not honoriaBack(wapshotts).
     On success { Assert tortoiseHome(wapshotts). Assert honoriaBack(wapshotts). Set backDay(wapshotts) to day(clock). }

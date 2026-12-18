@@ -92,6 +92,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "They do not like it. One by one the barred heads lower, and the pack goes out of the hollow by the dry stream-bed like water running out of a basin, clicking, its tails out straight. The bare earth where it lay is yours, and you know, quite clearly, that you have made an enemy of the hollow.".
   }
   Action sit_with_hooks "Ask Mumchance to sit down alone in the middle of the hollow" at hook_den {
+    Speaker mumchance.
     Requires mumchanceAboard(wapshotts) and (mumYes(wapshotts) or mumMatters(wapshotts)) and at(hook_claws, hook_den) and not tolerates(hook_claws, actor).
     Time 0.
     On success { Assert tolerates(hook_claws, actor). }
@@ -121,6 +122,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Otherwise "The cow has an exact idea of how far away you are, and it is not as far as you thought.".
   }
   Action sit_with_herd "Ask Mumchance to sit by the calf" at plain_mid before three_horns {
+    Speaker mumchance.
     Requires mumchanceAboard(wapshotts) and (mumNo(wapshotts) or mumMatters(wapshotts)) and not tolerates(three_horns, actor).
     Time 0.
     On success { Assert tolerates(three_horns, actor). }

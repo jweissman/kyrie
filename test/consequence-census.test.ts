@@ -28,8 +28,9 @@ const reference = PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human
 // The speech census over it (OR-9500): acts that address a person outside their talk, a ratchet that only falls. It
 // stood at 24 (28 addressed, 13 of them the rules') before the rules' words to a person were said in the talk of
 // whoever they bind (speech-1223): their 9 left it, and the 4 kept outside each say why (SpeechCensus.kept). What is
-// left is the authored acts', each to be made a topic or an act `with` its speaker.
-const speechMost = 15;
+// left was the authored acts' 15, each made an act `with` its speaker, or a deed its words now say, or kept outside a
+// talk with why (SpeechCensus.keptAuthored: OR-9641): none is left.
+const speechMost = 0;
 describe('the consequence census over the reference country', () => {
   it('holds every class below shared where it was, and fails at once on a new act of words alone', async () => {
     const { journey } = await reference;
@@ -51,6 +52,7 @@ describe('the consequence census over the reference country', () => {
     async () => {
       const counted = SpeechCensus.counted((await reference).journey.campaign.module);
       expect(counted.filter(a => a.kernel)).toEqual([]);
+      expect(counted.map(a => `${a.id}: ${a.label}`)).toEqual([]);
       expect(counted.length).toBeLessThanOrEqual(speechMost);
     }, 60000);
 });

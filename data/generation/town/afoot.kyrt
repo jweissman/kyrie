@@ -111,7 +111,7 @@
     Says "'Him? He'd lie about the weather while it rained on him. He owes half the town at dice.'".
     On discuss { Assert knows(actor, {s}_enc_liar). }
   }
-  Action {s}_enc_unmask(actor: group, site: place) "Tell the watchman his bite is a dog's" {
+  Action {s}_enc_unmask(actor: group, site: place) "Tell the watchman his bite is a dog's" with {s}_enc_guard {
     Requires able(actor) and at(actor, site) and at({s}_enc_guard, site) and knows(actor, {s}_enc_lie) and not {s}_enc_exposed(actor).
     Time 10 minutes.
     On success { Assert {s}_enc_exposed(actor). Increase quantity(actor, gold) by 3. }

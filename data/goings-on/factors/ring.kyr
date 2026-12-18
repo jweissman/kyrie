@@ -114,7 +114,7 @@ Module factors "The factor who buys old bronze" {
     Pleads "The man in the good coat slides down the crate with a hand on his side. 'The book,' he says. 'The desk. Take it. I'm not paid for this.'".
   }
   // What he gives up, whatever the price: the Principal goes round, and a lit lamp in the gable at the Ness says he is in.
-  Action lt_bribe(actor: group, site: place) "Offer {lieutenant} twenty coin to say where the Principal is" before lieutenant {
+  Action lt_bribe(actor: group, site: place) "Offer {lieutenant} twenty coin to say where the Principal is" with lieutenant {
     Requires temper(lieutenant) == 1 and quantity(actor, gold) >= 20 and not toldPrincipal(lieutenant) and able(lieutenant).
     Time 1.
     On success { Decrease quantity(actor, gold) by 20. Increase quantity(lieutenant, gold) by 20. Assert tolerates(lieutenant, actor). Assert toldPrincipal(lieutenant). Assert talkedLieutenant(lieutenant). Assert knows(actor, principal_traced). }

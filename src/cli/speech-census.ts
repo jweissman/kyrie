@@ -22,10 +22,19 @@ export class SpeechCensus {
     face_down: 'said before a danger where it stands (OR-8662): no talk is held with a band that bars the way',
     pass_off: 'said before a danger where it stands (OR-8662): no talk is held with a band that bars the way',
   };
+  // The authored acts that stay outside a talk (OR-9641), by their name within their module (whatever the namespace
+  // their installation gives it), each with why.
+  static readonly keptAuthored: Readonly<Record<string, string>> = {
+    parley: 'called across to the band watching the way in (OR-8662): no talk is held with them until they let you by',
+    talk_toll: 'said before the band that holds the road (OR-8662): no talk is held with a band that bars the way',
+  };
   // Every act of the module that addresses someone outside their talk, the rules' own (kernel) and the authored.
   static census(module: Pick<Module, 'actions'>): Addressed[] {
     return module.actions.filter(a => this.outside(a)).map(a => ({ id: a.id, label: a.name,
-      kernel: !a.id.includes('__'), ...this.kept[a.id] ? { kept: this.kept[a.id] } : {} }));
+      kernel: !a.id.includes('__'), ...this.why(a.id) ? { kept: this.why(a.id) } : {} }));
+  }
+  private static why(id: string): string | undefined {
+    return id.includes('__') ? this.keptAuthored[id.slice(id.lastIndexOf('__') + 2)] : this.kept[id];
   }
   // What the ratchet counts: those addressed outside a talk with no reason given.
   static counted(module: Pick<Module, 'actions'>): Addressed[] { return this.census(module).filter(a => !a.kept); }

@@ -136,6 +136,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation jabTold(group).
   Query boutOpen(o: group, a: group) means inBout(o) and heckler(o) and at(a, ?r) and at(o, ?r) and not answered(a).
   Action answer_back(actor: group, foe: group, site: place) "Answer {foe} back, sharp, so the whole house hears it" {
+    Speaker foe.
     Time 1 minute.
     Requires able(actor) and company(actor) and at(actor, site) and boutOpen(foe, actor) and at(foe, site).
     Resolve check(actor, performance, dc_fair).

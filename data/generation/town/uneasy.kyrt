@@ -169,6 +169,7 @@
     Result "'Twelve, as I swore,' says Garrick Thorne. He lays a card on the coins: Time. 'I have had my share. Not a word, ever.' He goes out with the pelts to cheering.".
   }
   Action {t}_th_tell "Tell the children on the green the truth about the wolves" at {t}_green {
+    Speaker {t}_th_wat.
     Requires inDebtTo({t}_th_garrick, actor) and not able({t}_th_wolves) and not dark().
     Time 10 minutes.
     On success { Set owes({t}_th_garrick, actor) to 0. Retract inDebtTo({t}_th_garrick, actor). Assert heardOf({t}_th_wat, {t}_th_shakes). }

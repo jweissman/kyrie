@@ -19,7 +19,7 @@ Module silent_lord "The silent lord" {
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(porter, gold) by 3. Assert night_open(house). }
     Result "The porter says nothing, and the three crowns go in through the grating and do not come back. The wicket opens. 'You were never here,' he says, 'but mind the dogs.'".
   }
-  Action ask_wicket "Ask the porter to let you out by the wicket" at gatehouse before porter {
+  Action ask_wicket "Ask the porter to let you out by the wicket" at gatehouse with porter {
     Requires (hour(clock) >= 21 or hour(clock) < 6) and not night_open(house).
     Time 2 minutes.
     Resolve check(actor, persuasion, dc_easy).

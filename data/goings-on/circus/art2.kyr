@@ -54,6 +54,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Otherwise "An hour of voices, and every one of them comes out as you doing a voice. 'You're listening to yourself,' says Mother Pell. 'Listen to them. Tomorrow.'".
   }
   Action learn_reversal(actor: group, site: place) "Ask Pell and Fell to teach you the mirror-door together" before mumchance {
+    Speaker motherpell.
     Time 12.
     Requires at(motherpell, site) and pellAndFellMet(mumchance) and riposteLearned(actor) and echoLearned(actor)
       and not reversalLearned(actor) and triedReversalDay(actor) < day(clock).

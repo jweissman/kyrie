@@ -246,7 +246,7 @@
   // are there to lend it; rowed out, the water as the hour has it, the evening best; a line over the side once, and
   // the fish left on the jetty for them. Once lent, the boat is the company's to take out without asking again.
   Relation {s}_ws_lent(group). Relation {s}_ws_rowed(group). Relation {s}_ws_fished(group).
-  Action {s}_ws_borrow "Ask {{r}} for the loan of a boat" at {s}_waterside {
+  Action {s}_ws_borrow "Ask {{r}} for the loan of a boat" at {s}_waterside with {r} {
     Requires at({r}, {s}_waterside) and not {s}_ws_lent(actor).
     Time 10 minutes.
     On success { Assert {s}_ws_lent(actor). }

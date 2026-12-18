@@ -307,7 +307,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Says "Billie's jaw sets. 'I think,' she says, 'that a beast in a box is a sad thing and a beast in a dirty box is a wicked one, and that the Colonel has never in his life cleaned out a box.' She goes on grooming. 'If he does it, I'll keep them. Somebody has to. They'll be kept right, or I'll go. And anything that talks back,' she says, 'talks to me first.'".
     On discuss { Increase regard(billie) by 1. }
   }
-  Action pat_bucephalus(actor: group, site: place) "Offer Bucephalus the heel of a loaf" {
+  Action pat_bucephalus(actor: group, site: place) "Hold out the heel of a loaf to Bucephalus" {
     Time 0.
     Requires able(actor) and at(actor, site) and at(bucephalus, site) and not patted(bucephalus).
     On success { Assert patted(bucephalus). Increase regard(billie) by 1. }

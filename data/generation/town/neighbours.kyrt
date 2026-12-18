@@ -469,7 +469,7 @@
   // visit offers the hand alone, one row among the house's few).
   Relation {t}_reading(group). Relation {t}_read(group). Measure {t}_past(group). Measure {t}_now(group). Measure {t}_come(group).
   Measure {t}_turn(group). Relation {t}_told_past(group). Relation {t}_told_now(group). Relation {t}_told_come(group). Measure {t}_omen(group). Measure {t}_ill(group).
-  Action {t}_cards_read "Ask Morwen Ashlock to read the old cards for you, a penny" at {t}_taproom {
+  Action {t}_cards_read "Ask Morwen Ashlock to read the old cards for you, a penny" at {t}_taproom with {t}_morwen {
     Requires at({t}_morwen, {t}_taproom) and not state({t}_cards, dealt) and not {t}_cards_caught(actor) and not {t}_read(actor) and ({t}_cards_won(actor) or {t}_cards_lost(actor) or {t}_cards_laid(actor)) and quantity(actor, gold) >= 1.
     Time 1.
     On success { Decrease quantity(actor, gold) by 1. Assert {t}_reading(actor). Assert {t}_read(actor). Retract {t}_told_past(actor). Retract {t}_told_now(actor). Retract {t}_told_come(actor). Set {t}_past(actor) to (dice({t}_cards) - 1) * 7 / 100 + 1. Set {t}_now(actor) to (dice({t}_morwen) - 1) * 7 / 100 + 8. Set {t}_come(actor) to (dice({t}_hand) - 1) * 7 / 100 + 15. Set {t}_turn(actor) to dice({t}_hands). }
