@@ -11,6 +11,7 @@ import type { ExchangeLine } from '../../src/presentation/narrator';
 import { ToldConsequences } from '../../src/presentation/told-consequences';
 import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
+import { BodyConsequences } from '../../src/campaign/body-consequences';
 
 // What a command did to the company's bodies is told from its delta (OR-10210's first step; the owner's
 // asks/2026-12-26-structure.md, family 1): experience gained and a level waiting read from creatureXp
@@ -68,5 +69,51 @@ describe('the body told from the command\'s delta', () => {
       { kind: 'experience', who: 'tam', name: 'Tam', amount: 20, left: next + 10, handled: 'told' });
     lines[0]!.consequences = event.consequences;
     expect(untold(lines)).toEqual([]);
+  });
+});
+
+// Hit points moved by an act outside a fight are told by construction, the amount said (OR-10271; careful-reader-v3-6,
+// P107: a sprig of bay laid on Sibyl, 1 to 4 of 12): a health consequence of the command's delta (creatureHp), covered
+// by the part's own heal where it leaves them where the command did ("Sibyl recovers 4 HP (5 HP)."), else told by the
+// engine with the amount and where it leaves them; and the contract holds it in general, whatever moved them.
+const herbs = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Company party "You" of 1 at yard.
+  Person ysolde "Ysolde" at yard { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
+  Topic herbs with ysolde "Ask Ysolde for herbs" when true once {
+    Says "'Here,' says Ysolde.". On discuss { Give bay_gathered to actor. }
+  }
+  Goal false.`;
+describe('hit points moved outside a fight', () => {
+  it('are a health consequence, covered by the heal that told them, the contract held', async () => {
+    const t = await Tiny.start(herbs, { horizon: ['belongings'], party: [{ name: 'Sibyl', raceId: 'human',
+      classId: 'warrior' }] });
+    await t.play('^Ask Ysolde for herbs');
+    const c = t.campaign, me = c.readout.partyIds[0]!, lease = storeOf(c).acquire([me]);
+    try { lease.creatures[0]!.state.hp = 1; lease.commit(lease.creatures); } finally { lease.release(); }
+    c.refreshProjection(); t.look(true);
+    const walk = new ToldWalk(t.journey), tend = t.journey.choices().find(x => /^use_item\(/.test(x.command))!;
+    await walk.turn(() => t.journey.play(tend.label), tend.label);
+    const event = c.history.at(-1)!, hp = CreatureDelta.hp(EventDelta.of(event)).get(me)!;
+    expect(hp.before).toBe(1);
+    expect((event.consequences ?? []).filter(o => o.kind === 'health')).toEqual([{ kind: 'health', who: me,
+      name: 'Sibyl', amount: hp.after - 1, left: hp.after, most: 12, handled: 'covered' }]);
+    expect(walk.breaches).toEqual([]);
+  }, 20000);
+  it('are told with the amount where nothing of the part told them, and untold breaks the contract', async () => {
+    const t = await Tiny.start(herbs, { horizon: ['belongings'], party: [{ name: 'Sibyl', raceId: 'human',
+      classId: 'warrior' }] });
+    const c = t.campaign, me = c.readout.partyIds[0]!;
+    const event = { action: 'mend(party)', combat: [], changes: ['- creatureHp(' + me + ') = 1',
+      '+ creatureHp(' + me + ') = 4'] } as unknown as CampaignEvent;
+    event.consequences = BodyConsequences.of(EventDelta.of(event), storeOf(c), [me], []);
+    expect(event.consequences).toEqual([{ kind: 'health', who: me, name: 'Sibyl', amount: 3, left: 4,
+      most: 12, handled: 'told' }]);
+    const lines = ToldConsequences.lines(c, event);
+    expect(lines.map(l => l.text)).toEqual(['You recover 3 hit points (4 of 12).']);
+    expect(BodyContract.health(event, lines, [me])).toEqual([]);
+    expect(BodyContract.health(event, [], [me])).toEqual([`${me}'s hit points 1 to 4, told by no line with its amount`]);
+    expect(BodyContract.health({ ...event, consequences: [] }, [], [me]))
+      .toEqual([`${me}'s hit points 1 to 4, in the delta, with no consequence`]);
   });
 });

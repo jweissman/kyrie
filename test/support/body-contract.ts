@@ -12,6 +12,9 @@ import type { ToldBreach } from './told-contract';
 // acted in); a level earned by the experience gained (its threshold crossed) is said in the flow; and the coin moved
 // in the company's purses (creatureGold) is the coin its count was told to move (the purse's consequence). Each in
 // general, by the delta's names, so that a change of any of them with no line is untold, whatever wrote it.
+// And hit points moved by an act outside a fight (creatureHp, OR-10271; careful-reader-v3-6, P107): each with its
+// consequence, told by a line carrying it whose words say the amount, or by the part's own last heal or wound to them
+// that leaves them where the command did. A fight's are its blows' (ToldContract.wounds).
 export class BodyContract {
   static breaches(c: Campaign, event: CampaignEvent, lines: readonly ExchangeLine[]): ToldBreach[] {
     const delta = EventDelta.of(event), party = c.readout.partyIds, act = event.action;
@@ -25,8 +28,26 @@ export class BodyContract {
         if (why) { out.push(untold(why)); }
       }
     }
-    out.push(...this.levelled(c, event, lines).map(untold), ...this.coin(event, party).map(untold));
+    out.push(...this.levelled(c, event, lines).map(untold), ...this.coin(event, party).map(untold),
+      ...this.health(event, lines, party).map(untold));
     return out;
+  }
+  // Each of the company's hit points moved where the part is no fight, told with its amount.
+  static health(event: CampaignEvent, lines: readonly ExchangeLine[], party: readonly string[]): string[] {
+    const part = this.part(event);
+    if (part.some(e => e.type === 'initiative' || e.type === 'attack' || e.type === 'end')) { return []; }
+    return [...CreatureDelta.hp(EventDelta.of(event))].filter(([id]) => party.includes(id)).flatMap(([id, m]) => {
+      const amount = m.after - m.before, said = `${id}'s hit points ${m.before} to ${m.after}`;
+      const o = (event.consequences ?? []).find(x => x.kind === 'health' && x.who === id && x.amount === amount);
+      if (!o) { return [`${said}, in the delta, with no consequence`]; }
+      const last = part.findLast(e => (e.type === 'heal' || e.type === 'damage') && e.target === id);
+      if (o.handled === 'covered') {
+        return last && 'hp' in last && last.hp === m.after && last.visibility !== 'private' ? []
+          : [`${said}, covered by no heal or wound of the part`];
+      }
+      const line = lines.find(l => l.consequences?.includes(o));
+      return line?.text.includes(String(Math.abs(amount))) ? [] : [`${said}, told by no line with its amount`];
+    });
   }
   // A change of one of them, with its consequence, told by a line carrying it or covered by the part's events.
   private static told(event: CampaignEvent, lines: readonly ExchangeLine[],

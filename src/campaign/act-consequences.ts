@@ -17,7 +17,9 @@ import type { CombatEvent } from '../model';
 // - moved: the company come somewhere (at);
 // - fight-ended: a fight over, and how (its end event);
 // - experience, mana: one of the company's risen or fallen (amount, signed), and a level earned by it, not yet taken
-//   (level-ready): read from what the command changed of its creatures (BodyConsequences, OR-10210), by its creature.
+//   (level-ready): read from what the command changed of its creatures (BodyConsequences, OR-10210), by its creature;
+// - health: one of the company's hit points risen or fallen by an act outside a fight (amount, signed; left of most),
+//   read the same way (OR-10271): a fight's are its blows' (ToldContract.wounds).
 // Each carries how it is told (handled, see ConsequencePolicy): told by the engine's sentence after the act's own
 // (ToldConsequences), or covered by a line that tells it already (the fall, the end, the arrival, "learns", a
 // condition's words, the act's own words naming the thing or the one who joins, what is seen of a way opened). The
@@ -34,12 +36,14 @@ export type ActConsequence = (
   | { kind: 'moved'; to: string }
   | { kind: 'fight-ended'; outcome: string }
   | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
+  | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
   | { kind: 'level-ready'; who: string; name: string; level: number }) & { handled: Handling };
 export type ActConsequenceKind = ActConsequence['kind'];
 export type Thing = Extract<ActConsequence, { item: string }>;
 export type Person = Extract<ActConsequence, { kind: 'joined' | 'parted' }>;
 export type Held = Extract<ActConsequence, { of: string }>;
 export type Bodily = Extract<ActConsequence, { kind: 'experience' | 'mana' }>;
+export type Health = Extract<ActConsequence, { kind: 'health' }>;
 // What of the act is read beside its writes: its events, the things its own words name (said), and the relations it
 // wrote where it said words of its own (wrote: a topic's "Sib stays at the tally room" retracting travelsWith).
 // delta: the command's own (World.delta, OR-9505), carried live with it: what the act did is read from it, never from

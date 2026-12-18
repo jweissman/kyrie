@@ -169,16 +169,21 @@ export class ConsequencePolicy {
       default: return [];
     }
   }
-  // A creature's own state (CreatureDelta, OR-10214): its experience and mana, of one of the company, as its body's
-  // consequences tell them (BodyConsequences: told by the engine, or covered by the part's own events), else a foe's
-  // or the world elsewhere (silent); the rest told within another, as the creature's side of a change told already
-  // (merged): its hit points, slots, conditions and uses by the fight's lines and the condition's words (held by
+  // The creature measures its body's consequences tell, by the consequence's kind.
+  private static readonly bodies: Readonly<Record<string, ActConsequence['kind']>> = { creatureXp: 'experience',
+    creatureMana: 'mana', creatureHp: 'health' };
+  // A creature's own state (CreatureDelta, OR-10214): its experience, mana and hit points moved out of a fight
+  // (OR-10271), of one of the company, as its body's consequences tell them (BodyConsequences: told by the engine, or
+  // covered by the part's own events), else a foe's or the world elsewhere (silent); the rest told within another, as
+  // the creature's side of a change told already (merged): its hit points in a fight, slots, conditions and uses by
+  // the fight's lines and the condition's words (held by
   // ToldContract.wounds), its coin by the purse's count (quantity(actor, gold)), a thing it holds or wears by the
   // thing's own (ownedItem).
   private static bodily(name: string, who: string, consequences: readonly ActConsequence[]): ChangeClass {
-    if (name !== 'creatureXp' && name !== 'creatureMana') { return 'merged'; }
-    const kind = name === 'creatureXp' ? 'experience' : 'mana';
-    return consequences.some(c => c.kind === kind && c.who === who) ? 'told' : 'silent';
+    const kind = ConsequencePolicy.bodies[name];
+    if (!kind) { return 'merged'; }
+    const told = consequences.some(c => c.kind === kind && 'who' in c && c.who === who);
+    return told ? 'told' : kind === 'health' ? 'merged' : 'silent';
   }
   // The relations the engine tells, as the act's consequences say: a thing, a count, someone, a way, the company's
   // place; of the company's, told (or covered, or merged into a thing taken); of the world elsewhere, silent.
