@@ -21,6 +21,10 @@ export class RepeatGuard {
   static now(): number { return performance.now(); }
   // An act answered: the one a hand's next command is weighed against.
   answered(command: string) { this.last = { command, at: this.clock() }; }
+  // A command of the session's own between (a focus, an aim followed): no act, so none a press repeats, and itself
+  // never refused (asked to go on twice, a speaker's turns read one by one: Low Water's Isaura, whose second go on
+  // had been refused as a double press once a focus was taken for an act answered, OR-10201).
+  between() { this.last = undefined; }
   // The act last answered, to be taken back to where the act since is taken back (PlaySession.retract).
   mark() { return this.last; }
   back(last: ReturnType<RepeatGuard['mark']>) { this.last = last; }

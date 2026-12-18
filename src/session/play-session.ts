@@ -455,8 +455,9 @@ export class PlaySession {
     this.receipts.push(this.last.receipt(this.steps.length, done.result));
     // Back to back is with nothing between: a talk opened and left, a lens turned, is a command between, and the act
     // before it is no longer the one a press repeats (careful-reader-v3-5, P106: a rest, a word with Wenna, and the
-    // rest pressed again had only armed its hold, the page left as it was).
-    this.repeats.answered(command);
+    // rest pressed again had only armed its hold, the page left as it was). No act itself, it is never refused: a
+    // speaker asked to go on twice is two turns read (RepeatGuard.between).
+    this.repeats.between();
     return done;
   }
   // Asked to go on, what is said is its response (SpeechOwed).

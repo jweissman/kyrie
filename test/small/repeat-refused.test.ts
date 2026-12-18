@@ -42,6 +42,9 @@ describe('the same act twice by a hand, back to back', () => {
     expect(t.session.repeats.again(c => c === pat)).toBe(pat);
     await t.session.command({ key: 'focus:place', quiet: true });
     expect([t.session.repeats.again(c => c === pat), t.session.repeats.refuses(pat)]).toEqual([undefined, false]);
+    // Nor is that command itself weighed as an act: asked to go on twice, a speaker's two turns are read (Low Water's
+    // Isaura, her second go on refused as a double press: the nightly of 18 December).
+    expect(t.session.repeats.refuses('focus:place')).toBe(false);
   });
   it('is weighed by its clock: refused until the window from its answer is out', () => {
     let now = 1000;
