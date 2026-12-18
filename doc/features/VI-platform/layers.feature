@@ -1485,7 +1485,17 @@ Feature: Architecture and layers
       writers), so that a creature's version (OR-10214) moves with every change to it: today the store's own writes
       all come through its one write, but a caller that changed a lent record would change it unseen by its version
       and by the command's delta | split from OR-10214 (creatures-1226), 26 December
-    Status: open (26 Dec)
+    Spec: test/small/creature-lent-frozen.test.ts
+    In: a record the store lends
+    Test: throws where a caller changes it in place, by peek, live or a lent lease
+    Status: closed (26 Dec, delta2-1226): every record lies frozen through where the store lends it (its one write
+      freezes it: Frozen.deep, moved to src/ from presentation) wherever the store is guarded, which it is under the
+      specs (NODE_ENV test, as PlayCensus is strict there; CreatureStore.guard to say otherwise), so that a change in
+      place to a record lent by peek, live or a lent lease throws where it is made; what a caller changes is a copy
+      (get, a lease) committed through the one write, which moves its version. In play nothing is frozen (a freeze
+      costs some 15-20 us a record written, against some 85 us an insert). No caller wrote in place: test/small, a
+      sample of twenty push-lane specs of rests, rehearsals, forecasts, training, shops and spells, and the census's
+      three gold lives of eighty moves each, all frozen, threw nothing
     When: M22-beta, Instruments
 
   @OR-10221 @P2 @requirement

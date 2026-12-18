@@ -15,7 +15,7 @@ import { Agency } from '../campaign/agency';
 import { ActionTime } from '../campaign/action-time';
 import { ChoiceWording } from './choice-wording';
 import { Masked } from './masked';
-import { Frozen } from './frozen'; import { Costs } from '../costs'; import { Chronicle } from './chronicle';
+import { Frozen } from '../frozen'; import { Costs } from '../costs'; import { Chronicle } from './chronicle';
 import { CompanyKnowledge } from './company-knowledge';
 import { CompanyMap } from './company-map'; import { Undertakings } from './undertakings';
 import { ChoiceIds } from './choice-ids';

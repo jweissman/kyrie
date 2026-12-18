@@ -7,6 +7,8 @@ import { Equality } from './equality';
 import { SkyGifts } from './rules/sky-gifts';
 import { ItemCatalog } from './item-catalog';
 import type { KindsMade } from 'kyr-lang';
+import { Config } from './ports/config';
+import { Frozen } from './frozen';
 export { CreatureLease } from './creature-lease';
 
 export class CreatureStore {
@@ -38,10 +40,17 @@ export class CreatureStore {
     for (const [id, v] of this.stamps) { if (since.stamps.get(id) !== v) { out.push(id); } }
     return out;
   }
-  // The one write of a record: every path that changes a creature (insert, commit) comes through it.
+  // The one write of a record: every path that changes a creature (insert, commit) comes through it. A record lies
+  // frozen where the store lends it (peek, live, a lent lease) wherever the store is guarded, so that a caller that
+  // changed it in place, unseen by its version and the command's delta, throws where it does so (OR-10220).
   private write(creature: Creature) {
-    this.records.set(creature.id, creature); this.stamps.set(creature.id, ++CreatureStore.written);
+    const kept = CreatureStore.guarded ? Frozen.deep(creature) : creature;
+    this.records.set(kept.id, kept); this.stamps.set(kept.id, ++CreatureStore.written);
   }
+  // Guarded under the specs (NODE_ENV test, as PlayCensus is strict there), or where a run says so; in play, a lent
+  // record is lent as it lies, uncopied and unfrozen (a freeze is a walk of every field of every record written).
+  static guard?: boolean;
+  static get guarded(): boolean { return this.guard ?? Config.current.env === 'test'; }
   // The kinds of thing its creatures' things are of: their campaign's (see ItemCatalog).
   constructor(readonly catalog: ItemCatalog, creatures: Creature[] = []) {
     for (const creature of creatures) { this.insert(creature); }
