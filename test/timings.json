@@ -1384,6 +1384,7 @@
     "test/small/chance-retried.test.ts": 1126,
     "test/small/character-within-reach.test.ts": 1341,
     "test/small/charge-situated.test.ts": 270,
+    "test/small/chart-equals-cold.test.ts": 1313,
     "test/small/chart-kept-here.test.ts": 1256,
     "test/small/charted-journey.test.ts": 26,
     "test/small/charted-on-demand.test.ts": 1213,

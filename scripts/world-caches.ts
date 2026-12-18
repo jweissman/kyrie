@@ -19,7 +19,7 @@ export class WorldCaches {
   // Each kept by hand, by `file#name`, and why a keeper that finds it keeps rightly:
   // - notes: it notes what it read wherever it is used again (WorldReads.note or noted, KeptReading.holds);
   // - handle: it keeps an object made for the world that reads nothing as it is made, whose own parts are kept by
-  //   WorldMemo;
+  //   WorldMemo or as nodes of the presenter graph (PresenterNode, which notes what they read: KnownCountry's parts);
   // - no-world: what it keeps reads nothing of the world's facts (the log, a diff of two worlds' lists, words told);
   // - every: used again inside a reading under way, it is read there as everything is (WorldReads.all): it turns on
   //   the campaign's parts besides the world, which no reading of the world's names can tell;
@@ -52,7 +52,7 @@ export class WorldCaches {
   // What a file must say for each reason: where it notes, or reads everything.
   static readonly says: Readonly<Record<Why, RegExp | undefined>> = {
     notes: /WorldReads\.(?:note|noted)\(|KeptReading\.holds\(/, every: /WorldReads\.all\(\)/,
-    handle: /WorldMemo/, 'no-world': undefined, command: undefined };
+    handle: /WorldMemo|PresenterNode/, 'no-world': undefined, command: undefined };
   // A value kept while the world's stamps agree.
   static readonly agrees = /\b\w*[wW]orld\.agrees\(/;
   // A class's field or a module's constant made a Map or WeakMap (not a function's own), its name and its key's type.

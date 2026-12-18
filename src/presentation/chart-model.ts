@@ -440,12 +440,21 @@ export class ChartModel {
   }
   // A name is glossed (Westron for "battle gate") once the company knows the place by it: a ruin seen from a tower,
   // known only by its look, is not explained by a name it has not learned.
+  // Which of them are learnt, a node of its own (OR-10280): every fact learnt had drawn the region again, though no
+  // name of it was among them.
   private glossed(land: NonNullable<RegionChart['land']>): NonNullable<RegionChart['land']> {
-    return { ...land, glosses: Object.fromEntries(Object.entries(land.glosses).filter(([id]) => this.learned(id))) };
+    const ids = Object.keys(land.glosses), kept = ids.length && this.entities === ObservationText.presented(this.world);
+    const learnt = new Set(kept ? ChartModel.learnt.of(this.world, ids) : ChartModel.names(this.world, ids));
+    return { ...land, glosses: Object.fromEntries(Object.entries(land.glosses).filter(([id]) => learnt.has(id))) };
   }
-  private learned(id: string): boolean {
-    const e = this.world.module.entities.find(x => x.id === id);
-    return !e?.alias || ObservationText.known(this.world, e) === e.name;
+  private static readonly learnt = new PresenterNode('names learnt', { key: ChartModel.namesKey, read: ChartModel.names });
+  private static namesKey(this: void, ids: string[]): string { return ids.join('\u0000'); }
+  private static names(this: void, world: World, ids: string[]): string[] {
+    return ids.filter(id => ChartModel.learned(world, id));
+  }
+  private static learned(world: World, id: string): boolean {
+    const e = world.module.entities.find(x => x.id === id);
+    return !e?.alias || ObservationText.known(world, e) === e.name;
   }
   // The places it has seen with its own eyes, from afar: from high ground, or looking out over the open country (a
   // sign perceived teaches its fact as witnessed), not only been told of (see LandModel.land).

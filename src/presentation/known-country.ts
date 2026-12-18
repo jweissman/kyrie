@@ -1,4 +1,5 @@
-import { EntityIndex, ModuleWriter, ObservationText, type World, WorldMemo } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { PresenterNode } from './presenter-graph';
 
 // A relation of a module, by its name.
 interface Named { name: string }
@@ -17,17 +18,25 @@ interface Named { name: string }
 // - the places its aims name (an objective held, by the ids its words name).
 // Where it has been is VisitedPlaces', and what stands where (the ways, the land) the world's own geography.
 export class KnownCountry {
-  // Each part read once for its world and company, with what it read, noted again in any reading under way wherever
-  // it is used again (WorldMemo): kept bare, a part read first outside a keeper (the screen asked the places told of
-  // before the chart) was read by that keeper as nothing, and the region drawn before a place was told of held after
-  // (OR-8596). Carried on to the next world of the line while what each read stands: the ways told and the places
-  // told of had been read again for every world, each fact that tells one asked whether the company knows it (some
-  // 400 questions a still turn of the golden walk).
-  private static readonly parts = new WorldMemo<unknown>(true);
-  private keep<T>(part: string, read: () => T): T {
-    return KnownCountry.parts.of(this.world, `${this.actor}\u0000${part}`, read) as T;
+  // Each part a node of the presenter graph (OR-8596), read once for its world and company and kept with what it read,
+  // carried on to the next world of the line while what it read stands: the ways told and the places told of had been
+  // read again for every world, each fact that tells one asked whether the company knows it (some 400 questions a
+  // still turn of the golden walk). A node, so that a part worked out again to what it was holds its version (early
+  // cutoff), and a chart asking it holds too: the region's chart had been drawn again at every fact learnt and every
+  // flag an aim's words read written, though the places told of, the ways told and the places aimed at stood
+  // (OR-10280).
+  // The nodes by the part each works out (a record of them, not a memo: what each keeps is the node's).
+  private static readonly parts: Record<string, PresenterNode<string, unknown>> = {};
+  private keep<T>(part: string, read: (country: KnownCountry) => T): T {
+    const node = KnownCountry.parts[part] ??= new PresenterNode(`country ${part}`,
+      { key: String, read: KnownCountry.reading.bind(undefined, read) });
+    return node.of(this.world, this.actor) as T;
+  }
+  private static reading<T>(this: void, read: (country: KnownCountry) => T, world: World, actor: string): T {
+    return read(new KnownCountry(world, actor));
   }
   private constructor(private readonly world: World, readonly actor: string) {}
+  private get w(): World { return this.world; }
   private static readonly known = new WeakMap<World, Map<string, KnownCountry>>();
   // One reading for a state of the world (which is immutable: World.apply forks it) and a company, whoever asks.
   static of(world: World, actor: string): KnownCountry {
@@ -54,14 +63,13 @@ export class KnownCountry {
   }
   // Whether it knows the lie of the land as from a map: every road and path of the country.
   get wayfinding(): boolean {
-    return this.keep('wayfinding', () => this.world.test(ModuleWriter.call('capable', this.actor, 'wayfinding')));
+    return this.keep('wayfinding', ({ world: w, actor }) => w.test(ModuleWriter.call('capable', actor, 'wayfinding')));
   }
   // The places facts it knows lead to; and the towns their words name, which it has been told of so ("The reeve at
   // {town} pays thirty crowns", known at Gatesend, had left Porthalen off the map and its journeys: OR-972).
   get told(): readonly string[] {
-    const w = this.world;
-    return this.keep('told', () => [...w.relates('leadsTo') ? w.related('leadsTo').filter(r => this.knows(r.args[0]!))
-      .map(r => r.args[1]!) : [], ...this.named()]);
+    return this.keep('told', c => [...c.w.relates('leadsTo') ? c.w.related('leadsTo')
+      .filter(r => c.knows(r.args[0]!)).map(r => r.args[1]!) : [], ...c.named()]);
   }
   private named(): string[] {
     const w = this.world, byId = EntityIndex.of(w.module.entities).byId, towns = new Set<string>();
@@ -76,18 +84,18 @@ export class KnownCountry {
   }
   // The places it has seen with its own eyes from afar: a fact leading there that it witnessed.
   get sighted(): readonly string[] {
-    const w = this.world;
-    return this.keep('sighted', () => w.relates('leadsTo') && w.relates('witnessed') ? w.related('leadsTo')
-      .filter(r => w.test(ModuleWriter.call('witnessed', this.actor, r.args[0]!))).map(r => r.args[1]!) : []);
+    return this.keep('sighted', ({ world: w, actor }) => w.relates('leadsTo') && w.relates('witnessed')
+      ? w.related('leadsTo').filter(r => w.test(ModuleWriter.call('witnessed', actor, r.args[0]!))).map(r => r.args[1]!)
+      : []);
   }
   // The ways whose course it was told: a track hidden until its way is known, once someone has told it; and the ways a
   // fact tells, landmark by landmark.
   get directions(): readonly string[] {
-    const w = this.world;
-    return this.keep('directions', () => [
-      ...w.relates('revealedBy') ? w.related('revealedBy').filter(r => this.knows(r.args[1]!))
+    return this.keep('directions', c => [
+      ...c.w.relates('revealedBy') ? c.w.related('revealedBy').filter(r => c.knows(r.args[1]!))
         .map(r => r.args[0]!) : [],
-      ...w.relates('leadsVia') ? w.related('leadsVia').filter(r => this.knows(r.args[0]!)).map(r => r.args[1]!) : []]);
+      ...c.w.relates('leadsVia') ? c.w.related('leadsVia').filter(r => c.knows(r.args[0]!))
+        .map(r => r.args[1]!) : []]);
   }
   // Whether it was told a passage's way (revealedBy a fact it knows).
   // The places below this company has made sure and been in (secured, data/rules/passages.kyr: a rope left in a shaft,
@@ -105,9 +113,8 @@ export class KnownCountry {
   // The places it stands in a country's relation to (region__surveyed, x1y0__surveyedWell…), in every country: each its
   // own, named for its module (the owner, OWN-43).
   looked(end: 'surveyed' | 'surveyedWell' | 'surveyedDim'): string[] {
-    const w = this.world;
-    return KnownCountry.ending(w.module.relations, end)
-      .flatMap(name => w.related(name, this.actor).map(x => x.args[1]!));
+    return [...this.keep(end, ({ world: w, actor }) => KnownCountry.ending(w.module.relations, end)
+      .flatMap(name => w.related(name, actor).map(x => x.args[1]!)))];
   }
   // The relations of a module named for this end, in its order: found once for its relations as they stand (every
   // relation of the world had been gone through three times for every chart drawn).
@@ -122,8 +129,10 @@ export class KnownCountry {
     if (!names) { names = relations.filter(r => r.name.endsWith(`__${end}`)).map(r => r.name); had.by.set(end, names); }
     return names;
   }
-  // The ids its aims' words name, of each aim held.
-  aimed(): Set<string> {
+  // The ids its aims' words name, of each aim held: a node of its own, so that a flag an aim's condition reads, written
+  // with no aim taken up or let go, holds what asks it (see keep).
+  aimed(): Set<string> { return new Set(this.keep('aimed', c => [...c.naming()])); }
+  private naming(): Set<string> {
     const w = this.world, named = new Set<string>();
     for (const o of (w.module.objectives ?? []).filter(x => w.test(x.when))) {
       ObservationText.map(o.text, call => { call.args.forEach(a => named.add(a)); return ''; },
