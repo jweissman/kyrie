@@ -18,7 +18,7 @@ import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } 
 import { Beside } from './beside'; import { Checks } from '../rules/checks';
 import type { Operator } from './planner'; import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
-import { WatchLoop, type WatchHost } from './watch-loop'; import { Environment } from './environment';
+import { WatchLoop, type WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
@@ -244,15 +244,15 @@ export class Campaign implements WatchHost {
   }
   plan(moduleId?: string) { return CampaignPlan.plan(this, moduleId); }
   encounterBattle(actionId: string, assault = false): Battle {
+    const { seed, participants, options } = this.encounterOf(actionId, assault);
+    return Battle.encounter(this.creatures, participants, { seed, ...options });
+  }
+  encounterOf(actionId: string, assault = false): Encounter {
     const action = this.operator(actionId);
     if (action?.resolve?.name !== 'combat') { throw new Error('Action does not resolve a combat encounter'); }
-    const seed = this.randomSeed(action, 'combat'), group = action.resolve.args[0]!;
     const attacker = action.actor && this.definition ? this.live.find(a => a.id === action.actor) : undefined;
-    const members = attacker?.members ?? this.current.partyIds, foes = Beside.foes(this.world, this.readout, group);
-    return Battle.encounter(this.creatures, [...members.map(creatureId => ({ creatureId, team: 'fighters' as const })),
-      ...foes.map(creatureId => ({ creatureId, team: 'goblins' as const }))],
-    { seed, ...Environment.encounter(this.world, this.playerActor, members, group),
-      ...assault ? { moment: Engagement.moment(this, group) } : {} });
+    return Encounters.of(this, { group: action.resolve.args[0]!, members: attacker?.members ?? this.current.partyIds,
+      seed: this.randomSeed(action, 'combat'), assault });
   }
 
   // The offered action of that id, if it may be done as it is asked (a way into another hex, only on a journey).
