@@ -1,0 +1,248 @@
+import { Delta, ModuleWriter, type World } from 'kyr-lang';
+import { EventDelta } from '../../src/campaign/event-delta';
+import { ActConsequences, type ActConsequence } from '../../src/campaign/act-consequences';
+import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
+import type { Campaign, CampaignEvent } from '../../src/campaign/campaign';
+import type { Act, Screen } from '../../src/presentation/screen-types';
+import { Narrator, type ExchangeLine } from '../../src/presentation/narrator';
+import type { CombatEvent } from '../../src/model';
+import { ActionFeedbackView } from '../../src/presentation/action-feedback';
+import { PlayerView, type PlayerSnapshot } from '../../src/presentation/player-view';
+
+// What an act's telling says, held to what the act did (OR-10066; the cold runs of 24 December, careful-reader v3-1
+// and v3-2, failed mostly on telling that disagreed with the act). A walked contract: each turn of a cheap walker
+// (the golden walks, HonestPlayer, GoldRounds) hands it the act's event, the lines its telling drew and the page after
+// it, and it answers with each breach by its kind, the act, the change and the telling. Three kinds:
+// - untold: a change of note the act committed that no line drawn tells. Read by values, never by words: a change
+//   the relevance policy says an authored telling covers (ConsequencePolicy's witness: the act's own words, act:<id>;
+//   a rule's, rule:<id>; an observation's, observation:<id>) is told only where a line drawn was made from that
+//   telling (ExchangeLine.source), its words heard lately (the event's unsaid: a declared silence) or the
+//   observation on the page now; and each of the act's consequences (ActConsequences) by the line that tells it, the
+//   engine's (its consequences), the thing's own gain (item) or the act's words that name it (act:<id>). The engine's
+//   told consequences are the continuity census's own invariant (told), not counted twice here.
+// - false: the page says present what the world no longer has: someone or something drawn here that the world has
+//   elsewhere, or standing (a member's line above nothing, a person marked neither down nor dead) whom the world has
+//   dead, no body of theirs standing.
+// - lie: a row's promised effect against what its act did, where it is read by value: a thing taken (its resolution:
+//   acquire, purchase, transfer) not carried after, a thing given or sold (drop, realize) still carried; the purse
+//   moved by other than the row's cost; a fight said to be a bout (Reckoning.bout) in which someone is killed, or
+//   fought on past its first fall; and a fight forecast won (slight, fair, or "likely": hard) that the company lost
+//   or fled.
+export type ToldKind = 'untold' | 'false' | 'lie';
+export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
+// A fight begun under a forecast, followed to its end.
+interface Fight { act: string; label: string; reckoned?: NonNullable<Act['reckoned']>; fell: boolean; after: boolean }
+const won: ReadonlySet<string> = new Set(['slight', 'fair', 'hard']);
+const blows: ReadonlySet<CombatEvent['type']> = new Set(['attack', 'damage']);
+export class ToldContract {
+  private fight?: Fight;
+  private rows = new Map<string, Act>();
+  // The page after the turn: a false state counted as it begins, not again each turn it stands (standing).
+  private standing = new Set<string>();
+  // The changes of note (the continuity census's consequential classes): coin and what is carried, a person's place
+  // or life (where they are, whom they go with, fallen or dead), and what the company can know. A module's own
+  // relations are its rules' bookkeeping, held by the census's classification (every one classed, none unwitnessed).
+  static readonly note: ReadonlySet<string> = new Set(['quantity', 'ownedItem', 'memberOf', 'travelsWith', 'at',
+    'fallen', 'dead', 'knows', 'learned']);
+  // The rows the page offered before the act, by the grounded act each carries (Act.act) and the command it sends.
+  before(screen: Screen): void { this.rows = ToldContract.acts(screen); }
+  // One event of the turn: its telling's lines, the page after it, and the facts come into the journal with it, each
+  // told by its note (noted).
+  event(c: Campaign, event: CampaignEvent, told: { lines: readonly ExchangeLine[]; screen: Screen;
+    noted?: ReadonlySet<string> }): ToldBreach[] {
+    const { lines, screen, noted = new Set<string>() } = told;
+    const untold = ToldContract.untold(c, event, { lines, observed: screen.observed, noted });
+    return [...untold, ...this.lies(c, event, lines)];
+  }
+  after(c: Campaign, screen: Screen): ToldBreach[] {
+    const now = ToldContract.present(c, screen), was = this.standing;
+    this.standing = new Set(now.map(b => b.change));
+    return now.filter(b => !was.has(b.change));
+  }
+  // A turn whole, as a walker plays it: the events it committed since from, each told as the narrator tells it for
+  // every client (the leaf's exchange, from what the company had seen before it: snapshot), and the page after it.
+  turn(c: Campaign, at: { from: number; snapshot: PlayerSnapshot; screen: Screen }): ToldBreach[] {
+    const known = new Set(at.snapshot.knowledge.map(k => k.id)), screen = at.screen;
+    const noted = new Set(PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id));
+    return [...c.history.slice(at.from).flatMap(event => {
+      const feedback = ActionFeedbackView.read(c, event, at.snapshot);
+      const lines = Narrator.leaf(c, screen, { event, feedback, moved: false }).exchange?.lines ?? [];
+      return this.event(c, event, { lines, screen, noted });
+    }), ...this.after(c, screen)];
+  }
+  // A breach as a walker's log says it: the act, the change, and the telling.
+  static said(b: ToldBreach): string {
+    return `${b.kind}: ${b.act}: ${b.change} | told: ${b.telling.join(' / ').slice(0, 300)}`;
+  }
+
+  // A change covered by an authored telling is told where a line drawn was made from it, its words were heard lately
+  // (unsaid), the observation is on the page now, or it is a naming, which teaches a word and says nothing (Narrator
+  // .naming: a declared silence); a fact come into the journal, by its note.
+  static untold(c: Campaign, event: CampaignEvent, told: { lines: readonly ExchangeLine[];
+    observed: Screen['observed']; noted: ReadonlySet<string> }): ToldBreach[] {
+    const { lines, noted } = told, consequences = event.consequences ?? [], company = c.playerActor ?? '';
+    const drawn = this.drawn(event, told), telling = lines.map(l => l.text), out: string[] = [];
+    const authored = ConsequencePolicy.authored(c.module, event);
+    for (const change of EventDelta.of(event).changes) {
+      if (!this.note.has(change.name) || (change.name === 'knows' && noted.has(change.args[1] ?? ''))) { continue; }
+      const line = Delta.line(change), w = ConsequencePolicy.witnessed(line, consequences, company, authored);
+      if (w?.class === 'covered' && /^(act|rule|observation):/.test(w.witness) && !drawn.has(w.witness)) {
+        out.push(`${line}: covered by ${w.witness}, not drawn`);
+      }
+    }
+    out.push(...this.consequences(event, lines, drawn));
+    return out.map(change => ({ kind: 'untold' as const, act: event.action, change, telling }));
+  }
+  // What the lines drawn were made from (ExchangeLine.source), with what is told already or by declaration.
+  private static drawn(event: CampaignEvent, told: { lines: readonly ExchangeLine[]; observed: Screen['observed'] }):
+    Set<string> {
+    const drawn = new Set(told.lines.flatMap(l => l.source ? [l.source] : []));
+    for (const id of event.unsaid ?? []) { drawn.add(`rule:${id.split('@')[0]!}`); }
+    for (const o of told.observed) { drawn.add(`observation:${o.id.split('@')[0]!}`); }
+    for (const p of event.perceptions ?? []) {
+      if (Narrator.naming.test(p.id)) { drawn.add(`observation:${p.id.split('@')[0]!}`); }
+    }
+    return drawn;
+  }
+  // Each of the act's consequences the engine does not tell itself (those are the census's told): a thing by its
+  // gain's own line (item) or folded into the engine's sentence of what came at once (ToldConsequences' folds); a
+  // thing or someone covered by the act's own words, by a line made from them or from a rule's.
+  private static consequences(event: CampaignEvent, lines: readonly ExchangeLine[], drawn: ReadonlySet<string>):
+    string[] {
+    const all = event.consequences ?? [], engine = new Set(ActConsequences.untold(all, event.combat));
+    const items = new Set(lines.flatMap(l => [...this.item(l),
+      ...(l.consequences ?? []).flatMap(o => 'item' in o ? [o.item] : [])]));
+    const act = `act:${event.action.split('(')[0]!}`, worded = [...drawn].some(x => x === act || x.startsWith('rule:'));
+    return all.filter(o => !engine.has(o)).flatMap(o => {
+      const thing = 'item' in o ? o.item : undefined;
+      if (o.handled === 'told') { return thing && !items.has(thing) ? [`${this.named(o)}: its gain's line not drawn`] : []; }
+      const words = thing || o.kind === 'joined' || o.kind === 'parted';
+      return words && !worded && !(thing && items.has(thing)) ? [`${this.named(o)}: covered by the act's words, none drawn`]
+        : [];
+    });
+  }
+  // The thing a line was made from a gain of (FeedbackLine's item), carried on the line as it is told.
+  private static item(l: ExchangeLine): string[] {
+    const item = (l as ExchangeLine & { item?: string }).item;
+    return item ? [item] : [];
+  }
+  private static named(o: ActConsequence): string {
+    return 'item' in o ? `${o.kind} ${o.item}` : 'who' in o ? `${o.kind} ${o.who}` : o.kind;
+  }
+
+  // Who and what the page draws here, against the world after the act: where the world has them, and whether it has
+  // them dead.
+  static present(c: Campaign, screen: Screen): ToldBreach[] {
+    const w = c.world, here = screen.place.id, company = c.playerActor ?? '', out: [string, string][] = [];
+    const ours = new Set([company, ...this.with(w, company)]);
+    for (const p of [...screen.people, ...screen.things]) {
+      const at = w.relates('at') ? w.one('at', p.id) : undefined;
+      if (at && at !== here && !ours.has(p.id) && !this.within(w, at, here)) {
+        out.push([`${p.id} said here at ${here}; the world has it at ${at}`, p.name]);
+      }
+      // Dead in the world is no body of theirs standing: drawn dead or down, never standing.
+      if (p.kind === 'person' && !p.state && this.dead(w, p.id)) {
+        out.push([`${p.id} drawn standing; the world has no body of theirs standing (dead)`, p.name]);
+      }
+    }
+    for (const m of screen.party) {
+      const who = [m.id, m.ref].find(x => !!x && this.dead(w, x));
+      if (who && m.hp > 0) { out.push([`${who} of the company at ${m.hp} hp; the world has them dead`, m.line || m.name]); }
+    }
+    const act = c.history.at(-1)?.action ?? '';
+    return out.map(([change, telling]) => ({ kind: 'false' as const, act, change, telling: [telling] }));
+  }
+  private static dead(w: World, id: string): boolean {
+    return w.relates('dead') && w.test(ModuleWriter.call('dead', id));
+  }
+  // Whoever travels with the company, and its members.
+  private static with(w: World, company: string): string[] {
+    return ['travelsWith', 'memberOf'].flatMap(r => w.relates(r)
+      ? w.related(r).filter(f => f.args[1] === company).map(f => f.args[0]!) : []);
+  }
+  // A thing within something here (a chest's, a shelf's), or anywhere within the place (the place's own parts).
+  private static within(w: World, at: string, here: string): boolean {
+    for (let x: string | undefined = at, n = 0; x && n < 8; n++) {
+      if (x === here) { return true; }
+      x = w.relates('at') ? w.one('at', x) : undefined;
+    }
+    return false;
+  }
+
+  // What the row taken promised, against what its act did: its thing, its cost, and the fight it began.
+  private lies(c: Campaign, event: CampaignEvent, lines: readonly ExchangeLine[]): ToldBreach[] {
+    const row = this.rows.get(event.action), out: string[] = [], label = row?.label ?? event.action;
+    if (event.result === 'success') {
+      out.push(...ToldContract.resolved(c, event).map(change => `${label}: ${change}`));
+      const moved = ToldContract.purse(c, event);
+      if (row?.costs && -moved !== row.costs) { out.push(`${label}: said to cost ${row.costs}, the purse moved ${moved}`); }
+    }
+    if (event.combat.some(e => e.type === 'initiative') && !this.fight) {
+      this.fight = { act: event.action, label, ...row?.reckoned ? { reckoned: row.reckoned } : {}, fell: false,
+        after: false };
+    }
+    out.push(...this.fought(event));
+    const telling = lines.map(l => l.text);
+    return out.map(change => ({ kind: 'lie' as const, act: event.action, change, telling }));
+  }
+  // A fight begun under a forecast, as this event goes on with it: a bout's no one killed and its first fall, and
+  // whether a fight forecast won was lost.
+  private fought(event: CampaignEvent): string[] {
+    const f = this.fight, out: string[] = [];
+    if (!f) { return out; }
+    if (f.reckoned?.bout) {
+      out.push(...Delta.facts(EventDelta.of(event), 'dead').map(d => `${f.label}: a bout, no one killed; ${d[0]} dead`));
+    }
+    for (const e of event.combat) {
+      if (e.type === 'death') { f.fell = true; } else if (f.fell && blows.has(e.type) && f.reckoned?.bout && !f.after) {
+        f.after = true;
+        out.push(`${f.label}: a bout, to the first fall; fought on after a fall`);
+      }
+      if (e.type !== 'end') { continue; }
+      const r = f.reckoned;
+      if (r && !r.failed && won.has(r.danger) && e.outcome !== 'fighters') {
+        out.push(`${f.label}: forecast ${r.danger} ("${r.text}"); the fight ended ${e.outcome}, ${e.reason}`);
+      }
+      this.fight = undefined;
+      break;
+    }
+    return out;
+  }
+  // How far the company's purse moved, by the delta (its members' and its own coin: a measure come, gone or changed,
+  // gone to nothing among them).
+  static purse(c: Campaign, event: CampaignEvent): number {
+    const company = c.playerActor ?? '', ours = new Set([company, ...this.with(c.world, company)]);
+    return Delta.named(EventDelta.of(event), 'quantity').filter(ch => ours.has(ch.args[0]!) && ch.args[1] === 'gold')
+      .reduce((n, ch) => n + (ch.sign === '+' ? 1 : -1) * (ch.value ?? 0), 0);
+  }
+  // A thing's resolution against the world after it: taken and not carried, given or sold and carried still.
+  static resolved(c: Campaign, event: CampaignEvent): string[] {
+    const call = c.operator(event.action)?.resolve, w = c.world;
+    if (!call || !w.relates('ownedItem')) { return []; }
+    const [a, b, d] = call.args;
+    switch (call.name) {
+      case 'acquire': case 'purchase': case 'transfer_item': return this.owns(w, a, d) ? [] : [`${a} not carried by ${d}`];
+      case 'drop': case 'realize': return this.owns(w, a, b) ? [`${a} still carried by ${b}`] : [];
+      default: return [];
+    }
+  }
+  private static owns(w: World, item?: string, by?: string): boolean {
+    return !!item && !!by && w.test(ModuleWriter.call('ownedItem', item, by));
+  }
+  // Every act a page offers, by its grounded act and its command, wherever it lies in the page (a group's children,
+  // a person's, the camp's).
+  static acts(screen: Screen): Map<string, Act> {
+    const out = new Map<string, Act>();
+    this.gather(screen, out, new Set());
+    return out;
+  }
+  private static gather(x: unknown, out: Map<string, Act>, seen: Set<object>): void {
+    if (!x || typeof x !== 'object' || seen.has(x)) { return; }
+    seen.add(x);
+    const a = x as Partial<Act>;
+    if (!Array.isArray(x) && typeof a.key === 'string' && typeof a.label === 'string') {
+      for (const k of [a.act, a.command]) { if (k && !out.has(k)) { out.set(k, a as Act); } }
+    }
+    for (const v of Array.isArray(x) ? x : Object.values(x)) { this.gather(v, out, seen); }
+  }
+}

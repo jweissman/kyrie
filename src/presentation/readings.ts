@@ -6,6 +6,7 @@ import type { SightPart } from './line-moments';
 import { CompanySenses } from './company-senses';
 import { CompanyRecall } from './company-recall';
 import { GlanceLines } from './glance-lines';
+import { RuleWords } from '../narrative/rule-words';
 
 // What is read in a thing changed is told after how the thing is now: a receipt read had told "A wheel; no wing."
 // before the receipt it reads, "He was hit…" before the body under the cloth (cold play 6, CL-55). A reading is an
@@ -21,13 +22,24 @@ export class Readings {
   // only what was read (told there).
   // here: where the company stands.
   static last<R extends { text: string }>(campaign: Campaign, told: Told, { changing, here }: { changing: boolean;
-    here: string }, result: R[]): { seen: { text: string; kind: 'change'; sight?: SightPart }[]; result: R[] } {
-    const seen = told.moved ? [] : this.again(campaign, told, here, FeedbackSights.lines(told.feedback));
+    here: string }, result: R[]): { seen: { text: string; kind: 'change'; sight?: SightPart; source?: string }[];
+    result: R[] } {
+    const seen = told.moved ? [] : this.again(campaign, told, here, this.sourced(told,
+      FeedbackSights.lines(told.feedback)));
     const read = changing ? this.of(campaign, told.event) : new Set<string>();
     if (!read.size) { return { seen, result }; }
     const later = seen.filter(l => read.has(FictionalTime.prose(l.text)));
     return { seen: [...seen.filter(l => !later.includes(l)), ...later],
       result: result.filter(l => !later.some(x => x.text === l.text)) };
+  }
+  // Each line seen with what it was made from, the perception it tells (observation:<id>, or rule:<id>), as the
+  // relevance policy names its witnesses (ConsequencePolicy; ToldContract, OR-10066): known as it is made, by the
+  // perception whose words it is, as again knows it.
+  private static sourced<S extends { text: string }>(told: Told, seen: S[]): (S & { source?: string })[] {
+    const perceived = (told.event.perceptions ?? []).map(p => ({ ...p, text: FictionalTime.prose(p.text) }));
+    const said = RuleWords.sources(perceived);
+    return seen.map(l => { const source = said.get(l.text);
+      return source ? { ...l, source } : l; });
   }
   // The place seen again where the company stayed (a light lit where one had gone out) is recalled by its first
   // sentence, as a place come back to is (Narrator.recalled), and only what of it was not told before is told with it:

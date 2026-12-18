@@ -2174,6 +2174,7 @@
     "test/small/tiny-horizon.test.ts": 2013,
     "test/small/title-ways.test.ts": 21,
     "test/small/told-budget.test.ts": 729,
+    "test/small/told-contract.test.ts": 950,
     "test/small/told-once-light.test.ts": 366,
     "test/small/told-typed.test.ts": 945,
     "test/small/toll-stops-once.test.ts": 1494,

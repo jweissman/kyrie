@@ -432,3 +432,33 @@ Feature: Narration
       (a notice is not narration): nothing fades in as if it were the story; no Atlas colour on a toast (text is just
       text)
     When: M22-beta, Game
+
+  @OR-10066 @P1 @requirement
+  Scenario: What an act's telling says is held to what the act did, at every turn of the cheap walkers
+    Spec: test/small/told-contract.test.ts
+    In: a change of note
+    Test: is told by the line made from what covers it, never by words alike
+    Wanted: The telling's contract (test/support/told-contract.ts), checked at every turn of the golden walks, the
+      gold's HonestPlayer walk and GoldRounds' lives: untold, each change of note in the act's delta (coin, what is
+      carried, a person's place or life, what the company can know) told by a line made from what covers it (each line
+      carries its source: the act's words, a rule's, an observation's: ExchangeLine.source), or silent by a declared
+      rule (heard lately, a naming, a note in the journal); false, no one drawn here whom the world has elsewhere, or
+      standing whom it has dead; lie, a row's promise against its act by value (a thing taken not carried, given and
+      still carried, a cost the purse did not pay, a bout with a death or fought past its first fall, a fight forecast
+      won and lost). Each breach names the act, the change and the telling; the experience gate holds their count
+      (told), only to fall | the lead, 25 December (cold runs careful-reader v3-1 and v3-2: telling that disagreed with
+      the act)
+    Status: closed (25 Dec, told-1225): the contract and its ratchet (told, held at 0); its first readings OR-10067
+      and OR-10068, both mended
+    When: M22-beta, Instruments
+
+  @OR-10069 @P2 @requirement
+  Scenario: The telling's contract reaches what the cold runs found that it does not yet read
+    Wanted: The contract (OR-10066) extended to what careful-reader v3 found beyond its reach: the opening's own
+      changes before the first act (the gear the captors took, told only at P47: #4); a line of speech's claim against
+      the world (Wenna's "I'm coming", and she did not: #15); an aim's words against what the company holds ("three
+      matches" with two: #9); a debt in the purse's aim told when it is incurred, by whom and why (#8); and a forecast's
+      odds read over the fights the walks fight, not one fight's end (a "likely" lost once is chance; a forecast that
+      loses more often than it says is the lie: #17) | the lead, 25 December
+    Status: open (25 Dec)
+    When: M22-beta, Instruments

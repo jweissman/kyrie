@@ -42,6 +42,10 @@ export interface ExchangeLine extends Typed {
   // reads the moment (a level's news).
   // The consequences of the act it tells (ToldConsequences, OR-8131), for the census to hold none untold.
   update?: true; consequences?: import('../campaign/act-consequences').ActConsequence[];
+  // What the line was made from, as the relevance policy names a witness (ConsequencePolicy): the act's own words
+  // (act:<id>), a rule's (rule:<id>) or an observation's (observation:<id>), so that a change covered by them is known
+  // told by the lines drawn (ToldContract, OR-10066), never by their words.
+  source?: string;
   // Harm done, the line made from a damage event (Narration.made), so that hurt on the way in is told first.
   harm?: true;
 }
@@ -443,13 +447,14 @@ export class Narrator {
     // What the voice tables told of it (someone joining, a dog patted) stands for the bare result of the command.
     // How a skilled act went (feat) is told before what it came to: the lock picked, then the padlock open (BP-06).
     const [feat = [], voiced = []] = [true, false].map(f => (event.voiced ?? []).filter(v => !Voice.apart(v.kind)
-      && (v.kind === 'feat') === f).map(v => ({ text: v.text, kind: 'telling' as const })));
+      && (v.kind === 'feat') === f).map(v => RuleWords.voiced(v)));
     // So does what was learned, when the scene shows it: the dog's muddy coat, not the note of it.
     const bare = voiced.length && (/^You do /.test(feedback.result ?? '')
       || (feedback.discoveries.length > 0 && feedback.result === feedback.discoveries.join(' ')));
     // The act's own words, with the things they name as its author wrote them (names: a thing got said already).
     const own = this.unstopped(event, feedback), names = action ? ActConsequences.said(action, event.result === 'success') : [];
-    const telling = spoken.length || bare || !own ? [] : [{ text: own, kind: 'telling' as const, ...names.length ? { names } : {} }];
+    const telling = spoken.length || bare || !own ? [] : [{ text: own, kind: 'telling' as const, ...names.length ? { names } : {},
+      source: `act:${event.action.split('(')[0]!}` }];
     // How a fight ended is told after the blows that ended it: What Tessary Owes' cold playtest read "Your company is
     // defeated" before "Bettany Slake hits Ivo" (W23).
     // Its lines are the fight's, as the fight's end event says, for the page to know them by (the owner, 11 November:

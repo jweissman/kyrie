@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
+import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
+import { ToldContract } from '../support/told-contract';
+import { PlayerView } from '../../src/presentation/player-view';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { ActionFeedbackView } from '../../src/presentation/action-feedback';
+import { Narrator } from '../../src/presentation/narrator';
+import type { CampaignEvent } from '../../src/campaign/campaign';
+import type { Screen } from '../../src/presentation/screen-types';
+import type { CreatureStore } from '../../src/creature-store';
+
+// The telling's contract (OR-10066; the cold runs of 24 December failed mostly on telling that disagreed with the
+// act): a change of note told by a line made from what covers it, never by its words; no one drawn here whom the world
+// has elsewhere or dead; and a row's promise (a bout, a forecast, a thing taken) held to what its act did.
+const yard = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Place lane "the lane" is room at 1, 0 outdoors.
+  Passage gate "the gate" is path between yard and lane.
+  Company party "You" of 1 at yard.
+  Person tam "Tam" at yard { Role "a carter". Ancestry human. Peaceable. Pronouns he. }
+  Entity route: fact "The carters' road".
+  Item comb "a bone comb" is jeweled_box at yard.
+  Action ask_road(actor: group, site: place) "Ask Tam the road" {
+    Requires at(actor, site) and at(actor, yard) and not knows(party, route).
+    On success { Assert knows(party, route). }
+    Result "Tam points you down the lane.".
+  }
+  Goal false.`;
+const party = [{ name: 'Hild', raceId: 'human', classId: 'warrior' }];
+const start = () => Tiny.start(yard, { horizon: ['belongings'], party });
+const act = (t: Tiny, pattern: RegExp) => t.journey.choices().find(x => pattern.test(x.command))!.command;
+
+describe('a change of note', () => {
+  it('is told by the line made from what covers it, never by words alike', async () => {
+    const t = await start(), c = t.campaign, contract = new ToldContract();
+    const from = c.history.length, snapshot = PlayerView.observe(c);
+    contract.before(ScreenModel.build(c));
+    const event = await Played.leg(t.session, act(t, /ask_road/));
+    const screen = ScreenModel.build(c);
+    expect(contract.turn(c, { from, snapshot, screen })).toEqual([]);
+    // The same words, made from nothing that covers it: untold.
+    const feedback = ActionFeedbackView.read(c, event, snapshot);
+    const lines = Narrator.leaf(c, screen, { event, feedback, moved: false }).exchange!.lines
+      .map(({ source: _, ...l }) => l);
+    expect(lines.some(l => /points you down the lane/.test(l.text))).toBe(true);
+    expect(ToldContract.untold(c, event, { lines, observed: [], noted: new Set() }).map(b => b.change))
+      .toEqual(['+ knows(party, t__route): covered by act:t__ask_road, not drawn']);
+  });
+});
+describe('someone drawn here', () => {
+  it('is where the world has them, and as alive as it has them', async () => {
+    const t = await start(), c = t.campaign, drawn = ScreenModel.build(c);
+    expect(drawn.people.map(p => p.id)).toContain('t__tam');
+    expect(ToldContract.present(c, drawn)).toEqual([]);
+    const at = (place: string) => ModuleWriter.call('at', 't__tam', place);
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: at('t__yard') }, { kind: 'assert', call: at('t__lane') }]));
+    expect(ToldContract.present(c, drawn).map(b => `${b.kind}: ${b.change}`))
+      .toEqual(['false: t__tam said here at t__yard; the world has it at t__lane']);
+    c.commitWorld(c.world.apply([{ kind: 'retract', call: at('t__lane') }, { kind: 'assert', call: at('t__yard') },
+      { kind: 'assert', call: ModuleWriter.call('dead', 't__tam') }]));
+    expect(ToldContract.present(c, drawn).map(b => b.change)).toEqual(['t__tam drawn standing; the world has no body of theirs standing (dead)']);
+  });
+});
+describe('a companion fallen', () => {
+  it('is drawn down, never standing, beside their own line at nothing (OR-10068)', async () => {
+    const t = await Tiny.start(`${yard}\n  Initially Assert willing(tam, party).`, { horizon: ['belongings'], party });
+    const c = t.campaign, tam = () => ScreenModel.build(c).people.find(p => p.id === 't__tam');
+    await Played.leg(t.session, act(t, /^recruit/));
+    const member = ScreenModel.build(c).party.find(m => m.id !== c.readout.partyIds[0]);
+    expect(tam()?.state).toBeUndefined();
+    const store = (c as unknown as { creatures: CreatureStore }).creatures, lease = store.acquire([member!.id]);
+    try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
+    c.refreshProjection();
+    expect(tam()?.state).toBe('down');
+  });
+});
+describe("a row's promise", () => {
+  it('is a thing carried once it is taken', async () => {
+    const t = await start(), c = t.campaign, take = act(t, /^take_item\(.*comb/);
+    const id = PlayerView.resolve(c, take);
+    const event = { action: id, result: 'success', combat: [] } as unknown as CampaignEvent;
+    expect(ToldContract.resolved(c, event)).toEqual([expect.stringMatching(/^t__comb not carried by /)]);
+    expect(ToldContract.resolved(c, await Played.leg(t.session, take))).toEqual([]);
+  });
+  it('is a bout ended at its first fall, no one killed, and a fight forecast won not lost', async () => {
+    const t = await start(), c = t.campaign, contract = new ToldContract();
+    const row = { key: 'k', label: 'Spar with Tam', act: 'spar(t__tam)',
+      reckoned: { danger: 'fair', text: 'You should beat him.', bout: true } };
+    contract.before({ people: [{ acts: [row] }] } as unknown as Screen);
+    const fight = { action: 'spar(t__tam)', result: 'success', changes: ['+ dead(t__tam)'], combat: [
+      { type: 'initiative', turn: 0, order: [] }, { type: 'death', turn: 1, actor: 't__party_1' },
+      { type: 'damage', turn: 2, actor: 't__tam', target: 't__party_1', rolled: 3, amount: 3, hp: 0 },
+      { type: 'end', turn: 2, outcome: 'goblins', reason: 'elimination' }] } as unknown as CampaignEvent;
+    const lies = contract.event(c, fight, { lines: [], screen: ScreenModel.build(c) }).filter(b => b.kind === 'lie');
+    expect(lies.map(b => b.change)).toEqual([
+      'Spar with Tam: a bout, no one killed; t__tam dead',
+      'Spar with Tam: a bout, to the first fall; fought on after a fall',
+      'Spar with Tam: forecast fair ("You should beat him."); the fight ended goblins, elimination']);
+  });
+});

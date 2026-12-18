@@ -456,12 +456,13 @@ export class World {
       for (const [key, call] of was ?? []) { if (!is?.has(key)) { retracted.push({ kind: 'retract', call }); } }
       for (const [key, call] of is ?? []) { if (!was?.has(key)) { asserted.push({ kind: 'assert', call }); } }
     }
-    for (const [name, is] of this.measuresByName) {
-      const was = prior.measuresByName.get(name);
+    for (const name of new Set([...this.measuresByName.keys(), ...prior.measuresByName.keys()])) {
+      const was = prior.measuresByName.get(name), is = this.measuresByName.get(name);
       if (was === is) { continue; }
-      for (const [key, m] of is) {
-        if (was?.get(key)?.value !== m.value) { set.push({ kind: 'set', call: m.call, value: { kind: 'number', value: m.value } }); }
-      }
+      for (const [key, m] of is ?? []) { if (was?.get(key)?.value !== m.value) { set.push({ kind: 'set', call: m.call, value: { kind: 'number', value: m.value } }); } }
+      // One gone to nothing (this world holds it no longer), set to nothing: the last coin spent went untold
+      // (OR-10067).
+      for (const [key, m] of was ?? []) { if (!is?.has(key) && m.value) { set.push({ kind: 'set', call: m.call, value: { kind: 'number', value: 0 } }); } }
     }
     return [...retracted, ...asserted, ...set];
   }
