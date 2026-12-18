@@ -44,6 +44,34 @@ describe('the mill told as it is', () => {
     expect(lowered).toContain('Topic wenna_gone with wenna "Ask Wenna where Morrow went" when (travelsWith(wenna, party))');
   });
 });
+// The second careful reader's run (careful-reader-v3-2, 24 December): what is carried is in the gear by the dialect's
+// own items, the count of the matches is said where it is so, and Aled's fate is one fact.
+describe('the mill told true again', () => {
+  it('says no count of the matches in the aim, which the felt line and the strike say as they fall (OR-10044)', () => {
+    expect(lowered).toContain('Objective o_dark when');
+    expect(lowered).toMatch(/Objective o_dark [^\n]*"Pitch dark\. Make a light\."/);
+    expect(lowered).not.toMatch(/and three matches/);
+  });
+  it('gives the iron bar and the toll-silver into the gear, and takes the silver from it when given (OR-10042, OR-10043)', () => {
+    expect(lowered).toContain('Item bar "Aled\'s iron bar" is crowbar nowhere.');
+    expect(lowered).toContain('Item tollsack "the toll-silver" is toll_silver nowhere.');
+    expect(action('take_the_iron_bar_off_the_wheel_shaft')).toContain('Assert handed(bar, actor).');
+    expect(action('lift_the_wheel_pit_flags_and_dig')).toContain('Assert handed(tollsack, actor).');
+    expect(action('lever_up_the_race_grating_and_pull_wenna_out')).not.toContain('barTaken');
+    expect(action('give_morrow_the_toll_silver')).toMatch(/carries\(actor, tollsack\)[^]*Spend toll_silver from actor\./);
+  });
+  it('reads Aled dead only when he is slain, never a fall at no hit points; cut down only by himself up (OR-10047)', () => {
+    const slain = String.raw`\(memberOf\(\?m, miller\) and slain\(\?m\)\)`;
+    expect(lowered).toMatch(new RegExp(`Observe yard_\\d+ at yard when ${slain}[^\\n]*hangs from the rim`));
+    expect(lowered).not.toMatch(/dead\(miller\)/);
+    expect(lowered).toMatch(/Event aled_cuts_the_noose[^\n]*\(able\(miller\)\)/);
+    expect(lowered).not.toMatch(/the riders laugh/);
+  });
+  it('teaches the threat by what is heard: the whisper in the dark and Morrow at the grate (OR-10046)', () => {
+    expect(lowered).toMatch(/Observe pit_dark_2 at pit as sound [^\n]*teaches threat\./);
+    expect(lowered).toMatch(/Event light_down_there_good_hear_me [^\n]*said by captain teaches threat/);
+  });
+});
 describe('a voice in the dark (OR-9931)', () => {
   it('greets and lets go unseen, whatever the manner, where the company cannot see', () => {
     const dark = { sight: 'dark', kind: 'person', manner: 'grim', moment: 'first', bond: 'stranger', present: 'here' };

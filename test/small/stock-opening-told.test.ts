@@ -20,6 +20,9 @@ describe('a stock opening\'s own first lines, told while the world is drawn', ()
     const origins = Origins.told([{ id: 'lost', title: 'Lost', choice: 'x', opening: { title: 'Gone under', beats: ['A forest.'] } }],
       'oubliette', told);
     expect(origins.map(c => c.opening?.title)).toEqual(['The mill at the ford']);
+    // Its own premise told first, over the same dark (OR-9891: a debt begun in the oubliette had first been named
+    // when it was called in).
+    expect(origins[0]!.opening?.beats).toEqual(['A forest.', told.beats[0]!]);
     // A life in no stock opening keeps its origin's.
     expect(Origins.told(origins, undefined, told)).toBe(origins);
   });

@@ -63,7 +63,7 @@ describe('an opening in scene form', () => {
     expect(source).toContain('Incident grate "the grate bolted over the toll-pit, with Kell\'s key in it" of kell resolved '
       + 'when (grateForced(party)).');
     expect(source).toContain('Incident means "Aled\'s iron bar on the wheel-shaft, past the rats" of party after rats '
-      + 'resolved when (barTaken(party)).');
+      + 'resolved when (carries(party, bar)).');
     expect(source).toMatch(/Incident wenna_will "[^"]*" of wenna after means resolved when/);
     expect(/Action take_the_iron_bar[^]*?Requires ([^\n]*)/.exec(source)?.[1]).not.toMatch(/rats|clear/);
     expect(/Action lever_up_the_race_grating[^]*?Requires ([^\n]*)/.exec(source)?.[1]).not.toMatch(/barTaken/);

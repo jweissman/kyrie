@@ -13,6 +13,8 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { StockOpenings } from '../src/world/stock-openings';
 import { readFileSync } from 'node:fs';
 import { Played } from './support/played';
+import { Narrator } from '../src/presentation/narrator';
+import { ScreenModel } from '../src/ui/screen-model';
 
 // The opening's successive revelations (OR-441) played by the cheap players of the acceptance ladder, out of the adit:
 // the gold-follower (the autoplay laboratory's gold temper, every step checked by its invariants), and a cold walk that
@@ -350,6 +352,43 @@ describe("the oubliette's cold plays", () => {
       expect(hp(j)[0]![0]).toBe(hp(j)[0]![1]!);
       expect(broken).toEqual([]);
     }, 60000);
+  // The careful reader's second run (careful-reader-v3-2: Gytha, a hero ranger of the debt origin, on talirawe), on its
+  // path: the first page tells the gear taken and the threat (OR-10040), the bar and the silver are carried (OR-10042,
+  // OR-10043), and Aled, down beside the company after the yard (made so, not fought for), is not hanged (OR-10047).
+  it('tells the gear taken first, carries the bar and the silver, and keeps Aled where he is (OR-10040..10047)', async () => {
+    const j = (await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin', 'debt', '--as',
+      'human/ranger/Gytha', '--standing', 'hero', '--opening', 'oubliette']))).journey, broken: string[] = [];
+    const gear = () => j.campaign.readout.creatures.filter(c => j.campaign.readout.partyIds.includes(c.id))
+      .flatMap(c => (c.state.inventory ?? []).map(i => i.definition));
+    const shown = () => `${j.screen().observed.map(o => o.text).join(' ')} ${j.latest}`;
+    const first = Narrator.leaf(j.campaign, ScreenModel.build(j.campaign)).glanced!.situation.join(' ');
+    expect([/They took your gear/.test(first), /Morrow hangs my father at noon/.test(first)]).toEqual([true, true]);
+    await played(j, ['Feel through the straw', ...lit, 'Bank the fire',
+      ['Take Kell as he steps off the ladder', 'pass'], 'To the wheel-race cellar', 'Gather up what lies here'], broken);
+    for (let n = 0; n < 12 && j.offers('Attack'); n++) { await j.play('Attack'); }
+    await played(j, ['Cut Aled Hale loose', 'Take the iron bar off the wheel-shaft'], broken);
+    expect(gear()).toContain('crowbar');
+    await played(j, ['Lever up the race-grating', 'Cut the bell-rope', 'Up to the mill yard'], broken);
+    type Lease = { creatures: { state: { hp: number } }[]; commit(c: unknown): void; release(): void };
+    const lease = (j.campaign as unknown as { creatures: { acquire(ids: string[]): Lease } }).creatures
+      .acquire([j.campaign.readout.creatures.find(c => c.name === 'Aled Hale')!.id]);
+    try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
+    j.campaign.refreshProjection();
+    await played(j, ['To the wheel-race cellar'], broken);
+    const aled = j.holds('travelsWith', 'oubliette__miller', 'party');
+    expect([aled, /hangs from the rim|creaks once|Cut ropes/.test(shown())])
+      .toEqual([true, false]);
+    await played(j, ['Lift the wheel-pit flags and dig'], broken);
+    expect(gear()).toContain('toll_silver');
+    await played(j, ['Up to the mill yard'], broken);
+    expect(shown()).not.toMatch(/hangs from the rim/);
+    await played(j, ['Give Morrow the toll-silver'], broken);
+    expect([gear().includes('toll_silver'), /Aled cuts the noose/.test(j.latest), /You lay Aled by his mill/.test(j.latest)])
+      .toEqual([false, false, true]);
+    // Myriil says what the debt is for, asked (OR-9891).
+    await played(j, ["To Myriil's store", 'Ask Myriil what you owe'], broken);
+    expect(j.latest).toMatch(/Fifty coin, for .+ you lost at the ford/);
+  }, 60000);
 });
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Wenna's knowledge, paced (OR-8721, the

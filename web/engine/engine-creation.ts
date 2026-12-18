@@ -93,8 +93,11 @@ export class EngineCreation {
   }
   // What the country told over the dark while the world was drawn, where it told the stock opening's own first lines
   // (Origins.told, OR-8078): the first place goes on after them (Prologue.dark).
+  // The chosen origin's, never the first's (OR-9891): its premise told over the dark first, as the page told it.
   told(): string[] {
-    return this.flow?.setting.origins?.find(o => o.opening?.dark)?.opening?.beats ?? [];
+    const origins = this.flow?.setting.origins ?? [], chosen = this.flow?.circumstance();
+    return (origins.find(o => o.id === chosen && o.opening?.dark) ?? origins.find(o => o.opening?.dark))?.opening?.beats
+      ?? [];
   }
   // What a set-out begins: the life drawn whole (rolled) or as it stands, coming for the reason an address names
   // (a tester's, ?origin=) where the country holds it, as if chosen.

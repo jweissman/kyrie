@@ -34,9 +34,15 @@ export class Charge {
   static of(screen: Screen): ReadonlySet<string> {
     const first = (screen.aims ?? []).filter(a => a.id.includes('__')).map(a => a.id.split('__')[0]!)
       .find(x => ![Charge.origin, 'region'].includes(x));
-    // An origin to tell it by (a campaign or a small world of one module has none), and no meeting on the road.
+    // An origin to tell it by (a campaign or a small world of one module has none), and no meeting on the road. Or,
+    // the first aim's own installation telling a place not its own, where the life begins: a stock opening's, whose
+    // first room holds no line of the origin's (the oubliette's dark: the gear taken and Wenna's threat had been held
+    // for a deliberate look under the three sentences the dark and "you can hear Wenna" filled; careful-reader-v3-2,
+    // OR-10040).
+    const mine = new Set(first ? [first] : []);
+    const opening = screen.observed.some(o => Charge.holds(o.id, mine)) && !Charge.holds(screen.place?.id, mine);
     const met = screen.observed.some(o => o.id === Charge.meeting)
-      || !screen.observed.some(o => o.id.startsWith(`${Charge.origin}__`));
+      || !(screen.observed.some(o => o.id.startsWith(`${Charge.origin}__`)) || opening);
     return new Set(!met && first ? [Charge.origin, first] : []);
   }
   // Whether an observation, a thing, a person or an act (by any id it names) is the charge's.

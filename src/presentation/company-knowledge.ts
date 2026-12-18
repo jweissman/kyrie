@@ -54,13 +54,17 @@ export class CompanyKnowledge {
   // company's own deed, when the act itself made it so (its record: see Outcome); told, when the act
   // was asking someone, by them; otherwise found by the company itself (the notice on the well-post read). It had been
   // filed as known before the company set out (NAR-12: notes knowing what nobody said), and a deed done for someone
-  // as their telling ("the wagoner told you" that you got him out of the ditch: NP-03).
+  // as their telling ("the wagoner told you" that you got him out of the ditch: NP-03). And heard, where what taught it
+  // is a sound (Perceptions.how): a whisper in the dark is never "seen for yourself" (OR-10046).
   private static own(campaign: Campaign, action: string, fact: string)
     : { source: 'did' | 'heard' | 'seen'; from?: string } {
     const op = campaign.operator(action), speaker = op?.speaker ?? op?.bindings?.informant;
     const did = (op?.success ?? []).some(c => c.kind === 'assert' && !Outcome.learnt.has(c.call.name)
       && c.call.args.includes(fact));
-    return did ? { source: 'did' } : speaker ? { source: 'heard', from: speaker } : { source: 'seen' };
+    const sound = !did && !speaker && (campaign.module.observations ?? [])
+      .some(o => o.teaches === fact && o.aspect === 'sound');
+    return did ? { source: 'did' } : speaker ? { source: 'heard', from: speaker }
+      : { source: sound ? 'heard' : 'seen' };
   }
   // What is over: every fact the world marks stale (data/rules/discovery.kyr: stale), the spent leads among them.
   static over(world: World): Set<string> {
