@@ -8,6 +8,7 @@ import type { Painted } from './painted';
 import type { Found } from './origins';
 import type { Earned } from './earnings';
 import type { Start } from './starts';
+import type { Cost } from '../fight-budget';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
@@ -29,7 +30,9 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   // Each life's purse over its first three expeditions, on the page's seeds (QuantityEarnings).
   earnings?: Earned[];
   // A hundred new lives begun as the page begins them, and what each begins in (QuantityStarts, OR-8735).
-  starts?: Start[] }
+  starts?: Start[];
+  // What each band of the reference game costs a first-level company (QuantityBudget, OR-8129).
+  budget?: Cost[] }
 // A number as read: one for the measure, and where it is read per seed or walk, each (a band holds each).
 export interface Reading { value: number | null; each?: Record<string, number>; note: string }
 // band: held between a floor and a ceiling (either may be open); up, down: a ratchet that may only rise, or only
@@ -45,7 +48,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
   | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words'
   | 'terrains' | 'openings' | 'inhex' | 'basics' | 'unusual' | 'apart' | 'sites' | 'staged' | 'deepkinds' | 'bosses'
-  | 'caches';
+  | 'caches' | 'trivial' | 'costs';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -101,6 +104,15 @@ export class QuantityMeasures {
         + 'warning (the owner, 27 November; OR-1854): every way to a band that falls on whoever comes in, or one of '
         + 'the deep\'s worst, tells it by two signs of its own kind (its sound, its spoor), the way in from outside '
         + 'among them; none, by the generator\'s own observations', read: 'forebode' },
+    { id: 'trivial', label: '2. Reference bands that cost a first-level company under a tenth (%)', kind: 'down',
+      why: 'danger is genuine (OR-8129, the owner, 9 December: "Combat is quite trivial"): of the oubliette\'s, the '
+        + 'woods\' and the first dungeon\'s first two levels\' bands, fought by a warrior\'s, a thief\'s and a mage\'s '
+        + 'company with Lambert at the first level (scripts/fight-budget.ts), those whose median cost is under a '
+        + 'tenth of the company\'s hit points; may only fall', read: 'trivial' },
+    { id: 'costs', label: '2. What a reference band costs a first-level company (median %)', kind: 'band', floor: 15,
+      ceiling: 60, why: 'the DMG\'s yardstick (OR-8129): a fight at the company\'s level costs about a quarter of what '
+        + 'it has for the day; each calling\'s median over the same bands, neither trivial nor every fight a '
+        + 'boss', read: 'costs' },
     { id: 'swift', label: '1. Rounds of a fight with a swarm of beasts (three or more of a kind), delved (median)',
       kind: 'band', ceiling: 3, why: 'small fights quick, so that big ones matter (OR-1855): a wary band of beasts '
         + 'loses heart at the first of it to fall; a bear, a pack of two, the dead are no swarm. Three rounds or fewer, '

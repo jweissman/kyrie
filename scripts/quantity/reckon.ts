@@ -8,6 +8,7 @@ import { QuantityPainted } from './painted';
 import { QuantityStarts } from './starts';
 import { QuantityDays } from './days';
 import { QuantityEarnings } from './earnings';
+import { QuantityBudget } from './budget';
 
 // How each quantity is worked out from what was read (see QuantityMeasures for what each is held to).
 export class Reckon {
@@ -306,6 +307,9 @@ export class Reckon {
     return { value: QuantityBestiary.fielded().size, note: `placed ${QuantityBestiary.placed().size}; never placed `
       + `${unplaced.length} (${unplaced.slice(0, 6).join(', ')})` };
   }
+  // What the reference game's bands cost a first-level company (QuantityBudget).
+  static trivial(r: Readings): Reading { return QuantityBudget.trivialShare(r); }
+  static costs(r: Readings): Reading { return QuantityBudget.cost(r); }
   static texts(r: Readings): Reading {
     const t = r.texts;
     if (!t) { return { value: null, note: 'not read' }; }

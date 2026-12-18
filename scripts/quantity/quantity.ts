@@ -8,7 +8,7 @@
 // dungeon, and what authored content no world reaches. Each composes the instruments that already read it
 // (doc/architecture/quantity.md).
 //   bun scripts/quantity/quantity.ts [--update | --rebase]
-//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings,economy,texts,starts]
+//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings,economy,texts,starts,budget]
 //     [--seeds iscoed,a1,thorn] [--lives 100] [--starts 100]
 // --lives: how many of the named worlds the paintings group begins a life in (QuantityPainted.lives by default).
 // --starts: how many new lives the starts group begins and samples (QuantityStarts.starts by default).
@@ -31,6 +31,7 @@ import { QuantityOrigins } from './origins';
 import { QuantityStarts } from './starts';
 import { QuantityEarnings } from './earnings';
 import { Reckon } from './reckon';
+import { QuantityBudget } from './budget';
 import { CorpusWorks } from '../../src/cli/corpus-works';
 import { StatsTool } from '../../src/cli/stats-tool';
 import { CorpusWords } from '../corpus-words';
@@ -38,7 +39,7 @@ import { QuantityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
 type Group = 'walks' | 'delve' | 'expeditions' | 'callings' | 'leads' | 'origins' | 'countries' | 'stranded'
-  | 'paintings' | 'economy' | 'texts' | 'starts';
+  | 'paintings' | 'economy' | 'texts' | 'starts' | 'budget';
 export interface Baseline {
   bands: Record<string, { floor?: number; ceiling?: number }>; ratchets: Record<string, number>;
 }
@@ -85,6 +86,7 @@ export class Quantity {
       const words = (await CorpusWords.count(join(import.meta.dir, '../..'))).words;
       r.texts = { prose: all.prose.lines, dialogue: all.dialogue.lines, words };
     }
+    if (groups.includes('budget')) { r.budget = await QuantityBudget.run(); console.error('budget'); }
     if (groups.includes('economy')) { r.earnings = await QuantityEarnings.run(); console.error('economy'); }
     if (groups.includes('paintings')) { r.painted = await QuantityPainted.run(lives); console.error('paintings'); }
     if (groups.includes('starts')) { r.starts = await QuantityStarts.run(starts); QuantityStarts.keep(r.starts); }
@@ -150,7 +152,7 @@ export class Quantity {
   }
   static async run(args: string[]): Promise<number> {
     const groups = (this.option(args, 'only')?.split(',') ?? ['walks', 'delve', 'expeditions', 'callings', 'leads', 'origins',
-      'countries', 'stranded', 'paintings', 'texts']) as Group[];
+      'countries', 'stranded', 'paintings', 'texts', 'budget']) as Group[];
     const seeds = this.option(args, 'seeds')?.split(',') ?? this.seeds, lives = this.option(args, 'lives');
     const starts = this.option(args, 'starts');
     const readings = await this.gather(seeds, groups, lives ? Number(lives) : undefined,
