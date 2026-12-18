@@ -1145,3 +1145,68 @@ Feature: Incremental computation
       the decision measured before and after (the owner's budget is 15 ms) | OR-10217's profile (incr-1226)
     Status: open (26 Dec)
     When: M22-beta, Instruments
+
+  @OR-10280 @P1 @requirement
+  Scenario: The chart beside the screen worked out only where what it read was written
+    Wanted: ScreenBeside's chart (ChartModel.part, its regional part above all, PresenterNode 'chart part') is the
+      largest share of a still turn's screen: 17.7 ms of 42 on the golden walk's still turns (incr-1226's profile),
+      worked out again on nearly every turn though the map is hidden under compactification. Its reads made finer
+      (the company's place and what it knows, not every way of the country), or the chart drawn only where a step
+      asks for it (the engine's hint, never the page's), each held to the cold chart (PresenterNode.oracle) after
+      every command of a seeded walk; the still turn measured before and after | OR-10217's profile (incr-1226)
+    Status: closed (26 Dec, chart-1226): measured again by its parts on the golden walk's 50 still turns (timers
+      about each part, each turn alone): ScreenBeside 13 to 15 ms a still turn on the mean (7 to 9 the median), of
+      which the region's chart 4.6 (ChartModel.kept) and the journeys beside it 4.5 to 5.7 (Itineraries.shown); the
+      17.7 had counted more than the chart. Not lazy: the engine reads the region every turn (MenuModel's journeys
+      and region.land.tracts, Itineraries' key and drawn, Scenery's terrain and marks, SceneKinds, KnownWays,
+      Bearings for the glance and the affordances), so its reads were made finer. It had been drawn again on 32 of
+      the 44 still turns that built a screen, on every fact learnt and every flag an aim's condition reads (the
+      chart part read knows, ownedItem, able, day, achieved and some thirty quests' flags through KnownCountry and
+      the aims' conditions). What the company knows of the country is now a node for each part (KnownCountry: the
+      places told of, the ways told, the places seen, the places its aims name, what it has looked out over,
+      wayfinding) and the names learnt for the glosses one more (ChartModel.learnt), each with early cutoff: the
+      chart part reads only the country's geography (connects, passageKind, landform, terrain, travel times) and
+      those nodes, and is drawn again on 22 of 44, for a place first been to or a new module alone. Held to the cold
+      chart (no node, no part and no reading carried over) after every command of a seeded walk, every node asked
+      held to itself worked out whole besides (PresenterNode.oracle); a fact told that leads nowhere and a flag an
+      aim reads draw nothing again (failing before). The quality walk, five alternate runs on the shared machine (the last two under
+      another builder's suite): before, still turn 79, 79, 98, 116, 92 ms (p95 155, 146, 209, 228, 179), decision
+      23, 21, 23, 26, 23 (p95 50, 37, 66, 68, 48); after, still turn 78, 76, 90, 85, 90 (p95 147, 146, 169, 161,
+      185), decision 21, 21, 23, 23, 24 (p95 51, 37, 42, 42, 54): a millisecond or two at best, within the
+      machine's noise, and no baseline lowered. The rest of the chart's cost is a new module's (OR-10290) and a
+      place first been to (OR-10292); the journeys' is OR-10291
+    Spec: test/small/chart-equals-cold.test.ts
+    In: the chart beside the screen, kept by what it read, against the cold chart
+    Test: agrees after every command of a seeded walk, and is drawn again for fewer commands than were taken
+    When: M22-beta, Instruments
+
+  @OR-10290 @P2 @requirement
+  Scenario: What was kept carried across a module's take-up, where the take-up touched none of it
+    Wanted: A take-up (PendingPlacements, a placement installed between turns) or an install makes the module new,
+      and every reading kept by it (PassageModel.lasting, each PresenterNode's entries, KeptReading.memo) is worked
+      out cold on the next turn: on the golden walk the chart's first still turn after one took 20 to 54 ms (170 to
+      323 ways of the country read again) against 0.5 to 5 otherwise, the largest of its still turns' chart times.
+      What a module's growth adds (its entities, relations and facts) is its delta; a reading none of it touches is
+      carried to the new module, a cold oracle beside it | OR-10280's profile (chart-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10291 @P2 @requirement
+  Scenario: The journeys beside the screen kept by what they read
+    Wanted: Itineraries.shown is 4.5 to 5.7 ms of a still turn on the golden walk's mean, as much as the chart. Its
+      key works out where the aim's means are sold (Itineraries.means: AimLeading, about 1.4 ms) at every ask, and
+      what it is kept by (KeptParts, the whole region's token and every place been) is worked out again at every
+      step. A node of the presenter graph by the aim followed, the region's journeys and the places been, with a cold
+      oracle after every command of a seeded walk | OR-10280's profile (chart-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
+
+  @OR-10292 @P3 @requirement
+  Scenario: The region's chart not drawn again for a room of a town already on it
+    Wanted: The region's chart is keyed by every place the company has been (ChartModel.partKey), so a step into a
+      new room of a town draws the whole region again (2 to 5 ms on the golden walk) though no area, way or cell of it
+      changes. Keyed by what of those places it reads (the areas been in, the stretches of open country, the ends of
+      the ways drawn), or grown from the last chart by the place added, held to the cold chart | OR-10280's profile
+      (chart-1226)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
