@@ -1450,3 +1450,15 @@ Feature: Architecture and layers
       only for a kept transcript | split from OR-9505 (delta-1224), 24 December
     Status: open (24 Dec)
     When: M22-beta, Instruments
+
+  @OR-10214 @P1 @requirement
+  Scenario: A creature's state is in the world's delta and its stamps
+    Wanted: A creature's state (hit points, conditions, spell slots, what it carries and wears) changed by a command
+      is in that command's structured delta and under the world's stamps, a version per creature, as the world's
+      facts are: today the creature store stands outside both, so a fight's telling cannot be read from the delta
+      (run5fight built FightChange on the battle's own event log in its place) and a fight's forecast cannot be kept
+      by its fighters' stamps (OR-9974). Acceptance: a fight's command delta names each fighter's hit points before
+      and after; FightChange and the forecast's key read from it; the told contract compares a blow's line with it |
+      the lead, 26 December (asks/2026-12-26-structure.md, family 1 and 2; the run5fight builder's finding)
+    Status: open (26 Dec)
+    When: M22-beta, Instruments
