@@ -1397,6 +1397,7 @@
     "test/small/checkpoint-lists.test.ts": 940,
     "test/small/checks-kept.test.ts": 545,
     "test/small/choice-binds.test.ts": 909,
+    "test/small/condition-lines-filled.test.ts": 400,
     "test/small/choice-ids.test.ts": 129,
     "test/small/choice-row-bare.test.ts": 5,
     "test/small/claim-lint.test.ts": 1551,

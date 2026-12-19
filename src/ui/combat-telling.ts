@@ -322,12 +322,12 @@ export class CombatTelling {
       case 'death': return `${this.name(e.actor)} falls.`;
       case 'defend': return `${this.name(e.actor)} stands on guard.`;
       case 'flee': return e.success ? `${this.name(e.actor)} gets away.` : `${this.name(e.actor)} tries to get away, and cannot.`;
-      case 'expire': return CombatPresenter.told(e.detail, 'ends')?.replace('{target}', this.name(e.target));
+      case 'expire': return CombatPresenter.told(e.detail, 'ends')?.replaceAll('{target}', this.name(e.target));
       // A state its holder's own act ends (the hidden, seen as they strike) is told as it ends: Hidden had gone with
       // the blow unsaid, and Backstab stood refused "only while hidden" with nothing to say why (OR-8045). One lifted
       // by another's cure is left to the cure's own telling.
       case 'remove': return e.actor === e.target
-        ? CombatPresenter.told(e.detail, 'ends')?.replace('{target}', this.name(e.target)) : undefined;
+        ? CombatPresenter.told(e.detail, 'ends')?.replaceAll('{target}', this.name(e.target)) : undefined;
       case 'end': case 'attack': case 'action': case 'initiative': return undefined;
       case 'resist': return CombatPresenter.format(e, this.state, false);
       default: return CombatPresenter.format(e, this.state);
@@ -379,7 +379,7 @@ export class CombatTelling {
   // "The boar is bleeding", in the condition's own words when it has them.
   private condition(target: string, id: string): string {
     const own = CombatPresenter.told(id, 'begins');
-    if (own) { return own.replace('{target}', this.name(target)); }
+    if (own) { return own.replaceAll('{target}', this.name(target)); }
     const phrase = CombatTelling.phrases[id];
     if (phrase) { return phrase.replace(/\{t\}'s (\w+)/, (_, w: string) => CombatTelling.whose(this.name(target), w)).replace('{t}', this.name(target)); }
     const name = ConditionSense.name(id).toLowerCase();

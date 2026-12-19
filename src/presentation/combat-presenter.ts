@@ -204,12 +204,12 @@ export class CombatPresenter {
       // November).
       case 'save': return event.kind === 'death' && this.foe(event, state) ? '' : this.save(event, target, rolls);
       case 'check': return this.check(event, actor, rolls);
-      case 'status': if (this.told(event.detail, 'begins')) { return this.told(event.detail, 'begins')!.replace('{target}', target); }
+      case 'status': if (this.told(event.detail, 'begins')) { return this.told(event.detail, 'begins')!.replaceAll('{target}', target); }
         return `${target} gains ${event.detail} `
         + (event.clock === 'until-removed' ? 'until removed.' : event.clock === 'world-time'
           ? `for ${FictionalTime.duration(event.amount ?? 0)}.` : `for ${event.amount ?? 0} turns.`);
       case 'remove': return `${target} loses ${event.detail}.`;
-      case 'expire': return this.told(event.detail, 'ends')?.replace('{target}', target) ?? `${target}'s ${event.detail} expires.`;
+      case 'expire': return this.told(event.detail, 'ends')?.replaceAll('{target}', target) ?? `${target}'s ${event.detail} expires.`;
       // One beaten in a bout to yielding gets up again, beaten (see Morale).
       case 'revive': return this.revived(event.detail, target, event.amount ?? 0);
       case 'gain': return this.gained(event, target);
