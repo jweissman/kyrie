@@ -9,6 +9,9 @@ import type { Module } from 'kyr-lang';
 // (OR-10066), never by its words.
 type Line = { text: string; kind: 'event' | 'change'; update?: true; source?: string };
 
+// A put question is a whole utterance, including the attribution that follows it.
+type QuestionLine = Omit<Line, 'kind'> & { kind: 'speech'; by: string };
+
 // What the world's rules say where the company hears them, against the record of what has been told: a rule's words
 // told are kept (CampaignEvent.voiced, kind rule), and the same words of the same rule are not told again within a few
 // days of the last time, but held back as heard already (CampaignEvent.unsaid). The bell on the east point had been
@@ -80,7 +83,7 @@ export class RuleWords {
   }
   // Who said each of the world's lines heard, by its words, where its Event names them (`said by`: OR-7919).
   static by(module: Module, event: CampaignEvent): Map<string, string> {
-    const out = this.askers(module, event.perceptions);
+    const out = new Map<string, string>();
     for (const p of event.perceptions ?? []) {
       const by = p.kind === 'event' ? module.rules?.find(r => r.id === p.id.split('@')[0])?.by : undefined;
       if (by) { out.set(p.text, by); }
@@ -97,13 +100,18 @@ export class RuleWords {
   // change among the rest, said whatever the room (OR-696); and the words of a rule that notes (noting) an update.
   static parted(module: Module, perceived: readonly { id: string; text: string; kind?: string }[] | undefined,
     all: string[],
-    told: { besides?: string; paid?: readonly string[] } = {}): [Line[], Line[]] {
+    told: { besides?: string; paid?: readonly string[] } = {}): [QuestionLine[], Line[]] {
     const asked = RuleWords.askers(module, perceived), said = all.filter(t => t !== told.besides);
     const paid = new Set(told.paid ?? []), noting = RuleWords.noting(module);
     const noted = new Set((perceived ?? []).filter(p => noting.has(p.id.split('@')[0]!)).map(p => p.text));
     const from = RuleWords.sources(perceived), at = { noted, from };
-    return [said.filter(t => asked.has(t)).map(text => RuleWords.line(text, 'event', at)),
-      said.filter(t => !asked.has(t)).map(text => RuleWords.line(text, paid.has(text) ? 'change' : 'event', at))];
+    const questions = said.filter(t => asked.has(t)).map(text => {
+      const speaker = asked.get(text)!;
+      const by = module.entities.find(e => e.id === speaker)?.name.split(', ')[0] ?? speaker;
+      return { ...RuleWords.line(text, 'event', at), kind: 'speech' as const, by };
+    });
+    return [questions, said.filter(t => !asked.has(t))
+      .map(text => RuleWords.line(text, paid.has(text) ? 'change' : 'event', at))];
   }
   // What each perceived line was made from, as it was perceived (its id, and its kind): a rule's words (an event),
   // else an observation's.
