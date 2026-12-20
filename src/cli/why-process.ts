@@ -3,7 +3,7 @@ import type { Journey } from '../session/journey';
 import { type Call, type Change, type Module, type Predicate, type Phase, type SemanticRecord,
   ModuleWriter } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import { relative } from 'node:path';
+import { isAbsolute, relative } from 'node:path';
 
 // A step of play where a process's phase changed: the step as the player saw it, the watch, the phases from and to
 // (by their authored ids), and what moved it (its own rules, named as supporting detail; an act; or the clock).
@@ -69,7 +69,8 @@ export class WhyProcess {
   }
   private static where(r: SemanticRecord): string {
     if (r.provenance) { return `${r.provenance.generator}'s ${r.provenance.construct}`; }
-    const file = r.span?.file ? relative(NodeBundleSource.root, r.span.file) : 'its module';
+    const file = r.span?.file && isAbsolute(r.span.file) ? relative(NodeBundleSource.root, r.span.file)
+      : r.span?.file ?? 'its module';
     return `${file}:${r.span?.line ?? '?'}`;
   }
   // Who and where, by their names, and when it is in play.

@@ -24,6 +24,7 @@ export class ModuleSymbols {
     parse(context: VocabularyContext, file: SourceFile): Module;
     parseOwn(context: VocabularyContext, files: SourceFile[], values: (FileSource | undefined)[]): Module[];
   }): void {
+    this.portable(draft.instance.module, at.source, at.files, at.id);
     if (this.needed(at.module, at.imports, at.exports)) {
       const originals = at.mine.length ? at.mine : at.parseOwn(at.context, at.files, at.declared);
       const own = originals.map((module, i) => ({ module, file: this.file(at.source, at.files[i]!.path, `${at.id}/source/${i}`) }));
@@ -36,6 +37,16 @@ export class ModuleSymbols {
     if (!Object.keys(declared).length) { return; }
     ModuleExports.check(at.id, ModuleExports.read(at.exports, draft.exports, draft.instance.module));
     draft.exported = declared;
+  }
+  // Resolve spans only on the installation. Compilation and staging still need the host's own file paths.
+  static portable(module: Module, source: BundleSource, files: readonly SourceFile[], id: string): void {
+    if (!module.semantic?.length) { return; }
+    const names = new Map(files.map((f, i) => [f.path, this.file(source, f.path, `${id}/source/${i}`)]));
+    module.semantic = module.semantic.map(r => {
+      if (!r.span?.file) { return r; }
+      const file = names.get(r.span.file);
+      return !file || file === r.span.file ? r : { ...r, span: { ...r.span, file } };
+    });
   }
   private static file(source: BundleSource, path: string, fallback: string): string {
     const id = source.identity?.(path) ?? path;

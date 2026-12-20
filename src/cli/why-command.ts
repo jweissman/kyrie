@@ -1,4 +1,4 @@
-import { relative } from 'node:path';
+import { isAbsolute, relative } from 'node:path';
 import type { SemanticRecord } from 'kyr-lang';
 import type { CampaignEvent } from '../campaign/campaign-types';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
@@ -57,6 +57,8 @@ export class WhyCommand {
   }
   private static where(r: SemanticRecord): string {
     if (r.provenance) { return `${r.provenance.generator}'s ${r.provenance.construct}`; }
-    return `${r.span?.file ? relative(NodeBundleSource.root, r.span.file) : 'its module'}:${r.span?.line ?? '?'}`;
+    const file = r.span?.file && isAbsolute(r.span.file) ? relative(NodeBundleSource.root, r.span.file)
+      : r.span?.file ?? 'its module';
+    return `${file}:${r.span?.line ?? '?'}`;
   }
 }
