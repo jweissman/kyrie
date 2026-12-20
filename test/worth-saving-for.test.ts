@@ -3,9 +3,8 @@ import { EconomyLoop } from '../scripts/economy-loop';
 import { QuantityStaging } from '../scripts/quantity/staging';
 
 // Something worth saving for (OR-5443; doc/design/economy-1201.md): the Company's old hand, at the board's fire from
-// the first return, says her price (200 coin, TownReturn.fee: 150 until a beast struck at the SRD's rate, and a
-// fourth trip brought home 158), and is taken on only once the purse holds it. The reference life on s0,
-// seven expeditions by the quantity gate's careful player, played twice: once taking her on when it can, once never.
+// the first return, says her price (300 coin, TownReturn.fee), and is taken on only once the purse holds it.
+// On s0 the careful player makes seven expeditions twice, with and without the hire.
 // The property: the trips are the same until the purse first holds her price, at a return within the first five; she
 // is taken on at the next, which then spends more than a third of what it brought home; and the trip after goes
 // otherwise: with her the company fights more and goes round no more. Read by the first return that holds her price,
@@ -13,7 +12,8 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // fourth return holds 142 and the fifth 628, so she is taken on before the sixth; on the reckoning stable under them
 // (OR-6803) the fourth holds 152, and she is taken on before the fifth. About a hundred seconds: CI's suite
 // and the night's.
-const price = 200;
+// Keep the town's actual asking price pinned independently of the buyer's budget.
+const price = 300;
 let played: Promise<[Awaited<ReturnType<typeof EconomyLoop.trips>>, Awaited<ReturnType<typeof EconomyLoop.trips>>]>;
 const runs = () => played ??= (async () => {
   const flows: string[] = [];
@@ -60,8 +60,7 @@ describe('something in the first town worth saving for', () => {
   // The economy's flatness, a reading that only improves (scripts/economy-loop.json): read on one seed at a fixed
   // return, it moved with the dice alone (OR-6800: piled at the fifth return 315 to 628, a 509-coin fifth trip; spent
   // 43 to 5 hundredths, the hire a trip later), so it waits on a reading over several lives. Held again on this one
-  // seed since the old hand's price is 200 (5 December): no longer failing, but OR-6800 stays open until the reading
-  // is over several lives.
+  // seed while OR-6800 waits for a reading over several lives.
   it('keeps the economy no flatter than its ratchet (OR-6800)', async () => {
     const [hired] = await runs();
     const flat = EconomyLoop.flat(hired.returns), held = EconomyLoop.held();

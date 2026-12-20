@@ -41,9 +41,9 @@ export class TownReturn {
       ...at.leads ?? []];
   }
   // Something worth saving for (OR-5443): the Company's old hand, at the fire from the first return, for her price.
-  // 200, where it had been 150: since a beast strikes at the SRD's rate its bands are worth more, and the reference
-  // life's fourth trip brought home 158 (test/worth-saving-for).
-  static readonly fee = 200;
+  // At the next rung of the town's chest, as much as a ring of protection. A single good haul
+  // (252 on s0, selling such a ring) had paid the whole hire and outfitted the company besides.
+  static readonly fee = 300;
   private static veteran(at: ReturnTown, values: Record<string, string>): string[] {
     const v = at.veteran;
     if (!v) { return []; }
