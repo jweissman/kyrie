@@ -167,18 +167,18 @@ export class Doable {
         ...j.leaves ? { leaves: j.leaves } : {} }));
     // Engaged, only what answers the threat (OR-163: Engaged).
     // What leaves (taking leave, going out) last, within whatever holds it (Leaving: the owner's playtest, 25 Nov).
-    const ways = Leaving.ways(screen), gold = Leaving.gold(glance);
+    const ways = Leaving.ways(screen), keptLead = Leaving.keptLead(glance);
     const rows = this.leaving(Engaged.rows(DoableJourneys.mapped([...offered, ...journeys], screen, out), screen),
-      ways, gold);
+      ways, keptLead);
     const read = { rows, at, lensOf };
     const by = this.kept.get(glance) ?? new WeakMap<Screen, Kept>();
     by.set(screen, read);
     this.kept.set(glance, by);
     return read;
   }
-  private static leaving(rows: Row[], ways: Set<string>, gold: ReadonlySet<string>): Row[] {
-    return Leaving.last(rows, r => Leaving.is(r, ways, gold))
-      .map(r => r.opens ? { ...r, opens: this.leaving(r.opens, ways, gold) } : r);
+  private static leaving(rows: Row[], ways: Set<string>, keptLead: ReadonlySet<string>): Row[] {
+    return Leaving.last(rows, r => Leaving.is(r, ways, keptLead))
+      .map(r => r.opens ? { ...r, opens: this.leaving(r.opens, ways, keptLead) } : r);
   }
   // One act, one row, for every client (OR-462, OR-464): a second row doing what another does is not offered, whether a
   // talk whose one act it is ("Ask Dai Probert to stay here" under his talk and by itself), or a journey to where a way
