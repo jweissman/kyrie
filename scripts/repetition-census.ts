@@ -221,6 +221,7 @@ export class RepetitionCensus {
     }
     return [...worst].map(([label, n]) => ({ walk: w.walk, label, run: n })).sort((a, b) => b.run - a.run);
   }
+  static repeats(t: Trip): boolean { return (t.same ?? 0) >= 0.75; }
   static count(walked: Walked[]): Counts {
     const worst = walked.flatMap(w => this.unchosen(w)).sort((a, b) => b.run - a.run);
     const lines = new Map<string, number>();
@@ -237,7 +238,7 @@ export class RepetitionCensus {
     return { unchosen: worst.reduce((n, o) => n + Math.max(0, o.run - this.tolerated), 0), worst: worst.slice(0, 12),
       told, empty: walked.reduce((n, w) => n + w.turns.filter(t => !t.fresh).length, 0),
       turns: walked.reduce((n, w) => n + w.turns.length, 0), trips: trips.length,
-      same: trips.filter(t => (t.same ?? 0) >= 0.75).length,
+      same: trips.filter(this.repeats).length,
       lines: [...lines].map(([line, times]) => ({ line, times })).sort((a, b) => b.times - a.times).slice(0, 12) };
   }
   static async run(steps = this.steps): Promise<{ walked: Walked[]; counts: Counts }> {

@@ -16,7 +16,15 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 const price = 200;
 let played: Promise<[Awaited<ReturnType<typeof EconomyLoop.trips>>, Awaited<ReturnType<typeof EconomyLoop.trips>>]>;
 const runs = () => played ??= (async () => {
-  const hired = await EconomyLoop.trips('s0', 7);
+  const flows: string[] = [];
+  const hired = await EconomyLoop.trips('s0', 7, undefined, (n, entries) => {
+    for (const e of entries.filter(x => x.coin)) { flows.push(`trip ${n} ${e.act} ${e.coin}`); }
+  });
+  const k = hired.returns.findIndex(r => r.coin >= price);
+  if (hired.returns.slice(0, k + 1).some(r => EconomyLoop.total(r.earned) >= price)
+    || EconomyLoop.flat(hired.returns).piled > EconomyLoop.held().piled) {
+    console.log(JSON.stringify(hired.returns), flows.join('\n'));
+  }
   QuantityStaging.enlists = false;
   const alone = await EconomyLoop.trips('s0', 7).finally(() => { QuantityStaging.enlists = true; });
   return [hired, alone];

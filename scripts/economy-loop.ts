@@ -38,7 +38,8 @@ export class EconomyLoop {
     return s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
   }
   // The session the expeditions play, its every command's coin and rations kept as it goes.
-  static async trips(seed = 's0', most = 5, rations?: number): Promise<{ trips: Trip[]; wares: [string, number][]; returns: Return[] }> {
+  static async trips(seed = 's0', most = 5, rations?: number, record?: (n: number, ledger: Ledger[]) => void):
+    Promise<{ trips: Trip[]; wares: [string, number][]; returns: Return[] }> {
     const returns: Return[] = [], trips: Trip[] = [];
     this.ledger = [];
     PlayTool.start = this.started;
@@ -51,7 +52,9 @@ export class EconomyLoop {
       for (let n = 1; n <= most && s.campaign.running && run.standing(s); n++) {
         const trip = await run.trip(s, n, seen);
         trips.push(trip);
-        returns.push(this.returned(s, trip, this.ledger.splice(0)));
+        const ledger = this.ledger.splice(0);
+        returns.push(this.returned(s, trip, ledger));
+        record?.(n, ledger);
       }
     } finally { PlayTool.start = this.start; }
     return { trips, wares: QuantityLadder.wares(this.session!.campaign), returns };
