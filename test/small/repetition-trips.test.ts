@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import type { Said } from '../../src/cli/runner';
 import { RepetitionCensus, type Turn } from '../../scripts/repetition-census';
 
 // The repetition census's trips (OR-6903): a trip below reads the same as the last by its rooms, foes and finds and
@@ -24,5 +25,19 @@ describe('a trip below', () => {
   it('where the world had news is not the same, in the same rooms', () => {
     expect(again({ told: ['Stones stand in the dark.', 'A passage of slabs.'],
       news: ['seen:newcomers_sign', 'band:gnolls'] })).toBeLessThan(0.75);
+  });
+});
+
+describe('the gold follower without a lead', () => {
+  it('counts commands and their rows together, still taking an explicit lead', () => {
+    const tried = new Map<string, number>();
+    const way = { id: 'exit:yard', does: 'go(door,yard)', label: 'To the yard', aspects: [] };
+    const said = { offer: { primary: [way, { id: 'search', aspects: [] }], rest: [] } } as unknown as Said;
+    expect(RepetitionCensus.taken(said, tried, 'hall', way.does)).toBe(way.label);
+    expect(RepetitionCensus.gold(said, tried, 'hall')).toBe(way.id);
+    RepetitionCensus.taken(said, tried, 'hall', way.id);
+    expect(RepetitionCensus.gold(said, tried, 'hall')).toBe('search');
+    expect(RepetitionCensus.gold({ ...said, led: [way.does] }, tried, 'hall')).toBe(way.does);
+    expect(RepetitionCensus.gold(said, tried, 'lane')).toBe(way.id);
   });
 });
