@@ -133,7 +133,7 @@ jobs:
   start-shield:
     name: the cold-start shield
     needs: [quality]
-    if: ${{ always() && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.quality.result != 'skipped' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
