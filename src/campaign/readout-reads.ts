@@ -7,8 +7,7 @@ import type { Campaign } from './campaign';
 // prerequisite, presenter-graph-2026-12-15.md: `campaign.readout` reads everything, WorldReads.all(), so nothing that
 // asks it could be kept). The creatures and the inhabitants are stamped as the world's names are, by what changes
 // whenever they do:
-// - a creature, by its record: a record is replaced whenever it changes, never changed where it lies (CreatureStore),
-//   so the record read is the creature's stamp, and one gone is none;
+// - a creature, by CreatureStore.versionOf (OR-10282). Zero records absence. No old creature is held for its stamp.
 // - every creature, by the list of them, made again at every change to any (CreatureStore.live);
 // - a group's inhabitants, by its list, replaced whenever who is in it changes (Membership, the installs);
 // - the planners' waiting, which they change where it lies (Agency.plan), by its words.
@@ -37,14 +36,11 @@ export class ReadoutReads {
   private static weighed(this: void): number { return 512; }
   // The module the readings kept were read of.
   private static of?: WeakRef<Module>;
-  // The creatures by id, for the list of them last indexed (one list for a store's revision: CreatureStore.live).
-  private static indexed?: { all: readonly Creature[]; by: Map<string, Creature> };
-
   // A creature as it stands now (the readout's own record: never change it), read by its stamp.
   static creature(campaign: Campaign, id: string): Creature | undefined {
-    const record = this.index(this.readout(campaign).creatures).get(id);
-    this.saw({ part: 'creature', id, stamp: record });
-    return record;
+    const store = campaign.tickState.creatures;
+    this.saw({ part: 'creature', id, stamp: store.versionOf(id) });
+    return store.has(id) ? store.peek(id) : undefined;
   }
   // Every creature, read by the list of them (any change to any is a change to it).
   static creatures(campaign: Campaign): readonly Creature[] {
@@ -108,8 +104,9 @@ export class ReadoutReads {
   }
   // A part's stamp as it is now.
   private static now(campaign: Campaign, r: Read): unknown {
+    if (r.part === 'creature') { return campaign.tickState.creatures.versionOf(r.id); }
     const readout = this.readout(campaign);
-    return r.part === 'creature' ? this.index(readout.creatures).get(r.id) : r.part === 'creatures' ? readout.creatures
+    return r.part === 'creatures' ? readout.creatures
       : r.part === 'inhabitants' ? readout.inhabitants[r.id] : JSON.stringify(readout.waiting ?? {});
   }
   // A part read: noted in the keeper under way, where the reading open is its own; else read as everything is.
@@ -120,10 +117,6 @@ export class ReadoutReads {
   }
   // The readout, its reading of everything noted nowhere: what of it is read is noted by its part (saw).
   private static readout(campaign: Campaign): Campaign['readout'] { return WorldReads.apart(() => campaign.readout).value; }
-  private static index(all: readonly Creature[]): Map<string, Creature> {
-    if (this.indexed?.all !== all) { this.indexed = { all, by: new Map(all.map(c => [c.id, c])) }; }
-    return this.indexed.by;
-  }
   // The oracle: the reading worked out whole, nothing kept, beside the value held.
   private static whole<T>(key: string, held: T, read: () => T): void {
     const keeping = this.keeping;

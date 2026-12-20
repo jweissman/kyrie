@@ -1,3 +1,5 @@
+import { ReadoutReads } from '../campaign/readout-reads';
+import { KeptParts } from '../presentation/kept-parts';
 import type { Campaign } from '../campaign/campaign';
 import { CharacterSheets } from '../presentation/character-sheet';
 import type { PlayerSnapshot } from '../presentation/player-view';
@@ -15,9 +17,21 @@ export class MemberSheets {
   static of(m: PlayerSnapshot['party'][number], campaign: Campaign, grouped: Grouped,
     at: { unlit: boolean; ref?: string; creature?: Creature }): Pick<MemberRow, 'abilities' | 'overlays'>
     & { sheeted: Pick<MemberRow, 'sheet' | 'development'> } {
-    const { creature, ...rest } = at, offered = new Set(this.offered(grouped.members.get(at.ref ?? '') ?? []));
-    return { abilities: AbilityRows.of(m), overlays: creature ? this.overlays(campaign, creature) : [],
-      sheeted: CharacterSheets.of(campaign, m.id, { ...rest, offered }) };
+    const { creature, ...rest } = at;
+    // With a quality to raise the sheet reads the offers and what the skills open. Otherwise the creature,
+    // its catalog, light and the facts of its persona suffice. Keep only that reading (OR-10282).
+    const developing = !!creature?.state.advances?.qualities;
+    const acts = developing ? grouped.members.get(at.ref ?? '') ?? [] : [];
+    const key = JSON.stringify(['sheet', m.id, rest.ref, rest.unlit, KeptParts.token(campaign.catalog)]);
+    const read = this.parts.bind(this, campaign, m.id, rest, acts);
+    const keep = !developing && CharacterSheets.keeping && KeptParts.keeping;
+    return { abilities: AbilityRows.of(m), ...keep ? ReadoutReads.memo(campaign, key, read) : read() };
+  }
+  private static parts(campaign: Campaign, id: string, at: { ref?: string; unlit: boolean }, acts: Act[]) {
+    const record = ReadoutReads.creature(campaign, id);
+    const offered = new Set(this.offered(acts));
+    return { overlays: record ? this.overlays(campaign, record) : [],
+      sheeted: record ? CharacterSheets.of(campaign, record, { ...at, offered }) : {} };
   }
   private static offered(acts: Act[]): string[] {
     return acts.flatMap(a => [...a.command ? [a.command] : [], ...this.offered(a.children ?? [])]);

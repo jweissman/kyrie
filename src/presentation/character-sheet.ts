@@ -110,9 +110,8 @@ export class CharacterSheets {
     charisma: 'talking people round, or down; a lie that holds; a bard\'s songs' };
   // A member of a campaign's company: their sheet, and their development with what the world offers of it now.
   // Where the member stands is unlit or not (at.unlit): a flame borne is lit there, or put out and carried.
-  static of(campaign: Campaign, id: string, at: { ref?: string; offered: Set<string>; unlit?: boolean }) {
-    const c = campaign.readout.creatures.find(x => x.id === id), world = campaign.world;
-    if (!c) { return {}; }
+  static of(campaign: Campaign, c: Creature, at: { ref?: string; offered: Set<string>; unlit?: boolean }) {
+    const world = campaign.world;
     const named = this.capabilities(campaign.module.entities);
     const asleep = !!at.ref && world.relates('awake') && !world.test(ModuleWriter.call('awake', at.ref));
     const catalog = campaign.catalog;
