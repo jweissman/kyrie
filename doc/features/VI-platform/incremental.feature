@@ -1089,6 +1089,11 @@ Feature: Incremental computation
       still turn measured before and after. Coordinate with whoever holds Glance's lens filtering | OR-10217's
       profile (incr-1226)
     Status: open (26 Dec)
+    Note: r5, quality job 156342194464 in run 50666972773. On one runner, before, after, after, before
+      the two presenter changes, still-turn medians over the golden walk's 50 turns were 76.6, 75.0, 74.6,
+      78.8 ms. Glance.of means were 13.32, 11.95, 12.00, 13.38 ms. Companions.possible took 0.52, 0.18,
+      0.18, 0.51 ms per turn. test/screen-oracle passed the golden walk, seeded journey and Ombra wait.
+      The lead, ways and aims remain. The quality gate read 74 ms against a kept 63, so the baseline stands.
     When: M22-beta, Instruments
 
   @OR-10282 @P2 @requirement
@@ -1101,8 +1106,9 @@ Feature: Incremental computation
       the cold rows after every command | OR-10217's profile (incr-1226); the owner's architecture review of 26
       December, §3 ("creature versioning already provides exactly the right invalidation key")
     Status: open (20 Dec, r5). ReadoutReads stamps each creature by version. MemberSheets keeps the sheet and
-      overlays between offers except while developing. The golden walk's still turn and the kept baseline remain
-      to be measured. On the yard of test/small/readout-reads, 52 waits, median of the last 40, alternating the
+      overlays between offers except while developing. On the same four walks as OR-10281, ScreenModel.party
+      averaged 1.92, 1.83, 1.88, 1.94 ms a still turn and MemberSheets.of 1.45, 1.37, 1.41, 1.48 ms.
+      The whole-turn baseline has yet to fall. On the yard of test/small/readout-reads, 52 waits, median of the last 40, alternating the
       order twice on a shared machine, ScreenModel.party went from 0.54 to 0.31 and 0.37 to 0.20 ms, MemberSheets
       from 0.31 to 0.07 and 0.21 to 0.05 ms. Whole turns varied from 20 to 26 ms.
     When: M22-beta, Instruments
