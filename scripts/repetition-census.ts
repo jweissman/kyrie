@@ -107,15 +107,19 @@ export class RepetitionCensus {
     const gilt = four.find(o => o.aspects.includes('undertaking'));
     if (gilt) { return gilt.id; }
     if (s.aims?.length && !s.aims.some(a => a.followed)) { return { follow: s.aims[0]!.id }; }
-    const fresh = [...four, ...s.offer.rest].find(o => (tried.get(`${at}|${RunnerOffer.act(o)}`) ?? 0) < 2 && !o.opens?.length);
+    const fresh = [...four, ...s.offer.rest].find(o => !o.opens?.length
+      && [o.id, RunnerOffer.act(o)].every(id => (tried.get(`${at}|${id}`) ?? 0) < 2));
     return fresh?.id;
   }
-  // The same step may be led by command and offered again by row id. Count it once under its command in
-  // either case (OR-10295), or a way already taken twice in gold gets two more turns as a supposedly fresh way.
+  // Remember what was picked and what it did (OR-10295). One talk row can offer a different question each
+  // turn. Conversely a way taken by command in gold can appear again under a row id. A direct command alone
+  // spends no pick of the talk row that happens to suggest it.
   static taken(s: Said, tried: Map<string, number>, at: string, pick: string): string {
     const rows = this.rows(s), row = rows.find(o => o.id === pick) ?? rows.find(o => o.does === pick);
-    const key = `${at}|${row ? RunnerOffer.act(row) : pick}`;
-    tried.set(key, (tried.get(key) ?? 0) + 1);
+    for (const id of new Set([pick, row ? RunnerOffer.act(row) : pick])) {
+      const key = `${at}|${id}`;
+      tried.set(key, (tried.get(key) ?? 0) + 1);
+    }
     return row?.label ?? pick;
   }
   static loose(o: Offered): boolean { return !o.opens?.length && !/^(quit|save|options)/.test(o.id); }

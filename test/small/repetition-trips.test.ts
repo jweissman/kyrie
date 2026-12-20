@@ -29,6 +29,21 @@ describe('a trip below', () => {
 });
 
 describe('the gold follower without a lead', () => {
+  it('remembers a talk row across changes of topic and the same act under another row', () => {
+    const tried = new Map<string, number>();
+    const talk = { id: 'talk', does: 'ask_map', label: 'Ask for the map', aspects: [] };
+    const said = { offer: { primary: [talk, { id: 'search', aspects: [] }], rest: [] } } as unknown as Said;
+    RepetitionCensus.taken(said, tried, 'hall', 'ask_map');
+    RepetitionCensus.taken(said, tried, 'hall', 'talk');
+    talk.id = 'map';
+    expect(RepetitionCensus.gold(said, tried, 'hall')).toBe('search');
+    talk.id = 'talk';
+    talk.does = 'ask_work';
+    expect(RepetitionCensus.gold(said, tried, 'hall')).toBe('talk');
+    RepetitionCensus.taken(said, tried, 'hall', 'talk');
+    talk.does = 'ask_inn';
+    expect(RepetitionCensus.gold(said, tried, 'hall')).toBe('search');
+  });
   it('counts commands and their rows together, still taking an explicit lead', () => {
     const tried = new Map<string, number>();
     const way = { id: 'exit:yard', does: 'go(door,yard)', label: 'To the yard', aspects: [] };
