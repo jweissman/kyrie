@@ -1,3 +1,4 @@
+import { OpeningSpine } from '../../scripts/opening-spine';
 import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -5,11 +6,37 @@ import { StockOpenings } from '../../src/world/stock-openings';
 import { Tiny } from '../support/tiny';
 import { WhyCommand } from '../../src/cli/why-command';
 import { SceneLint } from '../../src/cli/scene-lint';
-import { DeclaredLines, SceneModules } from 'kyr-lang';
+import { DeclaredLines, SceneModules, World, ModuleWriter } from 'kyr-lang';
 
 // An opening written as a scene script (OR-7825, the adit, Under the fall; OR-9162, its script alone): read as one
 // module, the script lowered, the template's slots ({town}) left for the world to fill.
 describe('an opening in scene form', () => {
+  it('names every command and incident at the mill and counts private resolution conditions', async () => {
+    const mill = await OpeningSpine.module('oubliette');
+    const census = await OpeningSpine.census('oubliette', mill);
+    expect(census.actions).toBeGreaterThanOrEqual(46);
+    expect(census.incidents).toBeGreaterThanOrEqual(8);
+    expect(census.unsourced).toEqual([]);
+    expect(census.missing).toEqual([]);
+    expect(census.privateReads.map(i => [i.incident, i.flags])).toEqual([
+      ['mill_held/grate', ['grateForced']], ['mill_held/means', ['barTaken']],
+      ['mill_held/miller', ['freed']]]);
+  });
+  it('reads the heap from the items still lying there, even with no gear taken', async () => {
+    const m = await OpeningSpine.module('oubliette');
+    const heap = ModuleWriter.call('gearInHeap', 'party');
+    m.relations.push({ name: 'at', types: ['entity', 'place'], exclusive: true },
+      { name: 'restores', types: ['item'], exclusive: false }, { name: 'company', types: ['group'], exclusive: false });
+    expect(m.relations.some(r => r.name === 'gearBack')).toBe(false);
+    const at = (item: string) => ModuleWriter.call('at', item, 'cellar');
+    const base = [ModuleWriter.call('company', 'party'), at('other')];
+    expect(new World(m, { relations: base, measures: [] }).test(heap)).toBe(false);
+    const gear = [ModuleWriter.call('restores', 'held_1'), ModuleWriter.call('restores', 'held_2')];
+    for (const left of [[at('held_1'), at('held_2')], [at('held_2')], [at('held_1')], []]) {
+      const w = new World(m, { relations: [...base, ...gear, ...left], measures: [] });
+      expect(w.test(heap)).toBe(left.length > 0);
+    }
+  });
   it('traces opening acts and incident phases by their installed identities', async () => {
     const t = await Tiny.start('Place pit "a pit" is room at 0, 0. Company party "You" of 1 at pit. Goal false.',
       { horizon: [] });
@@ -74,7 +101,7 @@ describe('an opening in scene form', () => {
     expect(source).toContain('Situation mill_held "The mill at the ford" at pit {');
     // Morrow resolved four ways (OR-8733): talked round, outwitted, paid or fought.
     expect(source).toContain('Core captain "Captain Morrow in the mill yard, talked round, outwitted, paid or fought" of '
-      + 'captain resolved when (beaten(party) or paid(party) or talked(party) or penned(party)).');
+      + 'captain resolved when (not holds(captain, yard)).');
     // Its incidents interlock (OR-8734): the grate forced before the cellar, the means found past the rats before
     // Wenna, the order said where the incidents are (OR-9506), never again in the acts' conditions.
     expect(source).toContain('Incident grate "the grate bolted over the toll-pit, with Kell\'s key in it" of kell resolved '

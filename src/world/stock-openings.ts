@@ -1,4 +1,4 @@
-import { DeclaredLines, SceneModules, SceneNames } from 'kyr-lang';
+import { DeclaredLines, SceneModules, SceneNames, type Operator } from 'kyr-lang';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
@@ -131,10 +131,17 @@ export class StockOpenings {
   // Where each of its declarations was written, by its id as the opening's module installs it (`oubliette__pit_dark_1`:
   // `opening.scene:336`): what each line a command's result tells under its id (the act, each perception) names as
   // its source (the architecture review of 21 December, item 7). Its scripts' alone: a Kyr's declarations name none.
-  static async written(base: BundleSource, id: string): Promise<Record<string, string>> {
+  static async written(base: BundleSource, id: string, actions: readonly Operator[] = []):
+    Promise<Record<string, string>> {
     const { manifest, at } = await this.manifest(base, id);
     const paths = (typeof manifest.source === 'string' ? [manifest.source] : manifest.source).map(f => base.resolve(f, at));
     const origins = await SceneModules.origins(paths, base);
+    // A repeat question comes from the original topic, even when it has a distinct command identity.
+    for (const { identity, recalls } of actions) {
+      if (identity?.installation !== id || !recalls) { continue; }
+      const line = origins[recalls];
+      if (line) { origins[identity.declaration] ??= line; }
+    }
     // Situations and their phases use CommandLineage's record identity. Acts use their installed declaration.
     return Object.fromEntries(Object.entries(origins).map(([k, v]) => [
       k.startsWith('situation:') ? k.replace('situation:', `situation:${id}/`) : `${id}__${k}`, v]));

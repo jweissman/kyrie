@@ -23,7 +23,7 @@ export class WhyCommand {
   // matching stable declarations even when the generated file has a different number of lines.
   static async script(j: Journey): Promise<Record<string, string>> {
     const opening = j.session.transcript.drawn?.opening;
-    return opening ? StockOpenings.written(NodeBundleSource.shared, opening) : {};
+    return opening ? StockOpenings.written(NodeBundleSource.shared, opening, j.campaign.module.actions) : {};
   }
   static async report(j: Journey, e: CampaignEvent, n: number,
     { sources, script }: { sources?: WhySources; script?: Record<string, string> } = {}): Promise<string[]> {

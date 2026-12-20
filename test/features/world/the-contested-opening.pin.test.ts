@@ -564,7 +564,7 @@ describe('the contested opening, the oubliette under the mill', () => {
   it('is never left for the road below the mill from the cellar by acts that earn nothing, the slip a stealth roll whose cost is said (OR-8092)', async () => {
     const j = await begin('s0');
     await armed(j);
-    expect(has(j, 'gearBack')).toBe(true);
+    expect(has(j, 'gearInHeap')).toBe(false);
     const slip = wayOut(j, 'Slip out through the wheel-slot');
     expect(slip?.about).toMatch(/Seen, you are pitched into the ford.*Aled is left to Morrow.s noose/);
     expect(await census(j, /oubliette_(pit|cellar|yard)$/)).toEqual([]);
