@@ -1075,6 +1075,12 @@ Feature: Incremental computation
     Test: agree after every command of a seeded walk of a small world
     When: M22-beta, Instruments
 
+  Scenario: The glance keeps possible companions across turns until the company can pay
+    Spec: test/small/companion-priced.test.ts
+    In: one who would join for a price
+    Test: keeps the answer through a wait and checks the changed purse against a fresh reading
+    When: M22-beta, Instruments
+
   @OR-10281 @P2 @requirement
   Scenario: The glance worked out by its parts, each kept by what it read
     Wanted: The glance (Glance.of, within the narrator's leaf) is 26 ms of a still turn on the golden walk, worked out

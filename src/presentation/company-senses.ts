@@ -61,8 +61,7 @@ export class CompanySenses {
   }
   // Whether the company could pay what someone asks to join it (people.kyr's recruit: quantity(actor, gold) >= hire):
   // one it cannot pay is not advertised until it can (Companions; OR-8851).
-  static affordable(campaign: Campaign, who: string): boolean {
-    const w = campaign.world, actor = campaign.playerActor ?? 'party';
+  static affordable(w: World, actor: string, who: string): boolean {
     if (!w.measures('hire')) { return true; }
     return w.number(ModuleWriter.call('hire', who)) <= w.number(ModuleWriter.call('quantity', actor, 'gold'));
   }
