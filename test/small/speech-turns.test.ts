@@ -40,6 +40,15 @@ describe('speech in turns', () => {
       .toEqual({ doing: 'Rudd looks up.', words: '‘You’re not from here.’' });
     expect(SpeechTurns.apart('Aldith says, ‘Not here.’')).toBeUndefined();
   });
+  it('sets a complete gesture apart and keeps the introduction with the answer', () => {
+    const doing = 'The Lady is quiet so long you think she has gone to sleep.';
+    const words = 'Then she says, to the ceiling, ‘Eleven.’ A breath. ‘I was eleven. I meant to do the twelfth '
+      + 'on the day I came home, with my own pin, standing on the box.’';
+    const parts = SpeechTurns.apart(`${doing} ${words}`);
+    expect(parts).toEqual({ doing, words });
+    expect(SpeechTurns.cut(parts!.words)).toEqual({ said: words });
+    expect(SpeechTurns.apart('Dr. Vale murmurs, ‘Eleven.’')).toBeUndefined();
+  });
   it('cuts a speech before its sixth line, however few things it has said', () => {
     const long = 'The old ride runs on between the oaks for a mile or more past the stumps the burners left behind them '
       + 'in the wet ground.';

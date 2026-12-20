@@ -82,11 +82,15 @@ export class SpeechTurns {
       : Sentences.split(line).length;
   }
   // A line that tells what someone does, then what they say: the doing (whole sentences before the first mark), and
-  // the words; or nothing, where it begins with the words or the narration before them runs into them ("Aldith says,").
+  // the words. An unfinished introduction ("Aldith says,") stays with the quotation. Whole sentences
+  // before that introduction still stand alone, so a gesture cannot crowd the answer off the page.
   static apart(text: string): { doing: string; words: string } | undefined {
     const { line, src } = this.read(text), first = this.spans(line).find(s => s.quoted);
-    const doing = first ? src.slice(0, first.from).trim() : '';
-    return first && doing && /[.!?]$/.test(doing) ? { doing, words: src.slice(first.from).trim() } : undefined;
+    if (!first || !first.from) { return undefined; }
+    const before = src.slice(0, first.from).trimEnd();
+    const intro = /[.!?]$/.test(before) ? '' : Sentences.split(before).at(-1) ?? '';
+    const at = before.length - intro.length, doing = before.slice(0, at).trim();
+    return doing ? { doing, words: src.slice(at).trim() } : undefined;
   }
   // The words that are said and the narration around them, by their marks. A closing mark is not an apostrophe
   // within a word (didn’t); where it could be either (the burners’ fire, ‘Go away’ says Tam), the one after a stop
