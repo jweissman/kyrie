@@ -82,7 +82,7 @@ import { QualityBaseline } from './baseline';
 import { Ratchets } from '../ratchet-ledger';
 
 type Measure = 'slice' | Walked | Cased | Fought | Journeyed | Worded | Screened | Held | 'breaches' | 'tabled' | 'told' | 'ci' | 'text'
-  | 'startRatio';
+  | 'startRatio' | 'wordsOnly';
 type Worded = 'words' | 'answer';
 type Screened = typeof ScreenCensus.measures[number];
 type Held = typeof SimplicityCensus.measures[number];
@@ -122,17 +122,20 @@ export class Quality {
     for (const b of all) { console.log(`telling's contract, ${b.walk} t${b.turn}: ${b.what}`); }
     return { value: all.length, note: kinds.map(k => `${k} ${all.filter(b => b.invariant === k).length}`).join(', ') };
   }
-  static async breaches(): Promise<Reading> {
-    const counts: string[] = [];
-    let total = 0;
+  static async breaches(): Promise<{ breaches: Reading; wordsOnly: Reading }> {
+    const counts: string[] = [], acts: string[] = [];
+    let total = 0, words = 0;
     for (const w of ContinuityCensus.walks) {
-      const { breaches } = await ContinuityCensus.walk(w);
+      const { breaches, audited, wordsOnly } = await ContinuityCensus.walk(w);
+      if (!audited) { throw new Error(`No committed acts identified on the ${w.name} walk`); }
+      words += wordsOnly;
+      acts.push(`${w.name} ${wordsOnly} words only, ${audited} identified acts`);
       total += breaches.length;
       counts.push(`${w.name} ${breaches.length}`);
     }
     // And what every change the walks committed was classed as, and witnessed by (OR-8131's closure): the log's.
     for (const l of ContinuityCensus.coverage()) { console.log(`consequence coverage, ${l}`); }
-    return { value: total, note: counts.join(', ') };
+    return { breaches: { value: total, note: counts.join(', ') }, wordsOnly: { value: words, note: acts.join(', ') } };
   }
   // A push's CI by the time its jobs ran (the union of their spans): the run's start to its end had counted the time
   // its jobs waited for a runner behind other branches' runs (24 December: run 50102484256 read 11.2 minutes, its
@@ -194,8 +197,8 @@ export class Quality {
       const held = await SimplicityCensus.played();
       for (const m of this.held.filter(w => this.want(only, w))) { read[m] = held[m]; }
     }
-    if (this.want(only, 'breaches') || this.want(only, 'tabled') || this.want(only, 'told')) {
-      read.breaches = await this.breaches();
+    if (this.want(only, 'breaches') || this.want(only, 'tabled') || this.want(only, 'told') || this.want(only, 'wordsOnly')) {
+      Object.assign(read, await this.breaches());
       read.tabled = this.tabled();
       read.told = await this.told();
     }

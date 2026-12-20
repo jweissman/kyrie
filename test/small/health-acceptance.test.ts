@@ -27,6 +27,10 @@ describe('the health meter\'s acceptance component', () => {
     expect(q.measures.map(m => [m.id, m.holds])).toEqual([['turn', true], ['leg', false], ['slice', false]]);
     expect(QualityBands.band('turn', 94)).toBe(141);
     expect(QualityBands.band('slice', 32)).toBe(32);
+    const words = QualityBaseline.read().ci.wordsOnly;
+    expect(words).toBe(0);
+    expect(QualityBands.holds('wordsOnly', 0, words)).toBe(true);
+    expect(QualityBands.holds('wordsOnly', 1, words)).toBe(false);
     expect(q.measures[0]!.said).toBe('141 against ≤ 141 (baseline 94)');
   });
   it('takes the world gate\'s verdicts, its reports aside, and the censuses at their contracts', () => {

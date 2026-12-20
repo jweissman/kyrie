@@ -572,6 +572,7 @@
   "quality.ci.updates": {"direction":"min","value":0},
   "quality.ci.verbs": {"direction":"min","value":23},
   "quality.ci.wide": {"direction":"min","value":0},
+  "quality.ci.wordsOnly": {"direction":"min","value":0},
   "quality.local.ahead": {"direction":"min","value":419},
   "quality.local.aheadFirst": {"direction":"min","value":700},
   "quality.local.answer": {"direction":"min","value":6.2},

@@ -666,8 +666,10 @@ Feature: Narration
       The continuity walks report occurrences by walk and installed act in the quality log. The Honoria fragment
       finds three in six commands, two larder reports and a repeated answer (test/small/answers-again.test.ts).
       test/small/told-identity.test.ts distinguishes silent acts, creature changes and authored progress.
-      Still needed are the first supported walk readings, their falling ceilings, review of other incidental
-      writes and a policy for legitimate reports before refusing acts.
+      Quality job 156403872830 (run 50682984811 at eab79254d) reported none on the warrior, mage and gold
+      walks. The CI ceiling is zero across these three. Each walk must report identified acts. These are
+      commands taken, not an exhaustive sweep of every offer. Still needed are review of incidental writes,
+      coverage beyond the three walks and a policy for legitimate reports before refusing acts.
     When: M22-beta, Instruments
 
   @OR-10308 @P2 @requirement

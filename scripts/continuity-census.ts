@@ -150,7 +150,8 @@ export class ContinuityCensus {
   }
   // told: the telling's contract's breaches (ToldContract, OR-10066), apart from the census's own, which hold at none:
   // its own ratchet in the experience gate (Quality's told).
-  static async walk(w: Walk): Promise<{ breaches: Breach[]; turns: number; engaged: number; told: Breach[] }> {
+  static async walk(w: Walk): Promise<{ breaches: Breach[]; turns: number; engaged: number; told: Breach[];
+    audited: number; wordsOnly: number }> {
     const { journey } = await PlayTool.start(PlayTool.parse(w.world ? ['--world', w.world, '--as', w.as]
       : GoldenWalk.args(w.as, w.lines ?? GoldenWalk.file)));
     const s = journey.session, r = new Runner(s), breaches: Breach[] = [];
@@ -181,14 +182,18 @@ export class ContinuityCensus {
       told = s.campaign.history.length; snapshot = PlayerView.observe(s.campaign);
       before = after;
     }
+    let audited = 0, wordsOnly = 0;
     for (const receipt of s.receipts.slice(firstReceipt)) {
-      if (!receipt.wordsOnly || receipt.outcome === 'undone') { continue; }
+      if (receipt.outcome === 'undone') { continue; }
+      if (receipt.act) { audited++; }
+      if (!receipt.wordsOnly) { continue; }
+      wordsOnly++;
       const id = receipt.act ? [receipt.act.installation, receipt.act.declaration] : [receipt.id];
       const key = JSON.stringify([w.name, receipt.wordsOnly, ...id]);
       this.words.set(key, (this.words.get(key) ?? 0) + 1);
     }
     this.contracted.push(...contracted);
-    return { breaches, turns: played, engaged, told: contracted };
+    return { breaches, turns: played, engaged, told: contracted, audited, wordsOnly };
   }
   // A life followed by the gold for so many moves, held to the telling's contract alone (GoldRounds.walk's told).
   static async lived(life: Life, moves = 80): Promise<Breach[]> {
