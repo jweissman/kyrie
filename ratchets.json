@@ -659,7 +659,7 @@
   "repetition-census.same": {"direction":"min","value":0},
   "repetition-census.told": {"direction":"min","value":23},
   "repetition-census.unchosen": {"direction":"min","value":0},
-  "scene-values.fallbacks": {"direction":"min","value":2},
+  "scene-values.fallbacks": {"direction":"min","value":0},
   "script-kyr.adventures/book-of-faces": {"direction":"min","value":8304},
   "script-kyr.adventures/borrowedbell": {"direction":"min","value":34},
   "script-kyr.adventures/candlewing": {"direction":"min","value":135},
