@@ -1094,7 +1094,17 @@ Feature: Incremental computation
       company's rows (ScreenModel.party, MemberSheets: 4.4 ms and 2 ms a still turn) the first family kept so, held to
       the cold rows after every command | OR-10217's profile (incr-1226); the owner's architecture review of 26
       December, §3 ("creature versioning already provides exactly the right invalidation key")
-    Status: open (26 Dec)
+    Status: open (20 Dec, r5). ReadoutReads stamps each creature by version. MemberSheets keeps the sheet and
+      overlays between offers except while developing. The golden walk's still turn and the kept baseline remain
+      to be measured. On the yard of test/small/readout-reads, 52 waits, median of the last 40, alternating the
+      order twice on a shared machine, ScreenModel.party went from 0.54 to 0.31 and 0.37 to 0.20 ms, MemberSheets
+      from 0.31 to 0.07 and 0.21 to 0.05 ms. Whole turns varied from 20 to 26 ms.
+    When: M22-beta, Instruments
+
+  Scenario: A member's sheet survives a bystander's wound and changes on their own
+    Spec: test/small/readout-reads.test.ts
+    In: the readout stamped
+    Test: keeps sheets by member version and matches fresh party rows after each change (OR-10282)
     When: M22-beta, Instruments
 
   @OR-10283 @P2 @requirement

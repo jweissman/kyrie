@@ -1,3 +1,4 @@
+import { ReadoutReads } from '../campaign/readout-reads';
 import { PresentationResources } from '../ports/presentation-resources';
 import { Traits } from '../ports/traits'; import { Abilities } from '../ports/abilities';
 import { CharacterFacts } from '../rules/character-facts'; import { Identities } from '../rules/identities';
@@ -378,7 +379,7 @@ export class ScreenModel {
       const klass = Content.classes[m.classId as keyof typeof Content.classes]?.name ?? m.classId;
       // Their likeness chosen at creation, else the painting they were met in (one of their own people's, for one not
       // of the folk the old masters painted: see Sittings), the same on their page as where they were met.
-      const creature = campaign.readout.creatures.find(c => c.id === m.id);
+      const creature = ReadoutReads.creature(campaign, m.id);
       const own = Portraits.own(campaign, creature?.likeness);
       const met = own ? undefined : Portraits.met(campaign, ref), likeness = own ?? met;
       const portraits = PresentationResources.companyPortraits(), likenesses = PresentationResources.likeness();

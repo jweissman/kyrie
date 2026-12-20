@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { Caches, WorldReads } from 'kyr-lang';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { PlayerRevision } from '../../src/presentation/player-revision';
+import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { Tiny } from '../support/tiny';
 import { ReadoutReads } from '../../src/campaign/readout-reads';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -38,6 +41,28 @@ describe('the readout stamped', () => {
     const again = PlayerView.observe(c).present.find(e => e.id === 't__reeve')!;
     expect(again).toEqual(first);
     expect(ReadoutReads.counted.held).toBeGreaterThan(was.held);
+  });
+  it('keeps sheets by member version and matches fresh party rows after each change (OR-10282)', async () => {
+    const t = await Tiny.start(yard, { horizon: ['inhabitants'] }), c = t.campaign, id = c.partyIds[0]!;
+    const rows = () => ScreenModel.build(c).party;
+    const fresh = () => {
+      PlayerRevision.keeping = CharacterSheets.keeping = ReadoutReads.keeping = false;
+      try { return rows(); } finally { PlayerRevision.keeping = CharacterSheets.keeping = ReadoutReads.keeping = true; }
+    };
+    ReadoutReads.oracle = true;
+    const first = rows()[0]!.sheet;
+    expect(first).toBeDefined();
+    for (let i = 0; i < 3; i++) {
+      await t.perform('wait');
+      expect(rows()[0]!.sheet).toBe(first);
+      expect(rows()).toEqual(fresh());
+    }
+    hurt(c, reeve(c));
+    expect(rows()[0]!.sheet).toBe(first);
+    expect(rows()).toEqual(fresh());
+    hurt(c, id);
+    expect(rows()[0]!.sheet).not.toBe(first);
+    expect(rows()).toEqual(fresh());
   });
   it('reads afresh where a creature it read, a group\'s members or the waiting have changed', async () => {
     const t = await Tiny.start(yard, { horizon: ['inhabitants'] }), c = t.campaign, id = reeve(c);
