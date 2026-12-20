@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { ModuleParser, SemanticRecords, Transitions, type TransitionTrace } from 'kyr-lang';
+import { JoinOrder } from '../../src/campaign/join-order';
+import { CountryCache } from '../../src/campaign/country-cache';
+import { StartSnapshots } from '../../src/session/start-snapshots';
 import { Tiny } from '../support/tiny';
 
 // The transition IR's first authoring proof (BRIEF §6: "replace a hand-built riddle … with a clearer authored form,
@@ -35,6 +38,33 @@ const walk = async (rite: string, ...steps: string[]) => {
 };
 const history = (t: Tiny) => t.campaign.history.map(e => [e.action, e.result, e.changes]);
 describe('a riddle put by someone', () => {
+  it('keeps its source and phases in compiled starts and countries, outside the player save', async () => {
+    const t = await Tiny.start(world(riddle), { horizon: [] });
+    const files = new Map<string, string>(), store = { content: 'rite',
+      read: async (key: string) => files.get(key),
+      write: async (key: string, text: string) => { files.set(key, text); } };
+    const records = t.campaign.module.semantic;
+    expect(records?.some(r => r.kind === 'riddle' && r.phases.length && r.span?.file)).toBe(true);
+    expect(t.session.checkpoint().save.module.semantic).toBeUndefined();
+    t.campaign.joins.slot('later', 2, JoinOrder.joined(t.campaign));
+    await StartSnapshots.keep('shrine', t.session, store);
+    const countries = new CountryCache(store);
+    countries.keep('shrine', t.campaign);
+    await countries.written();
+    const opened = await StartSnapshots.take('shrine', store);
+    const country = await new CountryCache(store).take('shrine', async () => []);
+    for (const campaign of [opened?.campaign, country?.campaign]) {
+      expect(campaign).toBeDefined();
+      expect(campaign!.module.semantic).toEqual(records);
+      expect(campaign!.module.semantic).not.toBe(records);
+      expect(campaign!.save().module.semantic).toBeUndefined();
+      const was = JoinOrder.joined(campaign!), extra = { ...records![0]!, id: 'riddle:later' };
+      const module = { ...was.module, semantic: [...was.module.semantic!, extra] };
+      const joined = campaign!.joins.place('later', was, was, { module, campaign: was.definition,
+        own: { ...module, semantic: [extra] } });
+      expect(joined.module.semantic?.map(r => r.id)).toEqual([...records!.map(r => r.id), extra.id]);
+    }
+  });
   it('lowers to the module its hand-written form was', () => {
     expect(lowered(riddle)).toEqual(lowered(hand));
   });

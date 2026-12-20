@@ -105,5 +105,8 @@ Feature: Generated stories that play authored patterns with local people, places
       meanwhile (mend-lineage-1226); wanted: every record a lowering made present after a restore, read again from
       source as SemanticRecords.unwritten says, so lineage can name a Route's, a Promise's or a riddle's phase too |
       the lead, 26 December
-    Status: open (26 Dec)
+    Status: open. In r5 the start and country caches read compiler records beside the checkpoint under
+      the source content key. test/small/riddle-lowered.test.ts shows both keeping the rite's source and
+      phases and placing a deferred declaration after it. Portable player saves still omit records and
+      need source recovery. Lineage stays restricted to Situations until replay agrees.
     When: M22-beta, Instruments

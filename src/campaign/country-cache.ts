@@ -1,3 +1,4 @@
+import { JoinOrder } from './join-order';
 import { TextHash } from 'kyr-lang';
 import { Campaign, type CampaignSave } from './campaign';
 import { JoinedCheck } from './joined-check';
@@ -59,8 +60,11 @@ export class CountryCache {
     const text = this.store && await this.store.read(this.file(key)).catch(() => undefined);
     if (!text) { return undefined; }
     try {
-      const kept = JSON.parse(text) as { key: string; save: CampaignSave; checked?: boolean; projected?: string[] };
-      if (kept.key !== key) { return undefined; }
+      const kept = JSON.parse(text) as { key: string; save: CampaignSave; checked?: boolean; projected?: string[];
+        records: CampaignSave['module']['semantic'] | null };
+      if (kept.key !== key || (kept.records !== null && !Array.isArray(kept.records))) { return undefined; }
+      // Read compiler output from this content-keyed cache before installing the rest of the modules.
+      if (kept.records) { kept.save.module.semantic = kept.records; }
       // Settled as its projection stood: those it had read, its kits' people not (OR-8418).
       const campaign = Campaign.restore(kept.save, { owned: true, trusted: true, settled: true,
         ...kept.projected ? { projected: kept.projected } : {} });
@@ -74,8 +78,9 @@ export class CountryCache {
   keep(key: string, campaign: Campaign): void {
     this.kept.set(key, campaign.copy());
     if (this.store?.write) {
-      const text = JSON.stringify({ key, save: campaign.save(true), checked: JoinedCheck.held(campaign.module),
-        projected: campaign.projected });
+      const save = campaign.save(true);
+      const text = JSON.stringify({ key, save, checked: JoinedCheck.held(campaign.module),
+        projected: campaign.projected, records: JoinOrder.compiled(campaign, save.joins) });
       this.writing.push(this.store.write(this.file(key), text).catch(() => undefined));
     }
     for (const oldest of this.kept.keys()) {

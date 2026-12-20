@@ -74,6 +74,25 @@ export class JoinOrder {
   static keptOf(c: Campaign): { joins?: KeptJoinOrder } {
     const joins = c.joins.kept(this.joined(c)); return joins ? { joins } : {};
   }
+  // A cache of compiled source also preserves declaration order through deferred joins. Record the
+  // slot boundaries and placement ranks against its own array. Portable saves omit both (OR-10294).
+  static compiled(c: Campaign, joins?: KeptJoinOrder) {
+    const records = c.module.semantic;
+    if (!records || !joins) { return records ?? null; }
+    const index = new Map(records.map((r, i) => [r, i]));
+    for (const slot of joins.slots) {
+      const held = c.joins.slots.get(slot.id)?.module.semantic ?? [];
+      slot.module.semantic = held.flatMap(record => {
+        const i = index.get(record);
+        return i === undefined ? [] : [[i, i + 1] as [number, number]];
+      });
+    }
+    for (const [record, i] of index) {
+      const rank = c.joins.ranks.get(record);
+      if (rank !== undefined) { joins.listed.push(['semantic', i, rank]); }
+    }
+    return records;
+  }
   // Found again in a game opened from one kept (none kept: none held).
   static restored(kept: KeptJoinOrder | undefined, now: Joined): JoinOrder {
     const order = new JoinOrder();
