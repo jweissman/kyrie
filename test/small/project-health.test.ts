@@ -7,11 +7,10 @@ import { HealthScoreModel, type HealthInput } from '../../scripts/health/score';
 import { HealthReport } from '../../scripts/health/report';
 import { HealthRead } from '../../scripts/health/read';
 import { HealthPace } from '../../scripts/health/pace';
-import type { ColdRound } from '../../scripts/health/cold-play';
+import type { Judged } from '../../scripts/health/cold-play';
 
-const round = (date: string, session: string, total: number): ColdRound => ({
-  date, session, total, kind: 'reader', sha: 'a'.repeat(40), rubric: { id: 'first-hour', version: '1' },
-  criteria: {}, evidence: ['transcript'],
+const round = (date: string, session: string, total: number): Judged => ({
+  date, session, total, kind: 'reader', rubric: 'first-hour v1', client: 'the page',
 });
 const input = (): HealthInput => ({
   date: '2026-11-27',

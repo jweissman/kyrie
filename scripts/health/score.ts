@@ -1,5 +1,5 @@
 import { Acceptance, type AcceptanceScore, type Instrument, type InstrumentScore } from './acceptance';
-import { ColdPlay, type ColdRound } from './cold-play';
+import { ColdPlay, type Judged } from './cold-play';
 import { HealthTrees, type TreeDef, type TreeId, type Verdict } from './trees';
 
 export interface Capability {
@@ -24,7 +24,7 @@ export interface StartReading { ms: number; source: string }
 export interface HealthInput {
   date: string;
   start?: StartReading | null;
-  rounds: ColdRound[];
+  rounds: Judged[];
   aspects: AspectInput[];
   p0: string[];
   p1: DefectInput[];
@@ -62,7 +62,7 @@ export interface HealthScore {
   verified: boolean;
   headline: number;
   // value: judged above the baseline (HealthTrees.harsh), each round's; mean: the rounds' totals as scored.
-  cold: { value: number; mean: number; rounds: ColdRound[] };
+  cold: { value: number; mean: number; rounds: Judged[] };
   feature: { value: number | null; aspects: AspectScore[] };
   acceptance: AcceptanceScore;
   trees: TreeScore[];
@@ -73,7 +73,7 @@ export interface HealthScore {
   moves: Move[];
   largest: Move[];
 }
-interface Parts { verdict?: Verdict | null; cold: number; rounds: ColdRound[]; aspects: AspectScore[]; defects: Age[];
+interface Parts { verdict?: Verdict | null; cold: number; rounds: Judged[]; aspects: AspectScore[]; defects: Age[];
   ratchets: Ratchet[];
   start: HealthScore['start']; instruments: Instrument[]; performed: Performed[] }
 
@@ -141,7 +141,7 @@ export class HealthScoreModel {
   }
   static compute(input: HealthInput): HealthScore {
     if (input.aspects.length !== 6) { throw new Error('Health requires six aspects'); }
-    const rounds = ColdPlay.qualifying(input.rounds, input.date);
+    const rounds = ColdPlay.latest(input.rounds, input.date);
     const mean = this.mean(rounds.map(r => r.total)) ?? 0;
     const cold = this.mean(rounds.map(r => HealthTrees.harsh(r.total))) ?? 0;
     const aspects = input.aspects.map(a => this.aspect(a)), feature = this.mean(aspects.map(a => a.value));
@@ -150,14 +150,14 @@ export class HealthScoreModel {
       instruments: input.acceptance ?? [], verdict: input.verdict,
       performed: (input.performance ?? []).filter(p => p.target !== null && p.reading !== null) };
     const trees = HealthTrees.all.map(t => this.tree(t, parts));
-    const result: HealthScore = { verified: rounds.length === 3 && feature !== null,
+    const result: HealthScore = { verified: ColdPlay.ready(rounds) && feature !== null,
       headline: this.clamp(trees.reduce((n, t) => n + t.value, 0) / trees.length),
       cold: { value: cold, mean, rounds }, feature: { value: feature, aspects },
       acceptance: Acceptance.score(parts.instruments), trees, p0: input.p0,
       p1: { cost: defects.reduce((n, d) => n + d.cost, 0), defects },
       debt: { cost: Math.round(10 * trees.reduce((n, t) => n + t.debt, 0)) / 10, ratchets }, start: parts.start,
       moves: [], largest: [] };
-    const all = trees.flatMap(t => this.candidates(t, parts, rounds.length === 3));
+    const all = trees.flatMap(t => this.candidates(t, parts, ColdPlay.ready(rounds)));
     result.moves = this.quickest(all, 5);
     result.largest = this.biggest(all, 5);
     for (const t of trees) {

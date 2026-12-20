@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { HealthScoreModel } from '../../scripts/health/score';
 import { ColdPlay, type ColdRound } from '../../scripts/health/cold-play';
 
 const round = (date: string, session: string): ColdRound => ({
@@ -11,15 +12,29 @@ const round = (date: string, session: string): ColdRound => ({
 });
 
 describe('cold-play evidence', () => {
-  it('uses only the most recent three completed rounds within 21 days, never future rounds', () => {
-    const rounds = [round('2026-11-05', 'stale'), round('2026-11-06', 'expired-at-boundary'),
-      round('2026-11-07', 'boundary'),
-      round('2026-11-20', 'a'), round('2026-11-21', 'b'), round('2026-11-22', 'c'),
-      round('2026-11-28', 'future')];
-    expect(ColdPlay.qualifying(rounds, '2026-11-27').map(r => r.session)).toEqual(['c', 'b', 'a']);
-    expect(ColdPlay.qualifying(rounds.slice(0, 3), '2026-11-27').map(r => r.session)).toEqual(['boundary']);
-    expect(ColdPlay.ready(ColdPlay.qualifying(rounds, '2026-11-27'))).toBe(true);
-    expect(ColdPlay.ready(ColdPlay.qualifying(rounds.slice(0, 2), '2026-11-27'))).toBe(false);
+  it('scores all recent judged rounds on the latest rubric across both records (OR-9222)', () => {
+    const root = mkdtempSync(join(tmpdir(), 'kyrie-judged-')), today = '2026-11-27';
+    try {
+      for (const path of [ColdPlay.directory, ColdPlay.kinds]) { mkdirSync(join(root, path), { recursive: true }); }
+      writeFileSync(join(root, ColdPlay.kinds, 'reader.md'), '');
+      const old = { ...round('2026-11-25', 'old'), evidence: [`${ColdPlay.kinds}/reader.md`] };
+      writeFileSync(join(root, ColdPlay.directory, '2026-11-25-reader.json'), JSON.stringify(old));
+      for (const [i, score] of [90, 50, 70, 30, null].entries()) {
+        const dir = join(root, ColdPlay.judgedIn, `2026-11-28-reader-${i}`);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'about.txt'), `on the reference loop's version 2`);
+        writeFileSync(join(dir, 'judge.md'), score === null ? '# FAILED RUN' : `TOTAL: ${score} / 100`);
+      }
+      const rounds = ColdPlay.judged(root);
+      expect(rounds).toHaveLength(5);
+      const aspects = Array.from({ length: 6 }, (_, i) => ({ id: String(i), name: String(i), capabilities: [] }));
+      const result = HealthScoreModel.compute({ date: today, rounds, aspects, p0: [], p1: [], ratchets: [] });
+      expect(result.cold.rounds.map(r => r.total)).toEqual([90, 50, 70, 30]);
+      expect(result.cold.mean).toBe(60);
+      expect(ColdPlay.ready(result.cold.rounds)).toBe(true);
+      expect(ColdPlay.failed(root, today)).toBe(1);
+      expect(ColdPlay.latest(rounds, '2026-12-19')).toEqual([]);
+    } finally { rmSync(root, { recursive: true }); }
   });
 
   it('rejects inconsistent totals and missing evidence', () => {

@@ -15,7 +15,8 @@ export interface ColdRound {
 // rubric it was judged on and the client it was played on. Both kinds of record give one: a round kept as JSON under
 // doc/cold-play/rounds, and a round judged by scripts/cold-play/judge.sh under the beta's cold results, whose judge.md
 // ends "TOTAL: n / 100" and whose about.txt says the rubric and the client.
-export interface Judged { date: string; kind: string; session: string; total: number; rubric: string; client: string }
+export interface Judged { date: string; kind: string; session: string; total: number; rubric: string; client: string;
+  sources?: string[] }
 
 export class ColdPlay {
   static readonly directory = 'doc/cold-play/rounds';
@@ -80,16 +81,17 @@ export class ColdPlay {
     });
   }
 
-  static qualifying(rounds: ColdRound[], today: string): ColdRound[] {
-    const now = this.date(today);
-    if (!Number.isFinite(now)) { throw new Error(`Invalid date: ${today}`); }
-    return rounds.filter(r => {
-      const age = (now - this.date(r.date)) / this.day;
-      return age >= 0 && age < 21;
-    }).sort((a, b) => b.date.localeCompare(a.date) || a.session.localeCompare(b.session)).slice(0, 3);
-  }
+  static ready(rounds: Judged[]): boolean { return rounds.length >= 3; }
 
-  static ready(rounds: ColdRound[]): boolean { return rounds.length === 3; }
+  // A failed page run carries no score. Surface it beside the scored rounds, never as a zero or a pass.
+  static failed(root: string, today: string): number {
+    const dir = join(root, this.judgedIn), now = this.date(today);
+    return existsSync(dir) ? readdirSync(dir).filter(session => {
+      const path = join(dir, session, 'judge.md');
+      return (now - this.date(session.slice(0, 10))) / this.day < 21 && existsSync(path)
+        && /^# FAILED RUN\s*$/m.test(readFileSync(path, 'utf8'));
+    }).length : 0;
+  }
 
   static readonly judgedIn = 'doc/architecture/mission-22/beta/cold/results';
   static readonly kinds = 'doc/architecture/mission-22/beta/cold/briefs';
@@ -97,7 +99,8 @@ export class ColdPlay {
   // one list, oldest first. A folder without a total (the earliest results, judged in prose) is not a round of this.
   static judged(root: string): Judged[] {
     const kept: Judged[] = this.read(root).map(r => ({ date: r.date, kind: r.kind, session: r.session,
-      total: r.total, rubric: `${r.rubric.id} v${r.rubric.version}`, client: 'kept in doc/cold-play/rounds' }));
+      total: r.total, rubric: `${r.rubric.id} v${r.rubric.version}`, client: 'kept in doc/cold-play/rounds',
+      sources: [`${this.directory}/${r.date}-${r.kind}.json`] }));
     const dir = join(root, this.judgedIn);
     const kinds = existsSync(join(root, this.kinds)) ? readdirSync(join(root, this.kinds))
       .map(f => f.replace(/\.md$/, '')).filter(k => k !== 'common' && k !== 'judge') : [];
@@ -109,8 +112,14 @@ export class ColdPlay {
       const kind = kinds.find(k => session.slice(11).startsWith(`${k}-`) || session.slice(11) === k);
       if (!total || !version || !kind || !Number.isFinite(this.date(date))) { return []; }
       return [{ date, kind, session, total: Number(total[1]), rubric: `reference-loop v${version}`,
+        sources: [judge, about].map(file => relative(root, file)),
         client: /terminal runner/.test(said) ? 'the terminal runner, headless' : 'the page' }];
     }) : [];
+    const sessions = new Set(kept.map(r => r.session));
+    for (const r of judged) {
+      if (sessions.has(r.session)) { throw new Error(`Duplicate cold-play session: ${r.session}`); }
+      if (r.total > 100) { throw new Error(`Invalid total: ${r.session}`); }
+    }
     return [...kept, ...judged].sort((a, b) => a.date.localeCompare(b.date) || a.session.localeCompare(b.session));
   }
   // The rounds that count tonight for the exit: those of the last three weeks judged on the rubric of the latest of
@@ -121,7 +130,9 @@ export class ColdPlay {
   static latest(rounds: Judged[], today: string): Judged[] {
     const now = this.date(today);
     if (!Number.isFinite(now)) { throw new Error(`Invalid date: ${today}`); }
-    const recent = rounds.filter(r => (now - this.date(r.date)) / this.day < 21), rubric = recent.at(-1)?.rubric;
+    const recent = rounds.filter(r => (now - this.date(r.date)) / this.day < 21)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.session.localeCompare(b.session));
+    const rubric = recent.at(-1)?.rubric;
     return recent.filter(r => r.rubric === rubric);
   }
 }

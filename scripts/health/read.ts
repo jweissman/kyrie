@@ -1,7 +1,7 @@
 import { PerformanceSynthesis } from './performance';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Glob } from 'bun';
 import { FeatureMap } from '../feature-map';
@@ -134,9 +134,8 @@ export class HealthRead {
     const atlas = FeatureMap.read();
     const features = [...new Glob('test/features/*/*.pin.test.ts').scanSync(this.root)];
     const experience = atlas.experience.flatMap(family => Object.keys(family.specs).map(file => `${file}.test.ts`));
-    const rounds = join(this.root, ColdPlay.directory);
-    const evidence = existsSync(rounds) ? readdirSync(rounds).filter(f => f.endsWith('.json'))
-      .map(f => `${ColdPlay.directory}/${f}`) : [];
+    const evidence = [ColdPlay.directory + '/*.json', ColdPlay.judgedIn + '/*/{judge.md,about.txt}',
+      ColdPlay.kinds + '/*.md'].flatMap(p => [...new Glob(p).scanSync(this.root)]);
     return [...new Set([this.targets, ...targets.map(t => t.path), ...RegisterTickets.files,
       'doc/architecture/feature-map.json', 'doc/architecture/features.json', RegisterKinds.file,
       Features.census, 'scripts/features.ts', 'scripts/features/coverage.ts', 'scripts/features/file.ts',
@@ -156,7 +155,7 @@ export class HealthRead {
     const targets = JSON.parse(readFileSync(join(this.root, this.targets), 'utf8')) as Target[];
     const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice), tree = FeatureMap.tree();
     const covered = Features.covered();
-    const input: HealthInput = { date, rounds: ColdPlay.read(this.root), aspects: this.aspects(covered),
+    const input: HealthInput = { date, rounds: ColdPlay.judged(this.root), aspects: this.aspects(covered),
       p0: rows.filter(r => r.pri === 'P0').map(r => r.id),
       p1: rows.filter(r => r.pri === 'P1').map(r => ({ id: r.id, status: r.status,
         existedYesterday: yesterday.ids.has(r.id), ...this.aspectOf(r, tree) })), ratchets: this.ratchets(targets),

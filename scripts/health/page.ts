@@ -27,7 +27,7 @@ export interface GateCriterion {
 }
 export interface Gate {
   id: string; name: string; track: string; source: string; criteria: GateCriterion[]; met: boolean;
-  readiness: number | null;
+  readiness: number | null; proved?: boolean;
 }
 export interface HealthDoc {
   written: string; by: string; readings: Record<string, Reading>; gates?: Gate[]; gatesAt?: string;
@@ -103,8 +103,11 @@ export class HealthPage {
   }
   static headline(doc: HealthDoc | null): string {
     const e = this.exit(doc);
-    return e ? `Readiness for M22-beta's exit: ${e.met} of ${e.of} conditions met (${this.readiness(doc)}%).`
-      : 'Readiness for M22-beta\'s exit: not read.';
+    if (!e) { return `Readiness for M22-beta's exit: not read.`; }
+    const gates = doc!.gates!.filter(g => g.track === 'mission');
+    const extra = gates.filter(g => g.proved && !g.met).map(g => g.name);
+    return `Readiness for M22-beta's exit: ${e.met} of ${e.of} conditions met (${this.readiness(doc)}%).`
+      + (extra.length ? ` Structurally proved with criteria still unmet — ${extra.join(', ')}.` : '');
   }
   static stands(g: Gate): string {
     if (g.readiness === null) { return 'no target set'; }

@@ -50,14 +50,17 @@ export class MissionExit {
   // verified while 27 rounds judged on version 2 (19 December) read 29 to 48.
   static rounds(today: string): { all: Judged[]; counting: Judged[]; above: boolean } {
     const all = ColdPlay.judged(this.root), counting = ColdPlay.latest(all, today);
-    return { all, counting, above: counting.length >= 3 && counting.every(r => r.total > 60) };
+    return { all, counting, above: ColdPlay.ready(counting) && counting.every(r => r.total > 60) };
   }
   static cold(today: string): string {
     const { all, counting, above } = this.rounds(today), totals = counting.map(r => r.total).sort((a, b) => a - b);
+    const failed = ColdPlay.failed(this.root, today);
+    const median = (totals[Math.floor((totals.length - 1) / 2)]! + totals[Math.floor(totals.length / 2)]!) / 2;
     const clients = [...new Set(counting.map(r => r.client))].join(', ');
     return `cold rounds: ${all.length} kept, ${counting.length} counting${counting.length ? ` (${counting[0]!.rubric}`
-      + `, ${clients}: ${totals[0]} to ${totals.at(-1)}, the median ${totals[Math.floor(totals.length / 2)]})` : ''}; `
-      + `${above ? 'each above 60' : `${counting.filter(r => r.total > 60).length} above 60 of 100`}`;
+      + `, ${clients}: ${totals[0]} to ${totals.at(-1)}, the median ${median})` : ''}; `
+      + `${above ? 'each above 60' : `${counting.filter(r => r.total > 60).length} above 60 of 100`}`
+      + (failed ? `. Another ${failed} failed without a score in the same period` : '');
   }
   static owners(rows: Row[]): Row[] {
     return rows.filter(r => PlanningViews.live(r) && /the owner'?s (play|playtest|evening play|reading)/i

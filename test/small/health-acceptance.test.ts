@@ -95,8 +95,7 @@ describe('the health meter\'s three trees', () => {
   });
   it('charges each P1 and ratchet to its tree, the start to Experience, and keeps each tree\'s gains', () => {
     const data = input();
-    data.rounds = [{ date: '2026-11-28', session: 's', total: 80, kind: 'reader', sha: 'a'.repeat(40),
-      rubric: { id: 'first-hour', version: '1' }, criteria: {}, evidence: ['x'] }];
+    data.rounds = [{ date: '2026-11-28', session: 's', total: 80, kind: 'reader', rubric: 'first-hour v1', client: 'the page' }];
     data.p1 = [{ id: 'talk', status: 'open (1 Nov)', existedYesterday: true, aspect: 3 },
       { id: 'world', status: 'open (1 Nov)', existedYesterday: true, aspect: 1 },
       { id: 'nowhere', status: 'open (1 Nov)', existedYesterday: true }];

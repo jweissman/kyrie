@@ -136,7 +136,7 @@ export class HealthPageWriter {
   // What the tree holds, read now.
   static async tree(root: string): Promise<Record<string, Reading>> {
     const at = new Date().toISOString(), sha = this.git(root), from = `the tree at ${sha}`;
-    const { ColdPlay } = await import('./cold-play'), { HealthRead } = await import('./read');
+    const { HealthRead } = await import('./read');
     const { PlanningInstruments } = await import('../planning-instruments'), { Features } = await import('../features');
     const { MissionExit } = await import('./exit');
     const out: Record<string, Reading> = {};
@@ -146,11 +146,8 @@ export class HealthPageWriter {
         + `${verdict.fifth ? 'with' : 'and no'} fifth expedition made willingly`, at: verdict.date,
       from: 'doc/architecture/owner-verdicts.jsonl', fresh: 14 };
     }
-    const rounds = ColdPlay.read(root).sort((a, b) => b.date.localeCompare(a.date)), last = rounds[0];
-    if (last) {
-      out.cold = { said: `the latest round, ${last.kind}'s, scored ${Math.round(last.total)} of 100 on the `
-        + `${last.rubric.id} rubric v${last.rubric.version}`, at: last.date, from: ColdPlay.directory, fresh: 21 };
-    }
+    const today = at.slice(0, 10);
+    out.cold = { said: MissionExit.cold(today), at, from, fresh: this.nightly };
     const rows = PlanningInstruments.placed().filter(r => r.kind === 'defect' && r.slice);
     out.defects = { said: `${rows.filter(r => r.pri === 'P0').length} P0 and ${rows.filter(r => r.pri === 'P1').length} `
       + 'P1 open in the supported slice', at, from, fresh: this.nightly };
@@ -169,7 +166,7 @@ export class HealthPageWriter {
     const debt = ratchets.filter(r => r.count > 0 && !/parity|slice/.test(r.id));
     out.debt = { said: debt.length ? debt.map(r => `${r.name.toLowerCase()} ${r.count}`).join(', ')
       : 'every ratchet held toward zero is at zero', at, from, fresh: this.nightly };
-    const cs = MissionExit.conditions();
+    const cs = MissionExit.conditions(today);
     out.exit = { said: `${cs.filter(c => c.proved).length} of M22-beta's ${cs.length} exit conditions structurally `
       + `proved, ${cs.filter(c => c.human).length} accepted by a human`, at, from, fresh: this.nightly };
     return out;

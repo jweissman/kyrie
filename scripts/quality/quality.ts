@@ -249,9 +249,9 @@ export class Quality {
     const only = args.find(a => a.startsWith('--only='))?.slice(7).split(',');
     const from = args.find(a => a.startsWith('--from='))?.slice(7), update = args.includes('--update');
     const cold = !from && (!only || only.includes('cold-play'))
-      ? ColdPlay.qualifying(ColdPlay.read(RegisterTickets.root), new Date().toISOString().slice(0, 10)) : undefined;
+      ? ColdPlay.latest(ColdPlay.judged(RegisterTickets.root), new Date().toISOString().slice(0, 10)) : undefined;
     if (cold) {
-      console.log(`Cold-play rounds within 21 days: ${cold.length}/3${!ColdPlay.ready(cold) ? ' — run a cold-play round' : ''}`);
+      console.log(`Cold-play rounds counting within 21 days: ${cold.length} (minimum 3)${!ColdPlay.ready(cold) ? ' — run a cold-play round' : ''}`);
     }
     const env = process.env.CI || from ? 'ci' : 'local';
     const read = from ? this.ran(from) : await this.read(only);

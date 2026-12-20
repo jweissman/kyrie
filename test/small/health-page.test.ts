@@ -89,6 +89,10 @@ describe('the gates', () => {
     expect(HealthPage.readiness(gated())).toBe(50);
     expect(HealthPage.headline(gated())).toBe('Readiness for M22-beta\'s exit: 1 of 2 conditions met (50%).');
     expect(HealthPage.readiness(doc())).toBeNull();
+    const d = gated();
+    d.gates![0]!.proved = true;
+    expect(HealthPage.headline(d)).toContain('Structurally proved with criteria still unmet — Gate exit-1');
+    expect(HealthPage.readiness(d)).toBe(50);
   });
   it('gives readiness for a named gate as the share of its criteria met, and none where no target is set', () => {
     expect(HealthPage.readiness(gated(), 'language-1')).toBe(50);

@@ -142,9 +142,9 @@ export class HealthReport {
       ...this.trees(s),
       `Cold play: ${this.number(s.cold.value)}${s.cold.rounds.length ? `, the rounds' mean ${this.number(s.cold.mean)} `
         + `judged above ${HealthTrees.floor}` : ' (no rounds; provisional zero)'}`,
-      ...s.cold.rounds.map(r => `  ${r.date} ${r.kind}, ${r.rubric.id} v${r.rubric.version}, ${r.sha}, ${r.total}`),
+      ...s.cold.rounds.map(r => `  ${r.date} ${r.kind}, ${r.rubric}, ${r.session}, ${r.total}`),
       `  source: ${this.sources(snapshot, ['scripts/health/cold-play.ts',
-        ...s.cold.rounds.map(r => `${ColdPlay.directory}/${r.date}-${r.kind}.json`)])}`,
+        ...s.cold.rounds.flatMap(r => r.sources ?? [])])}`,
       `Feature health: ${s.feature.value === null ? 'no reading, nothing asked of any aspect'
         : this.number(s.feature.value)}`,
       `  source: ${this.sources(snapshot, ['doc/architecture/feature-map.json', 'doc/architecture/feature-census.json'])}`,

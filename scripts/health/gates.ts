@@ -94,8 +94,8 @@ export class MissionGates {
       source: `${this.coverage}, ${this.fidelity}` }, criteria);
   }
   static exit(c: Condition): Gate {
-    return this.gate({ id: `exit-${c.n}`, name: `Exit ${c.n}: ${c.name}`, track: 'mission',
-      source: 'doc/architecture/mission-22/beta/BRIEF.md §11' }, c.criteria);
+    return { ...this.gate({ id: `exit-${c.n}`, name: `Exit ${c.n}: ${c.name}`, track: 'mission',
+      source: 'doc/architecture/mission-22/beta/BRIEF.md §11' }, c.criteria), proved: c.proved };
   }
   // Every gate, in the page's order: the mission's exit first, then the language track, the platform, the content.
   static all(today?: string): Gate[] {
