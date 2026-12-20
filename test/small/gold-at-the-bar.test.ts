@@ -5,6 +5,7 @@ import { Pursuit } from '../../src/session/pursuit';
 import { Itineraries } from '../../src/presentation/itinerary';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
+import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Knowing } from '../../src/presentation/knowing';
 import type { Glance } from '../../src/presentation/glance-types';
 
@@ -43,6 +44,14 @@ class Bar {
 }
 
 describe('the gold at a bar on the road an aim takes', () => {
+  it('recognises an opponent by the grounded act even if the public choices trade ids', async () => {
+    const { campaign } = await Bar.start(20), rows = PlayerFrame.of(campaign).rows;
+    const fight = rows.find(r => r.action.schema === 'attack')!;
+    const other = { ...fight, action: { ...fight.action, schema: 'parley' } };
+    const renamed = { ...fight, choice: { ...fight.choice, id: 'stand' } };
+    expect(Knowing.threats(campaign, [renamed])).toEqual([fight.action.bindings!.opponent!]);
+    expect(Knowing.threats(campaign, [other])).toEqual([]);
+  });
   it('is on paying the toll, not on the road on past it', async () => {
     const j = await Bar.start(20);
     expect(Bar.gold(j)).toEqual([expect.stringMatching(/^Pay the deserters' toll/)]);

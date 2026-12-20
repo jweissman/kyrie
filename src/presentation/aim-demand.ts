@@ -60,10 +60,8 @@ export class AimDemand {
     return c && this.way(c) && !c.whys.includes('retreat') ? c : undefined;
   }
   private static way(c: Candidate): boolean { return !!c.exit || c.kind === 'travel' || c.choice.startsWith('travel:'); }
-  // Who here could be fought and does not let the company be (ArrivalAttention.threats).
   static keepers(campaign: Campaign, frame: PlayerFrame): string[] {
-    return [...new Set(frame.rows.filter(r => /^attack\(/.test(r.choice.id)).map(r => r.action.bindings?.opponent ?? '')
-      .filter(g => g && !Knowing.tolerates(campaign, g)))];
+    return [...new Set(Knowing.threats(campaign, frame.rows))];
   }
   // Whether any act of the world's would have them tolerate whoever does it, offered here or not.
   private static demands(campaign: Campaign, keeper: string): boolean {

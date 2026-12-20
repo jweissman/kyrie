@@ -71,7 +71,7 @@ export class ArrivalAttention {
     const signs = AttentionReads.signs(campaign);
     let schemas = AttentionReads.schemas(campaign, signs), rows = this.some(campaign, schemas);
     // Someone here who could be fought: and what is done to them.
-    const more = campaign.operators.families.on(campaign, this.threats(campaign, rows));
+    const more = campaign.operators.families.on(campaign, Knowing.threats(campaign, rows));
     if ([...more].some(s => !schemas.has(s))) {
       schemas = new Set([...schemas, ...more]); rows = this.some(campaign, schemas);
     }
@@ -92,7 +92,7 @@ export class ArrivalAttention {
   private static asked(campaign: Campaign, frame: Rows, signs: () => string[]): AttentionReason[] {
     const rows = frame.rows, on = ArrivalAttention.on.bind(ArrivalAttention, frame);
     const bound = new Set([...frame.bound.values()].flat());
-    const threats = this.threats(campaign, rows).filter(g => on(g).length > 0);
+    const threats = Knowing.threats(campaign, rows).filter(g => on(g).length > 0);
     const reasons: [AttentionReason, boolean][] = [
       ['threat', threats.length > 0],
       // One of them warning the company off where it stands, and something to be done toward them besides the fight.
@@ -114,11 +114,6 @@ export class ArrivalAttention {
     return frame.rows.filter(r => !/^(attack|go)\(/.test(r.choice.id) && (r.action.speaker === id
       || (bound.get(r.choice.id) ?? []).includes(id)
       || (r.action.success ?? []).some(c => (c.call?.args ?? []).includes(id))));
-  }
-  // Whoever could be fought here and does not let the company be (as the page reckons a threat: FightHelp).
-  private static threats(campaign: Campaign, rows: readonly FrameRow[]): string[] {
-    return rows.filter(r => /^attack\(/.test(r.choice.id)).map(r => r.action.bindings?.opponent ?? '')
-      .filter(g => g && !Knowing.tolerates(campaign, g));
   }
   // The aim followed's own act here, not done here yet (AimLeads.advances: what brings about what it waits on).
   private static aimed(campaign: Campaign, frame: Rows): boolean {

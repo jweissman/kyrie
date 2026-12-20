@@ -382,3 +382,10 @@ inventory starts at 61 semantic reads. The ledger keeps the original 50 under
 `engine-word-reads.semantic` and the 11 newly visible reads under
 `engine-word-reads.escaped`. Each falls independently. All eleven belong to
 act-by-spelling. This closes the measurement gap. Their migration remains in OR-9547.
+
+## Opponents on the road (OR-9547)
+
+ArrivalAttention and AimDemand now share Knowing.threats. Both use the attack
+schema and the opponent it binds. A renamed attack still stops travel and a row
+that merely looks like one cannot do so. The toll road and arrival specs exercise
+both consumers. The escaped count falls from 11 to 9, bringing the total to 59.
