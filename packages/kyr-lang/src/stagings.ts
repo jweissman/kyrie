@@ -81,7 +81,8 @@ export class Stagings {
   static lower(module: Module, s: StagingSpec) {
     if ((module.stagings ?? []).some(x => x.id === s.id)) { throw new Error(`Duplicate staging ${s.id}`); }
     (module.stagings ??= []).push(s);
-    S.add(module, { kind: 'staging', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},
+    S.add(module, { input: { kind: 'staging', spec: s },
+      kind: 'staging', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},
       participants: [{ role: 'at', id: s.at }, ...Object.entries(s.bindings).map(([role, id]) => ({ role, id }))],
       phases: [], requires: [], effects: [],
       lowered: { rules: [], pursuits: [], objectives: [], entities: [] }, serves: [] });

@@ -83,7 +83,8 @@ export class Situations {
     const begun = s.at ? S.call('been', 'party', s.at) : s.begins, done = s.done;
     const incidents = [...s.incidents.filter(i => i.core), ...s.incidents.filter(i => !i.core)];
     const waits = SituationOrder.waits(s);
-    S.add(module, { kind: 'situation', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},
+    S.add(module, { input: { kind: 'situation', spec: s },
+      kind: 'situation', name: s.id, words: s.title, ...s.span ? { span: s.span } : {},
       participants: [...s.at ? [{ role: 'at', id: s.at }] : [],
         ...s.incidents.flatMap(i => i.of.map(id => ({ role: `in ${i.id}`, id })))],
       phases: [{ id: 'done', said: 'done', holds: done },

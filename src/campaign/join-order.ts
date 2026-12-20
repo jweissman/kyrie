@@ -57,41 +57,25 @@ export class JoinOrder {
       definition: JoinOrder.definition };
     const out: KeptJoinOrder = { slots: [...this.slots].map(([id, slot]) => KeptJoins.slot(id, slot, is, keys)),
       ranks: [], entries: [], listed: [] };
-    let listed: Map<unknown, number> | undefined;
+    let listed: Map<unknown, [string, number]> | undefined;
     // What was placed after every slot still held is never read again (see earlier).
     const top = Math.max(...[...this.slots.values()].map(s => s.rank));
     for (const [k, rank] of this.ranks) {
       if (rank >= top) { continue; }
       if (typeof k === 'string') { out.ranks.push([k, rank]); continue; }
-      // An initial fact by its place (a semantic record is never kept: see KeptJoins).
-      listed ??= new Map(KeptJoins.read(now.module, 'initial').map((x, i) => [x, i]));
-      const entry = WorldSlots.entryOf(now.world, k as object), at = listed.get(k);
-      if (entry) { out.entries.push([entry, rank]); } else if (at !== undefined) { out.listed.push(['initial', at, rank]); }
+      const entry = WorldSlots.entryOf(now.world, k as object);
+      if (entry) { out.entries.push([entry, rank]); continue; }
+      listed ??= new Map(['initial', 'semantic'].flatMap(list =>
+        KeptJoins.read(now.module, list).map((x, i): [unknown, [string, number]] => [x, [list, i]])));
+      const at = listed.get(k);
+      if (at) { out.listed.push([...at, rank]); }
     }
     return out;
   }
   // A campaign's, for its save (none where it holds no slot).
   static keptOf(c: Campaign): { joins?: KeptJoinOrder } {
-    const joins = c.joins.kept(this.joined(c)); return joins ? { joins } : {};
-  }
-  // A cache of compiled source also preserves declaration order through deferred joins. Record the
-  // slot boundaries and placement ranks against its own array. Portable saves omit both (OR-10294).
-  static compiled(c: Campaign, joins?: KeptJoinOrder) {
-    const records = c.module.semantic;
-    if (!records || !joins) { return records ?? null; }
-    const index = new Map(records.map((r, i) => [r, i]));
-    for (const slot of joins.slots) {
-      const held = c.joins.slots.get(slot.id)?.module.semantic ?? [];
-      slot.module.semantic = held.flatMap(record => {
-        const i = index.get(record);
-        return i === undefined ? [] : [[i, i + 1] as [number, number]];
-      });
-    }
-    for (const [record, i] of index) {
-      const rank = c.joins.ranks.get(record);
-      if (rank !== undefined) { joins.listed.push(['semantic', i, rank]); }
-    }
-    return records;
+    const joins = c.joins.kept(this.joined(c));
+    return joins ? { joins } : {};
   }
   // Found again in a game opened from one kept (none kept: none held).
   static restored(kept: KeptJoinOrder | undefined, now: Joined): JoinOrder {

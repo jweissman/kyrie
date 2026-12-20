@@ -49,6 +49,7 @@ export * from './reads';
 export * from './stamps';
 export * from './routes';
 export * from './semantic-record';
+export * from './semantic-input';
 export * from './stagings';
 export * from './situations';
 export * from './spatial';

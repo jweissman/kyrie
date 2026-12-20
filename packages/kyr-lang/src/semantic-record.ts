@@ -14,7 +14,13 @@ export interface Span { file?: string; line: number; column: number }
 // incident's (a Situation's) names the incidents it waits on (after), and the module's acts found to serve it (serves:
 // each writes a fact its resolution reads, OR-9506).
 export interface Phase { id: string; said: string; holds: Predicate; after?: string[]; serves?: string[] }
+export interface RecordNames {
+  module: string; installation: string; shared: string[];
+  entities: Record<string, string>; functions: Record<string, string>;
+}
 export interface SemanticRecord {
+  names?: RecordNames;
+  input: import('./semantic-input').SemanticInput;
   // kind:name as written (occasion:hearing); installed, kind:installation/name (occasion:quittance/hearing).
   id: string; kind: SemanticKind; name: string; words: string;
   span?: Span; provenance?: Provenance;

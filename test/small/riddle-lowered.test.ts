@@ -1,3 +1,6 @@
+import { WhyCommand } from '../../src/cli/why-command';
+import { PlaySession } from '../../src/session/play-session';
+import { Journey } from '../../src/session/journey';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { ModuleParser, SemanticRecords, Transitions, type TransitionTrace } from 'kyr-lang';
@@ -38,6 +41,24 @@ const walk = async (rite: string, ...steps: string[]) => {
 };
 const history = (t: Tiny) => t.campaign.history.map(e => [e.action, e.result, e.changes]);
 describe('a riddle put by someone', () => {
+  it('traces the answer after a portable save from the question to the solution', async () => {
+    const t = await walk(riddle, 'what lies under the fallen stones');
+    const checkpoint = t.session.checkpoint();
+    expect(checkpoint.save.module.semantic).toBeUndefined();
+    const source = checkpoint.save.module.declarations!.find(d => d.input.kind === 'riddle')!;
+    expect(source.input.spec).not.toHaveProperty('transitions');
+    expect(source).not.toHaveProperty('phases');
+    const resumed = PlaySession.resume(JSON.parse(JSON.stringify(checkpoint)));
+    expect(resumed.campaign.module.semantic).toEqual(t.campaign.module.semantic);
+    await Journey.of(resumed, true).play('Say a door, drawn shut');
+    await t.play('Say a door, drawn shut');
+    const lineage = resumed.campaign.history.at(-1)?.lineage;
+    expect(lineage).toEqual(t.campaign.history.at(-1)?.lineage);
+    const event = resumed.campaign.history.at(-1)!;
+    const report = await WhyCommand.report(Journey.of(resumed), event, resumed.campaign.history.length - 1);
+    expect(report.find(l => l.includes('advanced: rite'))).toMatch(/put -> solved, written at .+:\d+$/);
+    expect(lineage?.advanced).toEqual([{ record: 'riddle:t/rite', from: 'put', to: 'solved' }]);
+  });
   it('keeps its source and phases in compiled starts and countries, outside the player save', async () => {
     const t = await Tiny.start(world(riddle), { horizon: [] });
     const files = new Map<string, string>(), store = { content: 'rite',

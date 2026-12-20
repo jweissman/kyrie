@@ -1,3 +1,4 @@
+import { Campaign } from '../src/campaign/campaign';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
@@ -20,7 +21,10 @@ async function asked(name: string, steps: string[]): Promise<string[]> {
   const lines = WhyProcess.report(j, r, await WhyProcess.play(j, steps, r));
   // Nothing in it is the installation's name for a thing (quittance__…): the semantic id is the only name of it.
   expect(lines.filter(l => l.includes('__'))).toEqual([]);
-  expect(j.campaign.save().module.semantic).toBeUndefined();
+  const saved = j.campaign.save();
+  expect(saved.module.semantic).toBeUndefined();
+  const restored = Campaign.restore(JSON.parse(JSON.stringify(saved)));
+  expect(restored.module.semantic).toEqual(j.campaign.module.semantic);
   return lines;
 }
 describe('a high-level declaration explained as written', () => {

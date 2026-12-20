@@ -4,7 +4,7 @@ import type { CommandResolution } from './command-resolution';
 import type { CampaignDefinition } from './definition';
 import type { Creature } from '../creature';
 import type { Fighter, CombatEvent } from '../model';
-import type { ActionIdentity, Module, WorldState } from 'kyr-lang';
+import type { ActionIdentity, WorldState } from 'kyr-lang';
 import type { PendingAction } from './campaign-tick';
 
 // What a campaign is and leaves behind: its state, its save, and the record of each command.
@@ -59,7 +59,7 @@ export interface CampaignSave {
   actionFormat?: 'schemas';
   // Where the definition's schemas are the module's actions, and written once, there (see SavedSchemas).
   schemas?: 'actions';
-  version: 1; module: Module; definition?: CampaignDefinition; state: Omit<CampaignState, 'party' | 'creatures'>;
+  version: 1; module: import('./saved-declarations').SavedModule; definition?: CampaignDefinition; state: Omit<CampaignState, 'party' | 'creatures'>;
   creatures: Creature[]; events: CampaignEvent[]; encounter: number;
   observations: Record<string, number>;
   // Where each module it holds back joins when it is taken up (JoinOrder, KeptJoins), while it holds one.

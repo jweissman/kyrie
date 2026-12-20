@@ -5,6 +5,12 @@ import type { MacroArgument, MacroUse, VocabularyContext } from './vocabulary';
 
 type Node = ohm.Node;
 type Field = { field: string; value: unknown };
+// An expansion's source and the symbols its library assigned to it. The library need not be
+// installed in the reader, which already has the expanded declarations.
+export interface ExpansionSource {
+  use: MacroUse & { span?: Span }; definition: { file: string; line: number };
+  names: [string, string][]; rules: string[]; objectives: string[]; entities: string[];
+}
 // A macro used in World Kyr (OR-2461's second proving case;
 // packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape of World declarations written once in Mercy (a
 // Macro, given by the setting: MercyMacros), used by name with what fills its holes and the id its declarations are
@@ -53,12 +59,17 @@ export class MacroUses {
     if (!library) { throw new Error(`Use of ${use.macro}: no macro is known to this reading (the setting gives them)`); }
     const { fields, bindings, named, definition } = library.expand(use);
     for (const f of fields) { declare(f); }
-    S.add(module, { kind: 'expansion', name: use.id, words: use.macro, ...use.span ? { span: use.span } : {},
+    MacroUses.record(module, { use, definition, names: named.map(role => [role, bindings[role]!]),
+      rules: MacroUses.ids(fields, 'rule'), objectives: MacroUses.ids(fields, 'objective'),
+      entities: [...MacroUses.ids(fields, 'entity'), ...MacroUses.ids(fields, 'place')] });
+  }
+  static record(module: Module, spec: ExpansionSource) {
+    const { use, definition, names, rules, objectives, entities } = spec;
+    S.add(module, { input: { kind: 'expansion', spec },
+      kind: 'expansion', name: use.id, words: use.macro, ...use.span ? { span: use.span } : {},
       provenance: { generator: `Macro ${use.macro}`, construct: `${definition.file}:${definition.line}` },
-      participants: named.map(role => ({ role, id: bindings[role]! })), phases: [], requires: [],
-      effects: [], lowered: { rules: MacroUses.ids(fields, 'rule'), pursuits: [],
-        objectives: MacroUses.ids(fields, 'objective'),
-        entities: [...MacroUses.ids(fields, 'entity'), ...MacroUses.ids(fields, 'place')] }, serves: [] });
+      participants: names.map(([role, id]) => ({ role, id })), phases: [], requires: [], effects: [],
+      lowered: { rules, pursuits: [], objectives, entities }, serves: [] });
   }
   private static ids(fields: Field[], field: string): string[] {
     return fields.filter(f => f.field === field).map(f => String((f.value as { id?: unknown }).id));

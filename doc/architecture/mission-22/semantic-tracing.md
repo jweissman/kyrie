@@ -23,14 +23,22 @@ Made by the lowering itself, beside what it lowers into, so the two cannot disag
 - **lowered**: the rules, pursuits, aims, entities and relations it became. Supporting detail only.
 - **reads / writes**: the relations its conditions ask and its changes write, which is what can affect it.
 
-## Where it lives, and why not in the save
+## Rebuilding the records on restore (OR-10294)
 
-The lowering writes `module.semantic`. The bundle sets each record's file as it joins a module's files, and the
-namespacer renames its ids, conditions and lowered names with the module's own, as it renames everything else.
-The campaign module keeps the records. **A save does not**: they are the compiler's output, immutable and
-re-derived from source, never current truth (the review's risk "semantic metadata becomes a second mutable truth").
-So the canonical hash, the saves and the page's view do not move. A game restored from a save has no records until
-it is loaded from source again, which every tool already does.
+The lowering writes `module.semantic`. The bundle sets each record's file as it joins a module's files.
+`RecordBinding` gives the record the names of its installation. A portable save carries the parsed
+declarations, source spans, incident links and the symbol mappings they use in `module.declarations`.
+This costs space in the saved module and lets the player reopen it without the original Kyr files.
+
+`SavedDeclarations.read` lowers each input in isolation and binds it again. Only the records come back
+from that scratch module. The world's actions, rules and facts are installed once. The current phase is
+always read from those facts. A deferred module joins at its original position in declaration order.
+Country caches and snapshot starts use the same representation as an ordinary checkpoint.
+
+`CommandLineage` compares phases on both sides of a command for every declaration. For a Situation it
+pairs the original incident ids with their resolution conditions in source order. History retains stable
+ids even when the compiler orders the core phases first. Earlier saves lacking declaration inputs cannot
+recover their missing source.
 
 ## The five questions (`bin/kyrie inspect --why process <campaign> <name> [step ...]`)
 

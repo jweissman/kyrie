@@ -24,6 +24,7 @@ export class KeptShape {
     for (const part of ['entities', 'relations', 'measures', 'actions']) {
       this.list(module[part], what, `its module's ${part}`);
     }
+    if (module.declarations !== undefined) { this.list(module.declarations, what, "its module's declarations"); }
     const state = this.object(save.state, what, 'it holds no state');
     this.kind(state.seed, 'string', what, 'its seed');
     const world = this.object(state.world, what, 'its state holds no world');

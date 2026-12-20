@@ -1,8 +1,8 @@
 import { RandomStreams } from '../rules/random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
-import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
+import { SavedDeclarations } from './saved-declarations'; import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
 import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
 import { ActionParts, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
-  type VocabularyContext, SemanticRecords } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
+  type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
 import { FieldResolver } from './field-resolver'; import { Perceptions } from './perceptions'; import { Costs } from '../costs';
 import { ModuleBundle, type BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
 import { ModuleInstallations } from './module-installations'; import { CanonInstall } from './canon-install';
@@ -27,7 +27,7 @@ export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEv
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
 import { SavedSchemas } from './saved-schemas'; import { JoinedCheck } from './joined-check'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
 export class Campaign implements WatchHost {
-  private compiled: Module;
+  private compiled: Module; private inputs?: SavedDeclarations;
   // Its kinds of thing, the catalog's and its modules' own (see ItemCatalog), held by its creatures' store.
   get module(): Module { return this.compiled; } get catalog(): ItemCatalog { return this.creatures.catalog; }
   private current: Omit<CampaignState, 'party' | 'creatures'>;
@@ -51,7 +51,7 @@ export class Campaign implements WatchHost {
     const saved = restored && (restored.owned ? restored.save : structuredClone(restored.save));
     if (saved) {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
-      this.vocabulary.install(saved.module.catalog); this.compiled = saved.module;
+      this.vocabulary.install(saved.module.catalog); this.compiled = SavedDeclarations.read(saved.module);
       this.definition = SavedSchemas.read(saved);
       this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures);
       this.current = saved.state; this.log = saved.events; this.encounter = saved.encounter;
@@ -183,10 +183,9 @@ export class Campaign implements WatchHost {
     if (this.executing || this.command || this.creatures.hasActiveLeases) { throw new Error('Save only between campaign commands'); }
     this.keepFacts();
     // Written out at once (live), the creatures are given as they are: a copy of every one is what a kept copy needs.
-    // Its declarations as written are the compiler's, read again from source, never kept (MT-30: SemanticRecords).
     // Its schemas are its module's actions, written once (SavedSchemas: MT-27).
-    const save = { version: 1 as const, actionFormat: 'schemas' as const, module: SemanticRecords.unwritten(this.module),
-      ...SavedSchemas.of(this.definition, this.module), state: this.current,
+    const save: CampaignSave = { version: 1, actionFormat: 'schemas', module: (this.inputs ??= new SavedDeclarations())
+      .of(this.module), ...SavedSchemas.of(this.definition, this.module), state: this.current,
       creatures: live ? this.creatures.live as Creature[] : this.creatures.snapshot, events: this.log,
       encounter: this.encounter, observations: this.observations, ...JoinOrder.keptOf(this) };
     return live ? save : structuredClone(save);

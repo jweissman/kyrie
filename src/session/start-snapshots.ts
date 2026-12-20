@@ -1,4 +1,3 @@
-import { JoinOrder } from '../campaign/join-order';
 import { PlaySession, type SessionCheckpoint } from './play-session';
 
 // Where snapshots are kept: a directory on disk (the terminal, the gate: StartSnapshotFiles), or the site's own files
@@ -11,9 +10,7 @@ export interface SnapshotStore {
 }
 // What a snapshot holds: the start it was made for (its ask, read back and compared, never only hashed) and the game as
 // it stood before its first frame was told.
-// This cache is keyed by source content. Keep its compiler output alongside the portable checkpoint.
-interface Snapshot { version: 2; ask: string; checkpoint: SessionCheckpoint;
-  records: SessionCheckpoint['save']['module']['semantic'] | null }
+interface Snapshot { version: 3; ask: string; checkpoint: SessionCheckpoint }
 
 // A world made ahead (the snapshot start, OR-2710; the owner, 29 November: "with all these framework and language
 // improvements we should start worlds in microseconds"). A world is deterministic by its seed and what it was drawn
@@ -23,7 +20,7 @@ interface Snapshot { version: 2; ask: string; checkpoint: SessionCheckpoint;
 // in play knows which it was. Which starts are made ahead is the maker's (scripts/start-snapshots.ts), never play's.
 export class StartSnapshots {
   static store?: SnapshotStore;
-  static readonly version = 2;
+  static readonly version = 3;
   // The key of a start: the content hash, then a hash of the ask (its words, in order, as the caller gives them).
   static key(ask: unknown, content: string): string { return `${content}-${this.hash(JSON.stringify(ask))}`; }
   // The game kept for this ask, taken up; or none, and the caller draws it.
@@ -32,16 +29,13 @@ export class StartSnapshots {
     const asked = JSON.stringify(ask), text = await store.read(this.key(ask, store.content)).catch(() => undefined);
     if (!text) { return undefined; }
     const kept = this.parsed(text);
-    if (!kept || kept.ask !== asked || (kept.records !== null && !Array.isArray(kept.records))) { return undefined; }
-    return this.resumed(kept);
+    return kept?.ask === asked ? this.resumed(kept.checkpoint) : undefined;
   }
   // The game as it stands, before its first frame, kept for this ask.
   static async keep(ask: unknown, session: PlaySession, store = this.store): Promise<string | undefined> {
     if (!store?.write) { return undefined; }
     const key = this.key(ask, store.content);
-    const checkpoint = session.checkpoint(true);
-    const kept: Snapshot = { version: this.version, ask: JSON.stringify(ask), checkpoint,
-      records: JoinOrder.compiled(session.campaign, checkpoint.save.joins) };
+    const kept: Snapshot = { version: this.version, ask: JSON.stringify(ask), checkpoint: session.checkpoint(true) };
     await store.write(key, JSON.stringify(kept));
     return key;
   }
@@ -53,11 +47,8 @@ export class StartSnapshots {
   }
   // Handed over (it was parsed for this alone), trusted and settled (this engine's, by its content hash, and kept
   // whole). One that will not open is no start: the world is drawn instead.
-  private static resumed({ checkpoint, records }: Snapshot): PlaySession | undefined {
-    try {
-      if (records) { checkpoint.save.module.semantic = records; }
-      return PlaySession.resume(checkpoint, { owned: true, trusted: true, settled: true });
-    } catch {
+  private static resumed(checkpoint: SessionCheckpoint): PlaySession | undefined {
+    try { return PlaySession.resume(checkpoint, { owned: true, trusted: true, settled: true }); } catch {
       return undefined;
     }
   }

@@ -1,3 +1,8 @@
+import { RecordBinding } from '../../src/campaign/record-binding';
+import { ModuleParser } from 'kyr-lang';
+import { SavedDeclarations } from '../../src/campaign/saved-declarations';
+import { PlaySession } from '../../src/session/play-session';
+import { Journey } from '../../src/session/journey';
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 
@@ -22,6 +27,48 @@ const yard = `Place yard "the yard" is room at 0, 0 outdoors. Place lane "the la
 const last = (t: Tiny) => t.campaign.history.at(-1)!;
 
 describe('a command\'s lineage', () => {
+  it('restores routes, promises, occasions and stagings with each installation’s own names', () => {
+    const m = ModuleParser.parse(`Module road "the road" {
+      Route walk for keeper priority 10 {
+        out "going to market" at green from watch 2.
+        home "going home" at yard from watch 5.
+      }
+      Promise bread "bring a loaf" to keeper
+        kept when given(party) "She takes the loaf."
+        broken when day(clock) >= 8 "She shuts the gate." { Assert cross(party). }.
+      Occasion council "the council" at green when true {
+        Matter shelter "Bring the carts in?" for 1 hour until given(party).
+        Closes "The captain leaves.".
+      }
+      Stage night "the night" of hush at green { keeper bound to keeper. Given terrain "marsh". }
+    }`);
+    const records = ['east', 'west'].flatMap(installation => m.semantic!.map(r =>
+      RecordBinding.bind(r, { module: m.id, installation, shared: [],
+        entities: { keeper: installation + '_keeper', green: installation + '_green' },
+        functions: { given: installation + '_given' } })));
+    expect(records).toHaveLength(8);
+    const saved = JSON.parse(JSON.stringify(new SavedDeclarations().of({ ...m, semantic: records })));
+    const restored = SavedDeclarations.read(saved).semantic!;
+    expect(restored).toEqual(records);
+    expect(restored.filter(r => r.kind === 'promise').map(r => r.reads.filter(n => n.endsWith('_given'))))
+      .toEqual([['east_given'], ['west_given']]);
+  });
+  it('keeps the same incident and phase history across successive portable saves', async () => {
+    const t = await Tiny.start(yard, { horizon: [] });
+    await t.play('Hush the dog');
+    let session = t.session;
+    for (const step of ['Lift the latch', 'To the lane']) {
+      const checkpoint = session.checkpoint();
+      expect(checkpoint.save.module.semantic).toBeUndefined();
+      expect(session.checkpoint(true).save.module.declarations).toBe(session.checkpoint(true).save.module.declarations);
+      session = PlaySession.resume(JSON.parse(JSON.stringify(checkpoint)));
+      expect(session.campaign.module.semantic).toEqual(t.campaign.module.semantic);
+      expect(session.campaign.module.semantic).not.toBe(t.campaign.module.semantic);
+      await Journey.of(session, true).play(step);
+      await t.play(step);
+      expect(session.campaign.history.at(-1)?.lineage).toEqual(last(t).lineage);
+    }
+  });
   it('names the incident it served and resolved, who it bound, and no phase where it moved none', async () => {
     const t = await Tiny.start(yard, { horizon: [] });
     await t.play('Hush the dog');

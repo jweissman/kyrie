@@ -39,8 +39,9 @@ export class WhyCommand {
       ...(l.served ?? []).map(x => `  served: ${this.incident(records, x, origins)}`),
       ...(l.resolved ?? []).map(x => `  resolved: ${this.incident(records, x, origins)}`),
       ...(l.advanced ?? []).map(a => {
-        const at = origins[`${a.record}:${a.to}`] ?? origins[a.record];
-        return `  advanced: ${records.get(a.record)?.name ?? a.record} ${a.from} -> ${a.to}`
+        const r = records.get(a.record);
+        const at = origins[`${a.record}:${a.to}`] ?? origins[a.record] ?? (r && this.where(r));
+        return `  advanced: ${r?.name ?? a.record} ${a.from} -> ${a.to}`
           + (at ? `, written at ${at}` : '');
       }),
       ...e.changes.map(c => `  changed: ${c}`),

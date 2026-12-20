@@ -1,3 +1,4 @@
+import { RecordBinding } from './record-binding';
 import { Spatial, ObservationText, type Call, type Change, type Module, type Operator, type Predicate, type Value,
   type ObservationView, type WorldRule, ModuleWriter, type SemanticRecord, CheckedActions, type Rename,
   type ActionIdentity, WorldReceipts } from 'kyr-lang';
@@ -243,16 +244,9 @@ export class ModuleNamespace {
   // A declaration as written, in the installation's names: its id kind:installation/name, and all it names and became
   // as the installation names them (a pursuit keeps its id, a rule and an aim are the installation's own).
   private semantic(r: SemanticRecord): SemanticRecord {
-    const scope = `${this.bindings.id}__`;
-    return { ...r, id: `${r.kind}:${this.bindings.id}/${r.name}`,
-      participants: r.participants.map(p => ({ ...p, id: this.entities[p.id] ?? p.id })),
-      phases: r.phases.map(ph => ({ ...ph, holds: this.predicate(ph.holds) })),
-      requires: r.requires.map(p => this.predicate(p)), effects: r.effects.map(c => this.change(c)),
-      lowered: { rules: r.lowered.rules.map(id => this.rules.rules?.some(s => s.id === id) ? id : scope + id),
-        pursuits: [...r.lowered.pursuits], objectives: r.lowered.objectives.map(o => scope + o),
-        entities: r.lowered.entities.map(id => this.entities[id] ?? id) },
-      reads: r.reads.map(n => this.functions[n] ?? n), writes: r.writes.map(n => this.functions[n] ?? n),
-      serves: r.serves.map(c => this.call(c)) };
+    return RecordBinding.bind(r, { module: this.instance.module.id, installation: this.bindings.id,
+      entities: this.entities, functions: this.functions,
+      shared: r.lowered.rules.filter(id => this.rules.rules?.some(s => s.id === id)) });
   }
   // A relation or measure exported by its name (KX-03), as installed; a query is not exported.
   private vocabulary(local: string): string | undefined {

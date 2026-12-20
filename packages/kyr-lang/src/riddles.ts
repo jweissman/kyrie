@@ -181,7 +181,9 @@ export class Riddles {
   static record(module: Module, r: RiddleSpec) {
     const put = S.call(`${r.id}_put`, 'party'), doubted = S.call(`${r.id}_doubted`, 'party');
     const solved = Riddles.party(r.until);
-    S.add(module, { kind: 'riddle', name: r.id, words: r.title, ...r.span ? { span: r.span } : {},
+    const { transitions, ...spec } = r;
+    S.add(module, { input: { kind: 'riddle', spec },
+      kind: 'riddle', name: r.id, words: r.title, ...r.span ? { span: r.span } : {},
       participants: [{ role: 'put by', id: r.speaker }],
       phases: [{ id: 'unasked', said: 'not yet asked', holds: S.all(S.not(put), S.not(solved)) },
         { id: 'put', said: 'asked, and not yet answered', holds: S.all(put, S.not(doubted), S.not(solved)) },
@@ -189,7 +191,7 @@ export class Riddles {
         { id: 'solved', said: 'solved', holds: solved }],
       requires: [r.when, r.until, ...r.again ? [r.again.when] : []], effects: r.solved,
       lowered: { rules: [], pursuits: [], objectives: [], entities: [] },
-      ...r.transitions ? { transitions: r.transitions } : {},
+      ...transitions ? { transitions } : {},
       serves: [put, ...r.answers.map(a => S.call(a.id))] });
   }
   private static party(p: Predicate): Predicate {

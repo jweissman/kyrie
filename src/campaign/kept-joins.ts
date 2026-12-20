@@ -53,9 +53,9 @@ export class KeptJoins {
     if ('kept' in w) { slot.world = WorldSlots.found(w.kept, w.in); }
     return slot.world as World | WorldNamed;
   }
-  // Not its semantic records, which no game keeps (SemanticRecords.unwritten): a game opened has none to find.
+  // Semantic positions follow the saved declarations, lowered in the same order on return.
   private static lists(of: Keys, was: object, is: object, at: Reads): Record<string, KeptList> {
-    return Object.fromEntries(Object.keys(of).filter(list => list !== 'semantic').map(list =>
+    return Object.fromEntries(Object.keys(of).map(list =>
       [list, this.list(this.read(was, list), this.read(is, list), of[list]!, at)]));
   }
   private static founds(of: Keys, from: Record<string, KeptList>, is: object): Record<string, unknown[]> {

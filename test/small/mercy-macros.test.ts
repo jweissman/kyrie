@@ -1,3 +1,4 @@
+import { SavedDeclarations } from '../../src/campaign/saved-declarations';
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,6 +41,12 @@ const written = `  Rule ward at cinder_ward when memberOf(?m, party) and hasCall
 const used = `  Use voice(cinder_ward, calling_ranger, also: day(clock) >= 7, lesson: drawing,
     "{?m} licks a finger.") as ward.`;
 describe('a macro of Mercy, used in World', () => {
+  it('can trace a saved expansion without the original library', () => {
+    const m = read(used);
+    const saved = JSON.parse(JSON.stringify(new SavedDeclarations().of(m)));
+    expect(saved.semantic).toBeUndefined();
+    expect(SavedDeclarations.read(saved).semantic).toEqual(m.semantic);
+  });
   it('makes the module its shape written out makes', () => {
     expect(Modules.played(read(used))).toEqual(Modules.played(read(written)));
     const plain = read('  Use voice(yard, calling_cleric, "{?m} kneels.") as kneel.').rules![0]!;
