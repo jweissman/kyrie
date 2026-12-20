@@ -102,6 +102,18 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      - name: Inspect the kept tower trace and the census
+        if: ${{ !cancelled() }}
+        run: |
+          bun scripts/trace-repin.ts wren-tower-climbed
+          git diff -- test/fixtures/traces/ > trace.patch
+          bun scripts/repetition-census.ts --json census.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r5-diagnostics
+          path: |
+            kyrie/trace.patch
+            kyrie/census.json
       - run: bun run quality
         env: { GH_TOKEN: "${{ github.token }}" }
       - uses: actions/upload-artifact@v4
@@ -126,6 +138,21 @@ jobs:
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
         continue-on-error: true
         with: { name: "start-shield-${{ github.run_attempt }}", path: kyrie/start.json }
+      - name: Compare the same walk on either side of the presenter changes
+        if: ${{ !cancelled() }}
+        env:
+          WALKS: 1
+          PARTS: src/ui/screen-model.ts:ScreenModel:party,src/ui/member-sheets.ts:MemberSheets:of,src/presentation/glance.ts:Glance:of,src/presentation/companions.ts:Companions:possible
+        run: |
+          cp -a . ../before
+          git archive 95752043595e03068d29386b47319f8427250b03 src | tar -x -C ../before
+          for tree in ../before . . ../before; do
+            echo "Walk in $tree"
+            (cd "$tree" && bun scripts/performance/still-turns.ts)
+          done
+      - name: Compare kept and fresh screens and narration
+        if: ${{ !cancelled() }}
+        run: bun test test/screen-oracle.test.ts
   # The README's cold-start shield (the owner, 28 November: "red until it's less than a second, ideally less than 20
   # milliseconds"): a new life to its first frame as the gate measured it tonight, a shields.io endpoint at the badges
   # branch's start.json, pushed on main's nights. Labelled "cold start", never "health"; the only job that writes,
