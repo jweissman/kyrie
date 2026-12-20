@@ -662,7 +662,12 @@ Feature: Narration
       falls, before the lifecycle refuses them; each found made to do what it says, or kept as declared flavour
       where the doctrine wants it | the owner's architecture review of 26 December (asks/2026-12-26-arch-review.md,
       §2.2)
-    Status: open (26 Dec)
+    Status: open. In r5, committed receipts distinguish words alone from words with only clock bookkeeping.
+      The continuity walks report occurrences by walk and installed act in the quality log. The Honoria fragment
+      finds three in six commands, two larder reports and a repeated answer (test/small/answers-again.test.ts).
+      test/small/told-identity.test.ts distinguishes silent acts, creature changes and authored progress.
+      Still needed are the first supported walk readings, their falling ceilings, review of other incidental
+      writes and a policy for legitimate reports before refusing acts.
     When: M22-beta, Instruments
 
   @OR-10308 @P2 @requirement

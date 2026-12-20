@@ -114,6 +114,8 @@ export class CommandCoordinator {
     // An act offered and taken does something told, or says why it cannot (InertAct, OR-10200): one that did neither
     // is marked on its receipt, for every walk and the telling's contract to read.
     if (InertAct.of(event)) { receipt.inert = true; }
+    const words = InertAct.words(event);
+    if (words) { receipt.wordsOnly = words; }
     return CommandCoordinator.done(campaign, event, { receipt, step });
   }
   // Everything that comes of the command after the world's own act is one with it: what comes after (the country

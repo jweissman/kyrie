@@ -37,6 +37,17 @@ const asking = async (t: Tiny, label: RegExp) => {
 const again = (e: CampaignEvent) => (e.voiced ?? []).find(v => v.kind === 'answer-again')?.text;
 
 describe('an answer asked for again', () => {
+  it('counts the answers that leave only words on committed receipts', async () => {
+    const t = await Tiny.start(world, { party, horizon: [] });
+    await t.perform('talk_to(party,t__hon,t__yard)');
+    await asking(t, /^Ask Honoria what/);
+    await asking(t, /^Ask Honoria again what/);
+    await asking(t, /larder/);
+    await asking(t, /larder/);
+    await t.perform('t__eat(party)');
+    expect(t.session.receipts.filter(r => r.wordsOnly).map(r => [r.act?.declaration, r.wordsOnly]))
+      .toEqual([['hon_teashop_again', 'alone'], ['hon_larder', 'alone'], ['hon_larder', 'alone']]);
+  });
   it('is told as given again, not word for word, and the Notes keep what it said', async () => {
     const t = await Tiny.start(world, { party, horizon: [] });
     await t.perform('talk_to(party,t__hon,t__yard)');

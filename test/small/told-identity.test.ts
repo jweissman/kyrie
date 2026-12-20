@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { InertAct } from '../../src/campaign/inert-act';
+import type { CampaignEvent } from '../../src/campaign/campaign';
 import { Tiny } from '../support/tiny';
 import { ToldWalk } from '../support/told-walk';
 
@@ -26,6 +28,19 @@ describe('an act taken', () => {
     expect(walk.breaches).toEqual(['Stare at the wall: inert: t__stare(party): an act taken that did nothing and said '
       + 'nothing | told: ']);
     expect(receipts.map(r => !!r.inert).slice(-2)).toEqual([true, false]);
+    expect(receipts.map(r => r.wordsOnly).slice(-2)).toEqual([undefined, 'alone']);
+  });
+  it('distinguishes a line from progress, even when the act failed or only time passed', () => {
+    const e: CampaignEvent = { action: 'try', result: 'failure', elapsed: 1, changes: [], combat: [],
+      response: 'The door holds.', lineage: { bound: { actor: 'party' }, served: [{ record: 'r', incident: 'i' }] } };
+    expect(InertAct.words(e)).toBe('alone');
+    expect(InertAct.words({ ...e, changes: ['+ watch(clock) = 1'] })).toBe('clock');
+    expect(InertAct.words({ ...e, changes: ['+ watch(clock) = 1', '+ knows(party, key)'] })).toBeUndefined();
+    expect(InertAct.words({ ...e, changes: ['- creatureHp(aud) = 2', '+ creatureHp(aud) = 1'] })).toBeUndefined();
+    expect(InertAct.words({ ...e, lineage: { advanced: [{ record: 'r', from: 'a', to: 'b' }] } })).toBeUndefined();
+    expect(InertAct.words({ ...e, lineage: { resolved: [{ record: 'r', incident: 'i' }] } })).toBeUndefined();
+    expect(InertAct.words({ ...e, response: '', perceptions: [
+      { id: 'stone', kind: 'observation', text: 'A stone.' }] })).toBeUndefined();
   });
 });
 describe('an event told', () => {

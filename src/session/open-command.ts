@@ -27,6 +27,8 @@ export interface Receipt {
   id: string; revision: number; outcome: 'success' | 'failure' | 'undone'; timings: Timings; act?: ActionIdentity;
   // The lifecycle's diagnostic: an act committed that did nothing, wrote nothing and said nothing (InertAct, OR-10200).
   inert?: true;
+  // Speech or narration with no other effect, or just clock bookkeeping (OR-10216).
+  wordsOnly?: 'alone' | 'clock';
 }
 export class OpenCommand {
   // The phases each may follow: expanded only where something is drawn beyond (else told follows executed), and an aim

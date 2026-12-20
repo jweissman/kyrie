@@ -154,6 +154,7 @@ export class ContinuityCensus {
     const { journey } = await PlayTool.start(PlayTool.parse(w.world ? ['--world', w.world, '--as', w.as]
       : GoldenWalk.args(w.as, w.lines ?? GoldenWalk.file)));
     const s = journey.session, r = new Runner(s), breaches: Breach[] = [];
+    const firstReceipt = s.receipts.length;
     const lines = w.lines ? this.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => ''), honest = new HonestPlayer(s);
     let engaged = 0, played = 0, before = this.aims(s), held = ScreenModel.build(s.campaign);
     let told = s.campaign.history.length, snapshot = PlayerView.observe(s.campaign);
@@ -179,6 +180,12 @@ export class ContinuityCensus {
         .map(b => ({ walk: w.name, turn, invariant: b.kind, what: ToldContract.said(b) })));
       told = s.campaign.history.length; snapshot = PlayerView.observe(s.campaign);
       before = after;
+    }
+    for (const receipt of s.receipts.slice(firstReceipt)) {
+      if (!receipt.wordsOnly || receipt.outcome === 'undone') { continue; }
+      const id = receipt.act ? [receipt.act.installation, receipt.act.declaration] : [receipt.id];
+      const key = JSON.stringify([w.name, receipt.wordsOnly, ...id]);
+      this.words.set(key, (this.words.get(key) ?? 0) + 1);
     }
     this.contracted.push(...contracted);
     return { breaches, turns: played, engaged, told: contracted };
@@ -227,6 +234,8 @@ export class ContinuityCensus {
     });
   }
   // How many changes of each class the walks committed, and by each kind of witness (ConsequencePolicy).
+  // OR-10216. Count committed occurrences by walk and installed act, including repeat answers.
+  static readonly words = new Map<string, number>();
   static readonly classes = new Map<string, number>();
   static readonly witnesses = new Map<string, number>();
   // The kernel's covered changes no line of the telling witnessed, by relation (the table's alone).
@@ -273,7 +282,8 @@ export class ContinuityCensus {
   }
   // The classes and witnesses as one report (the census's and the experience gate's log).
   static coverage(): string[] {
-    return [`changes by class: ${this.line(this.classes)}`, `witnessed by: ${this.line(this.witnesses)}`,
+    return [`words only: ${this.line(this.words) || 'none'}`,
+      `changes by class: ${this.line(this.classes)}`, `witnessed by: ${this.line(this.witnesses)}`,
       `covered by the kernel's table alone: ${this.line(this.tabled)}`];
   }
   private static line(m: Map<string, number>): string {

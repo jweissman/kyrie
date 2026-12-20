@@ -8,6 +8,22 @@ import { EventDelta } from './event-delta';
 // own standing observations, read again after any act, are not something the act did). The command's lifecycle marks
 // such an act's receipt (CommandCoordinator.transact), and the telling's contract counts it (ToldContract: inert).
 export class InertAct {
+  // OR-10216. An audit candidate, never grounds on its own to refuse an act. A check that failed
+  // can still say only words. Binding an actor or serving an incident does not establish progress.
+  // Keep commands with only the ordinary passage of time apart for review (waiting can be intended).
+  static words(event: CampaignEvent): 'alone' | 'clock' | undefined {
+    if (event.combat.length || event.cut || event.lineage?.advanced?.length || event.lineage?.resolved?.length) {
+      return undefined;
+    }
+    const changes = EventDelta.of(event).changes;
+    if (changes.some(c => !this.clock.has(c.name))) { return undefined; }
+    const said = event.response?.trim() || event.voiced?.some(v => v.text.trim())
+      || event.perceptions?.some(p => p.kind !== 'observation' && p.text.trim());
+    return said ? changes.length ? 'clock' : 'alone' : undefined;
+  }
+  private static readonly clock = new Set(['untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight',
+    'hour', 'nightCount', 'day', 'dayDice', 'season', 'lingered']);
+
   static of(event: Pick<CampaignEvent, 'changes' | 'response' | 'combat' | 'perceptions' | 'voiced' | 'cut'>): boolean {
     return !EventDelta.of(event).changes.length && !event.response?.trim() && !event.combat.length && !event.cut
       && !(event.voiced ?? []).length && !(event.perceptions ?? []).some(p => p.kind !== 'observation');
