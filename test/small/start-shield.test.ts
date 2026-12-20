@@ -17,6 +17,7 @@ describe('the cold-start shield', () => {
     expect(readme).toContain('[![cold start](https://img.shields.io/endpoint?url=');
     expect(readme).not.toContain('[![health]');
     const job = nightly.slice(nightly.indexOf('  start-shield:'), nightly.indexOf('  health:'));
+    expect(job).toContain("needs.quality.result != 'skipped'");
     expect(job).toContain('continue-on-error: true');
     expect(nightly.slice(nightly.indexOf('  funnel:'))).not.toContain('start-shield');
   });
