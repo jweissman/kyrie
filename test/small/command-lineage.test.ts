@@ -1,3 +1,4 @@
+import { SituationCores } from '../../src/campaign/situation-cores';
 import { RecordBinding } from '../../src/campaign/record-binding';
 import { ModuleParser } from 'kyr-lang';
 import { SavedDeclarations } from '../../src/campaign/saved-declarations';
@@ -27,6 +28,17 @@ const yard = `Place yard "the yard" is room at 0, 0 outdoors. Place lane "the la
 const last = (t: Tiny) => t.campaign.history.at(-1)!;
 
 describe('a command\'s lineage', () => {
+  it('finds a core by declaration and installation even when the phase words disagree', async () => {
+    const t = await Tiny.start(yard.replace('of gate resolved', 'of party resolved')
+      .replace('of dog resolved', 'of party resolved'), { horizon: [] });
+    const resumed = PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint())));
+    const c = resumed.campaign, record = c.module.semantic!.find(r => r.name === 'leaving')!;
+    for (const phase of record.phases) { phase.said = phase.id === 'dog' ? 'core: a decoy' : 'no label'; }
+    expect(SituationCores.open(c, 'other__aim')).toEqual([]);
+    expect(SituationCores.open(c, 't__aim')).toEqual(['party']);
+    await Journey.of(resumed, true).play('Lift the latch');
+    expect(SituationCores.open(c, 't__aim')).toEqual([]);
+  });
   it('restores routes, promises, occasions and stagings with each installation’s own names', () => {
     const m = ModuleParser.parse(`Module road "the road" {
       Route walk for keeper priority 10 {
