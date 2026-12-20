@@ -69,7 +69,7 @@ if (import.meta.main) {
       ...Ratchets.falling('script-kyr', ScriptKyr.census()),
       ...ItemPipeline.rising(),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
-      'engine-word-reads.semantic': { direction: 'min' as const, value: EngineWordReads.count().semantic },
+      ...Ratchets.falling('engine-word-reads', EngineWordReads.limits()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },
       'spec-horizons.rules': { direction: 'min' as const, value: counts.rules },
       'clause-load.heavy': { direction: 'min' as const, value: ClauseCensus.count(true).reduce((n, c) => n + c.heavy.length, 0) },

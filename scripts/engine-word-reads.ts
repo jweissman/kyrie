@@ -33,7 +33,11 @@ export class EngineWordReads {
   static readonly words = [new RegExp(`\\.(test|exec)\\(\\s*[^)]*\\b${EngineWordReads.field}\\b`),
     new RegExp(`\\.${EngineWordReads.field}\\??\\)?\\s*\\??\\.(startsWith|endsWith|includes|match|search|indexOf)\\(`),
     /\.(test|exec)\(\s*n\s*\)/, /SpeechTurns\.spans\(|\.matchAll\(quote\)/];
-  static readonly ids = [/\.(id|command|choice|act|does)\??\.(startsWith|endsWith|includes)\(/,
+  // OR-10293. Count escaped heads separately so extending coverage gives no room back to other reads.
+  static readonly escaped =
+    /\/\^?[a-z_]+\\[:#(_][^/\n]*\/[gimsuy]*\.(test|exec)\([^)]*\b(id|command|choice|act|does)\b/;
+  static readonly ids = [EngineWordReads.escaped,
+    /\.(id|command|choice|act|does)\??\.(startsWith|endsWith|includes)\(/,
     /\/\^?[a-z_]+[:#(_][^/\n]*\/[gimsuy]*\.(test|exec)\([^)]*\b(id|command|choice|act|does)\b/];
   static caught(line: string): boolean {
     return [...this.words, ...this.ids].some(r => r.test(line));
@@ -51,6 +55,11 @@ export class EngineWordReads {
       }
     }
     return out;
+  }
+  static limits(root = '.') {
+    const reads = this.reads(root).filter(r => r.class === 'semantic');
+    const escaped = reads.filter(r => this.escaped.test(r.line)).length;
+    return { semantic: reads.length - escaped, escaped };
   }
   static count(root = '.'): Record<WordReadClass | 'unclassified', number> {
     const out = { semantic: 0, formatting: 0, diagnostics: 0, catalog: 0, protocol: 0, query: 0, unclassified: 0 };

@@ -29,9 +29,16 @@ describe('the engine\'s reads of words', () => {
     }
   });
   it('infer no more of play from words than they did', () => {
-    const now = EngineWordReads.count(), kept = Ratchets.group('engine-word-reads');
-    expect(now.semantic).toBeLessThanOrEqual(kept.semantic ?? 0);
-    expect(kept.semantic).toBeLessThanOrEqual(now.semantic);
+    const now = EngineWordReads.limits();
+    expect(Ratchets.group('engine-word-reads')).toEqual(now);
+    expect(now.semantic + now.escaped).toBe(EngineWordReads.count().semantic);
+  });
+  it('catch escaped command patterns in both tests and captures', () => {
+    for (const line of ['/^go\\([^,]+,([^)]+)\\)$/.exec(r.does)', '/^attack\\(/.test(r.choice.id)']) {
+      expect(EngineWordReads.caught(line)).toBe(true);
+      expect(EngineWordReads.escaped.test(line)).toBe(true);
+    }
+    expect(EngineWordReads.escaped.test('/^sell_/.test(command)')).toBe(false);
   });
   it('still catch a read of words, of each class, where one is written', () => {
     for (const line of ['SpeechTurns.spans(line).some(s => s.quoted)', 'text.matchAll(quote)', 'if (/inn\\b|tavern/.test(words)) {', 'return a.command?.startsWith(\'take_pile(\');',

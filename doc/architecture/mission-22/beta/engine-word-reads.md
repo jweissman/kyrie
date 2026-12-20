@@ -374,3 +374,11 @@ census counts 50. It includes three decisions in mixed prose that still depend o
 quotation marks in Spoken, SaidBy and SceneTold. SpeechProse uses spans for lint.
 OR-9547 remains open. The tables above are historical. Run
 `bun scripts/engine-word-reads.ts --doc` for the current inventory.
+
+## Escaped command patterns (OR-10293)
+
+Escaped heads such as `/^go\(/` now count in both tests and captures. The expanded
+inventory starts at 61 semantic reads. The ledger keeps the original 50 under
+`engine-word-reads.semantic` and the 11 newly visible reads under
+`engine-word-reads.escaped`. Each falls independently. All eleven belong to
+act-by-spelling. This closes the measurement gap. Their migration remains in OR-9547.

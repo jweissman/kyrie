@@ -48,6 +48,15 @@ export class EngineWordFamilies {
   };
   // [file, the read's own text, its family]: the first that matches a read names it.
   static readonly reads: readonly (readonly [string, RegExp, string])[] = [
+    ['src/presentation/aim-continuity.ts', /\^risk\\\(/, 'act-by-spelling'],
+    ['src/presentation/aim-demand.ts', /\^attack\\\(/, 'act-by-spelling'],
+    ['src/presentation/arrival-attention.ts', /\^attack\\\(/, 'act-by-spelling'],
+    ['src/presentation/doable-journeys.ts', /\^go\\\(/, 'act-by-spelling'],
+    ['src/presentation/doable.ts', /\/\^ask\\\(/, 'act-by-spelling'],
+    ['src/presentation/known-ways.ts', /\^go\\\(/, 'act-by-spelling'],
+    ['src/presentation/led-again.ts', /\^go\\\(/, 'act-by-spelling'],
+    ['src/presentation/offer.ts', /\^go\\\(/, 'act-by-spelling'],
+    ['src/ui/news-fold.ts', /\/\^ask\\\(/, 'act-by-spelling'],
     ['src/presentation/acquainted.ts', /new RegExp/, 'name-in-words'],
     ['src/presentation/action-feedback.ts', /You witness: /, 'lines-by-words'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
