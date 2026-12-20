@@ -788,15 +788,14 @@ Feature: Start-up and loading
 
   @OR-8387 @P3 @requirement
   Scenario: A join that adds remedies reprojects only what relieves those it would help
-    Wanted: At a kept start's last install every actor is projected again (315, 123-158 ms) where the facts of 157
-      change: the join adds remedies, and a remedy that applies a condition helps anyone, so each actor's projection is
-      taken as changed, though only its relieves can be (Redeclared). Narrowed to relieves alone it fails the oracle:
-      74 of the kept country's 232 actors had never been projected when it was kept, and a restore registers all as
-      projected | the maturity track's measure (project-1210, doc/architecture/mission-22/beta/install-projection-2026-12-10.md)
-    How: the kept country records which actors its projection held (158) and the restore settles only those; then a
-      remedies-only actor is projected as its relieves by the added kinds, in the whole's order, held by
-      Projection.oracle (test/projection-joined, test/small/projection-joined). About 25-30 ms of a kept start
-    Status: open (10 Dec)
+    Spec: test/country-snapshot.test.ts
+    In: a life begun into a country kept
+    Test: is the same world, act by act, as one drawn whole
+    Sources: install-projection-2026-12-10.md and the measured change under OR-8418
+    Status: closed (20 Dec, r5) by OR-8418. CountryCache saves the IDs already projected. Projection.settled
+      restores that set, so the next install reads newcomers in full and updates only relief for an otherwise
+      unchanged actor helped by a new remedy. OR-8417 compares the first frame's facts against a full projection.
+      The earlier five-run comparison under OR-8418 measured 148/158 to 122/122 ms for projection.
     When: M22-beta, Instruments
 
   @OR-8388 @P2 @requirement
