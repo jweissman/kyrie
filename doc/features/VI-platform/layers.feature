@@ -1518,10 +1518,18 @@ Feature: Architecture and layers
       play unchanged (their digests read no history text)
     When: M22-beta, Instruments
 
+  @OR-10293 @P2 @requirement
   Scenario: The census of the engine's word reads sees an escaped pattern
     Spec: test/small/engine-word-reads.test.ts
     In: the engine's reads of words
     Test: catch escaped command patterns in both tests and captures
-    Sources: OR-10293, found moving MapRows onto Act.to. Escaped heads expose 11 additional semantic
-      reads in nine files, including DoableJourneys.reached. Each is classed under act-by-spelling.
-      Their own falling ceiling preserves the previous ceiling of 50 for all other semantic reads.
+    Wanted: The engine's word-read census (scripts/engine-word-reads.ts) catches an id read by its regex only where
+      the pattern's head is a word and a bare punctuation mark (`/^sell_/`, `/^go(`), never an escaped one
+      (`/^go\(…/.exec(r.does)`): DoableJourneys.mark and .reached read a way's destination out of its command so,
+      uncounted (found moving MapRows onto Act.to, words2-1226). The pattern widened to escaped heads, the reads it
+      then finds classed, the semantic count re-pinned once with its reason, then only falling | the lead, 26
+      December
+    Status: closed (r5, branch CI 50687991084). Escaped heads exposed eleven reads in nine files,
+      each classified under act-by-spelling. The separate ceiling preserves the existing limit of 50.
+      Binding threats to the attack schema lowered the new ceiling to nine.
+    When: M22-beta, Instruments
