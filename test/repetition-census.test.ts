@@ -14,6 +14,12 @@ describe('the repetition census', () => {
     const now = RepetitionCensus.held(counts), was = RepetitionCensus.read();
     const over = Object.entries(was).filter(([k, v]) => now[k as keyof typeof now] > v)
       .map(([k, v]) => `${k} ${now[k as keyof typeof now]} > ${v}`);
+    if (over.length) {
+      console.log('Repetition', now, counts.worst, counts.lines);
+      for (const w of walked) {
+        console.log(w.walk, w.turns.length, 'turns,', w.turns.filter(t => !t.fresh).length, 'empty');
+      }
+    }
     if (now.same > was.same) {
       for (const w of walked.filter(x => x.trips.some(RepetitionCensus.repeats))) {
         console.log(w.walk, JSON.stringify(w.trips));
