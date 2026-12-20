@@ -45,6 +45,21 @@ describe('World › The town leads out', () => {
       }
       expect(w.at()).toBe('region__way_lull');
       expect(w.campaign.installed).toContain('plull');
+      // OR-9542. The signpost is where the loop began. Follow the first promoted gold row
+      // into the adventure itself, both as Finnan left us and with the world map earned.
+      const mapped = w.fork('s0');
+      mapped.campaign.commitWorld(mapped.world.apply([
+        { kind: 'assert', call: ModuleWriter.call('earned', 'party', 'the_map') }]));
+      mapped.campaign.refreshProjection();
+      mapped.s = mapped.r.said('look');
+      for (const walk of [w, mapped]) {
+        expect(walk.holds('earned', 'party', 'the_map')).toBe(walk === mapped);
+        const rows = walk.s.offer.primary, gold = rows.find(o => o.aspects.includes('undertaking'));
+        expect(gold, JSON.stringify({ map: walk === mapped, aim: walk.s.aim, rows })).toBeDefined();
+        await walk.say(gold!.id, gold!.label);
+        expect(walk.at(), `map=${walk === mapped} via ${gold!.label}`).toBe('plull__march_road');
+        expect(walk.holds('earned', 'party', 'the_map')).toBe(walk === mapped);
+      }
       expect(w.breaches).toEqual([]);
       expect(w.path.breaches).toEqual([]);
     }, 600000);
