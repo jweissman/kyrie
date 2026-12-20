@@ -1,6 +1,6 @@
 {
- "written": "2026-12-20T08:34:33.040Z",
- "by": "nightly run 50599711621",
+ "written": "2026-12-20T18:58:38.556Z",
+ "by": "nightly run 50664625367",
  "readings": {
   "verdict": {
    "said": "the owner's last verdict of play is 2 of 10, and no fifth expedition made willingly",
@@ -9,39 +9,39 @@
    "fresh": 14
   },
   "cold": {
-   "said": "the latest round, careful-reader's, scored 84 of 100 on the reference-loop rubric v1",
-   "at": "2026-12-05",
-   "from": "doc/cold-play/rounds",
-   "fresh": 21
+   "said": "cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 4 failed without a score in the same period",
+   "at": "2026-12-20T18:58:38.557Z",
+   "from": "the tree at 3743edea1",
+   "fresh": 2
   },
   "defects": {
    "said": "1 P0 and 15 P1 open in the supported slice",
-   "at": "2026-12-20T08:34:33.041Z",
-   "from": "the tree at b71e0ab7d",
+   "at": "2026-12-20T18:58:38.557Z",
+   "from": "the tree at 3743edea1",
    "fresh": 2
   },
   "features": {
    "said": "144 of 322 capabilities have a met scenario whose proof holds and no P0 or P1 open against them (161 represented, 17 with one open)",
-   "at": "2026-12-20T08:34:33.041Z",
-   "from": "the tree at b71e0ab7d",
+   "at": "2026-12-20T18:58:38.557Z",
+   "from": "the tree at 3743edea1",
    "fresh": 2
   },
   "parity": {
    "said": "the clients diverge 0 times on what they offer and 0 on focus and questions, of zero allowed",
-   "at": "2026-12-20T08:34:33.041Z",
-   "from": "the tree at b71e0ab7d",
+   "at": "2026-12-20T18:58:38.557Z",
+   "from": "the tree at 3743edea1",
    "fresh": 2
   },
   "debt": {
    "said": "closure-lint findings 417, stranded authored content 17, moves without a worthwhile lead 1",
-   "at": "2026-12-20T08:34:33.041Z",
-   "from": "the tree at b71e0ab7d",
+   "at": "2026-12-20T18:58:38.557Z",
+   "from": "the tree at 3743edea1",
    "fresh": 2
   },
   "exit": {
    "said": "4 of M22-beta's 7 exit conditions structurally proved, 0 accepted by a human",
-   "at": "2026-12-20T08:34:33.041Z",
-   "from": "the tree at b71e0ab7d",
+   "at": "2026-12-20T18:58:38.557Z",
+   "from": "the tree at 3743edea1",
    "fresh": 2
   },
   "quality": {
@@ -143,8 +143,8 @@
   },
   "atlas": {
    "said": "the strict pass holds: 0 coloured claims of the first act without a ground, 0 unjustified",
-   "at": "2026-12-20T08:34:33.040Z",
-   "from": "Atlas census, nightly run 50599711621",
+   "at": "2026-12-20T18:58:38.556Z",
+   "from": "Atlas census, nightly run 50664625367",
    "fresh": 2
   },
   "guards": {
@@ -155,14 +155,14 @@
   },
   "opening": {
    "said": "6 of 6 walks free of gamebreakers in their first 30 presses; 0 found",
-   "at": "2026-12-20T08:23:12.718Z",
-   "from": "the opening walks, nightly run 50599711621",
+   "at": "2026-12-20T18:43:22.161Z",
+   "from": "the opening walks, nightly run 50664625367",
    "fresh": 2
   },
   "soak": {
-   "said": "longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), mystic 60 days (alive at the day cap), monk 60 days (alive at the day cap), mage 21 days (alive at the trip cap); 408 lives over 68 runs, 25 with a broken invariant",
-   "at": "2026-12-20T06:40:50.178Z",
-   "from": "the soak's runs to run 68",
+   "said": "longest life: thief 61 days (alive at the day cap), warrior 61 days (alive at the day cap), ranger 61 days (alive at the day cap), mystic 60 days (alive at the day cap), monk 60 days (alive at the day cap), mage 21 days (alive at the trip cap); 414 lives over 69 runs, 25 with a broken invariant",
+   "at": "2026-12-20T12:36:53.936Z",
+   "from": "the soak's runs to run 69",
    "fresh": 2
   }
  },
@@ -199,7 +199,8 @@
     }
    ],
    "met": false,
-   "readiness": 0
+   "readiness": 0,
+   "proved": false
   },
   {
    "id": "exit-2",
@@ -251,7 +252,8 @@
     }
    ],
    "met": true,
-   "readiness": 100
+   "readiness": 100,
+   "proved": true
   },
   {
    "id": "exit-3",
@@ -361,7 +363,8 @@
     }
    ],
    "met": false,
-   "readiness": 0
+   "readiness": 0,
+   "proved": false
   },
   {
    "id": "exit-4",
@@ -419,7 +422,8 @@
     }
    ],
    "met": false,
-   "readiness": 33
+   "readiness": 33,
+   "proved": false
   },
   {
    "id": "exit-5",
@@ -471,7 +475,8 @@
     }
    ],
    "met": true,
-   "readiness": 100
+   "readiness": 100,
+   "proved": true
   },
   {
    "id": "exit-6",
@@ -502,7 +507,8 @@
     }
    ],
    "met": true,
-   "readiness": 100
+   "readiness": 100,
+   "proved": true
   },
   {
    "id": "exit-7",
@@ -526,17 +532,17 @@
     },
     {
      "name": "what cold play found at P0 or P1, still live",
-     "reading": "2",
+     "reading": "1",
      "target": "0 (a direction, not this gate's)",
      "met": null,
      "blockers": [
-      "OR-1850",
-      "OR-9222"
+      "OR-1850"
      ]
     }
    ],
    "met": false,
-   "readiness": 50
+   "readiness": 50,
+   "proved": true
   },
   {
    "id": "language-0",
@@ -771,5 +777,5 @@
    "readiness": null
   }
  ],
- "gatesAt": "2026-12-20T08:34:33.040Z"
+ "gatesAt": "2026-12-20T18:58:38.556Z"
 }
