@@ -19,9 +19,8 @@ describe('the repetition census', () => {
       for (const w of walked) {
         console.log(w.walk, w.turns.length, 'turns,', w.turns.filter(t => !t.fresh).length, 'empty');
       }
-    }
-    if (now.same > was.same) {
-      for (const w of walked.filter(x => x.trips.some(RepetitionCensus.repeats))) {
+      const stalled = new Set(counts.worst.filter(o => o.run > was.longest).map(o => o.walk));
+      for (const w of walked.filter(x => stalled.has(x.walk) || x.trips.some(RepetitionCensus.repeats))) {
         console.log(w.walk, JSON.stringify(w.trips));
         for (const t of w.turns) {
           console.log(w.walk, t.n, t.chose, t.at, JSON.stringify(t.aimed ?? []), JSON.stringify(t.four));

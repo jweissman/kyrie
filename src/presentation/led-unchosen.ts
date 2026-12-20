@@ -20,7 +20,7 @@ import { CompanyRecall } from './company-recall';
 // A row as the four hold it, or a candidate.
 interface Row { for?: string; command?: string; choice: string }
 // Before one command: the rows led in the four (or given way by this rule), and every row drawn.
-interface Drawn { led: Set<string>; drawn: Set<string> }
+interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string> }
 export class LedUnchosen {
   static readonly after = 6;
   static readonly reach = 400;
@@ -48,11 +48,9 @@ export class LedUnchosen {
   static aims(whys: readonly Why[], s: Pick<Situation, 'aimed'>): boolean {
     return !!s.aimed && whys.some(w => this.aimed.has(w));
   }
-  // The candidates, those led unchosen too long held. Never the page's lead itself (first): what a player is led by
-  // first is theirs to pass over, and every walk that follows the page's lead goes the way it went; only the rows
-  // beside it give their place. And only where what is left still leads something: where holding them all would leave
-  // nothing led, the one passed over least (of two alike, the first drawn) is let lead again, until something leads.
-  static hold(campaign: Campaign, cands: Candidate[], s: Pick<Situation, 'aimed'>,
+  // The first way normally stays, even on a return. If it has been shown through a whole run of other
+  // choices without leaving, let another lead for a run. Never leave the player without a lead.
+  static hold(campaign: Campaign, cands: Candidate[], s: Pick<Situation, 'aimed'> & { here: string },
     first: (cands: Candidate[]) => string | undefined): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
     if (!by || log.length < this.after) { return cands; }
@@ -61,13 +59,28 @@ export class LedUnchosen {
     const long = [...runs].filter(([, n]) => n >= this.after);
     if (!long.length) { return cands; }
     const lead = first(cands);
+    const way = lead && !s.aimed && long.some(([c]) => c === lead) && cands.find(c => c.choice === lead);
+    const ignored = way && this.ignored(by, log.length, s.here, this.key(way));
     const held = long.filter(([c]) => c !== lead)
       .sort((a, b) => a[1] - b[1] || this.order(cands, a[0]) - this.order(cands, b[0])).map(([c]) => c);
+    if (ignored && lead) { held.push(lead); }
     for (; held.length; held.shift()) {
       const out = cands.map(c => held.includes(c.choice) ? { ...c, passed: true as const } : c);
       if (first(out)) { return out; }
     }
     return cands;
+  }
+  // Seven successive offers at this place, followed by six decisions of respite. Count the rows actually
+  // shown here, unlike run(), which carries a passed row across visits. Looking again spends no decision.
+  private static ignored(by: Map<number, Drawn>, end: number, here: string, key: string): boolean {
+    let n = 0;
+    for (let i = end - 1; i >= end - 2 * this.after; i--) {
+      const at = by.get(i);
+      if (at?.here !== here) { break; }
+      n = at.shown.has(key) ? n + 1 : 0;
+      if (n > this.after) { return true; }
+    }
+    return false;
   }
   // What may be led: all but what was passed over.
   static led4(cands: Candidate[]): Candidate[] { return cands.filter(c => !c.passed); }
@@ -75,10 +88,11 @@ export class LedUnchosen {
     return cands.find(c => c.choice === choice)!.order;
   }
   // The four the page offers now, what this rule gave way, and every row drawn, kept against the next command.
-  static led(campaign: Campaign, four: readonly Row[], cands: readonly Candidate[]) {
+  static led(campaign: Campaign, here: string, four: readonly Row[], cands: readonly Candidate[]) {
     const log = campaign.history, by = this.logs.get(log) ?? this.logs.set(log, new Map()).get(log)!;
-    const led = [...four.map(a => this.key(a)), ...cands.filter(c => c.passed).map(c => this.key(c))];
-    by.set(log.length, { led: new Set(led), drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
+    const shown = new Set(four.map(a => this.key(a)));
+    const led = [...shown, ...cands.filter(c => c.passed).map(c => this.key(c))];
+    by.set(log.length, { here, shown, led: new Set(led), drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
   }
   // How many commands running it was led before, and not chosen: a command it was not drawn before at all (the company
   // elsewhere, a journey's later legs, a fight's blows) is passed over, so that a row passed over in the kitchen is
