@@ -14,25 +14,31 @@ import type { SceneFile } from './scene-types';
 // Each lowers to the Situation the engine holds (an Incident each, the core's Core, its Turn and its Done); every
 // condition in the glossary's words.
 export class SceneStakes {
-  static lower(file: SceneFile, names: SceneNames): string[] {
+  static lower(file: SceneFile, names: SceneNames, origins: Record<string, { file: string; line: number }>): string[] {
     const beats = file.pages.find(p => p.kind === 'STAKES')?.beats ?? [];
-    const out: { head: string; parts: string[] }[] = [];
+    const out: { id: string; head: string; parts: string[] }[] = [];
     for (const b of beats) {
       if (b.kind === 'speech') {
         const at = b.acts.map(a => a.text).find(t => /^(in|on|at)\s/.test(t));
         const where = at ? ` at ${SceneNames.ident(at.replace(/^(in|on|at)\s+(the\s+)?/, ''))}` : '';
-        out.push({ head: `Situation ${SceneNames.ident(b.speaker)} ${JSON.stringify(b.words.trim())}${where}`, parts: [] });
+        const id = SceneNames.ident(b.speaker);
+        origins[`situation:${id}`] = { file: file.file, line: b.line };
+        out.push({ id, head: `Situation ${id} ${JSON.stringify(b.words.trim())}${where}`, parts: [] });
       } else if (b.kind === 'plain' && out.length) {
-        out.at(-1)!.parts.push(this.part(b.text.trim(), { file, line: b.line, names }));
+        const situation = out.at(-1)!, part = this.part(b.text.trim(), { file, line: b.line, names });
+        origins[`situation:${situation.id}:${part.id}`] = { file: file.file, line: b.line };
+        situation.parts.push(part.text);
       }
     }
     return out.map(s => [`${s.head} {`, ...s.parts.map(p => `  ${p}`), '}'].join('\n'));
   }
-  private static part(text: string, at: { file: SceneFile; line: number; names: SceneNames }): string {
+  private static part(text: string, at: { file: SceneFile; line: number; names: SceneNames }) {
     const done = /^done\s+when\s+(.+)$/.exec(text);
-    if (done) { return `Done when ${this.said(done[1]!, at)}.`; }
+    if (done) { return { id: 'done', text: `Done when ${this.said(done[1]!, at)}.` }; }
     const turn = /^turn:\s*(.+?);\s*when\s+(.+)$/.exec(text);
-    if (turn) { return `Turn ${JSON.stringify(turn[1]!.trim())} when ${this.said(turn[2]!, at)}.`; }
+    if (turn) {
+      return { id: 'turned', text: `Turn ${JSON.stringify(turn[1]!.trim())} when ${this.said(turn[2]!, at)}.` };
+    }
     const m = /^(core\s+)?([\w ]+?):\s*(.+?);\s*of\s+(.+?);\s*(?:after\s+(.+?);\s*)?resolved\s+when\s+(.+)$/.exec(text);
     if (!m) {
       throw new Error(`${at.file.file}:${at.line}: a stake is <its name>: <what it is>; of <who>; [after <stakes>;] `
@@ -45,8 +51,9 @@ export class SceneStakes {
     });
     // What it waits on (OR-9506): other stakes, by their names (`after means`, `after the rats and the grate`).
     const after = m[5] ? m[5].split(/\s*(?:,|\band\b)\s*/).filter(Boolean).map(w => SceneNames.ident(w)) : [];
-    return `${m[1] ? 'Core' : 'Incident'} ${SceneNames.ident(m[2]!)} ${JSON.stringify(m[3]!.trim())} of ${of.join(', ')} `
-      + `${after.length ? `after ${after.join(', ')} ` : ''}resolved when ${this.said(m[6]!, at)}.`;
+    const id = SceneNames.ident(m[2]!);
+    return { id, text: `${m[1] ? 'Core' : 'Incident'} ${id} ${JSON.stringify(m[3]!.trim())} of ${of.join(', ')} `
+      + `${after.length ? `after ${after.join(', ')} ` : ''}resolved when ${this.said(m[6]!, at)}.` };
   }
   private static said(words: string, at: { file: SceneFile; line: number }): string {
     return SceneHeads.said(words, at.file.file, at.line).replace(/\byou\b/g, 'party');

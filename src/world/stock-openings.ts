@@ -135,7 +135,9 @@ export class StockOpenings {
     const { manifest, at } = await this.manifest(base, id);
     const paths = (typeof manifest.source === 'string' ? [manifest.source] : manifest.source).map(f => base.resolve(f, at));
     const origins = await SceneModules.origins(paths, base);
-    return Object.fromEntries(Object.entries(origins).map(([k, v]) => [`${id}__${k}`, v]));
+    // Situations and their phases use CommandLineage's record identity. Acts use their installed declaration.
+    return Object.fromEntries(Object.entries(origins).map(([k, v]) => [
+      k.startsWith('situation:') ? k.replace('situation:', `situation:${id}/`) : `${id}__${k}`, v]));
   }
   // Its source as one module's Kyr: each file read (a scene script lowered), their bodies under the first's head.
   static async source(base: BundleSource, source: string | string[], at: string): Promise<string> {

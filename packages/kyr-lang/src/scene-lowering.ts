@@ -97,7 +97,7 @@ export class SceneLowering {
         // The sets in words (## Places, ## Ways, ## Things).
         for (const d of SceneSets.lower(f, names)) { declared.set(`set_${declared.size}`, d); }
         // What is at stake (## Stakes): its Situation.
-        for (const d of SceneStakes.lower(f, names)) { declared.set(`stakes_${declared.size}`, d); }
+        for (const d of SceneStakes.lower(f, names, origins)) { declared.set(`stakes_${declared.size}`, d); }
         // The aims it offers (## Aims): its Objectives.
         for (const d of SceneAims.lower(f, names)) { declared.set(`aims_${declared.size}`, d); }
         f.lead.forEach(b => { this.fenced(b, { ...at, counts }); });

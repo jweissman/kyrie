@@ -83,7 +83,9 @@ Feature: Generated stories that play authored patterns with local people, places
       match", where opening.scene has it under the pit's page). Acceptance: one oubliette command of each kind (an
       incident opened, a talk choice, an incident resolved, the situation's turn or end) told by inspect at its
       .scene line, the talk choice by its topic | split from OR-9742 (lineage-1226), 26 December
-    Status: open (26 Dec)
+    Status: open. In r5 inspect reads the opening's script by installed declaration and Situation phase.
+      test/small/opening-scene.test.ts checks the lines for Wenna, the dark, Morrow, the turn and the end.
+      The played proof is in test/opening-players.test.ts, Morrow talked round, pending full branch CI.
     When: M22-beta, Instruments
 
   @OR-10218 @P1 @requirement

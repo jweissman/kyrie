@@ -1,3 +1,4 @@
+import { inspected, script, written } from './support/oubliette-lines';
 import { describe, expect, it } from 'bun:test';
 import { AutoplayRun } from '../src/autoplay/run';
 import { VisitedPlaces } from '../src/presentation/visited-places';
@@ -9,9 +10,6 @@ import { Glanced } from './support/glanced';
 import { GoldRounds } from './support/gold-rounds';
 import { HonestPlayer } from './support/honest-player';
 import { ModuleWriter } from 'kyr-lang';
-import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { StockOpenings } from '../src/world/stock-openings';
-import { readFileSync } from 'node:fs';
 import { Played } from './support/played';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -268,6 +266,7 @@ describe("the oubliette's knot", () => {
     // Talked round, he rides off whole: the loss is the law's, and whom he answers to still deals with the company.
     expect([turned(j), j.holds('knows', 'party', 'oubliette__backer')]).toEqual([false, true]);
     resolved(j);
+    await inspected(j);
     expect(broken).toEqual([]);
   }, 60000);
   it('is outwitted: Morrow penned in his own toll-pit, the ladder drawn up after him', async () => {
@@ -471,8 +470,6 @@ const hers = (text: string): string[] => [...text.matchAll(/'[^']*'(?:,? says We
 const knows = (j: Journey, fact: string) => j.holds('knows', 'party', `oubliette__${fact}`);
 const told = ['tollpit', 'plan', 'charter', 'band', 'lawless'];
 const known = (j: Journey) => told.filter(f => knows(j, f));
-const script = readFileSync('data/openings/oubliette/opening.scene', 'utf8').split('\n');
-const written = await StockOpenings.written(NodeBundleSource.shared, 'oubliette');
 // Each act played (sourced), then its result's act and every line it told of the opening's own: its source line
 // named, and the first words told written there or on the lines of its block under it.
 const sourced = async (j: Journey, ...acts: string[]): Promise<void> => {

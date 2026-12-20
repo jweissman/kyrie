@@ -2,12 +2,29 @@ import { describe, expect, it } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { StockOpenings } from '../../src/world/stock-openings';
+import { Tiny } from '../support/tiny';
+import { WhyCommand } from '../../src/cli/why-command';
 import { SceneLint } from '../../src/cli/scene-lint';
 import { DeclaredLines, SceneModules } from 'kyr-lang';
 
 // An opening written as a scene script (OR-7825, the adit, Under the fall; OR-9162, its script alone): read as one
 // module, the script lowered, the template's slots ({town}) left for the world to fill.
 describe('an opening in scene form', () => {
+  it('traces opening acts and incident phases by their installed identities', async () => {
+    const t = await Tiny.start('Place pit "a pit" is room at 0, 0. Company party "You" of 1 at pit. Goal false.',
+      { horizon: [] });
+    t.session.drawnFor({ opening: 'oubliette', party: [] });
+    const record = 'situation:oubliette/mill_held';
+    const lines = await WhyCommand.report(t.journey, { action: 'renamed', elapsed: 1, result: 'success',
+      combat: [], changes: [], act: { installation: 'oubliette', declaration: 'wenna_out' },
+      lineage: { served: [{ record, incident: 'dark' }], resolved: [{ record, incident: 'captain' }],
+        advanced: [{ record, from: 'captain', to: 'turned' }, { record, from: 'turned', to: 'done' }] } }, 0);
+    const script = readFileSync('data/openings/oubliette/opening.scene', 'utf8').split('\n');
+    const places = lines.slice(1).map(l => script[Number(/opening\.scene:(\d+)/.exec(l)?.[1]) - 1]?.trim());
+    expect(places.map(l => l?.split(' ').slice(0, 2).join(' ')))
+      .toEqual(['> [id', 'dark: the', 'core captain:', 'turn: Morrow', 'done when']);
+    expect(places[0]).toContain('wenna_out');
+  });
   it('reads the adit as its script alone: its knot, its things and its risks in words, no Kyr beside it', async () => {
     const o = await StockOpenings.load(NodeBundleSource.shared, 'adit'), source = DeclaredLines.text(o.source);
     expect(o.manifest.source).toBe('opening.scene');
