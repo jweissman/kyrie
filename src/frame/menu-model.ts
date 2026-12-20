@@ -109,8 +109,8 @@ export class MenuModel {
   }
   // What leaves last, by the engine's one rule (Leaving).
   private static leaving(choices: Choice[], screen: Frame['screen'], glance?: Glance): Choice[] {
-    const ways = Leaving.ways(screen), gold = Leaving.gold(glance);
-    return Leaving.last(choices, c => Leaving.is(c, ways, gold));
+    const ways = Leaving.ways(screen), keptLead = Leaving.keptLead(glance);
+    return Leaving.last(choices, c => Leaving.is(c, ways, keptLead));
   }
   // The choice a lead of the glance is drawn as and done by: its own, or, for a way out into the country, going out
   // to it (the keys had counted a lead on the road as none, and every digit at Millholm's camp did nothing).

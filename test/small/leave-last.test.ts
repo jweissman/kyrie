@@ -47,6 +47,21 @@ describe('what leaves', () => {
     const rows = Doable.of(t.glance, t.screen);
     expect(rows.some(x => Leaving.is(x, ways)) && trails(rows)).toBe(true);
   });
+  it('keeps the sole lead out of a spent site among the four, without an aim (OR-10295)', async () => {
+    const t = await Tiny.start(`
+      Place moor "the moor" is wilderness. Place heath "the heath" is room within moor at 1, 0 outdoors.
+      Place mound "the mound" is site within moor. Place hall "the hall" is room within mound at 2, 0.
+      Passage door "the door" is path between heath and hall.
+      Company party "You" of 1 at heath.
+      Goal false.`, { horizon: [] });
+    const r = new Runner(t.session);
+    const here = await ask(r, { act: 'exit:t__hall' });
+    t.look();
+    expect(Leaving.ways(t.screen).has('exit:t__heath')).toBe(true);
+    expect(t.glance.acts.map(a => a.why)).toEqual(['out']);
+    expect(here.led).toBeUndefined();
+    expect(here.offer.primary[0]?.id).toBe('exit:t__heath');
+  });
   // Never by its words (OR-5201): a site's way out added as a journey by its mark (leaves), Back by its id; the same
   // route offered by the scene in its own words is no way out of its own.
   it('is known by what it does or is, never a row that only says "Leave", "Back" or "Out to"', () => {
