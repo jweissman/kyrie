@@ -166,7 +166,8 @@ export class Telling {
     // the tables in another voice (the Grand Tour's 12: a second joining in the tables' words).
     if (own && (context.moment === 'first' || h.kind === 'farewell')) {
       const words = campaign.module.entities.find(e => e.id === own)?.name ?? '';
-      return { id: `own:${own}`, kind: h.kind, actor, text: Voice.render(this.filled(campaign, words), speaking) };
+      return { id: `own:${own}`, kind: h.kind, actor, delivery: 'prose',
+        text: Voice.render(this.filled(campaign, words), speaking) };
     }
     if (own && (h.kind === 'join' || h.kind === 'part')) { return undefined; }
     // Someone with their own words of greeting is not given the tables' afterwards: Tessary's corporal and its Factor
@@ -176,7 +177,8 @@ export class Telling {
       const again = this.holding(campaign, this.words(campaign, 'regreeting', actor));
       const words = again && campaign.module.entities.find(e => e.id === again)?.name;
       if (words && context.moment !== 'first') {
-        return { id: `own:${again}`, kind: h.kind, actor, text: Voice.render(this.filled(campaign, words), speaking) };
+        return { id: `own:${again}`, kind: h.kind, actor, delivery: 'prose',
+        text: Voice.render(this.filled(campaign, words), speaking) };
       }
       // With no words of their own for a return, they turn to the company, and that is said: "Talk to your cousin" had
       // printed nothing at all (cold play 6, CL-54).
@@ -185,9 +187,10 @@ export class Telling {
     // Of many, only what can be said of many, and of one nothing said of one of them (see Voice.fits); of a beast,
     // nothing it would have to say (Fair Weather's 4: a dog that followed a second time said "'For a while, then.'").
     const beast = !!VoiceContext.species(campaign, actor ?? '');
-    const line = this.choose(Voice.fitting(h.kind, context).filter(l => Voice.fits(l, speaking.many)
-      && !(beast && /^['‘"“]/.test(l.text))), memory.key, memory.used);
-    return line && { id: line.id, kind: h.kind, actor, text: Voice.render(line.text, speaking) };
+    const line = this.choose(Voice.fitting(h.kind, context).filter(l => Voice.fits(l, speaking.many, beast)),
+      memory.key, memory.used);
+    return line && { id: line.id, kind: h.kind, actor, ...line.speech ? { delivery: 'speech' } : {},
+      text: Voice.render(line.text, speaking) };
   }
   // Someone's own words of a kind (greeting, regreeting, parting …), in the order written, and the first that holds.
   private static words(campaign: Campaign, relation: string, actor: string): string[] {

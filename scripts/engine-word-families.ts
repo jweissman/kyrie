@@ -17,8 +17,8 @@ export class EngineWordFamilies {
       + 'relation\'s <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, '
       + '__z<n>_strike, _traveller, a numbered band member, temper_…@, a tract\'s id, an epithet after a comma, inn '
       + 'and shrine, a spell of light, a level that rises): wants the kind declared where it is made' },
-    'speech-by-words': { class: 'semantic', why: 'speech known by its quotation marks or its verbs (SaidBy, '
-      + 'SpeechOwed\'s tells and says, Barks, Telling): wants speech declared apart, typed narration (OR-5203)' },
+    'speech-by-words': { class: 'semantic', why: 'quotation marks in mixed prose still decide the speech '
+      + 'paragraphs and whether to keep a whole passage (OR-5203)' },
     'row-by-label': { class: 'semantic', why: 'a row\'s kind or its place among the rest read from its label '
       + '(SceneModel\'s said words, Buy from, Wait, for sale): wants the row\'s own kind' },
     'lines-by-words': { class: 'semantic', why: 'narration\'s lines picked, kept or left out by their words (You '
@@ -115,11 +115,13 @@ export class EngineWordFamilies {
     ['src/presentation/prologue.ts', /endsWith\(this\.mark\)/, 'row-ids'],
     ['src/presentation/promotion.ts', /change_thing|\^sell_/, 'act-by-spelling'],
     ['src/presentation/prose-lint.ts', /re\.exec\(text\)/, 'word-review'],
-    ['src/presentation/said-by.ts', /\['‘\]|\^\['‘"“\]/, 'speech-by-words'],
+    ['src/presentation/said-by.ts', /matchAll\(quote\)/, 'speech-by-words'],
+    ['src/presentation/spoken.ts', /SpeechTurns\.spans/, 'speech-by-words'],
+    ['src/frame/scene-told.ts', /SpeechTurns\.spans/, 'speech-by-words'],
+    ['src/presentation/speech-prose.ts', /SpeechTurns\.spans/, 'word-review'],
     ['src/presentation/scene.ts', /w\.test\(c\.label\)|whom\.test\(c\.label\)/, 'row-by-label'],
     ['src/presentation/scene.ts', /__z\\d\+_/, 'kind-by-name'],
     ['src/presentation/site-scale.ts', /rising\.test/, 'kind-by-name'],
-    ['src/presentation/speech-owed.ts', /tells\|says|startsWith\(by\)|^\.test\(text\);$/, 'speech-by-words'],
     ['src/presentation/speech-turns.ts', /\[\\s\(\[\{—–\]/, 'shaping'],
     ['src/presentation/spell-kinds.ts', /lights\?/, 'kind-by-name'],
     ['src/presentation/stakes.ts', /origin__/, 'kind-by-name'],
@@ -133,9 +135,7 @@ export class EngineWordFamilies {
     ['src/presentation/words.ts', /\.(exec|test)\((label|said)\)/, 'shaping'],
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
     ['src/narrative/band-names.ts', /\\d\+\$/, 'kind-by-name'],
-    ['src/narrative/barks.ts', /\['‘"“\]/, 'speech-by-words'],
     ['src/narrative/obituary.ts', /temper_/, 'kind-by-name'],
-    ['src/narrative/telling.ts', /\^\['‘"“\]/, 'speech-by-words'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],
     ['src/narrative/voice-context.ts', /_traveller/, 'kind-by-name'],
     ['src/narrative/voice-context.ts', /ModuleWriter\.call/, 'world-query'],

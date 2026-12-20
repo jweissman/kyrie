@@ -28,6 +28,15 @@ describe('one, or many, spoken to', () => {
     await band.play('^Talk to');
     expect(said(band)).toMatch(/one of them says/);
   });
+  it('allows a beast a deed but no speech, regardless of the words used', () => {
+    for (const text of ['Run!', '‘Run!’', '{Actor} nods. ‘Run!’']) {
+      const line = { id: 'join', text };
+      expect(Voice.fits({ ...line, speech: true }, false, true)).toBe(false);
+      expect(Voice.fits(line, false, true)).toBe(true);
+      expect(Voice.fits({ ...line, speech: true }, false)).toBe(true);
+    }
+    expect(Voice.table('join')!.lines.find(l => l.id === 'join.kin.1')?.speech).toBe(true);
+  });
   it('has no line of one of them that would be chosen for one alone', () => {
     const ofMany = Voice.tables.flatMap(t => t.lines).filter(l => Voice.ofMany(l));
     expect(ofMany.length).toBeGreaterThan(0);

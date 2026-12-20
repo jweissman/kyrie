@@ -25,7 +25,7 @@
       "when": {
         "moment": "first"
       },
-      "text": "{Actor} looks up, and cannot place you. ‘Yes?’"
+      "speech": true, "text": "{Actor} looks up, and cannot place you. ‘Yes?’"
     },
     {
       "id": "address.first.2",
@@ -39,21 +39,21 @@
       "when": {
         "moment": "first"
       },
-      "text": "‘You’re not from here,’ [say|says] {actor}."
+      "speech": true, "text": "‘You’re not from here,’ [say|says] {actor}."
     },
     {
       "id": "address.first.4",
       "when": {
         "moment": "first"
       },
-      "text": "{Actor} looks at you as at a stranger. ‘Can I help you?’"
+      "speech": true, "text": "{Actor} looks at you as at a stranger. ‘Can I help you?’"
     },
     {
       "id": "address.again.1",
       "when": {
         "moment": "again"
       },
-      "text": "‘You again,’ [say|says] {actor}, without complaint."
+      "speech": true, "text": "‘You again,’ [say|says] {actor}, without complaint."
     },
     {
       "id": "address.again.2",
@@ -75,7 +75,7 @@
         "moment": "first",
         "time": "night"
       },
-      "text": "{Actor} peers at you in the bad light. ‘It’s late to be making acquaintances.’"
+      "speech": true, "text": "{Actor} peers at you in the bad light. ‘It’s late to be making acquaintances.’"
     },
     {
       "id": "address.first.morning",
@@ -83,7 +83,7 @@
         "moment": "first",
         "time": "morning"
       },
-      "text": "‘Morning,’ [say|says] {actor}, and looks at you carefully."
+      "speech": true, "text": "‘Morning,’ [say|says] {actor}, and looks at you carefully."
     },
     {
       "id": "address.again.night",
@@ -91,7 +91,7 @@
         "moment": "again",
         "time": "night"
       },
-      "text": "‘Still about?’ [say|says] {actor}."
+      "speech": true, "text": "‘Still about?’ [say|says] {actor}."
     },
     {
       "id": "address.first.cheerful",
@@ -99,7 +99,7 @@
         "moment": "first",
         "manner": "cheerful"
       },
-      "text": "‘A new face,’ [say|says] {actor}. ‘What brings you?’"
+      "speech": true, "text": "‘A new face,’ [say|says] {actor}. ‘What brings you?’"
     },
     {
       "id": "address.first.cheerful.2",
@@ -107,7 +107,7 @@
         "moment": "first",
         "manner": "cheerful"
       },
-      "text": "{Actor} grins. ‘You have a question.’"
+      "speech": true, "text": "{Actor} grins. ‘You have a question.’"
     },
     {
       "id": "address.first.cheerful.4",
@@ -115,7 +115,7 @@
         "moment": "first",
         "manner": "cheerful"
       },
-      "text": "{Actor} looks up and smiles broadly. ‘Hello! What can I do?’"
+      "speech": true, "text": "{Actor} looks up and smiles broadly. ‘Hello! What can I do?’"
     },
     {
       "id": "address.first.cheerful.5",
@@ -123,7 +123,7 @@
         "moment": "first",
         "manner": "cheerful"
       },
-      "text": "‘A stranger!’ [say|says] {actor}. ‘Sit. Ask.’"
+      "speech": true, "text": "‘A stranger!’ [say|says] {actor}. ‘Sit. Ask.’"
     },
     {
       "id": "address.again.cheerful",
@@ -131,7 +131,7 @@
         "moment": "again",
         "manner": "cheerful"
       },
-      "text": "‘There you are!’ [say|says] {actor}, as if {they} had been expecting you."
+      "speech": true, "text": "‘There you are!’ [say|says] {actor}, as if {they} had been expecting you."
     },
     {
       "id": "address.again.cheerful.3",
@@ -139,7 +139,7 @@
         "moment": "again",
         "manner": "cheerful"
       },
-      "text": "‘Back again!’ [say|says] {actor}. ‘I hoped you would be.’"
+      "speech": true, "text": "‘Back again!’ [say|says] {actor}. ‘I hoped you would be.’"
     },
     {
       "id": "address.dark",
@@ -147,7 +147,7 @@
         "sight": "dark",
         "kind": "person"
       },
-      "text": "‘Well?’ [say|says] {actor}, out of the dark."
+      "speech": true, "text": "‘Well?’ [say|says] {actor}, out of the dark."
     },
     {
       "id": "address.first.grim",
@@ -155,7 +155,7 @@
         "moment": "first",
         "manner": "grim"
       },
-      "text": "{Actor} looks at you for longer than is comfortable. ‘Well?’"
+      "speech": true, "text": "{Actor} looks at you for longer than is comfortable. ‘Well?’"
     },
     {
       "id": "address.first.grim.2",
@@ -163,7 +163,7 @@
         "moment": "first",
         "manner": "grim"
       },
-      "text": "{Actor} does not look up. ‘Say it, then.’"
+      "speech": true, "text": "{Actor} does not look up. ‘Say it, then.’"
     },
     {
       "id": "address.first.grim.4",
@@ -179,7 +179,7 @@
         "moment": "first",
         "manner": "grim"
       },
-      "text": "‘If it’s trouble,’ [say|says] {actor}, ‘I have enough of my own.’"
+      "speech": true, "text": "‘If it’s trouble,’ [say|says] {actor}, ‘I have enough of my own.’"
     },
     {
       "id": "address.first.grim.6",
@@ -195,7 +195,7 @@
         "moment": "again",
         "manner": "grim"
       },
-      "text": "‘You,’ [say|says] {actor}, neither pleased nor otherwise."
+      "speech": true, "text": "‘You,’ [say|says] {actor}, neither pleased nor otherwise."
     },
     {
       "id": "address.again.grim.3",
@@ -235,7 +235,7 @@
         "moment": "first",
         "manner": "stoic"
       },
-      "text": "‘Yes?’ [say|says] {actor}, without hurry."
+      "speech": true, "text": "‘Yes?’ [say|says] {actor}, without hurry."
     },
     {
       "id": "address.again.stoic",
@@ -251,7 +251,7 @@
         "moment": "again",
         "manner": "stoic"
       },
-      "text": "‘Again,’ [say|says] {actor}, as a thing noted, not a complaint."
+      "speech": true, "text": "‘Again,’ [say|says] {actor}, as a thing noted, not a complaint."
     },
     {
       "id": "address.first.jovial",
@@ -259,7 +259,7 @@
         "moment": "first",
         "manner": "jovial"
       },
-      "text": "‘Now then!’ [say|says] {actor}, loudly. ‘A new face!’"
+      "speech": true, "text": "‘Now then!’ [say|says] {actor}, loudly. ‘A new face!’"
     },
     {
       "id": "address.first.jovial.3",
@@ -267,7 +267,7 @@
         "moment": "first",
         "manner": "jovial"
       },
-      "text": "‘Come in, come in, whoever you are,’ [say|says] {actor}. ‘Everybody else has.’"
+      "speech": true, "text": "‘Come in, come in, whoever you are,’ [say|says] {actor}. ‘Everybody else has.’"
     },
     {
       "id": "address.first.jovial.4",
@@ -275,7 +275,7 @@
         "moment": "first",
         "manner": "jovial"
       },
-      "text": "{Actor} claps {their} hands. ‘Out with it!’"
+      "speech": true, "text": "{Actor} claps {their} hands. ‘Out with it!’"
     },
     {
       "id": "address.again.jovial",
@@ -283,7 +283,7 @@
         "moment": "again",
         "manner": "jovial"
       },
-      "text": "‘Back for more of my wisdom,’ [say|says] {actor}. ‘Can’t say I blame you.’"
+      "speech": true, "text": "‘Back for more of my wisdom,’ [say|says] {actor}. ‘Can’t say I blame you.’"
     },
     {
       "id": "address.again.jovial.3",
@@ -291,7 +291,7 @@
         "moment": "again",
         "manner": "jovial"
       },
-      "text": "‘The very one!’ [say|says] {actor}. ‘I was just talking about you.’"
+      "speech": true, "text": "‘The very one!’ [say|says] {actor}. ‘I was just talking about you.’"
     },
     {
       "id": "address.first.compassionate",
@@ -299,7 +299,7 @@
         "moment": "first",
         "manner": "compassionate"
       },
-      "text": "{Actor} takes in your road dust. ‘What do you need?’"
+      "speech": true, "text": "{Actor} takes in your road dust. ‘What do you need?’"
     },
     {
       "id": "address.first.compassionate.3",
@@ -307,7 +307,7 @@
         "moment": "first",
         "manner": "compassionate"
       },
-      "text": "‘Sit down a moment,’ [say|says] {actor}. ‘It will keep.’"
+      "speech": true, "text": "‘Sit down a moment,’ [say|says] {actor}. ‘It will keep.’"
     },
     {
       "id": "address.first.compassionate.4",
@@ -315,7 +315,7 @@
         "moment": "first",
         "manner": "compassionate"
       },
-      "text": "{Actor} [speak|speaks] gently. ‘What do you need?’"
+      "speech": true, "text": "{Actor} [speak|speaks] gently. ‘What do you need?’"
     },
     {
       "id": "address.again.compassionate",
@@ -323,7 +323,7 @@
         "moment": "again",
         "manner": "compassionate"
       },
-      "text": "‘How are you getting on?’ [ask|asks] {actor}, and waits for the answer."
+      "speech": true, "text": "‘How are you getting on?’ [ask|asks] {actor}, and waits for the answer."
     },
     {
       "id": "address.again.compassionate.3",
@@ -331,7 +331,7 @@
         "moment": "again",
         "manner": "compassionate"
       },
-      "text": "‘You came back,’ [say|says] {actor}, glad of it. ‘Is it any better?’"
+      "speech": true, "text": "‘You came back,’ [say|says] {actor}, glad of it. ‘Is it any better?’"
     },
     {
       "id": "address.first.proud",
@@ -347,7 +347,7 @@
         "moment": "first",
         "manner": "proud"
       },
-      "text": "‘I don’t know you,’ [say|says] {actor}."
+      "speech": true, "text": "‘I don’t know you,’ [say|says] {actor}."
     },
     {
       "id": "address.first.proud.4",
@@ -379,7 +379,7 @@
         "moment": "again",
         "manner": "proud"
       },
-      "text": "‘You again,’ [say|says] {actor}, flatly."
+      "speech": true, "text": "‘You again,’ [say|says] {actor}, flatly."
     },
     {
       "id": "address.first.acerbic",
@@ -387,7 +387,7 @@
         "moment": "first",
         "manner": "acerbic"
       },
-      "text": "‘Lost?’ [say|says] {actor}."
+      "speech": true, "text": "‘Lost?’ [say|says] {actor}."
     },
     {
       "id": "address.first.acerbic.2",
@@ -395,7 +395,7 @@
         "moment": "first",
         "manner": "acerbic"
       },
-      "text": "{Actor} looks you up and down. ‘The answer’s probably no. Go on.’"
+      "speech": true, "text": "{Actor} looks you up and down. ‘The answer’s probably no. Go on.’"
     },
     {
       "id": "address.first.acerbic.4",
@@ -403,7 +403,7 @@
         "moment": "first",
         "manner": "acerbic"
       },
-      "text": "‘Let me guess,’ [say|says] {actor}. ‘You want something.’"
+      "speech": true, "text": "‘Let me guess,’ [say|says] {actor}. ‘You want something.’"
     },
     {
       "id": "address.first.acerbic.5",
@@ -411,7 +411,7 @@
         "moment": "first",
         "manner": "acerbic"
       },
-      "text": "{Actor} sighs before you have said a word. ‘Go on, then.’"
+      "speech": true, "text": "{Actor} sighs before you have said a word. ‘Go on, then.’"
     },
     {
       "id": "address.again.acerbic",
@@ -419,7 +419,7 @@
         "moment": "again",
         "manner": "acerbic"
       },
-      "text": "‘Oh, it’s you,’ [say|says] {actor}. ‘Back to bother me.’"
+      "speech": true, "text": "‘Oh, it’s you,’ [say|says] {actor}. ‘Back to bother me.’"
     },
     {
       "id": "address.again.acerbic.3",
@@ -427,7 +427,7 @@
         "moment": "again",
         "manner": "acerbic"
       },
-      "text": "‘Still here,’ [say|says] {actor}. ‘I suppose that’s something.’"
+      "speech": true, "text": "‘Still here,’ [say|says] {actor}. ‘I suppose that’s something.’"
     },
     {
       "id": "address.kin.first",
@@ -443,7 +443,7 @@
         "bond": "kin",
         "moment": "first"
       },
-      "text": "‘There you are,’ [say|says] {actor}, and {their} voice shakes."
+      "speech": true, "text": "‘There you are,’ [say|says] {actor}, and {their} voice shakes."
     },
     {
       "id": "address.kin.first.3",
@@ -459,7 +459,7 @@
         "bond": "kin",
         "moment": "first"
       },
-      "text": "‘You came,’ [say|says] {actor}. ‘I said you would. Nobody believed me.’"
+      "speech": true, "text": "‘You came,’ [say|says] {actor}. ‘I said you would. Nobody believed me.’"
     },
     {
       "id": "address.kin.again",
@@ -467,7 +467,7 @@
         "bond": "kin",
         "moment": "again"
       },
-      "text": "‘What is it?’ [say|says] {actor}, not getting up."
+      "speech": true, "text": "‘What is it?’ [say|says] {actor}, not getting up."
     },
     {
       "id": "address.kin.again.2",
@@ -491,7 +491,7 @@
         "bond": "expected",
         "moment": "first"
       },
-      "text": "‘You’ve come a long way to find somebody,’ [say|says] {actor}. ‘Is it me?’"
+      "speech": true, "text": "‘You’ve come a long way to find somebody,’ [say|says] {actor}. ‘Is it me?’"
     },
     {
       "id": "address.creditor.first",
@@ -507,7 +507,7 @@
         "bond": "creditor",
         "moment": "again"
       },
-      "text": "‘Well?’ [say|says] {actor}, and looks at your purse rather than at you."
+      "speech": true, "text": "‘Well?’ [say|says] {actor}, and looks at your purse rather than at you."
     },
     {
       "id": "address.friend.first",
@@ -515,7 +515,7 @@
         "bond": "friend",
         "moment": "first"
       },
-      "text": "{Actor} comes to meet you. ‘I wondered if you’d come.’"
+      "speech": true, "text": "{Actor} comes to meet you. ‘I wondered if you’d come.’"
     },
     {
       "id": "address.friend.again",
@@ -523,7 +523,7 @@
         "bond": "friend",
         "moment": "again"
       },
-      "text": "‘Sit down a minute,’ [say|says] {actor}. ‘You make me tired, standing.’"
+      "speech": true, "text": "‘Sit down a minute,’ [say|says] {actor}. ‘You make me tired, standing.’"
     },
     {
       "id": "address.neighbour.first",
@@ -531,7 +531,7 @@
         "bond": "neighbour",
         "moment": "first"
       },
-      "text": "{Actor} looks twice, and then a third time. ‘Well. Look who it is.’"
+      "speech": true, "text": "{Actor} looks twice, and then a third time. ‘Well. Look who it is.’"
     },
     {
       "id": "address.neighbour.first.2",
@@ -539,7 +539,7 @@
         "bond": "neighbour",
         "moment": "first"
       },
-      "text": "‘You’re back, then,’ [say|says] {actor}, as if three years were a week."
+      "speech": true, "text": "‘You’re back, then,’ [say|says] {actor}, as if three years were a week."
     },
     {
       "id": "address.neighbour.again",
@@ -555,7 +555,7 @@
         "bond": "fellow",
         "moment": "again"
       },
-      "text": "{Actor} falls into step beside you. ‘What is it?’"
+      "speech": true, "text": "{Actor} falls into step beside you. ‘What is it?’"
     },
     {
       "id": "address.fellow.again.2",
@@ -563,7 +563,7 @@
         "bond": "fellow",
         "moment": "again"
       },
-      "text": "‘Thinking something?’ [say|says] {actor}. ‘You’ve got that look.’"
+      "speech": true, "text": "‘Thinking something?’ [say|says] {actor}. ‘You’ve got that look.’"
     },
     {
       "id": "address.wary.first.1",
@@ -599,7 +599,7 @@
         "temper": "territorial",
         "kind": "person"
       },
-      "text": "{Actor} [close|closes] up across the way, weapons out. ‘No further.’"
+      "speech": true, "text": "{Actor} [close|closes] up across the way, weapons out. ‘No further.’"
     },
     {
       "id": "address.territorial.again.1",
@@ -609,7 +609,7 @@
         "kind": "person",
         "number": "many"
       },
-      "text": "‘You again,’ says one of {actor}. ‘Say it quick, and then go back the way you came.’"
+      "speech": true, "text": "‘You again,’ says one of {actor}. ‘Say it quick, and then go back the way you came.’"
     },
     {
       "id": "address.territorial.again.2",
@@ -619,7 +619,7 @@
         "kind": "person",
         "number": "one"
       },
-      "text": "‘You again,’ says {actor}. ‘Say it quick, and then go back the way you came.’"
+      "speech": true, "text": "‘You again,’ says {actor}. ‘Say it quick, and then go back the way you came.’"
     },
     {
       "id": "address.defensive.first.1",
@@ -629,7 +629,7 @@
         "kind": "person",
         "number": "many"
       },
-      "text": "{Actor} [back|backs] against the wall, blades up. ‘We want no trouble,’ one of {them} says."
+      "speech": true, "text": "{Actor} [back|backs] against the wall, blades up. ‘We want no trouble,’ one of {them} says."
     },
     {
       "id": "address.defensive.first.2",
@@ -639,7 +639,7 @@
         "kind": "person",
         "number": "one"
       },
-      "text": "{Actor} [back|backs] against the wall, a blade up. ‘I want no trouble,’ {they} [say|says]."
+      "speech": true, "text": "{Actor} [back|backs] against the wall, a blade up. ‘I want no trouble,’ {they} [say|says]."
     },
     {
       "id": "address.defensive.again.1",
@@ -657,7 +657,7 @@
         "temper": "proud",
         "kind": "person"
       },
-      "text": "{Actor} [look|looks] you over as if you had come to pay {them} something. ‘Well?’"
+      "speech": true, "text": "{Actor} [look|looks] you over as if you had come to pay {them} something. ‘Well?’"
     },
     {
       "id": "address.troubled.first.1",
@@ -666,7 +666,7 @@
         "mood": "troubled",
         "kind": "person"
       },
-      "text": "{Actor} [look|looks] round as if from a long way off. ‘Yes?’"
+      "speech": true, "text": "{Actor} [look|looks] round as if from a long way off. ‘Yes?’"
     },
     {
       "id": "address.troubled.first.2",
@@ -675,7 +675,7 @@
         "mood": "troubled",
         "kind": "person"
       },
-      "text": "‘Not now—’ [begin|begins] {actor}, then [see|sees] you. ‘Sorry. What is it?’"
+      "speech": true, "text": "‘Not now—’ [begin|begins] {actor}, then [see|sees] you. ‘Sorry. What is it?’"
     },
     {
       "id": "address.troubled.again.1",
@@ -684,7 +684,7 @@
         "mood": "troubled",
         "kind": "person"
       },
-      "text": "‘You again,’ [say|says] {actor}, looking past you."
+      "speech": true, "text": "‘You again,’ [say|says] {actor}, looking past you."
     },
     {
       "id": "address.troubled.again.2",
@@ -702,7 +702,7 @@
         "mood": "grieving",
         "kind": "person"
       },
-      "text": "{Actor} [take|takes] a long moment to look up. ‘Yes?’"
+      "speech": true, "text": "{Actor} [take|takes] a long moment to look up. ‘Yes?’"
     },
     {
       "id": "address.grieving.first.2",
@@ -711,7 +711,7 @@
         "mood": "grieving",
         "kind": "person"
       },
-      "text": "{Actor} [wipe|wipes] {their} face. ‘What is it?’"
+      "speech": true, "text": "{Actor} [wipe|wipes] {their} face. ‘What is it?’"
     },
     {
       "id": "address.grieving.again.1",
@@ -729,7 +729,7 @@
         "mood": "angry",
         "kind": "person"
       },
-      "text": "‘What?’ [say|says] {actor}, as though it were your doing."
+      "speech": true, "text": "‘What?’ [say|says] {actor}, as though it were your doing."
     },
     {
       "id": "address.angry.first.2",
@@ -738,7 +738,7 @@
         "mood": "angry",
         "kind": "person"
       },
-      "text": "{Actor} [look|looks] you up and down, and not kindly. ‘Well?’"
+      "speech": true, "text": "{Actor} [look|looks] you up and down, and not kindly. ‘Well?’"
     },
     {
       "id": "address.angry.again.1",
@@ -747,7 +747,7 @@
         "mood": "angry",
         "kind": "person"
       },
-      "text": "‘You,’ [say|says] {actor}. It is not a welcome."
+      "speech": true, "text": "‘You,’ [say|says] {actor}. It is not a welcome."
     },
     {
       "id": "address.owing.first",
@@ -763,7 +763,7 @@
         "owing": "yes",
         "moment": "first"
       },
-      "text": "{Actor} [set|sets] down what {they} [are|is] doing. ‘Well?’"
+      "speech": true, "text": "{Actor} [set|sets] down what {they} [are|is] doing. ‘Well?’"
     },
     {
       "id": "address.owing.again",
@@ -771,7 +771,7 @@
         "owing": "yes",
         "moment": "again"
       },
-      "text": "{Actor} [stand|stands] when {they} [see|sees] you. ‘You’re back. Tell me.’"
+      "speech": true, "text": "{Actor} [stand|stands] when {they} [see|sees] you. ‘You’re back. Tell me.’"
     }
   ]
 }

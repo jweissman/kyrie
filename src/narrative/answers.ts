@@ -23,7 +23,7 @@ export class Answers {
     if (!line) { return [told]; }
     Editor.said(used, line.id);
     // Kept as the answer it was, so that a third asking is reckoned from it, and as what was told in its place.
-    return [told, { id: line.id, kind: 'answer-again', actor: speaker,
+    return [told, { id: line.id, kind: 'answer-again', actor: speaker, ...line.speech ? { delivery: 'speech' } : {},
       text: Voice.render(line.text, { actor: Editor.called(campaign, speaker), many: false }) }];
   }
   // An answer given again, as it is told in place of the answer (see ActionFeedbackView).

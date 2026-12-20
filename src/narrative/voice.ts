@@ -6,6 +6,8 @@ export type { Speaking } from 'kyr-lang';
 // context: one value, or any of several), how often against the others, and where it came from.
 export interface VoiceLine {
   id: string; text: string; when?: Record<string, string | string[]>; weight?: number;
+  // The actor speaks, possibly after a deed. A line without this field narrates only.
+  speech?: boolean;
   source?: { kyr?: true; orsino?: string; notes?: string };
 }
 export interface VoiceTable { about: string; kinds: string[]; lines: VoiceLine[] }
@@ -52,7 +54,9 @@ export class Voice {
   static ofMany(line: VoiceLine): boolean { return /\bone of \{(them|actor|Actor)\}/.test(line.text); }
   // Whether a line fits the speakers as they are: of many, what agrees with many; of one (or not known to be many),
   // nothing said of one of them.
-  static fits(line: VoiceLine, many?: boolean): boolean { return many ? this.agrees(line) : !this.ofMany(line); }
+  static fits(line: VoiceLine, many?: boolean, beast = false): boolean {
+    return !(beast && line.speech) && (many ? this.agrees(line) : !this.ofMany(line));
+  }
   static tiers(kind: string, context: Record<string, string>): VoiceLine[][] {
     const lines = (this.table(kind)?.lines ?? []).filter(l => l.id.startsWith(`${kind}.`) || this.table(kind)?.kinds.length === 1)
       .filter(l => this.matches(l, context));

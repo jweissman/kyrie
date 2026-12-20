@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { SpeechOwed } from '../../src/presentation/speech-owed';
 import { SaidBy } from '../../src/presentation/said-by';
 import { ModuleParser } from 'kyr-lang';
 
@@ -17,6 +18,27 @@ describe('speech said by a declared speaker', () => {
   it('leaves a line with no declared speaker whole', () => {
     const line = { kind: 'event', text: 'A man’s voice, overhead: ‘Rats.’' };
     expect(SaidBy.parted(line, by)).toEqual([line]);
+  });
+  it('does not give a quotation in an unsigned event to the person being asked', () => {
+    const line = { kind: 'event' as const, text: '‘Beware’ is cut in the stone.' };
+    expect(SaidBy.parted(line, by)).toEqual([line]);
+    const lines = [line, { kind: 'telling' as const, text: 'Nell answers the bell.' },
+      { kind: 'speech' as const, by: 'Nell', text: 'Come in.' }];
+    expect(SpeechOwed.told(lines, { id: 'nell', name: 'Nell' }).lines).toEqual(lines);
+  });
+  it('follows the declared combat relation even when another fact has a conventional name', () => {
+    const module = ModuleParser.parse(`Module m "M" {
+  Entity party: group "You".
+  Entity nell: person "Nell".
+  Entity cry: fact "'Hold!'".
+  Entity nell_warning: fact "'Run!'".
+  Initially Assert warning(nell, cry).
+  Goal false.
+}`);
+    const by = SaidBy.of({ module },
+      { combat: [{}] } as Parameters<typeof SaidBy.of>[1], new Map());
+    expect(by.get('‘Hold!’')).toBe('Nell');
+    expect(by.has('‘Run!’')).toBe(false);
   });
   it('reads said by on an Event and a press on an act', () => {
     const m = ModuleParser.parse(`Module m "M" {

@@ -7,9 +7,8 @@ import { Words } from './words';
 // speaker's first turn, three sentences at most, and owes the rest; the question asked from the focus, at the place or
 // in their talk, offers asking them to go on (focus:on, the session's own command, no time), which says their next
 // turn and owes what is left, until they have said it all. Every client draws the row the question gives it.
-// In a conversation, the narration is of what the speaker does, never what they said again in other words: a line
-// that tells a doing and then the words is told as the two (SpeechTurns.apart), and one that only reports what was
-// said ("Finnan tells you of the old woods") is not told over their own words.
+// The narrator already substitutes an informant's words for the report of asking. Other deeds stay in the
+// exchange, even when the author describes them with a verb like "answers".
 export class SpeechOwed {
   static readonly id = 'speech:on';
   static readonly command = 'focus:on';
@@ -26,9 +25,7 @@ export class SpeechOwed {
     if (fight) { return { lines }; }
     // Only in a word with someone: a telling come with arriving somewhere keeps its paragraphs as written.
     if (!who) { return { lines }; }
-    const parted = lines.flatMap(l => this.parted(l, who.name));
-    const words = parted.some(l => l.kind === 'speech');
-    const told = parted.filter(l => !(words && l.kind === 'telling' && this.reported(l.text, who.name)));
+    const told = lines.flatMap(l => this.parted(l));
     const out: ExchangeLine[] = [], rest: string[] = [];
     for (const [i, l] of told.entries()) {
       // Only what the one spoken with said is theirs to go on with: another's words come in the same telling (a
@@ -50,19 +47,13 @@ export class SpeechOwed {
     return { lines: out, owed: { with: who.id, by: who.name, turns: SpeechTurns.turns(rest.join(' ')),
       said: Words.echo(label) } };
   }
-  // What the narration says someone did, apart from what they then said. The words after a doing that names the one
-  // spoken with are theirs ("Aster puts the woundwort down. ‘My father was the last of the burners …’": seven
-  // sentences had been said at once, whose by no one, OR-2501); after anyone else's doing, theirs whose the telling
-  // says, else no one's, and said whole.
-  private static parted(l: ExchangeLine, who: string): ExchangeLine[] {
-    if (l.kind !== 'telling' && l.kind !== 'event') { return [l]; }
-    const apart = SpeechTurns.apart(l.text), by = l.by ?? (apart?.doing.startsWith(`${who} `) ? who : undefined);
-    return apart ? [{ ...l, text: apart.doing }, { kind: 'speech', text: apart.words, ...by ? { by } : {} }]
-      : [l];
-  }
-  // Narration of the speaker that only reports what they said, with no words of its own.
-  private static reported(text: string, by: string): boolean {
-    return text.startsWith(by) && !/[‘“'"]/.test(text) && /^\S+(?: \S+)? (?:tells|says|answers|replies|explains)\b/
-      .test(text);
+  // Split a declared speech into paragraphs without inferring a speaker from the deed before it.
+  private static parted(l: ExchangeLine): ExchangeLine[] {
+    if (l.kind !== 'speech') { return [l]; }
+    const apart = SpeechTurns.apart(l.text);
+    if (!apart) { return [l]; }
+    const doing = { ...l };
+    delete doing.by;
+    return [{ ...doing, kind: 'telling', text: apart.doing }, { ...l, text: apart.words }];
   }
 }

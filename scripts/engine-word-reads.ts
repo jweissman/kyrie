@@ -32,7 +32,7 @@ export class EngineWordReads {
     + '|stage|progress|told|seen|place)';
   static readonly words = [new RegExp(`\\.(test|exec)\\(\\s*[^)]*\\b${EngineWordReads.field}\\b`),
     new RegExp(`\\.${EngineWordReads.field}\\??\\)?\\s*\\??\\.(startsWith|endsWith|includes|match|search|indexOf)\\(`),
-    /\.(test|exec)\(\s*n\s*\)/];
+    /\.(test|exec)\(\s*n\s*\)/, /SpeechTurns\.spans\(|\.matchAll\(quote\)/];
   static readonly ids = [/\.(id|command|choice|act|does)\??\.(startsWith|endsWith|includes)\(/,
     /\/\^?[a-z_]+[:#(_][^/\n]*\/[gimsuy]*\.(test|exec)\([^)]*\b(id|command|choice|act|does)\b/];
   static caught(line: string): boolean {

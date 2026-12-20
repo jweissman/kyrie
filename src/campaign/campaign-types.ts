@@ -105,7 +105,7 @@ export interface CampaignEvent {
   fledTo?: string;
   // What the company was told of what happened, in the voice tables' words (see Telling), and what fighters said in
   // its fights (kind bark: see Barks): which line, of what.
-  voiced?: { id: string; kind: string; actor?: string; text: string }[];
+  voiced?: { id: string; kind: string; actor?: string; text: string; delivery?: 'speech' | 'prose' }[];
   // The world's words heard and held back, as told lately: which perceptions (see RuleWords).
   unsaid?: string[];
   // The places its telling named (ToldNames, OR-10202): the leads it gave, kept as told.

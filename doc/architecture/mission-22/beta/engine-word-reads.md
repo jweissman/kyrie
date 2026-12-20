@@ -360,3 +360,17 @@ a list of ids asked whether it holds one (told.includes(id)), no read of words
 - src/presentation/glance-lines.ts:81: `const here = screen.things.filter(t => t.acts.length && !t.note && !at.told.includes(t.id)`
 - src/presentation/itinerary.ts:513: `: toward.told.includes(id) && !toward.visited.has(id) ? 2 : 3;`
 
+
+## r5 speech ownership
+
+Voice tables declare which lines contain speech. A beast cannot speak after a gesture.
+A spoken cry can be kept without quotation marks. An unsigned event stays an event
+and a deed such as answering the bell survives beside an answer. Combat uses the
+declared warning, onslaught and plea relations. See the small specs one-or-many,
+barks-hurt, said-by and act-speaker.
+
+The original patterns count 47 semantic reads here, down from 53. The expanded
+census counts 50. It includes three decisions in mixed prose that still depend on
+quotation marks in Spoken, SaidBy and SceneTold. SpeechProse uses spans for lint.
+OR-9547 remains open. The tables above are historical. Run
+`bun scripts/engine-word-reads.ts --doc` for the current inventory.

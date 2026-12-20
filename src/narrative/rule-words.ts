@@ -80,7 +80,7 @@ export class RuleWords {
   }
   // Who said each of the world's lines heard, by its words, where its Event names them (`said by`: OR-7919).
   static by(module: Module, event: CampaignEvent): Map<string, string> {
-    const out = new Map<string, string>();
+    const out = this.askers(module, event.perceptions);
     for (const p of event.perceptions ?? []) {
       const by = p.kind === 'event' ? module.rules?.find(r => r.id === p.id.split('@')[0])?.by : undefined;
       if (by) { out.set(p.text, by); }

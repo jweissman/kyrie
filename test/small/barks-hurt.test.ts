@@ -3,6 +3,8 @@ import { describe, expect, it } from 'bun:test';
 import { Content } from '../../src/content';
 import { CombatProjection } from '../../src/combat-projection';
 import { Barks } from '../../src/narrative/barks';
+import { Installed } from '../../src/ports/installed';
+import { PresentationResources } from '../../src/ports/presentation-resources';
 import { Voice } from '../../src/narrative/voice';
 import { VoiceContext } from '../../src/narrative/voice-context';
 import type { CombatEvent } from '../../src/model';
@@ -20,6 +22,17 @@ const fighter = (id: string) => {
 };
 
 describe('a blow that tells', () => {
+  it('adds only declared speech when the fall itself has already been told', () => {
+    const falling = [{ type: 'death', actor: 'guard' }] as CombatEvent[];
+    for (const speech of [false, true]) {
+      const text = speech ? 'Mercy!' : '‘The Guard’ falls.';
+      const presentation = { ...PresentationResources.defaults(), voiceIds: ['fall'],
+        voice: <T>() => ({ kinds: ['fall'], lines: [{ id: 'fall', speech, text }] }) as T };
+      const said = Installed.within({ id: 'fall', presentation }, () =>
+        new Barks([{ id: 'guard', name: 'the guard' }], 'fall').of(falling, 1));
+      expect(said).toBe(speech ? text : undefined);
+    }
+  });
   it('has a line for one of the company of every manner', () => {
     const silent = VoiceContext.manners.filter(manner => !Voice.fitting('hurt', { side: 'company', kind: 'person', manner })
       .length);

@@ -34,7 +34,7 @@ describe('the engine\'s reads of words', () => {
     expect(kept.semantic).toBeLessThanOrEqual(now.semantic);
   });
   it('still catch a read of words, of each class, where one is written', () => {
-    for (const line of ['if (/inn\\b|tavern/.test(words)) {', 'return a.command?.startsWith(\'take_pile(\');',
+    for (const line of ['SpeechTurns.spans(line).some(s => s.quoted)', 'text.matchAll(quote)', 'if (/inn\\b|tavern/.test(words)) {', 'return a.command?.startsWith(\'take_pile(\');',
       'return /[.!?]$/.test(said) ? said : `${said}.`;', 'c.id.startsWith(\'travel:\')']) {
       expect(EngineWordReads.caught(line)).toBe(true);
     }

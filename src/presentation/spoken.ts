@@ -4,6 +4,10 @@ import { Sentences } from './sentences';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { ObservationText, type Operator, Delta } from 'kyr-lang';
 import type { ActionFeedback } from './action-feedback';
+import { RuleWords } from '../narrative/rule-words';
+import type { Voiced } from '../narrative/telling';
+import { SpeechTurns } from './speech-turns';
+import { Typography } from './typography';
 import { Words } from './words';
 
 // What someone told the company, as they told it: "'Brother Anselm's hand,' says Kendra." The page tells an answer
@@ -42,11 +46,25 @@ export class Spoken {
   }
   // A conversation's act: a topic, or turning to someone to talk.
   static talking(operator: Operator | undefined): boolean { return !!operator?.topic || operator?.schema === 'talk_to'; }
-  // Who said each of a topic's speeches: its speaker (the event's record), by the name the company knows them by.
-  static by<L extends { kind: string; by?: string }>(lines: L[], campaign: Campaign,
-    operator: Operator | undefined, speaker: string | undefined): L[] {
-    const who = operator?.topic && speaker && campaign.module.entities.find(e => e.id === speaker)?.name.split(', ')[0];
-    return who ? lines.map(l => l.kind === 'speech' ? { ...l, by: who } : l) : lines;
+  // A topic or a person's authored greeting gives the owner of a passage of Kyr prose. Its direct
+  // quotations belong to that person. A passage consisting entirely of stage directions stays narration.
+  // A voice table, on the other hand, can give a spoken line without any quotation marks at all.
+  private static delivery(campaign: Campaign, actor: string | undefined, text: string, form?: Voiced['delivery']) {
+    if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {
+      return { kind: 'telling' as const };
+    }
+    const name = campaign.module.entities.find(e => e.id === actor)?.name ?? actor;
+    return { kind: 'speech' as const, by: name.split(', ')[0]! };
+  }
+  static voiced(campaign: Campaign, v: Voiced) {
+    return v.delivery ? { text: v.text, ...this.delivery(campaign, v.actor, v.text, v.delivery) } : RuleWords.voiced(v);
+  }
+  // Only the response belongs to a topic's speaker. A greeting, an interruption or a bystander's
+  // words in the same exchange keep their own speaker. A repeated answer may be a narrated reminder.
+  static reply(campaign: Campaign, action: Operator | undefined, event: CampaignEvent, text: string) {
+    const again = event.voiced?.find(v => v.kind === 'answer-again');
+    if (again) { return this.delivery(campaign, again.actor, text, again.delivery); }
+    return this.delivery(campaign, event.speaker, text, action?.topic && event.response ? 'prose' : undefined);
   }
   static speech(text: string, speaker: string): string {
     const said = text.trim(), [first, ...rest] = Sentences.split(said);

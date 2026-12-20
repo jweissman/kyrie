@@ -11,8 +11,22 @@ const porch = `
   Company party "You" of 1 at porch.
   Person nell "Nell Arkle" at porch { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
   Topic weather with nell "Ask Nell about the weather" when true { Says "'Rain by dark,' says Nell.". }
+  Topic nod with nell "Show Nell the lamp" when true { Says "Nell Arkle answers with a nod.". }
+  Topic gate with nell "Ask Nell about the gate" when true {
+    Says "She closes the shutter. 'The gate is barred. The wall is high. The guard sleeps. Bring rope.'".
+  }
   Goal false.`;
 describe('who says the words after an act, carried by its transition', () => {
+  it('keeps a silent gesture separate and credits the next answer without a name in its prose', async () => {
+    const t = await Tiny.start(porch, { horizon: [] });
+    await t.perform('t__nod(party,t__porch)');
+    expect(t.leaf.exchange?.lines.find(l => l.text.includes('with a nod'))?.kind).toBe('telling');
+    await t.perform('t__gate(party,t__porch)');
+    const lines = t.leaf.exchange!.lines;
+    expect(lines.find(l => l.text.includes('shutter'))?.kind).toBe('telling');
+    expect(lines.find(l => l.text.includes('gate is barred'))?.by).toBe('Nell Arkle');
+    expect(t.leaf.exchange?.owed?.with).toBe('t__nell');
+  });
   it('is the transition\'s, kept with the act committed, and the telling\'s speaker', async () => {
     const t = await Tiny.start(porch, { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], horizon: [] });
     const topic = t.campaign.module.actions.find(a => a.id === 't__weather')!;

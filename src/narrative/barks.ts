@@ -45,7 +45,7 @@ export class Barks {
     // fighter looks away from a man dead, not from a rat (the first blind playtest, BP-02).
     const dead = slain && this.fighters.find(f => f.id === slain), context = this.context(fighter);
     if (dead) { context.slain = this.context(dead).kind!; }
-    const fit = Voice.fitting(kind, context).filter(l => !['fall', 'flee'].includes(kind) || /['‘"“]/.test(l.text));
+    const fit = Voice.fitting(kind, context).filter(l => !['fall', 'flee'].includes(kind) || l.speech);
     const line = Editor.choose(fit, `${this.seed}:${n}:${kind}`, this.used);
     if (!line || this.used.has(line.id)) { return undefined; }
     Editor.said(this.used, line.id);

@@ -4,7 +4,7 @@
   "lines": [
     { "id": "answer-again.1", "text": "{Actor} tells you again, much as before." },
     { "id": "answer-again.2", "text": "{Actor} goes over it again for you, in the same words as before." },
-    { "id": "answer-again.3", "text": "‘As I said,’ says {actor}, and tells it you again." },
+    { "id": "answer-again.3", "speech": true, "text": "‘As I said,’ says {actor}, and tells it you again." },
     { "id": "answer-again.4", "text": "{Actor} tells it you over again, patiently. Nothing in it has changed." }
   ]
 }

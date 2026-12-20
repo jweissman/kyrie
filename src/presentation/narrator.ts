@@ -8,7 +8,7 @@ import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-w
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { LastingTold } from './lasting-told';
 import { SecondPerson } from './second-person';
-import type { Observation, Operator, Shelter } from 'kyr-lang';
+import type { Observation, Shelter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
@@ -447,14 +447,14 @@ export class Narrator {
     // What the voice tables told of it (someone joining, a dog patted) stands for the bare result of the command.
     // How a skilled act went (feat) is told before what it came to: the lock picked, then the padlock open (BP-06).
     const [feat = [], voiced = []] = [true, false].map(f => (event.voiced ?? []).filter(v => !Voice.apart(v.kind)
-      && (v.kind === 'feat') === f).map(v => RuleWords.voiced(v)));
+      && (v.kind === 'feat') === f).map(v => Spoken.voiced(campaign, v)));
     // So does what was learned, when the scene shows it: the dog's muddy coat, not the note of it.
     const bare = voiced.length && (/^You do /.test(feedback.result ?? '')
       || (feedback.discoveries.length > 0 && feedback.result === feedback.discoveries.join(' ')));
     // The act's own words, with the things they name as its author wrote them (names: a thing got said already).
     const own = this.unstopped(event, feedback), names = action ? ActConsequences.said(action, event.result === 'success') : [];
-    const telling = spoken.length || bare || !own ? [] : [{ text: own, kind: 'telling' as const, ...names.length ? { names } : {},
-      source: `act:${event.action.split('(')[0]!}` }];
+    const telling = spoken.length || bare || !own ? [] : [{ text: own, ...Spoken.reply(campaign, action, event, own),
+      ...names.length ? { names } : {}, source: `act:${event.action.split('(')[0]!}` }];
     // How a fight ended is told after the blows that ended it: What Tessary Owes' cold playtest read "Your company is
     // defeated" before "Bettany Slake hits Ivo" (W23).
     // Its lines are the fight's, as the fight's end event says, for the page to know them by (the owner, 11 November:
@@ -490,7 +490,7 @@ export class Narrator {
       ...fight && !changing ? events : [], ...waiting ? [] : seen,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
       ...LastingTold.of(EventDelta.of(event), campaign.playerActor, campaign.readout.partyIds.length === 1),
-    // What someone says, whether answering or of their own accord (a companion's word on coming somewhere), is speech.
+    // Only the world’s own lines can be parted by an Event or combat speaker.
     ].flatMap(l => SaidBy.parted(l, saidBy));
     // Going somewhere is told by the place it brings you to: "You arrive at the old bank" adds nothing to it.
     const unique = Narration.once(lines)
@@ -515,7 +515,7 @@ export class Narrator {
       ? Narration.said(l, SecondPerson.turn(l.text, me)) : Narration.said(l)), revealed, NarratorWords.plain,
       ContestedOpening.holds(campaign));
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
-    const { lines: out, owed } = this.spoken(campaign, turned, operator, { ...event, informant, fight });
+    const { lines: out, owed } = this.spoken(campaign, turned, { ...event, informant, fight });
     return { ...told.said ? { said: begun ? Narrator.begun(begun) : Spoken.said(operator, told.said) } : {},
       lines: out, ...owed ? { owed } : {}, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {},
       ...act ? { act } : {},
@@ -545,12 +545,12 @@ export class Narrator {
   // first light"), and what broke it off follows. "You wait until first light" was told at night, the wait cut short
   // by the storm.
   static begun(name: string): string { return `Begin to ${name.charAt(0).toLowerCase()}${name.slice(1)}`; }
-  private static spoken(campaign: Campaign, lines: ExchangeLine[], operator: Operator | undefined,
+  private static spoken(campaign: Campaign, lines: ExchangeLine[],
     at: { informant?: string; fight: boolean; speaker?: string }):
     ReturnType<typeof SpeechOwed.told> {
     // (Given the event whole, for its speaker.)
     const id = at.speaker ?? at.informant;
-    const told = SpeechOwed.told(Spoken.by(lines, campaign, operator, at.speaker),
+    const told = SpeechOwed.told(lines,
       id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
     // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log, a sentence at a time.
     return { ...told, lines: told.lines.flatMap(l => ScreenEconomy.parted(l)) };

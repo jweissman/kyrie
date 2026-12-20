@@ -40,7 +40,10 @@ export class VoiceTool {
     }
     const file = resolve(this.root, 'data/voice/combat.json');
     const table = JSON.parse(readFileSync(file, 'utf8')) as VoiceTable;
-    table.lines = [...table.lines.filter(l => !l.source?.orsino), ...rows];
+    // Speech is an editorial decision kept with the line across imports, including changes of punctuation.
+    const spoken = new Set(table.lines.filter(l => l.speech).map(l => l.id));
+    table.lines = [...table.lines.filter(l => !l.source?.orsino),
+      ...rows.map(l => spoken.has(l.id) ? { ...l, speech: true } : l)];
     writeFileSync(file, `${JSON.stringify(table, null, 2)}\n`);
     console.log(`${rows.length} Orsino barks; ${table.lines.length} lines in combat.json`);
   }

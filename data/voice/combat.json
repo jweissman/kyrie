@@ -55,6 +55,7 @@
         ],
         "side": "company"
       },
+      "speech": true,
       "text": "'That,' [say|says] {actor} through {their} teeth, 'is going to hurt in the morning.'"
     },
     {
@@ -71,6 +72,7 @@
         "manner": "acerbic",
         "side": "company"
       },
+      "speech": true,
       "text": "‘Oh, well struck,’ [say|says] {actor}, and [spit|spits] out blood."
     },
     {
@@ -119,6 +121,7 @@
     },
     {
       "id": "summoned.orsino.generic.onSummonReceived.2",
+      "speech": true,
       "text": "'I heed your call!', declares {actor} as they enter the battle.",
       "source": {
         "orsino": "barks:generic.onSummonReceived"
@@ -172,6 +175,7 @@
         "manner": "proud",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} stands over the fallen foe: ‘As expected.’",
       "source": {
         "orsino": "barks:personality.proud.onKill"
@@ -183,6 +187,7 @@
         "manner": "proud",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} smirks: ‘Flawless.’",
       "source": {
         "orsino": "barks:personality.proud.onCrit"
@@ -205,6 +210,7 @@
         "manner": "grim",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} says coldly: ‘Another one falls.’",
       "source": {
         "orsino": "barks:personality.grim.onKill"
@@ -227,6 +233,7 @@
         "manner": "grim",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} growls: ‘Damn it.’",
       "source": {
         "orsino": "barks:personality.grim.onMiss"
@@ -238,6 +245,7 @@
         "manner": "cheerful",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} grins: ‘Got 'em!’",
       "source": {
         "orsino": "barks:personality.cheerful.onKill"
@@ -249,6 +257,7 @@
         "manner": "cheerful",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} laughs: ‘How about that?’",
       "source": {
         "orsino": "barks:personality.cheerful.onCrit"
@@ -260,6 +269,7 @@
         "manner": "cheerful",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} chuckles: ‘Almost had 'em!’",
       "source": {
         "orsino": "barks:personality.cheerful.onMiss"
@@ -271,6 +281,7 @@
         "manner": "acerbic",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} sneers: ‘Pathetic.’",
       "source": {
         "orsino": "barks:personality.acerbic.onKill"
@@ -282,6 +293,7 @@
         "manner": "acerbic",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} mutters sarcastically: ‘Impressive. For them.’",
       "source": {
         "orsino": "barks:personality.acerbic.onCrit"
@@ -293,6 +305,7 @@
         "manner": "acerbic",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} sighs: ‘Of course.’",
       "source": {
         "orsino": "barks:personality.acerbic.onFall"
@@ -316,6 +329,7 @@
         "manner": "compassionate",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} winces: ‘I'm sorry it had to be this way.’",
       "source": {
         "orsino": "barks:personality.compassionate.onCrit"
@@ -360,6 +374,7 @@
         "manner": "jovial",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} chuckles: ‘That was fun!’",
       "source": {
         "orsino": "barks:personality.jovial.onKill"
@@ -371,6 +386,7 @@
         "manner": "jovial",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} laughs heartily: ‘Bullseye!’",
       "source": {
         "orsino": "barks:personality.jovial.onCrit"
@@ -382,6 +398,7 @@
         "manner": "jovial",
         "side": "company"
       },
+      "speech": true,
       "text": "{Actor} grins: ‘You'll have to do better than that!’",
       "source": {
         "orsino": "barks:personality.jovial.onMissReceived"
@@ -392,6 +409,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} shouts: ‘I, {actor}, will protect the sacred grounds!’",
       "source": {
         "orsino": "barks:npc.Novice.onEngage"
@@ -402,6 +420,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} nervously whines: ‘Please, don't harm me! It's my first day!’",
       "source": {
         "orsino": "barks:npc.Novice.onEngage"
@@ -412,6 +431,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} shouts: ‘Take that!’",
       "source": {
         "orsino": "barks:npc.Novice.onCrit"
@@ -422,6 +442,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} yells: ‘You'll regret coming here!’",
       "source": {
         "orsino": "barks:npc.Novice.onCrit"
@@ -432,6 +453,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} shouts: ‘For the temple!’",
       "source": {
         "orsino": "barks:npc.Novice.onCrit"
@@ -452,6 +474,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} stammers: ‘You'll pay for that!’",
       "source": {
         "orsino": "barks:npc.Novice.onHitReceived"
@@ -462,6 +485,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} gasps: ‘I... I can't go on...’",
       "source": {
         "orsino": "barks:npc.Novice.onFall"
@@ -472,6 +496,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} pleads: ‘Mercy... please...’",
       "source": {
         "orsino": "barks:npc.Novice.onFall"
@@ -482,6 +507,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} collapses: ‘Tell... the Master...’",
       "source": {
         "orsino": "barks:npc.Novice.onFall"
@@ -502,6 +528,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "‘Retreat! Retreat!’, [shout|shouts] {actor}.",
       "source": {
         "orsino": "barks:npc.Novice.onFlee"
@@ -512,6 +539,7 @@
       "when": {
         "role": "novice"
       },
+      "speech": true,
       "text": "{Actor} cries: ‘I must live to fight another day!’",
       "source": {
         "orsino": "barks:npc.Novice.onFlee"
@@ -522,6 +550,7 @@
       "when": {
         "role": "acolyte"
       },
+      "speech": true,
       "text": "{Actor} prays: ‘By the dark lord, you shall not pass!’",
       "source": {
         "orsino": "barks:npc.Acolyte.onEngage"
@@ -532,6 +561,7 @@
       "when": {
         "role": "acolyte"
       },
+      "speech": true,
       "text": "{Actor} warns: ‘Leave this unhallowed place at once!’",
       "source": {
         "orsino": "barks:npc.Acolyte.onEngage"
@@ -542,6 +572,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} cries: ‘You dare to enter this unholy place?!’",
       "source": {
         "orsino": "barks:npc.Cultist.onEngage"
@@ -552,6 +583,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} hisses: ‘Your soul will be mine!’",
       "source": {
         "orsino": "barks:npc.Cultist.onEngage"
@@ -562,6 +594,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} chants: ‘Dark powers, arise and smite these intruders!’",
       "source": {
         "orsino": "barks:npc.Cultist.onEngage"
@@ -572,6 +605,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} snarls: ‘Feel the wrath of the dark gods!’",
       "source": {
         "orsino": "barks:npc.Cultist.onCrit"
@@ -582,6 +616,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} growls: ‘Your flesh will feed the shadows!’",
       "source": {
         "orsino": "barks:npc.Cultist.onCrit"
@@ -592,6 +627,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} hisses: ‘You will regret that!’",
       "source": {
         "orsino": "barks:npc.Cultist.onHitReceived"
@@ -602,6 +638,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} snarls: ‘The dark gods will avenge me!’",
       "source": {
         "orsino": "barks:npc.Cultist.onHitReceived"
@@ -612,6 +649,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} gasps: ‘No... the dark gods... have forsaken me...’",
       "source": {
         "orsino": "barks:npc.Cultist.onFall"
@@ -622,6 +660,7 @@
       "when": {
         "role": "cultist"
       },
+      "speech": true,
       "text": "{Actor} collapses: ‘My faith... shattered...’",
       "source": {
         "orsino": "barks:npc.Cultist.onFall"
@@ -632,6 +671,7 @@
       "when": {
         "role": "gravedigger"
       },
+      "speech": true,
       "text": "{Actor} is startled: ‘Who goes there? Stay away from my graves!’",
       "source": {
         "orsino": "barks:npc.Gravedigger.onEngage"
@@ -642,6 +682,7 @@
       "when": {
         "role": "gravedigger"
       },
+      "speech": true,
       "text": "{Actor} growls: ‘This is sacred ground! Begone!’",
       "source": {
         "orsino": "barks:npc.Gravedigger.onEngage"
@@ -652,6 +693,7 @@
       "when": {
         "role": "gravedigger"
       },
+      "speech": true,
       "text": "'Keep away from the graves!', [shout|shouts] {actor}.",
       "source": {
         "orsino": "barks:npc.Gravedigger.onEngage"
@@ -662,6 +704,7 @@
       "when": {
         "role": "gravedigger"
       },
+      "speech": true,
       "text": "{Actor} warns: ‘Disturb not the dead!’",
       "source": {
         "orsino": "barks:npc.Gravedigger.onEngage"
@@ -672,6 +715,7 @@
       "when": {
         "role": "gravedigger"
       },
+      "speech": true,
       "text": "{Actor} groans: ‘The earth claims me at last...’",
       "source": {
         "orsino": "barks:npc.Gravedigger.onFall"
@@ -692,6 +736,7 @@
       "when": {
         "role": "bandit"
       },
+      "speech": true,
       "text": "{Actor} sneers: ‘Your money or your life!’",
       "source": {
         "orsino": "barks:npc.Bandit.onEngage"
@@ -702,6 +747,7 @@
       "when": {
         "role": "bandit"
       },
+      "speech": true,
       "text": "{Actor} laughs: ‘Easy pickings ahead!’",
       "source": {
         "orsino": "barks:npc.Bandit.onEngage"
@@ -712,6 +758,7 @@
       "when": {
         "role": "tombrobber"
       },
+      "speech": true,
       "text": "{Actor} hisses: ‘This tomb's treasures will be mine!’",
       "source": {
         "orsino": "barks:npc.Tombrobber.onEngage"
@@ -722,6 +769,7 @@
       "when": {
         "role": "tombrobber"
       },
+      "speech": true,
       "text": "{Actor} snarls: ‘Step aside, or taste my blade!’",
       "source": {
         "orsino": "barks:npc.Tombrobber.onEngage"
@@ -732,6 +780,7 @@
       "when": {
         "role": "tombrobber"
       },
+      "speech": true,
       "text": "{Actor} smirks: ‘Another obstacle removed.’",
       "source": {
         "orsino": "barks:npc.Tombrobber.onKill"
@@ -742,6 +791,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} intones: ‘You shall join my immortal legion!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onEngage"
@@ -752,6 +802,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} declares: ‘Your flesh will nourish my dark arts!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onEngage"
@@ -772,6 +823,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} commands: ‘Rise, my minions!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onSummon"
@@ -782,6 +834,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} chants: ‘From the depths, I call you forth!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onSummon"
@@ -802,6 +855,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} hisses: ‘Feel the chill of death!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onCrit"
@@ -812,6 +866,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} snarls: ‘Your life force is mine!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onCrit"
@@ -822,6 +877,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} growls: ‘You cannot escape death!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onCrit"
@@ -832,6 +888,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} intones: ‘Another soul for my collection.’",
       "source": {
         "orsino": "barks:npc.Necromancer.onKill"
@@ -842,6 +899,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} murmurs: ‘Your death serves a greater purpose.’",
       "source": {
         "orsino": "barks:npc.Necromancer.onKill"
@@ -852,6 +910,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} whispers darkly: ‘So your life ends, but have no fear. Death is but a doorway.’",
       "source": {
         "orsino": "barks:npc.Necromancer.onKill"
@@ -862,6 +921,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} says coldly: ‘Your soul will fuel my power.’",
       "source": {
         "orsino": "barks:npc.Necromancer.onKill"
@@ -872,6 +932,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} growls: ‘You will pay for that!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onHitReceived"
@@ -882,6 +943,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} snarls: ‘This isn't over yet!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onHitReceived"
@@ -892,6 +954,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} hisses: ‘I will not be thwarted so easily!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onMissReceived"
@@ -902,6 +965,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} snarls: ‘Not so easy, is it?’",
       "source": {
         "orsino": "barks:npc.Necromancer.onMissReceived"
@@ -912,6 +976,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} gasps: ‘No... this cannot be...’",
       "source": {
         "orsino": "barks:npc.Necromancer.onFall"
@@ -922,6 +987,7 @@
       "when": {
         "role": "necromancer"
       },
+      "speech": true,
       "text": "{Actor} collapses: ‘My plans... foiled...’",
       "source": {
         "orsino": "barks:npc.Necromancer.onFall"
