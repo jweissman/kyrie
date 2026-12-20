@@ -10,9 +10,18 @@ describe('the repetition census', () => {
     await expect(RepetitionCensus.main(['--steps', '1', '--update'])).rejects.toThrow('shortened repetition walk');
   });
   it('holds every count at or under its ratchet', async () => {
-    const { counts } = await RepetitionCensus.run(), now = RepetitionCensus.held(counts), was = RepetitionCensus.read();
+    const { counts, walked } = await RepetitionCensus.run();
+    const now = RepetitionCensus.held(counts), was = RepetitionCensus.read();
     const over = Object.entries(was).filter(([k, v]) => now[k as keyof typeof now] > v)
       .map(([k, v]) => `${k} ${now[k as keyof typeof now]} > ${v}`);
+    if (now.same > was.same) {
+      for (const w of walked.filter(x => x.trips.some(RepetitionCensus.repeats))) {
+        console.log(w.walk, JSON.stringify(w.trips));
+        for (const t of w.turns) {
+          console.log(w.walk, t.n, t.chose, t.at, JSON.stringify(t.aimed ?? []), JSON.stringify(t.four));
+        }
+      }
+    }
     expect(over).toEqual([]);
   }, 240_000);
 });
