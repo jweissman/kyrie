@@ -7,7 +7,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // A row led turn after turn and passed over gives its place (OR-5440; the repetition census, scripts/repetition-
 // census.ts: "To Tegwen's eel-weir", a held aim's way, had stood in the mage's four thirteen turns running): led before
 // six commands running, none of them its own, it is held, still drawn among the rest, and no longer one of the four.
-// Never the page's first lead, nor the followed aim's own step: the gold stays continuous to its destination.
+// Never the followed aim's own step: the gold stays continuous to its destination.
 const town = `
   Place town "Lowmouth" is settlement.
   Place green "the landing" is room within town at 1, 0 outdoors.
@@ -41,6 +41,27 @@ describe('a row led and passed over', () => {
     await t.perform('go(t__shop_door,t__shop)');
     await t.perform('go(t__shop_door,t__green)');
     expect(four(t)).toContain(way);
+  });
+  it('gives even the first ordinary way a rest after repeated choices in place, keeping a way out', async () => {
+    const t = await start(`
+      Place hall "the hall" is room at 0, 0 indoors.
+      Place yard "the yard" is room at 1, 0 outdoors.
+      Place tower "the tower" is room at 2, 0 indoors.
+      Passage gate "the gate" is door between hall and yard.
+      Passage stair "the stair" is door between hall and tower.
+      Company party "You" of 1 at hall.
+      Goal false.`);
+    const ways = () => four(t).filter(l => /tower|yard/.test(l));
+    expect(ways()).toHaveLength(2);
+    const first = ways()[0]!;
+    for (let i = 0; i < LedUnchosen.after + 1; i++) { await t.perform('wait(party)'); }
+    for (let i = 0; i < LedUnchosen.after; i++) {
+      expect(ways()).toHaveLength(1);
+      expect(ways()).not.toContain(first);
+      expect(rest(t)).toContain(first);
+      await t.perform('wait(party)');
+    }
+    expect(ways()).toContain(first);
   });
   it('never takes the followed aim\'s own step out of the four', async () => {
     const t = await start(`
