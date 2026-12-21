@@ -529,6 +529,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: kyrie
+          ref: d0bf0b920b13a41c688644c46b2b196f32b136ad
           sparse-checkout: |
             /*
             !/assets/
@@ -545,10 +546,6 @@ jobs:
       - run: bun scripts/teleplay.ts --gold 80 --world s0 --as human/warrior/Wenna --out listening/wenna
       - uses: actions/upload-artifact@v4
         with: { name: wenna, path: kyrie/listening/*.txt }
-      - name: Trace both seven-trip policies on this revision
-        run: |
-          bun scripts/arrival-diagnostic.ts original
-          bun scripts/arrival-diagnostic.ts remembered
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
