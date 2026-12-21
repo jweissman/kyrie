@@ -383,16 +383,12 @@ this help the player forget the interface and become interested in what happens 
   what a page offers, the rules, data, the gold, forecasts, fights or lives gets a green full-lane run of its own
   (`gh workflow run ci.yml --ref <branch>`) before it is queued, compared against main's same lane before a red is
   blamed on it. Main's nightly is read every morning as main's health: a red nightly is a red main for the slice.
-  This rule was written down on 7, 16 and 26 December and lost each time; until the queue enforces it
-  (doc/dev/workflow.md, "The rules learned"), it is the lead's to hold. `scripts/support`
+  Before stacking, the queue checks the submitted commits and warns on a red scheduled nightly. Missing
+  full-suite evidence for gameplay leaves the queue intact (exit 5, doc/dev/workflow.md). `scripts/support`
   names every tool in one word (`worktree`, `heavy`, `gate`, `stack`, `queue`, `queue-add`, `rebase`, `finish`, `guard`,
   `red`). Give every git-changing command a guarded `cd <worktree> || exit 1`.
   doc/architecture/features.json merges by key (a merge driver, scripts/landing/features-merge.ts, main's value on a
   clash); worktree.sh, land.sh and stack.sh write the generated files (bootstrap-artifacts.sh) themselves (OR-7780).
-- **Full branch CI before gameplay lands** (r4 handoff). For player, runtime, Kyr, world or game data edits,
-  push the branch and run `gh workflow run ci.yml --ref <branch>`. Queue its head after the full suite passes.
-  The queue checks the submitted heads before stacking. Missing evidence leaves the queue intact (exit 5).
-  A red scheduled nightly warns so that repairs can still land. A red push still stops the queue as above.
 - **Gates:** a gate is the runner's exit status, read in its own call before committing; never a grep for "N fail".
   Guard spec paths (`test -n "$f" &&`): a bare `bun test` is the whole suite. Check a spec name is free before writing
   one. Never read `process.env` at module load in shared src.

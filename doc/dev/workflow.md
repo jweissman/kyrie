@@ -345,8 +345,13 @@ cd /var/tmp/kyrie/<a worktree> || exit 1; scripts/landing/queue.sh --watch /var/
   once. A batch that fails its gate is taken again, one line at a time, so that the failing line is named.
 - **After a red:** if a landing leaves main red, the queue marks the line `red` and stops (exit 4). A person mends or
   reverts it, then restarts the queue.
-- **What the queue does not read:** the nightly, or a full run on the branch. A queue line that would break the full
-  suite lands green on push CI and turns the nightly red (section 8).
+- **Branch evidence.** Before stacking, the queue checks each submitted head against the merge base with
+  origin/main. Changes to player, runtime, Kyr, world, canon, game data or browser play code need a green
+  dispatch of ci.yml at that commit with every suite shard present and green. The check covers each input
+  branch. The combined and rebased tree still goes through the local gate and main's push CI. A missing or
+  incomplete run stops the queue before it edits the file (exit 5). Dispatch the full run and restart the queue
+  once it passes. A hand-picked batch gives each listed commit separately, so prefer a single tested branch
+  head for a series. A red scheduled nightly on main warns here to keep the repair path open.
 
 ### Reading CI
 
@@ -533,8 +538,8 @@ as words only. The written rows are the next revision's work.
 
 | # | Rule | State | Mechanism, or where it is written |
 |---|---|---|---|
-| 1 | Main's push CI is not the full suite: a change to the gold, forecasts, fights, lives, rows, presentation, rules or data goes green on a dispatched full-lane run (`ci.yml --ref <branch>`) before it is queued | **Written** | handoff-r4.md; retro-2026-12-16.md; retro-2026-12-07.md; landing.md (full.sh). finish.sh and full.sh exist, but queue.sh does not require them. |
-| 2 | Read the nightly every morning; a red nightly is a red main for the slice | **Written** | retro-2026-12-16.md. queue.sh reads only the push run. STATUS.md's head shows the gates' readings, not the suite's reds. |
+| 1 | Main's push CI is not the full suite: a change to the gold, forecasts, fights, lives, rows, presentation, rules or data goes green on a dispatched full-lane run (`ci.yml --ref <branch>`) before it is queued | **Enforced** | scripts/landing/evidence.ts checks the submitted revisions before queue.sh stacks them. |
+| 2 | Read the nightly every morning; a red nightly is a red main for the slice | **Partly** | The queue warns on a red scheduled night. The nightly reports failed gate stages in STATUS.md. The lead still reads the failed jobs. |
 | 3 | Work single-file, or nearly: parallel builders collide in the hot files (told-contract.ts, bugs.md, timings.json, ratchets.json) | **Written** | AGENTS.md (one builder at a time, the owner, 26 December); retro-2026-12-07.md; handoff-r4.md. The merge drivers soften the collisions. |
 | 4 | A cancelled CI job is unknown, never green | **Written** | retro-2026-12-16.md, postscript |
 | 5 | Never land onto a red main, except a mend | **Enforced** | queue.sh stops before a line while main's push run is red, unless the tag is `mend…` |
@@ -580,13 +585,11 @@ as words only. The written rows are the next revision's work.
 | 45 | Rerun the failed jobs before believing a red | **Written** | handoff-r4.md |
 | 46 | Pins assert properties, not exact labels, so content changes cost little | **Written** | retro-2026-12-28.md. The told and gold contracts are the model. |
 
-**For the next revision.** The 28 December retro asks for rules 1 and 2 to become mechanisms first:
+The nightly writes the gate verdict from the funnel into the health page and STATUS.md together.
+A dispatch of selected jobs cannot clear the full night's verdict. The report names failing stages.
+Individual shard logs remain in the run.
 
-- the queue refuses a presentation, rules, data or gold change without a green full-lane run on its branch;
-- the queue warns or holds while main's last nightly is red;
-- the morning nightly's reds are written into STATUS.md's head.
-
-After those, the cheapest mechanisms would be:
+The next candidates for automation are:
 
 - a check that a hand edit raises no ratchet against origin/main (rules 10 to 12);
 - a quarantine-fields spec (rule 16);
