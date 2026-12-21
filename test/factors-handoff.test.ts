@@ -9,7 +9,8 @@ import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
 
-// An authored -> generated -> persistent -> authored handoff (doc/imbar/04-authorability.md). The Long Man's
+// An authored -> generated -> persistent -> authored handoff
+// (doc/imbar/04-authorability.md (archived: docs-prune-2026-12-28)). The Long Man's
 // steward sells
 // bronze to a barge; the world's own factor of the Founders' Exchange (cast by Deem, placed by the assembler) takes
 // the lot into her keeping; her carter sends it south on a run of his own while the company is elsewhere; and Low

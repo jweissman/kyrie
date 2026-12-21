@@ -244,3 +244,25 @@ what is asked is a wanted scenario in doc/features/. The owner's own words are i
 - `doc/design/{research-2026-12-14-light-sound.md,research-abilities-and-the-world-2026-11-26.md,scene-fivefold-2026-12-12.md,sonic-2026-12-12.md}`
 - `doc/design/{spectrum-atmosphere-2026-11-29.md,spectrum-lessons-2026-11-29.md,study-2026-11-29-procgen-lineage.md,teleplays/,ten-star-ideas.md}`
 - `doc/design/{tethys-mode-2026-12-14.md,worked-example-2026-12-10-fading-hero.md,worldbuilding-record.md}`
+
+### Kyr's design notes and reviews
+
+The language's directions, designs and dated reviews. The language as it is: [the bible](BIBLE.md) §7,
+packages/kyr-lang/doc/manual/ and reference/ (kept); its open work in the registers. The corpus anatomy
+(reviews/2026-12-01-corpus-anatomy.md) stays: test/small/kyr-corpus-census reads it.
+
+- `packages/kyr-lang/doc/design/`
+- `packages/kyr-lang/doc/reviews/{2026-10-30-if-fitness-and-affordances.md,2026-11-19-authorability.md,2026-11-29-the-little-language.md}`
+- `packages/kyr-lang/doc/reviews/{2026-12-08-one-transition-algebra-code-review.md,kyr-lang-consolidated-audit-and-resolutions-2026-12-02.md}`
+- `packages/kyr-lang/doc/reviews/{kyr-lang-initial-code-impressions-2026-12-02.md,kyr-lang-language-research-cycle-2026-12-02.md}`
+
+### Imbar's notes
+
+The Imbar pass's audit, history, reviews, treatments, workbook, engine spec, hand-off, playtests and patches. The canon
+is its data (data/imbar/); its series bible stays at doc/imbar/14-bible.md (the ruling adventures were revised against,
+cited by a feature file and specs) and its friction at doc/imbar/friction.md; its findings were filed as rows.
+
+- `doc/imbar/{00-README.md,01-audit.md,02-history.md,03-editorial-review.md,04-authorability.md,05-dossiers.md,06-workbook.md,07-voyage.md}`
+- `doc/imbar/{08-treatment-the-slack.md,09-the-slack-as-adventure.md,10-exchange.md,11-technical-report.md,12-relationships.md,13-critique-and-status.md}`
+- `doc/imbar/{15-lore-ledger.md,16-critical-review.md,17-the-ring.md,18-engine-spec.md,19-sea-region.md,20-handoff.md,calling-portability.md,companies.md}`
+- `doc/imbar/{diffs/,playtests/}`

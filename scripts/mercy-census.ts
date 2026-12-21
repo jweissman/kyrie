@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// The command census, Mercy's first spike (OR-2157; packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md):
+// The command census, Mercy's first spike (OR-2157;
+// packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md (archived: docs-prune-2026-12-28)):
 // every command any client sends parses as a Mercy expression (kyr-lang's Mercy.ohm) and prints back unchanged
 // (MercyCommands). Read from what clients send and what the engine offers them to send: sent: every act line of the
 // warrior's golden walk and the cold plays' kept lines (mission-22/golden, cold) offered: every row the warrior's walk

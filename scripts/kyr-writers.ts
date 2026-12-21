@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
-// The writers' census (OR-2155; packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md: "nothing but an author
+// The writers' census (OR-2155;
+// packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md (archived: docs-prune-2026-12-28): "nothing but an
+// author
 // and the compiler reads or writes Kyr text"): the engine's files that write World Kyr as text for the parser to read
 // back (a generator's `Relation …`, `Observe … at …`, ` Topic … with …` in a string), by how many declarations each
 // writes, and the templates (.kyrt) it fills. A generator should declare its values (ModuleSource), the silver form,

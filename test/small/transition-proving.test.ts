@@ -9,7 +9,8 @@ import { FightCapabilities } from '../../src/fight-capabilities';
 import type { Fighter } from '../../src/model';
 import { Tiny } from '../support/tiny';
 
-// Kyr's transition IR proved on the ground-up note's three cases (packages/kyr-lang/doc/design/ground-up-kyr.md, §19;
+// Kyr's transition IR proved on the ground-up note's three cases
+// (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28), §19;
 // the lead's answers: state stays facts and measures and a capability returns changes; a command only selects and
 // invokes a declared transition; the first path is the portal stone's counterweight): a World change needing either
 // of two means, a Heal-style Effect operation, and invoke(target), each through the one lifecycle (Transitions) and

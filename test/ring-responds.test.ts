@@ -5,7 +5,8 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Ring } from './support/ring';
 import { GeneratedWorld } from './support/generated';
 
-// The ring answers what the company has exposed (doc/imbar/17-the-ring.md, the table of responses). Each interference
+// The ring answers what the company has exposed (doc/imbar/17-the-ring.md (archived: docs-prune-2026-12-28), the table
+// of responses). Each interference
 // is something its own people see; each answer is a fact in the world that outlasts the visit and survives a reload.
 type World = Awaited<ReturnType<typeof Ring.world>>;
 const F = (id: string) => `factors__${id}`;

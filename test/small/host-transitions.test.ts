@@ -3,7 +3,8 @@ import { World } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { HostTransitions } from '../../src/campaign/host-transitions';
 
-// The host runs transitions (packages/kyr-lang/doc/design/ground-up-kyr.md §19, step 8; success criteria 1 and 6;
+// The host runs transitions (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28) §19, step
+// 8; success criteria 1 and 6;
 // the language lane's brief, lang4-1201 item 2): the change of a thing by one of its own changes (change_thing, the
 // counterweight's) is offered by its transition's plan and committed by its commit, not by its Operator's Requires
 // tested and its On success applied. The oracle is the Operator's path, run beside it at every offer and commit

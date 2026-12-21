@@ -359,7 +359,7 @@ paying for a service (the carter's two coins) is not treasure.
 **Mercy** holds the setting's macros and phrases. `data/rules/scene.mercy` defines the parenthesised acts a scene may
 use (`Phrase gold(who, n) reads "+{n} gold"`); `voices.mercy` defines `Macro voice(…)`, used as `Use voice(…) as id.`
 Add a phrase when many scripts would otherwise write the same Kyr; see
-[direction-2026-11-29-mercy.md](../../packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md).
+packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28).
 
 **Placing a situation in a world.** A scenario record in `data/scenarios/` says what a situation needs and binds it:
 

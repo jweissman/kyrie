@@ -3,7 +3,9 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ModuleParser, VocabularyContext, type Module } from 'kyr-lang';
 
-// An act's place (OR-2601; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md, "The act's place"): `Action lift
+// An act's place (OR-2601;
+// packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28), "The act's place"):
+// `Action lift
 // "Lift" at weir` is the Action form's commonest guard said once. The parser lowers it to the four conditions an author
 // had written out (able(actor), company(actor), at(actor, site), at(actor, weir)) before the act's own Requires, nested
 // as a written conjunction is, so that the act is the act it was; with no parameters written, the act's are (actor:

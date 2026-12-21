@@ -5,7 +5,8 @@ import { PlayerView } from '../src/presentation/player-view';
 import { Ring } from './support/ring';
 import { GeneratedWorld } from './support/generated';
 
-// The Ring as a player meets it in a drawn world (the play-through in doc/imbar/playtests/ring-and-lamp-player.md): the
+// The Ring as a player meets it in a drawn world (the play-through in
+// doc/imbar/playtests/ring-and-lamp-player.md (archived: docs-prune-2026-12-28)): the
 // signposts that send a company to the next country, the lieutenant who is still in his store long enough to be asked,
 // the Principal met by walking up his ladder (a warning running, as no `put` makes it), and each nerve's answer to
 // being shown the three ranks: he runs, he buys, he stands for an hour, or his own lieutenant has gone over.

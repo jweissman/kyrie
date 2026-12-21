@@ -4,7 +4,8 @@ import { Tiny } from '../support/tiny';
 import { Runner } from '../../src/cli/runner';
 import { HostTransitions } from '../../src/campaign/host-transitions';
 
-// Command Kyr selects and invokes (packages/kyr-lang/doc/design/ground-up-kyr.md §6.1, the note's decision 7 and
+// Command Kyr selects and invokes (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28)
+// §6.1, the note's decision 7 and
 // success criterion 6; the language lane's brief, lang4-1201 item 3): for the family the host runs through the IR
 // (change_thing), the player's command (the page's row), the runner's command (its line) and an invocation an author
 // writes (a Mercy act naming the transition and its arguments) are one Invocation, invoke(transition, args): the act

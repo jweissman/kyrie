@@ -2,7 +2,8 @@ Module thrume "Thrume" {
   Description "What each of the company makes of the country, by what they are: the ranger on the snow of the hold-yard, the cleric among the sleepers and over the Smith-Master's bones, the warrior in a hall that was never built for war.".
 
   // The preset party is not a set of declared people, so it has no Remarks of its own. What a rule can ask of a member is
-  // their calling, and print their name (doc/imbar/11-technical-report.md, 11.6). Each is said once, by whoever the
+  // their calling, and print their name (doc/imbar/11-technical-report.md (archived: docs-prune-2026-12-28), 11.6).
+  // Each is said once, by whoever the
   // company has of the calling; a company without one has nobody to notice, and must notice it itself.
   Relation heardTracks(group). Relation heardWalls(group).
   Relation heardStreet(group). Relation heardNiches(group). Relation heardHammers(group).

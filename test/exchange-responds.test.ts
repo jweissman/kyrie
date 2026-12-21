@@ -9,7 +9,8 @@ import { GeneratedWorld } from './support/generated';
 import { Kept } from './support/kept';
 import { Played } from './support/played';
 
-// The Founders' Exchange as an opponent (doc/imbar/10-exchange.md): a Deem-cast organisation whose factor knows what is
+// The Founders' Exchange as an opponent (doc/imbar/10-exchange.md (archived: docs-prune-2026-12-28)): a Deem-cast
+// organisation whose factor knows what is
 // said at her table and what her carter and hands see, and answers by what she has: a lot got out of the way, a hand
 // posted, a coin offered, a rival's word at the inn bought or the yard closed. What she does outlasts the visit and is
 // read by other adventures.

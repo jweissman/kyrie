@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { KyrCommand, KyrInterpreter, type KyrDice, type Module, type World } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// Kyr's reference interpreter (OR-2221; packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md,
+// Kyr's reference interpreter (OR-2221;
+// packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md (archived: docs-prune-2026-12-28),
 // packages/kyr-lang/doc/reference/semantics.md): a module, a World and an act to the next World and a trace of why, on
 // the language alone. Its hello-world is a room, a key and a door (packages/kyr-lang/src/examples/door.kyr), checked
 // and run by bin/kyrie kyr; its semantics are the two lamps' (lamps.kyr). And it is the oracle Kyrie's runtime is held

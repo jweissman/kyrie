@@ -24,7 +24,8 @@ export interface KyrTrace {
 // A text read: the module, or what is wrong with it, at its line where the language knows it.
 export type KyrChecked = { module: Module; notes: string[] } | { error: string; line?: number; column?: number };
 
-// Kyr's reference interpreter (OR-2221; packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md): a module, a
+// Kyr's reference interpreter (OR-2221;
+// packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md (archived: docs-prune-2026-12-28)): a module, a
 // World and an act to the next World and a trace of why, standing on the language alone and knowing nothing of any
 // host. Its semantics, which a host's runtime is held to (packages/kyr-lang/doc/reference/semantics.md): - a module
 // begins in the world its Initially changes make, its rules then fired to rest (KyrRest); - an act is offered for each

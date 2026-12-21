@@ -1,7 +1,8 @@
 import { Transitions, type Invocation, type Operator, type Transition, type TransitionContext, type World }
   from 'kyr-lang';
 
-// The host's acts run through Kyr's transition IR (packages/kyr-lang/doc/design/ground-up-kyr.md §5 and §19, step 8;
+// The host's acts run through Kyr's transition IR
+// (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28) §5 and §19, step 8;
 // success criteria 1 and 6): a family of the kernel's acts is offered by the IR's plan (ground, require, resolve, plan,
 // admit) and committed by its commit, not by its Operator's Requires tested and its On success applied. Its Operator
 // stays what the act offers (its words, time and cost: the declaration's metadata, decision 5); its meaning is the

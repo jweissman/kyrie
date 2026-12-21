@@ -3,7 +3,8 @@ import { Journey } from '../src/session/journey';
 import { ProvincePlay } from './support/province-play';
 import type { CreatureGenerationContext } from '../src/content';
 
-// Calling-keyed voices, wherever a module is installed (doc/imbar/calling-portability.md). A module's rules name its
+// Calling-keyed voices, wherever a module is installed
+// (doc/imbar/calling-portability.md (archived: docs-prune-2026-12-28)). A module's rules name its
 // own installation's `<module>__calling_cleric`; the party's `hasCalling` facts had named only the LAST installed
 // module's, so `hasCalling(?m, calling_x)` fired in a one-module campaign and never in a drawn world. A member is now
 // of their calling under every module's name for it (CreatureFacts.callings, a463c3f9; M19-100), and the voices the

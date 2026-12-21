@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { MercyMacros, ModuleParser, VocabularyContext, type Module } from 'kyr-lang';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 
-// Mercy's macros (OR-2461's second proving case; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape
+// Mercy's macros (OR-2461's second proving case;
+// packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28)): a shape
 // of World Kyr written once with typed holes, used by name (`Use … as <id>.`), expanded into World's declarations as
 // the module is made, each traced to its use. Proved on a fragment and the kernel's empty vocabulary: a use makes
 // exactly the module its rule written out makes (its names and spans the use's, a record of the expansion beside it),

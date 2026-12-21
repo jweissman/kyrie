@@ -143,7 +143,8 @@ Feature: Authoring forms and their lint
       conformed module distinct types, an installed instance apart from a campaign's, each function taking the
       narrowest it needs, nothing added to what is serialized | the language track's gate 3, phase views (the external
       architecture review of 5 December; the analyst's consolidated audit of 2 December, Resolution 6.2:
-      packages/kyr-lang/doc/reviews/kyr-lang-consolidated-audit-and-resolutions-2026-12-02.md), filed by OR-7951
+      packages/kyr-lang/doc/reviews/kyr-lang-consolidated-audit-and-resolutions-2026-12-02.md (archived: docs-prune-2026-12-28)),
+      filed by OR-7951
     When: M22-beta, Instruments
     Status: closed (8 Dec, record-1214, on f526d3ed7 of 4 Dec): ModulePhases (packages/kyr-lang/src/module-phases.ts)
       brands ParsedUnit, BoundUnit and ConformedModule, a fresh and a cached parse are each a ConformedModule

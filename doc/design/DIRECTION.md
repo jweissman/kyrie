@@ -139,7 +139,8 @@ obstacle; the narration is plain text.
 
 ## 5. Kyr, Mercy and authoring
 
-The language audit of 2 December (`packages/kyr-lang/doc/reviews/kyr-lang-consolidated-audit-and-resolutions-2026-12-02.md`,
+The language audit of 2 December
+(`packages/kyr-lang/doc/reviews/kyr-lang-consolidated-audit-and-resolutions-2026-12-02.md (archived: docs-prune-2026-12-28)`,
 arriving on main; it supersedes as an assessment the two reports beside it) judges Kyr a serious language core whose
 remaining weakness is the compiler's and the author's coherence, not execution. Its path, in order:
 
@@ -153,13 +154,16 @@ remaining weakness is the compiler's and the author's coherence, not execution. 
   machines (OR-6501). Each lift removes private relations and keeps behaviour identical.
 - **next** The scene script: prose apart from code, an adventure's specs in its adventure, a studio sketched.
   Authoring, 1 December (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)).
-- **next** Mercy: commands, an ontology and macros. [Mercy, 29 November](../../packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md).
+- **next** Mercy: commands, an ontology and macros. Mercy, 29 November
+  (packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28)).
 - **held** Then, by the audit: Scene re-measured; one direct silver construction path; `kyr fmt`, a generated
   reference and `kyr explain`; an incremental author service. No new parser, no competing IR, no package rewrite in
   beta.
 - **held** Three Kyrs in medallion layers, and Kyr as a product of its own.
-  [Three Kyrs](../../packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md), [Kyr as a product](../../packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md),
-  28 November; the earlier review, [the little language](../../packages/kyr-lang/doc/reviews/2026-11-29-the-little-language.md).
+  Three Kyrs (packages/kyr-lang/doc/design/direction-2026-11-28-two-kyrs.md (archived: docs-prune-2026-12-28)), Kyr as a
+  product (packages/kyr-lang/doc/design/direction-2026-11-28-kyr-product.md (archived: docs-prune-2026-12-28)),
+  28 November; the earlier review, the little language
+  (packages/kyr-lang/doc/reviews/2026-11-29-the-little-language.md (archived: docs-prune-2026-12-28)).
 - **held** What abilities should do, and modules giving the language its words.
   Ability wishlist, 26 November (doc/design/direction-2026-11-26-ability-wishlist.md (archived: docs-prune-2026-12-28)).
 - **held** Transformations of resources, forms, spells and professions.

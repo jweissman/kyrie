@@ -6,7 +6,8 @@ import { TextHash } from './text-hash';
 import type { Parts } from './declaration-parses';
 import type { MacroArgument, MacroExpansion, MacroLibrary, MacroUse } from './vocabulary';
 
-// Mercy's macros (OR-2461's second proving case; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a shape
+// Mercy's macros (OR-2461's second proving case;
+// packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28)): a shape
 // of World Kyr written once with typed holes, used by name from World (`Use`; MacroUses), and expanded into World's
 // declarations before the module is made, so that the compiler sees only World Kyr. Mercy reads a macro's name, its
 // holes and where its body begins and ends; the body is World's, read by World once filled: Macro voice(place: place,

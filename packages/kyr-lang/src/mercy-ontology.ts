@@ -1,7 +1,8 @@
 import * as ohm from 'ohm-js';
 import mercy from './Mercy.recipe.json';
 
-// An ontology as Mercy reads it (OR-2461; packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md): a setting's
+// An ontology as Mercy reads it (OR-2461;
+// packages/kyr-lang/doc/design/direction-2026-11-29-mercy.md (archived: docs-prune-2026-12-28)): a setting's
 // forms of declaration, each with typed fields, and the instances a text writes of them, checked against their forms at
 // their lines. The language knows only the meta-model (a form, its fields, their types: a string, an integer, or an
 // instance of another form); every word of the setting is the ontology's. Its first reader is the Atlas (a setting's

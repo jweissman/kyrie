@@ -4,7 +4,8 @@ import table from './kyr-coverage.json';
 import { ModuleActions } from './module-actions';
 import { ModuleParser } from './module-parser';
 
-// Who executes a field of the language's silver (packages/kyr-lang/doc/design/ground-up-kyr.md, §2.5 and Phase 0):
+// Who executes a field of the language's silver
+// (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28), §2.5 and Phase 0):
 // - reference: the reference interpreter (KyrInterpreter) runs it;
 // - lowered: it is made into other declarations as the module is read, which are what anything runs;
 // - projection: words or a label a page shows, which nothing need execute;
