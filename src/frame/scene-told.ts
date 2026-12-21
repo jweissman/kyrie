@@ -6,7 +6,6 @@ import { Illumination } from '../ui/illumination';
 import { Typography } from '../presentation/typography';
 import { Words } from '../presentation/words';
 import { ToldLines } from '../presentation/told-lines';
-import { SpeechTurns } from '../presentation/speech-turns';
 import { Sure } from '../presentation/sure';
 
 // What the scene tells, in the order it is told, composed once by the engine for every client (OR-2413: the painted
@@ -17,7 +16,7 @@ import { Sure } from '../presentation/sure';
 // company came, in a line (the glance), its legs the journey part's; dark: the dark's note, where a
 // light is had and the company has none to hand; happened: what came of what was done (its exchange, and the lines a
 // plain client says of it at the budget's room: ToldLines), said where it was done where the company stands, unsaid
-// what of it the glance leaves to the place; life: a sign of life now (a danger whole, else its first sentence);
+// what of it the glance leaves to the place; life: a sign of life now, as the glance gives it;
 // setting: the place at rest (the glance's lines, who and what is about, what is held for a deliberate look); place
 // and presence: the place and who is about it where there is no glance, recalled by its first sentence while something
 // is done in it; goal: the first goal, unless the opening said it; changed: what has changed since the company was
@@ -135,16 +134,14 @@ export class SceneTold {
     ];
   }
   // A sign of life now, unless the place has told it already (the Stormy Horn's hiring line, told with the place and
-  // again here): a danger whole, with whether how a fight would go is said on the attack led with; else its first
-  // sentence, the one the scene's budget counts (SceneBudget: three in all).
+  // again here): a danger carries whether the attack led with already says how the fight would go.
   private static life({ leaf, subjects }: ToldOf): Extract<ToldPart, { kind: 'life' }> | undefined {
     const g = leaf.glance!, life = g.life;
     if (!life) { return undefined; }
-    const told = leaf.situation.map(t => Typography.curl(t));
+    // A sign can join several of the setting's sounds. The setting already owns that whole
+    // passage, including any part held for a closer look (OR-7265).
+    const told = leaf.situation.map(t => Typography.curl(t)).join(' ');
     if (!life.danger && told.includes(Typography.curl(life.text))) { return undefined; }
-    // Nor where what it would say is in the place's telling as drawn, a line of it or within one (OR-7265: on the
-    // stair under the fallen stones "Your foot finds the edge of a ledge." stood two lines under the paragraph that
-    // said it, a sign of life joined of the place's own lines and told again by its first sentence).
     const drawn = (leaf.glanced?.situation ?? leaf.situation).map(t => Typography.curl(t)).join(' ');
     const subject = life.subject ? subjects.find(x => x.id === life.subject) : undefined;
     const ids = { ...life.id ? { id: life.id } : {}, ...life.subject ? { subject: life.subject } : {} };
@@ -153,10 +150,9 @@ export class SceneTold {
       return { kind: 'life', text: life.text, ...ids, danger: true, ...reckoned ? { reckoned: true } : {},
         ...this.sure(leaf, [life.text]) };
     }
-    // What someone says is said whole, never cut to its first sentence (the owner's narratology, 1 December: speech
-    // verbatim in every client; OR-4914): the doing before the words had stood alone, the words dropped.
-    const spoken = SpeechTurns.spans(Typography.curl(life.text)).some(s => s.quoted);
-    const text = spoken ? life.text : this.first(life.text);
+    // Keep the observation the glance selected, as the terminal does (OR-4914). A gesture and the
+    // words it leads into are one observation, whether or not its author used quotation marks.
+    const text = life.text;
     if (drawn.includes(Typography.curl(text))) { return undefined; }
     return { kind: 'life', text, ...ids, ...this.sure(leaf, [text]) };
   }

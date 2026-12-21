@@ -26,6 +26,8 @@ describe('the stair in the dark', () => {
     const said = told.flatMap(p => p.kind === 'setting' ? p.lines : p.kind === 'life' ? [p.text] : []).flatMap(sentences);
     expect(said).toContain('Your foot finds the edge of a ledge.');
     expect(said).toContain('Somewhere above you the wind moves in the stones.');
+    expect(told.flatMap(p => p.kind === 'setting' ? p.held ?? [] : []))
+      .toContain('Far below, water drips into water.');
     expect(said.filter((s, i) => said.indexOf(s) !== i)).toEqual([]);
   });
 });

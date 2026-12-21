@@ -15,7 +15,7 @@ export class EngineWordFamilies {
       + '__z<n>_strike, _traveller, a numbered band member, temper_…@, a tract\'s id, an epithet after a comma, inn '
       + 'and shrine, a spell of light, a level that rises): wants the kind declared where it is made' },
     'speech-by-words': { class: 'semantic', why: 'quotation marks in mixed prose still decide the speech '
-      + 'paragraphs and whether to keep a whole passage (OR-5203)' },
+      + 'paragraphs and the delivery of a response (OR-5203)' },
     'row-by-label': { class: 'semantic', why: 'SceneModel decides whether to keep the addressee in a short '
       + 'label by matching the words of the choice.' },
     'name-in-words': { class: 'semantic', why: 'whether words name someone, by a name found in them (Acquainted, '
@@ -111,7 +111,6 @@ export class EngineWordFamilies {
     ['src/presentation/prose-lint.ts', /re\.exec\(text\)/, 'word-review'],
     ['src/presentation/said-by.ts', /matchAll\(quote\)/, 'speech-by-words'],
     ['src/presentation/spoken.ts', /SpeechTurns\.spans/, 'speech-by-words'],
-    ['src/frame/scene-told.ts', /SpeechTurns\.spans/, 'speech-by-words'],
     ['src/presentation/speech-prose.ts', /SpeechTurns\.spans/, 'word-review'],
     ['src/presentation/scene.ts', /whom\.test\(c\.label\)/, 'row-by-label'],
     ['src/presentation/scene.ts', /__z\\d\+_/, 'kind-by-name'],
