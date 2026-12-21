@@ -359,7 +359,7 @@ SCENE IN THE PIT at pit
 // Kell bound with his own belt does not walk anyone anywhere (OR-8902: a gold-ignorer on gemobegi had tied him, and
 // was walked out by him): one of Morrow's riders lets the company out, and Kell, untied, watches it go.
 * Climb out past Morrow's rider [when you are caged and the grate is unbolted and Kell is taken; 20 minutes]
-    *On the cellar steps Kell sits rubbing his wrists. He spits as you pass. At knifepoint the rider marches you out to {road}.*
+    *Kell sits rubbing his wrists on the steps. He spits as you pass. The rider leaves you at {road}.*
     (Kell is free) (you are let out)
 * Feel through the straw [once; 5 minutes; about: Old straw, a foot deep. Toll-dodgers slept on it.]
     *Under the straw your hands find a coil of rope, plaited from straw and rag. You sling it over your shoulder.*
