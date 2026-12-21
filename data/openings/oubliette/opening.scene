@@ -270,7 +270,7 @@ o_miller: Aled Hale is roped to his own wheel-shaft. Cut him loose.; when you ha
 o_gear: Your gear lies in a heap by the wheel-shaft. Take it back.; when you have seen the cellar and your gear lies in the heap and not you slipped out and the heap is not yet gathered and Morrow is unbeaten and the cellar is safe to search; toward the cellar
 o_bar: Aled's iron bar hangs on the wheel-shaft. It would lift the race-grating over Wenna.; when the rats are dealt with and the bar is still on the shaft and Wenna is in the pit and you are in the mill and Morrow is still to reckon with; toward the cellar
 o_wenna: Wenna is under the race-grating. Lever it up with the iron bar.; when you have the iron bar and you are without Wenna and Wenna is in the pit and you are in the mill and the company has room and Morrow is still to reckon with; toward the cellar
-o_rats: Rats the size of cats stand on the race-edge, over the grating that shuts Wenna in. Drive them off.; when the rats are in the cellar and you are in the mill and not the rats are dealt with and the rats are alive and not the rats are routed; toward the cellar
+o_rats: Rats the size of dogs stand on the race-edge, over the grating that shuts Wenna in. Drive them off.; when the rats are in the cellar and you are in the mill and not the rats are dealt with and the rats are alive and not the rats are routed; toward the cellar
 o_bell: The bell-rope runs up to the yard gate. One pull, and Morrow's riders wake. Cut it.; when the rats are dealt with and your gear is back and the bell-rope comes next and not the bell-rope is cut and Morrow holds the mill and you are in the mill; toward the alarm-bell rope
 o_yard: Captain Morrow keeps the mill yard. Stop him before noon.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill and it is before noon; toward the yard
 o_yard_late: Captain Morrow keeps the mill yard, and a noose hangs from the wheel. Stop him.; when the bell-rope is cut and you have yet to see the yard and Morrow holds the mill and you are in the mill and it is noon; toward the yard
@@ -334,9 +334,9 @@ ALED HALE: Aled Hale, the miller at the ford (in the cellar)
     a human warrior, with a light flail; he; peaceable, stoic
     seen when Aled is still bound and Aled is roped in the cellar: Aled Hale is roped to his own wheel-shaft.
 THE RACE RATS: the race rats, the rats of the millrace, fat on the mill's grain (nowhere)
-    two rats of the first level; territorial; yields; worth 20 experience
+    two midden rats of the first level; territorial; yields; worth 20 experience
     arrives in the cellar when you are in the cellar and you are ready to fight
-    warns: Two rats the size of cats come up out of the race, squealing.
+    warns: Two rats the size of dogs come up out of the race, squealing.
     comes: The rats come at your ankles, all together.
     pleads: The rats slide back into the race and are gone.
 ---

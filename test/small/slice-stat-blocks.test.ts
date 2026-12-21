@@ -59,6 +59,9 @@ describe('the reference slice\'s fights, by the SRD\'s stat blocks', () => {
   it('fields the SRD\'s breeds in the woods: the wolves of the hollow and the old boar', () => {
     expect(kinds).toEqual(expect.arrayContaining(['wolf/grey', 'boar/wild']));
   });
+  it('fields dire rats in the millrace', () => {
+    expect(kinds).toContain('rat/midden');
+  });
   it('meets each kind\'s SRD block in structure and resolution, or owes it by a row', () => {
     const faithful = (k: string) => !!CreatureFidelity.map[k] && CreatureFidelity.faithful(CreatureFidelity.row(k));
     const unfaithful = kinds.filter(k => !faithful(k));

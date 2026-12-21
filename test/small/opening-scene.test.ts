@@ -145,8 +145,6 @@ describe('an opening in scene form', () => {
     expect(climb).toContain('Description "Wet stone up to the grate. A fall costs the hour.".');
     expect(source).not.toMatch(/Relation \w+_done\(/);
   });
-  // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is
-  // written in Kyr; a calling after an ancestry, and a kind alone, as before.
   // What Aled says of the yard is said only while it is so (OR-8802, a cold play: cut loose after Morrow was penned and
   // his riders gone, he had still said they slept in the barn and Morrow stood alone in the yard).
   it('has Aled tell of the sleeping riders only while Morrow holds the yard and the bell can ring', async () => {
@@ -159,9 +157,13 @@ describe('an opening in scene form', () => {
     expect(told).toMatch(/at\(captain, yard\)/);
     expect(told).toMatch(/state\(bellrope, taut\)/);
   });
+  // A breed before its kind (OR-8129): `two midden rats` lowers to the kind and its variant, as Variant midden is
+  // written in Kyr; a calling after an ancestry, and a kind alone, as before.
   it('reads a breed before its kind in a cast entry', async () => {
-    const path = 'data/openings/oubliette/opening.scene', text = readFileSync(path, 'utf8');
-    const bred = text.replace('two rats of the first level', 'two midden rats of the first level');
+    const path = 'data/openings/oubliette/opening.scene', bred = readFileSync(path, 'utf8');
+    const text = bred.replace('two midden rats of the first level', 'two rats of the first level');
+    expect(text).not.toBe(bred);
+    expect(bred.match(/rats the size of dogs/gi)).toHaveLength(2);
     const [plain, breed] = await Promise.all([text, bred].map(async t =>
       DeclaredLines.text((await SceneModules.lower([path], [t], NodeBundleSource.shared))[0]!)));
     expect(breed).toMatch(/Person rats "the race rats" nowhere \{[^}]*Numbers 2\.\s+Species rat\.\s+Variant midden\./);
