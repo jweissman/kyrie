@@ -260,7 +260,7 @@ describe("the oubliette's knot", () => {
     expect(j.offers('Tell Morrow the silver lies in the toll-pit')).toBe(true);
     expect(j.offers('Attack')).toBe(true);
     await played(j, [['Tell Morrow he has no right to the mill', 'pass']], broken);
-    expect([has(j, 'talked'), has(j, 'beaten'), has(j, 'penned')]).toEqual([true, false, false]);
+    expect([has(j, 'talked'), has(j, 'beaten'), j.holds('captured', 'party', 'oubliette__captain')]).toEqual([true, false, false]);
     expect(at(j, 'oubliette__captain')).not.toBe('region__s1_oubliette_yard');
     expect(j.holds('knows', 'party', 'oubliette__reeve')).toBe(true);
     // Talked round, he rides off whole: the loss is the law's, and whom he answers to still deals with the company.
@@ -273,9 +273,9 @@ describe("the oubliette's knot", () => {
     const j = await begin(), broken: string[] = [];
     await yard(j, broken);
     await played(j, [['Tell Morrow the silver lies in the toll-pit', 'pass']], broken);
-    expect([has(j, 'penned'), has(j, 'talked'), has(j, 'beaten')]).toEqual([true, false, false]);
+    expect([j.holds('captured', 'party', 'oubliette__captain'), has(j, 'talked'), has(j, 'beaten')]).toEqual([true, false, false]);
     expect(at(j, 'oubliette__captain')).toBe('region__s1_oubliette_pit');
-    expect(has(j, 'caged', 'oubliette__captain')).toBe(true);
+    expect(j.holds('captured', 'oubliette__captain', 'party')).toBe(false);
     // His riders carry it to the one who paid for the ride (OR-9160).
     expect([turned(j), j.holds('knows', 'party', 'oubliette__shut')]).toEqual([true, true]);
     resolved(j);
@@ -311,7 +311,7 @@ describe("the oubliette's knot", () => {
     await played(j, ['Cut the bell-rope', 'Up to the mill yard'], broken);
     expect(Glanced.of(j.session).glance.acts.find(a => a.continues)?.label).toMatch(/^Down to the wheel-race cellar/);
     await fight(j, broken);
-    expect([has(j, 'beaten'), has(j, 'caged'), at(j, 'party')]).toEqual([false, true, 'region__s1_oubliette_pit']);
+    expect([has(j, 'beaten'), j.holds('captured', 'oubliette__captain', 'party'), at(j, 'party')]).toEqual([false, true, 'region__s1_oubliette_pit']);
     expect(turned(j)).toBe(false);
   }, 60000);
   // Paid with the toll-silver, Morrow rides off with it, and the one who paid for his ride has a third: the company
@@ -614,7 +614,7 @@ describe("the careful reader's fourth run, replayed", () => {
     saw(/fights for pay/, !j.screen().people.some(p => /roped/.test(p.name)));
     await walk.played('Up to the mill yard'); await walk.fought('Tell Morrow he has no right', ToldWalk.idle, 'fail');
     // Dropped back in the pit: the one aim says the frontier (OR-10156).
-    saw(j.check('caged(party)'), /^The bolt is shot over the pit[^|]*$/.test(j.screen().aims!.map(a => a.text).join('|')));
+    saw(j.holds('captured', 'oubliette__captain', 'party'), /^The bolt is shot over the pit[^|]*$/.test(j.screen().aims!.map(a => a.text).join('|')));
     await walk.played('Ask Wenna what now', 'Wait and watch', 'Rest six hours', "Climb out past Morrow's rider");
     // Wenna's word and grief, the rest said broken and no hour the clock denies (OR-10156, OR-10157, OR-10159); set
     // down where the line says, the debt told as it binds, the hanging's word (OR-10154).

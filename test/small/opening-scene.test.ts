@@ -20,7 +20,10 @@ describe('an opening in scene form', () => {
     expect(census.missing).toEqual([]);
     expect(census.privateReads).toEqual([]);
     const flags = census.privateRequirements.map(r => r.flag);
-    expect(flags.length).toBeLessThanOrEqual(25);
+    expect(flags.length).toBeLessThanOrEqual(22);
+    for (const gone of ['caged', 'penned', 'sheltered']) { expect(flags).not.toContain(gone); }
+    const trap = mill.actions.find(a => a.id === 'tell_morrow_the_silver_lies_in_the_toll_pit')!;
+    expect(trap.success).toContainEqual({ kind: 'assert', call: ModuleWriter.call('captured', 'actor', 'captain') });
     expect(flags).not.toContain('kellTaken');
     expect(flags).not.toContain('ruseFailed');
     const ambush = mill.actions.find(a => a.id === 'take_kell_as_he_steps_off_the_ladder')!;
