@@ -44,6 +44,18 @@ describe('the tally-board', () => {
     expect(T.n(t, 'quantity', 'party', 'gold')).toBe(30 + job.pay);
     expect(T.labels(t).some(label => label.startsWith('Tell Finnan the work'))).toBe(false);
   });
+  it('names the coin actually paid for the standing bounty, including the warden’s double share', async () => {
+    for (const [rank, pay] of [[1, 4], [3, 8]] as const) {
+      const t = await T.start(T.quiet, 61, ['Initially Set oak_owed(party) to 4.',
+        `Initially Set rankIn(party, oak_co) to ${rank}.`]);
+      await t.play('?^Claim from Finnan');
+      expect(T.n(t, 'quantity', 'party', 'gold')).toBe(61 + pay);
+      const receipt = `Finnan counts ${pay} coin out of the Company's box.`;
+      expect(t.campaign.history.at(-1)?.response).toBe(receipt);
+      expect(T.told(t)).toContain(`${pay} coin`);
+      expect(T.n(t, 't__oak_owed', 'party')).toBe(0);
+    }
+  });
   it('always has work: a job chalked, then the next, and the standing bounty once they are done', async () => {
     const t = await T.start();
     const jobs = TownTally.jobs(T.town(T.quiet));
