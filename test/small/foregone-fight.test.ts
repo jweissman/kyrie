@@ -8,9 +8,8 @@ import type { Asking } from '../../src/cli/terminal-input';
 // A foregone fight is one act (the first blind playtest, 14 November: six rounds of a fight the game had called
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
 // nothing, unless it turns; a fight of any danger is the player's, turn by turn. The terminal and the page's host read
-// the one rule (Foregone). A warrior of the tenth level in a cellar with a rat, and one of the second with an owlbear:
-// "no match" wants a lower bound of nine in ten on winning (FightOdds), which a second-level warrior bitten and
-// bleeding now and then by a rat does not reach.
+// the one rule (Foregone). The SRD rat's accurate bite can leave a wound even against a tenth-level warrior, so its
+// fair reckoning remains turn by turn; an owlbear against a second-level warrior remains beyond them.
 const cellar = (foe: string, level = foe === 'rat' ? 10 : 2) => Tiny.start(`
   Place cellar "the cellar" is room at 0, 0.
   Person foe "${foe === 'rat' ? 'a rat' : 'an owlbear'}" at cellar { Role "what is in the cellar". Species ${foe}. }
@@ -18,12 +17,13 @@ const cellar = (foe: string, level = foe === 'rat' ? 10 : 2) => Tiny.start(`
   party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level }] });
 const attack = (t: Tiny) => PlayerView.choices(t.campaign).find(r => r.action.schema === 'attack')!.choice;
 describe('a foregone fight', () => {
-  it('is reckoned so for a rat, and not for an owlbear', async () => {
+  it('keeps the accurate rat turn by turn, and does not forego an owlbear', async () => {
     const rat = await cellar('rat'), ogre = await cellar('owlbear');
-    expect(Foregone.is(rat.screen, attack(rat).id)).toBe(true);
+    expect(rat.screen.people.find(p => p.id === 't__foe')?.reckoning?.danger).toBe('fair');
+    expect(Foregone.is(rat.screen, attack(rat).id)).toBe(false);
     expect(Foregone.is(ogre.screen, attack(ogre).id)).toBe(false);
   });
-  it('is fought through in the terminal without a turn asked of the player', async () => {
+  it('asks the player for a turn against the rat', async () => {
     const t = await cellar('rat'), asked: string[] = [], label = attack(t).name;
     const answers = [label], input = { close: () => undefined, ask: async (q: string) => {
       asked.push(q); return answers.shift() ?? 'q';
@@ -31,8 +31,9 @@ describe('a foregone fight', () => {
     const log = console.log, table = console.table;
     console.log = () => undefined; console.table = () => undefined;
     try { await Terminal.play(t.session, { input }); } finally { console.log = log; console.table = table; }
-    // The scene's question, then the scene's again after the fight: no turn of it was asked.
+    // The scene's question, then the turn-by-turn fight's action prompt.
     expect(asked).toHaveLength(2);
-    expect(t.session.campaign.readout.creatures.find(c => c.id.startsWith('t__foe'))?.state.hp ?? 0).toBeLessThanOrEqual(0);
+    expect(asked[1]).toContain('Action number or name');
+    expect(t.session.campaign.readout.creatures.find(c => c.id.startsWith('t__foe'))?.state.hp).toBe(1);
   });
 });
