@@ -1,3 +1,8 @@
+import { GoldFollower } from './support/gold-follower';
+import { Walked } from './support/walked';
+import { Undertakings } from '../src/presentation/undertakings';
+import { EngineHost } from '../web/engine/engine-host';
+import type { Frame } from '../src/creation/protocol';
 import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
@@ -77,4 +82,26 @@ describe('the reference start, Iscoed', () => {
     await j.play('Set the pawl in its socket and wind the sea-gate shut');
     expect(Iscoed.aims(j)).toMatch(/Tell the reeve/);
   }, 180000);
+});
+
+describe('the gold through the ravine', () => {
+  it('leads the drove company on Iscoed from the spider to the service ladder', async () => {
+    const host = new EngineHost(() => undefined);
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'iscoed', origin: 'drove', opening: 'ravine',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    const steps: string[] = [];
+    for (let i = 0; i < 10 && f.screen.place.id !== 'region__s1_ravine_gallery'; i++) {
+      const aim = Undertakings.followed(host.played!.campaign), g = f.leaf.glance;
+      const pick = GoldFollower.pick(f);
+      console.log('LED', JSON.stringify([aim?.id, aim?.toward, g?.lead, g?.continuance, pick?.command,
+        g?.acts.map(a => [a.choice, a.why, a.continues])]));
+      if (!pick?.command) { break; }
+      if (aim && g?.continuance?.kind === 'step') { steps.push(g.continuance.witness); }
+      f = await Walked.fought(host, pick.command);
+      if (!GoldFollower.rows(f).length) { f = await host.handle({ kind: 'unbind' }) as Frame; }
+    }
+    expect(steps).toContain('ravinegroundgave__spider/0:Attack');
+    expect(steps).toContain('exit:region__s1_ravine_gallery');
+    expect(f.screen.place.id).toBe('region__s1_ravine_gallery');
+  }, 120000);
 });
