@@ -169,7 +169,7 @@ Module hhg "The House That Grows" {
   Person riggers "the Knot House riggers" at nowhere {
     Role "three Netters in harness, with belaying-pins, sent down to find who cut the knot". Ancestry human. Calling warrior. Level 2. Numbers 3. Pronouns they.
     Temperament proud.
-    Warns "Three Netters in harness come along the net toward the hatch with belaying-pins in their hands, and the one in front says, quite loudly, 'Floor-dirt. Cut a knot from the wrong side. That's a hand, in the Knot House, or a fee, or the ledge.' Another adds, 'Isele wants a word. She says it would be a short one.'".
+    Warns "Three Netters in harness come along the net toward the hatch with belaying-pins in their hands, and the one in front says, quite loudly, 'Floor-dirt. Cut a knot from the wrong side. That's a hand, in the Knot House, or a fee, or the ledge.' Another adds, 'Isele wants a word. She says it would be a short one.'" said by riggers.
     Pleads "The riggers drop their pins on the net and put their hands up, one of them holding on to a stay with his teeth.".
   }
   Initially Set tribute(riggers) to 4.

@@ -4,10 +4,10 @@ Module quittance "Quittance" {
   Person tithe_burners "the Tithe men" at skelter_room {
     Role "six men with oil-cans, a handcart and a foreman who has done this before". Ancestry human. Calling warrior. Level 3. Numbers 6. Pronouns they.
     Temperament territorial.
-    Warns "The handcart stops at the mouth of the lane. The foreman looks at you, and at the lit windows behind you, and at his men, and for a moment you can see him arithmetic: six against whatever you are. 'Condemned,' he says, without hope. 'By order. We're to abate it by midnight. You're in the way of an abatement.'".
-    Comes "The foreman puts down his can and picks up a billet of ash. 'Right,' he says. 'All of you, then,' and the six come at you across the black ground with their oil swinging.".
+    Warns "The handcart stops at the mouth of the lane. The foreman looks at you, and at the lit windows behind you, and at his men, and for a moment you can see him arithmetic: six against whatever you are.", "'Condemned,' he says, without hope. 'By order. We're to abate it by midnight. You're in the way of an abatement.'" said by tithe_burners.
+    Comes "The foreman puts down his can and picks up a billet of ash.", "'Right,' he says. 'All of you, then,' and the six come at you across the black ground with their oil swinging." said by tithe_burners.
     Flinches "The Tithe men give ground, and then give more; the handcart goes over on its side, and the oil spreads on the stones in a long slow fan that nobody dares to strike a light near.".
-    Pleads "'It's not the money,' says the foreman, flat on his back with a hand held up. 'It's that they know where I live.'".
+    Pleads "'It's not the money,' says the foreman, flat on his back with a hand held up. 'It's that they know where I live.'" said by tithe_burners.
     Refuge skelter_room.
     Lair cinder_ward.
   }

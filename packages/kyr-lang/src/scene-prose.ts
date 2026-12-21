@@ -1,3 +1,4 @@
+import { SceneCast } from './scene-cast';
 import { SceneScript } from './scene-script';
 import type { Beat } from './scene-types';
 import { SceneVoice } from './scene-voice';
@@ -19,7 +20,8 @@ export class SceneProse {
       const told = { CAST: /^(?:joins|warns|comes|pleads|arrives|greets|farewell):\s*(.+)$/, WAYS: /^shut:\s*(.+)$/,
         THINGS: /^\w+:\s*(.+)$/ }[page.kind as string];
       if (told) {
-        return page.beats.flatMap(b => {
+        return page.beats.flatMap((b, i) => {
+          if (page.kind === 'CAST' && SceneCast.cry(page.beats[i - 1], b)) { return this.told(b, rows, false); }
           const said = b.kind === 'plain' ? told.exec(b.text) : null;
           return said ? [{ ...this.at(rows, b.line, said[1]!, 'narration'), text: said[1]! }] : [];
         });

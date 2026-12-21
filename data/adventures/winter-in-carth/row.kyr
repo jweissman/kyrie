@@ -99,8 +99,8 @@ Module gaunt "A Winter in Carth" {
   Person woodmen "the Wood-reeve's woodmen" at wood_edge {
     Role "three woodmen in leather with billhooks, keeping the Bishop's Wood". Ancestry human. Calling warrior. Level 2. Numbers 3. Pronouns they.
     Temperament proud.
-    Warns "Three woodmen step out from the holly with billhooks on their shoulders. 'Dead-wood right's suspended,' says the biggest, quite pleasantly. 'By order. Four shillings and we never saw you, for an hour; or back to the Levels; or we can be assessed together, all four of us, for a brawl, which is two pains each and worth it on a cold day.'".
-    Pleads "The woodmen back off into the holly with their hands up. 'All right,' says the biggest. 'All right. Take your sticks. It's not our wood either.'".
+    Warns "Three woodmen step out from the holly with billhooks on their shoulders.", "'Dead-wood right's suspended,' says the biggest, quite pleasantly. 'By order. Four shillings and we never saw you, for an hour; or back to the Levels; or we can be assessed together, all four of us, for a brawl, which is two pains each and worth it on a cold day.'" said by woodmen.
+    Pleads "The woodmen back off into the holly with their hands up.", "'All right,' says the biggest. 'All right. Take your sticks. It's not our wood either.'" said by woodmen.
   }
   Initially Set tribute(woodmen) to 4.
   Rule woodmen_gone when woodOpened(thackray) and at(woodmen, wood_edge) { Assert at(woodmen, limbo). }

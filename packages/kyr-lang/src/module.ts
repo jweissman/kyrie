@@ -34,6 +34,8 @@ export interface ExitDefinition {
 export interface Entity {
   creatureId?: string; id: string; type: string; name: string; space?: PlaceDefinition; exit?: ExitDefinition;
   effect?: string;
+  // A warning, onslaught or plea that carries its voices into a rule through a bound fact.
+  lines?: EventLine[];
   // What a place is called by a company that does not know the fact naming it ("a lone tower").
   alias?: { name: string; until: string };
   // Who someone is while something holds, the first that does, instead of who they are otherwise.

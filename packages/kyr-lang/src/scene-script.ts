@@ -176,7 +176,7 @@ export class SceneScript {
   private static speech(this: void, start: Node, speaker: Node, parentheticals: Node, rest: Node): Beat {
     const [words, tail] = rest.children[3]!.children as [Node, Node];
     return { kind: 'speech', line: SceneScript.at(start), guards: SceneScript.guards(start.children[1]!),
-      speaker: speaker.sourceString.trim(),
+      speaker: speaker.sourceString.trim(), ...rest.children[1]!.sourceString === ':' ? { colon: true as const } : {},
       parentheticals: parentheticals.children.map(p => p.sourceString.trim().slice(1, -1).trim()),
       words: words.sourceString.trim(), ...SceneScript.tail(tail) };
   }

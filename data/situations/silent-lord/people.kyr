@@ -48,7 +48,7 @@ Module silent_lord "The silent lord" {
   }
   Person doorward "the door-ward" at hall {
     Role "a man-at-arms in the castellan's colours, set at the foot of the solar stair". Ancestry human. Calling warrior. Level 2. Temperament territorial. Pronouns he. Guards solar_stair.
-    Warns "The man-at-arms at the foot of the solar stair puts his halberd across it. 'The castellan sees no one unsent for,' he says. 'Go back, or be asked to.'".
+    Warns "The man-at-arms at the foot of the solar stair puts his halberd across it.", "'The castellan sees no one unsent for,' he says. 'Go back, or be asked to.'" said by doorward.
   }
   Person captive "the prisoner" at oubliette {
     Role "a man in the oubliette, who says he is the king's rider". Ancestry human. Calling ranger. Level 2. Peaceable. Manner grim. Pronouns he.
@@ -69,7 +69,7 @@ Module silent_lord "The silent lord" {
   }
   Person night_guard "the night sentries" nowhere {
     Role "two men of the garrison on the walls after dark". Ancestry human. Calling warrior. Numbers 2. Level 1. Temperament territorial. Pronouns they. Lair walk.
-    Warns "Two sentries on the wall-walk turn together as you come up the steps, spears coming down. 'Halt,' says one, 'and say who sent you up here at this hour.'".
+    Warns "Two sentries on the wall-walk turn together as you come up the steps, spears coming down.", "'Halt,' says one, 'and say who sent you up here at this hour.'" said by night_guard.
   }
   Initially Set encounterXp(night_guard) to 60.
   Person gatewatch "the gate-watch" at gatehouse {

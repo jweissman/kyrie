@@ -1,5 +1,4 @@
 import { Narration } from '../../src/presentation/narration';
-import { SaidBy } from '../../src/presentation/said-by';
 import { RuleWords } from '../../src/narrative/rule-words';
 import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
@@ -40,6 +39,27 @@ class Gate {
 }
 
 describe('what came of an act, typed', () => {
+  it('binds identical warnings to the person whose warning the rule used', async () => {
+    const t = await start(`
+      Place gate "the gate" is room at 0, 0.
+      Company party "You" of 1 at gate.
+      Person nell "Nell" at gate { Role "keeper". Ancestry human. Peaceable.
+        Warns "'Hold!' is cut in the stone.", "'Wait!'" said by nell. }
+      Person robin "Robin" at gate { Role "porter". Ancestry human. Peaceable.
+        Warns "'Hold!' is cut in the stone.", "'Wait!'" said by robin. }
+      Relation rang(group).
+      Action ring(actor: group) "Ring" { Requires true. On success { Assert rang(actor). } }
+      Rule echo when rang(party) and warning(nell, ?w) says "{?w}" { Retract rang(party). }
+    `, { horizon: ['inhabitants'] });
+    await t.perform('t__ring');
+    const heard = RuleWords.said(t.campaign.history.at(-1)!).filter(p => p.id.startsWith('t__echo@'));
+    const [, lines] = RuleWords.parted(t.campaign.module, JSON.parse(JSON.stringify(heard)));
+    expect(lines).toMatchObject([
+      { kind: 'event', text: "'Hold!' is cut in the stone." },
+      { kind: 'speech', text: "'Wait!'", by: 'Nell' },
+    ]);
+    expect(lines[0]).not.toHaveProperty('by');
+  });
   it('keeps each event speaker even when words coincide and the stage direction quotes a sign', async () => {
     const t = await Tiny.start(`
       Place gate "the gate" is room at 0, 0.
@@ -61,7 +81,7 @@ describe('what came of an act, typed', () => {
       { source: 'rule:t__echo', kind: 'event', text: "'Hold!' is cut in the gate." },
       { source: 'rule:t__echo', kind: 'speech', text: 'Wait.', by: 'Robin' },
     ]);
-    expect(SaidBy.parted(lines[1]!, new Map([[lines[1]!.text, 'Nell']]))).toEqual([lines[1]!]);
+    expect(lines[1]).not.toHaveProperty('by');
   });
   it('gives a roll its die and need, and the page draws the die from them', async () => {
     const t = await Gate.plead('fail');

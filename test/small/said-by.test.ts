@@ -1,44 +1,48 @@
 import { describe, expect, it } from 'bun:test';
 import { SpeechOwed } from '../../src/presentation/speech-owed';
-import { SaidBy } from '../../src/presentation/said-by';
-import { ModuleParser } from 'kyr-lang';
+import { RuleWords } from '../../src/narrative/rule-words';
+import { ModuleParser, ModuleWriter } from 'kyr-lang';
 
 // An Event `said by` someone (OR-7919): its quoted words are their speech, what is around them the event it is; a line
 // with no declared speaker is as it was, never guessed from the prose. And an act's press (OR-7921) is read from Kyr.
 describe('speech said by a declared speaker', () => {
-  const by = new Map([['Boots on the grate. ‘Light down there? Good!’ The boots go away.', 'Captain Morrow']]);
+  const module = ModuleParser.parse(`Module m "M" {
+    Entity party: group "You".
+    Entity morrow: person "Captain Morrow".
+    Event boots when true "Boots on the grate.", "‘Light down there? Good!’" said by morrow, "The boots go away.".
+    Goal false.
+  }`);
   it('parts a line into its event and the speaker\'s words', () => {
-    const line: { kind: string; text: string; by?: string } = { kind: 'event',
-      text: 'Boots on the grate. ‘Light down there? Good!’ The boots go away.' };
-    expect(SaidBy.parted(line, by))
-      .toEqual([{ kind: 'event', text: 'Boots on the grate.' },
-        { kind: 'speech', text: '‘Light down there? Good!’', by: 'Captain Morrow' },
-        { kind: 'event', text: 'The boots go away.' }]);
+    const rule = module.rules!.find(r => r.id === 'boots')!;
+    const [, lines] = RuleWords.parted(module, [{ id: rule.id, text: rule.say!, lines: rule.lines! }]);
+    expect(lines).toMatchObject([{ kind: 'event', text: 'Boots on the grate.' },
+      { kind: 'speech', text: '‘Light down there? Good!’', by: 'Captain Morrow' },
+      { kind: 'event', text: 'The boots go away.' }]);
   });
   it('leaves a line with no declared speaker whole', () => {
-    const line = { kind: 'event', text: 'A man’s voice, overhead: ‘Rats.’' };
-    expect(SaidBy.parted(line, by)).toEqual([line]);
+    const text = 'A man’s voice, overhead: ‘Rats.’';
+    expect(RuleWords.parted(module, [{ id: 'noise', text }])[1]).toEqual([{ kind: 'event', text, source: 'rule:noise' }]);
   });
   it('does not give a quotation in an unsigned event to the person being asked', () => {
     const line = { kind: 'event' as const, text: '‘Beware’ is cut in the stone.' };
-    expect(SaidBy.parted(line, by)).toEqual([line]);
+    expect(RuleWords.parted(module, [{ id: 'sign', text: line.text }])[1]).toMatchObject([line]);
     const lines = [line, { kind: 'telling' as const, text: 'Nell answers the bell.' },
       { kind: 'speech' as const, by: 'Nell', text: 'Come in.' }];
     expect(SpeechOwed.told(lines, { id: 'nell', name: 'Nell' }).lines).toEqual(lines);
   });
-  it('follows the declared combat relation even when another fact has a conventional name', () => {
-    const module = ModuleParser.parse(`Module m "M" {
-  Entity party: group "You".
-  Entity nell: person "Nell".
-  Entity cry: fact "'Hold!'".
-  Entity nell_warning: fact "'Run!'".
-  Initially Assert warning(nell, cry).
-  Goal false.
-}`);
-    const by = SaidBy.of({ module },
-      { combat: [{}] } as Parameters<typeof SaidBy.of>[1]);
-    expect(by.get('‘Hold!’')).toBe('Nell');
-    expect(by.has('‘Run!’')).toBe(false);
+  it('keeps the speaker on the warning alone when another fact has identical words', () => {
+    const book = ModuleParser.parse(`Module m "M" {
+      Entity party: group "You".
+      Person nell "Nell" nowhere { Role "a keeper". Warns "'Hold!'" said by nell. }
+      Entity cry: fact "'Hold!'".
+      Goal false.
+    }`);
+    const warning = book.initial.find(c => c.kind === 'assert' && c.call.name === 'warning');
+    const fact = warning?.kind === 'assert' && warning.call.args[1];
+    expect(book.entities.find(e => e.id === fact)?.lines).toEqual([{ text: "'Hold!'", by: 'nell' }]);
+    expect(book.entities.find(e => e.id === 'cry')?.lines).toBeUndefined();
+    const read = ModuleParser.parse(ModuleWriter.write(book));
+    expect(read.entities.find(e => e.id === fact)?.lines).toEqual([{ text: "'Hold!'", by: 'nell' }]);
   });
   it('reads said by on an Event and a press on an act', () => {
     const m = ModuleParser.parse(`Module m "M" {

@@ -119,8 +119,8 @@ Module quittance "Quittance" {
     State ds_auditing blocking "At the head of the Last Stair three glass men stand between the furnaces, with their ledgers open.".
     Guards furnace_hearth.
     Temperament proud.
-    Warns "The three glass men turn together, with a sound like a drawer of cutlery. The first of them holds out a glass hand, palm up. 'Papers,' it says, in the voice of someone who has been saying it for ninety-four years. 'Or the fee. Six. Or the audit.'".
-    Comes "The glass men close their ledgers, all together, with a sound like three doors. 'Audit,' they say, and come down the Row.".
+    Warns "The three glass men turn together, with a sound like a drawer of cutlery. The first of them holds out a glass hand, palm up.", "'Papers,' it says, in the voice of someone who has been saying it for ninety-four years. 'Or the fee. Six. Or the audit.'" said by ds_glassmen.
+    Comes "The glass men close their ledgers, all together, with a sound like three doors.", "'Audit,' they say, and come down the Row." said by ds_glassmen.
   }
   Initially Set tribute(ds_glassmen) to 6.
   Initially Assert ds_apologist(ottoline). Initially Assert ds_apologist(garrity).

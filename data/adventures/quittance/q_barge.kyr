@@ -56,9 +56,9 @@ Module quittance "Quittance" {
   }
   Person bg_sons "Skell's sons" at skell_yard {
     Role "three of Skell's crew, not all of them his sons". Ancestry human. Calling warrior. Level 1. Numbers 3. Temperament territorial. Pronouns they.
-    Warns "A bucket goes over with a sound like a bell, and the bunkhouse door opens. The cards stop. Three men are standing on the quay with boat-hooks and the slow, unhurried look of people who have been woken for the right reason. 'That is a private tarpaulin,' says the largest. 'Say a good reason before the watch is out, or say good night.'".
-    Comes "'Over the side with them,' says the largest, and Skell's sons come at you across the yard with their boat-hooks low.".
-    Pleads "The largest of Skell's sons lets his hook go on the stones. 'Enough,' he says. 'Enough. Take your jars. Take your look. Skell can pay for his own tarpaulin.'".
+    Warns "A bucket goes over with a sound like a bell, and the bunkhouse door opens. The cards stop. Three men are standing on the quay with boat-hooks and the slow, unhurried look of people who have been woken for the right reason.", "'That is a private tarpaulin,' says the largest. 'Say a good reason before the watch is out, or say good night.'" said by bg_sons.
+    Comes "'Over the side with them,' says the largest, and Skell's sons come at you across the yard with their boat-hooks low." said by bg_sons.
+    Pleads "The largest of Skell's sons lets his hook go on the stones.", "'Enough,' he says. 'Enough. Take your jars. Take your look. Skell can pay for his own tarpaulin.'" said by bg_sons.
     Refuge skell_loft.
   }
   Person bg_grindle "Nan Grindle" at salvor_yard {

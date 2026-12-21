@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 34 |
+| semantic | 33 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -146,18 +146,17 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/ui/screen-model.ts:216: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
 - src/ui/screen-model.ts:317: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
 
-### semantic: speech-by-words (2)
-
-quotation marks in mixed prose still decide the speech paragraphs and the delivery of a response (OR-5203)
-
-- src/presentation/said-by.ts:39: `for (const m of text.matchAll(quote)) {`
-- src/presentation/spoken.ts:61: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
-
 ### semantic: row-by-label (1)
 
 SceneModel decides whether to keep the addressee in a short label by matching the words of the choice.
 
 - src/presentation/scene.ts:117: `const asked = whom.test(c.label) ? c.label`
+
+### semantic: speech-by-words (1)
+
+quotation marks in mixed prose still decide the delivery of a response (OR-5203)
+
+- src/presentation/spoken.ts:61: `if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {`
 
 ### formatting: shaping (34)
 
@@ -284,7 +283,7 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 - src/presentation/doable-journeys.ts:110: `const to = /^travel:(.+)$/.exec(command ?? '')?.[1];`
 - src/presentation/doable-journeys.ts:168: `: (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, ma`
 - src/presentation/fold.ts:87: `return (g?.acts ?? []).filter(a => !local || !a.choice.startsWith('travel:'))`
-- src/presentation/glance.ts:150: `const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');`
+- src/presentation/glance.ts:144: `const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');`
 - src/presentation/held-acts.ts:41: `if (!pull.choice.startsWith('follow:')) { return new Set(); }`
 - src/presentation/held-acts.ts:64: `if (a.command?.startsWith('travel:')) { return a.command.slice('travel:'.length); }`
 - src/presentation/held-acts.ts:70: `const row = rows.find(r => r.choice.startsWith('follow:'));`
@@ -475,3 +474,18 @@ to name a country even when the two facts share no words. A topic that also open
 begins an undertaking keeps its own place. NewsFold carries the grounds through nested questions
 without reading their labels. test/small/town-knows-less follows a missing cart to news of a flooded
 bridge and keeps a personal question whose command has the old distant spelling. 36 reads fall to 34.
+
+## What Morrow says when he yields (OR-9547)
+
+Warns, Comes and Pleads take the same parts as Event. A rule that voices a bound fact gets that
+fact’s declared parts. The narrator never searches the cast for a matching quotation. A legacy
+description with no speaker stays whole. Morrow’s plea at the mill has a direction and a line
+of speech. test/small/opening-scene holds both, test/small/told-typed hears Nell even where
+Robin has identical words and test/small/said-by keeps the voice through a Kyr round trip.
+The count falls from 34 to 33. Mixed responses to a topic remain in Spoken.
+
+The combat conversion includes 48 passages in 22 sources. Joining each passage with a space
+reproduced its original words byte for byte. A PERSON page keeps the speaker of each scripted
+line, who may differ from the person being described. A direction that quotes words without
+naming a speaker stays narration. The remaining conversation delivery test in Spoken still
+reads punctuation.

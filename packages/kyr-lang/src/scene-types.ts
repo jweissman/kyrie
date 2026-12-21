@@ -8,7 +8,7 @@ export const sections: readonly PageKind[] = ['GLOSSARY', 'CAST', 'PLACES', 'WAY
 export interface SceneAct { text: string; line: number }
 interface Said { line: number; acts: SceneAct[] }
 export type Beat =
-  | Said & { kind: 'speech'; speaker: string; parentheticals: string[]; words: string; directions: string[];
+  | Said & { kind: 'speech'; colon?: true; speaker: string; parentheticals: string[]; words: string; directions: string[];
     guards: string[] }
   | Said & { kind: 'narration'; text: string; guards: string[] }
   | Said & { kind: 'acts'; link?: string }

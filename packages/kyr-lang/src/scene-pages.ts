@@ -1,3 +1,4 @@
+import { ModuleWriter } from './module-writer';
 import { SceneActs, type Lowered, type SceneWhere } from './scene-acts';
 import { StatementsInPlace } from './statements-in-place';
 import { SceneConditions } from './scene-conditions';
@@ -352,9 +353,11 @@ export class ScenePages {
       else { sections.at(-1)![1].push(b); }
     }
     for (const [word, beats] of sections.filter(([, beats]) => beats.length)) {
-      const told = SceneTold.told(beats, { ...at, who: 'party' }).text;
-      parts.push(`${word} ${this.quoted(told)}.`);
-      fields = fields && [...fields, PersonFields.words(word === 'Greets again' ? 'GreetsAgain' : word, told)];
+      const lines: import('./module').EventLine[] = [];
+      const told = SceneTold.told(beats, { ...at, who: 'party' }, lines).text;
+      const cry = ['Warns', 'Comes', 'Pleads'].includes(word) && lines.some(l => l.by) ? lines : undefined;
+      parts.push(`${word} ${cry ? ModuleWriter.passage(cry) : this.quoted(told)}.`);
+      fields = fields && [...fields, PersonFields.words(word === 'Greets again' ? 'GreetsAgain' : word, told, undefined, cry)];
     }
     const where = m[2] ?? 'nowhere', place = /^at\s+(\w+)$/.exec(where)?.[1];
     this.emit(at, page.line, SceneValues.person({ id: page.id, name: this.unquoted(m[1]!), where, lines: parts,

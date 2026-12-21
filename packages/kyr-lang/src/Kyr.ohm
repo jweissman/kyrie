@@ -72,7 +72,8 @@ Kyr <: KyrEffect {
   ChangeAt = "at" ident
   HurtsPart = "Hurts" "with" ident "when" ident "then" ident "."
   GuardsPart = "Guards" ident "."
-  Event = "Event" ident Anchor? "when" Predicate EventLine ("," EventLine)* RuleTeaches? EventTail
+  Event = "Event" ident Anchor? "when" Predicate ToldPassage RuleTeaches? EventTail
+  ToldPassage = EventLine ("," EventLine)*
   EventLine = string EventBy?
   EventBy = "said" "by" ident
   EventTail = "then" "{" Consequence* "}" -- effects
@@ -250,11 +251,12 @@ Kyr <: KyrEffect {
               | "nowhere" -- nowhere
   PersonArrival = "Arrives" ArrivalAt RoleWhen "."
   ArrivalAt = "at" ident
-  PersonPart = PersonArrival | PersonRole | PersonKnown | PersonRace | PersonSpecies | PersonVariant | PersonSeen | PersonCreature | PersonCount | PersonCalled | PersonWants | PersonTrait | PersonCarries | PersonClass | PersonLevel | PersonUses | PersonHorizon | StatePart | ChangePart | GuardsPart | PersonPeaceable | PersonProfession | PersonBackground | OffersPart | SellsPart | BuysPart | PersonTemperament | PersonManner | PersonPronouns | PersonAgain | PersonLeavesTo | PersonWords | PersonHaunt | PersonRemarks | PersonPersona
+  PersonPart = PersonArrival | PersonRole | PersonKnown | PersonRace | PersonSpecies | PersonVariant | PersonSeen | PersonCreature | PersonCount | PersonCalled | PersonWants | PersonTrait | PersonCarries | PersonClass | PersonLevel | PersonUses | PersonHorizon | StatePart | ChangePart | GuardsPart | PersonPeaceable | PersonProfession | PersonBackground | OffersPart | SellsPart | BuysPart | PersonTemperament | PersonManner | PersonPronouns | PersonAgain | PersonLeavesTo | PersonCry | PersonWords | PersonHaunt | PersonRemarks | PersonPersona
   PersonTemperament = "Temperament" ident "."
   PersonManner = "Manner" ident "."
   PersonPronouns = "Pronouns" ident "."
-  PersonWords = ("Warns" | "Arrives" | "Comes" | "Flinches" | "Pleads" | "Objects" | "Resents" | "Joins" | "Leaves" | "Greets" | "Farewell" | "Likeness") string RoleWhen? "."
+  PersonCry = ("Warns" | "Comes" | "Pleads") ToldPassage RoleWhen? "."
+  PersonWords = ("Arrives" | "Flinches" | "Objects" | "Resents" | "Joins" | "Leaves" | "Greets" | "Farewell" | "Likeness") string RoleWhen? "."
   PersonAgain = GreetsAgain RoleWhen? "."
   GreetsAgain = "Greets" "again" string
   PersonLeavesTo = "Leaves" LeavesTo RoleWhen? "."
@@ -413,7 +415,7 @@ Kyr <: KyrEffect {
   MeasureMost = "at" "most" integer
   Query = "Query" ident "(" ListOf<Parameter, ","> ")" "means" Predicate "."
   Verb = "Verb" ident "(" ListOf<Parameter, ","> ")" string "lowers" "to" Change "."
-  Entity = "Entity" ident ":" ident string MemberBinding? "."
+  Entity = "Entity" ident ":" ident ToldPassage MemberBinding? "."
   MemberBinding = "bound" "to" ident
   Initial = "Initially" Change "."
   Goal = "Goal" Predicate "."

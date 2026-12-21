@@ -80,7 +80,7 @@
   // first: walked on past, they let you go; stood up to, waited out, or turned on, they fight.
   Person {r} "two footpads" at {home} {
     Role "two hard-faced men with cudgels, who live off the road between the farms". Ancestry {folk}. Numbers 2. Level 1. Temperament territorial. Lair {home}.
-    Warns "Two men with cudgels step out of the hedge ahead and stand in the road. 'Far enough,' says one. 'Turn about, or come on and see.'".
+    Warns "Two men with cudgels step out of the hedge ahead and stand in the road.", "'Far enough,' says one. 'Turn about, or come on and see.'" said by {r}.
   }
   Initially Set encounterXp({r}) to 50.
   Rule {r}_comes when at(party, ?p) and (roams({r}, ?p) and fortune({r}, ?p) <= 12 or haunts({r}, ?p) and fortune({r}, ?p) <= 25) and rovedDay({r}) < day(clock) and not dark() and able({r})

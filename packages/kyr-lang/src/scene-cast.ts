@@ -1,3 +1,4 @@
+import { ModuleWriter } from './module-writer';
 import { SceneHeads } from './scene-heads';
 import { SceneNames } from './scene-names';
 import { SceneValues } from './scene-values';
@@ -39,10 +40,16 @@ export class SceneCast {
     if (!page) { return []; }
     return this.entries(file, page.beats, names).flatMap(e => this.person(e, { file, names }));
   }
+  // A cast heading uses a colon. After a warning, charge or plea the speaker's line uses a stop,
+  // as on a scene page. Its preceding direction and speech travel as one passage.
+  static cry(previous: Beat | undefined, next: Beat | undefined): Extract<Beat, { kind: 'speech' }> | undefined {
+    return previous?.kind === 'plain' && /^(warns|comes|pleads):/.test(previous.text)
+      && next?.kind === 'speech' && !next.colon ? next : undefined;
+  }
   private static entries(file: SceneFile, beats: readonly Beat[], names: SceneNames): Entry[] {
     const out: Entry[] = [];
     for (const b of beats) {
-      if (b.kind === 'speech' && b.words) {
+      if (b.kind === 'speech' && b.words && !this.cry(out.at(-1)?.parts.at(-1), b)) {
         const id = names.person(b.speaker);
         if (!id) { throw new Error(`${file.file}:${b.line}: ${b.speaker}: no one the front matter's cast names`); }
         const [name, ...role] = b.words.split(/,\s*/);
@@ -57,7 +64,21 @@ export class SceneCast {
     const { file } = by, place = e.at === 'nowhere' ? undefined : this.placed(e.at.replace(/^(in|on|at)\s+/, ''), e, by);
     const parts: Part[] = [...e.role ? [{ kyr: `Role ${JSON.stringify(e.role)}.`, field: PersonFields.role(e.role) }] : []];
     const initially: string[] = [];
-    for (const b of e.parts) {
+    for (let i = 0; i < e.parts.length; i++) {
+      const b = e.parts[i]!, cry = this.cry(b, e.parts[i + 1]);
+      if (cry && b.kind === 'plain') {
+        const id = by.names.person(cry.speaker);
+        if (!id || cry.acts.length || cry.guards.length || cry.parentheticals.length) {
+          throw new Error(`${file.file}:${cry.line}: expected the plain speech of a person in the cast`);
+        }
+        const word = this.lines[b.text.split(':')[0]!]!, before = b.text.slice(b.text.indexOf(':') + 1).trim();
+        const lines = [...before ? [{ text: before }] : [], { text: `'${cry.words}'`, by: id },
+          ...cry.directions.map(text => ({ text }))];
+        const words = ModuleWriter.passage(lines);
+        parts.push({ kyr: `${word} ${words}.`,
+          field: PersonFields.words(word, lines.map(l => l.text).join(' '), undefined, lines) });
+        i++; continue;
+      }
       const text = b.kind === 'plain' ? b.text : b.kind === 'speech' ? `${b.speaker}. ${b.words}` : '';
       // How they are seen near them, and while what holds (OR-8436): `seen when <words>: …` (theirs, <id>_seen), or
       // `seen <name> when <words>: …` (<id>_<name>), each an observation of them, its condition in the glossary's
