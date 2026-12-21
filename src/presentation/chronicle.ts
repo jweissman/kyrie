@@ -1,3 +1,4 @@
+import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import { type Change, ModuleWriter, ObservationText } from 'kyr-lang';
@@ -11,12 +12,12 @@ import type { ChronicleEntry } from './player-view';
 // What has happened, as the company has it: what it did, what it saw others do, the deadlines come and what it
 // noticed, told from the campaign's log (PlayerView.chronicle keeps it for each state of the game).
 export class Chronicle {
-  private static change(change: Change, labels: Map<string, string>): string {
+  private static change(change: Change, labels: Names): string {
     const call = { ...change.call, args: change.call.args.map(id => labels.get(id) ?? id) };
     return ModuleWriter.change({ ...change, call } as Change);
   }
   // Rebuilt from the authoritative event log, so it is identical after save/restore and in every host.
-  static of(campaign: Campaign, actor: string, labels: Map<string, string>): ChronicleEntry[] {
+  static of(campaign: Campaign, actor: string, labels: Names): ChronicleEntry[] {
     const entries: ChronicleEntry[] = [];
     const at = new Map<string, string>();
     for (const c of campaign.module.initial) {
@@ -65,7 +66,7 @@ export class Chronicle {
     return entries;
   }
   private static playerEntry(campaign: Campaign, event: CampaignEvent, previous: number, { labels, names }: {
-    labels: Map<string, string>; names: Parameters<typeof CombatPresenter.format>[1]; }): ChronicleEntry {
+    labels: Names; names: Parameters<typeof CombatPresenter.format>[1]; }): ChronicleEntry {
     const action = campaign.operator(event.action);
     const declared = action ? (event.result === 'success' ? action.success : action.failure) : [];
     return { at: previous, kind: 'player',

@@ -1,25 +1,39 @@
+import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
-import { EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
+import { KeptParts } from './kept-parts';
+import { type Observation, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
 import type { Campaign, CampaignEvent } from '../campaign/campaign';
 import type { PlayerSnapshot } from './player-view';
 import { VisitedPlaces } from './visited-places';
 import { Outcome } from './outcome';
 
+// The observations of the current installation, which can change without a new event in the log.
+// Only the source ids survive here. A history must not keep an old module alive after a placement joins.
+interface Sources {
+  lines: WeakRef<readonly Observation[]>; count: number;
+  sights: Set<string>; sounds: Set<string>; writings: Map<string, string | undefined>;
+}
+
 // What the company knows, and how: seen with its own eyes, found in a source, read, or heard from someone; and when
 // it learned it.
 export class CompanyKnowledge {
-  // The facts a sight of the view teaches (an observation's view sight: its bearing, how far off, what is seen): known
-  // by the view, never by "To the north, " in their words (OR-5201). Kept with what the log taught (learnt), so that
-  // it goes with the life (a cache keyed by the module had held a life let go).
-  private static sights(campaign: Campaign): Set<string> {
-    const kept = this.learnt.get(campaign.history);
-    if (kept?.sights) { return kept.sights; }
-    const made = new Set((campaign.module.observations ?? [])
-      .flatMap(o => o.view?.part === 'sight' && o.teaches ? [o.teaches] : []));
-    if (kept) { kept.sights = made; }
-    return made;
+  private static sources(campaign: Campaign): Sources {
+    const lines = campaign.module.observations ?? [], kept = KeptParts.keeping && this.learnt.get(campaign.history);
+    const was = kept && kept.sources;
+    if (was && was.lines.deref() === lines && was.count === lines.length) { return was; }
+    const sources: Sources = { lines: new WeakRef(lines), count: lines.length,
+      sights: new Set(), sounds: new Set(), writings: new Map() };
+    for (const o of lines) {
+      if (!o.teaches) { continue; }
+      if (o.view?.part === 'sight') { sources.sights.add(o.teaches); }
+      if (o.aspect === 'sound') { sources.sounds.add(o.teaches); }
+      // As with a search in declaration order, the first reading wins even if it names no document.
+      if (o.aspect === 'reading' && !sources.writings.has(o.teaches)) { sources.writings.set(o.teaches, o.about); }
+    }
+    if (kept) { kept.sources = sources; }
+    return sources;
   }
-  static of(campaign: Campaign, actor: string, labels: Map<string, string>): PlayerSnapshot['knowledge'] {
+  static of(campaign: Campaign, actor: string, labels: Names): PlayerSnapshot['knowledge'] {
     const world = campaign.world, learned = this.learned(campaign, actor), reached = this.reached(campaign, actor);
     // A fact with no words is a mark an author keeps (the brother knelt by the cart), not something to be told.
     // Nor what is over (stale: what was so and is no longer), let go from the Notes as the aims it gave are: a lead
@@ -27,7 +41,7 @@ export class CompanyKnowledge {
     // a drover freed held, the salt-pans fuelled going cold (FH-25).
     // Nor a wonder met (OR-440): its discovery is known and kept, but the thing is told where it stands, not carried as
     // a note (the first day's load, FH-25); the Book's own place for the wonders met is OR-460.
-    const spent = CompanyKnowledge.over(world), sights = this.sights(campaign);
+    const spent = CompanyKnowledge.over(world), sources = this.sources(campaign);
     const wonders = new Set(world.relates('wonder') ? world.related('wonder').map(r => r.args[1]!) : []);
     const known = EntityIndex.of(campaign.module.entities).ordered(world.related('knows', actor).map(r => r.args[1]!))
       .filter(e => e.name && !spent.has(e.id) && !wonders.has(e.id));
@@ -37,17 +51,17 @@ export class CompanyKnowledge {
       const seen = CompanyKnowledge.holds(world, 'witnessed', actor, e.id),
         read = CompanyKnowledge.holds(world, 'readIn', actor, e.id);
       const by = learned.get(e.id);
-      const own = !seen && !found && !read && !told && by ? this.own(campaign, by.action, e.id) : undefined;
+      const own = !seen && !found && !read && !told && by ? this.own(campaign, by.action, e.id, sources) : undefined;
       const source = seen ? 'seen' as const : found ? 'found' as const : read ? 'read' as const : told ? 'heard' as const
         : own?.source;
-      const writing = read ? campaign.module.observations?.find(o => o.teaches === e.id && o.aspect === 'reading')?.about
-        : undefined;
+      const writing = read ? sources.writings.get(e.id) : undefined;
       const from = found ? labels.get(found.args[1]!) : read && writing ? labels.get(writing)
         : told ? labels.get(told.args[1]!) : own?.from ? labels.get(own.from) : undefined;
       return { id: e.id, text: ObservationText.render(e.name, world), ...source ? { source } : {},
         ...told && (seen || found || read || reached.has(e.id) || this.borne(world, actor, e.id))
           ? { confirmed: true as const } : {},
-        ...from ? { from } : {}, ...by ? { at: by.at } : {}, ...sights.has(e.id) ? { placed: true as const } : {} };
+        ...from ? { from } : {}, ...by ? { at: by.at } : {},
+        ...sources.sights.has(e.id) ? { placed: true as const } : {} };
     });
   }
   // What was learnt in play by an act that names no source of its own (no witnessing, no telling written for it): the
@@ -56,15 +70,13 @@ export class CompanyKnowledge {
   // filed as known before the company set out (NAR-12: notes knowing what nobody said), and a deed done for someone
   // as their telling ("the wagoner told you" that you got him out of the ditch: NP-03). And heard, where what taught it
   // is a sound (Perceptions.how): a whisper in the dark is never "seen for yourself" (OR-10046).
-  private static own(campaign: Campaign, action: string, fact: string)
+  private static own(campaign: Campaign, action: string, fact: string, sources: Sources)
     : { source: 'did' | 'heard' | 'seen'; from?: string } {
     const op = campaign.operator(action), speaker = op?.speaker ?? op?.bindings?.informant;
     const did = (op?.success ?? []).some(c => c.kind === 'assert' && !Outcome.learnt.has(c.call.name)
       && c.call.args.includes(fact));
-    const sound = !did && !speaker && (campaign.module.observations ?? [])
-      .some(o => o.teaches === fact && o.aspect === 'sound');
     return did ? { source: 'did' } : speaker ? { source: 'heard', from: speaker }
-      : { source: sound ? 'heard' : 'seen' };
+      : { source: sources.sounds.has(fact) ? 'heard' : 'seen' };
   }
   // What is over: every fact the world marks stale (data/rules/discovery.kyr: stale), the spent leads among them.
   static over(world: World): Set<string> {
@@ -74,13 +86,13 @@ export class CompanyKnowledge {
   // (a log cut back, by a command undone, is read again).
   private static readonly learnt = new WeakMap<readonly CampaignEvent[],
     { actor: string; read: number; last?: CampaignEvent; learned: Map<string, { at: number; action: string }>;
-      sights?: Set<string> }>();
+      sources?: Sources }>();
   private static learned(campaign: Campaign, actor: string): Map<string, { at: number; action: string }> {
     const log = campaign.history;
-    let kept = this.learnt.get(log);
+    let kept = KeptParts.keeping ? this.learnt.get(log) : undefined;
     if (!kept || kept.actor !== actor || kept.read > log.length || log[kept.read - 1] !== kept.last) {
-      kept = { actor, read: 0, learned: new Map(), ...kept?.sights ? { sights: kept.sights } : {} };
-      this.learnt.set(log, kept);
+      kept = { actor, read: 0, learned: new Map(), ...kept?.sources ? { sources: kept.sources } : {} };
+      if (KeptParts.keeping) { this.learnt.set(log, kept); }
     }
     for (; kept.read < log.length; kept.read++) {
       const e = log[kept.read]!;

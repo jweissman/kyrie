@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test';
+import { SingleModule } from '../../src/campaign/single-module';
 import { Tiny } from '../support/tiny';
 import { KeptParts } from '../../src/presentation/kept-parts';
 import { PerceivedParts } from '../../src/presentation/perceived-parts';
@@ -24,6 +25,36 @@ describe('the perception in parts', () => {
     PlayerView.observe(c);
     expect(PerceivedParts.compared.perceptions).toBeGreaterThan(was);
     expect(PerceivedParts.compared.differed).toEqual([]);
+  });
+  it('recognises a sight added to an existing life when a new place joins', async () => {
+    const t = await Tiny.start(yard, { horizon: [] }), c = t.campaign;
+    const log = c.history;
+    expect(PlayerView.observe(c).knowledge.some(k => k.placed)).toBe(false);
+    const { source, campaign } = SingleModule.source(`
+      Entity party: group "The company".
+      Place hill "the hill" is room at 0, 0 outdoors.
+      Entity spire: fact "The spire stands to the east".
+      Initially Assert established(spire). Initially Assert knows(party, spire).
+      Observe east at hill view sight east near "the spire" when true "The spire stands to the east." teaches spire.
+    `, { id: 'ridge', rules: ['core'] });
+    await c.install({ id: 'ridge', bundle: source.resolve('module.json', campaign) }, source);
+    expect(c.history).toBe(log);
+    const sight = PlayerView.observe(c).knowledge.find(k => k.id === 'ridge__spire');
+    expect(sight?.text).toContain('spire');
+    expect(sight?.placed).toBe(true);
+  });
+  it('keeps the first document that teaches a fact, in declaration order', async () => {
+    const t = await Tiny.start(`${yard}
+      Entity ledger: item "the ledger". Entity warrant: item "the warrant".
+      Entity debt: fact "The inn owes a crown.".
+      Initially Assert established(debt). Initially Assert knows(party, debt). Initially Assert readIn(party, debt).
+      Observe first at yard of ledger as reading when true "One crown outstanding." teaches debt.
+      Observe second at yard of warrant as reading when true "A crown is due." teaches debt.
+    `, { horizon: [] });
+    const note = () => PlayerView.observe(t.campaign).knowledge.find(k => k.id === 't__debt');
+    expect(note()).toMatchObject({ source: 'read', from: 'the ledger' });
+    await t.perform('wait');
+    expect(note()).toMatchObject({ source: 'read', from: 'the ledger' });
   });
   it('keeps the members and what they carry while their records stand, and reads the clock apart', async () => {
     const t = await Tiny.start(yard, { horizon: [] }), c = t.campaign, worked: string[] = [];

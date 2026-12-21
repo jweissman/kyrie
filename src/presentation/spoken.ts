@@ -1,3 +1,4 @@
+import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
 import { LineMoments, type Typed } from './line-moments';
 import { Sentences } from './sentences';
@@ -73,11 +74,11 @@ export class Spoken {
   }
   // What came of a command, as the Story keeps it: what a question asked of someone taught the company, in their
   // words, by what it came to know; or, for anything else, what came of it.
-  static told(campaign: Campaign, event: CampaignEvent, names: Map<string, string>): string[] {
+  static told(campaign: Campaign, event: CampaignEvent, names: Names): string[] {
     const answers = this.answer(campaign, event, names);
     return answers.length ? answers : event.response ? [event.response] : [];
   }
-  private static answer(campaign: Campaign, event: CampaignEvent, names: Map<string, string>): string[] {
+  private static answer(campaign: Campaign, event: CampaignEvent, names: Names): string[] {
     const action = campaign.operator(event.action), informant = action?.schema === 'ask' ? action.bindings?.informant : '';
     if (!informant || event.result !== 'success') { return []; }
     const speaker = (names.get(informant) ?? informant).split(', ')[0]!;

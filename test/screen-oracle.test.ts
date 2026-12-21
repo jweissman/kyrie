@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
+import { PlayerView } from '../src/presentation/player-view';
 import { PlayerRevision } from '../src/presentation/player-revision';
 import { KeptParts } from '../src/presentation/kept-parts';
 import { Outcome } from '../src/presentation/outcome';
@@ -45,8 +46,8 @@ const afresh = <T>(f: () => T): T => {
 // on as the company comes somewhere new, where what that adds changes none of them (KnownWays.grown).
 const seen = (c: Campaign) => {
   const screen = ScreenModel.build(c);
-  return { screen, leaf: Narrator.leaf(c, screen), charted: Itineraries.charted(c, screen),
-    drawn: ScreenViews.drawn(c, screen) };
+  return { snapshot: PlayerView.observe(c), screen, leaf: Narrator.leaf(c, screen),
+    charted: Itineraries.charted(c, screen), drawn: ScreenViews.drawn(c, screen) };
 };
 function same(c: Campaign) {
   if (c.command && !c.fighting) { return; }

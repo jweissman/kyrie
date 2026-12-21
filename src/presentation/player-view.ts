@@ -1,3 +1,5 @@
+import type { Names } from './known-names';
+import { PresentedNames } from './presented-names';
 import { EventDelta } from '../campaign/event-delta';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
@@ -95,12 +97,8 @@ export class PlayerView {
     if (!this.supported(campaign)) { throw new Error('No player view for this campaign'); }
     return campaign.playerActor!;
   }
-  private static readonly named = new WeakMap<Map<string, Entity>, Map<string, string>>();
-  private static labels(campaign: Campaign): Map<string, string> {
-    const presented = ObservationText.presented(campaign.world);
-    let labels = this.named.get(presented);
-    if (!labels) { labels = new Map([...presented].map(([id, e]) => [id, e.name])); this.named.set(presented, labels); }
-    return labels;
+  private static labels(campaign: Campaign): Names {
+    return new PresentedNames(ObservationText.presented(campaign.world));
   }
   private static test(world: World, name: string, ...args: string[]): boolean {
     return world.relates(name) && world.test(ModuleWriter.call(name, ...args));
@@ -305,7 +303,7 @@ export class PlayerView {
   // What the company holds and is, by the world's measures and facts of it, each said by the names it labels by. Not
   // kept: it changes nearly every turn (where it arrived and lingered, the clock's measures, the ways it took: read so
   // over the golden walk, 19 December).
-  private static owned(campaign: Campaign, actor: string, labels: Map<string, string>):
+  private static owned(campaign: Campaign, actor: string, labels: Names):
     Pick<PlayerSnapshot, 'resources' | 'holdings' | 'facts' | 'assumptions'> {
     const world = campaign.world;
     return {
@@ -318,7 +316,7 @@ export class PlayerView {
       assumptions: PerceivedParts.about(world, 'assumesFalse', actor, campaign.module.entities)
         .map(e => ({ id: e.id, text: ObservationText.render(e.name, world) })) };
   }
-  private static rest(call: Call, labels: Map<string, string>): string {
+  private static rest(call: Call, labels: Names): string {
     return call.args.slice(1).map(id => labels.get(id) ?? id).join(', ');
   }
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
