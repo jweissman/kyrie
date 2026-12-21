@@ -580,17 +580,29 @@ jobs:
       - id: measured_baseline
         run: bun test test/world-in-the-page-browser.test.ts -t ahead
         env: { KYRIE_BROWSER: "1" }
-      - name: Measure the same prepared start with its screen built on request
+      - name: Measure the same prepared start carrying its first screen
         if: ${{ !cancelled() && (steps.measured_baseline.outcome == 'success' || steps.measured_baseline.outcome == 'failure') }}
         env: { KYRIE_BROWSER: "1" }
         run: |
           python3 - <<'PYCODE'
           from pathlib import Path
-          file = Path('web/engine/engine-starts.ts')
+          file = Path('src/session/start-snapshots.ts')
           text = file.read_text()
-          line = '      if (!asked) { ScreenModel.build(kept.campaign); }'
-          assert text.count(line) == 1
-          file.write_text(text.replace(line, ''))
+          take = 'return kept?.ask === asked ? this.resumed(kept.checkpoint) : undefined;'
+          assert take in text
+          text = text.replace(take, '''const session = kept?.ask === asked ? this.resumed(kept.checkpoint) : undefined;
+              if (session && kept.screen) PlayerFrame.of(session.campaign).revision.reading('screen ', () => kept.screen);
+              return session;''')
+          save = 'await store.write(key, JSON.stringify(kept));'
+          assert save in text
+          text = text.replace(save, '''const screen = ScreenModel.build(session.campaign);
+              const plain = JSON.stringify(screen, (k,v) => {
+                if (v instanceof Set || v instanceof Map || typeof v === 'function') throw new Error('non-JSON screen field ' + k);
+                return v;
+              });
+              console.log('FIRST SCREEN BYTES', plain.length);
+              await store.write(key, JSON.stringify({...kept, screen}));''')
+          file.write_text("import { ScreenModel } from '../ui/screen-model';\nimport { PlayerFrame } from '../presentation/player-frame';\n"+text)
           PYCODE
           bun test test/world-in-the-page-browser.test.ts -t ahead
   browser:
