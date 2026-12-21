@@ -44,7 +44,7 @@
   Entity {t}_co: institution "{co}".
   Measure {t}_deepest(group). Measure {t}_depthOf(place).
   // How deep the company has been: one rule, woken as a room is first been in, the deepest level's depth kept.
-  Rule {t}_deep when been(party, ?p) and deepLevelOf(?p, ?l) and {t}_depthOf(?l) > {t}_deepest(party) { Set {t}_deepest(party) to {t}_depthOf(?l). } Measure {t}_owed(group). Measure {t}_co_since(group). Measure {t}_duty_by(group).
+  Rule {t}_deep when been(party, ?p) and deepLevelOf(?p, ?l) and {t}_depthOf(?l) > {t}_deepest(party) { Set {t}_deepest(party) to {t}_depthOf(?l). } Measure {t}_owed(group). Measure {t}_last_bounty(group). Measure {t}_co_since(group). Measure {t}_duty_by(group).
   Relation {t}_posted(entity). Relation {t}_taken(entity). Relation {t}_done(entity). Relation {t}_paid(entity).
   Relation {t}_co_told(group). Relation {t}_marked(place).
   Relation {t}_duty(group). Relation {t}_duty_met(group). Relation {t}_duty_told(group). Relation {t}_co_shirked(group).
@@ -121,8 +121,8 @@
     Says "'Not while the duty you left stands on the board,' says {{keeper}}.".
   }
   Topic {t}_bounty_claim with {keeper} "Claim from {{keeper}} the bounty on the bands you put down" when {t}_owed(actor) > 0 and not lowly(actor) {
-    Says "{{keeper}} counts the bounty out of the Company's box.".
-    On discuss { If rankIn(actor, {t}_co) >= 3, Increase quantity(actor, gold) by {t}_owed(actor). Increase quantity(actor, gold) by {t}_owed(actor). Set {t}_owed(actor) to 0. }
+    Says "{{keeper}} counts {{t}_last_bounty(party)} coin out of the Company's box.".
+    On discuss { Set {t}_last_bounty(actor) to {t}_owed(actor). If rankIn(actor, {t}_co) >= 3, Increase {t}_last_bounty(actor) by {t}_owed(actor). Increase quantity(actor, gold) by {t}_last_bounty(actor). Set {t}_owed(actor) to 0. }
   }
 --- band
   Rule {t}_tally_{b} when dead({b}) or routed({b}) once { Increase {t}_owed(party) by {fee}. }
