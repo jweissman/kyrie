@@ -522,14 +522,22 @@ jobs:
   # holding the long walks (spectrum-hour, mono-hour) was still cut off at 30 (run 49433341117).
   listen:
     if: inputs.only == 'listen'
-    name: Wenna and the expedition company
+    name: Compare scenario selection in sixteen countries
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          path: kyrie
+          path: before
           ref: d0bf0b920b13a41c688644c46b2b196f32b136ad
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          ref: 0d4f59eb2a367c627e149c049ef120bb633932a3
           sparse-checkout: |
             /*
             !/assets/
@@ -537,15 +545,33 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
-      # The parse store across runs, as ci.yml keeps it.
-      - uses: actions/cache@v4
-        with:
-          path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun scripts/teleplay.ts --gold 80 --world s0 --as human/warrior/Wenna --out listening/wenna
-      - uses: actions/upload-artifact@v4
-        with: { name: wenna, path: kyrie/listening/*.txt }
+      - run: bun install --frozen-lockfile
+        working-directory: before
+      - run: |
+          cat >scripts/selection-probe.ts <<'EOF'
+          import {WorldAssembler as A} from '../src/world/world-assembler';
+          import {NodeBundleSource} from '../src/campaign/node-bundle-source';
+          import {StrategicAtlas} from '../src/world/strategic-atlas';
+          import {RegionWriter} from '../src/world/region-writer';
+          import {Countries} from '../src/world/countries';
+          const base=NodeBundleSource.shared, lib=await A.library(base,'data/scenarios/library.json');
+          const ditch={path:'ditch.scenario.json',manifest:{version:1,id:'ditch',name:'A cart in the ditch',kind:'town',instances:1,weight:1,places:{town:{settlement:'any'},road:{way:'near:town'}},modules:[{id:'ditch',bundle:'../situations/ditch/module.json',imports:{party:'@party',road:'@road'}}]}};
+          for(const seed of '2 s0 s4 s7 a1 kite wren iscoed thorn 1 3 4 5 6 7 8'.split(' ')){
+            const region=A.region(seed,[0,0]); region.further=Countries.further(region,seed);
+            const heralds=await A.heralds(base,region,seed);
+            const standing=(await A.library(base,A.standing)).filter(e=>(StrategicAtlas.standing(region)??[e.manifest.id]).includes(e.manifest.id));
+            function draw(library){
+              const r=structuredClone(region);
+              const {placements}=A.settle(r,library,{seed,rid:RegionWriter.id,heralds,standing,...StrategicAtlas.settling(r,{})});
+              return {w:placements.map(p=>p.scenario).join(','),hash:Bun.hash(JSON.stringify([placements,r])).toString()};
+            }
+            const plain=draw(lib),extra=draw([...lib,ditch]),rev=draw([...lib].reverse());
+            console.log('CHOICE',seed,plain.w,plain.hash,extra.w.split(',').includes('ditch')?'won':extra.hash===plain.hash?'stable':'drift',rev.hash===plain.hash?'same':'reordered');
+          }
+          EOF
+          cp scripts/selection-probe.ts ../before/scripts/
+          (cd ../before && bun scripts/selection-probe.ts)
+          bun scripts/selection-probe.ts
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
