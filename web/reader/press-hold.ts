@@ -15,6 +15,7 @@ export class PressHold {
   private from: [number, number] = [0, 0];
   // A press made, whose click (the browser's, after it) is its own and not a second act.
   private pressed = false;
+  private source: number | 'key' = 0;
   constructor(private readonly ms: number, private readonly ends: HoldEnds,
     private readonly clock: HoldClock = PressHold.window) {}
   static readonly window: HoldClock = { set: PressHold.later, clear: PressHold.clear };
@@ -22,19 +23,27 @@ export class PressHold {
   static clear(id: number) { window.clearTimeout(id); }
   get holding(): boolean { return this.timer !== undefined; }
   // key: held by the keys, which make no click after (the page keeps Enter's and Space's from making one).
-  down(x = 0, y = 0, key = false) {
-    this.pressed = !key;
+  down(x = 0, y = 0, source: number | 'key' = 0) {
     if (this.timer !== undefined) { return; }
+    this.pressed = source !== 'key';
+    this.source = source;
     this.from = [x, y];
     this.ends.holding(true);
     this.timer = this.clock.set(() => { this.timer = undefined; this.ends.commit(); this.ends.take(); }, this.ms);
   }
-  move(x: number, y: number) {
-    if (this.timer !== undefined && Math.hypot(x - this.from[0], y - this.from[1]) > PressHold.slop) { this.cancel(); }
+  // Focus can move while a finger stays down (WebKit on creation, OR-10336). Only the initiating
+  // pointer can release that hold. Losing the window or removing the control cancels any hold.
+  blur(inWindow: boolean) {
+    if (!inWindow || this.source === 'key') { this.cancel(); }
+  }
+  leave(pointer: number) { if (this.source === pointer) { this.cancel(); } }
+  move(x: number, y: number, pointer = 0) {
+    if (this.source !== pointer || this.timer === undefined) { return; }
+    if (Math.hypot(x - this.from[0], y - this.from[1]) > PressHold.slop) { this.cancel(); }
   }
   // Let go: before its time a tap, which reads; after it, nothing more (it was taken).
-  up() {
-    if (this.timer === undefined) { return; }
+  up(source: number | 'key' = 0) {
+    if (this.source !== source || this.timer === undefined) { return; }
     this.stop();
     this.ends.read();
   }
