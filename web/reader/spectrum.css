@@ -138,6 +138,9 @@
    colours the row's ink and paper (ZxSprite), by whole pixels. */
 .zx-row.figured { grid-template-columns: 1ch 2ch minmax(0, 1fr) auto; align-items: center; }
 .zx-figure { display: block; width: 2ch; height: 2em; image-rendering: pixelated; image-rendering: crisp-edges; }
+/* At 4/3 scale optimizeSpeed rounds every 32-device-pixel advance up to 33.
+   Keep the fractional CSS advance so a row of 34 characters holds its grid. */
+.zx.phone .zx-row { text-rendering: geometricPrecision; }
 .zx-words { min-width: 0; overflow-wrap: anywhere; }
 .zx-aside { display: block; color: var(--zx-dim); overflow-wrap: anywhere; }
 .zx-price { white-space: nowrap; color: var(--zx-bright); text-align: right; }

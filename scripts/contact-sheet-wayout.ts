@@ -38,7 +38,8 @@ export class SheetWayOut {
       range.selectNodeContents(sample);
       const rects = [...range.getClientRects()], width = sample.getBoundingClientRect().width;
       sample.remove();
-      return { width, lines: rects.length, inside: rects.every(r => r.left >= 0 && r.right <= innerWidth) };
+      return { width, lines: rects.length, advances: rects.map(r => r.width),
+        inside: rects.every(r => r.left >= 0 && r.right <= innerWidth) };
     });
     console.log('Spectrum menu at 390', line);
     if (line.lines !== 1 || !line.inside) { throw new Error('A 34-character title does not fit'); }
