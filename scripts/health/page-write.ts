@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { HealthPage, type HealthDoc, type Reading } from './page';
+import { ChangeCost } from './change-cost';
 import { Played } from './played';
 import { StatusBlock } from './status-block';
 import { SoakReading } from '../soak/reading';
@@ -149,6 +150,8 @@ export class HealthPageWriter {
     }
     const today = at.slice(0, 10);
     out.cold = { said: MissionExit.cold(today), at, from, fresh: this.nightly };
+    const cost = ChangeCost.said(ChangeCost.read(root));
+    if (cost) { out.change = { said: cost, at, from: 'first-parent git history, ' + from, fresh: this.nightly }; }
     const played = Played.read(root);
     if (played.length) {
       out.played = { said: played.join('. '), at, from: 'rendered v3 logs, ' + from, fresh: this.nightly };
