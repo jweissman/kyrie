@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 30 |
+| semantic | 29 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -113,7 +113,7 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
-### semantic: kind-by-name (25)
+### semantic: kind-by-name (24)
 
 a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
 
@@ -138,10 +138,9 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/undertakings.ts:59: `static background(o: Objective): boolean { return Stakes.own(o) || /^standing__/.test(o.id); }`
 - src/presentation/undertakings.ts:68: `const is = [...m.objectives ?? [], ...m.observations ?? [], ...m.entities].some(x => /^origin__/.test(x.id));`
 - src/narrative/band-names.ts:33: `const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;`
-- src/narrative/voice-context.ts:59: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
 - src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
-- src/ui/screen-model.ts:216: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
-- src/ui/screen-model.ts:317: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
+- src/ui/screen-model.ts:217: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
+- src/ui/screen-model.ts:318: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
 
 ### semantic: row-by-label (1)
 
@@ -191,7 +190,7 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/frame/notebook.ts:87: `? 'Someone you know of' : 'Somewhere you know of', ...n.name.includes(', ')`
 - src/frame/scene-told.ts:66: `return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;`
 - src/frame/trade-use.ts:56: `return first && { ...first, label: /^(for|to)\b/i.test(first.label) ? '${buy.label} ${first.label}' : buy.labe`
-- src/ui/choice-grouping.ts:354: `if (!text) { return rule.slot === 'target' && subject && /\S/.test(data.choice) && !data.choice.includes('; ')`
+- src/ui/choice-grouping.ts:353: `if (!text) { return rule.slot === 'target' && subject && /\S/.test(data.choice) && !data.choice.includes('; ')`
 - src/ui/intentions.ts:47: `const label = id === 'look' || !only.label.includes(' ') ? this.with(only.label, name) : only.label;`
 
 ### formatting: articles (6)
@@ -275,7 +274,7 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 - src/presentation/charge.ts:82: `const followed = new Set(acts.filter(a => a.choice.startsWith('follow:')).map(a => a.label));`
 - src/presentation/charge.ts:83: `return acts.filter(a => a.choice.startsWith('follow:')`
 - src/presentation/choice-ids.ts:10: `static folded(c: { id: string; command?: string }): boolean { return c.id.startsWith(this.fold) && !c.command;`
-- src/presentation/company-bed.ts:76: `return c.exit ? ways.get(c.exit) : /^travel:(.+)$/.exec(c.choice)?.[1];`
+- src/presentation/company-bed.ts:60: `return c.exit ? ways.get(c.exit) : /^travel:(.+)$/.exec(c.choice)?.[1];`
 - src/presentation/doable-journeys.ts:88: `const to = /^travel:(.+)$/.exec(r.does ?? '')?.[1];`
 - src/presentation/doable-journeys.ts:110: `const to = /^travel:(.+)$/.exec(command ?? '')?.[1];`
 - src/presentation/doable-journeys.ts:168: `: (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, ma`
@@ -317,7 +316,7 @@ a world query by a relation's name (world.test(ModuleWriter.call(…))), no read
 - src/presentation/presence.ts:95: `: this.test(world, 'unlit', place) && !this.test(world, 'capable', actor, 'light');`
 - src/presentation/presence.ts:102: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/waits.ts:38: `if (w.test(ModuleWriter.call(leaf.name, ...leaf.args.map(a => (a === 'actor' ? party : a))))) { continue; }`
-- src/narrative/voice-context.ts:75: `&& campaign.world.test(ModuleWriter.call(name, ...args));`
+- src/narrative/voice-context.ts:79: `&& campaign.world.test(ModuleWriter.call(name, ...args));`
 
 ### query: id-lists (3)
 
@@ -503,3 +502,11 @@ The company must have seen the post before the town counts as home by that sign.
 In test/small/gold-out-townward the old marker's id fooled the earlier reading.
 The slate at the jetty now counts once visited and is remembered on return.
 The cold comparison runs at each step. Thirty semantic reads remain.
+
+## A fellow at the inn (OR-9547)
+
+A miller with a comma in his name and an id ending in `_traveller` used to speak
+as a fellow. Wat, whose member actually has the world's `fellow` relation, spoke
+as a stranger. The voice now follows the member through joining the company.
+Kinship, gratitude, hire and escort still take precedence. The fragment in
+test/small/engine-word-reads checks both people and asks Wat to join in play.

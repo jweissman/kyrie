@@ -119,7 +119,6 @@ export class EngineWordFamilies {
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
     ['src/narrative/band-names.ts', /\\d\+\$/, 'kind-by-name'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],
-    ['src/narrative/voice-context.ts', /_traveller/, 'kind-by-name'],
     ['src/narrative/voice-context.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/narrative/voice-coverage.ts', /startsWith\(`\$\{kind\}\.`\)/, 'catalog-words'],
     ['src/narrative/voice-review.ts', /test\(text|exec\(text|\.test\(text/, 'word-review'],

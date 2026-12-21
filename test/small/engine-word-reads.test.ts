@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { VoiceContext } from '../../src/narrative/voice-context';
 import { EngineWordReads } from '../../scripts/engine-word-reads';
 import { EngineWordFamilies } from '../../scripts/engine-word-families';
 import { Ratchets } from '../../scripts/ratchet-ledger';
@@ -34,6 +36,21 @@ describe('the engine\'s reads of words', () => {
     const now = EngineWordReads.limits();
     expect(Ratchets.group('engine-word-reads')).toEqual(now);
     expect(now.semantic + now.escaped).toBe(EngineWordReads.count().semantic);
+  });
+  it('recognizes a fellow by the member before and after joining the company', async () => {
+    const t = await Tiny.start(`
+      Place inn "The inn" is room.
+      Company party "You" of 1 at inn.
+      Person wat "Wat" at inn { Peaceable. }
+      Person false_traveller "Gil, the miller" at inn { Peaceable. }
+      Initially Assert fellow(member_wat_person). Initially Assert willing(wat, party).
+      Goal false.`, { horizon: ['inhabitants'] });
+    const bond = (who: string) => VoiceContext.bond(t.campaign, who, 'party');
+    expect(bond('t__false_traveller')).toBe('stranger');
+    expect(bond('t__wat')).toBe('fellow');
+    await t.play('Ask Wat to join');
+    expect(t.world.one('joinedAs', 't__member_wat_person')).toBe('t__wat');
+    expect(bond('t__wat')).toBe('fellow');
   });
   it('folds only actual purchases into the merchant who offers them, even with misleading words', () => {
     const buy = { key: 'b', label: 'For Nesta', does: 'buy_item', binds: { merchant: 'wat', find: 'rope' } };
