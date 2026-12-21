@@ -22,4 +22,15 @@ describe('the weather', () => {
     t.journey.put('party', 't__adit');
     expect(t.look().screen.weather).toBeUndefined();
   });
+  it('shows a clear sky after midnight on the same screen that gives the hour', async () => {
+    const t = await Tiny.start(fen, { horizon: [] });
+    await t.play('=99');
+    expect(t.screen.clock).toContain('12:30 a.m.');
+    expect(t.screen.expedition.daylight).toBe('night');
+    expect(t.screen.weather).toBe('clear');
+    expect(t.journey.holds('state', 't__sky', 't__weather_sunny')).toBe(true);
+    await t.play('=132');
+    expect(t.screen.clock).toContain('6:00 a.m.');
+    expect(t.screen.weather).toBe('sunny');
+  });
 });
