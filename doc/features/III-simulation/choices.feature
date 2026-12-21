@@ -88,7 +88,8 @@ Feature: Choices that change what follows
     Spec: test/neighbours.test.ts
     In: the first town’s neighbours
     Test: answers a settled quarrel, some days on, from the family at court
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Offstage Causality &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Offstage Causality &
       Delayed Consequences: "Delayed fallout from a past act"
     Note: the long delay (ten scenes or three journeys) stays wanted in this file: a spared enemy reappears later
 
@@ -96,7 +97,8 @@ Feature: Choices that change what follows
     Spec: test/small/landholder.test.ts
     In: a landholder
     Test: buys a plot, has a hut raised on it, goes away, and comes back to find it standing
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Playing (Emergence You
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Playing (Emergence You
       Can Actually Read): "Consequences that stick and echo"
     Note: crosses III holdings
 

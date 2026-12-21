@@ -94,7 +94,7 @@ Technically complete; each closes only on the owner's reading or feel:
 | this closeout | report.md's 19 November state, as the account of where M22 ended |
 | alpha-retrospective.md | report.md's "What should shape the next mission" |
 | alpha-acceptance.md | the trust and acceptance remarks scattered through the sprint and planning reports |
-| doc/design/focus-activity-engagement.md | earlier pleasure and Fun Friday design notes, on how an activity is built |
+| doc/design/focus-activity-engagement.md (archived: docs-prune-2026-12-28) | earlier pleasure and Fun Friday design notes, on how an activity is built |
 | doc/history/design/kyr-semantic-boundaries.md (archived: docs-archive-2026-12-28) | flag-by-flag advice on `teaches`, aspects and objective routes |
 | planning-views.md and planning.json | register zero as the mission's measure |
 

@@ -2,7 +2,8 @@ import type { AdventureSpec, Bound, SpecClaim, SpecOpening, SpecStep } from 'kyr
 import { ModuleWriter } from 'kyr-lang';
 import { Journey } from './journey';
 
-// An adventure's spec played (AdventureSpecs; doc/design/direction-2026-12-01-authoring.md, "Specs that belong to their
+// An adventure's spec played (AdventureSpecs;
+// doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong to their
 // adventure"): its campaign begun on its seed, the walks it comes from played, then each statement in turn. A claim
 // that does not hold throws, naming the spec, its line and what was found instead; a spec passes by coming to its
 // end. A spec begun `from` an opening of its folder (OR-5760) takes its company, unless it says its own, and its plays.

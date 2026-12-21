@@ -7,7 +7,8 @@ import { NightSky } from '../src/campaign/night-sky';
 import { ScreenModel } from '../src/ui/screen-model';
 import { SettingPort } from '../src/ports/setting-port';
 
-// Fun Friday (20 November; doc/design/fun-fridays.md): the night sky watched for its own sake (#266, #114, #97). Out of
+// Fun Friday (20 November; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): the night sky watched for its
+// own sake (#266, #114, #97). Out of
 // doors after dark, anywhere; told by the sky as it is that night: the weather, the sign riding this month, and whether
 // one of the company was born under it. Not by day, not indoors; and nothing is gained but the half hour.
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };

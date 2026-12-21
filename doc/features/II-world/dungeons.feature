@@ -219,7 +219,8 @@ Feature: Dungeons and sites
       through every act, beats with a declared dramatic function (setup, rising, crisis, falling, resolution) checked
       against what their situation does, situations that serve beats, shapes as grammars of beats over threads, and
       sagas that fill beats from the library by need; authors told whether they are writing a story or rows for an
-      existing shape | the owner, 28 November, evening (doc/design/direction-2026-11-28-story-shapes.md)
+      existing shape | the owner, 28 November, evening
+      (doc/design/direction-2026-11-28-story-shapes.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: a direction; its proving case the brothers' writing carried through five expeditions in the Barrow, after the
       Barrow saga's first episode
@@ -363,7 +364,8 @@ Feature: Dungeons and sites
     Wanted: Sagas: a very few scripted arcs (the Barrow, the Succession, perhaps the Wanderer's) that ask the library
       for episodes by need, never by name, the library answering by what each situation does (its roles, acts and
       consequences as Kyr shows them), episodes keyed by saga, act and place, their casts bound from people the world
-      has (doc/design/direction-2026-11-28-sagas.md) | the owner, 28 November ("a very narrow few true scripted
+      has (doc/design/direction-2026-11-28-sagas.md (archived: docs-prune-2026-12-28)) | the owner, 28 November ("a very
+      narrow few true scripted
       adventures … that call on all the richness available very naturally")
     Status: open (28 Nov)
     How: a direction for Gamma's content; its one proving case is Beta's, after the dungeon is findable (OR-2109): the

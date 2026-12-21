@@ -145,7 +145,8 @@
   .notes-book .note-card p { flex: none; display: -webkit-box; }
 }
 
-/* ---- The character's home (doc/design/character-page-2026-12-11.md, slice 1: the frame and the body; the owner, 10
+/* ---- The character's home (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 1: the
+   frame and the body; the owner, 10
    December: "stats are completely hidden or abstracted"), on the folio's dark table: one fixed frame, no boxes, the
    sections parted by space and a rule. The company's faces across the top in the page's flow (they choose whose page
    it is); then three columns at a desk: A, the character and the body (about 300 px, its own width); B, what they do,

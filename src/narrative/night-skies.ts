@@ -7,7 +7,8 @@ import { Journeys } from './journeys';
 import type { Voiced } from './telling';
 
 // The night sky as it is tonight, told when the company lies back to watch it (watch_sky; Fun Friday, 20 November:
-// doc/design/fun-fridays.md), read from the sky instrument and nothing else (NightSky.of): the moon by its phase,
+// doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)), read from the sky instrument and nothing else
+// (NightSky.of): the moon by its phase,
 // the sign rising this month only where one of the company reads the stars, and whose sign it is. So the telling and
 // the instrument the page shows never disagree (the owner, 20 November: does the night sky use our sky instrument?).
 // Anyone sees the moon by its phase and the month's bright star by its common name (Fun Friday, 24 December: a thief

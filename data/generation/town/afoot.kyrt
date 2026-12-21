@@ -1,7 +1,8 @@
 # afoot: something small going on in every generated town that moves on by the days, whether or not the company acts.
 // A Kyr template (see src/world/kyr-template.ts), one option of the group drawn for each settlement by its own key (see
 // src/world/region-afoot.ts). The owner's first-hour beat sheet, checkpoint 10: a local situation can develop without
-// the player (doc/design/golden-thread.md; doc/design/situations-census.md). Each has three stages by the country's
+// the player (doc/design/golden-thread.md (archived: docs-prune-2026-12-28); doc/design/situations-census.md). Each has
+// three stages by the country's
 // clock, told on the town's heart (the first two days, the next two, after the fourth), and one point where the company
 // may step in, which the last stage remembers. {s} is the settlement's id, {town} its name. Each stage is one sentence:
 // it stands in the town's glance beside everything else there.

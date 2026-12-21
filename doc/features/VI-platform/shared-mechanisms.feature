@@ -10,7 +10,8 @@ Feature: Shared rules and mechanisms over one-off scripts
     Spec: test/small/rule-packages.test.ts
     In: the shared rules, as packages
     Test: installs and plays each package with only what it declares
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Architecture, Rules,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Architecture, Rules,
       and Emergent Friction: "Composable rules and interactions with real side effects"
     Note: crosses VI layers
 
@@ -18,7 +19,8 @@ Feature: Shared rules and mechanisms over one-off scripts
     Spec: test/small/clock-routes.test.ts
     In: a Route
     Test: compiles Sallowfield's riders to the four pursuits written for them by hand, key for key
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Rule Generalization vs.
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Rule Generalization vs.
       Special-Case Exceptions: "General mechanisms over one-off scripts"
     Note: crosses V forms
 

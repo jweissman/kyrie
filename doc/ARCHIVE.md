@@ -218,3 +218,29 @@ doc/dev/architecture.md and doc/dev/workflow.md, and their rows in the registers
 - `doc/architecture/mission-22/beta/{retro-platform-2026-11-27.md,review-2026-11-28-middle.md,review-2026-11-28-questions.md,rulings-2026-11-24.md}`
 - `doc/architecture/mission-22/beta/{shared-validation-2026-12-13.md,spells-orsino.md,srd-alignment-feedback-2026-12-12.md,srd-alignment-plan-2026-12-09.md}`
 - `doc/architecture/mission-22/beta/{start-cost-spike.md,threads-2026-12-09.md,tracks.md,turn-breadth-2026-12-14.md,turn-profile-2026-11-26.md}`
+
+### Design directions, studies and proposals
+
+The owner's dated directions as written up, studies, proposals, playtests, teleplays and design sheets of November and
+December. Their bottom lines are [the bible](BIBLE.md) §3–5; what is ruled is AGENTS.md and doc/design/DIRECTION.md, the
+doctrine doc/design/DOCTRINE.md, the vision VISION.md and menu-items.md (kept, with the directions AGENTS.md cites);
+what is asked is a wanted scenario in doc/features/. The owner's own words are in mission-22/beta/asks/.
+
+- `doc/design/{AESTHETICS.md,ATLAS.md,GRAMMAR.md,README.md,adventures-bind.md,adventures-one-country-1201.md,arcana-2026-11-29.md,arcana-faces-2026-11-29.png}`
+- `doc/design/{arcana-sheet-2026-11-29-1280x800.png,arcana-sheet-2026-11-29-390x844.png,arcane-paths-2026-12-12.md,assessment-2026-12-09-campaign-structure.md}`
+- `doc/design/{caster-sets-2026-12-12.md,character-page-2026-12-11.md,character-page.md,cold-play-2026-11-25.md,cold-play-2026-11-25/}`
+- `doc/design/{combination-algebra-2026-12-12.md,conditions-2026-12-12.md,conversation-and-combat.md,cosmopolite-sketch.md}`
+- `doc/design/{direction-2026-11-26-ability-wishlist.md,direction-2026-11-26-tethys.md,direction-2026-11-26-transformations.md}`
+- `doc/design/{direction-2026-11-28-intervention-matrix.md,direction-2026-11-28-openings.md,direction-2026-11-28-peoples.md,direction-2026-11-28-sagas.md}`
+- `doc/design/{direction-2026-11-28-spectrum.md,direction-2026-11-28-story-shapes.md,direction-2026-11-29-anchors.md,direction-2026-11-29-arcana.md}`
+- `doc/design/{direction-2026-11-29-combat.md,direction-2026-11-29-concept-algebra.md,direction-2026-11-29-emblems.md,direction-2026-11-29-negative-space.md}`
+- `doc/design/{direction-2026-11-29-senses.md,direction-2026-11-29-standing.md,direction-2026-12-01-authoring.md,direction-2026-12-01-perks.md}`
+- `doc/design/{direction-2026-12-02-grammar.md,direction-2026-12-03-scene-flow.md,direction-2026-12-05-five-colours.md,direction-2026-12-06-contested.md}`
+- `doc/design/{directions-2026-11-19.md,economy-1201.md,encyclopedia-architecture.md,encyclopedia-depth-2026-12-09.md,feats-2026-12-12.md,first-hour-beats.md}`
+- `doc/design/{focus-activity-engagement.md,four-controls.md,frame-leverage-2026-12-12.md,fun-fridays.md,golden-thread.md,kyrie-front-door-2026-12-12.md}`
+- `doc/design/{lights-2026-12-12.md,menu-placement.md,note-2026-11-29-world-names.md,notes-2026-11-27-book-and-charms.md,openings-voice-2026-12-12.md}`
+- `doc/design/{oubliette-situation-2026-12-12.md,persona-form.md,playtest-2026-11-24.md,playtest-2026-11-25.md,pleasant.md,product-critical-path-2026-12-15.md}`
+- `doc/design/{proposal-2026-12-08-combat.md,proposal-2026-12-08-openings.md,proposal-2026-12-09-living-hex.md,proposal-2026-12-09-script-dialect.md}`
+- `doc/design/{research-2026-12-14-light-sound.md,research-abilities-and-the-world-2026-11-26.md,scene-fivefold-2026-12-12.md,sonic-2026-12-12.md}`
+- `doc/design/{spectrum-atmosphere-2026-11-29.md,spectrum-lessons-2026-11-29.md,study-2026-11-29-procgen-lineage.md,teleplays/,ten-star-ideas.md}`
+- `doc/design/{tethys-mode-2026-12-14.md,worked-example-2026-12-10-fading-hero.md,worldbuilding-record.md}`

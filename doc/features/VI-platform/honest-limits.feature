@@ -9,7 +9,8 @@ Feature: The machine's limits declared and held: budgets, capacities and modes
     Spec: test/small/foreground.test.ts
     In: the foreground of four
     Test: is four where nothing stands beside the acts, and room is made for what does
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Operating (The Machine
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Operating (The Machine
       in Your Hands): "Crisp machine boundaries and honest limits"
     Note: crosses IV rows
 

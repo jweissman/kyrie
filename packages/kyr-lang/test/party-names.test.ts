@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { MercyPhrases, ModuleParser, PartyNames, PersonaBinding, SceneLowering, SceneScript, SymbolTable,
   VocabularyContext } from 'kyr-lang';
 
-// The protagonist and the sidekick (the owner, 5 December; doc/design/adventures-bind.md): an adventure declares no
+// The protagonist and the sidekick (the owner, 5 December;
+// doc/design/adventures-bind.md (archived: docs-prune-2026-12-28)): an adventure declares no
 // company, and binds to whoever plays and their one sidekick by two well-known names. The protagonist speaks
 // (`PROTAGONIST.`); either is read in interpolation by a closed set of members (`{{Sidekick.name}}`), each bound at its
 // line by the lint. No world: a script of one page, a person, and two persona words.

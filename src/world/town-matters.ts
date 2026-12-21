@@ -2,7 +2,8 @@ import type { Settlement } from './region-writer';
 import { ModuleSource } from './kyr-values';
 
 // What is the matter here: the broad question a stranger can put to whoever keeps a town's travellers, its merchant
-// and its priest (the owner, OR-423: "the player knows too much"; doc/design/conversation-and-combat.md §1). A new
+// and its priest (the owner, OR-423: "the player knows too much";
+// doc/design/conversation-and-combat.md (archived: docs-prune-2026-12-28) §1). A new
 // life had been offered at once some seventeen questions about things it had never heard of: the quarry, the drain,
 // the scholar upstairs, the king-barrow. Each of those is asked of someone only once they have told the company what
 // the matter is (toldMatter(them, actor), the discovery rules'); this is the asking, in their own words, and the few

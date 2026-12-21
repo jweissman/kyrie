@@ -16,7 +16,8 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { Presses } from '../../src/presentation/press';
 import type { Leaf } from '../../src/presentation/fold';
 
-// A row's three depths (the owner, 28 November, OR-2223; doc/design/direction-2026-11-28-spectrum.md): every row the
+// A row's three depths (the owner, 28 November, OR-2223;
+// doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28)): every row the
 // engine's question asks carries its intent (short enough for one of the four on a phone), its title (its full words,
 // the four's the engine's words for them, as the page draws them) and, where it bears an Atlas colour, its why (the
 // grounds' entitled words). The intent is worked out from the title's own words, never written by an author; a short

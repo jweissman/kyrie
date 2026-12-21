@@ -102,7 +102,8 @@ Feature: Each calling with something of its own
     Spec: test/the-long-man-company.test.ts
     In: The Long Man, the ranger's drain
     Test: is not a way for a company that has no ranger: the ground is read by a ranger or not at all
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Role & Perspective
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Role & Perspective
       Shifts on the Same World: "Asymmetric capabilities and limits"
     Note: crosses IV vantage
 

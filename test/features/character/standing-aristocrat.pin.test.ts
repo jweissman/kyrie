@@ -8,7 +8,8 @@ import { TalkWay } from '../../support/talk-way';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The aristocrat starts rich, with a clock
 // running (the owner, 29 November, evening: "aristocrat has plenty of money to buy things to test their use in a real
-// game"; doc/design/direction-2026-11-29-standing.md; the feature map's standing-start). On s0, the reference town, an
+// game"; doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28); the feature map's
+// standing-start). On s0, the reference town, an
 // aristocrat sets out with ten thousand coin (the wealth chart: OR-7451), a name the town's three know, and the house's
 // debt: a hundred, called on
 // the fifth day. Plate bought off the dearer shelf and worn is what the fights strike at (the armour class a blow must

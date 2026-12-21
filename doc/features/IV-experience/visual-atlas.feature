@@ -47,7 +47,7 @@ Feature: Paintings by terrain, subject, season, weather and light
       painting in combat: a page that prominently surfaces encyclopedia entries is parchment throughout; never a
       parchment slab on dark glass; combat is the painted environment with near-black surfaces, legible figures,
       strong contrast, the Spectrum's combat the reference | the owner, 2 December
-      (doc/design/direction-2026-12-02-grammar.md)
+      (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Status: open (2 Dec)
     How: the material an engine hint for the whole page (AGENTS: themes are set globally); a material check spec at
       1280 and 390

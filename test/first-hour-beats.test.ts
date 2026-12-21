@@ -5,7 +5,8 @@ import { Runner, type Said } from '../src/cli/runner';
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 
-// The first hour's first beats on the drove road (doc/design/first-hour-beats.md), through the runner as a player
+// The first hour's first beats on the drove road (doc/design/first-hour-beats.md (archived: docs-prune-2026-12-28)),
+// through the runner as a player
 // plays it. 0–30 s, the image and the wrong: the first turn tells only the incident (Bran taken, the stick at your
 // feet, Owain) and leads only with what answers it; the town's notices, salter, boat-builder, tinker and pump are the
 // second turn's (cold play 9's first turn had 27 lines and led with the tinker's daughter). 2–5 min, something not

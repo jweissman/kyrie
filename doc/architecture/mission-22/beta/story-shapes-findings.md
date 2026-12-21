@@ -8,7 +8,7 @@ before gamma, by four moves ([decomposition-strategy.md](decomposition-strategy.
 - (d) more is grown at world assembly (a lake, a fishing hut, a fisherman with hooks and a history).
 
 What changes to the architecture or the language would make this kind of variation easy, and what actually blocks
-lifting existing stories into story shapes ([direction-2026-11-28-story-shapes.md](../../../design/direction-2026-11-28-story-shapes.md))?
+lifting existing stories into story shapes (doc/design/direction-2026-11-28-story-shapes.md (archived: docs-prune-2026-12-28))?
 
 This note answers by trying. Three prototypes were built as specs, in Tiny worlds, installed in no real world.
 

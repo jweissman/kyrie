@@ -1,5 +1,5 @@
 {
-  "why": "The standings a life may begin in, the easiest first (doc/design/direction-2026-11-29-standing.md). Each is a station of the world (data/rules/station.kyr). The coin in the purse is the wealth chart's, by standing and level (data/generation/tables/wealth.json: OR-7451). Each sets the kit carried; unsaid, the calling's. A calling it names is the only one it takes, in place of the heroic callings (the aristocrat's noble: the owner, 30 November). Known is how well the first town's three know the name. The Kyr of its clocks and its work is standing.kyrt's group of its id. The hero is today's start, what a life set out at once is.",
+  "why": "The standings a life may begin in, the easiest first (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)). Each is a station of the world (data/rules/station.kyr). The coin in the purse is the wealth chart's, by standing and level (data/generation/tables/wealth.json: OR-7451). Each sets the kit carried; unsaid, the calling's. A calling it names is the only one it takes, in place of the heroic callings (the aristocrat's noble: the owner, 30 November). Known is how well the first town's three know the name. The Kyr of its clocks and its work is standing.kyrt's group of its id. The hero is today's start, what a life set out at once is.",
   "default": "hero",
   "standings": [
     {

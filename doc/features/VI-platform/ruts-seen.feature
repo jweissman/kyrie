@@ -9,6 +9,7 @@ Feature: Ruts, repetition and pace seen in a run, not only pass and fail
     Spec: test/small/experience.test.ts
     In: the experience measures
     Test: count variety, continuity, prose and payoff from the turns alone
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Testing, Inspection,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Testing, Inspection,
       and Verification of Emergent Behavior: "Observing why a run got stuck, repetitive, or off-pace"
     Note: crosses the cold-play rounds

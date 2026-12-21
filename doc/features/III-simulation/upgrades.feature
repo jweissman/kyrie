@@ -8,7 +8,8 @@ Feature: Things improved, changed, enchanted, grafted or combined, keeping who t
     Spec: test/small/item-overlays.test.ts
     In: items as a base and overlays
     Test: makes the masters' fine wares the fine make laid over their kind: +1 to hit, the SRD's masterwork
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Objects, Claims, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Objects, Claims, and
       Custody Across Systems: "Mutating or specialized objects"
     Note: crosses III enchantment
 

@@ -121,7 +121,8 @@ Feature: Engagements and warnings
     In: Conflict › Words before blows
     Test: offers words to the bands that would hear them, each at a turn it gives, and none to a band that comes at
       once
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Escalation, Leverage,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Escalation, Leverage,
       and Non-Binary Outcomes: "A situation escalating in stages"
     Note: crosses III other-endings
 

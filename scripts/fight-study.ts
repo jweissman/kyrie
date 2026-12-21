@@ -14,7 +14,8 @@ import { NoviceMeeting } from './novice-meeting';
 import { FirstHourBands } from './first-hour-bands';
 
 // The fights of the reference game's dungeon (s0's dead place under the old woods, region__s1_ud), as the combat
-// study reads them (doc/design/direction-2026-11-29-combat.md): each band fought by each of the core callings alone,
+// study reads them (doc/design/direction-2026-11-29-combat.md (archived: docs-prune-2026-12-28)): each band fought by
+// each of the core callings alone,
 // over seeded trials, by three ways of fighting: the game's own tactics (the hand's best), the plain blow (the
 // weapon's at the first foe, every turn) and a careful novice's (NoviceFights' careful: runs when hurt or warned).
 // Per fight: rounds, the company's turns (asks), the acts the hand offered at each and how many kinds it took, the

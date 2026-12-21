@@ -3,7 +3,8 @@ import { Journey } from '../../../src/session/journey';
 import { KyrLint } from '../../../src/cli/kyr-lint';
 import { Scenery } from '../../../src/ui/scenery';
 
-// Fun Friday (24 November; doc/design/fun-fridays.md): a village at the end of the dry, a walk to the falls, an old
+// Fun Friday (24 November; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): a village at the end of the
+// dry, a walk to the falls, an old
 // woman's custom kept for her, and the rain (#4 a trip to the countryside, #12 the beach, #174 doing favours, #187
 // swimming, #231 a nature walk, #103 the sounds of nature). On Lantana Cay (data/adventures/raingourd, the tropics
 // paintings), Oyelle Marre has carried Palla's rain-gourd up to the falls for fifty years, and this year her hip will

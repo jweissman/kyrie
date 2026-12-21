@@ -378,7 +378,13 @@ The pins most worth writing first are not necessarily the hardest. Four can trac
 3. **An item state predicts and performs exactly one real catalog consequence** (`belongings`). It distinguishes a label change from an instance overlay while reusing existing item semantics.
 4. **A retained high-level form leaves fewer private control facts than its lowering** (`forms`). This is the editorial/authorability pin: source must become clearer, not merely shorter.
 
-The [beta brief](mission-22/beta/BRIEF.md) asks for retained high-level fictional meaning, atomic history, one action/Outcome, setting independence and a visible authorial dividend. The [platform-separation direction](mission-22/beta/platform-separation.md) makes the same improvement measurable through one interpreter path, explicit ports and one client lifecycle. The [transformation direction](../design/direction-2026-11-26-transformations.md) names the later semantic target: stable identity apart from form, with installed domains supplying the forms. These pins are the bridge between the bounded experiment and that maturity work; they do not commit the whole direction.
+The [beta brief](mission-22/beta/BRIEF.md) asks for retained high-level fictional meaning, atomic history, one
+action/Outcome, setting independence and a visible authorial dividend. The [platform-separation
+direction](mission-22/beta/platform-separation.md) makes the same improvement measurable through one interpreter path,
+explicit ports and one client lifecycle. The transformation direction
+(doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28)) names the later semantic target:
+stable identity apart from form, with installed domains supplying the forms. These pins are the bridge between the
+bounded experiment and that maturity work; they do not commit the whole direction.
 
 ## How the meter moves
 
@@ -525,7 +531,15 @@ This is a small but useful sky rule: sound and water can carry information down 
 
 These are bounded environment rules, not a call for a generalized celestial-physics subsystem. The near-term pressure point is composition: `terrain`, passage, item movement, observation, and time can all read a common authored condition without setting-specific TypeScript.
 
-The repo's notes ground the comparison. **The Cleave** already models gusts, a one-way gliding passage, a brake, a hazardous silk route and a flitter that is legal only in calm weather; the sky probes add concrete cargo identity and downward knowledge, rather than claiming a new environmental system. The **Fun Friday** record asks for a specific world activity that responds, persists and can be enjoyable without compulsory reward; [focus-activity-engagement.md](../design/focus-activity-engagement.md) says current pins too often model that something happened rather than how it went. The ferry therefore spends its evidence on moves, a halfway state and withdrawal. Finally, **The Eel Bell's friction** records the lack of conditional effects and the resulting ladders of rules/measures; the ferry hits exactly that pressure in its `crossing` counter, while avoiding a claim that one counter is a reusable activity model.
+The repo's notes ground the comparison. **The Cleave** already models gusts, a one-way gliding passage, a brake, a
+hazardous silk route and a flitter that is legal only in calm weather; the sky probes add concrete cargo identity and
+downward knowledge, rather than claiming a new environmental system. The **Fun Friday** record asks for a specific world
+activity that responds, persists and can be enjoyable without compulsory reward;
+doc/design/focus-activity-engagement.md (archived: docs-prune-2026-12-28) says current pins too often model that
+something happened rather than how it went. The ferry therefore spends its evidence on moves, a halfway state and
+withdrawal. Finally, **The Eel Bell's friction** records the lack of conditional effects and the resulting ladders of
+rules/measures; the ferry hits exactly that pressure in its `crossing` counter, while avoiding a claim that one counter
+is a reusable activity model.
 
 ## OR-173: an intermediate focused activity
 

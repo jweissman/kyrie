@@ -1,4 +1,5 @@
-/* ---- The Spectrum (OR-2222; doc/design/direction-2026-11-28-spectrum.md): the whole application in the Spectrum's
+/* ---- The Spectrum (OR-2222; doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28)): the whole
+   application in the Spectrum's
    dress where Options sets it (the engine's theme hint, applied by the frame: Spectrum.View). One frame for its
    templates (ZxScreen): the screen a grid of character cells, centred in the window with no border about it (the
    owner, 1 December): the painting in black and white to the grid and a cell past it each side, bleeding to the window's edges,

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { EconomyLoop } from '../scripts/economy-loop';
 import { QuantityStaging } from '../scripts/quantity/staging';
 
-// The economy given teeth (OR-5442; doc/design/economy-1201.md): below is hungry work, a ration within the hour of each
+// The economy given teeth (OR-5442; doc/design/economy-1201.md (archived: docs-prune-2026-12-28)): below is hungry
+// work, a ration within the hour of each
 // descent. The reference life on s0, set out with one ration, its first expedition and its second, played twice by
 // the quantity gate's careful player: once spending what the first brought home on rations for the second, once not.
 // The first expeditions are the same; the second differs by what was spent: the provisioned company eats below and

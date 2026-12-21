@@ -8,7 +8,7 @@ disagreement is a row to file, not a reason to change the page quietly.*
 
 | Language | Its job | Where it lives | Who writes it |
 |---|---|---|---|
-| **Scene** (script) | Stories: scenes, speakers' lines, what a place shows, acts and their consequences, guards and endings, in prose; a person with much to say in a file of their own (`.persona`: doc/design/persona-form.md) | `data/adventures/<id>/*.scene`, `*.persona` | Authors |
+| **Scene** (script) | Stories: scenes, speakers' lines, what a place shows, acts and their consequences, guards and endings, in prose; a person with much to say in a file of their own (`.persona`: doc/design/persona-form.md (archived: docs-prune-2026-12-28)) | `data/adventures/<id>/*.scene`, `*.persona` | Authors |
 | **Mercy** | Ontology first: values, kinds, weights and measures, universal constants and types. Second, the runtime's internal command language, which is also the action language of menu rows, with reflection. Last, macros and a standard library, which also serve Scene's phrases | `data/rules/*.mercy` | Authors of a setting and of the engine |
 | **Kyr** | Mechanisms: entities, relations, rules, kinds, endings, occasions; the world's state and how it changes | `data/rules/*.kyr`, a script's companion `*.kyr`, `packages/kyr-lang` | The engine's authors; an author only for what prose cannot say |
 | **Deem** | Variation: tables and templates drawn by stable seeds, the "header files" for procedural generation | `data/generation/{tables,templates}`, Kyr templates `*.kyrt` | Authors of a setting |

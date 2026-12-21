@@ -8,7 +8,8 @@ Feature: Intervention by body, word, wealth, wit or magic
     Spec: test/silkholme.test.ts
     In: Silkholme: one quarrel, several ways through it
     Test: a torch to the webs drives the brood out, and burns Odile out with it
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Playing (Emergence You
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Playing (Emergence You
       Can Actually Read): "Room for improvisation and odd angles"
     Note: crosses I typed (free-form input)
 

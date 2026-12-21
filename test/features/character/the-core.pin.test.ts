@@ -47,7 +47,7 @@ describe('Character › The core\'s making', () => {
   it('offers the same callings in every other country, its people and its perks whole', () => {
     const offers = ReferenceSettlement.offers({ settlements: [] } as unknown as Region) as Setting['offers'];
     // The black cards too, in every drawn country (the arcana: OR-2580), and the standings
-    // (doc/design/direction-2026-11-29-standing.md).
+    // (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)).
     expect(offers).toEqual({ callings: making.callings, unasked: ['before', 'trade'], cards: making.cards,
       standings: making.standings });
     const steps = new CreationFlow({ ...wide, offers }, Creation.catalog()).steps();

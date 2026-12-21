@@ -5,7 +5,8 @@ import { Placed } from '../../support/placed';
 import { TalkWay } from '../../support/talk-way';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Reading by art (OR-1099; the research of 26
-// November, doc/design/research-abilities-and-the-world-2026-11-26.md, slice 1): an ability reaches the world by what
+// November, doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), slice 1): an
+// ability reaches the world by what
 // it lets the company do, never by its name. Comprehend Languages lays `lettered`, which grants lore, and the old
 // letters under the woods ask for lore (`Change read … needing lore`). A warrior's company in the reference game, with
 // no one who reads them, buys the scroll from Trader 1 and reads it over its own at the way down: the makers' marks on

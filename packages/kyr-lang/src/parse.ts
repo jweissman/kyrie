@@ -4,7 +4,7 @@ import { Grammars } from './grammars';
 import type { Change } from './module';
 
 // it: the thing, way or person the act names; here: the place it is done in (the effect language's world targets, L1:
-// doc/design/research-abilities-and-the-world-2026-11-26.md §3.3).
+// doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28) §3.3).
 export type Target = 'enemy' | 'ally' | 'self' | 'dead ally' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy'
   | 'random enemies' | 'it' | 'here';
 export type Amount = { kind: 'literal'; value: number } | { kind: 'deem'; expression: string };

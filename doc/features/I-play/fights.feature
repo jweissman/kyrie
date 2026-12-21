@@ -281,7 +281,7 @@ Feature: Fights that cost
   Scenario: Spells that share DNA
     Wanted: Spells that share DNA: abilities as effect sentences are made of clauses, and knowing a spell's clauses
       brings its neighbours within reach, so learning is a graph the world teaches | the owner, 26 November
-      (doc/design/direction-2026-11-26-transformations.md)
+      (doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28))
     Status: open (26 Nov)
     How: a direction, after OR-1105's round trip makes every ability a sentence
     When: M22-beta, Game
@@ -370,7 +370,8 @@ Feature: Fights that cost
     Wanted: A wound-up blow answered: a foe winding up (Telegraph) is the clearest choice a round can offer, and the
       hand does not say what answers it; a guard taken against the one it is aimed at, a step back, or a blow that
       lands first spoils or halves it, said on the row as its stake ("Defend: the ghoul's raking blow lands at half")
-      | the combat study, 29 November (doc/design/direction-2026-11-29-combat.md §4, §5)
+      | the combat study, 29 November (doc/design/direction-2026-11-29-combat.md (archived: docs-prune-2026-12-28) §4,
+      §5)
     Status: open (29 Nov)
     How: acceptance: in a fight with a wound-up blow, a row of the hand names it and what it does to it, and taking it
       changes the blow's harm, held by a fragment; the study's choice-mattered share in fair and hard fights rises above
@@ -396,7 +397,8 @@ Feature: Fights that cost
       quantity measures | the combat study, 29 November
     Status: open (29 Nov)
     How: acceptance: two quantity measures (combat's choice-mattered share and lost-by-encounter quartiles) with
-      bands read from CI, the measure's soundness argued in doc/design/direction-2026-11-29-combat.md
+      bands read from CI, the measure's soundness argued in
+      doc/design/direction-2026-11-29-combat.md (archived: docs-prune-2026-12-28)
     When: M22-beta, Instruments
 
   @OR-6124 @P2 @requirement
@@ -601,7 +603,9 @@ Feature: Fights that cost
       Archaeology (21 Dec, B03): after a meaningful opening decision the fight may be committed to: its autoplay obeys
       the same mechanics, dangers and costs as a fight played by hand, and stops at a consequential change | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B03).
-    Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-combat.md); its direction-level choices are the owner's
+    Status: open (8 Dec). A design proposed
+      (doc/design/proposal-2026-12-08-combat.md (archived: docs-prune-2026-12-28)); its direction-level choices are the
+      owner's
     When: M22-beta, Game
 
   Scenario: Globe of Invulnerability and Aegis of Faith are executable
@@ -618,7 +622,8 @@ Feature: Fights that cost
   Scenario: The SRD migration picked up again, and Orsino's orphans passed over
     Wanted: The SRD migration by proof slices again (a row migrates when the player can meet its defining behaviour), and a last
       pass over data/catalog/orsino for content no proof slice carries, each listed with what would prove it; no
-      catalogue import | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
+      catalogue import | the owner, 9 December (asks/2026-12-09-living-hex.md;
+      doc/design/proposal-2026-12-09-living-hex.md (archived: docs-prune-2026-12-28))
     Status: deferred (17 Dec, the sprint's close-out: held for later sprints at its open, after OR-8129's combat)
 
   @OR-8171 @P1 @requirement
@@ -645,13 +650,24 @@ Feature: Fights that cost
 
   @OR-8345 @P1 @requirement
   Scenario: The divergent conditions mended to the SRD: prone, paralyzed, deafened, blinded, fatigue, entangled
-    Wanted: Prone as the SRD's (−4 melee attacks, +4 AC against ranged, −4 against melee, a move action to stand) instead of no actions; paralyzed helpless; deafened's −4 initiative and verbal spell failure instead of sonic resistance; blinded's miss chance, lost Dexterity and half speed; fatigue's and entangled's numbers. The modifiers they need added (a miss chance, Dexterity lost to AC, actions limited, speed, spell failure, helpless), each proved in a fragment. Then the SRD wolf's trip restored. Acceptance: each condition's fragment; the world gate read before and after | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
+    Wanted: Prone as the SRD's (−4 melee attacks, +4 AC against ranged, −4 against melee, a move action to stand)
+      instead of no actions; paralyzed helpless; deafened's −4 initiative and verbal spell failure instead of sonic
+      resistance; blinded's miss chance, lost Dexterity and half speed; fatigue's and entangled's numbers. The modifiers
+      they need added (a miss chance, Dexterity lost to AC, actions limited, speed, spell failure, helpless), each
+      proved in a fragment. Then the SRD wolf's trip restored. Acceptance: each condition's fragment; the world gate
+      read before and after | the owner, 12 December (asks/2026-12-12-conditions-sonic.md;
+      doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
   @OR-8346 @P2 @requirement
   Scenario: The remaining absent conditions on ladders: fear, sight, sickness, weariness, stunning, holding
-    Wanted: shaken → frightened → panicked → cowering; blinded as dazzled's second rung; sickened → nauseated; fatigued → exhausted; dazed → stunned; entangled → grappling → pinned; and fascinated (ended by a threat) and helpless (coup de grace). A condition of the same kind and worse escalates; recovery steps back down. Acceptance: a fragment for each remaining ladder, escalation and recovery | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md); dazzled split to OR-8484
+    Wanted: shaken → frightened → panicked → cowering; blinded as dazzled's second rung; sickened → nauseated; fatigued
+      → exhausted; dazed → stunned; entangled → grappling → pinned; and fascinated (ended by a threat) and helpless
+      (coup de grace). A condition of the same kind and worse escalates; recovery steps back down. Acceptance: a
+      fragment for each remaining ladder, escalation and recovery | the owner, 12 December
+      (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28));
+      dazzled split to OR-8484
     Status: open (12 Dec)
     When: M23, Game
 
@@ -665,7 +681,12 @@ Feature: Fights that cost
 
   @OR-8347 @P2 @requirement
   Scenario: How a condition ends, declared, not only told
-    Wanted: Each condition's record says when it ends (rounds; minutes, hours or days on the world's clock; at rest; when cured by a named spell family or remedy; a save each round; until removed), replacing encounter/persistent; the words said match the record; a persistent condition kept by the world. Acceptance: a lint that no condition's prose names a duration its record does not; a fatigue that ends at rest and a curse that outlasts a fight, in fragments | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/conditions-2026-12-12.md)
+    Wanted: Each condition's record says when it ends (rounds; minutes, hours or days on the world's clock; at rest;
+      when cured by a named spell family or remedy; a save each round; until removed), replacing encounter/persistent;
+      the words said match the record; a persistent condition kept by the world. Acceptance: a lint that no condition's
+      prose names a duration its record does not; a fatigue that ends at rest and a curse that outlasts a fight, in
+      fragments | the owner, 12 December (asks/2026-12-12-conditions-sonic.md;
+      doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
 

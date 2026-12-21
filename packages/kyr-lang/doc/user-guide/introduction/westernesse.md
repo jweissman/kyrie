@@ -26,7 +26,8 @@ The owner's creative vision, [doc/design/VISION.md](../../../../../doc/design/VI
 - **The experience must live up to the world** (§XII): an interface that composes what the present moment means, not
   one that lists everything the simulation permits.
 
-The [Living Design Atlas](../../../../../doc/design/ATLAS.md) and the [Aesthetic Doctrine](../../../../../doc/design/AESTHETICS.md) (25 October)
+The Living Design Atlas (doc/design/ATLAS.md (archived: docs-prune-2026-12-28)) and the Aesthetic Doctrine
+(doc/design/AESTHETICS.md (archived: docs-prune-2026-12-28)) (25 October)
 say the same at the level of design: one situated person who attends to a world, forms intentions and meets their
 consequences; companions who come by who they are and what happens, never by filling party slots. The independent
 product-design review of 4 November names the grammar the page should speak: *place → subject → intention → action →

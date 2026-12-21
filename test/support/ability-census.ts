@@ -9,7 +9,8 @@ import { EffectShadows } from '../../src/ports/effects';
 
 type Entry = { name: string; effect?: string; effects?: Effect[] };
 
-// The abilities measured against the world (OR-1098; doc/design/research-abilities-and-the-world-2026-11-26.md, §2):
+// The abilities measured against the world (OR-1098;
+// doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), §2):
 // how many of the catalog's entries the effect language can say, and how many playable abilities the world can read
 // outside a fight, or that change what the world lets the company do.
 export class AbilityCensus {

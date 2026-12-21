@@ -202,7 +202,7 @@ Feature: Towns and their frames
       (asks/2026-12-21-archaeology.md, G09).
     Status: open (6 Dec)
     How: a true Mathematical wonder in the arcology, the shrink rules built properly; a teleplay first
-      (doc/design/teleplays), scene-scripted, found by asking the elder
+      (doc/design/teleplays (archived: docs-prune-2026-12-28)), scene-scripted, found by asking the elder
     When: M22-beta, World
 
   @OR-7889 @P3 @requirement

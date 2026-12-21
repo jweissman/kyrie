@@ -198,7 +198,8 @@ export class KyrLint {
     effects: EffectStringLint.run(this.files(), this.root),
     // A field of the language no entry of its coverage names, or that nothing executes (Phase 0, §2.5).
     coverage: CoverageLint.run(parsed),
-    // Each adventure's own specs against the doctrine (doc/design/direction-2026-12-01-authoring.md).
+    // Each adventure's own specs against the doctrine
+    // (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)).
     specs: AdventureSpecLint.run(this.root),
     // Every scene script, at its own line and column (OR-5635): what does not lower or read is an error; a turn past
     // its bounds, a sentence of chained clauses or of two senses, advice (the rules on dialogue are `speech`'s).

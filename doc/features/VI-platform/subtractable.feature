@@ -9,7 +9,8 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
     Spec: test/small/tiny-horizon.test.ts
     In: a tiny world on a horizon
     Test: is the kernel alone where nothing is named: no canon, no fight, no trade, no care
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Architecture, Rules,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Architecture, Rules,
       and Emergent Friction: "Subtractable and replaceable subsystems"
     Note: crosses V installed-domains; Tethys plays without Imbar (test/small/boundary-tethys)
 

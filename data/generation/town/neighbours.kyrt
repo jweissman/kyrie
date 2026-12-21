@@ -320,7 +320,8 @@
   // The window table, where Morwen Ashlock deals Fog, the one card game (the arcana's first table): written for every
   // town with the neighbours' inn, and for the reference town at the fire in Trader 2's house (ReferenceSettlement.table).
   // {t} is the town; it reads {t}_taproom and {t}_green, and the arcana's rules (data/rules/arcana.kyr: arcanum,
-  // blackCard, cardPledged, leads, cardTable). The game is doc/design/arcana-2026-11-29.md's, the engine's for every client:
+  // blackCard, cardPledged, leads, cardTable). The game is
+  // doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)'s, the engine's for every client:
   //   Fog, as the boatwomen play it. A penny a hand (or three pennies against her Fool, once you have beaten her), best
   //   of three tricks, first to two. Each trick is one of the four: lead your best card and hope (straight), watch her
   //   hands (catch her cheat: the trick, and the rest of the hand straight), cheat back (a hard one; caught, never

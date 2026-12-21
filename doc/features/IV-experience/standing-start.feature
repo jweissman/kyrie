@@ -76,7 +76,8 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
   @OR-3948 @P2 @requirement
   Scenario: Retainers who come with a standing
     Wanted: An aristocrat's steward and a prince's sworn man-at-arms set out with them (travelsWith from the first),
-      costing their keep, leaving when unpaid | doc/design/direction-2026-11-29-standing.md
+      costing their keep, leaving when unpaid |
+      doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)
     Status: open (29 Nov)
     How: a companion written by the standing's module as RegionRecruits writes one, its wage a clock
     When: M22-beta, Game

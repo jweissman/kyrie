@@ -25,8 +25,10 @@ guide, §9](../../packages/kyr-lang/doc/manual/authoring-a-world.md#9-check-it))
 **To hear a play as a script,** `bun scripts/teleplay.ts <steps> --world <seed> --as <race/calling/Name> [--opening id]
 [--out dir/name]` replays a run (a cold run's lines.txt, or labels one a line) and writes it three ways: the full
 transcript, the dialogue by the engine's own speakers, and a dramatic script cut into scenes
-([doc/design/teleplays/radio](../design/teleplays/radio/README.md)). Compare it with the teleplay the scene was written
-from ([direction-2026-12-06-contested.md](../design/direction-2026-12-06-contested.md)).
+(doc/design/teleplays/radio (archived: docs-prune-2026-12-28)
+(doc/design/teleplays/radio/README.md (archived: docs-prune-2026-12-28))). Compare it with the teleplay the scene was
+written
+from (doc/design/direction-2026-12-06-contested.md (archived: docs-prune-2026-12-28)).
 
 **To hear it as radio,** `bun scripts/radio.ts <script.dialogue.txt|script.dramatic.txt> --out /var/tmp/kyrie/radio
 [--narration full|brief|none]` reads the script aloud with a free, local TTS: Piper (`pip3 install --user piper-tts`,

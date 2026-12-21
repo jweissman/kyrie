@@ -4,7 +4,8 @@ import { Runner, type Said } from '../../../src/cli/runner';
 import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
 
-// Fun Fridays (doc/design/fun-fridays.md): an evening at the Stone Horn's taproom in Porthalen, played through the
+// Fun Fridays (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): an evening at the Stone Horn's taproom in
+// Porthalen, played through the
 // runner as the ordinary rows offer it (data/goings-on/iscoed-evening). Hywel Delyn plays the crwth of an evening;
 // Gwenllian Pryce makes room on her bench before the company asks anything; the company sits and listens (half an hour
 // passed, the Salt Road sung in the prose), joins the chorus, stands a round; Hywel thanks the one who sang, the room

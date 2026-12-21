@@ -57,7 +57,8 @@ Feature: Spellcasting
   Scenario: Verbs are hard-coded in the ability grammar (Deal, Heal, Teach…)
     Wanted: Verbs are hard-coded in the ability grammar (Deal, Heal, Teach…): a module should declare a verb, its
       phrase and what it lowers to (Assert, Set, Increase, Retract), and the kernel should forecast and infer facets
-      by the lowered changes, never by the word (doc/design/direction-2026-11-26-ability-wishlist.md); with the typed
+      by the lowered changes, never by the word
+      (doc/design/direction-2026-11-26-ability-wishlist.md (archived: docs-prune-2026-12-28)); with the typed
       vocabulary (OR-744) | The lead, from the owner's question of 27 November (what keeps Kyr from describing more
       abilities)
     Status: open (28 Nov, verbs-1128)
@@ -294,63 +295,104 @@ Feature: Spellcasting
       Bone-Reader or the Shaper, each one more prepared spell a level of its school and one or two schools given up;
       the generalist one more spell known a level. Acceptance: a fragment for each school, its extra slot cast and its
       given-up school refused | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
-      doc/design/arcane-paths-2026-12-12.md)
+      doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
   @OR-8291 @P2 @requirement
   Scenario: The Theurge, the holy wizard: an arcane caster sworn to a god
-    Wanted: Entered by a rite: contact other plane cast to swear fealty, its risk waived; commune cast as arcane; two of the god's domains, one domain slot a level, the granted powers, a divine focus from the fourth level, undead turned at theurge levels; the faithful's support held to a high standard. contact other plane and commune added (SRD). Acceptance: a life that swears the oath and casts a domain spell from its domain slot; one who falls from the standard finds the temple closed | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+    Wanted: Entered by a rite: contact other plane cast to swear fealty, its risk waived; commune cast as arcane; two of
+      the god's domains, one domain slot a level, the granted powers, a divine focus from the fourth level, undead
+      turned at theurge levels; the faithful's support held to a high standard. contact other plane and commune added
+      (SRD). Acceptance: a life that swears the oath and casts a domain spell from its domain slot; one who falls from
+      the standard finds the temple closed | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
   @OR-8292 @P3 @requirement
   Scenario: Professions learned in the world, and their algebra
-    Wanted: A profession taught by someone who has it (the Arcane Tinker first, in the reference town), its checks and makings read by play; two held together opening a third (Mechatronics + Mathematician = Technomancer; Astronomer + Mathematician = Orrerist; Alchemist + Physician = Iatromancer). Acceptance: one profession taught and used, one combination opened | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+    Wanted: A profession taught by someone who has it (the Arcane Tinker first, in the reference town), its checks and
+      makings read by play; two held together opening a third (Mechatronics + Mathematician = Technomancer; Astronomer +
+      Mathematician = Orrerist; Alchemist + Physician = Iatromancer). Acceptance: one profession taught and used, one
+      combination opened | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
   @OR-8293 @P3 @requirement
   Scenario: The Technomancer: devices labored over for a week and kept for years
-    Wanted: Very rare: a temporal refugee's origin, or the profession algebra carried to its end and a device made to prove it; a week's labor makes a device with seasonal charges, animated objects with one role, effects on chance itself at the top. Acceptance: a life of the origin makes a device that the world keeps and uses it a season later | the owner, 12 December (asks/2026-12-12-arcane-prestige.md; doc/design/arcane-paths-2026-12-12.md)
+    Wanted: Very rare: a temporal refugee's origin, or the profession algebra carried to its end and a device made to
+      prove it; a week's labor makes a device with seasonal charges, animated objects with one role, effects on chance
+      itself at the top. Acceptance: a life of the origin makes a device that the world keeps and uses it a season later
+      | the owner, 12 December (asks/2026-12-12-arcane-prestige.md;
+      doc/design/arcane-paths-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Game
 
   @OR-8333 @P2 @requirement
   Scenario: The SRD's missing conditions: dazzled, blinded, fascinated, shaken, frightened, confused, sickened, nauseated, stunned, mad
-    Wanted: The conditions the SRD's spells and the lights family rest on, none of which data/catalog/conditions.json has (62 today): each with its SRD effect on rolls and actions, its duration and what ends it, and a fragment spec each (a Kyr fragment with a minimal prelude, no world). Acceptance: each condition applied and ended in a fragment; the fight's forecast and the sheet say it | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
-    Status: duplicate (12 Dec): split into OR-8344 to OR-8347; the conditions exist in Orsino's catalogue, scoped to a fight and graded against Orsino (doc/design/conditions-2026-12-12.md)
+    Wanted: The conditions the SRD's spells and the lights family rest on, none of which data/catalog/conditions.json
+      has (62 today): each with its SRD effect on rolls and actions, its duration and what ends it, and a fragment spec
+      each (a Kyr fragment with a minimal prelude, no world). Acceptance: each condition applied and ended in a
+      fragment; the fight's forecast and the sheet say it | the owner, 12 December (asks/2026-12-12-lights.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
+    Status: duplicate (12 Dec): split into OR-8344 to OR-8347; the conditions exist in Orsino's catalogue, scoped to a
+      fight and graded against Orsino (doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28))
     When: M22-beta, Game
 
   @OR-8334 @P2 @requirement
   Scenario: The lights, a first slice: dancing, glaring, blinding, inspiring and soothing lights, and the Illuminationist start
-    Wanted: The stem and four of its family as spells a caster knows and the reference game gives occasion to cast: each lights spell sets the place's light level; a lights effect is undone by darkness of higher level. Then the Illuminationist perk (dancing lights and a homologue known, a scroll of another, the place lit a step brighter) played through the oubliette. Acceptance: a pin for each spell's defining behaviour; the Illuminationist's oubliette walked to the cellar without a match struck | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Wanted: The stem and four of its family as spells a caster knows and the reference game gives occasion to cast: each
+      lights spell sets the place's light level; a lights effect is undone by darkness of higher level. Then the
+      Illuminationist perk (dancing lights and a homologue known, a scroll of another, the place lit a step brighter)
+      played through the oubliette. Acceptance: a pin for each spell's defining behaviour; the Illuminationist's
+      oubliette walked to the cellar without a match struck | the owner, 12 December (asks/2026-12-12-lights.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
-    Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md): its first spells color spray and glitterdust beside dancing lights and flare
+    Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): its
+      first spells color spray and glitterdust beside dancing lights and flare
       (in), on blinded mended to the SRD and fascinated added (OR-8345, OR-8346); after figments by sense (OR-8585)
     When: M23, Game
 
   @OR-8335 @P3 @direction
   Scenario: The domain lights: a cantrip for each of the eighteen domains
-    Wanted: The eighteen of doc/design/lights-2026-12-12.md (soothing, corpse-, dawn, black, flirtatious, marshalling, capricious, signal, drowned, reading, seeking, way-, hearth and remembering lights; and foxfire, fireflies, will-o'-wisp and corposant, already words for a light, without the affix), each granted with its domain and cast as arcane by a theurge who takes it. Acceptance: each met by a caster of its domain in a fragment; remembering lights' past told as told | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Wanted: The eighteen of doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28) (soothing, corpse-, dawn,
+      black, flirtatious, marshalling, capricious, signal, drowned, reading, seeking, way-, hearth and remembering
+      lights; and foxfire, fireflies, will-o'-wisp and corposant, already words for a light, without the affix), each
+      granted with its domain and cast as arcane by a theurge who takes it. Acceptance: each met by a caster of its
+      domain in a fragment; remembering lights' past told as told | the owner, 12 December (asks/2026-12-12-lights.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
 
   @OR-8336 @P3 @direction
   Scenario: The great lights: terrifying radiance, rectifying glare, apocalyptic lights, lumina cannon
-    Wanted: The four as written, on what they need: an affliction with a daily course (radiance-sickness), alignment on creatures (rectifying glare's −2 to the evil-aligned), madness as a lasting confusion, vaporising by HD threshold; each taught by its paragon quest. Acceptance: each spell's defining behaviour pinned; the sickness's course kept by the world | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Wanted: The four as written, on what they need: an affliction with a daily course (radiance-sickness), alignment on
+      creatures (rectifying glare's −2 to the evil-aligned), madness as a lasting confusion, vaporising by HD threshold;
+      each taught by its paragon quest. Acceptance: each spell's defining behaviour pinned; the sickness's course kept
+      by the world | the owner, 12 December (asks/2026-12-12-lights.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
 
   @OR-8337 @P3 @direction
   Scenario: The Lantern: a secret school of light in the College of Dun Rì, its scrolls, quests and perk
-    Wanted: Monks and theurges of light keeping a school the House of Doors does not list, found only on grounds the character has (a scroll's marginalia, a lit window in a wall, a priest's remark); lights scrolls on Deem treasure tables; the three paragon quests; the Illuminationist perk. World content: waits on the reference game's fifth-expedition question. Acceptance: the Lantern found on each of its three grounds by a cold-play agent, never handed | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Wanted: Monks and theurges of light keeping a school the House of Doors does not list, found only on grounds the
+      character has (a scroll's marginalia, a lit window in a wall, a priest's remark); lights scrolls on Deem treasure
+      tables; the three paragon quests; the Illuminationist perk. World content: waits on the reference game's
+      fifth-expedition question. Acceptance: the Lantern found on each of its three grounds by a cold-play agent, never
+      handed | the owner, 12 December (asks/2026-12-12-lights.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, World
 
   @OR-8338 @P3 @direction
   Scenario: The Great Work: seven operations ending in a Second Dawn
-    Wanted: The epic series, each operation a deed and a spell the world keeps; the seventh, Second Dawn, a season without night over one hex, its undead destroyed and its sky, crops, trade and creatures changed, written to the world. Acceptance: Second Dawn's consequences read by the world after a season, not only told | the owner, 12 December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md)
+    Wanted: The epic series, each operation a deed and a spell the world keeps; the seventh, Second Dawn, a season
+      without night over one hex, its undead destroyed and its sky, crops, trade and creatures changed, written to the
+      world. Acceptance: Second Dawn's consequences read by the world after a season, not only told | the owner, 12
+      December (asks/2026-12-12-lights.md; doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M25, Game
 
@@ -382,52 +424,90 @@ Feature: Spellcasting
 
   @OR-8339 @P3 @direction
   Scenario: Tracer lights: motes that strike far foes unrolled and trace them for the bow
-    Wanted: A 1st-level evocation (wizard, sorcerer, ranger): motes to a seen creature at long range, 1d4 radiant each without a roll (one per two levels, at most five), the creature traced a minute (it glows, cannot hide, and ranged attacks ignore range penalties, concealment and darkness against it). Needs the fight to read range, not only positions. Acceptance: a fragment where an archer's attacks against a traced far foe lose their penalties | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Wanted: A 1st-level evocation (wizard, sorcerer, ranger): motes to a seen creature at long range, 1d4 radiant each
+      without a roll (one per two levels, at most five), the creature traced a minute (it glows, cannot hide, and ranged
+      attacks ignore range penalties, concealment and darkness against it). Needs the fight to read range, not only
+      positions. Acceptance: a fragment where an archer's attacks against a traced far foe lose their penalties | the
+      owner, 12 December (asks/2026-12-12-lights-glares-candles.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
 
   @OR-8340 @P3 @direction
   Scenario: The glares: witness, exposure, memory, revelation, rectifying, destiny, judgement
-    Wanted: Seven glares (4th to 7th, the Mystic's and the light domain's), each laying bare one truth: speech (no lie spoken), seeming (illusions and disguises ended), a place's past (told as told), the true and alignments with their strength and source, the mind (rectifying glare), the way (find the path in large, shown on the map leg by leg), and deeds (radiant by the grave deeds the world keeps, never the caster's word). Acceptance: each glare's truth read from the world, pinned in a fragment; glare of destiny's way drawn only on the map | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Wanted: Seven glares (4th to 7th, the Mystic's and the light domain's), each laying bare one truth: speech (no lie
+      spoken), seeming (illusions and disguises ended), a place's past (told as told), the true and alignments with
+      their strength and source, the mind (rectifying glare), the way (find the path in large, shown on the map leg by
+      leg), and deeds (radiant by the grave deeds the world keeps, never the caster's word). Acceptance: each glare's
+      truth read from the world, pinned in a fragment; glare of destiny's way drawn only on the map | the owner, 12
+      December (asks/2026-12-12-lights-glares-candles.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
 
   @OR-8341 @P3 @direction
   Scenario: More lights: beacon, lamplighter's, guttering, funeral, festival, prism, mirror, passage
-    Wanted: The eight of doc/design/lights-2026-12-12.md, each met on its occasion in play: beacon lights in the survival cycle (lost alive), festival lights as a pleasant activity in a town, guttering lights for stealth. Acceptance: each spell's defining behaviour pinned | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Wanted: The eight of doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28), each met on its occasion in
+      play: beacon lights in the survival cycle (lost alive), festival lights as a pleasant activity in a town,
+      guttering lights for stealth. Acceptance: each spell's defining behaviour pinned | the owner, 12 December
+      (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
 
   @OR-8342 @P3 @direction
   Scenario: The Arcane Chandler: a craft prestige class that makes the coloured candles
-    Wanted: Entered by an arcane caster of the 5th level after a season in the Lantern's chandlery; a candle made in a day of rest from wax, wick, a found reagent and a spell slot; five levels opening black and gold, blue, red, green, then the white and candles burning twice as long. The candles: black (6 turns, a curse a turn, no light), blue (protection from evil or good, secret ways revealed), red (a detection or divination without a slot; the followed aim shown from afar and one step past what the character knows), green (wall of fire), gold (1d6 healed a turn), and the lead's white (undead kept out) and grey (silence). Acceptance: a chandler's life makes each candle and spends it in play | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Wanted: Entered by an arcane caster of the 5th level after a season in the Lantern's chandlery; a candle made in a
+      day of rest from wax, wick, a found reagent and a spell slot; five levels opening black and gold, blue, red,
+      green, then the white and candles burning twice as long. The candles: black (6 turns, a curse a turn, no light),
+      blue (protection from evil or good, secret ways revealed), red (a detection or divination without a slot; the
+      followed aim shown from afar and one step past what the character knows), green (wall of fire), gold (1d6 healed a
+      turn), and the lead's white (undead kept out) and grey (silence). Acceptance: a chandler's life makes each candle
+      and spends it in play | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
 
   @OR-8343 @P2 @requirement
   Scenario: A burning item: a found gold candle lit, spent by turns and snuffed
-    Wanted: The candle's first proof before any chandler exists: a gold candle rolled on the barrow's treasure table; lit, set down, its place candlelit, each of the company's acts a turn, everyone in its light healed 1d6 a turn; snuffed and lit again, its turns a budget. Acceptance: a fragment with a candle burnt through its turns; the barrow's table draws it on some seeds | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md; doc/design/lights-2026-12-12.md)
+    Wanted: The candle's first proof before any chandler exists: a gold candle rolled on the barrow's treasure table;
+      lit, set down, its place candlelit, each of the company's acts a turn, everyone in its light healed 1d6 a turn;
+      snuffed and lit again, its turns a budget. Acceptance: a fragment with a candle burnt through its turns; the
+      barrow's table draws it on some seeds | the owner, 12 December (asks/2026-12-12-lights-glares-candles.md;
+      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
 
   @OR-8348 @P3 @direction
   Scenario: The sonic caster, a first slice: ghost sound, keening, jarring and still tones, shout; the Resonant start
-    Wanted: The stem and four of the family met in the reference game, each heard: a sonic spell carries through its place and beyond (the build that can't sneak); silence ends the family. Then the Resonant start through the oubliette. Needs the conditions (OR-8345, OR-8346) and hearing as a state. Acceptance: each spell's defining behaviour pinned; a sonic spell cast in the cellar heard in the yard | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
+    Wanted: The stem and four of the family met in the reference game, each heard: a sonic spell carries through its
+      place and beyond (the build that can't sneak); silence ends the family. Then the Resonant start through the
+      oubliette. Needs the conditions (OR-8345, OR-8346) and hearing as a state. Acceptance: each spell's defining
+      behaviour pinned; a sonic spell cast in the cellar heard in the yard | the owner, 12 December
+      (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
-    Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md): the catalog holds only silence and command of sound; its first spells sound
+    Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): the
+      catalog holds only silence and command of sound; its first spells sound
       burst and shatter, on deafened mended to the SRD and objects as targets (shatter's broken things); ghost sound is a
       figment (OR-8585)
     When: M23, Game
 
   @OR-8349 @P3 @direction
   Scenario: The Bellwright: bells that ring by turns, the Chandler's counterpart
-    Wanted: Bronze (an alarm), silver (the dead turned), iron (a door, lock or chain shattered a turn), glass (fascinated), lead (the dead bell, silence); entered at a foundry; the bronze handbell found on a treasure table first, as a ringing item. Acceptance: the handbell rung through its turns in a fragment, then a Bellwright's life casting and ringing each | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
+    Wanted: Bronze (an alarm), silver (the dead turned), iron (a door, lock or chain shattered a turn), glass
+      (fascinated), lead (the dead bell, silence); entered at a foundry; the bronze handbell found on a treasure table
+      first, as a ringing item. Acceptance: the handbell rung through its turns in a fragment, then a Bellwright's life
+      casting and ringing each | the owner, 12 December (asks/2026-12-12-conditions-sonic.md;
+      doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Game
 
   @OR-8350 @P3 @direction
   Scenario: The six instruments, the chords and anthems, the knell, and the Lost Chord
-    Wanted: The foci (voice, bell, drum, horn, strings, pipe), each favouring a tone family with a tone of its own; the chords (stunning, shattering, countering, binding, resonant) and anthems; thunderclap and the knell; the Lost Chord's seven notes, sounded once to retune a hex for a season, written to the world. Acceptance: each piece pinned as it comes; the Lost Chord's season read by the world | the owner, 12 December (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md)
+    Wanted: The foci (voice, bell, drum, horn, strings, pipe), each favouring a tone family with a tone of its own; the
+      chords (stunning, shattering, countering, binding, resonant) and anthems; thunderclap and the knell; the Lost
+      Chord's seven notes, sounded once to retune a hex for a season, written to the world. Acceptance: each piece
+      pinned as it comes; the Lost Chord's season read by the world | the owner, 12 December
+      (asks/2026-12-12-conditions-sonic.md; doc/design/sonic-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M25, Game
 
@@ -439,7 +519,8 @@ Feature: Spellcasting
       interacted with. The SRD's illusions then data by their senses: ghost sound hearing alone, silent image sight
       alone, minor image both, major image every sense, permanent image for good; the Hologram Mage's labyrinth walls
       cast figments, and simulacrum the ladder's top (OR-8573). Minor image is in the catalog today marked unsupported
-      ("Summoning with the phantasmal aspect is not modelled") | the lead's research of 14 December (doc/design/research-2026-12-14-light-sound.md), for the
+      ("Summoning with the phantasmal aspect is not modelled") | the lead's research of 14 December
+      (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)), for the
       owner's Fun Friday light and sound magic
     Spec: test/small/figments.test.ts
     In: a figment, by the senses it fools
@@ -457,7 +538,8 @@ Feature: Spellcasting
     Wanted: Maze sends its target to a place, not only a status (mazed, up to ten minutes, nowhere today): the tangled
       dimension the owner's labyrinth resembles ("designed to resemble the tangled dimension that _maze_ sends you
       into"), so that a creature mazed in a fight is somewhere the company can later find, and the Hologram Mage's quest
-      can begin in a spell's side effect | the lead's research of 14 December (doc/design/research-2026-12-14-light-sound.md; OR-8573)
+      can begin in a spell's side effect | the lead's research of 14 December
+      (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28); OR-8573)
     Status: open (14 Dec)
     When: M24, Game
 
@@ -483,7 +565,8 @@ Feature: Spellcasting
       summit of oneiromancy, with an initial cantrip concerning attention or consciousness, then dream-divination,
       shared dreams, dreamwalking, dream voyages and the eventual navigation of possibility." Acceptance: the families'
       map over the catalogue (each spell's family or none, said); oneiromancy written as the lights were
-      (doc/design/lights-2026-12-12.md), its ladder from cantrip to Wish | the owner, 23 December
+      (doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28)), its ladder from cantrip to Wish | the owner,
+      23 December
       (asks/2026-12-23-design-threads.md)
     Status: open (23 Dec)
     How: the light and sonic families' method: a design document, a first slice, a start perk, a secret school, a

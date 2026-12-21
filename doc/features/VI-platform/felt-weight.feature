@@ -9,7 +9,8 @@ Feature: Weight measured as it is felt: pacing, responsiveness and readability a
     Spec: test/small/contrast-measure.test.ts
     In: a line's contrast
     Test: is read by the worst tenth behind it, so a bright patch under light text counts
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Testing, Inspection,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Testing, Inspection,
       and Verification of Emergent Behavior: "Measuring real user-felt weight, not just raw numbers"
     Note: crosses IV access and the quality gate
 

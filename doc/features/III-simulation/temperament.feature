@@ -29,7 +29,8 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     Wanted: Natures, roles and graded features for every person a world draws (beyond the first town's three), the
       occupation's lean from the concept algebra's 288 (OR-2536), and roles read in behaviour beyond a bond: an
       inspector checks the company's goods, a mastermind plans against it, a provider feeds the hungry stranger; the
-      company's own nature a word in the book | doc/design/direction-2026-11-29-concept-algebra.md; OR-2537
+      company's own nature a word in the book |
+      doc/design/direction-2026-11-29-concept-algebra.md (archived: docs-prune-2026-12-28); OR-2537
     Status: open (29 Nov)
     When: M22-gamma
 

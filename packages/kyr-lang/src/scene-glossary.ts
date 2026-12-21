@@ -2,7 +2,8 @@ import { Grammars } from './grammars';
 import { SceneValues } from './scene-values';
 import type { SceneFile } from './scene-types';
 
-// A script's own words for its conditions (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md, slice 3): its
+// A script's own words for its conditions (OR-8097;
+// doc/design/proposal-2026-12-09-script-dialect.md (archived: docs-prune-2026-12-28), slice 3): its
 // glossary, a line each, `<words>: <condition>`, the condition the one place a predicate is written, `you` in it the
 // company (or whoever acts, in a choice). Each phrase lowers to its condition, written in place; a page says
 // its conditions in these words, joined by `and`, `or` and `not`, and a predicate written on a page is an error at its

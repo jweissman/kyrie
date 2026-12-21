@@ -292,7 +292,7 @@ Feature: Openings
       event within 2 minutes and fewer than 5 meaningful clicks; light the first act, a contested companion the second,
       a fight the third; the adversary a set of knots whose untying transforms the culminating fight; then release into
       the world; openings drawn across a range, constrained to expansive | the owner, 6 December
-      (doc/design/direction-2026-12-06-contested.md, contest-1206)
+      (doc/design/direction-2026-12-06-contested.md (archived: docs-prune-2026-12-28), contest-1206)
     Status: open (7 Dec, register-1207)
     How: the oubliette first (contest-1206, pit-1206), played cold; then further openings
     When: M22-beta, Game
@@ -360,7 +360,8 @@ Feature: Openings
 
   @OR-7913 @P1 @requirement
   Scenario: A second constrained opening in the reference game's draw
-    Wanted: The villa or the glade (doc/design/teleplays/) written as an opening and drawn beside the oubliette, so
+    Wanted: The villa or the glade (doc/design/teleplays/ (archived: docs-prune-2026-12-28)) written as an opening and
+      drawn beside the oubliette, so
       that lives begin in more than one constrained situation | the owner, 6 December (open-1210)
     Spec: test/features/world/the-hole-opening.pin.test.ts
     In: the hole, opened in the reference country
@@ -498,21 +499,21 @@ Feature: Openings
       heard through the grate before any press, the reason for coming the life's own (why.kyrt by origin), three ways
       out each kept by the world, proved by the scenarios below (the mill caused, the mill's reason for coming)
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
-      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+      here?"; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2, decided 8 December)
 
   Scenario: reads noon from the clock: Aled at the wheel at noon, hanged within the hour (OR-8022)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: reads noon from the clock: Aled at the wheel at noon, hanged within the hour
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
-      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+      here?"; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2, decided 8 December)
 
   Scenario: lets the company slip out by the wheel-slot, at its cost: Aled hanged at noon, the mill held, the grudge (OR-8022)
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the contested opening, the oubliette under the mill
     Test: lets the company slip out by the wheel-slot, at its cost: Aled hanged at noon, the mill held, the grudge
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
-      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+      here?"; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2, decided 8 December)
     Sources: OR-7772 (the ford road refused while Morrow holds the yard)
 
   Scenario: gives Morrow the toll-silver dug from the wheel-pit floor, and he rides (OR-8022)
@@ -520,7 +521,7 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: gives Morrow the toll-silver dug from the wheel-pit floor, and he rides
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
-      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+      here?"; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2, decided 8 December)
     Sources: OR-7759 (the toll-silver found and used)
 
   Scenario: reads the life's own reason: the order's scribe wins Wenna by the brothers' sign (OR-8022)
@@ -528,21 +529,21 @@ Feature: Openings
     In: the contested opening, the oubliette under the mill
     Test: says the life's own reason when Wenna is asked: the order's scribe came with the brothers' sealed letter
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
-      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+      here?"; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2, decided 8 December)
 
   Scenario: writes each reference origin its own reason, a known fact said in the dark and read again later (OR-8022)
     Spec: test/small/mill-why.test.ts
     In: the mill's reason for coming
     Test: writes each reference origin its own reason, a known fact Wenna tells when asked and read again later
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
-      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+      here?"; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2, decided 8 December)
 
   Scenario: counts the band the prose says: six riders in the barn (OR-8022)
     Spec: test/small/mill-why.test.ts
     In: the mill's reason for coming
     Test: counts the band the prose says: six riders in the barn
     Sources: OR-8022 (the owner's play, 8 December: "We're in a dungeon, but we can walk out? What even is the plot
-      here?"; doc/design/proposal-2026-12-08-openings.md §2, decided 8 December)
+      here?"; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2, decided 8 December)
 
   @OR-8023 @P1 @direction
   Scenario: Several openings, each a different puzzle on the same beats
@@ -552,7 +553,9 @@ Feature: Openings
       copies of it; the contested openings' knots (owner-contested-1206) a source | the owner's play, 8 December:
       "it's already very dull doing this more than once; we need several different possible starts"
       (asks/2026-12-08-play-notes.md)
-    Status: open (8 Dec). A design proposed (doc/design/proposal-2026-12-08-openings.md); its direction-level choices are the owner's
+    Status: open (8 Dec). A design proposed
+      (doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28)); its direction-level choices are
+      the owner's
     When: M22-beta, Game
 
   @OR-8054 @P3 @requirement
@@ -730,10 +733,12 @@ Feature: Openings
       the origin chosen, told in speech first (in medias res, start at a 7), the world explained by what is done to the
       player. Amended the same day (asks/2026-12-12-oubliette-situation.md: "why is it so easy to escape? … if it was
       easy for Wenna to turn on the light, she would have tried"): structured as a situation, each obstacle with its
-      reason (doc/design/oubliette-situation-2026-12-12.md): Wenna in the wet pen wakes you with a whisper, the light
+      reason (doc/design/oubliette-situation-2026-12-12.md (archived: docs-prune-2026-12-28)): Wenna in the wet pen
+      wakes you with a whisper, the light
       kept from the draught and Kell's eyes, the drain-grille worked loose under a guard who hears, Wenna's plan, the
       ruse that brings Kell down with his key, the drowned crawl only when the ruse fails; the grate's wrench, the
-      straw rope as a way up and the persuasion removed. Acceptance: a teleplay first (doc/design/teleplays), then the
+      straw rope as a way up and the persuasion removed. Acceptance: a teleplay first
+      (doc/design/teleplays (archived: docs-prune-2026-12-28)), then the
       script; the opening's pins re-pinned on the new sequence; a cold reader can say why Wenna needed them, what they
       did to open the grate, and what the dispute is after the yard | the owner, 12 December
       (asks/2026-12-12-oubliette.md; asks/2026-12-12-oubliette-situation.md)
@@ -742,25 +747,44 @@ Feature: Openings
 
   @OR-8323 @P1 @requirement
   Scenario: A voice in the dark: who you are, how you came to this country, how you came to be here
-    Wanted: Before the opening's first scene, one page: the scenario's ally speaks to you in at most three speeches, pulp register (the owner: "Prince Althaniel, that was quite a fall! Are you just coming around?"), saying your name and standing, the origin's reason for the country, and how the scenario put you here; composed from those parts, the same life the same words. Acceptance: in the oubliette first; a fragment that two lives of different standing and origin hear different words; a cold reader after the page can say who they are, why they came and how they came to be here | the owner, 12 December (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md)
+    Wanted: Before the opening's first scene, one page: the scenario's ally speaks to you in at most three speeches,
+      pulp register (the owner: "Prince Althaniel, that was quite a fall! Are you just coming around?"), saying your
+      name and standing, the origin's reason for the country, and how the scenario put you here; composed from those
+      parts, the same life the same words. Acceptance: in the oubliette first; a fragment that two lives of different
+      standing and origin hear different words; a cold reader after the page can say who they are, why they came and how
+      they came to be here | the owner, 12 December (asks/2026-12-12-openings-voice.md;
+      doc/design/openings-voice-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, World
 
   @OR-8324 @P1 @requirement
   Scenario: The trapped start drawn among scenarios: the oubliette, the arcology's ravine, a mountain fall
-    Wanted: One situation (the dark, a scarce light, a voice then an ally won by a fact, a way forced, something taken back, a stake above with an hour on it), several scenarios: the ravine (already in an arcology's works) and a mountain fall brought to the beats with their stakes and voices, then added to StockOpenings.drawable beside the oubliette. Acceptance: each scenario played through its beats by its pin; the reference game draws among the three | the owner, 12 December (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md)
+    Wanted: One situation (the dark, a scarce light, a voice then an ally won by a fact, a way forced, something taken
+      back, a stake above with an hour on it), several scenarios: the ravine (already in an arcology's works) and a
+      mountain fall brought to the beats with their stakes and voices, then added to StockOpenings.drawable beside the
+      oubliette. Acceptance: each scenario played through its beats by its pin; the reference game draws among the three
+      | the owner, 12 December (asks/2026-12-12-openings-voice.md;
+      doc/design/openings-voice-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, World
 
   @OR-8325 @P2 @requirement
   Scenario: The voice rolled from parts: tens of variations, perks and build among them
-    Wanted: Deem tables for each of the voice's three speeches, keyed by name, standing, origin, calling, perks and scenario, a perk or build choice adding its own line where it has one; stable by identity. Acceptance: a census of the distinct voices over the reference seeds' lives, held to a floor that only rises | the owner, 12 December (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md)
+    Wanted: Deem tables for each of the voice's three speeches, keyed by name, standing, origin, calling, perks and
+      scenario, a perk or build choice adding its own line where it has one; stable by identity. Acceptance: a census of
+      the distinct voices over the reference seeds' lives, held to a floor that only rises | the owner, 12 December
+      (asks/2026-12-12-openings-voice.md; doc/design/openings-voice-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, World
 
   @OR-8332 @P1 @requirement
   Scenario: A trapped scenario is a situation: each obstacle with its reason, each person with why they have not solved it
-    Wanted: Before a trapped scenario is written (the oubliette, the ravine, the mountain fall), its table is filled in: each obstacle, who could solve it, why they have not, and what solving it gives the next step; an empty cell is a hole in the story. The table kept beside the scenario's teleplay, and the authoring guide teaches it. Acceptance: the oubliette's table (doc/design/oubliette-situation-2026-12-12.md) and one for each scenario drawn; no way out opened by a single roll with nothing resisting it | the owner, 12 December (asks/2026-12-12-oubliette-situation.md)
+    Wanted: Before a trapped scenario is written (the oubliette, the ravine, the mountain fall), its table is filled in:
+      each obstacle, who could solve it, why they have not, and what solving it gives the next step; an empty cell is a
+      hole in the story. The table kept beside the scenario's teleplay, and the authoring guide teaches it. Acceptance:
+      the oubliette's table (doc/design/oubliette-situation-2026-12-12.md (archived: docs-prune-2026-12-28)) and one for
+      each scenario drawn; no way out opened by a single roll with nothing resisting it | the owner, 12 December
+      (asks/2026-12-12-oubliette-situation.md)
       Archaeology (21 Dec, A04): the table names the strategic adversary apart from the tactical one: the captain is
       fought, but the institution that imprisons, its interest in the prisoner and its hold on the country go on, so
       defeating Morrow does not by itself free the company (OR-9160 is the oubliette's defect of it) | the owner's

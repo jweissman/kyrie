@@ -91,7 +91,7 @@ Feature: Wayfinding and bearings
       travel multiple hexes without using the world map"). The hex crawl is meant to be playable by the action menu
       alone; travel is meant to unfold leg by leg. Awaiting the owner's answer whether it was one act: if one act
       crossed several hexes untold, it breaks that trust contract and is a defect; if it was several acts, it is as
-      meant | doc/design/playtest-2026-11-25.md
+      meant | doc/design/playtest-2026-11-25.md (archived: docs-prune-2026-12-28)
     Status: open (25 Nov)
     How: awaiting the owner
     When: M22-beta, Game
@@ -226,7 +226,8 @@ Feature: Wayfinding and bearings
     Wanted: The place-mark and the rows say which tier the company stands in: outdoors, a region of the hex, travelling to an
       adjacent region or into a site; indoors, a site's room and storey ("The mill · cellar"). The hex at once is an
       instrument page drawn outdoors, opened by an act from a height or a map found, laying out what the character knows:
-      regions, sites within them, ways between, the unknown blank | the owner, 9 December (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md)
+      regions, sites within them, ways between, the unknown blank | the owner, 9 December
+      (asks/2026-12-09-living-hex.md; doc/design/proposal-2026-12-09-living-hex.md (archived: docs-prune-2026-12-28))
     Status: deferred (17 Dec, the sprint's close-out: held for later sprints at its open, after the town's topology and on the one place tree)
     Note: raised to P1, 13 December: "we really do need that 'meso' map of the whole hex at once" | the owner
       (asks/2026-12-13-priest-plates-simplicity.md)

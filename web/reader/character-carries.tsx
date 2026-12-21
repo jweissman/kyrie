@@ -9,7 +9,8 @@ import { PackGrid } from './pack-grid';
 import { Counted } from '../../src/counted';
 import { PackAlight } from '../../src/presentation/pack-alight';
 
-// What they carry (the character page's section C, doc/design/character-page-2026-12-11.md, slice 4): the body plan,
+// What they carry (the character page's section C,
+// doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 4): the body plan,
 // every slot a thing is worn in laid out by the body as the engine's sheet holds them (CharacterSheet.worn: head to
 // foot, left to right; no silhouette, the likeness is the body), each cell its slot's name in small caps and the thing
 // in it, or the slot's name alone in the quiet ink where nothing is; a thing worn pressed is the thing chosen, its acts

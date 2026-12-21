@@ -4,7 +4,8 @@ import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { DeepSites } from '../../src/world/deep/deep-sites';
 
-// Below is hungry work (OR-5442; doc/design/economy-1201.md: in five expeditions to the first dungeon not one ration
+// Below is hungry work (OR-5442; doc/design/economy-1201.md (archived: docs-prune-2026-12-28): in five expeditions to
+// the first dungeon not one ration
 // had been eaten, every meal the inn's supper). Gone down into a deep site's levels, the company eats within the hour,
 // whenever it last ate; come up and gone down again, it eats again; gone down with nothing to eat, it goes hungry.
 // The deep's own lines (data/generation/deep/sites.kyrt: levels, hungry, levelof), on needs.

@@ -230,7 +230,8 @@ Feature: Architecture and layers
       language's targets are combatants, src/effects.ts runs over Fighter[]), while Kyr's own changes write the world;
       84 of 335 playable abilities have any reading outside a fight and 2 change what the world lets the company do
       (the owner: "a huge blind spot since the whole idea is that Kyr can bridge the gap between local and global
-      effects") | doc/design/research-abilities-and-the-world-2026-11-26.md, with the owner's answers, 26 November
+      effects") | doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), with the
+      owner's answers, 26 November
     Status: open (26 Nov)
     How: the direction, carried by OR-1098 to OR-1106 in order; acceptance: abilities' world effects lowered to Kyr
       changes that the forecast, the inferred facets (AP-03), the telling (OR-743) and lint all read, authored content
@@ -284,9 +285,11 @@ Feature: Architecture and layers
   Scenario: Command points and declared budgets
     Wanted: Command points and declared budgets: a setting may declare further daily budgets of its own kind on the
       kernel's mechanism (Tethys's command points, spent on durable crew upgrades and feats), distinct from fatigue
-      and in addition to it | the owner, 26 November (doc/design/direction-2026-11-26-tethys.md)
+      and in addition to it | the owner, 26 November
+      (doc/design/direction-2026-11-26-tethys.md (archived: docs-prune-2026-12-28))
     Status: open (26 Nov)
-    How: a direction, with Tethys's next slice (doc/design/direction-2026-11-26-tethys.md)
+    How: a direction, with Tethys's next slice
+      (doc/design/direction-2026-11-26-tethys.md (archived: docs-prune-2026-12-28))
     When: M22-beta, Instruments
 
   @OR-1205 @P2 @direction
@@ -294,7 +297,8 @@ Feature: Architecture and layers
     Wanted: Form and identity held apart in the kernel: a polymorph keeps identity and changes form, a disguise
       changes only what is believed of form, a duplicate or clone is a new identity of a copied form, a hologram is a
       form seen without a thing; the kernel holds the distinction, never an ontology of forms (the SRD's plug in as
-      installed data) | the owner, 26 November (doc/design/direction-2026-11-26-transformations.md)
+      installed data) | the owner, 26 November
+      (doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28))
     Status: open (26 Nov)
     How: a direction, designed with the typed vocabulary (the compilation review's slice 6)
     When: M22-beta, Instruments
@@ -800,7 +804,13 @@ Feature: Architecture and layers
     Spec: test/small/kyrie-boot.test.ts
     In: Kyrie booted
     Test: gives each part once though booted twice, and a part asked for before says so by name
-    Wanted: Kyrie.boot() does the four installs (the setting's parts, the paintings, the carried installation, the parse store) once, in order, idempotent, and reads Kyrie.config (the six environment variables, the CLI's common flags); bunfig's preload, bin/kyrie, the browser's worker and pages each call it in place of their side-effect imports; the import lint holds at zero any import of src/Kyrie.ts from src, packages or web/engine. Acceptance: a spec that boots twice and finds each port given once; the lint's count; no process.env read left in shared src | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Wanted: Kyrie.boot() does the four installs (the setting's parts, the paintings, the carried installation, the parse
+      store) once, in order, idempotent, and reads Kyrie.config (the six environment variables, the CLI's common flags);
+      bunfig's preload, bin/kyrie, the browser's worker and pages each call it in place of their side-effect imports;
+      the import lint holds at zero any import of src/Kyrie.ts from src, packages or web/engine. Acceptance: a spec that
+      boots twice and finds each port given once; the lint's count; no process.env read left in shared src | the owner,
+      12 December (asks/2026-12-12-kyrie-namespace.md;
+      doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (9 Dec, boot-1209): src/Kyrie.ts boots once and in order (the configuration read, SettingInstall,
       PresentationInstall, the installation carried, the parse store), a second boot returning the Kyrie booted
       (Kyrie.parts). The Node roots boot through src/boot/node-boot.ts (an AsyncLocalStorage, ParseStore.open);
@@ -817,13 +827,21 @@ Feature: Architecture and layers
 
   @OR-8327 @P2 @requirement
   Scenario: The front door: a life begun, offered, acted and followed through Kyrie
-    Wanted: Kyrie.begin({ world, as, opening, ahead }) chooses among PlayTool.start, SetOut.begin and RunnerCreation, and the life it returns offers rows, acts, follows the gold and says its turn; the CLI's play, the runner, the teleplay and the bots go through it, other commands through Kyrie.cli(args). Acceptance: the teleplay and bin/kyrie play reach a life only by Kyrie.begin; presentCreature retired with its spec | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Wanted: Kyrie.begin({ world, as, opening, ahead }) chooses among PlayTool.start, SetOut.begin and RunnerCreation,
+      and the life it returns offers rows, acts, follows the gold and says its turn; the CLI's play, the runner, the
+      teleplay and the bots go through it, other commands through Kyrie.cli(args). Acceptance: the teleplay and
+      bin/kyrie play reach a life only by Kyrie.begin; presentCreature retired with its spec | the owner, 12 December
+      (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
 
   @OR-8328 @P3 @requirement
   Scenario: Services resolved by Kyrie and hot-swapped in a scope
-    Wanted: Static members of Kyrie resolving to memoized services over the ports (the setting, the paintings, the store), and Kyrie.with(overrides, fn) swapping some for one call, carried through awaits; a service added only when a second implementation exists. Acceptance: Tethys's setting and Westernesse's in one process by Kyrie.with, each life reading its own | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Wanted: Static members of Kyrie resolving to memoized services over the ports (the setting, the paintings, the
+      store), and Kyrie.with(overrides, fn) swapping some for one call, carried through awaits; a service added only
+      when a second implementation exists. Acceptance: Tethys's setting and Westernesse's in one process by Kyrie.with,
+      each life reading its own | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md;
+      doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
 
@@ -880,13 +898,22 @@ Feature: Architecture and layers
 
   @OR-8329 @P1 @requirement
   Scenario: data/ in three parts an author can latch onto: kernel, settings, scenarios
-    Wanted: The owner, 21 December: `setting` (global campaign details) and `scenario` (specific stories and adventures). The move of doc/architecture/mission-22/beta/data-layout.md: a path alias in BundleSource.resolve first, a re-exporting module a folder for src's 339 static imports, then folder by folder, each a gated commit with the census (scripts/census/data-paths.ts) rerun; today's scenarios/ placement records dissolved beside their stories. Acceptance: data/'s top level is kernel, settings, scenarios and campaigns; the alias table empty and removed | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Wanted: The owner, 21 December: `setting` (global campaign details) and `scenario` (specific stories and
+      adventures). The move of doc/architecture/mission-22/beta/data-layout.md: a path alias in BundleSource.resolve
+      first, a re-exporting module a folder for src's 339 static imports, then folder by folder, each a gated commit
+      with the census (scripts/census/data-paths.ts) rerun; today's scenarios/ placement records dissolved beside their
+      stories. Acceptance: data/'s top level is kernel, settings, scenarios and campaigns; the alias table empty and
+      removed | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md;
+      doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
 
   @OR-8331 @P3 @requirement
   Scenario: src's root is Kyrie.ts and folders
-    Wanted: Each of the 47 files at src's root moved to the folder of the layer the import lint places it in, after the packages' order (platform-separation.md) so no file moves twice. Acceptance: src's root holds Kyrie.ts and folders alone; the lint's baseline does not rise | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md; doc/design/kyrie-front-door-2026-12-12.md)
+    Wanted: Each of the 47 files at src's root moved to the folder of the layer the import lint places it in, after the
+      packages' order (platform-separation.md) so no file moves twice. Acceptance: src's root holds Kyrie.ts and folders
+      alone; the lint's baseline does not rise | the owner, 12 December (asks/2026-12-12-kyrie-namespace.md;
+      doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
 
@@ -1338,7 +1365,8 @@ Feature: Architecture and layers
       campaign, the world chosen on an engine page before the title with its default renderer (Tethys the Spectrum),
       its own paintings and portraits (the Spectrum needs them too) and its own classes and emblems, and its TV
       episode; then the endless serial, a Tethys generator, as the separation's last mile | the owner, 14
-      December (doc/design/tethys-mode-2026-12-14.md: how it went, what blocks it, what is viable now)
+      December (doc/design/tethys-mode-2026-12-14.md (archived: docs-prune-2026-12-28): how it went, what blocks it,
+      what is viable now)
     Status: open (14 Dec). Its first episode playable the same day (the owner: "it would be nice to play with
       Tethys"): The Ship That Answered, a canonless campaign (data/campaigns/tethys.campaign.json, opened by
       ?campaign=tethys&render=spectrum), held by test/tethys-halcyon from a clamped hatch to its cliffhanger. Still

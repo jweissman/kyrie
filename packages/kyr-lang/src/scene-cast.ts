@@ -5,7 +5,8 @@ import { SceneValues } from './scene-values';
 import { PersonFields } from './person-fields';
 import type { Beat, SceneFile } from './scene-types';
 
-// The script's cast, each who they are in words (OR-8097, slice 4; doc/design/proposal-2026-12-09-script-dialect.md):
+// The script's cast, each who they are in words (OR-8097, slice 4;
+// doc/design/proposal-2026-12-09-script-dialect.md (archived: docs-prune-2026-12-28)):
 // a `## Cast` section, an entry each, its head `NAME: Their Name, what they are (in the cellar)` (or `(nowhere)`, one
 // who comes on later), its parts on the lines below in words, `;` and `,` apart:
 //   a human warrior of the second level · two rats of the first level · six human warriors   (who, how many, how good)

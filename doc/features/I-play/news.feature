@@ -30,7 +30,8 @@ Feature: News and rumour
     Spec: test/the-third-night.test.ts
     In: The Third Night
     Test: never coming into the city: the news reaches you later, from a drover in another country
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Offstage Causality &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Offstage Causality &
       Delayed Consequences: "Word traveling faster or slower than you"
     Note: crosses III telling-and-writing
 
@@ -41,7 +42,8 @@ Feature: News and rumour
     Status: open (29 Nov)
     How: news as a carried thing with a speed (a drover, a rider, a bird) along the roads (III telling-and-writing,
       transport), met by the company where it has reached
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Offstage Causality &
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Offstage Causality &
       Delayed Consequences: "Word traveling faster or slower than you"
     Note: news lagging is met; news ahead is this row
     When: M22-beta, feature map

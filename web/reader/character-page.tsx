@@ -14,7 +14,8 @@ import { CharacterCarries } from './character-carries';
 import { CharacterDoes } from './character-does';
 import { ReadInPlace } from './read-in-place';
 
-// The character's home (doc/design/character-page-2026-12-11.md, slices 1, 2 and 4: the frame, the body, what they do and what they carry): every fact the rules
+// The character's home (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slices 1, 2 and 4:
+// the frame, the body, what they do and what they carry): every fact the rules
 // hold about the character that changes play, worked out by the engine (CharacterSheets) and drawn here, composed by
 // the four questions a player brings to it. The company's faces across the top, in the page's flow, choose whose page
 // it is (a company of one draws none). Under them one fixed frame of three columns at a desk: A, the character and the

@@ -191,7 +191,8 @@ Feature: Authoring forms and their lint
     Wanted: Slice 7: the round trip: the effect language gains its missing modifiers (L4: half on a resisted save,
       remove by pattern, a trait filter, a weapon attack, half on a save first: 339 of 411) and a printer, the hand
       catalog written as sentences, the handbook and lint printing Kyr for every ability |
-      doc/design/research-abilities-and-the-world-2026-11-26.md, with the owner's answers, 26 November
+      doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), with the owner's
+      answers, 26 November
     Status: open (26 Nov)
     How: language (L4)
     When: M22-beta, Instruments
@@ -521,7 +522,8 @@ Feature: Authoring forms and their lint
   Scenario: Graduated depth: the manual's first chapter grows the hello-world's door into a cell with a choice, each command running as it says
     Spec: test/small/kyr-tutorial.test.ts
     Test: gives commands that run as it says: the door and the cell out, each to its goal
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Authoring (Writing
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Authoring (Writing
       Rules, Situations, and Worlds That Compose): "Graduated depth: simple to start, rich to layer"
     Note: crosses V generation
 
@@ -747,7 +749,8 @@ Feature: Authoring forms and their lint
     Spec: test/small/scene-script-plays.test.ts
     In: the owner's scene, written as a script and played
     Test: moves Diego by its stage direction, and pays, warms, tells and recruits by its interstitials
-    Sources: the owner, 1 December (doc/design/direction-2026-12-01-authoring.md: the scene script, its idioms, ids
+    Sources: the owner, 1 December (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28): the
+      scene script, its idioms, ids
       never filenames, "intuitive, not magical")
     Status: closed (1 Dec, scene-1201): Scene.ohm beside Mercy.ohm, read line by line (front matter, Kyr before any
       page, pages `---` apart headed SCENE, SITUATION, EVENT, PERSON, ENDING or CHAPTER and an id; sluglines, speaker
@@ -781,7 +784,7 @@ Feature: Authoring forms and their lint
       130 of Kyr left (88 in 12 fences, 30 acts in place, 12 person parts); 120 of 181 declarations raised; 117 of 147
       acts phrases; the compiled module the same with ids set aside; test/leaven 23 of 23 and test/leaven-placed 2 of 2
       unchanged; its consequence census unchanged (2 shared, 5 local, none below). The numbers and the judgement:
-      doc/design/direction-2026-12-01-authoring.md
+      doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)
     When: M22-beta, Instruments
 
   @OR-5633 @P2 @requirement
@@ -842,7 +845,7 @@ Feature: Authoring forms and their lint
     Spec: test/small/scene-play.test.ts
     In: a scene script played from the terminal
     Test: plays it again from its head on a save, and says a fault at the script's line
-    Sources: doc/design/direction-2026-12-01-authoring.md (the studio's first tier)
+    Sources: doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28) (the studio's first tier)
     Status: closed (1 Dec, scene2-1201): `bin/kyrie scene play <file.scene> [--watch] [--seed s] [step …]` (ScenePlay):
       the folder's scripts played in the campaign that installs their module (leaven's own), else on their own on the
       shared rules; the company put at the script's place (`where:`, or its first page's) and what is there told; each
@@ -1054,7 +1057,7 @@ Feature: Authoring forms and their lint
     Wanted: A person with much to say is written in one file (.persona), lowered to the Person, Topics and Actions a
       script writes, every name it writes bound to one identity or an error at its line | the owner, 4 December: "spike
       into a '.persona' script form for a companion/npc with lots of dialogue and scenes to make it easier to include
-      them"; the opening of the script lift (doc/design/persona-form.md)
+      them"; the opening of the script lift (doc/design/persona-form.md (archived: docs-prune-2026-12-28))
     Status: closed (4 Dec, persona-form-1204): Scene.ohm's persona rule reads the file into the script it stands for
       (PersonaScript: front matter a PERSON page at the line of person:, each key a part at its own line, a page with
       neither with nor at is with them); SceneLowering lowers it with the module's scripts; PersonaBinding binds its
@@ -1068,7 +1071,7 @@ Feature: Authoring forms and their lint
   @OR-7446 @P3 @requirement
   Scenario: A Person cannot say its standing, so a persona cannot either
     Wanted: A Person cannot say its standing (commoner, aristocrat, prince), so a persona's `standing:` is refused at its
-      line | the persona form, 4 December (doc/design/persona-form.md)
+      line | the persona form, 4 December (doc/design/persona-form.md (archived: docs-prune-2026-12-28))
     Status: open (4 Dec)
     How: a `Standing <id>.` part of a Person, bound against data/standing/standings.json and carried by the cast to the
       creature's context as a life's standing is; then PersonaScript reads `standing:` as that part
@@ -1077,7 +1080,7 @@ Feature: Authoring forms and their lint
   @OR-7447 @P2 @requirement
   Scenario: The people with the most to say are still written across several files
     Wanted: The people with the most to say are still written across several files; each moved to a .persona with the
-      world unchanged | the persona form, 4 December (doc/design/persona-form.md)
+      world unchanged | the persona form, 4 December (doc/design/persona-form.md (archived: docs-prune-2026-12-28))
     Status: open (4 Dec); 5 Dec: Avert, Holin, Nim, Pyrrh, Ruel, Gert, Evert and Hawin moved, each
       with leaven's, glassfall's or latethunder's lowered declarations the same bar their Person; Ennor and Wenna remain
     How: in order: leaven's Avert Maugh and Holin Odiot; glassfall's Nim Sark, Dame Isaut Pyrrh and Ruel Kettle;
@@ -1096,7 +1099,7 @@ Feature: Authoring forms and their lint
   Scenario: A script's page does not say where play goes when it is done
     Wanted: A script's page does not say where play goes when it is done: `-> page`, `-> next`, `-> back` and
       `-> roll [Table]`, each an ordinary Kyr transition and each link bound | the owner, 3 December
-      (doc/design/direction-2026-12-03-scene-flow.md)
+      (doc/design/direction-2026-12-03-scene-flow.md (archived: docs-prune-2026-12-28))
     Status: open (4 Dec)
     How: as the scene-flow design orders it: endings with `-> back` the migration default and a ratchet on pages
       without one, then markdown tables for transitions
@@ -1173,7 +1176,8 @@ Feature: Authoring forms and their lint
   Scenario: A fact an opening teaches is read by some condition
     Wanted: A lint and a ratchet that only falls: every fact an opening (and, after it, a situation) teaches is read by
       at least one condition, so a taught premise is never prose alone (the openings proposal's lint;
-      doc/design/proposal-2026-12-08-openings.md, Proof) | mill-1214's remainder (OR-8022), 8 December
+      doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28), Proof) | mill-1214's remainder
+      (OR-8022), 8 December
     Status: open (8 Dec)
     When: M22-beta, Instruments
 

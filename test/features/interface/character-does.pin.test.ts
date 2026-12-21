@@ -14,7 +14,8 @@ import { CharacterDoes } from '../../../web/reader/character-does';
 import type { MemberRow } from '../../../src/presentation/screen-types';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › What they do (the character page's
-// section B, doc/design/character-page-2026-12-11.md, slice 2; OR-6304, OR-6300): every act a member can use in a fight
+// section B, doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 2; OR-6304, OR-6300):
+// every act a member can use in a fight
 // is a `does` row with a kind, and no row is one the fight's hand would not offer (one that waits on something, a
 // charge prepared, says what); a cantrip is `cantrip`, a
 // first-level spell `spell` with level 1; a spell of a level the member has no slot for is in the not-yet group; the

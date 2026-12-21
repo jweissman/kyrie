@@ -1,6 +1,7 @@
 // Ruel Kettle, a gaffer of the annealing-house, born in a Fall thirty-one years ago and barred from the field: who he
 // is, what he tells of his birth and the ninth stone, and what the bead from it gives him, in one file
-// (doc/design/persona-form.md). His id is holin, as the adventure's relations (promisedHolin, holinHeard) read it.
+// (doc/design/persona-form.md (archived: docs-prune-2026-12-28)). His id is holin, as the adventure's relations
+// (promisedHolin, holinHeard) read it.
 ---
 person: holin
 name: Ruel Kettle

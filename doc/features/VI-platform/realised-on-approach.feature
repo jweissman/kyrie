@@ -12,7 +12,8 @@ Feature: Detail realised on approach, never contradicting what was settled from 
     Status: open (29 Nov)
     How: each scale's own representation (a fight's positions, a leg's receipts, a settlement's aggregates) and the
       contract for moving between them, measured by the working set
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Architecture, Rules,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Architecture, Rules,
       and Emergent Friction: "Scale-appropriate representation"
     Note: crosses III distance-fidelity
     When: M22-beta, feature map
@@ -21,7 +22,8 @@ Feature: Detail realised on approach, never contradicting what was settled from 
     Spec: test/lazy-placements.test.ts
     In: a placement held back until it is neared
     Test: is, when first neared, what the world installed whole holds there, and nothing else differs
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › World Scale, Sprawl,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › World Scale, Sprawl,
       and Unvisited Edges: "Incremental detail as you close in"
     Note: crosses V lazy-history and order-free-identity
 

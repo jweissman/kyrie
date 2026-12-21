@@ -11,7 +11,8 @@ Feature: A page that shows only what the character may know, uncertainty include
     Test: draws the slots as circles in ink, filled while ready, and says each skill with its check
     Status: closed (20 Dec, sheet2-1220): the page had drawn the sheet's skills by name only, though the engine's sheet
       holds each skill's check (the sheet census and the yard, 1 Dec, yard-1201). Slice 2 of the character page
-      (doc/design/character-page-2026-12-11.md) draws each skill with its check ("Lore +5 · Stealth +4"), the means
+      (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28)) draws each skill with its check ("Lore
+      +5 · Stealth +4"), the means
       held apart, and every act the member can choose by its kind and its dice (CharacterSheet.does); the Spectrum's
       statbox and the terminal say the same. The yard's reading as an engine page is split to OR-8190
 
@@ -33,7 +34,8 @@ Feature: A page that shows only what the character may know, uncertainty include
       participatory roll never rerolled nor its odds changed; the protagonist's entitlement kept apart from privileged
       knowledge (a secret perception check); relationships, time, knowledge, conditions, abilities and effects each
       given an intelligible manifestation in narration, an instrument, the Book, a small notification or diagnostics;
-      meaningful, not maximal | the owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+      meaningful, not maximal | the owner, 2 December
+      (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Status: open (2 Dec)
     How: a census of consequential engine operations and where each is observable
     When: the grammar of the interface, filed 2 Dec

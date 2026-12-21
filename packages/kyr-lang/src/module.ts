@@ -151,7 +151,8 @@ export interface WorldRule {
 // heard there, not seen. A sound, or what is felt, is perceived in the dark as well as in the light.
 export type Aspect = 'fixture' | 'feature' | 'sign' | 'weather' | 'ambience' | 'event' | 'revelation' | 'reading'
   | 'hearsay' | 'sound' | 'felt';
-// How a line reaches the company (doc/design/direction-2026-11-29-senses.md): beyond is a sense past the five (a ward
+// How a line reaches the company (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28)): beyond
+// is a sense past the five (a ward
 // felt by the arcane).
 export type Sense = 'sight' | 'sound' | 'smell' | 'touch' | 'taste' | 'beyond';
 export interface Observation {

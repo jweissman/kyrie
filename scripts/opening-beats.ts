@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// The first minutes of a life measured by their beats (doc/design/direction-2026-11-28-openings.md; OR-2312's
+// The first minutes of a life measured by their beats
+// (doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28); OR-2312's
 // measures, read here first for the undercroft, OR-2320): a life begun in an opening and played as a cold player
 // following the page would, on the cold-play runner's own offer (src/cli/runner.ts), each turn the row in the aim's
 // gold, else the aim offered to take up, else the first row led with, every fight pressed through. Each beat is said by

@@ -8,7 +8,8 @@ Feature: Generated stories that play authored patterns with local people, places
     Spec: test/caught-below.test.ts
     In: one situation, two places
     Test: installs with different people, things, geography and timing but the same causes
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Authoring (Writing
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Authoring (Writing
       Rules, Situations, and Worlds That Compose): "Composable situations and parameterized hooks"
     Note: crosses III situation-anatomy
 
@@ -19,7 +20,8 @@ Feature: Generated stories that play authored patterns with local people, places
       interaction), one capability through existing rules, referenced from a separate scenario, with no bespoke
       TypeScript and no change to the catalog implementation
     Status: open (29 Nov)
-    Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md), §4 (kept whole; filed by the asks audit of 29 Nov)
+    Sources: the owner, 19 Nov (doc/design/directions-2026-11-19.md (archived: docs-prune-2026-12-28)), §4 (kept whole;
+      filed by the asks audit of 29 Nov)
     When: a direction kept whole
 
   @OR-7723 @P2 @direction
@@ -33,13 +35,22 @@ Feature: Generated stories that play authored patterns with local people, places
 
   @OR-8320 @P1 @requirement
   Scenario: Scene's five kinds: Places, Faces, Ways, Things and Matters, one line and one page each
-    Wanted: The dialect organised by the five kinds, each a section of one-line entries and a page form for a deep one (PLACE, FACE, WAY, THING, MATTER); one way to say each thing (cast:, things:, facts:, claims:, flags: moved from the front matter into their sections); a short reference in packages/kyr-lang/doc; the old forms retired by lint. Acceptance: the reference written, the oubliette and the fading hero on the five, the lint warning on an old form | the owner, 12 December (asks/2026-12-12-scene-fivefold.md; doc/design/scene-fivefold-2026-12-12.md)
+    Wanted: The dialect organised by the five kinds, each a section of one-line entries and a page form for a deep one
+      (PLACE, FACE, WAY, THING, MATTER); one way to say each thing (cast:, things:, facts:, claims:, flags: moved from
+      the front matter into their sections); a short reference in packages/kyr-lang/doc; the old forms retired by lint.
+      Acceptance: the reference written, the oubliette and the fading hero on the five, the lint warning on an old form
+      | the owner, 12 December (asks/2026-12-12-scene-fivefold.md;
+      doc/design/scene-fivefold-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
 
   @OR-8321 @P2 @requirement
   Scenario: A deep place factored into its own scene file, found by the same name
-    Wanted: A point of interest with subplaces (the barrow's first level, or the woods' glasshouse) written as a PLACE page with its own Places and Faces, then moved to its own file (within: in its front matter) with no reference changed, the module read as one. Acceptance: a fragment spec lowering the same module from one file and from two | the owner, 12 December (asks/2026-12-12-scene-fivefold.md; doc/design/scene-fivefold-2026-12-12.md)
+    Wanted: A point of interest with subplaces (the barrow's first level, or the woods' glasshouse) written as a PLACE
+      page with its own Places and Faces, then moved to its own file (within: in its front matter) with no reference
+      changed, the module read as one. Acceptance: a fragment spec lowering the same module from one file and from two |
+      the owner, 12 December (asks/2026-12-12-scene-fivefold.md;
+      doc/design/scene-fivefold-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M22-beta, Instruments
 

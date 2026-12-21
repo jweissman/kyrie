@@ -132,7 +132,7 @@ export interface Ability {
   unsupported?: Omissions; source?: Source;
 }
 // difficult: why a life of the people is a difficult choice, in a few words ("goblin blood"), which opens the forbidden
-// Arcana to creation's draw (CardDraw; doc/design/direction-2026-12-01-perks.md).
+// Arcana to creation's draw (CardDraw; doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28)).
 export interface Ancestry {
   name: string; description: string; nameGroup: string; classes: string[]; playable?: boolean; difficult?: string;
   // How they are built, and when they are grown and old, in words: the encyclopedia's (OR-83). And their account, one
@@ -141,7 +141,8 @@ export interface Ancestry {
   // "prose still broken apart by 'how they are seen' and 'life begun as one'"; OR-8552; before it OR-1802's five).
   build?: string; ages?: string; account?: string[];
   // The principal terrain a people is from, whose demonym names its home subancestry (Wood elves, Deep dwarves): the
-  // owner, 28 November (doc/design/direction-2026-11-28-peoples.md). Its attributes are that subancestry's.
+  // owner, 28 November (doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28)). Its attributes
+  // are that subancestry's.
   homeland?: Homeland;
   attributes: Partial<Record<Attribute, number>>; traits: string[]; forbiddenTraits?: string[];
   techniques?: string[]; feature?: string; source: Source;
@@ -258,7 +259,7 @@ export interface CharacterClass {
   // An arcane caster's calling (mystical: a card of the Major Arcana is drawn at its making), and its ways that are a
   // difficult choice, each by why in a few words (the mage's necromancy, the cleric's dark domains), which opens the
   // forbidden Arcana to the draw
-  // (CardDraw; doc/design/direction-2026-12-01-perks.md).
+  // (CardDraw; doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28)).
   mystical?: true; difficult?: Record<string, string>;
   // Its page in the encyclopedia (OR-2513): what it is, defined; who becomes one; how folk see them, what they are
   // trusted and feared for; where they gather; and what they are paid. Each a short paragraph in the setting's voice.
@@ -348,7 +349,8 @@ export interface ItemKind {
   // Where it lies among the loot a room may hold (see LootTables): its own tier, where its worth would put it wrong;
   // or none, where it is no ruin's to hold (a pack mule).
   tier?: string; drops?: boolean;
-  // A charm (the arcana: the owner, 29 November; doc/design/arcana-2026-11-29.md): what it gives carried, in the pack,
+  // A charm (the arcana: the owner, 29 November; doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)):
+  // what it gives carried, in the pack,
   // beside what it gives worn in the charm slot (modifiers, the larger); what it would add to a weapon it is grafted
   // onto; and whether it is a black card. What it teaches, kept, is the world's (data/rules/arcana.kyr).
   charm?: Charm;
@@ -357,7 +359,8 @@ export interface ItemKind {
 // dark, OR-7987), projected with what they carry, as a lit candle's light is, never latched by a rule.
 // told: what it is said to do in plain words, where it is offered (creation's card step, the reference): its gift
 // carried, its battle technique, its price and its perk (the rules are Kyr's).
-// arcanum: a card of the Major Arcana (doc/design/direction-2026-12-01-perks.md): its number, its gift and its binding
+// arcanum: a card of the Major Arcana (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28)): its
+// number, its gift and its binding
 // drawback in plain words, the engine's elements it touches, the row each half not yet built waits on (such a card is
 // never dealt: the draw shows nothing that does not hold), and the rows of the design's further facets of it.
 export interface Charm {

@@ -36,7 +36,7 @@ place below.
   what the world holds, and nothing consequential exists only there.
 - **One face:** speech, narration and a deed's line in the told face, roman; italics only for a stressed word.
 - **One sense a sentence:** a sentence reaches the company by one sense (ScreenEconomy.senses reads it from the words
-  until the language declares it: doc/design/direction-2026-11-29-senses.md).
+  until the language declares it: doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28)).
 - **Few clauses a screen:** a screen past four lines or ten clauses is crowded. The experience gate holds the first
   hours' crowded screens, the most lines and clauses on one, the doubled aims and the updates in the flow (both at
   zero), and the unsensed and mixed sentences, each a count that only falls (scripts/quality/screen-census.ts).

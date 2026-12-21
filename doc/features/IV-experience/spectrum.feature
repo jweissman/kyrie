@@ -324,7 +324,7 @@ Feature: The Spectrum: the player descaled, a rendering option
     Wanted: The Spectrum: a descaled second client in the browser, built only from the engine's frames (five
       templates: scene, talk, fight, page, book; paintings filtered on a canvas to 256×192, fifteen colours and the
       attribute clash; an 8×8 face; keys 1 to 4), whose every gap is a separation finding | the owner, 28 November,
-      evening (doc/design/direction-2026-11-28-spectrum.md)
+      evening (doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28))
     Status: open · progress (29 Nov, spectrum-1129)
     How: a rough, playable Spectrum is a rendering option of the main player (the owner, 29 November: "even a rough
       version of the zx spectrum client up and playable? Ideally just a rendering option in the main kyrie player"):
@@ -344,7 +344,8 @@ Feature: The Spectrum: the player descaled, a rendering option
       at the barrow (the foes as gauges over the telling, the company's hurt in the status line, a grave act said and
       taken when chosen again); the character a statbox in the 8×8 face; the painting filter about 5 ms (OR-2419);
       sound, the AY chip and a tracker (OR-2553); the lessons for the painted page,
-      doc/design/spectrum-lessons-2026-11-29.md (OR-2555 to OR-2558). The first hour's census,
+      doc/design/spectrum-lessons-2026-11-29.md (archived: docs-prune-2026-12-28) (OR-2555 to OR-2558). The first hour's
+      census,
       test/spectrum-hour-browser: every page from the title to the first fight's end, at 1280 and 390, drawn by the
       Spectrum's six templates, none blank, none left to the painted page, the diamond on each, nothing past the
       screen's side
@@ -397,7 +398,8 @@ Feature: The Spectrum: the player descaled, a rendering option
   Scenario: The game is silent
     Wanted: The game is silent: the owner's arcadia tracks (28, untagged, likely their own) are unassigned to moments,
       and the Spectrum's AY chip music is being built (spectrum2); the painted page has no sound at all
-      (doc/design/study-2026-11-29-procgen-lineage.md, a first assignment by title) | the owner, 29 November, late
+      (doc/design/study-2026-11-29-procgen-lineage.md (archived: docs-prune-2026-12-28), a first assignment by title) |
+      the owner, 29 November, late
     Status: open (29 Nov)
     How: the tracks are the owner's own, and their ruling is procgen first ("let's see how far we can go with procgen
       music before bloating the startup any further"): an engine hint names a moment's mood, the music generated from
@@ -408,7 +410,8 @@ Feature: The Spectrum: the player descaled, a rendering option
   @OR-2555 @P3 @direction
   Scenario: The painted page's rows draw their key numbers
     Wanted: The painted page's rows draw their key numbers; the Spectrum's draw none and read better: one bar in the
-      Atlas's tone, the keys unseen (doc/design/spectrum-lessons-2026-11-29.md §1) | the Spectrum's lessons, 29
+      Atlas's tone, the keys unseen (doc/design/spectrum-lessons-2026-11-29.md (archived: docs-prune-2026-12-28) §1) |
+      the Spectrum's lessons, 29
       November (the owner: "see if there are lessons to bring back out to the main client")
     Status: closed (29 Nov, monoclean-1129): ChoiceRow draws no number on any row of the painted page, the indicator
       its one mark; the keys still take a row unseen (1 to 9, said in Help); walked on the page by
@@ -648,7 +651,8 @@ Feature: The Spectrum: the player descaled, a rendering option
   @OR-2695 @P3 @requirement
   Scenario: The Spectrum's sound not yet heard by a human after its softening and its places
     Wanted: The Spectrum's sound not yet heard by a human after its softening and its places: its tables' next
-      revision waits on the owner's ears (the listening sheet: doc/design/spectrum-atmosphere-2026-11-29.md) |
+      revision waits on the owner's ears (the listening sheet:
+      doc/design/spectrum-atmosphere-2026-11-29.md (archived: docs-prune-2026-12-28)) |
       atmosphere-1129, 29 November
     Status: open
     How: the builder measured and never listened; revision 1 of the soft sound and the place tour are rendered to WAV
@@ -768,7 +772,7 @@ Feature: The Spectrum: the player descaled, a rendering option
       magic, darkness and dancing lights as alterations of its own vocabulary (attribute shifts, dithering, lines,
       pixel displacement, palette drag, vanishing outlines), never a low-resolution copy; mono keeps firelight,
       embers, droplets and illumination through luminance, contrast, density, texture, movement and persistence | the
-      owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+      owner, 2 December (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Status: open (2 Dec)
     How: after OR-7207 finds treatments worth keeping
     When: the grammar of the interface, filed 2 Dec

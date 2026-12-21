@@ -37,7 +37,7 @@ Feature: Accessibility and readability
   Scenario: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the…
     Wanted: Rows partly beyond the safe area, a meaningful part (perhaps 20%) within it, for the paintings' room,
       keeping readability, touch targets and access: a hypothesis to measure, never a clipping | the owner's
-      playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md)
+      playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md (archived: docs-prune-2026-12-28))
     Status: open (24 Nov)
     When: M22-beta, research
 

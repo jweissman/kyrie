@@ -1,4 +1,5 @@
-// The Still Hours, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that
+// The Still Hours, played by the labels a player sees
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that
 // belong to their adventure"): a wood that walks through a village once in thirty-one years, three doorways on its Way,
 // and what a stander in one of them can be asked. Its walks are specs/walks.json. Ported from test/stillhours.test.ts.
 Module stillhours_vigil "The Still Hours, the vigil" {

@@ -40,7 +40,8 @@ class Frames {
       const roster = document.querySelector('.character .members.roster');
       const floating = roster && ['fixed', 'absolute', 'sticky'].includes(getComputedStyle(roster).position)
         ? [`${at}: the company's row is ${getComputedStyle(roster).position}`] : [];
-      // Across the top of the page, above the frame's columns (doc/design/character-page-2026-12-11.md).
+      // Across the top of the page, above the frame's columns
+      // (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28)).
       const frame = box(document.querySelector('.character .sheet-frame')!), nav = roster ? box(roster) : undefined;
       if (nav && nav.bottom > frame.top + 0.5) { floating.push(`${at}: not above the frame`); }
       const words = [...document.querySelectorAll(

@@ -11,7 +11,8 @@ Feature: Every power given traced to its source and its terms
     Status: open (29 Nov)
     How: a power's terms (this capability) that take a quality, a memory, a bond or a mark the world reads, kept on
       the sheet
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › The World's Weirdness
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › The World's Weirdness
       & Uncanny Edges: "Bargains and costs that aren't purely material"
     Note: crosses III magic-sources and I charms
     When: M22-beta, feature map

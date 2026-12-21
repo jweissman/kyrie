@@ -51,7 +51,8 @@ Feature: Lore, history and the codex
     Spec: test/small/encyclopedia-emblems.test.ts
     In: the encyclopedia organised by them (OR-7171)
     Test: opens on a contents that holds every part, chapter, heading and group, each part by its emblem
-    Status: closed (2 Dec, encyc-1202): doc/design/encyclopedia-architecture.md. The book read by nine parts, the
+    Status: closed (2 Dec, encyc-1202): doc/design/encyclopedia-architecture.md (archived: docs-prune-2026-12-28). The
+      book read by nine parts, the
       ontology's emblems (EncyclopediaParts); its opening page a composed contents, the four each by its part's
       emblem (in the game's book too), then every part, chapter, heading and group, linked; a chapter's contents
       every group; the engine names each section's and entry's category (EmblemCategories: the creatures' orders,
@@ -134,7 +135,7 @@ Feature: Lore, history and the codex
     Wanted: The encyclopedia note stays with the object of attention until attention moves: soft committing to
       something may show its note, which stays until the player directs attention elsewhere; it never flickers with
       the pointer, an animation or a recomposition, and retains the last meaningful object of attention | the owner, 2
-      December (doc/design/direction-2026-12-02-grammar.md)
+      December (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Spec: test/class-page-browser.test.ts
     In: the class page as an instrument
     Test: holds the note through the pointer leaving, the turn ending and the window resized; follows attention

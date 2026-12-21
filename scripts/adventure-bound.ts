@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// The spec files in test/ bound to one adventure (doc/design/direction-2026-12-01-authoring.md, "Specs that belong to
+// The spec files in test/ bound to one adventure
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong to
 // their adventure"): named for it (quittance-barge, reach-quittance), or reading its folder, its campaign, its
 // fixtures or its support (data/adventures/<id>/, data/campaigns/<id>.campaign, fixtures/<id>/, support/<id>). They
 // move into the adventure's own specs (data/adventures/<id>/specs, test/adventures.test.ts), and their count is held

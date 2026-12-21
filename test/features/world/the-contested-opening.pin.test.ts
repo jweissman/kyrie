@@ -27,8 +27,10 @@ const fought = async (host: EngineHost, command: string, seen?: (raw: Frame) => 
   return GoldFollower.rows(f).length ? f : await host.handle({ kind: 'unbind' }) as Frame;
 };
 
-// The contested opening (the owner, 6 December: doc/design/direction-2026-12-06-contested.md), as rebuilt for the
-// situation it is (the owner, 12 December: doc/design/oubliette-situation-2026-12-12.md): the toll-pit under the mill
+// The contested opening (the owner, 6 December:
+// doc/design/direction-2026-12-06-contested.md (archived: docs-prune-2026-12-28)), as rebuilt for the
+// situation it is (the owner, 12 December:
+// doc/design/oubliette-situation-2026-12-12.md (archived: docs-prune-2026-12-28)): the toll-pit under the mill
 // at the ford, begun on reference seeds. Its properties, never a transcript: the life wakes in the pitch dark to
 // Wenna's whisper from the wet pen, the threat said there before any press, and the first act offered makes a light;
 // Wenna's plan is the way out of the pit (Kell taken off the ladder, or the grate climbed to when he gets away); she
@@ -386,7 +388,8 @@ describe('the contested opening, the oubliette under the mill', () => {
   });
 });
 
-// The mill caused (OR-8022; doc/design/proposal-2026-12-08-openings.md §2): the oubliette's premise as facts the world
+// The mill caused (OR-8022; doc/design/proposal-2026-12-08-openings.md (archived: docs-prune-2026-12-28) §2): the
+// oubliette's premise as facts the world
 // holds, noon read from the world's clock, and three ways out, each kept by the world. Morrow beaten is the drama's
 // own (above); here, the silver dug up and given him, and the wheel-slot slipped through at its cost: Aled hanged at
 // noon, the mill Morrow's, Wenna's grudge. Whole drawn lives (about thirty seconds).

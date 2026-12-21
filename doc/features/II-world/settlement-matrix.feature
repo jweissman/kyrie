@@ -24,6 +24,7 @@ Feature: Settlements by terrain and scale
     Spec: test/general-stores.test.ts
     In: a country's general stores and clothiers
     Test: stock by the trade of the place: two towns of different trades sell differently, each its own trade cheaper
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › World Scale, Sprawl,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › World Scale, Sprawl,
       and Unvisited Edges: "Crowding, sprawl, and local character"
     Note: crosses II country

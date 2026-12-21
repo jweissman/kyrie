@@ -8,6 +8,7 @@ Feature: Restraint, disarming, surrender, capture, retreat and escape as real ch
     Spec: test/small/fight-states.test.ts
     In: a fight's states
     Test: run from: back the way the company came, told that it is clear
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Encounter Dynamics,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Encounter Dynamics,
       Stances, and Shifting Momentum: "Withdrawal, pursuit, and getting away clean"
     Note: crosses III morale; a pursuit of the company is taken up room by room (test/small/company-pursuit)

@@ -22,7 +22,8 @@ Feature: Countries and regions
       invitation, no resign). Wanted: focus, activity and engagement told apart in the engine: focus the engine's (set
       by the act that begins it; today `Attention` decides it in src/ui), and `Engaged` generalized from a threat to
       any engagement (participants, moves, stakes said before, resolved or withdrawn), the threat one kind
-      (doc/design/focus-activity-engagement.md, its audit of the eight pins) | the owner's playthrough of the pleasure
+      (doc/design/focus-activity-engagement.md (archived: docs-prune-2026-12-28), its audit of the eight pins) | the
+      owner's playthrough of the pleasure
       pins, 21 November
     Status: open (21 Nov)
     How: its first half done with OR-174: Engaged generalized from a threat to any engagement (Screen.engaged, read by
@@ -79,7 +80,8 @@ Feature: Countries and regions
       many), each with a home terrain and a subancestry named by its demonym (Sand trolls, Deep gnomes), modifiers by
       nature (+2) and homeland (+1 and a trait), Menagerie Ecumenon the plains' metropolis of eight animal folk in one
       place on the wheel, monster peoples (Locatah first) made ancestries, and each adventure introducing one
-      variation new to the corpus (doc/design/direction-2026-11-28-peoples.md) | the owner, 28 November
+      variation new to the corpus (doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28)) | the
+      owner, 28 November
     Status: deferred (28 Nov)
     How: Gamma's, after the dial-back (Beta plays humans only); acceptance: ancestries carry a homeland, the eight
       terrains' demonyms, modifiers and traits are one table, a variation is a catalog entry an adventure introduces,
@@ -91,7 +93,8 @@ Feature: Countries and regions
     Wanted: The first dungeon's levels are placed, not budgeted: Orsino's module generator budgeted an encounter's
       danger over roles (tank, support, controller, skirmisher), gave a level a room grammar (a bias by building type,
       sequences, special rooms, auras) and composed creatures by overlay; the deep's .kyrt rooms have none of it
-      (doc/design/study-2026-11-29-procgen-lineage.md) | the owner, 29 November, late ("how Orsino used Deem templates
+      (doc/design/study-2026-11-29-procgen-lineage.md (archived: docs-prune-2026-12-28)) | the owner, 29 November, late
+      ("how Orsino used Deem templates
       … things we still want to bring over")
     Status: open (29 Nov)
     How: acceptance: the reference game's first dungeon's two levels drawn by a budget and a room grammar in Deem and
@@ -102,7 +105,7 @@ Feature: Countries and regions
   Scenario: Several places and entrances within one hex, and eventually joined below or between
     Wanted: Several places and entrances within one hex, and eventually joined below or between: no code to assume a
       hex is one encounter, one entrance or one destination; the starting wilderness explorable beyond its marks | the
-      owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md)
+      owner's playtests, 23–24 Nov (doc/design/playtest-2026-11-24.md (archived: docs-prune-2026-12-28))
     Status: open (24 Nov)
     When: M22-beta, World
 
@@ -175,7 +178,8 @@ Feature: Countries and regions
   @OR-1106 @P3 @requirement
   Scenario: Slice 8: weather and terrain
     Wanted: Slice 8: weather and terrain: the sky tried by a verb, or a change on it needing a granted capability,
-      answered by the woods' weather rules | doc/design/research-abilities-and-the-world-2026-11-26.md, with the
+      answered by the woods' weather rules |
+      doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), with the
       owner's answers, 26 November
     Status: open (26 Nov)
     How: data, after OR-1103
@@ -186,7 +190,7 @@ Feature: Countries and regions
     Wanted: A civilizational-industrial algebra of professions: a profession raises the productivity of its area's
       resources, professions combine to unlock others, and some unlock only at an area's scale of resources, so that a
       region's resources shape its social and technical development | the owner, 26 November
-      (doc/design/direction-2026-11-26-transformations.md)
+      (doc/design/direction-2026-11-26-transformations.md (archived: docs-prune-2026-12-28))
       Archaeology (21 Dec, E04): the graph materially realisable: a handful of root professions and simple tools
       first, each more complex tool letting a new industry appear, so that the graph is shown buildable, not only
       logically connected | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, E04).
@@ -232,7 +236,8 @@ Feature: Countries and regions
       occupations from 15 roots, and some 46,000 lines of combinations over archetypes, creatures, feelings, places,
       objects) could drive (a) a settlement's economy by what its people can do, (b) occupations inherited and rarely
       combined over generations, (c) a perk tree and a paragon quest for each, (d) professions connected one to
-      another, and the arcana's discovered combinations (doc/design/direction-2026-11-29-concept-algebra.md) | the
+      another, and the arcana's discovered combinations
+      (doc/design/direction-2026-11-29-concept-algebra.md (archived: docs-prune-2026-12-28)) | the
       owner, 29 November, late (prior art: ~/work/cartesia/tce/data/concepts)
     Status: open (29 Nov)
     How: a direction kept whole, not commissioned; its first proof, when commissioned, the occupations algebra as a
@@ -251,7 +256,8 @@ Feature: Countries and regions
   Scenario: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger…
     Wanted: The arcana: collectible cards, each learnt (a small permanent bonus) and carried (a larger bonus among a
       few carried, rotated before an expedition, shuffled out at a rest), a deck at ten, black cards only by theft or
-      gift, and a card game played wherever people sit (doc/design/direction-2026-11-29-arcana.md) | the owner, 29
+      gift, and a card game played wherever people sit
+      (doc/design/direction-2026-11-29-arcana.md (archived: docs-prune-2026-12-28)) | the owner, 29
       November, evening
     Status: open (29 Nov)
     How: its first proof stands but for two: the owner's three black cards (OR-2580), a card to begin with, the book's
@@ -285,7 +291,7 @@ Feature: Countries and regions
   Scenario: The other pastimes with cards and stakes are not the one game
     Wanted: The other pastimes with cards and stakes are not the one game: the doorstep hand (pleasures.kyrt), the
       Tallymen's game (Tallow) and the wagers are each an act or a chain of their own | the arcana's survey of
-      pastimes, 29 November (doc/design/arcana-2026-11-29.md)
+      pastimes, 29 November (doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     How: each to become Fog dealt by another dealer of another character, from neighbours.kyrt's table staged with its
       dealer bound
@@ -322,7 +328,8 @@ Feature: Countries and regions
     Wanted: A world reads as many tongues, not simply Common (the owner, 29 November, night): of 3,158 sites across
       336 countries none is named in Common, even in the human heartland (2,486 Aenean, 672 Westron); a dwarf country
       in five and an elf country in two is named in English, Khuzdul and Quenya lacking the region's affixes; and the
-      name chain draws only Vyrmál's settlements so far (doc/design/note-2026-11-29-world-names.md) | OR-2624's
+      name chain draws only Vyrmál's settlements so far
+      (doc/design/note-2026-11-29-world-names.md (archived: docs-prune-2026-12-28)) | OR-2624's
       census, 29 November (lizardfolk-1129)
     Status: open (29 Nov)
     How: acceptance: a heartland's sites called by their meaning in Common, the old name told when learnt; the
@@ -334,7 +341,8 @@ Feature: Countries and regions
     Spec: test/small/gardens-by-climate.test.ts
     In: gardens
     Test: grow bamboo, cinnamon and amaranth in the warm, and never in a temperate or cold country
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Myth & World
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Myth & World
       Structure Colliding With Ground Truth: "Regional character shaping what is normal"
     Note: crosses II settlement-matrix
 
@@ -345,7 +353,8 @@ Feature: Countries and regions
     Status: open (29 Nov)
     How: a region's baseline expectations as facts its people read (what a traveller should carry, the season's fear,
       what is scarce), said in talk and priced in trade
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Myth & World
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Myth & World
       Structure Colliding With Ground Truth: "Regional character shaping what is normal"
     Note: the climate's crops are met; the expectations are this row
     When: M22-beta, feature map
@@ -395,7 +404,7 @@ Feature: Countries and regions
       lives' first leads stand. bin/kyrie countries --diff moves no province placed before (s0, s1, s4, s7 and its
       nine seeds: only the two new placings each); the Night of the Glassfall and A Whale on Skelder Moor stand within
       in all fourteen. Walked from the town by their leads: test/features/world/the-town-leads-on. The starting town
-      as a home for adventures, measured: doc/design/adventures-one-country-1201.md
+      as a home for adventures, measured: doc/design/adventures-one-country-1201.md (archived: docs-prune-2026-12-28)
     When: M22-beta, World
 
   @OR-7957 @P1 @direction

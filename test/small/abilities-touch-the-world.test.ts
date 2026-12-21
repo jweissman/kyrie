@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { EffectSentences } from '../support/effect-sentences';
 import type { Effect } from 'kyr-lang';
 
-// The effect language's world forms (L1 and L2 of doc/design/research-abilities-and-the-world-2026-11-26.md §3.3, the
+// The effect language's world forms (L1 and L2 of
+// doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28) §3.3, the
 // owner's leave of 26 November): an ability may aim at `it` (the thing, way or person its act names) and `here` (the
 // place), and may try one of the kernel's verbs on either (`Try opening on it.`, `Try lighting here.`), lowered to
 // `tried(target, verb)` and answered by the world's rules for that verb, never by the ability. Each sentence reads as

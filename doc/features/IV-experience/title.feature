@@ -239,7 +239,7 @@ Feature: The title and Play
       overburdened; once a world starts it is unclear how to reach the dungeon, if there is one; and a site reached
       with a party is over in seconds, with one fight. Wanted: every new life begins in the reference game's
       settlement (OR-640: only a forest country's first town is one), its dungeon plain from the town, and an
-      expedition there more than one fight | doc/design/playtest-2026-11-25.md
+      expedition there more than one fight | doc/design/playtest-2026-11-25.md (archived: docs-prune-2026-12-28)
     Spec: test/fresh-seeds.test.ts
     In: a new life's world
     Test: always begins in the reference game's settlement, with the way down findable in its woods

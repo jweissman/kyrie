@@ -5,7 +5,8 @@ import { DeclaredLines, Grammars, MercyPhrases, ModuleWriter, SceneLowering } fr
 import { Tiny } from '../support/tiny';
 
 // The script's door to belief.kyr (the corpus thread, gaps 2 and 3 of
-// doc/design/worked-example-2026-12-10-fading-hero.md): `claims:` and `facts:` in the front matter, each lowered to a
+// doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)): `claims:` and `facts:` in the
+// front matter, each lowered to a
 // claim held and a fact that refutes or bears it out; testimony said in words (`you tell the children that his hand
 // shakes`), lowered to who has heard of it. Belief's own laws then move the claim, with no private flag.
 const root = join(import.meta.dir, '../..');

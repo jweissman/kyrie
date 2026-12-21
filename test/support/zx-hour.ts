@@ -209,7 +209,8 @@ export class ZxHour {
     await this.find(/^Back to the scene/);
     return { bought, sold };
   }
-  // The tally-board (doc/design/direction-2026-11-29-anchors.md): from the store to the house where whoever keeps the
+  // The tally-board (doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28)): from the store to
+  // the house where whoever keeps the
   // board stands, its keeper asked what work there is, about the Company, and what work there is again.
   async board(): Promise<boolean> {
     // Out of whatever the town's walk left open (the character's own list) to the scene.

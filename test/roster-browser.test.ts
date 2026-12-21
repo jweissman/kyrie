@@ -1,7 +1,8 @@
 /// <reference lib="dom" />
 // The company chosen by their faces (OR-308, the owner's playtests of 23-24 November: the roster took some 40% of the
 // backstage to choose among four): on the character's page, a small row of portraits across its top (above the frame's
-// columns since doc/design/character-page-2026-12-11.md: they choose whose page it is, so they head it), in the page's
+// columns since doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): they choose whose page it
+// is, so they head it), in the page's
 // flow (OR-7412: it had floated over the pack at the foot of the right side, and nothing floats over text), inside the
 // safe zone, taking a small part of the page; each the choice of whose page it is, the one shown ringed. At a desk's
 // size and a phone's. Opt in with KYRIE_BROWSER=1.

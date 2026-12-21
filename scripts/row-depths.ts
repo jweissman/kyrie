@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// The census of the four's intents (OR-2223: a row's three depths; doc/design/direction-2026-11-28-spectrum.md): over
+// The census of the four's intents (OR-2223: a row's three depths;
+// doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28)): over
 // the warrior's golden walk, every row each turn's question asks (the place's page, the four in the engine's words for
 // them, and a talk's rows), each distinct title once, with the intent the engine gives it (RowDepth.intent). An intent
 // wider than one of the four holds on a line on a phone (RowDepth.width) is counted, and that count may only fall: the

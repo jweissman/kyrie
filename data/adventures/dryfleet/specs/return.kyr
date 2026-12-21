@@ -1,4 +1,5 @@
-// The Sea Is Late, played by the labels a player sees (doc/design/direction-2026-12-01-authoring.md, "Specs that belong
+// The Sea Is Late, played by the labels a player sees
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that belong
 // to their adventure"). The company comes down the Landfall road at eight on the first morning; the sea returns at
 // eighteen hundred on the third day. Where the company stands then, and what it did, is the ending. Its walks are
 // specs/walks.json. Ported from test/dryfleet.test.ts.

@@ -16,7 +16,8 @@ export interface Standing {
   calling?: string; facts: string[][]; difficult?: string;
 }
 
-// The lot a life begins in (the owner, 29 November, evening; doc/design/direction-2026-11-29-standing.md), as the
+// The lot a life begins in (the owner, 29 November, evening;
+// doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)), as the
 // world is drawn for it: the station a fact of the world (data/rules/station.kyr), and with it the purse, the kit, the
 // name the town knows, the work a body can hire on for and the clocks that come due. Each is the author's Kyr, a module
 // of its own (data/standing/<id>/), bound to the town the life begins in as a kit is bound to its place: its store, its

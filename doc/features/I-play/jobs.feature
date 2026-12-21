@@ -72,7 +72,7 @@ Feature: Jobs, debts and payoffs
       through people with lives and problems who react to events, not handed out as a list; held across seeds for
       structural variety and first-minute appeal (several independent openings compared: do they differ meaningfully,
       does each invite exploration, do the first fifteen minutes give something wanted) | the owner's playtests, 23–24
-      Nov (doc/design/playtest-2026-11-24.md)
+      Nov (doc/design/playtest-2026-11-24.md (archived: docs-prune-2026-12-28))
     Status: open (r5). The Hall can keep the receipt. A search grounds the question to the steward. Away
       from home a lone village receipt still proves forgery against the grant, but the party has reason
       to seek the grant after hearing Rooke vouch for the seal or seeing both rates (test/troubles).
@@ -111,7 +111,7 @@ Feature: Jobs, debts and payoffs
     Wanted: The tally-board's jobs drawn from more kinds than four (a rope fixed at a stair, a cache carried down for
       the Company, a rival party's claim, an escort of a tally-hand), and their words varied by what the town lives by
       and what its deep is (barrow, workings, waterworks), not only by the deep's rooms and bands | the anchors builder,
-      29 Nov (doc/design/direction-2026-11-29-anchors.md)
+      29 Nov (doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     When: M22-beta, World
 

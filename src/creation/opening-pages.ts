@@ -230,7 +230,8 @@ export class OpeningPages {
       { id: 'shown', label: 'Told', note: 'what was rolled, and against what' },
       { id: 'hidden', label: 'Not told', note: 'only what came of it' }] },
     // The Spectrum (the owner, 29 November: "even a rough version of the zx spectrum client up and playable? Ideally
-    // just a rendering option in the main kyrie player"; doc/design/direction-2026-11-28-spectrum.md).
+    // just a rendering option in the main kyrie player";
+    // doc/design/direction-2026-11-28-spectrum.md (archived: docs-prune-2026-12-28)).
     // The Spectrum the default (the owner, 29 November, late: "I think maybe the spectrum is the default look"),
     // painted the choice: once the first hour's census found no page of it blank or broken at 1280 and 390.
     // The two clients by their names (the owner, 29 November, night: mono, the painted page, and spec, the

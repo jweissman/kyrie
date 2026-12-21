@@ -49,7 +49,7 @@ Feature: Guilds and crafts
   Scenario: The Company's training and ally
     Wanted: The Company's delver privileges beyond the coin off and the bed: the old hand's lesson for coin (teaches,
       lessonFee, on the belongings rules) and a delver of the Company to go down with for nothing (willing, hire 0) |
-      the anchors builder, 29 Nov (doc/design/direction-2026-11-29-anchors.md)
+      the anchors builder, 29 Nov (doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     When: M22-beta, World
 
@@ -65,6 +65,7 @@ Feature: Guilds and crafts
     Status: open (29 Nov)
     How: acceptance: a seated anchor exposes the second institution in its geography, and one headless journey uses a
       token, credential or hearsay (the factor's tally, the mill's debt-chit) to reach an executable service there
-    Sources: the anchors builder, 29 Nov (doc/design/direction-2026-11-29-anchors.md); the owner's review of the 29
+    Sources: the anchors builder, 29 Nov (doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28));
+      the owner's review of the 29
       November starting-story links; OR-451
     When: M22-beta, World

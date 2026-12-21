@@ -10,7 +10,8 @@ import { ColourCensus } from '../../support/colour-census';
 // to be massively condensed; it's busy but also too spacey"). The engine hints the Book's theme (Books.theme), the
 // frame applies it: the paper under the whole window, no dark table and no leaf with a shadow laid on it, the head in
 // the paper's inks; and the character a statblock, its parts in small type in one view (recomposed 4 December,
-// doc/design/character-page.md: the likeness framed by its face in the head, the fight's column the widest; and 11
+// doc/design/character-page.md (archived: docs-prune-2026-12-28): the likeness framed by its face in the head, the
+// fight's column the widest; and 11
 // December, the frame of three columns).
 const rules = [...ColourCensus.rules(readFileSync('web/reader/folio.css', 'utf8'))];
 const rule = (test: RegExp) => rules.filter(r => test.test(r.selector));
@@ -35,7 +36,8 @@ describe('Interface › The backstage owns the page', () => {
     expect(sheet.body).toMatch(/box-shadow: none/);
     expect(rule(/^\.shell:has\(\[data-theme="folio"\]\)$/)[0]!.body).toMatch(/var\(--folio-paper\)/);
   });
-  // Recomposed 11 December (doc/design/character-page-2026-12-11.md, slice 1): the frame of three columns, the first
+  // Recomposed 11 December (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 1): the
+  // frame of three columns, the first
   // its own width (the character and the body), the likeness 96 px, the qualities three by two.
   it('sets the character in a frame of three columns: the body, what they do, what they carry', () => {
     const body = (s: string) => rules.filter(r => r.selector.includes(s)).map(r => r.body).join(' ');

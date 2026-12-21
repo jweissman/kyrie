@@ -16,7 +16,8 @@ Feature: Installed domains with their own laws, sources and limits of the uncann
     Status: open (29 Nov)
     How: the planes' laws already bite (planar-laws); wanted is the same in Imbar's ordinary places: a law against
       casting, an omen read by the town, a bloodline that opens or shuts a door
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Myth & World
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Myth & World
       Structure Colliding With Ground Truth: "Supernatural rules that have teeth in ordinary scenes"
     Note: crosses III custom-and-office and spell-anatomy
     When: M22-beta, feature map

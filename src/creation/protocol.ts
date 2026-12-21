@@ -55,9 +55,11 @@ export interface Setting {
 // none is (no perk).
 // unasked: the steps a setting does not ask, their answers drawn as a life set out at once draws them (the life before
 // and its trade: the owner, 28 November, evening, OR-2227).
-// cards: the black cards a life may begin with (the arcana: doc/design/arcana-2026-11-29.md), offered only where the
+// cards: the black cards a life may begin with (the arcana:
+// doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)), offered only where the
 // setting names them; unsaid, none.
-// standings: the standings a life may begin in (doc/design/direction-2026-11-29-standing.md), offered only where the
+// standings: the standings a life may begin in
+// (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)), offered only where the
 // setting names them; unsaid, none, and the life is a hero's.
 export interface Offers {
   ancestries?: string[]; callings?: string[]; perks?: string[]; unasked?: CreationStepId[]; cards?: string[];

@@ -8,7 +8,8 @@ Feature: Things with keepers, owners and rival claims
     Spec: test/owners-and-agents.test.ts
     In: a thing on the floor
     Test: is taken where it lies, and one lent is taken in front of its owner
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Objects, Claims, and
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Objects, Claims, and
       Custody Across Systems: "Custody vs. ownership vs. claim"
     Note: crosses III rights-change
 

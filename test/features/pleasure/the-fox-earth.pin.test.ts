@@ -4,7 +4,8 @@ import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerOffer } from '../../../src/cli/runner-offer';
 import { RunnerFind } from '../../support/runner-find';
 
-// Fun Friday (20 November; doc/design/fun-fridays.md): watching wild animals (#90). Below the hill-path to the old
+// Fun Friday (20 November; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): watching wild animals (#90).
+// Below the hill-path to the old
 // stones above the first town, a fox's earth: at dusk or first light the company may sit still in the bracken and
 // watch (stealth, a fair chance, tried again); the vixen and her three cubs come out, or a blackbird gives it away;
 // after it the path keeps the cubs' run and their feather. Not offered in the middle of the day.

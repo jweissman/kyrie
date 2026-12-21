@@ -86,7 +86,7 @@
       "source": {
         "orsino": "ancestry:elf",
         "fidelity": "adapted",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 elf, its high elf: +2 Dexterity, +1 Intelligence (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 elf, its high elf: +2 Dexterity, +1 Intelligence (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "dwarf": {
@@ -124,7 +124,7 @@
       "source": {
         "orsino": "ancestry:dwarf",
         "fidelity": "adapted",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 dwarf, its hill dwarf: +2 Constitution, +1 Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Its attributes are the SRD 5.1 dwarf, its hill dwarf: +2 Constitution, +1 Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "goblin": {
@@ -274,7 +274,7 @@
       "source": {
         "orsino": "ancestry:halfling",
         "fidelity": "adapted",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 halfling, its lightfoot: +2 Dexterity, +1 Charisma (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 halfling, its lightfoot: +2 Dexterity, +1 Charisma (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "gnome": {
@@ -321,7 +321,7 @@
       "source": {
         "orsino": "ancestry:gnome",
         "fidelity": "adapted",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 gnome, its rock gnome: +2 Intelligence, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 gnome, its rock gnome: +2 Intelligence, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "half_elf": {
@@ -362,7 +362,7 @@
       "source": {
         "orsino": "ancestry:half_elf",
         "fidelity": "adapted",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-elf: +2 Charisma and +1 to two others, here Dexterity and Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-elf: +2 Charisma and +1 to two others, here Dexterity and Wisdom (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "half_orc": {
@@ -399,7 +399,7 @@
       "source": {
         "orsino": "ancestry:half_orc",
         "fidelity": "adapted",
-        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-orc: +2 Strength, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Orsino occupation options and forbidden traits; its racial traits and humanoid are given at birth, as in the pc template. Kyr adds the commoner, which is open to every ancestry. Orsino does not make it a player race; in Kyr its people live in generated regions and may be met and recruited there. Its attributes are the SRD 5.1 half-orc: +2 Strength, +1 Constitution (28 November: SRD-accurate, the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "lizardfolk": {
@@ -738,7 +738,7 @@
         "srd35": "monster:ogre",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD ogre's +10 Strength, +4 Constitution, -4 Intelligence and -4 Charisma, halved to this scale, without its -2 Dexterity: the owner, 28 November, 'swift, vengeful, and deadly'. Not a player ancestry. Its homeland is the waste (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "merfolk": {
@@ -780,7 +780,7 @@
         "srd35": "monster:merfolk",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "The SRD merfolk's +2 Dexterity, +2 Constitution and +2 Charisma, halved to this scale. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "The SRD merfolk's +2 Dexterity, +2 Constitution and +2 Charisma, halved to this scale. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "fishfolk": {
@@ -820,7 +820,7 @@
         "srd35": "monster:locathah",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "The SRD locathah's +2 Dexterity, +2 Intelligence and +2 Wisdom, halved to this scale; the bestiary's Locatah made a people. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "The SRD locathah's +2 Dexterity, +2 Intelligence and +2 Wisdom, halved to this scale; the bestiary's Locatah made a people. They breathe water, which Kyr does not yet model. Not a player ancestry. Its homeland is the coast (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "kobold": {
@@ -863,7 +863,7 @@
         "srd35": "monster:kobold",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "The SRD kobold's -4 Strength, +2 Dexterity and -2 Constitution, halved to this scale; its trapmaking is the inventive lineage. Not a player ancestry. Its homeland is the desert, its own the Sand kobolds (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "The SRD kobold's -4 Strength, +2 Dexterity and -2 Constitution, halved to this scale; its trapmaking is the inventive lineage. Not a player ancestry. Its homeland is the desert, its own the Sand kobolds (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     },
     "troll": {
@@ -905,7 +905,7 @@
         "srd35": "monster:troll",
         "fidelity": "adapted",
         "conversion": "srd35-westernesse-v1",
-        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md)."
+        "notes": "Its hide is the SRD's +5 natural armour halved and rounded down to +2 (srd35-westernesse-v1). The SRD troll's +12 Strength, +4 Dexterity, +12 Constitution, -4 Intelligence, -2 Wisdom and -4 Charisma, halved to this scale; its regeneration is Rises Again until fire and acid are modelled. Not a player ancestry. Its homeland is the woodland, its own the Wood trolls (the peoples' wheel, doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28))."
       }
     }
   }

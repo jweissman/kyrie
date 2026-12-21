@@ -121,7 +121,8 @@ Feature: Narration
     Wanted: People are said without a graded model: Cartesia's chancery features (physical, social, mental and
       spiritual families, each a scale of four to six words: weak, robust, mighty, indomitable) would let narration
       say a person by one word read from the engine's quantity, rising as it does, and give the world's people
-      generated traits that talk and bonds read (doc/design/direction-2026-11-29-concept-algebra.md, "Chancery's
+      generated traits that talk and bonds read
+      (doc/design/direction-2026-11-29-concept-algebra.md (archived: docs-prune-2026-12-28), "Chancery's
       features") | the owner, 29 November, later ("helpful for narrating things, and I do just like it as a character
       model too")
     Status: open (29 Nov)
@@ -161,7 +162,8 @@ Feature: Narration
     Wanted: A narrative element declares the sense it reaches by (sight, sound, smell, touch, taste, beyond), in Kyr
       where its words are: `by <sense>` on an observation, a rule's words and a state, and `or by <sense>` variants,
       the first the company perceives told; `as sound` and `as felt` rewritten by a codemod as ambience by sound and by
-      touch (doc/design/direction-2026-11-29-senses.md §2-3) | the owner, 29 November ("sensory tagging of narrative
+      touch (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28) §2-3) | the owner, 29 November
+      ("sensory tagging of narrative
       elements")
     Status: open (29 Nov)
     How: the language lane's (Kyr.ohm, module.ts's Observation gains sense and variants); the barrow's tables then carry
@@ -173,7 +175,8 @@ Feature: Narration
   Scenario: The engine reads which senses the company has where it stands
     Wanted: The engine reads which senses the company has where it stands (sight lost to the dark and to blindness,
       sound to magical silence and deafness, beyond only with a capability), one reading beside PlayerView from the
-      rules' own predicates, and tells only an element of a sense it has (doc/design/direction-2026-11-29-senses.md §4)
+      rules' own predicates, and tells only an element of a sense it has
+      (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28) §4)
     Status: open (29 Nov)
     How: a Senses reading; a fragment pin each for silence (a sound not told inside the Silence spell's area) and
       deafness, beside test/small/sight-in-the-dark
@@ -183,7 +186,7 @@ Feature: Narration
   Scenario: Not every place opens on what is seen
     Wanted: Not every place opens on what is seen: where a place's lead line has variants in several senses the company
       has, the one it leads with is chosen by the place's identity and the visit, weighted toward sight but not always
-      it (doc/design/direction-2026-11-29-senses.md §5)
+      it (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28) §5)
     Status: open (29 Nov)
     How: after OR-3130 and OR-3131; a pin that a walk of ten places does not open on sight at every one
     When: M22-beta, Game
@@ -372,7 +375,8 @@ Feature: Narration
   Scenario: The story's prism, the one exception to the Atlas's colours
     Wanted: The story's prism, the one exception to the Atlas's colours: a still, low-chroma hue circle on a legend's
       glyph, a story-made thing's and a story point held, never on a row's indicator or a word; the colour-grammar
-      spec taught its one token | the perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+      spec taught its one token | the perk design, 1 December
+      (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28))
     Status: open (1 Dec)
     How: a direction, with OR-6079
     When: gamma, Game
@@ -403,7 +407,9 @@ Feature: Narration
   Scenario: Kyrie TV, slice 1: an autoplay life watched as an illustrated serial
     Wanted: An autoplay life through the oubliette and the first town played from its typed trace as an illustrated serial:
       paintings, portraits, speakers' lines, the consequences told (OR-8131), the browser's speech synthesis to begin;
-      its raw trace and dialogue-only script kept beside it; meant to show the deficiencies, not to wait for them | the owner, 9 December (asks/2026-12-09-campaign-structure-2.md; doc/design/assessment-2026-12-09-campaign-structure.md, addendum)
+      its raw trace and dialogue-only script kept beside it; meant to show the deficiencies, not to wait for them | the
+      owner, 9 December (asks/2026-12-09-campaign-structure-2.md;
+      doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28), addendum)
       Archaeology (21 Dec, K01): a trace is not a drama: the authoritative event trace kept apart from choosing
       scenes, finding transitions, staging participants and writing the dialogue that expresses their intentions | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, K01).

@@ -3,7 +3,8 @@ import { Waterside } from '../../support/waterside';
 import { RegionWaterside } from '../../../src/world/region-waterside';
 import { ScreenModel } from '../../../src/ui/screen-model';
 
-// Fun Friday (the owner, 14 December; doc/design/fun-fridays.md): solving a puzzle (#43), writing notes (#223),
+// Fun Friday (the owner, 14 December; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): solving a puzzle
+// (#43), writing notes (#223),
 // thinking about an interesting question (#247). At every waterside (data/generation/town/pleasures.kyrt's ws_ groups)
 // a riddle is chalked on a boat-shed door, one of Orsino's drawn by the settlement's seed. Read, it is an engagement,
 // as the old woman's riddle on the green is: its three answers together and a way to leave it, nothing else of the

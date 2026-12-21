@@ -84,7 +84,7 @@ Feature: Companions and hirelings
     Wanted: Fatigue as the engine's pacing: a few points refreshed daily (by a night's rest), in the kernel for every
       setting; enervating acts (economic, magical or otherwise transforming) declared so by the engine, held
       (Choice.hold) and spending a point, their rows saying so; everything else open when the points are spent | the
-      owner, 26 November (doc/design/direction-2026-11-26-tethys.md)
+      owner, 26 November (doc/design/direction-2026-11-26-tethys.md (archived: docs-prune-2026-12-28))
     Status: open (26 Nov)
     How: a requirement; acceptance: the budget a kernel concept (no fantasy word in it), declared enervating acts held
       and charged under a spec, the page and the terminal alike showing the cost on the row, a spent budget refusing
@@ -185,7 +185,7 @@ Feature: Companions and hirelings
       columns: skills, abilities, perks, then marks of distinction; charms in any slot) and live beneath the diamond |
       the owner's play, 28 November morning (the deployed page at 37fec5ea4)
     Status: open (28 Nov): a requirement; acceptance by the owner's eye on a contact sheet, built on
-      doc/design/notes-2026-11-27-book-and-charms.md
+      doc/design/notes-2026-11-27-book-and-charms.md (archived: docs-prune-2026-12-28)
     When: M22-beta, Game
 
   @OR-7341 @P1 @requirement
@@ -225,7 +225,7 @@ Feature: Companions and hirelings
       cap of three companions, never a declared company. Ten campaigns still start a stock company of three
       (let-one-remember, low-water, quittance, romance, skerrow, tallow, the-dorothea, the-long-man, thrume,
       wrongboat); Sallowfield and the Long Muster's Road are refitted | the owner, 5 December
-      (doc/design/adventures-bind.md)
+      (doc/design/adventures-bind.md (archived: docs-prune-2026-12-28))
     Status: open (5 Dec)
     How: acceptance: no campaign's party exceeds two, and each refitted adventure's specs play to their endings with
       the company never over four

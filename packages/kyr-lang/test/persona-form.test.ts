@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { DeclaredLines, MercyPhrases, ModuleParser, PersonaBinding, SceneLowering, SceneScript, SymbolTable,
   VocabularyContext, type LoweredScene } from 'kyr-lang';
 
-// A person's own file (.persona, OR-7445; doc/design/persona-form.md): read as the scene script it is, lowered to the
+// A person's own file (.persona, OR-7445; doc/design/persona-form.md (archived: docs-prune-2026-12-28)): read as the
+// scene script it is, lowered to the
 // Person, Topics and Actions a script beside it would have written, and every name it writes bound to one identity or
 // said at its line and column. No world: two phrases of its own, a module of five declarations, and the shared rules
 // as far as a person and their talk lower to.

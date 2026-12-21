@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { MercyPhrases, SceneLowering } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// The owner's scene of 1 December (doc/design/direction-2026-12-01-authoring.md, OR-5630), written as a script
+// The owner's scene of 1 December (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28),
+// OR-5630), written as a script
 // (test/fixtures/scene/street-debts.scene), lowered through Mercy's phrases (data/rules/scene.mercy) to World Kyr, and
 // played by the labels a player sees: every interstitial is an act, and the stage direction moves Diego.
 const root = join(import.meta.dir, '../..');

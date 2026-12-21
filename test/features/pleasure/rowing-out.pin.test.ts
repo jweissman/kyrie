@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Waterside } from '../../support/waterside';
 
-// Fun Friday (the owner, 14 December; doc/design/fun-fridays.md): boating (#31), fishing (#124), being by the water
+// Fun Friday (the owner, 14 December; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): boating (#31),
+// fishing (#124), being by the water
 // (#12). At every waterside (data/generation/town/pleasures.kyrt's ws_ groups), whoever works there lends a boat while
 // they are there to lend it; rowed out, the water is as the hour has it, the evening best; a line over the side once,
 // and the fish left on the jetty for the lender. Once lent, the boat is the company's to take out without asking again.

@@ -5,7 +5,8 @@ like a crowning achievement of m22 if we can nail it down!) … there should alw
 but it should just be the fourth menu item (unless you're using a lens, in which case it likely falls off due to not
 being weighted highly in that perspective)" (asks/2026-12-15-tethys-company-rail.md).
 
-This page supersedes doc/design/four-controls.md (4 December: Something else… and Back as controls "never counted in
+This page supersedes doc/design/four-controls.md (archived: docs-prune-2026-12-28) (4 December: Something else… and Back
+as controls "never counted in
 the four") and the reading of 9 December that made paging and Back "the frame's two quiet controls". Both left rows a
 player presses that no census counted. Draft of 15 December, by the lead from an inventory of every row a page draws;
 not yet built.

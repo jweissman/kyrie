@@ -1,4 +1,5 @@
-// The scene script (doc/design/direction-2026-12-01-authoring.md, OR-5630): a plain text an author writes like a
+// The scene script (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), OR-5630): a plain
+// text an author writes like a
 // screenplay, lowered through Mercy's phrases to World Kyr (SceneScript, SceneLowering). It names no Kyr rule: what it
 // reads is lines, and what a line is (a speaker's, a direction, an act, a choice) is told by how it begins. Kyr comes
 // back only where an author writes it: a guard in brackets, a fenced ```kyr block, a person's parts. Read line by
@@ -18,7 +19,8 @@
 //   > [when knows(party, ledger)] Show her the ledger: She reads it twice. (+1 Clue [The Wayworn Cult]) -> shown
 Scene {
   script = head pages blank* end
-  // A person's own file (.persona, OR-7445; doc/design/persona-form.md): who they are as front matter (person, name,
+  // A person's own file (.persona, OR-7445; doc/design/persona-form.md (archived: docs-prune-2026-12-28)): who they are
+  // as front matter (person, name,
   // at, role…), then what they say on meeting (and AGAIN:, FAREWELL:…), then their pages, each `---` apart.
   persona = personaFront personaLines personaPages
   personaFront = (blank | comment)* front
@@ -48,7 +50,8 @@ Scene {
   idChar = alnum | "-" | "_" | "."
   pageLine = ~separator line
   line = fence | blank | comment | option | branch | choice | slug | transition | speech | narration | acts | plain
-  // A choice under its scene (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md): a bullet, its label, its
+  // A choice under its scene (OR-8097;
+  // doc/design/proposal-2026-12-09-script-dialect.md (archived: docs-prune-2026-12-28)): a bullet, its label, its
   // bracket (`[woodcraft against 25; 1 minute; once; cost: …]`), and where it leads; what it tells and does on the lines
   // below it, to the next bullet, its check's two outcomes each a branch (`success:`, `failure:`). A bullet `* when
   // <condition>:` is a beat the page plays itself when the condition comes to hold.

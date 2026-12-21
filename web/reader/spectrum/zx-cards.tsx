@@ -14,7 +14,8 @@ import { ZxGrids } from './zx-grid';
 import type { Depths } from './zx-rows';
 
 // The arcana in the Spectrum (the owner, 29 November: "it would be nice to integrate these cards in the spectrum game
-// particularly"; doc/design/arcana-2026-11-29.md): the black cards are one-bit, the Spectrum's own art. Two things are
+// particularly"; doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)): the black cards are one-bit, the
+// Spectrum's own art. Two things are
 // drawn here, each a spread of cards on a strip of the Spectrum's own pixels under the words:
 // - the card table (Fog at the window table), a template of its own: while the engine says the company is engaged at
 //   a card table (Screen.engaged.table), her leader face up, the two hands face down, the tricks taken as pips, and the

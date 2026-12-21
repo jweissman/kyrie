@@ -2,7 +2,8 @@ import { SceneNames } from './scene-names';
 import { SceneValues } from './scene-values';
 
 // What the script's people hold true, said in its front matter (the corpus thread, gap 2 of
-// doc/design/worked-example-2026-12-10-fading-hero.md): its door to belief.kyr. `claims:` each a claim, and who holds
+// doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)): its door to belief.kyr.
+// `claims:` each a claim, and who holds
 // it and how firmly (`the legend (Garrick Thorne kills wolves; held by the children and the town, firmly)`); `facts:`
 // each a fact, and the claim it tells against or bears out (`his hand shakes (Garrick Thorne's sword hand shakes;
 // refutes the legend)`, `the pelts (Two wolf pelts hang on his door; bears out the legend)`). Each lowers to

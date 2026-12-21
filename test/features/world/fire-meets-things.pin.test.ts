@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Embalmers } from '../../support/embalmers';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Fire meets things (OR-1100; the research of
-// 26 November, doc/design/research-abilities-and-the-world-2026-11-26.md, slice 2): the reference game's dungeon has
+// 26 November, doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28), slice 2):
+// the reference game's dungeon has
 // one thing fire takes, the embalmers' resined linen on the halls' level, and its author answers the try
 // (`tried(linen, burning)`), never what made it. A warrior holds a torch to it, and a mage casts Fire Bolt at it from
 // the thing's own row: either way it burns, the room is let fire loose in, and its light keeps the room lit.

@@ -10,7 +10,8 @@ Feature: Explanations true to what is known: truth, belief and telling kept apar
     Spec: test/small/atlas-grounds.test.ts
     In: a coloured claim's grounds
     Test: tells what the diamond's colour means here, and how the company knows it, from its folded lens's rows
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Explaining (Seeing the
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Explaining (Seeing the
       Why Behind the World): "Causal trails without spoiling the mystery"
     Note: crosses IV atlas
 
@@ -21,7 +22,8 @@ Feature: Explanations true to what is known: truth, belief and telling kept apar
     Status: open (29 Nov)
     How: an inspect view (kyrie inspect, the oracle) that shows a fact's truth, each holder's belief and each telling
       of it with its source (III belief, lies, knowledge-provenance)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Explaining (Seeing the
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Explaining (Seeing the
       Why Behind the World): "Side-by-side truth vs. belief vs. telling"
     Note: crosses III lies and VI why
     When: M22-beta, feature map

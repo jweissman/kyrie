@@ -79,7 +79,8 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     Spec: test/small/belief-laws.test.ts
     In: belief moved by the world
     Test: shakes a claim a degree when a fact against it is heard, once, and the second such telling changes nothing
-    Sources: the corpus thread's first laws (doc/design/worked-example-2026-12-10-fading-hero.md, gaps 4 and 5; OR-8164,
+    Sources: the corpus thread's first laws
+      (doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28), gaps 4 and 5; OR-8164,
       OR-8158): data/rules/belief.kyr's refuted_heard (a refuting fact heard: a degree, once a fact, a reason kept),
       borne_out (evidence heard of: a degree, to the third) and believed_again (one who doubts without a reason); on the
       kernel and belief alone
@@ -89,7 +90,8 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     Spec: test/small/scene-belief.test.ts
     In: claims and facts in a script's front matter, and testimony in its words
     Test: plays the telling: the children shaken by the refuting fact through belief.kyr's own law
-    Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md, gaps 2 and 3; OR-8164, OR-8158):
+    Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28),
+      gaps 2 and 3; OR-8164, OR-8158):
       the dialect's `claims:` (who holds it, how firmly) and `facts:` (what each refutes or bears out), lowered by
       packages/kyr-lang/src/scene-claims.ts; testimony phrases in data/rules/scene.mercy (`you tell {person} that
       {told}`, `you hear {told}`) over belief.kyr's heardOf
@@ -98,7 +100,8 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     Spec: test/small/debt-laws.test.ts
     In: a debt, owed by a day, called in, and paid
     Test: calls a debt in once its day is past and still owed, and lifts it once paid
-    Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md, gap 6; OR-8159): dominion.kyr's
+    Sources: the corpus thread (doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28),
+      gap 6; OR-8159): dominion.kyr's
       owes with dueBy, debt_called and debt_settled over people's inDebtTo; scene.mercy's owedYou, youOwe, paysYou and youPay,
       a count said in words to twenty
 
@@ -117,18 +120,33 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
 
   @OR-8351 @P2 @requirement
   Scenario: The combination algebras loaded: one line form, one Deem table, one lint
-    Wanted: The owner's A + B = C rules (Cartesia's sixteen domains and the general list, 46,750 lines) kept as text under data/generation/algebra/, one file a domain, compiled to a Deem table answering combine, parents, depth, neighbours and roots by stable ids; a lint that every result is reachable from the roots and no concept is named two ways. The occupations algebra (356 rules, 288 concepts) first. Acceptance: the table built for occupations; a fragment spec of combine, parents and depth; the lint in check:fast | the owner, 12 December (asks/2026-12-12-combination-algebra.md; doc/design/combination-algebra-2026-12-12.md)
+    Wanted: The owner's A + B = C rules (Cartesia's sixteen domains and the general list, 46,750 lines) kept as text
+      under data/generation/algebra/, one file a domain, compiled to a Deem table answering combine, parents, depth,
+      neighbours and roots by stable ids; a lint that every result is reachable from the roots and no concept is named
+      two ways. The occupations algebra (356 rules, 288 concepts) first. Acceptance: the table built for occupations; a
+      fragment spec of combine, parents and depth; the lint in check:fast | the owner, 12 December
+      (asks/2026-12-12-combination-algebra.md;
+      doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
 
   @OR-8353 @P3 @requirement
   Scenario: The alchemy workbench: bin/kyrie algebra combine, tree, near, census and bench
-    Wanted: A tool over the algebras: two concepts combined with the result, its depth and how it was made (a rule, by kind, or a candidate); a concept's lineages to the roots and its neighbours; a census by domain; an interactive bench where a candidate is kept or rejected, the kept written to the algebra's file as a rule. Acceptance: a candidate kept at the bench is a rule the next combine answers | the owner, 12 December (asks/2026-12-12-combination-algebra.md; doc/design/combination-algebra-2026-12-12.md)
+    Wanted: A tool over the algebras: two concepts combined with the result, its depth and how it was made (a rule, by
+      kind, or a candidate); a concept's lineages to the roots and its neighbours; a census by domain; an interactive
+      bench where a candidate is kept or rejected, the kept written to the algebra's file as a rule. Acceptance: a
+      candidate kept at the bench is a rule the next combine answers | the owner, 12 December
+      (asks/2026-12-12-combination-algebra.md;
+      doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Instruments
 
   @OR-8354 @P3 @direction
   Scenario: Open-ended combination: by rule, by kind, or a candidate
-    Wanted: Where no rule combines two concepts, their kinds' small algebra answers, else a candidate composed by Deem's templates (a name, a kind, its parents) shown as a proposal and never put in play unreviewed. Acceptance: every pair of the occupation roots answered, each saying how | the owner, 12 December (asks/2026-12-12-combination-algebra.md; doc/design/combination-algebra-2026-12-12.md)
+    Wanted: Where no rule combines two concepts, their kinds' small algebra answers, else a candidate composed by Deem's
+      templates (a name, a kind, its parents) shown as a proposal and never put in play unreviewed. Acceptance: every
+      pair of the occupation roots answered, each saying how | the owner, 12 December
+      (asks/2026-12-12-combination-algebra.md;
+      doc/design/combination-algebra-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M24, Instruments

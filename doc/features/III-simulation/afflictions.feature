@@ -8,7 +8,8 @@ Feature: Bleeding, infection, poison and sickness that run their course
     Spec: test/goings-on.test.ts
     In: a fever on the green
     Test: is kept by the sister if she is asked, and comes back hotter if nobody keeps the cups
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Materiality, Craft,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Materiality, Craft,
       and Physical Contagion: "Contagion, taint, or lingering residue"
     Note: crosses III disease-ecology
 
@@ -19,7 +20,8 @@ Feature: Bleeding, infection, poison and sickness that run their course
     Status: open (29 Nov)
     How: a taint as a condition of a place or thing that spreads by contact and wears off by time or cleansing (III
       wards-and-curses, elements-spread)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Materiality, Craft,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Materiality, Craft,
       and Physical Contagion: "Contagion, taint, or lingering residue"
     Note: the fever's return is met; taint on places and things is this row
     When: M22-beta, feature map

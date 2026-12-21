@@ -19,7 +19,7 @@ Feature: Belongings with a history
     Wanted: Group configuration bonuses (Orsino's party formations and complementary roles) not carried into Kyrie
       clearly: a company's configuration grants named bonuses, first-class in the runtime, proved by Tethys's crew and
       taken back by Westernesse (a war-band's formation) | the owner, 26 November
-      (doc/design/direction-2026-11-26-tethys.md)
+      (doc/design/direction-2026-11-26-tethys.md (archived: docs-prune-2026-12-28))
       Archaeology (21 Dec, B09): a formation first as a set of protections, attack preferences, reactions and orders,
       needing no spatial grid | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, B09).
     Status: open (26 Nov)

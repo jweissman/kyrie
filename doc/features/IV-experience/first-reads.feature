@@ -9,7 +9,8 @@ Feature: A person and a room read before acting: tone, threat and intent, a firs
     Spec: test/ombra-chapel.test.ts
     In: Chapel Island: the lamp-room
     Test: a quick look gives a clean story that is wrong, and the full reading corrects it
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Deep State Meets
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Deep State Meets
       Partial Perception: "Misreading the room"
     Note: crosses III belief and evidence
 
@@ -21,7 +22,8 @@ Feature: A person and a room read before acting: tone, threat and intent, a firs
     Status: open (29 Nov)
     How: a glance's reading of a person's mood and a place's danger drawn from what is seen, which can differ from the
       truth (III mood, threat-perception) and is revised by a look or an act
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Deep State Meets
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Deep State Meets
       Partial Perception: "Misreading the room"
     Note: the lamp-room is met; people and places in general are this row
     When: M22-beta, feature map
@@ -30,6 +32,7 @@ Feature: A person and a room read before acting: tone, threat and intent, a firs
     Spec: test/troubles.test.ts
     In: the first town’s troubles
     Test: warns before it fights: the company is given the length of a breath, and may say it was mistaken and go
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Encounter Dynamics,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Encounter Dynamics,
       Stances, and Shifting Momentum: "Reading intent before steel is drawn"
     Note: crosses III threat-perception and I engagements

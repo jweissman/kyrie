@@ -6,7 +6,8 @@ import { Pursuit } from '../../../src/session/pursuit';
 import { ModuleWriter } from 'kyr-lang';
 import { GoldBreach } from '../../support/gold-breach';
 
-// The second opening (OR-2310; doc/design/direction-2026-11-28-openings.md): "it began the morning an army appeared on
+// The second opening (OR-2310; doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)): "it
+// began the morning an army appeared on
 // the hills", hiding in a farm's hole as the army rushes over, staged by a farm's own Kyr with its roles bound
 // (data/situations/hole), on the kernel alone, every glance in the strict Atlas grounds. Its beats, each by act: the
 // dark (one sentence heard, nothing drawn the company cannot perceive, a light let in through the hurdle); by the

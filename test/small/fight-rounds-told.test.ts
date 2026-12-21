@@ -6,7 +6,8 @@ import { Battle } from '../../src/battle';
 import { CombatTelling } from '../../src/ui/combat-telling';
 import { RoundsTold } from '../../src/ui/rounds-told';
 
-// A fight's telling, once and in order (the combat study, 29 November: doc/design/direction-2026-11-29-combat.md).
+// A fight's telling, once and in order (the combat study, 29 November:
+// doc/design/direction-2026-11-29-combat.md (archived: docs-prune-2026-12-28)).
 // Setting-independent: one warrior against three wolves, no world. The rounds are told in order, each said once where
 // it begins, and what came since the company last acted is told as new, in every client (RoundsTold).
 describe('a fight told round by round', () => {

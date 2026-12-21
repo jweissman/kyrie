@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { MercyPhrases, ModuleWriter, SceneLowering } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
-// A debt as one concept (OR-8159; the corpus thread, gap 6 of doc/design/worked-example-2026-12-10-fading-hero.md):
+// A debt as one concept (OR-8159; the corpus thread, gap 6 of
+// doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)):
 // dominion's owes, with a day it is due by (dueBy); past it and still owed, called in, and the creditor deals no more
 // with the debtor until it is paid. Owed and paid in a script's words (`Garrick owes you twelve coin`, `Garrick pays
 // what he owes`), never a private latch. On the kernel and dominion alone.

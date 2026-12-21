@@ -13,7 +13,8 @@ import { SpellLines } from './spell-lines';
 import { SpellSchools } from './spell-schools';
 import { BattleLines } from './battle-line';
 
-// What a member does (the character page's section B, doc/design/character-page-2026-12-11.md, slice 2): every act
+// What a member does (the character page's section B,
+// doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 2): every act
 // they can choose, each labelled by its kind, with its dice where it throws any, worked out by the rules a fight reads
 // (the fight's hand: Battle.usable), never written beside them. A blow is the weapon's; a cantrip is cast at will; a
 // spell takes a slot of its level, and one of a level the member has no slot for yet is said as not yet (Fighting.

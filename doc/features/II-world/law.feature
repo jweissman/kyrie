@@ -38,7 +38,8 @@ Feature: Law, lordship and tolls
     Status: open (29 Nov)
     How: a law and a custom held apart (II law, III custom-and-office), each with who enforces it and what crossing it
       costs
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Institution, Guild,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Institution, Guild,
       and Household Friction: "Rules colliding with custom"
     Note: crosses III justice-degrees
     When: M22-beta, feature map

@@ -3,7 +3,8 @@
 *Branch `adventure/imbar-deep-time`. Written read-only: nothing in `src/`, `data/` or `web/` was changed and no suite
 was run. I read the code named below and ran one scratch module (outside the repo) to settle item 5. Everything not
 verified by reading is marked **UNVERIFIED**. Sources: `07-voyage.md`, `11-technical-report.md`, `friction.md`,
-`adventures/*-friction.md` (esp. the Dorothea archipelago, the Ring, the lore sweep), `doc/design/ATLAS.md`.*
+`adventures/*-friction.md` (esp. the Dorothea archipelago, the Ring, the lore sweep),
+`doc/design/ATLAS.md (archived: docs-prune-2026-12-28)`.*
 
 ## 0. Read this first
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// An adventure's old specs in test/ read into its own (doc/design/direction-2026-12-01-authoring.md, "Specs that
+// An adventure's old specs in test/ read into its own
+// (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28), "Specs that
 // belong to their adventure"): each `it` a Spec of the dialect, each life it plays one (split where it plays several),
 // its walks into the adventure's specs/walks.json. What the dialect has no words for is said, by test and why: those
 // tests stay in test/, and the reasons are the dialect's next statements. A file moves when every test of it does

@@ -5,7 +5,8 @@ import { ModuleWriter } from 'kyr-lang';
 import { RunnerFind } from '../../support/runner-find';
 import { GeneratedWorld } from '../../support/generated';
 
-// Fun Friday (20 November; doc/design/fun-fridays.md): writing letters (#223). In a market town's scrivener's, the
+// Fun Friday (20 November; doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): writing letters (#223). In a
+// market town's scrivener's, the
 // scrivener writes a letter home for a penny; a day later the answer waits under the stone on the counter, in a hand
 // the company knows, and is read to it for nothing. Its news is from the character's own people, by where their life
 // began (data/generation/town/letters.json): the drover's mother in the fells above Brynach, the weir's heir's

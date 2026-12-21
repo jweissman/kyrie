@@ -11,7 +11,8 @@ import type { MemberRow } from '../../../src/presentation/screen-types';
 import { CharacterPage } from '../../../web/reader/character-page';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The character and the body (the character
-// page's section A, doc/design/character-page-2026-12-11.md, slice 1; OR-8189): a first-level elf mage's sheet says
+// page's section A, doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 1; OR-8189): a
+// first-level elf mage's sheet says
 // each quality's modifier as a signed figure and its graded word, both from one score; each save the SRD's way, its
 // quality short and its figure; no persona quarter holds a word for a quality's faculty, the quality's own word
 // standing for it (OR-7999: "INTELLIGENCE dense" beside "Mental incisive"); the armour figure is the one a fight reads.

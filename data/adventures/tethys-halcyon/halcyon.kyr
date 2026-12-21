@@ -1,5 +1,6 @@
 Module halcyon "Tethys: The Ship That Answered" {
-  // Tethys's first episode (OR-8589; doc/design/tethys-mode-2026-12-14.md, "Tethys, one episode"): BX-01's expedition
+  // Tethys's first episode (OR-8589; doc/design/tethys-mode-2026-12-14.md (archived: docs-prune-2026-12-28), "Tethys,
+  // one episode"): BX-01's expedition
   // (test/fixtures/boundary/tethys.kyr) grown into a serial's first night. A rival captain, a liner lost thirty years
   // that has begun to answer hails, a dead outpost that knows why, a broker who sells you out, and a cliffhanger.
   // Played on the platform's own places, passages, talk and checks; no fight yet (a foe is still the fantasy

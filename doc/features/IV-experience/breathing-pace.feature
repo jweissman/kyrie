@@ -10,7 +10,8 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
     In: World › The reference loop
     Test: trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and
       descends again
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Playing (Emergence You
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Playing (Emergence You
       Can Actually Read): "Moments of quiet, tension, and payoff"
     Note: crosses II expedition-economy
 
@@ -21,7 +22,8 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
     Status: open (29 Nov)
     How: the composition by contrast (doc/design/direction-2026-11-26-composition.md) read off a walk: tension's rise
       and fall turn by turn (VI ruts-seen)
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Playing (Emergence You
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Playing (Emergence You
       Can Actually Read): "Moments of quiet, tension, and payoff"
     Note: the loop is met; the rhythm measured is this row
     When: M22-beta, feature map
@@ -35,7 +37,7 @@ Feature: Pacing that breathes: quiet, preparation and watching that set up tensi
   Scenario: Fewer turns with nothing new
     Wanted: Fewer turns with nothing new: in 280 of the repetition census's 441 turns the company learns no fact, gains
       no thing and stands nowhere new; the wanderer on s0 in 98 of 120 (scripts/repetition-census.ts,
-      doc/design/economy-1201.md) | the boredom-1201 builder, 1 December
+      doc/design/economy-1201.md (archived: docs-prune-2026-12-28)) | the boredom-1201 builder, 1 December
     Status: open (1 Dec)
     How: read the census's empty turns by kind (a way back through rooms been, a wait, a talk said again) and fold the
       largest at its layer; the census's `empty` ratchet falls

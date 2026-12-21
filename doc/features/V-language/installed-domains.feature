@@ -16,7 +16,8 @@ Feature: Installed Kyr domains that say what a world holds and what may be done 
     Status: open (29 Nov)
     How: a domain's rule read by the people, prices and Atlas of the world it is installed in (facets inferred from
       what Kyr does), proved on one installed quirk
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Platform › Authoring (Writing
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Platform › Authoring (Writing
       Rules, Situations, and Worlds That Compose): "World rules that carry their own consequences"
     Note: crosses VI shared-mechanisms
     When: M22-beta, feature map

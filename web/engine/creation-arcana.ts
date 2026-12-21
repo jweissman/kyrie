@@ -5,7 +5,8 @@ import faces from '../../data/arcana/faces.json';
 import making from '../../data/origins/making.json';
 
 // The cards a life may begin with, as creation is given them (CardDraw deals among them): the black cards (the
-// arcana's dark suit: doc/design/arcana-2026-11-29.md), each said plainly as the catalog tells it (Charm.told), its
+// arcana's dark suit: doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)), each said plainly as the
+// catalog tells it (Charm.told), its
 // face a cell of the cards' sheet or a sheet of its own; and the twenty-two Major Arcana (doc/design/
 // direction-2026-12-01-perks.md), each its gift and its drawback (Charm.arcanum), its numeral and its face, a painting
 // of the corpus cropped as a card (data/arcana/faces.json, the one face the window table draws too).

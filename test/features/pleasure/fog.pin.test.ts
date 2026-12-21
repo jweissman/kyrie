@@ -6,7 +6,8 @@ import { ScreenModel } from '../../../src/ui/screen-model';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog at the window table (the owner, 29
 // November: cards "in the spectrum game particularly … think hard about this minigame. The possession of any card for
 // now improves your chances at play; certain cards trigger certain conditions -- we should try to discover the rest
-// ourselves"; register OR-155, OR-2531, OR-2582; doc/design/arcana-2026-11-29.md). The window table is the one card
+// ourselves"; register OR-155, OR-2531, OR-2582; doc/design/arcana-2026-11-29.md (archived: docs-prune-2026-12-28)).
+// The window table is the one card
 // game the others become (data/generation/town/neighbours.kyrt's table), dealt here alone on the arcana's horizon: a
 // penny a hand, best of three tricks, through the four. Any card of the arcana carried shortens the odds the rows
 // say; the card a company wears leads, in play from the first card; a black card is caught when a hand is won with

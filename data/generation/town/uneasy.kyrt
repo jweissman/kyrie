@@ -15,7 +15,8 @@
 // seed (ReferenceSettlement.encounters): a room of Trader 2's house (house), a trouble out in the wild beside the town
 // (wild) and a door off the green (door). {t} is the settlement's id (as {s}), {town} its name, {wild} the wild
 // beside it as the archetype names it (the old woods, the headland, the fen). The owner's three of 6 December are one
-// of each kind; their teleplays are doc/design/teleplays/town-antlers.md, town-hero.md and town-wicks.md, the ask
+// of each kind; their teleplays are doc/design/teleplays/town-antlers.md (archived: docs-prune-2026-12-28),
+// town-hero.md and town-wicks.md, the ask
 // doc/architecture/mission-22/beta/asks/2026-12-06-town-encounters.md. Nothing here is handed out: each begins with a
 // thing seen in the town and a question put to the right person, and each ends in a change the town keeps.
 //
@@ -87,7 +88,8 @@
   // The legend a claim the children hold (belief.kyr: Wat for them), his shaking hand a fact against it, the pelts on
   // his door or a kill come upon a fact for it; the bargain his debt to the company (dominion's owes), settled by
   // whichever ending comes. Six private flags had stood for these (the corpus thread,
-  // doc/design/worked-example-2026-12-10-fading-hero.md); what is left is his own telling (owned).
+  // doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)); what is left is his own
+  // telling (owned).
   Relation {t}_th_owned(group).
   Entity {t}_th_hero: claim "Garrick Thorne kills wolves".
   Entity {t}_th_legend: fact "The children of {town} play at Garrick Thorne killing the Blackwater wolf. He is the town's hero.".

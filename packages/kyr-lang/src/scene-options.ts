@@ -9,7 +9,8 @@ import { SceneRisks, type Risk } from './scene-risks';
 import { sections, type Beat, type SceneFile, type ScenePage } from './scene-types';
 import type { Change, EventLine } from './module';
 
-// A scene whose choices are written under it (OR-8097; doc/design/proposal-2026-12-09-script-dialect.md, slices 1 and
+// A scene whose choices are written under it (OR-8097;
+// doc/design/proposal-2026-12-09-script-dialect.md (archived: docs-prune-2026-12-28), slices 1 and
 // 2): its prose told where it holds, as a situation's is; each bullet an Action of the company where the page stands,
 // its bracket read in words (a check `woodcraft against draught 25`, its time, `once`, its cost, its condition), what
 // it tells and does on the lines below it, and its check's two outcomes each a branch, `success:` and `failure:`, each

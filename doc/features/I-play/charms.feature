@@ -9,7 +9,7 @@ Feature: Charms with identities and properties of their own, fitted or not
     Wanted: Forbidden Arcana whose restriction reshapes the life: the Unsheathed Sword (no parley or flight once a foe
       is seen), the Closed Eye, the Empty Purse, the Burnt Bridge, the Silent Tongue; acts refused while the card is
       slotted, a gift that is a capability, taken by theft or gift and put down at a price | the perk design, 1
-      December (doc/design/direction-2026-12-01-perks.md)
+      December (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28))
     Status: open (1 Dec)
     How: a direction, on the black cards of data/rules/arcana.kyr
     When: gamma, Game
@@ -23,7 +23,7 @@ Feature: Charms with identities and properties of their own, fitted or not
       shade and the Empress's withering clock; the Hanged Man's painting commissioned; the creation draw: offered only
       to a mystical life (an explicit `mystical` flag), forbidden cards only after a choice the catalog flags
       `difficult`, dealt as a draw (`present: 'draw'`) with each card's painting, gift and bond said plainly | the
-      perk design, 1 December (doc/design/direction-2026-12-01-perks.md)
+      perk design, 1 December (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28))
     Status: open (1 Dec)
     How: a direction, after OR-6086's machinery; one card whole first, on a fragment
     When: gamma, Game

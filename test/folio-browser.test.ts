@@ -4,7 +4,8 @@
 // and repeated modifiers; the attributes as values; calculations on demand"): the qualities by their names and scores
 // alone; no emblem beside the line. What a value adds, on demand, is OR-386. Since then on the dark glass, as the
 // backstage is throughout (the owner, 6 December: parchment a trap against it), and each skill with its check ("Lore
-// +4", doc/design/character-page-2026-12-11.md, OR-6304; OR-8672). At a desk's size and a phone's. Opt in with
+// +4", doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), OR-6304; OR-8672). At a desk's size
+// and a phone's. Opt in with
 // KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -42,7 +43,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the character as a folio', () => {
       expect([sheet.glass, sheet.light, sheet.boxes, sheet.signs, sheet.skillSigns]).toEqual([true, true, 0, 0, true]);
       expect(sheet.values.length).toBe(6);
       // Each by its short name over its modifier, its graded word under it (the chancery's ratings, 24a1f9d51), the
-      // score never beside the word (doc/design/character-page-2026-12-11.md, reversing OR-7410 for the sheet).
+      // score never beside the word (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28),
+      // reversing OR-7410 for the sheet).
       const plain = (v: { name: string; word: string }) => /^[A-Z]{3}$/.test(v.name)
         && /^[+−]\d+[a-z-]+$/i.test(v.word);
       expect(sheet.values.every(plain)).toBe(true);

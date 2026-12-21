@@ -60,7 +60,7 @@ The evidence points to four root causes:
 4. **The strongest moments are already consequential and specific.** Cold players remembered telegraphed danger, a
    firebomb used against a real weakness, a world that changed while they were away, a drowned hall, a notebook and an
    inscription. They were least interested in generic fights, filler loot, hidden administrative rows and unexplained
-   deaths. See [the fifth-expedition cold play](../design/cold-play-2026-11-25.md).
+   deaths. See the fifth-expedition cold play (doc/design/cold-play-2026-11-25.md (archived: docs-prune-2026-12-28)).
 
 ### Recommendation
 
@@ -818,7 +818,8 @@ That is more likely to improve excitement than another content layer, another sh
   hypothesis.
 - [Composition by contrast](../design/direction-2026-11-26-composition.md): sparse start, grounded knowledge and
   meaningful progression.
-- [Cold play, fifth expedition](../design/cold-play-2026-11-25.md): four blind agents, remembered strengths and stopping
+- Cold play, fifth expedition (doc/design/cold-play-2026-11-25.md (archived: docs-prune-2026-12-28)): four blind agents,
+  remembered strengths and stopping
   causes.
 - Boredom census (doc/architecture/mission-22/boredom-census.md (archived: docs-prune-2026-12-28)): repeated, dead and
   empty acts before and after line

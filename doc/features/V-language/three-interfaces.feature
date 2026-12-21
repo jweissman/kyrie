@@ -9,7 +9,9 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Wanted: On the page in a dev mode each line and row carries its source (bound identity's file and line, OR-7968); open
       source opens that line in the editor; on save the module is lowered again (OR-8072's cache), linted, and the
       session replays its commands to the same point; the ordinary languages and corpus, no separate model. The
-      demonstration: add a question to a person, save, replay, ask it, in under a minute | the owner, 9 December (asks/2026-12-09-campaign-structure-2.md; doc/design/assessment-2026-12-09-campaign-structure.md, addendum)
+      demonstration: add a question to a person, save, replay, ask it, in under a minute | the owner, 9 December
+      (asks/2026-12-09-campaign-structure-2.md;
+      doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28), addendum)
       Archaeology (21 Dec, P18): and later, generated variation editable: an author chooses among several
       realisations, inspects their origins, alters particular features and keeps the result without making it
       incompatible with later generation | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P18).

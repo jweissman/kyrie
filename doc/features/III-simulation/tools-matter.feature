@@ -14,7 +14,8 @@ Feature: Tools that change what can be done, how well and how fast
     Status: open (29 Nov)
     How: a stand-in for a tool chosen from what is carried, by its properties (III materials,
       capability-manipulation), at a worse chance or a cost
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › Materiality, Craft,
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › Materiality, Craft,
       and Physical Contagion: "Improvisation under scarcity"
     Note: crosses III crafting
     When: M22-beta, feature map

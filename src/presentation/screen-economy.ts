@@ -12,7 +12,8 @@ import type { Typed } from './line-moments';
 // - clauses: a sentence's clauses, one and one more for each joint (ClauseLoad's commas, colons, dashes and the
 //   conjunctions that chain them).
 // - senses: the senses a sentence reaches the company by, read from its words (a lexicon, until the language declares
-//   them: doc/design/direction-2026-11-29-senses.md); speech is heard. None for told knowledge, a thing known.
+//   them: doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28)); speech is heard. None for told
+// knowledge, a thing known.
 export type Sense = 'sight' | 'sound' | 'smell' | 'touch' | 'taste';
 export class ScreenEconomy {
   // A line of what happened that is an update, as it was made (Typed's update: a level, a count gained, a note said as

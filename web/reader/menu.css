@@ -206,7 +206,8 @@
    gap, the width of the column (the owner, 17 November: an act that is not a full-width row is a P0). */
 ol.led { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: var(--row-gap); }
 ol.led > li { list-style: none; min-width: 0; }
-/* The question's own controls (PlaceAsked.controls: see more and Back; doc/design/four-controls.md): never a fifth act,
+/* The question's own controls (PlaceAsked.controls: see more and Back;
+   doc/design/four-controls.md (archived: docs-prune-2026-12-28)): never a fifth act,
    the menu's foot, in one fixed place on every page of the question: Back at its left, see more at its right, as a
    pager's, plain words on no ground of a row's (their words dim, never a hue; a control's one indicator its fold's, as
    any row's). */

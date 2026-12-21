@@ -12,7 +12,8 @@ import { Knowing } from '../../../src/presentation/knowing';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The tally-board (the owner, 29 November,
 // evening: "some kind of reliable quest-giver in town, some kind of institutions you can get involved with, a clearer
-// idea of where you can go"; doc/design/direction-2026-11-29-anchors.md). A level-1 warrior on s0, a few coin in hand,
+// idea of where you can go"; doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28)). A level-1
+// warrior on s0, a few coin in hand,
 // comes over the hills to Oakhythe and finds the board at the herb-wife's house (the opening's aim leads there); takes
 // three jobs in a row off it, each a different kind and each down in the barrow under the stones (a band put down, a
 // lost tally-hand's stick brought back, the ledge's lamp lit), joins the Company for ten coin, and rises to delver on

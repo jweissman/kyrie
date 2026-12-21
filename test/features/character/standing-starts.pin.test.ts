@@ -4,7 +4,8 @@ import { ModuleWriter } from 'kyr-lang';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › Each standing's start (the owner, 29
 // November, evening: "increasing difficulty levels, starting with more resources but less room to maneuver and more
-// clocks/advanced challenges from the start"; doc/design/direction-2026-11-29-standing.md; the feature map's
+// clocks/advanced challenges from the start";
+// doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28); the feature map's
 // standing-start). On s0, the reference town, the same warrior set out in each of the four standings, come to the
 // landing: the purse, the station, what is worn and wielded, how well the shrine's keeper knows the name, and what the
 // standing owes from the first (its aims), as a digest. The hero's is today's start. The purse is the wealth chart's

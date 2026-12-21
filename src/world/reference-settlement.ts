@@ -71,7 +71,8 @@ export class ReferenceSettlement {
   // No drawn country asks what the life did before, nor its trade (the owner, 28 November, evening, OR-2227: "must be
   // answered diegetically or not at all"): drawn, as a life set out at once draws them.
   // Either may begin with one of the black cards, or none (the arcana: making.json's cards); and either asks the
-  // standing the life begins in (making.json's standings: doc/design/direction-2026-11-29-standing.md).
+  // standing the life begins in (making.json's standings:
+  // doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)).
   static offers(region: Region): { ancestries?: string[]; callings: string[]; perks?: string[]; unasked: string[];
     cards: string[]; standings: string[] } {
     const unasked = [...making.unasked], cards = [...making.cards], standings = [...making.standings];

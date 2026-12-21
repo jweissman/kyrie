@@ -202,7 +202,8 @@ Feature: Paintings and portraits
       yuanti is a species, met as a creature), the foxfolk and the centaurs (data/catalog/ancestries.json has none) |
       portraits-1129 (29 November)
     Status: open (29 Nov)
-    How: a direction for the peoples wheel (doc/design/direction-2026-11-28-peoples.md): each, when made a people, has
+    How: a direction for the peoples wheel
+      (doc/design/direction-2026-11-28-peoples.md (archived: docs-prune-2026-12-28)): each, when made a people, has
       its portraits already, by id in data/paintings/pcs.json; until then nothing is shown wrong
     When: M22-gamma, World
 
@@ -316,7 +317,7 @@ Feature: Paintings and portraits
     Wanted: Glyphs for the major perks, and spells drawn by sub-school: every major perk a glyph unique among the
       perks, linked to where it already lives in play; forty-seven new emblems (fourteen arms, three armours, six
       domains, five perks, nine sub-schools, ten of the Major Arcana) and two frame rings | the perk design, 1 December
-      (doc/design/direction-2026-12-01-perks.md)
+      (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28))
     Status: open (1 Dec)
     How: a direction; the perk-map census holds glyph uniqueness; SpellKinds reads a sub-school before its school
     When: M23, Instruments
@@ -328,7 +329,8 @@ Feature: Paintings and portraits
       condensation, rivulets, dust, caustics, celestial field, mineral textures, shadows, heat refraction, chromatic
       displacement, exposure changes, colour dragging), as artistic experiments with a small previewer varying colour,
       intensity, movement, density and pacing over different images; used with restraint; beautiful ones found before
-      any framework | the owner, 2 December (doc/design/direction-2026-12-02-grammar.md)
+      any framework | the owner, 2 December
+      (doc/design/direction-2026-12-02-grammar.md (archived: docs-prune-2026-12-28))
     Status: open (2 Dec)
     How: a previewer page and a handful of treatments, judged on contact sheets; then their places (title,
       exploration, combat, sleep, planes, magic, weather, wonders, transitions)

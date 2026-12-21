@@ -16,7 +16,8 @@ import { HandbookHtml } from '../../src/handbook/render-html';
 import { Folio } from '../../src/handbook/folio';
 import type { Section } from '../../src/handbook/model';
 
-// The encyclopedia organised by the owner's emblems (doc/design/encyclopedia-architecture.md; OR-7170, OR-7171,
+// The encyclopedia organised by the owner's emblems
+// (doc/design/encyclopedia-architecture.md (archived: docs-prune-2026-12-28); OR-7170, OR-7171,
 // OR-7175): the nine sheets cut, each cell an emblem of a category in one registry (the wonders' plates apart);
 // the book read by nine parts, the ontology's; its contents every chapter and every heading and group; each section
 // and entry named its category; and its creatures' plates printed whole, never faded at an edge.

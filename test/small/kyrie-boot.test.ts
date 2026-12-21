@@ -5,7 +5,8 @@ import { join, relative, resolve } from 'node:path';
 import { Kyrie } from '../../src/Kyrie';
 import { Config } from '../../src/ports/config';
 
-// Kyrie, the one composition root (OR-8326; doc/design/kyrie-front-door-2026-12-12.md §1–3): its boot gives each part
+// Kyrie, the one composition root (OR-8326; doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28)
+// §1–3): its boot gives each part
 // once, in order, however many times it is asked (the configuration, the setting, the paintings, the realiser the
 // root gives, the installation carried, the parse store); a part asked for before it names itself and the boot; and
 // nothing under src, packages or web/engine imports Kyrie but the boots of the roots themselves.

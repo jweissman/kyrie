@@ -1,6 +1,7 @@
 Module shore "The point beyond the sea-wall" {
   Description "Beyond the end of {town}'s sea-wall a path goes out along the shingle to the point, where there is nothing but the sea, the birds, and a seal that comes to look at whoever sits still long enough.".
-  // Fun Fridays (doc/design/fun-fridays.md, 20 November): a walk, and a quiet place of one's own. Out along the
+  // Fun Fridays (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28), 20 November): a walk, and a quiet place
+  // of one's own. Out along the
   // sea-wall from the green and back, the shore as the hour has it (the birds of the morning, the light of the evening,
   // the stars); and on the point, sitting still, a seal that comes up to look, and comes closer the next time, knowing
   // you. Nothing pays or counts.

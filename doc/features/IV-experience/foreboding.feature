@@ -9,7 +9,8 @@ Feature: Foreboding: signs of the unnatural, and places that feel wrong before a
     Spec: test/troubles.test.ts
     In: the first town’s troubles
     Test: has animals behaving oddly for a reason found by looking, told to the cook who knows the house
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › The World's Weirdness
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › The World's Weirdness
       & Uncanny Edges: "Signs that point to something unnatural"
     Note: crosses III signs-of-life and magical-beings
 
@@ -20,7 +21,8 @@ Feature: Foreboding: signs of the unnatural, and places that feel wrong before a
     Status: open (29 Nov)
     How: a band is foreboded by its signs (test/small/foreboding); wanted is a place's own unease drawn from its
       history and state (II site-history, fitting-rooms), told before anything is met
-    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md), Experience › The World's Weirdness
+    Sources: the owner, 29 Nov (doc/design/direction-2026-11-29-negative-space.md (archived: docs-prune-2026-12-28)),
+      Experience › The World's Weirdness
       & Uncanny Edges: "Places that feel "off" before you know why"
     Note: crosses II site-history
     When: M22-beta, feature map
