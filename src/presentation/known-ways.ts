@@ -381,7 +381,7 @@ export class KnownWays {
     }
     const passages = new Passages(entities, w, actor), order = KnownWays.order;
     return { here, ways: [...shut].map(([to, barred]) => {
-      const bars = barred ? KnownWays.bar(w, here, to) : undefined, risk = !barred && !open.has(to);
+      const bars = barred ? KnownWays.barAt(w, here, to) : undefined, risk = !barred && !open.has(to);
       return { to, barred, ...bars ? { bars } : {}, ...risk ? { risk } : {},
         rank: order.indexOf(passages.transition(here, to)), name: entities.get(to)?.name ?? to };
     }).sort((a, b) => Number(a.barred) - Number(b.barred) || a.rank - b.rank || a.name.localeCompare(b.name))
@@ -389,7 +389,10 @@ export class KnownWays {
   }
   private static readonly order = ['walk', 'enter', 'leave', 'level', 'ascend', 'descend', 'travel', 'cross_plane'];
   // What stands on the way from one place to the next and bars it now (the speaking door, sealed).
-  static bar(w: World, from: string, to: string): string | undefined {
+  static bar(campaign: Campaign, from: string, to: string): string | undefined {
+    return this.barAt(campaign.world, from, to);
+  }
+  private static barAt(w: World, from: string, to: string): string | undefined {
     const ways = new Set(w.relatedTo('connects', from).filter(l => l.args[2] === to)
       .map(l => l.args[0]!));
     const on = w.relates('on') ? w.related('on').filter(r => ways.has(r.args[1]!)).map(r => r.args[0]!) : [];
