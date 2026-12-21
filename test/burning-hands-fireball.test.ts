@@ -22,8 +22,8 @@ const dc = (id: string, at: Record<string, number>) => {
 const hardy = (f: Fighter, level = 7): Fighter => ({ ...f, level, hp: 500, maxHp: 500 });
 const bow = (f: Fighter): Fighter => ({ ...f, equipment: { ...f.equipment, weapon: ItemCatalog.canon.weapon('shortbow') } });
 const caster = (id: string, tier: number): Fighter => {
-  const slots = Array.from({ length: tier }, (_, i) => i === tier - 1 ? 1 : 0);
-  return { ...hardy(c.character('mage', 'mage', 'fighters')), intelligence: 16, abilities: [id], maxSlots: slots,
+  const level = Math.max(7, 2 * tier - 1), slots = Array.from({ length: tier }, (_, i) => i === tier - 1 ? 1 : 0);
+  return { ...hardy(c.character('mage', 'mage', 'fighters'), level), intelligence: 16, abilities: [id], maxSlots: slots,
     slots: [...slots], prepared: slots.map(n => n ? [id] : []), ready: slots.map(n => n ? [id] : []) };
 };
 const company = (id: string, tier: number, g2: Partial<Fighter> = {}) => [hardy(c.character('warrior', 'warrior', 'fighters')),
@@ -92,5 +92,25 @@ describe('Burning Hands and Fireball, by the SRD\'s numbers', () => {
       const { events } = cast(id, tier), all = company(id, tier), mage = all.find(f => f.id === 'mage')!;
       expect(Positions.caught(mage, 'g1', Positions.area(spell(id))!, all).map(f => f.id).sort()).toEqual(fire(events).sort());
     }
+  });
+});
+
+describe('Delayed Blast Fireball, by the SRD\'s numbers', () => {
+  it('is a seventh-level evocation with a 20d6 cap and the SRD saving difficulty', () => {
+    expect(spell('delayed_blast_fireball').spell).toEqual({
+      tradition: 'arcane', level: 7, school: 'evocation', resistance: true,
+    });
+    expect(Creation.spellbook('arcane', 7, 'evocation')).toContain('delayed_blast_fireball');
+    expect(Positions.area(spell('delayed_blast_fireball'))).toBe('burst');
+    expect(amount('delayed_blast_fireball')).toBe('roll(cappedLevel(20), 6)');
+    expect([7, 10, 20, 25].map(castingLevel => Amounts.mean(amount('delayed_blast_fireball'), { castingLevel })))
+      .toEqual([24.5, 35, 70, 70]);
+    expect(dc('delayed_blast_fireball', { castingLevel: 13, castingScore: 16, bonusSpellDC: 0 })).toBe(26);
+  });
+  it('bursts at once, catches the area, halves on Reflex, and spends a seventh-level slot', () => {
+    const { events, slots } = cast('delayed_blast_fireball', 7, 'delayed');
+    expect(fire(events).sort()).toEqual(['g1', 'g2', 'warrior']);
+    expect(saves(events).every(([kind, difficulty]) => kind === 'reflex' && difficulty === 26)).toBe(true);
+    expect(slots!.at(-1)).toBe(0);
   });
 });

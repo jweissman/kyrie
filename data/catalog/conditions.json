@@ -583,6 +583,16 @@
         "notes": "The SRD's Protection from Evil's ward (mission-22/srd-proving-cases.md, case 32): +2 to armour class by a deflection (Kyr's armour class descends, so ac -2), +2 to every save (the SRD's resistance bonus), and proof against charm (its mental control). Adapted: against every foe, where the SRD's is against the evil; it adds to Shield of Faith's deflection, where the SRD's two deflections do not stack."
       }
     },
+    "srd_hastened": {
+      "name": "Hastened",
+      "description": "A quickening lends one point to attacks, AC, and Reflex.",
+      "lifetime": "encounter",
+      "modifiers": { "toHit": 1, "ac": -1, "saves": { "reflex": 1 } },
+      "begins": "{target} moves with a sudden quickness.",
+      "ends": "The quickness about {target} passes.",
+      "source": { "kyr": true, "srd35": "spell:haste", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Haste: +1 attack, dodge AC and Reflex. Movement and the full-attack extra strike are omitted." }
+    },
     "warded_from_chaos": {
       "name": "Warded from chaos",
       "description": "A circle of order stands about them: two harder to hit, +2 to every save, and no voice can bend their will.",

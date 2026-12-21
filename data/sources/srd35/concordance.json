@@ -324,6 +324,7 @@
   "daze": "daze",
   "death": "power-word-kill",
   "death_ward": "death-ward",
+  "delayed_blast_fireball": "delayed-blast-fireball",
   "disintegrate": "disintegrate",
   "dispel_magic": "dispel-magic",
   "divine_favor": "divine-favor",
@@ -424,6 +425,8 @@
  "identities": {
   "boar/wild": "test/wild-boar.test.ts",
   "daze": "test/spellcasting.test.ts",
+  "delayed_blast_fireball": "test/burning-hands-fireball.test.ts",
+  "haste": "test/spellcasting.test.ts",
   "magic_circle_chaos": "test/spellcasting.test.ts",
   "rat/great": "test/midden-rat.test.ts",
   "rat/midden": "test/midden-rat.test.ts",
@@ -475,6 +478,11 @@
   "flare": {
    "duration": "The SRD header's instantaneous light leaves its target dazzled for one minute; Kyr records those ten rounds on the applied condition."
   },
+  "haste": {
+   "save": "the harmless Fortitude save is omitted because Kyr targets a willing ally",
+   "dc": "the harmless save's difficulty is omitted with the save",
+   "target": "the one-creature-per-level range is reduced to one willing ally"
+  },
   "magic_circle_chaos": {
    "save": "the harmless save is omitted because Kyr targets a willing ally",
    "dc": "the harmless save's difficulty is omitted with the save",
@@ -483,6 +491,10 @@
   "displacement": {
    "save": "the harmless save is omitted because Kyr targets a willing ally",
    "dc": "the harmless save's difficulty is omitted with the save"
+  },
+  "delayed_blast_fireball": {
+   "dc": "Kyr's Reflex save DC adds half caster level (the proof conversion, case 7)",
+   "duration": "the optional one-to-five round delay is omitted; Kyr bursts immediately"
   },
   "magic_missile": {
    "target": "every missile on the one foe chosen, passing on as it falls (rules/magic-missile.md)"
@@ -547,10 +559,6 @@
    "duration": "the fight, twenty rounds, where the SRD's is an hour a level (srd-proving-cases.md, case 22)",
    "save": "harmless: made by none who takes it willingly (srd-proving-cases.md, case 21)",
    "dc": "harmless: none is made (srd-proving-cases.md, case 21)"
-  },
-  "divine_favor": {
-   "duration": "a minute, ten rounds, at every casting level: Kyr's durations do not grow with the caster (srd-proving-cases.md, case 14)",
-   "level": "Orsino's, a War cantrip, kept by the lead's decision and the owner's word (srd-proving-cases.md, case 23)"
   },
   "bless": {
    "target": "the whole company, the caster among them: Kyr's field has no distances (srd-proving-cases.md, case 17)"

@@ -59,6 +59,11 @@ Feature: Spellcasting
     In: SRD school and domain spells
     Test: Daze only targets humanoids of four Hit Dice or fewer and can remove their next action
 
+  Scenario: Divine Favor fills War 1 with the SRD's first-level prayer
+    Spec: test/divine-favor.test.ts
+    In: Divine Favor, by the SRD's resolution
+    Test: is cast on the caster alone, a first-level War spell of evocation
+
   Scenario: Magic Circle Against Chaos is a third-level Law prayer
     Spec: test/spellcasting.test.ts
     In: SRD school and domain spells
@@ -68,6 +73,16 @@ Feature: Spellcasting
     Spec: test/blur.test.ts
     In: SRD concealment spells
     Test: Displacement gives one ally 50% concealment for a round per level
+
+  Scenario: Haste gives a third-level transmutation its SRD combat bonuses
+    Spec: test/spellcasting.test.ts
+    In: SRD school and domain spells
+    Test: Haste grants its represented SRD bonuses for one round per level
+
+  Scenario: Delayed Blast Fireball fills Evocation 7
+    Spec: test/burning-hands-fireball.test.ts
+    In: Delayed Blast Fireball, by the SRD's numbers
+    Test: is a seventh-level evocation with a 20d6 cap and the SRD saving difficulty
 
   @OR-11000 @P1 @requirement
   Scenario: Every SRD school and current domain has a spell at each level

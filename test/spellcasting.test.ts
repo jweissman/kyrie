@@ -203,4 +203,35 @@ describe('SRD school and domain spells', () => {
     expect(Effects.modifiers(one('bran')).immune).toEqual(['charm']);
     expect(one('dori').slots).toEqual([0, 0, 0]);
   });
+  it('Haste grants its represented SRD bonuses for one round per level', () => {
+    const content = new Content('srd-haste');
+    const caster = content.character('mage', 'merlin', 'fighters');
+    caster.level = 5; caster.hp = 300; caster.maxHp = 300;
+    caster.abilities.push('haste');
+    caster.maxSlots = [0, 0, 1]; caster.slots = [0, 0, 1];
+    caster.prepared = [[], [], ['haste']]; caster.ready = [[], [], ['haste']];
+    const ally = content.character('warrior', 'bran', 'fighters');
+    ally.hp = 300; ally.maxHp = 300;
+    const enemy = content.character('warrior', 'g1', 'goblins');
+    const battle = new Battle({ id: 'srd-haste', combatants: [caster, ally, enemy], abilities: Content.abilities },
+      'srd-haste', 200);
+    for (let turn = 0; turn < 40 && battle.state.actor !== 'merlin'; turn++) {
+      battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+    }
+    const one = (id: string) => battle.state.combatants.find(f => f.id === id)!;
+    const spell = Content.abilities.find(ability => ability.id === 'haste')!;
+    expect(spell.spell).toEqual({ tradition: 'arcane', level: 3, school: 'transmutation' });
+    expect(battle.legalCommands().filter(command => command.ability === 'haste')
+      .map(command => command.target).sort()).toEqual(['bran', 'merlin']);
+    const before = Effects.modifiers(one('bran'));
+
+    battle.step({ actor: 'merlin', ability: 'haste', target: 'bran' });
+
+    expect(one('bran').statuses.find(condition => condition.id === 'srd_hastened')?.remaining).toBe(5);
+    const modifiers = Effects.modifiers(one('bran'));
+    expect([modifiers.toHit! - (before.toHit ?? 0), modifiers.ac! - (before.ac ?? 0),
+      (modifiers.saves?.reflex ?? 0) - (before.saves?.reflex ?? 0), modifiers.extraAttacksPerTurn])
+      .toEqual([1, -1, 1, before.extraAttacksPerTurn]);
+    expect(one('merlin').slots).toEqual([0, 0, 0]);
+  });
 });
