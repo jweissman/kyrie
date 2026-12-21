@@ -1,3 +1,6 @@
+import { Tiny } from '../../support/tiny';
+import { KyrTemplates } from '../../../src/world/kyr-template';
+import uneasy from '../../../data/generation/town/uneasy.kyrt' with { type: 'text' };
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Presence } from '../../../src/presentation/presence';
@@ -175,6 +178,34 @@ describe('World › The fading folk hero', () => {
   }, 180000);
 });
 describe('World › The Wizard of the Wicks', () => {
+  it('keeps the waxwork in the shop and lets the company reheat set wax after a failed scrape', async () => {
+    const door = KyrTemplates.parse(uneasy).sections.find(s => s.group === 'door' && s.option === 'wicks')!;
+    const kit = KyrTemplates.fill(door.lines, { t: 'town' }).join('\n');
+    const t = await Tiny.start(`
+      Place town "the town" is settlement.
+      Place town_green "the green" is room within town at 0, 0 outdoors.
+      Company party "You" of 1 at town_wk_shop.
+      ${kit}
+      Goal false.`);
+    const j = t.journey;
+    const heat = 'Stoke the stove', scrape = 'Scrape the soft wax';
+    j.assert('t__town_wk_asked', 'party');
+    await j.play(heat);
+    expect(j.find(scrape)).toBeDefined();
+    j.put('party', 't__town_green');
+    expect(j.find(scrape)).toBeUndefined();
+    j.put('party', 't__town_wk_shop');
+    j.roll('fail');
+    await j.play(scrape);
+    expect(j.latest).toContain('Stoke the stove again!');
+    expect(j.find(scrape)).toBeUndefined();
+    expect(j.find(heat)).toBeDefined();
+    await j.play(heat);
+    j.roll('pass');
+    await j.play(scrape, 'Search the cabinets');
+    expect(j.holds('holding', 'party', 'the_wick')).toBe(true);
+    expect(j.find(heat)).toBeUndefined();
+  });
   it('is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
     const r = new Runner(journey.session), c = journey.session.campaign;
@@ -182,7 +213,8 @@ describe('World › The Wizard of the Wicks', () => {
     s = await RunnerFind.act(r, s, /^To the Wizard of the Wicks' shop/);
     s = await RunnerFind.act(r, s, /^Offer the Wizard of the Wicks a hand/);
     s = await RunnerFind.act(r, s, /^Stoke the stove/);
-    for (let i = 0; i < 8 && rows(s).some(l => /^Scrape the soft wax/.test(l)); i++) {
+    for (let i = 0; i < 8 && !rows(s).some(l => /^Search the cabinets/.test(l)); i++) {
+      if (rows(s).some(l => /^Stoke the stove/.test(l))) { s = await RunnerFind.act(r, s, /^Stoke the stove/); }
       s = await RunnerFind.act(r, s, /^Scrape the soft wax/);
     }
     for (let i = 0; i < 8 && rows(s).some(l => /^Search the cabinets/.test(l)); i++) {

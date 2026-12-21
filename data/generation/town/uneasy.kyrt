@@ -230,21 +230,22 @@
     Says "'Self-given!' says the Wizard of the Wicks. 'I lit a candle forty years ago, and it is still going. That makes a wizard, in my book.'".
   }
   Action {t}_wk_heat(actor: group, site: place) "Stoke the stove under the wax" {
-    Requires able(actor) and at(actor, site) and at({t}_wk_wizard, site) and {t}_wk_asked(actor) and not {t}_wk_hot(actor).
+    Requires able(actor) and at(actor, site) and at(actor, {t}_wk_shop) and at({t}_wk_wizard, site) and {t}_wk_asked(actor) and not {t}_wk_hot(actor) and not {t}_wk_scraped(actor).
     Time 30 minutes.
     On success { Assert {t}_wk_hot(actor). }
     Result "'Hotter!' cries the Wizard of the Wicks. 'Hotter! There, it moves!' The wax on the floor goes soft and shining.".
   }
   Action {t}_wk_scrape(actor: group, site: place) "Scrape the soft wax off the boards" {
-    Requires able(actor) and at(actor, site) and {t}_wk_hot(actor) and not {t}_wk_scraped(actor).
+    Requires able(actor) and at(actor, site) and at(actor, {t}_wk_shop) and {t}_wk_hot(actor) and not {t}_wk_scraped(actor).
     Time 1 hours.
     Resolve check(actor, brawn, dc_fair).
-    On success { Assert {t}_wk_scraped(actor). }
+    On success { Retract {t}_wk_hot(actor). Assert {t}_wk_scraped(actor). }
+    On failure { Retract {t}_wk_hot(actor). }
     Result "'Floorboards!' cries the Wizard of the Wicks. 'Oak boards, and my lost slipper!'".
-    Otherwise "'Faster, it's setting!' wails the Wizard of the Wicks. 'Oh, it's set.'".
+    Otherwise "'Set hard!' cries the Wizard of the Wicks. 'Stoke the stove again!'".
   }
   Action {t}_wk_find(actor: group, site: place) "Search the cabinets for the candle that grows the most" {
-    Requires able(actor) and at(actor, site) and at({t}_wk_wizard, site) and {t}_wk_scraped(actor) and not {t}_wk_clean(actor).
+    Requires able(actor) and at(actor, site) and at(actor, {t}_wk_shop) and at({t}_wk_wizard, site) and {t}_wk_scraped(actor) and not {t}_wk_clean(actor).
     Time 30 minutes.
     Resolve check(actor, lore, dc_fair).
     On success { Assert {t}_wk_clean(actor). Give the_wick to actor. }
