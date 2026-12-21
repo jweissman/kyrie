@@ -8,9 +8,8 @@ export interface Family { class: WordReadClass; why: string }
 
 export class EngineWordFamilies {
   static readonly families: Record<string, Family> = {
-    'act-by-spelling': { class: 'semantic', why: 'a step through a town, a return journey, a sale or a request '
-      + 'for news identified by the command text. Live choices need typed roles. Old itineraries need an explicit '
-      + 'reader for recorded steps.' },
+    'act-by-spelling': { class: 'semantic', why: 'a sale or a request for news identified by the '
+      + 'command text. Live choices need typed roles.' },
     'kind-by-name': { class: 'semantic', why: 'a kind read from a name or an id\'s naming convention (an installed '
       + 'relation\'s <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, '
       + '__z<n>_strike, _traveller, a numbered band member, temper_…@, a tract\'s id, an epithet after a comma, inn '
@@ -44,8 +43,6 @@ export class EngineWordFamilies {
   };
   // [file, the read's own text, its family]: the first that matches a read names it.
   static readonly reads: readonly (readonly [string, RegExp, string])[] = [
-    ['src/presentation/known-ways.ts', /\^go\\\(/, 'act-by-spelling'],
-    ['src/presentation/led-again.ts', /\^go\\\(/, 'act-by-spelling'],
     ['src/ui/news-fold.ts', /\/\^ask\\\(/, 'act-by-spelling'],
     ['src/presentation/acquainted.ts', /new RegExp/, 'name-in-words'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],

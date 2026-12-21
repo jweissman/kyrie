@@ -89,7 +89,8 @@ export class Travel {
   private static async step(t: Traveller, leg: Leg & { inward: boolean }, done: Journeyed):
     Promise<string | undefined> {
     const offered = PlayerFrame.only(t.campaign, this.ways);
-    const choice = offered.find(c => /^go\(/.test(c.choice.id) && c.choice.id.startsWith(`go(${leg.passage},`));
+    const choice = offered.find(({ action }) => action.schema === 'go' && action.bindings?.way === leg.passage
+      && action.bindings.destination === leg.to);
     // A company held where it lies (asleep, stunned) goes nowhere until it can: the map had set out from beside a
     // trap and come back to where the company lay, saying that the way would not let it by (the owner, 11 November).
     if (offered.some(c => c.choice.id === 'lie_still')) { return 'You cannot move until what holds you passes'; }

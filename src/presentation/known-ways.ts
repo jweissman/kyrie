@@ -1,6 +1,7 @@
+import { PlayerFrame } from './player-frame';
 import type { Campaign } from '../campaign/campaign';
-import { type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo, Earned, ModuleWriter }
-  from 'kyr-lang';
+import { MercyCommands, type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo,
+  Earned, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
@@ -89,19 +90,34 @@ export class KnownWays {
     const ways = world.related('connects')
       .filter(c => [byId.get(c.args[2]!)?.name, byId.get(c.args[0]!)?.name,
         `${byId.get(c.args[0]!)?.name} to ${byId.get(c.args[2]!)?.name}`].some(n => named.test(n ?? '')));
-    return choices.find(c => {
-      const h = /^go\([^,]+,([^)]+)\)$/.exec(c.command)?.[1];
-      return !!h && hearts.has(h) && ways.some(w => w.args[1] === h);
-    });
+    const onward = new Set(ways.map(w => w.args[1]!));
+    const offered = PlayerFrame.only(campaign, new Set(['go']));
+    const first = new Set(offered.flatMap(({ action, choice }) => {
+      const h = action.bindings?.destination;
+      return action.schema === 'go' && h && hearts.has(h) && onward.has(h) ? [choice.id] : [];
+    }));
+    return choices.find(c => first.has(c.command));
+  }
+  // A script may name a passage that no longer opens here. Read the recorded public invocation,
+  // including its arity, without asking today's offer to resolve it.
+  static recordedWay(text: string): { passage: string; destination: string } | undefined {
+    try {
+      const { step, within } = MercyCommands.read(text);
+      if (!within.length && step.kind === 'act' && step.verb === 'go' && step.args.length === 2) {
+        return { passage: step.args[0]!, destination: step.args[1]! };
+      }
+    } catch { return undefined; }
   }
   // A written way (`go(<passage>,<place>)`, a script's or a kept walk's) as the town's ways lie now that they follow
   // its quarters (OR-8098): from where the passage no longer opens, the way to the quarter's heart it opens off first;
   // a way out that now comes out at that heart, to there; else the act as written.
   static quarterFirst(campaign: Campaign, act: string): string[] {
-    const w = campaign.world, [, p, to] = /^go\(([^,]+),([^)]+)\)$/.exec(act) ?? [];
+    const way = this.recordedWay(act);
+    if (!way) { return [act]; }
+    const w = campaign.world, { passage: p, destination: to } = way;
     const here = w.one('at', campaign.playerActor ?? 'party'), sides = w.related('connects').filter(x => x.args[0] === p)
       .map(x => x.args[1]!);
-    if (!p || !here || !sides.length || (sides.includes(here) && sides.includes(to!)) || !w.relates('heartOf')) {
+    if (!here || !sides.length || (sides.includes(here) && sides.includes(to)) || !w.relates('heartOf')) {
       return [act];
     }
     const hearts = new Set(w.related('heartOf').map(h => h.args[1]!));
