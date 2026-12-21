@@ -215,26 +215,6 @@ Feature: Lore, history and the codex
     Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
     When: M22-beta, cyclo-1208
 
-  @OR-7789 @P3 @direction
-  Scenario: The encyclopedia goes deeper
-    Wanted: the encyclopedia goes deeper and presents its material more richly ("still pretty miserable"): more of
-      each thing's place in the world, its lore and its uses, not a statline
-    Status: duplicate (10 Dec, encyc-1210): of OR-8508, which carries the bar since the owner's ask of 13 December
-      (the content still "beneath basic standards of interest and importance"). The codex pass of 9 December
-      (codex/2026-12-09-srd-encyclopedia, test/small/encyclopedia-depth) gave every chapter substantive entries, full
-      accounts to the thin callings, fourteen kinds of life, plant stands, materials, domain meanings and the
-      Mathematicians; the depth itself is not claimed done
-    Sources: the owner's browse of the encyclopedia, 5 December (asks/2026-12-08-encyclopedia-browse.md (archived: docs-decisions-2026-12-28))
-    When: M22-beta, cyclo-1208
-
-  @OR-8149 @P2 @requirement
-  Scenario: The encyclopedia bookish by a frame on the dark glass, its overleaf the three books
-    Wanted: The encyclopedia's content drawn on the dark glass inside a quiet SVG frame in the table's inks (a book's for a
-      chapter, a letter's for a short entry, a note's for a line), never a switch of theme; its overleaf of sections
-      the entry to the three books (OR-7716) | the owner, 10 December (asks/2026-12-10-glass-glossary-annals.md (archived: docs-decisions-2026-12-28))
-    Status: duplicate (10 Dec, encyc-1210): its overleaf of the three books is OR-8503's question; its frame on the
-      dark glass is overruled by the owner's ask of 13 December (the books their own parchment, OR-8507)
-
   @OR-8152 @P2 @requirement
   Scenario: A Glossary of every named entity of the lore and the stories
     Wanted: Every named person, place, people, thing and event of the lore and the stories, each with what the world lets a

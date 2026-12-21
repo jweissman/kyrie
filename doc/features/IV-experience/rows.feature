@@ -1268,13 +1268,6 @@ Feature: Rows, lenses and the frame
     Status: open (15 Dec)
     When: M22-beta, Game
 
-  @OR-8626 @P2 @direction
-  Scenario: No rail in act I
-    Wanted: Until level 4 or 5 the page draws no rail at all; it comes up with act II (and, as ruled on 27 November,
-      where a find earns it sooner) | the owner, 15 December (asks/2026-12-15-tethys-company-rail.md (archived: docs-decisions-2026-12-28))
-    Status: deferred (15 Dec: held back by OR-8629, every lens out for testing)
-    When: M22-beta, Game
-
   @OR-8629 @P1 @requirement
   Scenario: Every lens out from the start, folded to a quiet diamond
     Wanted: A lens audit (is there one for people?): every lens there is offered from the first page, none gated by

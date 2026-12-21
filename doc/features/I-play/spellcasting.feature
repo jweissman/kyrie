@@ -330,17 +330,6 @@ Feature: Spellcasting
     Status: open (12 Dec)
     When: M22-beta, Game
 
-  @OR-8333 @P2 @requirement
-  Scenario: The SRD's missing conditions: dazzled, blinded, fascinated, shaken, frightened, confused, sickened, nauseated, stunned, mad
-    Wanted: The conditions the SRD's spells and the lights family rest on, none of which data/catalog/conditions.json
-      has (62 today): each with its SRD effect on rolls and actions, its duration and what ends it, and a fragment spec
-      each (a Kyr fragment with a minimal prelude, no world). Acceptance: each condition applied and ended in a
-      fragment; the fight's forecast and the sheet say it | the owner, 12 December (asks/2026-12-12-lights.md (archived: docs-decisions-2026-12-28);
-      doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28))
-    Status: duplicate (12 Dec): split into OR-8344 to OR-8347; the conditions exist in Orsino's catalogue, scoped to a
-      fight and graded against Orsino (doc/design/conditions-2026-12-12.md (archived: docs-prune-2026-12-28))
-    When: M22-beta, Game
-
   @OR-8334 @P2 @requirement
   Scenario: The lights, a first slice: dancing, glaring, blinding, inspiring and soothing lights, and the Illuminationist start
     Wanted: The stem and four of its family as spells a caster knows and the reference game gives occasion to cast: each

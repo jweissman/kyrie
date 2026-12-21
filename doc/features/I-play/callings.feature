@@ -115,17 +115,6 @@ Feature: Each calling with something of its own
     How: acceptance: the class page's contact sheet with the new emblem, looked at beside the other five
     When: M22-beta, Game
 
-  @OR-8120 @P3 @direction
-  Scenario: The mind's arts as a feat track the monk may take
-    Wanted: The monk and the mystic are one calling, the monk (the owner, 9 December: "the mystic actually isn't in our
-      class list! I guess thinking the monk/mystic should maybe just be the same class. Unarmed fighter, with psychic
-      augmentation eventually as a possible feat track"): the mystic's powers (the 3.5 SRD psion's, OR-2440, still
-      installable) offered to a monk as a track of feats taken level by level, its power points with them; its first
-      hour's reading at the second trader's table (ReferenceSettlement, retired with the-mystic-first-hour pin)
-      returned to the monk who takes the track | the owner, 9 December
-    Status: duplicate (10 Dec) of OR-8166: the Mystic a feat any calling takes from the third level, the SRD psion
-    When: M22-beta, Game
-
   @OR-7948 @P2 @direction
   Scenario: Build as role, apart from archetype
     Wanted: A build's role (tank, healer, skirmisher, controller) distinct from the archetype of temperament; birth
@@ -167,19 +156,6 @@ Feature: Each calling with something of its own
       effectively)": a feat a thing of its own (what it is, what it grants, its prerequisites), read by the calling's
       page and by play alike, in place of a table's lines | the owner, 15 December (asks/2026-12-15-encyclopedia-browse.md (archived: docs-decisions-2026-12-28)); found unticketed by the lead's sweep of the encyclopedia asks
     Status: open (15 Dec)
-    When: M22-beta, Game
-
-  @OR-8646 @P3 @requirement
-  Scenario: The mystic's and the monk's decisions reconciled into one record
-    Wanted: The owner, 15 December: "Mystic was supposed to become a monk feat (Psion/Master, but also Arcane Monk... we
-      had a whole cycle of subtypes …)", and "once you got all the _other_ subtypes, you unlocked the evolution of
-      teacher, which is master (psion)". The record (10 December) holds the monk's five paths (OR-8168: Mystic, Guru,
-      Hermit, Teacher, Seeker) and the Master as the Teacher's epic form after every path's build feats and the paragon
-      quest (OR-8169), and also the Mystic as a feat open to every calling from the third level (OR-8166). Wanted: the
-      two tensions (is the Master the psion; is the Mystic the monk's or everyone's) put to the owner once, then one
-      design page as the record | the owner, 15 December (asks/2026-12-15-mystic-monk.md (archived: docs-decisions-2026-12-28))
-    Status: closed (15 Dec, mystic-1215): reconciled by the owner the same hour, "the original mapping is fine": the
-      record of 10 December stands (OR-8166, OR-8168, OR-8169), the Master's own casting added to OR-8169
     When: M22-beta, Game
 
   @OR-9720 @P2 @requirement

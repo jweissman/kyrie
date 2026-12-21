@@ -85,17 +85,6 @@ Feature: Wayfinding and bearings
     In: every resting page of the census walks
     Test: offers no act that leaves the hex while the map is shut, on every walk
 
-  @OR-679 @P2 @requirement
-  Scenario: Several hexes crossed without the map (the owner's playtest, 25 November
-    Wanted: Several hexes crossed without the map (the owner's playtest, 25 November: "I'm pretty sure I was able to
-      travel multiple hexes without using the world map"). The hex crawl is meant to be playable by the action menu
-      alone; travel is meant to unfold leg by leg. Awaiting the owner's answer whether it was one act: if one act
-      crossed several hexes untold, it breaks that trust contract and is a defect; if it was several acts, it is as
-      meant | doc/design/playtest-2026-11-25.md (archived: docs-prune-2026-12-28)
-    Status: open (25 Nov)
-    How: awaiting the owner
-    When: M22-beta, Game
-
   @TR-22 @P2 @direction
   Scenario: A thing told in passing on a journey (a pedlar far off, a coach at a ford) leaves no mark on…
     Wanted: A thing told in passing on a journey (a pedlar far off, a coach at a ford) leaves no mark on the map to

@@ -783,6 +783,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-655 | Gosse's own telling of the players' trouble was not testimony: in Wending… | closed (25 Nov, red2-1125): test/small/players-told-by-gosse | P2 |  |
 | OR-660 | Every checkout carries the tip's 1.7 GB of images in assets/ (about… | closed (25 Nov): test/bg-sources-images | P2 |  |
 | OR-675 | Old masters as backgrounds (the owner, 25 November: "I wonder if we… | closed (25 Nov): test/small/backgrounds-commissioned | P1 |  |
+| OR-679 | Several hexes crossed without the map (the owner's playtest, 25 November) | superseded (28 Dec, sweep2-1228): obsolete, overtaken by DR-033 (ways to another hex only on the map); the defect is OR-652's | P2 | wayfinding |
 | OR-680 | The runner died on the first act of an order's errand in… (cold play) | closed (25 Nov): test/small/two-beds | P0 |  |
 | OR-681 | A feat told as done by someone outside the company (cold plays… | closed (25 Nov): test/small/feat-told | P1 |  |
 | OR-682 | A "Coming home" life begins outside the reference game (cold plays 2… | closed (25 Nov): test/small/origins-referenced | P1 |  |
@@ -1299,6 +1300,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-6001 | The gold leaves a life on the road north to Sennow: led… | duplicate (2 Dec, gold2-1202) | P1 | gold-thread |
 | OR-6020 | The gold is not taken up again where a fight stopped a… | closed (2 Dec, gold2-1202): test/small/gold-standoff | P1 | gold-thread |
 | OR-6099 | A perk's or a trait's quality holds in a fight and nowhere… | closed (1 Dec, yard-1201): test/small/sheet-census | P2 | perks-unlock |
+| OR-6128 | The march-stone as the world's end | superseded (15 Dec): ruled out by the infinite hexcrawl, DR-057 and DR-258; moved 28 Dec, sweep2-1228 | P2 | country |
 | OR-6160 | A soft-lock at Morwen Ashlock's table (Fog, the reference town's card game):… | closed (1 Dec, cards-1201): test/no-throw-s0 | P0 | engagements |
 | OR-6180 | Each hex lit as the journey's mark passes it (BoardKnowing.along, OR-112) is… | closed (9 Dec, defects-1224): test/small/board-lit-along | P1 | wayfinding |
 | OR-6186 | Lighting a lantern is told in three near-identical lines | closed (19 Dec, polish-1219): test/small/lantern-told-once | P2 | narration |
@@ -1411,6 +1413,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-7785 | A creature's abilities are pushed into its see-also as bare links, its… | closed (8 Dec, cyclo-1208): test/small/encyclopedia-kinds | P2 | lore |
 | OR-7786 | The encyclopedia's chapters' rail spills onto two rows at 1280, and the… | closed (8 Dec, cyclo-1208): test/small/encyclopedia-kinds | P2 | lore |
 | OR-7787 | Creatures bereft of description: a paragraph naming the making of the game… | closed (8 Dec, cyclo-1208): test/small/encyclopedia-kinds | P2 | lore |
+| OR-7789 | The encyclopedia goes deeper | duplicate of OR-8508 (10 Dec) | P3 | lore |
 | OR-7793 | Kyr rules fire by declaration order within a turn: a rule depending… | closed (8 Dec): test/small/rule-fixed-point | P1 | rules-meet |
 | OR-7794 | The bought loft's page promotes only "Search here": sleeping, the chest, the… | closed (8 Dec, loft-1208): test/features/world/the-loft-kept.pin | P1 | lodging |
 | OR-7795 | One projection broken by the viewport: at 1280 the loft's page tells… | closed (8 Dec, loft-1208): test/features/world/the-loft-kept.pin | P1 | lodging |
@@ -1475,11 +1478,13 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-8104 | One gesture is two receipts in a talk: test/input-answered-browser.test.ts:337 ("one gesture, one… | closed (r5) · 9 Dec: test/input-answered-browser | P2 | rows |
 | OR-8105 | The specs of a life's first minutes on the page are red… | closed (r5) · 9 Dec: test/mono-hour-browser | P2 | openings |
 | OR-8106 | The health page has not been committed since 4 December: the nightly's… | closed (9 Dec, defects-1224): doc/architecture/health.md | P2 | testing |
+| OR-8120 | The mind's arts as a feat track the monk may take | duplicate of OR-8166 (10 Dec) | P3 | callings |
 | OR-8123 | No perk is selected in play. The owner, 9 December: "We don't… | closed (21 Dec, perks-1221): test/features/character/a-perk-at-rest.pin | P1 | progression |
 | OR-8131 | What an act did is not told. The owner, 9 December: "it… | closed (18 Dec, floor-1218): test/small/act-consequences-told | P1 | honest-interface |
 | OR-8133 | The item focus page draws apart, and coins take five presses with… | closed (21 Dec): test/small/coins-gathered-at-once | P1 | belongings |
 | OR-8135 | An act that moves the company is told by the page and… | closed (9 Dec): test/small/act-told-parity | P1 | terminal |
 | OR-8148 | Options in parchment, and the book's overleaf switching to parchment. The owner,… | closed (10 Dec): test/small/no-parchment | P1 | title |
+| OR-8149 | The encyclopedia bookish by a frame on the dark glass, its overleaf… | duplicate (10 Dec): of OR-8503 and OR-8507 | P2 | lore |
 | OR-8150 | A module's place in a town still opens off the green. A… | closed (topo-1216): test/one-menu-census | P2 | rows |
 | OR-8151 | A way about a town takes a watch where it says no… | closed (topo-1216): test/small/quarters-topology | P2 | rows |
 | OR-8165 | Content gated on the mystic, which a reference life can no longer… | closed (17 Dec, mystic-1217): test/small/calling-guards | P2 | callings |
@@ -1496,11 +1501,13 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-8306 | The fight's hand has no room for its four. At 820×1180 and… | closed (13 Dec, frame-1224): test/fight-hand-room-browser | P1 | rows |
 | OR-8307 | The narrative drawn over the place's head at 1280. In the hall… | closed (13 Dec, frame-1225): test/small/head-beside-telling | P1 | rows |
 | OR-8308 | Two marks of one row read as drawn over each other. "Could… | closed (13 Dec, frame-1225): test/small/sheet-geometry | P2 | rows |
+| OR-8333 | The SRD's missing conditions: dazzled, blinded, fascinated, shaken, frightened, confused, sickened, nauseated,… | duplicate (12 Dec): split into OR-8344 to OR-8347 | P2 | spellcasting |
 | OR-8409 | A parse kept by its Kyr keeps the files its first reader… | closed (10 Dec, places-1210): test/small/kept-parse-places | P3 | layers |
 | OR-8425 | test/frame-browser's 1440 by 900 and 390 by 844 cases fail on main:… | closed (13 Dec): test/frame-browser | P2 | testing |
 | OR-8435 | A strict walk left the whole process strict: PlayTool.start's --strict-atlas set the… | closed (10 Dec, leak-1210): test/small/atlas-grounds | P1 | testing |
 | OR-8442 | The README's nightly status badge gone: dropped when the README became an… | closed (13 Dec) | P2 | testing |
 | OR-8478 | The way out of a building toward an aim planned a journey… | closed (13 Dec): test/features/interface/way-out.pin | P1 | travel |
+| OR-8562 | One world: every adventure a place in the home hex | duplicate of OR-8125 (14 Dec) | P1 | adventures |
 | OR-8564 | A fight the company begins and ends inside one act is told… | closed (14 Dec, fight-1211): test/small/fight-outcome | P1 | narration |
 | OR-8565 | The long descents' wren and thorn records no longer reach their hearts:… | closed (19 Dec, mainred-1219): test/descent | P2 | testing |
 | OR-8566 | A grave act chosen from the look lens is not armed: pressing… | duplicate (19 Dec, defects2-1219) | P1 | page-ui |
@@ -1518,10 +1525,12 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-8613 | A scene's condition read a thing's word as a person by a… | closed (15 Dec, nightly-1215): packages/kyr-lang/test/scene-names.test.ts | P1 | authored-patterns |
 | OR-8614 | An ending written before what brings it about came a watch late:… | closed (15 Dec, nightly-1215): test/skerrow | P1 | authored-patterns |
 | OR-8618 | A world of its own named in the address (Tethys from the… | closed (15 Dec, nightly-1215): test/world-door-browser | P1 | startup |
+| OR-8626 | No rail in act I | superseded (28 Dec, sweep2-1228): obsolete, overtaken by DR-267 (every lens out from the start) | P2 | rows |
 | OR-8627 | Pages draw more than four menu action items on an ordinary long… | duplicate of OR-8098 (15 Dec) | P1 | rows |
 | OR-8630 | The gold ends at the deep's mouth: on talirawe, a wandering mage… | duplicate of OR-8094 (15 Dec) | P1 | atlas |
 | OR-8631 | Scattered coins take a look and a focus page before they can… | duplicate of OR-8133 (15 Dec) | P2 | holdings |
 | OR-8636 | A speaker declared in a module's own Kyr has no pronoun in… | closed (15 Dec, nightly2-1215): test/hold-one-season | P1 | authored-patterns |
+| OR-8646 | The mystic's and the monk's decisions reconciled into one record | decided (15 Dec): the owner, the original mapping is fine; OR-8166, OR-8168, OR-8169 stand | P3 | callings |
 | OR-8655 | The encyclopedia's individual pages are gone: since the navigation of 14 December… | closed (15 Dec): test/small/encyclopedia-depth | P1 | lore |
 | OR-8659 | Helping Wenna in the oubliette, chosen and committed, opens a talk with… | closed (16 Dec, talk-1216): test/features/interface/talk-focus.pin | P1 | rows |
 | OR-8660 | Creation's "Learn these three" stands below the fold on the spells step,… | closed (19 Dec, defects-1219): test/composed-creation-browser | P1 | creation |
@@ -1550,6 +1559,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-8726 | A fallen protagonist can still cast: at zero hit points, fallen, her… | duplicate of OR-8730 (18 Dec) | P1 | fight |
 | OR-8730 | The oubliette's bout with Captain Morrow is told and settled against itself:… | closed (19 Dec, tell-1219): test/small/bout-comes-round | P1 | fight |
 | OR-8731 | The oubliette's attack on Captain Morrow took 6,365 ms in the engine… | closed (18 Dec): test/small/fight-time-apart | P1 | performance |
+| OR-8736 | Explore… worked out | duplicate of OR-8126 (19 Dec) | P1 | looking |
 | OR-8739 | The command's result still written into after it is made by the… | closed (19 Dec, tell-1219): test/small/command-result-open | P2 | architecture |
 | OR-8741 | AimContinuity still decides four of the aim's frontiers by the page's rows,… | closed (19 Dec, frontier2-1219): test/weir-route | P2 | architecture |
 | OR-8742 | Who sits for which painting depends on when people enter the world:… | closed (19 Dec): test/lazy-placements-s0 | P1 | paintings |

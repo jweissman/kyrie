@@ -380,17 +380,6 @@ Feature: Countries and regions
     Status: open (1 Dec)
     When: M22-beta, World
 
-  @OR-6128 @P2 @direction
-  Scenario: The march-stone as the world's end
-    Wanted: Retire the generated countries beyond the march (WorldAssembler.beyond, Frontier.expand's edge branch,
-      the ahead-drawing in Frontier.prepare), the march-stone kept as a place whose road goes no further, as a sea's
-      shore already is; once the career's dragon (Career.dragon) and the warden of Dun Rìerdan have places inside the
-      first country. Deletes the engine's slowest transition (OR-5320) and about a dozen crossing specs. A choice of
-      the world's shape: the owner's call (doc/architecture/perf/country-beyond-1201.md) | the owner, 1 December; the
-      meter-1201 builder
-    Status: deferred (15 Dec: ruled out by the owner's infinite hexcrawl of 1 December, "no hard barriers but ocean and
-      mountains"; kept as the record of the choice of the world's shape)
-
   @OR-5910 @P2 @requirement
   Scenario: Room in the first country for the provinces still to come
     Spec: test/provinces-placed-1201.test.ts
