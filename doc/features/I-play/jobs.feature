@@ -39,9 +39,15 @@ Feature: Jobs, debts and payoffs
     In: World › The burners' bench
     Test: turns woundwort shown to the herb-wife into the burners' lamp and the answer the shrine-keeper asks
 
-  Scenario: turns the ${origin} life's find into the story of the crown and the aim to bring it up
-    Wanted: turns the ${origin} life's find into the story of the crown and the aim to bring it up
-    Toward: test/features/world/finds-open-the-deep.pin.test.ts (World › Finds open the deep: it.todo)
+  Scenario: turns the map life's find into the story of the crown and the aim to bring it up
+    Spec: test/features/world/finds-open-the-deep.pin.test.ts
+    In: World › Finds open the deep
+    Test: turns the map life's find into the story of the crown and the aim to bring it up
+
+  Scenario: turns the lost life's find into the story of the crown and the aim to bring it up
+    Spec: test/features/world/finds-open-the-deep.pin.test.ts
+    In: World › Finds open the deep
+    Test: turns the lost life's find into the story of the crown and the aim to bring it up
 
   Scenario: has the shrine-keeper read the brothers' copies for the jar of day
     Spec: test/features/world/finds-open-the-deep.pin.test.ts
@@ -204,11 +210,6 @@ Feature: Jobs, debts and payoffs
       expedition2-1129, 29 Nov
     Status: open (29 Nov)
     When: M22-beta, Instruments
-
-  Scenario: meets the first return by name and deed, and sends the company down again to a new problem, with ${choice === 'hand' ? 'the Company's hand' : 'the blessing'}
-    Wanted: meets the first return by name and deed, and sends the company down again to a new problem, with ${choice
-      === 'hand' ? 'the Company's hand' : 'the blessing'}
-    Toward: test/features/world/the-second-expedition.pin.test.ts (World › The second expedition: it.todo)
 
   Scenario: every thing in Oakhythe is a seller's ware or someone's, and says its use where the engine knows one
     Spec: test/features/world/the-tally-board.pin.test.ts

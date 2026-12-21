@@ -34,18 +34,40 @@ Feature: The Atlas: marks and their witnesses
     In: a mark on the page
     Test: tells one search for one place, with what is known of the place under it
 
-  Scenario: where ${kind} lies on the green
-    Wanted: where ${kind} lies on the green
-    Toward: test/small/promises-kept.test.ts (a facet drawn is a promise the act keeps: it.todo)
+  Scenario: where companion lies on the green
+    Spec: test/small/promises-kept.test.ts
+    In: a facet drawn is a promise the act keeps
+    Test: where companion lies on the green
+
+  Scenario: where danger lies on the green
+    Spec: test/small/promises-kept.test.ts
+    In: a facet drawn is a promise the act keeps
+    Test: where danger lies on the green
+
+  Scenario: where payoff lies on the green
+    Spec: test/small/promises-kept.test.ts
+    In: a facet drawn is a promise the act keeps
+    Test: where payoff lies on the green
+
+  Scenario: where knowledge lies on the green
+    Spec: test/small/promises-kept.test.ts
+    In: a facet drawn is a promise the act keeps
+    Test: where knowledge lies on the green
 
   Scenario: is broken where an act is drawn for what it does not bring
     Spec: test/small/promises-kept.test.ts
     In: a facet drawn is a promise the act keeps
     Test: is broken where an act is drawn for what it does not bring
 
-  Scenario: for ${who}, its first ${turns} turns
-    Wanted: for ${who}, its first ${turns} turns
-    Toward: test/golden-promises.test.ts (the golden route keeps its promises: it.todo)
+  Scenario: for the warrior on the drove road, its first 3 turns
+    Spec: test/golden-promises.test.ts
+    In: the golden route keeps its promises
+    Test: for the warrior on the drove road, its first 3 turns
+
+  Scenario: for the mage of the weir, its first 4 turns
+    Spec: test/golden-promises.test.ts
+    In: the golden route keeps its promises
+    Test: for the mage of the weir, its first 4 turns
 
   Scenario: are kept, every facet drawn on a thirty-turn walk
     Spec: test/laboratory-promises.test.ts

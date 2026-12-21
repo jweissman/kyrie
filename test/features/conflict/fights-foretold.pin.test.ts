@@ -31,16 +31,21 @@ describe('Conflict › Fights foretold', () => {
       fought.set(as, FirstHourBands.within(journey.session.campaign, 'region__s1_ud_', 10));
     }
   }, 600000);
-  for (const as of callings) {
-    it(`says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less`, () => {
-      const bands = fought.get(as)!;
-      expect(bands.length).toBeGreaterThan(8);
-      const lost = bands.filter(b => b.won * 10 <= b.trials * 3);
-      expect(lost.filter(b => !['grave', 'deadly'].includes(b.said) || !b.asks).map(b => `${b.name}: ${b.said}`)).toEqual([]);
-      const easy = bands.filter(b => ['fair', 'slight'].includes(b.said));
-      expect(easy.filter(b => b.fell * 10 > b.trials).map(b => `${b.name}: fell ${b.fell}`)).toEqual([]);
-    });
-  }
+  // Each calling's case named in words, so that the feature file's names are read without running the spec.
+  const foretold = (as: string) => {
+    const bands = fought.get(as)!;
+    expect(bands.length).toBeGreaterThan(8);
+    const lost = bands.filter(b => b.won * 10 <= b.trials * 3);
+    expect(lost.filter(b => !['grave', 'deadly'].includes(b.said) || !b.asks).map(b => `${b.name}: ${b.said}`)).toEqual([]);
+    const easy = bands.filter(b => ['fair', 'slight'].includes(b.said));
+    expect(easy.filter(b => b.fell * 10 > b.trials).map(b => `${b.name}: fell ${b.fell}`)).toEqual([]);
+  };
+  it('says a fight a first-level warrior cannot win is grave before it starts, and never says less',
+    () => foretold(callings[0]!));
+  it('says a fight a first-level mage cannot win is grave before it starts, and never says less',
+    () => foretold(callings[1]!));
+  it('says a fight a first-level thief cannot win is grave before it starts, and never says less',
+    () => foretold(callings[2]!));
 });
 
 // Conflict › One fact, one reckoning (OR-10211; the

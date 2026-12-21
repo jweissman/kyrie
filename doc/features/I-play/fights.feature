@@ -63,9 +63,20 @@ Feature: Fights that cost
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Combat with outcomes, costs and
       consequences: it.todo)
 
-  Scenario: says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
-    Wanted: says a fight a first-level ${as.split('/')[1]} cannot win is grave before it starts, and never says less
-    Toward: test/features/conflict/fights-foretold.pin.test.ts (Conflict › Fights foretold: it.todo)
+  Scenario: says a fight a first-level warrior cannot win is grave before it starts, and never says less
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › Fights foretold
+    Test: says a fight a first-level warrior cannot win is grave before it starts, and never says less
+
+  Scenario: says a fight a first-level mage cannot win is grave before it starts, and never says less
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › Fights foretold
+    Test: says a fight a first-level mage cannot win is grave before it starts, and never says less
+
+  Scenario: says a fight a first-level thief cannot win is grave before it starts, and never says less
+    Spec: test/features/conflict/fights-foretold.pin.test.ts
+    In: Conflict › Fights foretold
+    Test: says a fight a first-level thief cannot win is grave before it starts, and never says less
 
   Scenario: does not tell five rats as able to bring down a warrior they cannot bite through
     Spec: test/features/conflict/small-fights.pin.test.ts

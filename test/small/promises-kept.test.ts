@@ -8,14 +8,13 @@ import { RunnerFidelity } from '../../src/cli/runner-fidelity';
 // been. Asked of the act's own consequence (the event's changes), never of its words; an opener (a talk) by the act
 // inside it that the facet is for. Each kind as the shared rules write it (Atlas), done in a fresh world.
 describe('a facet drawn is a promise the act keeps', () => {
-  for (const kind of ['companion', 'danger', 'payoff', 'knowledge'] as Kind[]) {
-    it(`where ${kind} lies on the green`, async () => {
-      const t = await Atlas.start(kind, 'green');
-      const read = await RunnerFidelity.of(t.glance, async () => (await Atlas.start(kind, 'green')).session);
-      expect(read.drawn).toContain(Atlas.facet[kind]);
-      expect(read.broken).toEqual([]);
-    });
-  }
+  // A literal table, so that the feature file's names are read without running the spec.
+  it.each([["companion"], ["danger"], ["payoff"], ["knowledge"]] as const)('where %s lies on the green', async (kind: Kind) => {
+    const t = await Atlas.start(kind, 'green');
+    const read = await RunnerFidelity.of(t.glance, async () => (await Atlas.start(kind, 'green')).session);
+    expect(read.drawn).toContain(Atlas.facet[kind]);
+    expect(read.broken).toEqual([]);
+  });
   it('is broken where an act is drawn for what it does not bring', async () => {
     // Where the payoff lies on the lane, the green has nothing but the way there: a way untaken pads the four only
     // beside no act (CL-25).

@@ -14,8 +14,9 @@ const life = async (origin: string) => {
   return journey.session;
 };
 describe('World › Finds open the deep', () => {
-  for (const [origin, thing] of [['map', 'origin__cache'], ['lost', 'origin__pin']] as const) {
-    it(`turns the ${origin} life's find into the story of the crown and the aim to bring it up`, async () => {
+  // A literal table, so that the feature file's names are read without running the spec.
+  it.each([["map", "origin__cache"], ["lost", "origin__pin"]] as const)(
+    "turns the %s life's find into the story of the crown and the aim to bring it up", async (origin, thing) => {
       const s = await life(origin), h = new HonestPlayer(s), c = s.campaign;
       const carries = () => c.world.test({ kind: 'call', name: 'carries', args: ['party', thing] });
       for (let i = 0; i < 20 && !carries(); i++) { if (!await h.step()) { break; } }
@@ -23,7 +24,6 @@ describe('World › Finds open the deep', () => {
       expect(c.world.test({ kind: 'call', name: 'knows', args: ['party', 'region__s1_ud_story'] })).toBe(true);
       expect(Undertakings.held(c).map(o => o.id)).toContain('region__s1_ud_bring');
     }, 60000);
-  }
   it('has the shrine-keeper read the brothers\' copies for the jar of day', async () => {
     const c = (await life('order')).campaign;
     const rule = c.module.rules?.find(r => r.id === 'origin__copies_read');
