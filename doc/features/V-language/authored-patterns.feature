@@ -169,7 +169,10 @@ Feature: Generated stories that play authored patterns with local people, places
     Wanted: scripts/test-changed's moving pattern leaves data/scenarios/ out, so a library entry, which moves
       worlds, triggers no canary walk | the authoring guide's walk-through, 28 December (doc/dev/authoring.md;
       gamma's evidence)
-    Status: open (28 Dec)
+    Spec: test/small/push-lane.test.ts
+    In: the push lane
+    Test: selects the world canary for the library and for individual scenario placements
+    Status: closed (r5). ChangedSpecs.moves includes the library index and placement records under data/scenarios/.
     When: M22-beta, r5
 
   @OR-10363 @P2 @requirement
