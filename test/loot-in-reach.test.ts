@@ -27,7 +27,7 @@ class Reach {
   }
   static async start(seed: string, name: string): Promise<PlaySession> {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
-      { origin: 'kin', party: [{ name, raceId: 'dwarf', classId: 'warrior' }] });
+      { library: 'test/fixtures/drover/library.json', origin: 'kin', party: [{ name, raceId: 'dwarf', classId: 'warrior' }] });
     return PlaySession.start(w.path, seed, w.source);
   }
   // Come home under the drover's son's own name, and gone with him.
