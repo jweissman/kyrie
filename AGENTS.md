@@ -61,8 +61,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
     (naming the spec that proves it) or wanted (tagged with id, priority and kind). `bun scripts/features.ts run
     <capability|aspect|all>` runs the met ones and counts the wanted pending.
   - **The buglist** (doc/architecture/bugs.md): defects only, each with priority, blocking row and capability.
-  - **The record:** open-register.md and its archive hold closed rows and the bankrupt batch of 29 November; a row
-    filed there is moved by `bun scripts/features.ts migrate --apply`.
+  - **The record:** doc/architecture/record.md, one line per row no longer live (closed, duplicate, bankrupt), its full
+    text at the archive tag; `bun scripts/register-archive.ts --apply` moves a qualifying closed row there.
 - **Decisions** are [doc/DECISIONS.md](doc/DECISIONS.md): an ask is saved verbatim in asks/ the same day, then
   distilled into a numbered entry; superseded entries stay, struck through.
 - **Every capability has a representative,** a met scenario whose spec passes. `bun scripts/features.ts census`
