@@ -1,6 +1,7 @@
 import { Cache, type CacheKind, type CacheScope, type CacheStats } from './cache';
 
-// Every memo a process keeps, under one budget (OR-7971; the spike, doc/architecture/mission-22/beta/cache-spike.md).
+// Every memo a process keeps, under one budget (OR-7971; the spike,
+// doc/architecture/mission-22/beta/cache-spike.md (archived: docs-prune-2026-12-28)).
 // A cache is made by name, by its layer (kyr, runtime, player, setting) and by its scope (what it may outlive: the
 // process, a world, a life), and it weighs each entry: its cost in bytes as its key and value are held (a text keyed by
 // its whole words weighs those words). When the caches together pass the budget, the entry used longest ago among all

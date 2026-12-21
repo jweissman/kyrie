@@ -414,7 +414,7 @@ The doctrine is incremental computation, not a language port. The building block
   Keyed by args, validated by stamps and by the versions of the nodes they asked, with **early cutoff** (a node
   recomputed to an equal value keeps its version, so dependents hold). The region's chart and the known ways are
   nodes. The design and measurements are in
-  [presenter-graph-2026-12-15.md](../architecture/mission-22/beta/presenter-graph-2026-12-15.md).
+  doc/architecture/mission-22/beta/presenter-graph-2026-12-15.md (archived: docs-prune-2026-12-28).
 - **Memo hygiene:** `test/small/memo-census.test.ts` holds that no memo outside the caches' registry keeps a world
   alive.
 
@@ -549,7 +549,8 @@ a decision, the engine is missing a hint.
     `session.perform` and `session.enact`. Both are gone from the public surface; every client calls
     `PlaySession.command` (`test/small/one-lifecycle.test.ts`).
 
-[^focus]: `doc/architecture/mission-22/beta/engine-focus.md` is headed "a design for review, not yet built". It is
+[^focus]: `doc/architecture/mission-22/beta/engine-focus.md (archived: docs-prune-2026-12-28)` is headed "a design for
+review, not yet built". It is
     built: `src/session/focus.ts`, `session-focus.ts`, and the question in `src/frame/question-asked.ts`; the focus
     is kept in checkpoint version 2.
 
@@ -563,7 +564,7 @@ None of these is deleted or edited. Each is either outdated, or its architectura
   its "where it stands" (Kyr in `src/lang`, 154 edges) is history; the order of extraction is still the plan.
 - doc/architecture/mission-22/beta/commanded-lifecycle.md (archived: docs-archive-2026-12-28):
   the migration it planned is done (see [^commanded]); section 3 describes the result.
-- [doc/architecture/mission-22/beta/engine-focus.md](../architecture/mission-22/beta/engine-focus.md): the design is
+- doc/architecture/mission-22/beta/engine-focus.md (archived: docs-prune-2026-12-28): the design is
   built (see [^focus]).
 - doc/architecture/runtime-boundary-2026-12-13.md (archived: docs-archive-2026-12-28): its account of
   the worker boundary is folded into section 6; its measurements are of that date.

@@ -42,7 +42,8 @@ Feature: Documentation and the register
       OR-7634, the corpus's hand latches OR-8066 (split); the phase views filed and met (OR-8065, on f526d3ed7);
       Gate 6 narrowed to one generated family as values (OR-8067, split from OR-7970); gates 2, 4, 5 and 6 of
       doc/architecture/mission-22/beta/gates.json name their rows (OR-7968; OR-7634; OR-6503 and OR-6504; OR-8067),
-      what has landed gate by gate in doc/architecture/mission-22/beta/language-gates.md; the health page written
+      what has landed gate by gate in
+      doc/architecture/mission-22/beta/language-gates.md (archived: docs-prune-2026-12-28); the health page written
       again from the tree (its nightly readings are the nightly's, the critical-path review's Gate 0) · before: open
       (7 Dec)
     Spec: test/small/mission-gates.test.ts

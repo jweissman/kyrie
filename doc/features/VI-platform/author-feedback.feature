@@ -54,7 +54,9 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       and the papercuts met, as the first authoring exercise (18 December) measured the herb-dealer's boar: no native
       change, fifteen lines, four minutes, four papercuts | the owner's archaeology, 21 December
       (asks/2026-12-21-archaeology.md, P14)
-    How: recorded, not activated (doc/architecture/mission-22/beta/archaeology-reconciliation.md, P14): the exercise
+    How: recorded, not activated
+      (doc/architecture/mission-22/beta/archaeology-reconciliation.md (archived: docs-prune-2026-12-28), P14): the
+      exercise
       repeated on each gamma commission, its numbers kept beside it, read by the next mission; BRIEF.md §11's
       authorial leverage the condition it informs
     Status: open (21 Dec): recorded, not activated; in no slice or queue

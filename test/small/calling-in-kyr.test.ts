@@ -13,7 +13,8 @@ import { OwnInstallation } from '../../src/campaign/own-installation';
 import type { Creature } from '../../src/creature';
 import type { CharacterClass } from '../../src/rules/catalog-schema';
 
-// A calling declared in Kyr (OR-8713; doc/architecture/mission-22/beta/design-people-in-kyr.md, "A calling"): a
+// A calling declared in Kyr (OR-8713;
+// doc/architecture/mission-22/beta/design-people-in-kyr.md (archived: docs-prune-2026-12-28), "A calling"): a
 // module's Calling, made like one the catalog has and given in a perk's words what is its own, read by every reader of
 // a calling through the installation its campaign runs within (OwnInstallation): the company's choices, the making of
 // a life, and a level gained. The process's installation holds nothing of it.

@@ -2,7 +2,8 @@
 
 The owner's words, as given, kept whole. Gamma's commission, which organises them into work, is
 [doc/architecture/mission-22/gamma/COMMISSION.md](../architecture/mission-22/gamma/COMMISSION.md); beta's narrow
-proving cases are in [the execution plan](../architecture/mission-22/beta/execution-plan.md) and the register
+proving cases are in the execution plan
+(doc/architecture/mission-22/beta/execution-plan.md (archived: docs-prune-2026-12-28)) and the register
 (OR-440 to OR-443; gamma's OR-450 to OR-457).
 
 ---

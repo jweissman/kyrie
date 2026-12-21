@@ -2,7 +2,8 @@
 // The ratchet census (OR-8479, the owner's "ratchet zero" party, 13 December): every ratchet in ratchets.json (the
 // quality and quantity baselines among them), by family, with its value and its gap to zero; and the ratchets held as
 // constants in specs, found by what holds them. What zero would take is the census's write-up
-// (doc/architecture/mission-22/beta/ratchet-census-2026-12-10.md); this is its numbers, read again whenever asked.
+// (doc/architecture/mission-22/beta/ratchet-census-2026-12-10.md (archived: docs-prune-2026-12-28)); this is its
+// numbers, read again whenever asked.
 //   bun scripts/ratchet-census.ts [--each] [--under=<n>]
 // --each: every ratchet not at zero; --under: those at or under n.
 import { readFileSync } from 'node:fs';

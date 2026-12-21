@@ -6,7 +6,7 @@
   {"id": "play-first-act", "label": "Play to first actionable frame in Chromium, returning to the local file", "unit": "ms", "low": 19094, "high": 19787, "target": 1500, "date": "2026-12-21", "source": "test/play-first-act-browser, immediate starts in one 1280 profile after a 22008 ms first visit, job 156677012321"},
   {"id": "play-ahead", "label": "Play to first actionable frame in Chromium, served prepared world", "unit": "ms", "low": 2003, "high": 2172, "target": 1500, "date": "2026-12-21", "source": "test/play-ahead-browser, cold medians of three at 390 and 1280, main job 156626036976"},
   {"id": "play-drawn", "label": "Play to first actionable frame in Chromium, served drawn world", "unit": "ms", "low": 12856, "high": 12856, "target": 1500, "date": "2026-12-21", "source": "test/world-in-the-page-browser, upper median of four at 1280, main job 156626036976"},
-  {"id": "plateau", "label": "The heap at a walked life's end, three lives", "unit": "MB", "low": 250, "high": 257, "date": "2026-11-28", "source": "scripts/performance/walked-lives.ts (doc/architecture/mission-22/beta/retention-2026-11-28.md)"},
-  {"id": "kept-by-life", "label": "The heap a later life keeps for good", "unit": "MB", "low": 1, "high": 6, "date": "2026-11-28", "source": "scripts/performance/walked-lives.ts (doc/architecture/mission-22/beta/retention-2026-11-28.md, OR-2050)"}
+  {"id": "plateau", "label": "The heap at a walked life's end, three lives", "unit": "MB", "low": 250, "high": 257, "date": "2026-11-28", "source": "scripts/performance/walked-lives.ts (doc/architecture/mission-22/beta/retention-2026-11-28.md (archived: docs-prune-2026-12-28))"},
+  {"id": "kept-by-life", "label": "The heap a later life keeps for good", "unit": "MB", "low": 1, "high": 6, "date": "2026-11-28", "source": "scripts/performance/walked-lives.ts (doc/architecture/mission-22/beta/retention-2026-11-28.md (archived: docs-prune-2026-12-28), OR-2050)"}
  ]
 }

@@ -380,7 +380,8 @@ Kyr <: KyrEffect {
               | "temperament" ident -- temperament
               | "described" string -- described
               | "living" "in" NonemptyListOf<ident, ","> -- living
-  // A people of the module's own (OR-8713; doc/architecture/mission-22/beta/design-people-in-kyr.md): a kind of person
+  // A people of the module's own (OR-8713;
+  // doc/architecture/mission-22/beta/design-people-in-kyr.md (archived: docs-prune-2026-12-28)): a kind of person
   // a life may be made of, its body in a perk's words, each what a life of it is given (its qualities, the traits it
   // is born with, the techniques it knows, the callings it may take up, the ways shut to it):
   //   People android "Android" playable { Raise intelligence by 1. Grant humanoid. Take up commoner. }

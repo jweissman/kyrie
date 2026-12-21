@@ -5,7 +5,8 @@ import generated from '../data/catalog/orsino/abilities.json';
 import type { Ability } from '../src/rules/catalog-schema';
 
 // The spells' structure pass (the owner, 24 December: "a pass on SRD alignment of existing spell corpus";
-// doc/architecture/mission-22/beta/spells-orsino.md; OR-9874): a spell Orsino placed at another level or in another
+// doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28); OR-9874): a spell Orsino placed
+// at another level or in another
 // school than the SRD's stands at the SRD's level and in its school, where no draw a life begins with moves (both
 // levels the fourth or above, or a prayer's school, which no draw reads) and no creature casts it. What it does is
 // Orsino's still, effect for effect, until its own proof case converts it.

@@ -44,7 +44,9 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       simulation's private truth. A companion is never a puppet because it sees what Wenna sees; a king's advisor
       chooses among the same kinds of act as the player, at another order of intervention | the owner's archaeology,
       21 December (asks/2026-12-21-archaeology.md, P05)
-    How: recorded, not activated (doc/architecture/mission-22/beta/archaeology-reconciliation.md, P05): the existing
+    How: recorded, not activated
+      (doc/architecture/mission-22/beta/archaeology-reconciliation.md (archived: docs-prune-2026-12-28), P05): the
+      existing
       parts are the engine-owned question (TB-09), the autoplay and cold-play runners, OR-8489's automations,
       OR-2159's author and actor, the yard's sparring and OR-8473's headless advance; their unifying purpose stated
       here for the first time. No slice or queue row; the next mission decides when

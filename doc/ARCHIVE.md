@@ -195,3 +195,26 @@ write under out/.
 - `doc/architecture/mission-22/{adventure-structure-brief.md,boredom-census.md,boundary-brief.md,career-brief.md,career-phase1.md,feature-pins-brief.md}`
 - `doc/architecture/mission-22/{generated-ir.md,indicator-appendix.md,maturity-track.md,onboarding-diagnosis.md,review-071f20dd.md,review-43697c8a.md}`
 - `doc/architecture/mission-22/{review-e729.md,semantic-tracing.md,srd-proving-cases.md}`
+
+### Beta's dated studies, plans and reviews
+
+Spikes, plans, audits, maturity notes, reviews and round notes of beta. Where they lead now: BRIEF.md, the retros
+(retro-2026-12-07.md, retro-2026-12-16.md, retro-2026-12-28.md), architecture-synthesis-2026-12-28.md,
+register-sweep-2026-12-28.md and platform-separation.md (all kept), [the bible](BIBLE.md) §6, §8 and §9,
+doc/dev/architecture.md and doc/dev/workflow.md, and their rows in the registers.
+
+- `doc/architecture/mission-22/beta/typed-vocabulary.md`
+- `doc/architecture/mission-22/beta/{act-cost-profile.md,adventure-heads.md,archaeology-reconciliation.md,authoring-exercise-2026-12-18.md,cache-spike.md}`
+- `doc/architecture/mission-22/beta/{canon-ports.md,closure-r4.md,combat-audit-2026-12-26.md,copilot-brief.md,delta-evaluator-2026-12-04.md}`
+- `doc/architecture/mission-22/beta/{design-people-in-kyr.md,drawing-taken-up-2026-12-10.md,drawing-taken-up-measured-2026-12-10.md,engine-focus.md}`
+- `doc/architecture/mission-22/beta/{execution-plan.md,exit-path.md,fight-budget.md,finds-r5.md,fun-friday-review.md,generated-kyr-census.md}`
+- `doc/architecture/mission-22/beta/{haystack-v0.3.1-adoption.md,hexes-on-approach.md,horizons-plan.md,inner-loop-2026-12-12.md}`
+- `doc/architecture/mission-22/beta/{install-projection-2026-12-10.md,journey-parts-2026-12-10.md,language-gates.md,language-path-2026-12-14.md}`
+- `doc/architecture/mission-22/beta/{language-unblock-2026-12-13.md,lazy-provinces.md,listening-r5.md,maturity-order-2026-12-19.md}`
+- `doc/architecture/mission-22/beta/{maturity-status-2026-12-18.md,memory-2026-11-27.md,one-effect-sentence-spike.md}`
+- `doc/architecture/mission-22/beta/{orthogonal-extraction-consolidation-plan.md,outcome-cost-study.md,owner-direction-2026-11-23.md,planning-instruments.md}`
+- `doc/architecture/mission-22/beta/{ply-as-it-stands-2026-12-18.md,ply-framework-2026-12-14.md,preparation-report.md,presenter-graph-2026-12-15.md}`
+- `doc/architecture/mission-22/beta/{query-cache-inventory.md,query-research.md,r4.md,ratchet-census-2026-12-10.md,reach.md,retention-2026-11-28.md}`
+- `doc/architecture/mission-22/beta/{retro-platform-2026-11-27.md,review-2026-11-28-middle.md,review-2026-11-28-questions.md,rulings-2026-11-24.md}`
+- `doc/architecture/mission-22/beta/{shared-validation-2026-12-13.md,spells-orsino.md,srd-alignment-feedback-2026-12-12.md,srd-alignment-plan-2026-12-09.md}`
+- `doc/architecture/mission-22/beta/{start-cost-spike.md,threads-2026-12-09.md,tracks.md,turn-breadth-2026-12-14.md,turn-profile-2026-11-26.md}`

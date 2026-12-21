@@ -125,7 +125,8 @@ Feature: Start-up and loading
       of which drawing the country is about 1.6 s and composing it 2.0 s, against the owner's second |
       horizons-plan.md, stage 4; horizons2-1129, 29 Nov
     Status: open (29 Nov). Wanted. 29 Nov (start-1129), its design note and census:
-      doc/architecture/mission-22/beta/hexes-on-approach.md, writer by writer, from scripts/performance/hex-census.ts
+      doc/architecture/mission-22/beta/hexes-on-approach.md (archived: docs-prune-2026-12-28), writer by writer, from
+      scripts/performance/hex-census.ts
       (each writer's declarations counted by the farthest hex they name): of the 3.0 MB s0's region writers write,
       2.08 MB (69%) names places two hexes or more from the start (RegionGates 596 KB, RegionWorks 491, RegionTracts
       291, RegionGrowth 161, the settlements 136), 0.6 MB the start's hex and the next, 0.28 MB no place. The unit held
@@ -759,7 +760,8 @@ Feature: Start-up and loading
       declarations whole (1750 of 1750, 59-63 ms of the install load's 262-297 on a quiet machine): the country was
       checked in the process that kept it, and its checks' notes were not kept with it. Within a process the shared rules
       and the country hold after the first install (CheckedActions, OR-5411's first slice: 2633 of 4455 passed) | the
-      maturity track's measure (sharedcheck-1209, doc/architecture/mission-22/beta/shared-validation-2026-12-13.md)
+      maturity track's measure (sharedcheck-1209,
+      doc/architecture/mission-22/beta/shared-validation-2026-12-13.md (archived: docs-prune-2026-12-28))
     How: CountryCache.keep writes each declaration's check notes beside the save, by position, and CountryCache.read gives
       them back (CheckedActions.restore), so that the first install asks the notes as a pack and checks whole only where
       an answer changed; the shared rules' notes beside their parse in the store. Held by check-packs' oracle
@@ -812,7 +814,8 @@ Feature: Start-up and loading
     Wanted: A start into a kept country writes the country's files again for whoever comes (the drawing taken up:
       261-281 ms locally, 257 on CI), and two lives of the golden walk's, a human warrior and a dwarf cleric, wrote 112 of
       113 files byte for byte the same (6.06 MB); only the campaign manifest differs, at its party | the maturity track's
-      measure (drawing-1210, doc/architecture/mission-22/beta/drawing-taken-up-2026-12-10.md)
+      measure (drawing-1210,
+      doc/architecture/mission-22/beta/drawing-taken-up-2026-12-10.md (archived: docs-prune-2026-12-28))
     How: the written files kept beside the country (CountryCache), keyed by the country's key and all else the assembler
       is asked (origin, opening, memorial, chain, standing, framework), and of who comes as far as it reaches the files
       (the party's size; an origin-less company's members, whose contacts are drawn from them; an origin's protagonist,
@@ -826,7 +829,8 @@ Feature: Start-up and loading
     Spec: test/country-kept.test.ts
     In: a country's writing taken up for a life
     Test: writes every file of each life as the country drawn afresh writes it
-    Sources: the maturity track's oracle for OR-8388 (writing-1210, doc/architecture/mission-22/beta/drawing-taken-up-measured-2026-12-10.md)
+    Sources: the maturity track's oracle for OR-8388 (writing-1210,
+      doc/architecture/mission-22/beta/drawing-taken-up-measured-2026-12-10.md (archived: docs-prune-2026-12-28))
     Status: closed (10 Dec, writing-1210): six lives (an origin under two names and two callings, a company of three
       with no origin, the kin origin, a commoner alone, the oubliette's held gear) each set out into iscoed drawn afresh
       and into it kept by another life's start: every file equal byte for byte. The oracle any keeping of the writing

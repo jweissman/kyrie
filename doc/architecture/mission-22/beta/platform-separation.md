@@ -619,13 +619,15 @@ work for the maturity stream when an agent slot frees: the quantity gate first, 
 
 Stages 1 and 2 are cheap, and safe to start while everything else runs. Stage 3 is where the architecture changes;
 it wants its own short design note, the one asked of every port: what the runtime asks, what a setting answers, and
-how a second setting answers it (Tethys, and the allotment society). That note is [canon-ports.md](canon-ports.md) (28 November): the
+how a second setting answers it (Tethys, and the allotment society). That note is
+doc/architecture/mission-22/beta/canon-ports.md (archived: docs-prune-2026-12-28) (28 November): the
 generic layers' Canon reads classed under three ports and counted (scripts/canon-ports.ts), the first of them, the
 rule constants, cut to zero.
 
 ## Within the packages: the reviewer's consolidations
 
-The external reviewer's [orthogonal extraction and consolidation plan](orthogonal-extraction-consolidation-plan.md)
+The external reviewer's orthogonal extraction and consolidation plan
+(doc/architecture/mission-22/beta/orthogonal-extraction-consolidation-plan.md (archived: docs-prune-2026-12-28))
 (24 November) is the work inside these packages, and it agrees with the order above. Its rule 7, "enforce an import
 boundary before considering a directory or package extraction", is stage 1. Each of its four consolidations has a
 home here.

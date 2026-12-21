@@ -1,5 +1,5 @@
 {
- "about": "The gates the health page reads (scripts/health/gates.ts), besides M22-beta's exit conditions (scripts/health/exit.ts): the language track's gates 0 to 6 (the external architecture review of 5 December; reconciled with the code on 8 December by OR-7951, what has landed gate by gate in doc/architecture/mission-22/beta/language-gates.md), and the platform's. Each criterion names where its reading is kept; nothing is counted here. A criterion of rows is met when each row is closed; a gate without a row filed says so, unmet.",
+ "about": "The gates the health page reads (scripts/health/gates.ts), besides M22-beta's exit conditions (scripts/health/exit.ts): the language track's gates 0 to 6 (the external architecture review of 5 December; reconciled with the code on 8 December by OR-7951, what has landed gate by gate in doc/architecture/mission-22/beta/language-gates.md (archived: docs-prune-2026-12-28)), and the platform's. Each criterion names where its reading is kept; nothing is counted here. A criterion of rows is met when each row is closed; a gate without a row filed says so, unmet.",
  "language": [
   { "id": "language-0", "name": "Gate 0: one action system and one attention lifecycle, the binding budget held",
    "criteria": [

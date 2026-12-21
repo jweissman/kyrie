@@ -260,7 +260,8 @@ Feature: Architecture and layers
       stand: a Deem amount in an act is settled once at compile, so a dice amount needs a draw keyed by the act, its
       bindings and the turn (the Deem-owns-expressions work); and an ability's `Deal` runs over the creature store
       while a world change runs over facts, so the target-resolver spike comes before slices 2 and 3
-      (doc/architecture/mission-22/beta/one-effect-sentence-spike.md, quad-1127) | OR-1333, split on its first slice
+      (doc/architecture/mission-22/beta/one-effect-sentence-spike.md (archived: docs-prune-2026-12-28), quad-1127) |
+      OR-1333, split on its first slice
       (28 Nov, if-1128)
     Status: open (28 Nov)
     How: direction
@@ -353,7 +354,7 @@ Feature: Architecture and layers
     Wanted: Retained state has no causal model: the quality baseline records about 921 MB of heap a turn keeps, and no
       map says which objects belong to the process, an installation, a campaign, a revision, a command or a request,
       nor what bounds each cache, nor what stays after ten expeditions rather than one walk | the seventh review, 28
-      November (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
+      November (doc/architecture/mission-22/beta/review-2026-11-28-questions.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: acceptance: a retention map beside the performance map (each lifetime, its examples and its bound), and a
       repeated-turn and repeated-expedition heap plateau held by a spec, with retained-object attribution when it
@@ -364,7 +365,8 @@ Feature: Architecture and layers
   Scenario: The engine cannot say why nothing happened
     Wanted: The engine cannot say why nothing happened: an absent act, a rule that did not wake, a journey that went
       on, a mark not given, an undertaking that did not advance leave no evidence, though most of the game's failures
-      are absences | the seventh review, 28 November (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
+      are absences | the seventh review, 28 November
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: acceptance: bounded refusals recorded on demand at each boundary (a missing fact, unknown to the player, an
       unmet capability, out of the question's scope, an unchanged dependency), read by the dev oracle and a spec;
@@ -375,7 +377,7 @@ Feature: Architecture and layers
   Scenario: Optional instruments are not subtractable
     Wanted: Optional instruments are not subtractable: an absent map, journal, encyclopedia or lens can still be
       computed and hidden, thread empty values or bring its dependencies | the seventh review, 28 November
-      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: acceptance: for each optional instrument, three properties held by a spec: it contributes no controls, its
       projection is not computed, its dependencies need not be installed (the owner's ruling that a life begins with
@@ -388,7 +390,8 @@ Feature: Architecture and layers
       form in its family: callings 8, conditions 5, traits 4, species 3, abilities 1, items 1) and of what kind of
       body an id is (`isSpecies`, `isDevice`, `isAncestry`, `isBody`, `soul`), in the fight engine, the screen, the
       voice and creation, so a setting with its own kinds of body or none of the canon's names cannot answer them |
-      the canon's reads classified, 28 November (doc/architecture/mission-22/beta/canon-ports.md, §2)
+      the canon's reads classified, 28 November
+      (doc/architecture/mission-22/beta/canon-ports.md (archived: docs-prune-2026-12-28), §2)
     Status: open (28 Nov)
     How: acceptance: resolution's count at zero in the generic layers (scripts/canon-ports.ts); each family's aliases
       resolved by its own port (the conditions' resolve exists; abilities, traits and callings take the same optional
@@ -403,7 +406,7 @@ Feature: Architecture and layers
       traits (10), callings (9), skills (9), abilities (9), backgrounds (6) and conditions (5), 28 of them
       presentation's, 13 creation's and 8 the screen's, so the kernel needs a fantasy character sheet where it should
       need only a playable actor | the canon's reads classified, 28 November
-      (doc/architecture/mission-22/beta/canon-ports.md, §3)
+      (doc/architecture/mission-22/beta/canon-ports.md (archived: docs-prune-2026-12-28), §3)
     Status: open (28 Nov)
     How: acceptance: the ontology's count at zero in the generic layers (scripts/canon-ports.ts); the 33 reads of
       callings, traits, abilities and conditions on the ports that exist (src/ports); peoples, pasts and skills on
@@ -418,7 +421,8 @@ Feature: Architecture and layers
     Wanted: The middle architecture's ground: no causal world-event ledger (cause, command or process, participants,
       place and time, changes, witnesses, visibility) and no durable entity contract (identity, form, state,
       provenance, causal history) that receipts, history, threads, news and institutional memory share | an external
-      review shared by the owner, 28 November, night (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
+      review shared by the owner, 28 November, night
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     How: a direction (Gamma's platform), the review's first step; invariant: every consequential change to identity,
       form, custody, condition or rights attributable to one committed command or event and traceable after save and
@@ -430,7 +434,7 @@ Feature: Architecture and layers
     Wanted: No epistemic model: assertions as a proposition plus provenance (holder, attitude, source, time, strength,
       visibility), and recognition on the same model, so that rumour, testimony, lies, disguise and bounties do not
       silently become true as plain knows facts | an external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     How: a direction, after OR-2330
     When: M22-gamma, Instruments
@@ -440,7 +444,7 @@ Feature: Architecture and layers
     Wanted: No rights model: possession, control and custody, ownership, claims with grounds, permissions and
       obligations apart, as installed vocabulary over a small typed graph, proved first through one artifact | an
       external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     How: a direction, after OR-2330
     When: M22-gamma, Instruments
@@ -450,7 +454,7 @@ Feature: Architecture and layers
     Wanted: No autonomous agency: intentions (actor, condition, grounds, means, constraints, resources, next
       reconsideration, step, status) and a bounded agenda woken by the keyed reads' change set, by time and by news,
       budgeted, deterministic and explainable | an external review shared by the owner, 28 November, night
-      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-middle.md (archived: docs-prune-2026-12-28))
     Status: open (29 Nov)
     How: a direction, after OR-2330; builds on OR-1436 and OR-2159
     When: M22-gamma, Instruments
@@ -500,7 +504,8 @@ Feature: Architecture and layers
   Scenario: Attention has no shared contract
     Wanted: Attention has no shared contract: journey stopping, the four promoted rows, Atlas witnesses, what changed
       after an act, journal pips and continuation after a talk each decide what matters by their own means | the
-      seventh review, 28 November (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
+      seventh review, 28 November
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: an investigation; acceptance: witnessed attention claims (subject, reason, witness, urgency) read by at least
       two of those consumers, each keeping its own simple policy, with no generic scoring
@@ -511,7 +516,7 @@ Feature: Architecture and layers
     Wanted: No type says what kind of data it is: compiled modules, projected facts, revisions, screens, charts,
       groundings, narration and resources have no stated owner, lifetime, persistence, reconstruction, invalidation,
       identity or sharing | the seventh review, 28 November
-      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md)
+      (doc/architecture/mission-22/beta/review-2026-11-28-questions.md (archived: docs-prune-2026-12-28))
     Status: open (28 Nov)
     How: acceptance: each major type declares the seven, a census lists them, and its classification as durable
       authority, historical evidence, reconstructible artifact, disposable projection or cache
@@ -707,7 +712,10 @@ Feature: Architecture and layers
       Riddle and Stage with the two lines of their section, read where they were written by design (a riddle keeps its
       span); 3 738 on 8 December, 297 on 14 December. The declaration shapes, the parse path a generator's text took,
       are deleted. The fresh start measured again below
-    Note: 13 Dec, no longer blocked (OR-7968 closed 8 Dec); its first slice, oracle and measure in doc/architecture/mission-22/beta/language-unblock-2026-12-13.md: the writers' values already made travel as marked JSON lines with eager twins, and the first family (the region's Initially facts) goes into FileSource.declared directly
+    Note: 13 Dec, no longer blocked (OR-7968 closed 8 Dec); its first slice, oracle and measure in
+      doc/architecture/mission-22/beta/language-unblock-2026-12-13.md (archived: docs-prune-2026-12-28): the writers'
+      values already made travel as marked JSON lines with eager twins, and the first family (the region's Initially
+      facts) goes into FileSource.declared directly
     Note: first family, 10 Dec (init-1210): a fact a generator asserts (ModuleSource.asserted: region-growth, the
       stretches, the quarters, the rovers) is its own line, its value in so many words (DeclaredLines.fact: who wrote
       it, the relation, its arguments, by tabs), never a JSON line and with no Kyr written beside it; its Kyr is
@@ -889,7 +897,8 @@ Feature: Architecture and layers
       world 76, campaign 1, session 0) and 89 lines filling a .kyrt template; 161 of the sites are read back (less
       ModuleWriter's printer, 34, and ModuleSource's twins, 2). The scene lowering is 79 of them. First cut: its head
       declarations (difficulties, eased rules, counters, claims, glossary flags and queries, the open and done flags:
-      9 sites) handed as ModuleSource Declared values (doc/architecture/mission-22/beta/generated-kyr-census.md)
+      9 sites) handed as ModuleSource Declared values
+      (doc/architecture/mission-22/beta/generated-kyr-census.md (archived: docs-prune-2026-12-28))
     Note: the pages' first (10 Dec, pagevalues-1210, OR-8390): a talk's beat and a predicament's once handed as values;
       read back 152 -> 150 (kyr-lang 73), its ratchet lowered. The rest of the pages wait on values with their spans,
       so that an error in an author's words is still said at the script's file:line:col (generated-kyr-census.md)
@@ -1187,7 +1196,8 @@ Feature: Architecture and layers
       stand as PersonParts, several to a line; the Person folded as the parser folds one (PersonParser.made); what the
       vocabulary holds of it (pronouns, manners, stock) read where it is declared, as for a parse. Persons 0 -> 810
       as values, 0 as Kyr; read back 121 -> 119; the corpus oracle at 0 differences
-      (doc/architecture/mission-22/beta/generated-kyr-census.md, "Persons as values: the design")
+      (doc/architecture/mission-22/beta/generated-kyr-census.md (archived: docs-prune-2026-12-28), "Persons as values:
+      the design")
     When: M22-beta, Instruments
 
   @OR-8583 @P3 @direction
@@ -1197,7 +1207,9 @@ Feature: Architecture and layers
       acts, rules closed over, the receipts), the runtime's campaign and session left where they are; after the 28
       cyclic edges are at zero (ratchets.json cycles.*) and the semantic spine has settled (OR-8131) | the owner, 14
       December (asks/2026-12-14-perf-kyr-platform.md)
-    Status: open (14 Dec). Re-scoped the same day (the lead's research, doc/architecture/mission-22/beta/language-path-2026-12-14.md): only 3 of the 28 cyclic edges
+    Status: open (14 Dec). Re-scoped the same day (the lead's research,
+      doc/architecture/mission-22/beta/language-path-2026-12-14.md (archived: docs-prune-2026-12-28)): only 3 of the 28
+      cyclic edges
       are under the runtime's core; what blocks it is the core reading its setting (30 runtime->setting edges, 21 of
       them to src/canon/canon). Its gate is the core's closure free of the setting (OR-8590, OR-8593), and it is
       OR-8593's last step; the reference and the runtime's core converge, measured by the oracle's worlds outside.
@@ -1209,7 +1221,7 @@ Feature: Architecture and layers
       7, creature 6, ancestries 5, isSpecies 4, backgrounds 3, temperament, materials, isAncestry, coins). The runtime
       imports no src/canon; up to 21 of the layer lint's 30 runtime->setting edges retired, and the canon (with its
       edge to the paintings) out of the core's closure (189 -> 173 files). Held by the layer baseline falling | the
-      lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
+      lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md (archived: docs-prune-2026-12-28))
     Spec: test/small/layers.test.ts
     In: the layers
     Test: gain no import that goes the wrong way
@@ -1267,7 +1279,8 @@ Feature: Architecture and layers
       reference (sells 25, temperament 20, the kind service 13, the catalog's kinds 13, a verb suits names 14, the
       spatial parent imbar 20), declared in a Kyr kernel module the runtime and the reference both read: Mercy's first
       role, the ontology. Measured by the nightly oracle's worlds outside for unknown functions and kinds falling to
-      none | the lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
+      none | the lead, 14 December
+      (doc/architecture/mission-22/beta/language-path-2026-12-14.md (archived: docs-prune-2026-12-28))
     Status: open (14 Dec)
     When: M23, Instruments
 
@@ -1276,7 +1289,8 @@ Feature: Architecture and layers
     Wanted: the oracle's largest host reason (72 tiny worlds outside: an act resolved by a check) brought into the
       reference: the act offered, its outcome drawn from a dice port keyed by the act's identity, so the host and the
       reference agree draw for draw. Then time (39) and staging (55), each a slice of its own. Measured by the
-      oracle's agreeing rising, none differing | the lead, 14 December (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
+      oracle's agreeing rising, none differing | the lead, 14 December
+      (doc/architecture/mission-22/beta/language-path-2026-12-14.md (archived: docs-prune-2026-12-28))
     Status: open (14 Dec)
     When: M23, Instruments
 
@@ -1286,7 +1300,7 @@ Feature: Architecture and layers
       module-bundle and the composition); that asked of a realiser port the setting's composition gives, the core's
       closure holds no setting file (about 139 files: campaign, rules, the ports), and it moves to
       packages/kyrie-runtime in platform-separation.md's order. OR-8583 is its last step | the lead, 14 December
-      (doc/architecture/mission-22/beta/language-path-2026-12-14.md)
+      (doc/architecture/mission-22/beta/language-path-2026-12-14.md (archived: docs-prune-2026-12-28))
     Status: open (14 Dec). Its first step done (15 Dec): the campaign composes a manifest's kits by asking the Realiser
       port (src/ports/realiser.ts: take, expand; KitEntry and ManifestEntry declared there), which each root's boot
       gives as Kyrie.boot's realiser (Composition itself: src/boot/node-boot.ts, web/engine/worker-boot.ts,
