@@ -125,7 +125,7 @@ export class PassageModel {
     // architecture review's H5: a keyholder's way was told barred beside a Go across it).
     // Most passages have nothing on them. Read that once before asking three questions about the
     // obstacle. The existential also holds when a setting defines on or guards through a query.
-    const occupied = this.world.test(this.call('on', '?t', passage));
+    const occupied = this.first(this.call('on', '?t', passage));
     const blocker = occupied && this.first(this.all(`blocker:${passage}:${this.actor}`, this.call('on', '?t', passage),
       this.call('state', '?t', '?s'), this.call('blocksWhen', '?t', '?s'), ...this.unless('opens', this.actor, '?t')));
     if (blocker) {
@@ -141,7 +141,7 @@ export class PassageModel {
     if (this.world.test(this.call('unopened', passage))) {
       return { ...base, status: 'blocked', via: base.name, reason: this.shut(passage) ?? `${this.label(passage)} does not open now.` };
     }
-    const watched = this.world.test(this.call('guards', '?g', passage));
+    const watched = this.first(this.call('guards', '?g', passage));
     const guard = watched && this.first(this.all(`guard:${passage}:${this.actor}`, this.call('guards', '?g', passage),
       this.call('able', '?g'), this.call('state', '?g', '?s'), this.call('blocksWhen', '?g', '?s'),
       this.call('at', '?g', '?p'), this.call('connects', passage, '?p', '?q'), ...this.unless('allied', '?g', this.actor),
