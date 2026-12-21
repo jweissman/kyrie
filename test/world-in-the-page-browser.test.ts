@@ -45,6 +45,7 @@ class InThePage {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     await context.addInitScript(InThePage.hook);
     const page = await context.newPage(), began = Date.now();
+    page.on('console', m => { if (m.text().startsWith('CHIME')) { console.log(m.text()); } });
     await page.goto(`http://localhost:${port}/mono.html?render=painted`);
     await page.waitForSelector('[data-action="begin"]', { state: 'visible', timeout: 60000 });
     const title = Date.now() - began;

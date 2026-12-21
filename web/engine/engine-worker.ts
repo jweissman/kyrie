@@ -51,6 +51,47 @@ class EngineWorker {
   // What this browser parsed before, read in before anything is asked of the engine (see ParseKeep).
   static readonly keeping = ParseKeep.open().then(keep => { ParseCache.store = keep; });
 }
+import { ScreenModel } from '../../src/ui/screen-model';
+import { StartSnapshots } from '../../src/session/start-snapshots';
+import { Campaign } from '../../src/campaign/campaign';
+import { PlaySession } from '../../src/session/play-session';
+import { ModuleBundle } from '../../src/campaign/module-bundle';
+import { EngineHost } from './engine-host';
+import { EngineForesight } from './engine-foresight';
+import { EngineCreation } from './engine-creation';
+const chime = (obj, label, methods) => {
+  for (const method of methods.split(' ')) {
+    const old = obj[method];
+    if (!old) continue;
+    obj[method] = function(...args) {
+      const start = performance.now();
+      const value = old.apply(this, args);
+      const show = v => {
+        const end = performance.now();
+        if (end-start > 3 || method === 'handle' || method === 'take') {
+          const name = method === 'handle' ? args[0]?.kind : method;
+          console.log('CHIME '+label+'.'+name+' '+Math.round(start)+'..'+Math.round(end)+' '+Math.round(end-start)+' '+(typeof v === 'string' ? v.length : v ? '+' : '-'));
+        }
+      };
+      if (value?.then) value.then(show, () => {}); else show(value);
+      return value;
+    };
+  }
+};
+console.log('CHIME worker '+Math.round(performance.now()));
+chime(EngineHost.prototype,'host','handle begin took settled');
+chime(EngineForesight.prototype,'forecast','drawn fresh setting');
+chime(EngineCreation.prototype,'creation','begun rolled starting');
+chime(StartSnapshots,'snap','take parsed resumed');
+chime(EngineStarts.prototype,'starts','start origin take warmed');
+chime(EngineStarts,'starts','read');
+chime(EngineAhead,'ahead','start index setting countries');
+chime(Campaign,'campaign','restore loaded');
+chime(PlaySession,'session','resume');
+chime(ParsePack,'pack','ready');
+chime(ModuleBundle,'bundle','warmRules');
+chime(ScreenModel,'screen','build built');
+chime(SiteSnapshots.prototype,'site','read preload');
 EngineWorker.scope.onmessage = EngineWorker.receive;
 // The worker's beat and what goes wrong in it outside an answer, for the page's watchdog and flight recorder (OR-9661).
 FlightMarks.start(EngineWorker.post);
