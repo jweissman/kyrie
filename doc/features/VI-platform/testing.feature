@@ -667,11 +667,12 @@ Feature: Testing instruments
 
   @OR-9664 @P1 @requirement
   Scenario: The first hour played in WebKit
-    Wanted: The first hour played in Playwright's WebKit each night (nightly.yml's webkit job, -f only=webkit): set
-      out, played to the first act, the gold walked on the page (KYRIE_ENGINE=webkit in MonoBrowser.launch). A
-      rehearsal of Safari's engine for the iPad hang (OR-9660), never the iPad: JavaScriptCore on Linux's threads and
-      memory. Evidence until it has run green, then a gate | the owner, 23 December (asks/2026-12-23-ipad-hang.md)
-    Status: open (23 Dec): the lane built on hang-1223, not yet run
+    Spec: test/small/start-shield.test.ts
+    In: the nightly acceptance funnel
+    Test: gates the WebKit first hour alongside the other browsers (OR-9664)
+    Status: closed (r5). Hosted job 156639246862 passed eight cases including first actions at 1280 and 390,
+      warm and cold, the gold walk and the phone creation walk. After that green run the nightly counts
+      WebKit failures. This exercises JavaScriptCore on Linux. OR-9660 still needs the iPad recording.
     When: M22-beta, Instruments
 
   @OR-9866 @P1 @requirement

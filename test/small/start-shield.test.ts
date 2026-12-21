@@ -22,3 +22,17 @@ describe('the cold-start shield', () => {
     expect(nightly.slice(nightly.indexOf('  funnel:'))).not.toContain('start-shield');
   });
 });
+
+describe('the nightly acceptance funnel', () => {
+  it('gates the WebKit first hour alongside the other browsers (OR-9664)', () => {
+    const nightly = readFileSync('.github/workflows/nightly.yml', 'utf8');
+    const job = nightly.slice(nightly.indexOf('  webkit:'), nightly.indexOf('  tour:'));
+    expect(job).toContain('KYRIE_ENGINE: webkit');
+    expect(job).toContain('test/set-out-now-browser.test.ts');
+    expect(job).not.toContain('continue-on-error: true');
+    const funnel = nightly.slice(nightly.indexOf('  funnel:'));
+    expect(funnel).toMatch(/needs: .*\bwebkit\b/);
+    expect(funnel).toContain('IN("play","tour")');
+    expect(funnel).not.toContain('"webkit"');
+  });
+});
