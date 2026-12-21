@@ -75,7 +75,8 @@ describe('the cold pans and the sea-gate\'s cut', () => {
     Cut.knows(j, 'pans__cut_clear');
     expect(offered()).not.toContain('pans__pole_shut');
     j.roll('pass');
-    await j.play('Collect two sacks of charcoal');
+    await j.play('^Take$');
+    expect(Cut.holds(j, 'holding', 'party', 'pans__fuel_sack_kind')).toBe(true);
     expect(aim('cold_stranded')).toBe(false);
     expect(aim('cold_carry')).toBe(true);
     await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', "To Holgar's salt-house");

@@ -122,11 +122,8 @@ Module pans "The cold pans" {
     Says "'Burning,' says Ffion, 'and my rakers back at them, and paid.' She counts four coin into your hand. 'For the third. {trader} won't forget it, and nor will I.'".
     On discuss { Increase quantity(actor, gold) by 4. }
   }
-  Topic ffion_sacks with ffion "Ask Ffion how her pans go" when knows(party, salt_sacks) once {
-    Says "'Two sacks won't last him till market. What would they do for both of us?'".
-  }
-  Topic ffion_left with ffion "Ask Ffion how her pans go" when knows(party, salt_whole) once {
-    Says "'Cold,' says Ffion. 'The boat came, and it went to {trader}, as it always does. My rakers have gone up the river road to look for work.' She does not look at you.".
+  Topic ffion_left with ffion "Ask Ffion how her pans go" when fuelled(party) and not shared(party) once {
+    Says "'Cold,' says Ffion. 'What fuel there was went to {trader}. My rakers have gone up the river road to look for work.' She does not look at you.".
   }
   Observe pans_shared at green when shared(party) "Over the salt-houses two chimneys are smoking, and Ffion's rakers are on the quay with their rakes over their shoulders.".
   Observe pans_whole at green when fuelled(party) and not shared(party) and knows(party, ffion_need) "Over the salt-houses {trader}'s chimneys are smoking. The pans beside them are cold, and nobody stands at Ffion's door.".
