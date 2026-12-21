@@ -389,6 +389,10 @@ this help the player forget the interface and become interested in what happens 
   `red`). Give every git-changing command a guarded `cd <worktree> || exit 1`.
   doc/architecture/features.json merges by key (a merge driver, scripts/landing/features-merge.ts, main's value on a
   clash); worktree.sh, land.sh and stack.sh write the generated files (bootstrap-artifacts.sh) themselves (OR-7780).
+- **Full branch CI before gameplay lands** (r4 handoff). For player, runtime, Kyr, world or game data edits,
+  push the branch and run `gh workflow run ci.yml --ref <branch>`. Queue its head after the full suite passes.
+  The queue checks the submitted heads before stacking. Missing evidence leaves the queue intact (exit 5).
+  A red scheduled nightly warns so that repairs can still land. A red push still stops the queue as above.
 - **Gates:** a gate is the runner's exit status, read in its own call before committing; never a grep for "N fail".
   Guard spec paths (`test -n "$f" &&`): a bare `bun test` is the whole suite. Check a spec name is free before writing
   one. Never read `process.env` at module load in shared src.

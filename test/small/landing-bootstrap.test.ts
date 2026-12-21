@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { LandingEvidence } from '../../scripts/landing/evidence';
 import { readFileSync } from 'node:fs';
 
 // OR-7780: bun install skips the postinstall bootstrap when nothing changed, so the scripts that make or rebase a
@@ -20,5 +21,26 @@ describe('the landing scripts bootstrap their generated files', () => {
     expect(read('.gitattributes')).toContain('doc/architecture/features.json merge=features');
     for (const path of ['scripts/machine/worktree.sh', 'scripts/landing/land.sh', 'scripts/landing/stack.sh',
       'scripts/landing/rebase-register.sh']) { expect(read(path)).toContain('merge.features.driver'); }
+  });
+});
+
+describe('branch evidence before the landing queue stacks commits', () => {
+  test('requires the full lane for rules, gold and content, leaving reports and tests on the fast path', () => {
+    for (const path of ['src/presentation/glance.ts', 'src/rules/strike.ts', 'data/sites/inn.kyr',
+      'data/catalog/items/gear.json', 'src/frame/menu.ts', 'src/fight-end.ts', 'packages/kyr-lang/src/world.ts']) {
+      expect(LandingEvidence.gameplay(['doc/STATUS.md', path])).toBe(true);
+    }
+    expect(LandingEvidence.gameplay(['data/README.md', 'scripts/quality/read.ts', 'test/small/x.test.ts'])).toBe(false);
+  });
+  test('requires all the suite shards on the submitted revision, even if the run looks green', () => {
+    const run = { databaseId: 1, headSha: 'abcd1234', conclusion: 'success' };
+    const jobs = ['suite 2/2', 'lint', 'suite 1/2'].map(name => ({ name, conclusion: 'success' }));
+    expect(LandingEvidence.complete(run.headSha, run, jobs)).toBe(true);
+    expect(LandingEvidence.complete('abcd5678', run, jobs)).toBe(false);
+    expect(LandingEvidence.complete(run.headSha, { ...run, conclusion: 'failure' }, jobs)).toBe(false);
+    expect(LandingEvidence.complete(run.headSha, run, jobs.slice(1))).toBe(false);
+    expect(LandingEvidence.complete(run.headSha, run, [])).toBe(false);
+    jobs[0]!.conclusion = 'skipped';
+    expect(LandingEvidence.complete(run.headSha, run, jobs)).toBe(false);
   });
 });
