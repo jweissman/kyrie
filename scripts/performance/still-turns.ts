@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
 import { PlayTool } from '../../src/cli/play-tool';
+import { WalkTimings } from '../quality/walk-timings';
+import { Costs } from '../../src/costs';
 import { Runner } from '../../src/cli/runner';
 import { Travel } from '../../src/session/travel';
 import { AsMeant } from '../../test/support/as-meant';
@@ -49,15 +51,24 @@ class StillTurns {
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
     const r = new Runner(journey.session), still: number[] = [];
     r.said();
+    const decisions: number[] = [], legalTimes: number[] = [];
+    WalkTimings.timing(journey.session.campaign);
     for (const line of GoldenWalk.lines()) {
       const was = this.legs, t0 = performance.now(), had = [...this.parts.values()].map(p => [p.ms, p.calls] as const);
+      const before = Costs.mark();
       await AsMeant.ask(r, line);
+      const { act, legal } = Costs.since(before);
+      if (this.legs === was && act?.n === 1) {
+        decisions.push(act.ms + (legal?.ms ?? 0));
+        legalTimes.push(legal?.ms ?? 0);
+      }
       const ms = performance.now() - t0;
       r.idle();
       if (this.legs === was) { still.push(ms); this.still++; } else {
         [...this.parts.values()].forEach((p, i) => { [p.ms, p.calls] = had[i]!; });
       }
     }
+    console.log('Decision', decisions.length, this.said(decisions), 'legal', this.said(legalTimes));
     return still;
   }
   private stepped(step: Fn, ...a: unknown[]): unknown { this.legs++; return step.apply(Travel, a); }

@@ -102,6 +102,26 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      - name: Interleave the same movement and decision profile
+        env:
+          WALKS: 1
+          PARTS: src/campaign/operators.ts:Operators#bindings,src/campaign/operators.ts:Operators#join,src/campaign/schema-asks.ts:SchemaAsks:met,src/campaign/campaign-grounding.ts:CampaignGrounding#offered
+        run: |
+          cp -a . ../before
+          git archive 8cc41793e6addfe70458612c76a7382ec818b761 src | tar -x -C ../before
+          for tree in ../before . . ../before; do
+            echo "Walk in $tree"
+            (cd "$tree" && bun scripts/performance/still-turns.ts)
+          done
+      - name: Compare histories, lazy placements and gold over complete walks
+        env:
+          SEEDS: iscoed,a1
+          STEPS: 80
+        run: |
+          (cd ../before && bun scripts/performance/asks-oracle.ts) > /tmp/old-move
+          bun scripts/performance/asks-oracle.ts > /tmp/new-move
+          wc -l /tmp/old-move /tmp/new-move
+          diff -u /tmp/old-move /tmp/new-move
       - run: bun run quality
         env: { GH_TOKEN: "${{ github.token }}" }
       - uses: actions/upload-artifact@v4
