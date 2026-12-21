@@ -116,23 +116,25 @@ Module gate "The last sea-gate" {
   // The claim, and with it what came of the cold pans' fuel boat (data/goings-on/iscoed-pans; ST-04): which pans burned
   // is the salt the reeve writes into her tally before it goes north (what the Exchange reads of a tally past the march
   // is its own: WD-16).
-  Topic claim with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and not knows(actor, saltsacks) and not knows(actor, saltwhole) and not knows(actor, saltshared) and not knows(actor, saltlost) once {
+  // No news of the salt can change which payment is due before the repair.
+  Query gateRewardDue(g: group) means mended(party) and not gateClaimed(g).
+  Topic claim with reeve "Tell the reeve the sea-gate at Gatesend shuts" when gateRewardDue(actor) and not knows(actor, saltsacks) and not knows(actor, saltwhole) and not knows(actor, saltshared) and not knows(actor, saltlost) once {
     Says "The reeve counts out thirty crowns on the gatehouse sill. 'The fen owes you. Take my tally north to the Tower of the Scales.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). }
   }
-  Topic claim_sacks with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltsacks) once {
+  Topic claim_sacks with reeve "Tell the reeve the sea-gate at Gatesend shuts" when gateRewardDue(actor) and knows(actor, saltsacks) once {
     Says "The reeve counts out thirty crowns. 'Take this north to the Tower of the Scales.' She writes on the tally. 'Salt of {town}: two sacks, two days of boiling.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
-  Topic claim_whole with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltwhole) once {
+  Topic claim_whole with reeve "Tell the reeve the sea-gate at Gatesend shuts" when gateRewardDue(actor) and knows(actor, saltwhole) once {
     Says "The reeve counts out thirty crowns. 'Take my tally north to the Tower of the Scales.' She adds a line. 'Salt of {town}: one salter's pans, a month's boiling; Ffion Wyn's, none.' She seals it. 'A short march. The Exchange will price Iscoed's jar as dear as ever, and thank me for it.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
-  Topic claim_shared with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltshared) once {
+  Topic claim_shared with reeve "Tell the reeve the sea-gate at Gatesend shuts" when gateRewardDue(actor) and knows(actor, saltshared) once {
     Says "The reeve counts out thirty crowns. 'Take my tally north to the Tower of the Scales.' She adds a line. 'Salt of {town}: two salters' pans, a fortnight's boiling each, and every raker paid.' She seals it. 'Less salt than a month of the one, and more mouths fed. The Exchange sets its price on the salt, not the mouths.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
-  Topic claim_lost with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltlost) once {
+  Topic claim_lost with reeve "Tell the reeve the sea-gate at Gatesend shuts" when gateRewardDue(actor) and knows(actor, saltlost) once {
     Says "The reeve counts out thirty crowns. 'Take my tally north to the Tower of the Scales.' She adds a line. 'Salt of {town}: the brine spoiled for want of fuel, the season lost.' She seals it without looking at you. 'The Exchange will set Iscoed's price on what is left, and what is left is dear.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
