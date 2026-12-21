@@ -40,7 +40,8 @@ export class HealthPage {
   static readonly months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   // Every line the page has, in its order, with its name: a line not yet read says so.
   static readonly lines: [string, string][] = [
-    ['verdict', 'Fun'], ['cold', 'Cold play'], ['opening', 'First quarter hour'], ['defects', 'Defects'],
+    ['verdict', 'Fun'], ['cold', 'Cold play'], ['played', 'Rendered play'],
+    ['opening', 'First quarter hour'], ['defects', 'Defects'],
     ['funnel', 'Nightly gates'], ['quality', 'Experience gate'],
     ['performance', 'Performance'], ['world', 'World'], ['guards', 'World guards'], ['daily', 'Combats per game day'],
     ['exposure', 'Atlas colours'], ['novelty', 'New words'], ['atlas', 'Atlas census'], ['parity', 'Parity'],

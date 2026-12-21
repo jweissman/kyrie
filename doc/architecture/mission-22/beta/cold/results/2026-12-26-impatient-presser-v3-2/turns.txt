@@ -1,0 +1,167 @@
+> look
+> press Set out now
+> look
+> press Go on
+> look
+> press Go on
+> look
+> press #1
+> look
+> press #1
+> press #1
+> press Take your leave
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #3
+> press Attack with
+> press #4
+> press #2
+> key T
+> press Go on
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #4
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #1
+> press #3
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> press Go on
+> press To the adit
+> press #3
+> press #3
+> press Gather up the coins
+> press #3
+> press #4
+> press #3
+> press #3
+> press #3
+> press #1
+> press #1
+> press Gather up the coins
+> press #1
+> press shaft head
+> press #1
+> press #3
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> look
+> press Whole fight
+> press Back to now
+> press Other
+> key Escape
+> press Attack with
+> press Go on
+> press #1
+> press Gather up the coins
+> press Out to the market-place
+> press light your candle
+> press To the adit
+> press Go on to the market
+> press #1
+> press #1
+> press #1
+> press Take your leave
+> press Rest six hours
+> press Your character
+> press #1
+> press Myriil
+> press #1
+> press Trade
+> press A lantern
+> press A ration
+> press Bandages
+> press lamp oil
+> press Sell
+> press Sell a lump
+> press Sell a bronze
+> press Sell a string
+> press Buy
+> press potion of healing
+> press Back
+> press Take your leave
+> press #1
+> press The compass
+> press More
+> press More
+> press mill yard
+> press The lenses
+> press Talk: who
+> press Wait
+> press #4
+> press #8
+> press Back
+> press The compass
+> look
+> press shrine of Arawn
+> press Rest six hours
+> press #1
+> press Out to the stair
+> press Talk to Laucian
+> press Ask Laucian to join
+> press Take your leave
+> press Into the adit mouth
+> press To the adit
+> press Attack the goblins
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> press Go on
+> press #1
+> press #5
+> press #4
+> press #5
+> press #2
+> press strong-box
+> press Pry at it
+> press #1
+> press #1
+> press Attack the slump
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> key T
+> press Go on

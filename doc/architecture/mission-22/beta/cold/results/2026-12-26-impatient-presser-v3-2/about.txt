@@ -1,0 +1,5 @@
+revision: e5c6dbfb
+world: talirawe
+viewport: 390x844 (touch)
+render: painted
+begun: 2026-12-18T16:08:02.216Z

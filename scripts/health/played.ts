@@ -1,0 +1,72 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ColdPlay } from './cold-play';
+
+interface Annotation { depth?: string; families?: number[]; passed?: boolean; clarity?: number; continuation?: number }
+interface Run {
+  revision: string; inputs: number; failures: number; depth: string; families: number[];
+  scores?: [number, number];
+}
+
+// Keep the two styles of play separate. The unit is an attempted input, even one that produced no response.
+// The judge numbers findings, sometimes spanning several presses. Never turn the absence of a score into zero.
+export class Played {
+  static readonly names = ['telling', 'reckoning', 'acts', 'world', 'other'];
+  static run(revision: string, turns: string, judge: string, note: Annotation): Run | undefined {
+    const inputs = turns.match(/^> (?:press|hold|key) .+/gm)?.length ?? 0;
+    const failed = /^# FAILED RUN\s*$/m.test(judge);
+    const findings = judge.split(/^## (?:Lesser faults|Weighed|What the rerun)/m)[0]!.match(/^\d+\. /gm) ?? [];
+    if (!judge.trim() || !inputs || (failed ? !findings.length : !note.passed)) { return undefined; }
+    const failures = failed ? findings.length : 0;
+    const tags = note.families ?? [];
+    const families = tags.length === failures && tags.every(f =>
+      Number.isInteger(f) && f >= 1 && f <= this.names.length)
+      ? tags : [];
+    const run: Run = { revision, inputs, failures, depth: note.depth ?? 'unknown', families };
+    if (!failed && note.clarity !== undefined && note.continuation !== undefined
+      && [note.clarity, note.continuation].every(n => n >= 0 && n <= 10)) {
+      run.scores = [note.clarity, note.continuation];
+    }
+    return run;
+  }
+  static rate(runs: Run[], n = runs.reduce((s, r) => s + r.failures, 0)): string {
+    return (100 * n / runs.reduce((s, r) => s + r.inputs, 0)).toFixed(1);
+  }
+  static describe(kind: string, all: Run[]): string {
+    const now = all.slice(-3), before = all.slice(-6, -3);
+    const trend = before.length === 3 ? ` (previous three ${this.rate(before)})` : '';
+    const labels = now.flatMap(r => r.families);
+    const missing = now.reduce((s, r) => s + r.failures, 0) - labels.length;
+    const families = [...this.names, 'unclassified'].flatMap((name, i) => {
+      const count = i === this.names.length ? missing : labels.filter(f => f === i + 1).length;
+      return count ? [`${name} ${this.rate(now, count)}`] : [];
+    });
+    const scores = now.flatMap(r => r.scores ? [r.scores.join('/')] : []);
+    return `${kind} (${now.length} runs) ${this.rate(now)} findings per 100 inputs${trend}`
+      + (families.length ? ` [${families.join(', ')}]` : '') + `, reached ${now.map(r => r.depth).join(', ')}`
+      + (scores.length ? `, clarity/continuation out of ten ${scores.join(', ')}` : ', no scores')
+      + ` through ${now.at(-1)!.revision}`;
+  }
+  private static text(dir: string, file: string): string {
+    const path = join(dir, file);
+    return existsSync(path) ? readFileSync(path, 'utf8') : '';
+  }
+  static read(root: string): string[] {
+    const base = join(root, ColdPlay.judgedIn), index = join(base, '../window.json');
+    if (!existsSync(base)) { return []; }
+    const notes: Record<string, Annotation> = existsSync(index) ? JSON.parse(readFileSync(index, 'utf8')) : {};
+    const sessions = readdirSync(base).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    return ['careful-reader', 'impatient-presser'].flatMap(kind => {
+      const runs: Run[] = [], missing: string[] = [];
+      for (const session of sessions) {
+        if (!session.slice(11).startsWith(`${kind}-v3-`)) { continue; }
+        const dir = join(base, session);
+        const revision = /^revision: (\w+)/m.exec(this.text(dir, 'about.txt'))?.[1] ?? 'unknown revision';
+        const run = this.run(revision, this.text(dir, 'turns.txt'), this.text(dir, 'judge.md'), notes[session] ?? {});
+        if (run) { runs.push(run); } else { missing.push(session); }
+      }
+      return [...runs.length ? [this.describe(kind, runs)] : [], ...missing.map(s => `incomplete evidence for ${s}`)];
+    });
+  }
+}
+if (import.meta.main) { console.log(Played.read(join(import.meta.dir, '../..')).join('\n')); }
