@@ -296,7 +296,7 @@ the ford road down into {town}: a road from the yard to the road, 20 minutes, op
 ---
 ## Things
 THE PIT GRATE: the pit grate (in the pit)
-    guarded: Kell has the key to the grate.
+    guarded: Cold air pours through the bars.
     raised: The grate stands open.
     rebolted: The bolt is shot over the pit.
 THE ALARM-BELL ROPE: the alarm-bell rope (in the cellar)
@@ -408,14 +408,14 @@ SCENE THE PIT, LIT at pit when the pit is lit
 * Take Kell as he steps off the ladder [when the fire is banked and the ruse is untried; stealth against the ambush 13, or 10 when you have the straw rope; 1 minute; cost: Missed, Kell shouts for his captain and is back up the ladder with the key.]
     success: *You come at him out of the dark. The lantern rolls in the straw, and Kell goes down under you.* (Kell is taken) (the grate is forced) -> back
         WENNA (through the bars). Tie him with his own belt. Then find Father's iron bar, and get me out of here.
-        *You bind Kell's wrists with his own belt. His lantern lies drowned in the wet straw. Above, the grate stands open, the key in its lock.*
+        *You bind Kell's wrists with his own belt. His lantern lies drowned in the wet straw. Kell left the key in its lock.*
     failure: *Kell twists away and goes up the ladder like a cat, shouting.* (Kell got away) -> back
         KELL (above). Captain! They're loose in the hole!
         *The ladder goes up after him. The bolt slams home.*
         MORROW (through the grate). Clever. Then stay down there and rot.
         *Boots go off across the boards, and the grate is left unwatched.*
 * Climb to the grate and wrench at its rusted bar [when Kell got away and the grate still holds and you are not caged; brawn against the grate 16, or 12 when you have the straw rope; 10 minutes; cost: Wet stone up to the grate. A fall costs the hour.]
-    success: *The rusted bar comes out of the stone. You lift the grate on your shoulders and roll out onto the cellar boards.* (the grate is forced) -> back
+    success: *The rusted bar comes out of the stone. You heave the grate up on your shoulders.* (the grate is forced) -> back
     failure: *Your fingers slip on the wet stone. You drop back into the straw, and the bar is looser for it.* (the grate easier by 2) -> again
 ---
 // The talk (the owner, 6 December: the plot carried in speech): what the knots are, said by the one who knows them,
