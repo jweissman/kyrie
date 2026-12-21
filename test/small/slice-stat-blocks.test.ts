@@ -35,11 +35,9 @@ class Slice {
 }
 // The slice's kinds not yet by the SRD's numbers, each with the row that owes it, or why it has no block to meet.
 const owed: Record<string, string> = {
-  // The SRD's breeds placed in their stead (rat/midden, beetle/fire, zombie/mound, ghoul/barrow, wolf/grey) moved
+  // The SRD's breeds placed in their stead (rat/midden, ghoul/barrow, wolf/grey) moved
   // 44 of CI's world walks on 26 December, and were held back (OR-10327).
   'rat': 'OR-10327: the dire rat (rat/midden)',
-  'beetle': 'OR-10327: the giant fire beetle (beetle/fire)',
-  'zombie': 'OR-10327: the SRD zombie (zombie/mound)',
   'ghoul': 'OR-10327: the SRD ghoul (ghoul/barrow)',
   'wolf': 'OR-10327: the SRD wolf (wolf/grey), as in the woods',
   'bat': 'OR-10320: the SRD bat is no fighter (no attack, a quarter Hit Die)',
@@ -58,6 +56,13 @@ describe('the reference slice\'s fights, by the SRD\'s stat blocks', () => {
   const kinds = Slice.kinds();
   it('fields the SRD\'s breeds in the woods: the wolves of the hollow and the old boar', () => {
     expect(kinds).toEqual(expect.arrayContaining(['wolf/grey', 'boar/wild']));
+  });
+  it('fields fire beetles and the risen dead by their encounter levels in the passage-grave', () => {
+    const first = barrow.dwellers.find(d => d.depth === 0)!.groups;
+    expect(first).toEqual(expect.arrayContaining([
+      expect.objectContaining({ species: 'beetle/fire', count: 3, temperament: 'territorial' }),
+      expect.objectContaining({ species: 'zombie/mound', count: 2, temperament: 'savage' }),
+    ]));
   });
   it('fields dire rats in the millrace', () => {
     expect(kinds).toContain('rat/midden');
