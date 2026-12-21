@@ -320,6 +320,7 @@
   "curse": "bestow-curse",
   "dancing_lights": "dancing-lights",
   "daylight": "daylight",
+  "daze": "daze",
   "death": "power-word-kill",
   "death_ward": "death-ward",
   "disintegrate": "disintegrate",
@@ -361,6 +362,7 @@
   "life_drain": "vampiric-touch",
   "lightning_bolt": "lightning-bolt",
   "magic_missile": "magic-missile",
+  "magic_circle_chaos": "magic-circle-against-chaos",
   "major_restoration": "restoration-greater",
   "mass_charm": "charm-monster-mass",
   "mass_curse": "bane",
@@ -420,6 +422,8 @@
  },
  "identities": {
   "boar/wild": "test/wild-boar.test.ts",
+  "daze": "test/spellcasting.test.ts",
+  "magic_circle_chaos": "test/spellcasting.test.ts",
   "rat/great": "test/midden-rat.test.ts",
   "rat/midden": "test/midden-rat.test.ts",
   "centipede/long": "test/long-centipede.test.ts",
@@ -468,6 +472,11 @@
  "conversions": {
   "flare": {
    "duration": "The SRD header's instantaneous light leaves its target dazzled for one minute; Kyr records those ten rounds on the applied condition."
+  },
+  "magic_circle_chaos": {
+   "save": "the harmless save is omitted because Kyr targets a willing ally",
+   "dc": "the harmless save's difficulty is omitted with the save",
+   "target": "the 10-foot emanation and its range collapse to the ally touched"
   },
   "magic_missile": {
    "target": "every missile on the one foe chosen, passing on as it falls (rules/magic-missile.md)"

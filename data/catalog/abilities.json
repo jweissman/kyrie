@@ -922,6 +922,16 @@
         "notes": "The SRD's Protection from Evil (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 32): first level, its school abjuration beside Law, on the caster or one ally (the creature touched), warded (the warded_from_evil condition): two harder to hit by a deflection that adds to worn armour, +2 to every save, and proof against charm (the SRD's mental control). A minute, ten rounds, a casting level (exact since case 46: Lasting). Adapted: against every foe, where the SRD's is against the evil (Kyr's fight does not ask a foe's alignment). Omitted: the summoned creatures' touch it keeps off. Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's protected and courage for three rounds: proof against charm and fear, half of necrotic harm, +2 to saves, and no ward against blows."
       }
     },
+    "magic_circle_chaos": {
+      "name": "Magic Circle Against Chaos",
+      "kind": "spell",
+      "description": "A circle of order wards an ally: blows turn aside, harm finds them steadier, and chaos cannot bend their will.",
+      "effects": [{ "kind": "apply", "status": "warded_from_chaos", "duration": { "kind": "deem", "expression": "100 * #castingLevel" }, "target": "ally" }],
+      "cost": 1,
+      "spell": { "tradition": "divine", "level": 3, "domain": "law", "school": "abjuration" },
+      "source": { "kyr": true, "srd35": "spell:magic-circle-against-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Magic Circle Against Chaos: Law domain 3, abjuration, ten minutes per caster level; +2 deflection to AC, +2 saves, and protection from mental control. Kyr applies the represented ward to one touched ally. Adapted against all foes because alignments are not modeled. Omitted: the 10-foot emanation, the barrier against bodily contact by chaotic summoned creatures, and protection from possession; the harmless save is omitted for a willing target." }
+    },
     "command": {
       "name": "Command",
       "kind": "spell",
@@ -1169,6 +1179,17 @@
         "fidelity": "adapted",
         "notes": "The SRD's Flare: an evocation cantrip with the light descriptor, one foe, Fortitude negates, spell resistance, dazzled for one minute. Kyr keeps the dazzled attack penalty; sight-based checks are omitted until checks carry their senses. Close range is abstracted, and cantrips are cast at will."
       }
+    },
+    "daze": {
+      "name": "Daze",
+      "kind": "spell",
+      "description": "Stagger one humanoid of four Hit Dice or fewer, denying its next turn unless it resists.",
+      "effects": [{ "kind": "apply", "status": "dazed", "duration": 1, "target": "enemy", "targetTrait": "humanoid", "hitDice": 4,
+        "save": { "kind": "will", "difficulty": { "kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC" } } }],
+      "cost": 1,
+      "spell": { "tradition": "arcane", "level": 0, "school": "enchantment", "resistance": true },
+      "source": { "kyr": true, "srd35": "spell:daze", "conversion": "srd35-westernesse-v1", "fidelity": "faithful",
+        "notes": "The SRD's Daze: one humanoid of four Hit Dice or fewer, Will negates, one round, and spell resistance. Kyr's dazed condition removes actions without Stun's AC penalty. Close range is abstracted; cantrips are cast at will." }
     },
     "disrupt_undead": {
       "name": "Disrupt Undead",

@@ -54,6 +54,16 @@ Feature: Spellcasting
     In: prepared spells
     Test: Resistance gives an ally +1 to every save for ten rounds
 
+  Scenario: Daze stops a humanoid of four Hit Dice or fewer for one round
+    Spec: test/spellcasting.test.ts
+    In: SRD school and domain spells
+    Test: Daze only targets humanoids of four Hit Dice or fewer and can remove their next action
+
+  Scenario: Magic Circle Against Chaos is a third-level Law prayer
+    Spec: test/spellcasting.test.ts
+    In: SRD school and domain spells
+    Test: Magic Circle Against Chaos wards one ally for ten minutes per caster level
+
   @OR-11000 @P1 @requirement
   Scenario: Every SRD school and current domain has a spell at each level
     Wanted: The Kyr SRD-backed catalog has at least one mapped, playable spell at levels 0–9 for each of its eight schools and levels 1–9 for each current domain. The coverage proof counts only data/catalog/abilities.json, not generated Orsino spells; each counted spell has a play-identity proof.

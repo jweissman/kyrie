@@ -5,6 +5,7 @@ import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { FieldUse } from '../src/campaign/field-use';
 import { Effects } from '../src/effects';
+import { Fighting } from '../src/rules/fighting';
 import { Advancement } from '../src/rules/advancement';
 import { Spellcasting } from '../src/rules/spellcasting';
 
@@ -137,5 +138,69 @@ describe('prepared spells', () => {
     const old = Casters.cleric(3);
     delete old.base.maxSlots; delete old.state.slots; delete old.state.prepared; delete old.state.ready;
     expect(new CreatureStore(ItemCatalog.canon, [old]).get('dori').state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer']]);
+  });
+});
+
+describe('SRD school and domain spells', () => {
+  it('Daze only targets humanoids of four Hit Dice or fewer and can remove their next action', () => {
+    const content = new Content('daze');
+    const caster = content.character('mage', 'merlin', 'fighters');
+    caster.intelligence = 20; caster.hp = 300; caster.maxHp = 300;
+    caster.abilities.push('daze');
+    const eligible = content.character('warrior', 'eligible', 'goblins');
+    eligible.level = 4; eligible.wisdom = 1; eligible.hp = 300; eligible.maxHp = 300;
+    const veteran = content.character('warrior', 'veteran', 'goblins');
+    veteran.level = 5; veteran.hp = 300; veteran.maxHp = 300;
+    const rat = content.creature('rat', 'rat', 'goblins', 1);
+    const slots = [...caster.slots ?? []];
+    const battle = new Battle({ id: 'daze', combatants: [caster, eligible, veteran, rat], abilities: Content.abilities },
+      'daze-2', 200);
+    for (let turn = 0; turn < 40 && battle.state.actor !== 'merlin'; turn++) {
+      battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+    }
+    const one = (id: string) => battle.state.combatants.find(f => f.id === id)!;
+    expect(battle.legalCommands().filter(command => command.ability === 'daze').map(command => command.target))
+      .toEqual(['eligible']);
+    const armor = Effects.modifiers(one('eligible')).ac;
+
+    battle.step({ actor: 'merlin', ability: 'daze', target: 'eligible' });
+
+    expect(one('eligible').statuses.find(condition => condition.id === 'dazed')?.remaining).toBe(1);
+    expect(Effects.modifiers(one('eligible')).noActions).toBe(true);
+    expect(Effects.modifiers(one('eligible')).ac).toBe(armor);
+    expect(one('merlin').slots).toEqual(slots);
+  });
+  it('Magic Circle Against Chaos wards one ally for ten minutes per caster level', () => {
+    const content = new Content('magic-circle-chaos');
+    const caster = content.character('cleric', 'dori', 'fighters');
+    caster.level = 5; caster.hp = 300; caster.maxHp = 300;
+    caster.abilities.push('magic_circle_chaos');
+    caster.maxSlots = [0, 0, 1]; caster.slots = [0, 0, 1];
+    caster.prepared = [[], [], ['magic_circle_chaos']]; caster.ready = [[], [], ['magic_circle_chaos']];
+    const ally = content.character('warrior', 'bran', 'fighters');
+    ally.hp = 300; ally.maxHp = 300;
+    const enemy = content.character('warrior', 'g1', 'goblins');
+    const battle = new Battle({ id: 'magic-circle-chaos', combatants: [caster, ally, enemy], abilities: Content.abilities },
+      'magic-circle-chaos', 200);
+    for (let turn = 0; turn < 40 && battle.state.actor !== 'dori'; turn++) {
+      battle.step(battle.legalCommands().find(command => command.ability === 'wait') ?? battle.chosen());
+    }
+    const one = (id: string) => battle.state.combatants.find(f => f.id === id)!;
+    const ward = Content.abilities.find(ability => ability.id === 'magic_circle_chaos')!;
+    expect(ward.spell).toEqual({ tradition: 'divine', level: 3, domain: 'law', school: 'abjuration' });
+    expect(battle.legalCommands().filter(command => command.ability === 'magic_circle_chaos')
+      .map(command => command.target).sort()).toEqual(['bran', 'dori']);
+    const beforeAC = Fighting.armorClass(Effects.combatant(one('bran')));
+    const saves = ['fortitude', 'reflex', 'will'];
+    const beforeSaves = saves.map(kind => Effects.saveModifier(one('bran'), kind));
+
+    battle.step({ actor: 'dori', ability: 'magic_circle_chaos', target: 'bran' });
+
+    const warded = one('bran').statuses.find(condition => condition.id === 'warded_from_chaos');
+    expect(warded?.remaining).toBe(500);
+    expect(Fighting.armorClass(Effects.combatant(one('bran')))).toBe(beforeAC - 2);
+    expect(saves.map(kind => Effects.saveModifier(one('bran'), kind))).toEqual(beforeSaves.map(value => value + 2));
+    expect(Effects.modifiers(one('bran')).immune).toEqual(['charm']);
+    expect(one('dori').slots).toEqual([0, 0, 0]);
   });
 });

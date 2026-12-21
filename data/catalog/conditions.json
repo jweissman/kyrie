@@ -1,6 +1,16 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "dazed": {
+      "name": "Dazed",
+      "description": "The creature cannot act for a moment, but remains able to defend itself.",
+      "lifetime": "encounter",
+      "modifiers": { "noActions": true },
+      "begins": "{target} is dazed.",
+      "ends": "{target} shakes off the daze.",
+      "source": { "kyr": true, "srd35": "condition:dazed", "conversion": "srd35-westernesse-v1", "fidelity": "faithful",
+        "notes": "The SRD's Dazed: no actions for one round, with no penalty to Armor Class." }
+    },
     "dazzled": {
       "name": "Dazzled",
       "description": "Light swims before the eyes: attacks are one point less sure.",
@@ -572,6 +582,16 @@
         "fidelity": "adapted",
         "notes": "The SRD's Protection from Evil's ward (mission-22/srd-proving-cases.md, case 32): +2 to armour class by a deflection (Kyr's armour class descends, so ac -2), +2 to every save (the SRD's resistance bonus), and proof against charm (its mental control). Adapted: against every foe, where the SRD's is against the evil; it adds to Shield of Faith's deflection, where the SRD's two deflections do not stack."
       }
+    },
+    "warded_from_chaos": {
+      "name": "Warded from chaos",
+      "description": "A circle of order stands about them: two harder to hit, +2 to every save, and no voice can bend their will.",
+      "lifetime": "encounter",
+      "modifiers": { "ac": -2, "saveVersusAll": 2, "immune": ["charm"] },
+      "begins": "A circle of order forms around {target}.",
+      "ends": "The circle around {target} fades.",
+      "source": { "kyr": true, "srd35": "spell:magic-circle-against-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
+        "notes": "The SRD's Magic Circle Against Chaos ward: +2 deflection to AC, +2 saves, and protection from mental control. Kyr applies the ward against all foes; alignment and the barrier against summoned creatures are not modeled." }
     },
     "baned": {
       "name": "Baned",
