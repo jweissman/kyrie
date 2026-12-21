@@ -102,6 +102,10 @@ describe('the first town’s troubles', () => {
     const led = () => Undertakings.held(j.campaign).some(a => a.id === r('s1_rooke_aim_seal'));
     Placed.at(j, r('s1_manor_hall'));
     expect(led()).toBe(false);
+    expect(j.offers('Ask about the four crowns for the road')).toBe(false);
+    await j.play('Search here');
+    expect(Placed.holds(j, 'knows', 'party', r('s1_road_accounts'))).toBe(true);
+    expect(led()).toBe(false);
     await j.play('Ask about the four crowns for the road');
     expect(Placed.holds(j, 'knows', 'party', r('s1_rec_a'))).toBe(true);
     expect(Placed.holds(j, 'knows', 'party', r('s1_forged'))).toBe(false);

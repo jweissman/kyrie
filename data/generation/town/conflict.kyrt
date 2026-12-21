@@ -31,8 +31,10 @@
 // The receipt can be in the Hall's accounts instead of on public display. The other two villages
 // still have their copies, and the same grant proves the forgery whichever copy the company saw.
 --- receipt hall 1
-  Observe {t}_road_accounts at {t}_manor_hall when not {t}_rooke_end(party) and not knows(party, {t}_rec_a) "In the steward's open ledger, four crowns a hearth for the road.".
-  Topic {t}_receipt_accounts with {t}_manor_steward "Ask about the four crowns for the road" when not {t}_rooke_end(party) and not knows(party, {t}_rec_a) once {
+  Discovery {t}_road_accounts "The steward paid four crowns a hearth for the road." {
+    Found by searching {t}_manor_hall "A fresh entry in the steward's ledger. Four crowns a hearth for the road.".
+  }
+  Topic {t}_receipt_accounts with {t}_manor_steward "Ask about the four crowns for the road" when knows(actor, {t}_road_accounts) and not {t}_rooke_end(party) and not knows(party, {t}_rec_a) once {
     Says "'She marked three leaves with that seal.' The steward shows you the receipt. A wheel in lead, without a wing.".
     On discuss { Assert knows(actor, {t}_rec_a). }
   }
