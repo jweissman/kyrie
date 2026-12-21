@@ -14,9 +14,11 @@ import { Played } from './support/played';
 // an old man in a window on the landing and a young shepherd once he had joined; the mother a girl cutting a fish,
 // greeted in the brother's words and named by her full name ("'What is it?' says Jassin Galanodel").
 class Home {
+  // The kin life comes home to the drover's family: drawn from a library that holds the drover (OR-10361).
+  static readonly library = 'test/fixtures/drover/library.json';
   static async start() {
     const w = await WorldAssembler.assemble('mere', NodeBundleSource.shared,
-      { origin: 'kin', party: [{ name: 'Maud', raceId: 'dwarf', classId: 'cleric' }] });
+      { library: Home.library, origin: 'kin', party: [{ name: 'Maud', raceId: 'dwarf', classId: 'cleric' }] });
     const s = await PlaySession.start(w.path, 'mere', w.source), placed = w.report.placements.find(p => p.scenario === 'drover')!;
     return { w, s, town: placed.bindings.town! };
   }
@@ -71,7 +73,7 @@ describe('the family of one come home', () => {
   // is named by its people's names for their sex, none of the country's people's and not each other's.
   it('names a family by names of their own', async () => {
     const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared,
-      { origin: 'kin', party: [{ name: 'Maud', raceId: 'elf', classId: 'mage' }] });
+      { library: Home.library, origin: 'kin', party: [{ name: 'Maud', raceId: 'elf', classId: 'mage' }] });
     const s = await PlaySession.start(w.path, 'thorn', w.source);
     const name = (id: string) => s.campaign.module.entities.find(e => e.id === id)!.name.split(', ')[0]!;
     const [mother, brother] = [name('drover__wife'), name('drover__son')];

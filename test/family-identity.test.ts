@@ -14,12 +14,14 @@ import naming from '../data/generation/scenes/naming.json';
 // name to tell it apart), and Morgran himself had none. Their names come from one model: none a given name another of
 // them has, each called by what their people's family is known by (a family name, or a father's), the protagonist too.
 class Home {
+  // The kin life comes home to the drover's family: drawn from a library that holds the drover (OR-10361).
+  static readonly library = 'test/fixtures/drover/library.json';
   static async come(seed: string, people: string, as: 'she' | 'he', name?: string) {
-    const w0 = await WorldAssembler.assemble(seed, NodeBundleSource.shared, {});
+    const w0 = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { library: Home.library });
     // Unnamed, the name creation offers first, as the owner's Morgran was.
     const given = name ?? ProtagonistNames.drawn(w0.report.region, seed)[people]![as][0]!;
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
-      { origin: 'kin', party: [{ name: given, raceId: people as 'dwarf', classId: 'warrior', pronouns: as }] });
+      { library: Home.library, origin: 'kin', party: [{ name: given, raceId: people as 'dwarf', classId: 'warrior', pronouns: as }] });
     const own = (JSON.parse(await w.source.read(w.path)) as CampaignManifest).party![0]!.name!;
     const s = await PlaySession.start(w.path, seed, w.source);
     const called = (id: string) => s.campaign.module.entities.find(e => e.id === id)!.name.split(', ')[0]!;
