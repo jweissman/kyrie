@@ -529,6 +529,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: kyrie
+          fetch-depth: 2
           sparse-checkout: |
             /*
             !/assets/
@@ -544,8 +545,14 @@ jobs:
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - name: Measure the same carter conversation across corpus sizes
         run: |
+          cp src/presentation/passage-model.ts /tmp/experiment.ts
+          git show HEAD^:src/presentation/passage-model.ts > src/presentation/passage-model.ts
           bun scripts/quality/headroom.ts s0
+          mkdir /tmp/old-charts
+          mv /tmp/chart-*.json /tmp/old-charts/
+          cp /tmp/experiment.ts src/presentation/passage-model.ts
           bun scripts/quality/headroom.ts s0
+          for f in /tmp/old-charts/*.json; do cmp "$f" "/tmp/${f##*/}"; done
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"

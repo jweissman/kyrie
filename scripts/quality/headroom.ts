@@ -33,6 +33,10 @@ export class Headroom {
       const offered = performance.now();
       copy.choices();
       const end = performance.now();
+      if (i === 7) {
+        const path = '/tmp/chart-' + j.session.campaign.module.entities.length + '.json';
+        await Bun.write(path, JSON.stringify({ screen: copy.screen(), choices: copy.choices() }));
+      }
       if (i) {
         times.push(end - t);
         samples.push({ elapsed: end-t, offerMs: offered-t, choicesMs: end-offered, stages: Costs.said(Costs.since(mark)), parts: FrameParts.parts() });
@@ -52,7 +56,7 @@ export class Headroom {
       Object.assign(files, head.files);
       requests.push(AdventureHeads.request(country, head.bundle));
     }
-    FrameParts.instrument();
+
     const source = new OverlayBundleSource(base, files);
     console.log('HEADROOM', JSON.stringify({ seed, startMs: Math.round(started - t), startBytes,
       sourceMs: Math.round(performance.now() - begin), available: requests.length }));
