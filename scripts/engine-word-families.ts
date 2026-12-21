@@ -9,7 +9,7 @@ export interface Family { class: WordReadClass; why: string }
 export class EngineWordFamilies {
   static readonly families: Record<string, Family> = {
     'kind-by-name': { class: 'semantic', why: 'a kind read from a name or an id\'s naming convention (an installed '
-      + 'relation\'s <module>__, origin__, standing__, __opens, __shut, _u_notice_post, '
+      + 'relation\'s <module>__, origin__, standing__, __opens, __shut, '
       + '_traveller, a numbered band member, a tract\'s id, an epithet after a comma, inn '
       + 'and shrine, a spell of light, a level that rises): wants the kind declared where it is made' },
     'speech-by-words': { class: 'semantic', why: 'quotation marks in mixed prose still decide '
@@ -59,7 +59,6 @@ export class EngineWordFamilies {
     ['src/presentation/choice-price.ts', /endsWith\(fee\)/, 'shaping'],
     ['src/presentation/choice-wording.ts', / to \(\.\+\?\)\) to /, 'shaping'],
     ['src/presentation/choice-words.ts', /\(on\|for\|to/, 'shaping'],
-    ['src/presentation/company-bed.ts', /_u_notice_post/, 'kind-by-name'],
     ['src/presentation/company-bed.ts', /travel:/, 'requests'],
     ['src/presentation/company-knowledge.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/company-light.ts', /ModuleWriter\.call/, 'world-query'],
