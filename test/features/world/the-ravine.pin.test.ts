@@ -76,6 +76,14 @@ ${given}  }
     expect(t.gold.length).toBe(1);
   }, 10000);
 
+  it('leads from a search to the spider and the ladder without denying the way', async () => {
+    const t = await lighted();
+    take(t);
+    await t.play('Ask Mab to join', 'Search');
+    expect(t.glance.continuance).toEqual({ kind: 'step', witness: id('spider') + '/0:Attack' });
+    for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
+    expect(t.glance.continuance).toEqual({ kind: 'step', witness: 'exit:t__gallery' });
+  });
   it('climbs out by the service ladder, and closes the chain: a fight that pays and marks, the governor back, the count', async () => {
     const t = await start();
     const acts: string[] = [];
