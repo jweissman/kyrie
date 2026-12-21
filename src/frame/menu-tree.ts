@@ -126,8 +126,11 @@ export class MenuTree {
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
     const on = asked.focus.page ?? 0;
-    const place = menu && (asked.focus.asking && PlaceQuestion.asking({ ...frame, menu }, asked.focus.asking, on)
-      || PlaceQuestion.of({ ...frame, menu }, asked.focus.page ?? 0, asked.focus.owed));
+    // Only a settled fight reaches ofFocus. Go on keeps this very frame, so ask the resting rows and
+    // their depths now, even while the outcome is still on screen (OR-10331).
+    const rest = { screen: frame.screen, leaf: frame.leaf, menu };
+    const place = menu && (asked.focus.asking && PlaceQuestion.asking(rest, asked.focus.asking, on)
+      || PlaceQuestion.of(rest, on, asked.focus.owed));
     // What the scene tells, in order (OR-2413: SceneTold), for every client alike; asked of a fight's last frame too,
     // which the page goes on from (OR-9892, OR-9932: the toll-silver's coin, Morrow's yield, his riders' going and Aled
     // staying by his mill had been told nowhere after Go on), never of a fight still under way.

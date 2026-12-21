@@ -83,7 +83,13 @@ describe('what the scene tells', () => {
     t.look();
     const leaf = { ...t.leaf, exchange: { lines: [{ kind: 'fight', text: 'The fight is won over Captain Morrow.' },
       { kind: 'event', text: 'You gain 30 coin.' }], notes: [], tone: 'fight', held: true } } as unknown as Frame['leaf'];
-    const told = QuestionAsked.settle(t.session, { screen: t.screen, leaf, combat: { outcome: 'won' } } as Frame).told;
+    // Go on uses the outcome frame itself. All rows must already have their short and full labels (OR-10331).
+    const rest = asked(t, { leaf }).place;
+    expect(rest?.rows.length).toBeGreaterThan(0);
+    expect(asked(t, { leaf, combat: {} as Frame['combat'] }).place).toBeUndefined();
+    const { told, place } = asked(t, { leaf, combat: { outcome: 'won' } as Frame['combat'] });
+    expect(place?.depths).toEqual(rest?.depths);
+    expect(place?.rows).toEqual(rest?.rows);
     const happened = part(told, 'happened')!;
     expect(happened.lines.map(l => l.text)).toEqual(['You gain 30 coin.']);
   });
