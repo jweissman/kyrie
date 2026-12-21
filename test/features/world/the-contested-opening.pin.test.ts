@@ -12,7 +12,7 @@ import { Marks } from '../../../src/presentation/marks';
 import type { Campaign } from '../../../src/campaign/campaign';
 import type { CreatureStore } from '../../../src/creature-store';
 import { ModuleWriter } from 'kyr-lang';
-import { beaten, slipped, ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
+import { beaten, escapeMill, ambush, payMorrow, spent, pit, grate, aledFree, has, rolled, dark, lit, freed, below, armed } from '../../support/mill-journey';
 import { Walked } from '../../support/walked';
 import { Runner } from '../../../src/cli/runner';
 import { ChoiceList } from '../../../src/presentation/choice-list';
@@ -441,9 +441,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     async () => {
       const j = await begin('pufopude');
       await armed(j);
-      await rolled(j, 'pass', 'Slip out through the wheel-slot to the ford');
-      await spent(j, 'slip_out_through_the_wheel_slot_to_the_ford');
-      expect(slipped(j)).toBe(true);
+      await escapeMill(j, true);
       expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
       // Released: the drama is no longer the aim, and the origin's errand is the company's again.
       expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);
@@ -589,11 +587,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     const j = await begin('s0');
     await armed(j);
     await j.play('Cut the bell-rope');
-    await rolled(j, 'fail', 'Slip out through the wheel-slot');
-    await spent(j, 'slip_out_through_the_wheel_slot_to_the_ford');
-    expect([slipped(j), j.holds('witnessed', 'oubliette__captain', 'oubliette__flight')]).toEqual([false, true]);
-    // Met as a lost bout is: hauled out and pitched into the ford, the opening left, Aled to hang at noon.
-    expect(j.holds('knows', 'oubliette__captain', 'oubliette__ban')).toBe(true);
+    await escapeMill(j, false);
     expect(/oubliette_(pit|cellar|yard)$/.test(whereAt(j))).toBe(false);
     expect(j.latest).toContain('Rats in my wheel');
     expect((j.screen().aims ?? []).some(a => a.id.startsWith('oubliette__'))).toBe(false);

@@ -6,8 +6,6 @@ import type { Journey } from '../../src/session/journey';
 // The two ways through the mill grate and the company the player takes up to the yard.
 export const beaten = (w: World) => w.test(ModuleWriter.call('routed', 'oubliette__captain'))
   || w.test(ModuleWriter.call('routed', 'oubliette__riders')) || w.test(ModuleWriter.call('dead', 'oubliette__captain'));
-export const slipped = (j: Journey) => j.holds('receipt',
-  WorldReceipts.key('oubliette', 'slip_out_through_the_wheel_slot_to_the_ford'));
 export const pit = (j: Journey) => j.holds('at', 'party', 'region__s1_oubliette_pit');
 export const grate = (j: Journey, state: string) => j.holds('state', 'oubliette__pitgrate', `oubliette__${state}`);
 export const aledFree = (j: Journey) => j.holds('freedBy', 'oubliette__miller', 'party');
@@ -51,6 +49,18 @@ export const spent = async (j: Journey, declaration: string) => {
   expect(j.session.transcript.steps.length).toBe(count);
   expect(j.campaign.history.at(-1)).toBe(event);
   return event;
+};
+// The captain sees the failed escape. Only a successful escape earns the act's receipt.
+export const escapeMill = async (j: Journey, unseen: boolean) => {
+  const declaration = 'slip_out_through_the_wheel_slot_to_the_ford';
+  await rolled(j, unseen ? 'pass' : 'fail', 'Slip out through the wheel-slot to the ford');
+  const event = await spent(j, declaration);
+  const key = WorldReceipts.key('oubliette', declaration);
+  expect(j.holds('receipt', key)).toBe(unseen);
+  expect(j.holds('witnessed', 'oubliette__captain', 'oubliette__flight')).toBe(!unseen);
+  expect(j.holds('knows', 'oubliette__captain', 'oubliette__ban')).toBe(!unseen);
+  expect(EventDelta.of(event).changes).toContainEqual(unseen ? { sign: '+', name: 'receipt', args: [key] }
+    : { sign: '+', name: 'witnessed', args: ['oubliette__captain', 'oubliette__flight'] });
 };
 export const ambush = async (j: Journey, caught: boolean) => {
   const event = await spent(j, 'take_kell_as_he_steps_off_the_ladder');
