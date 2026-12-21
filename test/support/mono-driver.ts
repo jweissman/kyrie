@@ -202,6 +202,14 @@ export class MonoDriver {
     await Rail.earned(this.page, '.opens-talk');
     if (await this.page.locator('.opens-talk[aria-pressed="false"]').count()) { await this.click('.opens-talk'); }
   }
+  // Inspecting a thing replaces the explorer with its own page. Its rows keep their semantic ids,
+  // even when arming a dangerous act makes it the first row on that new page.
+  private async examined(id: string): Promise<boolean> {
+    const row = `.stage .thing .uses [data-choice=${JSON.stringify(id)}] >> visible=true >> nth=0`;
+    if (!await this.page.locator(row).count()) { return false; }
+    await this.click(row);
+    return true;
+  }
   // A choice found in what a place at rest opens: the way chosen in Go… and gone by; the thing whose pane holds it in
   // Look…; or Wait….
   private async opened(index: number, raised: string): Promise<boolean> {
@@ -215,6 +223,7 @@ export class MonoDriver {
     if (subject && resting) { await this.talk(); }
     if (subject && resting && await has(likeness)) {
       await this.click(likeness);
+      if (await this.examined(id)) { return true; }
       // Turning to someone is the whole of a choice to talk to them: the same id inside the conversation is its first
       // question (see Promoted.inside), which is not asked for them.
       if (/#talk$/.test(id) && (await this.inspect()).mode === 'talk') { return true; }
@@ -267,6 +276,7 @@ export class MonoDriver {
       if (part === 'look') {
         for (const row of await this.page.locator('.ah-row').all()) {
           await row.click();
+          if (await this.examined(id)) { return true; }
           if (await has(raised)) { await this.click(raised); return true; }
         }
       }
@@ -442,9 +452,14 @@ export class MonoDriver {
       return;
     }
     if (index < 0) { throw new Error(`No choice ${what}: ${state.choices.map(c => `${c.id} "${c.label}"`).join(' | ')}`); }
+    const chosen = state.choices[index]!.id;
     for (let again = 0; again < 2; again++) {
-      if (this.pointer || !await this.keyed(state, index)) { await this.tap(index); }
-      if ((await this.inspect()).armed !== state.choices[index]!.id) { return; }
+      const touched = state.mode === 'examine' && this.pointer && await this.examined(chosen);
+      if (!touched && (this.pointer || !await this.keyed(state, index))) { await this.tap(index); }
+      state = await this.inspect();
+      if (state.armed !== chosen) { return; }
+      index = state.choices.findIndex(c => c.id === chosen);
+      if (index < 0) { await this.pressAsked(chosen); return; }
     }
   }
   // Every row on offer, as the engine names it: the menu's, its sections', the place's question's and the acts drawn
