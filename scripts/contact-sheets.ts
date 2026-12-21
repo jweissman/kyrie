@@ -1,3 +1,4 @@
+import { shrineWalk } from './shrine-walk-trial';
 /// <reference lib="dom" />
 // Contact sheets of the app, for reviews of its composition and design alone (the owner, 20 November): every page a
 // player reaches in the first hour, pictured in the built site at a phone's size (390×844) and an upright iPad's
@@ -57,7 +58,7 @@ export class ContactSheets {
   // (OR-7190..7192); the encyclopedia by the owner's emblems, its book in both renderings and its pages apart
   // (OR-7170, OR-7171); the character's page with a company of one, three and five, hurt and at act II (OR-7410,
   // OR-7412); the sky instrument opened by lying back, to one who cannot read the stars and one who can (OR-9700).
-  static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
+  static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['shrine-trial', shrineWalk], ['rail', SheetRail.walk],
     ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
     ['oubliette', SheetOpenings.walkOubliette], ['collect', SheetOpenings.walkCollect], ['callings', SheetCallings.walk],
