@@ -97,7 +97,11 @@ describe('SRD fidelity rows', () => {
     expect(ghoul.hitDice).toEqual({ verdict: 'exact', ours: '2d12', theirs: '2d12' });
     expect(ghoul.attacks).toEqual({ verdict: 'exact', ours: '1d3 1d3 1d6', theirs: '1d3 1d3 1d6' });
     expect(CreatureFidelity.row('ghoul').attacks).toEqual({ verdict: 'differs', ours: '1d4', theirs: '1d3 1d3 1d6' });
-    expect(CreatureFidelity.row('rat').hitDice.verdict).toBe('orsino');
+    const rat = CreatureFidelity.row('rat');
+    expect(rat.hitDice).toEqual({ verdict: 'exact', ours: '1d8/4', theirs: '1d8/4' });
+    expect(rat.attacks).toEqual({ verdict: 'exact', ours: '1d3', theirs: '1d3' });
+    expect(rat.hit).toEqual({ verdict: 'exact', ours: '50%', theirs: '50%' });
+    expect(rat.damage).toEqual({ verdict: 'exact', ours: '1d3-4', theirs: '1d3-4' });
     expect(CreatureFidelity.row('golem/flesh').defences.verdict).toBe('exact');
   });
   it('reads a spell field by field, and a fault put back is seen', () => {
@@ -160,9 +164,8 @@ describe('SRD fidelity rows', () => {
     expect(SpellFidelity.row('cloudkill', 'cloudkill', coned).target.verdict).toBe('differs');
   });
   it('measures a blow\'s chance to hit SRD AC 15, and grades a row in structure, resolution and play identity', () => {
-    // 40 %, where it had been 20 %: a beast strikes at its proficiency and the better of its Strength and Dexterity
-    // (FixedStatBlock.natural), nearer the SRD's rat.
-    expect(CreatureFidelity.row('rat').hit).toEqual({ verdict: 'differs', ours: '40%', theirs: '50%' });
+    // The base rat's fixed attack bonus now matches the SRD's 50% chance against AC 15.
+    expect(CreatureFidelity.row('rat').hit).toEqual({ verdict: 'exact', ours: '50%', theirs: '50%' });
     const rows = [...SpellFidelity.rows(), ...CreatureFidelity.rows()];
     // Proved only where the concordance names a focused test: the SRD rat's, the long centipede's and the midden rat's
     // (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40, 42, 44, 45, 48 to

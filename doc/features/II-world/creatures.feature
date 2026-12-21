@@ -9,6 +9,11 @@ Feature: Creatures with lore
     In: what a skill tells of the foe
     Test: is told at the start by one who knows the kind: the dead by their rites
 
+  Scenario: The base rat has its SRD quarter Hit Die and signed bite
+    Spec: test/fixed-stat-block.test.ts
+    In: the SRD rat, a fixed stat block
+    Test: gives the base rat the SRD quarter Hit Die, one hit point and signed bite
+
   Scenario: a creature met has an entry with its habits, its weakness and its place in the world
     Wanted: a creature met has an entry with its habits, its weakness and its place in the world
     Toward: test/features/conflict/combat-and-stakes.pin.test.ts (Conflict › Creatures with lore: it.todo)
