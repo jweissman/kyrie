@@ -33,8 +33,8 @@ export class RegionRecruits {
     const tables = GenerationSetting.tables as unknown as { travellerCalling: { groups: Record<string, string[]> } };
     const pool = tables.travellerCalling.groups[region.terrain] ?? [];
     if (!pool.length) { return region; }
-    const order = new Draw(`${seed}:${RegionKey.of(region)}:callings`).shuffle(pool);
-    return { ...region, settlements: region.settlements.map((s, i) => ({ ...s, calling: order[i % order.length]! })) };
+    const dealt = Draw.deal(`${seed}:${RegionKey.of(region)}:callings`, pool, region.settlements.map(s => s.id));
+    return { ...region, settlements: region.settlements.map(s => ({ ...s, calling: dealt.get(s.id)! })) };
   }
   // Why the company has come, said as it arrives, as a module of its own so it stands apart from the town: each
   // member an old acquaintance sent word to, and what of. Nothing is a task: it is what they came for. It is said

@@ -1754,6 +1754,7 @@
     "test/small/key-acts-reached.test.ts": 1596,
     "test/small/key-in-hand.test.ts": 513,
     "test/small/key-labels.test.ts": 948,
+    "test/small/keyed-choice.test.ts": 2100,
     "test/small/keyed-draws.test.ts": 103,
     "test/small/keyed-list.test.ts": 394,
     "test/small/keyed-reads.test.ts": 1644,

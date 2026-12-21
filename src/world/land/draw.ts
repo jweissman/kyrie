@@ -44,6 +44,27 @@ export class Draw {
     const rank = new Map(list.map(n => [n, Draw.mix(Draw.seed(`${key}:${n}`))]));
     return [...list].sort((a, b) => rank.get(a)! - rank.get(b)! || a - b);
   }
+  // A candidate's place in a weighted draw by its own key alone (an exponential race: the least wins, each as likely
+  // as its weight), so that one added to or taken from the candidates moves no other's place (OR-10361).
+  static race(key: string, weight = 1): number {
+    return -Math.log((Draw.mix(Draw.seed(key)) + 0.5) / 4294967296) / Math.max(1e-9, weight);
+  }
+  // Options dealt to holders, each by its own id: none twice until every one is dealt. The holders take their turns in
+  // an order of their own and each takes the option it ranks first, so one option or holder added or taken moves only
+  // those that wanted it (OR-10361); dealt by position (holder i the i-th of a shuffle), one moved every other.
+  static deal(key: string, pool: readonly string[], holders: readonly string[]): Map<string, string> {
+    const dealt = new Map<string, string>(), options = [...new Set(pool)];
+    let left = new Set(options);
+    if (!options.length) { return dealt; }
+    for (const holder of [...holders].sort((a, b) => Draw.race(`${key}:${a}`) - Draw.race(`${key}:${b}`) || (a < b ? -1 : 1))) {
+      if (!left.size) { left = new Set(options); }
+      const best = [...left].reduce((x, y) => Draw.race(`${key}:${holder}:${y}`) < Draw.race(`${key}:${holder}:${x}`) ? y : x);
+      dealt.set(holder, best); left.delete(best);
+    }
+    return dealt;
+  }
+  // A whole number from 0 up to (not including) n, by the key alone.
+  static index(key: string, n: number): number { return Draw.mix(Draw.seed(key)) % n; }
   // murmur3's finaliser, so that keys alike but for their last characters are ranked far apart.
   private static mix(h: number): number {
     h = Math.imul(h ^ (h >>> 16), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);

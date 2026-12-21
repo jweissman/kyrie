@@ -22,16 +22,22 @@ type Beyond = NonNullable<NonNullable<Region['beyond']>[Border['side']]>;
 export class RegionBorders {
   static readonly template = KyrTemplates.parse(text);
   static lines(region: Region): string[] {
-    const marks = this.marks(region), borders = RegionGeography.atlas(region).borders ?? [];
-    return [...borders.flatMap((b, i) => this.border(b, region, marks[i % marks.length]!)), ...this.further(region)];
+    const borders = RegionGeography.atlas(region).borders ?? [], marks = this.marks(region, borders.map(b => b.side));
+    return [...borders.flatMap(b => this.border(b, region, marks.get(b.side)!)), ...this.further(region)];
   }
-  // The marks a country's borders draw from: the kingdom's first, then the land's, in an order of their own.
-  private static marks(region: Region): string[] {
-    const s = region.history?.successors;
+  // Each border's mark, by its side: the land's dealt to every side, and the kingdom's, where there is one, to the side
+  // whose turn comes first.
+  private static marks(region: Region, sides: string[]): Map<string, string> {
+    const s = region.history?.successors, key = `${RegionKey.of(region)}:borders`;
     const t = borders.terrain as Record<string, string[]>, k = borders.kingdom as Record<string, string[]>;
-    const land = new Draw(`${RegionKey.of(region)}:borders`).shuffle([...t[region.terrain] ?? [], ...t.plain!]);
-    const kingdom = s ? new Draw(`${RegionKey.of(region)}:borders:kingdom`).shuffle(k[s.kind] ?? []).slice(0, 1) : [];
-    return [...kingdom, ...land].map(m => m.replaceAll('{region}', region.name).replaceAll('{kingdom}', s?.name ?? region.name));
+    const marks = Draw.deal(key, [...t[region.terrain] ?? [], ...t.plain!], sides);
+    const kings = s ? k[s.kind] ?? [] : [];
+    if (kings.length && sides.length) {
+      const first = [...sides].sort((a, b) => Draw.race(`${key}:${a}`) - Draw.race(`${key}:${b}`))[0]!;
+      marks.set(first, kings[Draw.index(`${key}:kingdom`, kings.length)]!);
+    }
+    return new Map([...marks].map(([side, m]) => [side,
+      m.replaceAll('{region}', region.name).replaceAll('{kingdom}', s?.name ?? region.name)]));
   }
   static room(b: Border): string { return `edge_${b.side}`; }
   // The town a road out leaves from: where its road begins (see Roads.begun), which is the seat's own unless the road

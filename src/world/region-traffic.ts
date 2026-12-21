@@ -45,9 +45,9 @@ export class RegionTraffic {
   }
   // One traveller to a road, of the first six.
   private static travellers(region: Region): Traveller[] {
-    const roads = RegionGeography.roads(region), draw = new Draw(`${RegionKey.of(region)}:traffic`);
-    const kinds = draw.shuffle(Object.keys(this.kinds)), used = new Set<string>();
-    return roads.slice(0, 6).map((road, i) => this.traveller(region, road, kinds[i % kinds.length]!, used));
+    const roads = RegionGeography.roads(region).slice(0, 6), used = new Set<string>();
+    const kinds = Draw.deal(`${RegionKey.of(region)}:traffic`, Object.keys(this.kinds), roads.map(r => r.way));
+    return roads.map(road => this.traveller(region, road, kinds.get(road.way)!, used));
   }
   // What the people on the country's roads are called, who spend their nights at its inns.
   static names(region: Region): string[] { return this.travellers(region).map(t => t.name); }

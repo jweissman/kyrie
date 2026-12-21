@@ -16,13 +16,14 @@ import { ModuleSource } from './kyr-values';
 export class RegionThreads {
   static readonly template = KyrTemplates.parse(text);
   static lines(region: Region): string[] {
-    const options = new Draw(`${RegionKey.of(region)}:threads`).shuffle([...new Set(this.template.sections.map(s => s.option))]);
+    const options = Draw.deal(`${RegionKey.of(region)}:threads`, this.template.sections.map(s => s.option),
+      region.settlements.filter(s => !ReferenceSettlement.is(region, s)).map(s => s.id));
     const seats = RegionGeography.seats(region).filter(x => x.site.cell !== undefined && !x.site.work?.great
       && !x.site.work?.deep && !x.site.work?.imperial);
     // None in the reference game's town, thin and mundane (the owner, 26 November): no thread is drawn for it.
     return [ModuleSource.field({ field: 'measure', value: { name: 'heard_threads', types: ['group'], exclusive: false } },
-      '  Measure heard_threads(group).', { generator: 'threads', construct: 'Measure' }), ...region.settlements.flatMap((s, i) => ReferenceSettlement.is(region, s) ? [] : (() => {
-      const option = options[i % options.length]!, near = RegionRumours.nearest(region, s, seats)[0];
+      '  Measure heard_threads(group).', { generator: 'threads', construct: 'Measure' }), ...region.settlements.flatMap(s => ReferenceSettlement.is(region, s) ? [] : (() => {
+      const option = options.get(s.id)!, near = RegionRumours.nearest(region, s, seats)[0];
       const values = { t: s.id, town: s.name, kingdom: region.history?.successors.name ?? 'the old kingdom',
         deity: region.deity, ...near ? { site: near.site.id, sitename: near.site.name,
           where: RegionSites.where(near, region) } : {} };

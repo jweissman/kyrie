@@ -76,9 +76,9 @@ export class Renewal {
       Object.entries(r.imports).map(([k, v]) => [k, named.has(v.split('.')[0]!) ? `${named.get(v.split('.')[0]!)}.${v
         .split('.').slice(1).join('.')}` : v])) } : {} }));
   }
-  // The goings-on of the towns not drawn at the start, chosen one after another as the country's own draw chose (a
-  // stream of their own), each where the others were placed: those that need no site of their own, which would have
-  // had to stand in the land from the start.
+  // The goings-on of the towns not drawn at the start, chosen one after another in a rank of their own (OR-10361),
+  // each where the others were placed: those that need no site of their own, which would have had to stand in the land
+  // from the start.
   private static held(region: Parameters<typeof WorldAssembler.settle>[0], library: Entry[],
     at: { context: Record<string, string>; placements: Placement[]; seed: string; n: number }) {
     const placed = new Set(at.placements.map(p => p.scenario)), placements = [...at.placements];
@@ -87,7 +87,7 @@ export class Renewal {
       const open = library.filter(e => e.manifest.kind === 'town' && !placed.has(e.manifest.id)
         && Object.values(e.manifest.places).every(p => !p.site)
         && WorldAssembler.fits(e.manifest, at.context, region).fits);
-      const entry = WorldAssembler.choose(open, at.context, RandomStreams.key(at.seed, 'world', 'renewal', k));
+      const entry = WorldAssembler.choose(open, RandomStreams.key(at.seed, 'world', 'renewal'), new Map());
       if (!entry) { return undefined; }
       placed.add(entry.manifest.id);
       const placement = WorldAssembler.place(entry.manifest,
