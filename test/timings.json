@@ -2009,6 +2009,7 @@
     "test/small/reading-typed.test.ts": 1255,
     "test/small/readout-reads.test.ts": 1300,
     "test/small/receipt-timings.test.ts": 2444,
+    "test/small/record-frozen.test.ts": 1800,
     "test/small/recruit-priced.test.ts": 838,
     "test/small/recurrent-arcology.test.ts": 403,
     "test/small/reference-settlement.test.ts": 4013,
