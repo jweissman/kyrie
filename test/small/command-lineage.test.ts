@@ -1,3 +1,4 @@
+import { CommandRefused } from '../../src/campaign/command-refused';
 import { SituationCores } from '../../src/campaign/situation-cores';
 import { RecordBinding } from '../../src/campaign/record-binding';
 import { ModuleParser } from 'kyr-lang';
@@ -28,6 +29,20 @@ const yard = `Place yard "the yard" is room at 0, 0 outdoors. Place lane "the la
 const last = (t: Tiny) => t.campaign.history.at(-1)!;
 
 describe('a command\'s lineage', () => {
+  it('refuses a spent act by its unmet requirement without appending a second command', async () => {
+    const t = await Tiny.start(yard, { horizon: [] });
+    await Journey.of(t.session, true).play('Hush the dog');
+    const event = last(t), before = t.session.transcript.steps.length;
+    const key = event.action;
+    const refused = await t.session.command({ key }).catch((error: unknown) => error);
+    expect(refused).toBeInstanceOf(CommandRefused);
+    expect(refused).toMatchObject({ at: 'command', action: key, act: event.act,
+      reason: { kind: 'requires', unmet: { kind: 'not', value: { name: 't__quiet', args: ['t__dog'] } } } });
+    expect(() => t.campaign.execute(key)).toThrow(CommandRefused);
+    await expect(t.session.command({ key: 'missing' })).rejects.toMatchObject({ reason: { kind: 'not-offered' } });
+    expect(t.session.transcript.steps.length).toBe(before);
+    expect(last(t)).toBe(event);
+  });
   it('finds a core by declaration and installation even when the phase words disagree', async () => {
     const t = await Tiny.start(yard.replace('of gate resolved', 'of party resolved')
       .replace('of dog resolved', 'of party resolved'), { horizon: [] });

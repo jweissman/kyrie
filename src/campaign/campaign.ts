@@ -21,7 +21,7 @@ import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
+import { ActionTime } from './action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandRefused } from './command-refused'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { EventDelta } from './event-delta';
 
 export type { ModuleStatus, CampaignState, NpcDecision, CampaignSave, CampaignEvent } from './campaign-types'; import type { CampaignState, CampaignSave, CampaignEvent, Dated, Restored } from './campaign-types';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -260,7 +260,7 @@ export class Campaign implements WatchHost {
   private action(id: string, via: ExecutionContext): Operator {
     // Its own schema alone grounded, not every action of the world (OR-725).
     const action = structuredClone(this.asked(g => g.one(this.world, this.player, this.operators, id)));
-    if (!action) { throw Crossing.withheld(this, id) ?? new Error(`Unavailable campaign action: ${id}`); }
+    if (!action) { throw Crossing.withheld(this, id) ?? CommandRefused.of(this, id, 'campaign action'); }
     this.crossing.bound(this, action, via);
     return action;
   }

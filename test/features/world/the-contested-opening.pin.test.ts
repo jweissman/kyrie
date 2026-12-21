@@ -1,3 +1,4 @@
+import { EventDelta } from '../../../src/campaign/event-delta';
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { StockOpenings } from '../../../src/world/stock-openings';
@@ -622,7 +623,19 @@ describe('the oubliette\'s yard, as told', () => {
     };
     const j = await begin('s0');
     await armed(j);
-    await j.play('Cut Aled Hale loose', 'Cut the bell-rope', 'Up to the mill yard');
+    await j.play('Cut Aled Hale loose');
+    const rescue = j.campaign.history.at(-1)!, count = j.session.transcript.steps.length;
+    expect(rescue.act).toEqual(expect.objectContaining({ installation: 'oubliette',
+      declaration: 'cut_aled_hale_loose_from_the_wheel_shaft' }));
+    expect(rescue.lineage?.resolved?.map(r => r.incident)).toContain('miller');
+    expect(EventDelta.of(rescue).changes).toContainEqual({ sign: '+', name: 'freedBy',
+      args: ['oubliette__miller', 'party'] });
+    expect(aledFree(j)).toBe(true);
+    await expect(j.session.command({ key: rescue.action })).rejects.toMatchObject({
+      kind: 'unavailable', act: rescue.act, reason: { kind: 'requires' } });
+    expect(j.session.transcript.steps.length).toBe(count);
+    expect(j.campaign.history.at(-1)).toBe(rescue);
+    await j.play('Cut the bell-rope', 'Up to the mill yard');
     once(j.latest.split('\n').at(-1)!);
     const k = await begin('s0');
     await freed(k);

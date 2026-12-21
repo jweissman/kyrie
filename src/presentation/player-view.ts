@@ -1,3 +1,4 @@
+import { CommandRefused } from '../campaign/command-refused';
 import type { Names } from './known-names';
 import { PresentedNames } from './presented-names';
 import { EventDelta } from '../campaign/event-delta';
@@ -209,7 +210,7 @@ export class PlayerView {
     const match = id === undefined ? undefined : rows.find(c => c.choice.id === id);
     if (match) { return match.action.id; }
     if (PlayerRevision.of(campaign).offered.some(a => a.id === command)) { return command; }
-    throw Crossing.withheld(campaign, command) ?? new Error(`Unavailable command: ${command}`);
+    throw Crossing.withheld(campaign, command) ?? CommandRefused.of(campaign, command, 'command');
   }
   private static lasting(statuses: { id: string; remaining: number; clock?: string }[]):
     { lasting?: Record<string, number> } {
