@@ -14,7 +14,7 @@ export class LandingEvidence {
       if (!/\.(kyrt?|json|ts)$/.test(p) || p.endsWith('.d.ts')) { return false; }
       const layer = Layers.of(p);
       return layer === 'player' || layer === 'runtime' || layer === 'lang' || p.startsWith('data/')
-        || /^src\/(world|canon|blows)\//.test(p);
+        || /^(src\/(world|canon|blows)|web\/(engine|reader))\//.test(p);
     });
   }
   static complete(sha: string, run: Run, jobs: Job[]): boolean {
