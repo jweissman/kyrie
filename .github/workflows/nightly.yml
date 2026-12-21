@@ -102,6 +102,21 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      - name: Compare snapshots, screens and narration
+        run: bun test test/screen-oracle.test.ts
+      - name: Compare perceptions throughout the golden walk and the continuity census
+        run: bun scripts/performance/perceive-oracle.ts
+      - name: Interleave the golden walk before and after the perception changes
+        env:
+          WALKS: 1
+          PARTS: src/presentation/glance.ts:Glance:of,src/presentation/glance.ts:Glance:reading,src/presentation/glance.ts:Glance:ways,src/presentation/company-light.ts:CompanyLight:of,src/presentation/leads-on.ts:LeadsOn:told,src/presentation/aim-lead.ts:AimLeading:of,src/presentation/aim-leads.ts:AimLeads:advances,src/presentation/aim-aside.ts:AimAside:reading,src/presentation/known-ways.ts:KnownWays:graph,src/presentation/player-view.ts:PlayerView:observe,src/presentation/player-revision.ts:PlayerRevision:of
+        run: |
+          cp -a . ../before
+          git archive 2c3247a5c598785c9ccdb10ee03439e063cb4880 src | tar -x -C ../before
+          for tree in ../before . . ../before; do
+            echo "Walk in $tree"
+            (cd "$tree" && bun scripts/performance/still-turns.ts)
+          done
       - run: bun run quality
         env: { GH_TOKEN: "${{ github.token }}" }
       - uses: actions/upload-artifact@v4
