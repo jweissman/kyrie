@@ -2,7 +2,7 @@ import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
 import { Valuable } from '../campaign/valuable';
 import type { Campaign } from '../campaign/campaign';
-import { type Call, type Operator, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { Telling, type Moved } from './telling';
 import { PlayerView, type PlayerSnapshot } from './player-view';
@@ -139,6 +139,9 @@ export class Knowing {
   // the company itself, of what is in view, of a place it has been, or of what it knows of. One of something unseen
   // (a letter inside a shut chest) it cannot.
   foresees(call: Call): boolean {
+    // A one-shot event checks its own receipt. Its key is a rule identity, not an unseen object.
+    // The place and all the other conditions of its teaching still have to be in reach.
+    if (WorldReceipts.is(call) && call.ofRule !== undefined) { return true; }
     const of = call.args[0];
     return of === undefined || of.startsWith('?') || this.inView.has(of) || this.visited.has(of) || this.knows(of);
   }

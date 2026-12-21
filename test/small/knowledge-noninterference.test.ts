@@ -1,3 +1,4 @@
+import { Knowing } from '../../src/presentation/knowing';
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Runner } from '../../src/cli/runner';
@@ -20,6 +21,18 @@ const frame = (t: Tiny) => JSON.stringify([t.look().screen, t.leaf, new Runner(t
 const pair = (a: string, b: string) => Promise.all([Tiny.start(a, { horizon: ['probing'], party }), Tiny.start(b, { horizon: ['probing'], party })]);
 
 describe('two worlds the company cannot tell apart', () => {
+  it('foresees a visible event teaching once even though its receipt names no visible entity', async () => {
+    const t = await Tiny.start(yard + `
+      Relation rung(group).
+      Entity lesson: fact "The hour bell calls the watch.".
+      Action ring(actor: group) "Ring the bell" { Requires true. On success { Assert rung(actor). } }
+      Event bell at yard when rung(party) "The watch answers." teaches lesson.
+    `, { horizon: [], party });
+    const ring = () => t.campaign.offered().find(a => a.id.startsWith('t__ring'))!;
+    expect(Knowing.of(t.campaign).taught(ring())).toEqual(['t__lesson']);
+    await t.perform('t__ring');
+    expect(Knowing.of(t.campaign).taught(ring())).toEqual([]);
+  });
   it('a hidden person: someone beyond a door not yet opened, and someone there unseen', async () => {
     const mag = `
       Person mag "Mag Tolley" at shed { Role "the carter". Ancestry human. Peaceable. Pronouns she. }
