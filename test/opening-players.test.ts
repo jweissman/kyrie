@@ -197,7 +197,6 @@ describe('the oubliette\'s promises', () => {
 // lives: CI's suite and the night's.
 const begin = async (): Promise<Journey> =>
   (await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud', '--opening', 'oubliette']))).journey;
-const has = (j: Journey, flag: string, ...args: string[]) => j.holds(`oubliette__${flag}`, ...args.length ? args : ['party']);
 const at = (j: Journey, who: string) => j.campaign.world.one('at', who);
 const breach = (j: Journey) => {
   const g = Glanced.of(j.session); return GoldRounds.breach(j.campaign, g.glance, g.screen);
@@ -291,7 +290,7 @@ describe("the oubliette's knot", () => {
     expect(j.offers('Attack')).toBe(true);
     await fight(j, broken);
     expect(beaten(j.campaign.world)).toBe(true);
-    expect(has(j, 'feud', 'oubliette__captain', 'party')).toBe(true);
+    expect(j.holds('toldBy', backer, 'oubliette__riders', 'oubliette__freed_mill')).toBe(true);
     resolved(j);
     expect(broken).toEqual([]);
     // Whom he answers to (OR-9160): the store-keeper of the town, who paid for the ride, will not deal with the
