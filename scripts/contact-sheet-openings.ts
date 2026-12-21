@@ -101,7 +101,7 @@ export class SheetOpenings {
     const w = new SheetOpenings(page, driver, SheetWalks.camera(run, page, opening.id, driver),
       { size: SheetWalks.label(run), opening });
     for (const [name, caption] of opening.steps) {
-      if (!await w.cam.step(name, caption, async () => { await w.act(name); w.logged(name); })) { break; }
+      if (!await w.cam.step(name, caption, async () => { await w.act(name); await w.logged(name); })) { break; }
     }
     await page.close();
   }
@@ -114,8 +114,13 @@ export class SheetOpenings {
       await this.d.choose('Climb to the grate');
     }
   }
-  private logged(said: string) {
-    console.log(`  ${this.at.opening.id} ${this.at.size} ${said}: ${Math.round(performance.now() - this.began)} ms from Begin`);
+  private async logged(said: string) {
+    const time = Math.round(performance.now() - this.began);
+    const { aims, glance } = await this.d.inspect();
+    const followed = aims?.filter(a => a.followed).map(a => a.id);
+    const gold = glance?.acts.filter(a => a.continues).map(a => a.choice);
+    console.log(`  ${this.at.opening.id} ${this.at.size} ${said}: ${time} ms from Begin`,
+      JSON.stringify({ followed, gold, frontier: glance?.frontier }));
   }
   private async heap(): Promise<void> {
     const d = this.d;
