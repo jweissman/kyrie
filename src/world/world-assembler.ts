@@ -8,6 +8,7 @@ import type { BundleSource } from '../campaign/bundle-source'; import type { Bun
 import { OverlayBundleSource } from '../campaign/overlay-bundle-source'; import { Expressions } from '../rules/expressions';
 import { GenerationSetting } from '../canon/generation-setting';
 import { Overlays } from '../overlays';
+import { Draw } from './land/draw';
 import { PlaceNames } from './place-names';
 import { RegionPeoples } from './region-peoples';
 import { RegionEcology } from './region-ecology';
@@ -79,7 +80,7 @@ export interface WorldReport {
 export interface Entry { path: string; manifest: ScenarioManifest; named?: string[] }
 
 // Builds a playable campaign from a seed: Deem generates the region; scenarios are selected by the contexts they
-// declare (a Deem select over the library); each is bound to the region's places, given any sites it needs, and
+// declare and weighted by identity; each is bound to the region's places, given any sites it needs, and
 // spread by word of mouth. The result is an ordinary campaign manifest over generated and authored modules.
 // (The countries a player's starts keep: CountryCache.)
 export class WorldAssembler {
@@ -210,7 +211,7 @@ export class WorldAssembler {
       if (placed) { placements.push(placed); }
     }
     for (const [kind, rounds] of [['adventure', at.rounds[0]], ['town', at.rounds[1]]] as const) {
-      for (let round = 0; round < rounds; round++) {
+      for (let round = 0; round < rounds;) {
         const open = library.filter((e, i) => (e.manifest.kind ?? 'adventure') === kind && eligibility[i]!.fits
           && (count.get(e.manifest.id) ?? 0) < (e.manifest.instances ?? 1)
           && this.placeable(e.manifest, region, claimed));
@@ -218,9 +219,9 @@ export class WorldAssembler {
         if (!chosen) { break; }
         const n = (count.get(chosen.manifest.id) ?? 0) + 1;
         const placement = this.place(chosen.manifest, { n, region, claimed, seed: at.seed, rid: at.rid, placements });
-        // One that cannot be placed here is not tried again here.
+        // Exclude an impossible story and retry the same draw without spending a slot.
         count.set(chosen.manifest.id, placement ? n : Infinity);
-        if (placement) { placements.push(placement); }
+        if (placement) { placements.push(placement); round++; }
       }
     }
     // Standing stories and recurrent dungeon families use unclaimed ground after the ordinary draw.
@@ -316,33 +317,31 @@ export class WorldAssembler {
     return Promise.all([...sent, ...StrategicAtlas.goings(region)].map(s => StoryPeople.entry(base, base.resolve(s))));
   }
   static library(base: BundleSource, index: string): Promise<Entry[]> { return StoryPeople.library(base, index); }
-  // Context fit, decided by the same Deem selection the assembler uses, and whether its sites can exist here.
+  private static matches(s: ScenarioManifest, context: Record<string, string>): boolean {
+    return Object.entries(s.context ?? {}).every(([k, values]) => !(k in context) || values.includes(context[k]!));
+  }
+  // Context fit and whether the sites the scenario needs can exist here.
   static fits(s: ScenarioManifest, context: Record<string, string>, region: Region) {
-    if (!this.choose([{ path: '', manifest: s }], context, 'fit')) {
+    if (!this.matches(s, context)) {
       const wants = Object.entries(s.context ?? {}).map(([k, v]) => `${k} ${v.join('/')}`).join(', ');
       return { fits: false, why: `wants ${wants}` };
     }
     return this.placeable(s, region, new Set()) ? { fits: true } : { fits: false, why: 'no site it needs can stand here' };
   }
-  // One weighted pick among scenarios whose declared contexts include the region's: a Deem select over a table.
+  // A scenario's rank belongs to its id and this draw alone (OR-10361). A new entry
+  // can win the slot, but cannot change the order of any of the old candidates.
   static choose(open: Entry[], context: Record<string, string>, seed: string): Entry | undefined {
-    // Deem is asked only to weigh scenarios that fit; asked to choose among none, it complains before it fails.
-    open = open.filter(e => Object.entries(e.manifest.context ?? {})
-      .every(([k, v]) => !(k in context) || v.includes(context[k]!)));
-    if (!open.length) { return undefined; }
-    const keys = Object.keys(context);
-    const rows = open.map(e => ({ _key: e.manifest.id,
-      ...(e.manifest.weight && e.manifest.weight > 1 ? { __weight: e.manifest.weight } : {}),
-      ...Object.fromEntries(Object.entries(e.manifest.context ?? {})
-        .map(([k, v]) => [`_${k}`, Object.fromEntries(v.map(x => [x, true]))])) }));
-    // Deem's negation binds loosely, so each clause is parenthesized.
-    const predicate = keys.map(k => `((!dig(#__it, "_${k}")) || dig(#__it, "_${k}", #${k}))`).join(' && ');
-    const setting = Content.settingWith({ scenarioLibrary: { discriminator: 'any', groups: { default: rows } } } as never,
-      { scenario_choice: { __no_id: true, _pick: `=select(scenarioLibrary, default, '${predicate}')`, id: "=dig(#_pick, '_key')" } } as never);
-    try {
-      const id = new Content(seed, setting).generate('scenario_choice', context).id;
-      return open.find(e => e.manifest.id === id);
-    } catch (error) { return WorldAssembler.none(error); }
+    let chosen: Entry | undefined, best = Infinity;
+    for (const entry of open) {
+      const s = entry.manifest;
+      if (!this.matches(s, context)) { continue; }
+      const score = Draw.race(RandomStreams.key(seed, 'candidate', s.id), Math.max(1, s.weight ?? 1));
+      if (!chosen || score < best || (score === best && s.id < chosen.manifest.id)) {
+        chosen = entry;
+        best = score;
+      }
+    }
+    return chosen;
   }
   // Nothing fitting is no choice; any other failure of the setting (a table broken, a function unknown) is said, never
   // a scenario quietly left out of the world (ARV-M8).

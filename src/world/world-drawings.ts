@@ -71,7 +71,7 @@ export class WorldDrawings {
     return JSON.stringify([seed, a.library ?? null, a.scenarios ?? null, a.towns ?? null, a.region ?? null,
       a.standing ?? null, a.chain ?? null]);
   }
-  // Deem draws the region; the scenarios that fit it are chosen (a Deem select over the library) and placed.
+  // Deem draws the region; the scenarios that fit it are chosen by weighted rank and placed.
   private static async draw(seed: string, base: BundleSource, ask: Ask): Promise<Drawing> {
     const region = WorldAssembler.region(seed, [0, 0], ask.region);
     region.further = Countries.further(region, seed); region.chain = ask.chain;

@@ -37,6 +37,13 @@ export class Draw {
     }
     return entries.at(-1)![0];
   }
+  // Weighted rendezvous sampling. Each candidate has its own exponential draw with rate
+  // equal to its weight. The smallest wins with probability weight / total weight.
+  // The midpoint of a 32-bit bucket keeps both zero and one out of the logarithm.
+  static race(key: string, weight: number): number {
+    const unit = (this.mix(this.seed(key)) + 0.5) / 4294967296;
+    return -Math.log(unit) / weight;
+  }
   // The stretches (or any numbered things) in the order of a draw of each one's own, by key and number, so that one
   // added to or taken from the list moves no other (AR-17: a province added re-seeded every world's wild, because the
   // whole list was shuffled). The order of the list given does not matter.
