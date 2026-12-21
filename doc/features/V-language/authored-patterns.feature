@@ -145,3 +145,77 @@ Feature: Generated stories that play authored patterns with local people, places
       and equality across the CLI and bundled browser source. The compiler digest changed for 76 files.
       Omitting the added input field reproduced every prior hash.
     When: M22-beta, Instruments
+
+  @OR-10360 @P1 @requirement
+  Scenario: The corpus word budget leaves room for gamma's content
+    Wanted: The corpus reads 1,581,891 words against a budget of 500,000 and test/small/corpus-words fails any
+      increase, so no situation, person or adventure can be added without pruning first: the prune (OR-9211) done to
+      its budget, or the budget ruled anew by the owner, before gamma's expansion begins | the authoring guide's
+      walk-through, 28 December (doc/dev/authoring.md; gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10361 @P2 @defect
+  Scenario: A scenario added to the library moves no other world's draws
+    Wanted: Adding one scenario (the walk-through's cart in the ditch) to library.json reshuffled world 2: its den
+      gone, its wild sites renumbered. Placement draws are keyed by stable identity (AGENTS.md's standing ruling),
+      so one entry added moves only where it is itself placed | the authoring guide's walk-through, 28 December
+      (doc/dev/authoring.md; gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10362 @P2 @defect
+  Scenario: The world canary runs on a change to the scenarios
+    Wanted: scripts/test-changed's moving pattern leaves data/scenarios/ out, so a library entry, which moves
+      worlds, triggers no canary walk | the authoring guide's walk-through, 28 December (doc/dev/authoring.md;
+      gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10363 @P2 @requirement
+  Scenario: A thing's change serves a situation's incident
+    Wanted: A Thing's Change that writes what an incident's resolution reads does not count as serving it for
+      `after` (SituationOrder.serve reads Actions alone); the walk-through rewrote it as an Action. Either a Change
+      serves, or the manual says plainly that it does not | the authoring guide's walk-through, 28 December
+      (doc/dev/authoring.md; gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10364 @P2 @defect
+  Scenario: inspect --why command never takes a step for its target
+    Wanted: Given a campaign, `kyrie inspect --why command` takes the first step as its target and silently drops it
+      unless a `-` stands before the steps | the authoring guide's walk-through, 28 December (doc/dev/authoring.md;
+      gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10365 @P2 @requirement
+  Scenario: A scene script declares its company and its relations
+    Wanted: A standalone .scene's `company:` front matter makes no company for `scene play` ("No player view"), and
+      a scene declares a relation only through the undocumented `flags:`; the `script clauses` advice fires on
+      Stakes lines written in the dialect's own syntax | the authoring guide's walk-through, 28 December
+      (doc/dev/authoring.md; gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10366 @P2 @defect
+  Scenario: A speaker named by a common noun is not capitalised as a name
+    Wanted: The cast "the carter" was told as "says Carter": a common noun taken for a proper name | the authoring
+      guide's walk-through, 28 December (doc/dev/authoring.md; gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10367 @P2 @requirement
+  Scenario: verify and the checklist cover situations, goings-on and kits
+    Wanted: `bin/kyrie verify` and doc/authoring/checklist.md cover adventures alone; a situation, a going-on or a
+      kit has no such check | the authoring guide's walk-through, 28 December (doc/dev/authoring.md; gamma's
+      evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5
+
+  @OR-10368 @P2 @defect
+  Scenario: A road's description is not a list of thirty plants
+    Wanted: In world 2, the way at s1_s4_way is described in about thirty sentences of plants | the authoring
+      guide's walk-through, 28 December (doc/dev/authoring.md; gamma's evidence)
+    Status: open (28 Dec)
+    When: M22-beta, r5

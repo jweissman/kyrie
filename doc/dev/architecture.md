@@ -6,8 +6,8 @@ where to look when you want to change something. It was checked against the code
 and the code disagree, the code wins, and the footnotes at the end say where.
 
 Read [AGENTS.md](../../AGENTS.md) first: it holds the owner's standing rulings, and this guide explains the code that
-carries them out. Two companion guides are written beside this one: `doc/dev/workflow.md` (testing, landing, the
-register, CI) and `doc/dev/authoring.md` (Kyr, scene scripts, data, Deem). The language has its own books in
+carries them out. Two companion guides are written beside this one: [workflow.md](workflow.md) (testing, landing, the
+register, CI) and [authoring.md](authoring.md) (Kyr, scene scripts, data, Deem). The language has its own books in
 [packages/kyr-lang](../../packages/kyr-lang/README.md).
 
 A note on reading the code: almost every class opens with a long comment that says why it exists, and it usually
@@ -499,7 +499,7 @@ refuses if play goes somewhere else.
 | I want to change… | Start in |
 |---|---|
 | the language: a form, the grammar, lowering | `packages/kyr-lang/src` (`*.ohm`, `module-parser.ts`, `scene-lowering.ts`, `semantic-lowering.ts`); see its README |
-| a place, person, adventure, rule every world needs | Kyr under `data/` (see `doc/dev/authoring.md`); `data/rules`, `data/imbar` |
+| a place, person, adventure, rule every world needs | Kyr under `data/` (see [authoring.md](authoring.md)); `data/rules`, `data/imbar` |
 | how modules install and are namespaced | `src/campaign/campaign-assembly.ts`, `module-bundle.ts`, `module-namespace.ts`, `canon-install.ts` |
 | the generated country | `src/world/world-assembler.ts`, `src/world/compose/`, `src/world/deep/` (the first dungeon), `data/generation` |
 | what an act does, time and the watch | `src/campaign/campaign.ts` (`complete`), `watch-loop.ts`, `campaign-tick.ts`, `journey.ts` |
@@ -520,7 +520,7 @@ refuses if play goes somewhere else.
 | saves and replay | `src/campaign/campaign.ts` (`save`, `restore`), `src/session/digest.ts`, `web/engine/kept-game.ts` |
 | a cache | section 5, and add it to an oracle |
 | start time | `src/costs.ts`, `scripts/quality/walk-timings.ts`, `src/session/start-snapshots.ts` |
-| tests, landing, the register | `doc/dev/workflow.md`; [verification.md](../architecture/verification.md) |
+| tests, landing, the register | [workflow.md](workflow.md); [verification.md](../architecture/verification.md) |
 
 Before adding engine code for one module, check whether a general construct is missing. If a client seems to need
 a decision, the engine is missing a hint.

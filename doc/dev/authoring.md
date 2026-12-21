@@ -8,8 +8,8 @@ differences.
 
 The tie-breaker for every choice is the doctrine ([DOCTRINE.md](../design/DOCTRINE.md)): does this help the player
 forget the interface and become interested in what happens next? For the current priorities, see
-[STATUS.md](../STATUS.md). For how a change is tested, gated and landed, see `doc/dev/workflow.md`. For how the
-engine is built, see `doc/dev/architecture.md`.
+[STATUS.md](../STATUS.md). For how a change is tested, gated and landed, see [workflow.md](workflow.md). For how the
+engine is built, see [architecture.md](architecture.md).
 
 **Read this first: the corpus has a word budget.** Everything a player can read (Kyr strings, scene speech, labels,
 told lines) is counted by `bun scripts/corpus-words.ts`. The budget is 500,000 words, and the corpus holds about
@@ -497,7 +497,7 @@ names, repeats, tests, traces and reach, and keeps each kind of evidence apart (
 - Pay only for the semantics under test: a Tiny fragment for a rule, a probe campaign for a module, a generated world
   only for placement.
 - Every new spec lands with its kept time in `test/timings.json` in the same commit, and no push-lane spec may take
-  over ten seconds. See `doc/dev/workflow.md`.
+  over ten seconds. See [workflow.md](workflow.md).
 
 ## 11. A worked walk-through: a cart in the ditch
 

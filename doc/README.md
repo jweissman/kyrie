@@ -18,6 +18,7 @@ Start here. Each is current, checked against the code, and lists the older notes
 |---|---|
 | [dev/architecture.md](dev/architecture.md) | how the engine works: the layers, from Kyr source to a campaign, one command's life, the projection, incremental computation, the clients, persistence |
 | [dev/workflow.md](dev/workflow.md) | how work is done: the inner loop, the lanes and what each runs, ratchets and gates, landing, the register, cold play, and the rules learned, each marked enforced or only written |
+| [dev/authoring.md](dev/authoring.md) | how content is made: where it lives, Kyr for authors, the scene dialect, Situations, talk, generation, voice, testing content cheaply, and a walk-through run end to end |
 
 ## The game and its design
 

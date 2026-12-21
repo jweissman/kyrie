@@ -8,7 +8,7 @@ hard way. Each rule is marked by whether a mechanism enforces it or whether it i
 The owner's standing rulings are in [AGENTS.md](../../AGENTS.md), and they win over this guide. Where a note and a
 script disagree, this guide follows the script and says so. What is current (the slice's defects, the nightly's
 readings) is in [STATUS.md](../STATUS.md) and the planning views, never here. The engine is described in
-`doc/dev/architecture.md`, and Kyr, data and Deem in `doc/dev/authoring.md`.
+[architecture.md](architecture.md), and Kyr, data and Deem in [authoring.md](authoring.md).
 
 Every command below was run in a fresh worktree on 21 December 2026 unless it says otherwise. Long suites, browsers
 and world walks were not run; their behaviour is read from the scripts.
