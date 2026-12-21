@@ -48,6 +48,17 @@ describe('haystack', () => {
     expect(sources.every(r => r.valid)).toBe(true);
   });
 
+  it('recognizes the two gated CI suites without admitting an always skipped suite', () => {
+    const calls = FeatureCoverage.calls(`
+      describe.skipIf(!process.env.KYRIE_BROWSER)('browser', () => {});
+      describe.skipIf(!process.env.KYRIE_IMAGES)('plates', () => {});
+      describe.skipIf(true)('never', () => {});
+      it.skip('missing', () => {});
+    `);
+    expect(calls.map(c => c.words)).toEqual(['browser', 'plates', 'missing']);
+    expect(calls.at(-1)?.how).toBe('skip');
+  });
+
   it('reads literal parameterized pins as their executable case names', () => {
     const calls = FeatureCoverage.calls(`it.each([[1280, 800], [390, 844]] as const)(
       'at %i by %i it holds', (width, height) => width + height);`);

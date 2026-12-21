@@ -66,7 +66,10 @@ export class FeatureCoverage {
         }
       } catch { /* A dynamic table is not a quasi-static declaration; the ordinary parser leaves it unproved. */ }
     }
-    const re = new RegExp('\\b(describe(?:\\.\\w+)?|it|test)(\\.(?:todo|failing|skip|only|if\\([^)]*\\)))?\\(\\s*'
+    // CI turns on these two lanes explicitly. Recognize their suite names without treating an
+    // arbitrary skipIf condition as a proof or changing a test's own skip status.
+    const lane = String.raw`\.skipIf\(\s*!process\.env\.KYRIE_(?:BROWSER|IMAGES)\s*\)`;
+    const re = new RegExp('\\b(describe(?:' + lane + '|\\.\\w+)?|it|test)(\\.(?:todo|failing|skip|only|if\\([^)]*\\)))?\\(\\s*'
       + '((?:([\'"`])(?:\\\\.|(?!\\4).)*\\4\\s*\\+?\\s*)+)', 'g');
     for (const m of text.matchAll(re)) {
       const parts = [...m[3]!.matchAll(/(['"`])((?:\\.|(?!\1).)*)\1/g)].map(p => p[2]!.replace(/\\(.)/g, '$1'));
