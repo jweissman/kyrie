@@ -42,7 +42,7 @@ export class AimStandOracle {
     const here = screen.place.id;
     return { here, ways: screen.exits.map(e => {
       const barred = !e.acts.some(a => a.moves && !a.disabled) && (!!e.blocked || e.acts.some(a => a.disabled));
-      const bars = barred ? KnownWays.bar(c, here, e.destination.id) ?? this.done(e.acts)[0] : undefined;
+      const bars = barred ? KnownWays.bar(c.world, here, e.destination.id) ?? this.done(e.acts)[0] : undefined;
       return { to: e.destination.id, barred, ...bars ? { bars } : {} };
     }) };
   }

@@ -71,7 +71,7 @@ export class AimAside {
   private static barred(campaign: Campaign, screen: { place: { id: string } }, bar: string):
     { here: string; to: string; on: string[] } {
     const here = screen.place.id, ways = AimLeading.stand(campaign, screen).ways;
-    const on = ways.filter(w => (w.bars ?? KnownWays.bar(campaign, here, w.to)) === bar).map(w => w.to);
+    const on = ways.filter(w => (w.bars ?? KnownWays.bar(campaign.world, here, w.to)) === bar).map(w => w.to);
     return { here, to: here, on };
   }
   // Where the lead's next step is, and the rooms of the known way there from here (none known: undefined).
