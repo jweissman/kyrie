@@ -30,7 +30,7 @@ export class ItemUses {
     const fuel = catalog.get(kind).fuel;
     if (fuel) {
       return carried.has(fuel) ? undefined
-        : `for light · burns ${catalog.get(fuel).name.replace(/^flask of /i, '').toLowerCase()}, and you have none`;
+        : `for light · burns ${catalog.get(fuel).name.replace(/^flask of /i, '').toLowerCase()}, none to spare`;
     }
     const use = catalog.use(kind);
     if (!use) { return undefined; }

@@ -35,7 +35,7 @@ describe('a lantern bought', () => {
     const t = await Lantern.bought();
     await t.play('Buy › A lantern');
     expect(t.journey.latest).toContain('It burns oil, and none of you carries any.');
-    expect(Lantern.note(t)).toBe('for light · burns lamp oil, and you have none');
+    expect(Lantern.note(t)).toBe('for light · burns lamp oil, none to spare');
     await t.perform('go(t__stair,t__cellar)');
     expect(t.screen.expedition.light).toContain('a lamp, and no oil for it');
     expect(t.journey.choices().some(c => /^Fill a lantern/.test(c.label))).toBe(false);

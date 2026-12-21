@@ -48,7 +48,7 @@ describe('a lantern and its oil', () => {
     const fills = Lamp.names(s).filter(n => n === 'Fill a lantern from a flask of lamp oil and light it');
     expect(fills).toHaveLength(1);
     expect(await Lamp.take(s, /^Fill a lantern from a flask of lamp oil and light it$/))
-      .toContain('fills a lantern and lights it');
+      .toContain('Ready for the dark.');
     expect(s.campaign.readout.creatures.flatMap(c => c.state.inventory ?? [])
       .filter(i => i.definition === 'lamp_oil')).toHaveLength(1);
   }, 60000);

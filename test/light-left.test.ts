@@ -31,6 +31,6 @@ describe('the company\'s light', () => {
     c.commit(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', 'region__w8_barrow_chamber') },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__w8') }]));
     expect(ScreenModel.build(s.campaign).expedition.light)
-      .toMatch(/^Wenna's torch, put out with (an hour|\d+ minutes) left · 1 candle to spare$/);
+      .toMatch(/^Wenna's torch, ready for the dark with (an hour|\d+ minutes) left · 1 candle to spare$/);
   }, 60000);
 });

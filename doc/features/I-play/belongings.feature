@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Belongings with a history
 
+  Scenario: Oil prepared in daylight lasts until the company needs its lantern
+    Spec: test/small/given-named.test.ts
+    In: a thing given
+    Test: keeps the oil ready in daylight and burns it when the company enters the dark
+
   Scenario: is taken from in the pack, not the scene, for every client
     Spec: test/features/interface/fallen-pack.pin.test.ts
     In: a fallen companion's pack
