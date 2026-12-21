@@ -472,5 +472,5 @@ export class Campaign implements WatchHost {
     const left = Membership.depart({ current, company, module, world, creatures });
     if (left) { this.commit(left); this.refresh(); } this.current.outcome = 'active'; this.observe();
   }
-  static autofight(battle: Battle) { while (!battle.state.outcome) { battle.step(battle.chosen()); } }
+  static autofight(battle: Battle) { while (!battle.view.outcome) { battle.step(battle.chosen()); } }
 }

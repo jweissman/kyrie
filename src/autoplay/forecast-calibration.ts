@@ -50,9 +50,9 @@ export class ForecastCalibration {
   // plain play had fallen to the game's tactics on every turn, and read as the whole fight did (OR-10211).
   private static plain(battle: Battle, encounter: Encounter): void {
     const ours = new Set(encounter.participants.filter(x => x.team === 'fighters').map(x => x.creatureId));
-    while (!battle.state.outcome) {
-      const legal = battle.legalCommands();
-      battle.step(ours.has(battle.view.actor) ? PlainBlows.turn(battle, legal) ?? battle.chosen() : battle.chosen());
+    for (let view = battle.view; !view.outcome; view = battle.view) {
+      const blow = ours.has(view.actor) && PlainBlows.turn(battle, battle.legalCommands());
+      battle.step(blow || battle.chosen());
     }
   }
   // Held to its words as it reckons them (mixed); each way of playing it alone, never more hopeful than either: a
