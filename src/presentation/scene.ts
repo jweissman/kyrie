@@ -59,7 +59,7 @@ export class SceneModel {
     return { subjects: subjects.sort((a, b) => this.rank(a) - this.rank(b)),
       still: every.filter(s => !subjects.includes(s)),
       near: all.filter(c => !this.far(c)), far: all.filter(c => this.far(c)),
-      you: sections.filter(s => s.tone === 'company').flatMap(s => s.choices.filter(c => !this.across(c))) };
+      you: sections.filter(s => s.tone === 'company').flatMap(s => s.choices.filter(c => !c.offTrail)) };
   }
   // A danger where the company stands: one it would reckon a fight with, not with it, and not dead or down (the page's
   // Threat card, and the glance's first business).
@@ -132,10 +132,9 @@ export class SceneModel {
   private static escape(text: string): string { return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   // Ways that take more than a few minutes, or set out across wild country, are the ways out; the rest, and any way
   // about the settlement or site the company is in however long (the gauge shaft, the Hall lane), are about here.
-  private static far(c: Choice): boolean { return !c.local && ((c.minutes ?? 0) > 10 || this.across(c)); }
-  private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); }
+  private static far(c: Choice): boolean { return !c.local && ((c.minutes ?? 0) > 10 || !!c.offTrail); }
   private static astray(sections: Section[]): Choice[] {
-    return sections.filter(s => s.tone === 'company').flatMap(s => s.choices.filter(c => this.across(c)));
+    return sections.filter(s => s.tone === 'company').flatMap(s => s.choices.filter(c => !!c.offTrail));
   }
   // Every choice on the page, in the order it is drawn, with the open ones' choices after them: what the keys move
   // through, and what automation chooses among.

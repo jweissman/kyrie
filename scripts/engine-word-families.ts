@@ -10,7 +10,7 @@ export class EngineWordFamilies {
   static readonly families: Record<string, Family> = {
     'kind-by-name': { class: 'semantic', why: 'a kind read from a name or an id\'s naming convention (an installed '
       + 'relation\'s <module>__, origin__, standing__, __opens, __shut, _u_notice_post, '
-      + '__z<n>_strike, _traveller, a numbered band member, a tract\'s id, an epithet after a comma, inn '
+      + '_traveller, a numbered band member, a tract\'s id, an epithet after a comma, inn '
       + 'and shrine, a spell of light, a level that rises): wants the kind declared where it is made' },
     'speech-by-words': { class: 'semantic', why: 'quotation marks in mixed prose still decide '
       + 'the delivery of a response (OR-5203)' },
@@ -107,7 +107,6 @@ export class EngineWordFamilies {
     ['src/presentation/spoken.ts', /SpeechTurns\.spans/, 'speech-by-words'],
     ['src/presentation/speech-prose.ts', /SpeechTurns\.spans/, 'word-review'],
     ['src/presentation/scene.ts', /whom\.test\(c\.label\)/, 'row-by-label'],
-    ['src/presentation/scene.ts', /__z\\d\+_/, 'kind-by-name'],
     ['src/presentation/site-scale.ts', /rising\.test/, 'kind-by-name'],
     ['src/presentation/speech-turns.ts', /\[\\s\(\[\{—–\]/, 'shaping'],
     ['src/presentation/spell-kinds.ts', /lights\?/, 'kind-by-name'],
@@ -145,7 +144,6 @@ export class EngineWordFamilies {
     ['src/ui/choice-grouping.ts', /\\S\/\.test\(data\.choice\)/, 'shaping'],
     ['src/ui/combat-telling.ts', /\.test\(name/, 'agreement'],
     ['src/ui/fits.ts', /new RegExp\(r\./, 'catalog-words'],
-    ['src/ui/intentions.ts', /__z\\d\+_/, 'kind-by-name'],
     ['src/ui/intentions.ts', /includes\(' '\)/, 'shaping'],
     ['src/ui/scene-kinds.ts', /startsWith\(`\$\{m\.id\}_`\)/, 'kind-by-name'],
     ['src/ui/scene-kinds.ts', /k\.words\.includes/, 'catalog-words'],
