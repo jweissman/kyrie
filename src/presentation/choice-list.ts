@@ -34,7 +34,7 @@ export interface Choice {
   does?: string; targets?: string[]; binds?: Record<string, string>; to?: string;
   // Whether doing it takes the company somewhere, or teaches it something (see Act.moves, Act.teaches).
   // And whether saying it would move whoever hears it to act, by what the company has learned (see Telling: CL-31).
-  moves?: boolean; teaches?: boolean; sways?: boolean;
+  offTrail?: true; moves?: boolean; teaches?: boolean; sways?: boolean;
   // A way about the settlement or site the company is in, however long it takes (see ExitRow).
   local?: boolean;
   // What cannot be undone by it: the page says so, and asks again, before it is done; and how it is taken, where not

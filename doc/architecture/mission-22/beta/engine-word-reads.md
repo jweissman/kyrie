@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 33 |
+| semantic | 31 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -113,9 +113,9 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
-### semantic: kind-by-name (28)
+### semantic: kind-by-name (26)
 
-a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _u_notice_post, __z<n>_strike, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
+a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _u_notice_post, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
 
 - src/presentation/aim-placed.ts:22: `&& e.call.name.includes('__')) && this.stands(r, actor));`
 - src/presentation/atmosphere.ts:45: `const wind = sky !== 'under' && Atmospheres.windy.test(said);`
@@ -132,7 +132,6 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/player-view.ts:325: `private static own(id: string): number { return /^origin__/.test(id) ? 0 : 1; }`
 - src/presentation/prologue.ts:79: `const why = (campaign.module.observations ?? []).find(o => o.id.startsWith('origin__') && o.id !== this.arriva`
 - src/presentation/prologue.ts:115: `if (a.command && !a.disabled && a.does?.startsWith(own) && !into.some(c => c.command === a.command)) {`
-- src/presentation/scene.ts:136: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
 - src/presentation/site-scale.ts:43: `if (e.space!.kind === 'level') { size.levels++; size.up ||= this.rising.test(e.name); }`
 - src/presentation/spell-kinds.ts:25: `if (/^(dancing )?lights?$/i.test(spell.name)) { return 'light'; }`
 - src/presentation/stakes.ts:99: `static own(o: Objective): boolean { return /^origin__/.test(o.id) || Stakes.kin(o.when); }`
@@ -141,7 +140,6 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/undertakings.ts:68: `const is = [...m.objectives ?? [], ...m.observations ?? [], ...m.entities].some(x => /^origin__/.test(x.id));`
 - src/narrative/band-names.ts:33: `const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;`
 - src/narrative/voice-context.ts:59: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
-- src/ui/intentions.ts:32: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
 - src/ui/scene-kinds.ts:58: `const mark = screen.region?.land?.marks.find(m => site.id.startsWith('${m.id}_'));`
 - src/ui/screen-model.ts:216: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
 - src/ui/screen-model.ts:317: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
@@ -194,8 +192,8 @@ the engine's own words shaped for saying: a stop added, a sentence's first, a la
 - src/frame/notebook.ts:87: `? 'Someone you know of' : 'Somewhere you know of', ...n.name.includes(', ')`
 - src/frame/scene-told.ts:66: `return /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;`
 - src/frame/trade-use.ts:56: `return first && { ...first, label: /^(for|to)\b/i.test(first.label) ? '${buy.label} ${first.label}' : buy.labe`
-- src/ui/choice-grouping.ts:353: `if (!text) { return rule.slot === 'target' && subject && /\S/.test(data.choice) && !data.choice.includes('; ')`
-- src/ui/intentions.ts:48: `const label = id === 'look' || !only.label.includes(' ') ? this.with(only.label, name) : only.label;`
+- src/ui/choice-grouping.ts:354: `if (!text) { return rule.slot === 'target' && subject && /\S/.test(data.choice) && !data.choice.includes('; ')`
+- src/ui/intentions.ts:47: `const label = id === 'look' || !only.label.includes(' ') ? this.with(only.label, name) : only.label;`
 
 ### formatting: articles (6)
 
@@ -283,7 +281,7 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 - src/presentation/doable-journeys.ts:110: `const to = /^travel:(.+)$/.exec(command ?? '')?.[1];`
 - src/presentation/doable-journeys.ts:168: `: (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, ma`
 - src/presentation/fold.ts:87: `return (g?.acts ?? []).filter(a => !local || !a.choice.startsWith('travel:'))`
-- src/presentation/glance.ts:144: `const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');`
+- src/presentation/glance.ts:145: `const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');`
 - src/presentation/held-acts.ts:41: `if (!pull.choice.startsWith('follow:')) { return new Set(); }`
 - src/presentation/held-acts.ts:64: `if (a.command?.startsWith('travel:')) { return a.command.slice('travel:'.length); }`
 - src/presentation/held-acts.ts:70: `const row = rows.find(r => r.choice.startsWith('follow:'));`
@@ -489,3 +487,12 @@ reproduced its original words byte for byte. A PERSON page keeps the speaker of 
 line, who may differ from the person being described. A direction that quotes words without
 naming a speaker stays narration. The remaining conversation delivery test in Spoken still
 reads punctuation.
+
+## Going off trail (OR-9547)
+
+An uncharted room among mapped wilderness landmarks is where the company can
+lose the way. A step into it or out of it, or a signal to the rule that may lead
+out, is a way across country. The act carries that reading to both menus.
+In test/small/cross-hex-act the fog can be entered by wading, left by following
+water or escaped by feeling for the bank. An unrelated wait named z3_strike
+stays with the company. The count falls from 33 to 31.
