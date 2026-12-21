@@ -12,6 +12,7 @@ import { ParseRecord } from '../src/cli/parse-record';
 import { join } from 'node:path';
 import { StartSnapshotFiles } from '../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../src/session/start-snapshots';
+import { StockOpenings } from '../src/world/stock-openings';
 import { FreshSeeds } from '../src/world/fresh-seeds';
 import { Creation } from '../web/engine/creation';
 import { EngineAhead, type AheadIndex } from '../web/engine/engine-ahead';
@@ -68,7 +69,10 @@ export class SiteSnapshots {
     await starts.countries.written();
     if (census) { return undefined; }
     const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(r)), session, store))!;
-    return { setting: settingKey, starts: [key], ...countries.length ? { countries } : {} };
+    const id = StockOpenings.chosen(seed);
+    const told = id && StockOpenings.told(await StockOpenings.load(Scenarios.source(), id));
+    return { setting: settingKey, starts: [key], ...countries.length ? { countries } : {},
+      ...id && told ? { opening: { id, told } } : {} };
   }
   // The store, each key written to it kept in the order written: what the index names for the worker to fetch.
   private static recorded(store: StartSnapshotFiles, keys: string[]): CountryStore {
