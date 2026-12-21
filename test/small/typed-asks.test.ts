@@ -11,7 +11,7 @@ const asked = { id: 'ask_wat_graves', name: 'Ask {wat} about the opened graves',
     call: { kind: 'call', name: 'knows', args: ['party', 'graves'] } }], failure: [] } as unknown as Operator;
 describe('a question asked again, and a lesson', () => {
   it('is asked again by the copy the language makes of it, which says what it asks again', () => {
-    const [again] = WorldConstructs.recall(asked as never);
+    const [again] = WorldConstructs.recall('graves', asked as never);
     expect(again).toMatchObject({ id: 'ask_wat_graves_again', recalls: 'ask_wat_graves' });
     expect(ChoiceIds.again(again!)).toEqual({ again: true });
     expect(ChoiceIds.again(asked)).toEqual({});

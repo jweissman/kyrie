@@ -59,7 +59,7 @@ export class ConsequenceCensus {
   };
   // The talk's own bookkeeping, written by every topic: no consequence of what it claims.
   private static readonly bookkeeping = new Set(['addressed', 'toldBy', 'toldMatter', 'confided', 'hushed', 'asks',
-    'strikes', 'acquainted']);
+    'strikes', 'acquainted', 'receipt']);
   // Every act of the player's in the module that claims a change now, with its class.
   static census(module: Module): Counted[] {
     const withoutTopicMemory = module.actions.map(a => ({ ...a,
@@ -115,7 +115,7 @@ export class ConsequenceCensus {
     return ClaimLint.lesson.test(a.name) && !ClaimLint.question.test(a.name) && !/^Ask .+ about\b/.test(a.name);
   }
   // read: the acts nothing reads (inert), and the relations the module's schemas keep private (Signature.private: the
-  // latches the language lowers, said_ and tried_ among them, and an author's own bookkeeping).
+  // latches the language lowers, tried_ among them, and an author's own bookkeeping).
   private static classed(a: Operator, kinds: readonly Kind[],
     read: { inert: ReadonlySet<string>; kept: ReadonlySet<string> }): Class {
     const { inert, kept } = read;

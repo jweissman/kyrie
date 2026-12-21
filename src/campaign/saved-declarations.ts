@@ -32,7 +32,7 @@ export class SavedDeclarations {
     if (!saved.declarations) { return SemanticRecords.unwritten(saved); }
     const { declarations, ...module } = saved;
     module.semantic = declarations.map(({ input, span, names, links }) => {
-      const record = SemanticInputs.read(input);
+      const record = SemanticInputs.read(input, names?.module ?? module.id);
       if (span) { record.span = span; }
       for (const [id, serves] of links ?? []) {
         const phase = record.phases.find(p => p.id === id);

@@ -1,3 +1,4 @@
+import { WorldReceipts } from './world-receipts';
 import type { Call, Change, Module, Predicate } from './module';
 
 type Action = Module['actions'][number];
@@ -77,7 +78,7 @@ export class PutQuestions {
   // A question theirs to put: its condition is the company speaking with them.
   static put(q: Action): boolean {
     return !!q.speaker && this.reads(q.requires, 'addressed', [q.speaker, 'actor'])
-      && q.success.some(c => c.kind === 'assert' && /(^|__)said_/.test(c.call.name));
+      && q.success.some(c => c.kind === 'assert' && WorldReceipts.is(c.call));
   }
   // The question a word said to them answers: the one of theirs that made true something it reads, or their only one.
   private static own(a: Action, questions: Action[]): Action | undefined {

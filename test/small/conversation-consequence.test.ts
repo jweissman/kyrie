@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Consequence } from 'kyr-lang';
+import { Consequence, WorldReceipts } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 
 const hall = `
@@ -25,6 +25,11 @@ describe('conversations that open a consequential answer', () => {
     expect(Consequence.census(t.campaign.module).map(a => a.id)).toEqual(['t__respite']);
     expect(t.journey.offers('Agree to stand beside Nell')).toBe(false);
     await t.perform('t__invitation');
+    const held = WorldReceipts.held(t.campaign.world);
+    expect(held).toEqual([{ installation: 't', declaration: 'invitation' }]);
+    expect(t.journey.offers('Ask Nell again about the weather')).toBe(false);
+    await t.perform('t__invitation_again');
+    expect(WorldReceipts.held(t.campaign.world)).toEqual(held);
     expect(t.journey.holds('acquainted', 'keeper', 'party')).toBe(true);
     expect(t.journey.offers('Agree to stand beside Nell')).toBe(true);
     expect(t.journey.holds('admitted', 'party')).toBe(false);

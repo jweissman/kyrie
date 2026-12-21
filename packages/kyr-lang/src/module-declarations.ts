@@ -106,11 +106,8 @@ export class ModuleDeclarations {
       case 'thing': WorldConstructs.thing(context, module, value as ThingSpec); break;
       case 'event': WorldConstructs.event(context, module, value as EventSpec); break;
       case 'during': for (const f of ModuleDeclarations.during(value as During)) { this.declare(context, module, f, into); } break;
-      case 'riddle': {
-        const r = value as { spec: RiddleSpec; fields: Field[] };
-        for (const f of r.fields) { this.declare(context, module, f, into); }
-        Riddles.record(module, r.spec); break;
-      }
+      case 'riddle': Riddles.declare(module, (value as { spec: RiddleSpec }).spec,
+        f => this.declare(context, module, f, into)); break;
       case 'use': MacroUses.declare(context, module, value as never, f => this.declare(context, module, f, into)); break;
       case 'objective': (module.objectives ??= []).push(value as NonNullable<Module['objectives']>[number]); break;
       case 'place': case 'hazard': module.entities.push(value as Module['entities'][number]); break;
@@ -136,9 +133,10 @@ export class ModuleDeclarations {
         // "…": R60) is put once by that, and its again says that, whatever it taught.
         if (answer !== undefined && only) { throw new Error(`Topic ${action.id} is put once only, and cannot say again`); }
         Milestones.talked(module, action);
-        const again = once && topic && !only && !latched ? WorldConstructs.recall(action, answer) : [];
-        if (once && !latched) { WorldConstructs.once(module, action); }
-        if (tried) { WorldConstructs.tried(module, action); } if (done) { WorldReceipts.lower(module, action); }
+        const again = once && topic && !only && !latched ? WorldConstructs.recall(module.id, action, answer) : [];
+        if (once && latched) { WorldReceipts.declare(module); }
+        if (done || (once && !latched)) { WorldReceipts.lower(module, action); }
+        if (tried) { WorldConstructs.tried(module, action); }
         if (action.answers && !latched) { WorldConstructs.answer(module, action, action.answers); }
         if (ModuleDeclarations.speaking(action) && !topic) { ModuleDeclarations.spoken(action, action.speaker!); }
         module.actions.push(action, ...again); break;

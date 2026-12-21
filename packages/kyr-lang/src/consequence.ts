@@ -1,3 +1,4 @@
+import { WorldReceipts } from './world-receipts';
 import type { Call, Module, Operator } from './module';
 
 // What an act changes that anything asks after (the owner, 24 November, AU-56: "acts that change nothing that
@@ -42,8 +43,9 @@ export class Consequence {
   // consequence: "talk whose words are all it does").
   private static written(a: Operator, census?: Census): Call[] {
     const cut = a.id.indexOf('__') + 2, ns = a.id.slice(0, cut), bare = a.id.slice(cut);
-    const latches = new Set([`${ns}said_${bare}`, `${ns}tried_${bare}`]);
-    return [...a.success, ...a.failure].map(c => c.call).filter(c => !this.memory(a, c) && (!latches.has(c.name)
+    const tried = `${ns}tried_${bare}`;
+    return [...a.success, ...a.failure].map(c => c.call).filter(c => !this.memory(a, c)
+      && ((c.name !== tried && !WorldReceipts.is(c))
       || census && this.readers(census, c).some(r => r.origin !== a.id)));
   }
   private static memory(a: Operator, c: Call): boolean {
@@ -60,6 +62,8 @@ export class Consequence {
     return calls.some(c => this.readers(census, c).length) ? 'self' : 'unread';
   }
   private static readers({ reads, entities }: Census, c: Call): Read[] {
+    // Receipt keys name declarations, not entities. A different topic's recall cannot witness this one.
+    if (WorldReceipts.is(c)) { return (reads.get(c.name) ?? []).filter(r => r.args?.[0] === c.args[0]); }
     return (reads.get(c.name) ?? []).filter(r => this.matches(r.args, c.args, entities));
   }
   private static matches(read: readonly string[] | undefined, written: readonly string[], entities: Set<string>) {
