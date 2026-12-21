@@ -90,7 +90,9 @@ this help the player forget the interface and become interested in what happens 
   indicators.
 - **Trust contracts,** enforced mechanically, not by example:
   - a pip has a witness;
-  - the gold stays continuous to its destination;
+  - the gold stays continuous to its destination. Keep the followed aim's next step among the promoted four
+    even when repeatedly ignored. Only without a followed aim may an ordinary first way yield after seven
+    consecutive offers in one place, and only if another lead remains (OR-10295, test/small/led-unchosen).
   - a lens's contents inherit its mark;
   - travel unfolds leg by leg.
 
