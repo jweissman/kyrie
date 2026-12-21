@@ -1154,6 +1154,20 @@ Feature: Incremental computation
       held to the cold grounding (ReadsOracle, test/small/offered-equals-cold); the decision measured before and after
       | OR-10217's profile (incr-1226)
     Status: open (26 Dec)
+    Note: r5. BindingPlan keeps the order of joins for each schema with and without an actor.
+      An incomplete query replans its remaining joins. WorldReads.required passes just the failed
+      prerequisite's reads to the enclosing grounding. test/small/grounding-by-place checks 600
+      changes against exhaustive bindings, an incomplete proposal and two witnesses to the same act.
+      packages/kyr-lang/test/fact-join checks nested, whole and discarded reads and an exception.
+      Join planning alone reduced binding time but failed the decision gate at 26 ms (156552684497).
+      With both changes, quality job 156560791800 in 50736159459 passed with unchanged bands.
+      The 354 lines from asks-oracle matched main 8cc41793e, including the golden walk, eager and
+      lazy placements and the gold walks on iscoed and a1. On one runner, before, after, after, before,
+      the median decision over 42 acts took 21.8, 19.8, 19.2, 21.2 ms. The legal actions alone took
+      6.4, 5.7, 5.3, 6.0 ms. Mean binding time per still turn was 1.19, 0.90, 0.91, 1.22 ms.
+      Whole-turn medians overlap. The separate quality walk measured 21 ms per decision, 72 ms for
+      a non-journey turn and 25.1 ms per leg, all over target. OR-10284 stays open. Woken schemas
+      still recompute candidates and the number of joins per still turn remained 27.1.
     When: M22-beta, Instruments
 
   @OR-10285 @P2 @requirement
