@@ -1099,3 +1099,8 @@ Feature: Openings
     Spec: test/features/world/the-contested-opening.pin.test.ts
     In: the oubliette's yard, as told
     Test: tells each line of the yard once on arrival, Aled cut loose
+
+  Scenario: leads from a search to the spider and the ladder without denying the way
+    Spec: test/features/world/the-ravine.pin.test.ts
+    In: the ravine, staged
+    Test: leads from a search to the spider and the ladder without denying the way
