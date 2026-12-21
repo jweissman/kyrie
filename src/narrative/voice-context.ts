@@ -1,3 +1,4 @@
+import { Membership } from '../campaign/membership';
 import { Bestiary } from '../ports/bestiary';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../campaign/place-shelter';
@@ -54,14 +55,10 @@ export class VoiceContext {
     // asked along at the end of the path to companionship (OR-2520), never "nothing is keeping me here".
     if (person && campaign.world.module.measures.some(r => r.name === 'standingWith')
       && campaign.world.number(ModuleWriter.call('standingWith', actor, company)) >= 6) { return 'friend'; }
-    if (campaign.world.number(ModuleWriter.call('hire', actor)) > 0) { return 'hire'; }
+    const world = campaign.world;
+    if (world.number(ModuleWriter.call('hire', actor)) > 0) { return 'hire'; }
     if (this.holds(campaign, 'acceptsEscort', actor, company)) { return 'escort'; }
-    // Joining moves the member from memberOf to joinedAs. Their bond travels with them.
-    for (const relation of ['memberOf', 'joinedAs']) {
-      if (campaign.world.relatedTo(relation, actor).some(m => campaign.world.related('fellow', m.args[0]).length)) {
-        return 'fellow';
-      }
-    }
+    if (Membership.references(world, actor).some(m => this.holds(campaign, 'fellow', m))) { return 'fellow'; }
     return person && this.neighbour(campaign, actor, company) ? 'neighbour' : 'stranger';
   }
   // Someone of the settlement the one who plays grew up in, met there.

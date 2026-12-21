@@ -316,7 +316,7 @@ a world query by a relation's name (world.test(ModuleWriter.call(…))), no read
 - src/presentation/presence.ts:95: `: this.test(world, 'unlit', place) && !this.test(world, 'capable', actor, 'light');`
 - src/presentation/presence.ts:102: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/waits.ts:38: `if (w.test(ModuleWriter.call(leaf.name, ...leaf.args.map(a => (a === 'actor' ? party : a))))) { continue; }`
-- src/narrative/voice-context.ts:79: `&& campaign.world.test(ModuleWriter.call(name, ...args));`
+- src/narrative/voice-context.ts:76: `&& campaign.world.test(ModuleWriter.call(name, ...args));`
 
 ### query: id-lists (3)
 
