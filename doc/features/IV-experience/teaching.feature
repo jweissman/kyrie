@@ -42,3 +42,8 @@ Feature: What an act would teach
       joining unasked, the aim taken up by the light, or a fifth row for a confinement), then the first lit frame's
       rows hold all five colours, pinned
     When: M22-beta, Game
+
+  Scenario: asks for news by the source of the testimony and learns the fact it reveals
+    Spec: test/small/teaches-marked.test.ts
+    In: what someone would tell
+    Test: asks for news by the source of the testimony and learns the fact it reveals
