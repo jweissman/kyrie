@@ -7,7 +7,8 @@ import { Positions } from '../src/rules/positions';
 import { ItemCatalog } from '../src/item-catalog';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Cone of Cold, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 7): fifth level, 1d6 cold a casting
+// Cone of Cold, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 7):
+// fifth level, 1d6 cold a casting
 // level to fifteen, a cone that catches whoever stands from the caster out to where it is aimed, friend or foe, and a
 // Reflex save for half against the SRD's difficulty and half the casting level. This spec is its play-identity test.
 const c = new Content('cone-of-cold');

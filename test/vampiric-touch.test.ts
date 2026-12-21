@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import { Amounts } from '../src/rules/amounts';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Vampiric Touch by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 52), Orsino's Life
+// Vampiric Touch by the SRD's numbers
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 52), Orsino's Life
 // Drain: third level, a melee touch, 1d6 necrotic every two casting levels to ten, mending its caster, no save.
 const c = new Content('vampiric-touch');
 const touch = Content.abilities.find(a => a.id === 'life_drain')!;

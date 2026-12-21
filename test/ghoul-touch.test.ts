@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import { Amounts } from '../src/rules/amounts';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Ghoul Touch by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 36), Orsino's Paralyzing
+// Ghoul Touch by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
+// case 36), Orsino's Paralyzing
 // Touch: second level, necromancy, one humanoid a melee touch lands on (case 35's touch), paralysed six rounds (the
 // SRD's 1d6+2, its mean rounded up) unless a Fortitude save at case 7's difficulty negates it. Its play-identity test.
 const c = new Content('ghoul-touch');

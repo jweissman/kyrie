@@ -1,4 +1,5 @@
-// The feature pins' matrix (doc/architecture/mission-22/feature-pins-brief.md): runs test/features, reads each pin's
+// The feature pins' matrix (doc/architecture/mission-22/feature-pins-brief.md (archived: docs-prune-2026-12-28)): runs
+// test/features, reads each pin's
 // state from the run, and writes doc/architecture/feature-pins.md, by pillar: a feature met (every pin of it passes),
 // partly (some met, some missing or unwritten), missing (a failing proof, nothing met) or unwritten (no scenario yet).
 // A pin is "missing: …" (an it.failing proof of what cannot yet be done), "unwritten: …" (an it.todo), or met. A run

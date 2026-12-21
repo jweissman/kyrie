@@ -99,7 +99,8 @@ spell does is Orsino's still.
   first draws (Confusion, Mind Blank, and Dancing Lights, a cantrip every illusionist knows); and Goodberry, unplayed.
 - Resolution (OR-9887): 83 of 123 fail in what is rolled and what it does, field by field: duration 66 differ, the
   difficulty 54, the target 53, the save 42, spell resistance 35, the dice 26. Each is a proof case
-  (doc/architecture/mission-22/srd-proving-cases.md), with a behaviour test, as the 39 already proved were. Range is
+  (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28)), with a behaviour test, as the 39
+  already proved were. Range is
   not measured: Kyr's field has no distances.
 
 ## The books (OR-9870 to OR-9872)

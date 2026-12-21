@@ -5,7 +5,8 @@ import { Effects } from '../src/effects';
 import { Fighting } from '../src/rules/fighting';
 import type { Fighter } from '../src/model';
 
-// Shield of Faith, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 19): the caster or one ally two
+// Shield of Faith, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 19): the caster or one ally two
 // harder to hit for a minute a level (case 46), and a point more each six casting levels to +5 (case 59), a deflection
 // added to worn armour, where Orsino's shielded was one harder to hit and ten hit points more. This spec is its
 // play-identity test.

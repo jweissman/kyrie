@@ -6,7 +6,8 @@ import { ModuleWriter } from 'kyr-lang';
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
 
-// Feature pins (doc/architecture/mission-22/feature-pins-brief.md): each a narrow scenario proving one table-stakes
+// Feature pins (doc/architecture/mission-22/feature-pins-brief.md (archived: docs-prune-2026-12-28)): each a narrow
+// scenario proving one table-stakes
 // behaviour on as little world as it needs. A behaviour not yet had is an `it.failing` proof ("missing: …") or, where
 // no proof is written yet, an `it.todo` ("unwritten: …"); `bun scripts/feature-pins.ts` reads them into the matrix.
 const gate = `

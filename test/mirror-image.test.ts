@@ -5,7 +5,8 @@ import { Expressions } from '../src/rules/expressions';
 import { CombatTelling } from '../src/ui/combat-telling';
 import type { CombatEvent, Fighter, Team } from '../src/model';
 
-// Mirror Image by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 40): second level,
+// Mirror Image by the SRD's numbers
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 40): second level,
 // illusion, on the caster, 1d4 images and one each three casting levels to eight; each attack roll at the caster falls
 // on the caster or an image, each as likely, and a hit on an image puts it out (Images); harm without an attack roll
 // passes them by. Orsino's two harder to hit, +2 to saves and its evasion gone. Its play-identity test.

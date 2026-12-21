@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import { Creation } from '../src/rules/creation';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Ray of Frost by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 45): a cantrip, a ranged
+// Ray of Frost by the SRD's numbers
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 45): a cantrip, a ranged
 // touch for 1d3 cold, spell resistance answering it, its cold setting off none of Orsino's freezing.
 const c = new Content('ray-of-frost');
 const ray = Content.abilities.find(a => a.id === 'ray_of_frost')!;

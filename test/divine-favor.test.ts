@@ -4,7 +4,8 @@ import { Content } from '../src/content';
 import { Effects } from '../src/effects';
 import type { Fighter } from '../src/model';
 
-// Divine Favor by the SRD's resolution (doc/architecture/mission-22/srd-proving-cases.md, case 23, the owner's word of
+// Divine Favor by the SRD's resolution
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 23, the owner's word of
 // 18 November): on the caster alone, +1 to hit and +1 damage (blessed) for a minute, ten rounds, at Orsino's level (a
 // War cantrip, kept), a point more of each at the sixth casting level and the ninth (case 60); Orsino's keen (+2 more,
 // a telling blow on 18) and its three rounds gone. Its play-identity test.

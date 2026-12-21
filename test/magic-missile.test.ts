@@ -5,7 +5,8 @@ import { Expressions } from '../src/rules/expressions';
 import { SpellLines } from '../src/presentation/spell-lines';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Magic Missile, the SRD's (doc/architecture/mission-21/rules/magic-missile.md): a missile at the first casting level
+// Magic Missile, the SRD's (doc/architecture/mission-21/rules/magic-missile.md (archived: docs-prune-2026-12-28)): a
+// missile at the first casting level
 // and one more for every two past it, to five; each 1d4+1 force, dealt and told on its own; every one at the foe
 // chosen, passing to the next standing as it falls; the slot spent once. This spec is its play-identity test.
 const c = new Content('magic-missile');

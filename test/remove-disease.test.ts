@@ -7,7 +7,8 @@ import { FieldUse } from '../src/campaign/field-use';
 import { Spellcasting } from '../src/rules/spellcasting';
 import type { Fighter } from '../src/model';
 
-// Remove Disease by the SRD's resolution (doc/architecture/mission-22/srd-proving-cases.md, case 42), Orsino's Cure
+// Remove Disease by the SRD's resolution
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 42), Orsino's Cure
 // Disease: third level, conjuration beside Life, on the caster or one ally, every disease on them ended (every
 // condition whose harm is disease: the Diseased, the Infected that the dead's claws leave) and nothing else, in a
 // fight or out of one. Its play-identity test.

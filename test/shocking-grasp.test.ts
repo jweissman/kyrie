@@ -10,7 +10,8 @@ import { CombatTelling } from '../src/ui/combat-telling';
 import { CombatModel } from '../src/ui/combat-model';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// The touch, and Shocking Grasp by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 35):
+// The touch, and Shocking Grasp by the SRD's numbers
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 35):
 // first level, 1d6 electricity a casting level to 5d6, on one foe a melee touch attack lands on, worn armour, hide
 // and an armour of force not counting. A miss does no harm; the slot is spent either way. Its play-identity test.
 const c = new Content('grasp');

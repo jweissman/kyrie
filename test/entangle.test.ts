@@ -6,7 +6,8 @@ import { Fighting } from '../src/rules/fighting';
 import { Positions } from '../src/rules/positions';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Entangle, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 31): grass and roots rise in a burst,
+// Entangle, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 31):
+// grass and roots rise in a burst,
 // on friend and foe, a Reflex save at case 7's difficulty for a first-level spell, and whoever fails is held fast,
 // striking and dodging badly, for a minute a casting level (case 46), where Orsino's held three against 15
 // and the caster's whole level. This spec is its play-identity test.

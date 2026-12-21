@@ -17,7 +17,8 @@ import { Borders, type Side } from './land/borders';
 export interface Dragon { at: [number, number]; name: string; bearing: string }
 type Files = Record<string, string>;
 
-// The hunter's career in a generated world (CR-01; doc/architecture/mission-22/career-phase1.md, phase 2), by three
+// The hunter's career in a generated world (CR-01;
+// doc/architecture/mission-22/career-phase1.md (archived: docs-prune-2026-12-28), phase 2), by three
 // modules and no framework:
 // - the Rì's commission, found by searching beneath the first town's notice after its own jobs (career);
 // - the world's one named dragon, laired in the nearest mountain country beyond the first, written into that country

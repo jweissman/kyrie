@@ -5,7 +5,8 @@ import { Content } from '../../src/content';
 import { Tended } from '../../src/rules/tended';
 
 // A healing cantrip mends each member once between rests, out of a fight (R10-12, R11-05, the lead's ruling of 13
-// November; doc/architecture/mission-21/rules/recovery.md): Tend offers a cleric's Kindle on whoever is hurt; once it
+// November; doc/architecture/mission-21/rules/recovery.md (archived: docs-prune-2026-12-28)): Tend offers a cleric's
+// Kindle on whoever is hurt; once it
 // has mended them they are tended, and it is not offered on them again until the company rests. A spell of a slot is
 // not touched by it, nor anything in a fight.
 const ledge = `

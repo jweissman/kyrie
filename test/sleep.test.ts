@@ -8,7 +8,8 @@ import { HitDicePool } from '../src/rules/hit-dice-pool';
 import { Lasting } from '../src/rules/lasting';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Sleep, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 14): first level, a burst falling on friend
+// Sleep, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 14): first
+// level, a burst falling on friend
 // and foe, four Hit Dice of them, fewest first, none of five or more (HitDicePool), a Will save to negate at the SRD's
 // difficulty and half the casting level; the undead are proof against it and take nothing from the four; a blow that
 // wounds a sleeper wakes them. This spec is its play-identity test.

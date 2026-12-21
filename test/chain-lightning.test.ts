@@ -6,7 +6,8 @@ import { Positions } from '../src/rules/positions';
 import { CanonRuntime } from '../src/canon/canon-runtime';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Chain Lightning, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 15), and the chain it runs by:
+// Chain Lightning, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case
+// 15), and the chain it runs by:
 // sixth level, 1d6 electricity a casting level to twenty on the foe it is aimed at, and a leap to one other foe a
 // casting level, each struck once, never a friend, each leap half what the first was dealt (rounded down); a Reflex
 // save for half by each. Orsino's had no effect Kyr could run. This spec is its play-identity test.

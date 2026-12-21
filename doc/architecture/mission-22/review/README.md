@@ -1,6 +1,7 @@
 # The journey review
 
-Phase A of the owner's [adventure-structure brief](../adventure-structure-brief.md) (§6, §10, §11; register row
+Phase A of the owner's adventure-structure brief
+(doc/architecture/mission-22/adventure-structure-brief.md (archived: docs-prune-2026-12-28)) (§6, §10, §11; register row
 ST-08): **observe without new language**. A played journey kept step by step as the player met it, so that a reviewer
 can find a bad line, see what surrounded it, see which choice brought it about and find what produced it. There is no
 Story, Incident or Beat here. Those belong to Phase B.

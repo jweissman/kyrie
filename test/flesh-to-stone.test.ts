@@ -3,7 +3,8 @@ import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Flesh to Stone by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 55): sixth level,
+// Flesh to Stone by the SRD's numbers
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 55): sixth level,
 // transmutation, one foe, a Fortitude save to negate at case 7's difficulty, spell resistance answering it; the stone
 // lasts the fight (Kyr's petrified), where Orsino's held ten rounds against 18 and the caster's whole level.
 const c = new Content('flesh-to-stone');

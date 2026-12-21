@@ -6,7 +6,8 @@ import { Effects } from '../src/effects';
 import { ConditionAmount } from '../src/rules/condition-amount';
 import type { Fighter } from '../src/model';
 
-// Ray of Enfeeblement by the SRD's resolution (doc/architecture/mission-22/srd-proving-cases.md, case 58), and a
+// Ray of Enfeeblement by the SRD's resolution
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 58), and a
 // condition laid with an amount its caster throws (ConditionAmount): one foe a ranged touch lands on, no save, 1d6 off
 // its Strength and a point each two casting levels to five, a minute a casting level; now its SRD first level.
 const c = new Content('ray-of-enfeeblement');

@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // The terminal walked over real Westernesse, several worlds, origins, callings and styles of player, each run on its
-// own: each transcript kept, readable, as a review artifact (doc/architecture/mission-21/terminal/), and a report of
+// own: each transcript kept, readable, as a review artifact (out/terminal/), and a report of
 // what each run's arrivals told: the mean, the median, the worst, and the aim said beside (the owner, 14 November:
 // TM-01, TM-05). Plain text (no colour), as a pipe gets it.
 //   bun scripts/terminal-walks.ts [--turns=30]
@@ -33,7 +33,7 @@ export class TerminalWalks {
   }
   static async main(args: string[]): Promise<number> {
     const turns = Number(args.find(a => a.startsWith('--turns='))?.slice(8) ?? 30);
-    const dir = 'doc/architecture/mission-21/terminal';
+    const dir = 'out/terminal';
     mkdirSync(dir, { recursive: true });
     const lines = ['| run | arrivals | mean | median | worst | aim (mean, beside) | words a sentence, unasked | heavy |',
       '|---|---|---|---|---|---|---|---|'];

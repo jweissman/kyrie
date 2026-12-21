@@ -5,7 +5,8 @@ import { Lasting } from '../src/rules/lasting';
 import { MechanicsText } from '../src/presentation/mechanics-text';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Acid Arrow by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md, case 44), and a duration by the
+// Acid Arrow by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
+// case 44), and a duration by the
 // caster (Lasting): second level, a ranged touch, 2d4 acid, and the acid clinging 2d4 a round for a round every three
 // casting levels (none at the first and second), its acid setting off none of Orsino's acid burn.
 const c = new Content('acid-arrow');

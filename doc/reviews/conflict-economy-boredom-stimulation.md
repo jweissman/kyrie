@@ -53,7 +53,8 @@ The evidence points to four root causes:
    this gap.
 3. **Boredom is usually state repetition, not sentence repetition.** Repeated prose has improved, but repeated rooms,
    inert searches, greetings without useful information, waits with no object of attention and dead administrative
-   actions still occur. The fixed [boredom census](../architecture/mission-22/boredom-census.md) is capable of measuring
+   actions still occur. The fixed boredom census
+   (doc/architecture/mission-22/boredom-census.md (archived: docs-prune-2026-12-28)) is capable of measuring
    only part of this pattern; its definitions need to grow from “fresh line or changed fact” toward “changed future
    choice”.
 4. **The strongest moments are already consequential and specific.** Cold players remembered telegraphed danger, a
@@ -819,11 +820,13 @@ That is more likely to improve excitement than another content layer, another sh
   meaningful progression.
 - [Cold play, fifth expedition](../design/cold-play-2026-11-25.md): four blind agents, remembered strengths and stopping
   causes.
-- [Boredom census](../architecture/mission-22/boredom-census.md): repeated, dead and empty acts before and after line
+- Boredom census (doc/architecture/mission-22/boredom-census.md (archived: docs-prune-2026-12-28)): repeated, dead and
+  empty acts before and after line
   fixes.
 - Story-shape variety, doc/history/missions/22/variety-study/report.md (archived: docs-archive-2026-12-28): causal variation, development and approach
   consequences.
-- [Experience matrix](../architecture/mission-21/terminal/experience.md): opportunity breadth versus buried choices and
+- Experience matrix (doc/architecture/mission-21/terminal/experience.md (archived: docs-prune-2026-12-28)): opportunity
+  breadth versus buried choices and
   continuation failures.
 - [The money of a country](../architecture/mission-22/sites/economy-now.md): the older aggregate abundance measurement.
 - [Open register](../architecture/open-register.md): `OR-678`, `OR-760`, `OR-1081`, `OR-1082`, `OR-1083`, `WD-07`,

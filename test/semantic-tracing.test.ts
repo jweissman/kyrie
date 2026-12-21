@@ -6,7 +6,8 @@ import { WhyProcess } from '../src/cli/why-process';
 import { SemanticIds } from '../src/cli/semantic-ids';
 
 // A Route, a Promise and an Occasion survive their lowering as records of their own (MT-30, the language review's
-// Phase A; doc/architecture/mission-22/semantic-tracing.md), and `kyrie inspect --why process` answers of each, in
+// Phase A; doc/architecture/mission-22/semantic-tracing.md (archived: docs-prune-2026-12-28)), and `kyrie inspect --why
+// process` answers of each, in
 // the author's terms and with no installation's generated name: what is happening, what phase it is in, why it
 // advanced, what can affect it, what came of it. Quittance has one of each: Fettiplace's walk to the wake (wk_to), the
 // promise to Wragg the sexton (an_wragg_promise), the Hearing of the Five (hearing). The records are the compiler's

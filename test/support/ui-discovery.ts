@@ -3,10 +3,10 @@
 // still, what each family of control looks like in each of its states, and whether touch, keyboard and pointer each
 // commit it. Measures, never judges: the findings are written from it by hand
 // (doc/history/missions/21/button-discovery.md (archived: docs-archive-2026-12-28)).
-//   KYRIE_BROWSER=1 bun test/support/ui-discovery.ts [--runs 2] [--out doc/architecture/mission-21/button-data.json]
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+//   KYRIE_BROWSER=1 bun test/support/ui-discovery.ts [--runs 2] [--out out/button-data.json]
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../../src/cli/site-build';
 import { MonoBrowser } from './mono-browser';
@@ -216,7 +216,9 @@ class Discovery {
     const families = await Discovery.families(browser, site), hands = await Discovery.hands(browser, site);
     const out = { measured: new Date().toISOString().slice(0, 10), startup, families, hands };
     await browser.close(); await rm(site, { recursive: true, force: true });
-    await writeFile(arg('--out', 'doc/architecture/mission-21/button-data.json'), `${JSON.stringify(out, null, 1)}\n`);
+    const file = arg('--out', 'out/button-data.json');
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, `${JSON.stringify(out, null, 1)}\n`);
     console.log('written');
   }
 }

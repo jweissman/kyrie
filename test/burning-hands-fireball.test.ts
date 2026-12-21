@@ -8,7 +8,8 @@ import { Creation } from '../src/rules/creation';
 import { ItemCatalog } from '../src/item-catalog';
 import type { CombatEvent, Fighter } from '../src/model';
 
-// Burning Hands and Fireball, the SRD's (doc/architecture/mission-22/srd-proving-cases.md, case 12), at the SRD's
+// Burning Hands and Fireball, the SRD's
+// (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 12), at the SRD's
 // levels by the spell draw by rank (case 11): Burning Hands first level, 1d4 fire a casting level to five, a cone;
 // Fireball third, 1d6 a casting level to ten, a burst; each a Reflex save for half at the SRD's difficulty and half the
 // casting level. Lightning Bolt goes to the third level with them. This spec is their play-identity test.
