@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Runner } from '../../src/cli/runner';
 import { Tiny } from '../support/tiny';
 import { LedUnchosen } from '../../src/presentation/led-unchosen';
 
@@ -68,6 +69,8 @@ describe('a row led and passed over', () => {
       Place cellar "the cellar" is room at 0, 0 indoors.
       Place runs "the rat-runs" is room at 1, 0 indoors.
       Passage hole "a hole in the wall" is crawl between cellar and runs.
+      Place yard "the yard" is room at 2, 0 outdoors.
+      Passage door "the door" is door between cellar and yard.
       Company party "You" of 1 at cellar.
       Person rats "the rats" at runs { Role "rats". Species rat. Numbers 2. Level 1. Temperament territorial. Lair runs. }
       Objective job when able(rats) toward cellar, rats "Clear the rats out of {cellar}.".
@@ -75,8 +78,17 @@ describe('a row led and passed over', () => {
     t.follow('job');
     await t.perform('go(t__hole,t__runs)');
     await t.perform('go(t__hole,t__cellar)');
-    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/rat-runs/)]);
-    for (let n = 0; n < LedUnchosen.after + 2; n++) { await t.perform('wait(party)'); }
-    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/rat-runs/)]);
+    // A competing way could replace this one if it were only a suggestion. Check the final four
+    // through two rotations, including the runner's gold after exits and filler have been ordered.
+    for (let n = 0; n <= 4 * LedUnchosen.after + 2; n++) {
+      const way = 'exit:t__runs';
+      expect(t.gold.map(a => a.choice)).toEqual([way]);
+      expect(t.glance.offer!.primary[0]?.choice).toBe(way);
+      const page = await new Runner(t.session).ask(JSON.stringify({ look: true }));
+      if ('error' in page) { throw new Error(page.error); }
+      expect(page.led).toEqual(['go(t__hole,t__runs)']);
+      expect(page.offer.primary[0]?.id).toBe(way);
+      await t.perform('wait(party)');
+    }
   });
 });
