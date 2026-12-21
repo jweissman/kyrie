@@ -9,10 +9,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export class DocArchive {
-  // The tags, oldest first: the history (docs-archive), the second prune of the same day (docs-prune) and the
-  // compaction that followed it (docs-compact: the register's closed history, the adventures' notes, the cold rounds'
-  // prose, beta's leftover folders and data's working notes).
-  static readonly tags = ['docs-archive-2026-12-28', 'docs-prune-2026-12-28', 'docs-compact-2026-12-28'] as const;
+  // The tags, oldest first: the history (docs-archive), the second prune of the same day (docs-prune), the decisions
+  // register's (docs-decisions: the ledger of directions and the asks before 21 December, distilled into DECISIONS.md)
+  // and the compaction (docs-compact: the register's closed history, the adventures' notes, the cold rounds' prose,
+  // beta's leftover folders and data's working notes).
+  static readonly tags = ['docs-archive-2026-12-28', 'docs-prune-2026-12-28', 'docs-decisions-2026-12-28',
+    'docs-compact-2026-12-28'] as const;
   static readonly tag = DocArchive.tags.at(-1)!;
   static readonly manifest = 'doc/ARCHIVE.md';
   private static listed: Map<string, string[]> | undefined;

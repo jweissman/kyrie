@@ -4,7 +4,7 @@ Documents taken out of the tree because they are outdated, their still-true cont
 December 2026: "purge, prune and archive the docs pretty aggressively, as long as it's definitively outdated and the
 actual info is captured _somewhere_"; and the same afternoon, "even more aggressively retiring older docs … pull out
 the BLUFs, put things in order and prune massively"; and that evening, "I still feel 1m sloc markdown is excessive").
-They were taken out in three passes, each kept at a git tag of the documentation as it stood before it:
+They were taken out in four passes, each kept at a git tag of the documentation as it stood before it:
 
     git show <tag>:<path>
     git ls-tree -r --name-only <tag> -- <folder>
@@ -22,11 +22,11 @@ the registers, the retros, and the data itself.
 ### The old history folder
 
 Archived whole (2,177 files, 542 of them Markdown): past missions' briefs, logs, registers and reports (missions/,
-Missions 6 to 22 alpha: their rulings in AGENTS.md and doc/design/DIRECTION.md, alpha's verdict in
+Missions 6 to 22 alpha: their rulings in AGENTS.md and DECISIONS.md, alpha's verdict in
 doc/architecture/mission-22/closeout.md, their open rows carried into the registers); recorded plays (playtests/: their
 findings filed as register rows); dated reviews (reviews/: adopted findings are register rows and AGENTS.md rulings);
 the activation commission (activation/: its works in data/adventures/); superseded design studies and directions
-(design/, directions/: what is ruled is in doc/design/DIRECTION.md and AGENTS.md); October's subsystem notes
+(design/, directions/: what is ruled is in DECISIONS.md and AGENTS.md); October's subsystem notes
 (architecture-2026-10/: doc/dev/architecture.md §1–4); Deem's generation studies (generation/: doc/dev/authoring.md §7);
 old painting lists (paintings/: doc/design/paintings-needed.md); findings/, archive/ (the first consolidation's
 leftovers) and walk-gen/ (the Kyr it wrote is data/situations/walk). Four files that code reads were moved, not
@@ -222,7 +222,7 @@ doc/dev/architecture.md and doc/dev/workflow.md, and their rows in the registers
 ### Design directions, studies and proposals
 
 The owner's dated directions as written up, studies, proposals, playtests, teleplays and design sheets of November and
-December. Their bottom lines are [the bible](BIBLE.md) §3–5; what is ruled is AGENTS.md and doc/design/DIRECTION.md, the
+December. Their bottom lines are [the bible](BIBLE.md) §3–5; what is ruled is AGENTS.md and DECISIONS.md, the
 doctrine doc/design/DOCTRINE.md, the vision VISION.md and menu-items.md (kept, with the directions AGENTS.md cites);
 what is asked is a wanted scenario in doc/features/. The owner's own words are in mission-22/beta/asks/.
 
@@ -371,3 +371,41 @@ alone, which test/small/succession-witnesses reads.
 - `data/adventures/{eelbell,romance}/friction.md`
 - `data/goings-on/theemptyseat/{ACT-IV,HIGH-CITY,MATHEMATICAL-WORLD}.md`
 - `data/situations/walk/walk.md`
+
+## The decisions register, at `docs-decisions-2026-12-28`
+
+The owner's standing rulings gathered into one numbered register, [DECISIONS.md](DECISIONS.md) (the owner, 28
+December: "items put into an ADR register or similar"; "let's just try to close out the docs improvements cleanly").
+
+### The ledger of directions
+
+doc/design/DIRECTION.md, last fed on 7 December: each of its items is now a DECISIONS.md entry, active, next or held as
+it stood, and those the asks of 15–28 December overtook marked superseded or done.
+
+- `doc/design/DIRECTION.md`
+
+### The owner's asks before 21 December
+
+151 asks of 2–20 December and the audit and sweep of 7 December, each distilled into DECISIONS.md, whose entries
+cite them in this form; the rows they became are in the registers. The asks of 21 December on stay in the tree until
+their revision closes.
+
+- `doc/architecture/mission-22/beta/asks/2026-12-02-{adversarial-dreamer,ethics-of-magic,housekeeping,ontology,pacing-targets}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-03-scene-treasure.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-04-{names-languages,play-server,werewolf-guard}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-05-{asperity,encyclopedia,five-colours,fragile-callings,mercy,perks-and-feats}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-06-{bots,callings-fade,common-names,contested-opening,conversation-renewal,creation-and-title,dark-glass,desktop-contact-sheets,found-family-home,glyphs-and-query,gold-misleads,mission-folders,morrow,news-and-record,opening-orchestrated,oubliette-gaps,play-log,renderer-per-world,small-first-settlement,standing,start-time,studio-stab-embers,terminal-arrow,terminal-play,things-explained,town-encounters,walkers-hang,westernesse-radio}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-07-{combat-and-build,maturity-path,pages-and-options,r3-brief,retinues-and-procgen,teaching-kyr}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-08-{creative-director,critical-path-review,encyclopedia-browse,language-and-scripts,play-notes,three-streams}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-09-{batching,campaign-structure-2,campaign-structure,consequences,critical-path-review-2,emblem-order,living-hex,loose-not-a-game,low-hanging,morning-play-and-review,ratchets,rubric,script-dialect}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-10-{casters,character-page,glass-glossary-annals,kyr-formal-analysis,mystic-feat,passive-patterns,wizard-paths}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-11-{character-page-review,resting-scene}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-12-{arcane-prestige,caster-sets,combination-algebra,conditions-sonic,feats,kyrie-namespace,light-and-encyclopedia,lights-glares-candles,lights,one-helper,openings-voice,oubliette-situation,oubliette,playtest-night-2,playtest-night,rail-and-composition,scene-fivefold,tracks-and-review,voice-and-generativity}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-13-{coins-rest-combat-options,contact-sheets-review-journey,encyclopedia,oubliette-sense,playtest-evening,playtest-morning,priest-plates-simplicity,prose-mouthfeel-and-overnight,rail-and-sheet,ratchet-zero,runtime-isolation,tv-portraits,way-back-gold-encyclopedia}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-14-{adventures-present,cqs-switches,encyclopedia-navigation,external-review,game-feel,generated-world,hologram-mage,less-a-turn,lookbook-mwes,one-world-simplicity,perf-kyr-platform,perf-pins-intentions,prose-volume}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-15-{architecture-review-3,atlas-attributes,encyclopedia-browse,indicators-housekeeping,instruments-cosmopolite-hs,mystic-monk,pages-creatures-compactification,playtest-evening,playtest-night,standings-tethys-economy,tethys-company-rail,tethys-paintings-readiness,tethys-roster}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-16-{playtest-rows-aside-focus,two-kernels}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-17-{architecture-review-4,cleanse-title,playtest-title-tethys,reduction-and-kyr-cli,ui-review}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-18-{packages-and-inner-loop,performance-direction,playtest-night}.md`
+- `doc/architecture/mission-22/beta/asks/2026-12-19-{architecture-reframe,opening-variation-economy,play-night,three-streams-always}.md`
+- `doc/architecture/mission-22/beta/asks/{audit,swept}-2026-12-07.md`
