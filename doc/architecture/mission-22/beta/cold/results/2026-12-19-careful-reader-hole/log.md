@@ -1,3 +1,0 @@
-T1 peeked through hurdle gap: host passed; room revealed (crock, names on post, banner, Lovel, dead horse on hurdle). Chose to read names next.
-T2 read names: creep runs to the byre; a dog stands in the creep mouth now.
-T3 Lovel joins. T4 crock taken. T5 banner drawn down (headless staff, torn socket). T6 Search here: nothing, cost 20 min. T7-9 dog fight, won (Lovel's dart). T10 farm: straggler on dead horse. T11 Lovel talks him down: tassel, "head went up the army's road". T12-13 took bronze head ("hand" in aim text). T14-16 back to hole, set hand on staff: cloth shows roads to the Muster Stone. T16-18 followed aim to Selene's house. T19-20 Selene sends me to the old stones at dyke end; ask Jessica at the shrine. Stopped at 20 moves: the opening arc finished.

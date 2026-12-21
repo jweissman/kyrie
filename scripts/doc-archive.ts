@@ -16,7 +16,7 @@ export class DocArchive {
   private static listed: Map<string, string[]> | undefined;
   static note(tag: string = this.tag): string { return `(archived: ${tag})`; }
   // Every path the manifest lists under each tag, a file or a folder (ending in "/"): from its lines "- `<path>`…",
-  // and "- in `<folder>/`: `<a>`, `<b>`…" (files and folders within one folder), each under a heading "## … `<tag>`".
+  // each under a heading "## … `<tag>`", a path's groups "{a,b}" expanded as a shell expands them.
   static byTag(): Map<string, string[]> {
     if (this.listed) { return this.listed; }
     const file = join(import.meta.dir, '..', this.manifest);
@@ -26,11 +26,16 @@ export class DocArchive {
     for (const line of text.split('\n')) {
       const heading = /^## .*`(docs-[\w-]+)`/.exec(line);
       if (heading) { tag = heading[1]; continue; }
-      const within = /^- in `([^`]+\/)`: (.*)$/.exec(line), one = /^- `([^`]+)`/.exec(line);
-      if (!tag || !out.has(tag) || !within && !one) { continue; }
-      out.get(tag)!.push(...within ? [...within[2]!.matchAll(/`([^`]+)`/g)].map(m => within[1] + m[1]) : [one![1]!]);
+      const one = /^- `([^`]+)`/.exec(line);
+      if (tag && out.has(tag) && one) { out.get(tag)!.push(...this.expand(one[1]!)); }
     }
     return this.listed = out;
+  }
+  static expand(path: string): string[] {
+    const group = /\{([^{}]*)\}/.exec(path);
+    if (!group) { return [path]; }
+    return group[1]!.split(',').flatMap(part =>
+      this.expand(path.slice(0, group.index) + part + path.slice(group.index + group[0].length)));
   }
   static paths(): string[] { return [...this.byTag().values()].flat(); }
   // Whether a path (an anchor and a trailing "/" ignored) is archived, at the given tag or at any: listed, inside a
