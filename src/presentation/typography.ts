@@ -8,7 +8,7 @@ import { Wikilinks } from 'kyr-lang';
 export class Typography {
   private static readonly heads = ['em', '[Tt](?:is|was|were|will|would)', 'til', 'till', 'neath', 'cause', 'cos',
     'gainst', 'bout', 'scuse', 'nuff', 'prentice', 'n', 'un', 'im', 'er', 'ad', 'ave', 'ow', 'ere', 'ead', 'alf', 'appen',
-    'ome', 'ope', 'ouse', 'eard', '[0-9]{2}'];
+    'ome', 'ope', 'ouse', 'eard'];
   private static readonly elided = new RegExp(`(^|[\\s([{—–“‘])'(?=(?:${Typography.heads.join('|')})\\b)`, 'g');
   // A word set in italics as the author marked it, *so*: the runs of a text, each said plainly or stressed. The page
   // sets a stressed run in italics, and a plain client gives its words alone: "*habit*" had been shown as typed, its
@@ -48,6 +48,15 @@ export class Typography {
     for (let i = 0; i < out.length; i++) {
       const c = out[i]!, kind = c === '“' || c === '”' ? '“' : c === '‘' || c === '’' ? '‘' : undefined;
       if (!kind) { continue; }
+      // An unpaired '86 loses the century. A paired '12 coin,' opens speech (OR-10355).
+      // Within speech a shortened year must leave the outer quotation open.
+      if (c === '‘' && /[0-9]/.test(out[i + 1] ?? '')) {
+        const rest = out.slice(i + 1).join('');
+        if (/^\d{2}\b/.test(rest) && (open[c] || !/^[^‘]*’(?![\p{L}\p{N}])/u.test(rest))) {
+          out[i] = '’';
+          continue;
+        }
+      }
       // An apostrophe within a word ("she’s") opens and closes nothing.
       if (c === '’' && /[\p{L}\p{N}]/u.test(out[i - 1] ?? '') && /[\p{L}\p{N}]/u.test(out[i + 1] ?? '')) { continue; }
       if (c === kind && /[—–]/.test(out[i - 1] ?? '') && open[kind]) { out[i] = kind === '“' ? '”' : '’'; }

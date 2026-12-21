@@ -11,12 +11,21 @@ const porch = `
   Company party "You" of 1 at porch.
   Person nell "Nell Arkle" at porch { Role "a herb-wife". Ancestry human. Peaceable. Pronouns she. }
   Topic weather with nell "Ask Nell about the weather" when true { Says "'Rain by dark,' says Nell.". }
+  Topic fee with nell "Ask Nell the price" when true { Says "'12 coin,' says Nell, counting them out.". }
   Topic nod with nell "Show Nell the lamp" when true { Says "Nell Arkle answers with a nod.". }
   Topic gate with nell "Ask Nell about the gate" when true {
     Says "She closes the shutter. 'The gate is barred. The wall is high. The guard sleeps. Bring rope.'".
   }
   Goal false.`;
 describe('who says the words after an act, carried by its transition', () => {
+  it('credits a price to its speaker in the exchange and the remembered answer', async () => {
+    const t = await Tiny.start(porch, { horizon: [] });
+    await t.perform('t__fee(party,t__porch)');
+    t.session.owe(t.leaf.exchange);
+    for (const lines of [t.leaf.exchange!.lines, t.session.said(t.campaign.history.length - 1)!]) {
+      expect(lines.find(l => l.text.includes('12 coin'))).toMatchObject({ kind: 'speech', by: 'Nell Arkle' });
+    }
+  });
   it('keeps a silent gesture separate and credits the next answer without a name in its prose', async () => {
     const t = await Tiny.start(porch, { horizon: [] });
     await t.perform('t__nod(party,t__porch)');
