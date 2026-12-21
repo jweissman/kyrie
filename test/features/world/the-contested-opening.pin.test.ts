@@ -90,6 +90,7 @@ const opened = async (world: string): Promise<void> => {
   // bar found, the race-grating levered up, and she joins in that act; no "Ask to join".
   expect(j.holds('knows', 'party', 'oubliette__plan')).toBe(false);
   await j.play('Ask Wenna how to get out');
+  expect(j.latest).not.toMatch(/Not on your own|Find someone to go with you/);
   expect(j.holds('knows', 'party', 'oubliette__plan')).toBe(true);
   expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(false);
   await j.play('Bank the fire under the straw');
