@@ -8,7 +8,8 @@ import { ChoiceList, type Choice } from '../src/presentation/choice-list';
 import { KyrLint } from '../src/cli/kyr-lint';
 import { Played } from './support/played';
 
-// What an independent author met writing The House That Grows (doc/adventures/house-that-grows/ledger.md, on the
+// What an independent author met writing The House That Grows
+// (doc/adventures/house-that-grows/ledger.md (archived: docs-prune-2026-12-28), on the
 // branch house-that-grows-authoring), with the smallest fixture that shows each finding. Mission 12 repaired most of
 // them; each test now says what an author can do, and the ledger entry it answers is named first.
 class Probe {

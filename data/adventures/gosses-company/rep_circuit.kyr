@@ -8,7 +8,7 @@ Module pentrice "Gosse's Company" {
   // a moor where three women have said something to a soldier (Macbeth), a Margravate whose prince has been told by a
   // ghost (Hamlet's first act and fourth, where Act II played the third), and a wood where a wedding is to be
   // entertained (the Dream). The company is the company: its people stand in these places as they stood in the Sparrow.
-  // Doc: doc/adventures/anthology/the-repertory.md.
+  // Doc: doc/adventures/anthology/the-repertory.md (archived: docs-prune-2026-12-28).
   Place wend "the Fourways Circuit" is region.
   Place wend_area "the Fourways country" is wilderness within wend at 1, 1.
   Place wend_cross "the Fourways" is room within wend_area at 1, 1 outdoors.

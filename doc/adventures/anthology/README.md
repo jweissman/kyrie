@@ -3,10 +3,13 @@
 *Written 7 November 2026, before any of it was authored. Each treatment says what the place is for, how it is built,
 what lives in it and why, and what a company takes out of it; then what the engine is expected to carry and what it
 is not. The record of what was built and what was found missing is in each adventure's own page
-([tallow-deep.md](tallow-deep.md), [the-long-muster.md](the-long-muster.md), [the-fourth-act.md](the-fourth-act.md)),
+(doc/adventures/anthology/tallow-deep.md (archived: docs-prune-2026-12-28),
+doc/adventures/anthology/the-long-muster.md (archived: docs-prune-2026-12-28),
+doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)),
 under "What the engine did not carry".*
 
-The collection (see [../repertoire-2026-11-03.md](../repertoire-2026-11-03.md)) is rich in towns, courts and quarrels
+The collection (see doc/adventures/repertoire-2026-11-03.md (archived: docs-prune-2026-12-28)) is rich in towns, courts
+and quarrels
 and thin in **country that does not care who walks through it**. These three are of that kind, each with a different
 way of being explored:
 
@@ -20,7 +23,10 @@ way of being explored:
 
 ## I. Tallow Deep
 
-*This treatment was written before anything was authored and was brought into line with the module after the hostile review of 7 November (the Company is sixty years gone, two custodians, one Settling Cistern, the Dial and not a Star Room, prices as Mistress Orpe pays them). Where it and the module differ, the module and [tallow-deep.md](tallow-deep.md) are right.*
+*This treatment was written before anything was authored and was brought into line with the module after the hostile
+review of 7 November (the Company is sixty years gone, two custodians, one Settling Cistern, the Dial and not a Star
+Room, prices as Mistress Orpe pays them). Where it and the module differ, the module and
+doc/adventures/anthology/tallow-deep.md (archived: docs-prune-2026-12-28) are right.*
 
 ### The place
 
@@ -274,7 +280,8 @@ The bestiary has no dinosaurs. Existing kinds used: **crocodile** (delta), **sna
 none), **rhino** and **elephant** for scale comparisons, and the circus's own **owlbear**, **tortoise**, **horse**.
 New canonical records, written as catalog records so that the whole game's pipeline carries them, and each noting
 the fact that its painting is still to be made: **fern-runner**, **hook-claw**, **three-horn**, **lantern-neck**,
-**tyrant**, **sail-wing**, **mire-lurker**. See [the-fourth-act.md](the-fourth-act.md).
+**tyrant**, **sail-wing**, **mire-lurker**. See
+doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28).
 
 ---
 

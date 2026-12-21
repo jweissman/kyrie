@@ -50,7 +50,8 @@ are below.
 ### Found by the cold playtest
 
 A player who had not read a line of the source played the adventure through to the Release (about 230 steps, seed
-`cold`). Most of what they found was the module's own fault and is fixed (see [05-playability.md](05-playability.md)).
+`cold`). Most of what they found was the module's own fault and is fixed (see
+doc/adventures/what-tessary-owes/05-playability.md (archived: docs-prune-2026-12-28)).
 These were the engine's, or the language's:
 
 | # | What the player saw | Why | What the module does | Proposed remedy |
@@ -62,14 +63,15 @@ These were the engine's, or the language's:
 | W22 | Bettany Slake's people attacked a player who stopped to read the board on their quay | A warning temperament gives the company one watch of patience, and reading, talking and looking each spend it, silently | Bettany's warning now names her price and the alternative ("Five coin for the use of it, or back up the street the way you came") | Show the remaining patience in the scene, or make talking to the one who warned stop the clock |
 | W23 | "Your company is defeated" told before "Bettany Slake hits Ivo" | The defeat line is ordered ahead of the blows that caused it | Left | Tell a fight's last exchange before its outcome |
 | W24 | The Hall of Oaths not described when the lantern was first lit there | A place's observations are told on arrival; lighting a lamp in a dark room changes what can be seen but does not tell it | Left; the next action tells it | Re-tell a room when the company's light changes |
-| W25 | Names and terms of its own | Nothing tells an author that a name is already another adventure's. Fourteen collisions (people, institutions, places, a term of art) were found only by a hand-run search of the repository, several of them introduced during revision after the first check | Renamed (see [04-editorial-account.md](04-editorial-account.md)) | A lint over proper names in `Person`, `Place` and `Thing` names and quoted text, against the other modules and the generator's name tables, warning on a shared name |
+| W25 | Names and terms of its own | Nothing tells an author that a name is already another adventure's. Fourteen collisions (people, institutions, places, a term of art) were found only by a hand-run search of the repository, several of them introduced during revision after the first check | Renamed (see doc/adventures/what-tessary-owes/04-editorial-account.md (archived: docs-prune-2026-12-28)) | A lint over proper names in `Person`, `Place` and `Thing` names and quoted text, against the other modules and the generator's name tables, warning on a shared name |
 
 ## Bugs and surprises reported, not fixed
 
 - **A placed country that joins the independent adventures changes which country an undrawn march holds.** The
   seed chooses among the independents that fit a terrain by hash modulo their number; adding a fourth that fits a fen
   reshuffles fen worlds. Existing tests pass, but a *saved* fen world whose east, south or west march has not yet been
-  drawn could find a different country there after this branch is merged. See [07-integration.md](07-integration.md).
+  drawn could find a different country there after this branch is merged. See
+  doc/adventures/what-tessary-owes/07-integration.md (archived: docs-prune-2026-12-28).
 - **The headless driver performs a `Grave` action on the first choice.** The page asks first; journeys and the play
   tool do not. Harmless, but a test written against the page's double click will fail.
 - **The narrator drops scene observations from the told exchange.** A remark that appears in the scene ("Are you in

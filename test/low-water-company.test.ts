@@ -4,7 +4,8 @@ import { Bowl, L } from './support/low-water';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 3 tests).
 
-// Low Water, what the company is for (doc/imbar/adventures/low-water.md): the shipped warrior, bard and cleric (Edda,
+// Low Water, what the company is for (doc/imbar/adventures/low-water.md (archived: docs-prune-2026-12-28)): the shipped
+// warrior, bard and cleric (Edda,
 // Corin, Thale), played by the labels a player sees. Nothing here is given, put or asserted.
 const toWard = [...Bowl.arrive, '^To Measures Square', "^To the Dyers' Walk", '^To the lock stair', '^To the Ward landing'];
 

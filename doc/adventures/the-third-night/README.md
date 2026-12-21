@@ -22,18 +22,18 @@ An independent author-builder commission, on branch `adventure/third-night`. The
 
 | | Stage | |
 |---|---|---|
-| [`01-treatment.md`](01-treatment.md) | 1 | The original design |
-| [`02-critique.md`](02-critique.md) | 2 | The severe editorial review of it |
-| [`03-revised-design.md`](03-revised-design.md) | 2 | The design revised under that review |
-| [`04-adaptation.md`](04-adaptation.md) | 3 | What Kyrie could do directly, what needed working round, what needed extending |
-| [`05-the-city.md`](05-the-city.md) | deliverables 2, 5 | The map, the crossings, the clock, and what the place does to the problem |
-| [`06-adventures.md`](06-adventures.md) | deliverables 3, 4, 5 | Synopsis, acts, people, the strategic conflict, the fourteen small adventures and how they connect, the eleven endings |
-| [`07-builds-and-rewards.md`](07-builds-and-rewards.md) | deliverables 6, 7 | The build matrix as played, and what is won |
-| [`08-playtest.md`](08-playtest.md) | deliverable 8 | The tests, the transcripts, the random walks, and what playing found |
+| `doc/adventures/the-third-night/01-treatment.md (archived: docs-prune-2026-12-28)` | 1 | The original design |
+| `doc/adventures/the-third-night/02-critique.md (archived: docs-prune-2026-12-28)` | 2 | The severe editorial review of it |
+| `doc/adventures/the-third-night/03-revised-design.md (archived: docs-prune-2026-12-28)` | 2 | The design revised under that review |
+| `doc/adventures/the-third-night/04-adaptation.md (archived: docs-prune-2026-12-28)` | 3 | What Kyrie could do directly, what needed working round, what needed extending |
+| `doc/adventures/the-third-night/05-the-city.md (archived: docs-prune-2026-12-28)` | deliverables 2, 5 | The map, the crossings, the clock, and what the place does to the problem |
+| `doc/adventures/the-third-night/06-adventures.md (archived: docs-prune-2026-12-28)` | deliverables 3, 4, 5 | Synopsis, acts, people, the strategic conflict, the fourteen small adventures and how they connect, the eleven endings |
+| `doc/adventures/the-third-night/07-builds-and-rewards.md (archived: docs-prune-2026-12-28)` | deliverables 6, 7 | The build matrix as played, and what is won |
+| `doc/adventures/the-third-night/08-playtest.md (archived: docs-prune-2026-12-28)` | deliverable 8 | The tests, the transcripts, the random walks, and what playing found |
 | `doc/adventures/the-third-night/playtest/ (archived: docs-prune-2026-12-28)` | deliverable 8 | Twenty playthroughs, as the player saw them |
-| [`09-friction.md`](09-friction.md) | deliverable 9 | Authoring friction in Kyr, the engine, Deem and the interface |
-| [`10-critique.md`](10-critique.md) | deliverable 10, stage 6 | A final critique, and what changed from the design to the final |
-| [`11-second-reading.md`](11-second-reading.md) | second revision | A severer literary reading; the legend, the river, the past, the bread, the chapters; what is still wrong; where ten times the ambition would start |
+| `doc/adventures/the-third-night/09-friction.md (archived: docs-prune-2026-12-28)` | deliverable 9 | Authoring friction in Kyr, the engine, Deem and the interface |
+| `doc/adventures/the-third-night/10-critique.md (archived: docs-prune-2026-12-28)` | deliverable 10, stage 6 | A final critique, and what changed from the design to the final |
+| `doc/adventures/the-third-night/11-second-reading.md (archived: docs-prune-2026-12-28)` | second revision | A severer literary reading; the legend, the river, the past, the bread, the chapters; what is still wrong; where ten times the ambition would start |
 
 ## The module
 

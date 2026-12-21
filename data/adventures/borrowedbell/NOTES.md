@@ -36,5 +36,5 @@ The campaign's company is a test company of one, Tester: no line of the adventur
 - The unresolved route records that the old rule was removed without a
   replacement.
 
-See [the interoperation passes](../../../doc/adventures/the-borrowed-bell/interoperation.md)
+See the interoperation passes (doc/adventures/the-borrowed-bell/interoperation.md (archived: docs-prune-2026-12-28))
 and [the friction register](../../../doc/adventures/the-borrowed-bell/friction.md).

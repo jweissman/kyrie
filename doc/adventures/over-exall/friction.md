@@ -1,7 +1,11 @@
 # Over Exall: friction
 
 ## Creative intent
-A wonder-tranche adventure (the corpus had none): a drift-whale hung by the lip on a steeple, sinking a house-height each dusk. The wonder is the animal and its back; the play is five people who each hold one true thing about it and fear what the others would do. Nobody is a villain. Three ways to lift it (warm it with the Long Fire, feed it what it is, cut a whaler's old iron out of its shoulder), a gun on a clock, and an old woman who wants to go up with it. Story first: doc/adventures/over-exall/story.md.
+A wonder-tranche adventure (the corpus had none): a drift-whale hung by the lip on a steeple, sinking a house-height
+each dusk. The wonder is the animal and its back; the play is five people who each hold one true thing about it and fear
+what the others would do. Nobody is a villain. Three ways to lift it (warm it with the Long Fire, feed it what it is,
+cut a whaler's old iron out of its shoulder), a gun on a clock, and an old woman who wants to go up with it. Story
+first: doc/adventures/over-exall/story.md (archived: docs-prune-2026-12-28).
 
 Connections: Cloudgate (the Grand Tour) is where Saley is from; the Wickering rain-cloud (Weatherdrove) is why the lanes failed and the whale is lost; the iron echoes nothing else on purpose, but see below.
 

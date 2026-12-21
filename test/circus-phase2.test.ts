@@ -3,7 +3,8 @@ import { Journey } from '../src/session/journey';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Kept } from './support/kept';
 
-// Wapshott's Peregrine Circus, Phase II: The Crowned Wheel (doc/adventures/wapshotts-circus/phase2.md). Played over
+// Wapshott's Peregrine Circus, Phase II: The Crowned Wheel
+// (doc/adventures/wapshotts-circus/phase2.md (archived: docs-prune-2026-12-28)). Played over
 // the host towns of test/fixtures/circus. The Goose Fair is held on days 10 to 12 and the note is reckoned at ten on
 // the twelfth; the letter comes when the wagons reach the second town on the thirteenth; the Revels round goes up to
 // the King's Rest for days 22 to 24, and the Revels are on the night of the twenty-fourth.

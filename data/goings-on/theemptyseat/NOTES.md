@@ -2,7 +2,7 @@
 
 What it is for, who comes to it, and what is open.
 
-The [final literary and language assessment](../../../doc/adventures/theemptyseat/review.md)
+The final literary and language assessment (doc/adventures/theemptyseat/review.md (archived: docs-prune-2026-12-28))
 and [detailed friction log](../../../doc/adventures/theemptyseat/friction.md)
 separate the executable proof from the promised kingdom saga and record the
 post-rebase publication limits.

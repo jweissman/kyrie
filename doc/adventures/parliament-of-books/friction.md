@@ -66,7 +66,8 @@ the engine" means a narrow change on this branch; the rest are still true.*
 ## Missing, and written around
 
 16. **A Manual** (a permanent quality gift outside the level's development) could not be said at all. Added
-    `Resolve endow(member, quality, degree)` and `Measure levelOf(member)` (see [02-adaptation.md](02-adaptation.md));
+    `Resolve endow(member, quality, degree)` and `Measure levelOf(member)` (see
+    doc/adventures/parliament-of-books/02-adaptation.md (archived: docs-prune-2026-12-28));
     the creature store had to be told an endowed raise is allowed (`endowed` allowance on commit), and the attribute
     ceiling for gifts is twenty-five because a level-ten mage already has twenty-one intelligence.
 17. **"Carried" companions.** A penny almanack that talks has no body; I used `travelsWith(almanack, party)` without

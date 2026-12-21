@@ -156,7 +156,7 @@ Only test/small/intent-catalogue imports the catalogue. No runtime code reads it
   all".
 - All seven remain in scripts/: hessel, liberty-of-the-ice, low-water, parliament-of-books, skeel, the-grand-tour,
   winter-in-carth (`*-transcripts.ts`, 32–137 lines each). Their docs still name them (e.g.
-  doc/adventures/banns-at-hessel/04-adaptation.md:105).
+  doc/adventures/banns-at-hessel/04-adaptation.md (archived: docs-prune-2026-12-28):105).
 
 **Recommendation.** Retire. Write each script's steps as the tool's steps JSON under test/fixtures/<adventure>, point
 the adventure's docs at `bin/kyrie transcripts`, and delete the scripts. **S**

@@ -14,20 +14,20 @@ on after the Kindling with no ending to close the book.
 
 | | |
 |---|---|
-| [00-treatment.md](00-treatment.md) | Stage 1: the original treatment, as first written |
-| [01-editorial.md](01-editorial.md) | Stage 2: a severe reading of it, and the design as revised |
-| [02-adaptation.md](02-adaptation.md) | Stage 3: what Kyr could say, and the one extension made (Manuals) |
-| [03-map.md](03-map.md) | The city and the Commonplace, place by place: a spatial account |
-| [04-adventures.md](04-adventures.md) | The small adventures, how they touch each other, and what each leaves behind |
-| [05-commonplace-and-parliament.md](05-commonplace-and-parliament.md) | The Library Plane, the two ways in, the council, its levers and settlements |
-| [06-builds.md](06-builds.md) | Who the protagonist is: the build matrix |
-| [07-rewards.md](07-rewards.md) | Rewards, Manuals above all, and what they cost |
-| [08-playtests.md](08-playtests.md) | The evidence: journeys, transcripts, autoplay, placement |
+| doc/adventures/parliament-of-books/00-treatment.md (archived: docs-prune-2026-12-28) | Stage 1: the original treatment, as first written |
+| doc/adventures/parliament-of-books/01-editorial.md (archived: docs-prune-2026-12-28) | Stage 2: a severe reading of it, and the design as revised |
+| doc/adventures/parliament-of-books/02-adaptation.md (archived: docs-prune-2026-12-28) | Stage 3: what Kyr could say, and the one extension made (Manuals) |
+| doc/adventures/parliament-of-books/03-map.md (archived: docs-prune-2026-12-28) | The city and the Commonplace, place by place: a spatial account |
+| doc/adventures/parliament-of-books/04-adventures.md (archived: docs-prune-2026-12-28) | The small adventures, how they touch each other, and what each leaves behind |
+| doc/adventures/parliament-of-books/05-commonplace-and-parliament.md (archived: docs-prune-2026-12-28) | The Library Plane, the two ways in, the council, its levers and settlements |
+| doc/adventures/parliament-of-books/06-builds.md (archived: docs-prune-2026-12-28) | Who the protagonist is: the build matrix |
+| doc/adventures/parliament-of-books/07-rewards.md (archived: docs-prune-2026-12-28) | Rewards, Manuals above all, and what they cost |
+| doc/adventures/parliament-of-books/08-playtests.md (archived: docs-prune-2026-12-28) | The evidence: journeys, transcripts, autoplay, placement |
 | [friction.md](friction.md) | What it cost to say this in Kyr |
-| [09-critique.md](09-critique.md) | An honest literary and experiential critique |
-| [10-changes.md](10-changes.md) | The record of changes: treatment → revision → implementation → final pass |
-| [12-the-stacks.md](12-the-stacks.md) | The third pass: the Infinite Library behind the Reading Room; its law, its readable books, its people, the murder of the Concordance, the doors to Cthelll and the Mount |
-| [11-second-pass.md](11-second-pass.md) | The second pass: a harder reading; the Ash and the Index; foreshadowing; ten times the ambition |
+| doc/adventures/parliament-of-books/09-critique.md (archived: docs-prune-2026-12-28) | An honest literary and experiential critique |
+| doc/adventures/parliament-of-books/10-changes.md (archived: docs-prune-2026-12-28) | The record of changes: treatment → revision → implementation → final pass |
+| doc/adventures/parliament-of-books/12-the-stacks.md (archived: docs-prune-2026-12-28) | The third pass: the Infinite Library behind the Reading Room; its law, its readable books, its people, the murder of the Concordance, the doors to Cthelll and the Mount |
+| doc/adventures/parliament-of-books/11-second-pass.md (archived: docs-prune-2026-12-28) | The second pass: a harder reading; the Ash and the Index; foreshadowing; ten times the ambition |
 
 ## The synopsis
 

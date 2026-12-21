@@ -17,19 +17,19 @@ the Whelm, its merfolk and its Aenean tide-engine; *Cloudgate* is the hill in th
 
 | Document | |
 |---|---|
-| [00 — treatment](00-treatment.md) | Stage 1: the original design |
-| [01 — editorial](01-editorial.md) | Stage 2: a severe reading (E1–E15), and the design as revised |
-| [02 — adaptation](02-adaptation.md) | Stage 3: Kyr, Deem and the engine read; what is said directly, worked round, and extended; placement |
-| [03 — the map](03-map.md) | Sennet in a generated world; the storeys and planes; ways that are conditions; who is where when; the calendar |
-| [04 — the small adventures](04-adventures.md) | Twenty threads, seven of them local; the planes' games; how they hold together |
-| [05 — the story](05-story.md) | Synopsis, acts, people, conflicts, the eleven ends |
-| [06 — environment and resolutions](06-environment.md) | What each storey costs; every knot and every way it is undone; consequences that bite |
-| [07 — builds](07-builds.md) | Gates by skill and background; the Rose and the Undertow compared; five builds played; a company without charm |
-| [08 — rewards](08-rewards.md) | Milestones, things, companions, and the Doorward's door |
-| [09 — playtest evidence](09-playtest.md) | The suites; ten journeys; the portals compared; negotiations; outcomes; persistence; autoplay; from outside |
-| [10 — critique](10-critique.md) | The final literary and experiential critique |
-| [11 — changes](11-changes.md) | Names, design-to-build, what play and reading changed, engine and tooling |
-| [12 — the second pass](12-second-pass.md) | **Read again as literature**: the diagnosis (whimsy as pulp, one key, no foreshadowing, a hollow villain, a calendar for acts); what was done (the Rector's history in the Courant, the Dowager her mirror, the Sexton, the race told, a wrong answer, foreshadowing, the larger world); what is still wrong; where 10× would start |
+| 00 — treatment (doc/adventures/the-grand-tour/00-treatment.md (archived: docs-prune-2026-12-28)) | Stage 1: the original design |
+| 01 — editorial (doc/adventures/the-grand-tour/01-editorial.md (archived: docs-prune-2026-12-28)) | Stage 2: a severe reading (E1–E15), and the design as revised |
+| 02 — adaptation (doc/adventures/the-grand-tour/02-adaptation.md (archived: docs-prune-2026-12-28)) | Stage 3: Kyr, Deem and the engine read; what is said directly, worked round, and extended; placement |
+| 03 — the map (doc/adventures/the-grand-tour/03-map.md (archived: docs-prune-2026-12-28)) | Sennet in a generated world; the storeys and planes; ways that are conditions; who is where when; the calendar |
+| 04 — the small adventures (doc/adventures/the-grand-tour/04-adventures.md (archived: docs-prune-2026-12-28)) | Twenty threads, seven of them local; the planes' games; how they hold together |
+| 05 — the story (doc/adventures/the-grand-tour/05-story.md (archived: docs-prune-2026-12-28)) | Synopsis, acts, people, conflicts, the eleven ends |
+| 06 — environment and resolutions (doc/adventures/the-grand-tour/06-environment.md (archived: docs-prune-2026-12-28)) | What each storey costs; every knot and every way it is undone; consequences that bite |
+| 07 — builds (doc/adventures/the-grand-tour/07-builds.md (archived: docs-prune-2026-12-28)) | Gates by skill and background; the Rose and the Undertow compared; five builds played; a company without charm |
+| 08 — rewards (doc/adventures/the-grand-tour/08-rewards.md (archived: docs-prune-2026-12-28)) | Milestones, things, companions, and the Doorward's door |
+| 09 — playtest evidence (doc/adventures/the-grand-tour/09-playtest.md (archived: docs-prune-2026-12-28)) | The suites; ten journeys; the portals compared; negotiations; outcomes; persistence; autoplay; from outside |
+| 10 — critique (doc/adventures/the-grand-tour/10-critique.md (archived: docs-prune-2026-12-28)) | The final literary and experiential critique |
+| 11 — changes (doc/adventures/the-grand-tour/11-changes.md (archived: docs-prune-2026-12-28)) | Names, design-to-build, what play and reading changed, engine and tooling |
+| 12 — the second pass (doc/adventures/the-grand-tour/12-second-pass.md (archived: docs-prune-2026-12-28)) | **Read again as literature**: the diagnosis (whimsy as pulp, one key, no foreshadowing, a hollow villain, a calendar for acts); what was done (the Rector's history in the Courant, the Dowager her mirror, the Sexton, the race told, a wrong answer, foreshadowing, the larger world); what is still wrong; where 10× would start |
 | [friction.md](friction.md) | Where Kyr, Deem, the engine and the page resisted, by severity, with remedies |
 | doc/adventures/the-grand-tour/playtest (archived: docs-prune-2026-12-28) | Twelve journeys as the page told them |
 

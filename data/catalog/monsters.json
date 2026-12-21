@@ -2342,7 +2342,7 @@
       },
       "source": {
         "kyr": true,
-        "notes": "An author's own kind, for the Light on Skerrow Holm (doc/adventures/anthology/skerrow.md): no habitats (no generated den draws it); temperament from its type (an aberration lies in wait). Its painting is not yet made (portrait unset; data/paintings/monsters.json would take monsters/tide_caller)."
+        "notes": "An author's own kind, for the Light on Skerrow Holm (doc/adventures/anthology/skerrow.md (archived: docs-prune-2026-12-28)): no habitats (no generated den draws it); temperament from its type (an aberration lies in wait). Its painting is not yet made (portrait unset; data/paintings/monsters.json would take monsters/tide_caller)."
       }
     },
     "grey_render": {

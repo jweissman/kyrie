@@ -16,21 +16,21 @@ summoned before the College for telling the truth.
 
 | Document | |
 |---|---|
-| [00 — the withdrawn first concept](00-withdrawn-treatment.md) and [its critique](00-withdrawn-critique.md) | A frost fair, withdrawn because it collided with `adventure/pellam-fair` |
-| [01 — treatment](01-treatment.md) | Stage 1: the original design |
-| [02 — critique](02-critique.md) | Stage 2: a severe editorial review, with a ledger against Wrayford, Pentrice and Pellam |
-| [03 — revised design](03-revised-design.md) | The design the build is held to: eleven strands, the calendar, the two approaches |
-| [04 — adaptation](04-adaptation.md) | Stage 3: Kyrie inspected, and how each part is said in Kyr |
-| [05 — the map](05-map.md) | The valley in the world, the town on its hill, ways that are conditions, where people are |
-| [06 — the small adventures](06-adventures.md) | The eleven strands against the seven parts, and how they hold together |
-| [07 — the story](07-story.md) | Synopsis, acts, characters, conflicts |
-| [08 — environment and resolutions](08-environment.md) | The hill, the round, doors with hours, things that speak; every resolution and where it is seen again; the five endings |
-| [09 — builds](09-builds.md) | What each build can do, where a build matters, and the two approaches compared |
-| [10 — rewards](10-rewards.md) | Experience, things, companions, and what they imply outside Hessel |
-| [11 — playtest evidence](11-playtest.md) | The journeys, the two approaches, entries, negotiations, outcomes, persistence, wandering |
-| [12 — critique](12-critique.md) | The first final critique (partly answered by 14) |
-| [13 — changes](13-changes.md) | Stage 6: what reading and wandering changed |
-| [14 — the second pass](14-second-pass.md) | **Read as literature**: what was pulp, what was missing, the buried history, foreshadowing, themes, chapters, danger with ways round it; and where 10× the ambition would start |
+| 00 — the withdrawn first concept (doc/adventures/banns-at-hessel/00-withdrawn-treatment.md (archived: docs-prune-2026-12-28)) and its critique (doc/adventures/banns-at-hessel/00-withdrawn-critique.md (archived: docs-prune-2026-12-28)) | A frost fair, withdrawn because it collided with `adventure/pellam-fair` |
+| 01 — treatment (doc/adventures/banns-at-hessel/01-treatment.md (archived: docs-prune-2026-12-28)) | Stage 1: the original design |
+| 02 — critique (doc/adventures/banns-at-hessel/02-critique.md (archived: docs-prune-2026-12-28)) | Stage 2: a severe editorial review, with a ledger against Wrayford, Pentrice and Pellam |
+| 03 — revised design (doc/adventures/banns-at-hessel/03-revised-design.md (archived: docs-prune-2026-12-28)) | The design the build is held to: eleven strands, the calendar, the two approaches |
+| 04 — adaptation (doc/adventures/banns-at-hessel/04-adaptation.md (archived: docs-prune-2026-12-28)) | Stage 3: Kyrie inspected, and how each part is said in Kyr |
+| 05 — the map (doc/adventures/banns-at-hessel/05-map.md (archived: docs-prune-2026-12-28)) | The valley in the world, the town on its hill, ways that are conditions, where people are |
+| 06 — the small adventures (doc/adventures/banns-at-hessel/06-adventures.md (archived: docs-prune-2026-12-28)) | The eleven strands against the seven parts, and how they hold together |
+| 07 — the story (doc/adventures/banns-at-hessel/07-story.md (archived: docs-prune-2026-12-28)) | Synopsis, acts, characters, conflicts |
+| 08 — environment and resolutions (doc/adventures/banns-at-hessel/08-environment.md (archived: docs-prune-2026-12-28)) | The hill, the round, doors with hours, things that speak; every resolution and where it is seen again; the five endings |
+| 09 — builds (doc/adventures/banns-at-hessel/09-builds.md (archived: docs-prune-2026-12-28)) | What each build can do, where a build matters, and the two approaches compared |
+| 10 — rewards (doc/adventures/banns-at-hessel/10-rewards.md (archived: docs-prune-2026-12-28)) | Experience, things, companions, and what they imply outside Hessel |
+| 11 — playtest evidence (doc/adventures/banns-at-hessel/11-playtest.md (archived: docs-prune-2026-12-28)) | The journeys, the two approaches, entries, negotiations, outcomes, persistence, wandering |
+| 12 — critique (doc/adventures/banns-at-hessel/12-critique.md (archived: docs-prune-2026-12-28)) | The first final critique (partly answered by 14) |
+| 13 — changes (doc/adventures/banns-at-hessel/13-changes.md (archived: docs-prune-2026-12-28)) | Stage 6: what reading and wandering changed |
+| 14 — the second pass (doc/adventures/banns-at-hessel/14-second-pass.md (archived: docs-prune-2026-12-28)) | **Read as literature**: what was pulp, what was missing, the buried history, foreshadowing, themes, chapters, danger with ways round it; and where 10× the ambition would start |
 | [friction.md](friction.md) | Where Kyr resisted, by severity and kind, with remedies |
 | doc/adventures/banns-at-hessel/playtest (archived: docs-prune-2026-12-28) | Nine journeys as the page told them |
 

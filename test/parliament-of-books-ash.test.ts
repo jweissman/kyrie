@@ -3,7 +3,8 @@ import { Arcs, Calamy, C, Steps } from './support/calamy';
 import type { CreatureGenerationContext } from '../src/content';
 import type { Journey } from '../src/session/journey';
 
-// The Ash (doc/adventures/parliament-of-books/11-second-pass.md): books burned without leave go down to the
+// The Ash (doc/adventures/parliament-of-books/11-second-pass.md (archived: docs-prune-2026-12-28)): books burned
+// without leave go down to the
 // Cinderfield under the Foxing, where Censor-General Pardoe's Index drills them for the Kindling. Each way of
 // answering it is one journey: the Lamp's flame, the names read, Rhule's light put out, the knife fought.
 const withCrake = [...Steps.corvell, ...Steps.crakeTrust];

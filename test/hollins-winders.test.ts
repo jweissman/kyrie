@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Hollins } from './support/hollins';
 
-// Behind the Wainscot: the layer added in the broad pass (doc/imbar/adventures/hollins.md): voices by calling, the
+// Behind the Wainscot: the layer added in the broad pass
+// (doc/imbar/adventures/hollins.md (archived: docs-prune-2026-12-28)): voices by calling, the
 // Winders'
 // account (the eleven notches), the warrior's word to the Regiment, and the small depth and outward links.
 describe('Behind the Wainscot: the Winders\' account and the warrior\'s word', () => {

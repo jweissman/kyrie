@@ -2,7 +2,8 @@ import { Journey } from '../../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
 import { readFileSync } from 'node:fs';
 
-// The King's Players (doc/adventures/anthology/the-kings-players.md): Gosse's Company in Dun Rierdan, played by the
+// The King's Players (doc/adventures/anthology/the-kings-players.md (archived: docs-prune-2026-12-28)): Gosse's Company
+// in Dun Rierdan, played by the
 // labels a page offers, on the Pentrice city campaign with the Trial's verdict staged as read. Each act is a spec of
 // its own; Act III has both its tragic path and a path on which everyone is saved.
 export const city = 'test/fixtures/gosse/city.campaign.json';

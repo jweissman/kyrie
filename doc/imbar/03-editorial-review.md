@@ -40,7 +40,8 @@ adventures ("more depth answered by a buried city") was avoided.
 ## 3.2 Review of the implemented work, after play
 
 I played the new routes (transcripts in `playtests/`), read them cold, and judged them against the repertoire's
-moratoria (`doc/adventures/repertoire-2026-11-03.md` §4: "a late revelation that the custom is an ancient machine";
+moratoria (`doc/adventures/repertoire-2026-11-03.md (archived: docs-prune-2026-12-28)` §4: "a late revelation that the
+custom is an ancient machine";
 "a council, court, hearing or vote as climax"; "an honest ledger-holder companion"; "a protagonist hired by the first
 elder").
 

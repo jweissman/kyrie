@@ -4,7 +4,8 @@ import type { BundleSource } from '../src/campaign/bundle-source';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { City, Q, campaign } from './support/quittance';
 
-// The Scuttled Barge (doc/adventures/quittance/quests/barge.md): the Prudent Margaret, a calm owner, an adjuster who
+// The Scuttled Barge (doc/adventures/quittance/quests/barge.md (archived: docs-prune-2026-12-28)): the Prudent
+// Margaret, a calm owner, an adjuster who
 // has been paid, two salvor crews, a girl in a cellar; and the bell's hatch, the Reach's way down.
 const person = (name: string, classId: string) => ({ name, raceId: 'human', classId });
 const plain = {};

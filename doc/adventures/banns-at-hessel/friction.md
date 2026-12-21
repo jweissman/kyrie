@@ -2,7 +2,8 @@
 
 October 2026, on branch `adventure/banns-at-hessel`. These are the places where writing
 [Hessel](../../../data/adventures/hessel) in Kyr went against the grain. Severity and kind follow
-[The House That Grows' ledger](../house-that-grows/ledger.md) and [Low Water's report](../low-water/friction.md).
+The House That Grows' ledger (doc/adventures/house-that-grows/ledger.md (archived: docs-prune-2026-12-28)) and [Low
+Water's report](../low-water/friction.md).
 
 **Severity:**
 
@@ -124,7 +125,9 @@ hides any new warning.
 
 ## Found in the second pass
 
-These came from the literary revision ([14-second-pass.md](14-second-pass.md)): the tablets, the canal map, the cloves,
+These came from the literary revision
+(doc/adventures/banns-at-hessel/14-second-pass.md (archived: docs-prune-2026-12-28)): the tablets, the canal map, the
+cloves,
 the chapters, and the knowledge-based ways past Sir Gervase and the footpads.
 
 **19. An event cannot assert knowledge; an action can.** *Minor, hidden.*

@@ -9,8 +9,10 @@ downward out of stolen moments; a fastness lowering itself down the light from b
 moment of the past is kept as a place; and the citadel beyond the planes that is quarrying it. I wrote all five tiers
 in Kyr, played them in the terminal and the browser, and kept a ledger of what resisted.
 
-- [fidelity.md](fidelity.md): what the campaign must preserve, written before any Kyr, and what survived.
-- [ledger.md](ledger.md): 38 findings, each reproduced by a probe or a journey.
+- doc/adventures/patient-star/fidelity.md (archived: docs-prune-2026-12-28): what the campaign must preserve, written
+  before any Kyr, and what survived.
+- doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28): 38 findings, each reproduced by a probe or a
+  journey.
 - This report.
 
 ## 1. Assessment
@@ -37,21 +39,26 @@ What Kyr made natural:
 
 What it did not, in order of cost:
 
-1. **Pace** ([1](ledger.md#1-a-bodys-pace-cannot-be-changed-by-a-module)). A slowed person goes at half speed only
+1. **Pace** (1 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28))). A slowed person goes at half
+   speed only
    through the engine's case for being overloaded, and the page says they are carrying too much.
-2. **Time on the way** ([26](ledger.md#26-rules-about-where-the-company-is-are-silent-while-it-travels),
-   [27](ledger.md#27-a-long-move-is-simulated-watch-by-watch)). Rules about where the company is are silent while it
+2. **Time on the way** (26 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)),
+   27 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28))). Rules about where the company is are
+   silent while it
    travels, so light on the filament and air on the Spine had to be restated as properties of each way. And a
    fortnight's walk inland through the Keeping is one click that takes 35 seconds.
-3. **People acting alone** ([2](ledger.md#2-a-companion-cannot-leave-of-their-own-accord),
-   [10](ledger.md#10-the-company-cannot-divide)). No companion can leave on principle, or go ahead; Saro holding the
+3. **People acting alone** (2 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)),
+   10 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28))). No companion can leave on principle,
+   or go ahead; Saro holding the
    Heart while you go is played with the resolver for burying the dead.
-4. **Perception** ([4](ledger.md#4-events-are-spent-unseen-and-the-dark-hides-everything),
-   [31](ledger.md#31-a-scene-true-only-in-a-window-of-time-is-missed-by-any-wait-across-it),
-   [32](ledger.md#32-an-unanchored-rules-words-reach-the-company-wherever-it-is)). Events are spent unseen; the dark
+4. **Perception** (4 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)),
+   31 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)),
+   32 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28))). Events are spent unseen; the dark
    hides speech; a dawn sighting is missed by a wait across it; news reaches the company sixteen hundred years deep.
-5. **Silent traps** ([3](ledger.md#3-people-do-not-walk-unless-told-uses-go), [7](ledger.md#7-two-things-changes-worded-alike-only-the-first-is-offered),
-   [25](ledger.md#25-an-item-sees-only-kinds-declared-in-its-own-file), [30](ledger.md#30-a-description-near-a-thing-on-a-passage-is-never-shown)).
+5. **Silent traps** (3 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)), 7
+   (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)),
+   25 (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28)), 30
+   (doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28))).
    People who never move, a choice that vanishes, kinds that must follow their items from file to file, a
    description that never shows. None reported by lint.
 
@@ -111,7 +118,8 @@ up. A first-level cutter dies to the Riot Hall's five seconds, and to the Outfal
 
 ## 3. The ledger
 
-See [ledger.md](ledger.md). The severe entries are 1 (pace), 2 (companions leaving), 3 (`Uses go`), 4 (perception),
+See doc/adventures/patient-star/ledger.md (archived: docs-prune-2026-12-28). The severe entries are 1 (pace), 2
+(companions leaving), 3 (`Uses go`), 4 (perception),
 5 (negative measures crash), 26 (rules silent on the way) and 27 (long moves cost wall time).
 
 ## 4. Improvement agenda
@@ -166,7 +174,8 @@ Change unhook "Unhook the chain-gate" from locked to unhooked watched by hal.
 
 ## 5. Creative fidelity review
 
-See [fidelity.md](fidelity.md), "After the supermodule". In brief: the setting's physics, its history as evidence,
+See doc/adventures/patient-star/fidelity.md (archived: docs-prune-2026-12-28), "After the supermodule". In brief: the
+setting's physics, its history as evidence,
 its strange places and its endings survived as play, not prose. Slowness survived only as half pace. The weeks of
 walking in the Keeping survived at the price of long pauses. Companions acting on their own did not survive, except
 by leaving for ever.

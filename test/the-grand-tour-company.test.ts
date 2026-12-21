@@ -4,7 +4,8 @@ import { Sennet } from './support/sennet';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 2 tests).
 
-// The Grand Tour, what the company is for (doc/imbar/adventures/the-grand-tour.md): the shipped bard, Tamsin, alone,
+// The Grand Tour, what the company is for (doc/imbar/adventures/the-grand-tour.md (archived: docs-prune-2026-12-28)):
+// the shipped bard, Tamsin, alone,
 // played by the labels a player sees, on the same fixture route as test/the-grand-tour.test.ts. Nothing here is given,
 // put or asserted.
 const upToCloudgate = ['fire', 'fabian_earth', 'whelm', 'cloudgate'];

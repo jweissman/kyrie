@@ -21,17 +21,17 @@ world north over the march of a fen, forest or frost country, two to five countr
 
 | | |
 |---|---|
-| [01 — competing conceptions](01-concepts.md) | Five premises (a wandering city of lashed hulls, a hidden elven song-city, Pandemonium, a satire of alms, and this), and why this one |
-| [02 — the treatment, as first conceived](02-treatment.md) | Place, history, situation, culprit, acts, smaller stories, endings |
-| [03 — the first critique, and the design built](03-critique.md) | Eight charges and the revisions they forced |
-| [05 — reading the engine](05-adaptation.md) | What Kyr could say, what it could not, and how the design bent |
-| [map.md](map.md) | The geography of the Reach, its places and what each is for, its history, its place in the world |
-| [synopsis.md](synopsis.md) | The situation, the acts, the people, the themes, the seven endings |
-| [inventory.md](inventory.md) | Seventeen smaller stories, their approaches, turns, consequences and test status; livelihoods |
-| [matrix.md](matrix.md) | Every check, the builds that shine at it, and the ways round it for those that don't |
-| [04-consequences.md](04-consequences.md) | Experience, things, institutions that respond, what persists and is seen on return; fault |
+| 01 — competing conceptions (doc/adventures/fair-weather/01-concepts.md (archived: docs-prune-2026-12-28)) | Five premises (a wandering city of lashed hulls, a hidden elven song-city, Pandemonium, a satire of alms, and this), and why this one |
+| 02 — the treatment, as first conceived (doc/adventures/fair-weather/02-treatment.md (archived: docs-prune-2026-12-28)) | Place, history, situation, culprit, acts, smaller stories, endings |
+| 03 — the first critique, and the design built (doc/adventures/fair-weather/03-critique.md (archived: docs-prune-2026-12-28)) | Eight charges and the revisions they forced |
+| 05 — reading the engine (doc/adventures/fair-weather/05-adaptation.md (archived: docs-prune-2026-12-28)) | What Kyr could say, what it could not, and how the design bent |
+| doc/adventures/fair-weather/map.md (archived: docs-prune-2026-12-28) | The geography of the Reach, its places and what each is for, its history, its place in the world |
+| doc/adventures/fair-weather/synopsis.md (archived: docs-prune-2026-12-28) | The situation, the acts, the people, the themes, the seven endings |
+| doc/adventures/fair-weather/inventory.md (archived: docs-prune-2026-12-28) | Seventeen smaller stories, their approaches, turns, consequences and test status; livelihoods |
+| doc/adventures/fair-weather/matrix.md (archived: docs-prune-2026-12-28) | Every check, the builds that shine at it, and the ways round it for those that don't |
+| doc/adventures/fair-weather/04-consequences.md (archived: docs-prune-2026-12-28) | Experience, things, institutions that respond, what persists and is seen on return; fault |
 | [friction.md](friction.md) | Eighteen places where Kyr or Kyrie resisted, by severity, with what would help |
-| [06 — the second critique](06-final-critique.md) | What works, what does not, the record of revisions, and what has been verified |
+| 06 — the second critique (doc/adventures/fair-weather/06-final-critique.md (archived: docs-prune-2026-12-28)) | What works, what does not, the record of revisions, and what has been verified |
 | doc/adventures/fair-weather/playtest (archived: docs-prune-2026-12-28) | Nine journeys as the page told them, and four screenshots from the browser |
 
 ## Status

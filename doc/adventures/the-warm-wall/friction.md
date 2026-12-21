@@ -1,6 +1,7 @@
 # The Warm Wall: friction
 
-*Branch `adventure/the-warm-wall`. Module `warmwall`, campaign `data/campaigns/warmwall.campaign.json`. Story first draft: [story.md](story.md).*
+*Branch `adventure/the-warm-wall`. Module `warmwall`, campaign `data/campaigns/warmwall.campaign.json`. Story first
+draft: doc/adventures/the-warm-wall/story.md (archived: docs-prune-2026-12-28).*
 
 ## Creative intent
 

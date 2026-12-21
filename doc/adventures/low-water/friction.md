@@ -5,11 +5,14 @@ in Kyr went against the grain, across all three passes. That covers the first bu
 the mirror city, the Glass Citadel) and the final revision (the doubles and the Assayers as fights, double entry, the
 foreshadowing in `echoes.kyr`).
 
-Entries 1–17 first appeared in [05 §3](05-implementation-report.md) and are kept here so this is the single list.
+Entries 1–17 first appeared in 05 §3
+(doc/adventures/low-water/05-implementation-report.md (archived: docs-prune-2026-12-28)) and are kept here so this is
+the single list.
 Each entry can be reproduced from the named file and from the journeys in
 [`test/low-water.test.ts`](../../../test/low-water.test.ts).
 
-The severity and kind follow [The House That Grows' ledger](../house-that-grows/ledger.md).
+The severity and kind follow The House That Grows' ledger
+(doc/adventures/house-that-grows/ledger.md (archived: docs-prune-2026-12-28)).
 
 **Severity:**
 
@@ -118,7 +121,8 @@ workaround in the module.
 **Where.** `citadel.kyr`: `auditor_ward` asks *What is the Ward worth?*; `auditor_answer` is the one answer
 offered. `interval.kyr`: Isaura's decision is split across `isaura_ledger` and `isaura_will_write`.
 
-**What happened.** The critique ([09 §2](09-critique.md)) asked for an antagonist who *asks*. In Kyr every answer is a
+**What happened.** The critique (09 §2 (doc/adventures/low-water/09-critique.md (archived: docs-prune-2026-12-28)))
+asked for an antagonist who *asks*. In Kyr every answer is a
 separate `Topic` with a `when`, and the question and its answers do not belong together on the page, in the source or
 in lint. Only one answer was worth the cost.
 
@@ -153,7 +157,8 @@ it.
 ## 8–21. Kept from the first pass, with what each became
 
 * **8.** Split into two actions. Still in the module (the Library's two bell actions).
-* **9.** Prefixed or tag-like state names (`wound_up`), and the presentation change in [05 §2.2](05-implementation-report.md).
+* **9.** Prefixed or tag-like state names (`wound_up`), and the presentation change in 05 §2.2
+  (doc/adventures/low-water/05-implementation-report.md (archived: docs-prune-2026-12-28)).
 * **10.** `familiar(place)` and an `_again` observation for every transit room: 24 pairs.
 * **11.** Measures written into state text (`{level(dyers)}`).
 * **12.** The Equals' grace, the mirror city's `mirrorWatches` and the doubles' `doublesTurn` are all measured

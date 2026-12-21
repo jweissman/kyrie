@@ -3,7 +3,8 @@
 *Branch `adventure/imbar-deep-time`, from `main` at `fb24f94`. Method: four parallel read-only readers (each took a
 group of the adventures' Kyr, design documents, campaign files, tests and transcripts), then my own reading of the
 adventures I revised, of `data/imbar`, `doc/design/{ATLAS,VISION}.md`, `doc/history/missions/18/one-universe.md (archived: docs-archive-2026-12-28)`,
-the 3 November repertoire survey (`doc/adventures/repertoire-2026-11-03.md`), and the generator code
+the 3 November repertoire survey (`doc/adventures/repertoire-2026-11-03.md (archived: docs-prune-2026-12-28)`), and the
+generator code
 (`src/world/history/*`, `src/campaign/*`). Line references are to `fb24f94` unless marked.*
 
 The corpus is not what the brief's phrase "existing authored adventures" might suggest. It is 23 modules and one

@@ -2,7 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
 
-// The Dorothea's calls (doc/imbar/adventures/the-dorothea-archipelago.md): the company chooses a destination at the
+// The Dorothea's calls (doc/imbar/adventures/the-dorothea-archipelago.md (archived: docs-prune-2026-12-28)): the
+// company chooses a destination at the
 // quay; the fare, the stations and the way home follow; she comes home and is made ready for a second voyage.
 const campaign = 'data/campaigns/the-dorothea.campaign.json';
 const k = (id: string) => `dorothea__${id}`;

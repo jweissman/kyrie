@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 
-// The Long Man, what the company is for (doc/imbar/adventures/the-long-man.md): the shipped party (ranger, warrior,
+// The Long Man, what the company is for (doc/imbar/adventures/the-long-man.md (archived: docs-prune-2026-12-28)): the
+// shipped party (ranger, warrior,
 // cleric) played by the labels a player sees. Nothing here is given, put or asserted except where a test says so.
 const home = 'data/campaigns/the-long-man.campaign.json';
 const told = (j: Journey) => j.taken.map(x => `${x.page} ${x.told}`).join('\n');

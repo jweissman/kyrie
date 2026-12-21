@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Hume, alone, build } from './support/hume';
 
-// Half the Hive, revised against doc/imbar/14-bible.md (see doc/imbar/adventures/half-the-hive.md): a company of
+// Half the Hive, revised against doc/imbar/14-bible.md (see
+// doc/imbar/adventures/half-the-hive.md (archived: docs-prune-2026-12-28)): a company of
 // five callings finds what each of them would find (data/adventures/half-the-hive/wake.kyr), a cleric has two ways
 // through that nobody else has, and the seventh Leaving's last page is a choice of wax.
 const scent = ['>hume__scenting_room', 'Ask Elspet to scent you'];

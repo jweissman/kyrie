@@ -2,7 +2,8 @@
 
 *Written from four documents of campaign material (the setting, "The Corrow: A Setting for Imbar"; its epic-run
 playtest; the sourcebook "The Corrow in 2731"; and a Player Portfolio of six read-aloud scenes). Designed first as a
-spine ([spine.md](spine.md)), then written in Kyr (`data/adventures/let-one-remember`), then played headlessly by the
+spine (doc/adventures/let-one-remember/spine.md (archived: docs-prune-2026-12-28)), then written in Kyr
+(`data/adventures/let-one-remember`), then played headlessly by the
 labels a player sees (`test/let-one-remember.test.ts`, 24 journeys, one of them the whole campaign in a single run of
 415 steps). The critique and the friction of writing it are in [friction.md](friction.md). Spoilers throughout.*
 

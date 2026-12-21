@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { Journey } from '../../src/session/journey';
 import { PlaySession } from '../../src/session/play-session';
 
-// The Repertory (doc/adventures/anthology/the-repertory.md): four engagements on the Fourways Circuit, played by the
+// The Repertory (doc/adventures/anthology/the-repertory.md (archived: docs-prune-2026-12-28)): four engagements on the
+// Fourways Circuit, played by the
 // labels a page offers. Every spec begins where the King's Players' unbroken play ends Act IV: the Trial's own fixture
 // to
 // the verdict, the King's Road, Acts I-III and the Wick's opening night, all by labels and with natural dice

@@ -64,17 +64,26 @@ Twenty-five milestones.
 
 ## The documents
 
-1. [01-concepts.md](01-concepts.md): five competing concepts, and why this one.
-2. [02-treatment.md](02-treatment.md): the full treatment, written before accommodating the engine.
-3. [03-critique.md](03-critique.md): the editor's attack on it.
-4. [04-revised-design.md](04-revised-design.md): the design after the attack, adapted to Kyr.
-5. [05-map.md](05-map.md): geography and a map.
-6. [06-synopsis.md](06-synopsis.md): the plot, acts, characters, themes and endings.
-7. [07-small-adventures.md](07-small-adventures.md): the smaller stories and their status.
-8. [08-builds.md](08-builds.md): who can do what; the character-build matrix.
-9. [09-rewards-and-consequences.md](09-rewards-and-consequences.md): progression, institutions, persistence.
-10. [10-playthroughs.md](10-playthroughs.md): the evidence, and what play turned up.
-11. [11-critique.md](11-critique.md): the second, harder reading; revisions; what remains weak.
+1. doc/adventures/the-quiet-in-the-sky/01-concepts.md (archived: docs-prune-2026-12-28): five competing concepts, and
+   why this one.
+2. doc/adventures/the-quiet-in-the-sky/02-treatment.md (archived: docs-prune-2026-12-28): the full treatment, written
+   before accommodating the engine.
+3. doc/adventures/the-quiet-in-the-sky/03-critique.md (archived: docs-prune-2026-12-28): the editor's attack on it.
+4. doc/adventures/the-quiet-in-the-sky/04-revised-design.md (archived: docs-prune-2026-12-28): the design after the
+   attack, adapted to Kyr.
+5. doc/adventures/the-quiet-in-the-sky/05-map.md (archived: docs-prune-2026-12-28): geography and a map.
+6. doc/adventures/the-quiet-in-the-sky/06-synopsis.md (archived: docs-prune-2026-12-28): the plot, acts, characters,
+   themes and endings.
+7. doc/adventures/the-quiet-in-the-sky/07-small-adventures.md (archived: docs-prune-2026-12-28): the smaller stories and
+   their status.
+8. doc/adventures/the-quiet-in-the-sky/08-builds.md (archived: docs-prune-2026-12-28): who can do what; the
+   character-build matrix.
+9. doc/adventures/the-quiet-in-the-sky/09-rewards-and-consequences.md (archived: docs-prune-2026-12-28): progression,
+   institutions, persistence.
+10. doc/adventures/the-quiet-in-the-sky/10-playthroughs.md (archived: docs-prune-2026-12-28): the evidence, and what
+    play turned up.
+11. doc/adventures/the-quiet-in-the-sky/11-critique.md (archived: docs-prune-2026-12-28): the second, harder reading;
+    revisions; what remains weak.
 12. [friction.md](friction.md): what Kyr and Kyrie could not say, and what would fix it.
 
 Transcripts and screenshots are in doc/adventures/the-quiet-in-the-sky/playtest/ (archived: docs-prune-2026-12-28).

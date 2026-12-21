@@ -16,18 +16,18 @@ title page's list, because it belongs to the world.
 
 | | |
 |---|---|
-| [00-treatment.md](00-treatment.md) | Stage 1: the original treatment, as first written |
-| [01-editorial.md](01-editorial.md) | Stage 2: a severe reading of it, and the design as revised |
-| [02-adaptation.md](02-adaptation.md) | Stage 3: what Kyr could say, and the plan |
-| [03-map.md](03-map.md) | The region, its districts, sites, ways and hours: a spatial account |
-| [04-adventures.md](04-adventures.md) | The small adventures, how they touch, what each leaves |
-| [05-synopsis.md](05-synopsis.md) | The overarching synopsis, the acts, the people, the conflicts, the settlements |
-| [06-builds.md](06-builds.md) | Who the protagonist is: the build matrix |
-| [07-rewards.md](07-rewards.md) | Rewards, and what they cost |
-| [08-playtests.md](08-playtests.md) | The evidence: tests, wanders, the world beyond the march, keeping; doc/adventures/liberty-of-the-ice/playtest/ (archived: docs-prune-2026-12-28) has thirteen transcripts |
+| doc/adventures/liberty-of-the-ice/00-treatment.md (archived: docs-prune-2026-12-28) | Stage 1: the original treatment, as first written |
+| doc/adventures/liberty-of-the-ice/01-editorial.md (archived: docs-prune-2026-12-28) | Stage 2: a severe reading of it, and the design as revised |
+| doc/adventures/liberty-of-the-ice/02-adaptation.md (archived: docs-prune-2026-12-28) | Stage 3: what Kyr could say, and the plan |
+| doc/adventures/liberty-of-the-ice/03-map.md (archived: docs-prune-2026-12-28) | The region, its districts, sites, ways and hours: a spatial account |
+| doc/adventures/liberty-of-the-ice/04-adventures.md (archived: docs-prune-2026-12-28) | The small adventures, how they touch, what each leaves |
+| doc/adventures/liberty-of-the-ice/05-synopsis.md (archived: docs-prune-2026-12-28) | The overarching synopsis, the acts, the people, the conflicts, the settlements |
+| doc/adventures/liberty-of-the-ice/06-builds.md (archived: docs-prune-2026-12-28) | Who the protagonist is: the build matrix |
+| doc/adventures/liberty-of-the-ice/07-rewards.md (archived: docs-prune-2026-12-28) | Rewards, and what they cost |
+| doc/adventures/liberty-of-the-ice/08-playtests.md (archived: docs-prune-2026-12-28) | The evidence: tests, wanders, the world beyond the march, keeping; doc/adventures/liberty-of-the-ice/playtest/ (archived: docs-prune-2026-12-28) has thirteen transcripts |
 | [friction.md](friction.md) | What it cost to say this in Kyr, Deem, the engine and the page |
-| [09-critique.md](09-critique.md) | An honest literary and experiential critique |
-| [10-changes.md](10-changes.md) | The record of changes, treatment to final pass |
+| doc/adventures/liberty-of-the-ice/09-critique.md (archived: docs-prune-2026-12-28) | An honest literary and experiential critique |
+| doc/adventures/liberty-of-the-ice/10-changes.md (archived: docs-prune-2026-12-28) | The record of changes, treatment to final pass |
 
 ## In brief
 

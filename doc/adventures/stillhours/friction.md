@@ -1,6 +1,8 @@
 # The Still Hours: friction
 
-Adventure id `haywad` (the module), branch `adventure/standing-wood`. Files: `data/adventures/haywad/`, `data/campaigns/haywad.campaign.json`, `test/haywad.test.ts`, `test/fixtures/haywad/journey.json`, `doc/adventures/haywad/story.md`.
+Adventure id `haywad` (the module), branch `adventure/standing-wood`. Files: `data/adventures/haywad/`,
+`data/campaigns/haywad.campaign.json`, `test/haywad.test.ts`, `test/fixtures/haywad/journey.json`,
+`doc/adventures/haywad/story.md (archived: docs-prune-2026-12-28)`.
 
 ## Creative intent
 

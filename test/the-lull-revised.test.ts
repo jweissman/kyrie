@@ -4,7 +4,8 @@ import { Lull } from './support/lull';
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a fixture campaign with a module of its own (OR-5870: 3 tests).
 
-// The Lull, revised against doc/imbar/14-bible.md (see doc/imbar/adventures/the-lull.md): a company of five callings,
+// The Lull, revised against doc/imbar/14-bible.md (see
+// doc/imbar/adventures/the-lull.md (archived: docs-prune-2026-12-28)): a company of five callings,
 // what each sees (data/adventures/the-lull/fellowship.kyr), and the cleric's Office for the Easing.
 const five = 'test/fixtures/the-lull/revised.campaign.json';
 describe('The Lull: the Account, kept', () => {

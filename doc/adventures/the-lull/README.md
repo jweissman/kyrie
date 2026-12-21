@@ -24,17 +24,17 @@ one day in seven".
 
 | | |
 |---|---|
-| [01: five conceptions](01-concepts.md) | The Ambling, the Week of Guests, the Vizard Country, the Lumber of Heaven, and the Lull; why this one |
-| [02: the treatment, as first conceived](02-treatment.md) | Geography, history, institutions, people, three Lulldays, endings, twelve smaller stories |
-| [03: the first critique, and the design built](03-critique.md) | Thirteen charges: the asymmetry told three times, the law that was three laws, a climax that was a vote, a saint with a secret, a mercy written as an errand, the descent reflex… |
-| [04: reading the engine](04-adaptation.md) | What Kyr says directly, what it cannot, the module's files |
-| [05: the map](05-map.md) | The country, the places and what each is for, time as geography, history as the player assembles it |
-| [06: the story](06-synopsis.md) | The situation, the acts, the people and how they change, themes and motifs, the ends |
-| [07: the smaller stories](07-adventures.md) | Eleven, with approaches, turns, consequences and how each was checked |
-| [08: different hands](08-builds.md) | What each calling's skills open; danger and the lone novice |
-| [09: rewards and consequences](09-rewards.md) | Milestones, things, coin; what stays done in the valley, its institutions and the world |
-| [10: playtesting](10-playtest.md) | Tests, transcripts, the browser, an ordinary protagonist; implemented vs tested vs played vs judged |
-| [11: the second pass](11-second-pass.md) | What reading it as a finished work changed, what tenfold would mean, and what is still weak |
+| 01: five conceptions (doc/adventures/the-lull/01-concepts.md (archived: docs-prune-2026-12-28)) | The Ambling, the Week of Guests, the Vizard Country, the Lumber of Heaven, and the Lull; why this one |
+| 02: the treatment, as first conceived (doc/adventures/the-lull/02-treatment.md (archived: docs-prune-2026-12-28)) | Geography, history, institutions, people, three Lulldays, endings, twelve smaller stories |
+| 03: the first critique, and the design built (doc/adventures/the-lull/03-critique.md (archived: docs-prune-2026-12-28)) | Thirteen charges: the asymmetry told three times, the law that was three laws, a climax that was a vote, a saint with a secret, a mercy written as an errand, the descent reflex… |
+| 04: reading the engine (doc/adventures/the-lull/04-adaptation.md (archived: docs-prune-2026-12-28)) | What Kyr says directly, what it cannot, the module's files |
+| 05: the map (doc/adventures/the-lull/05-map.md (archived: docs-prune-2026-12-28)) | The country, the places and what each is for, time as geography, history as the player assembles it |
+| 06: the story (doc/adventures/the-lull/06-synopsis.md (archived: docs-prune-2026-12-28)) | The situation, the acts, the people and how they change, themes and motifs, the ends |
+| 07: the smaller stories (doc/adventures/the-lull/07-adventures.md (archived: docs-prune-2026-12-28)) | Eleven, with approaches, turns, consequences and how each was checked |
+| 08: different hands (doc/adventures/the-lull/08-builds.md (archived: docs-prune-2026-12-28)) | What each calling's skills open; danger and the lone novice |
+| 09: rewards and consequences (doc/adventures/the-lull/09-rewards.md (archived: docs-prune-2026-12-28)) | Milestones, things, coin; what stays done in the valley, its institutions and the world |
+| 10: playtesting (doc/adventures/the-lull/10-playtest.md (archived: docs-prune-2026-12-28)) | Tests, transcripts, the browser, an ordinary protagonist; implemented vs tested vs played vs judged |
+| 11: the second pass (doc/adventures/the-lull/11-second-pass.md (archived: docs-prune-2026-12-28)) | What reading it as a finished work changed, what tenfold would mean, and what is still weak |
 | [friction.md](friction.md) | Eighteen frictions: the dead a module cannot raise, rules that run during a week's sleep, a computed relation that is never re-read, a planner that can wall in the first country… |
 | doc/adventures/the-lull/playtest (archived: docs-prune-2026-12-28) | Every journey as the page told it; five browser screenshots |
 

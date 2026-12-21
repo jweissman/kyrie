@@ -5,7 +5,8 @@ import { Pellam, home } from './support/pellam';
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 1 test).
 
 // Who the protagonist is changes what they can do on the ice: not a number on a roll, but another way through
-// (doc/adventures/liberty-of-the-ice/06-builds.md). Each journey is one person, alone. The two principal approaches,
+// (doc/adventures/liberty-of-the-ice/06-builds.md (archived: docs-prune-2026-12-28)). Each journey is one person,
+// alone. The two principal approaches,
 // for a liar and for a plain strong back, are in test/liberty-of-the-ice.test.ts; the thief's and the scholar's
 // settlements there too.
 const as = (classId: string, backgroundId: string) => Pellam.start(home, 'lisk', Pellam.one(classId, backgroundId));

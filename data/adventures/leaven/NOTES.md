@@ -1,6 +1,8 @@
 # The Mild Intention: notes
 
-A crossing of Ullamar's dry bed by land-sloop, with a sourdough Mother to carry, a pilot going deaf and a hungry pirate. Story: doc/adventures/leaven/story.md. Friction and verification: doc/adventures/leaven/friction.md.
+A crossing of Ullamar's dry bed by land-sloop, with a sourdough Mother to carry, a pilot going deaf and a hungry pirate.
+Story: doc/adventures/leaven/story.md (archived: docs-prune-2026-12-28). Friction and verification:
+doc/adventures/leaven/friction.md.
 
 A province of the first country (data/adventures/countries.json: south, the Ullamar country), integrated 1 December. Specs: its own, in specs/ (Kyr Spec declarations, walks in specs/walks.json, run by test/adventures.test.ts: `KYRIE_ADVENTURE=leaven bun test test/adventures.test.ts`); its placement in a drawn world, test/leaven-placed.test.ts.
 
