@@ -207,6 +207,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at a glance', () => {
     expect(await page.locator('[data-region="glance"] .life').count()).toBe(1);
     expect(await Glancing.quiet(page)).toEqual({ scroll: false, panes: 0, led: true });
     await Glancing.shot(page, 'pellam');
+    for (const [width, height] of [[1280, 800], [390, 844]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(500);
+      await Glancing.shot(page, 'pellam');
+    }
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

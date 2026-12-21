@@ -141,7 +141,9 @@ export class SceneTold {
     // A sign can join several of the setting's sounds. The setting already owns that whole
     // passage, including any part held for a closer look (OR-7265).
     const told = leaf.situation.map(t => Typography.curl(t)).join(' ');
-    if (!life.danger && told.includes(Typography.curl(life.text))) { return undefined; }
+    // A person's observation can also be buried in a paragraph held for a closer
+    // look (Gant at the fair, OR-10348). Only the words actually drawn can stand in for it.
+    if (!life.danger && !life.subject && told.includes(Typography.curl(life.text))) { return undefined; }
     const drawn = (leaf.glanced?.situation ?? leaf.situation).map(t => Typography.curl(t)).join(' ');
     const subject = life.subject ? subjects.find(x => x.id === life.subject) : undefined;
     const ids = { ...life.id ? { id: life.id } : {}, ...life.subject ? { subject: life.subject } : {} };
