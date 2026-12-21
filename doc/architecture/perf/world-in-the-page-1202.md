@@ -158,3 +158,27 @@ A was eddbc95af. B added the prepared lines (68a4282a1).
 The prepared first page was about 16% quicker on that runner and still
 over one second. No improvement measured for a drawn country. Other
 runners have been slower. Neither baseline changes on this comparison.
+
+## A custom life in a prepared country (r5, OR-7110)
+
+The engine can keep a complete start for the default character and the country's
+data for other characters. On pufopude, Ottilie used to start drawing before
+the country's asynchronous preload. Six synchronous reads during preparation
+missed. With the preload awaited, all four reads hit. A complete matching start
+can skip that country request altogether (test/small/start-snapshots).
+
+[One runner, before and after](https://github.com/jweissman/kyrie/actions/runs/50872464182)
+built the same seed at 156c50a28 and 067dad9b4. Each run used a fresh engine
+host and the same custom character. The store read the built site's JSON files
+asynchronously and exposed preloaded entries to synchronous reads. The
+headless clock started with the world request. Begin followed idle preparation.
+
+| Elapsed ms | Before | After | After | Before |
+| --- | ---: | ---: | ---: | ---: |
+| Preparation | 2032 | 1339 | 798 | 1534 |
+| Begin to frame | 955 | 881 | 882 | 928 |
+| Total | 2987 | 2220 | 1679 | 2462 |
+
+The first frame had the same digest in all four runs. The result measures
+engine preparation for a custom life. Browser startup and iPad memory still
+need their own readings.
