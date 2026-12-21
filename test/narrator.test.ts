@@ -50,13 +50,15 @@ describe('the narrator', () => {
     expect(Spoken.speech('The barrow is open.', 'Cyril')).toBe('‘The barrow is open,’ says Cyril.');
   });
   it('tells what someone was asked in their words, on the page, not in the journal', async () => {
-    const s = await Telling.start();
-    // Whoever keeps the inn where the drover's story is set has heard of him.
-    for (const n of [1, 2, 3, 4, 5]) {
-      GeneratedWorld.put(s, s.campaign.world.one('at', `region__s${n}_innkeeper`)!.replace(/^region__/, ''));
-      await Played.leg(s, 'wait');
-      if (PlayerView.choices(s.campaign).some(c => / about the drover/.test(c.choice.name))) { break; }
-    }
+    const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared, {
+      library: 'test/fixtures/drover/library.json', origin: 'wanderer',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }],
+    });
+    const s = await PlaySession.start(w.path, 'a1', w.source);
+    const town = w.report.placements.find(p => p.scenario === 'drover')?.bindings.town;
+    expect(town).toBeTruthy();
+    GeneratedWorld.put(s, `${town}_taproom`);
+    await Played.leg(s, 'wait');
     const asked = await Telling.take(s, /^Ask (\w+) about the drover/);
     const keeper = /^Ask (\w+) about the drover/.exec(asked.exchange!.said ?? '')?.[1] ?? '';
     const speech = asked.exchange!.lines.filter(l => l.kind === 'speech').map(l => l.text);
