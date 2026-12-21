@@ -18,6 +18,8 @@ Module dominion "Who holds what, how a power stands toward a company, and how it
   Rule unadmitted when hostile(?power, ?company) and admits(?power, ?company) { Retract admits(?power, ?company). }
   // Who takes a toll where: a collector standing on a road. A road nobody tolls is open; trade on it moves.
   Relation tolls(group, place).
+  // The power whose toll the company ran, until it settles the offence.
+  Relation ranToll(group, group).
   // Where a power buys on credit, and what it owes there.
   Relation credit(group, group). Measure owes(group, group).
   // A debt as one concept (OR-8159; the corpus thread, gap 6): what one owes another (owes), by when (dueBy, a minute of

@@ -32,7 +32,7 @@ export class VoiceContext {
       shelter,
       // A greeting is the first only to someone the company has not had to do with before (see Telling.met).
       moment: pairs.has(`${h.kind}:${actor}`) || (['greet', 'address'].includes(h.kind) && pairs.has(`met:${actor}`))
-        ? 'again' : 'first', ...h.cause ? { cause: this.cause(h.cause) } : {},
+        ? 'again' : 'first', ...h.cause ? { cause: h.cause } : {},
       // The skill a feat was done by (see Telling.feat).
       ...h.kind === 'feat' && h.object ? { capability: h.object.replace(/^.*__/, ''), by: h.actor ? 'companion' : 'you' }
         : {},
@@ -133,14 +133,5 @@ export class VoiceContext {
       at = Bestiary.isSpecies(at) ? Bestiary.creature(at).variantOf : undefined;
     }
     return species;
-  }
-  // What the command that brought it about was: an attack, a spell, a theft, running a toll.
-  static cause(action: string): string {
-    const name = action.split('(')[0]!.replace(/^.*__/, '');
-    if (/attack|assail|fight/.test(name)) { return 'attack'; }
-    if (/spell|cast/.test(name)) { return 'spell'; }
-    if (/take|steal|pick/.test(name)) { return 'theft'; }
-    if (/toll|run/.test(name)) { return 'toll'; }
-    return name;
   }
 }

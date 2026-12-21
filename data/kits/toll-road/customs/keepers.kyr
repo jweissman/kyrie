@@ -63,7 +63,7 @@ Module toll_customs "Customs-men on the road" {
   Rule ran_toll when stopped(party) and not tolerates(keepers, party) and tolls(keepers, post) and tookWay(party, ?out)
     and at(party, ?there) and connects(?out, post, ?there) and roadway(?out) and not stoppedFrom(party, ?out)
     and stoppedFrom(party, ?side) and roadway(?side) {
-    Retract stopped(party). Assert hostile(chief, party). Assert refusesService(provider, party).
+    Retract stopped(party). Assert ranToll(chief, party). Assert hostile(chief, party). Assert refusesService(provider, party).
   }
   Rule left_bar when stopped(party) and tookWay(party, ?w) and at(party, ?there) and connects(?w, post, ?there)
     and (stoppedFrom(party, ?w) or not roadway(?w) or not stoppedFrom(party, ?any)) { Retract stopped(party). }
@@ -130,7 +130,7 @@ Module toll_customs "Customs-men on the road" {
     Set quantity(party, gold) to 0. Retract captured(riders, party). Assert jailed(party).
   }
   Rule jailed_in when jailed(party) and not at(party, lockup) and state(lockup_bar, barred) {
-    Assert at(party, lockup). Retract hostile(chief, party). Assert tolerates(riders, party).
+    Assert at(party, lockup). Retract hostile(chief, party). Retract ranToll(chief, party). Assert tolerates(riders, party).
     Retract refusesService(provider, party). Retract summoned(party). Retract at(riders, market). Assert at(riders, hall).
   }
   Rule let_out when jailed(party) and at(party, lockup) and hour(clock) >= 7 and hour(clock) < 12
@@ -141,7 +141,7 @@ Module toll_customs "Customs-men on the road" {
     Description "The lord's riders take twenty coin for his toll-house, write you down, and go home; the settlement serves you again.".
     Requires able(riders) and hostile(chief, actor)
       and quantity(actor, gold) >= 20.
-    On success { Decrease quantity(actor, gold) by 20. Increase quantity(chief, gold) by 20. Retract hostile(chief, actor).
+    On success { Decrease quantity(actor, gold) by 20. Increase quantity(chief, gold) by 20. Retract hostile(chief, actor). Retract ranToll(chief, actor).
       Assert tolerates(riders, actor). Retract refusesService(provider, actor). Retract warned(riders, actor). Retract at(riders, site).
       Assert at(riders, hall). }
     Result "The captain counts it twice, writes in his book, and the riders turn their horses for home. Behind them the door of the inn is unbarred.".

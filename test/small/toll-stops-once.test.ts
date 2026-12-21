@@ -1,3 +1,4 @@
+import { Happenings } from '../../src/narrative/happening';
 import { describe, expect, it } from 'bun:test';
 import { Alone } from '../support/alone';
 import type { Journey } from '../../src/session/journey';
@@ -36,11 +37,20 @@ describe('the deserters\' sergeant at his bar', () => {
     expect(back).toContain(again);
     expect(j.offers('Pay the deserters\' toll')).toBe(true);
   });
+  it('records who was cheated when the company walks through without paying', async () => {
+    const j = await Toll.start();
+    await j.play('To the bar on the road', 'To the far end of the road');
+    expect(j.latest).toContain('will not forget that you ran the toll');
+    expect(j.holds('ranToll', 'toll__chief', 'party')).toBe(true);
+    const turns = j.campaign.history.flatMap(e => Happenings.read(e, 'party', new Set())).filter(h => h.kind === 'turn');
+    expect(turns).toContainEqual(expect.objectContaining({ actor: 'toll__chief', cause: 'toll' }));
+  });
   it('waves a company through that has paid, the same day, with nothing said', async () => {
     const j = await Toll.start();
     await j.play('To the bar on the road', 'Pay the deserters\' toll, four coin', 'To the far end of the road');
     const back = await j.play('To the bar on the road');
     expect(back).not.toContain(first);
     expect(back).not.toContain(again);
+    expect(j.holds('ranToll', 'toll__chief', 'party')).toBe(false);
   });
 });

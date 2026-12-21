@@ -68,7 +68,7 @@ Module toll_deserters "Deserters on the road" {
   Rule ran_toll when stopped(party) and not tolerates(keepers, party) and tolls(keepers, post) and tookWay(party, ?out)
     and at(party, ?there) and connects(?out, post, ?there) and roadway(?out) and not stoppedFrom(party, ?out)
     and stoppedFrom(party, ?side) and roadway(?side) {
-    Retract stopped(party). Assert hostile(chief, party).
+    Retract stopped(party). Assert ranToll(chief, party). Assert hostile(chief, party).
   }
   Rule left_bar when stopped(party) and tookWay(party, ?w) and at(party, ?there) and connects(?w, post, ?there)
     and (stoppedFrom(party, ?w) or not roadway(?w) or not stoppedFrom(party, ?any)) { Retract stopped(party). }

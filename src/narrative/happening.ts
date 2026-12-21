@@ -1,3 +1,4 @@
+import { Delta, type Operator, type WorldDelta } from 'kyr-lang';
 import { EventDelta } from '../campaign/event-delta';
 import type { CampaignEvent } from '../campaign/campaign-types';
 
@@ -9,8 +10,12 @@ export interface Happening {
   // What it was about or with: the fact learned, the thing owned, the place reached.
   object?: string;
   // What brought it about, when the world knows: the command the company gave.
-  cause?: string;
+  command?: string;
+  // Why this actor turned hostile, where the act or the world identifies the cause.
+  cause?: 'attack' | 'spell' | 'theft' | 'toll';
 }
+
+type Act = Pick<Operator, 'resolve' | 'schema' | 'bindings'>;
 
 export class Happenings {
   // Which change to the world is which happening: an assertion (+) or retraction (-) of a relation, and the roles of
@@ -30,22 +35,32 @@ export class Happenings {
     { sign: '+', relation: 'addressed', kind: 'address', roles: ['actor', 'company'] },
     { sign: '-', relation: 'addressed', kind: 'farewell', roles: ['actor', 'company'] },
   ];
-  static read(event: CampaignEvent, company: string, petted: Set<string>): Happening[] {
+  private static turn(delta: WorldDelta, actor: string, company: string, action?: Act): Happening['cause'] {
+    if (Delta.has(delta, '+', 'ranToll', [actor, company])) { return 'toll'; }
+    if (Delta.facts(delta, 'objected').some(([owner]) => owner === actor)) { return 'theft'; }
+    const effect = action?.resolve;
+    if (effect?.name === 'combat' && effect.args[0] === actor) { return 'attack'; }
+    if (effect?.name === 'invoke' && effect.args[2] === actor) { return 'spell'; }
+    return undefined;
+  }
+  static read(event: Pick<CampaignEvent, 'action' | 'changes'>, company: string, petted: Set<string>, action?: Act): Happening[] {
     const out: Happening[] = [];
-    for (const c of EventDelta.of(event).changes) {
+    const delta = EventDelta.of(event);
+    for (const c of delta.changes) {
       if (c.value !== undefined) { continue; }
       const { sign, name: relation } = c, args = c.args.length ? c.args : [''];
       for (const r of this.readings.filter(x => x.sign === sign && x.relation === relation)) {
         const roles = Object.fromEntries(r.roles.map((role, i) => [role, args[i]!]));
         if (roles.company && roles.company !== company) { continue; }
+        const cause = r.kind === 'turn' && roles.actor && this.turn(delta, roles.actor, company, action);
         out.push({ kind: r.kind, actor: roles.actor, ...roles.object ? { object: roles.object } : {},
-          cause: event.action });
+          command: event.action, ...cause ? { cause } : {} });
       }
     }
     // Patting a dog that has been patted before is still patting it: the world says nothing new, the dog does.
-    const pat = /^pet\(([^)]*)\)$/.exec(event.action)?.[1]?.split(',');
-    if (pat && petted.has(pat[1]!) && !out.some(h => h.kind === 'pet')) {
-      out.push({ kind: 'pet', actor: pat[1]!, cause: event.action });
+    const animal = action?.schema === 'pet' ? action.bindings?.animal : undefined;
+    if (animal && petted.has(animal) && !out.some(h => h.kind === 'pet')) {
+      out.push({ kind: 'pet', actor: animal, command: event.action });
     }
     // Following and travelling with are one joining: someone led along and then taken on is told once.
     return out.filter((h, i) => !(h.kind === 'follow' && out.some((o, j) => j !== i && o.kind === 'join' && o.actor === h.actor)))

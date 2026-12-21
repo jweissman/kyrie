@@ -33,20 +33,20 @@ export class Telling {
     const home = new Set<string | undefined>(Delta.facts(EventDelta.of(event), 'cameHome').map(a => a.join(', ')).filter(Boolean));
     // In a conversation only the one spoken with greets: a dog coming to see who you are is told after it, with what is
     // done next (OR-149: Patch had barked inside Owain's greeting).
-    const talking = Telling.talking(campaign, event.action);
-    const happenings = [...this.feat(campaign, event), ...Happenings.read(event, company, petted),
+    const action = campaign.operator(event.action), talking = !!action?.topic || action?.schema === 'talk_to';
+    const happenings = [...this.feat(campaign, event), ...Happenings.read(event, company, petted, action),
       ...talking ? [] : Telling.deferred(campaign, event, company, petted)]
       .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event))
       .filter(h => this.priority[h.kind] !== undefined)
       .filter(h => !(h.kind === 'part' && home.has(h.actor)))
       // Taking leave is a farewell; walking off from someone mid-word is not.
-      .filter(h => h.kind !== 'farewell' || event.action.startsWith('take_leave('))
+      .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave')
       // The dead and the senseless say nothing at all.
       .filter(h => !h.actor || !this.silent(campaign, h.actor))
       .filter(h => !(['thank', 'turn', 'object', 'part'].includes(h.kind) && this.named(campaign, said, h.actor ?? '')))
       .filter(h => !(h.kind === 'thank' && VoiceContext.species(campaign, h.actor ?? '')))
       // What was held from a conversation is told after what this command brought.
-      .sort((a, b) => Number(a.cause !== event.action) - Number(b.cause !== event.action)
+      .sort((a, b) => Number(a.command !== event.action) - Number(b.command !== event.action)
         || this.priority[a.kind]! - this.priority[b.kind]!)
       // Three dogs and a cat coming to see who you are is one of them doing it: the rest have greeted too, unsaid.
       .filter((h, i, all) => h.kind !== 'greet' || all.findIndex(x => x.kind === 'greet') === i).slice(0, this.most);
@@ -90,7 +90,7 @@ export class Telling {
   // A thing changed by a skill (Change … needing lockwork): the act told as it is, before what it came to (the blind
   // playtest, 13 November: BP-06). Which skill, of those it needs, is the first that is one.
   private static feat(campaign: Campaign, event: CampaignEvent): Happening[] {
-    const how = /^change_thing(?:_spending|_paying)?\(([^)]*)\)/.exec(event.action)?.[1]?.split(',')[1]?.trim();
+    const how = event.lineage?.bound?.how;
     const w = campaign.world;
     if (!how || event.result !== 'success' || !w.declares('needs')) { return []; }
     const byId = EntityIndex.of(w.module.entities).byId, needs = w.related('needs').filter(r => r.args[0] === how);
@@ -98,11 +98,11 @@ export class Telling {
     // shoulder" while Tam carried the iron bar a notebook said would free it (OR-10195; impatient-presser-v3-1, P145).
     const tool = w.declares('carriesKind') ? needs.find(r => Telling.tools.has(r.args[1]!)
       && w.test(ModuleWriter.call('carriesKind', campaign.playerActor ?? 'party', r.args[1]!))) : undefined;
-    if (tool) { return [{ kind: 'feat', object: tool.args[1]!, cause: event.action }]; }
+    if (tool) { return [{ kind: 'feat', object: tool.args[1]!, command: event.action }]; }
     const skill = needs.find(r => byId.get(r.args[1]!)?.type === 'capability');
     if (!skill) { return []; }
     const by = this.featBy(campaign, skill.args[1]!);
-    return [{ kind: 'feat', object: skill.args[1]!, cause: event.action, ...by ? { actor: by } : {} }];
+    return [{ kind: 'feat', object: skill.args[1]!, command: event.action, ...by ? { actor: by } : {} }];
   }
   // The tools a feat is told by, where the company carries one (data/voice/feat.json's lines for them).
   static readonly tools: ReadonlySet<string> = new Set(['crowbar']);
