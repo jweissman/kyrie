@@ -41,7 +41,13 @@ export class ZxHour {
       const wide = box ? [...document.querySelectorAll<HTMLElement>('.zx-row, .zx-line, .zx-gauge-name, .zx-title')]
         .filter(e => {
           const r = e.getBoundingClientRect();
-          return r.width > 0 && (r.right > box.right + 0.5 || r.left < box.left - 0.5);
+          // Phone menus use the paper out to the sides of the window (OR-10330).
+          // Check both the clipping region and the window. The diamond, gauges and
+          // ordinary lines still stand on the inner painting grid.
+          const menu = e.matches('.zx.phone .zx-row') && e.closest('.zx-box, .zx-actions-region');
+          const bounds = menu ? menu.getBoundingClientRect() : box;
+          return r.width > 0 && (r.right > Math.min(innerWidth, bounds.right) + 0.5
+            || r.left < Math.max(0, bounds.left) - 0.5 || (menu && e.scrollWidth > e.clientWidth + 1));
         })
         .map(e => (e.textContent ?? '').slice(0, 40)) : [];
       // Nothing cut short: a statbox's name (OR-2544), the keys' line at its right or under its box's foot.
