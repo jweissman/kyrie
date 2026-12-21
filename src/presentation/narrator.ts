@@ -450,8 +450,8 @@ export class Narrator {
     const [feat = [], voiced = []] = [true, false].map(f => (event.voiced ?? []).filter(v => !Voice.apart(v.kind)
       && (v.kind === 'feat') === f).map(v => Spoken.voiced(campaign, v)));
     // So does what was learned, when the scene shows it: the dog's muddy coat, not the note of it.
-    const bare = voiced.length && (/^You do /.test(feedback.result ?? '')
-      || (feedback.discoveries.length > 0 && feedback.result === feedback.discoveries.join(' ')));
+    const { fromFacts: facts } = feedback, bare = voiced.length && (/^You do /.test(feedback.result ?? '')
+      || (facts && !facts.warning && facts.ids.length === feedback.discoveries.length));
     // The act's own words, with the things they name as its author wrote them (names: a thing got said already).
     const own = this.unstopped(event, feedback), names = action ? ActConsequences.said(action, event.result === 'success') : [];
     const telling = spoken.length || bare || !own ? [] : [{ text: own, ...Spoken.reply(campaign, action, event, own),

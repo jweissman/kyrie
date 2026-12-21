@@ -1,3 +1,4 @@
+import { FeedbackResources } from './feedback-resources';
 import { EventDelta } from '../campaign/event-delta'; import { FightEnd } from '../fight-end';
 import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
 import { CharacterFacts } from '../rules/character-facts';
@@ -52,6 +53,7 @@ export interface ActionFeedback {
   viewed?: (SightPart | null)[];
   // Of the discoveries, each one's fact, in step with them (Spoken.kept keeps a talk's by the facts its topic teaches).
   learned?: string[];
+  fromFacts?: { ids: string[]; warning?: string };
   // Of the events, what came with the purse changing (RuleWords.paying): told as a change, never held for room.
   paid?: string[];
   // Whether the result is how a fight ended, which is told after its blows; and who of the company it left down, said
@@ -452,19 +454,15 @@ export class ActionFeedbackView {
     // And an answer given again word for word, as given again (see Answers).
     const response = split ? undefined : Days.told(event) ?? Answers.told(event) ?? event.response;
     const answered = response ? `${response}${nothing}` : battleResult ?? (event.result === 'failure'
-      ? 'Your attempt did not succeed.' : unsaid.length ? unsaid.map(k => k.text).join(' ') : undefined);
-    const fallback = answered !== undefined ? undefined : before.location?.id !== after.location?.id ? 'arrival'
+      ? 'Your attempt did not succeed.' : undefined);
+    const facts = answered === undefined && unsaid.length ? unsaid.map(k => k.text).join(' ') : undefined;
+    const fallback = answered !== undefined || facts !== undefined ? undefined
+      : before.location?.id !== after.location?.id ? 'arrival'
       : !combat.length && action.schema === 'wait' ? 'wait' : undefined;
     // Otherwise the change tells what happened, or the act said is enough.
-    const result = answered ?? (fallback === 'arrival' ? `You arrive at ${after.location?.name}.` :
+    const result = answered ?? facts ?? (fallback === 'arrival' ? `You arrive at ${after.location?.name}.` :
       fallback === 'wait' ? 'Time passes.' : !combat.length && changed[0] ? FictionalTime.prose(changed[0].text) : '');
-    const resources = [...new Set([...(before.resources ?? []).map(r => r.id),
-      ...(after.resources ?? []).map(r => r.id)])]
-      .flatMap(id => {
-        const a = before.resources?.find(r => r.id === id), b = after.resources?.find(r => r.id === id);
-        return (a?.amount ?? 0) === (b?.amount ?? 0) ? [] :
-          [{ name: a?.name ?? b?.name ?? id, from: a?.amount ?? 0, to: b?.amount ?? 0 }];
-      });
+    const resources = FeedbackResources.changed(before, after);
     // An aim given whose fight is beyond a company alone is said so by whoever gave it (OR-64; see Outmatched), taken
     // or offered to take up (OR-248): Eamon warns a lone mage of the quarry as he tells of it.
     const warned = Outmatched.warning(campaign, event, [...taken, ...arose.arisen]);
@@ -474,6 +472,7 @@ export class ActionFeedbackView {
       immediate: [...combat, ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
         && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}`, witnessed: e.text }))],
       ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
+      ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id), warning: warned } } : {},
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true, ...this.downed(event, before, after), ...this.bout(event) } : {},
       ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},

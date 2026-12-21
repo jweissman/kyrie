@@ -1,3 +1,4 @@
+import { FictionalTime } from '../campaign/fictional-time';
 import type { Names } from './known-names';
 import { EventDelta } from '../campaign/event-delta';
 import { LineMoments, type Typed } from './line-moments';
@@ -31,11 +32,17 @@ export class Spoken {
     if (!operator || !Spoken.talking(operator)) { return feedback; }
     const taught = new Set(operator.success.flatMap(c => c.kind === 'assert' && c.call.name === 'knows'
       ? [c.call.args.at(-1)!] : []));
+    // Keep each discovery paired with its id. An authored response may begin with the same
+    // words as a discovery and still have more to say (OR-9547).
+    const learned = feedback.learned?.filter(id => taught.has(id));
     const discoveries = feedback.discoveries.filter((_, i) => taught.has(feedback.learned?.[i] ?? ''));
-    // What came of turning to someone told as what they taught (its result is the discoveries said together): not the
-    // place's, now held back.
-    const whole = feedback.discoveries.length > 0 && feedback.result.startsWith(feedback.discoveries[0]!);
-    return { ...feedback, discoveries, leads: [], ...whole ? { result: discoveries.join(' ') } : {} };
+    const kept = { ...feedback, discoveries, learned, leads: [] };
+    if (!feedback.fromFacts) { return kept; }
+    const { ids, warning } = feedback.fromFacts;
+    const words = discoveries.filter((_, i) => ids.includes(learned![i]!));
+    if (warning) { words.push(warning); }
+    return { ...kept, fromFacts: { ids: ids.filter(id => taught.has(id)), warning },
+      result: FictionalTime.prose(words.join(' ')) };
   }
   // A word said to someone that may not come off is told by its roll, then by what they say back (OR-850): the roll
   // had come after their answer, and after the next question they put.

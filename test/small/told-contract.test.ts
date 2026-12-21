@@ -10,6 +10,7 @@ import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { TalkLines } from '../../src/frame/talk-lines';
 import type { Frame } from '../../src/creation/protocol';
 import { PlayTranscript } from '../../src/session/play-transcript';
+import { Spoken } from '../../src/presentation/spoken';
 import { Narrator } from '../../src/presentation/narrator';
 import type { CampaignEvent } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -71,6 +72,22 @@ describe('a change of note', () => {
     expect(entry.lines).toEqual(expect.arrayContaining([witnessed, other]));
     expect(entry.lines).not.toContain(plain.result);
     expect(PlayTranscript.entry(event, authored, step).lines.join(' ')).toContain(response);
+  });
+  it('keeps the end of a reply that opens with a discovery and filters only the facts behind a summary', async () => {
+    const t = await start(), c = t.campaign, before = PlayerView.observe(c);
+    const event = await Played.leg(t.session, act(t, /ask_road/)), action = { ...c.operator(event.action)!, schema: 'talk_to' };
+    const summary = ActionFeedbackView.read(c, { ...event, response: undefined }, before);
+    expect(summary.fromFacts?.ids).toEqual(['t__route']);
+    const response = summary.discoveries[0]! + '. Take care at the ford.';
+    const answer = ActionFeedbackView.read(c, { ...event, response }, before);
+    expect(Spoken.kept(c, action, { feedback: answer }).result).toBe(response);
+    const warning = 'Take help.';
+    const kept = Spoken.kept(c, action, { feedback: { ...summary,
+      discoveries: ['Mist rises.', ...summary.discoveries], learned: ['mist', 't__route'],
+      fromFacts: { ids: ['mist', 't__route'], warning }, result: 'Mist rises. The road. Take help.' } });
+    expect(kept.learned).toEqual(['t__route']);
+    expect(kept.discoveries).toEqual(summary.discoveries);
+    expect(kept.result).toBe(summary.result + ' ' + warning);
   });
   it('is told by the line made from what covers it, never by words alike', async () => {
     const t = await start(), c = t.campaign, contract = new ToldContract();
