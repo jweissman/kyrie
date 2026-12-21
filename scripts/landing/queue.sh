@@ -48,8 +48,15 @@ while :; do
   if red && [[ $tag != mend* ]]; then say "main is red: stopped before $tag"; exit 3; fi
   lines=$tag
   mapfile -t run < <(waiting)
+  # Keep the original heads. The intermediate revisions in a branch have no dispatch of their own.
+  IFS=, read -ra heads <<< "$shas"
   if [ ${#run[@]} -gt 1 ]; then
-    git -C "$R" fetch -q origin
+    mapfile -t heads < <(printf '%s\n' "${run[@]}" | cut -d' ' -f2)
+  fi
+  git -C "$L" fetch -q origin main || { say "could not refresh main before $tag"; exit 5; }
+  bun "$L/evidence.ts" "${heads[@]}" 2>&1 | tee -a "$S/queue.log"
+  if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "waiting for full CI before $tag, queue unchanged"; exit 5; fi
+  if [ ${#run[@]} -gt 1 ]; then
     lines=$(printf '%s\n' "${run[@]}" | cut -d' ' -f1 | paste -sd' ')
     shas=$(printf '%s\n' "${run[@]}" | cut -d' ' -f2 | while read -r s; do git -C "$R" rev-list --reverse "origin/main..$s"; done \
       | awk '!seen[$0]++' | paste -sd,)
