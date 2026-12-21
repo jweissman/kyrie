@@ -249,7 +249,7 @@ Module lab "The undercroft at Lowmouth" {
   Initially Set encounterXp(low_u_dead) to 75.
   Person low_u_raiser "the man with the black candle" at low_u_ossuary {
     Role "a grave-robber who has read a book he should not have, and is trying what it says". Ancestry human. Calling mage. Level 2. Temperament defensive. Lair low_u_ossuary. Pronouns he.
-    Warns "A man in a muddy coat stands up behind a burning black candle, among the bones. 'Go back up,' he says. 'This is not yours.'".
+    Warns "A man in a muddy coat stands up behind a burning black candle, among the bones.", "'Go back up,' he says. 'This is not yours.'" said by low_u_raiser.
   }
   Initially Set encounterXp(low_u_raiser) to 90.
   Milestone low_u_dead_laid "laid the dead under the churchyard down again" worth 150 when low_u_done(low_u_raiser) or not able(low_u_raiser).
