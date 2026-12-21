@@ -56,6 +56,9 @@ describe('a warned threat answered by standing', () => {
     const t = await start();
     await t.perform('go(t__path,t__dome)');
     for (let i = 0; i < 6 && t.campaign.running; i++) { await t.perform('wait'); }
+    const warning = t.campaign.history.flatMap(e => e.prelude?.perceptions ?? []).find(p => p.warningSpent);
+    expect(warning?.warningSpent).toBe('t__day');
+    warning!.id = 'a_different_rule@other,bindings';
     const lines = Obituary.ending(t.campaign).lines;
     expect(lines).toContain('It began when you stood your ground against the grey shapes.');
     expect(lines.join(' ')).not.toMatch(/wait a while|set upon/);

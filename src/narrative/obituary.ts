@@ -111,9 +111,7 @@ export class Obituary {
   // spent (data/rules/inhabitants.kyr: temper_closes, temper_defends, temper_keeps_post, temper_seizes).
   private static stood(action: NonNullable<ReturnType<Campaign['operator']>>, event: CampaignEvent): string | undefined {
     if ((action.schema ?? action.id.split('(')[0]) !== 'wait' || !event.prelude) { return undefined; }
-    const spent = (event.prelude.perceptions ?? []).map(p => /^temper_(closes|defends|keeps_post|seizes)@([^,]+),/.exec(p.id ?? ''))
-      .find(Boolean);
-    return spent?.[2];
+    return event.prelude.perceptions?.find(p => p.warningSpent)?.warningSpent;
   }
   // Who each creature is, as the company knew them (see BandNames).
   private static names(campaign: Campaign): Map<string, string> { return BandNames.of(campaign); }

@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 37 |
+| semantic | 36 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -113,9 +113,9 @@ whether words name someone, by a name found in them (Acquainted, GroundRules, Te
 - src/presentation/ground-rules.ts:155: `const k = first.length > 2 ? this.view(at).knowledge.find(x => named.test(x.text)) : undefined;`
 - src/narrative/telling.ts:215: `return !!name && (said.includes(name) || (/^[A-Z]\w{2,}$/.test(first) && new RegExp('\\b${first}\\b').test(sai`
 
-### semantic: kind-by-name (31)
+### semantic: kind-by-name (30)
 
-a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, __z<n>_strike, _traveller, a numbered band member, temper_…@, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
+a kind read from a name or an id's naming convention (an installed relation's <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, __z<n>_strike, _traveller, a numbered band member, a tract's id, an epithet after a comma, inn and shrine, a spell of light, a level that rises): wants the kind declared where it is made
 
 - src/presentation/aim-placed.ts:22: `&& e.call.name.includes('__')) && this.stands(r, actor));`
 - src/presentation/atmosphere.ts:45: `const wind = sky !== 'under' && Atmospheres.windy.test(said);`
@@ -140,7 +140,6 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/presentation/undertakings.ts:59: `static background(o: Objective): boolean { return Stakes.own(o) || /^standing__/.test(o.id); }`
 - src/presentation/undertakings.ts:68: `const is = [...m.objectives ?? [], ...m.observations ?? [], ...m.entities].some(x => /^origin__/.test(x.id));`
 - src/narrative/band-names.ts:33: `const numbered = person ? /^(.+?) \d+$/.exec(c.name ?? '')?.[1]?.toLowerCase() : undefined;`
-- src/narrative/obituary.ts:114: `const spent = (event.prelude.perceptions ?? []).map(p => /^temper_(closes|defends|keeps_post|seizes)@([^,]+),/`
 - src/narrative/voice-context.ts:59: `const traveller = campaign.module.entities.find(e => e.id === actor)?.name.includes(', ') && /_traveller$/.tes`
 - src/ui/intentions.ts:32: `private static across(c: Choice): boolean { return /__z\d+_(strike|cast|follow)(\(|$)/.test(c.command ?? ''); `
 - src/ui/news-fold.ts:29: `const far = acts.filter(a => /_beyond_told_/.test(a.command ?? '') && !a.children);`
@@ -314,7 +313,7 @@ a world query by a relation's name (world.test(ModuleWriter.call(…))), no read
 
 - src/presentation/company-knowledge.ts:128: `return !!QueryIndex.of(world.module, name) && world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/company-knowledge.ts:131: `return world.relates(name) && world.test(ModuleWriter.call(name, ...args));`
-- src/presentation/company-light.ts:41: `private static unlit(w: Campaign['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', `
+- src/presentation/company-light.ts:37: `private static unlit(w: Campaign['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', `
 - src/presentation/guarded.ts:22: `if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }`
 - src/presentation/information-view.ts:18: `return world.test(ModuleWriter.call(name, ...args));`
 - src/presentation/known-country.ts:110: `been(place: string): boolean { return this.world.test(ModuleWriter.call('been', this.actor, place)); }`
@@ -462,3 +461,10 @@ in the same command. The king's own line now follows Wenna taking his crown.
 The old lookup guessed from the group's name and the spelling of a temper rule.
 The campaign sits outside this census, so this change earns no drop in the count.
 See test/small/onset-once, test/small/fell-on-unheralded and test/iscoed-cold-four.
+
+## Standing after a warning (OR-9547)
+
+The death page names the opponent whose warning ended in an attack or capture.
+The event keeps that group's identity when both changes occurred together.
+test/small/stand-witness renames the rule instance in the record before the
+death page is read. The semantic count falls from 37 to 36.

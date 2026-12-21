@@ -10,7 +10,7 @@ export class EngineWordFamilies {
   static readonly families: Record<string, Family> = {
     'kind-by-name': { class: 'semantic', why: 'a kind read from a name or an id\'s naming convention (an installed '
       + 'relation\'s <module>__, origin__, standing__, __opens, __shut, _beyond_told_, _u_notice_post, '
-      + '__z<n>_strike, _traveller, a numbered band member, temper_…@, a tract\'s id, an epithet after a comma, inn '
+      + '__z<n>_strike, _traveller, a numbered band member, a tract\'s id, an epithet after a comma, inn '
       + 'and shrine, a spell of light, a level that rises): wants the kind declared where it is made' },
     'speech-by-words': { class: 'semantic', why: 'quotation marks in mixed prose still decide the speech '
       + 'paragraphs and the delivery of a response (OR-5203)' },
@@ -121,7 +121,6 @@ export class EngineWordFamilies {
     ['src/presentation/words.ts', /\.(exec|test)\((label|said)\)/, 'shaping'],
     ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
     ['src/narrative/band-names.ts', /\\d\+\$/, 'kind-by-name'],
-    ['src/narrative/obituary.ts', /temper_/, 'kind-by-name'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],
     ['src/narrative/voice-context.ts', /_traveller/, 'kind-by-name'],
     ['src/narrative/voice-context.ts', /ModuleWriter\.call/, 'world-query'],
