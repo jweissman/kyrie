@@ -522,14 +522,14 @@ jobs:
   # holding the long walks (spectrum-hour, mono-hour) was still cut off at 30 (run 49433341117).
   listen:
     if: inputs.only == 'listen'
-    name: Follow each original origin from the first page
+    name: Exercise generated-world contracts on current main
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           path: kyrie
-          ref: b5f59ac13cc1966c4242c8a49d19449a82e1f7ff
+          ref: ad953d6022547ceb583809059995669a9dd6a2f4
           sparse-checkout: |
             /*
             !/assets/
@@ -537,7 +537,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
-      - run: bun test test/premise-pursuable.test.ts
+      - run: bun test test/aim-inside-site.test.ts test/hex-ways.test.ts test/loot-in-reach.test.ts test/narrator.test.ts test/premise-pursuable.test.ts
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
