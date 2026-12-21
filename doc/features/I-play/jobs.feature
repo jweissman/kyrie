@@ -229,3 +229,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/features/world/first-town-aims-uncovered.pin.test.ts
     In: World › First-town aims uncovered by investigation
     Test: asks the reeve of the sea-gate only on grounds read or seen
+
+  Scenario: The tally keeper recognizes a band driven off before the bounty was posted to the company
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: recognizes a band already driven off and pays the posted price once
