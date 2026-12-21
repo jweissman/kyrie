@@ -217,3 +217,7 @@ at 17%. OR-8129 remains open.
 I reviewed the 70 captures in run 50790371468 at 1280 and 390, including the
 millrace fight, escape and collecting the heap through More. Geometry and
 contrast checks passed, with no missed frames.
+
+After the lodging and arrival fixes, full branch CI 50793707908 and world gate
+50793712706 passed together. Job 156750116790 repeated the 26% result and
+the 21% median, including the 17% reading in the oubliette.
