@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { HealthPage, type Gate, type GateCriterion, type HealthDoc } from '../../scripts/health/page';
+import { StatusBlock } from '../../scripts/health/status-block';
 import { HealthPageWriter } from '../../scripts/health/page-write';
 
 // The health page (the owner, 1 December: "sharper, shorter and human-facing, and return immediately: a query of
@@ -17,6 +18,16 @@ const doc = (): HealthDoc => ({ written: '2026-12-01T08:30:00Z', by: 'nightly ru
 } });
 
 describe('the health page', () => {
+  it('keeps the full nightly verdict through targeted reruns and replaces it on the next full night', () => {
+    const d = doc(), read = (result?: string) => HealthPageWriter.funnel(result, d.by, d.written);
+    d.readings = { ...read('earnings, browser'), ...read('') };
+    const status = () => StatusBlock.render(d);
+    expect(status()).toContain('Nightly gates: failed stages include earnings, browser (nightly run 1, 1 Dec 08:30)');
+    d.readings = { ...d.readings, ...read('green') };
+    expect(status()).toContain('Nightly gates: all stages passed');
+    expect(status()).not.toContain('earnings');
+    expect(read('unavailable').funnel?.said).toBe('stage results unavailable');
+  });
   it('says each fresh reading in one line with when and whence', () => {
     const lines = HealthPage.render(doc(), new Date('2026-12-01T12:00:00Z'));
     expect(lines).toContain('World: 3 world-gate targets at 70 of 100 toward their goals (world gate, nightly run 1, 1 Dec 08:07).');

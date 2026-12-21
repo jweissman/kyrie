@@ -191,11 +191,19 @@ export class HealthPageWriter {
       return execFileSync('git', ['rev-parse', '--short=9', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
     } catch { return 'an unknown revision'; }
   }
+  // Only a full night supplies a verdict. Targeted reruns cannot clear an earlier red.
+  static funnel(verdict: string | undefined, by: string, at: string): Record<string, Reading> {
+    if (!verdict) { return {}; }
+    const said = verdict === 'green' ? 'all stages passed' : verdict === 'unavailable'
+      ? 'stage results unavailable' : `failed stages include ${verdict}`;
+    return { funnel: { said, at, from: by, fresh: this.nightly } };
+  }
   static async write(root: string, by: string, env: Env = process.env, at = new Date().toISOString()):
     Promise<HealthDoc> {
     this.stamp = at;
     const was = HealthPage.read(root), files = (env.QUANTITY_READINGS ?? '').split(',').filter(Boolean);
     const doc: HealthDoc = { written: new Date().toISOString(), by, readings: { ...was?.readings ?? {},
+      ...this.funnel(env.NIGHTLY_FUNNEL, by, at),
       ...await this.tree(root), ...await this.quality(env.QUALITY_READINGS, root, by, env),
       ...this.world(files, by, root), ...this.atlas(env.ATLAS_READINGS, by),
       ...this.opening(env.OPENING_READINGS, by), ...this.soak(env.SOAK_HISTORY) } };
