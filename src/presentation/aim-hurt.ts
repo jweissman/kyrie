@@ -16,10 +16,15 @@ export class AimHurt {
     if (!me || me.hp <= 0 || me.hp * 2 >= me.maxHp) { return undefined; }
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
     const into = step?.exit && screen.exits.find(e => e.id === step.exit);
-    if (!into || into.visited) { return undefined; }
+    if (!into && step?.kind !== 'travel') { return undefined; }
     const open = at.cands.filter(c => !c.barred && !c.held && c.choice !== gold!.choice);
-    const rest = open.find(c => ['rest', 'camp'].includes(c.kind) && c.does !== 'rest_unfed')
-      ?? open.find(c => c.whys.includes('night'));
+    // Finish the detour at the host before leading back over familiar ground (OR-10347).
+    // The host may offer more than one service. Lead the lodging itself through the talk.
+    const host = open.find(c => c.leaves?.night);
+    const rest = host ? { ...host, for: host.leaves!.night } : into && !into.visited
+      ? open.find(c => ['rest', 'camp'].includes(c.kind) && c.does !== 'rest_unfed')
+        ?? open.find(c => c.whys.includes('night'))
+      : undefined;
     if (!rest) { return undefined; }
     const others = at.acts.filter(a => a.choice !== rest.choice && !a.continues
       && !Promotion.continuing.includes(a.why));
