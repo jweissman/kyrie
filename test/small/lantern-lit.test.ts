@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 // The world first: Kyr's entry (packages/kyr-lang/src/index) cannot be the first of the language loaded, which the
 // light's parts, reading through the knowledge door, would make it (OR-952).
 import { Tiny } from '../support/tiny';
+import { PresenterNode } from '../../src/presentation/presenter-graph';
 import { CompanyLight } from '../../src/presentation/company-light';
 
 // Each probe on the kernel and the packages it reads (OR-407).
@@ -74,8 +75,19 @@ describe('a lantern bought', () => {
   it('with its oil, is a light to hand: nothing sends the company to buy one', async () => {
     const t = await Lantern.bought(true);
     await t.play('Buy › A lantern');
-    expect(CompanyLight.of(t.campaign, t.screen).unlit).toBeDefined();
-    await t.play('Buy › A flask of lamp oil');
-    expect(CompanyLight.of(t.campaign, t.screen)).toEqual({});
+    const { oracle, told } = PresenterNode;
+    let reads = 0;
+    try {
+      PresenterNode.oracle = true;
+      PresenterNode.told = name => { if (name === 'light in hand') { reads++; } };
+      expect(CompanyLight.of(t.campaign, t.screen).unlit).toBeDefined();
+      const before = reads;
+      await t.perform('wait');
+      expect(CompanyLight.of(t.campaign, t.screen).unlit).toBeDefined();
+      expect(reads).toBe(before);
+      await t.play('Buy › A flask of lamp oil');
+      expect(CompanyLight.of(t.campaign, t.screen)).toEqual({});
+      expect(reads).toBeGreaterThan(before);
+    } finally { PresenterNode.oracle = oracle; PresenterNode.told = told; }
   });
 });
