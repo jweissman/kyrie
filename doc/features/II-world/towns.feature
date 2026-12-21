@@ -245,3 +245,8 @@ Feature: Towns and their frames
       cost or consequence the world then honours | the open-ended playthrough, 8 December
     Status: open (11 Dec)
     When: M22-beta, Game
+
+  Scenario: keeps the waxwork in the shop and lets the company reheat set wax after a failed scrape
+    Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
+    In: World › The Wizard of the Wicks
+    Test: keeps the waxwork in the shop and lets the company reheat set wax after a failed scrape
