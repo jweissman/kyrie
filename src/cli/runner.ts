@@ -371,7 +371,7 @@ export class Runner {
     // Whether the company goes on talking after it is the session's (Focusing.after: a plea to Wat, made in his talk,
     // is said in it by what came of it, its dice the log's: test/small/talk-roll-said).
     // The row's act sent with it, its id the command's key (CommandCoordinator, OR-8696): never found again by a frame.
-    this.doing = { act, since: this.campaign.history.length, label: this.names().get(act),
+    this.doing = { act, since: this.campaign.history.length, label: row?.label ?? this.names().get(act),
       leg: this.lead(act, this.standing.frame.row(act)?.action.id) };
     return this.went();
   }
@@ -416,7 +416,7 @@ export class Runner {
     const done = this.commanded = out.done as Commanded, event = done.result, told = done.telling();
     const before = told.before;
     this.doing = undefined;
-    this.told = { ...told.told(doing.act), feedback: this.fight.closed(told.feedback) };
+    this.told = { ...told.told(doing.label), feedback: this.fight.closed(told.feedback) };
     this.now = undefined;
     if (before.location?.id) { this.payoff.note(before.location.id, RunnerPayoff.changed(event, doing.act)); }
     this.n++;
