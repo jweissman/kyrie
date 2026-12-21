@@ -122,6 +122,14 @@ export class SheetOpenings {
     await this.page.locator(LensPages.pager).click();
     return d.settle();
   }
+  private async collect(name: string): Promise<void> {
+    const d = this.d;
+    await (await d.inLens('look', 'Collect your ' + name)).click();
+    await d.settle();
+    console.log('Collect', name, JSON.stringify({ last: (await d.inspect()).log.slice(-2),
+      response: await this.page.locator('[data-id="response"]').allTextContents(),
+      rows: await LensPages.said(this.page) }));
+  }
   private async act(name: string): Promise<void> {
     const { d } = this;
     switch (name) {
@@ -133,9 +141,7 @@ export class SheetOpenings {
         }
         return;
       case 'heap': return this.heap();
-      case 'shortbow': case 'leather armor': case 'bedroll':
-        await (await d.inLens('look', 'Collect your ' + name)).click();
-        return d.settle();
+      case 'shortbow': case 'leather armor': case 'bedroll': return this.collect(name);
       case 'shelter': return d.choose('Turn your back to the draught');
       case 'talk': return d.choose('Talk to Wenna Hale');
       case 'match': return d.choose('Strike a match');
