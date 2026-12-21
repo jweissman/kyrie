@@ -24,7 +24,7 @@ try {
             this.addEventListener('message', e => {
               const m = e.data;
               trace.push([Math.round(performance.now()), m.kind, m.id, m.frame?.combat?.turn,
-                m.at?.map(t => Math.round(t-performance.timeOrigin))]);
+                Array.isArray(m.at) ? m.at.map(t => Math.round(t-performance.timeOrigin)) : m.b]);
             });
           }
           trace.push([Math.round(performance.now()), 'send', message.request?.kind, message.id]);
