@@ -1131,6 +1131,17 @@ Feature: Incremental computation
       a world, its parts kept by their reads and the creature versions they read, the cold observation the oracle
       after every command | OR-10217's profile (incr-1226)
     Status: open (26 Dec)
+    Note: r5, quality job 156540637532 in 50729736059. The full snapshot now joins the screen,
+      leaf, chart and views in test/screen-oracle. The golden walk, seeded journey and wait in Ombra
+      matched fresh readings. The perception oracle compared 1,862 snapshots including the continuity
+      census with no differences. A placement now refreshes the sources of knowledge (OR-10333).
+      Names are read directly from the presented entities. The player memo count fell from 90 to 89.
+      On one runner, before, after, after, before, the four 50-turn walks each asked for 4.3 observations
+      and built 0.9 snapshots per still turn on average. Mean milliseconds per turn for PlayerView.labels
+      were 0.65, 0.41, 0.42, 0.57 and for CompanyKnowledge.of 0.32, 0.25, 0.25, 0.33.
+      PlayerView.perceive took 4.81, 4.47, 4.64, 4.81. Whole-turn medians of 75.8, 73.8, 76.9 and
+      76.7 ms overlap. No whole-turn gain claimed. The cost of asking for a revision and its offers
+      remains within observe. Check those dependencies before extending reuse across readings.
     When: M22-beta, Instruments
 
   @OR-10284 @P2 @direction
