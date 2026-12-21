@@ -159,12 +159,13 @@ export class CreationFlow {
     this.member = structuredClone(member);
     this.offered();
     // Born under a sign until another is chosen: one of the sky's, drawn by the country and the name.
-    const signs = catalog.signs, drawn = [...`${setting.title}${member.name ?? ''}`].reduce((n, ch) => n + ch.charCodeAt(0), 0);
+    const birth = `${setting.key ?? ''}${member.name ?? ''}`;
+    const signs = catalog.signs, drawn = [...birth].reduce((n, ch) => n + ch.charCodeAt(0), 0);
     if (signs.length && !this.member.sign) { this.member.sign = signs[drawn % signs.length]!.id; }
     const perks = this.catalog.perks.map(p => p.id);
-    if (perks.length && !this.member.perk) { this.member.perk = CreationPerks.drawn(`${setting.title}${member.name ?? ''}`, perks); }
+    if (perks.length && !this.member.perk) { this.member.perk = CreationPerks.drawn(birth, perks); }
     this.drawnSign = this.member.sign;
-    this.key = `${setting.title}|${member.name ?? ''}`;
+    this.key = `${setting.key ?? ''}|${member.name ?? ''}`;
   }
   // The life begun as the setting offers it: a people not offered gives way to the first that is, named again as they
   // name their own, and a calling not offered to the first offered, as creation's rules take a calling.
@@ -242,7 +243,7 @@ export class CreationFlow {
       || (o.background && this.kindOf(o.background) === kind))
       : Circumstances.drawing(this.setting) ? Circumstances.fitting(this.setting, this.member) : [];
     if (!own.length) { return origins[0]!.id; }
-    const m = this.member, key = `${this.setting.title}|${m.raceId}|${m.classId}|${m.backgroundId ?? ''}|${m.pronouns ?? ''}`;
+    const m = this.member, key = `${this.setting.key ?? ''}|${m.raceId}|${m.classId}|${m.backgroundId ?? ''}|${m.pronouns ?? ''}`;
     const n = [...key].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
     return own[kind ? n % own.length : Circumstances.drawn(key, m, own.length)]!.id;
   }

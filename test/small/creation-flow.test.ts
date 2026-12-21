@@ -18,6 +18,14 @@ const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading:
   party: [Creation.protagonist('human', 'flow', names)] };
 
 describe('making the protagonist', () => {
+  it('keeps the same life when the country is renamed', () => {
+    const catalog = Creation.catalog();
+    const born = (title: string) => {
+      const f = new CreationFlow({ ...setting, key: 'flow', title }, catalog);
+      return [f.member.sign, f.member.perk, f.circumstance()];
+    };
+    expect(born('Marshfen')).toEqual(born('Fenbridge'));
+  });
   // The reason for having come's own trade stays where its kind is chosen at "What did you do before this?" (the
   // second blind playtest, BL-06: Gone under's card said "Once a prospector", and the character set out a collier).
   it('keeps the trade the reason for having come gave, its kind chosen again', () => {

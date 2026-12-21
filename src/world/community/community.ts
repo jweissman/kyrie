@@ -66,7 +66,8 @@ export class Communities {
   static readonly manners = ['proud', 'grim', 'cheerful', 'acerbic', 'compassionate', 'stoic', 'jovial'];
   static readonly evenings = (trades as unknown as { evening: string[] }).evening;
   static plan(region: Region, s: Settlement, stock: string[] = []): Community {
-    const draw = new Draw(`${RegionKey.of(region)}:${s.id}:community`), water = this.water(region, s);
+    const key = RegionKey.town(region, s);
+    const draw = new Draw(`${key}:community`), water = this.water(region, s);
     const founding = Foundings.of(region, region.settlements.indexOf(s));
     const chosen = this.choose(region, s, { water, draw, founding });
     const ancestry = s.folk ?? region.ancestry, { people: used, animals: beasts } = this.before(region, s);
@@ -76,7 +77,7 @@ export class Communities {
     this.households(residents, draw);
     const workplaces = this.places(s, residents, founding);
     workplaces.push(...Commons.assign(s, residents, { workplaces, water, heart: ['workings', 'yard'].includes(founding.kind) }));
-    const animals = this.animals(s, residents, { draw, founding, beasts });
+    const animals = this.animals(s, residents, { key, draw, founding, beasts });
     const concern = this.concern(residents, animals, { draw, stock, beasts });
     return { settlement: s, residents, animals, workplaces, water, inn: founding.keeping !== 'none', ...concern ? { concern } : {} };
   }
@@ -238,13 +239,13 @@ export class Communities {
   // The animals about the place: the dog of the inn (or whatever house keeps travellers), always; a household's
   // animal where its work keeps one; a cat here and there.
   private static animals(s: Settlement, residents: Resident[],
-    at: { draw: Draw; founding: Founding; beasts: Set<string> }): Animal[] {
+    at: { key: string; draw: Draw; founding: Founding; beasts: Set<string> }): Animal[] {
     const { draw, founding, beasts } = at, out: Animal[] = [], keeping = Foundings.table.keeping[founding.keeping];
     const words = { inn: s.inn.replace(/^The /, 'the '), keeper: s.innkeeper, name: s.name };
     const house = Foundings.fill(keeping.house, words), role = Foundings.fill(keeping.dog, words);
     const dog = this.animalName('dog', draw, beasts), inn = { id: `${s.id}_inndog`, species: 'dog', name: dog,
       pronoun: draw.chance(0.5) ? 'she' as const : 'he' as const, role, at: `${s.id}_green`,
-      seen: this.upper(new Draw(`${s.name}:inn dog`).pick(this.innDogs).replace('{inn}', house).replace('{Dog}', role)) };
+      seen: this.upper(new Draw(`${at.key}:inn dog`).pick(this.innDogs).replace('{inn}', house).replace('{Dog}', role)) };
     out.push(inn);
     for (const r of residents.filter(x => x.work.animal)) {
       const species = r.work.animal!, name = this.animalName(species, draw, beasts);
@@ -257,7 +258,7 @@ export class Communities {
       const r = draw.pick(residents);
       out.push({ id: `${s.id}_cat`, species: 'cat', name: this.animalName('cat', draw, beasts), pronoun: 'she', household: r.household,
         role: `the ${r.family}s' cat`, at: `${s.id}_green`,
-        seen: new Draw(`${s.name}:cat`).pick(this.cats),
+        seen: new Draw(`${at.key}:cat`).pick(this.cats),
         night: 'Two green eyes shine on a wall-top: a cat, who sees you better than you see her.' });
     }
     return out;

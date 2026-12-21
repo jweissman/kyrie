@@ -232,7 +232,7 @@ export class Creation {
     if (!file) { throw new Error(`There is no campaign called ${campaign}.`); }
     const manifest = JSON.parse(file) as Partial<CampaignManifest>;
     const title = manifest.name ?? 'Kyr';
-    return { title, pitch: manifest.pitch ?? { heading: title, text: 'Choose three companions.' },
+    return { key: campaign, title, pitch: manifest.pitch ?? { heading: title, text: 'Choose three companions.' },
       party: structuredClone(manifest.party ?? Creation.preset('fellowship')), generated: false };
   }
   static preset(id: string): Member[] {
@@ -250,7 +250,7 @@ export class Creation {
     const origins = Origins.choices(await Origins.load(source), region, placements, Content.vocabulary());
     const held = StoryPeople.country(region), names = ProtagonistNames.drawn(region, seed, held);
     const offers = ReferenceSettlement.offers(region) as Setting['offers'];
-    return { title, generated: true, origins, terrain: region.terrain, names, held, offers,
+    return { key: seed, title, generated: true, origins, terrain: region.terrain, names, held, offers,
       pitch: { heading: `Who comes to ${title}?`, text: `${title} is ${Creation.country(region.terrain)} country. `
         + 'You come into it alone, for a reason of your own; whoever goes with you, you will meet on the way.' },
       party: [Creation.protagonist(Creation.people(region.ancestry, offers), seed, names)] };

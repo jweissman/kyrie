@@ -31,6 +31,8 @@ export interface CampaignChoice {
   standalone?: { name: string; line: string };
 }
 export interface Setting {
+  // The campaign id or country seed, retained when the world is renamed.
+  key?: string;
   title: string; pitch: { heading: string; text: string }; party: Member[]; generated: boolean;
   // A generated country's terrain (forest, marsh, mountain…), which its title page is painted by.
   terrain?: string;
