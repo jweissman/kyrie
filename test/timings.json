@@ -2154,6 +2154,8 @@
     "test/small/store-unchanged.test.ts": 891,
     "test/small/story-ends-after.test.ts": 962,
     "test/small/story-search.test.ts": 11,
+    "test/small/story-shapes-chain.test.ts": 1200,
+    "test/small/story-shapes-table.test.ts": 1230,
     "test/small/strategic-atlas.test.ts": 1952,
     "test/small/stress.test.ts": 79,
     "test/small/studio-mark-dark.test.ts": 336,

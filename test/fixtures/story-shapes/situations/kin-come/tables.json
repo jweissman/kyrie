@@ -1,0 +1,11 @@
+{
+  "kinDrowned": { "about": "Who the water took, by the country's terrain.", "discriminator": "terrain", "groups": {
+    "marsh": ["Matthew Ferrar, mate of the Constancy", "Tom Kellow, bosun of the Constancy", "Ned Penrose, a deckhand of the Constancy"],
+    "hills": ["Wat Hobb, the drover's son", "Abel Dunn, who tried the ford in spate"] } },
+  "kinArrival": { "about": "How the kin comes, by terrain.", "discriminator": "terrain", "groups": {
+    "marsh": ["A packet-boat comes up the channel on the flood, sounding as she comes. A young woman in grey with a ledger under her arm comes up the steps alone."],
+    "hills": ["A man in a carter's smock comes down to the ford on foot, his cap in his hands, and stands looking at the water."] } },
+  "kinErrand": { "about": "What the kin says they came for, by terrain.", "discriminator": "terrain", "groups": {
+    "marsh": ["'They tell me the water gives back its drowned on the third ebb. I mean to be on the sand when it does. I mean to take him home.'"],
+    "hills": ["'They say the river gives them back below the ford. I will not have him lie in the reeds.'"] } }
+}

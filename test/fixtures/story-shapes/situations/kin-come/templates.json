@@ -1,0 +1,8 @@
+{
+  "kin_come": { "__no_id": true, "terrain": "marsh", "name": "Come for the drowned", "creatures": [], "actors": { "order": [] },
+    "initial": [], "outcomes": [], "labels": "=gen(kin_come_labels)" },
+  "kin_come_labels": { "__no_id": true,
+    "drowned": "=defined('drowned') ? #drowned : lookup(kinDrowned, #terrain)",
+    "arrival": "=defined('arrival') ? #arrival : lookup(kinArrival, #terrain)",
+    "errand": "=defined('errand') ? #errand : lookup(kinErrand, #terrain)" }
+}

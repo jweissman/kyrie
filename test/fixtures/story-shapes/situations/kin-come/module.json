@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "about": "A scenario table's row (the owner, 28 December, move (a)), lifted from a light scene of Fair Weather (data/adventures/skeel/constance.kyr: Constance Ferrar comes for her drowned brother; it reads three facts of its siblings: the second day, the drowned given back, the letters found elsewhere). Its people and places are roles: kin, who comes; landing, where they come to; shore, where the water gives back its dead. The facts it shares with its host are roles too, relations: due (the kin is come) and returned (the water has given back its dead at a place), which the host asserts; and eased (the kin has mourned), which it asserts for the host to read, so that a host can open one beat on another's end. What it draws (who was drowned, how the kin arrives, what they say) is drawn by terrain from its tables, keyed by the staging, or given. Its state is the situation's phases. A test fixture, staged only by test/small/story-shapes-table.test.ts; installed in no world.",
+  "source": "situation.kyr",
+  "rules": [
+    "core"
+  ],
+  "globals": [
+    "party"
+  ],
+  "imports": [
+    "party",
+    "landing",
+    "shore",
+    "kin",
+    "due",
+    "returned",
+    "eased"
+  ],
+  "at": "landing",
+  "roles": {
+    "party": {
+      "type": "group"
+    },
+    "landing": {
+      "type": "place"
+    },
+    "shore": {
+      "type": "place"
+    },
+    "kin": {
+      "type": "group"
+    },
+    "due": {
+      "type": "relation"
+    },
+    "returned": {
+      "type": "relation"
+    },
+    "eased": {
+      "type": "relation"
+    }
+  },
+  "generation": {
+    "type": "kin_come",
+    "context": {
+      "terrain": "marsh"
+    },
+    "given": [
+      "drowned",
+      "arrival",
+      "errand"
+    ],
+    "tables": "tables.json",
+    "templates": "templates.json"
+  }
+}

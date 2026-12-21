@@ -1,0 +1,12 @@
+# picayunes: small stories attachable to any generated element of a kind (the owner, 28 December, move (c)): a prototype
+// A Kyr template read as a table of picayunes by test/support/assembly-chain.ts, for
+// test/small/story-shapes-chain.test.ts alone. Each group is a kind of element; each option a row, drawn by weight,
+// keyed by the element's id. A row is a staging of a situation (Stage … of <situation> at …), its roles bound to the
+// element ({e}) and its ancestors ({hut}, {lake}); a row with no lines is the element left with no story, so that the
+// odds of a story are the table's own.
+--- fisherman lamp 3
+  Stage {e}_lamp "the lamp lent and lost" of lent-lamp at {hut} {
+    keeper bound to {e}.
+    water bound to {lake}.
+  }
+--- fisherman none 2

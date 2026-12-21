@@ -1,0 +1,30 @@
+# chain: what a lake may grow at world assembly, element by element (the owner, 28 December, move (d)): a prototype
+// A Kyr template (src/world/kyr-template.ts) read as a generative chain by test/support/assembly-chain.ts, for
+// test/small/story-shapes-chain.test.ts alone; installed in no world. Each group is a kind of element. One option of
+// a kind is drawn for each element of that kind, keyed by the element's own id (never by the order of anything), and
+// written with {e} its id, {x} its column, {name} a name drawn for it, and each
+// ancestor's id under the ancestor's kind ({lake}, {hut}). A ">> spawns <kind> <percent>" line says what the element
+// may grow, each drawn by its own key; ">> picayunes" says the element draws a row of picayunes.kyrt's group of its
+// kind. A kind that is a place writes {e} as a place; a person stands in an ancestor ({hut}).
+--- lake
+  Place {e} "{name}" is room at {x}, 0 outdoors.
+>> spawns hut 70
+>> spawns reeds 50
+--- hut
+  Place {e} "the fishing hut on {name}" is room at {x}, 0.
+  Passage {e}_shore "the shore path" is path between {lake} and {e} taking 10 minutes.
+>> spawns fisherman 80
+--- reeds
+  Observe {e} at {lake} as feature when true "Reeds stand thick along the north shore, and a heron works the edge of them.".
+--- fisherman widowed 2
+  Person {e} "{name}" at {hut} { Role "a fisherman mending nets". Peaceable. }
+  Topic {e}_life with {e} "Ask {name} how long {he} has fished here" when true once {
+    Says "'Since I could hold a line,' says {name}. 'My wife kept the smoke-house. She is in the churchyard now, and the smoke-house is cold.'".
+  }
+>> picayunes
+--- fisherman feuding 1
+  Person {e} "{name}" at {hut} { Role "a fisherman tarring a boat". Peaceable. }
+  Topic {e}_life with {e} "Ask {name} whose boat that is across the water" when true once {
+    Says "'Lusk's,' says {name}, and spits. 'He sets his lines over mine. One of these nights I will cut them.'".
+  }
+>> picayunes
