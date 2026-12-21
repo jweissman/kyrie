@@ -114,6 +114,13 @@ const opened = async (world: string): Promise<void> => {
 // nothing and said nothing: the gold walk on the deployed page stopped there (OR-9648). The life's own errand is
 // followed on, and the gold goes on with it: the aim followed and the glance's continuance.
 const released = (f: Frame) => [f.screen.aims?.find(a => a.followed)?.id, !!f.leaf.glance?.continuance];
+const rider = async (cut: boolean) => {
+  const j = await begin('s0');
+  await armed(j);
+  await j.play(...cut ? ['Cut the bell-rope'] : [], 'Up to the mill yard');
+  return j.holds('at', 'oubliette__riders', 'region__s1_oubliette_yard');
+};
+
 describe('the contested opening, the oubliette under the mill', () => {
   it('on s0: the threat in the dark, light first, and Wenna won by rescue', () => opened('s0'), 60000);
   it('on fresh1: the threat in the dark, light first, and Wenna won by rescue', () => opened('fresh1'), 60000);
@@ -177,12 +184,6 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(at.recruit).toBeLessThanOrEqual(12);
   }, 60000);
   it('changes the yard by the bell-rope: cut, the captain stands alone', async () => {
-    const rider = async (cut: boolean) => {
-      const j = await begin('s0');
-      await armed(j);
-      await j.play(...cut ? ['Cut the bell-rope'] : [], 'Up to the mill yard');
-      return j.holds('at', 'oubliette__riders', 'region__s1_oubliette_yard');
-    };
     expect(await rider(false)).toBe(true);
     expect(await rider(true)).toBe(false);
   }, 60000);
@@ -216,8 +217,9 @@ describe('the contested opening, the oubliette under the mill', () => {
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
       expect(gold?.command, `nothing gold at ${f.screen.place.name} under ${aim}`).toBeDefined();
       labels.push(gold!.label); under.push([step, gold!.command!]);
-      // The ambush by the outcome asked, the climb made; the rest as the die falls.
-      c().forced = step === 'o_climb' ? 'pass' : step === 'o_kell' || step === 'o_parley' ? take : undefined;
+      // A failed climb loosens the bar. Gold must offer the same climb again.
+      const climb = under.filter(([a]) => a === 'o_climb').length === 1 ? 'fail' : 'pass';
+      c().forced = step === 'o_climb' ? climb : step === 'o_kell' || step === 'o_parley' ? take : undefined;
       f = await fought(host, gold!.command!, raw => ended.push(...raw.combat?.outcome ? told(raw) : []));
       c().forced = undefined;
     }
@@ -234,6 +236,7 @@ describe('the contested opening, the oubliette under the mill', () => {
       'o_bar', 'o_wenna', 'o_bell', 'o_yard', ...yard]);
     expect(under.filter(([, command]) => command === 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft'))
       .toEqual([['o_miller', 'oubliette__cut_aled_hale_loose_from_the_wheel_shaft']]);
+    expect(under.filter(([a]) => a === 'o_climb')).toHaveLength(take === 'fail' ? 2 : 0);
     expect(under.find(([aim]) => aim === 'o_gear')?.[1]).toMatch(/^take_pile\(/);
     expect(labels).toContain(`Tell Morrow he has no right to the mill · ${maker[take]} tries it · likely · one try`);
     // The knots tied by gold alone (OR-7728): Wenna won by rescue, the bell-rope cut, Morrow talked round or beaten;
