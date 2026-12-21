@@ -81,3 +81,25 @@ This belongs to the first sprint's performance gate (owner-direction-2026-11-23.
 
 To reproduce: start the world (PlayTool, `--world iscoed --as human/warrior/Wenna`), play the warrior's walk through
 a Runner with AsMeant, and profile with `bun --cpu-prof`, counting only the samples after the world is made.
+
+## R5 · the first blow in Chromium (OR-9214)
+
+The earlier probe started its clock after clicking Attack when the game chose a lone target automatically.
+The clock now starts on the committing click, including a tap on the phone. It waits for a new turn,
+exchange or outcome and two painted frames. Choosing the target menu by itself records no blow.
+
+On the current a1 first-hour walk the company reached the wolves by the choices on the page.
+All three blows settled in at most 193 ms at 1280×800 and 179 ms at 390×844. The phone driver
+confirms the attack on the wolves' own page by its stable choice id. The former rats walk tried
+to enter a settlement absent from the menu. These six samples cover this encounter only.
+[First-hour walk at both sizes](https://github.com/jweissman/kyrie/actions/runs/50882183693)
+
+The hall-of-bones saves exposed a different wait. In Chromium, a company of two faced one foe
+or three. The page posted the first fight request within 1 ms of its committing click. The gap
+from posting to the worker receiving it was 2,947 and 2,943 ms on desktop and 2,605 and 2,674 ms
+on touch. From receipt to acknowledgement took at most 1 ms. The next resolved turn appeared
+after that acknowledgement. Every later blow in these four fights settled within 249 ms.
+The four saved fights completed with zero page errors. The first-hour walk in that earlier run
+exposed the separate phone-driver defect corrected above. The owner's 129-decision session and
+its quarter-by-quarter change remain unverified.
+[Worker crossings](https://github.com/jweissman/kyrie/actions/runs/50881105676)
