@@ -577,9 +577,11 @@ jobs:
           test.write_text(test.read_text().replace('const page = await context.newPage(), began = Date.now();', '''const page = await context.newPage(), began = Date.now();
               page.on('console', msg => { if(msg.text().startsWith('STARTPART')) console.log(msg.text()); });'''))
           PYCODE
-      - run: bun test test/world-in-the-page-browser.test.ts -t ahead
+      - id: measured_baseline
+        run: bun test test/world-in-the-page-browser.test.ts -t ahead
         env: { KYRIE_BROWSER: "1" }
       - name: Measure the same prepared start with its screen built on request
+        if: ${{ !cancelled() && (steps.measured_baseline.outcome == 'success' || steps.measured_baseline.outcome == 'failure') }}
         env: { KYRIE_BROWSER: "1" }
         run: |
           python3 - <<'PYCODE'
