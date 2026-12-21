@@ -19,7 +19,7 @@ import { RatsWalk } from '../../test/support/rats-walk';
 
 interface Press { ms: number; engine?: number; screen?: number }
 type Mono = { kyrieMono: { inspect(): { pending: boolean; mode: string; combat?: { ours?: boolean; outcome?: string };
-  timings: { engine?: number; screen?: number }[] } } };
+  timings: { engine?: number; screen?: number }[] } }; pressStarted?: number; fightPress?: Press };
 export class FightPress {
   static readonly target = 300;
   static pct(xs: number[], p: number): number {
@@ -30,26 +30,38 @@ export class FightPress {
   static async press(page: Page): Promise<Press | undefined> {
     const attack = page.locator('.fight .hand-menu [data-action="attack"]');
     if (!await attack.count()) { return undefined; }
-    await attack.click();
+    await this.listen(page);
+    const touch = await page.evaluate(() => navigator.maxTouchPoints > 0);
+    if (touch) { await attack.tap(); } else { await attack.click(); }
     const whom = page.locator('.fight .hand .whom [data-action="whom"]').first();
-    const chosen = await whom.count() ? whom : undefined;
-    // The press, by the page's own clock (window.pressedAt), then the frame settled: nothing pending, and the company's
-    // turn again, the fight's end, or out of the fight (each look a frame apart, never past 10 s); then two frames
-    // painted.
-    await page.evaluate((direct: boolean) => {
-      (window as unknown as { pressedAt: number }).pressedAt = performance.now();
-      if (!direct) { document.querySelector<HTMLElement>('.fight .hand .whom [data-action="whom"]')!.click(); }
-    }, !chosen);
-    await page.waitForFunction(() => {
-      const s = (window as unknown as Mono).kyrieMono.inspect();
-      return !s.pending && (s.mode !== 'combat' || !!s.combat?.ours || !!s.combat?.outcome);
-    }, null, { polling: 'raf', timeout: 10000 });
-    return page.evaluate(async () => {
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const w = window as unknown as Mono & { pressedAt: number }, last = w.kyrieMono.inspect().timings.at(-1);
-      return { ms: Math.round(performance.now() - w.pressedAt),
-        ...last?.engine !== undefined ? { engine: last.engine } : {},
-        ...last?.screen !== undefined ? { screen: last.screen } : {} };
+    if (await whom.count()) {
+      await this.listen(page);
+      if (touch) { await whom.tap(); } else { await whom.click(); }
+    }
+    const result = await page.waitForFunction(() => (window as unknown as Mono).fightPress, null, { timeout: 12000 });
+    return result.jsonValue();
+  }
+  // A lone target commits on Attack. With a choice of targets the second click starts a fresh clock.
+  // Both endpoints belong to the page, independent of when Playwright returns from the click.
+  private static async listen(page: Page): Promise<void> {
+    await page.evaluate(() => {
+      const w = window as unknown as Mono, before = w.kyrieMono.inspect(), last = before.timings.at(-1);
+      delete w.fightPress;
+      document.addEventListener('click', async () => {
+        const start = performance.now();
+        w.pressStarted = start;
+        while (w.pressStarted === start && performance.now() - start < 10000) {
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const s = w.kyrieMono.inspect();
+          if (s.combat === before.combat || s.pending || (s.mode === 'combat' && !s.combat?.ours && !s.combat?.outcome)) { continue; }
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          if (w.pressStarted !== start) { return; }
+          const end = performance.now(), timing = w.kyrieMono.inspect().timings.at(-1);
+          w.fightPress = { ms: Math.round(end - start),
+            ...timing !== last && { engine: timing?.engine, screen: timing?.screen } };
+          return;
+        }
+      }, { capture: true, once: true });
     });
   }
   static async fight(page: Page): Promise<Press[]> {
@@ -75,12 +87,14 @@ export class FightPress {
         const presses: Press[] = [];
         for (let r = 0; r < runs; r++) {
           const { page, driver } = await MonoBrowser.page(browser, { width, height },
-            { site, query: '?world=a1&earned' });
+            { site, query: '?world=a1&earned', pointer: width === 390 });
           page.setDefaultTimeout(20000);
           console.log(`  ${width}x${height} run ${r + 1}: to the rats`);
           await new RatsWalk(page, driver).rats();
           console.log(`  ${width}x${height} run ${r + 1}: in the fight`);
-          presses.push(...await this.fight(page));
+          const fought = await this.fight(page);
+          if (!fought.length) { throw new Error(`No fight press measured at ${width}x${height} on run ${r + 1}`); }
+          presses.push(...fought);
           await page.close();
         }
         const ms = presses.map(p => p.ms), engine = presses.flatMap(p => p.engine ?? []);
