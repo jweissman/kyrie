@@ -98,7 +98,7 @@ and travel: (MapRows: Doable's rows carry their command as does), and the bark's
 
 | class | reads |
 |---|---|
-| semantic | 44 |
+| semantic | 41 |
 | formatting | 50 |
 | diagnostics | 13 |
 | catalog | 7 |
@@ -150,13 +150,10 @@ a kind read from a name or an id's naming convention (an installed relation's <m
 - src/ui/screen-model.ts:215: `const by = own && o.id.includes('__') ? o.id.split('__')[0]! : '', from = teller.get(by) ?? by;`
 - src/ui/screen-model.ts:316: `&& !p.name.includes(', ') ? '${Content.race(catalog, member.raceId)?.name ?? member.raceId}' : undefined);`
 
-### semantic: act-by-spelling (5)
+### semantic: act-by-spelling (2)
 
-a step through a town, a return journey, a sale or a request for news identified by the command text. Live choices need typed roles. Old itineraries need an explicit reader for recorded steps.
+a sale or a request for news identified by the command text. Live choices need typed roles.
 
-- src/presentation/known-ways.ts:93: `const h = /^go\([^,]+,([^)]+)\)$/.exec(c.command)?.[1];`
-- src/presentation/known-ways.ts:101: `const w = campaign.world, [, p, to] = /^go\(([^,]+),([^)]+)\)$/.exec(act) ?? [];`
-- src/presentation/led-again.ts:123: `static way(command: string): boolean { return /^go\(/.test(command); }`
 - src/presentation/promotion.ts:542: `const command = c.leaves?.[w], aspect = Aspects.by[w], borne = w === 'own' || (w === 'spoils' && /^sell_/.test`
 - src/ui/news-fold.ts:52: `static hearsay(command: string): boolean { return /^ask\([^,]+,word\w*__/.test(command); }`
 
@@ -316,7 +313,7 @@ the engine's own request grammar (travel:, follow:, focus:page:, focus:ask:, vie
 - src/frame/menu-model.ts:251: `const pull = frame.leaf.glance?.acts.find(a => a.choice.startsWith('follow:'));`
 - src/frame/menu-tree.ts:238: `const next = g?.acts.find(a => a.continues && a.choice.startsWith('travel:')`
 - src/frame/place-question.ts:133: `static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }`
-- src/frame/place-question.ts:490: `return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === place.back?.id ? [] : [`
+- src/frame/place-question.ts:504: `return place.rows.flatMap(r => !r.command || r.command.startsWith('view:') || r.id === place.back?.id ? [] : [`
 - src/frame/place-ways.ts:129: `const walks = ways.filter(c => c.id.startsWith('travel:')).map(c => ({ c, exit: undefined }));`
 - src/frame/threads.ts:111: `return PlaceQuestion.drawn(q.place!).filter(r => this.paging(r.id) && r.command?.startsWith('focus:page:')).fl`
 
@@ -402,3 +399,11 @@ A plain arrival and an uneventful wait identify themselves at the point where
 feedback supplies their text. An authored consequence beginning “You arrive at”
 survives both narration and the Story. A speaker can say “Time passes.” without
 erasing the question. The counterexamples are in test/small/told-contract.
+
+## Going by a way (OR-9547)
+
+The count fell from 44 to 41. A live leg follows the bound passage to its bound
+destination. A quarter reached on the way is selected from the available steps.
+An old itinerary can refer to a door that has since moved, so it uses the Mercy
+reader for a single recorded invocation. LedAgain keeps the committed step with
+the record of what the player followed. See test/small/journey-led-round.

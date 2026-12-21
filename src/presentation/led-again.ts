@@ -32,7 +32,7 @@ import { VisitedPlaces } from './visited-places';
 // had just come from is the step toward it: World › The step toward another level). An act may be tried twice (a fresh
 // try at what failed: test/small/failed-led-round).
 // Each act led, by the command it was led as, with every reason it was led for (Done.whys).
-interface Done { mark: number; times: number; whys: Set<Why>; aim: string; aimed: boolean }
+interface Done { mark: number; times: number; whys: Set<Why>; aim: string; aimed: boolean; step: boolean }
 // A step taken as one the place led, where a journey led beside it begins the same way (see take): the record it
 // replaced, should the next command be the journey's second leg.
 interface Stepped { here: string; step: string; was?: Done; journey: readonly [string, Set<Why>]; aim: string }
@@ -86,7 +86,8 @@ export class LedAgain {
     const company = this.company(campaign, actor), leads = this.leads.get(log);
     for (; r.read < log.length; r.read++) {
       const event = log[r.read]!;
-      this.take(r, event, { company, whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read),
+      this.take(r, event, { company, step: this.step(campaign, event),
+        whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read),
         aim: this.aims.get(log)?.get(r.read) ?? '' });
     }
     r.last = log[r.read - 1];
@@ -103,10 +104,10 @@ export class LedAgain {
   // store she could do, had been led out to the woods' edge and the aim led her straight back, over and over
   // (gold-rounds, 3 December).
   again(place: string, command: string, whys: readonly Why[]): boolean {
-    const round = (LedAgain.way(command) && this.r.came.get(place) === this.r.mark)
-      || (command.startsWith('travel:') && !whys.some(w => LedAgain.aimed.has(w)));
+    const back = this.r.came.get(place) === this.r.mark;
+    const journey = command.startsWith('travel:') && !whys.some(w => LedAgain.aimed.has(w));
     return [...this.r.done.get(place) ?? []].some(([led, d]) => d.mark === this.r.mark
-      && d.times >= (round && d.aim === this.aim && !d.aimed ? 1 : 2)
+      && d.times >= (((d.step && back) || journey) && d.aim === this.aim && !d.aimed ? 1 : 2)
       && whys.every(w => d.whys.has(w)) && CompanyRecall.same(command, led));
   }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
@@ -120,7 +121,9 @@ export class LedAgain {
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
   // what waits at its end may be open by then (Gatesend's merchant, met on a third walk from the march-stone of
   // Brynach: test/porthalen-hall), so that it goes round as an act does.
-  static way(command: string): boolean { return /^go\(/.test(command); }
+  static step(campaign: Campaign, event: CampaignEvent): boolean {
+    return (event.act?.declaration ?? campaign.operator(event.action)?.schema) === 'go';
+  }
   // Whether a candidate has gone round here: what it is led for, or a talk, itself or all that it could be led for.
   private round(place: string, c: Candidate): boolean {
     const leaves = Object.values(c.leaves ?? {});
@@ -142,8 +145,8 @@ export class LedAgain {
       .filter(f => f.args[1] === actor).map(f => f.args[0]!))]);
   }
   private static take(r: Read, event: CampaignEvent,
-    at: { company: Set<string>; whom?: string; led?: Map<string, Set<Why>>; aim: string }) {
-    this.onward(r, event, !at.led);
+    at: { company: Set<string>; step: boolean; whom?: string; led?: Map<string, Set<Why>>; aim: string }) {
+    this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor);
     const delta = EventDelta.of(event);
     VisitedPlaces.moves(delta, r.at);
@@ -169,7 +172,7 @@ export class LedAgain {
     if (moved && to) { if (as) { r.came.set(to, r.mark); } else { r.came.delete(to); } }
     if (!here || !as) { return; }
     const was = r.done.get(here)?.get(as[0]);
-    this.record(r, here, as, at.aim);
+    this.record(r, here, as, { aim: at.aim, step: at.step && as !== journey });
     if (journey && as !== journey) { r.stepped = { here, step: as[0], ...was ? { was } : {}, journey, aim: at.aim }; }
   }
   // A journey's first leg goes the way a step of the place led beside it goes: taken as that step, until the next
@@ -178,20 +181,21 @@ export class LedAgain {
   // to Garret's store (a held aim's) had been taken for the onward step up the slope it begins with, never counted,
   // and the store and the stones led to each other for good (s7's commoner, OR-9574). Read as the command comes, the
   // first leg is read before the second is taken.
-  private static onward(r: Read, event: CampaignEvent, unled: boolean): void {
+  private static onward(r: Read, unledStep: boolean): void {
     const s = r.stepped;
     r.stepped = undefined;
-    if (!s || !unled || !this.way(event.action)) { return; }
+    if (!s || !unledStep) { return; }
     const done = r.done.get(s.here)!;
     if (s.was) { done.set(s.step, s.was); } else { done.delete(s.step); }
-    this.record(r, s.here, s.journey, s.aim);
+    this.record(r, s.here, s.journey, { aim: s.aim, step: false });
   }
-  private static record(r: Read, here: string, as: readonly [string, Set<Why>], aim: string): void {
+  private static record(r: Read, here: string, as: readonly [string, Set<Why>],
+    { aim, step }: Pick<Done, 'aim' | 'step'>): void {
     const done = r.done.get(here) ?? r.done.set(here, new Map()).get(here)!, was = done.get(as[0]);
     const again = was?.mark === r.mark, whys = new Set([...again ? was.whys : [], ...as[1]]);
     // Led for the aim, by the reason it was led with (the first of them: see led).
     const aimed = (again && was.aimed) || this.aimed.has([...as[1]][0]!);
-    done.set(as[0], { mark: r.mark, times: again ? was.times + 1 : 1, whys, aim, aimed });
+    done.set(as[0], { mark: r.mark, times: again ? was.times + 1 : 1, whys, aim, aimed, step });
   }
   // Whether one change is part of the story (see the mark).
   private static story(c: Changed, moved: boolean, company: Set<string>): boolean {

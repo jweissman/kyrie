@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { KnownWays } from '../../src/presentation/known-ways';
 import { Tiny } from '../support/tiny';
 import { LedAgain } from '../../src/presentation/led-again';
 import type { Promoted } from '../../src/presentation/glance-types';
@@ -21,6 +22,20 @@ const row = `
 const lead = (command: string, why: string) =>
   ({ choice: command, command, label: command, why }) as unknown as Promoted;
 describe('a journey led', () => {
+  it('reads an old step as one public invocation, with no trailing choice or hidden arguments', () => {
+    expect(KnownWays.recordedWay('go(t__door,t__store)')).toEqual({ passage: 't__door', destination: 't__store' });
+    for (const text of ['go(t__door,t__store)/0:Ask', 'go(party,t__door,t__ride,t__store)', 'go(', 'take(x,y)']) {
+      expect(KnownWays.recordedWay(text)).toBeUndefined();
+    }
+  });
+  it('keeps the step the engine committed even when the recorded command is misleading', async () => {
+    const t = await Tiny.start(row, { horizon: ['inhabitants'] });
+    await t.perform('go(t__slope,t__ride)');
+    const step = t.campaign.history.at(-1)!;
+    expect(step.act?.declaration).toBe('go');
+    expect(LedAgain.step(t.campaign, { ...step, action: 'turn' })).toBe(true);
+    expect(LedAgain.step(t.campaign, { ...step, act: { ...step.act!, declaration: 'turn' } })).toBe(false);
+  });
   it('is counted as the journey, not as the step of the place it begins with', async () => {
     const t = await Tiny.start(row, { horizon: ['inhabitants'] });
     const up = 'go(t__slope,t__ride)';

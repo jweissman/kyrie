@@ -79,7 +79,7 @@ export class FirstHour {
       for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
       const here = c.world.one('at', 'party') ?? '', lead = h.glanced.glance.acts[0];
       places.push(here);
-      if (lead?.command && LedAgain.way(lead.command)) {
+      if (lead?.command && PlayerView.only(c, new Set(['go'])).some(r => r.choice.id === lead.command)) {
         const way = `${here}|${lead.command}|${LedAgain.of(c).mark}`;
         if (ways.has(way)) { round.push(`${here}: ${lead.label}`); }
         ways.add(way);
