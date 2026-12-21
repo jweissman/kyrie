@@ -398,6 +398,13 @@ export class QuantityExpeditions {
       const below = this.here(s).startsWith('region__s1_ud'), from = s.campaign.history.length;
       const f = QuantityTrace.forecast(s, id), event = await Played.leg(s, id, b => Promise.resolve(this.fight(b)));
       QuantityTrace.said(s, id, f);
+      if (QuantityTrace.on && QuantityTrace.trip === 5 && this.here(s).includes('cavern')) {
+        for (const h of s.campaign.history.slice(from)) {
+          console.log('cavern', h.action, h.response, JSON.stringify(h.npc), JSON.stringify(h.perceptions));
+          for (const event of h.combat) { console.log('bout', JSON.stringify(event)); }
+        }
+        console.log('cave options', this.ids(s).filter(a => a.startsWith('attack(')));
+      }
       this.pressed[this.kind(id)]++;
       for (const e of s.campaign.history.slice(from)) {
         if (['traversal', 'administration'].includes(this.kind(e.action))) { this.tally[below ? 'below' : 'above']++; }

@@ -540,19 +540,10 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
 
-      - name: Compare passages with the original band and two sizes of the mound breed
+      - name: Inspect the cave encounter in the mage's fifth trip
         run: |
-          for variant in original two three; do
-            echo "PASSAGE $variant"
-            if [ "$variant" = two ]; then
-              sed -i 's|"species": "zombie", "count": 3|"species": "zombie/mound", "count": 2|' data/generation/deep/barrow.json
-            elif [ "$variant" = three ]; then
-              sed -i 's|"species": "zombie/mound", "count": 2|"species": "zombie/mound", "count": 3|' data/generation/deep/barrow.json
-            fi
-            grep 'species.*zombie' data/generation/deep/barrow.json
-            bun scripts/fight-budget.ts --levels 1 --trials 12
-            QUANTITY_TRACE=mage bun scripts/quantity/callings.ts mage
-          done
+          sed -i 's|"species": "zombie", "count": 3|"species": "zombie/mound", "count": 2|' data/generation/deep/barrow.json
+          QUANTITY_TRACE=mage bun scripts/quantity/callings.ts mage
   browser:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' browser ') }}
     name: "4 · browser specs ${{ matrix.shard }}/6"
