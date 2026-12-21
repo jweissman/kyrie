@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Jobs, debts and payoffs
 
+  Scenario: A grounded fuel boat leaves two sacks to carry home for a smaller payment
+    Spec: test/pans-cut.test.ts
+    In: the cold pans and the sea-gate's cut
+    Test: grounds the boat on a failed check and pays only for the sacks carried home
+
+  Scenario: The steward can keep the town's receipt among the Hall accounts
+    Spec: test/troubles.test.ts
+    In: the first town’s troubles
+    Test: keeps the receipt in the Hall accounts in another town, to learn from the steward
+
   Scenario: recognises what the company did unprompted, offers the undertaking after, and rewards each part once
     Spec: test/features/choice/first-aims.pin.test.ts
     In: Choice and consequence › The First Aims
@@ -63,7 +73,15 @@ Feature: Jobs, debts and payoffs
       structural variety and first-minute appeal (several independent openings compared: do they differ meaningfully,
       does each invite exploration, do the first fifteen minutes give something wanted) | the owner's playtests, 23–24
       Nov (doc/design/playtest-2026-11-24.md)
-    Status: open (24 Nov)
+    Status: open (r5). The Hall can keep the receipt. A search grounds the question to the steward. Away
+      from home a lone village receipt still proves forgery against the grant, but the party has reason
+      to seek the grant after hearing Rooke vouch for the seal or seeing both rates (test/troubles).
+      Reaching Ianto leaves a choice of fuel. A boat at the quay still needs a decision about its load.
+      In world job 156596061382 at 3bce30427, 0 of 31 first-hour aims recurred in every seed, down from
+      1 of 31 in run 50599711621. Arrival alone ended 6 of 32, down from 8 of 34. Six structural kinds
+      remained. Thorn returned below for a fight and reward. An earlier change to the wanderer's inquiry
+      lost that return in job 156586849318 and was removed. Later edits to the reeve's claim and the
+      wording need the next main reading. The walks cannot establish the appeal of the first fifteen minutes.
     How: relates US-04 (handed-out aims kill or loot), FH-03 (origin errands lose momentum)
     When: M22-beta, World
 
