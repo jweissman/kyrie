@@ -26,7 +26,7 @@ SITUATION lore-piers-list at kitchen
 // The Scarth light and the Pharos on Skerrow (data/adventures/the-dorothea) are one works from its two ends: the same
 // oil, a cistern that keeps the tide, a keeper who counts. A company that has been to the Reach can tell the keeper
 // what became of the other lamp; a company that has not hears of it as oil and rope. See
-// doc/history/activation/corpus/dorothea-skerrow.md.
+// doc/history/activation/corpus/dorothea-skerrow.md (archived: docs-archive-2026-12-28).
 SCENE orrin-oil with orrin
 > [id orrin_oil] [once] Ask Seddon where the oil in the store comes from
 SEDDON. Cutter. Kestrel. Out of Tolleth.

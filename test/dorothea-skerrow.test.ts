@@ -4,10 +4,11 @@ import { Endings } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
 import steps from './fixtures/skerrow/journey.json';
 
-// The Dorothea and the Light on Scarth Holm are one works from two ends (doc/history/activation/corpus/
-// dorothea-skerrow.md). The Dorothea ends at Tolleth quay, by what the voyage left on Skerrow: played here by the
-// labels a player sees, three ways. What became of the Pharos is told, once, as the ketch leaves the island, and the
-// Scarth light reads it; the Scarth light's keeper is read on the island in turn.
+// The Dorothea and the Light on Scarth Holm are one works from two ends
+// (doc/history/activation/corpus/dorothea-skerrow.md (archived: docs-archive-2026-12-28)). The Dorothea ends at Tolleth
+// quay, by what the voyage left on Skerrow: played here by the labels a player sees, three ways. What became of the
+// Pharos is told, once, as the ketch leaves the island, and the Scarth light reads it; the Scarth light's keeper is
+// read on the island in turn.
 //
 // Not played from a start to an end in one world: the two campaigns are separate sessions, so the cross-reads set the
 // world event they would hear (`j.assert('befell', …)`), as test/lore-links.test.ts does. The sea table is off in the

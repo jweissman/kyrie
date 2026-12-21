@@ -34,18 +34,18 @@ The standard for the next language work should be:
 The main evidence is:
 
 - the current grammar, `src/lang/Kyr.ohm`, and the tested [authoring guide](../manual/authoring-a-world.md);
-- [How Kyr works](../../../../doc/history/architecture-2026-10/overview.md), especially the webs example from authored change through planning,
+- How Kyr works, doc/history/architecture-2026-10/overview.md (archived: docs-archive-2026-12-28), especially the webs example from authored change through planning,
   execution, perception and memory;
-- [the response to the first authorability study](../../../../doc/history/reviews/findings-response.md) and the later
-  [response to four independent adventures](../../../../doc/history/reviews/adventures-response.md);
+- the response to the first authorability study, doc/history/reviews/findings-response.md (archived: docs-archive-2026-12-28) and the later
+  response to four independent adventures, doc/history/reviews/adventures-response.md (archived: docs-archive-2026-12-28);
 - the friction reports for [Thrume](../../../../doc/adventures/thrume/friction.md),
   [Low Water](../../../../doc/adventures/low-water/friction.md),
   [The Third Night](../../../../doc/adventures/the-third-night/09-friction.md),
   [Gosse's Company](../../../../doc/adventures/gosses-company/friction.md),
   [Wapshott's Peregrine Circus](../../../../doc/adventures/wapshotts-circus/friction.md), and
   [the Parliament of Books](../../../../doc/adventures/parliament-of-books/friction.md);
-- the current [independent review](../../../../doc/history/playtests/independent-review-2026-10-30/report.md) and
-  [systemic-enjoyment review](../../../../doc/history/playtests/systemic-enjoyment-2026-10-30/review.md).
+- the current independent review, doc/history/playtests/independent-review-2026-10-30/report.md (archived: docs-archive-2026-12-28) and
+  systemic-enjoyment review, doc/history/playtests/systemic-enjoyment-2026-10-30/review.md (archived: docs-archive-2026-12-28).
 
 The individual friction reports are records of the version on which each work was written. They are not all current
 defect lists. In particular, current Kyr already has or repairs:
@@ -58,7 +58,7 @@ defect lists. In particular, current Kyr already has or repairs:
 - aggregated reports of all identifier collisions in a failed load;
 - shared journey and terminal-play support;
 - several narration, visibility, choice-identity and companion-lifecycle repairs recorded in
-  [adventures-response.md](../../../../doc/history/reviews/adventures-response.md).
+  doc/history/reviews/adventures-response.md (archived: docs-archive-2026-12-28).
 
 Recommendations below concern the remaining mechanism or the natural completion of those repairs, not a request to
 reimplement what now exists.

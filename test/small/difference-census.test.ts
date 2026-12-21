@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { DifferenceCensus, type Walk } from '../../scripts/difference-census';
 
-// The difference census's invariant (doc/history/design/difference-census.md; scripts/difference-census.ts): what a
+// The difference census's invariant (doc/history/design/difference-census.md (archived: docs-archive-2026-12-28);
+// scripts/difference-census.ts): what a
 // thing is is compared, not where it is. A generated town's own is its template's whichever town has it; a town's folk
 // are their work, never their slot, and anyone else who they are (their name); and the overlap of two walks is what
 // they share over what either met.

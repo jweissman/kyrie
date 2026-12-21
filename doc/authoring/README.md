@@ -3,7 +3,7 @@
 This is the one way in for someone who wants to write something new for Westernesse today. It is a short trail of
 ten pages, now the introduction to Kyr's user guide, each a few minutes long, in the order you will need them. Every command on them was run on `fbf38d58`
 (6 November 2026) and its output is quoted; page 3's were run again, whole, on `5a8f652f` (11 November) and hold. Where something does not yet work soundly, the page says so and names the
-open finding ([../architecture/findings/index.md](../history/findings/index.md) lists every one).
+open finding (doc/history/findings/index.md (archived: docs-archive-2026-12-28) lists every one).
 
 The trail itself is now the introduction to Kyr's user guide: [the user guide](../../packages/kyr-lang/doc/user-guide/index.md), in
 kyr-lang, read in order.
@@ -38,10 +38,10 @@ of each line's speaker, start and end. Run without an engine, it says what to in
 **The reference behind the trail.** The [authoring guide](../../packages/kyr-lang/doc/manual/authoring-a-world.md) is the full manual of the language: every
 construct, with the adventure friction that shaped it; its examples are played by `test/authoring-guide.test.ts`.
 [narrative.md](narrative.md) is how the page's words should read. [data/README.md](../../data/README.md) says where
-each kind of content lives. Mission 19's [authoring workflows](../history/missions/19/authoring.md) are the three
+each kind of content lives. Mission 19's authoring workflows, doc/history/missions/19/authoring.md (archived: docs-archive-2026-12-28) are the three
 data changes made end to end during that mission, with their commits.
 
 **Historical, not instructions.** [if-fitness-and-affordances.md](../../packages/kyr-lang/doc/reviews/2026-10-30-if-fitness-and-affordances.md) is an independent
 review of Kyr as an interactive-fiction language (30 October; its ten remedies are IFR-01 to IFR-10, deferred);
-[findings-response.md](../history/reviews/findings-response.md) and [adventures-response.md](../history/reviews/adventures-response.md) are the builder's
+doc/history/reviews/findings-response.md (archived: docs-archive-2026-12-28) and doc/history/reviews/adventures-response.md (archived: docs-archive-2026-12-28) are the builder's
 answers to the October authors' findings.

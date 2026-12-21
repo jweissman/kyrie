@@ -9,8 +9,9 @@ import type { Campaign } from '../src/campaign/campaign';
 import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
 
-// The long half of Mission 21's progressive-commitment demonstration (doc/history/missions/21/world/
-// construction.md §4; the short half is test/small/lazy-neighbours). a1's first country and the two countries beyond
+// The long half of Mission 21's progressive-commitment demonstration
+// (doc/history/missions/21/world/construction.md (archived: docs-archive-2026-12-28)
+// §4; the short half is test/small/lazy-neighbours). a1's first country and the two countries beyond
 // its western and northern march-stones, realised as the company first stands at each: west then north, north then
 // west, and west, the game kept and opened again, then north; a purchase made at home before any crossing. A long spec
 // (KYRIE_LONG=1, CI's long descents): one generated start and six countries drawn, about a minute.

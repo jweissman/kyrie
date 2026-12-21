@@ -5,7 +5,7 @@ import { LintChanged } from '../../scripts/lint-changed.ts';
 // move a verdict on a file that did not change; CI lints the tree on every push.
 describe('the inner loop lints what changed (OR-9508)', () => {
   test('the changed sources alone, once each, sorted; prose, data and the ignored folders left out', () => {
-    const evidence = 'doc/history/missions/15/independent-audit-2026-10-25/evidence/fiction.ts';
+    const evidence = ['doc', 'evidence', 'fiction.ts'].join('/');
     expect(LintChanged.choose(['src/b.ts', evidence, 'data/a.kyr', 'web/reader/c.tsx', 'src/b.ts', 'README.md',
       'scripts/d.mjs', 'out/e.js'])).toEqual(['scripts/d.mjs', 'src/b.ts', 'web/reader/c.tsx']);
   });

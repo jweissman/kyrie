@@ -23,8 +23,7 @@ export class DocLinks {
     return files.flatMap(file => [...readFileSync(file, 'utf8').matchAll(/\]\(([^)\s]+)\)/g)]
       .map(m => decodeURI(m[1]!.split('#')[0]!))
       .filter(link => link && !/^[a-z]+:/i.test(link) && !link.startsWith('/') && /^[\w./-]+$/.test(link))
-      .filter(link => !existsSync(normalize(join(dirname(file), link)))
-        && !this.review(file, link) && !this.record(file, link)
+      .filter(link => !existsSync(normalize(join(dirname(file), link))) && !this.review(file, link)
         && !this.generated(normalize(join(dirname(file), link)))
         && !(file.startsWith('doc/architecture/reviews/') && this.generated(link)))
       .map(link => ({ file, link })));
@@ -52,10 +51,6 @@ export class DocLinks {
   }
   // A review made outside the repository and checked in byte for byte (doc/architecture/reviews) may write its paths
   // from the repository's root: each is found there, or it is broken.
-  // A record (doc/history) is kept as it was written: only its links within the documentation are held.
-  private static record(file: string, link: string): boolean {
-    return file.startsWith('doc/history/') && !normalize(join(dirname(file), link)).startsWith('doc/');
-  }
   private static review(file: string, link: string): boolean {
     return file.startsWith('doc/architecture/reviews/') && existsSync(link.replace(/#.*$/, ''));
   }

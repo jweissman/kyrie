@@ -2,7 +2,7 @@
 
 The reviewer's advice to the rules line (14 November), adopted by the lead as its governing brief for the SRD tranche
 (completion plan §4). The detailed handoff is the reviewer's atlas,
-[shared-content-atlas-2026-11-13.md](../../../history/reviews/shared-content-atlas-2026-11-13.md); its "Explicit
+doc/history/reviews/shared-content-atlas-2026-11-13.md (archived: docs-archive-2026-12-28); its "Explicit
 deferrals" are scope boundaries, not lower-priority backlog.
 
 > **The governing rule: never migrate a row unless the player can use or encounter its defining behaviour, the

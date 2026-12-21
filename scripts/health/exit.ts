@@ -230,7 +230,7 @@ export class MissionExit {
   static readonly script = 'OR-8097';
   static readonly workbench = ['test/small/deem-workbench.test.ts',
     'doc/architecture/mission-22/beta/workbench/settlements/critique.md'];
-  static readonly review = 'doc/history/design/corpus-review-2026-11.md';
+  static readonly review = 'doc/reviews/corpus-review-2026-11.md';
   static language(rows: Row[]): Condition {
     const ledger = this.json('ratchets.json') ?? {};
     const writers: Record<string, number> = Object.fromEntries(Object.entries(ledger)

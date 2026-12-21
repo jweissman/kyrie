@@ -10,7 +10,8 @@ import { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
 
-// The spatial journey (doc/history/missions/19/spatial-play.md; the owner, 4 November evening): a world moved
+// The spatial journey (doc/history/missions/19/spatial-play.md (archived: docs-archive-2026-12-28); the owner, 4
+// November evening): a world moved
 // through, not a database browsed. In a1 with the default character, on the real runtime: the town as it is painted,
 // every way from it beside the picture and taken at a touch; Bask spoken to and the rats job taken; the corn-store
 // and the cellar under it (a painting of a dim room, the way up among its ways), the rats fought; back up the way it

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // What doc/ holds, generated so it stays true (the owner, 2 December: "1,373 docs to me sounds like one of the root
 // problems ... audit and archive things selectively ... and understand what's there"). Every folder with its count,
-// its size, its kind (reference, history, generated, adventure record, the current mission), when it was last touched
+// its size, its kind (reference, generated, adventure record, the current mission), when it was last touched
 // and what cites it (code, specs, other documents); the headline counts; and the twenty largest image folders, each
 // with a recommendation. Removing images is the owner's call: nothing here deletes.
 //   bun scripts/doc-inventory.ts [--write]     (writes doc/INVENTORY.md; without it, prints)
@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { AtomicFile } from '../src/cli/atomic-file';
+import { DocArchive } from './doc-archive';
 
 interface Folder { path: string; md: number; files: number; bytes: number; images: number; imageBytes: number }
 interface Citers { code: Set<string>; specs: Set<string>; docs: Set<string> }
@@ -20,7 +21,6 @@ export class DocInventory {
   // The kind of a folder, by its longest matching prefix. A folder a generator writes is found from the scripts.
   static readonly kinds: [string, string][] = [
     ['doc', 'reference'],
-    ['doc/history', 'history'],
     ['doc/adventures', 'adventure record'],
     ['doc/cold-play', 'record (cold-play rounds)'],
     ['doc/handbook', 'generated'],
@@ -31,7 +31,7 @@ export class DocInventory {
     ['doc/architecture/mission-22/beta', 'current mission'],
     ['doc/architecture/mission-22/gamma', 'commission (held)'],
     ['doc/architecture/mission-23', 'next mission (draft)'],
-    ['doc/architecture/mission-21', 'generated, and the SRD rules notes specs cite (the record is in history)'],
+    ['doc/architecture/mission-21', 'generated, and the SRD rules notes specs cite (the record is archived)'],
     ['doc/architecture/mission-22', 'baselines and goldens (read by specs)'],
     ['doc/architecture/perf', 'measurements (dated)'],
     ['doc/architecture/rca', 'root-cause analyses'],
@@ -124,13 +124,10 @@ export class DocInventory {
     if (bytes >= 1 << 20) { return `${(bytes / (1 << 20)).toFixed(1)} MB`; }
     return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   }
-  // An image folder's recommendation: evidence in the records goes to a CI artifact with an index left behind; a
-  // record kept beside its adventure or in the reference is kept, made into thumbnails where its images are large.
+  // An image folder's recommendation: a record kept beside its adventure or in the reference is kept, made into
+  // thumbnails where its images are large.
   static recommend(f: Folder, cited: number): string {
     const mean = f.imageBytes / Math.max(1, f.images);
-    if (f.path.startsWith('doc/history/')) {
-      return f.imageBytes > 4 << 20 ? 'link to a CI artifact (keep a contact index)' : 'keep';
-    }
     if (mean > 400 << 10) { return cited ? 'thumbnail (cited: keep the names)' : 'thumbnail, or link to a CI artifact'; }
     return 'keep';
   }
@@ -153,8 +150,8 @@ export class DocInventory {
       `- ${md.length} Markdown files, ${files.length} files in all, ${this.size(all.bytes)};`,
       `- ${top.length} files at the top of doc/; ${reference.length} Markdown files in the reference layer` +
         ' (reference folders and the current mission);',
-      `- ${md.filter(f => f.startsWith('doc/history/')).length} in the history, ` +
-        `${md.filter(f => f.startsWith('doc/adventures/')).length} in the adventures' records;`,
+      `- ${md.filter(f => f.startsWith('doc/adventures/')).length} in the adventures' records; ` +
+        `${DocArchive.paths().length} paths archived at the tag ${DocArchive.tag} ([ARCHIVE.md](ARCHIVE.md));`,
       `- ${all.images} images, ${this.size(all.imageBytes)}.`,
       '',
       ...this.table(folders, touched, cites),

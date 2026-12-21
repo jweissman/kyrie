@@ -4,8 +4,8 @@
 // "<from>\t<to>" per line (a folder moves whole), and "!<path>" for what stays behind inside a moving folder. Moving a
 // file repairs: each Markdown link to it, or from it when the file itself moves, anywhere in doc/, the READMEs,
 // AGENTS.md and the packages' documents; each doc/ path the code, specs, scripts and data cite; and plain doc/ paths in
-// the reference documents (a record under doc/history is never edited but for its links). What a file other builders
-// are editing cites (the buglist, the feature files) is held in place unless --allow-held, which edits them too.
+// the documents. What a file other builders are editing cites (the buglist, the feature files) is held in place unless
+// --allow-held, which edits them too.
 //   bun scripts/doc-move.ts <plan.tsv> [--apply] [--allow-held]
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -113,8 +113,7 @@ export class DocMove {
     const out = new Map<string, string>();
     for (const file of [...md, ...code, ...features]) {
       const text = readFileSync(file, 'utf8');
-      const record = file.startsWith('doc/history/') || this.where(file).startsWith('doc/history/');
-      const next = this.rewrite(file, text, !record || !file.endsWith('.md'));
+      const next = this.rewrite(file, text, true);
       if (next !== text) { out.set(file, next); }
     }
     return out;

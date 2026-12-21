@@ -573,6 +573,6 @@ None of these is deleted or edited. Each is either outdated, or its architectura
   a baseline from before the presenter graph and kept groundings; section 5 gives today's mechanisms.
 - [doc/architecture/mission-22/beta/installed-domain.md](../architecture/mission-22/beta/installed-domain.md): its
   layer table places the language in `src/lang`, and its Tethys domain is not built (see [^tethys]).
-- [doc/history/architecture-2026-10/overview.md](../history/architecture-2026-10/overview.md) and
-  [command-contract.md](../history/architecture-2026-10/command-contract.md): October's subsystem notes, already
+- doc/history/architecture-2026-10/overview.md (archived: docs-archive-2026-12-28) and
+  doc/history/architecture-2026-10/command-contract.md (archived: docs-archive-2026-12-28): October's subsystem notes, already
   marked historical; read sections 1 to 3 instead.

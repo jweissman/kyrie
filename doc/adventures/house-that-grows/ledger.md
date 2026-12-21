@@ -457,7 +457,7 @@ days with no consequence, and the sleeping-hall is optional. The pressure the wh
   *The Long Man*.
 - **Publishing needs TypeScript.** For an authored campaign to appear on the published title page, an author must edit
   `web/scenarios.ts`. `kyrie preview` reaches it by `?campaign=` without that.
-- **One unrelated failure.** `bun run typecheck` fails on an untouched `doc/history/playtests/rededge-2026-10-20/control-server.ts`
+- **One unrelated failure.** `bun run typecheck` fails on an untouched `doc/history/playtests/rededge-2026-10-20/control-server.ts (archived: docs-archive-2026-12-28)`
   that imports an absolute `/home/jweissman/…` path.
 
 ## 21. Minor friction

@@ -114,9 +114,9 @@ a forcing restriction, not the product's shape).
   [the commission](../architecture/mission-22/gamma/COMMISSION.md).
 - **held** The peoples' wheel and their homelands (beta plays humans only).
   [Peoples, 28 November](direction-2026-11-28-peoples.md).
-- **held** Generation that reads true. [Procgen, 27 November](../history/directions/direction-2026-11-27-procgen.md).
+- **held** Generation that reads true. Procgen, 27 November, doc/history/directions/direction-2026-11-27-procgen.md (archived: docs-archive-2026-12-28).
 - **held** The long campaign, season by season.
-  [27 November](../history/directions/direction-2026-11-27-the-long-campaign.md).
+  27 November, doc/history/directions/direction-2026-11-27-the-long-campaign.md (archived: docs-archive-2026-12-28).
 - **held** The emblem language beyond the encyclopedia. [Emblems, 29 November](direction-2026-11-29-emblems.md).
 
 ## 4. Prose and narration
@@ -180,7 +180,7 @@ Superseded where a newer one differs, and read for their reasoning: [the seven p
 [directions preserved, 19 November](directions-2026-11-19.md); [the golden thread](golden-thread.md) and
 [the first hour's beats](first-hour-beats.md), 20 November; [conversation and combat](conversation-and-combat.md);
 [focus, activity and engagement](focus-activity-engagement.md);
-[identity, 28 November](../history/directions/direction-2026-11-28-identity.md) (built);
-[a causal world composing one next question, 28 November](../history/directions/direction-2026-11-28-causal-world.md)
+identity, 28 November, doc/history/directions/direction-2026-11-28-identity.md (archived: docs-archive-2026-12-28) (built);
+a causal world composing one next question, 28 November, doc/history/directions/direction-2026-11-28-causal-world.md (archived: docs-archive-2026-12-28)
 (an architecture to aim at); [negative space, 29 November](direction-2026-11-29-negative-space.md) (its ideas are
 wanted scenarios in the feature files).

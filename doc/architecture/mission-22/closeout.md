@@ -17,7 +17,7 @@ content.
 | 2 | A coherent, tested primary interaction | One projection for rows (OR-159; parity measure); four led, the act that matters gold (CL-33); holds and long presses secure (OR-91); engagement as a frame state (OR-174) | Focus breaks at the riddle and the map (OR-177); activities narrated, not played (focus audit) | **Met structurally, not experientially** |
 | 3 | The Colour Atlas indicator specification | Normative appendix (indicator-appendix.md); every pip from a witness (Attest; trust-contracts.md) | Blue on a person whose topics carry none; a teaching reply unmarked; an unexplained glyph (OR-178) | **Partial** |
 | 4 | Measured performance | A press drawn within 100 ms at both sizes; act median ~104–126 ms headless; the map no longer rebuilt at a journey's end | A new world 5.4–5.8 s warm against 3 s (AX-04); no real-device measurement (SP-05) | **Partial** |
-| 5 | Real progress on SRD, authorability, density, backlog | SRD spells 37 of 119 in resolution; 2 of 88 placed encounters faithful; three creatures by the SRD (cases 63–65); `verify` and `kyrie new` | Fights on the routes cost nothing (CB-01); half the first hour unpainted (../../history/paintings/art-wishlist.md) | **Partial** |
+| 5 | Real progress on SRD, authorability, density, backlog | SRD spells 37 of 119 in resolution; 2 of 88 placed encounters faithful; three creatures by the SRD (cases 63–65); `verify` and `kyrie new` | Fights on the routes cost nothing (CB-01); half the first hour unpainted (doc/history/paintings/art-wishlist.md (archived: docs-archive-2026-12-28)) | **Partial** |
 | 6 | A reconciled register and design recommendations | 1,123 rows, 488 live, hygiene clean (no id twice, no closed row saying open); the planning views; directions kept apart | — | **Met** |
 
 ## The gate, exactly
@@ -95,7 +95,7 @@ Technically complete; each closes only on the owner's reading or feel:
 | alpha-retrospective.md | report.md's "What should shape the next mission" |
 | alpha-acceptance.md | the trust and acceptance remarks scattered through the sprint and planning reports |
 | doc/design/focus-activity-engagement.md | earlier pleasure and Fun Friday design notes, on how an activity is built |
-| doc/history/design/kyr-semantic-boundaries.md | flag-by-flag advice on `teaches`, aspects and objective routes |
+| doc/history/design/kyr-semantic-boundaries.md (archived: docs-archive-2026-12-28) | flag-by-flag advice on `teaches`, aspects and objective routes |
 | planning-views.md and planning.json | register zero as the mission's measure |
 
 report.md stays as the record of how M22 went; it is no longer the current account.

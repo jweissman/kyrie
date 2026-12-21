@@ -54,8 +54,9 @@ the resolver the intent runner below is built on. **M**
 
 **Where.**
 - `bin/kyrie serve` (src/cli/serve.ts, 71 lines; test/serve.test.ts) has `start`, `act`, `view`, `card`,
-  `checkpoint` and `resume`. It is "the forward-design record's second prototype" (doc/history/reviews/
-  2026-11-11-forward-design.md, direction C: create/observe/act/checkpoint/replay/fork).
+  `checkpoint` and `resume`. It is "the forward-design record's second prototype"
+  (doc/history/reviews/2026-11-11-forward-design.md (archived: docs-archive-2026-12-28), direction C:
+  create/observe/act/checkpoint/replay/fork).
 - `bin/kyrie run` (src/cli/runner.ts and 9 `runner-*` modules) has `act`, `lens`, `look`, `more`, `follow` and
   `--create`. It is TB-05, the one the blind agents and every matrix script use.
 

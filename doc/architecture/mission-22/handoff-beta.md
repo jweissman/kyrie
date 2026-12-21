@@ -2,7 +2,7 @@
 
 For the builder who starts beta with no memory of alpha. It says what to read, what is loose, and how work is done
 here, in that order. The verdict on alpha is [closeout.md](closeout.md); why it ended there, and what beta should
-change, is [alpha-retrospective.md](../../history/missions/22/alpha-retrospective.md). This page does not repeat them.
+change, is doc/history/missions/22/alpha-retrospective.md (archived: docs-archive-2026-12-28). This page does not repeat them.
 
 ## Read first, in this order
 
@@ -10,16 +10,16 @@ change, is [alpha-retrospective.md](../../history/missions/22/alpha-retrospectiv
 2. [closeout.md](closeout.md): alpha closed as a proving phase, not accepted as a first-hour product. It covers the
    six outcomes, the gate, the responsiveness ruling, beta's entry conditions and four contracts, and what supersedes
    what.
-3. [alpha-acceptance.md](../../history/missions/22/alpha-acceptance.md): the owner's play findings and the three continuity invariants (focus
+3. doc/history/missions/22/alpha-acceptance.md (archived: docs-archive-2026-12-28): the owner's play findings and the three continuity invariants (focus
    OR-177, opportunity OR-178, undertaking OR-179). These are beta's first contracts.
-4. [alpha-retrospective.md](../../history/missions/22/alpha-retrospective.md): why passing specs did not become trustworthy play.
+4. doc/history/missions/22/alpha-retrospective.md (archived: docs-archive-2026-12-28): why passing specs did not become trustworthy play.
 5. The owner's design notes that frame beta's architecture:
-   - [kyr-semantic-boundaries.md](../../history/design/kyr-semantic-boundaries.md): authors declare fiction and causality;
+   - doc/history/design/kyr-semantic-boundaries.md (archived: docs-archive-2026-12-28): authors declare fiction and causality;
      the engine derives the rest;
-   - [derived-knowledge-indications.md](../../history/design/derived-knowledge-indications.md);
+   - doc/history/design/derived-knowledge-indications.md (archived: docs-archive-2026-12-28);
    - [deem-kyr-interop.md](../../../packages/kyr-lang/doc/design/deem-kyr-interop.md): its steps 1 to 3 are for beta's authoring track;
    - [focus-activity-engagement.md](../../design/focus-activity-engagement.md).
-6. [planning-views.md](../../history/missions/22/planning-views.md) and `bun scripts/planning-views.ts`: the register is the record; the capped
+6. doc/history/missions/22/planning-views.md (archived: docs-archive-2026-12-28) and `bun scripts/planning-views.ts`: the register is the record; the capped
    queue is what is worked on.
 
 ## Where main stands
@@ -48,7 +48,7 @@ alpha documents.
   refused on fair days. Until decided, rooms are painted with no weather (paintings-needed.md).
 - **The awaiting-judgment portfolio:** OR-75, FM-03 and IG-20 close only on the owner's reading. Their engineering
   half, OR-180, is separate.
-- **The design review** of the portrait tablet, surfaces and the fight (doc/history/design/design-review-2026-11-21.md): seven
+- **The design review** of the portrait tablet, surfaces and the fight (doc/history/design/design-review-2026-11-21.md (archived: docs-archive-2026-12-28)): seven
   questions. Question 5, the fight's reach, is OR-181. Question 4 (unreachable routes) is real: the contact sheets
   could not reach the handbooks from Options in any of four walks (mission-22/reduced-motion/).
 

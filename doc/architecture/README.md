@@ -80,7 +80,7 @@ what, read [verification.md](verification.md); for what is open, read [the regis
 | `data/imbar` | the canon: Imbar, its planes and their thresholds, the House of Doors, installed first in every world with the same ids |
 | `data/catalog`, `data/generation`, `data/adventures`, `data/campaigns` | catalogs, Deem tables, authored adventures, campaigns; [data/README.md](../../data/README.md) has the rest |
 | `test/small`, `test/support/tiny.ts`, `alone.ts` | rules proved on tiny Kyr worlds, and one situation on its own; `test/` holds the rest (see [verification.md](verification.md)) |
-| `src/costs.ts` | what a start crossed and cost, stage by stage: parses, installs, Deem, composition, sessions, screens ([loading-boundaries.md](../history/missions/21/loading-boundaries.md)) |
+| `src/costs.ts` | what a start crossed and cost, stage by stage: parses, installs, Deem, composition, sessions, screens (doc/history/missions/21/loading-boundaries.md (archived: docs-archive-2026-12-28)) |
 | `scripts/` | benchmarks, censuses and reports (`register-state`, `spec-audit`, `doc-links`, `terminal-walks`…) |
 
 ## Invariants worth defending
@@ -120,7 +120,7 @@ Prefer the higher row. An engine change that one module needs is usually a gener
 
 The subsystem notes written in October (the ontology, the play model, world semantics, composition, generated
 worlds, the living world, the command contract, editorial rules) are in
-[history/architecture-2026-10/](../history/architecture-2026-10/). They explain the design's intent well, but they
+doc/history/architecture-2026-10/ (archived: docs-archive-2026-12-28). They explain the design's intent well, but they
 describe the code as it was: check what they say against the code before you act on it.
 
 Kept here, because they are maintained or generated:

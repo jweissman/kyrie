@@ -1,9 +1,10 @@
 # Westernesse documentation
 
-Documentation here is of two kinds, kept apart:
-- **Reference** says what is true now. It is changed when the thing it describes changes, in the same commit.
-- **History** says what was seen, decided or claimed at the time. It is never edited afterwards, except to repair a
-  link. It lives under [history/](history/).
+Documentation here says what is true now. It is changed when the thing it describes changes, in the same commit.
+
+**The archive.** What is outdated, its still-true content carried into a guide, a retro or the register, is taken out
+of the tree and read at a git tag: [ARCHIVE.md](ARCHIVE.md) names the tag and lists each archived path with where its
+content now lives. The old history folder (past missions, reviews, playtests) is archived whole.
 
 Where things stand now is said in one place, [STATUS.md](STATUS.md), and nowhere else at this level: neither this
 index nor the README names a mission or a date. Every open promise is a row in one ledger,
@@ -55,7 +56,6 @@ Start here. Each is current, checked against the code, and lists the older notes
 | [architecture/performance.md](architecture/performance.md), [pages.md](architecture/pages.md) | measures; publishing the page |
 | [architecture/domain-model.md](architecture/domain-model.md) | the catalogs, one per family |
 | [architecture/orsino-coverage.md](architecture/orsino-coverage.md), [orsino-inventory.md](architecture/orsino-inventory.md), [orsino-semantics.md](architecture/orsino-semantics.md), [capability-audit.md](architecture/capability-audit.md) | what of Orsino and the SRD Kyr represents, and how faithfully |
-| [history/architecture-2026-10/](history/architecture-2026-10/) | the earlier subsystem notes (ontology, play model, world semantics, composition, generated worlds, the living world, the command contract, editorial rules): the design's intent, describing the code as it was |
 
 ## Now
 
@@ -66,23 +66,14 @@ Start here. Each is current, checked against the code, and lists the older notes
 | [architecture/open-register.md](architecture/open-register.md) | every open promise, defect and request, by id, with its state |
 | [architecture/ways-of-working.md](architecture/ways-of-working.md) | how work is done here: worktrees, gates, landing, housekeeping |
 | [design/paintings-needed.md](design/paintings-needed.md) | the one current list of paintings still needed, scenes and portraits |
-| `architecture/mission-<n>/` | the current mission's working record (STATUS.md links it); it moves to history when the mission closes |
-
-## History
-
-| Where | What |
-|---|---|
-| [history/missions/](history/missions/) | each past mission's briefs, logs, registers, reports and evidence, by number |
-| [history/reviews/](history/reviews/) | dated reviews, audits, checkpoints and reconciliations |
-| [history/playtests/](history/playtests/) | recorded plays and independent reviews |
-| [history/findings/](history/findings/index.md) | the index over the old mission registers, whose open rows the register carries |
-| [history/activation/](history/activation/README.md), [history/generation/](history/generation/) | the activation commission; Deem's superseded generation studies |
-| [history/archive/](history/archive/README.md) | material removed in the first consolidation, and fiction worth reusing |
+| `architecture/mission-<n>/` | the current mission's working record (STATUS.md links it); it is archived when the mission closes |
+| [ARCHIVE.md](ARCHIVE.md) | what was taken out of the tree, read at the archive's tag, and where each one's content now lives |
 
 ## Keeping it so
 
 - A mission writes what it decides into the reference document it changes, not only into its log. A brief, a log or
-  a report goes into the mission's folder, and the folder goes to `history/missions/<n>` when the mission closes.
+  a report goes into the mission's folder; when the mission closes, what is outdated in it is archived (listed in
+  ARCHIVE.md with where its content now lives, removed from the tree), and what specs or scripts read stays.
 - STATUS.md is rewritten at a mission's start and close, and whenever something there stops being true.
 - Move a document with `bun scripts/doc-move.ts <plan>`: it moves with `git mv` and repairs every link and citation
   in the same step, holding what files under other builders' edits cite. `bun scripts/doc-links.ts` then reads zero.

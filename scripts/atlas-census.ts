@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 // The Atlas provenance and epistemology census (the owner's commission, 28 November;
-// doc/history/reviews/atlas-epistemology-census-2026-11-28.md): a life begun as "A new life, at once" begins one on s0
+// doc/history/reviews/atlas-epistemology-census-2026-11-28.md (archived: docs-archive-2026-12-28)): a life begun as "A
+// new life, at once" begins one on s0
 // (the reference game's first town, Streamhold, Oakhythe before OR-8722's Common names, and the old woods above it),
 // played by a fixed sequence a careful player makes, the page's own host driving it as the page does. At every step,
 // every row of the one menu drawn with an Atlas indicator, every likeness and the folded lenses' diamond, each traced

@@ -5,7 +5,8 @@ import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
 
-// Fun Friday's tinker kit (data/kits/tinker; doc/history/design/fun-fridays-tinker-kit.md): a practitioner of a craft
+// Fun Friday's tinker kit (data/kits/tinker;
+// doc/history/design/fun-fridays-tinker-kit.md (archived: docs-archive-2026-12-28)): a practitioner of a craft
 // at their characteristic work, and an opportunity to take part. Five occasions of it in Iscoed, one to a settlement,
 // bound by the composer to each town's square: a travelling tinker, generated, with a child's clockwork bird
 // (Edderwick, passing through a town with a tinker of its own); an apprentice alone with a hurdy-gurdy he has made

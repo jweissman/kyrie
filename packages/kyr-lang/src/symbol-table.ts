@@ -54,7 +54,8 @@ const searched: Record<SymbolSought, readonly SymbolNamespace[]> = {
 };
 const language: ReadonlySet<string> = new Set([...ComputedRelations.names, ...EngineOwned.rules]);
 
-// Kyr's symbol table for one installation (OR-700; doc/history/reviews/kyr-symbol-table-proposal-2026-11-27.md): every
+// Kyr's symbol table for one installation (OR-700;
+// doc/history/reviews/kyr-symbol-table-proposal-2026-11-27.md (archived: docs-archive-2026-12-28)): every
 // name its modules and shared rules declare, once, with its module, namespace, file and where it was declared; and
 // each reference, bound to its declaration as Kyr binds it (the module's own first, then the shared rules', then the
 // language's own names, then the catalog's kinds), or said to be unresolved or ambiguous. Built from the files' parses

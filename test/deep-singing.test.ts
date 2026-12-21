@@ -15,9 +15,9 @@ import { Played } from './support/played';
 // force; a crack the unsung stone opened round it, for a climber or a rope; and in the last hall a keeper that is the
 // singers' own last song, which their own knell stills, rung on the dirge bell the last of the cantors took down to
 // the unfinished hall below the chorus, and not a priest's prayers for the dead. d4 is a high country of stone and
-// sky, which had no deep site before. Played there first, the hall was too easy (doc/history/missions/14/
-// report.md): three short levels, nobody in the still halls but the keeper, the bell beside an open crack round the
-// door, and a pilgrim's rites enough without it.
+// sky, which had no deep site before. Played there first, the hall was too easy
+// (doc/history/missions/14/report.md (archived: docs-archive-2026-12-28)): three short levels, nobody in the still
+// halls but the keeper, the bell beside an open crack round the door, and a pilgrim's rites enough without it.
 class Hall {
   static async world(calling = 'warrior') {
     const w = await WorldAssembler.assemble('d4', NodeBundleSource.shared,

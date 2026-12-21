@@ -21,22 +21,22 @@ transcripts are written from those journeys, as the page told them.*
 
 ## The transcripts
 
-`doc/history/playtests/parliament-of-books-2026-10-26/` (rewritten by `bun scripts/parliament-of-books-transcripts.ts`):
+`doc/history/playtests/parliament-of-books-2026-10-26/ (archived: docs-archive-2026-12-28)` (rewritten by `bun scripts/parliament-of-books-transcripts.ts`):
 
 | Transcript | Steps | Ends | Sealed |
 |---|---|---|---|
-| [lending.md](../../history/playtests/parliament-of-books-2026-10-26/lending.md) (by the reading) | ~450 | The Lending Accord | sleep by leave, fire by leave, reading by asking, licensed door |
-| [recall.md](../../history/playtests/parliament-of-books-2026-10-26/recall.md) (by the stacks) | ~300 | The Recall | the Speaker's motion |
-| [pleading.md](../../history/playtests/parliament-of-books-2026-10-26/pleading.md) (a cleric-warden) | ~340 | The Pleading Accord | by leave, by judgment, Rounds, Founders' door |
-| [open-door.md](../../history/playtests/parliament-of-books-2026-10-26/open-door.md) (a bard-messenger) | ~380 | The Open Door | by leave, by leave, Rounds, open door |
-| [advocate.md](../../history/playtests/parliament-of-books-2026-10-26/advocate.md) | ~280 | The Recall (no Parliament, but no burning) | the Speaker's motion |
-| [binder.md](../../history/playtests/parliament-of-books-2026-10-26/binder.md) | ~270 | The Year of Ash | the Speaker's motion, but the Colophon broken by the fire |
-| [cinderfield.md](../../history/playtests/parliament-of-books-2026-10-26/cinderfield.md) | ~110 | (the descent) | the Lamp's flame through the burned; last year's almanack; the Index heard out |
-| [rhule-ash.md](../../history/playtests/parliament-of-books-2026-10-26/rhule-ash.md) | ~375 | The Recall (the burned released, the Index starved, nothing sealed) | Rhule's father, her candle, her register |
-| [stacks.md](../../history/playtests/parliament-of-books-2026-10-26/stacks.md) | ~100 | (the Library) | the guide, the bestiary, the Cyclopaedia, the histories, the Two Books; Fenwick home |
-| [concordance.md](../../history/playtests/parliament-of-books-2026-10-26/concordance.md) | ~110 | (the murder) | the clues, the Rotunda, Hask told of nearness, the Concordance Sewn, the Signature kept |
-| [idle.md](../../history/playtests/parliament-of-books-2026-10-26/idle.md) | ~230 | The Year of Ash | the Speaker's motion |
-| [bond.md](../../history/playtests/parliament-of-books-2026-10-26/bond.md) | ~55 | (a day's errand) | |
+| doc/history/playtests/parliament-of-books-2026-10-26/lending.md (archived: docs-archive-2026-12-28) (by the reading) | ~450 | The Lending Accord | sleep by leave, fire by leave, reading by asking, licensed door |
+| doc/history/playtests/parliament-of-books-2026-10-26/recall.md (archived: docs-archive-2026-12-28) (by the stacks) | ~300 | The Recall | the Speaker's motion |
+| doc/history/playtests/parliament-of-books-2026-10-26/pleading.md (archived: docs-archive-2026-12-28) (a cleric-warden) | ~340 | The Pleading Accord | by leave, by judgment, Rounds, Founders' door |
+| doc/history/playtests/parliament-of-books-2026-10-26/open-door.md (archived: docs-archive-2026-12-28) (a bard-messenger) | ~380 | The Open Door | by leave, by leave, Rounds, open door |
+| doc/history/playtests/parliament-of-books-2026-10-26/advocate.md (archived: docs-archive-2026-12-28) | ~280 | The Recall (no Parliament, but no burning) | the Speaker's motion |
+| doc/history/playtests/parliament-of-books-2026-10-26/binder.md (archived: docs-archive-2026-12-28) | ~270 | The Year of Ash | the Speaker's motion, but the Colophon broken by the fire |
+| doc/history/playtests/parliament-of-books-2026-10-26/cinderfield.md (archived: docs-archive-2026-12-28) | ~110 | (the descent) | the Lamp's flame through the burned; last year's almanack; the Index heard out |
+| doc/history/playtests/parliament-of-books-2026-10-26/rhule-ash.md (archived: docs-archive-2026-12-28) | ~375 | The Recall (the burned released, the Index starved, nothing sealed) | Rhule's father, her candle, her register |
+| doc/history/playtests/parliament-of-books-2026-10-26/stacks.md (archived: docs-archive-2026-12-28) | ~100 | (the Library) | the guide, the bestiary, the Cyclopaedia, the histories, the Two Books; Fenwick home |
+| doc/history/playtests/parliament-of-books-2026-10-26/concordance.md (archived: docs-archive-2026-12-28) | ~110 | (the murder) | the clues, the Rotunda, Hask told of nearness, the Concordance Sewn, the Signature kept |
+| doc/history/playtests/parliament-of-books-2026-10-26/idle.md (archived: docs-archive-2026-12-28) | ~230 | The Year of Ash | the Speaker's motion |
+| doc/history/playtests/parliament-of-books-2026-10-26/bond.md (archived: docs-archive-2026-12-28) | ~55 | (a day's errand) | |
 
 ## The two ways in, compared in play
 

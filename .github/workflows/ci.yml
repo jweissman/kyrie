@@ -162,7 +162,7 @@ jobs:
     # six shards, then two of eight, ran past their forty-five minutes (CI on integrate/first-steps, 12 November), with
     # the times then kept from the eight. Sixty since two of ten ran past forty-five on the files whose times were
     # never kept (their shards never finished): a run to the end keeps them, and the shards balance again (M21's
-    # test-loop diagnosis, doc/history/missions/20/test-loop.md, is the remedy, not the limit).
+    # test-loop diagnosis, doc/history/missions/20/test-loop.md (archived: docs-archive-2026-12-28), is the remedy, not the limit).
     timeout-minutes: 60
     # Eight on a push, sixteen for the whole: a push's eight leave room for other branches' runs under the account's
     # jobs at once, where sixteen a run had kept whole runs queued, looking hung (15 November).

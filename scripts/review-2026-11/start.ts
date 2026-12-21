@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-// The architecture review of November 2026 (doc/history/reviews/architecture-review-2026-11.md): one start at a
+// The architecture review of November 2026
+// (doc/history/reviews/architecture-review-2026-11.md (archived: docs-archive-2026-12-28)): one start at a
 // scale, timed phase by phase, with what it crossed (src/costs.ts), for a CPU profile to be taken of it; and, after
 // each, the heap still held once it is let go (Campaign's LoadCache keeps the first campaign of each source).
 //   bun scripts/review-2026-11/start.ts full|scenario|tiny [--twice|--thrice] [--seed=<a world seed>]

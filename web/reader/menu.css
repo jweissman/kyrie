@@ -1,5 +1,5 @@
-/* ---- The design system's tokens and its one choice row (Mission 21: doc/history/missions/21/aesthetic/
-   design-system.md). Read after the pages' sheets: the pages lay rows out, this sheet alone says how a row looks. ---- */
+/* ---- The design system's tokens and its one choice row (Mission 21:
+   doc/history/missions/21/aesthetic/design-system.md (archived: docs-archive-2026-12-28)). Read after the pages' sheets: the pages lay rows out, this sheet alone says how a row looks. ---- */
 :root {
   /* Space: one 4px grid, eight steps. Nothing between them. */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;

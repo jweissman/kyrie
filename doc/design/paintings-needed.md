@@ -6,7 +6,7 @@ The one current list of what the game still lacks in pictures: scenes, portraits
 - The slice is the reference experience under unity of place: the first town, the old woods and the deep below.
   Other worlds' blanks are no longer the list's measure.
 - The list of 23 November (Iscoed's and a1's skies, the old worlds' named people) is in
-  [doc/history/paintings/paintings-needed-2026-11-23.md](../history/paintings/paintings-needed-2026-11-23.md).
+  doc/history/paintings/paintings-needed-2026-11-23.md (archived: docs-archive-2026-12-28).
 
 Re-measure with `bun scripts/scene-census.ts s0`, which asks each place's painting under five skies.
 

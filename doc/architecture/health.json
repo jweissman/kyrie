@@ -457,7 +457,7 @@
     },
     {
      "name": "the corpus reviewed for pruning and enrichment",
-     "reading": "doc/history/design/corpus-review-2026-11.md",
+     "reading": "doc/reviews/corpus-review-2026-11.md",
      "target": "kept",
      "met": true,
      "blockers": []

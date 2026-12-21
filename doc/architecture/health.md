@@ -71,7 +71,7 @@ Readiness for this gate: 100% (met, 5 of 5). Read from doc/architecture/mission-
 | macro uses in World Kyr | 134 | at least 1 | met |  |
 | a retained form demonstrably simplifies real authored work | OR-8097 closed | OR-8097 closed | met |  |
 | Deem's output sampled, inspected and critiqued | the workbench and its study | kept | met |  |
-| the corpus reviewed for pruning and enrichment | doc/history/design/corpus-review-2026-11.md | kept | met |  |
+| the corpus reviewed for pruning and enrichment | doc/reviews/corpus-review-2026-11.md | kept | met |  |
 | declarations the engine still writes as Kyr | 8 | none (a direction, not this gate's) | — |  |
 
 ### Exit 6: Portable platform
