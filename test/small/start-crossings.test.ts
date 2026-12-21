@@ -25,7 +25,7 @@ const crossings: { name: string; at?: [string, RegExp]; closed?: string }[] = [
   { name: 'the inn\'s count, which reads the start\'s modules and writes the country again',
     at: ['src/world/world-assembler.ts', /RegionHeld\.of\(region, listed,/] },
   { name: 'a kin origin\'s name, the drover\'s household\'s',
-    at: ['src/world/origins.ts', /FamilyNames\.household\(\{ key: `\$\{town\.name\}:drover`/] },
+    at: ['src/world/origins.ts', /own: member\.name, as \}\)\.you/] },
   { name: 'the campaign file, the country\'s modules and the start\'s listed as one',
     closed: 'step 4: the manifest names its country apart (CampaignManifest.country), who comes after its boundary' },
 ];
