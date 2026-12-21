@@ -3,7 +3,6 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerOffer } from '../src/cli/runner-offer';
 import { Doable } from '../src/presentation/doable';
-import { DoableJourneys } from '../src/presentation/doable-journeys';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GoldenWalk } from './support/golden-walk';
 
@@ -12,7 +11,11 @@ import { GoldenWalk } from './support/golden-walk';
 // "Ask Dai Probert to stay here" had stood by itself and again as his talk's one act; "Out to the old drift's mouth"
 // beside "Up to the old drift's mouth". Held at every turn of the warrior's golden walk through the adit and down to
 // the green.
-const where = (does: string) => DoableJourneys.reached(does)[0] ?? does;
+// Independent oracle for the original walk. The engine uses the step's binding even if the command is renamed.
+const where = (does: string) => {
+  const to = /^go\([^,]+,([^)]+)\)$/.exec(does)?.[1];
+  return to ? `travel:${to}` : does;
+};
 describe('one act, one row', () => {
   it('holds at every turn of the opening', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));

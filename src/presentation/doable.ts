@@ -24,7 +24,7 @@ import { QuestionTitle } from './question-title';
 export interface Row {
   id: string; label: string; does?: string; opens?: Row[]; for?: string; lens?: Lens; led?: true; only?: true;
   // Where doing it takes the company (Act.to), by its action's movement: what a map reads, never the command.
-  to?: string;
+  to?: string; step?: true;
   says?: string; called?: string; witnesses: Witness[];
   // Its words drawn under what holds it, where those are shorter than its own (a topic under its person's talk, "Ask
   // about her work" for "Ask Sabine about her work"; an act under its thing in the pack, "Light" for "Light a torch"):
@@ -65,7 +65,7 @@ interface Read { tree: Map<string, Choice>; parents?: Map<string, string>; acts:
   // taking leave ("Take your leave"): a row's short there.
   packed?: Map<string, string>;
   lens?: Lens; led?: boolean; opening?: boolean;
-  command?: string; legal?: Set<string> }
+  command?: string; stepTo?: string; legal?: Set<string> }
 interface Kept { rows: Row[]; at: Omit<Read, 'lens' | 'led' | 'command'>; lensOf: Map<string, Lens> }
 
 export class Doable {
@@ -157,7 +157,7 @@ export class Doable {
       .map(a => ({ ...a, lens: lens as Lens })));
     const outs = new Set(listed.flatMap(o => o.leaves ? [o.choice] : []));
     const own = listed.map(o => this.inPack(this.row(o.choice, this.worded(o, commands), { ...at,
-      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command }), o, at))
+      lens: lensOf.get(o.choice), led: led.has(o.choice), command: o.command, stepTo: DoableJourneys.step(o) }), o, at))
       .map(r => outs.has(r.id) ? { ...r, leaves: true as const } : r);
     const offered = this.once(this.holders([...own, ...[...new Map(held.map(a => [a.choice, a])).values()]
       .map(a => this.row(a.choice, a.label, { ...at, lens: a.lens, led: false, command: a.command })),
@@ -202,14 +202,14 @@ export class Doable {
     // that does it too), else the first.
     const kept = new Map<string, Row>();
     for (const r of rows.filter(x => this.free(x))) {
-      const k = this.act(r.does!), was = kept.get(k);
+      const k = this.act(r), was = kept.get(k);
       if (!was || this.rank(r) < this.rank(was)) { kept.set(k, r); }
     }
-    return rows.filter(r => !this.free(r) || kept.get(this.act(r.does!)) === r);
+    return rows.filter(r => !this.free(r) || kept.get(this.act(r)) === r);
   }
   private static rank(r: Row): number { return (r.led ? 0 : 2) + (r.only || r.does!.startsWith('travel:') ? 1 : 0); }
   // What a row does, a journey by where it goes (as a step there does); and a row that stands by itself.
-  private static act(does: string): string { return DoableJourneys.reached(does)[0] ?? does; }
+  private static act(row: Row): string { return DoableJourneys.reached(row) ?? row.does!; }
   private static free(r: Row): boolean { return !!r.does && !r.within && !r.holds?.length; }
   // What a talk is led for that is no row of its own (an act done with them: Ianto's boat, poled down the cut), a row
   // within their talk, so that turned to them it is among what is had of them: the aim's step had been gold on "Talk to
@@ -320,7 +320,7 @@ export class Doable {
     }
     const ids = new Set(here.map(p => p.id));
     for (const o of [...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []]) {
-      const id = o.command ?? o.choice, asked = /^ask\(([^,]+),/.exec(id)?.[1];
+      const id = o.command ?? o.choice, asked = o.does === 'ask' ? o.binds?.informant : undefined;
       if (asked && ids.has(asked) && !parents.has(id)) { parents.set(id, `${asked}#talk`); }
     }
   }
@@ -375,18 +375,20 @@ export class Doable {
     // One offered by its command, outside the scene's tree (a light, a set-down, a wait), does that command.
     // A way over into the next stretch of country is set out on as a journey there, as the engine offers it (travel:,
     // HexBoundary) and the page's map does: walked as a way, a cold play's journey had not been offered (cold play 4).
-    const to = under?.to ? { to: under.to } : {};
+    const step = !journey && (under ? DoableJourneys.step(under) : at.stepTo);
+    const to = step ? { to: step, step: true as const } : under?.to ? { to: under.to } : {};
     if (c?.command || !kids.length) { return this.made({ ...base, ...does ? { does } : {}, ...to }, legal); }
     // An opener opens: what the engine leads it for first, then the rest in the scene's order.
     const first = new Set([act?.for, ...(act?.inside ?? []).map(i => i.command)].filter((x): x is string => !!x));
     const ordered = [...kids.filter(k => first.has(k.command ?? '')), ...kids.filter(k => !first.has(k.command ?? ''))];
-    const opens = ordered.map(k => this.row(k.id, k.label, { ...at, led: false, command: undefined, opening: true }));
+    const opens = ordered.map(k => this.row(k.id, k.label,
+      { ...at, led: false, command: undefined, stepTo: undefined, opening: true }));
     // One with a single thing to do under it is that thing, called by its own words: there is nothing to choose in
     // opening it ("the sea-gate's pawl", gold at the gate-well, is collecting it: cold play 5, CL-33).
     const only = this.flat(opens).filter(r => !r.opens);
     const one = only.length === 1 ? only[0] : undefined;
     if (one?.does && !c?.focus) {
-      const went = one.to ? { to: one.to } : {};
+      const went = one.to ? { to: one.to, ...one.step ? { step: one.step } : {} } : {};
       return this.made({ ...base, label: one.label, does: one.does, ...went, only: true }, legal);
     }
     return this.made({ ...base, opens, ...c?.focus ? { says: c.focus } : {} }, legal);

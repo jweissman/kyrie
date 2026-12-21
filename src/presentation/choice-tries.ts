@@ -1,3 +1,4 @@
+import { ChoiceKind } from './choice-kind';
 import type { Rule } from './grouping-types';
 import type { Act } from './screen-types';
 
@@ -25,7 +26,6 @@ export class ChoiceTries {
   }
   // What could still be looked at closely, by its id.
   static unlooked(acts: Act[]): Set<string> {
-    return new Set(this.leaves(acts).flatMap(a => a.command && a.does === 'look_closely' ? a.targets ?? [] : []));
+    return new Set(ChoiceKind.leaves(acts).flatMap(a => a.command && a.does === 'look_closely' ? a.targets ?? [] : []));
   }
-  private static leaves(acts: Act[]): Act[] { return acts.flatMap(a => a.children ? this.leaves(a.children) : [a]); }
 }

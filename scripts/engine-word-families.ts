@@ -48,12 +48,8 @@ export class EngineWordFamilies {
   };
   // [file, the read's own text, its family]: the first that matches a read names it.
   static readonly reads: readonly (readonly [string, RegExp, string])[] = [
-    ['src/presentation/aim-continuity.ts', /\^risk\\\(/, 'act-by-spelling'],
-    ['src/presentation/doable-journeys.ts', /\^go\\\(/, 'act-by-spelling'],
-    ['src/presentation/doable.ts', /\/\^ask\\\(/, 'act-by-spelling'],
     ['src/presentation/known-ways.ts', /\^go\\\(/, 'act-by-spelling'],
     ['src/presentation/led-again.ts', /\^go\\\(/, 'act-by-spelling'],
-    ['src/presentation/offer.ts', /\^go\\\(/, 'act-by-spelling'],
     ['src/ui/news-fold.ts', /\/\^ask\\\(/, 'act-by-spelling'],
     ['src/presentation/acquainted.ts', /new RegExp/, 'name-in-words'],
     ['src/presentation/action-feedback.ts', /You witness: /, 'lines-by-words'],
@@ -126,7 +122,7 @@ export class EngineWordFamilies {
     ['src/presentation/spoken.ts', /SpeechTurns\.spans/, 'speech-by-words'],
     ['src/frame/scene-told.ts', /SpeechTurns\.spans/, 'speech-by-words'],
     ['src/presentation/speech-prose.ts', /SpeechTurns\.spans/, 'word-review'],
-    ['src/presentation/scene.ts', /w\.test\(c\.label\)|whom\.test\(c\.label\)/, 'row-by-label'],
+    ['src/presentation/scene.ts', /whom\.test\(c\.label\)/, 'row-by-label'],
     ['src/presentation/scene.ts', /__z\\d\+_/, 'kind-by-name'],
     ['src/presentation/site-scale.ts', /rising\.test/, 'kind-by-name'],
     ['src/presentation/speech-turns.ts', /\[\\s\(\[\{—–\]/, 'shaping'],
@@ -134,7 +130,6 @@ export class EngineWordFamilies {
     ['src/presentation/stakes.ts', /origin__/, 'kind-by-name'],
     ['src/presentation/tending.ts', /includes\(': '\)|\\bthem\\b/, 'shaping'],
     ['src/presentation/tending.ts', /\(The\|A\|An\|Some\)/, 'articles'],
-    ['src/presentation/trade-model.ts', /Buy from/, 'row-by-label'],
     ['src/presentation/undertakings.ts', /__`\)|standing__|origin__/, 'kind-by-name'],
     ['src/presentation/waits.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/worded.ts', /\\p\{L\}/, 'word-review'],
@@ -160,7 +155,6 @@ export class EngineWordFamilies {
     ['src/frame/notebook.ts', /includes\(', '\)/, 'shaping'],
     ['src/frame/place-question.ts', /focus:ask:|view:/, 'requests'],
     ['src/frame/place-question.ts', /startsWith\(`\$\{of\}\/`\)/, 'row-ids'],
-    ['src/frame/place-question.ts', /\^Wait /, 'row-by-label'],
     ['src/frame/place-ways.ts', /travel:/, 'requests'],
     ['src/frame/place-ways.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
     ['src/frame/row-depth.ts', /\[A-Z\]|\(what\|where/, 'agreement'],

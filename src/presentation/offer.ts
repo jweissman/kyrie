@@ -1,3 +1,4 @@
+import { ChoiceKind } from './choice-kind';
 import { Transitions } from 'kyr-lang';
 import { Headings } from './headings';
 import { PerkAsked } from './perk-asked';
@@ -150,7 +151,7 @@ export class Offers {
     const moves = this.moves(live, screen), primary = (moves.length ? moves
       : PerkAsked.lead(screen, live, [...led, ...fill], c => this.candidate(c))).slice(0, this.four);
     const kept = new Set(primary.map(o => o.choice));
-    const rest = [...this.once(live.filter(c => !kept.has(c.choice)), [...kept])
+    const rest = [...this.once(live.filter(c => !kept.has(c.choice)), primary)
       .sort((a, b) => this.rank(a) - this.rank(b) || a.order - b.order).map(c => this.candidate(c)),
     ...this.besides4(aside, kept, byChoice)];
     // A site, or under the ground (a town's undertown is one too).
@@ -182,9 +183,8 @@ export class Offers {
   // Each place gone to once: a journey to where a way from here already goes ("Set out for the shore of the Eastern
   // Ocean" beside "To the shore of the Eastern Ocean", "To the way into Scarth Holm" beside "Take the road to Scarth
   // Holm") is the same choice told twice (cold play 2, CL-07: a rest of 86, a dozen of them a destination again).
-  private static once(rest: Candidate[], shown: string[]): Candidate[] {
-    const ids = [...rest.flatMap(c => [c.choice, c.command ?? '']), ...shown];
-    const there = new Set(ids.flatMap(id => /^go\([^,]+,([^)]+)\)$/.exec(id)?.[1] ?? []));
+  private static once(rest: Candidate[], shown: Offered[]): Candidate[] {
+    const there = new Set([...rest, ...shown].flatMap(c => DoableJourneys.step(c) ?? []));
     return rest.filter(c => !there.has(Offers.journeyTo(c) ?? ''));
   }
   // Where a journey goes, where the candidate is one (travel:<place>).
@@ -197,7 +197,7 @@ export class Offers {
   }
   // A way said with which way it lies, where another is worded as it is (see twice).
   private static borneWay(o: Offered, at?: { screen: Screen; campaign: Campaign }): Offered {
-    const to = at ? /^go\([^,]+,([^)]+)\)$/.exec(o.choice)?.[1] : undefined;
+    const to = at && DoableJourneys.step(o);
     const bearing = to && at ? Headings.bearing(at.campaign.module, at.screen.path, at.screen.place.id, to) : undefined;
     return bearing ? { ...o, label: `${o.label}, ${bearing}` } : o;
   }
@@ -245,7 +245,7 @@ export class Offers {
   private static kind(schema: string | undefined): Kind {
     const s = schema ?? '';
     if (this.gear.has(s)) { return 'other'; }
-    return s === 'talk_to' ? 'talk' : s === 'attack' ? 'attack' : s.startsWith('wait') ? 'wait'
+    return s === 'talk_to' ? 'talk' : s === 'attack' ? 'attack' : ChoiceKind.waits.has(s) ? 'wait'
       : /^(camp|rest)/.test(s) ? 'rest' : s === 'search' ? 'search' : s === 'eat' ? 'eat' : /light|kindle/.test(s) ? 'light'
         : /^(go|travel|walk|enter|leave|climb|descend)/.test(s) ? 'way' : 'act';
   }

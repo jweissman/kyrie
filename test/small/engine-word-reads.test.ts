@@ -10,6 +10,8 @@ import { ChoiceFight } from '../../src/ui/choice-fight';
 import { WaresStacked } from '../../src/ui/wares-stacked';
 import type { Odds } from '../../src/rules/checks';
 import type { Amount } from 'kyr-lang';
+import { TradeModel } from '../../src/presentation/trade-model';
+import { SceneModel } from '../../src/presentation/scene';
 import type { TargetRow } from '../../src/presentation/screen-types';
 
 // The engine's reads of meaning from words (OR-9547; doc/architecture/mission-22/beta/engine-word-reads.md): every
@@ -32,6 +34,19 @@ describe('the engine\'s reads of words', () => {
     const now = EngineWordReads.limits();
     expect(Ratchets.group('engine-word-reads')).toEqual(now);
     expect(now.semantic + now.escaped).toBe(EngineWordReads.count().semantic);
+  });
+  it('folds only actual purchases into the merchant who offers them, even with misleading words', () => {
+    const buy = { key: 'b', label: 'For Nesta', does: 'buy_item', binds: { merchant: 'wat', find: 'rope' } };
+    const merchant: TargetRow = { id: 'wat', name: 'Wat', kind: 'person',
+      acts: [{ key: 'goods', label: 'Wares', children: [buy] }] };
+    const rope: TargetRow = { id: 'rope', name: 'Rope', kind: 'thing',
+      acts: [{ key: 'stock', label: 'For sale', children: [buy] }] };
+    const use = { key: 'u', label: 'Buy from Wat', does: 'use_item' };
+    expect([...TradeModel.laid({ people: [merchant], things: [rope] })]).toEqual(['rope']);
+    expect(TradeModel.laid({ people: [merchant], things: [{ ...rope, acts: [...rope.acts, use] }] }).size).toBe(0);
+    expect(TradeModel.laid({ people: [{ ...merchant, id: 'dai' }], things: [rope] }).size).toBe(0);
+    expect(SceneModel.waiting('wait_for_light')).toBe(true);
+    expect(SceneModel.waiting('waiter_serves')).toBe(false);
   });
   it('catch escaped command patterns in both tests and captures', () => {
     for (const line of ['/^go\\([^,]+,([^)]+)\\)$/.exec(r.does)', '/^attack\\(/.test(r.choice.id)']) {

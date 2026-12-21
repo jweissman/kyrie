@@ -51,6 +51,7 @@ import { PlayCensus } from '../presentation/play-census'; import { FourWhys } fr
 // which may be asked for in its place (the cold plays' kept lines ask by command). An opener does nothing: it opens.
 // note: what is said beside it, as the page says it (Row.note): who takes it, its price, its time (OR-687).
 export interface Offered { id: string; label: string; does?: string; aspects: string[]; type: ActType; minutes?: number;
+  step?: true; to?: string;
   marks: string[]; bearing?: Bearing; opens?: Offered[]; says?: string; aside?: string; note?: string;
   // Done here with nothing new to give, for now (Spent, OR-6700): what the page draws grey.
   spent?: true; leaves?: true /* a site's way out added as a journey (Row.leaves), last of all (Leaving) */;
@@ -355,7 +356,7 @@ export class Runner {
     if (at && offered.includes(`travel:${at}`)) { return this.lensed('journeys', `travel:${at}`); }
     // A journey to where a way already goes is that way (one act, one row: Doable.once), asked for by either.
     const way = !offered.includes(asked.act) && asked.act.startsWith('travel:')
-      ? all.find(x => x.does && DoableJourneys.reached(x.does)[0] === asked.act) : undefined;
+      ? all.find(x => x.does && DoableJourneys.reached(x) === asked.act) : undefined;
     if (way) { return this.ask(JSON.stringify({ act: way.id })); }
     if (!offered.includes(asked.act)) { return { error: `not offered: ${asked.act}${Runner.why(screen, asked.act)}` }; }
     // An opener taken opens: its rows offered, no time (the page draws them; the runner had done its first).

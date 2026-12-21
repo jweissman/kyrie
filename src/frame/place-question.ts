@@ -5,6 +5,7 @@ import type { Offered } from '../presentation/offer';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import { Fold, type Leaf } from '../presentation/fold';
 import { Attending } from '../presentation/attending';
+import { ChoiceKind } from '../presentation/choice-kind';
 import { Spent } from '../presentation/spent';
 import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
@@ -187,9 +188,9 @@ export class PlaceQuestion {
   }
   // Of the waits, an hour first; the others after the rest of yourself, on its own pages (the lead's call, 10 Dec.).
   private static waits(c: Choice): number {
-    return /^Wait /.test(c.label) && c.label !== 'Wait an hour' ? 1 : 0;
+    return ChoiceKind.waits.has(c.does ?? '') && c.does !== 'wait_hour' ? 1 : 0;
   }
-  private static tried(c: Choice): boolean { return Spent.tried.has((c.command ?? '').split('(')[0]!); }
+  private static tried(c: Choice): boolean { return Spent.tried.has(c.does ?? ''); }
   private static greyed(frame: Pick<Frame, 'leaf'>, asked: PlaceAsked | undefined): PlaceAsked | undefined {
     const g = frame.leaf.glance, spent = new Set(g?.spent ?? []), idle = new Set(g?.idle ?? []);
     if (!asked || (!spent.size && !idle.size)) { return asked; }

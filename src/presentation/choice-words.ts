@@ -1,3 +1,4 @@
+import { ChoiceKind } from './choice-kind';
 import type { Act } from './screen-types';
 
 // An act's words and its one way of doing it, said as one: run on where the words lead into it ("Take for Bran",
@@ -23,10 +24,9 @@ export class ChoiceWords {
   // the iron grate — Heave it"), its id the one it had under the group (see ChoiceList.flatten). A store's list and the
   // Book's are kept, and so is a riddle read out at the way it bars (focus: CL-34).
   static laid(a: Act, focus = false): boolean {
-    return (a.children?.length ?? 0) > 1 && !this.leaves([a]).every(k => k.does && this.unfolds.has(k.does))
+    return (a.children?.length ?? 0) > 1 && !ChoiceKind.leaves([a]).every(k => k.does && this.unfolds.has(k.does))
       && !(focus && a.children!.some(k => k.grave));
   }
-  private static leaves(acts: Act[]): Act[] { return acts.flatMap(k => k.children ? this.leaves(k.children) : [k]); }
   static parts(a: Act): Act[] {
     return a.children!.map(k => {
       const after = k.alone ? undefined : this.runs(a.label, k.label) ? k.apart : k.label;

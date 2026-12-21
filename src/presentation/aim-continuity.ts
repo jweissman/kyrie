@@ -77,8 +77,8 @@ export class AimContinuity {
     // A wait is led with only in the dark, except where the aim's step is to stand here until the day (AimPlaced).
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     const eligible = cands.filter(c => !c.barred && !c.held && (Promotion.eligible(c, at.s) || (dawn && c.kind === 'wait')));
-    const gold = acts.find(a => a.continues), way = gold && cands.find(c => c.choice === gold.choice)?.exit;
-    const back = way ? screen.exits.find(e => e.id === way) : undefined;
+    const gold = acts.find(a => a.continues), candidate = gold && cands.find(c => c.choice === gold.choice);
+    const back = candidate?.exit ? screen.exits.find(e => e.id === candidate.exit) : undefined;
     // The way on into a keeper met there, that the company reckons beyond it, as the world has it (AimAside.guarded):
     // no step of the aim's, and said (the vault's stair had been gold and back again forty times on the first quarter
     // hour's walk). Nor led at all: the page leads into no fight that could end the one who plays (OR-412); unless it
@@ -107,7 +107,7 @@ export class AimContinuity {
     }
     // Nor a risk taken at a snare (OR-7768: the pump-room's enchanted object, Orm going first, had been the step), nor
     // a row whose own words risk the one who goes (risks): the gold never carries one, and the lead decides.
-    const off = /^risk\(/.test(gold?.command ?? '') || this.risks(gold) || this.astray(campaign, screen, { lead, gold, back, eligible })
+    const off = candidate?.does === 'risk' || this.risks(gold) || this.astray(campaign, screen, { lead, gold, back, eligible })
       || this.aside(campaign, screen, { lead, gold, back, eligible });
     if (gold && !off) { return { acts, continuance: { kind: 'step', witness: gold.choice } }; }
     if (gold) { return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? this.plain(a) : a) }); }

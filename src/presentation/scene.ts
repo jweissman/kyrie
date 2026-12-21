@@ -1,3 +1,4 @@
+import { ChoiceKind } from './choice-kind';
 import { ChoiceList, type Choice, type Section } from './choice-list';
 import type { Screen, TargetRow } from './screen-types';
 import { TalkFocus } from './talk-focus';
@@ -67,7 +68,7 @@ export class SceneModel {
   static own(this: void, c: Choice): boolean { return !!c.own; }
   // A wait of the company's (a while, an hour, for the light), and a bed had of someone, by the kind of act each is
   // (Choice.does), for every client (OR-5200: the page had read the kind's spelling).
-  static waiting(this: void, does?: string): boolean { return !!does?.startsWith('wait'); }
+  static waiting(this: void, does?: string): boolean { return ChoiceKind.waits.has(does ?? ''); }
   static waits(this: void, c: Choice): boolean { return SceneModel.waiting(c.does); }
   static lodges(this: void, c: Choice): boolean { return TalkFocus.lodging.has(c.does ?? ''); }
   // Danger first (a creature, or a band the company would reckon a fight with), then whoever the company has a stake
@@ -103,9 +104,8 @@ export class SceneModel {
   }
   // An animal is led and let go, not asked.
   private static led(c: Choice): Choice {
-    const words: [RegExp, string][] = [[/^Ask \w+ to come with you$/, 'Lead along'], [/^Let \w+ make \w+ own way$/, 'Let go'],
-      [/^Tell \w+ not to wait for you$/, 'Leave be']];
-    const said = words.find(([w]) => w.test(c.label))?.[1];
+    const said = c.does === 'lead' ? 'Lead along' : c.does === 'part_ways' ? 'Let go'
+      : c.does === 'send_off' ? 'Leave be' : undefined;
     return said ? { ...c, label: said } : c;
   }
   // Said beside its subject, a choice need not name it again: "Ask Wat about Father" under Wat is "Ask about Father";

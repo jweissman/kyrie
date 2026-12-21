@@ -41,7 +41,13 @@ describe('the way out, in the engine offer', () => {
   // At the old drift's end, "Up to the old drift's mouth" among the four, the page had drawn "Out to the old drift's
   // mouth" beside it: one place, two rows (offer-parity, 25 November).
   it('is not offered beside a way among the four that goes there already', () => {
-    const up = offer(1); up.primary.push({ ...act('exit:yard'), command: 'go(stair,yard)' });
-    expect(Compass.offered(up, out)).toBe(up);
+    for (const command of ['go(stair,yard)', 'renamed']) {
+      const up = offer(1);
+      up.primary.push({ ...act('exit:yard'), command, does: 'go', to: 'yard' });
+      expect(Compass.offered(up, out)).toBe(up);
+    }
+    const hazard = offer(1);
+    hazard.primary.push({ ...act('exit:yard'), command: 'go(stair,yard)', does: 'risk', to: 'yard' });
+    expect(Compass.offered(hazard, out)!.primary.at(-1)?.command).toBe('travel:yard');
   });
 });

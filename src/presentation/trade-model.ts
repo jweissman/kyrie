@@ -1,3 +1,4 @@
+import { ChoiceKind } from './choice-kind';
 import type { World } from 'kyr-lang';
 import type { Names } from './known-names';
 import type { ItemCatalog } from '../item-catalog';
@@ -34,9 +35,14 @@ export class TradeModel {
   // The wares on a trader's counter, whose buying (and haggling) is the trader's, under Trade: not things of the place
   // each to be bought by itself (the owner's playtest, 25 November: the first town's menu overrun with its wares).
   static laid(screen: Pick<Screen, 'people' | 'things'>): Set<string> {
-    if (!screen.people.some(p => p.acts.some(a => a.label === 'Buy'))) { return new Set(); }
-    return new Set(screen.things.filter(t => t.acts.length && t.acts.every(a => a.label.startsWith('Buy from')))
-      .map(t => t.id));
+    // Only fold an item under a merchant who actually offers it. A second use keeps it in the scene.
+    const wares = new Set(screen.people.flatMap(p => ChoiceKind.leaves(p.acts)
+      .flatMap(a => a.does === 'buy_item' && a.binds?.merchant === p.id && a.binds.find ? [a.binds.find] : [])));
+    return new Set(screen.things.filter(t => {
+      if (!wares.has(t.id)) { return false; }
+      const acts = ChoiceKind.leaves(t.acts);
+      return acts.length && acts.every(a => a.does === 'buy_item' && a.binds?.find === t.id);
+    }).map(t => t.id));
   }
   private static counter(world: World, id: string, names: Names, catalog?: ItemCatalog): Counter {
     const goods = world.related('sells', id).map(r => r.args[1]!)

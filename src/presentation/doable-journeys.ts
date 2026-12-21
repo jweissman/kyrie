@@ -17,7 +17,13 @@ export class DoableJourneys {
   // (CL-07: the same place offered twice, as a way and as a journey); inside a site, the way out as the compass gives
   // it (Compass.out), the whole route in one act (cold play 4, CL-44).
   static more(flat: readonly Row[], screen: Screen, out?: Route): Journey[] {
-    const had = new Set(flat.flatMap(r => r.does ? [r.does, ...this.reached(r.does)] : []));
+    const had = new Set<string>();
+    for (const row of flat) {
+      if (!row.does) { continue; }
+      had.add(row.does);
+      const journey = this.reached(row);
+      if (journey) { had.add(journey); }
+    }
     const leaving = out?.command && !out.barred && !had.has(out.command)
       ? [{ command: out.command, label: `Out to ${Typography.plain(out.name)}`, minutes: out.minutes, leaves: true as const }]
       : [];
@@ -162,8 +168,11 @@ export class DoableJourneys {
       : (r.does?.startsWith('travel:') && !JourneyFold.keeps(kept, r.does)) || (to && crossing.has(to)) ? { ...r, map: true }
         : r;
   }
-  static reached(does: string): string[] {
-    const to = /^go\([^,]+,([^)]+)\)$/.exec(does)?.[1];
-    return to ? [`travel:${to}`] : [];
+  // Only an ordinary step can stand in for a journey. A hazardous crossing may bind the same destination.
+  static step(act: { does?: string; to?: string; binds?: Record<string, string> }): string | undefined {
+    return act.does === 'go' ? act.to ?? act.binds?.destination : undefined;
+  }
+  static reached(row: Pick<Row, 'step' | 'to'>): string | undefined {
+    return row.step && row.to ? `travel:${row.to}` : undefined;
   }
 }

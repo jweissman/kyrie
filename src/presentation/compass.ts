@@ -51,7 +51,8 @@ export class Compass {
   }
   private static is(o: Offered, command: string): boolean { return o.choice === command || o.command === command; }
   private static reaches(o: Offered, command: string): boolean {
-    return DoableJourneys.reached(o.command ?? '').includes(command);
+    const to = DoableJourneys.step(o);
+    return !!to && command === `travel:${to}`;
   }
   // The nearest place not enclosed, by the known ways, and the route there; where none is open, by the ways something
   // bars too, and what bars the first of them (the crypt's stone door, locked, between the ossuary and the churchyard).

@@ -4,6 +4,7 @@ import { Offers } from '../../src/presentation/offer';
 import type { Candidate } from '../../src/presentation/promotion';
 import { TerminalDoable } from '../../src/cli/terminal-doable';
 import { PlayerView } from '../../src/presentation/player-view';
+import { SceneModel } from '../../src/presentation/scene';
 import { Doable } from '../../src/presentation/doable';
 
 // Four promoted, everywhere, and the same four in both clients (the owner, 14 November: TB-01, TB-02): where a scene
@@ -37,7 +38,18 @@ describe('the scene\'s offer', () => {
     const led = TerminalDoable.led(t.glance, t.screen), rows = Doable.flat(Doable.of(t.glance, t.screen));
     const opens = (id: string) => rows.find(r => r.id === id)?.opens?.every(k => !k.does || legal.has(k.does));
     expect(led).toHaveLength(offer.primary.length);
+    const ordinary = rows.filter(r => r.step);
+    expect(ordinary.map(r => r.to).sort()).toEqual(['t__kitchen', 't__lane']);
     expect(led.filter(id => !legal.has(id) && !id.startsWith('travel:') && !opens(id))).toEqual([]);
+  });
+  it('names an animal’s acts by schema even if another act uses the old words', async () => {
+    const t = await Tiny.start(yard, { horizon: ['probing', 'services'] });
+    const acts = ['lead', 'part_ways', 'send_off', 'examine'].map((does, i) => ({
+      key: does, command: does, does, label: i === 3 ? 'Ask her to come with you' : 'Other words'
+    }));
+    const scene = SceneModel.build({ ...t.screen, people: [{ id: 'fly', kind: 'animal', name: 'Fly', acts }] });
+    expect(scene.subjects.find(s => s.id === 'fly')?.choices.map(c => c.label))
+      .toEqual(['Lead along', 'Let go', 'Leave be', 'Ask her to come with you']);
   });
   it('keeps the company\'s own gear behind what can be done here in the rest, whatever order they came in (TP-06)', () => {
     const c = (choice: string, kind: Candidate['kind'], order: number): Candidate =>

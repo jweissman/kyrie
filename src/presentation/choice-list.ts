@@ -195,7 +195,7 @@ export class ChoiceList {
     return new Set(labels.filter((l, i) => labels.indexOf(l) !== i));
   }
   private static way(e: ExitRow, label: string): Choice[] {
-    const about = this.wayAbout(e), id = e.id, minutes = this.longest(e.acts);
+    const about = this.wayAbout(e), id = e.id, minutes = ChoiceKind.longest(e.acts);
     // Where the company has not been is on the map; the note is how long the way takes.
     const note = minutes > 10 ? this.minutes(minutes) : '';
     const barred: Choice = { id, label, tone: 'way', disabled: e.blocked ?? 'Not possible from here right now.', about,
@@ -239,7 +239,8 @@ export class ChoiceList {
       const c = ChoiceWords.called(this.choice(a, id, 'way')), going = this.moves(a) || a.label.startsWith('Go by ');
       const how = this.moves(a) && !a.label.startsWith('Go by ') ? label : a.label.startsWith('Go by ') ? `${label}, ${a.label.slice(3)}`
         : `${label} — ${c.label.charAt(0).toLowerCase()}${c.label.slice(1)}`;
-      const blind = ChoiceTries.risky(a) && this.leaves([a]).some(k => (k.targets ?? []).some(t => unlooked.has(t)));
+      const blind = ChoiceTries.risky(a)
+        && ChoiceKind.leaves([a]).some(k => (k.targets ?? []).some(t => unlooked.has(t)));
       return { ...c, label: how, ...going ? {} : { apart: c.label }, about: c.about ?? about,
         ...blind ? { note: [c.note, ChoiceList.unexamined].filter(Boolean).join(' · ') } : {} };
     });
@@ -266,7 +267,7 @@ export class ChoiceList {
     return lead ? `${lead} ${where ? '' : 'to '}${room}` : where ? this.upper(room) : `To ${room}`;
   }
   private static wayAbout(e: ExitRow): string {
-    const minutes = this.longest(e.acts);
+    const minutes = ChoiceKind.longest(e.acts);
     if (e.unmarked && e.way) { return `${this.upper(e.way)}: where it goes, nothing here says.`; }
     const room = e.destination.name, to = ChoiceList.whereabouts.test(room) ? room : `to ${room}`;
     const span = minutes > 10 ? `, ${this.span(minutes)} away` : ', a few steps away';
@@ -484,8 +485,6 @@ export class ChoiceList {
     }
     return undefined;
   }
-  private static leaves(list: Act[]): Act[] { return list.flatMap(a => a.children ? this.leaves(a.children) : [a]); }
-  private static longest(acts: Act[]): number { return Math.max(0, ...this.leaves(acts).map(a => a.minutes ?? 0)); }
   static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // A name inside a sentence: "The Returning Oar" reads "the Returning Oar".
   static inline(name: string): string { return name.replace(/^(The|A|An) /, m => m.toLowerCase()); }
