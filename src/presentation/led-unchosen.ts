@@ -60,7 +60,7 @@ export class LedUnchosen {
     if (!long.length) { return cands; }
     const lead = first(cands);
     const way = lead && !s.aimed && long.some(([c]) => c === lead) && cands.find(c => c.choice === lead);
-    const ignored = way && this.ignored(by, log.length, s.here, this.key(way));
+    const ignored = way && this.ignored(by, log, s.here, this.key(way));
     const held = long.filter(([c]) => c !== lead)
       .sort((a, b) => a[1] - b[1] || this.order(cands, a[0]) - this.order(cands, b[0])).map(([c]) => c);
     if (ignored && lead) { held.push(lead); }
@@ -72,9 +72,12 @@ export class LedUnchosen {
   }
   // Seven successive offers at this place, followed by six decisions of respite. Count the rows actually
   // shown here, unlike run(), which carries a passed row across visits. Looking again spends no decision.
-  private static ignored(by: Map<number, Drawn>, end: number, here: string, key: string): boolean {
+  private static ignored(by: Map<number, Drawn>, log: readonly CampaignEvent[], here: string, key: string): boolean {
     let n = 0;
-    for (let i = end - 1; i >= end - 2 * this.after; i--) {
+    const oldest = Math.max(0, log.length - this.reach);
+    for (let i = log.length - 1, decisions = 0; i >= oldest && decisions < 2 * this.after; i--) {
+      if (this.leg(log[i]!) || this.talked(log[i]!)) { continue; }
+      decisions++;
       const at = by.get(i);
       if (at?.here !== here) { break; }
       n = at.shown.has(key) ? n + 1 : 0;
