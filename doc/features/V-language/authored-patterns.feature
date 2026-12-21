@@ -172,18 +172,15 @@ Feature: Generated stories that play authored patterns with local people, places
       gone, its wild sites renumbered. Placement draws are keyed by stable identity (AGENTS.md's standing ruling),
       so one entry added moves only where it is itself placed | the authoring guide's walk-through, 28 December
       (doc/dev/authoring.md; gamma's evidence)
-    Status: open (28 Dec)
-    Evidence: In hosted comparison 50855925640 the old draw changed 3 of 13 countries where the extra town
-      story lost, including world 2. Reversing the library changed 15 of 16. Ranking candidates by identity
-      (experiment 0d4f59eb2) kept all 12 losing countries and all 16 reversals stable, comparing placements
-      and region together. Switching algorithms changed 15 of 16 original countries including s0. Keep open
-      until the migration is tested against the playable routes and their proofs.
-    Note: The full suite on the candidate-ranked draw (50860639070, 0d4f59eb2) recorded 79 distinct failing
-      test names. Fifteen of sixteen suite shards failed. The Wren tower replay diverged on its first step,
-      and a1 drew the fever in place of the drover, changing which origins it could hold. Route proofs for
-      the bound tower and a real map crossing passed in 50861702541. The explicit drover story passed in
-      50862318501 and all eight original origins reached their first-page aims in 50862870220. These
-      focused runs cover only those scenarios. The change of draw remains experimental.
+    Status: open (28 Dec); built on keyed-1228 (test/small/keyed-choice), landing on a green full lane.
+    Evidence: Main, 24 seeds, one adventure copied under a new id: reversing the library moved 24 of 24 countries; an
+      entry added and not placed moved 5 of 24. Keyed-1228 ranks the library once a country by each scenario's id and
+      instance (the experiment 0d4f59eb2 still keyed each round), numbers a generated site by its own key (by count,
+      one placed first renumbered every site after it), and deals threads, callings, border marks and traffic by
+      their holders' ids: 0 of 24 and 0 of 23. An entry placed takes one story's slot; what else moves is what
+      contended for its towns and links.
+    Note: The experiment's full suite (50860639070) failed 79 test names on 15 of 16 shards: every world moves once,
+      s0 with it (its goings-on the fever for the disputation). Its re-pins are this row's cost, paid once.
     When: M22-beta, r5
 
   @OR-10362 @P2 @defect

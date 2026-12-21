@@ -59,10 +59,10 @@ Feature: Openings
     In: the undercroft, opened in the reference country
     Test: is begun only when asked: the country keeps its own start
 
-  Scenario: begins twenty lives on s0 in many first scenes and first acts, none of them every other life's
+  Scenario: begins sixty lives on s0 in many first scenes and first acts, none of them every other life's
     Spec: test/small/opening-drawn.test.ts
     In: the opening, drawn
-    Test: begins twenty lives on s0 in many first scenes and first acts, none of them every other life's
+    Test: begins sixty lives on s0 in many first scenes and first acts, none of them every other life's
 
   Scenario: begins the same life the same way, and a life scripted without a sign meets what its country meets
     Spec: test/small/opening-drawn.test.ts

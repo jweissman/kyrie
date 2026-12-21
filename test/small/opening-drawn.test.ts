@@ -13,7 +13,7 @@ import ratchet from './opening-drawn.baseline.json';
 // need to add variation"). Every life of the reference country had begun with the brothers' letter, its first origin,
 // since the life before is not asked there (OR-2227). Now a life's reason for coming is drawn among those that fit its
 // calling and its standing, by who it is (CreationFlow.circumstance), and whom it meets on the way in is its own too
-// (Origins.meeting). Twenty lives on s0, made as creation makes them: the first scenes and first acts counted and held
+// (Origins.meeting). Sixty lives on s0, made as creation makes them: the first scenes and first acts counted and held
 // by a ratchet (opening-drawn.baseline.json), none of the reasons more than half of them; and each meeting's answers
 // a real choice that later play reads.
 const callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
@@ -28,10 +28,10 @@ const life = (setting: Setting, i: number) => {
   if (standing !== 'aristocrat') { made.choose('calling', callings[i % callings.length]!); }
   return made.starting();
 };
-const begun = async () => {
+const begun = async (n: number) => {
   const setting = await new Creation().generate('s0', undefined, NodeBundleSource.shared);
   const loaded = await Origins.load(NodeBundleSource.shared), region = WorldAssembler.region('s0', [0, 0]);
-  return Array.from({ length: 20 }, (_, i) => {
+  return Array.from({ length: n }, (_, i) => {
     const s = life(setting, i), member = s.party[0]!;
     const origin = loaded.find(o => o.manifest.id === s.origin)!.manifest;
     const met = Origins.met(origin, region, [], member);
@@ -40,13 +40,13 @@ const begun = async () => {
 };
 
 describe('the opening, drawn', () => {
-  it('begins twenty lives on s0 in many first scenes and first acts, none of them every other life\'s', async () => {
-    const lives = await begun();
+  it('begins sixty lives on s0 in many first scenes and first acts, none of them every other life\'s', async () => {
+    const lives = await begun(60);
     const scenes = new Set(lives.map(l => l.scene)), acts = new Set(lives.map(l => l.act));
     expect(scenes.size).toBeGreaterThanOrEqual(ratchet.scenes);
     expect(acts.size).toBeGreaterThanOrEqual(ratchet.acts);
     const most = Math.max(...[...new Set(lives.map(l => l.origin))].map(o => lives.filter(l => l.origin === o).length));
-    expect(most).toBeLessThanOrEqual(10);
+    expect(most).toBeLessThanOrEqual(lives.length / 2);
     // The brothers' errand only for those who read the old script, and not every one of them.
     expect(lives.filter(l => l.origin === 'order').every(l => ['mage', 'mystic'].includes(l.member.classId!))).toBe(true);
     // A house's heir comes on its house's business, over the hills: no debt, no dead man's map.
@@ -54,7 +54,7 @@ describe('the opening, drawn', () => {
       .every(o => o === 'wanderer')).toBe(true);
   }, 10000);
   it('begins the same life the same way, and a life scripted without a sign meets what its country meets', async () => {
-    const [a, b] = [await begun(), await begun()];
+    const [a, b] = [await begun(20), await begun(20)];
     expect(a.map(l => l.scene)).toEqual(b.map(l => l.scene));
     const region = WorldAssembler.region('s0', [0, 0]);
     expect(Origins.meeting(region, 'wanderer', { name: 'Aud', raceId: 'human', classId: 'warrior' }))

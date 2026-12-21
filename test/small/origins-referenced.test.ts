@@ -14,7 +14,9 @@ describe('the lives a country with the reference settlement offers', () => {
   it.each(['diziveje', 'tedewane'])('on %s all begin in it, and Coming home is not among them', async seed => {
     const base = NodeBundleSource.shared, { region, placements } = await WorldDrawings.of(seed, base);
     const loaded = await Origins.load(base), town = ReferenceSettlement.of(region)!;
-    expect(Origins.begins('kin', region, placements)?.startsWith(`${town.id}_`)).toBe(false);
+    // Kin begins at the drover's town or, where the drover is not drawn (diziveje since OR-10361's keyed draw),
+    // nowhere: never in the reference town.
+    expect(Origins.begins('kin', region, placements)?.startsWith(`${town.id}_`)).not.toBe(true);
     const offered = Origins.choices(loaded, region, placements, CanonVocabulary.context());
     expect(offered.length).toBeGreaterThan(3);
     const binder = (id: string) => loaded.find(o => o.manifest.id === id)!.manifest.binder;
