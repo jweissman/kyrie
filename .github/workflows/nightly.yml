@@ -102,6 +102,16 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
+      - name: Trace the golden walk on both revisions
+        run: |
+          cp -a . ../before
+          git archive 3d9113784f575315b516709bb140170d33fc4b79 data | tar -x -C ../before
+          for tree in ../before .; do
+            echo "Walk in $tree"
+            (cd "$tree" && bun -e 'import {ReadsCensus as R} from "./scripts/performance/reads-census";R.install();await R.walk();console.log("MEASURE",R.counts());for(const [k,t] of [...R.schemas].sort()) if(/^(pans|gate)__/.test(k))console.log(k,t.asked,t.held,R.unmet.get(k),JSON.stringify([...R.schemaWakes.get(k)??[]]));')
+          done
+      - name: Test the fuel, tally, claims and opening
+        run: bun test test/pans-cut.test.ts test/iscoed-cold-six.test.ts test/iscoed-opening.test.ts test/pans-shared.test.ts test/troubles.test.ts
       - run: bun run quality
         env: { GH_TOKEN: "${{ github.token }}" }
       - uses: actions/upload-artifact@v4
