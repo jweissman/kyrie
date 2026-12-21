@@ -53,7 +53,8 @@ describe('typed exports', () => {
     const pans = ModuleExports.declared(Exporting.json('data/goings-on/iscoed-pans/module.json').exports);
     expect(Object.entries(imports).filter(([, ref]) => ref.startsWith('pans.'))
       .map(([name, ref]) => [name, gate.roles![name]!.type, pans[ref.split('.')[1]!]]))
-      .toEqual([['poledword', 'fact', 'outcome'], ['saltwhole', 'fact', 'outcome'], ['saltshared', 'fact', 'outcome'],
+      .toEqual([['poledword', 'fact', 'outcome'], ['saltsacks', 'fact', 'outcome'],
+        ['saltwhole', 'fact', 'outcome'], ['saltshared', 'fact', 'outcome'],
         ['saltlost', 'fact', 'outcome'], ['cutclear', 'fact', 'fact']]);
     const installed = [{ id: 'drove', exported } as unknown as InstalledModule,
       { id: 'pans', exported: pans } as unknown as InstalledModule];

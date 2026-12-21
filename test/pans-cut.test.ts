@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
+import { Undertakings } from '../src/presentation/undertakings';
+import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 
 // The cold pans tied to the sea-gate's cut and to the reeve's tally (ST-04; mission-22/story-sheets.md, the cold pans'
@@ -57,6 +59,42 @@ describe('the cold pans and the sea-gate\'s cut', () => {
     await shut.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen');
     expect(Cut.holds(shut, 'pans__carted', 'party')).toBe(true);
   }, 240000);
+  it('grounds the boat on a failed check and pays only for the sacks carried home', async () => {
+    const j = await Cut.begin(), c = j.session.campaign;
+    const aim = (id: string) => Undertakings.held(c).some(a => a.id === 'pans__' + id);
+    const offered = () => PlayerView.choices(c).map(x => x.action.schema);
+    await Cut.staithe(j);
+    j.roll('fail');
+    await j.play("Pole Ianto's fuel boat down the cut");
+    expect(j.latest).toContain('hard aground');
+    expect(Cut.holds(j, 'pans__carted', 'party')).toBe(false);
+    expect(Cut.holds(j, 'pans__aground', 'party')).toBe(true);
+    expect(aim('cold_stranded')).toBe(true);
+    expect(aim('cold_fetch')).toBe(false);
+    expect(offered()).not.toContain('pans__pole_boat');
+    Cut.knows(j, 'pans__cut_clear');
+    expect(offered()).not.toContain('pans__pole_shut');
+    j.roll('pass');
+    await j.play('Collect two sacks of charcoal');
+    expect(aim('cold_stranded')).toBe(false);
+    expect(aim('cold_carry')).toBe(true);
+    await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', "To Holgar's salt-house");
+    Cut.knows(j, 'pans__ffion_need');
+    expect(offered()).not.toContain('pans__share_load');
+    expect(offered()).not.toContain('pans__boat_come');
+    const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    const before = coin();
+    await j.play('Give Holgar the charcoal');
+    expect(coin()).toBe(before + 8);
+    expect(Cut.holds(j, 'knows', 'party', 'pans__salt_sacks')).toBe(true);
+    expect(Cut.holds(j, 'knows', 'party', 'pans__salt_whole')).toBe(false);
+    expect(offered()).not.toContain('pans__give_sacks');
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('gate__mended', 'party') }]));
+    await j.play('To the landing at Porthalen', 'Talk to Reeve Annis Talfryn',
+      'Tell the reeve the sea-gate at Gatesend shuts');
+    expect(j.latest).toContain('two sacks, two days of boiling');
+    expect(Cut.holds(j, 'gate__saltWritten', 'party')).toBe(true);
+  }, 240000);
   it('has the salt written into the reeve\'s tally, by whichever pans burned', async () => {
     const j = await Cut.begin();
     await Cut.staithe(j);
@@ -68,7 +106,10 @@ describe('the cold pans and the sea-gate\'s cut', () => {
     expect(Cut.holds(j, 'pans__afloat', 'party')).toBe(true);
     await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen');
     expect(j.latest).toMatch(/noses into Porthalen.s quay/);
+    const bringing = () => Undertakings.held(j.session.campaign).some(a => a.id === 'pans__cold_down');
+    expect(bringing()).toBe(true);
     await j.play('To Holgar\'s salt-house', 'Tell Holgar the fuel boat is at the quay');
+    expect(bringing()).toBe(false);
     expect(Cut.holds(j, 'knows', 'party', 'pans__salt_whole')).toBe(true);
     const c = j.session.campaign;
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('gate__mended', 'party') }]));

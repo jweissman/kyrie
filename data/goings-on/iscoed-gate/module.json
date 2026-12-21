@@ -20,6 +20,7 @@
     "clerkkept",
     "ruledword",
     "poledword",
+    "saltsacks",
     "saltwhole",
     "saltshared",
     "saltlost",
@@ -62,6 +63,9 @@
       "type": "fact"
     },
     "poledword": {
+      "type": "fact"
+    },
+    "saltsacks": {
       "type": "fact"
     },
     "saltwhole": {

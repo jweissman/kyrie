@@ -47,6 +47,10 @@
       "entity": "poled",
       "role": "outcome"
     },
+    "salt_sacks": {
+      "entity": "salt_sacks",
+      "role": "outcome"
+    },
     "salt_whole": {
       "entity": "salt_whole",
       "role": "outcome"

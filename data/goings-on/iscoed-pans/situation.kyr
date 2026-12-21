@@ -12,7 +12,7 @@ Module pans "The cold pans" {
   // The boat poled off the staithe and going down the cut with the company: the company's own journey to the town,
   // walked on the map, brings her in (TR-20: the act had put the company in the boiling-house, hexes off, with no
   // journey and no map; an act is never the way into another hex).
-  Relation afloat(group).
+  Relation afloat(group). Relation aground(group).
 
   Entity cold: fact "{trader}'s salt-pans at {town} are going cold: the fuel boat from {fuelvillage} is two days late, and the brine spoils if the fires are out three days.".
   Initially Assert established(cold).
@@ -24,6 +24,7 @@ Module pans "The cold pans" {
   // boat is the salt in the reeve's tally and a fuel boat seen on the eel-men's water (the gate's, which reads these).
   Entity cut_clear: fact "With the sea-gate at Gatesend shut, the sea is off the sluice-cut, and it runs out clean at the ebb.".
   Entity poled: fact "You poled Ianto's fuel boat down the sluice-cut by daylight, where Gatesend's eel-men run their boats at night.".
+  Entity salt_sacks: fact "Two sacks of charcoal bought {trader} two days of boiling.".
   Entity salt_whole: fact "The fuel boat's whole load went to {trader}'s pans, and Ffion Wyn's stayed cold.".
   Entity salt_shared: fact "The fuel boat's load was shared, two parts to {trader}'s pans and a third to Ffion Wyn's.".
   Entity salt_lost: fact "{trader}'s brine spoiled for want of fuel, and the season's salt with it.".
@@ -40,10 +41,11 @@ Module pans "The cold pans" {
   Entity chimney: fact "Only one chimney smokes over the salt-houses at {town}, and {trader} watches the river for the fuel boat from {fuelvillage}, two days late. {trader} is at the salt-house.".
   Initially Assert askedOf(chimney, trader).
   Observe cold_sign at green as sign when not fuelled(party) and not spoiled(party) and not knows(party, cold) and not knows(party, chimney) "Over the salt-houses only one chimney is smoking, thin and grey. A salter stands in a doorway with his arms folded, looking up the river for the fuel boat from {fuelvillage}, two days late." teaches chimney.
-  Observe boiling_cold at boiling when not fuelled(party) and not spoiled(party) "Three iron pans the size of a cart-floor stand over brick hearths, the brine in them grey and still. Only one hearth is lit, low, fed with broken barrel-staves. A crust of salt is setting on the cold ones like ice.".
-  Observe boiling_hot at boiling when fuelled(party) "All three hearths roar. The brine seethes in the pans and the air is thick with steam and the smell of the sea, and a man with a long wooden rake draws the white salt up onto the boards to drain.".
+  Observe boiling_cold at boiling when not fuelled(party) and not spoiled(party) "Broken barrel-staves feed the last hearth. Salt crusts the two cold pans like ice.".
+  Observe boiling_hot at boiling when fuelled(party) "Three hearths roar. A man with a long rake draws the white salt onto the draining boards.".
   Observe boiling_spoiled at boiling when spoiled(party) "The pans are cold and the brine in them has gone to a brown scum. Two men are tipping it out into the ditch, and nobody is speaking.".
-  Observe staithe_scene at staithe when not fuelled(party) "A flat-bottomed fuel boat lies tied up at the staithe, sacks of charcoal heaped in her waist. On the bank a man sits with his arm strapped across his chest, looking at her.".
+  Observe staithe_scene at staithe when not fuelled(party) and not afloat(party) and not carted(party) and not aground(party) "A flat-bottomed fuel boat lies tied up at the staithe, sacks of charcoal heaped in her waist. On the bank a man sits with his arm strapped across his chest, looking at her.".
+  Observe stuck at staithe when aground(party) "Below the staithe the boat lists in the mud.".
   Observe ianto_says at staithe as sign when not fuelled(party) and not knows(party, boatman) "'Broke it on the windlass, loading her,' Ianto calls up to you, and lifts the strapped arm. 'She's full. I can't pole her down one-handed, and nobody here will take her through the cut.'" teaches boatman.
   Person ianto "Ianto" at staithe { Role "the fuel boatman of {fuelvillage}, with a broken arm". Pronouns he. Peaceable. Manner grim. }
 
@@ -51,7 +53,7 @@ Module pans "The cold pans" {
     Says "{trader} wipes salt off both hands. 'No fuel. The boat from {fuelvillage} is two days late and there's not a stick to be had in {town}: the ridge wood is the reeve's and the peat is wet. Three days cold and the brine's spoiled, and the season with it.' A look at your arms. 'If you've a back, I'll pay for it. Get me fuel and there's work here after.'".
     On discuss { Assert asked(actor). Assert knows(actor, cold). Retract knows(actor, chimney). }
   }
-  Topic ianto_boat with ianto "Ask Ianto about the fuel boat" when not fuelled(party) once {
+  Topic ianto_boat with ianto "Ask Ianto about the fuel boat" when not fuelled(party) and not afloat(party) and not aground(party) and not carted(party) once {
     Says "'Broke it on the windlass, loading her,' says Ianto, and nods at the arm. 'She's full. Two sacks would keep his fires a day or two; the whole load, a month. I can't pole her down with one arm, and nobody here will take her through the sluice-cut since the water went wrong.' He looks at you. 'You could carry two. Or pole her, if you've done it.'".
     On discuss { Assert knows(actor, boatman). }
   }
@@ -66,22 +68,22 @@ Module pans "The cold pans" {
   Action pole_boat "Pole Ianto's fuel boat down the cut to {town}" at staithe {
     Speaker ianto. Time 1 hour.
     Requires knows(actor, boatman)
-      and not fuelled(actor) and not spoiled(actor) and not carted(actor) and not afloat(actor)
+      and not fuelled(actor) and not spoiled(actor) and not carted(actor) and not afloat(actor) and not aground(actor)
       and not knows(actor, cut_clear).
     Resolve check(actor, brawn, dc_fair).
     On success { Assert afloat(actor). Assert knows(actor, poled). }
-    On failure { Assert carted(actor). }
-    Result "The boat is heavy and the cut is half-silted below the staithe where the sluice has let the sea in, and twice you ground her on the mud and lever her off with the pole. Then she is clear, low in the water and going down with the ebb, and {town} is the rest of the way down the cut.".
-    Otherwise "Where the old sluice has let the sea into the cut, the boat goes hard aground on the mud and will not come off. You leave her there, and Ianto shakes his head. Two sacks will still go, carried.".
+    On failure { Assert aground(actor). }
+    Result "Twice you ground her in the cut. Twice you lever her off. Now she rides the ebb toward {town}.".
+    Otherwise "The boat goes hard aground below the sluice. Two sacks can still go by road.".
   }
   // With the sea-gate shut the sea is off the cut, and the boat comes down it without grounding (the sheet's handoff
   // in from the gate: shut, the cut is passable; open, it grounds).
   Action pole_shut "Pole Ianto's fuel boat down the cut to {town}" at staithe {
     Speaker ianto. Time 1 hour.
     Requires knows(actor, boatman)
-      and not fuelled(actor) and not spoiled(actor) and not carted(actor) and not afloat(actor)
+      and not fuelled(actor) and not spoiled(actor) and not carted(actor) and not afloat(actor) and not aground(actor)
       and knows(actor, cut_clear).
-    Result "With the sea-gate at Gatesend shut, the sea is off the cut, and at the ebb the water runs out of it clean and brown over the silt. The boat is heavy, but she does not ground once below the staithe, and she goes down with the ebb toward {town}. A man mending a trap on the bank at Gatesend will watch you all the way past.".
+    Result "With the sea-gate shut she does not ground once. A man mending a trap watches you ride the ebb toward {town}.".
     On success { Assert afloat(actor). Assert knows(actor, poled). }
   }
   // Come down to the town with her, by the company's own journey: the boat at the quay, and the salter to be told.
@@ -89,9 +91,9 @@ Module pans "The cold pans" {
     Retract afloat(party). Assert carted(party). }
   Action give_sacks "Give {trader} the charcoal" at shop {
     Speaker trader. Time 10 minutes.
-    Requires holding(actor, fuel_sack_kind) and not fuelled(party) and not spoiled(party).
-    Result "{trader} has the sacks open before they are off your back, and the fires in the boiling-house going within the hour. 'Two days,' {trader} says, 'and the boat after, Ianto or no Ianto.' Eight coin on the boards. 'There's three a shift for you here, whenever you want it.'".
-    On success { Spend fuel_sack_kind from actor. Assert fuelled(actor). Increase quantity(actor, gold) by 8. Assert knows(actor, work). Assert knows(actor, salt_whole). }
+    Requires holding(actor, fuel_sack_kind) and not carted(actor) and not afloat(actor) and not fuelled(party) and not spoiled(party).
+    Result "{trader} splits the sacks. 'Two days of fire.' Eight coin hit the boards. 'Three a shift if you stay.'".
+    On success { Spend fuel_sack_kind from actor. Assert fuelled(actor). Increase quantity(actor, gold) by 8. Assert knows(actor, work). Assert knows(actor, salt_sacks). }
   }
   Action boat_come "Tell {trader} the fuel boat is at the quay" at shop {
     Speaker trader. Time 10 minutes.
@@ -120,7 +122,10 @@ Module pans "The cold pans" {
     Says "'Burning,' says Ffion, 'and my rakers back at them, and paid.' She counts four coin into your hand. 'For the third. {trader} won't forget it, and nor will I.'".
     On discuss { Increase quantity(actor, gold) by 4. }
   }
-  Topic ffion_left with ffion "Ask Ffion how her pans go" when fuelled(party) and not shared(party) once {
+  Topic ffion_sacks with ffion "Ask Ffion how her pans go" when knows(party, salt_sacks) once {
+    Says "'Two sacks won't last him till market. What would they do for both of us?'".
+  }
+  Topic ffion_left with ffion "Ask Ffion how her pans go" when knows(party, salt_whole) once {
     Says "'Cold,' says Ffion. 'The boat came, and it went to {trader}, as it always does. My rakers have gone up the river road to look for work.' She does not look at you.".
   }
   Observe pans_shared at green when shared(party) "Over the salt-houses two chimneys are smoking, and Ffion's rakers are on the quay with their rakes over their shoulders.".
@@ -138,14 +143,14 @@ Module pans "The cold pans" {
   }
   Milestone m_fuelled "kept {trader}'s pans burning" worth 100 when fuelled(party).
   Objective cold_aim when knows(party, cold) and not knows(party, boatman) and not fuelled(party) and not spoiled(party) toward ianto "Find out what has become of {trader}'s fuel boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
-  Objective cold_fetch when knows(party, boatman) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) toward ianto by staithe "Bring {trader} fuel from Ianto's boat at {fuelvillage}: pole her down the cut, or carry two sacks.".
-  Objective cold_carry when holding(party, fuel_sack_kind) and not fuelled(party) and not spoiled(party) toward trader by boiling "Take the charcoal to {trader}'s boiling-house at {town}.".
-  Objective cold_down when afloat(party) and not carted(party) and not fuelled(party) and not spoiled(party) toward trader by shop "Bring Ianto's fuel boat down the cut to {trader}'s salt-house at {town}.".
-  Objective cold_told when carted(party) and not fuelled(party) and not spoiled(party) toward trader by shop "Tell {trader} in the salt-house that the fuel boat is at the quay.".
+  Objective cold_fetch when knows(party, boatman) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) and not aground(party) and not holding(party, fuel_sack_kind) toward ianto by staithe "Bring {trader} fuel from Ianto's boat at {fuelvillage}: pole her down the cut, or carry two sacks.".
+  Objective cold_stranded when aground(party) and not holding(party, fuel_sack_kind) and not fuelled(party) and not spoiled(party) toward sacks by staithe "Take two sacks from the staithe. The boat is aground.".
+  Objective cold_carry when holding(party, fuel_sack_kind) and not afloat(party) and not carted(party) and not fuelled(party) and not spoiled(party) toward trader by shop "Give {trader} the charcoal at the salt-house in {town}.".
+  Objective cold_down when (afloat(party) or carted(party)) and not fuelled(party) and not spoiled(party) toward trader by shop "Bring the boat to {town} and tell {trader} at the salt-house who gets the fuel.".
   Rule word_old when fuelled(party) and not stale(cold) { Assert stale(cold). }
   // The boat at the staithe is over once it has left it, and Ffion's want once the fuel has gone where it went
   // (FH-25: the Notes had kept both after the pans were lit).
-  Rule boat_old when (afloat(party) or carted(party) or fuelled(party) or spoiled(party)) and not stale(boatman) { Assert stale(boatman). }
+  Rule boat_old when (aground(party) or afloat(party) or carted(party) or fuelled(party) or spoiled(party)) and not stale(boatman) { Assert stale(boatman). }
   Rule ffion_old when (fuelled(party) or spoiled(party)) and not stale(ffion_need) { Assert stale(ffion_need). }
   Goal fuelled(party).
 }

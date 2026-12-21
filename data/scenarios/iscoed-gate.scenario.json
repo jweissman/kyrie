@@ -30,6 +30,7 @@
         "clerkkept": "drove.mardle_paid",
         "ruledword": "drove.reeve_ruled",
         "poledword": "pans.poled",
+        "saltsacks": "pans.salt_sacks",
         "saltwhole": "pans.salt_whole",
         "saltshared": "pans.salt_shared",
         "saltlost": "pans.salt_lost",

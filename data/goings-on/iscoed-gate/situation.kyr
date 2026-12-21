@@ -14,6 +14,7 @@ Module gate "The last sea-gate" {
   // What the cold pans' module (data/goings-on/iscoed-pans, installed before this one) keeps of the cut: clear once the
   // gate is wound shut, the sea off it (ST-04); and what came of the fuel boat, for the reeve's tally and Ifan.
   Entity cutclear: fact "The cut clear". Entity poledword: fact "The fuel boat poled down the cut".
+  Entity saltsacks: fact "Two sacks for the salter".
   Entity saltwhole: fact "The whole load to the salter". Entity saltshared: fact "The load shared".
   Entity saltlost: fact "The brine spoiled".
   Relation saltWritten(group).
@@ -115,20 +116,24 @@ Module gate "The last sea-gate" {
   // The claim, and with it what came of the cold pans' fuel boat (data/goings-on/iscoed-pans; ST-04): which pans burned
   // is the salt the reeve writes into her tally before it goes north (what the Exchange reads of a tally past the march
   // is its own: WD-16).
-  Topic claim with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and not knows(actor, saltwhole) and not knows(actor, saltshared) and not knows(actor, saltlost) once {
+  Topic claim with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and not knows(actor, saltsacks) and not knows(actor, saltwhole) and not knows(actor, saltshared) and not knows(actor, saltlost) once {
     Says "The reeve rides out to see for herself before she pays, and stands on the sea-bank a long while with the wind in her cloak. Then thirty crowns, counted out on the gatehouse sill. 'The fen owes you,' she says. 'So do I. When the tally goes up to the Tower of the Scales this quarter, I will need someone to carry it who knows what the sea costs.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). }
   }
+  Topic claim_sacks with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltsacks) once {
+    Says "The reeve counts out thirty crowns and writes on the tally. 'Salt of {town}: two sacks, two days of boiling.' She seals it. 'Take that north to the Tower of the Scales.'".
+    On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
+  }
   Topic claim_whole with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltwhole) once {
-    Says "The reeve rides out to see for herself before she pays, and stands on the sea-bank a long while with the wind in her cloak. Then thirty crowns, counted out on the gatehouse sill. 'The fen owes you,' she says. 'So do I. When the tally goes up to the Tower of the Scales this quarter, I will need someone to carry it who knows what the sea costs.' Before she seals the tally she adds a line to it in her own hand, reading it out as she writes: 'Salt of {town}: one salter's pans, a month's boiling; Ffion Wyn's, none.' She seals it. 'A short march. The Exchange will price Iscoed's jar as dear as ever, and thank me for it.'".
+    Says "The reeve counts out thirty crowns. 'Take my tally north to the Tower of the Scales.' She adds a line. 'Salt of {town}: one salter's pans, a month's boiling; Ffion Wyn's, none.' She seals it. 'A short march. The Exchange will price Iscoed's jar as dear as ever, and thank me for it.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
   Topic claim_shared with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltshared) once {
-    Says "The reeve rides out to see for herself before she pays, and stands on the sea-bank a long while with the wind in her cloak. Then thirty crowns, counted out on the gatehouse sill. 'The fen owes you,' she says. 'So do I. When the tally goes up to the Tower of the Scales this quarter, I will need someone to carry it who knows what the sea costs.' Before she seals the tally she adds a line to it in her own hand, reading it out as she writes: 'Salt of {town}: two salters' pans, a fortnight's boiling each, and every raker paid.' She seals it. 'Less salt than a month of the one, and more mouths fed. The Exchange sets its price on the salt, not the mouths.'".
+    Says "The reeve counts out thirty crowns. 'Take my tally north to the Tower of the Scales.' She adds a line. 'Salt of {town}: two salters' pans, a fortnight's boiling each, and every raker paid.' She seals it. 'Less salt than a month of the one, and more mouths fed. The Exchange sets its price on the salt, not the mouths.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
   Topic claim_lost with reeve "Tell the reeve the sea-gate at Gatesend shuts" when mended(party) and not gateClaimed(actor) and knows(actor, saltlost) once {
-    Says "The reeve rides out to see for herself before she pays, and stands on the sea-bank a long while with the wind in her cloak. Then thirty crowns, counted out on the gatehouse sill. 'The fen owes you,' she says. 'So do I. When the tally goes up to the Tower of the Scales this quarter, I will need someone to carry it who knows what the sea costs.' Before she seals the tally she adds a line to it in her own hand, reading it out as she writes: 'Salt of {town}: the brine spoiled for want of fuel, the season lost.' She seals it without looking at you. 'The Exchange will set Iscoed's price on what is left, and what is left is dear.'".
+    Says "The reeve counts out thirty crowns. 'Take my tally north to the Tower of the Scales.' She adds a line. 'Salt of {town}: the brine spoiled for want of fuel, the season lost.' She seals it without looking at you. 'The Exchange will set Iscoed's price on what is left, and what is left is dear.'".
     On discuss { Increase quantity(actor, gold) by 30. Assert gateClaimed(actor). Give tally_case to actor. Assert knows(actor, road_north). Assert saltWritten(actor). }
   }
   // The reason to go north: the reeve's quarter-tally for the Exchange in Dun Rìerdan, carried by one who knows what
@@ -137,6 +142,7 @@ Module gate "The last sea-gate" {
   Entity tally_kept: fact "".
   Item tally_case "the reeve's quarter-tally, in a scroll-case" is scrollcase at gatehouse hidden until tally_kept.
   // The pans settled after the claim, while the tally is still in hand: she has it back to write the salt in.
+  Rule salt_sacks heard at green when at(party, green) and holding(party, scrollcase) and knows(party, saltsacks) and at(reeve, green) and not saltWritten(party) says "The reeve adds a line to your tally. 'Salt of {town}: two sacks, two days of boiling.'" { Assert saltWritten(party). }
   Rule salt_whole heard at green when at(party, green) and holding(party, scrollcase) and knows(party, saltwhole) and at(reeve, green) and not saltWritten(party) says "The reeve has the tally back off you a moment and adds a line in her own hand, reading it out as she writes: 'Salt of {town}: one salter's pans, a month's boiling; Ffion Wyn's, none.' She gives it back. 'A short march. The Exchange will price Iscoed's jar as dear as ever, and thank me for it.'" { Assert saltWritten(party). }
   Rule salt_shared heard at green when at(party, green) and holding(party, scrollcase) and knows(party, saltshared) and at(reeve, green) and not saltWritten(party) says "The reeve has the tally back off you a moment and adds a line in her own hand, reading it out as she writes: 'Salt of {town}: two salters' pans, a fortnight's boiling each, and every raker paid.' She gives it back. 'Less salt than a month of the one, and more mouths fed. The Exchange sets its price on the salt, not the mouths.'" { Assert saltWritten(party). }
   Rule salt_lost heard at green when at(party, green) and holding(party, scrollcase) and knows(party, saltlost) and at(reeve, green) and not saltWritten(party) says "The reeve has the tally back off you a moment and adds a line in her own hand, reading it out as she writes: 'Salt of {town}: the brine spoiled for want of fuel, the season lost.' She gives it back without looking at you. 'The Exchange will set Iscoed's price on what is left, and what is left is dear.'" { Assert saltWritten(party). }
