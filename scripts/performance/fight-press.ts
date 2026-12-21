@@ -2,7 +2,7 @@
 /// <reference lib="dom" />
 // A fight's responsiveness in the built page (the owner, 26 November: the combat experiment's first part, "press →
 // settled frame against 300 ms p95"; AGENTS.md's beta target, an act settled in the browser under 300 ms p95). a1's
-// first fight, the rats under the corn-store, reached as a player goes (test/support/rats-walk); then, round by round,
+// first fight reached by following the first-hour walk's actual offers (SheetHour.toFight); then, round by round,
 // Attack pressed and its first target, each timed by the page's own clock from the press of the target to the frame
 // settled: the company's turn again (or the fight over), nothing pending, and two frames painted after it. Each press
 // as it is drawn, at a laptop's 1280x800 and, by touch, a phone's 390x844; p50, p95 and the worst printed, with the
@@ -15,10 +15,12 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../../src/cli/site-build';
 import { MonoBrowser } from '../../test/support/mono-browser';
-import { RatsWalk } from '../../test/support/rats-walk';
+import { SheetCamera } from '../contact-sheet-camera';
+import { SheetHour } from '../contact-sheet-hour';
 
 interface Press { ms: number; engine?: number; screen?: number }
-type Mono = { kyrieMono: { inspect(): { pending: boolean; mode: string; combat?: { ours?: boolean; outcome?: string };
+type Mono = { kyrieMono: { inspect(): { pending: boolean; mode: string;
+  combat?: { ours?: boolean; outcome?: string; turn: number; exchanges: { n: number }[] };
   timings: { engine?: number; screen?: number }[] } }; pressStarted?: number; fightPress?: Press };
 export class FightPress {
   static readonly target = 300;
@@ -53,7 +55,9 @@ export class FightPress {
         while (w.pressStarted === start && performance.now() - start < 10000) {
           await new Promise(resolve => requestAnimationFrame(resolve));
           const s = w.kyrieMono.inspect();
-          if (s.combat === before.combat || s.pending || (s.mode === 'combat' && !s.combat?.ours && !s.combat?.outcome)) { continue; }
+          if (s.pending) { continue; }
+          if (s.mode === 'combat' && !s.combat?.outcome && (!s.combat?.ours || (s.combat.turn === before.combat?.turn
+            && s.combat.exchanges.at(-1)?.n === before.combat?.exchanges.at(-1)?.n))) { continue; }
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           if (w.pressStarted !== start) { return; }
           const end = performance.now(), timing = w.kyrieMono.inspect().timings.at(-1);
@@ -87,10 +91,14 @@ export class FightPress {
         const presses: Press[] = [];
         for (let r = 0; r < runs; r++) {
           const { page, driver } = await MonoBrowser.page(browser, { width, height },
-            { site, query: '?world=a1&earned', pointer: width === 390 });
+            { site, query: '?world=a1', pointer: width === 390 });
           page.setDefaultTimeout(20000);
-          console.log(`  ${width}x${height} run ${r + 1}: to the rats`);
-          await new RatsWalk(page, driver).rats();
+          console.log(`  ${width}x${height} run ${r + 1}: to the first fight`);
+          const cam = new SheetCamera(page, driver, { out: site, size: String(width), walk: 'opening', shots: [], misses: [] });
+          const hour = new SheetHour(page, driver, cam);
+          await hour.opening();
+          if (cam.broken) { throw new Error(cam.at.misses.map(m => m.why).join(' · ')); }
+          await hour.toFight();
           console.log(`  ${width}x${height} run ${r + 1}: in the fight`);
           const fought = await this.fight(page);
           if (!fought.length) { throw new Error(`No fight press measured at ${width}x${height} on run ${r + 1}`); }
