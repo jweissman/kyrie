@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
-import { ModuleWriter } from 'kyr-lang';
+import { PresenterNode } from './presenter-graph';
+import { ModuleWriter, type World } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import { CompanyRecall } from './company-recall';
 
@@ -13,13 +14,8 @@ export class CompanyLight {
     { unlit?: Set<string>; dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>; lit?: string } {
     const w = campaign.world, party = campaign.playerActor;
     if (!party || !w.relates('lightsUp') || !w.relates('ownedItem')) { return {}; }
+    if (this.carried.of(w, party)) { return {}; }
     const lights = new Set(w.related('lightsUp').map(r => r.args[0]!));
-    const members = w.related('memberOf').filter(r => r.args[1] === party).map(r => r.args[0]!);
-    // A light brought: a flame burning, or a card that burns in the dark (Charm.gives, OR-7987).
-    const lit = members.some(m => w.relates('brings') && w.test(ModuleWriter.call('brings', m, 'light')))
-      || w.related('ownedItem').some(r => members.includes(r.args[1]!) && lights.has(w.one('itemKind', r.args[0]!) ?? ''))
-      || this.lamp(campaign, members);
-    if (lit) { return {}; }
     // Only from somewhere lit: in the dark already, the way out is through it (fled to the undercroft with the candle
     // gone, the way up toward Mik had not been gold: the laboratory's lost turns).
     const dark = new Set(screen.dark ? [] : screen.exits.map(e => e.destination.id).filter(id => this.unlit(w, id)));
@@ -39,15 +35,24 @@ export class CompanyLight {
       ...toward ? { lit: toward } : {} };
   }
   private static unlit(w: Campaign['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', place)); }
-  // Whether the company carries a lantern and a flask of what it burns, whoever of it has each (OR-685: light_lamp
-  // fills one's lantern from another's flask): a light to hand, as a torch is (the weir route: Ilse's conjured light
-  // spent, a lantern and two flasks of oil in her pack, the gate-well's dark had led her up to the guest-hall for a
-  // light to buy, and back, round, by the gatehouse).
-  private static lamp(campaign: Campaign, members: string[]): boolean {
-    const w = campaign.world;
-    if (!w.relates('burns')) { return false; }
-    const kinds = new Set(w.related('ownedItem').filter(r => members.includes(r.args[1]!))
-      .flatMap(r => w.one('itemKind', r.args[0]!) ?? []));
-    return w.related('burns').some(b => kinds.has(b.args[0]!) && kinds.has(b.args[1]!));
+  // A flame, a light-bearing charm, or a lamp and its fuel in any two packs.
+  // Ownership and membership are read by owner. The price or stock of a shop
+  // can change the way to a light without changing whether one is in hand.
+  private static readonly carried = new PresenterNode<string, boolean>('light in hand', {
+    read: CompanyLight.supplied,
+  });
+  private static supplied(w: World, party: string): boolean {
+    const kinds = new Set<string>();
+    for (const member of w.relatedTo('memberOf', party)) {
+      const id = member.args[0]!;
+      if (w.relates('brings') && w.test(ModuleWriter.call('brings', id, 'light'))) { return true; }
+      for (const item of w.relatedTo('ownedItem', id)) {
+        const kind = w.one('itemKind', item.args[0]!);
+        if (!kind) { continue; }
+        if (w.related('lightsUp', kind).length) { return true; }
+        kinds.add(kind);
+      }
+    }
+    return w.relates('burns') && w.related('burns').some(b => kinds.has(b.args[0]!) && kinds.has(b.args[1]!));
   }
 }
