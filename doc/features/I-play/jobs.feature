@@ -239,3 +239,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/tally-board.test.ts
     In: the tally-board
     Test: recognizes a band already driven off and pays the posted price once
+
+  Scenario: names the coin actually paid for the standing bounty, including the warden’s double share
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: names the coin actually paid for the standing bounty, including the warden’s double share
