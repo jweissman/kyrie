@@ -509,7 +509,7 @@ SCENE THE CELLAR at cellar
 * Lift the wheel-pit flags and dig [when you know where the silver lies and the rats are dealt with and the silver is still under the floor and Morrow holds the mill; 20 minutes; about: The lord's share lies here.]
     *Under the flags, a sack of black pennies: the Hales' tolls, forty years of them.*
     (you dig up the toll-silver) -> back
-* Slip out through the wheel-slot to the ford [once; when your gear is back and Morrow holds the mill and Morrow has not seen you on the wheel; stealth against the slip 13; 10 minutes; cost: Morrow stands at the wheel overhead. Seen, you are pitched into the ford. Either way, Aled is left to Morrow's noose.]
+* Slip out through the wheel-slot to the ford [once; when your gear is back and Morrow holds the mill and Morrow has not seen you on the wheel; stealth against the slip 13; 10 minutes; cost: Morrow stands overhead. Seen, you're pitched into the ford. Aled faces the noose if left behind. If he hangs, Wenna goes back to bury him.]
     success: *Out on the paddles, down into the race. Over your head Morrow whistles at his noose. The ford takes you to the road below the mill.* (you are on the road below the mill) -> back
     failure: *A paddle groans. Morrow looks down.* (you are pitched into the ford) -> back
         MORROW. Rats in my wheel!
@@ -628,9 +628,9 @@ SCENE AS THE DAY GOES ON
 * when Aled is dead and you are with the store-keeper and Morrow holds the mill and you are without Wenna:
     STOREKEEPER. They hanged Aled Hale. I paid for silver.
 * when Aled is dead and Wenna is with you and you are out of the mill and you slipped out: [teaches hanged]
-    WENNA. Noon.
-    *Wenna looks up the river toward the mill.*
-    WENNA. He's on the rope now. And I ran with you.
+    WENNA. Father's dead.
+    *Wenna looks upriver toward the mill.*
+    WENNA. I'm going back to cut him down.
     *She goes back up the ford road alone.* (Wenna stays to bury him)
 ---
 EVENT thrown_out when you yielded in the yard and Morrow holds the mill and you are in the yard and you are still on your feet and you are not caged

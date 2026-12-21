@@ -21,17 +21,14 @@ describe('an opening in scene form', () => {
     const census = await OpeningSpine.census('oubliette', mill);
     expect(census.actions).toBeGreaterThanOrEqual(46);
     expect(census.incidents).toBeGreaterThanOrEqual(8);
-    expect(census.unsourced).toEqual([]);
-    expect(census.missing).toEqual([]);
-    expect(census.privateReads).toEqual([]);
-    expect(census.privateRequirements).toEqual([]);
-    expect(census.privateWrites).toEqual([]);
-    expect(census.privateState).toEqual([]);
+    expect(census).toMatchObject({ unsourced: [], missing: [], privateReads: [], privateRequirements: [],
+      privateWrites: [], privateState: [] });
     const illegal = mill.rules!.flatMap(r => r.effects.filter(c => EngineOwned.rules.has(c.call.name))
       .map(c => [r.id, c.call.name]));
     expect(illegal).toEqual([]);
-    expect(mill.rules!.find(r => r.id === 'noon_wenna_looks_up_the_river')).toMatchObject({
-      teaches: 'hanged', by: 'wenna' });
+    const farewell = mill.rules!.filter(r => r.teaches === 'hanged' && r.effects.some(c =>
+      c.kind === 'retract' && c.call.name === 'travelsWith' && c.call.args[0] === 'wenna'));
+    expect(farewell.map(r => r.by)).toEqual(['wenna']);
     const recalls = mill.actions.filter(a => a.recalls);
     expect(recalls.length).toBeGreaterThanOrEqual(13);
     for (const a of recalls) {

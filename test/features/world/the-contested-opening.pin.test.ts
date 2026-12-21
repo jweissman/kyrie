@@ -558,7 +558,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     await armed(j);
     expect(has(j, 'gearInHeap')).toBe(false);
     const slip = wayOut(j, 'Slip out through the wheel-slot');
-    expect(slip?.about).toMatch(/Seen, you are pitched into the ford.*Aled is left to Morrow.s noose/);
+    expect(slip?.about).toMatch(/pitched into the ford/i);
+    expect(slip?.about).toMatch(/Aled.*noose/i);
+    expect(slip?.about).toMatch(/if he hangs, Wenna.*bury him/i);
     expect(await census(j, /oubliette_(pit|cellar|yard)$/)).toEqual([]);
   }, 300000);
   // Wenna's plan, taken: the fire banked, her call up to Kell, and Kell down under you off the ladder; the grate open
