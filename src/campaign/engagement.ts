@@ -92,6 +92,15 @@ export class Engagement {
   static next(host: EngagementHost, result: CommandResult, battle: Battle, met: number): Operator | undefined {
     return this.held(battle) && met < 4 ? this.assault(host, result) : undefined;
   }
+  static battle(host: { encounterBattle(id: string, assault: boolean): Battle }, act: Operator,
+    result: CommandResult, earlier?: Battle): Battle {
+    result.write();
+    const battle = host.encounterBattle(act.id, true);
+    if (earlier) {
+      battle.previous = { battle: earlier, onset: this.arrival(result.event, act.bindings!.opponent!).lines };
+    }
+    return battle;
+  }
   // The company held its ground: it won the fight, or its foes ran from it.
   static held(battle: Battle): boolean {
     return battle.state.outcome === 'fighters'
@@ -123,8 +132,7 @@ export class Engagement {
     // as the last words of the first's response, after what was done ("Wenna Hale lights a torch. The corpse-lights
     // come at you."), and had been told again after the fight was won, the one compared with the whole response.
     // Met after another fight, who came at the company is told between the two, with their coming (see onset).
-    const came = (first.prelude ? first.perceptions ?? [] : [])
-      .filter(p => p.kind === 'event' && this.coming(p.id, foe));
+    const { came, lines } = this.arrival(first, foe);
     const before = (first.perceptions ?? []).filter(p => p.kind === 'event' && !first.response?.includes(p.text)
       && !came.includes(p));
     const { response, ...kept } = fight;
@@ -132,7 +140,7 @@ export class Engagement {
       combat: [...first.combat, ...fight.combat],
       perceptions: [...before, ...(fight.perceptions ?? []).filter(p => !p.assailants?.some(f => others.includes(f)))],
       changes: EventDelta.joined(EventDelta.of(fight), after.delta(world)),
-      prelude: { ...first.prelude ? this.onset(first.prelude, first, came)
+      prelude: { ...first.prelude ? this.onset(first.prelude, first, lines)
         : { action: first.action, fought: first.combat.length, ...(first.response ? { response: first.response } : {}),
           ...(first.perceptions?.length ? { perceptions: first.perceptions } : {}) }, ...this.came(first) },
       ...(back ? { fledTo: back } : {}) };
@@ -147,9 +155,15 @@ export class Engagement {
   // company after it is told between the two fights, where the combat parts (see ActionFeedbackView.fights).
   // ("Coming along the passage toward you: the banshees." had been told after the banshees fell).
   private static onset(prelude: NonNullable<CampaignEvent['prelude']>, fought: CampaignEvent,
-    came: { text: string }[]) {
+    lines: string[]) {
     return { ...prelude, onsets: [...prelude.onsets ?? [], { fought: fought.combat.length,
-      told: [...came.map(p => p.text), ...fought.response ? [fought.response] : []] }] };
+      told: lines }] };
+  }
+  // The same words introduce a chained fight live and in the completed command.
+  private static arrival(first: CampaignEvent, foe: string) {
+    const came = (first.prelude ? first.perceptions ?? [] : [])
+      .filter(p => p.kind === 'event' && this.coming(p.id, foe));
+    return { came, lines: [...came.map(p => p.text), ...first.response ? [first.response] : []] };
   }
   // Its coming as it is told: come into the room (Arrivals), or along the passage from the rooms of its level (the
   // deep's wanderers, `{id}_wanders`).

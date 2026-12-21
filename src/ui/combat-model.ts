@@ -94,11 +94,11 @@ export class CombatModel {
   // was shown only grows, across the command's fights, for every client.
   private static exchanged(battle: Battle, called?: ReadonlyMap<string, string>, said?: ReadonlyMap<string, string>):
     CombatScreen['exchanges'] {
-    const earlier = battle.earlier ? this.exchanged(battle.earlier, called, said) : [];
+    const earlier = battle.previous ? this.exchanged(battle.previous.battle, called, said) : [];
     const state = this.called(battle.state, called), before = RoundsTold.before(battle);
     const own = CombatTelling.exchanges(battle.events, state, said).map(t => ({ ...t, round: t.round + before,
       ...t.struck ? { struck: this.struck(t.struck, state) } : {} }));
-    return FightRecord.kept(battle, [...earlier, ...own].map((t, n) => ({ ...t, n })));
+    return FightRecord.kept(battle, [...earlier, ...RoundsTold.onset(battle), ...own].map((t, n) => ({ ...t, n })));
   }
   // What the fight cost each of the company, from its record (FightChange), never a client's memory of how they stood.
   private static cost(events: readonly CombatEvent[], state: BattleState): string[] {

@@ -497,7 +497,11 @@ Feature: Narration
       exchanges as the flow tells it after (prelude.onsets), not the first fight's opening kept for the command ("You
       fall on the slump." over the blasting charge's fight) | split from OR-10210 (blows-1226; impatient-presser-v3-2,
       P147), 26 December
-    Status: open (26 Dec)
+    Spec: test/small/fight-told-across.test.ts
+    In: a fight that falls on the company as another ends
+    Test: goes on from its telling: grown at its end, its round never going back
+    Status: closed (r5). The thane's arrival is spoken once between the king's last exchanges and the
+      thane's first. The live fight carries the same arrival words as the completed command.
     When: M22-beta, Instruments
 
   @OR-10251 @P3 @requirement
