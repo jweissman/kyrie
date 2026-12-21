@@ -80,7 +80,8 @@
   endings (*Wreck* itself only in the placed test), a thief's build, the tide, the Craigs, the lads, the
   world entry and a return to Fore Street after. Lint clean.
 - **Encountered in ordinary play** (CLI, reading every page): the opening, the town, the tide, the stern at night, the
-  Craigs, the Skerry, Inish, the Court four ways, the third ebb. Transcripts in [playtest/](playtest).
+  Craigs, the Skerry, Inish, the Court four ways, the third ebb. Transcripts in
+  doc/adventures/fair-weather/playtest (archived: docs-prune-2026-12-28).
 - **Not played at all**: the night watch with Loveday; the purse; Kerensa refusing in the loft; pushing past Ewan;
   the kind lie and the unread letter; Matthew's chest forced; Admiral or Kerensa as companions after; Constance's
   grace; a monk's or a mage's build; the browser (see README).

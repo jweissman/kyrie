@@ -1,7 +1,7 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Journey } from '../src/session/journey';
 
-// Writes the play transcripts of Fair Weather (doc/adventures/fair-weather/playtest), one per journey of its walks
+// Writes the play transcripts of Fair Weather (out/fair-weather/playtest), one per journey of its walks
 // (data/adventures/skeel/specs/walks.json, <journey>_<phase>), each step as the page told it.
 // Run: bun scripts/skeel-transcripts.ts
 const runs: [string, string, string][] = [
@@ -35,6 +35,7 @@ for (const [name, seed, title] of runs) {
   }
   const reached = j.campaign.world.related('reached').map(r => r.args[0]).join(', ');
   out.push('---', '', `Ending reached: \`${reached || 'none'}\`.`, '');
-  writeFileSync(`doc/adventures/fair-weather/playtest/${name}.md`, out.join('\n'));
+  mkdirSync('out/fair-weather/playtest', { recursive: true });
+  writeFileSync(`out/fair-weather/playtest/${name}.md`, out.join('\n'));
   console.log(name, reached);
 }

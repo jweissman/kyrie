@@ -32,7 +32,7 @@ summoned before the College for telling the truth.
 | [13 — changes](13-changes.md) | Stage 6: what reading and wandering changed |
 | [14 — the second pass](14-second-pass.md) | **Read as literature**: what was pulp, what was missing, the buried history, foreshadowing, themes, chapters, danger with ways round it; and where 10× the ambition would start |
 | [friction.md](friction.md) | Where Kyr resisted, by severity and kind, with remedies |
-| [playtest/](playtest) | Nine journeys as the page told them |
+| doc/adventures/banns-at-hessel/playtest (archived: docs-prune-2026-12-28) | Nine journeys as the page told them |
 
 ## Status
 

@@ -103,7 +103,7 @@ told nothing until it comes back; the chapter closes all the same when the Seaso
 - `test/hessel-wander.test.ts`: seeded random offered-action play with invariants (nobody in two places; nothing
   offered that does nothing; no ending before the Season ends; the company never stranded).
 - `scripts/hessel-transcripts.ts`: journeys written out as the page tells them, into
-  `doc/adventures/banns-at-hessel/playtest/`.
+  `doc/adventures/banns-at-hessel/playtest/ (archived: docs-prune-2026-12-28)`.
 
 ## 9. Extensions to consider, only if play shows the need
 

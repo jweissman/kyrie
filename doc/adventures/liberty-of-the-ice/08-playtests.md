@@ -3,7 +3,8 @@
 Everything here is played by the labels a player sees (`Journey`, `src/session/journey.ts`), from the steps in
 `test/fixtures/pellam`, through `test/support/pellam.ts`, whose `go:room` walks the shortest way by ways the company
 can see and use, one exit at a time, each by the command the page offers. Transcripts of thirteen journeys, written by
-`bun scripts/liberty-of-the-ice-transcripts.ts`, are in [playtest/](playtest/).
+`bun scripts/liberty-of-the-ice-transcripts.ts`, are in
+doc/adventures/liberty-of-the-ice/playtest/ (archived: docs-prune-2026-12-28).
 
 ## The tests
 

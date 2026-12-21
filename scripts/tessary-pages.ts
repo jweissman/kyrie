@@ -1,9 +1,10 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { Journey } from '../src/session/journey';
 
 // Writes a journey of What Tessary Owes as the page tells it, step by step, for reading as a player would
-// (doc/adventures/what-tessary-owes/playtest). Usage: bun scripts/tessary-pages.ts <fixture> <seed> <out.md>
-const [name = 'release', seed = 'tessary', out = `doc/adventures/what-tessary-owes/playtest/${name}.md`] = process.argv.slice(2);
+// (out/what-tessary-owes/playtest). Usage: bun scripts/tessary-pages.ts <fixture> <seed> <out.md>
+const [name = 'release', seed = 'tessary', out = `out/what-tessary-owes/playtest/${name}.md`] = process.argv.slice(2);
 const phases = JSON.parse(readFileSync(`test/fixtures/tessary/${name}.json`, 'utf8')) as Record<string, string[]>;
 const j = await Journey.start('data/campaigns/what-tessary-owes.campaign.json', seed);
 const lines = [`# What Tessary Owes, played: ${name} (seed ${seed})`, '',
@@ -20,5 +21,6 @@ for (const [phase, steps] of Object.entries(phases)) {
     }
   }
 }
+mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, lines.join('\n'));
 console.log(`wrote ${out}: ${lines.length} lines`);

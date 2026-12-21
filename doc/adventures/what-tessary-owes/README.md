@@ -147,4 +147,5 @@ a redeemed soldier for silence.
 - [08-judgment.md](08-judgment.md): where it succeeds, where it falls short, what another revision would change.
 - [09-literary-review.md](09-literary-review.md): the built work read critically as literature, and the revision that
   followed.
-- [playtest/](playtest/): journeys written out as the page tells them.
+- doc/adventures/what-tessary-owes/playtest/ (archived: docs-prune-2026-12-28): journeys written out as the page tells
+  them.

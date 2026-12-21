@@ -36,7 +36,7 @@ one day in seven".
 | [10: playtesting](10-playtest.md) | Tests, transcripts, the browser, an ordinary protagonist; implemented vs tested vs played vs judged |
 | [11: the second pass](11-second-pass.md) | What reading it as a finished work changed, what tenfold would mean, and what is still weak |
 | [friction.md](friction.md) | Eighteen frictions: the dead a module cannot raise, rules that run during a week's sleep, a computed relation that is never re-read, a planner that can wall in the first country… |
-| [playtest/](playtest) | Every journey as the page told it; five browser screenshots |
+| doc/adventures/the-lull/playtest (archived: docs-prune-2026-12-28) | Every journey as the page told it; five browser screenshots |
 
 ## Status
 

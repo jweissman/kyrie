@@ -41,7 +41,7 @@ doorstep: WANTED, A RATCATCHER.
 | [10 — playtest](10-playtest.md) | The suites, the journeys, the cold run, the browser; what was not done |
 | [11 — the second pass](11-second-pass.md) | Read again as a finished work; what changed; what is still wrong; the record of revisions |
 | [friction](friction.md) | Where Kyr, the engine and the page resisted, by severity, with remedies |
-| [playtest/](playtest) | Transcripts and browser screenshots |
+| doc/adventures/behind-the-wainscot/playtest (archived: docs-prune-2026-12-28) | Transcripts and browser screenshots |
 
 ## What is where
 

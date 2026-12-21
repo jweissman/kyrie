@@ -66,3 +66,22 @@ What the bible and the guides carry, taken out the same day: generated transcrip
 plays' logs, Mission 21 and alpha's notes, beta's dated studies, the design directions, the language's reviews, Imbar's
 notes and superseded guides. What code reads stayed, or its reader was repointed (writers of transcripts now write
 under out/, which is not kept).
+
+### Adventure play transcripts
+
+Transcripts and screenshots the scripts and browser specs wrote as each adventure's evidence. Their writers now write
+under out/ (not kept); what the plays found is in each adventure's friction.md and the registers; the adventure itself
+is its data (data/adventures/).
+
+- `doc/adventures/a-winter-in-carth/playtest/`
+- `doc/adventures/banns-at-hessel/playtest/`
+- `doc/adventures/behind-the-wainscot/playtest/`
+- `doc/adventures/fair-weather/playtest/`
+- `doc/adventures/gosses-company/playtest/`
+- `doc/adventures/half-the-hive/playtest/`
+- `doc/adventures/liberty-of-the-ice/playtest/`
+- `doc/adventures/the-grand-tour/playtest/`
+- `doc/adventures/the-lull/playtest/`
+- `doc/adventures/the-quiet-in-the-sky/playtest/`
+- `doc/adventures/the-third-night/playtest/`
+- `doc/adventures/what-tessary-owes/playtest/`

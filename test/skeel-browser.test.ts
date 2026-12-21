@@ -11,9 +11,9 @@ import { PlacePages } from './support/place-pages';
 import { Rail } from './support/rail';
 
 // Fair Weather as a player meets it in the browser, at a desk: the coast road, the town, the tide-board, and the dog on
-// the Strand. Keeps screenshots in doc/adventures/fair-weather/playtest when SKEEL_SHOTS is set. Opt in with
+// the Strand. Keeps screenshots in out/fair-weather/playtest when SKEEL_SHOTS is set. Opt in with
 // KYRIE_BROWSER=1.
-const shots = process.env.SKEEL_SHOTS ? 'doc/adventures/fair-weather/playtest' : '';
+const shots = process.env.SKEEL_SHOTS ? 'out/fair-weather/playtest' : '';
 const act = async (d: MonoDriver, ...labels: string[]) => {
   for (const label of labels) {
     for (const part of label.split(' › ')) {

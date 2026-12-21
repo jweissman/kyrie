@@ -31,7 +31,7 @@ the Whelm, its merfolk and its Aenean tide-engine; *Cloudgate* is the hill in th
 | [11 — changes](11-changes.md) | Names, design-to-build, what play and reading changed, engine and tooling |
 | [12 — the second pass](12-second-pass.md) | **Read again as literature**: the diagnosis (whimsy as pulp, one key, no foreshadowing, a hollow villain, a calendar for acts); what was done (the Rector's history in the Courant, the Dowager her mirror, the Sexton, the race told, a wrong answer, foreshadowing, the larger world); what is still wrong; where 10× would start |
 | [friction.md](friction.md) | Where Kyr, Deem, the engine and the page resisted, by severity, with remedies |
-| [playtest/](playtest) | Twelve journeys as the page told them |
+| doc/adventures/the-grand-tour/playtest (archived: docs-prune-2026-12-28) | Twelve journeys as the page told them |
 
 Documents 00–02 predate the build and use earlier names (Ambrose, Pollard, Mother Gannet, Nance, Rafe, the Ball);
 `11-changes.md` has the key.

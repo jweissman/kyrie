@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 // Plays A Winter in Carth's journeys (the step files in test/fixtures/gaunt) by the labels a player sees, waits out the
-// week to the book's close, and writes each out as the page told it to doc/adventures/a-winter-in-carth/playtest: the
+// week to the book's close, and writes each out as the page told it to out/a-winter-in-carth/playtest: the
 // evidence its editorial assessment quotes. Waits that tell nothing are counted, not repeated.
 import { writeFile, mkdir } from 'node:fs/promises';
 import { Journey } from '../src/session/journey';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Gaunt, build, alone as bard } from '../test/support/gaunt';
 
-const out = 'doc/adventures/a-winter-in-carth/playtest';
+const out = 'out/a-winter-in-carth/playtest';
 const journeys: { file: string; title: string; who: string; campaign: string; seed: string; steps?: string }[] = [
   { file: 'alone.md', title: 'Left Alone at the Cross', who: 'Wren, a bard', campaign: bard, seed: 'g1' },
   { file: 'above.md', title: 'From Above', who: 'Wren, a bard', campaign: bard, seed: 'g1', steps: 'above' },

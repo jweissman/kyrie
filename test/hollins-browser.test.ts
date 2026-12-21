@@ -10,8 +10,8 @@ import type { MonoDriver } from './support/mono-driver';
 
 // Behind the Wainscot as a player meets it in the browser: the moor road into Bootscrape, the notice on the Mat's
 // door, the doorstep and the Slot, the Letterdrift, the Wainscot, and the Long Clock at dusk. Keeps screenshots in
-// doc/adventures/behind-the-wainscot/playtest when HOLLINS_SHOTS is set. Opt in with KYRIE_BROWSER=1.
-const shots = process.env.HOLLINS_SHOTS ? 'doc/adventures/behind-the-wainscot/playtest' : '';
+// out/behind-the-wainscot/playtest when HOLLINS_SHOTS is set. Opt in with KYRIE_BROWSER=1.
+const shots = process.env.HOLLINS_SHOTS ? 'out/behind-the-wainscot/playtest' : '';
 const act = async (d: MonoDriver, ...labels: string[]) => {
   for (const label of labels) {
     for (const part of label.split(' › ')) {

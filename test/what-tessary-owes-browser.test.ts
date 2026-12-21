@@ -9,7 +9,8 @@ import type { MonoDriver } from './support/mono-driver';
 
 // What Tessary Owes as a player meets it in the page, at a desk and on a phone: chosen from the title page, the notice
 // read at the Landgate, the Withies, a word with the mudlark, the chandler's shelf. Screenshots go to
-// TESSARY_SHOTS when it is set (doc/adventures/what-tessary-owes/playtest/screens). Opt in with KYRIE_BROWSER=1.
+// TESSARY_SHOTS when it is set (doc/adventures/what-tessary-owes/playtest/screens (archived: docs-prune-2026-12-28)).
+// Opt in with KYRIE_BROWSER=1.
 const act = async (d: MonoDriver, ...labels: string[]) => {
   for (const label of labels) {
     for (const part of label.split(' › ')) {

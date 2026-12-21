@@ -32,7 +32,7 @@ with Hern, escorting a heretic to his trial; the city is called Gaunt here.
 | [13 — changes](13-changes.md) | Renames, cuts, and what play and reading changed |
 | [14 — the second pass](14-second-pass.md) | **Read as literature**: the diagnosis (no history, strands that touched only at the trial, one voice, pulp, a handed-over mystery); the buried history added (Ellen Wray; Cuthbert Thwaite and the put-outs' fold; the Lady's first putting-out; Raistrick's childhood); themes, tone by place, foreshadowing, acts and arcs; what is still wrong; where 10× would start |
 | [friction.md](friction.md) | Where Kyr and the engine resisted, by severity, with remedies |
-| [playtest/](playtest) | Ten journeys as the page told them |
+| doc/adventures/a-winter-in-carth/playtest (archived: docs-prune-2026-12-28) | Ten journeys as the page told them |
 
 Documents 01–04 predate the build and use some earlier names (the North Gate, Canon Pellow, Mother Tunstall); 13 has
 the key.
