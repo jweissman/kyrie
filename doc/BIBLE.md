@@ -633,7 +633,7 @@ Waiting on the owner:
 5. **The installed domain** (Kyr as the ontology's authority): gamma's, or retired.
 6. **kyr-lang as its own stream:** an exception to the one-builder rule.
 7. **The count:** literal adventure words budgeted, a table's prose counted once.
-8. **The first chain:** the lake, the hut, the fisherman, or another.
+8. **The first chain:** the lake, the hut, the fisherman, or another; and which painting a fishing hut takes (none of its own today: OR-10375).
 9. **Set works:** may one or two woven mysteries stay whole?
 10. **Exit 3:** is "measured and said unmet, the start under a snapshot" enough?
 11. **Beta's end:** a date, or these readings.
